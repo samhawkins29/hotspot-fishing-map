@@ -2480,6 +2480,14 @@
   "pod_stuart_904": {
    "grade": "C",
    "score": 55
+  },
+  "noaa_salinity_zones": {
+   "grade": "A",
+   "score": 80
+  },
+  "noaa_elmr": {
+   "grade": "A",
+   "score": 80
   }
  },
  "matches": {

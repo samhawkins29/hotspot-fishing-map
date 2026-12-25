@@ -45,3 +45,4 @@
 .fr-notice { font-size: .85rem; }
 .fr-disc { font-size: .85rem; color: var(--text-2); border-top: var(--border-w) solid var(--border); padding-top: 5px; margin-top: 6px; }
 .fr a, .fr-disc a { color: var(--link); }
+.fr-do { display: inline-block; margin-right: 12px; padding: 8px 0; color: var(--link); font-weight: 700; }

@@ -100,6 +100,7 @@ Read the one for what you are changing.
 | [DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
 | [FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
 | [LAYERS.md](docs/LAYERS.md) | What is drawn on top of what, one full-color picture at a time, how the Layers list is grouped, how to add a layer |
+| [SHARP-CHART.md](docs/SHARP-CHART.md) | Our own chart drawn from NOAA's chart data (Maps > Sharp chart): what shows when, safe rounding, weekly update, offline, checks |
 | [VIEWS.md](docs/VIEWS.md) | Map views: one-tap setups per kind of fishing, saved views |
 | [DEPTHS.md](docs/DEPTHS.md) | Depth data: sources, how it is built, how well it matches divers and charts, the Bottom depth layer |
 | [RELIEF.md](docs/RELIEF.md) | Shaded relief layer: which surveys, where there are none, how it is built, offline sizes |

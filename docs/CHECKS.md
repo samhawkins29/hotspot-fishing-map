@@ -21,6 +21,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/modifiers-check.mjs` | Written modifiers (cold snap, red tide, mullet run...) and the x0.7 to x1.3 cap. |
 | `dev/one-score-check.mjs` | Map, Top spots, Plan and card give a spot the same score. |
 | `dev/species-audit.mjs` | Prints each fish's heat-map water and Top spots by region (`--month 12 --mode ideal`). **It never fails: read the table.** A fish that lost its water shows up only there. |
+| `dev/fresh-water-check.mjs` | Sea fish get no score where the water is too fresh, and keep it where NOAA has them (about 100 s; `--table` lists the water each fish loses). |
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
@@ -73,6 +74,7 @@ Run when: Plan menu, day planner, ramps, piers, long trips, float plan.
 
 | Check | What it proves |
 |---|---|
+| `dev/pick-check.mjs` | Top spots: one start, the list stays put, a tap opens the named card. Search finds fish by the names people use. **Browser.** |
 | `dev/plan-check.mjs` | Plan my trip start to finish, every Plan page fits its box, phone to tablet and 150% text. **Browser.** |
 | `dev/dayplan-check.mjs` | Day planner: order, hours, miles, range, forecast, closures, slow-bite sources. |
 | `dev/longtrip-check.mjs` | Long trip page: fuel math, every line sourced, sheet and day plan card. **Browser.** |
@@ -123,6 +125,9 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | `dev/update-check.mjs` | App updates on weak signal, opening offline after one (if sw.js changed). **Browser.** |
 | `dev/freshness-check.mjs` | New satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu. **Browser.** |
 | `dev/chart-text-check.mjs` | Chart text keeps its size at every zoom (`--part zooms`), and a slow or dead chart server (`--part slow`). **Browser.** |
+| `dev/sharp-chart-check.mjs` | Sharp chart: safety rules of the drawing, switches, tap, offline. **Browser.** |
+| `tools/chart/check_chart.py raw data/chart` | Sharp chart against NOAA's data (if `tools/chart/` changed; the weekly chart job runs it too). |
+| `dev/speed-check.mjs` | Opens from saved copies and downloads only what changed (if `sw.js`, `js/satellite.js` or how data loads changed). **Browser.** |
 | `dev/chart-wait-check.mjs` | Hot spots and layers start while the NOAA chart server hangs. **Browser.** |
 | `dev/backend-check.py` | Version stamp and feed alarm. |
 | `dev/data-clock-check.py` | The data clock rounds. |

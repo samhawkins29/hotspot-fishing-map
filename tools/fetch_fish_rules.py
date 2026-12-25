@@ -287,6 +287,8 @@ def build_species(sid, cfg, page, today):
         terms = next((t for c, t in (cfg.get('terms') or {}).items() if c in p['coasts']), None)
         if terms:
             p['terms'] = {'text': terms[0], 'url': terms[1]}
+            if len(terms) > 2:
+                p['terms'].update(short=terms[2], links=[{'label': a, 'url': b} for a, b in terms[3]])
         if p['season'] and p['status_state'] == 'unknown':
             probs.append(f'{sid}: could not read season "{" | ".join(p["season"])[:140]}" ({p["status_state_why"]})')
         for k in ('size', 'bag', 'season', 'notes'):

@@ -4316,6 +4316,20 @@
    "read": "yes",
    "area": "florida",
    "note": "Podcast: captions read in full Dec 24."
+  },
+  "noaa_salinity_zones": {
+   "title": "Nelson DM. 2015. Estuarine salinity zones in the US East Coast, Gulf of Mexico and West Coast. NOAA NCEI Accession 0127396",
+   "url": "https://www.ncei.noaa.gov/archive/accession/0127396",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_elmr": {
+   "title": "NOAA Estuarine Living Marine Resources: fish by estuary and salinity zone, Southeast (NCEI 0163992) and Gulf (NCEI 0163993)",
+   "url": "https://www.ncei.noaa.gov/archive/accession/0163992",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
   }
  }
 }

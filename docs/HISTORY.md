@@ -32,7 +32,8 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
   currents, sea surface height, bottom temperature, sharper depths, fish guide with graded sources, matching fish files,
   swordfish, sailfish and marlin libraries, satellite updates on time.
 - **2026-12-24 evening to 12-25:** Plan menu and three-step trip planning, day planner, long trips, piers, calm map and simpler cards, captains' seminars and
-  their claims tested on real catches, one score per spot, safer app updates, screens against best practices, and back-checks of all of it.
+  their claims tested on real catches, one score per spot, safer app updates, screens against best practices, our own sharp chart,
+  sea fish out of fresh rivers, a faster start, and back-checks of all of it.
 
 ## Waiting on Samuel (2026-12-25)
 

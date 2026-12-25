@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Project files back-checked, shorter rules, and a check that keeps them right
+## 2026-12-24
+
+### 10:31 PM — Project files back-checked, shorter rules, and a check that keeps them right ([#148](https://github.com/samhawkins29/hotspot-fishing-map/pull/148))
 
 - **What:** Nothing changes on the map. Every project page was compared with the app and about 30 wrong or outdated lines were fixed. `CLAUDE.md`, the rules
   every change starts from, is less than half as long and says what to do before calling a change done: compare every fish with where it lives and with real catches, a guess
@@ -19,7 +21,37 @@ Move each one into its date below, with the merge time, when it merges.
   `docs/CHECKS.md`, `docs/FILES.md`, and `dev/docs-check.mjs`, which fails when a page names a file, menu or count that is no longer right.
 - **Why:** Samuel (Dec 24, voice): "back check and work with our markdown files and update our markdown files with our best new best practices."
 
-## 2026-12-24
+### 10:25 PM — Plan my trip says why red snapper isn't picked, and links to where you declare the trip ([#146](https://github.com/samhawkins29/hotspot-fishing-map/pull/146))
+
+- **What:** A fish that is in season but left out of our picks now says why. **Red snapper** on the Atlantic side shows the last open day, that you must declare the trip with FWC before leaving the dock, a **Declare your trip** link and an **Add** button. The link is also on the red snapper card, on its stop in **My day**, in **Get ready** and in **Fishing rules**. Closed fish are folded under **Also not picked**, with the day they open.
+- **Why:** Samuel (Dec 24, voice), planning from St. Augustine: "Why doesn't it show red snapper?" and "if you just have to declare for it, it should tell the user and it should offer a link". The planner skipped any fish with special terms and never said so. The terms are from FWC's Atlantic red snapper page, read Dec 24.
+
+### 10:18 PM — The nautical chart fills in much faster when NOAA is slow ([#147](https://github.com/samhawkins29/hotspot-fishing-map/pull/147))
+
+- **What:** a chart piece that is late is asked for again after 2.5 seconds instead of waited for. At the spot in Samuel's phone picture (St. Johns River, zoomed in) the screen filled in 10 to 15 seconds in three tries; before, it was not full after 75. Still no stretched pictures, and pieces are still saved for offline. With GPS on, the "Chart loading…" note no longer sits on the corner of the **Man overboard** button on phones: it stands beside it, with large text too.
+- **Why:** Samuel (Dec 24, 8:52 PM): "Rendering is slow". NOAA's server left about 4 in 10 requests hanging for 42 seconds and answered the others almost at once, and the app waited for the hanging ones. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Chart pictures".
+
+### 10:05 PM — Our own sharp chart, as a second choice ([#135](https://github.com/samhawkins29/hotspot-fishing-map/pull/135))
+
+- **What:** **Maps > Sharp chart (new)**: a nautical chart the app draws itself from NOAA's chart data, for all of Florida. Lines and numbers stay sharp at every zoom, and more detail opens up as you go in. It is calmer to look at: soft blues for depth, thin zone outlines, red and green marks that look like the real buoys, with Day, Night and Sunlight looks. Three switches for less on screen (depth numbers, zones and rules, names and bottom type); dangers, buoys and lights always show. Tap anything to see in plain words what it is. Works offline and with Download this area. It updates itself from NOAA every week, after checking every buoy, danger and depth against NOAA's data. The **NOAA chart stays the default**. New `js/chart-sharp.js`, `js/chart-draw.js`, `js/chart-tilefiles.js`, `js/chart-explain.js`, `tools/chart/`, `.github/workflows/chart.yml`, `dev/sharp-chart-check.mjs`, [docs/SHARP-CHART.md](docs/SHARP-CHART.md). Replaces the test page of [#26](https://github.com/samhawkins29/hotspot-fishing-map/pull/26). SW v111-sharpchart-1.
+- **Easy to read:** NOAA's dangers, lights and buoys are drawn over our own reef and wreck dots, never under them. Depths and buoy numbers are bigger, and white marks are dimmed at night. On both charts, words like "Charted obstruction" are no longer written on the map: tap the dot.
+- **Offline:** a saved area is never spoiled by losing signal in the middle of a chart update, a spot that isn't saved says so on grey instead of looking like open water, a half-finished download says so, and downloading again only gets what is missing.
+- **Why:** Samuel (Dec 24): the nautical chart should be "almost like a GIS chart that can open and close and expand and be nice", with "no stretched pictures". NOAA's chart is a picture made on a slow server, so it can only be stretched or waited for.
+
+### 9:57 PM — Picking a spot: one start, a list that stays put, names on the cards ([#145](https://github.com/samhawkins29/hotspot-fishing-map/pull/145))
+
+- **What:** (1) Top spots measures every run from one place: your GPS, else the inlet you picked, else the inlet nearest the middle of the map. (2) The list no longer changes when you tap a spot. (3) Tapping a spot opens its card on devices with animations turned off, where nothing opened before. (4) The card, Go To and the catch log carry the spot's name instead of coordinates or "Map spot". (5) Fish to target now and Best ramp refresh Top spots for the water they take you to. (6) Search lists fish first when a fish has that name, knows "speckled trout", "specks", "ling" and "lemonfish", finds "mayport inlet", and forgives one wrong letter ("snaper"). (7) An inshore spot's name in the list no longer gives a depth, because the card's own depth could differ. New check: `dev/pick-check.mjs`.
+- **Why:** The Dec 24 back-check of planning and picking a fish found these (items 4 to 9). The list compared a run from Ponce Inlet with one from St. Marys, and Samuel asked on Dec 21 for the list to stay put.
+
+### 9:52 PM — Sea fish no longer score up the rivers ([#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149))
+
+- **What:** Cobia, Spanish mackerel, bluefish, kingfish, sharks and other sea fish get no hot spots where the water is too fresh for them, such as Palatka and Lake George, and offshore and reef fish get none in the upper bays. NOAA's records of which fish live in fresh, mixed and salty water in each bay decide it, and where NOAA only guessed, what anglers met at the dock really caught. Cobia are gone from the whole St. Johns, jetties inward, and from northeast Florida's creeks and Intracoastal: none on 14,570 bay and river trips there. Kingfish (3) and little tunny (1) go too. Red drum, trout, flounder, croaker, snook, tarpon and bull sharks keep the rivers where NOAA has them. No score changes anywhere else. How it works and its limits: [docs/SCORING.md](docs/SCORING.md#fresh-and-salt-water).
+- **Why:** A back-check found cobia rated Fair at Palatka, about 60 miles up the St. Johns. Samuel had never heard of cobia in the river, and the interviews agree. It was not just cobia: 60 fish had hot spots in river and bay water where they don't live.
+
+### 9:45 PM — The app opens about three times faster ([#138](https://github.com/samhawkins29/hotspot-fishing-map/pull/138))
+
+- **What:** The fish list and hot spots are ready in about 7 seconds instead of 21 when you open the app again, and about 9 instead of 20 on a first visit (test computer slowed down to act like a slow tablet). The app opens with what is saved on the device and downloads only the files that changed: 0.3 MB instead of 4.6 MB after an hourly site update that has no new satellite pictures. Picking a fish takes less work too. The big background download for offline use waits while you move the map. An app update no longer reloads the screen once you have started tapping. If the reef or depth file breaks off while it downloads, the app asks again instead of leaving you without hot spots until you reopen it. Hot spot scores, offline use and safety features are the same, and closed areas and size, bag and season rules are still asked for every time. New `tools/data_files.py`, `dev/speed-check.mjs`. `dev/chart-text-check.mjs` no longer fails after sunset.
+- **Why:** Samuel (Dec 24): the app feels clunky and slow. Every hourly satellite update made devices download all the reefs, depths and rules again, and the hot spots waited for one thing after another. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Only what changed".
 
 ### 9:40 PM — Fish advice re-read at the source, and safer hooks ([#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144))
 
@@ -52,7 +84,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** The app opens on the NOAA chart with only depth lines, reefs and wrecks, and your waypoints. Water temperature, breaks and the Gulf Stream are one tap away. **The chart never shows blown-up, blurry pieces:** while NOAA's server is slow you see plain land and water with the depth lines, and "Chart loading…". The blue tint over pieces still loading at startup is gone too (a stand-in picture that should have been see-through was half blue). **Layers** has four rows and the fish on top, the rest in two folded groups. **Map views** show only what matters for that fishing, one line each, with the reasons under See more. The reef view lost its muddy double shading. Fewer thin depth lines, roads and small dots when zoomed out. **Auto Night** starts off, so the chart no longer turns black at sunset unless you ask (Settings > Look). Nothing was removed, and closed areas and scores are unchanged. The update turns off the layers you had on, once; waypoints, saved views, fish and catches stay. SW v114-calm-1.
 - **Why:** Samuel (Dec 24): "the views aren't as simple and nice as they were in previous days", the chart "looks weird", and "No stretched pictures". Compared with Dec 20, 22 and 23: NOAA's chart itself is the same, but stretched pieces, the black Night chart, thin depth lines and more layers per view had piled up. Rules to keep it calm: [docs/LAYERS.md](docs/LAYERS.md).
 
-### 9:08 PM — One score per spot in bays, rivers and along beaches ([#140](https://github.com/samhawkins29/hotspot-fishing-map/pull/140))
+### 9:02 PM — One score per spot in bays, rivers and along beaches ([#140](https://github.com/samhawkins29/hotspot-fishing-map/pull/140))
 
 - **What:** For 15 inshore fish (trout, redfish, sheepshead, snook, flounder and others), the map color, Top spots, Fish to target now and the day plan now use the same score as the spot's card. George Holt Reef in the St. Johns River now says 49 for sheepshead everywhere; the list used to say 91. Many river and bay spots that looked great from far out drop, and others come up. Pins sit on the best 200 yards or so, and say what is there ("Oyster bar, drop-off, ~5 ft"). A card never shows more than 100. Offshore scores are unchanged, but a pin no longer moves onto a reef or wreck that is closed to the fish or scores more than 3 points worse than the spot (some opened a card with no score, like wahoo on a wreck too shallow for them). New check: `node dev/one-score-check.mjs`. SW v113-onescore-1.
 - **Why:** Found Dec 24 while simplifying the cards. That water was scored twice, and the list used the rougher score, which knows depth, temperature and reefs but not how far a spot is from the inlet or what habitat is mapped there. From Mayport the app picked a trout spot scored 89 that was 4 on its own card.

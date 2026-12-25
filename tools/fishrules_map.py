@@ -13,7 +13,8 @@ in data/hotspot-rules.json.
   hms       key into HMS_CURATED below (federal Atlantic HMS limits)
   yearly    True when the agency sets the season again every year though the page gives plain dates: after
             this year's dates the app says "not announced" instead of repeating them
-  terms     {coast: [text, url]} what you must have before you may keep one while it is open (our words, from that page)
+  terms     {coast: [text, url, short, links]} what you must have before you may keep one while it is open (our words, from
+            that page). short and links are optional: one line, and [label, url] of what to do, the first one first
   federal_closed  True when the page says all federal waters are closed in words the season reader can't see
   words     extra words that identify this fish in FWC executive orders and NOAA bulletins
 """
@@ -58,9 +59,15 @@ SPECIES = {
     # ---- snappers ----
     'red_snapper': {'page': 'snappers', 'match': r'\|\s*red\s*\|', 'noaa': {'atlantic': ['Red Snapper'], 'gulf': ['Red Snapper']},
                     'yearly': True, 'terms': {'atlantic': [
-                        'Atlantic side: only on a trip you declared in FWC\'s Atlantic Red Snapper Reporting System before leaving the dock, '
-                        'with a copy of the Exempted Fishing Permit aboard. If you did not declare the trip, you may not keep red snapper.',
-                        FWC_BASE + 'atlantic-red-snapper/']},
+                        # read on FWC's page 2026-12-24; read it again when FWC announces the next season
+                        'Atlantic side: only on a trip you declared in FWC\'s Atlantic Red Snapper Reporting System before leaving the dock. '
+                        'Everyone 16 and older declares, except paying customers on a charter. Private anglers also need a saltwater license '
+                        'and the free State Reef Fish Angler sign-up, unless exempt. Carry a copy of the Exempted Fishing Permit. Reporting your '
+                        'catch afterward is asked for, not required. If you did not declare the trip, you may not keep red snapper.',
+                        FWC_BASE + 'atlantic-red-snapper/', 'Only if you declare the trip with FWC before you leave the dock.',
+                        [['Declare your trip', 'https://app.myfwc.com/crossdoi/EFP/'],
+                         ['Permit copy to carry', 'https://www.fisheries.noaa.gov/s3/2026-09/fwc-efp_09212026.pdf'],
+                         ['State Reef Fish Angler sign-up', FWC_BASE + 'state-reef-fish-survey/']]]},
                     'extra_links': [['FWC Atlantic red snapper season', FWC_BASE + 'atlantic-red-snapper/']]},
     'vermilion_snapper': {'page': 'snappers', 'match': r'\|\s*vermilion', 'noaa': {'gulf': ['Vermilion Snapper']}, 'words': ['beeliner']},
     'gray_snapper': {'page': 'snappers', 'match': r'\|\s*gray', 'noaa': {'gulf': ['Gray Snapper']}, 'words': ['mangrove snapper']},

@@ -37,7 +37,7 @@ for (const f of all) {
 for (const f of guides) {
   for (const [, code] of read(f).matchAll(/`([^`\n]+)`/g)) {
     for (const [p] of code.matchAll(/(?<![\w./-])(?:js|css|dev|tools|data|docs)\/[\w./-]+\.(?:js|mjs|css|json|py|sh|md|html|bin|png|txt|gz)\b/g)) {
-      if (p.startsWith('data/sat/') || p === 'data/files.json') continue; // built when the site is published
+      if (/^data\/(sat|chart)\//.test(p) || p === 'data/files.json') continue; // built when the site is published
       if (p === 'data/knots.json') continue; // in the Rig Book repo
       if (!existsSync(p)) bad(f, `names a file that isn't there: ${p}`);
     }
@@ -45,12 +45,12 @@ for (const f of guides) {
 }
 
 for (const [, p] of read('docs/FILES.md').matchAll(/`((?:js|css|dev|tools|data|docs|\.github)\/[\w./-]*)`/g)) {
-  if (!p.startsWith('data/sat/') && p !== 'data/files.json' && !existsSync(p)) bad('docs/FILES.md', `has a line for something that isn't there: ${p}`);
+  if (!/^data\/(sat|chart)\//.test(p) && p !== 'data/files.json' && !existsSync(p)) bad('docs/FILES.md', `has a line for something that isn't there: ${p}`);
 }
 
 // ---- every file is listed ----
 const listed = read('docs/FILES.md') + read('docs/CHECKS.md');
-const files = [...ls('js', /\.js$/), ...ls('css', /\.css$/), ...ls('dev', /^/), ...ls('data', /^(?!sat$)/),
+const files = [...ls('js', /\.js$/), ...ls('css', /\.css$/), ...ls('dev', /^/), ...ls('data', /^(?!(sat|chart)$)/),
   ...ls('tools', /^(?!requirements\.txt)/), ...ls('.github/workflows', /\.yml$/)]
   .filter((p) => p !== 'data/files.json').map((p) => (statSync(p).isDirectory() ? `${p}/` : p));
 for (const p of files) if (!listed.includes(`\`${p}\``)) bad('docs/FILES.md', `no line for ${p}`);

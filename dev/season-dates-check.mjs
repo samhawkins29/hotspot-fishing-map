@@ -20,6 +20,7 @@ F.setFishRules({ checked_date: '2026-12-31', region_coast: real.region_coast, sp
   fedshuts: { places: [place(['gulf'], 'open', [{ from: '2027-01-01', federal: 'closed' }])] },
   yearly: { places: [place(['gulf'], 'open', [both('2027-01-05', 'unset')])] },
   terms: { places: [place(['atlantic'], 'open', [], { terms: { text: 'Declared trips only.', url: 'https://myfwc.com/' } })] },
+  declare: { places: [place(['atlantic'], 'open', [both('2027-01-01', 'closed'), both('2027-06-01', 'open')], { terms: { text: 'Long.', short: 'Only if you declare.', url: 'https://myfwc.com/', links: [{ label: 'Declare', url: 'https://a.test/' }, { label: 'Permit', url: 'https://b.test/' }] } })] },
   always: { places: [place(['atlantic', 'gulf'], 'open')] },
   regions: { regional: true, places: [{ ...place(['atlantic'], 'closed'), label: 'Indian River Lagoon Region' }, { ...place(['atlantic'], 'open'), label: 'Northeast Region' }] },
 } });
@@ -39,6 +40,12 @@ ok(F.keepAt('yearly', 'PAN', false) === 'closed', 'the day after the last announ
 F.fishRulesData().checked_date = '2026-12-31'; at('2026-12-31');
 ok(F.keepAt('terms', 'NE', true) === 'check' && !/Open now/.test(F.rulesFold('terms', 'NE')) && /Declared trips only/.test(F.rulesBlock('terms', 'NE')), 'open only with a permit or a declared trip: never plain "Open now", in state waters too');
 
+const dec = C.keepOnDate('declare', 'NE', false, '2026-12-31');
+ok(dec.state === 'check' && dec.terms.links[0].url === 'https://a.test/' && /through Dec 31, 2026\), but only if you declare/.test(dec.text), 'open if you declare: says so, until when, with the link');
+ok(!C.keepOnDate('declare', 'NE', false, '2027-01-02').terms && F.termsFor('declare', 'NE', '2027-01-02') === null, 'closed on the day: no link to declare a trip that can\'t keep one');
+ok(/fr-first/.test(F.rulesFold('declare', 'NE')) && !/fr-first/.test(F.rulesFold('terms', 'NE')) && !/fr-first/.test(F.rulesFold('always', 'NE')), 'the fish card keeps the link in view, only for a fish that needs it');
+ok(C.opensAfter('declare', 'NE', false, '2027-01-02') === 'Jun 1, 2027' && C.opensAfter('yearly', 'PAN', false, '2027-01-08') === '', 'a closed fish says when it opens, or nothing when no date is published');
+
 // ---- FWC regions ----
 const irl = { region: 'ECF', lon: -80.6, lat: 28.2 }, ponce = { region: 'ECF', lon: -80.95, lat: 29.1 };
 ok(F.keepAt('regions', irl, true) === 'closed' && F.keepAt('regions', ponce, true) === 'open', 'a point gets its own FWC region: closed at Melbourne, open north of New Smyrna Beach');
@@ -55,6 +62,7 @@ ok(all.every((p) => Array.isArray(p.ahead) && p.ahead.every((a, i, l) => a.from 
 ok(real.species.red_drum.places.some((p) => p.label === 'Indian River Lagoon Region' && p.status_state === 'closed'), 'redfish in the Indian River Lagoon region is in the file as catch and release');
 ok(!F.keepAt('goliath_grouper', 'NE', true, '2027-04-01').includes('open') && F.keepAt('goliath_grouper', 'NE', false, '2027-04-01') === 'closed', 'goliath is never plain "open": permit and tag in state waters, closed in federal');
 ok(F.keepAt('red_snapper', 'NE', true) !== 'open', 'Atlantic red snapper is never plain "open"');
+ok(real.species.red_snapper.places.some((p) => p.terms?.links?.[0].url === 'https://app.myfwc.com/crossdoi/EFP/') && F.termsFor('red_snapper', 'PAN') === null, 'it links to where FWC takes the declaration, on the Atlantic side only');
 if (real.checked_date < '2027-01-01') {
   const jan = (id, r, s = false) => F.keepAt(id, r, s, '2027-01-01');
   ok(['red_grouper', 'black_grouper', 'scamp', 'red_hind', 'rock_hind', 'graysby', 'yellowfin_grouper', 'gag'].every((id) => jan(id, 'NE') === 'closed'), 'Atlantic shallow-water grouper: closed January 1');

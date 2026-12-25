@@ -13,6 +13,10 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/app.js`: starts everything; the map, the Layers list, tap-to-read
 - `js/map-ready.js`: adds layers without waiting for the NOAA chart
 - `js/chart-tiles.js`: chart picture size, asks again for missing pieces, never stretches one
+- `js/chart-sharp.js`: the sharp chart, on and off and taps ([SHARP-CHART.md](SHARP-CHART.md))
+- `js/chart-draw.js`: how the sharp chart looks
+- `js/chart-tilefiles.js`: where its tiles come from
+- `js/chart-explain.js`: what chart features mean, in plain words
 - `js/basemap.js`: Maps button: chart, satellite photo, today's pass
 - `js/stack.js`: drawing order of every layer, one picture at a time
 - `js/calm.js`: calm start, turns old layer switches off once
@@ -156,6 +160,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/source-grades.json`: built, a grade for each source
 - `data/florida-waters.json`: built, our water temperatures by month
 - `data/reef-survey.json`: built, survey catches per cell
+- `data/salinity-zones.json`: built, fresh, mixed and salty water in bays and rivers
 - `data/reef-fill.json`: built, points on mapped reef
 - `data/angler-odds.json`: built, how often boats after a fish caught one
 - `data/expert-tips.json`: captain tips
@@ -219,6 +224,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/data_clock.py`: starts updates on time
 - `tools/stamp_sw.py`: version code for app updates
 - `tools/check_feeds.py`: feed alarm
+- `tools/data_files.py`: fingerprints of the data files, so the app downloads only what changed
+- `tools/chart/`: builds and checks the sharp chart from NOAA's data (`data/chart/`, not kept in the repo)
 - `tools/fetch_fish_rules.py`: daily rules job
 - `tools/fishrules_fwc.py`: reads FWC pages
 - `tools/fishrules_season.py`: open or closed from season text
@@ -270,6 +277,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/bottom_temp_2026_12/`: how good the bottom temperature is
 - `tools/advice_check_2026_12/`: Dec 25 re-read of the sourced fish advice, what was wrong and why (applied once)
 - `tools/captain_tests_2026_12/`: captains' claims tested on real catches
+- `tools/salinity_2026_12/`: builds `data/salinity-zones.json`
 - `tools/catch_records_2026_12/`: catches by month, longliners and lagoon nets
 - `tools/food_web_2026_12/`: builds the survey catches
 - `tools/gulf_reef_2026_12/`: Gulf cameras and reef fish depths
@@ -301,6 +309,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 - `.github/workflows/pages.yml`: builds the satellite data when NOAA has a new hour, and publishes the site
 - `.github/workflows/data-clock.yml`: starts that on time
+- `.github/workflows/chart.yml`: weekly, rebuilds the sharp chart and keeps it on the chart-data release
 - `.github/workflows/checks.yml`: checks on every pull request
 - `.github/workflows/feed-alarm.yml`: twice a day, opens an issue while a data feed is overdue
 - `.github/workflows/fish-rules.yml`: daily FWC and NOAA rules check, opens an issue on changes
@@ -310,4 +319,5 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
 - `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
 - `dev/reef-survey/`: survey catches packed for the checks
+- `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19
