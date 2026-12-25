@@ -157,6 +157,7 @@ node dev/freshness-check.mjs                     # new satellite data reaches an
 node dev/chart-text-check.mjs --part zooms        # chart text keeps its size at every zoom; --part slow: slow or dead chart server (Playwright)
 node dev/chart-wait-check.mjs                    # hot spots and layers start while the NOAA chart server hangs (Playwright)
 node dev/sharp-chart-check.mjs                   # sharp chart: safety rules of the drawing, switches, tap, offline (Playwright)
+node dev/sharp-pieces-check.mjs                 # sharp chart read piece by piece, on good and bad signal (no browser)
 python3 tools/chart/check_chart.py raw data/chart   # sharp chart vs NOAA's data (if tools/chart/ changed; CI runs it too)
 node dev/gaps-check.mjs                          # cloud gaps layer, water temp label folds / opens / X (Playwright)
 node dev/bottomtemp-check.mjs                    # bottom temperature: file, layer switch, tap and reef card (Playwright)

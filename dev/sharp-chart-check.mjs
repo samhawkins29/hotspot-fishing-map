@@ -161,7 +161,7 @@ async function offline() {
   await page.evaluate(async () => { for (const k of await caches.keys()) if (/^(area-|sharp-)/.test(k)) await caches.delete(k); });
   await page.reload(); await ready(page);
   await page.evaluate((c) => window.hotspot.map.jumpTo(c), MAYPORT);
-  await page.waitForFunction(() => document.querySelector('.chart-hole')?.hidden === false, null, { timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(() => /not saved|did not load/.test(document.querySelector('.chart-hole:not([hidden])')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
   ok(await hole() === 'Chart not saved for this spot and zoom|grey', `not saved, no signal: it says so, on grey instead of water blue (${await hole()})`);
   await pick(page, CLASSIC); await page.waitForTimeout(600);
   ok(await hole() === '|', 'and that goes away with the NOAA chart'); // which has its own message

@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — The sharp chart is complete two to three times sooner on a phone
+
+- **What:** The sharp chart downloads only the pieces on screen first, and the rest quietly once the map is still. On a simulated slow phone with weak signal, Mayport is complete in 2.9 seconds instead of 8.9, Miami in 3.0 instead of 6.1. What you look at is still saved for offline. A cut-off or wrong answer is thrown away and asked for again. Nothing on the chart is left out: all 347,221 pieces come out exactly as they were.
+- **Why:** Samuel (Dec 24), about the NOAA picture chart on the phone: "Rendering is slow", and "Lasting fix". The big chart files had to arrive whole before anything showed, though a phone screen needs about a tenth of them. Not tried on a real phone yet.
+
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running
 
 - **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.

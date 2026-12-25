@@ -456,6 +456,10 @@ async function sharpFile(req, event) {
   // the area download (js/offline.js) saves it itself and has its own time limit
   if (req.cache === 'no-store') return fetch(req.url, { cache: 'no-store', signal: req.signal }).catch(() => new Response('', { status: 504 }));
   const older = await olderPiece(chartPlace(req.url));
+  if (req.headers.has('range')) { // js/chart-tilefiles.js wants only the pieces on screen, and asks for the whole file afterwards
+    const stop = new AbortController(), wait = setTimeout(() => stop.abort(), older ? NET_WAIT_MS : NET_GIVE_UP_MS);
+    try { const res = await fetch(req, { signal: stop.signal }); return res.ok ? res : older || res; } catch { return older || new Response('', { status: 504 }); } finally { clearTimeout(wait); }
+  }
   // no answer at all: give up soon. Once it is coming, the big files (1.6 MB) get time on a slow signal
   const ctrl = new AbortController();
   let timer = setTimeout(() => ctrl.abort(), older ? NET_WAIT_MS : NET_GIVE_UP_MS);
