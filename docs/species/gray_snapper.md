@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Grown fish live by structure: reefs, mangroves and seagrass. They spawn from June to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
-- Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
 ### Depth
@@ -55,12 +55,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, small fish and shrimp. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Crabs, small fish and shrimp. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - Crabs, shrimp and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
 ### Stays put or follows
 
-- The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 
 ## What to look for
 
@@ -85,9 +85,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
-- BIGBEND: Live shrimp on a 1/8 oz jighead over rock piles. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- BIGBEND: Live shrimp over rock piles with very little weight: a captain uses 1/8 oz. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
-- KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
+- KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. From a boat on the Gulf side, use one with a circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
@@ -267,6 +267,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.62; Keys 0.30 -> 0.58. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.30 -> 0.45; southeast 0.52 -> 0.45, back to 0.63 with survey catches.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jan 0.65, Nov 0.55, Dec 0.6; NE May 0.5, Jun 0.55, Nov 0.45; PAN Nov 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.
 
 ## Where the data lives
 

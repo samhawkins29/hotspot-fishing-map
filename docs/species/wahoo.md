@@ -33,8 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Dec-Feb. NE: The heart of the winter season at the Ledge, by two Jacksonville captains. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/how-a-few-center-console-pioneers-in-northeast-florida-revolutionized-wahoo-fishing/article_f3fdfdda-6101-56de-8576-b843173a3e6d.html) A; [Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
-- Mar, Nov. NE: In a captain's high-speed season, which runs from November to the end of March. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/how-a-few-center-console-pioneers-in-northeast-florida-revolutionized-wahoo-fishing/article_f3fdfdda-6101-56de-8576-b843173a3e6d.html) A)
+- Dec-Feb. NE: The height of the season at the Ledge. A captain's catches peak in December and February. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/how-a-few-center-console-pioneers-in-northeast-florida-revolutionized-wahoo-fishing/article_f3fdfdda-6101-56de-8576-b843173a3e6d.html) A)
+- Mar, Nov. NE: In a captain's season, which runs from about November 1 to the end of March. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/how-a-few-center-console-pioneers-in-northeast-florida-revolutionized-wahoo-fishing/article_f3fdfdda-6101-56de-8576-b843173a3e6d.html) A)
 - Oct. NE: A captain says they start to show in October. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) A)
 - Apr-May. NE: A captain still lists them in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Jun-Aug. NE, ECF, SE, KEYS: Spawning season off Florida's Atlantic coast. ([Maki Jenkins 2009](https://doi.org/10.1071/MF08211) A)
@@ -54,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Nov-Jan. NE: Wahoo are the main offshore target November through January. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/what-you-missed) A)
 - Tip, Dec. NE: December: wahoo on the Ledge on good days. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
+- Tip, Jan-Apr. NE: Wahoo and tuna again January to April. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
 - **Still missing:** NE Sep; ECF Sep-May; SE Mar-Apr; KEYS Mar-Apr, Sep-Oct; SW Sep-May; PAN Sep-Apr.
 
@@ -79,7 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: In winter, bait over live bottom in 100-130 ft, well inside the ledge, where cold water jumps to 67-69°F. That is where winners of the Wahoo Shootout have done it. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) A; [Rob Rowe](https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/) A; [Capt. Paul Dozier](https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/) B; [Capt. Kris Nowicki](https://www.youtube.com/watch?v=SSeTn3DDIrM) B)
 - SE, KEYS: Steep bottom. The named wahoo habitats off Florida are the Point off Jupiter, the Islamorada and Marathon humps, and the Wall off the Keys. (South Atlantic Council B)
 - Near the surface: tagged fish swam at about 60 ft on average, so bottom depth is only a guide. ([Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B)
-- NE: A Jacksonville club looks for color changes and weed lines near the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) A)
+- NE: Stay on the Ledge, a Jacksonville club says: it beats a good temperature break just a mile farther out. Then look for color changes and weed lines. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) A)
 - SE, KEYS: A captain works one line along the edge, wreck to wreck: about 130-150 ft deep off Broward, 180-190 ft off the Keys. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3CJIeIJvSdc) B)
 - NE: Watch the temperature gauge. A Jacksonville captain stops to fish a change of even half a degree. ([Steve Grant (C&H Lures)](https://www.youtube.com/watch?v=dR1un5tunBs) B)
 

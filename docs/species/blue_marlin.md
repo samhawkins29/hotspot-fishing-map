@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Edges and food. 24 of 29 tagged blue marlin spent over 60% of their time at breaks and eddy edges. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
-- PAN: The Gulf shelf edge drops off close to shore here, and tagged fish used it all summer. ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- PAN: Tagged fish were along the Gulf shelf edge from Florida to Texas in May and June, and in the northeast Gulf in September and October. ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
 - SE, KEYS: They spawn in the Straits from May to September. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
 - Not a home-reef fish. Look over deep water along the shelf edge and canyons. ([ICCAT manual](https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf) B)
 
@@ -33,8 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - May-Sep. SE, KEYS: Spawning in the Straits of Florida, with the peak in mid-July. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
-- Jun-Jul. PAN: Spawning near the Loop Current. Tagged fish used the shelf edge in summer. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A; [Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
-- Mar-Apr. NE: A Jacksonville club heads farther out for temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
+- Jun-Jul. PAN: Spawning near the Loop Current. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+- Mar-Apr. NE: A St. Augustine club heads farther out for temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - May-Sep. PAN: The season. Boats run 28 miles or more to the Nipple and past it. ([Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Sep-Oct. PAN: Still here in fall: longline boats offshore had them on 31% of sets from September to November. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Aug. NE: Summer visitors, on about 1 in 3 longline sets off the coast. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
@@ -65,9 +65,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - PAN, SW: The outer shelf and shelf edge in summer (northern Gulf tags). ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
 - PAN, SW, KEYS: Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
-- Weed lines, floating debris and frigatebirds over deep water. ([Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C; [Florida](https://www.floridasportsman.com/editorial/bluemarlin/395345) C)
+- Weed lines, floating debris and frigatebirds over deep water. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - PAN: Canyon edges and rises: the Nipple in about 600 ft, the Elbow, the Spur and the 131 Hole. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
-- SW: Cobalt blue water. One crew found them over 1,400 ft, far out of Longboat Key. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
+- SW: Cobalt blue water. One crew found them about 135 miles out, over 1,400 ft. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
 - SE: Blue water from 200 to 800 ft, around the 100-fathom curve. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 
 ## How to catch it
@@ -82,8 +82,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- PAN: Troll big lures at about 7 knots over 400-1,200 ft. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
-- Jul-Sep. PAN: Live skipjack or small tuna on big circle hooks around the Spur and DeSoto Canyon. ([Salt](https://www.saltwatersportsman.com/?p=55545) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
+- PAN: Troll 400-1,200 ft, about 25 to 50 miles out of Pensacola and Destin. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
+- Jul-Sep. PAN: Live skipjack or small tuna on circle hooks. One captain wants the Spur or DeSoto Canyon from July to September for big fish. ([Salt](https://www.saltwatersportsman.com/?p=55545) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
 - PAN: Set lures at different distances: flatlines at 40 and 60 ft, riggers at 120 and 140 ft, one far back. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
 - May-Jun. SE: Troll ballyhoo on non-offset circle hooks with light tackle over 200-800 ft. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 - SW: Lures on 80 lb class tackle with 130-200 lb leader, at 8-10 knots. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
