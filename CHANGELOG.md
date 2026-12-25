@@ -19,6 +19,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 9:55 PM — The app opens about three times faster ([#138](https://github.com/samhawkins29/hotspot-fishing-map/pull/138))
+
+- **What:** The fish list and hot spots are ready in about 7 seconds instead of 21 when you open the app again, and about 9 instead of 20 on a first visit (test computer slowed down to act like a slow tablet). The app opens with what is saved on the device and downloads only the files that changed: 0.3 MB instead of 4.6 MB after an hourly site update that has no new satellite pictures. Picking a fish takes less work too. The big background download for offline use waits while you move the map. An app update no longer reloads the screen once you have started tapping. If the reef or depth file breaks off while it downloads, the app asks again instead of leaving you without hot spots until you reopen it. Hot spot scores, offline use and safety features are the same, and closed areas and size, bag and season rules are still asked for every time. New `tools/data_files.py`, `dev/speed-check.mjs`. `dev/chart-text-check.mjs` no longer fails after sunset.
+- **Why:** Samuel (Dec 24): the app feels clunky and slow. Every hourly satellite update made devices download all the reefs, depths and rules again, and the hot spots waited for one thing after another. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Only what changed".
+
 ### 9:40 PM — Fish advice re-read at the source, and safer hooks ([#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144))
 
 - **What:** **Hooks:** hogfish, mangrove snapper and sea bass advice no longer puts natural bait on a plain jig head where circle hooks are required. It says a circle hook, which is the safe choice because FWC's rule doesn't mention jig heads. In the Keys, Plan my trip now gives the hook rule for both sides, not just the Atlantic. **Fish cards:** 62 lines corrected or taken out after reading their sources again: advice given for another fish, wrong months or places, old days written as if they were now, and lines their source doesn't say. A dozen captain tips got the same fixes. **Slow month** now means the same on the map and in Plan my trip. No scores changed. Every change and its reason: [tools/advice_check_2026_12/README.md](tools/advice_check_2026_12/README.md).
