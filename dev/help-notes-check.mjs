@@ -32,6 +32,8 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, r));
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 const browser = await pw.chromium.launch();
+// the groups below Most used and Fish start folded
+const unfold = async (page) => { for (const id of ['water', 'map']) { const h = page.locator(`.sp-section[data-sid="${id}"] .sp-head[aria-expanded="false"]`); if (await h.count()) await h.click(); } };
 const vis = (page, sel) => page.locator(sel).first().isVisible();
 
 async function run(name, opts) {
@@ -46,20 +48,20 @@ async function run(name, opts) {
   const shot = (n) => (SHOTS ? page.screenshot({ path: join(SHOTS, `${name}-${n}.png`) }) : null);
   const open = async () => {
     await page.goto(`http://localhost:${server.address().port}/`);
-    await page.waitForFunction(() => document.querySelectorAll('.sp-item').length > 20, null, { timeout: 60000 });
+    await page.waitForFunction(() => document.querySelectorAll('.sp-item').length > 8, null, { timeout: 60000 });
   };
   await open();
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
 
   const flip = async () => { await page.click('#btn-settings'); await page.click('#btn-notes'); };
   await page.click('#btn-layers');
-  ok(await vis(page, '.sp-item[data-id="contours"] .sp-hint'), `${name}: notes are on to start, each layer says what it is for`);
+  await unfold(page);
   ok(!(await page.locator('.sp-bang').count()), `${name}: no "!" while notes are on`);
   await page.locator('.sp-item[data-id="contours"]').scrollIntoViewIfNeeded();
   await page.click('.sp-item[data-id="contours"] .sp-more');
   ok(/marine charts/i.test(await page.innerText('.sp-item[data-id="contours"] .sp-extra')), `${name}: ⋯ explains why it is on marine charts`);
   await shot('layers-on');
-  const noHelp = await page.evaluate(() => [...document.querySelectorAll('.sp-section:not([data-sid="fish"]) .sp-item')].filter((e) => !e.querySelector('.sp-hint')).map((e) => e.dataset.id));
+  const noHelp = await page.evaluate(() => [...document.querySelectorAll('.sp-section:not([data-sid="fish"]) .sp-item')].filter((e) => !e.querySelector('.sp-more')).map((e) => e.dataset.id));
   ok(!noHelp.length, `${name}: every map layer has a note ${noHelp}`);
   await page.click('#btn-layers');
   await page.click('#btn-plan');
@@ -103,12 +105,13 @@ async function run(name, opts) {
   });
   await shot('guides-off');
   ok(off < 16, `${name}: the "!" sits beside the title (${off.toFixed(0)} px off)`);
-  // a preset card: the "!" must not start the view
+  // map views: the why is behind See more, whatever the notes switch says
   await page.keyboard.press('Escape');
   await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((x) => x.offsetParent && x.click()));
   await page.click('#btn-views');
-  await page.click('.vw-card[data-preset] .hn-btn');
-  ok(await vis(page, '.vw-card[data-preset] .hn-text') && !(await page.locator('.vw-card.is-on').count()), `${name}: "!" on a view card does not start the view`);
+  ok(!(await vis(page, '.vw-more .more-body')), `${name}: the views sheet starts short`);
+  await page.click('.vw-more > summary');
+  ok(await vis(page, '.vw-more .more-body') && !(await page.locator('.vw-card.is-on').count()), `${name}: See more explains the views and does not start one`);
   await shot('views-off');
 
   await open();

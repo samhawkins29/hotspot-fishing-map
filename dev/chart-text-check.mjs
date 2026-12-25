@@ -1,6 +1,6 @@
 // Chart text keeps its size when you zoom, even when NOAA's chart server is slow: node dev/chart-text-check.mjs [--root dir] [--part zooms|slow]
 // A made-up chart server draws each piece in one color per zoom, so the color on screen says which zoom's picture is
-// shown: a piece from a wider zoom is a stretched one, with huge text. Needs Playwright. Run the two parts side by side.
+// shown: a piece from a wider zoom is a stretched one, with huge text, and must never show (Samuel, Dec 24). Needs Playwright. Run the two parts side by side.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -117,9 +117,13 @@ if (PART !== 'zooms') {
   await go(page, 7.42);
   await wait(6500); // past the wait in sw.js
   const early = await seen(page);
-  ok(!early.n[8] && !early.n.none, `slow server: the stretched picture stands in at first, no holes ${str(early)}`);
+  ok(early.n.none === 1, `slow server: no stretched picture while the right one is on its way ${str(early)}`);
+  ok(await page.evaluate(() => { const m = window.hotspot.map, l = m.getLayersOrder(); return l.indexOf('chart-under') === l.indexOf('chart') - 1 && m.isSourceLoaded('chart-under'); }), 'plain land and water is drawn right under the chart to fill the gap');
+  ok(/Chart loading/.test(await page.locator('.chart-wait:not([hidden])').textContent().catch(() => '')), 'and a note says the chart is loading');
   const s = await until(page, 8, 30000);
   ok(s.n[8] === 1, `slow server: the right picture replaces it by itself ${str(s)}`);
+  await wait(1200);
+  ok(!(await page.locator('.chart-wait').isVisible()), 'and the note goes away');
 
   // 3. the server drops out, then comes back
   mode = 'down'; await go(page, 9.4); await wait(2500);
@@ -138,7 +142,7 @@ if (PART !== 'zooms') {
   // 4b. nor an empty picture
   mode = 'empty'; await go(page, 13.4); await wait(2500);
   const gap = await seen(page);
-  ok(!gap.n.none, `empty pictures leave no holes in the chart ${str(gap)}`);
+  ok(gap.n.none === 1, `empty pictures: the plain background shows, never a stretched picture ${str(gap)}`);
   mode = 'fast';
   const g = await until(page, 14, 20000);
   ok(g.n[14] === 1, `after an empty picture: right picture ${str(g)}`);

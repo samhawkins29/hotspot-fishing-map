@@ -3,10 +3,14 @@
 // The numbers and symbols are part of the picture, so they only have the right size when the picture was made for
 // the zoom on screen. When a piece is missing, MapLibre stretches one from a wider zoom over the hole, which makes
 // the depths huge and blurry (2.7 times too big one zoom out, 5 times two zooms out), and never asks again. So:
+// 0. A piece from a wider zoom is never shown (Samuel, Dec 24: "No stretched pictures"). Until the right piece is
+//    there, a plain background shows: land and water from the water outline, saved on the device (addChartUnder).
 // 1. Sharp screens (phones, the tablet) ask for the same picture with twice the pixels. DPI=192 makes NOAA draw the
 //    text and lines twice as large in it, so they keep their size on screen. Without DPI the text comes out half size.
 // 2. A piece that didn't come is asked for again, with more patience, until it is there or off the screen.
 // See docs/OFFLINE.md ("Chart pictures").
+
+import { clipTile } from './watermask.js';
 
 const WMS =
   'https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer' +
@@ -24,7 +28,7 @@ const PAUSES_S = [1, 5, 15, 30, 60, 120]; // before try 1, 2, 3...; the last one
 
 /**
  * Keep asking for chart pieces that failed. tileURL(template, {x, y, z}) gives a piece's address.
- * The piece is fetched first and only then handed to the map, so the stretched one stays up until the right one is ready.
+ * The piece is fetched first and only then handed to the map, so the plain background stays up until it is ready.
  */
 export function initChartRetry(map, tileURL, source = 'chart') {
   const missing = new Map(); // 'z/x/y' -> { tile, id, tries, at, busy }
@@ -75,5 +79,53 @@ export function initChartRetry(map, tileURL, source = 'chart') {
   window.addEventListener('online', again);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
   map.on('moveend', plan);
+  // say so while the plain background stands in for chart pieces that are late, so nobody takes it for the chart
+  const wait = Object.assign(document.createElement('div'), { className: 'maplibregl-ctrl chart-wait', hidden: true });
+  wait.setAttribute('role', 'status');
+  map.addControl({ onAdd: () => wait, onRemove: () => wait.remove() }, 'bottom-left');
+  let since = 0;
+  setInterval(() => {
+    const late = !document.hidden && shown() && (!map.isSourceLoaded(source) || [...missing.values()].some(wanted));
+    since = late ? since || Date.now() : 0;
+    const show = !!since && Date.now() - since > 1500;
+    if (show) { const t = navigator.onLine === false ? 'Chart not saved for this spot and zoom' : 'Chart loading…'; if (wait.textContent !== t) wait.textContent = t; }
+    if (wait.hidden === show) wait.hidden = !show;
+  }, 500);
   return { missing: () => missing.size };
+}
+
+/**
+ * Keep MapLibre from filling a hole with a piece made for a wider zoom. It has no setting for this, so its list of
+ * pieces to draw is trimmed here. Pieces from closer in (zooming out) stay: they get smaller, never blown up.
+ * If a new MapLibre renames the function, nothing breaks but the stretching is back: dev/chart-text-check.mjs fails.
+ */
+export function neverStretch(map, source = 'chart') {
+  const tiles = map.style?.tileManagers?.[source];
+  if (typeof tiles?._updateRetainedTiles !== 'function') { console.warn('chart: cannot stop stretched pieces'); return false; }
+  const retained = tiles._updateRetainedTiles.bind(tiles);
+  tiles._updateRetainedTiles = (ideal, zoom) => {
+    const keep = retained(ideal, zoom);
+    for (const [key, id] of Object.entries(keep)) if (id.overscaledZ < zoom) delete keep[key];
+    return keep;
+  };
+  return true;
+}
+
+const LAND = '#f4e8c2', WATER = '#dfebf3'; // close to the chart's own land and shallow water, so a piece coming in is no jolt
+const SIZE = 256;
+/** Plain land and water under the chart, made on the device from the water outline, so it works offline too. */
+export function addChartUnder(maplibregl, map, beforeId = 'chart') {
+  if (map.getSource('chart-under')) return;
+  const RAD = Math.PI / 180, lon = (x, n) => x / n * 360 - 180, lat = (y, n) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) / RAD;
+  maplibregl.addProtocol('under', async ({ url }) => {
+    const [z, x, y] = url.slice('under://'.length).split('/').map(Number), n = 2 ** z;
+    const canvas = Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE }), ctx = canvas.getContext('2d');
+    ctx.fillStyle = WATER; ctx.fillRect(0, 0, SIZE, SIZE);
+    await clipTile(ctx, SIZE, z, lon(x, n), lat(y + 1, n), lon(x + 1, n), lat(y, n));
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.fillStyle = LAND; ctx.fillRect(0, 0, SIZE, SIZE);
+    return { data: await createImageBitmap(canvas) };
+  });
+  map.addSource('chart-under', { type: 'raster', tiles: ['under://{z}/{x}/{y}'], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: [-88.5, 23.5, -78.5, 31.5] });
+  map.addLayer({ id: 'chart-under', type: 'raster', source: 'chart-under', paint: { 'raster-fade-duration': 0 } }, beforeId);
 }

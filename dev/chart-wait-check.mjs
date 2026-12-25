@@ -35,6 +35,7 @@ for (const visit of ['first visit', 'second visit']) {
   const s = (Date.now() - start) / 1000;
   await page.locator('button:has-text("I agree")').first().click().catch(() => {});
   if (up) { // a layer drawn on the device, switched on while the chart hangs
+    await page.evaluate(() => document.querySelector('.sp-section[data-sid="map"] .sp-head[aria-expanded="false"]')?.click()); // starts folded
     await page.evaluate(() => [...document.querySelectorAll('#layer-list label.sp-toggle')].find((l) => /Bottom depth/.test(l.textContent)).querySelector('input').click());
     const drawn = await page.waitForFunction(() => window.hotspot.map.getLayer('depthshade') && window.hotspot.map.isSourceLoaded('depthshade'), null, { timeout: 15000 }).then(() => true, () => false);
     ok(drawn, `${visit}: Bottom depth draws while the chart hangs`);
