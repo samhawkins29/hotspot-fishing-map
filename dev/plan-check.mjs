@@ -19,7 +19,7 @@ const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', b
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('hotspot.tripprep.v1')));
 
 async function run(name, width, height, { full = false, sheets = false } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/New_York' });
+  const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/New_York' });
   await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));

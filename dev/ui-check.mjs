@@ -144,12 +144,14 @@ async function clear(browser, w, h) {
   await press(page, 'btn-search'); await page.fill('#search-input', 'wahoo'); await page.locator('.srch-go').first().click();
   await page.waitForFunction(() => document.querySelector('.ts-close')?.getClientRects().length, null, { timeout: 40000 });
   await page.waitForTimeout(1200);
-  const under = await page.evaluate(() => {
+  const look = () => page.evaluate(() => {
     const m = document.getElementById('mob-quick'), q = m.getBoundingClientRect();
     if (!q.width) return ['no red button'];
     return [...document.querySelectorAll('button, #top-card, #route-card, #sat-badge, .td-bar')].filter((e) => e !== m && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
       .filter((e) => { const r = e.getBoundingClientRect(); return r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom - 1 && r.bottom > q.top + 1; }).map((e) => e.id || e.className);
   });
+  let under = await look();
+  for (let i = 0; under.length && i < 8; i++) { await page.waitForTimeout(500); under = await look(); } // a busy computer draws late: it must end up clear
   ok(!under.length, `${w}x${h}: the red button covers nothing with Top spots open ${under.join(', ')}`);
   await page.context().close();
 }

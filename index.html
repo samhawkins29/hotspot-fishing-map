@@ -9,6 +9,7 @@
   <meta name="description" content="Offline offshore fishing map for Florida. Fishing aid only. Not for navigation.">
   <meta name="theme-color" content="#ffffff">
   <script src="js/theme-boot.js"></script>
+  <script src="js/layout-boot.js"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -36,6 +37,7 @@
   <link rel="stylesheet" href="css/onwater.css">
   <link rel="stylesheet" href="css/tides.css">
   <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/layouts.css">
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
@@ -44,6 +46,8 @@
   <nav id="rail" aria-label="Main menu">
     <div class="rail-top">
       <button id="btn-search" class="rail-btn" aria-expanded="false" aria-controls="search-panel"><span class="rail-ico">🔍</span><span class="rail-lbl">Search</span></button>
+      <!-- phones only: one button for Maps, Layers and Views (js/map-tabs.js) -->
+      <button id="btn-map" class="rail-btn" aria-expanded="false" aria-controls="map-tabs" aria-haspopup="dialog"><span class="rail-ico">🗺</span><span class="rail-lbl">Map</span></button>
       <button id="btn-maps" class="rail-btn" aria-expanded="false" aria-controls="maps-menu" aria-haspopup="dialog"><span class="rail-ico">🗺</span><span class="rail-lbl">Maps</span></button>
       <button id="btn-layers" class="rail-btn" aria-expanded="false" aria-controls="layers-panel"><span class="rail-ico">☰</span><span class="rail-lbl">Layers</span></button>
       <button id="btn-views" class="rail-btn" aria-expanded="false" aria-controls="views-sheet"><span class="rail-ico">▦</span><span class="rail-lbl">Views</span></button>
@@ -54,6 +58,8 @@
     </div>
     <button id="btn-me" class="rail-btn rail-me" aria-expanded="false" aria-controls="me-menu" aria-haspopup="dialog"><span class="rail-ico rail-avatar">👤</span><span class="rail-lbl">Me</span></button>
   </nav>
+
+  <div id="map-tabs" class="map-tabs" role="group" aria-label="Layers, Views or Maps" hidden></div>
 
   <!-- Top right: settings gear and the position box. Tap the box to start GPS. -->
   <div id="top-right">

@@ -13,6 +13,8 @@
 //   side by side; when they would overlap (phone, upright tablet), opening one folds the other.
 //   Water temp box (the opened label at the top): folds back to its button when a card or sheet would cover it;
 //   opening it closes a tap card it would sit on, and folds Top spots where they overlap (phone).
+//   Desktop (js/layout-boot.js): panels sit down the left and the tap card down the right, so any panel may stay open beside
+//   the tap card when 320 px of map is left between them, and Top spots (bottom left) stays open beside the tap card.
 //
 // initCards({ map, topSpots: () => api, route: () => api, satLabel: () => api, closeSheetsExcept(id), closeTap() })
 
@@ -22,6 +24,9 @@ const SHEETS = new Set([...SIDE, ...BOTTOM]);
 const BESIDE_OK = new Set(['layers-panel', 'search-panel']); // may stay open beside the tap card
 const TAP = 'info-sheet';
 const BESIDE_MIN = 560; // px of map needed right of a panel for the tap card to sit beside it
+const DESK_MAP = 320; // px of map left between a panel and the tap card on a desktop
+const desk = () => document.documentElement.dataset.layout === 'desktop';
+const oneColumn = () => document.documentElement.dataset.layout === 'phone';
 
 export function initCards(opts) {
   const { map, closeSheetsExcept, closeTap } = opts;
@@ -38,6 +43,8 @@ export function initCards(opts) {
     folded.add(which);
   }
   function foldBoth() { fold('top'); fold('route'); }
+  // which sheets may stay open beside the tap card on this screen
+  const besideOk = () => (desk() ? [...SHEETS] : [...BESIDE_OK]);
   // Nothing that covers them is open any more: open again what we folded.
   const banner = () => document.querySelector('.rp-banner');
   const bannerUp = () => { const b = banner(); return !!b && !b.hidden && b.isConnected; };
@@ -49,7 +56,11 @@ export function initCards(opts) {
     return r1.left < r2.right && r2.left < r1.right;
   }
   function restore() {
-    if (visible(TAP) || [...SHEETS].some(visible) || (folded.has('top') && bannerCovers())) return;
+    if ([...SHEETS].some(visible) || (folded.has('top') && bannerCovers())) return;
+    if (visible(TAP)) { // desktop: a panel closed beside the tap card, so Top spots comes back; the route waits for the card
+      if (desk() && folded.delete('top')) topSpots()?.setOpen(true);
+      return;
+    }
     if (folded.has('top')) topSpots()?.setOpen(true);
     if (folded.has('route')) route()?.unfold();
     folded.clear();
@@ -79,19 +90,39 @@ export function initCards(opts) {
     card.style.maxHeight = `${Math.max(60, Math.round(window.innerWidth < 700 ? Math.min(room, window.innerHeight * 0.42) : room))}px`;
   }
   function stack() {
-    const a = el('top-card'), b = el('route-card');
-    for (const c of [a, b]) if (c) { c.style.bottom = ''; c.style.maxHeight = ''; }
+    const a = el('top-card'); let b = el('route-card');
+    for (const c of [a, b]) if (c) { c.style.bottom = ''; c.style.maxHeight = ''; c.style.visibility = ''; }
+    if (b && desk() && getComputedStyle(b).visibility === 'hidden') b = null; // it waits for the spot card: Top spots takes its place
     const bars = [...document.querySelectorAll('.vw-toast')].filter((t) => !t.hidden && t.isConnected).map((t) => t.getBoundingClientRect());
     if (b && !b.hidden) liftAbove(b, bars);
+    const q = el('mob-quick')?.getBoundingClientRect();
+    // phone: the open route leaves room for the Top spots line above it, and both stay under the red button
+    if (oneColumn() && b && !b.hidden) {
+      const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+      const from = (q?.width ? q.bottom : topH) + 8 + (a && !a.hidden ? (a.querySelector('.ts-head') || a).offsetHeight + 24 : 0);
+      const r = b.getBoundingClientRect();
+      // too little left to read (the Go To bar is up): fold it to its title line
+      if (r.top < from && r.bottom - from < 160 && route()?.isOpen) { folded.delete('route'); route().fold(); } else if (r.top < from) b.style.maxHeight = `${Math.max(60, Math.round(r.bottom - from))}px`;
+    }
     if (a && !a.hidden) liftAbove(a, b && !b.hidden ? [...bars, b.getBoundingClientRect()] : bars);
     // nor under the red Man overboard button: a card that reaches it gets shorter and scrolls
-    const q = el('mob-quick')?.getBoundingClientRect();
     if (q?.width) for (const c of [a, b]) {
       const r = c && !c.hidden ? c.getBoundingClientRect() : null;
       if (r && r.left < q.right && q.left < r.right && r.top < q.bottom + 8 && r.bottom > q.top) c.style.maxHeight = `${Math.max(60, Math.round(r.bottom - q.bottom - 8))}px`;
     }
+    const t = el(TAP);
+    if (t) {
+      t.style.maxHeight = '';
+      const r = t.getBoundingClientRect();
+      if (q?.width && r.height && r.left < q.right && q.left < r.right && r.top < q.bottom + 8 && r.bottom > q.bottom) t.style.maxHeight = `${Math.max(180, Math.round(r.bottom - q.bottom - 8))}px`;
+    }
+    // a small phone with the Go To bar up can run out of room: a card that would still touch the red button waits
+    for (const c of [a, b]) if (c) {
+      const r = c.getBoundingClientRect();
+      c.style.visibility = q?.width && r.height && r.left < q.right && q.left < r.right && r.top < q.bottom && r.bottom > q.top ? 'hidden' : '';
+    }
   }
-  document.addEventListener('mobquick', () => requestAnimationFrame(() => requestAnimationFrame(stack)));
+  document.addEventListener('mobquick', () => { stack(); requestAnimationFrame(() => requestAnimationFrame(stack)); }); // now, and again once everything has settled
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(() => requestAnimationFrame(stack));
     const watch = () => ['top-card', 'route-card'].forEach((id) => { const e = el(id); if (e) ro.observe(e); });
@@ -101,11 +132,12 @@ export function initCards(opts) {
   // The tap card sits beside an open Layers/Search panel when there is room; otherwise the panel closes.
   // newest = the one just opened: when there's no room for both, the other one closes.
   function placeTap(newest = TAP) {
-    const side = [...BESIDE_OK].find(visible);
+    const side = besideOk().find(visible);
     const body = document.body;
+    body.classList.toggle('spot-open', visible(TAP));
     if (!visible(TAP) || !side) { body.classList.remove('tap-beside'); return; }
     const right = el(side).getBoundingClientRect().right;
-    if (window.innerWidth - right >= BESIDE_MIN) {
+    if (window.innerWidth - right >= (desk() ? el(TAP).offsetWidth + DESK_MAP : BESIDE_MIN)) {
       document.documentElement.style.setProperty('--side-w', `${Math.round(right)}px`);
       body.classList.add('tap-beside');
     } else {
@@ -140,6 +172,13 @@ export function initCards(opts) {
     const r = sheet.getBoundingClientRect();
     if (p.y < r.top - 24 || p.x < r.left - 24 || p.x > r.right + 24) return;
     const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+    // desktop and a phone on its side: the card is tall and on the right, so the spot moves to the middle of the map left of it
+    if (desk() || document.documentElement.dataset.layout === 'phone-side') {
+      const left = desk() ? [...SHEETS, 'top-card'].filter(visible) : ['rail'];
+      const from = Math.max(0, ...left.map((id) => el(id).getBoundingClientRect().right));
+      map.panBy([Math.round(p.x - (from + r.left) / 2), 0], { duration: 350 });
+      return;
+    }
     const target = Math.max(topH + 40, r.top / 2);
     map.panBy([0, p.y - target], { duration: 350 });
   }
@@ -152,24 +191,31 @@ export function initCards(opts) {
     return r1.left < r2.right && r2.left < r1.right && r1.top < r2.bottom && r2.top < r1.bottom;
   }
 
+  // The card is down the right side (desktop, phone on its side): a jump to a spot can end after the card opened
+  let tapAt = 0;
+  map.on('moveend', () => {
+    if (visible(TAP) && performance.now() - tapAt < 2500 && /desktop|phone-side/.test(document.documentElement.dataset.layout)) keepTapInView();
+  });
+
   function onShown(id) {
+    if (id === TAP) tapAt = performance.now();
     requestAnimationFrame(() => { if (onSatBox(id)) opts.satLabel?.()?.foldLabel(); });
     if (id === TAP) {
-      closeSheetsExcept([...BESIDE_OK]);
-      foldBoth();
+      closeSheetsExcept(besideOk());
+      if (desk()) fold('route'); else foldBoth();
       placeTap(TAP);
       requestAnimationFrame(() => { keepTapInView(); hideCovered(); });
       return;
     }
     if (SHEETS.has(id)) {
       closeSheetsExcept([id]);
-      if (!BESIDE_OK.has(id) || !visible(TAP)) closeTap();
+      if (!besideOk().includes(id) || !visible(TAP)) closeTap();
       foldBoth();
       placeTap(id);
     }
   }
   function onHidden(id) {
-    if (id === TAP || BESIDE_OK.has(id)) placeTap();
+    if (id === TAP || besideOk().includes(id)) placeTap(null); // swapping one panel for another: the new panel stays, not the older tap card
     if (id === TAP || SHEETS.has(id)) restore();
     if (id === TAP) hideCovered();
   }
@@ -185,7 +231,7 @@ export function initCards(opts) {
       lastH = h;
       requestAnimationFrame(() => {
         if (onSatBox(TAP)) opts.satLabel?.()?.foldLabel();
-        keepTapInView(); hideCovered(); });
+        stack(); keepTapInView(); hideCovered(); });
     }).observe(el(TAP));
   }
 
@@ -195,7 +241,7 @@ export function initCards(opts) {
     const id = e.detail?.id;
     if (id === 'sat-badge') { if (onSatBox(TAP)) closeTap(); if (onSatBox('top-card')) fold('top'); return; }
     folded.delete(id === 'top-card' ? 'top' : 'route');
-    if (visible(TAP)) closeTap();
+    if (visible(TAP) && !(desk() && id === 'top-card')) closeTap();
     requestAnimationFrame(() => separate(id));
   });
 
@@ -211,7 +257,7 @@ export function initCards(opts) {
       if (!id || seen.has(id) || !(id === TAP || SHEETS.has(id))) continue;
       seen.add(id);
       const now = !r.target.hidden;
-      if (last.get(id) === now) continue;
+      if ((last.get(id) || false) === now) continue; // hidden to start with: "hidden again" is no news
       last.set(id, now);
       now ? onShown(id) : onHidden(id);
     }
