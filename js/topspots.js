@@ -79,6 +79,8 @@ export function initTopSpots(map, opts) {
   const EVERY = INLETS.map(atInlet);
   let coast = null, mine = [], runSeq = 0; // mine: from GPS, then the picked inlet, then the inlet nearest the middle of the view
   const WIDE = 4; // degrees north to south: a list for more than this has no one inlet to leave from
+  const PAST_NM = 20; // how far past the edge of the list's view to look for clearly better water
+  let past = null;    // the best of it: { score, lat, lon, nm (from the nearest spot listed), dir }
   const near = (a, b) => a && b && distanceNM(a, b) < 0.5;
   const field = async (starts) => ({ starts, ...(await hotspots.runTo(starts.map((s) => s.start), RUN_CAP)) });
   async function loadRuns() {
@@ -118,7 +120,7 @@ export function initTopSpots(map, opts) {
     if (fresh || !listBox) { listBox = viewBoxOf(map); seenBox = listBox; listKey = fishKey(); away = false; }
     loadRuns(); // picks again if a new start changes the runs
     const g = hotspots.scoreGrid();
-    shown = [];
+    shown = []; past = null;
     minShow = MIN_SHOW_MAX;
     if (g) {
       const b = listBox, W = GRID.width, H = GRID.height, sc = g.score, fn = g.fine;
@@ -163,6 +165,7 @@ export function initTopSpots(map, opts) {
         shown = [...far.slice(0, MAX_LIST - 1), top].sort(byCloseCall(top.score));
       }
       why(shown);
+      past = betterPast(g, b, R, best);
     }
     // zoomed in on a bay or river: the detailed inshore spots come first
     // (only while the map still shows the list's view: somewhere else they are other water's spots)
@@ -174,6 +177,30 @@ export function initTopSpots(map, opts) {
     setPins();
     renderCard();
     snapping = snapToReefs();
+  }
+
+  /** Water just past the view that scores clearly better (more than CLOSE points) than anything in it. null when there is none, no way
+   *  there by water, or the view is already half of Florida. Never looks farther than PAST_NM past the edge. */
+  function betterPast(g, b, R, best) {
+    if (b.n - b.s > WIDE) return null;
+    const W = GRID.width, H = GRID.height, dy = PAST_NM / 60, dx = dy / Math.cos((b.n + b.s) / 2 * Math.PI / 180);
+    const x0 = Math.max(0, Math.floor((b.w - dx - GRID.west) / GRID.step)), x1 = Math.min(W - 1, Math.ceil((b.e + dx - GRID.west) / GRID.step));
+    const y0 = Math.max(0, Math.floor((GRID.north - b.n - dy) / GRID.step)), y1 = Math.min(H - 1, Math.ceil((GRID.north - b.s + dy) / GRID.step));
+    // how far past the edge a cell is, in nm (0 = in the view)
+    const out = (lon, lat) => Math.hypot(Math.max(b.w - lon, lon - b.e, 0) / dx, Math.max(b.s - lat, lat - b.n, 0) / dy) * PAST_NM;
+    const cand = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const i = y * W + x, v = g.score[i];
+      if (!(v >= MIN_SHOW_MAX) || Math.round(v) - Math.round(best) <= CLOSE || (R && !(R.D[i] < Infinity))) continue;
+      const nm = out(lonOf(x), latOf(y));
+      if (nm > 0 && nm <= PAST_NM) cand.push({ score: v, lon: lonOf(x), lat: latOf(y), nm });
+    }
+    if (!cand.length) return null;
+    // about equal to the best of it: the one nearest the screen
+    const peak = cand.reduce((m, c) => Math.max(m, c.score), 0), top = cand.filter((c) => Math.round(peak) - Math.round(c.score) <= CLOSE).reduce((m, c) => (c.nm < m.nm ? c : m));
+    // which way: from the middle of the view
+    const brg = bearingDeg({ lat: (b.n + b.s) / 2, lon: (b.w + b.e) / 2 }, top);
+    return { ...top, score: Math.round(top.score), dir: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round(brg / 45) % 8] };
   }
 
   // Say why each spot goes before the next one, and which one has the highest score when that isn't the first.
@@ -236,6 +263,9 @@ export function initTopSpots(map, opts) {
     if (moved) { setPins(); renderCard(); }
   }
 
+  const pastHTML = (here) => `<div class="ts-past"><p class="ts-note">Better water just off your screen: <b>${past.score}</b>, about ${Math.max(1, Math.round(past.nm))} nm ${past.dir}. ${here}</p>
+    <button type="button" class="ts-refresh ts-go">Show me</button></div>`;
+
   function renderCard() {
     if (!cardEl) return;
     const active = hotspots.selected.length && hotspots.item.on;
@@ -265,7 +295,8 @@ export function initTopSpots(map, opts) {
       else if (!shown.length) {
         const c = map.getCenter();
         const off = hotspots.selected.length === 1 ? hotspots.fishSeasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
-        h += off && off.season < SEASON_GATE
+        if (past && !moved()) h += pastHTML('Nothing good in view.');
+        else h += off && off.season < SEASON_GATE
           ? `<p class="ts-note">Not their season here in ${esc(off.monthName)}.${off.best ? ` Best months here: ${esc(off.best)}.` : ''}</p>`
           : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more, or try another fish.</p>`;
       }
@@ -281,7 +312,9 @@ export function initTopSpots(map, opts) {
         const first = window.innerWidth < 700 ? shown.slice(0, PHONE_LIST) : shown;
         // say so when the best of it isn't much, so a list of low scores doesn't read as a list of hot spots
         const best = Math.max(...shown.map((z) => z.peak));
-        if (best < 75) h += `<p class="ts-note ts-slow">${best < 60 ? 'Slow here right now: the best in view is only fair water.' : 'Nothing very good in view right now. These are the best of it.'}</p>`;
+        // clearly better water just past the edge says more than "nothing very good here", so it takes that line's place
+        if (past && !moved()) h += pastHTML(`The best here is ${best}.`);
+        else if (best < 75) h += `<p class="ts-note ts-slow">${best < 60 ? 'Slow here right now: the best in view is only fair water.' : 'Nothing very good in view right now. These are the best of it.'}</p>`;
         h += `<ol class="ts-list">${first.map(row).join('')}</ol>`;
         if (first.length < shown.length) rest = `<ol class="ts-list">${shown.slice(first.length).map(row).join('')}</ol>`;
       }
@@ -308,6 +341,14 @@ export function initTopSpots(map, opts) {
     if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
     if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
     if (e.target.closest('.ts-again')) { refreshNow(); return; }
+    if (e.target.closest('.ts-go')) {
+      const p = past;
+      if (!p) return;
+      map.stop(); flying = true;
+      map.once('moveend', () => { flying = false; pickVisible(true); }); // a fresh list with that water on screen
+      map.easeTo({ center: [p.lon, p.lat], duration: 1200 });
+      return;
+    }
     if (e.target.closest('.ts-refresh')) { pickVisible(true); return; }
     const b = e.target.closest('button[data-n]');
     if (!b) return;

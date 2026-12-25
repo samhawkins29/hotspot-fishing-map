@@ -15,6 +15,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 ## How it decides
 
 - **Spots** use the map's own scores and closed areas for that month. The best score in reach wins, and within 3 points (about equal) the shorter run does (`js/close-calls.js`).
+  The map's zoom doesn't matter: it looks at all the water a boat can reach from the inlet. When our own pick scores under 75, the stop says nothing very good is in reach.
   The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
 - **Fish that fit one trip**: the fish we pick are the best scores that fit together: up to three, an hour or more at each, and at least as much
   fishing as running. On an offshore trip the big fish always stays; if it alone is mostly running, others join only when they add 15 minutes of

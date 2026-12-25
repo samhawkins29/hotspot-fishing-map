@@ -15,6 +15,10 @@ The 77 °F line is dashed white. Breaks show in shallow water too; only the rout
 
 ## Trolling route ("wahoo line")
 
+**Looks past the screen.** Turning the line on or picking a new fish sends it to the best-scoring water a boat can reach from the inlet, picked the same way as
+Plan my trip (`daySpots`), within Max from port and your boat's range (`reachBox` in `js/route.js`). If that is off screen the card says so and offers
+**Show the line**. **Re-plan for this view** and the refresh button plan only for what is on screen, and so does a line with Home port off.
+
 An automatic trolling line through the best hot spots and breaks on screen. It is listed under Wahoo in the panel and
 follows whichever trolled fish are picked. With no fish picked there is no line (owner's PR 7 rule; restored 2026-12-20).
 
