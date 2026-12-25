@@ -4284,6 +4284,30 @@
    "read": "yes",
    "area": "florida",
    "note": "Video: captions read in full Dec 24."
+  },
+  "pod_nowicki_904": {
+   "title": "904 Unfiltered podcast: Kris Nowicki on the winning day (video)",
+   "url": "https://www.youtube.com/watch?v=wutusoTgwN8",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Podcast: captions read in full Dec 24."
+  },
+  "itb_ne_wahoo": {
+   "title": "InTheBite: Northeast Florida wahoo and its tournament winners (Capt. Paul Dozier)",
+   "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read in full Dec 24."
+  },
+  "pod_stuart_904": {
+   "title": "904 Unfiltered podcast: Capt. Nathan Stuart on tournament kingfish (video)",
+   "url": "https://www.youtube.com/watch?v=HXhlMbtXLPY",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Podcast: captions read in full Dec 24."
   }
  }
 }

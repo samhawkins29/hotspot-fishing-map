@@ -18,6 +18,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 9:05 PM — Advice from tournament winners ([#139](https://github.com/samhawkins29/hotspot-fishing-map/pull/139))
+
+- **What:** How tournament winners fish is in the app, credited to them, from ten shows and two magazine articles: wahoo off Jacksonville (Capt. Kris Nowicki, Frank Vining, Rob Rowe), kings (Clayton Kirby, Capt. Nathan Stuart), sailfish (Capts. Art Sapp, Ray Rosher, Brandon Simmons), and permit off Naples. 42 tips, 21 of which pass the trust grade. 12 new lines on the fish cards and in "when it's slow", put first where they apply, with the rest folded as before. In Plan my trip, "What the captains say" shows the win next to the name and puts winners first for the fish they won on. Only wins found in published results count, and they add 5 points to a tip's grade. Hot spot scores are unchanged. SW v112-winners-1.
+- **Why:** Samuel (Dec 24): "We want high quality captain advice, you know? People who've won tournaments and stuff." Sources, which wins were checked, and where they disagree with the app: [docs/expert-tips-research/2026-12-24-podcast-winners.md](docs/expert-tips-research/2026-12-24-podcast-winners.md).
+
 ### 8:55 PM — Best months fixed for seven fish, after testing captains' advice on real catches ([#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131))
 
 - **What:** 165 checks from 110 captain tips, each compared with government catch records from the water it is about. 40 hold, 21 don't, 104 can't be judged. Captains know their seasons about twice as well as chance, but the app already matches them on most. Where they beat the app: tripletail off Canaveral in winter, sea bass, triggerfish, blackfin, gag, bonito, snook and redfish months. Round 2 checked the 91 seminar tips of #130 (17 could be tested, 29 checks: 10 hold, 4 don't, 15 can't be judged) and adds Keys mangrove snapper in winter to that list. 
