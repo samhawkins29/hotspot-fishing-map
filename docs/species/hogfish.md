@@ -227,7 +227,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 0, 'opt_min': 10, 'opt_max': 100, 'max': 250} -> {'min': 0, 'opt_min': 15, 'opt_max': 120, 'max': 250}; depth_ft_by_region set
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.58; Keys 0.35 -> 0.54. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Jan 1, Feb 1, Mar 0.5, Apr 0.5, May 0.5, Jun 0.5, Jul 0.5, Aug 0.5, Sep 0.5, Oct 0.5, Nov 1, Dec 1. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-25 [#advice-check](https://github.com/samhawkins29/hotspot-fishing-map/pull/advice-check) **(PR open, not live yet)**: Rig is a knocker rig, or a jig head with a circle hook. Why: FWC's reef fish hook rule calls for circle hooks with natural bait in the Gulf and north of 28° N, and doesn't mention jig heads, so this is the safe reading.
+- 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Rig is a knocker rig, or a jig head with a circle hook. Why: FWC's reef fish hook rule calls for circle hooks with natural bait in the Gulf and north of 28° N, and doesn't mention jig heads, so this is the safe reading.
 
 ## Where the data lives
 

@@ -267,7 +267,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.62; Keys 0.30 -> 0.58. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.30 -> 0.45; southeast 0.52 -> 0.45, back to 0.63 with survey catches.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jan 0.65, Nov 0.55, Dec 0.6; NE May 0.5, Jun 0.55, Nov 0.45; PAN Nov 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-25 [#advice-check](https://github.com/samhawkins29/hotspot-fishing-map/pull/advice-check) **(PR open, not live yet)**: Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.
+- 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.
 
 ## Where the data lives
 

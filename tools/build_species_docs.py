@@ -111,7 +111,7 @@ _ADV = {
     "red_grouper": "Source for the red tide note changed to SEDAR61-WP-06. Why: the FWC page cited before names goliath grouper, not red grouper. No score change.",
 }
 for _sid, _txt in _ADV.items():
-    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", "advice-check", "open", _txt))
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 144, "merged", _txt))
 # "Uncommon here" review, 2026-12-21 (PR 75): raised only where a public source backs a regular catch.
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-21", 75, "open", "SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate."))
 MANUAL_CHANGES.setdefault("gag", []).append(("2026-12-21", 75, "open", "ECF season 0.5 -> 0.6 all year (same as NE), so gag off Canaveral and Fort Pierce lose the Uncommon here badge. Why: SEDAR 71-WP05 puts east Florida far above every other South Atlantic state for gag recreational landings; NOAA notes gag spawning aggregations on the Oculina reefs from Fort Pierce to Cape Canaveral. Month shape is an estimate."))
