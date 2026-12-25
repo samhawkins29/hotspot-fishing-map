@@ -35,7 +35,8 @@ remembered](https://stephaniewalter.design/blog/your-menu-doesnt-need-millers-7Â
 - `css/screens.css`: loaded last. Tools and Settings switches say OFF as well as ON.
 - `js/rules-sheet.js`: "Can I keep it?" first. The words are in `data/regulations.json` (`short`, `where`, `more`); limits come
   only from `data/fish-rules.json`. The line that says to confirm with FWC or NOAA is never folded.
-- `js/mob.js`: a red Man overboard button sits on the map while GPS is on. While it runs, everything else leaves the screen.
+- `js/mob.js`: a red Man overboard button sits on the map while GPS is on. On phones it is beside the zoom buttons, and cards get
+  shorter rather than slide under it (`js/cards.js`). While it runs, everything else leaves the screen.
 
 ## Open
 

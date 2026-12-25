@@ -56,8 +56,15 @@
 }
 #mob-quick[hidden] { display: none; }
 #mob-quick .ico { width: 2rem; height: 2rem; }
-@media (max-width: 640px) { #mob-quick { width: 5rem; min-height: 4.9rem; } }
-@media (max-height: 500px) { #mob-quick { top: auto; bottom: calc(var(--bottom-h) + 40px); } }
+/* Phones: beside the zoom buttons, because under them it sat on the X of Top spots (js/cards.js keeps the cards below it) */
+@media (max-width: 640px), (max-height: 500px) {
+  #mob-quick { width: 5rem; min-height: 4.9rem; right: calc(var(--map-btn) + 20px + env(safe-area-inset-right)); top: max(calc(var(--top-h) + 8px), calc(var(--goto-b, 0px) + 8px)); }
+}
+/* on its side there is no room under the Go To bar, so the bar ends before the button */
+@media (max-height: 500px) {
+  #mob-quick { top: calc(var(--top-h) + 8px); }
+  body:has(#mob-quick:not([hidden])) .onw-bar { right: calc(var(--map-btn) + 5rem + 30px + env(safe-area-inset-right)); }
+}
 /* while it runs, only the map, the bar that steers you back and what to do are on screen */
 body.mob-on :is(#top-card, #route-card, #sat-badge, .vw-toast, .rp-banner, .measure-box) { display: none !important; }
 .onw-alarm.is-mob .mob-do { flex: 1 1 16em; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }

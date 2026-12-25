@@ -97,7 +97,9 @@ export function initMOB(ctx, goTo) {
   quick.innerHTML = `${iconSVG('ring')}<span>Man overboard</span>`;
   quick.addEventListener('click', () => mob());
   document.body.appendChild(quick);
-  const syncQuick = () => { quick.hidden = !ctx.gpsOn?.() || mobOn(); };
+  const syncQuick = () => { quick.hidden = !ctx.gpsOn?.() || mobOn(); document.dispatchEvent(new CustomEvent('mobquick')); }; // js/cards.js keeps the cards clear of it
+  const goBar = document.getElementById('goto-bar');
+  if (goBar) new ResizeObserver(() => document.dispatchEvent(new CustomEvent('mobquick'))).observe(goBar); // it moves the button
 
   const DO = 'Throw a flotation device. Keep eyes on the person.';
   const mobAt = (m) => `${m.t ? `${esc(timeStr(m.t))}, ` : ''}${esc(formatLatLon(m.lat, m.lon))}`;

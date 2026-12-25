@@ -124,7 +124,7 @@ async function weatherLine() {
   const start = async () => {
     await page.goto(`http://localhost:${server.address().port}/`);
     await page.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import'), null, { timeout: 60000 });
-    await page.locator('button:has-text("I agree")').first().click({ timeout: 3000 }).catch(() => {});
+    if (await page.locator('.safety-ok').count()) await page.click('.safety-ok'); // no short limit: a busy computer needs longer than 3 s
     await page.waitForTimeout(1500);
   };
   // one fresh buoy with rough seas at the middle of the map, no forecast file

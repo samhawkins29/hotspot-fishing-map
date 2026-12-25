@@ -137,6 +137,23 @@ async function overboard(browser) {
   await ctx.close();
 }
 
+// the red button never sits on a card or a button, on any phone, with a fish picked
+async function clear(browser, w, h) {
+  const page = await open(browser, w, h, { mobile: true });
+  await page.click('.safety-ok'); await press(page, 'btn-gps');
+  await press(page, 'btn-search'); await page.fill('#search-input', 'wahoo'); await page.locator('.srch-go').first().click();
+  await page.waitForFunction(() => document.querySelector('.ts-close')?.getClientRects().length, null, { timeout: 40000 });
+  await page.waitForTimeout(1200);
+  const under = await page.evaluate(() => {
+    const m = document.getElementById('mob-quick'), q = m.getBoundingClientRect();
+    if (!q.width) return ['no red button'];
+    return [...document.querySelectorAll('button, #top-card, #route-card, #sat-badge, .td-bar')].filter((e) => e !== m && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
+      .filter((e) => { const r = e.getBoundingClientRect(); return r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom - 1 && r.bottom > q.top + 1; }).map((e) => e.id || e.className);
+  });
+  ok(!under.length, `${w}x${h}: the red button covers nothing with Top spots open ${under.join(', ')}`);
+  await page.context().close();
+}
+
 async function zoom(browser) {
   const page = await open(browser, 393, 660, { mobile: true });
   const cdp = await page.context().newCDPSession(page);
@@ -205,6 +222,7 @@ async function bigText(browser, name, w, h) {
 const [a, b] = await Promise.all([chromium.launch(OPTS), chromium.launch({ ...OPTS, args: ['--blink-settings=defaultFontSize=32'] })]);
 await Promise.all([sheets(a, 'tablet sideways', 1280, 800), sheets(a, 'phone', 393, 660)]);
 await Promise.all([overboard(a), agreeOnce(a), zoom(a), bigText(b, 'phone', 393, 660), bigText(b, 'tablet', 1280, 800)]);
+await Promise.all([clear(a, 320, 568), clear(a, 360, 640), clear(a, 393, 660), clear(a, 850, 393)]);
 await a.close(); await b.close(); server.close();
 console.log(fails ? `\n${fails} failed` : '\nAll good');
 process.exit(fails ? 1 : 0);
