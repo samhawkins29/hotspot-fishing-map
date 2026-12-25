@@ -106,6 +106,37 @@ jobs.push(async () => { // Fish to target now, leaving from Destin with the map 
   ok(l.length && l.every((z) => /Destin/.test(z.where)), `Fish to target now from Destin lists Destin's water (${l.map((z) => z.where).join(' | ')}; map at ${c})`);
   await page.context().close();
 });
+jobs.push(async () => { // right after opening, on a slow device: no "Nothing scores" before the scores are in, no rows that change
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => localStorage.setItem('hotspot.tour.v1', 'done'));
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => ok(false, `page error: ${e.message}`));
+  await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 3 });
+  await page.goto(URL0);
+  await page.locator('button:has-text("I agree")').first().click({ timeout: 90000 });
+  await page.waitForFunction(() => window.hotspot?.getHotspots?.(), null, { timeout: 90000 });
+  const watch = (fish) => page.evaluate(async (f) => {
+    const seen = [], card = document.querySelector('#top-card');
+    const look = () => {
+      const t = card.querySelector('.ts-finding') ? 'finding' : /Nothing scores|Not their season/.test(card.innerText) ? 'nothing'
+        : [...card.querySelectorAll('.ts-list li')].map((l) => l.innerText).join('/');
+      if (!card.hidden && t && t !== seen.at(-1)) seen.push(t);
+    };
+    const mo = new MutationObserver(look); mo.observe(card, { childList: true, subtree: true, attributes: true });
+    const hs = hotspot.getHotspots();
+    for (const id of hs.selected) hs.toggleSpecies(id, false);
+    hs.toggleSpecies(f, true);
+    for (let i = 0; i < 100 && !(seen.length && seen.at(-1) !== 'finding'); i++) await new Promise((r) => setTimeout(r, 200));
+    await new Promise((r) => setTimeout(r, 5000));
+    mo.disconnect();
+    return seen;
+  }, fish);
+  for (const [fish, when] of [['wahoo', 'just opened'], ['cobia', 'after wahoo']]) {
+    const s = await watch(fish);
+    ok(s.length === 2 && s[0] === 'finding' && s[1].length > 20, `${fish}, ${when}: "Finding spots…", then the list once (${s.map((t) => t.slice(0, 30).replace(/\n/g, ' ')).join(' > ')})`);
+  }
+  await ctx.close();
+});
 // three pages at a time
 await Promise.all([0, 1, 2].map(async () => { while (jobs.length) { const j = jobs.shift(); await j().catch((e) => ok(false, e.message.split('\n')[0])); } }));
 await browser.close(); server.close();
