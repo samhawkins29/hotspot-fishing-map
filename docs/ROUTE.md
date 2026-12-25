@@ -4,6 +4,9 @@ Code: `js/breaks.js`, `js/route.js` (layers, card, GPX), `js/route-plan.js` (pla
 Checks: `node dev/route-check.mjs` (planner) and `node dev/route-app-check.mjs` (the whole route as the app runs it).
 Fishing aid only, not for navigation.
 
+**Auto start.** With Mayport on screen the line starts there. If all the good water is more than 60 nm from Mayport, it starts from the
+inlet nearest the best of it (2026-12-25: yellowfin off Ponce Inlet drew a 93 nm run from Mayport).
+
 ## Trolling breaks
 
 Lines where water temperature changes **3 °F or more within about 5 nm**, built every 2 hours from the latest SST

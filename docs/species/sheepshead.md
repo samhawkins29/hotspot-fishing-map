@@ -28,7 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Dec. NE: A club column says they move in now: jetties, bridges and the ICW. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
-- Feb-Mar. NE: Two top club anglers target big ones offshore in 45-60 ft. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
+- Mar-Apr. NE: Two top club anglers target big ones offshore in 45-60 ft. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
 - Mar. SW: A captain catches them on rock piles with shrimp-tipped jigs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Mar-Apr. PAN: A captain's best months. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) A)
 - Mar-Apr: Usual spawning months, after they move nearshore in late winter. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
@@ -92,7 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- Feb-Mar. NE: Offshore in 45-60 ft. Once they bite, stay put: big and small school together. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
+- Mar-Apr. NE: Offshore in 45-60 ft. Once they bite, stay put: big and small school together. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
 - Dec-Feb. NE: Use the biggest fiddler crabs you can get. A Jacksonville captain says bigger fiddlers catch bigger sheepshead. ([Capt. Dave Sipler](https://www.youtube.com/watch?v=Zv_wDFOJIwo) B)
 
 ### Letting it go

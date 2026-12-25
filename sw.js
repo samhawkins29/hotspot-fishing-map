@@ -6,8 +6,8 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-// The deploy adds a code made from the app files to VERSION, e.g. 'v110-safeupdate-1-3f9a2c41' (tools/stamp_sw.py).
-const VERSION = 'v112-winners-1';
+// The deploy adds a code made from the app files to VERSION, e.g. 'v115-screens-1-3f9a2c41' (tools/stamp_sw.py).
+const VERSION = 'v117-advice-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -29,12 +29,16 @@ const SHELL_FILES = [
   'privacy.html',
   'css/app.css',
   'js/app.js',
+  'js/a11y.js',
+  'js/rules-sheet.js',
+  'css/screens.css',
   'js/geo.js',
   'js/depth.js',
   'js/bathy.js',
   'js/relief.js',
   'js/map-ready.js',
   'js/chart-tiles.js',
+  'js/calm.js',
   'js/raster.js',
   'js/basemap.js',
   'js/satellite.js',
@@ -73,6 +77,7 @@ const SHELL_FILES = [
   'js/more.js',
   'js/modifiers.js',
   'js/inshore.js',
+  'js/inshore-model.js',
   'js/cobia-run.js',
   'js/moon.js',
   'js/solunar.js',

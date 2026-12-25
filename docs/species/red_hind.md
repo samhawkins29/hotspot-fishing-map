@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Patch reef and rubble. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Patch reef and rubble. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Lives on coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ### Depth
@@ -38,12 +38,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, small fish and mantis shrimp. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
-- Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Crabs, small fish and mantis shrimp. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
+- Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 
 ## What to look for
 
@@ -82,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Studies from elsewhere
 
 - [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B, from elsewhere in the US Atlantic, used for sst, depth, structure, front, spawning, guide temp, guide look: matches ours on surface temp f part (Bottom water at 130 ft while they spawned, December to February. Ours is the winter surface.); depth ft yes (Spawning reefs at 98-115 and 115-148 ft.); bottom yes (The same kind of reef, with less living coral here.). Stock: Same species, US Virgin Islands fish.
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 

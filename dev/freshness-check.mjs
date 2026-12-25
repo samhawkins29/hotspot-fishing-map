@@ -61,6 +61,7 @@ async function open(size = { width: 1280, height: 800 }) {
   const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: SHOTS ? 2 : 1 });
   // skip the first-run tips and the once-a-day Today card: both cover the label
   await ctx.addInitScript(() => {
+    localStorage.setItem('hotspot.calm.v1', '1'); if (!localStorage.getItem('hotspot.sat.v1')) localStorage.setItem('hotspot.sat.v1', JSON.stringify({ v: 2, sst: { on: true } })); // water temp on, as if switched on before
     localStorage.setItem('hotspot.tour.v1', 'done');
     localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA'));
   });
@@ -136,7 +137,7 @@ await a.ctx.close();
 // 4. Phone size: short label and the button fit
 publish({ built: 6 * H, ageH: 8, f: 66 });
 const b = await open({ width: 390, height: 844 });
-await until(b.page, /SST 8 h/, 30000);
+await until(b.page, /Temp 8 h/, 30000);
 const fit = await b.page.evaluate(() => { const r = document.querySelector('.sat-badge-refresh')?.getBoundingClientRect(); return r && r.left >= 0 && r.right <= innerWidth && r.width >= 44 && r.height >= 44; });
 ok(fit, 'phone: Refresh fits on screen and is at least 44 px');
 await shot(b.page, 'phone');
@@ -149,10 +150,10 @@ for (let i = 0; i < 80 && await temp(b.page) !== 66; i++) await wait(250); // sa
 publish({ built: 60000, ageH: 1, f: 77 });
 stuck = /sst_latest/;
 await b.page.reload();
-const s5 = await until(b.page, /SST \d+ h/, 30000);
-ok(/SST 8 h/.test(s5), `a leftover picture is not passed off as the new one (label "${s5}")`);
+const s5 = await until(b.page, /Temp \d+ h/, 30000);
+ok(/Temp 8 h/.test(s5), `a leftover picture is not passed off as the new one (label "${s5}")`);
 stuck = null;
-ok(/SST 1 h/.test(await until(b.page, /SST 1 h/, 40000)) && await temp(b.page) === 77, 'and it is replaced once signal allows');
+ok(/Temp 1 h/.test(await until(b.page, /Temp 1 h/, 40000)) && await temp(b.page) === 77, 'and it is replaced once signal allows');
 await b.ctx.close();
 
 // 5b. Offline pack: today's satellite files are saved before the hundreds of shaded relief pictures, so a quick look

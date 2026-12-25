@@ -39,7 +39,7 @@ jobs:
           find data .github -name '*.json' -print0 | xargs -0 -n 200 python3 -I -c 'import json,sys; [json.load(open(f, encoding="utf8")) for f in sys.argv[1:]]'
       - name: Checks that need no browser
         run: |
-          { grep -L playwright dev/*.mjs | grep -v 'dev/jax-'; echo dev/backend-check.py; echo dev/data-clock-check.py; echo dev/outlook-check.py
+          { grep -L playwright dev/*.mjs | grep -v 'dev/jax-'; echo dev/backend-check.py; echo dev/data-clock-check.py; echo dev/outlook-check.py; echo dev/season-reader-check.py
             echo tools/check_fish_files.py; echo tools/check_expert_tips.py; echo tools/check_community_tips.py; } |
           xargs -P 4 -I{} bash -c 'case {} in *.py) r="python3 -I" ;; *) r=node ;; esac
             if out=$(timeout 300 $r {} 2>&1); then echo "ok   {}"; else echo "::error::{} failed"; echo "$out" | tail -40; exit 1; fi'

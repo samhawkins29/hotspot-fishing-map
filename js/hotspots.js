@@ -15,8 +15,8 @@ import { areaLabel } from './closed-areas.js';
 import { loadDepthGrid } from './depth.js';
 import { readTwice, renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML } from './conditions.js';
-import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate } from './closed-seasons.js';
-import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
+import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate, isoDate } from './closed-seasons.js';
+import { rulesBlock, rulesFold, keepAt, CHECK_LABEL } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
 import { loadGuide, guideParts, catchLines } from './fishguide.js';
@@ -68,7 +68,7 @@ export async function initHotspots(map, opts = {}) {
   const base = opts.base || 'data/';
   // the water data takes the longest, so it is asked for first; nothing below waits for it until a score is wanted
   const firstInputs = readInputs();
-  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide] = await Promise.all([
+  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules] = await Promise.all([
     readTwice(base + 'hotspot-rules.json', (r) => r.json()),
     opts.structures || readTwice(base + 'structures.json', (r) => r.json()),
     loadDepthGrid(base), // the copy js/depth.js already reads for tapped depths
@@ -83,6 +83,9 @@ export async function initHotspots(map, opts = {}) {
     // how good the source behind each rule value is: optional, without it every value counts in full
     fetch(base + 'source-grades.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     loadGuide(base), // what to look for by month (cards only, never the score)
+    // bays, rivers and beaches: optional, without them the half-mile grid scores that water too
+    fetch(base + 'inshore/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(base + 'inshore-rules.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
@@ -106,7 +109,8 @@ export async function initHotspots(map, opts = {}) {
     worker.postMessage({ ...msg, reqId }, transfer);
   });
   // messages are handled in order, so nothing has to wait for the worker to finish setting up
-  call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S, closedAreas, survey }).catch(() => {});
+  call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S, closedAreas, survey,
+    inshore: inshoreIndex && inshoreRules ? { index: inshoreIndex, R: inshoreRules, base: new URL(base, document.baseURI).href } : null }).catch(() => {});
   drawClosedAreas(map, closedAreas);
   const V = compileSurvey(survey);
 
@@ -223,6 +227,8 @@ export async function initHotspots(map, opts = {}) {
     if (msg.chlBack) transfer.push(msg.chlBack.data.buffer, msg.chlBack.lag.buffer);
     msg.chlTime = inp.chlTime || null;
     msg.redTide = inp.redTide || null;
+    // tide times for the inshore score, the same file the inshore card reads
+    msg.tides = await fetch(base + 'sat/tides_latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     await call(msg, transfer);
   }
 
@@ -296,11 +302,12 @@ export async function initHotspots(map, opts = {}) {
     const rows = res.results.filter((r) => r.score >= C.minScore).sort((a, b) => seen(b.id) - seen(a.id) || b.fine - a.fine).slice(0, REEF_FISH);
     if (!rows.length) return '';
     const trap = near?.area.kind === 'trap', camera = near?.area.kind === 'camera', today = month === new Date().getMonth() + 1;
-    // the FWC file knows today; another month goes by the closed-season calendar
+    // the published season dates, plus the closed-season calendar
     const ruleTag = (id) => {
-      const k = today ? keepAt(id, region, false) : null;
+      const k = keepAt(id, { region, lon, lat }, false, isoDate(cardDate(month)));
       if (k === 'closed' || closureFor(id, region, cardDate(month))) return ` <span class="hs-closed">Closed${today ? ' now' : ''}: release only</span>`;
-      return k === 'check' ? ' <span class="hs-closed">Read NOAA\'s terms first</span>' : '';
+      if (k === 'unset') return ' <span class="hs-closed">No season announced yet</span>';
+      return k === 'check' && today ? ` <span class="hs-closed">${CHECK_LABEL}</span>` : '';
     };
     let h = '<ul class="hs-reef-list">' + rows.map((r) => {
       const count = seen(r.id) ? ` <span class="hs-conf">${trap ? 'caught on' : 'seen on'} ${near.fish[r.id]} of ${near.visits} survey ${trap ? 'trap sets' : camera ? 'camera drops' : 'dives'}</span>` : '';
@@ -340,7 +347,7 @@ export async function initHotspots(map, opts = {}) {
     if (!ids.length) return null;
     await inputsReady();
     const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
-    const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1 || r.coldStress).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
+    const shown = res.results.filter((r) => !r.inshore && (r.score >= C.minScore || r.gateLethal < 1 || r.coldStress)).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
     const closedNote = res.closed?.ids.length
       ? `<p class="hs-warn"><strong>Closed area: ${esc(res.closed.name)}.</strong> ${esc(res.closed.text)} Closed here for: ${esc(res.closed.ids.map((id) => C.byId[id]?.common || id).join(', '))}. <span class="hs-small">(${esc(res.closed.cite)}; check ${/^FWC/.test(res.closed.cite) ? 'FWC' : 'NOAA Fisheries'} before fishing near the line.)</span></p>`
@@ -359,12 +366,12 @@ export async function initHotspots(map, opts = {}) {
       const parts = speciesParts(sp, res.region, state.month, { cold, depth: r.depth });
       const spot = (!p.cold && r.structName && r.structDist < 1 ? `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>` : '')
         + `<p class="hs-small">${esc(CONF_TEXT[String(p.confidence || '').toLowerCase()] || '')}</p>`;
-      h += fishCardHTML({ id: r.id, name: p.name, score: p.score, cls: p.cls || 'low', pill: seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1), conf: p.confidence, region: res.region, month: state.month,
+      h += fishCardHTML({ id: r.id, name: p.name, score: p.score, cls: p.cls || 'low', pill: seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1), conf: p.confidence, region: res.region, lon, lat, month: state.month,
         warn, why: p.why.join(' '), limiting: p.cold ? '' : p.limiting, spot, reg: sp.raw.regulatory_note,
         ...parts, where: (p.season ? `<p>${esc(p.season)}</p>` : '') + parts.where }, { guide, kb, cold: p.cold });
     }
     for (const sp of info) {
-      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${sp.raw.regulatory_note ? `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>` : ''}${rulesFold(sp.id, res.region)}${infoMore(sp, res.region)}</div>`;
+      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${sp.raw.regulatory_note ? `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>` : ''}${rulesFold(sp.id, { region: res.region, lon, lat })}${infoMore(sp, res.region)}</div>`;
     }
     h += rulesLine() + '</div>';
     return h;
@@ -495,6 +502,7 @@ export async function initHotspots(map, opts = {}) {
      *  best fish there scores on structure and the reef is within about one cell. */
     async snapSpots(points) {
       if (!points?.length || !state.selected.size) return points ? points.map(() => null) : [];
+      await inputsReady();
       const res = await call({ type: 'snap', points: points.map((p) => ({ lon: p.lon, lat: p.lat, fishId: p.fishId || null })), ids: [...state.selected], month: state.month });
       return res.points || [];
     },
