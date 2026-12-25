@@ -178,13 +178,13 @@ steps on iPhone and iPad. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 - **Go to** on any tap card: big bar with distance, bearing, ETA and how far off the line you are, beep on arrival (0.1 nm), keeps the screen on, Stop puts GPS back.
 - **Man overboard** (red Tools row, pinnable): one tap marks your spot and time and steers you back.
 - **Anchor alarm**: set anchor here with a radius (150 ft default); beeps, buzzes and flashes red if GPS puts you outside it. Keeps the screen on.
-- **Share link** on tap cards and the trolling route card: the points ride in the link itself (no server). Opening one shows a Shared route card with Save as GPX and Go to.
+- **Share** on tap cards and the trolling route card: the points ride in the link itself (no server). Opening one shows a Shared route card with Save as GPX and Go to.
 - GPS on keeps the screen on automatically. First-run tips after "I agree" (Settings > Show tips again).
 - Details: [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md). Checks: `node dev/onwater-check.mjs`. Fishing aid only. Not for navigation.
 
 ## Catch log ("Fish on!")
 
-- **Tools > Fish on! Log a catch**, or **Log a catch here** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
+- **Tools > Fish on! Log a catch**, or **Log catch** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
 - Saved on the device (IndexedDB), works with no signal. Catches show as yellow dots on the map; tap one to see or edit it.
 - **My catches**: send the catch file to the shared Google Drive folder (Android share sheet), or save a spreadsheet (CSV) or Garmin waypoints (GPX).
 - `python3 -I tools/merge_catches.py <folder> --out <folder>` merges everyone's files and writes a hot spot check (`report.md`). Details and the record format: [docs/CATCH-LOG.md](docs/CATCH-LOG.md). Checks: `node dev/catchlog-check.mjs`.
