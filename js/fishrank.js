@@ -111,6 +111,8 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     const my = ++seq;
     busy = true; err = ''; render();
     const start = inlet(), month = new Date().getMonth() + 1; // always today, whatever month the map shows
+    // opened before the scores are in: wait for them while the sheet is open
+    for (let n = 0; !hotspots() && n < 60; n++) { await new Promise((r) => setTimeout(r, 500)); if (my !== seq || sheet.hidden) return; }
     try {
       const res = await rankFrom(start, month);
       if (my !== seq) return;

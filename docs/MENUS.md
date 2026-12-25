@@ -25,6 +25,7 @@ split in two, and every row now has one home. The question each button answers:
 - **Man overboard is the first row of Tools**, in sight without scrolling on every screen held upright and on the tablet.
 - **Plan and Tools fit the tablet without scrolling**, sideways (1280 x 800) and upright. If a new row breaks that, regroup.
 - **Plan shows seven rows.** Samuel found it clunky at twelve (Dec 24, 2026). A new Plan row goes under More, unless most people need it on most trips.
+- **The inlet you picked is where you are.** Weather, tides, piers and the map on opening use it (`pickedInlet()`), GPS first; each has a way back to the middle of the map.
 - Every menu has its name and an X at the top. Tapping the map or the same button again also closes it.
 - One icon per meaning (js/icons.js). No colored emoji in the menus.
 - On a phone the bar runs along the bottom; "+ Pin" is in Me there, because the seven buttons fill the bar.

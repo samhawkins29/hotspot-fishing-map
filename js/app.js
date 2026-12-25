@@ -35,7 +35,7 @@ import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML, windHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
-import { INLETS, pickedInlet } from './inlets.js';
+import { INLETS, pickedInlet, startBox } from './inlets.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
@@ -259,8 +259,8 @@ const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack
 const map = new maplibregl.Map({
   container: 'map',
   ...(window.innerHeight > window.innerWidth * 1.15
-    ? { bounds: START_BOUNDS_UPRIGHT, fitBoundsOptions: { padding: { left: window.innerWidth >= 700 ? 90 : 0, right: 10, top: 10, bottom: 10 } } } // clear of the rail
-    : { bounds: START_BOUNDS }),
+    ? { bounds: startBox(START_BOUNDS_UPRIGHT) || START_BOUNDS_UPRIGHT, fitBoundsOptions: { padding: { left: window.innerWidth >= 700 ? 90 : 0, right: 10, top: 10, bottom: 10 } } } // clear of the rail
+    : { bounds: startBox(START_BOUNDS) || START_BOUNDS }),
   maxBounds: [[-100, 15], [-65, 40]],
   minZoom: 4,
   maxZoom: 17,
@@ -1247,6 +1247,8 @@ const tripPrep = initTripPrep({
   openChecklist: () => fromTrip(() => openTrip(checklist)),
   openOffline: () => fromTrip(() => offline.open()),
   openRamps: () => $('#tm-ramps').click(),
+  goTo: (spot) => { closeTrip(); onWater.goTo.start(spot); },
+  onStops: () => { if (window.innerWidth < 1000) topSpots?.setOpen(false); }, // it would cover the numbered stops
   openFishRank: () => openTrip(fishRank),
   readyState: () => ({ checklist: checklist.progress, floatSent: floatPlan.sent }),
   // pick the fish on the map, go to its spot and let the route planner draw: true once a line is there
@@ -1864,6 +1866,7 @@ function makeArrowImage() {
 // ---------------------------------------------------------------------------
 map.on('click', (e) => {
   if (measure?.isActive()) return;
+  if (tripPrep.tapStop(e.point)) return; // a numbered stop of the planned day
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
