@@ -167,7 +167,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun's May and June run off southeast Florida is right about size, not numbers. Measured fish averaged 21.5 in in those months and 17.4 in the rest of the year (NOAA dockside interviews, 1,736 fish), but boats caught them no more often. [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tests the captains' claims in claims.json against real catches from the area each claim is about. Method: README.md in this folder.
 
-    python3 -I tools/captain_tests_2026_12/run.py CACHE [longline.parquet]     # needs pandas, numpy, pyarrow; about a minute
+    python3 -I tools/captain_tests_2026_12/run.py CACHE longline.parquet       # needs pandas, numpy, pyarrow; about a minute
+    python3 -I tools/captain_tests_2026_12/run.py CACHE longline.parquet 2     # the second round: claims-2.json, results-2.json
 
 CACHE holds trips.pkl, catch.pkl and size.pkl from load.py and oi_YEAR.csv from sst.py. Writes results.json beside this file.
 """
@@ -89,10 +90,15 @@ SYN = 29.530588
 
 def from_full(d):
     x = ((d - pd.Timestamp("2000-01-21 04:40")) / pd.Timedelta(days=1) + 17 / 24) % SYN
-    return np.minimum(x, SYN - x)
+    return np.where(x > SYN / 2, x - SYN, x)                                  # negative before the full moon
 
 
 T["full"] = from_full(T.date)
+
+
+def near_moon(full, c):
+    """Within `days` of the full moon, or inside a `window` such as -6 to -2 (before it)."""
+    return full.between(*c["window"]) if "window" in c else full.abs() <= c["days"]
 
 
 def pick(c, years):
@@ -247,7 +253,7 @@ def split(c, q, inside, strata, water):
 def moon(c):
     q, water = pick(c, (2005, 2025))
     q = q[q.month.isin(c.get("months", range(1, 13)))]
-    return split(c, q, q.full <= c["days"], q.region + q.month.astype(str), water)
+    return split(c, q, near_moon(q.full, c), q.region + q.month.astype(str), water)
 
 
 def start(c):
@@ -282,6 +288,8 @@ def size(c):
     else:
         z = z[z.water != "inland"]
         inside, st = z.month.isin(c["months"]), z.region + z.water + z.year.astype(str)
+    if inside.sum() < 30:
+        return dict(fish=len(z), fish_inside=int(inside.sum()), verdict="cant_say", why="too few fish measured")
     adj = z.inch - z.inch.groupby(st).transform("mean")
     # within-stratum difference: regression of adj on (inside - stratum mean of inside)
     e = inside.astype(float) - inside.astype(float).groupby(st).transform("mean")
@@ -339,6 +347,13 @@ def longline():
     return s
 
 
+def per_hook(q, species):
+    """Longline sets with the fish's catch and hooks. Swordfish: only sets over 600 ft or more."""
+    q = q[q.ft >= 600].copy() if species == "swordfish" else q.copy()
+    q["top"], q["bot"] = q[{"swordfish": "sword", "wahoo": "wahoo"}[species]], q.hooks / 1000
+    return q
+
+
 def rate(q, inside, kind):
     """Bootstrapped ratio of catch rates: sites with the fish, or swordfish per hook."""
     q = q.assign(i=inside.to_numpy())
@@ -356,8 +371,7 @@ def depth(c):
     q = SURVEY[which]
     q = q[q.region.isin(c["regions"])].copy()
     if which == "longline":
-        q = q[q.ft >= 600]
-        q["top"], q["bot"] = q.sword, q.hooks / 1000
+        q = per_hook(q, c["species"])
         k = q.year <= 1998
     else:
         q["top"], q["bot"] = [float(c["species"] in f) for f in q.f], 1.0
@@ -395,13 +409,15 @@ def moon_longline(c):
     if "longline" not in SURVEY:
         SURVEY["longline"] = longline()
     q = SURVEY["longline"]
-    q = q[q.region.isin(c["regions"]) & (q.ft >= 600)].copy()
-    q["top"], q["bot"] = q.sword, q.hooks / 1000
-    inside, k = q.full <= c["days"], q.year <= 1998
+    q = per_hook(q[q.region.isin(c["regions"])], c["species"])
+    inside, k = near_moon(q.full, c), q.year <= 1998
+    out = dict(sites=len(q), sites_inside=int(inside.sum()), caught=int((q.top > 0).sum()))
+    if out["caught"] < MIN_CAUGHT or (q.top > 0).mean() * inside.sum() < MIN_EXPECTED:
+        return {**out, "verdict": "cant_say", "why": "too few catches"}
     a, b = rate(q, inside, "")
     s = summary(a / b)
     half = [summary(np.divide(*rate(q[x], inside[x], ""))) for x in (k, ~k)]
-    return dict(sites=len(q), sites_inside=int(inside.sum()), caught=int((q.top > 0).sum()), inside=round(float(a[0]), 1), outside=round(float(b[0]), 1), **s,
+    return dict(**out, inside=round(float(a[0]), 1), outside=round(float(b[0]), 1), **s,
                 halves=[h and h["ratio"] for h in half], verdict=judge(c, s, half))
 
 
@@ -416,7 +432,8 @@ def run(c):
 
 
 def main():
-    claims = json.load(open(os.path.join(HERE, "claims.json"), encoding="utf-8"))["claims"]
+    part = "-2" if sys.argv[3:] == ["2"] else ""
+    claims = json.load(open(os.path.join(HERE, f"claims{part}.json"), encoding="utf-8"))["claims"]
     if len(sys.argv) > 2:
         SURVEY["longline"] = longline()                                       # read once, before the work is shared out
     with Pool(4) as pool:
@@ -436,7 +453,7 @@ def main():
         for k in ("p", "p_less"):
             if k in c:
                 c[k] = float(f"{c[k]:.2g}")
-    with open(os.path.join(HERE, "results.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, f"results{part}.json"), "w", encoding="utf-8") as f:
         f.write('{"p_cut": %.4f, "results": [\n' % cut + ",\n".join(json.dumps(c) for c in out) + "\n]}\n")
     for c in out:
         print(c["n"], c["kind"], c["tip"][:40], c["species"], "/".join(c["regions"]), c["verdict"], c.get("ratio", c.get("inches_bigger", "")), "helps" if c.get("helps") else "", "again" if c.get("helps_again") else "")

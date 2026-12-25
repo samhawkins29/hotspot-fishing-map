@@ -144,7 +144,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun's March to May for Keys wrecks holds: 1.3% of boats past 3 miles caught one then, 0.2% the rest of the year (NOAA dockside interviews 2005-2014, only 54 catches). [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app

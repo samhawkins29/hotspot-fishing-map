@@ -6,6 +6,7 @@ Samuel (Dec 24) asked whether captains' advice makes the hot spots better, teste
 | File | What it is |
 |---|---|
 | `claims.json` | 165 checks from 110 tips, and the pass rules. Committed before any of them was compared with a catch |
+| `claims-2.json`, `results-2.json` | Round 2: the 91 seminar tips. Run with a final argument `2` |
 | `load.py`, `sst.py` | Fetch and pack the data |
 | `run.py` | Runs every check, about a minute. Writes `results.json`, one row per check with the tip id |
 
@@ -138,3 +139,46 @@ Inside vs outside: percent of boats (or survey sites) with the fish; swordfish p
 | lloyd_ledges | gray_triggerfish | ECF | depth | 11.1 vs 16.4 | 0.67 (0.42 to 0.98) | 0.51 |
 
 Size rows: inches, claim minus the rest.
+
+## Round 2: the 91 seminar tips (pull request 130)
+
+Same rules, same data. `claims-2.json` was committed before anything was run, and lists every one of the 91 tips: 17 could be checked, 74 could not
+(49 are rigs, bait or technique, 10 need an exact spot or depth, 8 are deep water no survey covers, 6 need the hour or tide, 1 covers nearly every day). Results: `results-2.json`.
+
+29 checks: **10 hold, 4 don't, 15 can't be judged.** Of 15 month checks with enough catches 8 held; random months pass 22% of the time.
+Against the app's own best months: better in 3, worse in 3, no clear difference in 9. Seven checks were not fully blind, because round 1 had shown part of the answer (`seen`).
+
+- **Mangrove snapper on Keys patch reefs in winter (Mike Genoun) beats the app in both periods.** 41% of boats close to shore caught them in December to February, 30% the rest of the year.
+  The app rates every month the same. Caution: among the 158 boats that said they were after them there was no difference (1.04), so part of it may be what people fish for in winter.
+- **Permit on Keys wrecks, March to May (Genoun): right months.** 1.3% against 0.2% of boats past 3 miles, on only 54 catches. It beats the app in 2005-2014 but not clearly in 2015-2025 (1.38, 0.99 to 1.93).
+- **Blackfin off southeast Florida in May and June (Genoun): right about size, not about numbers.** Fish averaged 21.5 in against 17.4 in the rest of the year; boats caught them no more often.
+- **Wahoo in the days before the full moon (Steve Grant, Jacksonville): no sign of it, but not settled.** On 758 longline sets off Jacksonville the rate was 1.08 times the other days (0.55 to 1.28);
+  on 4,816 sets when Canaveral is added, 1.00 (0.88 to 1.26). Longlines are not trolling lures. The boats' own catches are too few (38).
+- **Wahoo in 700 to 1,100 ft (Grant): can't be judged** (1.12, 0.81 to 2.24).
+- **Bigger yellowtail in 80 to 120 ft (Genoun): can't be judged.** The Florida observer paper picked for it (SEDAR64-DW-16) turned out not to give lengths by depth.
+
+### Round 2 claims that hold
+
+| Tip | Fish | Area | Kind | Inside vs outside | Ratio (90% range) | Against the app's own best |
+|---|---|---|---|---|---|---|
+| steve_crowder_yt_bull_reds_channel_edge_mayport | red_drum | NE | months | 18.7 vs 7.0 | 2.68 (1.56 to 4.43) | 1.1 |
+| steve_crowder_yt_flounder_first_cold_front | southern_flounder | NE | months | 5.7 vs 3.9 | 1.47 (1.26 to 1.71) | 1.04 |
+| randy_keys_yt_tb_kings_find_mackerel | king_mackerel | SW | months | 8.5 vs 1.6 | 5.19 (4.08 to 6.56) | 1.0 |
+| mike_genoun_yt_sem_sail_80_180_blue | sailfish | SE | months | 3.8 vs 1.9 | 1.95 (1.5 to 2.5) | 0.92 |
+| mike_genoun_yt_sem_permit_wrecks_100_200 | permit | KEYS | months | 1.3 vs 0.2 | 8.11 (4.32 to 16.76) | 1.23 yes |
+| mike_genoun_yt_sem_patch_reefs_winter_30_40 | gray_snapper | KEYS | months | 41.3 vs 29.7 | 1.39 (1.23 to 1.58) | 1.27 yes, both periods |
+| mike_genoun_yt_sem_patch_reefs_winter_30_40 | mutton_snapper | KEYS | months | 7.0 vs 5.1 | 1.37 (1.0 to 1.85) | 1.22 |
+| mike_genoun_yt_sem_pier_first_third | florida_pompano | SE | months | 0.4 vs 0.1 | 3.93 (1.87 to 8.78) | 1.17 |
+| mike_genoun_yt_sem_blackfin_may_june | blackfin_tuna | SE | size | 21.5 vs 17.4 in | 3.7 in longer (2.8 to 4.4) |  |
+| justin_ritchey_yt_micro_jigs_70_100 | lane_snapper | ECF | depth | 6.5 vs 3.2 | 2.04 (1.14 to 3.65) | 1.03 |
+
+### Round 2 claims that don't
+
+| Tip | Fish | Area | Kind | Inside vs outside | Ratio (90% range) | Against the app's own best |
+|---|---|---|---|---|---|---|
+| spencer_brogden_yt_surf_trout_west_wind_mornings | spotted_seatrout | NE | months | 0.8 vs 4.4 | 0.17 (0.02 to 0.43) | 0.2 |
+| mike_genoun_yt_sem_blackfin_may_june | blackfin_tuna | SE | months | 1.4 vs 1.8 | 0.78 (0.56 to 1.04) | 1.0 |
+| mike_genoun_yt_sem_patch_mangroves_may_june | gray_snapper | KEYS | months | 21.6 vs 34.8 | 0.62 (0.51 to 0.73) | 0.66 |
+| mike_genoun_yt_sem_pier_first_third | common_snook | SE | months | 0.2 vs 0.7 | 0.35 (0.19 to 0.55) | 0.23 |
+
+The seatrout and snook rows are about where or how to fish in that season. What fails is only that the season is a good one for that fish near the beach.
