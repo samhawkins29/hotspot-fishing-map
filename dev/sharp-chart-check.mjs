@@ -88,8 +88,6 @@ async function picking() {
   await pick(page, SHARP);
   await drawn(page);
   ok(!await shown(page, 'chart') && !await shown(page, 'chart-under') && await shown(page, 'encm-danger'), 'Maps > Sharp chart: it shows, the picture chart and its stand-in are gone');
-  const twice = () => page.evaluate(() => JSON.stringify(window.hotspot.map.getFilter('contours-minor')).includes('[30,60,300]'));
-  ok(await twice(), 'our own 30, 60 and 300 ft lines are off beside the chart\'s');
   const before = noaa.length;
   await page.evaluate(() => window.hotspot.map.jumpTo({ zoom: 14 }));
   await page.waitForTimeout(800);
@@ -127,7 +125,6 @@ async function picking() {
   ok(!await shown(page, 'chart'), 'a map view with the chart keeps your kind of chart');
   await pick(page, CLASSIC);
   ok(await shown(page, 'chart') && !await shown(page, 'enc-water') && !await shown(page, 'encm-buoy'), 'back to the NOAA chart');
-  ok(!await twice(), 'and all our own depth lines are back');
   ok(!errors.length, `no errors ${errors.join(' | ')}`);
   await ctx.close();
 }

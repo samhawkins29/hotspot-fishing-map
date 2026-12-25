@@ -701,8 +701,6 @@ function syncChart() {
   const useSharp = settings.basemap.sharp && !sharpFailed;
   if (useSharp) loadSharp();
   const instead = useSharp && !!sharpChart;
-  // the sharp chart has NOAA's own 30, 60 and 300 ft lines: ours beside them would show the same depth in two places
-  if (map.getLayer('contours-minor')) for (const id of ['contours-minor', 'contours-minor-label']) map.setFilter(id, ['all', ['has', 'minor'], ['!', ['in', ['get', 'depth_ft'], ['literal', instead && l.on ? [30, 60, 300] : []]]]]);
   sharpChart?.setOff(settings.basemap.off);
   sharpChart?.show(!instead || !l.on ? 'none' : mode === 'chart' ? 'all' : 'marks');
   applyLayer(instead ? { ...l, on: false } : l);

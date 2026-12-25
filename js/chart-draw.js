@@ -79,7 +79,7 @@ export function addChartSymbols(map, look) {
   for (const s of Object.keys(shape)) for (const [c, hex] of Object.entries(MARK_COLORS)) make(`sc-${s}-${c}`, 18, 18, (g) => paint(g, s, hex));
   make('sc-can-GR', 18, 18, (g) => paint(g, 'can', MARK_COLORS.G, () => { g.fillStyle = MARK_COLORS.R; g.fillRect(0, 7.2, 18, 3.6); }));
   make('sc-nun-RG', 18, 18, (g) => paint(g, 'nun', MARK_COLORS.R, () => { g.fillStyle = MARK_COLORS.G; g.fillRect(0, 7.6, 18, 3.6); }));
-  make('sc-ball-RW', 18, 18, (g) => paint(g, 'ball', '#fff', () => { g.fillStyle = MARK_COLORS.R; g.fillRect(4, 0, 3.4, 18); g.fillRect(10.6, 0, 3.4, 18); }));
+  make('sc-ball-RW', 18, 18, (g) => paint(g, 'ball', MARK_COLORS.W, () => { g.fillStyle = MARK_COLORS.R; g.fillRect(4, 0, 3.4, 18); g.fillRect(10.6, 0, 3.4, 18); }));
   make('sc-ball-KR', 18, 18, (g) => paint(g, 'ball', MARK_COLORS.K, () => { g.fillStyle = MARK_COLORS.R; g.fillRect(0, 7, 18, 4); }));
   // a light: a small flare up to the right, in the light's color
   for (const [c, hex] of Object.entries({ R: '#e0332c', G: '#1f9d48', Y: '#f2a900', W: '#f2a900' })) {
@@ -216,7 +216,7 @@ export function chartLayers(theme = 'day', off = []) {
 
   // buoys, beacons, lights: never hidden either
   add(OVER, 'light', 'symbol', 'aid', { minzoom: 8, filter: only(['has', 'lit']), layout: { 'icon-image': ['concat', 'sc-lit-', ['match', ['get', 'lit'], ['R', 'G', 'Y', 'W'], ['get', 'lit'], 'W']], 'icon-allow-overlap': true, 'icon-size': ZOOM(8, 0.4, 11, 0.5, 14, 1) } });
-  add(OVER, 'buoy', 'symbol', 'aid', { minzoom: 7, filter: SHOWN, layout: words({ 'icon-image': MARK_ICON, 'icon-allow-overlap': true, 'symbol-sort-key': ['case', C(['boylat', 'bcnlat', 'boysaw', 'bcnsaw', 'boyisd', 'bcnisd']), 1, 0], 'icon-size': ZOOM(7, 0.45, 11, 0.62, 13, 0.95, 16, 1.25),
+  add(OVER, 'buoy', 'symbol', 'aid', { minzoom: 7, filter: SHOWN, layout: words({ 'icon-image': MARK_ICON, 'icon-allow-overlap': true, 'icon-size': ZOOM(7, 0.45, 11, 0.62, 13, 0.95, 16, 1.25),
     'text-field': ['step', ['zoom'], '', 11.5, ['coalesce', ['get', 'no'], ''], 14, ['case', ['has', 'lab'], ['concat', ['coalesce', ['get', 'no'], ''], '\n', ['get', 'lab']], ['coalesce', ['get', 'no'], '']]],
     'text-size': 13 * k.t, 'text-anchor': 'left', 'text-justify': 'left', 'text-offset': [0.75, 0.15], 'text-optional': true, 'text-line-height': 1.05 }), paint: inkOn(k.danger, 1.6) });
   return L;

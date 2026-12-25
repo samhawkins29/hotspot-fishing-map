@@ -20,7 +20,7 @@ It is a choice next to **NOAA chart**, which stays the default until Samuel says
   the drawing never depends on a danger's exact wording.
 - **Our own reef and wreck dots sit under NOAA's danger marks, lights and buoys**, so a dot never hides a mark; a wreck that is on both shows
   the NOAA mark with our color around it. The dots stay because about a quarter of our charted wrecks have no NOAA mark at that spot any more.
-  Words such as "Charted obstruction" are not written on the map (tap the dot), and our own 30, 60 and 300 ft lines are off here, NOAA's are drawn.
+  Words such as "Charted obstruction" are not written on the map (tap the dot).
 - **Text** keeps one size: depths and buoy numbers 12 to 14 px, a little bigger in Sunlight. Depth lines say "ft", so they can't pass for a depth number.
 - **Night**: white and yellow marks are dimmed, red and green are not.
 - **Depth numbers**: when two would collide the shallower one is kept. Under 7 ft is red.
