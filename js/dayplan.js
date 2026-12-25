@@ -399,6 +399,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       return `<li class="dp-stop"><div class="dp-head"><span class="dp-n">${n + 1}</span><div class="dp-title"><b>${n1}</b>${r.from != null ? `<span class="dp-time">${clock(r.from)} to ${clock(r.to)}</span>` : ''}</div></div>
         <p>${esc(cap(where(s)))}</p>
         <p class="tp-facts">${nm(r.legNm)} ${n ? 'from the last stop' : 'run'}${r.runMin != null ? `, about ${span(r.runMin)}` : ''} · ${esc(factsOf(s))}</p>
+        ${s.auto && s.score < 75 ? `<p class="tp-gear dp-fair">Nothing very good in reach this month with the newest water data. This is the best we found: ${s.score}.</p>` : ''}
         <p class="dp-when">${esc(best)}</p>
         ${newer ? `<p class="tp-gear">Newer water data now points ${esc(placeOf(newer))}. <button type="button" class="tp-btn" data-dp-spot="${esc(id)}" data-n="0" data-auto="1">Use the new spot</button></p>` : ''}
         ${keepHTML(id, s)}

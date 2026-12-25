@@ -137,6 +137,10 @@ score. Each spot, fish and ramp says why it goes ahead of the next one (`whyFirs
 (the farthest run for each kind of fish, your boat's range) still decide what is in reach, and the fish picked for a day must leave as much
 fishing as running ([DAY-PLAN.md](DAY-PLAN.md)). `CLOSE` = 0 would always put the best score first.
 
+**Just past the screen.** Top spots ranks only the water in its view. When water up to 20 nm past the edge scores more than 3 points higher than anything in
+view, and a boat can get there, the card says how good it is, how far and which way, with **Show me** (`betterPast` in `js/topspots.js`). It never looks
+farther, and not at all when the view is more than 4 degrees tall. The 20 nm is Samuel's range (10 to 20 nm), not a measured number.
+
 **When is a longer run worth it?** SERFS traps, six reef fish, eight ports. Every spot scoring 75 or more against every lower-scored spot at least 10 nm closer,
 with survey catches from before the test years in the score. 95% ranges are from resampling six-mile squares:
 
