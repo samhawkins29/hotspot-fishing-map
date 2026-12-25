@@ -34,7 +34,7 @@ function arrowImage() {
 export function initGulfStream(map, opts = {}) {
   const base = opts.base || 'data/sat/';
   const saved = (() => { try { return JSON.parse(localStorage.getItem('hotspot.gulfstream.v1')) || {}; } catch { return {}; } })();
-  const state = { on: saved.on ?? true, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, info: null };
+  const state = { on: saved.on ?? false, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, info: null };
   let arrows = true;
   const save = () => { try { localStorage.setItem('hotspot.gulfstream.v1', JSON.stringify({ on: state.on, opacity: state.opacity })); } catch { /* full */ } };
 
