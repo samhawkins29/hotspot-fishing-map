@@ -1,5 +1,6 @@
 // Bottom temperature: the file, the tap card and the layer switch. node dev/bottomtemp-check.mjs [--root dir] [--shots dir]
 // First the reading rules on a made-up grid, then the app in a browser with a made-up file. Needs Playwright.
+import { pressMap } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -72,7 +73,7 @@ async function run(name, viewport) {
   const unfold = async () => { for (const id of ['water', 'map']) { const h = page.locator(`.sp-section[data-sid="${id}"] .sp-head[aria-expanded="false"]`); if (await h.count()) await h.click(); } }; // these groups start folded
   const box = () => page.locator('#layers-panel .sp-item[data-id="bottomtemp"] input[type=checkbox]').first();
   const sstBox = () => page.locator('#layers-panel .sp-item[data-id="sst"] input[type=checkbox]').first();
-  await page.click('#btn-layers'); await unfold();
+  await pressMap(page, 'btn-layers'); await unfold();
   await box().check();
   ok(await vis('bottom-temp', true) && !(await vis('sat-sst')) && !(await sstBox().isChecked()), `${name}: on shows it and hides the surface temp`);
   await page.locator('#layers-panel .sp-item[data-id="bottomtemp"] .sp-more').click();
@@ -87,7 +88,7 @@ async function run(name, viewport) {
   await page.waitForSelector('#info-sheet:not([hidden]) .kv');
   if (!real) ok(/Cold water on the bottom/.test(await page.locator('#info-sheet').innerText()), `${name}: cold water note works with the surface temp off`);
   await page.click('#info-sheet .close-btn');
-  await page.click('#btn-layers'); await unfold();
+  await pressMap(page, 'btn-layers'); await unfold();
   await box().uncheck();
   await page.waitForFunction(() => { const m = window.hotspot.map; return m.getLayer('sat-sst') && m.getLayoutProperty('sat-sst', 'visibility') !== 'none'; }, null, { timeout: 10000 }).catch(() => {});
   ok(!(await vis('bottom-temp')) && await vis('sat-sst', true), `${name}: off puts the surface temp back, even after a restart`);
@@ -98,14 +99,14 @@ async function run(name, viewport) {
   // surface temp on, a view that turns it off, bottom temp on, view off: never both color layers
   const before = await page.evaluate(() => localStorage.getItem('hotspot.views.active.v1'));
   const reefView = async () => {
-    await page.click('#btn-views');
+    await pressMap(page, 'btn-views');
     await page.locator('.vw-card:has-text("Bottom fish the reefs"), button:has-text("Bottom fish the reefs")').first().click();
     await page.waitForFunction((b) => localStorage.getItem('hotspot.views.active.v1') !== b, before).catch(() => {});
     await page.waitForTimeout(1500);
     await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((b) => b.offsetParent && b.click()));
   };
   await reefView();
-  await page.click('#btn-layers'); await unfold(); await box().check(); await page.click('#layers-panel .close-btn');
+  await pressMap(page, 'btn-layers'); await unfold(); await box().check(); await page.click('#layers-panel .close-btn');
   const wasOn = await vis('bottom-temp', true);
   await reefView();
   ok(wasOn && await vis('sat-sst', true) && !(await vis('bottom-temp')), `${name}: turning a view off never leaves both on`);

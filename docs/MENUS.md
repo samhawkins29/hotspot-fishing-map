@@ -14,6 +14,7 @@ split in two, and every row now has one home. The question each button answers:
 | Views | Set it all up for me | One-tap setups per kind of fishing, my saved views |
 | **Plan** | What do I do **before I go**? | **Plan my trip** on top (it says what is planned); Weather and tides, Fish to target now, Boat checklist, Float plan, Rigs, Fishing piers; under **More**: Tides and solunar, Best ramp, Long trip, Download this area, Guides |
 | **Tools** | What do I use **on the water**? | Man overboard (always first), Fish on!, Trolling route, Measure distance, Follow me, Anchor alarm, Fishing rules |
+| **Map** (phones only) | The three above behind one button | Layers, Views and Maps as three tabs over the bar; it opens the one used last |
 | Pins and + | My own shortcuts | Up to 8 fish, layers, views or rows |
 | Me | What have I saved? | My spots, My catches, My map views, Load waypoints, pins, Install the app |
 | Settings (gear, top right) | How does the app look and work? | Day / Night / Sunlight, GPS, Keep screen on, Helpful notes, Safety note, tips, terms |
@@ -28,7 +29,8 @@ split in two, and every row now has one home. The question each button answers:
 - **The inlet you picked is where you are.** Weather, tides, piers and the map on opening use it (`pickedInlet()`), GPS first; each has a way back to the middle of the map.
 - Every menu has its name and an X at the top. Tapping the map or the same button again also closes it.
 - One icon per meaning (js/icons.js). No colored emoji in the menus.
-- On a phone the bar runs along the bottom; "+ Pin" is in Me there, because the seven buttons fill the bar.
+- On a phone the bar runs along the bottom; "+ Pin" is in Me there, because the five buttons fill the bar: Search, Map, Plan, Tools, Me (`js/map-tabs.js`).
+- In a browser check, open Maps, Layers or Views with `pressMap()` from `dev/map-button.mjs`; it works on every screen.
 
 ## Adding a row
 

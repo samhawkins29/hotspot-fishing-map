@@ -42,7 +42,8 @@ export function initA11y() {
     // the row in a menu that has closed: go to the button of that menu instead
     const menu = back?.closest?.('.tools-menu');
     const to = shown(back) ? back : menu ? document.querySelector(`[aria-controls="${menu.id}"]`) : null;
-    if (shown(to)) to.focus({ preventScroll: true });
+    const go = [to, document.getElementById('btn-map')].find(shown); // phones: Maps, Layers and Views share one button
+    if (to && go) go.focus({ preventScroll: true });
   }
   let queued = false;
   function check() {
