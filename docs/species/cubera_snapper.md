@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Deep wrecks and ledges. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Deep wrecks and ledges. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - The app: Sticks close to bottom structure such as sunken ships, ledges, coral reef and concrete rubble and bridge spans; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 
 ### Depth
@@ -39,12 +39,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Fish. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
-- Fish: nothing else was in the 11 stomachs looked at (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Fish. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
+- Fish: nothing else was in the 11 stomachs looked at (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
-- Little tracking data. Gathers at spawning sites in summer. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Little tracking data. Gathers at spawning sites in summer. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ## What to look for
 
@@ -82,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 

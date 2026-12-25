@@ -40,7 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - all year. ECF: Steady all year. No month stood out in both halves of the longline record. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Sep-Nov. SE, KEYS: A little better: longline catch per hook was up by a fifth to a third, and day trips report the most fish. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A; [Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
 - Jan. SE, KEYS: Night trips report the most fish in January. ([Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
-- Dec-Feb. SE, KEYS: Captains fish them all year and rate winter excellent. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
+- Dec-Feb. SE, KEYS: A captain fishes them all year and calls winter excellent. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
 - Mar-Aug. SE, KEYS: Here all year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - all year. PAN, SW: No clear best month over the 900-1,800 ft slope. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Tip, KEYS: 1,400-1,800 ft along steep canyons and shelf flats. ([Capt. Nick Stanczyk](https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/) A)
@@ -93,10 +93,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Day: one bait to the bottom in 1,200-1,800 ft, then up 50-100 ft. Watch the rod tip for a small tap. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A; [Cody (Real Guides)](https://www.youtube.com/watch?v=K68lykSiJXM) A)
+- Day: one bait to the bottom in 1,600-1,800 ft, then up 50-100 ft. Watch the rod tip for a small tap. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A; [Cody (Real Guides)](https://www.youtube.com/watch?v=K68lykSiJXM) A)
 - Night: drift 1,000-1,800 ft with baits spread from about 100 to 400 ft down. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) B)
 - Dead bait does nearly all the work: about 9 in 10 fish reported off south Florida, day and night. ([Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
-- Tough baits hold up to the bill: bonito belly, mahi belly or a big squid under an octopus skirt. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
+- Tough baits hold up to the bill: bonito belly or mahi belly. Squid is popular too. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
 - PAN: The current is lighter than the Gulf Stream, so a captain gets down on 12 lb, breaks it off and fishes 2-3 lb. ([Capt. Adam Peeples](https://www.saltwatersportsman.com/?p=69333) C)
 - If it's slow: SE: Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) C)
 - Tip, KEYS: Watch the rod tips. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) B)

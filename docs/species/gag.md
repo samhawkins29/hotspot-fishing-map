@@ -77,8 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - Aug-Sep. PAN: Live bait on 6 ft or more of 100 lb leader. You have about 5 seconds to turn one before it holes up. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
-- Jan. PAN: In winter a captain trolls big diving plugs 100 ft back, bumping bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
-- Oct-Nov. PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Jan. PAN: In winter a captain trolls the shallows for grouper with big diving plugs, 100 ft back and bumping bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - ECF: Big live bait on the bottom, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - KEYS: A live pinfish on the bottom off the bow while the crew chums yellowtail from the stern. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
 - If it's slow: BIGBEND, SW: When the bite stops, move, but not far. Swap a tired bait for a lively one. ([Florida](https://www.floridasportsman.com/editorial/florida-fall-fishing-for-shallow-water-grouper/396971) C)

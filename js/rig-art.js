@@ -245,7 +245,7 @@ function drawPart(p, ctx) {
       if (/jig ?head|jighead/.test(L)) {
         const r = 8 * s;
         const plastic = /plastic|paddle|grub|twister|curly/.test(L) ? `<path ${C('plastic')} d="M-4 ${7 + 2 * r} C-6 ${2 * r + 20} -5 ${2 * r + 34} -1 ${2 * r + 42} L6 ${2 * r + 54} L-8 ${2 * r + 52} L-4 ${2 * r + 42} C-9 ${2 * r + 32} -9 ${2 * r + 18} -4 ${7 + 2 * r} Z"/>` : '';
-        return { h: 2 * r + (plastic ? 58 : 34), svg: `${eye(0, 3.5)}<g ${C('hook')} transform="translate(0 ${2 * r - 2})">${hookPath('j', 0.9)}</g>${plastic}<circle ${C('jig')} cx="0" cy="${7 + r}" r="${r}"/><circle ${C('bait-eye')} cx="${r * 0.35}" cy="${5 + r}" r="1.8"/>` };
+        return { h: 2 * r + (plastic ? 58 : 34), svg: `${eye(0, 3.5)}<g ${C('hook')} transform="translate(0 ${2 * r - 2})">${hookPath(/circle/.test(L) ? 'circle' : 'j', 0.9)}</g>${plastic}<circle ${C('jig')} cx="0" cy="${7 + r}" r="${r}"/><circle ${C('bait-eye')} cx="${r * 0.35}" cy="${5 + r}" r="1.8"/>` };
       }
       if (/bucktail/.test(L)) {
         const r = 8 * s; let hair = ''; for (let i = -3; i <= 3; i++) hair += `<path ${C('hair')} fill="none" d="M${i * 2} ${7 + 2 * r} q${i * 2} 14 ${i * 3} 30"/>`;
