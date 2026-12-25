@@ -252,7 +252,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning months Feb-Mar -> Jan-Apr (text only). Why: FWRI saw active spawning Feb 1-Apr 18 at 230-330 ft; SC DNR gives Atlantic Jan-Apr.
 - 2026-12-21 [#75](https://github.com/samhawkins29/hotspot-fishing-map/pull/75) **(PR open, not live yet)**: ECF season 0.5 -> 0.6 all year (same as NE), so gag off Canaveral and Fort Pierce lose the Uncommon here badge. Why: SEDAR 71-WP05 puts east Florida far above every other South Atlantic state for gag recreational landings; NOAA notes gag spawning aggregations on the Oculina reefs from Fort Pierce to Cape Canaveral. Month shape is an estimate.
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend scores now use NOAA reef camera catches. Rank at hidden stations 0.52 -> 0.60 and 0.48 -> 0.60.
-- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131) **(PR open, not live yet)**: SW season: Apr 0.8 -> 0.65, May 0.8 -> 0.6, Jun 0.8 -> 0.6, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Sep 0.8 -> 0.6, Oct 0.8 -> 0.7. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SW season: Apr 0.8 -> 0.65, May 0.8 -> 0.6, Jun 0.8 -> 0.6, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Sep 0.8 -> 0.6, Oct 0.8 -> 0.7. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 

@@ -247,7 +247,7 @@ NE: peak Jan, Feb, Mar, Nov, Dec; shown 12/12 months; ECF: peak none; shown 12/1
 - 2026-12-21 [#gaps-2026-12-21](https://github.com/samhawkins29/hotspot-fishing-map/pull/gaps-2026-12-21) **(PR open, not live yet)**: Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best depth 45-160 -> 45-70 ft (15-300). Why: SERFS traps caught them on most sets at 60-75 ft but under 10% of sets at 135-180 ft; on held-back 2021-22 sites the rank went 0.57 -> 0.87.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.87 -> 0.96; East-central 0.55 -> 0.80. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
-- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131) **(PR open, not live yet)**: NE season: Apr 1 -> 0.65, May 1 -> 0.65, Jun 1 -> 0.65, Jul 1 -> 0.65, Aug 1 -> 0.65, Sep 1 -> 0.65, Oct 1 -> 0.65, Nov 1 -> 0.85, Dec 1 -> 0.9. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): NE season: Apr 1 -> 0.65, May 1 -> 0.65, Jun 1 -> 0.65, Jul 1 -> 0.65, Aug 1 -> 0.65, Sep 1 -> 0.65, Oct 1 -> 0.65, Nov 1 -> 0.85, Dec 1 -> 0.9. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 

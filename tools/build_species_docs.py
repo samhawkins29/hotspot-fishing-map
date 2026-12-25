@@ -401,7 +401,7 @@ def captain_seasons():
         for r, x in areas.items():
             diff = [f"{MONTH_NAMES[m]} {a:g} -> {b:g}" for m, (a, b) in enumerate(zip(x["was"], x["now"])) if a != b]
             if diff:
-                out.setdefault(f, []).append(("2026-12-25", 131, "open", f"{r} season: {', '.join(diff)}. Why: captains' best months beat the app's in NOAA dockside interviews, "
+                out.setdefault(f, []).append(("2026-12-25", 131, "merged", f"{r} season: {', '.join(diff)}. Why: captains' best months beat the app's in NOAA dockside interviews, "
                                               "in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md)."))
     return out
 
