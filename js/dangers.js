@@ -47,30 +47,38 @@ export function dangersNear(list, at, depthFt, extraNM = 0) {
   return near.sort((a, b) => (a.ft ?? SHALLOW_FT) - (b.ft ?? SHALLOW_FT) || a.yards - b.yards);
 }
 
-/** A short line for the position box: the worst charted danger near you, '' when there is none. accuracyM: how sure the GPS is. */
+/** The marks to name: the worst, and when that one has no charted depth, the shallowest one that does. */
+export function dangersToName(near) {
+  const known = near[0]?.ft === null && near.find((n) => n.ft !== null); // in order, so the first is the shallowest
+  return known ? [near[0], known] : near.slice(0, 1);
+}
+
+/** Short lines for the position box, one or two, none when nothing stands up near you. accuracyM: how sure the GPS is. */
 export function dangerNow(at, depthFt, accuracyM = 0) {
   if (!marks) {
     if (!loading && Date.now() - failed > 30000) load().catch(() => {});
-    return failed ? 'Charted wrecks not loaded' : '';
+    return failed ? ['Charted wrecks not loaded'] : [];
   }
   const rough = accuracyM > 50;
-  const [near] = dangersNear(marks, at, depthFt, rough ? Math.min(accuracyM, 1000) / 1852 : 0);
-  if (!near) return '';
-  const { kind, ft, yards } = near, name = kind[0].toUpperCase() + kind.slice(1);
-  const where = rough ? 'near' : yards < 30 ? 'here' : `${yards} yd`;
-  const over = ft == null ? 'depth unknown' : ft === 0 ? 'at the surface' : kind === 'fish haven' ? `${ft} ft minimum` : `${ft} ft over it`;
-  return `${name} ${where} · ${over}`;
+  return dangersToName(dangersNear(marks, at, depthFt, rough ? Math.min(accuracyM, 1000) / 1852 : 0)).map(({ kind, ft, yards }) => {
+    const where = rough ? 'near' : yards < 30 ? 'here' : `${yards} yd`;
+    const over = ft == null ? 'depth unknown' : ft === 0 ? 'at the surface' : kind === 'fish haven' ? `${ft} ft minimum` : `${ft} ft over it`;
+    return `${kind[0].toUpperCase() + kind.slice(1)} ${where} · ${over}`;
+  });
+}
+
+function sentence({ kind, ft, yards }) {
+  const where = yards < 30 ? 'right here' : `about ${yards} yards away`;
+  const over = ft == null ? 'NOAA\'s chart gives no depth over it, so it may stand high' : ft === 0 ? 'at the surface or dry at low tide' : `only ${ft} ft of water over it at low tide`;
+  // a fish haven's figure is the least depth allowed over the whole area, not a measured top
+  const says = kind === 'fish haven' ? (ft ? `parts can stand as high as ${ft} ft below the surface at low tide, NOAA's minimum for the area` : 'parts can reach the surface at low tide') : over;
+  return `Charted ${kind} ${where}: ${says}.`;
 }
 
 /** One plain line for the card, '' when nothing stands up near the spot. Safety text: never a help note. */
 export async function dangerHTML(at, depthFt) {
   await load();
-  const near = dangersNear(marks, at, depthFt);
-  if (!near.length) return '';
-  const { kind, ft, yards } = near[0], more = near.length - 1;
-  const where = yards < 30 ? 'right here' : `about ${yards} yards away`;
-  const over = ft == null ? 'NOAA\'s chart gives no depth over it, so it may stand high' : ft === 0 ? 'at the surface or dry at low tide' : `only ${ft} ft of water over it at low tide`;
-  // a fish haven's figure is the least depth allowed over the whole area, not a measured top
-  const says = kind === 'fish haven' ? (ft ? `parts can stand as high as ${ft} ft below the surface at low tide, NOAA's minimum for the area` : 'parts can reach the surface at low tide') : over;
-  return `<p class="hs-small depth-danger">Charted ${kind} ${where}: ${says}.${more ? ` ${more} more within 200 yards.` : ''}</p>`;
+  const near = dangersNear(marks, at, depthFt), named = dangersToName(near), more = near.length - named.length;
+  if (!named.length) return '';
+  return `<p class="hs-small depth-danger">${named.map(sentence).join(' ')}${more ? ` ${more} more within 200 yards.` : ''}</p>`;
 }

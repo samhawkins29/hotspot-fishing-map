@@ -17,7 +17,7 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.once('listening', r));
 const URL0 = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
-const FLAT = [-81.0608, 30.3508], WRECK = [-82.94783, 27.9773], OBSTR = [-86.4224, 30.3142], HAVEN = [-80.0490, 26.8951];
+const FLAT = [-81.0608, 30.3508], WRECK = [-82.94783, 27.9773], OBSTR = [-86.4224, 30.3142], HAVEN = [-80.0490, 26.8951], BOTH = [-85.6069, 30.1035]; // BOTH: one with no charted depth, and known ones
 
 async function open(at, size, big, before) {
   const c = await browser.newContext({ serviceWorkers: 'block', viewport: size, deviceScaleFactor: 2, permissions: ['geolocation'], geolocation: { longitude: at[0], latitude: at[1], accuracy: 5 } });
@@ -32,7 +32,7 @@ async function open(at, size, big, before) {
   const go = async ([lon, lat], accuracy = 5) => { // a boat reports every second or so: send the same place a few times
     for (let n = 0; n < 6; n++) { await c.setGeolocation({ longitude: lon + n * 1e-7, latitude: lat, accuracy }); await page.waitForTimeout(400); }
     await page.waitForSelector('.ro-nav', { timeout: 20000 }); // the first fix can take a while on a busy machine
-    return page.evaluate(() => ({ nav: document.querySelector('.ro-nav')?.textContent || '', danger: document.querySelector('.ro-danger')?.textContent || '' }));
+    return page.evaluate(() => ({ nav: document.querySelector('.ro-nav')?.textContent || '', danger: [...document.querySelectorAll('.ro-danger')].map((e) => e.textContent).join(' + ') }));
   };
   return { c, page, errors, go };
 }
@@ -41,15 +41,15 @@ async function run(name, size, big) {
   const { c, page, errors, go } = await open(FLAT, size, big);
   const flat = await go(FLAT);
   ok(/~\d+ ft/.test(flat.nav) && !flat.danger, `${name}: open water: ${flat.nav}, no warning`);
-  for (const [at, want] of [[WRECK, /^⚠ Wreck here · 5 ft over it$/], [OBSTR, /^⚠ Obstruction .*· 2 ft over it$/], [HAVEN, /^⚠ Fish haven here · 6 ft minimum$/]]) {
+  for (const [at, want] of [[WRECK, /^⚠ Wreck here · 5 ft over it$/], [OBSTR, /^⚠ Obstruction .*· 2 ft over it$/], [HAVEN, /^⚠ Fish haven here · 6 ft minimum$/], [BOTH, /^⚠ \w+ .*· depth unknown \+ ⚠ \w+ .*· \d+ ft over it$/]]) {
     const r = await go(at);
     ok(want.test(r.danger), `${name}: ${r.nav} | ${r.danger}`);
-    if (SHOTS && at === WRECK) await page.screenshot({ path: join(SHOTS, `position-box-${name}.png`) });
+    if (SHOTS && (at === WRECK || at === BOTH)) await page.screenshot({ path: join(SHOTS, `position-box-${at === BOTH ? 'two-' : ''}${name}.png`) });
   }
   ok(/ near · /.test((await go(WRECK, 200)).danger), `${name}: a rough GPS fix says "near", not a distance`);
   // with Go To on: box, its bar and the man overboard button apart, all on the screen
-  await go(OBSTR);
-  await page.evaluate(([x, y]) => { const m = window.hotspot.map; m.jumpTo({ center: [x, y], zoom: 12 }); const pt = m.project([x, y]); m.fire('click', { point: pt, lngLat: m.unproject(pt), originalEvent: new MouseEvent('click') }); }, [-86.40, 30.30]);
+  await go(BOTH); // two warning lines, the tallest the box gets
+  await page.evaluate(([x, y]) => { const m = window.hotspot.map; m.jumpTo({ center: [x, y], zoom: 12 }); const pt = m.project([x, y]); m.fire('click', { point: pt, lngLat: m.unproject(pt), originalEvent: new MouseEvent('click') }); }, [-85.62, 30.09]);
   await page.locator('#info-sheet button:has-text("Go to")').first().click({ timeout: 15000 });
   await page.waitForTimeout(700);
   const bad = await page.evaluate(() => {
