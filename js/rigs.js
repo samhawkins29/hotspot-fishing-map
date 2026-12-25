@@ -91,7 +91,7 @@ export function initRigs({ hotspots, onTripPrep } = {}) {
       ${body}
       ${compareHTML(cmp).replace('<details class="tp-cmp" open>', '<details class="tp-cmp">')}
       ${knots.length ? `<details class="gd-sec rg-group" data-rg-kind="knots"${openKinds.has('knots') ? ' open' : ''}><summary>Knots, step by step<span class="rg-n">${knots.length}</span></summary><div class="gd-sec-body">${knots.map((k) => knotGuideHTML(k)).join('')}</div></details>` : ''}
-      <p><button type="button" class="gd-link" data-rg-trip>Plan the whole trip in Trip prep ›</button></p>
+      <p><button type="button" class="gd-link" data-rg-trip>Plan the whole trip ›</button></p>
       <p class="gd-muted">A fish that isn't in the list has no published rig we could find yet. Rigs and sizes are a starting point from the sources listed on each one. Captains named on a rig have not reviewed or endorsed this app. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = top;
   }

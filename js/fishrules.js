@@ -147,16 +147,21 @@ export function rulesStatus(id, region) {
   return st.some((x) => x === 'closed' || x === 'open') ? 'mixed' : null;
 }
 
+/** Today's answer as a small label: open, closed, or read NOAA first ('' when unknown). onlyStop: '' when it is simply open. */
+export function rulesChip(id, region, { onlyStop = false } = {}) {
+  const st = rulesStatus(id, region);
+  if (st === 'closed') return '<span class="hs-closed">Closed now: release only</span>';
+  if (st === 'mixed') return '<span class="hs-closed">State and federal waters differ</span>';
+  if (st === 'open' && keepAt(id, region, false) === 'check') return '<span class="hs-closed">Read NOAA\'s terms first</span>';
+  return st === 'open' && !onlyStop ? '<span class="hs-open">Open now</span>' : '';
+}
+
 // The rules block folded under one line that still says open or closed today (fish tap cards).
 // The confirm-with-FWC line stays outside, on the card.
 export function rulesFold(id, region) {
   const body = rulesBlock(id, region);
   if (!body) return '';
-  const st = rulesStatus(id, region);
-  const chip = st === 'closed' ? '<span class="hs-closed">Closed now: release only</span>'
-    : st === 'open' ? '<span class="hs-open">Open now</span>'
-      : st === 'mixed' ? '<span class="hs-closed">State and federal waters differ</span>' : '';
-  return `<details class="hs-more hs-rules-fold"><summary>Rules: size, bag, season ${chip}</summary>${body}</details>`;
+  return `<details class="more hs-rules-fold"><summary>Rules: size, bag, season ${rulesChip(id, region)}</summary><div class="more-body">${body}</div></details>`;
 }
 
 // HTML block for a species card. region = app region id (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) or null.
@@ -192,7 +197,7 @@ export function rulesBlock(id, region) {
   }
   const fedRows = coast ? (rec.federal?.[coast] || []) : Object.values(rec.federal || {}).flat();
   if (more.length || fedRows.length) {
-    h += '<details class="hs-more"><summary>Other areas and federal closures</summary>';
+    h += '<details class="more more-sub"><summary>Other areas and federal closures</summary>';
     for (const p of more) h += `<div class="fr-place">${esc(p.label || p.coasts.map((c) => (c === 'gulf' ? 'Gulf' : 'Atlantic')).join(' and '))}</div>` + placeHTML(p, false);
     for (const f of fedRows) h += `<div class="fr-place">Federal waters, NOAA closures: ${esc(f.species)}</div>` + lines('Closed', [f.recreational || 'none listed']);
     h += '</details>';

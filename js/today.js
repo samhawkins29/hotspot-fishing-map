@@ -1,4 +1,4 @@
-// Today card (Plan > Today; also once a day on the first open): NWS marine forecast for the zone at the
+// Weather and tides (Plan > Weather and tides; once a day a one-line bar on the map opens it): NWS marine forecast for the zone at the
 // map center, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call
 // ("Go", "Think twice", "Stay in") with the reason. The call is a rough guide, not a safety decision.
 //
@@ -6,7 +6,7 @@
 // card shows the cached copy with its age ("Forecast from 6 h ago, no signal"). With no cached forecast at
 // all it says plainly that the forecast needs a signal.
 //
-// const today = initToday({ map, getManifest });  today.open(); today.maybeShowDaily(); today.close()
+// const today = initToday({ map, getManifest });  today.open(); today.dailyBar(); today.close()
 import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS } from './forecast.js';
 import { windText, tideText, distNM } from './conditions.js';
 import { moonPhase, nextMoon } from './moon.js';
@@ -52,20 +52,19 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
   sheet.id = 'today-sheet';
   sheet.className = 'sheet onw-sheet today-sheet';
   sheet.hidden = true;
-  sheet.setAttribute('aria-label', 'Today');
+  sheet.setAttribute('aria-label', 'Weather and tides');
   document.body.appendChild(sheet);
-  let adjustOpen = false, textOpen = false, moreOpen = false;
+  const folds = new Set(); // what you opened (data-td-fold) stays open when the card is drawn again
+  const FIRST = 3; // forecast periods shown before "See more"
 
-  async function render() {
+  /** Forecast, alerts, buoy and the small-boat call for where you are (GPS on) or the middle of the map. */
+  async function here() {
     // use your GPS spot when GPS is on and fresh, else the map center (and say so)
     const me = gpsOn() ? getMyPosition() : null;
     const useMe = !!(me && Number.isFinite(me.lat) && Number.isFinite(me.lon));
     const c = map.getCenter();
     const lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
     const [fc, wind, tides, outlook] = await Promise.all([load('forecast_latest.json'), load('wind_latest.json'), load('tides_latest.json'), load('outlook_latest.json')]);
-    let manifest = getManifest();
-    if (!manifest) manifest = await load('manifest.json');
-    const online = navigator.onLine !== false;
     const L = limits(userLimits());
     const hit = pickZone(fc, lat, lon);
     const zone = hit?.zone;
@@ -77,14 +76,25 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const periods = datePeriods(zone?.periods, issued); // the ones not over yet
     const call = goCall({ periods, alerts, buoy, user: userLimits(),
       ageH: Number.isFinite(fcAgeH) ? fcAgeH : 0, alertsKnown: !zone || fc?.alerts != null });
+    return { useMe, lat, lon, fc, wind, tides, outlook, L, hit, zone, alerts, issued, fcAgeH, periods, call };
+  }
 
-    let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>☀ Today</h2>`;
+  async function render() {
+    const { useMe, lat, lon, fc, wind, tides, outlook, L, hit, zone, alerts, issued, fcAgeH, periods, call } = await here();
+    let manifest = getManifest();
+    if (!manifest) manifest = await load('manifest.json');
+    const online = navigator.onLine !== false;
+
+    // behind "See more": later days, the full text, the model days, moon, go numbers
+    let more = '';
+    const sub = (id, title, body) => `<details class="more more-sub" data-td-fold="${id}"${folds.has(id) ? ' open' : ''}><summary>${title}</summary><div class="more-body">${body}</div></details>`;
+    let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>☀ Weather and tides</h2>`;
     h += `<p class="small muted td-where">${useMe ? 'For the water where you are (GPS).' : 'For the water at the map center. Turn on GPS to use where you are.'}</p>`;
-    h += '<p class="small"><b>Fishing aid only. Not for navigation.</b></p>'; // the start note no longer shows every day
+    h += '<p class="small"><b>Fishing aid only. Not for navigation.</b></p>'; // also on the daily bar
     // the call
     const lvl = call.level || 'none';
     h += `<div class="td-call td-${lvl}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;
-    h += `<p class="small muted td-rough">Rough small-boat guide: go at seas ${L.goSeas} ft or less and wind ${L.goWind} kt or less; stay in at ${L.staySeas} ft, ${L.stayWind} kt or any small craft advisory. You're the captain: check the full NWS forecast and look at the water.</p>`;
+    h += '<p class="small muted td-rough">A rough small-boat guide. You\'re the captain: check the full NWS forecast and look at the water.</p>';
     // alerts
     if (alerts.length) h += alerts.map((a) => `<p class="td-alert">⚠ <b>${esc(a.event)}</b>${a.ends ? ` until ${esc(new Date(a.ends).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}` : ''}</p>`).join('');
     else if (zone && fc?.alerts === null) h += '<p class="small muted">Marine alerts could not be checked on the last update.</p>';
@@ -94,21 +104,20 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
       h += `<h3>Marine forecast <span class="small muted">${esc(name)}${hit.inside ? '' : `, nearest zone (${Math.round(hit.nm)} nm)`}</span></h3>`;
       const row = (name, date, line) => `<li><b>${esc(name)}${date ? ` <span class="td-date">${esc(date)}</span>` : ''}</b><span>${esc(line)}</span></li>`;
       if (periods.length) {
-        h += '<ul class="td-periods">' + periods.map((p) => row(p.name, p.date && dayLabel(p.date).slice(5), periodLine(parsePeriod(p.text)))).join('') + '</ul>';
-        h += `<button type="button" class="td-fold" data-act="text" aria-expanded="${textOpen}">${textOpen ? '▾' : '▸'} Full forecast text</button>`;
-        if (textOpen) h += periods.map((p) => `<p class="small"><b>${esc(p.name)}:</b> ${esc(p.text)}</p>`).join('') + `<p class="small muted">Word for word from NWS, zone ${esc(zone.id)}.</p>`;
+        const lines = periods.map((p) => row(p.name, p.date && dayLabel(p.date).slice(5), periodLine(parsePeriod(p.text))));
+        h += `<ul class="td-periods">${lines.slice(0, FIRST).join('')}</ul>`;
+        if (lines.length > FIRST) more += `<ul class="td-periods">${lines.slice(FIRST).join('')}</ul>`;
+        more += sub('text', 'Full forecast text', periods.map((p) => `<p class="small"><b>${esc(p.name)}:</b> ${esc(p.text)}</p>`).join('') + `<p class="small muted">Word for word from NWS, zone ${esc(zone.id)}.</p>`);
       } else h += '<p class="warn">Every day in the saved NWS forecast is over. Get a fresh one when you have a signal.</p>';
       const age = ageLine(issued, online);
       h += `<p class="small ${fcAgeH > FORECAST_OLD_H ? 'warn' : 'muted'}">${esc(age)}${fcAgeH > FORECAST_OLD_H ? ' This is old: check again when you have a signal.' : ''}</p>`;
       // the days after NWS forecasters stop: NOAA's own model, kept apart and folded
       const later = outlookDays(outlook, zone.id, periods.at(-1)?.date);
       if (later.length) {
-        h += `<button type="button" class="td-fold" data-act="more" aria-expanded="${moreOpen}">${moreOpen ? '▾' : '▸'} More days, to ${esc(dayLabel(later.at(-1).d))} (computer model)</button>`;
-        if (moreOpen) {
-          h += '<p class="small warn">NWS forecasters stop at about 5 days. These days come straight from NOAA\'s wave model with no forecaster checking them. Use them to spot a likely good stretch, then wait for the NWS forecast. They change a lot from day to day, and the model often reads lower than NWS.</p>';
-          h += '<ul class="td-periods td-model">' + later.map((x) => row(dayLabel(x.d), '', outlookLine(x))).join('') + '</ul>';
-          h += `<p class="small muted">6 am to 6 pm each day, at one spot in this zone.${outlook.zones[zone.id].wind_only ? ' Wind only: the model can\'t see seas in sheltered water.' : ''} NOAA GFS-Wave, run ${esc(new Date(outlook.cycle).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric' }))}.</p>`;
-        }
+        let m = '<p class="small warn">NWS forecasters stop at about 5 days. These days come straight from NOAA\'s wave model with no forecaster checking them. Use them to spot a likely good stretch, then wait for the NWS forecast. They change a lot from day to day, and the model often reads lower than NWS.</p>';
+        m += '<ul class="td-periods td-model">' + later.map((x) => row(dayLabel(x.d), '', outlookLine(x))).join('') + '</ul>';
+        m += `<p class="small muted">6 am to 6 pm each day, at one spot in this zone.${outlook.zones[zone.id].wind_only ? ' Wind only: the model can\'t see seas in sheltered water.' : ''} NOAA GFS-Wave, run ${esc(new Date(outlook.cycle).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric' }))}.</p>`;
+        more += sub('model', `More days, to ${esc(dayLabel(later.at(-1).d))} (computer model)`, m);
       }
     } else if (!fc) {
       h += `<p class="warn">No marine forecast saved on this device yet. ${online ? 'It loads with the next data update.' : NO_SIGNAL}</p>`;
@@ -125,7 +134,8 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const mp = moonPhase();
     const nf = nextMoon('full'), nn = nextMoon('new');
     const next = nf < nn ? ['full', nf] : ['new', nn];
-    rows.push(['Moon', `${mp.name}, ${Math.round(mp.lit * 100)}% lit. Next ${next[0]} moon ${next[1].toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}.`]);
+    const moonLine = `${mp.name}, ${Math.round(mp.lit * 100)}% lit. Next ${next[0]} moon ${next[1].toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}.`;
+    more += `<p><b>Moon:</b> ${esc(moonLine)}</p>`;
     const st = sstTime(manifest);
     if (st) {
       const hrs = (Date.now() - Date.parse(st)) / 3600e3;
@@ -134,19 +144,17 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     h += `<dl class="kv td-kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
     if (openTides) h += '<button type="button" class="td-fold" data-act="tides">▸ Tide table and solunar times</button>';
     // adjust
-    h += `<button type="button" class="td-fold" data-act="adjust" aria-expanded="${adjustOpen}">${adjustOpen ? '▾' : '▸'} Adjust the go numbers for your boat</button>`;
-    if (adjustOpen) {
-      h += `<div class="td-adjust">
+    more += sub('adjust', 'Set the go numbers for your boat', `<p class="small">Go at seas ${L.goSeas} ft or less and wind ${L.goWind} kt or less. Stay in at ${L.staySeas} ft, ${L.stayWind} kt or any small craft advisory.</p><div class="td-adjust">
         <div class="onw-step" role="group" aria-label="Go if seas at most"><span>Seas up to</span>
           <button type="button" class="onw-stepbtn" data-act="seas-" aria-label="Less">−</button><output>${L.goSeas} ft</output>
           <button type="button" class="onw-stepbtn" data-act="seas+" aria-label="More">+</button></div>
         <div class="onw-step" role="group" aria-label="Go if wind at most"><span>Wind up to</span>
           <button type="button" class="onw-stepbtn" data-act="wind-" aria-label="Less">−</button><output>${L.goWind} kt</output>
           <button type="button" class="onw-stepbtn" data-act="wind+" aria-label="More">+</button></div>
-        <button type="button" class="td-reset" data-act="reset">Back to ${DEFAULT_LIMITS.goSeas} ft / ${DEFAULT_LIMITS.goWind} kt</button></div>`;
-    }
+        <button type="button" class="td-reset" data-act="reset">Back to ${DEFAULT_LIMITS.goSeas} ft / ${DEFAULT_LIMITS.goWind} kt</button></div>`);
+    more += '<p class="small muted">Forecast and alerts: NOAA National Weather Service. Buoys: NOAA NDBC. Tides: NOAA CO-OPS.</p>';
     h += `<p class="small"><a href="https://www.weather.gov/marine/" target="_blank" rel="noopener">Full NWS marine forecast</a>${online ? '' : ` <span class="muted">(${esc(NO_SIGNAL)})</span>`}</p>`;
-    h += '<p class="small muted">Forecast and alerts: NOAA National Weather Service. Buoys: NOAA NDBC. Tides: NOAA CO-OPS.</p>';
+    h += `<details class="more" data-td-fold="all"${folds.has('all') ? ' open' : ''}><summary>See more</summary><div class="more-body">${more}</div></details>`;
     const top = sheet.scrollTop;
     sheet.innerHTML = h;
     sheet.scrollTop = top;
@@ -165,15 +173,16 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     if (!act) return;
     if (act === 'close') close();
     else if (act === 'tides') { close(); openTides(); }
-    else if (act === 'adjust') { adjustOpen = !adjustOpen; render(); }
-    else if (act === 'text') { textOpen = !textOpen; render(); }
-    else if (act === 'more') { moreOpen = !moreOpen; render(); }
     else if (act === 'seas-') setLimit('goSeas', -1);
     else if (act === 'seas+') setLimit('goSeas', 1);
     else if (act === 'wind-') setLimit('goWind', -5);
     else if (act === 'wind+') setLimit('goWind', 5);
     else if (act === 'reset') { try { localStorage.removeItem(LIMITS_KEY); } catch { /* ignore */ } render(); }
   });
+  sheet.addEventListener('toggle', (e) => {
+    const id = e.target.dataset?.tdFold;
+    if (id) { if (e.target.open) folds.add(id); else folds.delete(id); }
+  }, true);
   map.on('moveend', () => { if (!sheet.hidden) render(); });
   window.addEventListener('online', () => { if (!sheet.hidden) render(); });
   window.addEventListener('offline', () => { if (!sheet.hidden) render(); });
@@ -181,20 +190,36 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
   function open() {
     sheet.innerHTML = '<p class="muted">Loading today…</p>';
     sheet.hidden = false;
-    try { localStorage.setItem(SEEN_KEY, new Date().toLocaleDateString('en-CA')); } catch { /* ignore */ }
-    render().catch((e) => { console.warn('today card', e); sheet.innerHTML = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><p class="warn">Could not build the Today card.</p>`; });
+    markSeen();
+    render().catch((e) => { console.warn('today card', e); sheet.innerHTML = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><p class="warn">Could not build the weather card.</p>`; });
   }
   function close() { sheet.hidden = true; }
-  function maybeShowDaily() {
-    let seen = null;
-    try { seen = localStorage.getItem(SEEN_KEY); } catch { /* private mode */ }
-    // never on top of something already open (you got to Tides or Trip prep first)
-    const busy = [...document.querySelectorAll('.sheet')].some((s) => !s.hidden && s !== sheet);
-    if (seen !== new Date().toLocaleDateString('en-CA') && !busy) open();
+
+  // ---- once a day: the call and its reason in one line at the bottom of the map; a tap opens the rest ----
+  const bar = document.createElement('div');
+  bar.className = 'vw-toast td-bar';
+  bar.hidden = true;
+  bar.setAttribute('role', 'status');
+  document.body.appendChild(bar);
+  const today = () => new Date().toLocaleDateString('en-CA');
+  function markSeen() {
+    bar.hidden = true;
+    try { localStorage.setItem(SEEN_KEY, today()); } catch { /* storage blocked */ }
+  }
+  bar.addEventListener('click', (e) => { if (e.target.closest('.td-bar-x')) markSeen(); else open(); });
+  async function dailyBar() {
+    try { if (localStorage.getItem(SEEN_KEY) === today()) return; } catch { return; }
+    const { call, useMe } = await here().catch(() => ({}));
+    if (!sheet.hidden) return;
+    const c = call?.level ? call : { level: 'none', label: 'No forecast yet', reason: 'Check the NWS marine forecast before you go.' };
+    bar.className = `vw-toast td-bar td-${c.level}`;
+    // "Not for navigation" is here because the "I agree" note shows only once: this bar is what you see each day
+    bar.innerHTML = `<button type="button" class="td-bar-open"><b>${esc(c.label)}</b><span>${esc(c.reason)}${call?.level ? ` <small>${useMe ? 'Where you are.' : 'At the middle of the map.'}</small>` : ''}</span><small class="td-bar-nav">Fishing aid only. Not for navigation.</small></button><button type="button" class="td-bar-x" aria-label="Close">✕</button>`;
+    bar.hidden = false;
   }
   // warm the offline copy
   load('forecast_latest.json');
   load('outlook_latest.json');
 
-  return { open, close, maybeShowDaily, get isOpen() { return !sheet.hidden; }, buoyNow };
+  return { open, close, dailyBar, get isOpen() { return !sheet.hidden; }, buoyNow };
 }

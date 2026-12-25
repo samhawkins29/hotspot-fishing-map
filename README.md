@@ -98,10 +98,10 @@ sabiki and cast net how-to, keeping bait alive, which bait for your fish (with r
 
 Plan > **Rigs**: pick a fish and see every rig for it, what to tie and how, with sizes and step-by-step knots. Works offline.
 
-## Trip prep
+## Plan my trip
 
-Plan > **Trip prep**: pick the day (tomorrow by default), where you leave from and up to 4 fish (or let the app pick). Then step
-through a spot for each fish and why, a plan for the day (order, times, forecast, what to do when it's slow, miles against your
+Plan > **Plan my trip**: pick the day (tomorrow by default) and where you leave from. The app picks the fish (swap any, up to 4) and
+a spot for each. Next is a plan for the day (order, times, forecast, what to do when it's slow, miles against your
 boat's range) that fills the float plan ([docs/DAY-PLAN.md](docs/DAY-PLAN.md)), and a rundown
 of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release
 gear, gear rules and each fish's FWC/NOAA rules block, plus a pack list and a night-before list. Print or save it as a
@@ -173,18 +173,18 @@ steps on iPhone and iPad. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 
 ## On the water: Today, Go To, man overboard, anchor alarm, share by link
 
-- **Plan > Today** (also once a day when the app opens): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, every day NWS writes, about 5), a fold with NOAA's wave model for the days after that (to about 16 days, unchecked by a forecaster), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
+- **Plan > Weather and tides** (once a day a one-line call on the map opens it): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, every day NWS writes, about 5), a fold with NOAA's wave model for the days after that (to about 16 days, unchecked by a forecaster), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
 - **Plan > Tides and solunar**: today's high and low tides, a tide curve you can touch, solunar feeding times (major and minor), sun and moon, and a two-week table, for the nearest NOAA tide station or one you pick. Works offline. Solunar times are an old rule of thumb, not proven, and don't change the hot spots. Details: [docs/TIDES.md](docs/TIDES.md).
 - **Go to** on any tap card: big bar with distance, bearing, ETA and how far off the line you are, beep on arrival (0.1 nm), keeps the screen on, Stop puts GPS back.
 - **Man overboard** (red Tools row, pinnable): one tap marks your spot and time and steers you back.
 - **Anchor alarm**: set anchor here with a radius (150 ft default); beeps, buzzes and flashes red if GPS puts you outside it. Keeps the screen on.
-- **Share link** on tap cards and the trolling route card: the points ride in the link itself (no server). Opening one shows a Shared route card with Save as GPX and Go to.
+- **Share** on tap cards and the trolling route card: the points ride in the link itself (no server). Opening one shows a Shared route card with Save as GPX and Go to.
 - GPS on keeps the screen on automatically. First-run tips after "I agree" (Settings > Show tips again).
 - Details: [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md). Checks: `node dev/onwater-check.mjs`. Fishing aid only. Not for navigation.
 
 ## Catch log ("Fish on!")
 
-- **Tools > Fish on! Log a catch**, or **Log a catch here** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
+- **Tools > Fish on! Log a catch**, or **Log catch** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
 - Saved on the device (IndexedDB), works with no signal. Catches show as yellow dots on the map; tap one to see or edit it.
 - **My catches**: send the catch file to the shared Google Drive folder (Android share sheet), or save a spreadsheet (CSV) or Garmin waypoints (GPX).
 - `python3 -I tools/merge_catches.py <folder> --out <folder>` merges everyone's files and writes a hot spot check (`report.md`). Details and the record format: [docs/CATCH-LOG.md](docs/CATCH-LOG.md). Checks: `node dev/catchlog-check.mjs`.

@@ -8,6 +8,7 @@ import { initMOB } from './mob.js';
 import { initShare } from './share.js';
 import { initToday } from './today.js';
 import { showTour } from './tour.js';
+import { iconSVG } from './icons.js';
 
 export function initOnWater(ctx) {
   const $ = (s) => document.querySelector(s);
@@ -58,10 +59,11 @@ export function initOnWater(ctx) {
   $('#btn-tips')?.addEventListener('click', () => { ctx.closeAll(); showTour({ force: true }); });
 
   // ---- tap card buttons ----
-  function cardButtonsHTML({ saved = false } = {}) {
-    return `<div class="onw-card-btns"><button type="button" class="wide-btn" data-onw="spot">📌 ${saved ? 'Edit spot' : 'Save spot'}</button>` +
-      '<button type="button" class="wide-btn" data-onw="goto">➜ Go to</button>' +
-      '<button type="button" class="wide-btn" data-onw="share">🔗 Share link</button></div>';
+  // one row that stays at the bottom of the tap card while it scrolls
+  function cardButtonsHTML({ saved = false, log = false } = {}) {
+    const btn = (attrs, icon, label) => `<button type="button" ${attrs}>${iconSVG(icon)}<span>${label}</span></button>`;
+    return `<div class="onw-card-btns">${btn('class="is-primary" data-onw="goto"', 'route', 'Go to')}${btn('data-onw="spot"', 'pin', saved ? 'Edit spot' : 'Save spot')}`
+      + `${log ? btn('id="btn-catch-here"', 'fish', 'Log catch') : ''}${btn('data-onw="share"', 'upload', 'Share')}</div>`;
   }
   function wireCardButtons(root, spot) {
     root?.querySelector('[data-onw="spot"]')?.addEventListener('click', () => ctx.saveSpot(spot));
@@ -72,15 +74,15 @@ export function initOnWater(ctx) {
     root?.querySelector('[data-onw="share"]')?.addEventListener('click', () => share.shareSpot(spot));
   }
 
-  // ---- shared link in the address, first-run tips, then the daily Today card ----
+  // ---- shared link in the address, first-run tips, then the daily weather line ----
   // Opened from a shared link: show what was shared once the start screen is closed, and leave the
   // first-run tips for the next open, so cards never stack on top of each other.
   const sharedOnOpen = /share=/.test(location.hash);
   const afterSafety = (fn) => (ctx.safetyShown ? document.addEventListener('safetyclosed', fn, { once: true }) : fn());
   afterSafety(async () => {
     if (sharedOnOpen) { share.openFromHash(); return; }
-    await showTour();
-    if (!goTo.active) today.maybeShowDaily();
+    // the first time is for the tips only; the weather line starts the next time you open the app
+    if (!(await showTour()) && !goTo.active) today.dailyBar();
   });
 
   return { goTo, mob, share, today, toast, cardButtonsHTML, wireCardButtons };

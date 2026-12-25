@@ -24,7 +24,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 
 ## Safety and legal
 
-- **"Fishing aid only. Not for navigation."** on the launch ("I agree") note, in Settings > Safety note, on the Today card, the terms, the route card, every hot spot card and every GPX export. No always-on footer on the map screen (Samuel asked, Dec 20).
+- **"Fishing aid only. Not for navigation."** on the launch ("I agree") note, in Settings > Safety note, on the daily weather bar and the Weather and tides card, the terms, the route card, every hot spot card and every GPX export. No always-on footer on the map screen (Samuel asked, Dec 20).
 - **Launch note is clickwrap**: "I agree" button plus a link to `terms.html`, acceptance stored on the device (`js/safety.js`).
   It shows once, then again only when the terms change (Samuel, Dec 25): raise `TERMS_VERSION` in `js/safety.js` when `terms.html`
   changes in a way people must agree to again.

@@ -113,7 +113,7 @@ async function zoom(browser) {
   await page.context().close();
 }
 
-// "I agree" once, then only when the terms change; "Not for navigation" stays on the Today card
+// "I agree" once, then only when the terms change; "Not for navigation" stays on the daily weather bar
 async function agreeOnce(browser) {
   const page = await open(browser, 1280, 800);
   const again = async () => { await page.reload(); await page.waitForFunction(() => window.hotspot?.map, null, { timeout: 40000 }); await page.waitForTimeout(500); return page.locator('.safety-wrap').count(); };
@@ -123,8 +123,12 @@ async function agreeOnce(browser) {
   await set({ at: '2026-01-01T12:00:00Z' });
   await page.addInitScript(() => localStorage.removeItem('hotspot.today.seen'));
   ok(await again() === 0, 'agreed on an earlier day: no note');
-  await page.waitForFunction(() => { const e = document.getElementById('today-sheet'); return e && !e.hidden && e.textContent.length > 40; }, null, { timeout: 15000 });
-  ok(await page.locator('#today-sheet').getByText('Fishing aid only. Not for navigation.').isVisible(), 'the Today card still opens, with "Not for navigation"');
+  await page.waitForSelector('.td-bar', { timeout: 15000 });
+  const bar = await page.innerText('.td-bar');
+  ok(/Not for navigation/.test(bar) && /No forecast yet/.test(bar), 'the daily weather bar says "Not for navigation", with no forecast saved too');
+  await page.click('.td-bar-open');
+  ok(await page.locator('#today-sheet').getByText('Fishing aid only. Not for navigation.').isVisible(), 'and so does the card it opens');
+  await page.keyboard.press('Escape');
   await press(page, 'btn-safety'); await page.waitForTimeout(200);
   ok(await page.locator('.safety-wrap').count() === 1, 'Settings > Safety note still opens it');
   await page.click('.safety-ok');
