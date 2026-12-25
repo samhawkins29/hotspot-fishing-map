@@ -15,6 +15,8 @@ It is a choice next to **NOAA chart**, which stays the default until Samuel says
 - **Dangers, buoys and lights can't be switched off** and never give way to other marks or words. They sit on top of water temperature and
   hot spot colors. From far out (below zoom 7) they are left off, as they would only be a carpet of dots.
 - **Nothing blinks out**: a danger, buoy or light on the wider chart stays until the detailed chart shows its own.
+- **Wrecks** get the danger mark unless NOAA calls them harmless and they stay under water. NOAA's service cuts words off at 30 letters, so
+  the drawing never depends on a danger's exact wording.
 - **Depth numbers**: when two would collide the shallower one is kept. Under 7 ft is red.
 - **Switches** (Maps menu): depth numbers, zones and rules, names and bottom type. With zones off, a tap still tells you what you are in.
 - **Tap** anything: "On the chart here" says in plain words what it is, its least depth, and which zones you are inside.
@@ -82,4 +84,7 @@ python3 tools/chart/build_chart.py raw dev/sharp-chart --box=-81.43,30.37,-81.36
 
 - 28,945 buoys, beacons and lights, 25,516 dangers and 245,135 depth numbers on NOAA's best chart of each place: none missing, none
   moved more than 3 m, none deeper than NOAA says. Depth area, land and zones compared at 4,000 random spots.
+- Zooming in from zoom 8 to 16 at the 15,178 dangers and 17,579 marks of the wider charts: none goes away and comes back. (The first
+  version had 35 dangers that did; a second, separate check found it, and also wrecks above water drawn as harmless and
+  channel-split buoys with the wrong shape. All three are fixed and tested now.)
 - Not done yet: speed on a real phone and on the Tab S11.

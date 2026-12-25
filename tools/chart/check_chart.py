@@ -155,18 +155,21 @@ def merc(lon, lat):
     return (lon + 180) / 360, (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2
 
 
-DANGERS, BLINK_M = ('haz', 'haza', 'hazl'), 450
+DANGERS = ('haz', 'haza', 'hazl')
+# A thing is there from the zoom that draws it on its own spot. After that something must stay within 500 m: the detailed chart
+# often has the same thing a little to the side.
+SPOT_M, NEAR_M = 30, 500
 
 
 def shown_near(job):
-    """For one tile zoom: which map zooms (as bits) show a danger / a mark within BLINK_M of each spot."""
+    """For one tile zoom: which map zooms (as bits) show a danger / a mark within SPOT_M and within NEAR_M of each spot."""
     folder, z, spots = job
     chart, n = Chart(folder), 2 ** z
     from shapely import points
     res = {}
     for kind, pts in spots.items():
         P = points(pts)
-        r = BLINK_M / 40075016 / np.cos(np.radians(25))
+        r_spot, r = (m / 40075016 / np.cos(np.radians(27.5)) for m in (SPOT_M, NEAR_M))
         tiles = {(int(x * n) + i, int(y * n) + j) for x, y in pts for i in (-1, 0, 1) for j in (-1, 0, 1)
                  if (int((x + i * r) * n), int((y + j * r) * n)) == (int(x * n) + i, int(y * n) + j)}
         geoms, bits = [], []
@@ -181,10 +184,12 @@ def shown_near(job):
                         ring = [((x + u) / n, (y + v) / n) for u, v in part]
                         geoms.append(Polygon(ring) if typ == 3 and len(ring) > 2 else LineString(ring) if len(ring) > 1 else Point(ring[0]))
                         bits.append(b)
-        out = np.zeros(len(pts), int)
+        out = np.zeros((2, len(pts)), int)
         if geoms:
-            i, j = STRtree(geoms).query(P, 'dwithin', r)
-            np.bitwise_or.at(out, i, np.array(bits)[j])
+            tree = STRtree(geoms)
+            for row, dist in zip(out, (r_spot, r)):
+                i, j = tree.query(P, 'dwithin', dist)
+                np.bitwise_or.at(row, i, np.array(bits)[j])
         res[kind] = out
     return res
 
@@ -204,9 +209,9 @@ def blinks(folder, raw, best):
         seen = pool.map(shown_near, [(folder, z, spots) for z in range(Z, 7, -1)], chunksize=1)
     bad = 0
     for kind, names in what.items():
-        total = np.bitwise_or.reduce([s[kind] for s in seen]) if names else []
-        # a gap: some zoom without it, between two that have it
-        gone = [(w, [k for k in range(8, 17) if not b >> k & 1 and b >> k and b & ((1 << k) - 1)]) for w, b in zip(names, total)]
+        total = np.bitwise_or.reduce([s[kind] for s in seen]) if names else ([], [])
+        # a gap: a zoom with nothing near, after the thing was there and before something is there again
+        gone = [(w, [k for k in range(8, 17) if spot & ((1 << k) - 1) and not near >> k & 1 and near >> k]) for w, spot, near in zip(names, *total)]
         gone = [g for g in gone if g[1]]
         print(f'{kind}s of the wider charts: {len(names)}, {len(gone)} go away and come back while zooming', gone[:4])
         bad += len(gone)
