@@ -194,6 +194,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, Ma
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: BIGBEND 0 of 2,776 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164) **(PR open, not live yet)**: Fair at best (59) past state waters, where boats rarely catch it: SW 1 of about 3,270 boats, against 21 of about 4,020 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 
 ## Where the data lives
 

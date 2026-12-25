@@ -125,7 +125,7 @@ for _sid, _n in {"southern_flounder": ["SW"], "atlantic_croaker": ["SW"], "black
     _t = "; ".join(f"{g} {_FAR[_sid][g]['caught']} of {_FAR[_sid][g]['trips']:,} boats" for g in _n)
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", FAR_PR, "merged", f"No score past state waters where boats out there don't catch it: {_t} (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore)."))
 # Fish boats catch closer in, 2026-12-25: fair at best past state waters (tools/fish_waters_2026_12/best_water.py).
-HELD_PR = 0
+HELD_PR = 164
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fish-best-water.json"), encoding="utf-8") as _f:
     _BEST = json.load(_f)["species"]
 for _sid, _v in _BEST.items():
