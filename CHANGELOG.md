@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 10:28 PM — Depth lines no longer claim more water than NOAA's chart ([#150](https://github.com/samhawkins29/hotspot-fishing-map/pull/150))
+
+- **What:** The 30 to 600 ft depth lines are redrawn. Wherever NOAA's most detailed chart is shallower than our survey squares, the line moves to the shallow side. Near the inlets, shallower chart depths on the deep side of the 30 ft line went from 9.1% to 0.9%, and of the 60 ft line from 6.9% to 1.5%.
+- **Why:** Found Dec 25 while making the new chart easy to read: off Mayport our 30 ft line ran through water NOAA's chart has at 22 ft. The lines were averaged and smoothed over a few hundred yards, which rounds off channel edges and shoals.
+
 ### 10:25 PM — Plan my trip says why red snapper isn't picked, and links to where you declare the trip ([#146](https://github.com/samhawkins29/hotspot-fishing-map/pull/146))
 
 - **What:** A fish that is in season but left out of our picks now says why. **Red snapper** on the Atlantic side shows the last open day, that you must declare the trip with FWC before leaving the dock, a **Declare your trip** link and an **Add** button. The link is also on the red snapper card, on its stop in **My day**, in **Get ready** and in **Fishing rules**. Closed fish are folded under **Also not picked**, with the day they open.
