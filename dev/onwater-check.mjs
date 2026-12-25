@@ -91,6 +91,18 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Gale Warning' }] }).level === 'stay', 'Gale Warning: Stay in');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Marine Dense Fog Advisory' }] }).level === 'think', 'fog advisory: Think twice');
   ok(goCall({}).level === null, 'no data: no call');
+  // wordings from real NWS forecasts that once hid the high number (safety back-check, Dec 25)
+  const lvl = (text) => goCall({ periods: P(text) }).level, sea = (text) => { const p = parsePeriod(text); return [p.seasLo, p.seasHi, p.seasOcc].join(); };
+  ok(sea('Seas 2 to 3 feet, then 5 to 7 feet after midnight.') === '2,7,' && lvl('S winds 10 kt. Seas 2 to 3 feet, then 5 to 7 feet after midnight.') === 'stay', '"then 5 to 7 feet" counts: Stay in');
+  ok(sea('Seas 2 to 3 feet, except 3 to 5 feet, occasionally to 6 feet west of Cosgrove Shoal Light.') === '2,5,6', '"except" and "occasionally to" are both read');
+  ok(sea('West of Cosgrove Shoal Light, seas 3 to 5 feet, occasionally to 6 feet, building to 5 to 7 feet, occasionally to 9 feet after midnight.') === '3,7,9', 'a sentence that starts with a place is read to the end');
+  ok(lvl('S winds 10 kt. Seas 1 to 2 feet, occasionally up to 5 feet.') === 'think', '"occasionally up to 5 feet": Think twice');
+  ok(sea('Seas 1 to 2 feet in the evening, then 1 foot or less. Wave Detail: East 7 feet at 9 seconds.') === '1,2,', 'calming seas and the wave detail do not raise it');
+  ok(lvl('S winds 10 kt. Seas 2 ft. Showers and thunderstorms likely.') === 'think' && lvl('S winds 10 kt. Seas 2 ft. Some thunderstorms may be severe.') === 'think', 'thunderstorms likely or severe: Think twice');
+  const maybe = goCall({ periods: P('S winds 10 kt. Seas 2 ft. A slight chance of thunderstorms.') });
+  ok(maybe.level === 'go' && /Thunderstorms possible/.test(maybe.reason), 'a slight chance of storms: still Go, and it says so');
+  ok(!/Thunderstorms/.test(goCall({ periods: P('S winds 10 kt. Seas 2 ft. Winds and seas higher in and near thunderstorms.') }).reason), 'the standing NWS line about seas near storms is not a storm forecast');
+  ok(lvl('S winds 5 kt. Seas 1 ft. Areas of dense fog with visibility 1 NM or less.') === 'think' && lvl('S winds 5 kt. Seas 1 ft. Patchy fog.') === 'go', 'dense fog: Think twice, patchy fog: Go with a word about it');
   ok(goCall({ buoy: { windKt: 8, seasFt: 1.5 } }).level === 'think', 'buoy only makes a call, but never Go without a forecast');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alertsKnown: false }).level === 'think', 'alerts could not be checked: Think twice, not Go');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), ageH: 20 }).level === 'think', 'forecast 20 h old: Think twice, not Go');

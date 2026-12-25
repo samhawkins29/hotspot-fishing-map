@@ -11,6 +11,7 @@ import { distanceNM, bearingDeg } from './geo.js';
 import { beep } from './beep.js';
 
 export const ARRIVE_NM = 0.1;
+export const GPS_OLD_MS = 20000; // no new position for this long: say so, the numbers on the bar are old
 const R_NM = 3440.065;
 const KEY = 'hotspot.goto.v1';
 const SRC = 'goto';
@@ -52,7 +53,7 @@ export function fmtXte(x) {
 
 export function initGoTo(ctx) {
   const { map } = ctx;
-  let target = null, startPos = null, kind = 'spot', arrived = false, armed = false, off = null;
+  let target = null, startPos = null, kind = 'spot', arrived = false, armed = false, off = null, watchdog = null, lost = false, seenAt = 0;
   const bar = document.createElement('section');
   bar.id = 'goto-bar';
   bar.className = 'onw-bar';
@@ -95,9 +96,28 @@ export function initGoTo(ctx) {
     map.getSource(SRC).setData({ type: 'FeatureCollection', features: f });
   }
 
+  /** How old the position is, in ms, once it is too old to steer by (else 0). */
+  const gpsAge = () => { const me = ctx.getMyPosition(), age = me?.t ? Date.now() - Math.max(me.t, seenAt) : 0; return age > GPS_OLD_MS ? age : 0; };
+  // Nothing calls render when GPS goes quiet (tablet asleep, antenna covered, GPS off), so look every few seconds.
+  // Some devices send nothing while they sit still: ask once, and the same place again means GPS is fine.
+  function askGps() {
+    navigator.geolocation?.getCurrentPosition((p) => {
+      const me = ctx.getMyPosition();
+      if (me && distanceNM(me, { lon: p.coords.longitude, lat: p.coords.latitude }) < 0.02) seenAt = p.timestamp || Date.now();
+    }, () => { /* no answer: checkGps says so */ }, { enableHighAccuracy: true, timeout: 5000, maximumAge: 2000 });
+  }
+  function checkGps() {
+    const me = ctx.getMyPosition();
+    if (me?.t && Date.now() - Math.max(me.t, seenAt) > GPS_OLD_MS / 2) askGps();
+    const old = gpsAge() > 0;
+    if (old && !lost) beep({ n: 2 });
+    if (old || lost) { lost = old; render(); }
+  }
+
   function render() {
     if (!target) { bar.hidden = true; return; }
-    const pos = ctx.getMyPosition();
+    const pos = ctx.getMyPosition(), age = pos ? gpsAge() : 0;
+    lost = age > 0;
     const mob = kind === 'mob';
     bar.classList.toggle('is-mob', mob);
     let cells;
@@ -115,11 +135,13 @@ export function initGoTo(ctx) {
       if (armed && n.nm <= ARRIVE_NM && !arrived) { arrived = true; armed = false; beep({ n: mob ? 6 : 3 }); }
       else if (arrived && n.nm > ARRIVE_NM * 3) arrived = false; // left again: alarm again on the way back
     }
+    bar.classList.toggle('is-lost', lost);
     bar.classList.toggle('is-arrived', arrived);
     bar.innerHTML = `<div class="onw-bar-head"><span class="onw-to">${mob ? '🆘 Man overboard spot' : `➜ ${esc(target.name || 'Spot')}`}</span>` +
       `<button type="button" class="onw-stop" data-act="stop">Stop</button></div>` +
+      (lost ? `<p class="onw-lost" role="alert">No GPS for ${age < 90000 ? `${Math.round(age / 1000)} seconds` : `${Math.round(age / 60000)} minutes`}. These numbers are old: don't steer by them.</p>` : '') +
       `<div class="onw-cells">${cells}</div>` +
-      (arrived ? `<p class="onw-arrived">${mob ? 'You are at the man overboard spot. Look around you.' : 'Arrived: within 0.1 nm.'}</p>` : '') +
+      (arrived && !lost ? `<p class="onw-arrived">${mob ? 'You are at the man overboard spot. Look around you.' : 'Arrived: within 0.1 nm.'}</p>` : '') +
       '<p class="onw-foot">Fishing aid only. Not for navigation.</p>';
     draw(pos);
   }
@@ -149,6 +171,7 @@ export function initGoTo(ctx) {
       ctx.holdGPS('goto');
       ctx.holdWake('goto');
       off = ctx.onFix(render);
+      watchdog = setInterval(checkGps, 5000);
     }
     save();
     bar.hidden = false;
@@ -160,6 +183,7 @@ export function initGoTo(ctx) {
     const t = target, k = kind;
     target = null; startPos = null; arrived = false;
     off?.(); off = null;
+    clearInterval(watchdog); watchdog = null; lost = false;
     ctx.releaseGPS('goto');
     ctx.releaseWake('goto');
     save();

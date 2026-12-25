@@ -64,11 +64,11 @@ function fishHTML(data, p, month) {
   const all = Object.entries(got.pct).map(([id, pct]) => ({ id, pct, ...data.fish[id] }));
   const go = all.filter((f) => f.kind !== 'also').slice(0, MAX_FISH), also = all.filter((f) => f.kind === 'also').slice(0, 4);
   const row = (f) => {
-    const closed = f.app && ['closed', 'check'].includes(keepAt(f.app, p.region, true));
+    const closed = f.app && keepAt(f.app, p, true);
     const inside = [f.how && `<p>${esc(f.how)}${srcHTML(data, f.src)}</p>`,
       f.kind === 'shark' && '<p>Read "Sharks: read this first" below before you target one.</p>',
-      f.app && `<button type="button" class="tp-btn" data-pr-rigs="${esc(f.app)}">Rigs for this fish</button>`, f.app && rulesFold(f.app, p.region)].filter(Boolean).join('');
-    return `<details class="pr-fish"><summary><b>${esc(f.name)}</b><span class="pr-odds">${oneIn(f.pct)}</span>${closed ? '<span class="hs-closed">Release only now</span>' : ''}</summary><div class="pr-in">${inside}</div></details>`;
+      f.app && `<button type="button" class="tp-btn" data-pr-rigs="${esc(f.app)}">Rigs for this fish</button>`, f.app && rulesFold(f.app, p)].filter(Boolean).join('');
+    return `<details class="pr-fish"><summary><b>${esc(f.name)}</b><span class="pr-odds">${oneIn(f.pct)}</span>${closed === 'closed' ? '<span class="hs-closed">Release only now</span>' : closed === 'check' ? '<span class="hs-closed">Special terms</span>' : ''}</summary><div class="pr-in">${inside}</div></details>`;
   };
   const like = { kind: `${{ pier: 'piers and docks', jetty: 'jetties', bridge: 'bridges' }[p.kind]} on this kind of water`, water: 'piers, jetties and bridges on this kind of water', area: 'piers, jetties and bridges of every kind' }[got.like];
   return `<h3>What anglers catch in ${MONTHS[month - 1]}</h3>

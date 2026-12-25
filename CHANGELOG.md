@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Safety back-check: seasons turn over on the day, redfish in the lagoon, a more careful Go call
+
+- **What:** (1) Redfish from New Smyrna Beach to the Martin / Palm Beach line show **catch and release only**, as FWC says; the app said open, keep 1. Redfish, snook and trout now use the FWC region the spot is really in, which also fixes trout around Apalachicola (3 a day, closed in February; the app said 5, open all year) and Stuart. (2) Seasons open and close on their date by themselves, with no signal too, and cards say "Closes Jan 1". A trip planned for later goes by that day's season. (3) Atlantic red snapper and goliath no longer say plain "Open now": the card says what you must have first. (4) The Go call reads every sea height in the forecast ("2 to 3 feet, then 5 to 7 feet after midnight" was read as 3), and says Think twice for likely or severe thunderstorms and dense fog. (5) Go To says when GPS has stopped, instead of freezing on the last distance. (6) The float plan gives the time of an old position and warns when the times don't make sense. (7) Two captain tips no longer say a descending device or venting tool is required in Gulf federal waters; that rule ended in January 2026. The rules job also no longer stops on leap years. New `dev/season-dates-check.mjs` and `dev/season-reader-check.py`. SW v110-safety-1.
+- **Why:** Samuel (Dec 24, voice): "make sure we're back checking back checks". Each of these could get someone fined or hurt. On January 1, 12 seasons close, and the job that updates them has been running between 10:43 AM and 2:51 PM.
+
 ## 2026-12-24
 
 ### 8:18 PM — A simpler Plan menu ([#133](https://github.com/samhawkins29/hotspot-fishing-map/pull/133))

@@ -4,7 +4,7 @@
 // confirm in the FWC Fish Rules app or with FWC/NOAA, because a copy can be wrong or out of date.
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const STALE_DAYS = 3; // after this, hide open/closed badges: the dates may have moved on
+const STALE_DAYS = 3; // after this, never say "open": a quota or an emergency rule may have closed it since
 
 let data = null;
 export const fishRulesReady = fetch('data/fish-rules.json')
@@ -25,6 +25,37 @@ function ageDays() {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((today - checked) / 86400000);
 }
+
+const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => isoOf(new Date());
+
+/**
+ * Open or closed on a date. The daily job writes the answer for the day it ran, plus "ahead": the dates the answer
+ * changes by the published season dates (tools/fetch_fish_rules.py). Applying them here keeps the card right at midnight
+ * on January 1, offshore with no signal and for a trip next month. o: a place or NOAA row. key: status_state |
+ * status_federal | status. -> 'open' | 'closed' | 'unknown' | 'unset' (that season has not been announced yet).
+ */
+function on(o, key, iso) {
+  let v = o?.[key];
+  const k = key.replace('status_', '');
+  for (const a of o?.ahead || []) if (a.from <= iso && a[k]) v = a[k];
+  // no season announced for today means nobody may keep one today
+  return v === 'unset' && iso <= today() ? 'closed' : v;
+}
+
+// The FWC management region a point is in, by the lines on FWC's redfish, snook and trout pages (read 2026-12-24):
+// Lytle Ave in New Smyrna Beach, the Martin / Palm Beach line, 26 15.227 N, 27 04.727 N, State Road 64, Fred Howard Park
+// (28 09.350 N) and 84 20.800 W. Good to about a mile: rivers that belong to a neighbor region are not split out.
+export function fwcRegion(region, lon, lat) {
+  if (!Number.isFinite(lon) || !Number.isFinite(lat)) return null;
+  if (region === 'KEYS') return 'Southwest Region';
+  if (['NE', 'ECF', 'SE'].includes(region)) return lat > 29.0275 ? 'Northeast Region' : lat > 26.97 ? 'Indian River Lagoon Region' : 'Southeast Region';
+  if (!['SW', 'BIGBEND', 'PAN'].includes(region)) return null;
+  if (lat > 28.1558) return lon < -84.3467 ? 'Panhandle Region' : 'Big Bend Region';
+  return lat > 27.497 ? 'Tampa Bay Region' : lat > 27.0788 ? 'Sarasota Bay Region' : lat > 26.2538 ? 'Charlotte Harbor Region' : 'Southwest Region';
+}
+// Every function below takes the water as an app region id ('NE') or, better, a point: { region, lon, lat }.
+const waterOf = (w) => (w && typeof w === 'object' ? w : { region: w });
 
 function niceDate(iso) {
   if (!iso) return '';
@@ -47,16 +78,18 @@ export function disclaimerHTML() {
 }
 
 // Pick the rules that apply where the user tapped
-function placesFor(rec, region) {
+// main: the rules that count here. Several only when FWC splits the fish by region and there is no point to choose by.
+function placesFor(rec, water) {
+  const { region, lon, lat } = waterOf(water);
   const rc = data.region_coast?.[region];
   const coast = rc?.coast;
   const all = rec.places || [];
   if (!coast) return { main: all.slice(0, 1), more: all.slice(1) };
   let here = all.filter((p) => p.coasts.includes(coast));
   if (rec.regional) {
-    const want = rc.fwc_regions || [];
-    const hit = want.map((n) => all.find((p) => p.label === n)).find(Boolean);
-    if (hit) return { main: [hit], more: all.filter((p) => p !== hit), coast };
+    const exact = fwcRegion(region, lon, lat);
+    const hits = (exact ? [exact] : rc.fwc_regions || []).map((n) => all.find((p) => p.label === n)).filter(Boolean);
+    if (hits.length) return { main: hits, more: all.filter((p) => !hits.includes(p)), coast };
   }
   // the coast's own block first, federal-only blocks after
   here = here.sort((a, b) => (/^federal/i.test(a.label) - /^federal/i.test(b.label)) || (a.coasts.length - b.coasts.length));
@@ -82,110 +115,146 @@ function sizeLines(arr) {
   return lines('Size', v.map((x) => (NONE_RE.test(x.trim()) ? x.trim().replace(NONE_RE, 'No minimum size. ').trim() : x)));
 }
 
-function placeHTML(p, showLabel) {
+// Regions with word for word the same rules share one block
+function sameRules(places) {
+  const by = new Map();
+  for (const p of places) {
+    const k = JSON.stringify([p.size, p.bag, p.season]);
+    if (by.has(k)) by.get(k).label += `, ${p.label}`; else by.set(k, { p, label: p.label });
+  }
+  return [...by.values()];
+}
+
+function placeHTML(p, showLabel, label = p.label) {
   let h = '';
-  if (showLabel && p.label) h += `<div class="fr-place">${esc(p.label)}</div>`;
+  if (showLabel && label) h += `<div class="fr-place">${esc(label)}</div>`;
   h += sizeLines(p.size) + lines('Bag', p.bag) + lines('Season', p.season);
   return h;
 }
 
-function badge(status, where) {
+function badge(status, where, terms) {
   if (status === 'closed') return `<span class="fr-badge fr-closed">Closed now${where ? ` in ${esc(where)}` : ''}</span>`;
+  if (status === 'open' && terms) return `<span class="fr-badge fr-closed">Special terms${where ? ` in ${esc(where)}` : ''}</span>`;
   if (status === 'open') return `<span class="fr-badge fr-open">Open now${where ? ` in ${esc(where)}` : ''}</span>`;
   return '';
 }
 
-// Is keeping this fish closed today where the region is? true / false, or null when unknown
-// (no data, rules not re-checked for a few days, or a fish the rules file doesn't list).
-// Used for the short "Closed to keeping now" labels on the fish list and the Top spots card.
-export function closedNow(id, region) {
-  if (!data || ageDays() > STALE_DAYS) return null;
-  const rec = data.species?.[id];
+const isFed = (p) => /^federal/i.test(p.label);
+const fedBlocks = (rec, coast) => (coast ? (rec.places || []).filter((p) => isFed(p) && p.coasts.includes(coast)) : []);
+// One answer for the places that count: the shared one, or 'varies' when FWC's regions differ and we have no point
+function agree(rec, main, key, iso) {
+  const v = new Set((rec.regional ? main : main.slice(0, 1)).map((p) => on(p, key, iso)));
+  return v.size > 1 ? 'varies' : [...v][0];
+}
+/** Everything the short answers need, or null when the rules file is missing or doesn't list the fish. */
+function look(id, water, iso) {
+  const rec = data?.species?.[id];
   if (!rec) return null;
-  const p = placesFor(rec, region).main[0];
-  if (!p) return null;
-  // a separate federal block (the tilefish) counts too: those fish live far outside state waters
-  return p.status_state === 'closed' || p.status_federal === 'closed' || fedBlocks(rec, region).some((b) => b.status_federal === 'closed');
+  const { main, coast } = placesFor(rec, water);
+  if (!main.length) return null;
+  const noaa = coast ? rec.federal?.[coast] || [] : [];
+  return { rec, main, coast, noaa, stale: ageDays() > STALE_DAYS, state: agree(rec, main, 'status_state', iso), federal: agree(rec, main, 'status_federal', iso),
+    // a separate federal block (the tilefish) counts too: those fish live far outside state waters
+    fedShut: fedBlocks(rec, coast).some((b) => on(b, 'status_federal', iso) === 'closed'), noaaShut: noaa.some((n) => on(n, 'status', iso) === 'closed'),
+    terms: main.map((p) => p.terms).find(Boolean) };
 }
 
-const isFed = (p) => /^federal/i.test(p.label);
-const fedBlocks = (rec, region) => { const c = data.region_coast?.[region]?.coast; return c ? (rec.places || []).filter((p) => isFed(p) && p.coasts.includes(c)) : []; };
+// Is keeping this fish closed where the region is? true / false, or null when unknown (no data, rules not re-checked
+// for a few days, or a fish the rules file doesn't list). A date that is closed by the calendar stays closed however old the file is.
+// Used for the short "Closed to keeping now" labels on the fish list and the Top spots card.
+export function closedNow(id, water, iso = today()) {
+  const l = look(id, water, iso);
+  if (!l) return null;
+  if (l.state === 'closed' || l.federal === 'closed' || l.fedShut) return true;
+  return l.stale ? null : false;
+}
 
 /**
- * May this fish be kept at one spot today? 'closed' | 'check' (NOAA has special terms: read them first) | 'open' |
- * null (stale or no rules). inState = the spot is clearly inside state waters. Anywhere else a closure on either
- * side counts, because a boat in federal waters comes home through state waters.
+ * May this fish be kept at one spot today (or on iso, 'YYYY-MM-DD')? 'closed' | 'check' (special terms, or FWC's regions differ:
+ * read them first) | 'unset' (no season announced for that date yet) | 'open' | null (stale or no rules).
+ * inState = the spot is clearly inside state waters. Anywhere else a closure on either side counts, because a boat in
+ * federal waters comes home through state waters.
  */
-export function keepAt(id, region, inState) {
-  if (!data || ageDays() > STALE_DAYS) return null;
-  const rec = data.species?.[id];
-  if (!rec) return null;
-  const { main, coast } = placesFor(rec, region);
-  const p = main[0];
-  if (p?.status_state === 'closed') return 'closed';
-  const noaa = coast ? rec.federal?.[coast] || [] : [];
-  if (!inState && (p?.status_federal === 'closed' || fedBlocks(rec, region).some((b) => b.status_federal === 'closed') || noaa.some((n) => n.status === 'closed'))) return 'closed';
+export function keepAt(id, water, inState, iso = today()) {
+  const l = look(id, water, iso);
+  if (!l) return null;
+  if (l.state === 'closed' || (!inState && (l.federal === 'closed' || l.fedShut || l.noaaShut))) return 'closed';
+  if (l.stale) return null;
+  if (l.state === 'unset' || (!inState && l.federal === 'unset')) return 'unset';
+  if (l.terms || l.state === 'varies' || (!inState && l.federal === 'varies')) return 'check';
   // NOAA's table gives words instead of dates (red snapper: declared trips only), or a quota can shut it any day (bluefin)
-  if ((!inState && noaa.some((n) => n.status === 'unknown' && n.recreational)) || /closes when/i.test(rec.hms?.bag || '')) return 'check';
+  if ((!inState && l.noaa.some((n) => on(n, 'status', iso) === 'unknown' && n.recreational)) || /closes when/i.test(l.rec.hms?.bag || '')) return 'check';
   return 'open';
 }
 
 // Today's open/closed in one word, using the same badges as rulesBlock: 'open', 'closed', 'mixed'
-// (state and federal waters differ, or one is unknown) or null when stale or unknown.
-export function rulesStatus(id, region) {
-  if (!data || ageDays() > STALE_DAYS) return null;
-  const rec = data.species?.[id];
-  if (!rec) return null;
-  const { main, coast } = placesFor(rec, region);
-  const p = main[0];
-  if (!p) return null;
-  const st = [p.status_state, p.status_federal];
-  const fed = coast ? (rec.federal?.[coast] || [])[0] : null;
-  if (fed?.status === 'closed' || fedBlocks(rec, region).some((b) => b.status_federal === 'closed')) st[1] = 'closed';
+// (state and federal waters differ, or one is unknown), 'varies' (FWC's regions differ) or null when stale or unknown.
+export function rulesStatus(id, water) {
+  const l = look(id, water, today());
+  if (!l) return null;
+  const st = [l.state, l.fedShut || (l.noaa[0] && on(l.noaa[0], 'status', today()) === 'closed') ? 'closed' : l.federal];
   if (st.every((x) => x === 'closed')) return 'closed';
+  if (l.stale) return null;
+  if (st.includes('varies')) return 'varies';
   if (st.every((x) => x === 'open')) return 'open';
   return st.some((x) => x === 'closed' || x === 'open') ? 'mixed' : null;
 }
 
-/** Today's answer as a small label: open, closed, or read NOAA first ('' when unknown). onlyStop: '' when it is simply open. */
-export function rulesChip(id, region, { onlyStop = false } = {}) {
-  const st = rulesStatus(id, region);
+/** Today's answer as a small label: open, closed, or read the terms first ('' when unknown). onlyStop: '' when it is simply open. */
+export function rulesChip(id, water, { onlyStop = false } = {}) {
+  const st = rulesStatus(id, water);
   if (st === 'closed') return '<span class="hs-closed">Closed now: release only</span>';
+  if (st === 'varies') return '<span class="hs-closed">Depends on the area: read the rules</span>';
   if (st === 'mixed') return '<span class="hs-closed">State and federal waters differ</span>';
-  if (st === 'open' && keepAt(id, region, false) === 'check') return '<span class="hs-closed">Read NOAA\'s terms first</span>';
+  if (st === 'open' && keepAt(id, water, false) === 'check') return `<span class="hs-closed">${CHECK_LABEL}</span>`;
   return st === 'open' && !onlyStop ? '<span class="hs-open">Open now</span>' : '';
+}
+export const CHECK_LABEL = 'Special terms: read them first';
+
+// "Closes Jan 1" / "Opens Mar 1": the next change within SOON_DAYS, so nobody plans past the end of a season
+const SOON_DAYS = 45;
+function nextChange(p) {
+  const now = on(p, 'status_state', today()), end = isoOf(new Date(Date.now() + SOON_DAYS * 86400000));
+  const a = (p.ahead || []).find((x) => x.from > today() && x.from <= end && (x.state ?? now) !== now);
+  if (!a) return '';
+  const day = niceDate(a.from);
+  if (a.state === 'closed') return `Closes ${day}.`;
+  if (a.state === 'open') return `Opens ${day}, by the dates published so far.`;
+  return now === 'open' ? `Last day of the announced season: ${niceDate(isoOf(new Date(new Date(`${a.from}T12:00`) - 86400000)))}.` : '';
 }
 
 // The rules block folded under one line that still says open or closed today (fish tap cards).
 // The confirm-with-FWC line stays outside, on the card.
-export function rulesFold(id, region) {
-  const body = rulesBlock(id, region);
+export function rulesFold(id, water) {
+  const body = rulesBlock(id, water);
   if (!body) return '';
-  return `<details class="more hs-rules-fold"><summary>Rules: size, bag, season ${rulesChip(id, region)}</summary><div class="more-body">${body}</div></details>`;
+  return `<details class="more hs-rules-fold"><summary>Rules: size, bag, season ${rulesChip(id, water)}</summary><div class="more-body">${body}</div></details>`;
 }
 
-// HTML block for a species card. region = app region id (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) or null.
-export function rulesBlock(id, region) {
+// HTML block for a species card. water = app region id (NE, ECF, SE, KEYS, SW, BIGBEND, PAN), a point { region, lon, lat } or null.
+export function rulesBlock(id, water) {
   if (!data) return '';
   const rec = data.species?.[id];
   if (!rec) return `<div class="fr">${disclaimerHTML()}</div>`;
   const fresh = ageDays() <= STALE_DAYS;
-  const { main, more, coast } = placesFor(rec, region);
+  const { main, more, coast } = placesFor(rec, water), l = look(id, water, today());
   let h = '<div class="fr">';
   h += `<div class="fr-head">Rules${coast ? ` (${coast === 'gulf' ? 'Gulf' : 'Atlantic'} side)` : ''}`;
-  if (fresh && main[0]) {
-    const p = main[0];
-    const sameFed = p.status_state === p.status_federal;
-    h += ' ' + badge(p.status_state, sameFed ? '' : 'state waters');
-    if (!sameFed) h += ' ' + badge(p.status_federal, 'federal waters');
-  }
-  if (fresh && coast) {
-    const fed = (rec.federal?.[coast] || [])[0];
-    if (fed && fed.status === 'closed' && main[0]?.status_federal !== 'closed') h += ' ' + badge('closed', 'federal waters (NOAA)');
+  // old rules can still say closed (the season dates say so), never open
+  const show = (st, where) => (fresh || st === 'closed' ? badge(st, where, l?.terms) : '');
+  if (l) {
+    if (l.state === 'varies' || l.federal === 'varies') h += ' <span class="fr-badge fr-closed">Depends on the area</span>';
+    else h += l.state === l.federal ? ` ${show(l.state, '')}` : ` ${show(l.state, 'state waters')} ${show(l.federal, 'federal waters')}`;
+    if (l.noaa[0] && on(l.noaa[0], 'status', today()) === 'closed' && l.federal !== 'closed') h += ` ${show('closed', 'federal waters (NOAA)')}`;
   }
   h += '</div>';
   if (!fresh && main[0]) h += '<p class="fr-stale">These rules have not been re-checked for a few days, so open or closed may have changed.</p>';
-  for (const p of main) h += placeHTML(p, main.length > 1 || rec.regional);
+  if (l?.terms) h += `<p class="hs-warn">${esc(l.terms.text)} <a href="${esc(l.terms.url)}" target="_blank" rel="noopener">FWC page</a></p>`;
+  for (const g of sameRules(main)) {
+    h += placeHTML(g.p, main.length > 1 || rec.regional, g.label);
+    const next = nextChange(g.p);
+    if (next) h += `<p class="hs-small"><strong>${esc(next)}</strong></p>`;
+  }
   if (rec.hms) h += `<div class="fr-place">Federal HMS rules (NOAA)</div>` + sizeLines([rec.hms.size]) + lines('Bag', [rec.hms.bag]);
   const notes = [...new Set(main.flatMap((p) => p.notes || []))].slice(0, 2);
   if (notes.length) h += `<p class="hs-small">${notes.map(esc).join(' ')}</p>`;
@@ -199,7 +268,7 @@ export function rulesBlock(id, region) {
   if (more.length || fedRows.length) {
     h += '<details class="more more-sub"><summary>Other areas and federal closures</summary>';
     for (const p of more) h += `<div class="fr-place">${esc(p.label || p.coasts.map((c) => (c === 'gulf' ? 'Gulf' : 'Atlantic')).join(' and '))}</div>` + placeHTML(p, false);
-    for (const f of fedRows) h += `<div class="fr-place">Federal waters, NOAA closures: ${esc(f.species)}</div>` + lines('Closed', [f.recreational || 'none listed']);
+    for (const f of fedRows) h += `<div class="fr-place">Federal waters, NOAA closures: ${esc(f.species)}</div>` + lines(['open', 'closed'].includes(f.status) ? 'Closed' : 'NOAA table', [f.recreational || 'none listed']);
     h += '</details>';
   }
   const links = [`<a href="${esc(rec.url)}" target="_blank" rel="noopener">FWC rules page</a>`, ...(rec.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)];

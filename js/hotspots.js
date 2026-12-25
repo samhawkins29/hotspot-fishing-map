@@ -14,8 +14,8 @@ import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packSt
 import { areaLabel } from './closed-areas.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML } from './conditions.js';
-import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate } from './closed-seasons.js';
-import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
+import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate, isoDate } from './closed-seasons.js';
+import { rulesBlock, rulesFold, keepAt, CHECK_LABEL } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
 import { loadGuide, guideParts, catchLines } from './fishguide.js';
@@ -275,11 +275,12 @@ export async function initHotspots(map, opts = {}) {
     const rows = res.results.filter((r) => r.score >= C.minScore).sort((a, b) => seen(b.id) - seen(a.id) || b.fine - a.fine).slice(0, REEF_FISH);
     if (!rows.length) return '';
     const trap = near?.area.kind === 'trap', camera = near?.area.kind === 'camera', today = month === new Date().getMonth() + 1;
-    // the FWC file knows today; another month goes by the closed-season calendar
+    // the published season dates, plus the closed-season calendar
     const ruleTag = (id) => {
-      const k = today ? keepAt(id, region, false) : null;
+      const k = keepAt(id, { region, lon, lat }, false, isoDate(cardDate(month)));
       if (k === 'closed' || closureFor(id, region, cardDate(month))) return ` <span class="hs-closed">Closed${today ? ' now' : ''}: release only</span>`;
-      return k === 'check' ? ' <span class="hs-closed">Read NOAA\'s terms first</span>' : '';
+      if (k === 'unset') return ' <span class="hs-closed">No season announced yet</span>';
+      return k === 'check' && today ? ` <span class="hs-closed">${CHECK_LABEL}</span>` : '';
     };
     let h = '<ul class="hs-reef-list">' + rows.map((r) => {
       const count = seen(r.id) ? ` <span class="hs-conf">${trap ? 'caught on' : 'seen on'} ${near.fish[r.id]} of ${near.visits} survey ${trap ? 'trap sets' : camera ? 'camera drops' : 'dives'}</span>` : '';
@@ -337,12 +338,12 @@ export async function initHotspots(map, opts = {}) {
       const parts = speciesParts(sp, res.region, state.month, { cold, depth: r.depth });
       const spot = (!p.cold && r.structName && r.structDist < 1 ? `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>` : '')
         + `<p class="hs-small">${esc(CONF_TEXT[String(p.confidence || '').toLowerCase()] || '')}</p>`;
-      h += fishCardHTML({ id: r.id, name: p.name, score: p.score, cls: p.cls || 'low', pill: seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1), conf: p.confidence, region: res.region, month: state.month,
+      h += fishCardHTML({ id: r.id, name: p.name, score: p.score, cls: p.cls || 'low', pill: seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1), conf: p.confidence, region: res.region, lon, lat, month: state.month,
         warn, why: p.why.join(' '), limiting: p.cold ? '' : p.limiting, spot, reg: sp.raw.regulatory_note,
         ...parts, where: (p.season ? `<p>${esc(p.season)}</p>` : '') + parts.where }, { guide, kb, cold: p.cold });
     }
     for (const sp of info) {
-      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${sp.raw.regulatory_note ? `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>` : ''}${rulesFold(sp.id, res.region)}${infoMore(sp, res.region)}</div>`;
+      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${sp.raw.regulatory_note ? `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>` : ''}${rulesFold(sp.id, { region: res.region, lon, lat })}${infoMore(sp, res.region)}</div>`;
     }
     h += rulesLine() + '</div>';
     return h;

@@ -23,6 +23,8 @@
 .onw-cell span { font-size: .78rem; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
 .onw-cell b { font-size: clamp(1.15rem, 2.4vw, 1.7rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
 .onw-wait { grid-column: 1 / -1; padding: 8px 0; font-size: 1.15rem; font-weight: 700; text-align: center; }
+.onw-lost { margin: 4px 0 0; padding: 6px 10px; border-radius: var(--radius); background: var(--danger); color: var(--danger-fg); font-weight: 800; text-align: center; }
+.onw-bar.is-lost .onw-cells { opacity: 0.45; }
 .onw-arrived { margin: 4px 0 0; padding: 6px 10px; border-radius: var(--radius); background: var(--success); color: var(--success-fg); font-weight: 800; text-align: center; }
 .onw-foot { margin: 2px 0 0; font-size: .75rem; color: var(--text-3); text-align: center; }
 
