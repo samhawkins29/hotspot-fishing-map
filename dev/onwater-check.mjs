@@ -2,7 +2,7 @@
 // share link round trip, Go To math against measure.js / geo.js, anchor drift trigger.
 // node dev/onwater-check.mjs
 import { readFileSync } from 'node:fs';
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine } from '../js/forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine } from '../js/forecast.js';
 import { encodeShare, decodeShare, sharedGPX, MAX_SHARE_POINTS } from '../js/share.js';
 import { navTo, etaMin, fmtEta, fmtXte, brg3 } from '../js/goto.js';
 import { anchorCheck, FT_PER_NM } from '../js/mob.js';
@@ -73,7 +73,7 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(c2b.level === 'stay', 'AMZ472 without the alert: the SCA headline in the text still says stay in');
   const z454 = fc.zones.find((z) => z.id === 'AMZ454');
   const c3 = goCall({ periods: z454.periods, alerts: [] });
-  ok(c3.level === 'think' && /seas to 5 ft/i.test(c3.reason), `AMZ454 seas 3-5, wind 15-20: Think twice (${c3.reason})`);
+  ok(c3.level === 'think' && /seas (at times )?to 5 ft/i.test(c3.reason), `AMZ454 seas 3-5, wind 15-20: Think twice (${c3.reason})`);
   const c3b = goCall({ periods: z454.periods, alerts: [], user: { goSeas: 5, goWind: 20 } });
   ok(c3b.level === 'think' && /caution/i.test(c3b.reason), 'bigger boat numbers: within limits but "exercise caution" still says think twice');
   const bay = fc.zones.find((z) => z.id === 'GMZ830');
@@ -91,6 +91,21 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Gale Warning' }] }).level === 'stay', 'Gale Warning: Stay in');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Marine Dense Fog Advisory' }] }).level === 'think', 'fog advisory: Think twice');
   ok(goCall({}).level === null, 'no data: no call');
+  // wordings from real NWS forecasts that once hid the high number (safety back-check, Dec 25)
+  const lvl = (text) => goCall({ periods: P(text) }).level, sea = (text) => { const p = parsePeriod(text); return [p.seasLo, p.seasHi, p.seasOcc].join(); };
+  ok(sea('Seas 2 to 3 feet, then 5 to 7 feet after midnight.') === '2,7,' && lvl('S winds 10 kt. Seas 2 to 3 feet, then 5 to 7 feet after midnight.') === 'stay', '"then 5 to 7 feet" counts: Stay in');
+  ok(sea('Seas 2 to 3 feet, except 3 to 5 feet, occasionally to 6 feet west of Cosgrove Shoal Light.') === '2,5,6', '"except" and "occasionally to" are both read');
+  ok(sea('West of Cosgrove Shoal Light, seas 3 to 5 feet, occasionally to 6 feet, building to 5 to 7 feet, occasionally to 9 feet after midnight.') === '3,7,9', 'a sentence that starts with a place is read to the end');
+  ok(lvl('S winds 10 kt. Seas 1 to 2 feet, occasionally up to 5 feet.') === 'think', '"occasionally up to 5 feet": Think twice');
+  ok(sea('Seas 1 to 2 feet in the evening, then 1 foot or less. Wave Detail: East 7 feet at 9 seconds.') === '1,2,', 'calming seas and the wave detail do not raise it');
+  ok(lvl('S winds 10 kt. Seas 2 ft. Showers and thunderstorms likely.') === 'think' && lvl('S winds 10 kt. Seas 2 ft. Some thunderstorms may be severe.') === 'think', 'thunderstorms likely or severe: Think twice');
+  const maybe = goCall({ periods: P('S winds 10 kt. Seas 2 ft. A slight chance of thunderstorms.') });
+  ok(maybe.level === 'go' && /Thunderstorms possible/.test(maybe.reason), 'a slight chance of storms: still Go, and it says so');
+  ok(!/Thunderstorms/.test(goCall({ periods: P('S winds 10 kt. Seas 2 ft. Winds and seas higher in and near thunderstorms.') }).reason), 'the standing NWS line about seas near storms is not a storm forecast');
+  ok(lvl('S winds 5 kt. Seas 1 ft. Areas of dense fog with visibility 1 NM or less.') === 'think' && lvl('S winds 5 kt. Seas 1 ft. Patchy fog.') === 'go', 'dense fog: Think twice, patchy fog: Go with a word about it');
+  ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. In the Gulf Stream, 5 to 8 feet.') === 'stay', 'feet in the sentence after the seas count too');
+  ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. Fog. Visibility below 1 mile.') === 'think', 'visibility below 1 mile in its own sentence: Think twice');
+  ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. No thunderstorms expected.') === 'go', '"No thunderstorms expected" is not a storm forecast');
   ok(goCall({ buoy: { windKt: 8, seasFt: 1.5 } }).level === 'think', 'buoy only makes a call, but never Go without a forecast');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alertsKnown: false }).level === 'think', 'alerts could not be checked: Think twice, not Go');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), ageH: 20 }).level === 'think', 'forecast 20 h old: Think twice, not Go');
@@ -98,6 +113,9 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   const L = limits({ goSeas: 5, goWind: 22 });
   ok(L.staySeas === 7 && L.stayWind === 27, 'stay-in numbers move up with a bigger boat');
   ok(limits({ goSeas: 99, goWind: -3 }).goSeas === 10 && limits({ goWind: -3 }).goWind === 5, 'limits clamp to sane values');
+  ok(sourceLine('2026-12-24T12:07:00-05:00') === 'National Weather Service forecast, issued Thu, Dec 24, 12:07 PM.' && sourceLine(null) === '', 'the forecast says who made it and when, by its own clock');
+  const sat = goCall({ periods: [{ name: 'Saturday and Saturday Night', text: 'East winds 10 to 15 knots. Seas 3 to 5 feet, occasionally to 6 feet.' }] });
+  ok(sat.reason === 'Seas at times to 6 ft Saturday, day and night.', `the odd big seas are said as "at times" (${sat.reason})`);
   ok(ageLine('2026-12-21T08:00:00Z', false, Date.parse('2026-12-21T14:00:00Z')) === 'Forecast from 6 h ago, no signal.', 'age line offline');
   ok(sstTime({ products: { a: { kind: 'sst', items: [{ time: '2026-12-20T09:00:00Z' }, { time: '2026-12-21T09:00:00Z' }] }, c: { kind: 'chl', items: [{ time: '2026-12-22T00:00:00Z' }] } } }) === '2026-12-21T09:00:00Z', 'newest SST time ignores chlorophyll');
 }

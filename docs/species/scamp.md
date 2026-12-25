@@ -70,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - KEYS: Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 - Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 

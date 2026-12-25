@@ -430,6 +430,12 @@ export function initRoute(map, opts) {
     // with the home port on, water nearer an inlet ranks higher; with it off the best water wins
     if (s.runout) cands = cands.map((c) => ({ ...c, value: c.value * (1 - 0.35 * (c.port / reach)) }));
     let start = pickStart(bx);
+    // Auto starts from Mayport whenever it is on screen. If all the good water is farther than a normal run from there
+    // (yellowfin off Ponce Inlet are 90 nm from Mayport), start from the inlet nearest the best of it instead.
+    if (s.start === 'auto' && start.id === DEFAULT_INLET && cands.length && cands.every((c) => distNm(c, start) > AUTO_REACH)) {
+      const best = cands.reduce((a, c) => (c.value > a.value ? c : a));
+      start = INLETS.reduce((a, i) => (distNm(best, i) < distNm(best, a) ? i : a), start);
+    }
     const hsOn = !!getHotspots()?.scoreGrid?.();
     lastInfo = { floor, reach, candidates: cands.length };
     // the picked fish have no hot spot good enough in view: no line (breaks alone used to draw a long line

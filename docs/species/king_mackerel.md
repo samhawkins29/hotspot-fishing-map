@@ -111,7 +111,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- NE, ECF: Slow-troll live baits over wrecks and ledges, slow enough that they swim naturally. Net pogies by the beach, or jig up cigar minnows and sardines. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report) A; [Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) B)
+- NE, ECF: Slow-troll live baits over wrecks and ledges, slow enough that they swim naturally. Pogies are the usual bait. Cigar minnows and sardines work too. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report) A; [Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) B)
 - Jun-Aug. NE: Troll circles around wrecks and reefs, not random stretches of beach. ([Salt Strong](https://www.youtube.com/watch?v=eKHDB95QbAY) B)
 - Jun. PAN: Live pinfish or cigar minnow on 8 in of wire and a 6/0 hook, out behind the boat with no weight. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
 - Sep-Nov. SW: Work crab trap lines and reefs at about 1.5 mph with a live blue runner, ladyfish or threadfin. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) B; [Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
@@ -124,7 +124,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - If it's slow: SE: Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B)
 - Tip, Jun-Aug. NE, ECF, SE: Summer: slow-troll two flat lines and two rigger baits; go deep with planers. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
 - Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
-- Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Tip: Flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Tip, Jun-Aug. NE: No live bait? Pull a number 4 drone spoon behind a planer. ([Capt. Don Dingman](https://www.youtube.com/watch?v=I3p4Axgwesk) C)
 - Tip, Jun-Aug. ECF: Never give a king slack. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
 - Tip, Jun-Aug. ECF: Slow troll with the trolling motor on 5. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
@@ -295,6 +295,7 @@ NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak Jan, May, Jun, Ju
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): ECF Jan-Mar 0.4 -> 0.5/0.5/0.55 (tagged Gulf kings winter as far north as Ft. Pierce, sutherland1980). Proposed ECF summer upwelling dip not adopted (barile2013 gives no catch values). weights {'sst': 0.35, 'front': 0.2, 'chl': 0.15, 'depth': 0.2, 'struct': 0.3} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.2, 'depth': 0.1, 'struct': 0.15}; seasonal_depth set
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Mar 0.9, May 0.6; ECF Jan 0.8, Apr 0.65, Dec 0.8; NE Sep 0.6, Oct 0.5, Nov 0.5; SE May 0.95, Jun 0.8, Jul 0.75, Aug 0.75, Sep 0.8, Oct 0.9. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 3 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 
 ## Where the data lives
 

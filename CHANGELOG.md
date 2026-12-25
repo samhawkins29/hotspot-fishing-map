@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ### pending merge — The nautical chart fills in much faster when NOAA is slow ([#147](https://github.com/samhawkins29/hotspot-fishing-map/pull/147))
 
-- **What:** a chart piece that is late is asked for again after 2.5 seconds instead of waited for. At the spot in Samuel's phone picture (St. Johns River, zoomed in) the screen filled in 10 to 15 seconds in three tries; before, it was not full after 75. Still no stretched pictures, and pieces are still saved for offline. With GPS on, the "Chart loading…" note no longer sits on the corner of the **Man overboard** button on phones: it stands beside it, with large text too. SW v116-chartwait-1.
+- **What:** a chart piece that is late is asked for again after 2.5 seconds instead of waited for. At the spot in Samuel's phone picture (St. Johns River, zoomed in) the screen filled in 10 to 15 seconds in three tries; before, it was not full after 75. Still no stretched pictures, and pieces are still saved for offline. With GPS on, the "Chart loading…" note no longer sits on the corner of the **Man overboard** button on phones: it stands beside it, with large text too.
 - **Why:** Samuel (Dec 24, 8:52 PM): "Rendering is slow". NOAA's server left about 4 in 10 requests hanging for 42 seconds and answered the others almost at once, and the app waited for the hanging ones. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Chart pictures".
 
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running
@@ -23,6 +23,37 @@ Move each one into its date below, with the merge time, when it merges.
 
 
 ## 2026-12-24
+
+### 9:52 PM — Sea fish no longer score up the rivers ([#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149))
+
+- **What:** Cobia, Spanish mackerel, bluefish, kingfish, sharks and other sea fish get no hot spots where the water is too fresh for them, such as Palatka and Lake George, and offshore and reef fish get none in the upper bays. NOAA's records of which fish live in fresh, mixed and salty water in each bay decide it, and where NOAA only guessed, what anglers met at the dock really caught. Cobia are gone from the whole St. Johns, jetties inward, and from northeast Florida's creeks and Intracoastal: none on 14,570 bay and river trips there. Kingfish (3) and little tunny (1) go too. Red drum, trout, flounder, croaker, snook, tarpon and bull sharks keep the rivers where NOAA has them. No score changes anywhere else. How it works and its limits: [docs/SCORING.md](docs/SCORING.md#fresh-and-salt-water).
+- **Why:** A back-check found cobia rated Fair at Palatka, about 60 miles up the St. Johns. Samuel had never heard of cobia in the river, and the interviews agree. It was not just cobia: 60 fish had hot spots in river and bay water where they don't live.
+
+### 9:45 PM — The app opens about three times faster ([#138](https://github.com/samhawkins29/hotspot-fishing-map/pull/138))
+
+- **What:** The fish list and hot spots are ready in about 7 seconds instead of 21 when you open the app again, and about 9 instead of 20 on a first visit (test computer slowed down to act like a slow tablet). The app opens with what is saved on the device and downloads only the files that changed: 0.3 MB instead of 4.6 MB after an hourly site update that has no new satellite pictures. Picking a fish takes less work too. The big background download for offline use waits while you move the map. An app update no longer reloads the screen once you have started tapping. If the reef or depth file breaks off while it downloads, the app asks again instead of leaving you without hot spots until you reopen it. Hot spot scores, offline use and safety features are the same, and closed areas and size, bag and season rules are still asked for every time. New `tools/data_files.py`, `dev/speed-check.mjs`. `dev/chart-text-check.mjs` no longer fails after sunset.
+- **Why:** Samuel (Dec 24): the app feels clunky and slow. Every hourly satellite update made devices download all the reefs, depths and rules again, and the hot spots waited for one thing after another. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Only what changed".
+
+### 9:40 PM — Fish advice re-read at the source, and safer hooks ([#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144))
+
+- **What:** **Hooks:** hogfish, mangrove snapper and sea bass advice no longer puts natural bait on a plain jig head where circle hooks are required. It says a circle hook, which is the safe choice because FWC's rule doesn't mention jig heads. In the Keys, Plan my trip now gives the hook rule for both sides, not just the Atlantic. **Fish cards:** 62 lines corrected or taken out after reading their sources again: advice given for another fish, wrong months or places, old days written as if they were now, and lines their source doesn't say. A dozen captain tips got the same fixes. **Slow month** now means the same on the map and in Plan my trip. No scores changed. Every change and its reason: [tools/advice_check_2026_12/README.md](tools/advice_check_2026_12/README.md).
+- **Why:** Samuel (Dec 25) asked for back checks on every process. Reading 60 sourced lines at random found 6 wrong and 7 partly right, and hook advice that could break the reef fish rule.
+
+### 9:35 PM — Safety back-check: seasons turn over on the day, redfish in the lagoon, a more careful Go call ([#143](https://github.com/samhawkins29/hotspot-fishing-map/pull/143))
+
+- **What:** (1) Redfish from New Smyrna Beach to the Martin / Palm Beach line show **catch and release only**, as FWC says; the app said open, keep 1. Redfish, snook and trout now use the FWC region the spot is really in, which also fixes trout around Apalachicola (3 a day, closed in February; the app said 5, open all year) and Stuart. (2) Seasons open and close on their date by themselves, with no signal too, and cards say "Closes Jan 1". A trip planned for later goes by that day's season. (3) Atlantic red snapper and goliath no longer say plain "Open now": the card says what you must have first. (4) The Go call reads every sea height in the forecast ("2 to 3 feet, then 5 to 7 feet after midnight" was read as 3), and says Think twice for likely or severe thunderstorms and dense fog. (5) Go To says when GPS has stopped, instead of freezing on the last distance. (6) The float plan gives the time of an old position and warns when the times don't make sense. (7) Two captain tips no longer say a descending device or venting tool is required in Gulf federal waters; that rule ended in January 2026. The rules job also no longer stops on leap years. New `dev/season-dates-check.mjs` and `dev/season-reader-check.py`. SW v115-screens-1.
+- **Also:** The Go call in Plan my trip gives the highest seas of every stop. With a stop past 20 miles it could still quote the near water's ("to 8 ft" for a Sunday forecast at up to 10 out there). "At times to 6 ft" now marks the odd big sea, and every call says it is the National Weather Service's and when it was issued. Samuel asked where "seas to 6 feet" came from.
+- **Why:** Samuel (Dec 24, voice): "make sure we're back checking back checks". Each of these could get someone fined or hurt. On January 1, 12 seasons close, and the job that updates them has been running between 10:43 AM and 2:51 PM.
+
+### 9:26 PM — Yellowfin far off Canaveral ([#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136))
+
+- **What:** pick yellowfin and the deep water from Ponce Inlet to Fort Pierce now gets a low score, marked **Uncommon here**, starting at 1,000 ft of water (about 35 to 45 miles out). It was blank before. It shows which water holds them, not which spot in it is best. Jacksonville and southeast Florida stay blank. The trolling route on Auto no longer runs 93 miles from Mayport for them: when all the good water is over 60 miles from Mayport, it starts from the closest inlet. New `dev/yellowfin-catch-check.mjs`, `tools/yellowfin_2026_12/`. SW v116-yellowfin-1.
+- **Why:** NOAA longline boats had a yellowfin on about 6 in 10 sets in that water in 1999-2005, catches held back for testing, against about 2 in 10 closer in. The same test off Jacksonville did not hold up. Samuel picked "Ponce to Fort Pierce only" on Dec 24. Only 8 of 9,750 offshore trips interviewed there caught one, so the score is capped low.
+
+### 9:25 PM — Gulf Stream no longer goes missing off Jacksonville ([#142](https://github.com/samhawkins29/hotspot-fishing-map/pull/142))
+
+- **What:** On days NOAA's satellite currents lose the Gulf Stream off north Florida, the layer is drawn from NOAA's ocean model instead, the same one the Currents layer uses. The tapped card says when that is so.
+- **Why:** A back-check of every layer (Dec 25) found the Gulf Stream layer on but empty north of Cape Canaveral, while the Currents layer had 3.6 kt off Jacksonville. Where both had the stream that day, off southeast Florida, their west edges were within 5 nm.
 
 ### 9:20 PM — Easier screens on a moving boat: rules, rigs, man overboard, text size ([#132](https://github.com/samhawkins29/hotspot-fishing-map/pull/132))
 

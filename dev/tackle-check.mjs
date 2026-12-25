@@ -6,7 +6,7 @@
 // - circle-hook wording for sharks and reef fish; descending device for reef fish
 // - a sample rundown for every fish in every region builds, with rods, rigs and release gear
 import { readFileSync } from 'node:fs';
-import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, pickSize, gradedRig, MAX_FISH } from '../js/tripprep-engine.js';
+import { buildRundown, seasonWord, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, pickSize, gradedRig, MAX_FISH } from '../js/tripprep-engine.js';
 import { rigArtHTML } from '../js/rig-art.js';
 
 const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
@@ -91,6 +91,11 @@ walk({ species: kb.species, profiles: kb.profiles, rigs: kb.rigs, setups: kb.set
 // Shark and reef safety wording
 if (!/non-offset, non-stainless circle/i.test(kb.gear_rules.shark)) fail('shark gear rule must say non-offset, non-stainless circle hooks');
 if (!/descending device/i.test(kb.gear_rules.reef.atlantic) || !/descending device/i.test(kb.gear_rules.reef.gulf)) fail('reef gear rules must mention the descending device');
+if (!/circle hook/i.test(kb.gear_rules.reef.keys || '') || !/descending device/i.test(kb.gear_rules.reef.keys)) fail('Keys reef gear rule must cover both coasts: circle hook and descending device');
+if (buildRundown(kb, rules, { date: '2027-01-10', region: 'KEYS', fish: ['hogfish'] }).fish[0].gearRule !== kb.gear_rules.reef.keys) fail('Keys fish must show the Keys gear rule, not one coast');
+// A baited jig head for reef fish needs a circle hook in the Gulf and north of 28 N, and the season words must match the map's
+for (const [id, r] of Object.entries(kb.rigs)) if (/jig head/i.test(r.parts?.join(' ')) && (r.sources || []).includes('fwc_gear') && !/circle hook/i.test([...r.parts, ...r.steps].join(' '))) fail(`rig ${id}: baited jig head without a circle hook`);
+for (const [v, key] of [[1, 'peak'], [0.6, 'fair'], [0.5, 'slow'], [0.3, 'off']]) if (seasonWord(v).key !== key) fail(`season ${v} should be ${key}, as on the map`);
 if (!kb.release.reef_bottom.some((x) => /descending device/i.test(x))) fail('reef release gear must include a descending device');
 
 // Every fish, every region: a rundown builds

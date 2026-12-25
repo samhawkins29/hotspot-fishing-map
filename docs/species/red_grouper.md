@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - PAN, BIGBEND, SW: It digs sand out of holes in the rock and stays there. Tagged fish were caught again within about 1.2 nautical miles. ([Koenig](https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf) B)
-- Low hard bottom with potholes and solution holes, more than tall wrecks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
+- Low hard bottom with potholes and solution holes, more than tall wrecks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as hard bottom, ledges, rock piles and artificial reef modules; spots near mapped structure score higher. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A; [Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 
 ### Depth
@@ -20,7 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- Heat and cold limits are not known. Red tide and low-oxygen bottom water hit them hard, so check the red tide map first. ([FWC](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/) A)
+- Heat and cold limits are not known. One study puts the 2005 red tide's toll at about 44% of the eastern Gulf's red grouper, so check the red tide map first. ([Chagaris 2018](https://sedarweb.org/documents/sedar-61-wp-06-an-index-of-red-tide-mortality-on-red-grouper-in-the-eastern-gulf-of-mexico) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
@@ -44,13 +44,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, shrimp, octopus and small fish taken off the bottom. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
+- Crabs, shrimp, octopus and small fish taken off the bottom. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
 - A hole. They dig pits in low, flat limestone and live in them. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A)
 - Fish, octopus, shrimp, lobster and mantis shrimp. ([NOAA](https://www.fisheries.noaa.gov/species/red-grouper) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Tagged fish on the West Florida shelf stayed over a year on average. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
+- The reef keeps producing. Tagged fish on the West Florida shelf stayed over a year on average. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
 
 ## What to look for
 
@@ -242,7 +242,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Caveats:** Adults mostly live offshore in about 60-300 ft (a best guess, backed by spawning depths). Red tide hits this fish hard. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
 
-**Rules-file sources:** [noaa_redgrouper](https://www.fisheries.noaa.gov/species/red-grouper); [gcoos_redgrouper](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [oe_pulley2014](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [fwc_redtide2005](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [sedar42_dw04](https://sedarweb.org/documents/sedar-42-dw-04-ontogenetic-spatial-distributions-of-red-grouper-epinephelus-morio-within-the-northeastern-gulf-of-mexico-and-spatio-temporal-overlap-with-red-tide-events)
+**Rules-file sources:** [noaa_redgrouper](https://www.fisheries.noaa.gov/species/red-grouper); [gcoos_redgrouper](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [oe_pulley2014](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [sedar61_redtide](https://sedarweb.org/documents/sedar-61-wp-06-an-index-of-red-tide-mortality-on-red-grouper-in-the-eastern-gulf-of-mexico); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [sedar42_dw04](https://sedarweb.org/documents/sedar-42-dw-04-ontogenetic-spatial-distributions-of-red-grouper-epinephelus-morio-within-the-northeastern-gulf-of-mexico-and-spatio-temporal-overlap-with-red-tide-events)
 
 ## Changes made to this fish
 
@@ -251,6 +251,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Gulf best 70-300 -> 65-230 ft, Feb-Jun 150-330 -> 100-260 ft (estimate). Why: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Tested afterwards on NOAA Gulf camera counts per 10-minute square: match 0.23 -> 0.33 in May, 0.31 -> 0.34 in August.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.53 -> 0.68. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle, Big Bend and Southwest scores now use NOAA reef camera catches. Rank at hidden stations 0.66 -> 0.81, 0.58 -> 0.66, 0.48 -> 0.64.
+- 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Source for the red tide note changed to SEDAR61-WP-06. Why: the FWC page cited before names goliath grouper, not red grouper. No score change.
 
 ## Where the data lives
 

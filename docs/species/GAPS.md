@@ -17,7 +17,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | What it's looking for | Food | 98 | 0 | 0 | 7 | 0 |
 | What it's looking for | Stays put or follows | 29 | 0 | 0 | 76 | 0 |
 | What to look for | Signs to look for | 99 | 0 | 0 | 6 | 0 |
-| How to catch it | Rigs and tackle | 85 | 0 | 1 | 14 | 5 |
+| How to catch it | Rigs and tackle | 86 | 0 | 0 | 14 | 5 |
 | How to catch it | Bait and lures | 76 | 0 | 1 | 23 | 5 |
 | How to catch it | How to fish it | 76 | 0 | 0 | 24 | 5 |
 | How to catch it | Best light, tide and moon | 29 | 0 | 0 | 71 | 5 |
@@ -91,7 +91,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Bull shark](bull_shark.md) | 4 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Cero](cero.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Crevalle jack](crevalle_jack.md) | 4 | **gap** | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
-| [Great barracuda](great_barracuda.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 5 |
+| [Great barracuda](great_barracuda.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 5 |
 | [Lemon shark](lemon_shark.md) | 4 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 4 |
 | [Permit](permit.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 7 |
 | [Shortfin mako](shortfin_mako.md) | 4 | ✓ | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 5 |
@@ -108,7 +108,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Southern flounder](southern_flounder.md) | 3 | ✓ | ✓ | **gap** | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 8 |
 | [Tiger shark](tiger_shark.md) | 3 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 6 |
 | [Tomtate](tomtate.md) | 3 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
-| [Yellowfin tuna](yellowfin_tuna.md) | 3 | ✓ | ✓ | part | part | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 5 |
+| [Yellowfin tuna](yellowfin_tuna.md) | 3 | ✓ | ✓ | part | part | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Bonefish](bonefish.md) | 2 | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | [Cobia](cobia.md) | 2 | ✓ | ✓ | ✓ | part | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Florida pompano](florida_pompano.md) | 2 | part | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 4 |

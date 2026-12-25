@@ -49,7 +49,7 @@ Project files are the project's shared folder, outside this repo.
 | Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  |  |
 | Offshore blue water | [Wahoo](wahoo.md) | low | moderate |  | yes | #21 |
 | Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes |  |
-| Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes |  |
+| Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes | #136 |
 | Nearshore (coastal pelagic) | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Banded rudderfish](banded_rudderfish.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Bar jack](bar_jack.md) | low | limited |  |  |  |
