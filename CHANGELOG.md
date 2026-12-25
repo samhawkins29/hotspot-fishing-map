@@ -19,6 +19,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 9:26 PM — Yellowfin far off Canaveral ([#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136))
+
+- **What:** pick yellowfin and the deep water from Ponce Inlet to Fort Pierce now gets a low score, marked **Uncommon here**, starting at 1,000 ft of water (about 35 to 45 miles out). It was blank before. It shows which water holds them, not which spot in it is best. Jacksonville and southeast Florida stay blank. The trolling route on Auto no longer runs 93 miles from Mayport for them: when all the good water is over 60 miles from Mayport, it starts from the closest inlet. New `dev/yellowfin-catch-check.mjs`, `tools/yellowfin_2026_12/`. SW v116-yellowfin-1.
+- **Why:** NOAA longline boats had a yellowfin on about 6 in 10 sets in that water in 1999-2005, catches held back for testing, against about 2 in 10 closer in. The same test off Jacksonville did not hold up. Samuel picked "Ponce to Fort Pierce only" on Dec 24. Only 8 of 9,750 offshore trips interviewed there caught one, so the score is capped low.
+
 ### 9:25 PM — Gulf Stream no longer goes missing off Jacksonville ([#142](https://github.com/samhawkins29/hotspot-fishing-map/pull/142))
 
 - **What:** On days NOAA's satellite currents lose the Gulf Stream off north Florida, the layer is drawn from NOAA's ocean model instead, the same one the Currents layer uses. The tapped card says when that is so.
