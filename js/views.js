@@ -43,53 +43,53 @@ export const PRESET_ICONS = { wahoo: '🐟', mahi: '🐬', kings: '👑', reef: 
 export const PRESET_VIEWS = [
   {
     id: 'wahoo', title: 'Troll for wahoo',
-    shows: 'Water temp, temperature breaks, the Gulf Stream edge, weed, and a trolling line drawn for you.',
+    shows: 'Water temp, temperature breaks and a trolling line.',
     why: 'Wahoo like steep bottom and water of about 68-86°F. A magenta glow marks where a temperature break crosses the ledge.',
-    basemap: 'chart', on: ['contours', 'structures', 'sst', 'breaks', 'gulfstream', 'sarg', 'route'],
+    basemap: 'chart', on: ['contours', 'sst', 'breaks', 'route'],
     fish: { pick: ['wahoo'] },
   },
   {
     id: 'mahi', title: 'Troll blue water for mahi',
-    shows: 'Blue water against green, floating weed, temperature breaks, and a trolling line drawn for you.',
+    shows: 'Blue water, floating weed and a trolling line.',
     why: 'Mahi want clear blue water with weed on it. When clouds hide the water color, you get water temp instead.',
     // clouds can leave most of the water color blank; the water temp has no gaps, so it stands in then
-    basemap: 'chart', on: ['contours', 'chl', 'sarg', 'breaks', 'gulfstream', 'route'],
+    basemap: 'chart', on: ['contours', 'chl', 'sarg', 'route'],
     standIn: { for: 'chl', use: 'sst', note: 'Clouds hide the water color here, so this shows water temp.' },
     fish: { pick: ['dolphinfish'] },
   },
   {
     id: 'kings', title: 'Kingfish nearshore',
-    shows: 'Water temp, temperature breaks, reefs, wrecks and hard bottom, and a trolling line drawn for you.',
+    shows: 'Water temp, reefs and wrecks, and a trolling line.',
     why: 'Kings follow schools of bait over ledges, wrecks and hard bottom. 68°F water is the line that moves them north or south.',
-    basemap: 'chart', on: ['contours', 'structures', 'hardbottom', 'sst', 'breaks', 'route'],
+    basemap: 'chart', on: ['contours', 'structures', 'sst', 'route'],
     fish: { pick: ['king_mackerel'] },
   },
   {
     id: 'reef', title: 'Bottom fish the reefs',
-    shows: 'The shape of the bottom in color, reefs, wrecks and hard bottom. The fish are the ones in season here.',
+    shows: 'The bottom in color, with reefs and wrecks.',
     why: 'Snapper and grouper live on ledges, rock and wrecks. Tap a spot for its depth and bottom temp.',
-    basemap: 'chart', on: ['contours', 'depthshade', 'relief', 'structures', 'hardbottom'],
+    basemap: 'chart', on: ['contours', 'depthshade', 'structures'],
     fish: { group: 'reef_bottom', count: 3 },
   },
   {
     id: 'inshore', title: 'Inshore: sheepshead, flounder, trout',
-    shows: 'A satellite photo with the chart lightly on top, and marked reefs and wrecks.',
+    shows: 'A satellite photo with the chart lightly on top.',
     why: 'The photo shows the oyster bars, grass, docks and creek mouths they feed around. Zoom in on a bay, river or jetty.',
     basemap: 'photo', overlay: 0.4, on: ['structures'],
     fish: { pick: INSHORE_FISH, count: 3, inSeason: true },
   },
   {
     id: 'cobia', title: 'Cobia run',
-    shows: 'A pink band along the beach to search, water temp, reefs and wrecks.',
+    shows: 'The beach to search, water temp, reefs and wrecks.',
     why: 'Captains check the rays along the beach for cobia, and try the wrecks too. Most tag signals came at 68-86°F.',
-    basemap: 'chart', on: ['contours', 'structures', 'sst', 'cobia-run'],
+    basemap: 'chart', on: ['structures', 'sst', 'cobia-run'],
     fish: { pick: ['cobia'] },
   },
   {
     id: 'clean', title: 'Just the chart',
-    shows: 'The chart, depth lines and reefs. Everything else off.',
+    shows: 'The nautical chart and depth lines. Nothing else.',
     why: 'A clean start when the map has too much on it.',
-    basemap: 'chart', on: ['contours', 'structures'],
+    basemap: 'chart', on: ['contours'],
     fish: { none: true },
   },
 ];
@@ -167,18 +167,20 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
   document.body.appendChild(toast);
 
   function presetCard(p) {
-    const st = presetState(p, null, null);
-    const s = summary(st, null, capture().layers);
-    const fish = p.fish.none ? 'No fish hot spots'
-      : p.fish.group || p.fish.inSeason ? 'Fish: the ones in season here'
-        : `Fish: ${p.fish.pick.map((id) => hotspots()?.speciesName(id) || id).join(', ')}`;
     const on = isActive('preset', p.id);
     return `<div class="vw-card-wrap"><button type="button" class="vw-card${on ? ' is-on' : ''}" data-preset="${esc(p.id)}" aria-pressed="${on}">
       <b>${esc(p.title)}</b>${on ? '<span class="vw-on">On · tap to turn off</span>' : ''}
       <span class="vw-shows">${esc(p.shows)}</span>
-      <help-note class="vw-why">${esc(p.why)}</help-note>
-      <span class="vw-what">${esc(s.base)} · ${esc(s.on.join(', ') || 'no layers')} · ${esc(fish)}</span>
     </button>${pinBtn('preset', p.id, PRESET_SHORT[p.id] || p.title, PRESET_ICONS[p.id] || '▦')}</div>`;
+  }
+
+  /** What is behind "See more" for one preset: why, and exactly what it turns on. */
+  function presetMore(p) {
+    const s = summary(presetState(p, null, null), null, capture().layers);
+    const fish = p.fish.none ? 'No fish hot spots'
+      : p.fish.group || p.fish.inSeason ? 'Fish: the ones in season here'
+        : `Fish: ${p.fish.pick.map((id) => hotspots()?.speciesName(id) || id).join(', ')}`;
+    return `<p><b>${esc(p.title)}.</b> ${esc(p.why)} <span class="muted">Turns on: ${esc([s.base, ...s.on].join(', '))}. ${esc(fish)}.</span></p>`;
   }
 
   function mineRow(v) {
@@ -199,8 +201,9 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-vw-close aria-label="Close">✕</button>
       <h2>Map views</h2>
-      <help-note class="small muted vw-intro">One tap sets up the map for how you're fishing. Fish are picked for where the map is and this month.</help-note>
       <div class="vw-grid">${PRESET_VIEWS.map(presetCard).join('')}</div>
+      <details class="more vw-more"><summary>See more</summary><div class="more-body">
+        <p>One tap sets up the map for how you're fishing. Tap the view again to put the map back.</p>${PRESET_VIEWS.map(presetMore).join('')}</div></details>
       <h3>My views</h3>
       <div class="vw-mine-list">${saved.length ? saved.map(mineRow).join('')
         : '<p class="small muted">None yet. Set the map up the way you like it, then save it here. Saved on this device and works offline.</p>'}</div>

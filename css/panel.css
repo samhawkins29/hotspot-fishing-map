@@ -24,7 +24,7 @@
   text-align: left; cursor: pointer; padding: 0 2px;
 }
 .sp-head > span:first-child { flex: 1; }
-.sp-count { font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
+.sp-count { font-size: .85rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
 .sp-chev { width: 1.2em; text-align: center; color: var(--muted); }
 
 .sp-item { border-radius: 8px; }
@@ -44,7 +44,7 @@
 .sp-opacity.sp-inline-op { padding: 0 6px 6px var(--sp-indent); }
 .sp-item:not(.on) :is(.sp-inline-op, .sp-key) { display: none; }
 .sp-swatches.sp-key { margin: 0; padding: 0 6px 6px var(--sp-indent); }
-.sp-headsub { font-size: .82rem; font-weight: 400; color: var(--muted); }
+.sp-headsub { font-size: .85rem; font-weight: 400; color: var(--muted); }
 .sp-opacity output { width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
 .sp-swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .85rem; margin-top: 4px; }
 .sp-swatch { display: inline-flex; align-items: center; gap: 5px; }
@@ -99,7 +99,7 @@ body.any-sheet .measure-box { display: none; }
 .sp-dot.s-off { background: var(--dot-off); }
 /* slow month: hollow ring in the fair color, so it reads apart from fair (filled) and not around (gray) */
 .sp-dot.s-slow { background: transparent; border: 3px solid var(--dot-fair); }
-.sp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: .78rem; opacity: 0.85; padding: 0 0 6px; }
+.sp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: .85rem; opacity: 0.85; padding: 0 0 6px; }
 .sp-legend .sp-dot { width: 12px; height: 12px; flex-basis: 12px; margin: 0 2px 0 6px; }
 .sp-legend-where + .sp-dot { margin-left: 0; }
 .sp-legend-where { width: 100%; font-weight: 600; }
@@ -108,7 +108,7 @@ body.any-sheet .measure-box { display: none; }
 
 /* Sub-items (e.g. the trolling route under Wahoo) and always-visible hints */
 .sp-item.sp-sub { margin-left: 27px; border-left: 3px solid var(--border-strong); padding-left: 10px; }
-.sp-hint { display: block; font-size: .82rem; font-weight: var(--weight-body); color: var(--muted); line-height: 1.25; }
+.sp-hint { display: block; font-size: .85rem; font-weight: var(--weight-body); color: var(--muted); line-height: 1.25; }
 .sp-alert { color: var(--text); font-weight: 600; }
 
 /* one-of picker (base map) */
