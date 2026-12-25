@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- NE: North of about Jacksonville, U.S. longline catches were highest in cool-core eddies, the ones that spin counter-clockwise. ([Hsu 2015](https://consensus.app/papers/details/w:940615d5-5e7e-462a-b4e4-7e672a3f3c59/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -41,7 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Travels north and south off the East Coast: tagged fish ranged from Georges Bank past the Carolinas and Georgia to the Caribbean. ([Lam 2014](https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/) A)
 
 ## What to look for
 

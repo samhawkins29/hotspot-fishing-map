@@ -10,6 +10,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - PAN, BIGBEND, SW: Young fish live in seagrass, females of 1 to 4 years on nearshore hard bottom, and grown fish offshore. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
+- NE, ECF: Pick the tallest structure, such as a sunken vessel, over low rubble: tagged gag kept choosing it (North Carolina artificial reefs). ([Tharp 2024](https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/) A)
+- NE, ECF: Look for deeply undercut ledges. At Gray's Reef off Georgia, gag or scamp were on only 11% of ledges, mostly where the undercut was tall. ([Kendall 2008](https://consensus.app/papers/details/w:aaa3d236-f507-4667-8d99-a3411058598a/) A)
 - High ledges, holes and wrecks with bait schools overhead. More hiding places beats more bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A; [Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; [McGovern 2005](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
 - The app: Sticks close to bottom structure such as ledges, hard bottom, rock piles and artificial reef modules; spots near mapped structure score higher. ([Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
 
@@ -62,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Long ledges and unbroken hard bottom, more than small single reefs. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - Jacks chasing bait over the reef. Gag come up to feed when bait is pushed down on them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
+- Fish close to the reef, not just on top: tagged Gulf gag spent most time about 33 ft off it, within 8 ft of the bottom (winter study). ([Biesinger 2013](https://consensus.app/papers/details/w:6949992f-7168-4769-acb0-d792c72b1a25/) A)
 
 ## How to catch it
 
@@ -89,7 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- By day they sat about 25% farther from the reef than at night. Moon, current and water temperature showed no clear effect (Gulf, winter). ([Biesinger 2013](https://consensus.app/papers/details/w:6949992f-7168-4769-acb0-d792c72b1a25/) A)
 
 ### Bigger fish
 

@@ -2500,6 +2500,622 @@
   "gsmfc_flounder_83": {
    "grade": "A",
    "score": 80
+  },
+  "lam2014": {
+   "grade": "A",
+   "score": 80
+  },
+  "hsu2015": {
+   "grade": "A",
+   "score": 80
+  },
+  "walli2009": {
+   "grade": "A",
+   "score": 90
+  },
+  "butler2010": {
+   "grade": "A",
+   "score": 80
+  },
+  "galuardi2012": {
+   "grade": "A",
+   "score": 80
+  },
+  "boustany2001": {
+   "grade": "A",
+   "score": 80
+  },
+  "moore2014": {
+   "grade": "A",
+   "score": 90
+  },
+  "ahrabinejad2014": {
+   "grade": "A",
+   "score": 80
+  },
+  "lovell2024": {
+   "grade": "A",
+   "score": 90
+  },
+  "price2022": {
+   "grade": "A",
+   "score": 80
+  },
+  "power1991": {
+   "grade": "A",
+   "score": 80
+  },
+  "merten2013": {
+   "grade": "A",
+   "score": 85
+  },
+  "merten2014": {
+   "grade": "A",
+   "score": 80
+  },
+  "manooch1985": {
+   "grade": "A",
+   "score": 80
+  },
+  "cummings2003": {
+   "grade": "B",
+   "score": 70
+  },
+  "wechsler2024": {
+   "grade": "A",
+   "score": 85
+  },
+  "bacheler2020_snapper": {
+   "grade": "A",
+   "score": 85
+  },
+  "luo2009": {
+   "grade": "A",
+   "score": 85
+  },
+  "anderson2022": {
+   "grade": "A",
+   "score": 80
+  },
+  "gleason2011": {
+   "grade": "A",
+   "score": 85
+  },
+  "herbig2018": {
+   "grade": "A",
+   "score": 85
+  },
+  "lowerrebarbieri2025": {
+   "grade": "A",
+   "score": 95
+  },
+  "mccallister2022": {
+   "grade": "A",
+   "score": 85
+  },
+  "ouzts2003": {
+   "grade": "A",
+   "score": 80
+  },
+  "johnson2010": {
+   "grade": "A",
+   "score": 80
+  },
+  "cuellae1996": {
+   "grade": "B",
+   "score": 75
+  },
+  "brownpeterson2000_cobia": {
+   "grade": "A",
+   "score": 80
+  },
+  "meyer1996": {
+   "grade": "A",
+   "score": 80
+  },
+  "streich2026": {
+   "grade": "A",
+   "score": 80
+  },
+  "gottesman2021": {
+   "grade": "B",
+   "score": 75
+  },
+  "schaefer1994": {
+   "grade": "A",
+   "score": 95
+  },
+  "wall2006": {
+   "grade": "A",
+   "score": 80
+  },
+  "finucane1986": {
+   "grade": "A",
+   "score": 80
+  },
+  "schrandt2016": {
+   "grade": "A",
+   "score": 80
+  },
+  "finucane1984": {
+   "grade": "A",
+   "score": 85
+  },
+  "shepherd2006": {
+   "grade": "A",
+   "score": 80
+  },
+  "bloom2025": {
+   "grade": "A",
+   "score": 85
+  },
+  "getz2024": {
+   "grade": "A",
+   "score": 80
+  },
+  "brown2010": {
+   "grade": "A",
+   "score": 80
+  },
+  "keenan2002": {
+   "grade": "A",
+   "score": 80
+  },
+  "moran2025": {
+   "grade": "A",
+   "score": 90
+  },
+  "kadison2010": {
+   "grade": "A",
+   "score": 85
+  },
+  "williams1966": {
+   "grade": "A",
+   "score": 85
+  },
+  "ushakow2024": {
+   "grade": "A",
+   "score": 80
+  },
+  "saillant2014": {
+   "grade": "A",
+   "score": 80
+  },
+  "strelcheck2004": {
+   "grade": "A",
+   "score": 80
+  },
+  "brownscombe2020": {
+   "grade": "A",
+   "score": 85
+  },
+  "crabtree2002": {
+   "grade": "A",
+   "score": 85
+  },
+  "alevizon1980": {
+   "grade": "A",
+   "score": 85
+  },
+  "sedberry1987": {
+   "grade": "A",
+   "score": 80
+  },
+  "reeves2018": {
+   "grade": "A",
+   "score": 80
+  },
+  "pagel2026": {
+   "grade": "A",
+   "score": 80
+  },
+  "froeschke2020": {
+   "grade": "A",
+   "score": 85
+  },
+  "cummings2026": {
+   "grade": "A",
+   "score": 80
+  },
+  "craig2015": {
+   "grade": "A",
+   "score": 80
+  },
+  "tucker2011": {
+   "grade": "A",
+   "score": 80
+  },
+  "lowerrebarbieri2008": {
+   "grade": "A",
+   "score": 80
+  },
+  "montie2015": {
+   "grade": "A",
+   "score": 80
+  },
+  "dresser2007": {
+   "grade": "A",
+   "score": 80
+  },
+  "bacheler2009": {
+   "grade": "A",
+   "score": 80
+  },
+  "reyier2010": {
+   "grade": "A",
+   "score": 85
+  },
+  "luo2012": {
+   "grade": "A",
+   "score": 80
+  },
+  "griffin2023": {
+   "grade": "A",
+   "score": 90
+  },
+  "griffin2021": {
+   "grade": "A",
+   "score": 85
+  },
+  "murphy1989": {
+   "grade": "A",
+   "score": 95
+  },
+  "locascio2011": {
+   "grade": "A",
+   "score": 85
+  },
+  "saucier1993": {
+   "grade": "A",
+   "score": 80
+  },
+  "reyier2020": {
+   "grade": "A",
+   "score": 85
+  },
+  "lowerrebarbieri2009": {
+   "grade": "A",
+   "score": 85
+  },
+  "lowerrebarbieri2013": {
+   "grade": "A",
+   "score": 85
+  },
+  "moulton2016": {
+   "grade": "A",
+   "score": 80
+  },
+  "ault2021": {
+   "grade": "A",
+   "score": 85
+  },
+  "young2014": {
+   "grade": "A",
+   "score": 85
+  },
+  "lowerrebarbieri2014": {
+   "grade": "A",
+   "score": 95
+  },
+  "blewett2006": {
+   "grade": "A",
+   "score": 85
+  },
+  "humston2005": {
+   "grade": "A",
+   "score": 85
+  },
+  "biesinger2013": {
+   "grade": "A",
+   "score": 80
+  },
+  "tharp2024": {
+   "grade": "A",
+   "score": 80
+  },
+  "kendall2008": {
+   "grade": "A",
+   "score": 80
+  },
+  "harris2002": {
+   "grade": "A",
+   "score": 80
+  },
+  "coffillrivera2026": {
+   "grade": "A",
+   "score": 80
+  },
+  "grss2017": {
+   "grade": "A",
+   "score": 80
+  },
+  "vecchio2022": {
+   "grade": "A",
+   "score": 80
+  },
+  "locascio2015": {
+   "grade": "A",
+   "score": 95
+  },
+  "keller2020": {
+   "grade": "A",
+   "score": 85
+  },
+  "koch2011": {
+   "grade": "A",
+   "score": 85
+  },
+  "paxton2021": {
+   "grade": "A",
+   "score": 80
+  },
+  "kolmos2019": {
+   "grade": "A",
+   "score": 80
+  },
+  "cook2007": {
+   "grade": "A",
+   "score": 85
+  },
+  "jones1989": {
+   "grade": "A",
+   "score": 80
+  },
+  "pulver2017": {
+   "grade": "A",
+   "score": 80
+  },
+  "tuzsulub2015": {
+   "grade": "A",
+   "score": 80
+  },
+  "burton2015": {
+   "grade": "A",
+   "score": 90
+  },
+  "sluka1998": {
+   "grade": "A",
+   "score": 85
+  },
+  "harborne2022": {
+   "grade": "A",
+   "score": 85
+  },
+  "sluka2001": {
+   "grade": "A",
+   "score": 85
+  },
+  "barans1993": {
+   "grade": "A",
+   "score": 80
+  },
+  "sedar22_tilefish": {
+   "grade": "B",
+   "score": 75
+  },
+  "low2026": {
+   "grade": "A",
+   "score": 80
+  },
+  "ross1982": {
+   "grade": "A",
+   "score": 80
+  },
+  "robinson2018": {
+   "grade": "A",
+   "score": 90
+  },
+  "bacheler2022": {
+   "grade": "A",
+   "score": 80
+  },
+  "gcfi_amberjack_tags": {
+   "grade": "B",
+   "score": 75
+  },
+  "tharp2025": {
+   "grade": "A",
+   "score": 80
+  },
+  "bacheler2019": {
+   "grade": "A",
+   "score": 90
+  },
+  "bacheler2018": {
+   "grade": "A",
+   "score": 80
+  },
+  "mackichan2007": {
+   "grade": "A",
+   "score": 80
+  },
+  "collins2014": {
+   "grade": "A",
+   "score": 85
+  },
+  "bacheler2023": {
+   "grade": "A",
+   "score": 90
+  },
+  "bacheler2025_grunt": {
+   "grade": "A",
+   "score": 80
+  },
+  "tulevech1994": {
+   "grade": "A",
+   "score": 85
+  },
+  "mccallister2018": {
+   "grade": "A",
+   "score": 85
+  },
+  "fogg2017": {
+   "grade": "A",
+   "score": 80
+  },
+  "bacheler2015": {
+   "grade": "A",
+   "score": 80
+  },
+  "sedberry1989": {
+   "grade": "A",
+   "score": 80
+  },
+  "whitfield2014": {
+   "grade": "A",
+   "score": 80
+  },
+  "nicholson1978": {
+   "grade": "A",
+   "score": 80
+  },
+  "kroger1973": {
+   "grade": "A",
+   "score": 80
+  },
+  "chagaris2015": {
+   "grade": "A",
+   "score": 85
+  },
+  "mcbride2003": {
+   "grade": "A",
+   "score": 85
+  },
+  "michael2025": {
+   "grade": "A",
+   "score": 80
+  },
+  "kennedy1981": {
+   "grade": "A",
+   "score": 85
+  },
+  "bowers2025": {
+   "grade": "A",
+   "score": 90
+  },
+  "reyier2023": {
+   "grade": "A",
+   "score": 95
+  },
+  "ryburn2026": {
+   "grade": "A",
+   "score": 80
+  },
+  "ahr2025": {
+   "grade": "A",
+   "score": 80
+  },
+  "mccallister2013": {
+   "grade": "A",
+   "score": 85
+  },
+  "keller2024": {
+   "grade": "A",
+   "score": 80
+  },
+  "mullins2021": {
+   "grade": "A",
+   "score": 95
+  },
+  "hammerschlag2012": {
+   "grade": "A",
+   "score": 95
+  },
+  "curtis2011": {
+   "grade": "A",
+   "score": 85
+  },
+  "casselberry2025": {
+   "grade": "A",
+   "score": 80
+  },
+  "myers2020": {
+   "grade": "A",
+   "score": 85
+  },
+  "bacheler2005": {
+   "grade": "A",
+   "score": 80
+  },
+  "pafford1983": {
+   "grade": "B",
+   "score": 75
+  },
+  "collins1981": {
+   "grade": "A",
+   "score": 85
+  },
+  "krause2020": {
+   "grade": "A",
+   "score": 80
+  },
+  "merriner1976": {
+   "grade": "A",
+   "score": 80
+  },
+  "luczkovich1999": {
+   "grade": "A",
+   "score": 80
+  },
+  "tringali2011": {
+   "grade": "A",
+   "score": 85
+  },
+  "knapp2008": {
+   "grade": "A",
+   "score": 85
+  },
+  "ditty1991": {
+   "grade": "B",
+   "score": 65
+  },
+  "smith1985": {
+   "grade": "A",
+   "score": 80
+  },
+  "harding1987": {
+   "grade": "A",
+   "score": 80
+  },
+  "modde1983": {
+   "grade": "A",
+   "score": 80
+  },
+  "miglarese1982": {
+   "grade": "A",
+   "score": 80
+  },
+  "gsmfc_croaker": {
+   "grade": "B",
+   "score": 75
+  },
+  "hansen1970": {
+   "grade": "A",
+   "score": 85
+  },
+  "allen2024": {
+   "grade": "A",
+   "score": 80
+  },
+  "nelson2002": {
+   "grade": "A",
+   "score": 95
+  },
+  "sutter1987": {
+   "grade": "B",
+   "score": 65
+  },
+  "rudershausen2001": {
+   "grade": "A",
+   "score": 85
+  },
+  "walton2022": {
+   "grade": "A",
+   "score": 85
+  },
+  "osowski2023": {
+   "grade": "A",
+   "score": 80
   }
  },
  "matches": {

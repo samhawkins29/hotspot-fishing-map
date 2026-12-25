@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: Spread over the whole shelf from about 80 ft out: survey traps caught them on 22 to 28% of sets at every depth from 80 to 400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: On artificial reefs off east-central Florida, catches were best shallower than 100 ft, and in summer. ([McCallister 2022](https://consensus.app/papers/details/w:f4d65753-a870-4349-b4c9-387b32269fe1/) A)
 - The app: Sticks close to hard bottom, ledges, rock piles, artificial reefs and wrecks; spots near mapped structure score higher. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
 ### Depth
@@ -49,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Squid and small fish make up most of the volume, plus lots of small drifting shrimp and plankton. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A; Our 2016 A; [Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
 - Small drifting food: shrimp, squid and plankton. They feed up off the bottom, mostly at night. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
+- PAN: In the northern Gulf they also pick food off the reef itself, such as tiny crustaceans and sea squirts. ([Johnson 2010](https://consensus.app/papers/details/w:6080707f-a605-4494-9254-c69ff836cb0f/) A)
 
 ### Stays put or follows
 

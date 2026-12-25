@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - PAN, BIGBEND, SW: It digs sand out of holes in the rock and stays there. Tagged fish were caught again within about 1.2 nautical miles. ([Koenig](https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf) B)
+- SW, BIGBEND, PAN: On the west Florida shelf, maps built from many surveys and catches put them mostly in about 65-200 ft. ([Grüss 2017](https://consensus.app/papers/details/w:620151d8-9bb3-4e28-b7e7-b558f1ff467b/) A)
 - Low hard bottom with potholes and solution holes, more than tall wrecks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as hard bottom, ledges, rock piles and artificial reef modules; spots near mapped structure score higher. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A; [Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 
@@ -21,6 +22,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Heat and cold limits are not known. One study puts the 2005 red tide's toll at about 44% of the eastern Gulf's red grouper, so check the red tide map first. ([Chagaris 2018](https://sedarweb.org/documents/sedar-61-wp-06-an-index-of-red-tide-mortality-on-red-grouper-in-the-eastern-gulf-of-mexico) A)
+- NE, ECF: Only six catches of spawning red grouper on the Atlantic side: bottom water of 63-75°F, about 90-240 ft deep. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
@@ -47,6 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Crabs, shrimp, octopus and small fish taken off the bottom. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
 - A hole. They dig pits in low, flat limestone and live in them. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A)
 - Fish, octopus, shrimp, lobster and mantis shrimp. ([NOAA](https://www.fisheries.noaa.gov/species/red-grouper) B)
+- SW, BIGBEND, PAN: Bigger ones eat more fish; smaller ones eat more crabs and bottom animals. Try fish baits for larger red grouper. ([Vecchio 2022](https://consensus.app/papers/details/w:d854b322-7214-48ee-968a-0b45762715ef/) A)
 
 ### Stays put or follows
 
@@ -96,6 +99,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) C)
 - KEYS: Go deeper: divers saw fish of 18.5 in on average in 60-100 ft, against 13.6 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - PAN, BIGBEND, SW: Head south: commercial fish averaged about 25 in south of Clearwater and 23.5 in north of it. Depth made no difference. ([SEDAR12-DW03 1979](https://sedarweb.org/documents/s12dw03-temporal-and-spatial-trends-in-red-grouper-epinephelus-morio-age-and-growth-from-the-northeastern-gulf-of-mexico-1979-2005) A)
+- SW, BIGBEND, PAN: Go deeper for bigger, more mature fish: they start near shore, then slowly cross the shelf to deeper water as they grow. ([Vecchio 2022](https://consensus.app/papers/details/w:d854b322-7214-48ee-968a-0b45762715ef/) A)
 
 ### Letting it go
 

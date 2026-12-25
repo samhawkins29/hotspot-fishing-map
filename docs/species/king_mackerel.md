@@ -51,6 +51,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Oct. PAN: Best in May-Oct: anglers caught them on 15% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Oct. SE: Best in Oct: anglers caught them on 15% of boat trips inside 3 miles, against 11% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-Apr, Nov. SW: Best in Mar-Apr and Nov: anglers caught them on 22% of boat trips past 10 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Dec-Feb. ECF, SE: Kings tagged off southeast Florida were caught most from Cape Canaveral to Fort Pierce in winter, and one year from Jupiter to Palm Beach in May. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
+- Jun-Aug. NE: By summer, about half the tag returns from kings tagged off southeast Florida came from north of the Flagler-Volusia line. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
@@ -61,11 +63,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Jun-Aug. ECF: Cool 74F summer water scatters the bait. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
 - Tip, Feb-Apr, Jun-Aug. ECF: Numbers late Feb-spring; giants in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
 - Tip, May-Jun, Dec-Jan. ECF: Peak early summer and winter; slower late July-August. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) C)
-- **Still missing:** NE Oct-Apr; ECF Apr-May, Sep-Nov; SE Apr-May, Sep, Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Feb; BIGBEND all year; PAN Nov-Apr.
+- **Still missing:** NE Oct-Apr; ECF Apr, Sep-Nov; SE Apr, Sep, Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Feb; BIGBEND all year; PAN Nov-Apr.
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: May-Sep. Off the Carolinas and in the northern Gulf, mostly May through September. ([Finucane 1986](https://spo.nmfs.noaa.gov/content/reproductive-biology-king-mackerel-scomberomorus-cavalla-southeastern-united-states) A)
 
 ## What it's looking for
 
@@ -76,7 +78,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- ECF, SE: Most move with the seasons, but tagging suggests some kings stay off east Florida all year. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
+- SW: Find the bait first: off west-central Florida, tournament boats caught clearly more kings where they saw baitfish. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 
 ## What to look for
 
@@ -86,6 +89,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain watches for birds and bait jumping along the reef line. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - In summer, check for cold upwelling: it can drop beach water into the 50s°F within hours. ([Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
 - Mar-Apr, Oct-Nov. SW: Tampa Bay: find schools of Spanish mackerel and bait. No bait, no kings, and none in muddy water off the beach. ([Capt. Randy Keys](https://www.youtube.com/watch?v=aWVyUbPWDNc) C)
+- SW: Off west-central Florida, kings were caught best in middling-clear water, with baitfish around, on the cleaner side of a color change. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 
 ## How to catch it
 
@@ -230,7 +234,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Structure | prefers vessel, concrete, metal, reef_modules, ledge, charted_wreck, hardbottom_polygon, coral_reef, survey_hardbottom_station; reach 2 nm |
 | Temperature breaks | weight 0.2, any side |
 | Water color (chlorophyll) | prefers [0.2, 2.0] mg/m³, edge weight 0.5 |
-| Spawning | May, Jun, Jul, Aug, Sep, Oct |
+| Spawning | May, Jun, Jul, Aug, Sep |
 | Trolling route | yes: listed for the trolling route |
 | Trip prep tackle | Kingfish stinger rig, Tournament titanium kingfish rig (Capt. Mike Genoun), Short wire drift rig, Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -296,6 +300,7 @@ NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak Jan, May, Jun, Ju
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): ECF Jan-Mar 0.4 -> 0.5/0.5/0.55 (tagged Gulf kings winter as far north as Ft. Pierce, sutherland1980). Proposed ECF summer upwelling dip not adopted (barile2013 gives no catch values). weights {'sst': 0.35, 'front': 0.2, 'chl': 0.15, 'depth': 0.2, 'struct': 0.3} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.2, 'depth': 0.1, 'struct': 0.15}; seasonal_depth set
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Mar 0.9, May 0.6; ECF Jan 0.8, Apr 0.65, Dec 0.8; NE Sep 0.6, Oct 0.5, Nov 0.5; SE May 0.95, Jun 0.8, Jul 0.75, Aug 0.75, Sep 0.8, Oct 0.9. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 3 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
+- 2026-12-25 [#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

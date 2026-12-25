@@ -28,11 +28,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Feb. SW: Spawning season. Most are landed in late fall and winter. ([FWC](https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf) A)
 - Oct-Nov. ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Jan-Mar. ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE all year; ECF Apr-Sep, Dec; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN all year.
+- Sep-Dec. ECF: Mullet leave the Indian River Lagoon for the ocean from September to December to spawn. ([Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
+- **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN all year.
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Oct-Mar. At sea. Off Georgia October through March, most in November. ([Pafford 1983](https://digitalcommons.georgiasouthern.edu/etd_legacy/1020) B)
 
 ## What it's looking for
 
@@ -42,7 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE: In North Carolina, tagged mullet headed south in fall and moved fastest from August to November. ([Bacheler 2005](https://consensus.app/papers/details/w:e7a80d36-a00e-4653-b69e-f646ea4d29d5/) A)
 
 ## What to look for
 
@@ -66,7 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Mullet feed by day, most around 11 am, and little or not at all at night. ([Collins 1981](https://consensus.app/papers/details/w:7343f550-23d2-441c-95ae-7fc2def7bd8a/) A)
 
 ### Bigger fish
 
@@ -147,7 +148,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
 | Structure | prefers concrete, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jan, Feb, Sep, Oct, Nov, Dec |
+| Spawning | Jan, Feb, Mar, Oct, Nov, Dec |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | -; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -203,6 +204,7 @@ NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; s
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS (info card): fixed caveats, release tip, info note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: info only before, info only after).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN Feb 0.4, Mar 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

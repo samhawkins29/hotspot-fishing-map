@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- SW: Off Tampa Bay, most pinfish were in less than about 56 ft, with fewer the deeper you go. ([Nelson 2002](https://consensus.app/papers/details/w:c682b79b-5a93-44ac-b573-2b22f117d0ba/) A)
 - The app: Seagrass, docks and pilings are the key spots, and most are not in this map. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
 
 ### Depth
@@ -44,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: Near Pensacola, pinfish move offshore in fall to spawn; some grown fish return in winter and spring. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A)
 
 ## What to look for
 
@@ -72,7 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SW: For bigger pinfish go deeper: typical length rose from about 5.5 inches in 20-33 ft to 8 inches in 85-98 ft off Tampa Bay. ([Nelson 2002](https://consensus.app/papers/details/w:c682b79b-5a93-44ac-b573-2b22f117d0ba/) A)
 
 ### Letting it go
 

@@ -65,7 +65,7 @@ export function guideParts(guide, id, region, month, { skipWants = false } = {})
   const slow = here(f.slow, region).filter((e) => !e.months || e.months.includes(month));
   const how = part([['How to catch it', catchLines(guide, id, region, month)], ['If it\'s slow', slow], ['Best time', here(f.when, region)],
     ['Bigger ones', here(f.bigger, region)], ['Letting it go', here(f.release, region)]]);
-  const where = part([[`${MONTHS[month - 1]} here`, now], ['Look for', look], ['Why it\'s there', here(f.why, region)],
+  const where = part([[`${MONTHS[month - 1]} here`, now], ['Look for', look], ['Why it\'s there', here(f.why, region)], ['Does it stay or move', here(f.follows, region)],
     ['What it wants', skipWants ? null : f.wants], ['Water temperature', f.temp]]);
   if (!now.length) missing.push(`where it is here in ${MONTHS[month - 1]}`);
   if (!look.length) missing.push('what to look for');

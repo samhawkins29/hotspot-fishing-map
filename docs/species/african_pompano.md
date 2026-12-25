@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- NE: Off Georgia and South Carolina, anglers caught them 30-60 miles out around tall structure such as wrecks, May to October. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -17,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE: Fishers and divers off Georgia and South Carolina first see them in mid to late May, when the water reaches about 72-73°F. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -29,17 +31,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Jun-Aug. Off Georgia and South Carolina, mostly June through August. Florida months are not known. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
 
 ## What it's looking for
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- NE: Squid is by far the top food in fish caught off Georgia and South Carolina. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE: The ones off Georgia and South Carolina look like summer visitors coming up from Florida to feed and spawn. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
 
 ## What to look for
 
@@ -139,6 +141,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers vessel, charted_wreck, metal, ledge, reef_modules, wellhead, rock; reach 0.75 nm |
 | Temperature breaks | weight 0.05, any side |
+| Spawning | Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | African pompano cut-bait jig, Live bait flat line, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -193,6 +196,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ap
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-25 [#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

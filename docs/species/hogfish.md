@@ -84,6 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - SW: Fish 60-90 ft. A captain finds more small ones on shallower spots. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - KEYS: Go deeper: divers saw fish of 11.8 in on average in 60-100 ft, against 9.4 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- SW, BIGBEND: Go farther off for size: on the west Florida shelf, offshore females were bigger than nearshore ones, and hogfish move out as they grow. ([Collins 2014](https://consensus.app/papers/details/w:775f8e32-aaf4-4d79-b568-db1eada43b7b/) A)
 
 ### Letting it go
 

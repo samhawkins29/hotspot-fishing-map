@@ -18,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- The fall run comes in bursts after the water drops 7°F or more. (Texas inlets). ([Cummings 2026](https://consensus.app/papers/details/w:3a587122-d92f-4808-85ce-d06d75942044/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -47,7 +48,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- It stays put, usually within half a mile or so in spring and summer. The big move is in fall. (North Carolina tags). ([Craig 2015](https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/) A)
+- Not all of them leave. Some tagged fish spent the whole winter in the bay. (Texas and North Carolina). ([Steffen 2023](https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf) A)
 
 ## What to look for
 
@@ -88,7 +90,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Small ones leave first, mostly in October. Fish over about 2 lb follow in November and December. (Texas inlets). ([Cummings 2026](https://consensus.app/papers/details/w:3a587122-d92f-4808-85ce-d06d75942044/) A)
 
 ### Letting it go
 

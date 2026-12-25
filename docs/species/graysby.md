@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- KEYS: By day on Keys patch reefs they spend most time at the tallest coral rock, likely because of the holes in it. ([Harborne 2022](https://consensus.app/papers/details/w:549fad03-69e3-470e-be01-e92a14b6b045/) A)
 - Coral heads with holes. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Hides in holes in coral heads and ledges; spots on or right next to mapped reef score higher. ([FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
 
@@ -71,7 +72,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Bigger ones sit on taller reef with fewer soft corals (Florida Keys). ([Sluka 2001](https://consensus.app/papers/details/w:7444588a-eb36-462f-a09e-020a7acc9e8a/) A)
+- NE, ECF, SE, KEYS: They grow bigger from southeast Florida north: about 15 in at full size, against about 10.5 in in the Keys. ([Burton 2019](https://doi.org/10.3390/fishes4030036) A)
 
 ### Letting it go
 

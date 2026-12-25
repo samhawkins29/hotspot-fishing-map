@@ -32,7 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: all year. Offshore, year-round off Florida. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+- The app: all year. Coastal waters off south Florida, most of the year, with a peak in May. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B; [Finucane 1984](https://consensus.app/papers/details/w:ccbc3db8-ed88-4bf3-bbbe-99b088078ce2/) A)
 
 ## What it's looking for
 

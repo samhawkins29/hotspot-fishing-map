@@ -60,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - The reef keeps producing. The southern stock does not migrate far. Reefs where the traps never caught them almost never produced later. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A; Our 2016 A)
+- They sit tight: tagged sea bass used about an acre and a half on North Carolina reefs. Put the bait right on the structure. ([Tharp 2025](https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/) A)
 
 ## What to look for
 
@@ -69,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: Survey traps did best off Nassau and Duval in 60-75 ft, and off Matanzas around 90 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: Survey traps did best between New Smyrna and Cape Canaveral around 65 ft, and off Fort Pierce around 80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Spawning males turn bright blue with a hump on the head. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
+- NE: Pick ledges thick with sponge and growth. At Grays Reef off Georgia that mattered more than ledge height, and gag or scamp meant fewer sea bass. ([Kendall 2008](https://consensus.app/papers/details/w:aaa3d236-f507-4667-8d99-a3411058598a/) A)
 
 ## How to catch it
 

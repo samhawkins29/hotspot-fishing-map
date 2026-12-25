@@ -276,7 +276,7 @@ class Cards:
             if not lines:
                 lines = self.value_line(sid, "forage", "; ".join(", ".join(f["items"]) for f in sp.get("forage") or []))
         elif part == "moves":
-            lines = self.food_line(sid, "follows_food")
+            lines = self.food_line(sid, "follows_food") + self.guide_lines(sid, "follows")
         elif part == "look":
             lines = self.guide_lines(sid, "look")
         elif part == "tackle":

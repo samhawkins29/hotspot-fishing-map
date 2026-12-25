@@ -30,7 +30,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Mar-Sep. Mostly in lower bays and the shallow Gulf, in about 23-49 ft. ([Ditty 1991](https://consensus.app/papers/details/w:6a5cf3fe-7621-486e-89fa-7cda6de08392/) B)
 
 ## What it's looking for
 
@@ -69,6 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - BIGBEND: Fish inside 10 miles: kept ones averaged 12.6 inches to the fork there, against 11.5 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Sand seatrout over about 7 inches (not counting the tail) hold in the saltier lower bay; smaller ones stay near river mouths (Tampa Bay, Charlotte Harbor). ([Knapp 2008](https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/) A)
 
 ### Letting it go
 

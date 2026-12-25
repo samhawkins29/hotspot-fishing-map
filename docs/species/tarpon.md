@@ -39,11 +39,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep. ECF: Best in Sep: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May, Sep. KEYS: Best in May and Sep: anglers caught them on 13% of boat trips inside 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jul. SW: Best in May-Jul: anglers caught them on 1% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Jul, Sep-Nov. NE, ECF: Tagged fish mostly moved north from early June to early July and back south from mid-September to early November. ([Griffin 2023](https://consensus.app/papers/details/w:9e7d42cf-eab0-4ef8-9d90-a4a3395b4f35/) A)
+- Apr-Jun, Aug-Oct. KEYS: In the Keys most big ones arrive in April near 79°F, peak in May and leave in June. Fewest are around August to October. ([Griffin 2021](https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/) A)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
-- **Still missing:** NE Oct-Jun; ECF Oct-Aug; SE Apr-Dec; KEYS Jun-Aug, Oct-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
+- **Still missing:** NE Dec-May; ECF Aug, Dec-May; SE Apr-Dec; KEYS Jul, Nov-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
 
 ### Spawning
 
@@ -98,6 +100,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. SW: Smaller fish (7-30 lb) feed until about 10 a.m. in July, a captain says. In August heat, 11 a.m. to 4 p.m. was the hardest time for most fish. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Both day and night. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
 - Sep-Oct. ECF: The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
+- They roll and jump most just after sunset and sunrise. That is the time to look for them. ([Luo 2012](https://consensus.app/papers/details/w:f3b780d9-4788-43b6-85c3-92e7c458f982/) A)
 
 ### Bigger fish
 
