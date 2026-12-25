@@ -7,13 +7,13 @@ how other features should use it, and how it gets back-checked over time.
 Fishing aid only. Not for navigation. Tips are what experts have said in public, written in our own words. They are not
 rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
-## What's in it (2026-12-24)
+## What's in it (2026-12-25)
 
 | | Count |
 |---|---|
-| Experts | 134 (every Florida city has at least four) |
-| Sources | 235, each with a link (100 YouTube videos) |
-| Tips | 1170 (462 pass the zero-trust grade) |
+| Experts | 150 (every Florida city has at least four) |
+| Sources | 269, each with a link (132 YouTube videos) |
+| Tips | 1303 (535 pass the zero-trust grade) |
 
 Main groups:
 
@@ -64,7 +64,7 @@ St. Augustine), or paste a transcript from the YouTube app ("Show transcript") i
 
 Every tip here, and every captain, also gets a zero-trust grade in `data/tip-grades.json`, built by
 `python3 -I tools/grade_tips.py` together with the forum, club and store tips in `data/community-tips.json`.
-Method, numbers and sources: [TIP-TRUST.md](TIP-TRUST.md). Zero trust applies here too: Trip prep shows a captain tip only when its grade is C or better (Samuel, Dec 20),
+Method, numbers and sources: [TIP-TRUST.md](TIP-TRUST.md). Zero trust applies here too: Plan my trip shows a captain tip only when its grade is C or better (Samuel, Dec 20),
 so set `review.status` after back-checking and re-run the grader.
 
 ## The file
@@ -75,7 +75,7 @@ Top level: `policy`, `enums`, `experts[]`, `sources[]`, `tips[]`.
 `region_ids`, `links`, `identity_confidence` and `identity_note` (how we know who this is), `permission`
 (`status`: not_asked / asked / granted / declined), and `owner_review` (something Samuel should decide before the
 expert is featured by name; `owner_review_status` pending/done). `wins` (optional): tournaments won, each with `event`, `year`, `species`, `url`, `note`.
-Only wins checked in the event's own or published results go here; a claimed win goes in the source note. Trip prep shows the win next to the name, puts that
+Only wins checked in the event's own or published results go here; a claimed win goes in the source note. Plan my trip shows the win next to the name, puts that
 person's tips on that fish ahead of others of the same kind, and the grader adds 5 points.
 
 **Source**: `id`, `expert_ids`, `type` (youtube, article, seminar, website, podcast, interview), `title`, `url`,

@@ -20,6 +20,9 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
   fishing as running. On an offshore trip the big fish always stays; if it alone is mostly running, others join only when they add 15 minutes of
   running or less. The hour and the 15 minutes are our choice, no source gives one (`fitStops()`). Fish you pick are never dropped. A day
   that is mostly running says so.
+- **Fish we don't pick say why**: a fish that is in season and in reach but closed, or open only with terms, is never picked for you. One you can
+  keep after doing something first (Atlantic red snapper: declare the trip) says so in view with the link and an Add button, and
+  Get ready lists the step. The rest are under "Also not picked", with the day they open if one is published (`leftOutHTML()`).
 - **Go to**: every stop has its own button, and so do the numbered stops on the map. Both use the planned coordinates.
 - **Order**: a minute in a fish's best hours counts for one, a minute of running counts against one. Orders within 15 minutes of the best are
   a tie, and then the farthest spot goes first. The 15 minutes is our choice, about as fine as these times are. Working back in from the

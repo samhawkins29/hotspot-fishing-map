@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the app's depth data from the files tools/fetch_bathy.py downloads. About 2 minutes, 6 GB of memory.
 
-    pip install numpy scipy contourpy shapely netCDF4
+    pip install numpy scipy netCDF4
     python3 tools/fetch_bathy.py WORKDIR
     python3 -I tools/build_bathy.py WORKDIR [--holdout]
 
@@ -10,18 +10,16 @@ Outputs (in data/):
                            Hot spot scoring, the trolling route and the satellite job read this one.
   bathy/<name>.bin + index.json   the same depths in 6 arc-second cells (~0.1 nm) out to 1,200 ft, in 1 degree tiles,
                            for tapped depths and the Bottom depth layer. Format: see pack().
-  contours.json            depth lines, drawn from the 6 arc-second depths where there are any
+The depth lines are drawn from these by tools/build_contours.py.
 
 Depths are feet below chart datum (mean lower low water), like the numbers on a NOAA chart. --holdout leaves every fifth
 sounding out of the chart corrections and reports the error on those.
 """
 import argparse, glob, gzip, hashlib, json, os
 
-import contourpy
 import netCDF4
 import numpy as np
 from scipy.ndimage import gaussian_filter
-from shapely.geometry import LineString, MultiLineString
 
 M_TO_FT = 3.28084
 WEST, EAST, SOUTH, NORTH = -88.5, -78.5, 23.5, 31.5
@@ -29,8 +27,6 @@ STEP = 3 / 3600                  # source cells
 FINE, COARSE = 2, 10             # source cells per fine and coarse cell
 DEEP_FT = 1200                   # fine tiles stop here
 DEEP = 65535                     # fine cell with no fine depth: the app uses the coarse grid
-LEVELS_FT = [100, 200, 600, 1000, 1500]  # always drawn, labeled
-EXTRA_FT = [30, 60, 150, 300, 400]       # thin lines, zoomed in
 # BlueTopo misses reefs at the Dry Tortugas (75 ft where divers and charts have 15-30 ft) and the relief model fills in the
 # channels there (5 ft where charts have 67 ft), so each spot leans on the one that fits the chart soundings nearby
 TORTUGAS = (-83.15, 24.50, -82.70, 24.80)
@@ -191,23 +187,4 @@ for r in range(out.shape[0] // N):
 json.dump({'source': SOURCE, 'north': NORTH, 'west': WEST, 'cells': N, 'deep': DEEP, 'deep_ft': DEEP_FT, 'tiles': tiles},
           open(f'{a.out}/bathy/index.json', 'w'), separators=(',', ':'))
 
-# ---- contours, lightly smoothed so they read as lines and not as noise ----
-def lines(grid, x, y, levels, sigma, cell, clip):
-    v = (grid > 0).astype('f4')
-    sm = np.where(v > 0, gaussian_filter(grid * v, sigma) / np.maximum(gaussian_filter(v, sigma), 1e-6), np.nan)
-    gen = contourpy.contour_generator(x, y, np.ma.masked_invalid(sm), line_type='Separate')
-    for lv in levels:
-        for seg in gen.lines(lv):
-            if len(seg) >= 4:
-                ln = LineString(seg).simplify(cell * .35)
-                if ln.length >= clip:
-                    yield lv, [[round(u, 4), round(q, 4)] for u, q in ln.coords]
-
-cx, cy = WEST + np.arange(coarse.shape[1]) * STEP * COARSE, NORTH - np.arange(coarse.shape[0]) * STEP * COARSE
-fx, fy = WEST + (np.arange(fine.shape[1]) + .5) * STEP * FINE, NORTH - (np.arange(fine.shape[0]) + .5) * STEP * FINE
-feats = [{'type': 'Feature', 'properties': {'depth_ft': lv, **({'minor': 1} if lv in EXTRA_FT else {})}, 'geometry': {'type': 'LineString', 'coordinates': c}}
-         for part in (lines(fine, fx, fy, [v for v in LEVELS_FT + EXTRA_FT if v < DEEP_FT], 2.5, STEP * FINE, .05),
-                      lines(coarse, cx, cy, [v for v in LEVELS_FT if v >= DEEP_FT], 1, STEP * COARSE, .05))
-         for lv, c in part]
-json.dump({'type': 'FeatureCollection', 'source': SOURCE, 'features': feats}, open(f'{a.out}/contours.json', 'w'), separators=(',', ':'))
-print(f'{len(tiles)} fine tiles, {size / 1e6:.1f} MB; {len(feats)} contour lines, {os.path.getsize(a.out + "/contours.json") / 1e6:.1f} MB')
+print(f'{len(tiles)} fine tiles, {size / 1e6:.1f} MB. Now redraw the depth lines: tools/build_contours.py')

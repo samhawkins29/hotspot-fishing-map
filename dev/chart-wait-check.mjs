@@ -72,6 +72,23 @@ for (const visit of ['first visit', 'second visit']) {
     }
     await page.locator('#goto-bar .onw-stop').click();
   }
+  if (sw) { // with GPS on, the note must stay off the Man overboard button, large text too
+    await ctx.grantPermissions(['geolocation']);
+    await ctx.setGeolocation({ latitude: 30.38, longitude: -81.2 });
+    await page.evaluate(() => document.getElementById('btn-gps').click());
+    await page.locator('#mob-quick').waitFor({ timeout: 15000 });
+    for (const [width, height] of [[393, 760], [360, 640], [760, 393], [800, 1280], [1280, 800]]) for (const px of [16, 24]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate((v) => { document.documentElement.style.fontSize = v; }, px === 16 ? '' : `${px}px`);
+      await page.waitForTimeout(1500);
+      const r = await page.evaluate(() => {
+        const a = document.querySelector('.chart-wait').getBoundingClientRect(), b = document.getElementById('mob-quick').getBoundingClientRect();
+        return { shown: a.height > 0 && b.height > 0, on: a.left >= 0 && a.right <= innerWidth && a.bottom <= innerHeight, apart: a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom, a: [a.left, a.top, a.right, a.bottom].map(Math.round), b: [b.left, b.top, b.right, b.bottom].map(Math.round) };
+      });
+      ok(r.shown && r.on && r.apart, `${width}x${height}, ${px} px text: the chart note is clear of the Man overboard button (${r.a} / ${r.b})`);
+      if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/note-${width}-${px}.png` });
+    }
+  }
   await page.close();
 }
 await ctx.close();

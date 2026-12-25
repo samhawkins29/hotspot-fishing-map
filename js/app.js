@@ -9,7 +9,7 @@ import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { initRulesSheet } from './rules-sheet.js';
 import { initA11y } from './a11y.js';
-import { closureFor, cardDate, keepOnDate, isoDate } from './closed-seasons.js';
+import { closureFor, cardDate, keepOnDate, isoDate, opensAfter } from './closed-seasons.js';
 import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
 import { buoyNow, userLimits } from './today.js';
 import { makeLUT, readTwice, rgba } from './raster.js';
@@ -1267,6 +1267,10 @@ const tripPrep = initTripPrep({
   keepOn(id, spot, date) {
     const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
     return keepOnDate(id, { region: w.region, lon: spot.lon, lat: spot.lat }, w.inState, date, STATE_WATERS_ONLY.has(id));
+  },
+  opensAfter(id, spot, date) {
+    const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
+    return opensAfter(id, { region: w.region, lon: spot.lon, lat: spot.lat }, w.inState, date);
   },
   openFloatPlan: () => fromTrip(() => openTrip(floatPlan)),
   openChecklist: () => fromTrip(() => openTrip(checklist)),

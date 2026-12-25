@@ -196,7 +196,7 @@ water the two were 10 or more points apart on 77-97% of inshore cells, depending
 what the sources say; neither has been tested against inshore catches. If the inshore files can't be read, the half-mile grid scores that water
 on both. Check: `node dev/one-score-check.mjs`.
 
-`js/inshore-model.js` scores ~200 m cells (`data/inshore/` tiles, about 750k cells) on mapped habitat (seagrass, oysters,
+`js/inshore-model.js` scores ~200 m cells (`data/inshore/` tiles, about 805,000 cells) on mapped habitat (seagrass, oysters,
 mangrove and marsh edges, inlets, docks, bridges, jetties, seawalls, nearshore reefs, drop-offs), chart depth at low tide
 shifted by season, region season and nearest satellite SST (a cold snap switches to the winter pattern).
 
@@ -235,10 +235,20 @@ Built by `tools/salinity_2026_12/build.py` into `data/salinity-zones.json`. Chec
 Why here, what's holding it back (weighted by importance), forage, technique for the region and month, release tip, rules
 reminder (links only), confidence. Text is plain angler language.
 
+## Before a scoring change ships
+
+A score, season, depth or habitat change is not done until all four are true ([why](LESSONS.md#fish-and-scores)):
+
+1. **Where it lives.** For every fish the change touches, compare its hot spots with fresh, brackish or salt water, depth, area and month, from a cited source. Look at the edges:
+   up the rivers, inside the lagoons, off the shelf, the slow months.
+2. **Real catches.** Compare with catches the score has not seen ([checks](CHECKS.md#scores-against-real-catches)). No records for that fish? Say so.
+3. **A guess isn't proof.** Many tables mark their own entries as inferred or estimated. Those can't be the only reason for a value.
+4. **Samuel hears it first:** which fish, which water, up or down, and what stays unproven.
+
 ## Evidence standard
 
-- Every number has a source in `sources[]` (types: peer_reviewed, agency, academic_other, magazine, forum) or is an older
-  estimate, marked in `season_basis`, `*_confidence` or `caveats`.
+- Every new number has a source in `sources[]`, with its [grade](SOURCE-RATINGS.md). Older estimates are marked in `season_basis`, `*_confidence` or `caveats` and count at half
+  weight. No new estimates.
 - Confidence: high = several agreeing agency or peer-reviewed sources; medium = one good source; low = estimate or weak source.
 - Captain and forum advice is checked against sources before it changes the model.
 
@@ -281,10 +291,11 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Slow months now show (season weight, 2026-12-21). Season values of 0.4-0.6 that really mean "rare here" (e.g. Atlantic
   red grouper, Gulf-side mutton snapper) should be lowered under 0.4 after a back-check, or they light up wide areas.
 - Mahi December weight; NE wahoo summer weight; offshore weighting is still under review.
-- The Jacksonville Ledge in structure scoring. (Mapped reef and hard bottom areas are in since 2026-12-23: docs/ASSESSMENT-PAPERS.md.)
+- The Jacksonville Ledge is not in structure scoring: no free map of NE Florida's natural ledges was found. (Mapped reef and hard bottom areas are in since 2026-12-23: [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md).)
 - Natural bottom off Panama City: no free map found, and scores there are a coin flip against headboat stops.
 - Validation against real catch data: done for reef fish off NE and east-central Florida (April-September) and in the Keys.
-  Gulf side only coarsely, against camera counts per 10-minute square. Not done for southeast Florida, winter, gag, amberjack or any trolled or inshore fish. Red snapper spots off east Florida
+  Gulf side only coarsely, against camera counts per 10-minute square. Swordfish and yellowfin off Canaveral are checked against longline sets, sailfish and marlin against observer sets ([SWORDFISH.md](SWORDFISH.md),
+  [yellowfin](../dev/yellowfin-catch-check.mjs), [billfish](../tools/billfish_2026_12/README.md)). Where in an area to go is not tested for winter, gag, amberjack, the other trolled fish or any inshore fish. Red snapper spots off east Florida
   still rank no better than a coin flip by depth; something other than depth has to separate them.
 
 ### Dec 21 follow-up (independent back-check of PR 75)

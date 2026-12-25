@@ -1,7 +1,7 @@
 # Best ramp for a fish (Plan > Best ramp)
 
 Pick a fish. The app finds the best water for it in Florida right now and the boat ramp to launch from.
-Works for any fish in the hot spot rules (85 species), the whole state or near where the map is, and works offline.
+Works for any fish in the hot spot rules (all 105), the whole state or near where the map is, and works offline.
 
 Code: `js/ramps.js` (sheet, map markers), `js/ramps-engine.js` (scoring, no DOM), `tools/build_ramps.py` (data).
 Data: `data/ramps.json`, `data/ramps-sea.bin`, `data/ramp-extras.json`, `data/ramp-barriers.json`.
