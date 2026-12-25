@@ -56,6 +56,11 @@ const url = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'] });
 const ctx = await browser.newContext({ viewport: { width: 900, height: 700 } });
 await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
+// waitForFunction does not wait for a promise's answer, so anything that looks in the caches is asked for here
+async function until(page, fn, arg, ms = 60000) {
+  for (const end = Date.now() + ms; Date.now() < end;) { if (await page.evaluate(fn, arg).catch(() => false)) return true; await wait(300); }
+  return false;
+}
 const errors = [];
 async function open() {
   asked = [];
@@ -70,8 +75,8 @@ const counted = () => [...new Set(asked)].filter((f) => !/fish-rules|closed-seas
 
 // 1. first visit: everything needed is saved, with its fingerprint
 let page = await open();
-await page.waitForFunction(async () => { const c = await caches.open('data-v1'); return navigator.serviceWorker.controller && await c.match('data/structures.json') && await c.match('data/water/index.json'); }, null, { timeout: 60000 });
-await page.waitForFunction(async () => (await (await caches.open('data-v1')).keys()).some((r) => r.url.includes('/data/relief/')), null, { timeout: 60000 }); // the big pack has started
+await until(page, async () => { const c = await caches.open('data-v1'); return navigator.serviceWorker.controller && await c.match('data/structures.json') && !!await c.match('data/water/index.json'); }, null, 60000);
+await until(page, async () => (await (await caches.open('data-v1')).keys()).some((r) => /\/data\/relief\/.*webp/.test(r.url)), null, 60000); // the big pack is on its last part; wait for the end of it
 let last = -1;
 while (last !== asked.length) { last = asked.length; await wait(2500); }
 ok(await page.evaluate(async () => !!(await (await caches.open('data-v1')).match('data/structures.json')).headers.get('X-Fingerprint')), 'first visit: data is saved with its fingerprint');
@@ -104,10 +109,11 @@ await page.close();
 
 // 4. one file changed: only that one is downloaded, and it is there next time
 const F = 'data/contours.json';
+await wait(10500); // sw.js looks at the list at most every 10 seconds
 changed[F] = Buffer.from((await readFile(join(ROOT, F), 'utf8')).replace(/^\{/, '{"changed":1,'));
 deploy++;
 page = await open();
-await page.waitForFunction(async (u) => (await (await (await caches.open('data-v1')).match(u)).text()).startsWith('{"changed":1'), F, { timeout: 30000 }).catch(() => {});
+await until(page, async (u) => (await (await (await caches.open('data-v1')).match(u)).text()).startsWith('{"changed":1'), F, 30000);
 ok((await saved(page, F)).startsWith('{"changed":1'), 'a changed file is saved while the app is open');
 ok(counted().join() === F, `and nothing else is downloaded (${counted().join(', ')})`);
 await page.close();
