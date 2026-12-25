@@ -9,6 +9,7 @@ globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) =>
 const realFetch = globalThis.fetch;
 globalThis.fetch = async () => ({ ok: false });
 const E = await import('../js/dayplan-engine.js');
+const { fitStops, MIN_STOP } = E;
 const B = await import('../js/boat.js');
 const { pickClose, CLOSE } = await import('../js/close-calls.js');
 const { setFishRules } = await import('../js/fishrules.js');
@@ -139,4 +140,13 @@ const { buildMessage } = await import('../js/floatplan.js');
 const m = buildMessage({ where: '6:45 AM: leave Mayport\n8:45 AM to 11:00 AM: Wahoo', fromDay: true, leave: '2026-12-25T06:45', back: '2026-12-25T15:00', from: 'Mayport' });
 assert.ok(m.body.includes('OUR PLAN FOR THE DAY:\n6:45 AM: leave Mayport') && m.body.includes('BACK BY: Fri, Dec 25'));
 ok('the float plan carries the hours');
+// fish we pick must fit one trip: points on a line, miles from the inlet
+{
+  const fit = (at, o) => fitStops({ stops: at.map(() => ({ mins: null, hours: [] })), dist: (a, b) => Math.abs((a < 0 ? 0 : at[a]) - (b < 0 ? 0 : at[b])), dockNm: 0, cruiseKn: 25, leave: 420, back: 900 }, o);
+  assert.deepEqual(fit([12, 10, 8]), [0, 1, 2], 'three close stops all fit');
+  assert.deepEqual(fit([12, -40, 10]), [0, 2], 'a stop far the other way is left out');
+  assert.deepEqual(fit([70, -20, 60], { keepFirst: true }), [0, 2], 'a long wahoo run keeps the fish on the way home');
+  assert.deepEqual(fit([85, 60], { keepFirst: true }), [0], `no room for ${MIN_STOP} minutes each: just the first`);
+  assert.deepEqual(fit([70, 12]), [1], 'nothing says the far one must stay: fish close in');
+}
 console.log('\nAll day planner checks passed');

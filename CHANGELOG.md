@@ -11,12 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — A calm map again: the chart first, and no more stretched pictures ([#137](https://github.com/samhawkins29/hotspot-fishing-map/pull/137))
+## 2026-12-24
 
-- **What:** The app opens on the NOAA chart with only depth lines, reefs and wrecks, and your waypoints. Water temperature, breaks and the Gulf Stream are one tap away. **The chart never shows blown-up, blurry pieces:** while NOAA's server is slow you see plain land and water with the depth lines, and "Chart loading…". The blue tint over pieces still loading at startup is gone too (a stand-in picture that should have been see-through was half blue). **Layers** has four rows and the fish on top, the rest in two folded groups. **Map views** show only what matters for that fishing, one line each, with the reasons under See more. The reef view lost its muddy double shading. Fewer thin depth lines, roads and small dots when zoomed out. **Auto Night** starts off, so the chart no longer turns black at sunset unless you ask (Settings > Look). Nothing was removed, and closed areas and scores are unchanged. The update turns off the layers you had on, once; waypoints, saved views, fish and catches stay. SW v111-calm-1.
+### 8:58 PM — A calm map again: the chart first, and no more stretched pictures ([#137](https://github.com/samhawkins29/hotspot-fishing-map/pull/137))
+
+- **What:** The app opens on the NOAA chart with only depth lines, reefs and wrecks, and your waypoints. Water temperature, breaks and the Gulf Stream are one tap away. **The chart never shows blown-up, blurry pieces:** while NOAA's server is slow you see plain land and water with the depth lines, and "Chart loading…". The blue tint over pieces still loading at startup is gone too (a stand-in picture that should have been see-through was half blue). **Layers** has four rows and the fish on top, the rest in two folded groups. **Map views** show only what matters for that fishing, one line each, with the reasons under See more. The reef view lost its muddy double shading. Fewer thin depth lines, roads and small dots when zoomed out. **Auto Night** starts off, so the chart no longer turns black at sunset unless you ask (Settings > Look). Nothing was removed, and closed areas and scores are unchanged. The update turns off the layers you had on, once; waypoints, saved views, fish and catches stay. SW v112-calm-1.
 - **Why:** Samuel (Dec 24): "the views aren't as simple and nice as they were in previous days", the chart "looks weird", and "No stretched pictures". Compared with Dec 20, 22 and 23: NOAA's chart itself is the same, but stretched pieces, the black Night chart, thin depth lines and more layers per view had piled up. Rules to keep it calm: [docs/LAYERS.md](docs/LAYERS.md).
 
-## 2026-12-24
+### 8:49 PM — Plan: Go to on every stop, days that are more fishing than running
+
+- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
+- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
 
