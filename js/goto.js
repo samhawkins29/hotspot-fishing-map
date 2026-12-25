@@ -61,10 +61,14 @@ export function initGoTo(ctx) {
   bar.setAttribute('aria-live', 'polite');
   document.body.appendChild(bar);
   // sheets and panels open below the bar, so neither hides the other (css/onwater.css, --goto-b)
+  let lastB = 0;
   const place = () => {
     const b = bar.hidden ? 0 : Math.round(bar.getBoundingClientRect().bottom);
     document.body.classList.toggle('goto-on', b > 0);
+    if (b === lastB) return;
+    lastB = b;
     document.documentElement.style.setProperty('--goto-b', `${b}px`);
+    document.dispatchEvent(new CustomEvent('mobquick')); // js/cards.js: the lists make room for the bar
   };
   const later = () => requestAnimationFrame(place);
   const ro = new ResizeObserver(later);
@@ -174,6 +178,7 @@ export function initGoTo(ctx) {
       watchdog = setInterval(checkGps, 5000);
     }
     save();
+    document.dispatchEvent(new CustomEvent('gotostart')); // js/cards.js folds Top spots
     bar.hidden = false;
     render();
     return true;

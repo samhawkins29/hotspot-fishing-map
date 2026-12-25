@@ -9,6 +9,10 @@ Samuel (Dec 24, 2026): "make sure we're not losing our simplicity." The app open
 it: depth lines, reefs and wrecks, and your own waypoints. Water temperature, breaks, the Gulf Stream and everything else
 are one tap away, off until you want them. What you turn on stays on the next time.
 
+**The same day comes back.** Reopen the app and the fish, the piece of map and Follow me are as you left them (`js/resume.js`, key `hotspot.resume.v1`),
+because Android closes web apps to free memory. A new day opens calm on your inlet, unless you were away under 6 hours (a night trip). The 6 hours is our
+choice. A shared link or a newly picked inlet wins over the saved map.
+
 - **A new layer is off by default**, and goes in a folded group unless most people need it on most trips.
 - **Never turn off or fold away** closed areas, storm warnings or safety alerts to tidy up.
 - People who already had the app get this once (`js/calm.js`, key `hotspot.calm.v1`): layers they had on go off. Their

@@ -7,7 +7,7 @@
 // depth grid can't see). Any inlet still without 12 ft water out to the band: the route falls back to
 // the next inlet or says so.
 // Fishing aid only: run the inlet itself by eye and by chart.
-import { distanceNM } from './geo.js';
+import { bearingDeg, distanceNM } from './geo.js';
 
 export const INLETS = [
   // Atlantic, north to south
@@ -90,5 +90,20 @@ export function nearestInlet(lat, lon) {
   for (const it of INLETS) { const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
   return best;
 }
+/**
+ * Where "Head in" steers from `at`: the inlet you picked, never a guess. The nearest one can be another port than yours: 25 nm
+ * off Mayport it is St. Augustine. null = ask (`nearInlets`): nothing picked yet, or the pick is over FAR_INLET nm away.
+ * An inlet behind a reef or a long marked channel gives the outer end of its way in (`exit`), never a line across the reef.
+ * -> { id, name, lat, lon, nm, brg } (nm and brg null without a position)
+ */
+export const FAR_INLET = 100;
+export function wayIn(at, picked) {
+  if (!picked) return null;
+  const to = picked.exit || picked, nm = at ? distanceNM(at, to) : null;
+  if (nm > FAR_INLET) return null;
+  return { id: picked.id, name: `${shortInlet(picked)}${picked.exit ? ' (start of the way in)' : ''}`, lat: to.lat, lon: to.lon, nm, brg: at ? bearingDeg(at, to) : null };
+}
+/** The closest inlets to a position, as wayIn() gives them. */
+export const nearInlets = (at, n = 3) => (at ? INLETS.map((it) => wayIn(at, it)).filter(Boolean).sort((a, b) => a.nm - b.nm).slice(0, n) : []);
 /** "Mayport" for "Mayport (St. Johns River)". */
 export const shortInlet = (it) => it.name.replace(/\s*\(.*\)$/, '');

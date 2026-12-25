@@ -49,6 +49,8 @@ sizes of screen "should probably use some different forms of organization". Same
   focus back. A new sheet needs nothing extra if it has class `sheet` or `panel`, toggles `hidden`, and has a `.close-btn`.
   When nothing is open and the page is still enlarged, it goes back to normal size, because two fingers on the map zoom the
   map and could not shrink the page again. Tested in Chrome's phone mode, not yet on a real phone or iPhone.
+- `js/back.js`: Back on Android closes the top card, one at a time, and leaves the app only when nothing is open. It uses the browser's CloseWatcher; without
+  it, Back works as before. The Back arrow of a browser on a computer still leaves. Tested with Escape, which Chrome treats the same way, not with a real swipe.
 - `css/screens.css`: Tools and Settings switches say OFF as well as ON.
 - `js/rules-sheet.js`: "Can I keep it?" first. The words are in `data/regulations.json` (`short`, `where`, `more`); limits come
   only from `data/fish-rules.json`. The line that says to confirm with FWC or NOAA is never folded.

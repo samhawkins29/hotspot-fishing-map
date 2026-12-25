@@ -108,6 +108,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/cards.js`: which cards may share the screen
 - `js/more.js`: the one "See more" fold
 - `js/a11y.js`: names, focus, Escape and zoom for every sheet
+- `js/back.js`: Back on Android closes the open card, not the app
+- `js/resume.js`: reopen on the fish and map you had
 - `js/notes.js`: Helpful notes switch and the "!" button
 - `js/refresh.js`: round-arrow refresh button and the "Updated" line
 - `js/icons.js`: line icons

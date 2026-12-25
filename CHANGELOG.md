@@ -11,6 +11,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Reopen where you left off, Back closes the card, and Head in from the blue box
+
+- **What:** (1) Reopen the app the same day and your fish, map and Follow me are back. A new day still opens calm on your inlet. (2) **Back** on Android closes the open card instead of
+  the app. (3) With GPS on, tap the **blue position box** for **Save this spot**, **Follow me** and **Head in**, which steers to your inlet. It asks for the inlet once and remembers it.
+  Top spots folds when Go To starts, so the bar no longer covers it. No score changes.
+- **Why:** Samuel (Dec 25, voice) asked for quality of life improvements and picked these three from a list of seven.
+- **Not tested:** a real Android Back swipe, the real tablet or a phone, or a moving boat. Head in is a straight line; it does not steer around land or shoals.
+
 ## 2026-12-25
 
 ### 11:08 AM — Phone, tablet and desktop each get their own layout ([#166](https://github.com/samhawkins29/hotspot-fishing-map/pull/166))

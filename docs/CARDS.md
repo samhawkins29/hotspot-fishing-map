@@ -52,6 +52,8 @@ Why these pairs:
   lines stay reachable, and only one is open at a time.
 - **Everything else** covers the map or the same corner, so it's one at a time.
 
+Starting a Go To also folds Top spots, and cards stay below the Go To bar.
+
 "Folds" means the card shrinks to its title line. Whatever the rules folded opens again on its own when the sheet or tap
 card that covered it closes. A card you folded or closed yourself stays that way.
 

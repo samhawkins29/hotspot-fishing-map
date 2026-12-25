@@ -105,6 +105,21 @@ goes back off only if Go To turned it on). If no new position comes for 20 secon
 how long GPS has been gone and not to steer by them; it clears itself on the next position. A Go To in progress survives a reload. Math: great-circle distance and
 initial bearing from `js/geo.js` (same as Measure), cross-track from the standard spherical formula.
 
+While it runs, Top spots folds to its title line, because the bar used to cover the top of the list.
+
+## The blue position box
+
+With GPS off, a tap starts GPS. With GPS on, it opens **Where you are** (Samuel's pick, Dec 25, 2026):
+
+- **Save this spot** saves the boat's position at once under the next free name; **Name it** on the message opens the form. It took five taps through
+  Me > My spots. When GPS is worse than about 150 ft, the message says so.
+- **Follow me** is the same switch as Tools > Follow me.
+- **Head in** starts Go To to your inlet. It never guesses: off Mayport the nearest inlet is St. Augustine. The first time it shows the three nearest and
+  remembers your pick as the inlet for the whole app. **Another inlet** changes it, and it asks again more than 100 nm from the pick. An inlet behind
+  a reef or a long channel gives the outer end of its way in. It is a straight line, so land and shoals can be in the way, and the app says so.
+
+Code: `wayIn()` in `js/inlets.js`, `saveHere()` in `js/spots.js`. Check: `node dev/pickup-check.mjs`.
+
 ## Man overboard
 
 One tap on the red Tools row (pinnable to the bar): beeps, saves your position and the time on the device (last 20
@@ -149,7 +164,7 @@ shown again (`hotspot.tour.v1` in local storage). Settings (gear) > **Show tips 
 ## Stored on the device
 
 `hotspot.today.seen`, `hotspot.today.limits.v1`, `hotspot.goto.v1`, `hotspot.mob.v1`, `hotspot.anchor.v1`,
-`hotspot.anchor.radius`, `hotspot.tour.v1` (local storage). Nothing is sent anywhere.
+`hotspot.anchor.radius`, `hotspot.tour.v1`, `hotspot.resume.v1` (local storage). Nothing is sent anywhere.
 
 ## Not done / ideas
 

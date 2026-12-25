@@ -90,7 +90,7 @@ Without this, the Android app shows a Chrome address bar at the top. Android rea
 - **Content rating (IARC)**: category "Reference, News, or Educational". Violence, fear, sexuality, language, drugs, gambling: No. Users can interact or share content with other users: No. Shares the user's location with other users: No. Digital purchases: No today (Yes once the subscription ships). Expected result: Everyone / PEGI 3.
 - **Target audience**: 18 and over (keeps it out of Play's Families rules; it is a boating tool).
 - **News app**: No. **Government app**: No. **Financial features**: None. **Health**: None.
-- **Data safety**: "No data collected" and "No data shared". Reason: GPS, waypoints, catch log, day plans, boat speed and range, and float plan are processed only on the device, and anything the user sends (float plan email, GPX, catch file) is user-initiated to a place they pick, which Play does not count as collection. Encrypted in transit: Yes (HTTPS). Deletion: not applicable (nothing collected).
+- **Data safety**: "No data collected" and "No data shared". Reason: GPS, waypoints, catch log, day plans, the last map view and fish, boat speed and range, and float plan are processed only on the device, and anything the user sends (float plan email, GPX, catch file) is user-initiated to a place they pick, which Play does not count as collection. Encrypted in transit: Yes (HTTPS). Deletion: not applicable (nothing collected).
 - **Location permission**: foreground only (location delegation). No background location, so no Play location declaration form.
 - **Countries**: United States to start (the data and fish rules are Florida only).
 

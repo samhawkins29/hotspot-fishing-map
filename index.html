@@ -61,10 +61,20 @@
 
   <div id="map-tabs" class="map-tabs" role="group" aria-label="Layers, Views or Maps" hidden></div>
 
-  <!-- Top right: settings gear and the position box. Tap the box to start GPS. -->
+  <!-- Top right: settings gear and the position box. Tap the box to start GPS, then again for Save this spot, Follow me and Head in. -->
   <div id="top-right">
     <button id="btn-settings" class="gear-btn" aria-expanded="false" aria-controls="settings-menu" aria-haspopup="dialog" aria-label="Settings">⚙</button>
-    <div id="gps-readout" class="readout" aria-live="polite" role="status">GPS off · tap to start</div>
+    <button type="button" id="gps-readout" class="readout" aria-expanded="false" aria-controls="here-menu" aria-haspopup="dialog">GPS off · tap to start</button>
+  </div>
+
+  <!-- Opens from the position box while GPS is on: what you need where the boat is. Follow me lives in Tools; this row presses that one. -->
+  <div id="here-menu" class="tools-menu" role="dialog" aria-label="Where you are" hidden>
+    <div class="tm-title"><h2>Where you are</h2><button type="button" class="close-btn" data-close-menu aria-label="Close Where you are">✕</button></div>
+    <button id="here-save" class="tm-item"><span class="tm-ico">📌</span><span class="tm-txt">Save this spot<small>Right where the boat is now. Name it later</small></span></button>
+    <button id="here-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span><span class="tm-txt">Follow me<small>Keeps your boat in the middle</small></span></button>
+    <button id="here-in" class="tm-item"><span class="tm-ico">➜</span><span class="tm-txt">Head in<small id="here-in-now"></small></span></button>
+    <button type="button" id="here-other">Another inlet</button>
+    <div id="here-inlets" class="tm-group"></div>
   </div>
 
   <div id="maps-menu" class="tools-menu" role="dialog" aria-label="Maps" hidden>
