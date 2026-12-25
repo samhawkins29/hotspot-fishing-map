@@ -83,12 +83,33 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
       ok(!tiny.length, `${name}: ${id} has no tiny text ${tiny.join(', ')}`);
     }
   }
+  // every stop has its own Go to, and a finger near its number means that stop, not the water beside it
+  await page.click('#btn-plan'); await page.click('#tm-trip'); await settled();
+  await page.click('.dp-tabs [data-tp-tab="day"]'); await settled();
+  await page.click('[data-dp-show]');
+  await page.waitForTimeout(500);
+  const spot = await page.evaluate(() => { const t = JSON.parse(localStorage.getItem('hotspot.tripprep.v1')), m = window.hotspot.map, r = m.getContainer().getBoundingClientRect(), [, s] = Object.entries(t.day.spots).find(([id]) => t.fish.includes(id)), q = m.project([s.lon, s.lat]); return { x: r.left + q.x + 8, y: r.top + q.y, lat: s.lat, lon: s.lon }; });
+  await page.mouse.click(spot.x, spot.y);
+  ok(await page.isVisible('#dp-pick [data-go]') && await page.locator('#info-sheet').isHidden(), `${name}: tapping beside a numbered stop offers Go to for that stop`);
+  await page.click('#dp-pick [data-go]');
+  const to = await page.evaluate(() => JSON.stringify({ ...localStorage })), near = to.includes(String(spot.lat)) && to.includes(String(spot.lon));
+  ok(await page.isVisible('#goto-bar') && near, `${name}: Go to heads for the planned spot itself`);
+  await page.click('#goto-bar button:has-text("Stop")');
+  await page.click('#btn-plan'); await page.click('#tm-trip'); await settled();
   if (full) {
     // one inlet for the whole app
     await page.click('.dp-tabs [data-tp-tab="fish"]');
     await page.selectOption('.tp-from', 'destin');
     await settled();
     ok((await mine()).length > 0 && (await saved(page)).day.from === 'destin', 'a new inlet gets new picks');
+    await page.click('#trip-sheet .close-btn');
+    for (const [id, sel] of [['tm-today', '.td-where'], ['tm-tides', '[data-place]'], ['tm-piers', '#piers-sheet .muted']]) {
+      await page.evaluate((x) => document.getElementById(x).click(), id);
+      await page.waitForFunction((q) => /Destin/.test(document.querySelector(q)?.innerText || ''), sel, { timeout: 8000 }).catch(() => {});
+      ok(/Destin/.test(await page.locator(sel).first().innerText().catch(() => '')) || (id === 'tm-tides' && /No tide times/.test(await page.innerText('#tides-sheet'))), `${id} follows the inlet you picked`);
+    }
+    await page.click('#btn-plan'); await page.click('#tm-trip'); await settled();
+    await page.click('.dp-tabs [data-tp-tab="fish"]');
     await page.click('[data-tp-rank]');
     await page.waitForSelector('.fk-row', { timeout: 40000 });
     ok(await page.locator('[data-fk-from]').inputValue() === 'destin', 'Fish to target now leaves from the same inlet');

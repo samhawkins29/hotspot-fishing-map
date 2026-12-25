@@ -11,12 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Easier screens on a moving boat: rules, rigs, man overboard, text size ([#132](https://github.com/samhawkins29/hotspot-fishing-map/pull/132))
+### pending merge — Plan: Go to on every stop, days that are more fishing than running
+
+- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
+- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
+
+## 2026-12-24
+
+### 8:55 PM — Easier screens on a moving boat: rules, rigs, man overboard, text size ([#132](https://github.com/samhawkins29/hotspot-fishing-map/pull/132))
 
 - **What:** While GPS is on, a big red **Man overboard** button sits on the map (it was two taps away in Tools). When it runs, every other card leaves the screen and what to do comes first in large type. The time and place stay in sight after OK, a second tap asks before it changes anything, a reload brings it back, and a dragging anchor no longer covers it. **Fishing rules** opens with "Can I keep it?": pick a fish and see its rules for the water on screen, instead of a page-long paragraph; nothing was removed, the rest is under "See more". **Rigs** opens as a short list of groups instead of 98 rigs in a row. Switches in Tools and Settings say OFF as well as ON. "I agree" is in sight without scrolling on a phone, and it is asked once, then again only when the terms change (it was every day; Samuel's call, Dec 25). "Fishing aid only. Not for navigation." is now on the weather line you see each day and on the Weather and tides card. That line now also shows when no forecast is saved, and says so. You can enlarge any sheet with two fingers, and in Chrome on Android the app follows the phone's own text size. Every sheet closes with Escape and works with a screen reader. New `js/a11y.js`, `js/rules-sheet.js`, `css/screens.css`, `dev/ui-check.mjs`, [docs/UI-CHECK.md](docs/UI-CHECK.md). SW v111-screens-1.
 - **Why:** Samuel (Dec 25, voice): check every screen against best practices, use psychology, and organize it so people "aren't confused, aren't overloaded". Each rule and its source is in docs/UI-CHECK.md.
-
-## 2026-12-24
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
 
