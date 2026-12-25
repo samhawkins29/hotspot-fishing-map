@@ -16,6 +16,11 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** **Hooks:** hogfish, mangrove snapper and sea bass advice no longer puts natural bait on a plain jig head where circle hooks are required. It says a circle hook, which is the safe choice because FWC's rule doesn't mention jig heads. In the Keys, Plan my trip now gives the hook rule for both sides, not just the Atlantic. **Fish cards:** 62 lines corrected or taken out after reading their sources again: advice given for another fish, wrong months or places, old days written as if they were now, and lines their source doesn't say. A dozen captain tips got the same fixes. **Slow month** now means the same on the map and in Plan my trip. No scores changed. Every change and its reason: [tools/advice_check_2026_12/README.md](tools/advice_check_2026_12/README.md).
 - **Why:** Samuel (Dec 25) asked for back checks on every process. Reading 60 sourced lines at random found 6 wrong and 7 partly right, and hook advice that could break the reef fish rule.
 
+### pending merge — Plan: Go to on every stop, days that are more fishing than running
+
+- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
+- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
+
 ## 2026-12-24
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))

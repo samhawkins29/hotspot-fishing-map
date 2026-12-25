@@ -22,13 +22,14 @@ import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
 import { dayLabel } from './forecast.js';
-import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, cuts, weatherAt, dayCall } from './dayplan-engine.js';
+import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, dayCall } from './dayplan-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plain = (n) => String(n).replace(/\s*\(.*\)$/, '');
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const nm = (v) => `${v < 10 ? Math.round(v * 10) / 10 : Math.round(v)} nm`;
 const STEP_MIN = 15;
+const TAP_PX = 30; // a finger this close to a numbered stop means that stop
 const DEFAULT_BACK = 15 * 60; // 3 PM, the float plan's default too
 const RAMP_NEAR_NM = 15;
 const MOVED_NM = 3;           // a newer pick this far off is worth a word
@@ -48,7 +49,7 @@ async function load(url, keepMs = 20 * 60e3) {
 const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localIso(d); };
 
-export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, hide, show }) {
+export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, hide, show }) {
   let bite = null, ramps = null, forecast = null, outlook = null, tides = null, wind = null;
   let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '';
 
@@ -86,6 +87,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   // ---- working it out ----
   const limitNm = () => { const u = usableNm(); return u == null ? null : Math.max(0, u / 2 - dockNm().nm); };
   const spotKey = () => [inlet().id, month(), Math.round(limitNm() ?? -1)].join('|');
+  const placeOf = (s) => placeName(s, inlet());
   const stops = () => getTrip().fish.map((id) => ({ id, s: day().spots[id] })).filter((x) => x.s);
 
   async function compute() {
@@ -174,7 +176,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
 
   // ---- words ----
-  const where = (s) => (s.line ? `Trolling line, ${nm(s.line.nm)} long, starting ${placeName(s)}` : s.name ? `${s.name}, ${placeName(s)}` : placeName(s));
+  const where = (s) => (s.line ? `Trolling line, ${nm(s.line.nm)} long, starting ${placeOf(s)}` : s.name ? `${s.name}, ${placeOf(s)}` : placeOf(s));
   function writeText() {
     const d = day();
     if (!plan) { delete d.text; delete d.leaveAt; delete d.backAt; return; }
@@ -240,7 +242,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       <help-note class="small muted">When spots score within ${CLOSE} points of each other, you get the shorter run. The score is how well the water suits the fish, not a promise of a bite. Spots use the season on your date and the newest satellite water on this device, so look again the day before.</help-note>
       ${seeMore(`spot-${id}`, 'Change this stop', `${moves}
       <div class="tp-actions">${pickBtn(id)}${lineBtn}</div>
-      ${others.length ? `<p><b>Other good spots</b></p>${others.map(({ o, n }) => `<button type="button" class="dp-alt" data-dp-spot="${esc(id)}" data-n="${n}"${n === 0 ? ' data-auto="1"' : ''}><b>${esc(o.name || placeName(o))}</b><small>${esc([o.name ? placeName(o) : '', `${nm(o.run)} run`, o.depth > 0 ? `${Math.round(o.depth)} ft` : '', `score ${o.score}`].filter(Boolean).join(' · '))}</small></button>`).join('')}` : ''}`, ' more-sub')}`;
+      ${others.length ? `<p><b>Other good spots</b></p>${others.map(({ o, n }) => `<button type="button" class="dp-alt" data-dp-spot="${esc(id)}" data-n="${n}"${n === 0 ? ' data-auto="1"' : ''}><b>${esc(o.name || placeOf(o))}</b><small>${esc([o.name ? placeOf(o) : '', `${nm(o.run)} from the dock`, o.depth > 0 ? `${Math.round(o.depth)} ft` : '', `score ${o.score}`].filter(Boolean).join(' · '))}</small></button>`).join('')}` : ''}`, ' more-sub')}`;
   }
 
   // ---- step 2: my day ----
@@ -323,6 +325,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     const why = { hours: 'This order puts you on each fish in its best hours without wasting time running.', back: 'Farthest spot first, then work your way home.', short: 'This order runs the fewest miles.', yours: 'Your own order.', one: '' }[plan.why];
     if (plan.why === 'back') used.push(...(bite?.day.order[0].src || []));
     const warn = [];
+    const fishing = plan.rows.reduce((a, r) => a + (r.mins || 0), 0);
+    if (boat.cruiseKn && fishing * 1.25 < plan.runMin) warn.push(`Most of this day is running: ${span(plan.runMin)} of running for ${span(fishing)} of fishing. For more fishing, try another kind of trip or pick a closer spot under See more.`);
     if (plan.tight) warn.push('There isn\'t enough time to fish every stop. Drop a fish, leave earlier or come back later.');
     else if (plan.lateMin) warn.push(`This gets you back ${span(plan.lateMin)} after your back-by time.`);
     if (plan.home != null && plan.home > sun.set) warn.push(`You would come home in the dark: sunset is ${clock(sun.set)}.`);
@@ -341,10 +345,11 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         ${plan.rows.length > 1 ? `<div class="tp-actions"><button type="button" class="tp-btn" data-dp-up="${esc(id)}"${n ? '' : ' disabled'}>▲ Fish it earlier</button><button type="button" class="tp-btn" data-dp-down="${esc(id)}"${n < plan.rows.length - 1 ? '' : ' disabled'}>▼ Fish it later</button></div>` : ''}`;
       return `<li class="dp-stop"><div class="dp-head"><span class="dp-n">${n + 1}</span><div class="dp-title"><b>${n1}</b>${r.from != null ? `<span class="dp-time">${clock(r.from)} to ${clock(r.to)}</span>` : ''}</div></div>
         <p>${esc(cap(where(s)))}</p>
-        <p class="tp-facts">${nm(r.legNm)} run${r.runMin != null ? `, about ${span(r.runMin)}` : ''} · ${esc(factsOf(s))}</p>
+        <p class="tp-facts">${nm(r.legNm)} ${n ? 'from the last stop' : 'run'}${r.runMin != null ? `, about ${span(r.runMin)}` : ''} · ${esc(factsOf(s))}</p>
         <p class="dp-when">${esc(best)}</p>
-        ${newer ? `<p class="tp-gear">Newer water data now points ${esc(placeName(newer))}. <button type="button" class="tp-btn" data-dp-spot="${esc(id)}" data-n="0" data-auto="1">Use the new spot</button></p>` : ''}
+        ${newer ? `<p class="tp-gear">Newer water data now points ${esc(placeOf(newer))}. <button type="button" class="tp-btn" data-dp-spot="${esc(id)}" data-n="0" data-auto="1">Use the new spot</button></p>` : ''}
         ${keepHTML(id, s)}
+        <div class="tp-actions"><button type="button" class="tp-btn" data-dp-go="${esc(id)}">Go to</button></div>
         ${seeMore(`stop-${id}`, 'See more', `${howHTML(id)}${slow.html}${spotHTML(id, s, moves)}`)}
       </li>`;
     }).join('');
@@ -405,6 +410,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     else if (D.dpLine) { useLine(D.dpLine); }
     else if (D.dpDraw) { draw(D.dpDraw); }
     else if (D.dpMap) pickOnMap(D.dpMap);
+    else if (D.dpGo) goStop(D.dpGo);
     else if (D.dpDate) { getTrip().date = D.dpDate; compute(); }
     else if ('dpShow' in D) showStops();
     else return false;
@@ -468,30 +474,62 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       redraw();
     };
   }
+  function goStop(id) {
+    const s = day().spots[id];
+    bar.hidden = true;
+    goTo?.({ lat: s.lat, lon: s.lon, name: `${name(id)}: ${s.name || placeOf(s)}` });
+  }
+  /** The fish we pick must fit one trip (docs/DAY-PLAN.md, "Fish that fit one trip"). ids: best first. keepFirst: the first one stays. */
+  async function fitFish(ids, keepFirst = false) {
+    const hs = hotspots();
+    [bite, ramps] = await Promise.all([loadBite(), load('data/ramps.json', Infinity)]);
+    const got = new Map((await hs.daySpots(start(), ids, month(), limitNm())).map((r) => [r.id, r.spots[0]]));
+    const list = ids.filter((id) => got.get(id)).map((id) => ({ id, s: got.get(id) }));
+    if (list.length < 2) return list.map((x) => x.id);
+    const m = await hs.legs([start(), ...list.map((x) => x.s)]), at = [start(), ...list.map((x) => x.s)];
+    const i = inlet(), sun = sunTimes(getTrip().date, i.lat, i.lon), d = day();
+    return fitStops({ stops: list.map(({ id, s }) => ({ id, mins: null, hours: hoursFor(bite, id, s.region, month(), sun) })),
+      dist: (a, b) => m[a + 1][b + 1] ?? distNM(at[a + 1].lat, at[a + 1].lon, at[b + 1].lat, at[b + 1].lon),
+      dockNm: dockNm().nm, cruiseKn: loadBoat().cruiseKn, leave: toMin(d.leave) ?? roundTo(sun.rise), back: toMin(d.back) ?? DEFAULT_BACK }, { keepFirst }).map((k) => list[k].id);
+  }
   // numbered stops on the map until the day is cleared or the pins are closed
   function showStops() {
     clearStops();
     hide();
-    const pts = plan.order.map((k, n) => ({ ...plan.list[k].s, n: n + 1, who: name(plan.list[k].id) })), i = start();
+    onStops?.();
+    const pts = plan.order.map((k, n) => ({ ...plan.list[k].s, n: n + 1, who: name(plan.list[k].id), id: plan.list[k].id })), i = start();
     map.addSource('dayplan', { type: 'geojson', data: { type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: { n: String(p.n), who: p.who }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })) } });
     map.addLayer({ id: 'dayplan-dot', type: 'circle', source: 'dayplan', paint: { 'circle-radius': 14, 'circle-color': '#0b3d5c', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
     map.addLayer({ id: 'dayplan-n', type: 'symbol', source: 'dayplan', layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 15, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': '#fff' } });
     map.addLayer({ id: 'dayplan-who', type: 'symbol', source: 'dayplan', layout: { 'text-field': ['get', 'who'], 'text-font': ['Noto Sans Regular'], 'text-size': 15, 'text-offset': [0, 1.3], 'text-anchor': 'top' }, paint: { 'text-color': '#000', 'text-halo-color': '#fff', 'text-halo-width': 2.5 } });
     const xs = [i.lon, ...pts.map((p) => p.lon)], ys = [i.lat, ...pts.map((p) => p.lat)];
-    map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 90, maxZoom: 11, duration: 0 });
-    bar.innerHTML = `<div class="dp-pickbar"><p>Your day, in order: ${esc(pts.map((p) => `${p.n} ${p.who}`).join(', '))}</p><button type="button" class="tp-btn tp-print" data-back>Back to my day</button><button type="button" class="tp-btn" data-off>Take them off</button></div>`;
-    bar.hidden = false;
+    map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: { top: 90, left: 70, right: 70, bottom: 220 }, maxZoom: 11, duration: 0 });
+    const say = (p) => { bar.innerHTML = `<div class="dp-pickbar"><p>${p ? `${p.n} ${esc(p.who)}: ${esc(where(p))}` : `Your day: ${esc(pts.map((q) => `${q.n} ${q.who}`).join(', '))}. Tap a number to go there.`}</p>${p ? `<button type="button" class="tp-btn tp-print" data-go="${esc(p.id)}">Go to</button>` : ''}<button type="button" class="tp-btn${p ? '' : ' tp-print'}" data-back>Back to my day</button><button type="button" class="tp-btn" data-off>Take them off</button></div>`; bar.hidden = false; };
+    shown = { pts, say };
+    say();
     bar.onclick = (e) => {
-      if (e.target.closest('[data-back]')) { bar.hidden = true; clearStops(); show(); } else if (e.target.closest('[data-off]')) { bar.hidden = true; clearStops(); }
+      const go = e.target.closest('[data-go]');
+      if (go) goStop(go.dataset.go);
+      else if (e.target.closest('[data-back]')) { bar.hidden = true; clearStops(); show(); } else if (e.target.closest('[data-off]')) { bar.hidden = true; clearStops(); }
     };
   }
+  /** A tap on the map: on a numbered stop, its own spot and a Go to, never a card for wherever the finger landed. */
+  function tapStop(pt) {
+    if (!shown) return false;
+    const near = shown.pts.map((p) => { const q = map.project([p.lon, p.lat]); return { p, d: Math.hypot(q.x - pt.x, q.y - pt.y) }; }).sort((a, b) => a.d - b.d)[0];
+    if (near.d > TAP_PX) { bar.hidden = true; return false; } // another spot: its card needs the room; the numbers stay
+    shown.say(near.p);
+    return true;
+  }
+  let shown = null; // the stops on the map
   function clearStops() {
+    shown = null;
     for (const l of ['dayplan-who', 'dayplan-n', 'dayplan-dot']) if (map.getLayer(l)) map.removeLayer(l);
     if (map.getSource('dayplan')) map.removeSource('dayplan');
   }
 
   return {
-    compute, dayHTML, boatHTML, click, change: changeEv, inlet, nearRamps, fromName, limitNm,
+    compute, fitFish, tapStop, dayHTML, boatHTML, click, change: changeEv, inlet, nearRamps, fromName, limitNm,
     setNote(s) { note = s; },
     /** Trip prep was opened: put the map bar away. */
     opened() { bar.hidden = true; clearStops(); },
