@@ -29,7 +29,13 @@ await new Promise((r) => server.listen(0, r));
 const URL0 = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
 const ctx = await browser.newContext();
-const started = (page) => page.waitForFunction(() => window.hotspot && self.RELEASE, null, { timeout: 20000 }).then(() => page.evaluate(() => self.RELEASE)).catch(() => null);
+/** The release on screen once the app has started, or what went wrong. */
+const started = async (page) => {
+  try {
+    await page.waitForFunction(() => window.hotspot && self.RELEASE, null, { timeout: 20000 });
+    return await page.evaluate(() => self.RELEASE);
+  } catch (e) { return e.message.split('\n')[0]; }
+};
 const shells = (page) => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('shell-')).join());
 
 let page = await ctx.newPage();
@@ -68,7 +74,8 @@ await page.waitForFunction(async () => (await caches.keys()).includes('shell-rel
 await page.close();
 page = await ctx.newPage();
 await page.goto(URL0);
-ok(await started(page) === 2, 'with signal back, it moves to release 2');
+const now = await started(page);
+ok(now === 2, `with signal back, it moves to release 2 (${now})`);
 ok(await shells(page) === 'shell-release-2', 'and release 1 is cleared away');
 
 signal = 'none';
