@@ -1869,13 +1869,13 @@ function onFix(pos) {
 
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
-  const { ft: d, held } = depthNow(lon, lat), danger = dangerNow({ lon, lat }, d, accuracy);
+  const { ft: d, held } = depthNow(lon, lat), dangers = dangerNow({ lon, lat }, d, accuracy);
   // position box: latitude and longitude on their own lines, then speed, heading and depth, then a charted wreck or rock that stands above that depth
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
     `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ${held ? '' : 'avg '}~${d} ft` : ''}</span>` +
-    (danger ? `<span class="ro-danger">⚠ ${esc(danger)}</span>` : '');
+    dangers.map((t) => `<span class="ro-danger">⚠ ${esc(t)}</span>`).join('');
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
   lastMotion = { kn, hdg: showHdg };
   for (const fn of fixListeners) { try { fn(myPosition); } catch (err) { console.error(err); } }
