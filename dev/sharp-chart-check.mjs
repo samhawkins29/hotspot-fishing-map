@@ -29,7 +29,8 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails
   const ids = all.map((l) => l.id);
   ok(new Set(ids).size === ids.length && !unlisted(ids).length, 'every chart layer has its place in the drawing order');
   const o = sortStack([...STACK.flatMap(([, x]) => x), ...ids]), at = (id) => o.indexOf(id);
-  ok(at('enc-water') < at('sat-sst') && at('sat-sst') < at('encm-danger') && at('hotspots') < at('encm-danger') && at('encm-buoy') < at('route-line') && at('encm-buoy') < at('me-dot'), 'shading under the colors, dangers over them, your route and boat on top');
+  ok(at('enc-water') < at('sat-sst') && at('sat-sst') < at('encm-danger') && at('hotspots') < at('encm-danger') && at('encm-buoy') < at('route-pts') && at('encm-buoy') < at('me-dot'), 'shading under the colors, dangers over them, your route points and boat on top');
+  ok(['encm-danger', 'encm-light', 'encm-buoy'].every((id) => at(id) > at('structures-label') && at(id) > at('piers-label')), 'our own reef, wreck and pier dots never cover a danger, light or buoy');
   ok(ids.filter((x) => x.startsWith('encm-')).every((x, i, a) => !i || at(a[i - 1]) < at(x)), 'chart layers keep their own order');
 }
 {
@@ -87,6 +88,8 @@ async function picking() {
   await pick(page, SHARP);
   await drawn(page);
   ok(!await shown(page, 'chart') && !await shown(page, 'chart-under') && await shown(page, 'encm-danger'), 'Maps > Sharp chart: it shows, the picture chart and its stand-in are gone');
+  const twice = () => page.evaluate(() => JSON.stringify(window.hotspot.map.getFilter('contours-minor')).includes('[30,60,300]'));
+  ok(await twice(), 'our own 30, 60 and 300 ft lines are off beside the chart\'s');
   const before = noaa.length;
   await page.evaluate(() => window.hotspot.map.jumpTo({ zoom: 14 }));
   await page.waitForTimeout(800);
@@ -124,6 +127,7 @@ async function picking() {
   ok(!await shown(page, 'chart'), 'a map view with the chart keeps your kind of chart');
   await pick(page, CLASSIC);
   ok(await shown(page, 'chart') && !await shown(page, 'enc-water') && !await shown(page, 'encm-buoy'), 'back to the NOAA chart');
+  ok(!await twice(), 'and all our own depth lines are back');
   ok(!errors.length, `no errors ${errors.join(' | ')}`);
   await ctx.close();
 }

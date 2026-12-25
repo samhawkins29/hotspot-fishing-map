@@ -17,15 +17,15 @@ const LOOKS = {
   day: {
     // dries, 0-6 ft, 6-12, 12-18, 18-30, 30-60, 60-120, 120-300, 300-600, deeper
     depth: ['#c5d3ac', '#86bfe2', '#a3cfe9', '#bcdcef', '#d0e6f4', '#dfeef7', '#e8f3f9', '#eef6fb', '#f3f9fc', '#f7fbfd'],
-    unknown: '#dfe3e6', land: '#f4eedd', town: '#ebe2ca', built: '#a59a86', shore: '#8b7f69', contour: '#7fa3bd', contourInk: '#4d7693',
-    ink: '#3a5a72', shoal: '#b3261e', danger: '#22384a', dangerFill: '#86bfe2', halo: '#ffffff', name: '#3f6f92', land_ink: '#75694f',
+    unknown: '#dfe3e6', land: '#f4eedd', town: '#ebe2ca', built: '#a59a86', shore: '#8b7f69', contour: '#7fa3bd', contourInk: '#3a637f',
+    ink: '#24425a', shoal: '#b3261e', danger: '#22384a', dangerFill: '#86bfe2', halo: '#ffffff', name: '#3f6f92', land_ink: '#75694f',
     zone: '#a05c97', rule: '#c2453c', caution: '#b97a2c', channel: '#7d8fb8', cable: '#a05c97', haven: '#2f7d6d', grass: '#7ba35a', bottom: '#8a7458',
     w: 1, t: 1,
   },
   night: {
     depth: ['#2c3524', '#1d4560', '#1a3a52', '#173246', '#142a3b', '#122432', '#101f2b', '#0f1b25', '#0e1820', '#0d151c'],
     unknown: '#22272b', land: '#26241e', town: '#302d25', built: '#5a5548', shore: '#6f6857', contour: '#33566e', contourInk: '#7ba3bf',
-    ink: '#93acbd', shoal: '#ff8a7e', danger: '#d5dde3', dangerFill: '#2b6a92', halo: '#0d151c', name: '#77a5c6', land_ink: '#a39a83',
+    ink: '#b4c8d6', shoal: '#ff8a7e', danger: '#d5dde3', dangerFill: '#2b6a92', halo: '#0d151c', name: '#77a5c6', land_ink: '#a39a83',
     zone: '#b583ae', rule: '#e0766d', caution: '#cf9a56', channel: '#7587b0', cable: '#b583ae', haven: '#5fb3a1', grass: '#6d8f52', bottom: '#a8957c',
     w: 1, t: 1,
   },
@@ -49,7 +49,8 @@ const SHOWN = ['all', ['>=', ['zoom'], ['coalesce', ['get', 'mz'], 0]], ['<', ['
 const only = (...f) => ['all', SHOWN, ...f];
 
 // ---------------------------------------------------------------------------------------------------------------- symbols
-const MARK_COLORS = { R: '#e0332c', G: '#1f9d48', Y: '#f5bd1f', W: '#ffffff', K: '#263238', O: '#f28a1a' };
+const MARK_COLORS_NIGHT = { W: '#aeb9c1', Y: '#d3a31f' }; // full white glares on a dark map
+const DAY_MARKS = { R: '#e0332c', G: '#1f9d48', Y: '#f5bd1f', W: '#ffffff', K: '#263238', O: '#f28a1a' };
 /** Draws the small symbols once per look and gives them to the map. */
 export function addChartSymbols(map, look) {
   const px = 3; // sharp on any screen
@@ -62,7 +63,7 @@ export function addChartSymbols(map, look) {
     const img = g.getImageData(0, 0, c.width, c.height);
     if (map.hasImage(id)) map.updateImage(id, img); else map.addImage(id, img, { pixelRatio: px });
   };
-  const rim = look.danger, k = look.w;
+  const rim = look.danger, k = look.w, MARK_COLORS = look === LOOKS.night ? { ...DAY_MARKS, ...MARK_COLORS_NIGHT } : DAY_MARKS;
   const shape = {
     nun: (g) => { g.moveTo(9, 2.5); g.lineTo(15, 14.5); g.lineTo(3, 14.5); g.closePath(); },     // red side: pointed
     can: (g) => { g.rect(3.8, 3.8, 10.4, 10.4); },                                                // green side: flat top
@@ -87,7 +88,7 @@ export function addChartSymbols(map, look) {
       g.fillStyle = hex; g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1; g.strokeStyle = look.halo; g.lineWidth = 0.8; g.stroke();
     });
   }
-  const ring = (g, r) => { g.beginPath(); g.arc(9, 9, r, 0, 7); g.fillStyle = look.dangerFill; g.globalAlpha = 0.75; g.fill(); g.globalAlpha = 1; g.strokeStyle = look.danger; g.lineWidth = 1.2 * k; g.setLineDash([1.6, 1.9]); g.stroke(); g.setLineDash([]); };
+  const ring = (g, r) => { g.beginPath(); g.arc(9, 9, r, 0, 7); g.fillStyle = look.dangerFill; g.fill(); g.strokeStyle = look.danger; g.lineWidth = 1.2 * k; g.setLineDash([1.6, 1.9]); g.stroke(); g.setLineDash([]); };
   const line = (g, w, ...pts) => { g.beginPath(); for (const [a, b, c, d] of pts) { g.moveTo(a, b); g.lineTo(c, d); } g.strokeStyle = look.danger; g.lineWidth = w * k; g.stroke(); };
   const wreck = (g) => line(g, 1.5, [4, 9, 14, 9], [6.6, 6.2, 6.6, 11.8], [9, 5.2, 9, 12.8], [11.4, 6.2, 11.4, 11.8]);
   make('sc-wreck', 18, 18, wreck);
@@ -168,7 +169,7 @@ export function chartLayers(theme = 'day', off = []) {
   add(UNDER, 'zone-ship', 'line', 'zone', { minzoom: 9, filter: only(C(['fairwy'])), paint: { 'line-color': k.channel, 'line-opacity': zv * 0.7, 'line-width': ZOOM(9, 0.6 * k.w, 14, 1.3 * k.w) } });
   add(UNDER, 'cable', 'line', 'zline', { minzoom: 9, filter: only(C(['cblsub', 'pipsol', 'tselne', 'tssbnd'])), paint: { 'line-color': k.cable, 'line-opacity': zv * 0.6, 'line-width': 1 * k.w, 'line-dasharray': [3, 2] } });
   add(UNDER, 'zone-name', 'symbol', 'zone', { minzoom: 8, filter: only(['>=', ['zoom'], ['get', 'sz']], ['!=', ZONE_WORDS, '']),
-    layout: { visibility: vis('zones'), 'symbol-placement': 'line', 'symbol-spacing': 500, ...words({ 'text-field': ZONE_WORDS, 'text-size': 10.5 * k.t, 'text-max-angle': 25, 'text-offset': [0, 0.8], 'text-padding': 20 }) }, paint: inkOn(ZCOL) });
+    layout: { visibility: vis('zones'), 'symbol-placement': 'line', 'symbol-spacing': 500, ...words({ 'text-field': ZONE_WORDS, 'text-size': 12 * k.t, 'text-max-angle': 25, 'text-offset': [0, 0.8], 'text-padding': 20 }) }, paint: inkOn(ZCOL) });
   add(UNDER, 'land', 'fill', 'land', { filter: C(['lndare']), paint: { 'fill-color': k.land } });
   add(UNDER, 'town', 'fill', 'land', { minzoom: 9, filter: C(['buaare']), paint: { 'fill-color': k.town } });
   add(UNDER, 'inland', 'fill', 'water', { filter: C(['lakare', 'rivers']), paint: { 'fill-color': k.depth[3] } });
@@ -177,7 +178,7 @@ export function chartLayers(theme = 'day', off = []) {
   // ---- over them: lines first
   const MAIN = ['in', FT, ['literal', [30, 60, 120, 180, 300, 600, 1200, 3000]]];
   add(OVER, 'contour', 'line', 'line', { filter: SHOWN, layout: { 'line-join': 'round' }, paint: { 'line-color': k.contour, 'line-opacity': ZOOM(5, 0.45, 9, 0.8), 'line-width': ZOOM(5, 0.4 * k.w, 11, ['case', MAIN, 1.1 * k.w, 0.7 * k.w], 15, ['case', MAIN, 1.6 * k.w, 1 * k.w]) } });
-  add(OVER, 'channel', 'line', 'water', { minzoom: 10, filter: C(['drgare']), paint: { 'line-color': k.channel, 'line-width': ZOOM(10, 0.6 * k.w, 14, 1.2 * k.w), 'line-dasharray': [5, 2.5] } });
+  add(OVER, 'channel', 'line', 'water', { minzoom: 10, filter: C(['drgare']), paint: { 'line-color': k.channel, 'line-opacity': ZOOM(10, 0.45, 14, 0.75), 'line-width': ZOOM(10, 0.6 * k.w, 14, 1.2 * k.w), 'line-dasharray': [5, 2.5] } });
   const SOFT = ['any', has('CATCOA', ['marshy shore', 'mangrove']), C(['rivers_l'])];
   add(OVER, 'shore', 'line', 'shore', { filter: only(C(['coalne', 'lndare_l', 'rivers_l', 'causwy_l', 'dykcon_l'])), layout: { 'line-join': 'round' },
     paint: { 'line-color': k.shore, 'line-opacity': ['case', SOFT, 0.4, 0.9], 'line-width': ZOOM(5, 0.4 * k.w, 10, 0.8 * k.w, 15, 1.4 * k.w) } });
@@ -195,28 +196,28 @@ export function chartLayers(theme = 'day', off = []) {
 
   // words, least important first: when two collide the later one is kept
   const ev = { visibility: vis('extras') };
-  add(OVER, 'landname', 'symbol', 'name', { minzoom: 12, filter: only(C(['lndrgn'])), layout: { ...ev, ...words({ 'text-field': ['get', 'OBJNAM'], 'text-size': 11 * k.t, 'text-max-width': 7 }) }, paint: inkOn(k.land_ink) });
-  add(OVER, 'landmark', 'symbol', 'mark', { minzoom: 12, filter: SHOWN, layout: { ...ev, ...words({ 'icon-image': 'sc-landmark', 'icon-size': 0.8, 'text-field': ['step', ['zoom'], '', 14, ['coalesce', ['get', 'OBJNAM'], '']], 'text-size': 10 * k.t, 'text-anchor': 'top', 'text-offset': [0, 0.6], 'text-optional': true }) }, paint: inkOn(k.land_ink) });
-  add(OVER, 'bottom', 'symbol', 'bot', { minzoom: 12, filter: only(['!=', ['get', 'lab'], '']), layout: { ...ev, ...words({ 'text-field': ['get', 'lab'], 'text-size': 10 * k.t, 'text-padding': 14 }) }, paint: inkOn(k.bottom) });
+  add(OVER, 'landname', 'symbol', 'name', { minzoom: 12, filter: only(C(['lndrgn'])), layout: { ...ev, ...words({ 'text-field': ['get', 'OBJNAM'], 'text-size': 12 * k.t, 'text-max-width': 7 }) }, paint: inkOn(k.land_ink) });
+  add(OVER, 'landmark', 'symbol', 'mark', { minzoom: 12, filter: SHOWN, layout: { ...ev, ...words({ 'icon-image': 'sc-landmark', 'icon-size': 0.8, 'text-field': ['step', ['zoom'], '', 14, ['coalesce', ['get', 'OBJNAM'], '']], 'text-size': 11.5 * k.t, 'text-anchor': 'top', 'text-offset': [0, 0.6], 'text-optional': true }) }, paint: inkOn(k.land_ink) });
+  add(OVER, 'bottom', 'symbol', 'bot', { minzoom: 12, filter: only(['!=', ['get', 'lab'], '']), layout: { ...ev, ...words({ 'text-field': ['get', 'lab'], 'text-size': 11.5 * k.t, 'text-padding': 14 }) }, paint: inkOn(k.bottom) });
   const SMALL_WATER = has('CATSEA', ['river', 'creek', 'canal', 'gat', 'narrows', 'bayou', 'slough']);
   add(OVER, 'watername', 'symbol', 'name', { minzoom: 7, filter: only(C(['seaare']), ['has', 'OBJNAM'], ['!', ['in', 'Atlantic Ocean', ['get', 'OBJNAM']]], ['any', ['>=', ['zoom'], 12], ['!', SMALL_WATER], ['all', ['>=', ['zoom'], 10], ['in', 'River', ['get', 'OBJNAM']]]]),
-    layout: { ...ev, ...words({ 'text-field': ['get', 'OBJNAM'], 'text-size': ZOOM(7, 11 * k.t, 13, 13 * k.t), 'text-max-width': 7, 'text-letter-spacing': 0.05, 'text-padding': 16 }) }, paint: inkOn(k.name) });
-  add(OVER, 'contour-ft', 'symbol', 'line', { minzoom: 8, filter: only(['>', ['coalesce', FT, 0], 0]), layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, ...words({ 'text-field': ['to-string', FT], 'text-size': 10 * k.t, 'text-max-angle': 30, 'text-padding': 12 }) }, paint: inkOn(k.contourInk) });
-  add(OVER, 'channel-ft', 'symbol', 'water', { minzoom: 13, filter: ['all', C(['drgare']), ['has', 'd1']], layout: words({ 'text-field': ['concat', ['get', 'd1'], ' ft'], 'text-size': 10.5 * k.t }), paint: inkOn(k.channel) });
-  add(OVER, 'depth', 'symbol', 'snd', { minzoom: 7, filter: SHOWN, layout: { visibility: vis('depths'), 'symbol-sort-key': FT, ...words({ 'text-field': ['to-string', FT], 'text-size': ZOOM(8, 10 * k.t, 14, 12.5 * k.t), 'text-padding': ZOOM(7, 22, 10, 14, 13, 8, 15, 3) }) },
+    layout: { ...ev, ...words({ 'text-field': ['get', 'OBJNAM'], 'text-size': ZOOM(7, 12 * k.t, 13, 13.5 * k.t), 'text-max-width': 7, 'text-letter-spacing': 0.05, 'text-padding': 16 }) }, paint: inkOn(k.name) });
+  add(OVER, 'contour-ft', 'symbol', 'line', { minzoom: 8, filter: only(['>', ['coalesce', FT, 0], 0]), layout: { 'symbol-placement': 'line', 'symbol-spacing': 420, ...words({ 'text-field': ['concat', ['to-string', FT], ' ft'], 'text-size': 11 * k.t, 'text-max-angle': 30, 'text-padding': 12 }) }, paint: inkOn(k.contourInk) });
+  add(OVER, 'channel-ft', 'symbol', 'water', { minzoom: 13, filter: ['all', C(['drgare']), ['has', 'd1']], layout: words({ 'text-field': ['concat', ['get', 'd1'], ' ft'], 'text-size': 12 * k.t }), paint: inkOn(k.channel) });
+  add(OVER, 'depth', 'symbol', 'snd', { minzoom: 7, filter: SHOWN, layout: { visibility: vis('depths'), 'symbol-sort-key': FT, ...words({ 'text-field': ['to-string', FT], 'text-size': ZOOM(8, 12 * k.t, 14, 14 * k.t), 'text-padding': ZOOM(7, 20, 10, 12, 13, 5, 15, 2) }) },
     paint: { ...inkOn(['case', ['<', FT, 7], k.shoal, k.ink]) } });
 
   // dangers: never hidden by anything (icon-allow-overlap), small when you are far out
   const CALM = ['any', HAVEN, C(['pilpnt', 'pylons_p', 'slcons_p', 'lndare_p', 'fshfac_p'])];
   const ALONE = ['any', ['!', ['has', 'az']], ['<', ['zoom'], ['get', 'az']]]; // areas get the mark while they are too small to see
   add(OVER, 'danger', 'symbol', 'haz', { minzoom: 7, filter: only(ALONE), layout: words({ 'icon-image': HAZ_ICON, 'icon-allow-overlap': true, 'symbol-sort-key': ['case', CALM, 0, 1], 'icon-size': ZOOM(7, 0.4, 11, ['case', CALM, 0.45, 0.62], 13, ['case', CALM, 0.7, 1], 16, ['case', CALM, 1, 1.25]),
-    'text-field': ['step', ['zoom'], '', 11, ['case', ['has', 'ft'], ['to-string', FT], '']], 'text-size': 10.5 * k.t, 'text-anchor': 'top', 'text-offset': [0, 0.75], 'text-optional': true }),
+    'text-field': ['step', ['zoom'], '', 11, ['case', ['has', 'ft'], ['to-string', FT], '']], 'text-size': 13 * k.t, 'text-anchor': 'top', 'text-offset': [0, 0.65], 'text-optional': true }),
     paint: inkOn(['case', ['<', ['coalesce', FT, 99], 7], k.shoal, k.danger]) });
 
   // buoys, beacons, lights: never hidden either
   add(OVER, 'light', 'symbol', 'aid', { minzoom: 8, filter: only(['has', 'lit']), layout: { 'icon-image': ['concat', 'sc-lit-', ['match', ['get', 'lit'], ['R', 'G', 'Y', 'W'], ['get', 'lit'], 'W']], 'icon-allow-overlap': true, 'icon-size': ZOOM(8, 0.4, 11, 0.5, 14, 1) } });
-  add(OVER, 'buoy', 'symbol', 'aid', { minzoom: 7, filter: SHOWN, layout: words({ 'icon-image': MARK_ICON, 'icon-allow-overlap': true, 'icon-size': ZOOM(7, 0.4, 11, 0.5, 13, 0.85, 16, 1.15),
+  add(OVER, 'buoy', 'symbol', 'aid', { minzoom: 7, filter: SHOWN, layout: words({ 'icon-image': MARK_ICON, 'icon-allow-overlap': true, 'symbol-sort-key': ['case', C(['boylat', 'bcnlat', 'boysaw', 'bcnsaw', 'boyisd', 'bcnisd']), 1, 0], 'icon-size': ZOOM(7, 0.45, 11, 0.62, 13, 0.95, 16, 1.25),
     'text-field': ['step', ['zoom'], '', 11.5, ['coalesce', ['get', 'no'], ''], 14, ['case', ['has', 'lab'], ['concat', ['coalesce', ['get', 'no'], ''], '\n', ['get', 'lab']], ['coalesce', ['get', 'no'], '']]],
-    'text-size': 11.5 * k.t, 'text-anchor': 'left', 'text-justify': 'left', 'text-offset': [0.75, 0.15], 'text-optional': true, 'text-line-height': 1.05 }), paint: inkOn(k.danger, 1.6) });
+    'text-size': 13 * k.t, 'text-anchor': 'left', 'text-justify': 'left', 'text-offset': [0.75, 0.15], 'text-optional': true, 'text-line-height': 1.05 }), paint: inkOn(k.danger, 1.6) });
   return L;
 }

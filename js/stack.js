@@ -39,7 +39,9 @@ const UNLISTED = RANK.get('onw-anchor-fill') - 0.5;
 // the sharp chart (js/chart-draw.js) has many layers, already in order: its shading sits where the NOAA chart does, its lines,
 // marks and words above the color layers, so a buoy or a wreck is never buried under water temperature or hot spots
 const RUNS = [['enc-', RANK.get('chart') + 0.5], ['encm-', RANK.get('contours-minor') - 0.5]];
-const run = (id) => RUNS.find(([start]) => id.startsWith(start))?.[1];
+// its dangers, lights and buoys go over our own reef and wreck dots, or the dot would hide the mark that keeps you safe
+const OVER_DOTS = new Set(['encm-danger', 'encm-light', 'encm-buoy']);
+const run = (id) => (OVER_DOTS.has(id) ? RANK.get('structures-label') + 0.5 : RUNS.find(([start]) => id.startsWith(start))?.[1]);
 const rank = (id) => RANK.get(id) ?? run(id) ?? UNLISTED;
 
 /** Layer ids in the order they should be drawn. */

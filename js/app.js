@@ -383,10 +383,10 @@ const map = new maplibregl.Map({
       },
       {
         id: 'structures-label', type: 'symbol', source: 'structures', minzoom: 11.5,
-        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'name'], 'Mapped live bottom'], ['!=', ['get', 'hide'], 1]],
+        filter: ['all', ['has', 'name'], ['!=', ['slice', ['get', 'name'], 0, 8], 'Charted '], ['!=', ['get', 'name'], 'Foul ground'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'name'], 'Mapped live bottom'], ['!=', ['get', 'hide'], 1]],
         layout: {
           'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
-          'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
+          'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 1.1, 'text-justify': 'auto', 'text-max-width': 10, 'text-optional': true,
         },
         paint: { 'text-color': '#1a1a1a', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 },
       },
@@ -699,6 +699,8 @@ function syncChart() {
   const useSharp = settings.basemap.sharp && !sharpFailed;
   if (useSharp) loadSharp();
   const instead = useSharp && !!sharpChart;
+  // the sharp chart has NOAA's own 30, 60 and 300 ft lines: ours beside them would show the same depth in two places
+  if (map.getLayer('contours-minor')) for (const id of ['contours-minor', 'contours-minor-label']) map.setFilter(id, ['all', ['has', 'minor'], ['!', ['in', ['get', 'depth_ft'], ['literal', instead && l.on ? [30, 60, 300] : []]]]]);
   sharpChart?.setOff(settings.basemap.off);
   sharpChart?.show(!instead || !l.on ? 'none' : mode === 'chart' ? 'all' : 'marks');
   applyLayer(instead ? { ...l, on: false } : l);
