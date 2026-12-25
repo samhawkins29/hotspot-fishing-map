@@ -111,6 +111,13 @@ The trip prep planner and how-to guides read this file. Suggested rules:
 4. Skip experts whose `owner_review_status` is `pending` until Samuel decides.
 5. Tips never override `data/hotspot-rules.json` scoring or `data/fish-rules.json` limits.
 
+## Tested against real catches
+
+`tools/captain_tests_2026_12/` (Dec 25, 2026) checked 165 claims from 110 tips against government catch records from the water each claim is about
+(`tips[].regions`, or the captain's home water in `experts[].region_ids` when that is empty). 40 hold, 21 don't, 104 can't be judged. Round 2 did the same for the 91 seminar tips: 29 checks from 17 tips, 10 hold, 4 don't, 15 can't be judged.
+Seven fish got new best months from it (Samuel's pick).
+Results by tip id, method and limits: [README](../tools/captain_tests_2026_12/README.md). To test new tips, write a new claims file like `claims-2.json` and commit it before running.
+
 ## Credit and permission
 
 - Paraphrase in our own words. Short quotes only (20 words or fewer) with a link. No copied transcripts or articles.

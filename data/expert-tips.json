@@ -19551,8 +19551,8 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "differs",
-    "note": "He calls December to February prime. The app rates tripletail low off Canaveral in winter, from what anglers there reported to NOAA's dockside survey.",
+    "status": "agrees",
+    "note": "He calls December to February prime. NOAA dockside interviews 2005-2025 back him in the ocean, not in the lagoon, and the app's ocean season now peaks November to January.",
     "last_checked": "2026-12-25"
    }
   },
@@ -19909,7 +19909,7 @@
    "evidence": "reported",
    "review": {
     "status": "new_info",
-    "note": "Wind shelter and manners, not a claim about the bite. The app now rates tripletail low here in winter.",
+    "note": "Wind shelter and manners, not a claim about the bite. The app rates winter the best time for tripletail in the ocean here.",
     "last_checked": "2026-12-25"
    }
   },
@@ -52888,9 +52888,9 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "differs",
-    "note": "A second captain also says December to February at Canaveral, but the app has winter as the slow time there and FWC says spring to fall.",
-    "last_checked": "2026-12-24"
+    "status": "agrees",
+    "note": "A second captain also says December to February at Canaveral. NOAA dockside interviews 2005-2025 back them in the ocean, and the app's ocean season now peaks November to January. FWC says spring to fall for Florida as a whole.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],

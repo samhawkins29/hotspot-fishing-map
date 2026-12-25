@@ -40,7 +40,8 @@ def read_sets(path):
     s["hooks"] = s.total / s.per_hook
     s["sword"] = d[d.scientificName == "Xiphias gladius"].groupby("materialSampleID").n.sum()
     s["tuna"] = d[d.scientificName.str.startswith("Thunnus", na=False)].groupby("materialSampleID").n.sum()
-    s = s.fillna({"sword": 0, "tuna": 0})
+    s["wahoo"] = d[d.scientificName == "Acanthocybium solandri"].groupby("materialSampleID").n.sum()
+    s = s.fillna({"sword": 0, "tuna": 0, "wahoo": 0})
     when = pd.to_datetime(s.date.str[:10], errors="coerce")
     s["month"], s["year"] = when.dt.month, when.dt.year
     rounded = (s.lat * 2 % 1 == 0) & (s.lon * 2 % 1 == 0)
