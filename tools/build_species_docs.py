@@ -394,6 +394,20 @@ def write_cards(out_dir):
 
 
 @functools.lru_cache(maxsize=1)
+def captain_seasons():
+    """Best months changed where captains beat the app (tools/captain_tests_2026_12/seasons.py), as one change note per fish."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "captain_tests_2026_12", "season-changes.json")
+    out = {}
+    for f, areas in load_json(path).items():
+        for r, x in areas.items():
+            diff = [f"{MONTH_NAMES[m]} {a:g} -> {b:g}" for m, (a, b) in enumerate(zip(x["was"], x["now"])) if a != b]
+            if diff:
+                out.setdefault(f, []).append(("2026-12-25", 131, "merged", f"{r} season: {', '.join(diff)}. Why: captains' best months beat the app's in NOAA dockside interviews, "
+                                              "in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md)."))
+    return out
+
+
+@functools.lru_cache(maxsize=1)
 def survey_seasons():
     """Season values set from the angler survey (tools/angler_survey_2026_12/apply_seasons.py), as one change note per fish."""
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "angler_survey_2026_12", "apply_seasons.py")
@@ -560,7 +574,7 @@ def live_block(sp, ctx):
         changes.append(("2026-12-18", 18, "merged", txt))
     if is_trolled(sp):
         changes.append(ROUTE_PR)
-    changes += MANUAL_CHANGES.get(sid, []) + survey_seasons().get(sid, [])
+    changes += MANUAL_CHANGES.get(sid, []) + survey_seasons().get(sid, []) + captain_seasons().get(sid, [])
     changes.sort(key=lambda c: (c[0], c[1]))
     if changes:
         for date, pr, status, text in changes:

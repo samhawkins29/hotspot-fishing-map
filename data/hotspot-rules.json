@@ -2888,18 +2888,18 @@
      0.8
     ],
     "KEYS": [
-     0.9,
-     0.9,
-     0.9,
-     0.9,
+     0.6,
+     0.6,
+     0.65,
+     0.7,
+     0.6,
+     0.6,
+     0.6,
      1.0,
-     0.6,
-     0.6,
+     1.0,
      0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9
+     0.65,
+     0.6
     ],
     "SW": [
      0.25,
@@ -3037,7 +3037,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 150-1500 ft of water.",
     "structure": "Often feeds around ledges, hard bottom, sunken ships and wrecks, so nearby structure adds a little.",
-    "season": "Year-round off SE Florida and the Keys with a May-Jun spawning peak; year-round at the Gulf Stream edge farther north, best spring to fall.",
+    "season": "Year-round off SE Florida and the Keys: best August to October in the Keys, with bigger fish in May off SE Florida. Year-round at the Gulf Stream edge farther north, best spring to fall.",
     "slope": "Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher."
    },
    "overall_confidence": "medium",
@@ -5265,18 +5265,18 @@
      0.05
     ],
     "ECF": [
-     0.3,
-     0.3,
-     0.3,
+     0.7,
+     0.6,
+     0.7,
+     0.6,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.65,
      0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.3
+     0.8
     ],
     "SE": [
      0.4,
@@ -5414,7 +5414,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-40 ft of water.",
     "structure": "Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet.",
-    "season": "Mainly spring through fall; some stay through winter in the Keys and south Florida."
+    "season": "Mainly spring through fall; off Cape Canaveral best November to January in the ocean, good again in March and slow May to September. Some stay through winter in the Keys and south Florida."
    },
    "overall_confidence": "low",
    "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates. Tagged tripletail next door in Georgia left the estuary in early October when water fell to about 75°F, were gone by about 70°F, and came back from late March.",
@@ -5778,13 +5778,13 @@
     "SE": [
      0.55,
      0.55,
-     0.6,
+     0.5,
+     0.5,
      0.65,
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
+     0.6,
      0.55,
      0.5,
      0.5
@@ -5921,7 +5921,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 20-200 ft of water.",
     "structure": "Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little.",
-    "season": "Year-round in south Florida; fall and early winter off the Panhandle; fall through spring on the west coast."
+    "season": "Year-round in south Florida, best June to August off SE Florida; fall and early winter off the Panhandle; fall through spring on the west coast."
    },
    "overall_confidence": "medium",
    "caveats": "The best range (about 75-86°F) is well supported; how common it is in each region are estimates.",
@@ -8711,13 +8711,13 @@
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
+     0.65,
+     0.6,
+     0.6,
+     0.55,
+     0.55,
+     0.6,
+     0.7,
      0.8,
      0.8
     ],
@@ -8820,7 +8820,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 60-250 ft of water.",
     "structure": "Sticks close to bottom structure such as ledges, hard bottom, rock piles and artificial reef modules; spots near mapped structure score higher.",
-    "season": "Present year-round, with females moving to the shelf edge to spawn in Feb-Mar and back to nearer reefs later."
+    "season": "Present year-round, with females moving to the shelf edge to spawn in Feb-Mar and back to nearer reefs later. Off southwest Florida anglers find the most November to March, so check that the season is open before you keep one."
    },
    "overall_confidence": "medium",
    "caveats": "Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. ECF (Volusia-St Lucie) raised from 0.5 to 0.6 all year on Dec 21, 2026, the same as NE: east Florida has by far the most Atlantic gag recreational landings (SEDAR 71-WP05) and gag spawn on the Oculina reefs from Fort Pierce to Cape Canaveral (NOAA); the month shape is an estimate.",
@@ -10620,18 +10620,18 @@
    },
    "season": {
     "NE": [
+     0.5,
+     0.5,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8
+     0.65,
+     0.55
     ],
     "ECF": [
      0.7,
@@ -10719,7 +10719,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -10793,7 +10793,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 80-200 ft of water.",
     "structure": "Sticks close to artificial reefs, ledges, hard bottom, rock piles, sunken ships and steel reefs; spots near mapped structure score higher.",
-    "season": "On offshore hard bottom year-round."
+    "season": "On offshore hard bottom year-round; off NE Florida anglers do best September and October."
    },
    "overall_confidence": "low",
    "caveats": "Only the shallow depth limit is documented; the rest are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
@@ -11226,15 +11226,15 @@
      1.0,
      1.0,
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.85,
+     0.9
     ],
     "ECF": [
      0.6,
@@ -11322,7 +11322,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [],
    "spawning": {
     "months": [
@@ -11367,7 +11367,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 30-150 ft of water.",
     "structure": "Sticks close to bottom structure such as rock piles, artificial reef modules, ledges and hard bottom; spots near mapped structure score higher.",
-    "season": "Year-round; most common off NE Florida."
+    "season": "Year-round; most common off NE Florida, where November to March is best."
    },
    "overall_confidence": "low",
    "caveats": "Depth for Florida is a best guess. On the Gulf side (SW, Big Bend) sea bass run small and shallow, best 8-60 ft, after Gulf captains' reports of sea bass in 6-20 ft off Homosassa and Tampa Bay; Panhandle best 20-120 ft (estimates, Dec 2026 back-check). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
@@ -12836,8 +12836,8 @@
      0.95,
      1.0,
      1.0,
-     1.0,
-     1.0,
+     0.9,
+     0.9,
      1.0,
      1.0,
      0.9,
@@ -12966,7 +12966,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 1-20 ft of water.",
     "structure": "Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little.",
-    "season": "Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Range is creeping north."
+    "season": "Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Southwest Florida is best April to June and in September and October. Range is creeping north."
    },
    "overall_confidence": "medium",
    "caveats": "Cold limits come from FWC and fish-research studies; the 2010 freeze killed snook mainly where water stayed at or below about 50°F for 6+ hours and cut SW Florida beach numbers by about three quarters. Satellite water temperature misses cold pockets in shallow bays (Florida Bay ran 11°F colder than Key West in 2026), so check local water temps if you can. The best-temperature range is a rough guide.",
