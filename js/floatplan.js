@@ -203,21 +203,24 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
 
   function render() {
     const sent = p.sentAt ? new Date(p.sentAt) : null;
+    const contactOpen = !(p.toEmail || p.toPhone); // asked once; folded to one line after that
     sheet.innerHTML = `
       <button class="close-btn" data-close="floatplan-sheet" aria-label="Close">✕</button>
       <h2>Float plan</h2>
       <help-note class="small muted">Tell someone ashore where you're going and when you'll be back. If you're late, they know where the Coast Guard should look.</help-note>
 
-      ${changed ? `<p class="warn">Your day in Trip prep has changed since this was ${p.sentAt ? 'sent' : 'filled in'}. ${p.sentAt ? 'Fill it in again and send the new one, so they look in the right place.' : 'Fill it in again to use the new plan.'}</p><button type="button" class="wide-btn" data-act="fill">↻ Fill in from my day in Trip prep</button>` : ''}
-      <h3 class="fp-h">Who gets it</h3>
-      ${FIELDS.contact.map(field).join('')}
+      ${changed ? `<p class="warn">Your trip plan has changed since this was ${p.sentAt ? 'sent' : 'filled in'}. ${p.sentAt ? 'Fill it in again and send the new one, so they look in the right place.' : 'Fill it in again to use the new plan.'}</p><button type="button" class="wide-btn" data-act="fill">↻ Fill in from my trip plan</button>` : ''}
+      <details class="fp-more"${contactOpen ? ' open' : ''}><summary><strong>Who gets it</strong><small>${summary(['toName', 'toPhone', 'toEmail'])}</small></summary>
+        ${FIELDS.contact.map(field).join('')}
+      </details>
 
-      <h3 class="fp-h">This trip</h3>
+      <details class="fp-more"${p.fromDay && !changed ? '' : ' open'}><summary><strong>This trip</strong><small>${p.fromDay ? `From your trip plan: ${esc(niceTime(fromLocalInput(p.leave)))}, back ${esc(niceTime(fromLocalInput(p.back)))}` : summary(['from', 'target'])}</small></summary>
       <div class="fp-two">${field(['leave', 'Leaving', '', 'datetime-local'])}${field(['back', 'Back by', '', 'datetime-local'])}</div>
       ${field(['from', 'Leaving from (ramp, marina or inlet)', 'e.g. Mayport boat ramp'])}
       ${field(['where', p.fromDay ? 'Your plan for the day' : 'Where you\'re going', 'Area, spots, how far out'])}
-      <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from ${readTrip(getTrip)?.day?.text ? 'my day in Trip prep' : `the map${getRoute?.() ? ' and trolling route' : ''}`}</button>
+      <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from ${readTrip(getTrip)?.day?.text ? 'my trip plan' : `the map${getRoute?.() ? ' and trolling route' : ''}`}</button>
       ${field(['target', 'Fishing for (optional)', 'e.g. wahoo, blackfin tuna'])}
+      </details>
 
       <details class="fp-more"${p.boatName ? '' : ' open'}><summary><strong>Boat</strong><small>${summary(['boatName', 'boatDesc', 'boatReg'])}</small></summary>
         ${FIELDS.boat.map(field).join('')}${field(['vehicle', 'Truck and trailer (where parked)', 'e.g. Silver F-150, Mayport ramp lot'])}
@@ -292,5 +295,5 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     sheet.scrollTop = 0;
   }
   function close() { sheet.hidden = true; }
-  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; } };
+  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; }, get sent() { return !!loadPlan().sentAt; } };
 }

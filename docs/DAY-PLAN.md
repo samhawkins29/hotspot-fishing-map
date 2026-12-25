@@ -1,16 +1,15 @@
-# Day planner (Plan > Trip prep, steps 1 to 4)
+# Day planner (Plan > Plan my trip, steps 1 and 2)
 
 Why: Samuel (Dec 24, 2026) asked for "a timetable": wahoo first, then work back toward the dock for snapper, grouper, beeliners,
 triggerfish or cobia, what to do when it's slow, a range check, and all of it sent with the float plan.
 
 | Step | What you do |
 |---|---|
-| 1 Fish | Day, inlet you leave from, ramp (optional), up to 4 fish or **Pick good fish for me**. Saved days are here |
-| 2 Spots | One spot per fish with why it was picked, other good spots, **Pick on the map**, or a trolling line |
-| 3 My day | Forecast and call for that date, times, order, best hours, "If it's slow", miles against the boat's range, then float plan, checklist, save, clear |
-| 4 Gear | The tackle rundown ([TRIP-PREP.md](TRIP-PREP.md)) |
+| 1 Fish | Day, inlet, kind of trip. The fish are picked for you; tap to swap, up to 4. Folded: boat speed, range and ramp; saved days |
+| 2 My day | Forecast and call for that date, times, and one card per stop. **See more** on a stop: how to catch it, why this spot, "If it's slow", other good spots, **Pick on the map**, a trolling line, more or less time |
+| 3 Get ready | Float plan, checklist, maps, pack list, gear per fish ([TRIP-PREP.md](TRIP-PREP.md)) |
 
-Code: `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (steps 2 and 3), `js/tripprep.js` (steps 1 and 4, saved days), `js/boat.js` (cruising
+Code: `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (step 2), `js/tripprep.js` (steps 1 and 3, saved days), `js/boat.js` (cruising
 speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `data/slow-bite.json`. Check: `node dev/dayplan-check.mjs`. Works offline.
 
 ## How it decides
@@ -26,7 +25,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
   sourced the card says those miles aren't counted. Ramp to inlet comes from the ramp file.
 - **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the worst one makes the call. A stop with no forecast can't be a Go.
   NOAA's model days show wind and seas but no call.
-- **Closed fish**: today's rules for today, the closed-season calendar for other dates. **Pick good fish for me** leaves out anything closed or unclear,
+- **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
 
 ## Range check (off until you turn it on)

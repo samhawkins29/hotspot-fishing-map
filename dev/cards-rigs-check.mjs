@@ -31,7 +31,9 @@ async function run(name, width, height, full) {
   await page.waitForFunction(() => window.hotspot?.map && document.getElementById('rigs-sheet'), null, { timeout: 30000 });
   await page.locator('button:has-text("I agree")').first().click();
   await page.waitForTimeout(1500);
-  const click = async (id) => { await page.evaluate((x) => document.getElementById(x).click(), id); await page.waitForTimeout(250); };
+  const click = async (id) => { await page.evaluate((x) => document.getElementById(x).click(), id); await page.waitForTimeout(250);
+    // some sheets wait for their data file: let it open before going on, or it pops up over the next step
+    if (SHEETS.includes(id)) await page.waitForFunction(() => [...document.querySelectorAll('.sheet, .panel')].some((e) => !e.hidden && e.offsetHeight), null, { timeout: 10000 }).catch(() => {}); };
   const open = () => page.evaluate(() => [...document.querySelectorAll('.sheet, .panel')].filter((e) => !e.hidden && e.offsetHeight).map((e) => e.id));
   const closeAll = async () => { await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((b) => { if (b.offsetHeight) b.click(); })); await page.waitForTimeout(150); };
 
