@@ -2,7 +2,7 @@
 // share link round trip, Go To math against measure.js / geo.js, anchor drift trigger.
 // node dev/onwater-check.mjs
 import { readFileSync } from 'node:fs';
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine } from '../js/forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine } from '../js/forecast.js';
 import { encodeShare, decodeShare, sharedGPX, MAX_SHARE_POINTS } from '../js/share.js';
 import { navTo, etaMin, fmtEta, fmtXte, brg3 } from '../js/goto.js';
 import { anchorCheck, FT_PER_NM } from '../js/mob.js';
@@ -73,7 +73,7 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(c2b.level === 'stay', 'AMZ472 without the alert: the SCA headline in the text still says stay in');
   const z454 = fc.zones.find((z) => z.id === 'AMZ454');
   const c3 = goCall({ periods: z454.periods, alerts: [] });
-  ok(c3.level === 'think' && /seas to 5 ft/i.test(c3.reason), `AMZ454 seas 3-5, wind 15-20: Think twice (${c3.reason})`);
+  ok(c3.level === 'think' && /seas (at times )?to 5 ft/i.test(c3.reason), `AMZ454 seas 3-5, wind 15-20: Think twice (${c3.reason})`);
   const c3b = goCall({ periods: z454.periods, alerts: [], user: { goSeas: 5, goWind: 20 } });
   ok(c3b.level === 'think' && /caution/i.test(c3b.reason), 'bigger boat numbers: within limits but "exercise caution" still says think twice');
   const bay = fc.zones.find((z) => z.id === 'GMZ830');
@@ -113,6 +113,9 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   const L = limits({ goSeas: 5, goWind: 22 });
   ok(L.staySeas === 7 && L.stayWind === 27, 'stay-in numbers move up with a bigger boat');
   ok(limits({ goSeas: 99, goWind: -3 }).goSeas === 10 && limits({ goWind: -3 }).goWind === 5, 'limits clamp to sane values');
+  ok(sourceLine('2026-12-24T12:07:00-05:00') === 'National Weather Service forecast, issued Thu, Dec 24, 12:07 PM.' && sourceLine(null) === '', 'the forecast says who made it and when, by its own clock');
+  const sat = goCall({ periods: [{ name: 'Saturday and Saturday Night', text: 'East winds 10 to 15 knots. Seas 3 to 5 feet, occasionally to 6 feet.' }] });
+  ok(sat.reason === 'Seas at times to 6 ft Saturday, day and night.', `the odd big seas are said as "at times" (${sat.reason})`);
   ok(ageLine('2026-12-21T08:00:00Z', false, Date.parse('2026-12-21T14:00:00Z')) === 'Forecast from 6 h ago, no signal.', 'age line offline');
   ok(sstTime({ products: { a: { kind: 'sst', items: [{ time: '2026-12-20T09:00:00Z' }, { time: '2026-12-21T09:00:00Z' }] }, c: { kind: 'chl', items: [{ time: '2026-12-22T00:00:00Z' }] } } }) === '2026-12-21T09:00:00Z', 'newest SST time ignores chlorophyll');
 }

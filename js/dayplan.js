@@ -21,7 +21,7 @@ import { CLOSE } from './close-calls.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
-import { dayLabel } from './forecast.js';
+import { dayLabel, sourceLine } from './forecast.js';
 import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, dayCall } from './dayplan-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -266,6 +266,9 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (!forecast) h += '<p class="warn">No marine forecast is saved on this device yet. Open the app with a signal before you go.</p>';
     else if (!nws) h += `<p class="warn">${model ? 'The NWS forecast doesn\'t reach this day yet, so there is no Go or Stay in call.' : 'There is no forecast for this day yet.'} Look again closer to the day.</p>`;
     else if (nws.ageH > 12) h += `<p class="warn">This forecast is ${Math.round(nws.ageH)} hours old. Get a fresh one before you go.</p>`;
+    // who said so and when, under the call; stops can fall under two NWS offices, so the oldest one counts
+    const issued = w.filter((x) => x.from === 'nws').map((x) => x.issued).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    if (issued) h += `<p class="small muted">${esc(sourceLine(issued))}</p>`;
     const chips = Array.from({ length: AHEAD }, (_, n) => addDays(n)).map((date) => {
       const c = dayCall(weather(date)), on = date === t.date;
       return c || on ? `<button type="button" class="dp-daychip${on ? ' on' : ''}" data-dp-date="${date}" aria-pressed="${on}"><b>${esc(dayLabel(date).replace(/,.*,|,/, ''))}</b><span class="dp-lv dp-${c?.level || 'none'}">${esc(c?.label || 'No call yet')}</span></button>` : '';
