@@ -105,6 +105,7 @@ body.any-sheet .td-bar, body:has(.rp-banner:not([hidden])) .td-bar { display: no
 .td-kv { font-size: 1rem; }
 .td-kv dd { font-weight: 500; }
 .td-adjust { padding: 4px 0 8px; }
+.td-adjust .onw-step { flex-wrap: wrap; }
 .td-reset { min-height: var(--touch-sm); padding: 0 12px; border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--link); font: inherit; cursor: pointer; }
 .today-sheet a { color: var(--link); }
 

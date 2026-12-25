@@ -147,7 +147,7 @@ async function weatherLine() {
 }
 await Promise.all([run('tablet sideways', 1280, 800, { full: true }), run('tablet upright', 800, 1280), run('phone', 393, 852)]);
 await Promise.all([run('narrow phone', 360, 740, { sheets: true }), weatherLine()]);
-await Promise.all([run('tablet, 150% text', 853, 533), run('phone, 150% text', 262, 568)]);
+await Promise.all([run('tablet, 150% text', 853, 533, { sheets: true }), run('phone, 150% text', 262, 568, { sheets: true }), run('upright tablet, 150% text', 533, 853, { sheets: true })]);
 await browser.close(); server.close();
 console.log(fails ? `\n${fails} failed` : '\nAll good');
 process.exit(fails ? 1 : 0);
