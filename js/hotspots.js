@@ -475,7 +475,7 @@ export async function initHotspots(map, opts = {}) {
 
   let debounce = null, quiet = null;
   const controller = {
-    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, reefHTML, seasonAt, fishSeasonAt,
+    species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, reefHTML, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },

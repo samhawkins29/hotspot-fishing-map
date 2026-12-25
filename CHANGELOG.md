@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 10:58 AM — Top spots says when you're looking in the wrong water for a fish ([#165](https://github.com/samhawkins29/hotspot-fishing-map/pull/165))
+
+- **What:** Pick one fish, and when everything on screen is the wrong water for it, **Top spots** says so: wahoo near the beach is too shallow, cobia in blue water is too deep, with the reason under **See more**. If better water is just past the screen, the same line says where. Wahoo just inside the ledge in winter is called possible, not wrong. No score changes.
+- **Why:** Samuel (Dec 25, voice): "if you're searching for Wahoo and you're not at the ledge, it should tell you."
+
 ### 7:49 AM — Fish boats catch closer in no longer score high far out ([#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164))
 
 - **What:** Hardhead and gafftopsail catfish, jack crevalle, pompano, ladyfish and five more are now **fair at best (59)** past state waters, in areas and months where boats out there rarely catch them. Hardhead catfish
