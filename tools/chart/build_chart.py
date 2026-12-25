@@ -45,6 +45,7 @@ from enc_layers import DRAWN, NOT_DRAWN  # noqa: E402
 SERVICES = {'overview': 1, 'general': 2, 'coastal': 3, 'approach': 4, 'harbour': 5, 'berthing': 6}
 TAKEOVER = {1: 0, 2: 4, 3: 7, 4: 9, 5: 11, 6: 13}   # band -> map zoom it takes over at
 MAXZOOM = 13
+TODAY = datetime.date.today().strftime('%Y%m%d')
 M2FT = 1 / 0.3048
 SAME_THING_M = {'snd': 2500, 'haz': 500, 'aid': 500}  # how far apart the same thing may be on two charts
 DEPTH_STEPS = (0, 6, 12, 18, 30, 60, 120, 300, 600)   # feet; dz = how many of these the shallow end reaches
@@ -123,9 +124,9 @@ KEEP = {'OBJNAM', 'INFORM', 'WATLEV', 'QUASOU', 'CONDTN', 'NATSUR', 'NATQUA', 'C
 def enrich(out, cls, p):
     """The properties a thing keeps in the tiles: short ones for drawing, NOAA's own words for the tap card."""
     q = {k: v for k, v in p.items() if k in KEEP}
-    if p.get('SORDAT'):
+    if p.get('SORDAT') and str(p['SORDAT'])[:8] <= TODAY:  # NOAA has a few with a date still to come
         q['yr'] = str(p['SORDAT'])[:4]
-    for k in ('VERCLR', 'VERCCL', 'VERCOP', 'HORCLR'):      # clearances: rounded to the lower / narrower foot
+    for k in ('VERCLR', 'VERCSA', 'VERCCL', 'VERCOP', 'HORCLR'):      # clearances: rounded to the lower / narrower foot
         if p.get(k) is not None:
             q[k + '_ft'] = ft_safe(p[k])
     if p.get('HEIGHT') is not None:
@@ -514,7 +515,7 @@ def main():
     zname = f'zones.{hashlib.sha1(zj.encode()).hexdigest()[:8]}.json'
     with open(os.path.join(a.out, zname), 'w') as fh:
         fh.write(zj)
-    newest = max((p.get('SORDAT', '') for items in data.values() for _, _, p in items if re.match(r'20\d{6}$', str(p.get('SORDAT', '')))), default='')
+    newest = max((p.get('SORDAT', '') for items in data.values() for _, _, p in items if re.match(r'20\d{6}$', str(p.get('SORDAT', ''))) and p['SORDAT'] <= TODAY), default='')
     index = {'made': datetime.date.today().isoformat(), 'newest': newest, 'zones': [zname, len(zj)], 'files': packs}
     with open(os.path.join(a.out, 'index.json'), 'w') as fh:
         json.dump(index, fh, separators=(',', ':'))

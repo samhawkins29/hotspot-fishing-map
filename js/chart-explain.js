@@ -237,7 +237,11 @@ export function describe(cls, p = {}) {
     if (p.VERCOP_ft != null) facts.push(`Clearance open: ${p.VERCOP_ft} ft`);
     if (p.HORCLR_ft != null) facts.push(`Width between fenders: ${p.HORCLR_ft} ft`);
   }
-  if (cls === 'cblohd' && p.VERCLR_ft != null) facts.push(`Clearance: ${p.VERCLR_ft} ft`);
+  if (cls === 'cblohd' || cls === 'pipohd') {
+    if (p.VERCSA_ft != null) facts.push(`Safe clearance: ${p.VERCSA_ft} ft`); // NOAA gives this for some power lines, with room for the current to jump
+    if (p.VERCLR_ft != null) facts.push(`Clearance: ${p.VERCLR_ft} ft`);
+    if (p.VERCSA_ft == null && p.VERCLR_ft == null) facts.push('Height not on the chart');
+  }
   if (cls === 'cblare' || cls === 'cblsub') { if (p.CATCBL) facts.push(cap(p.CATCBL)); }
   if (cls === 'resare') {
     const k = CATREA[p.CATREA];
