@@ -11,7 +11,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 
 | Card | Where | What it is |
 |---|---|---|
-| Side sheets | beside the rail | Layers, Search, Views, Trip prep, Long trip, Fishing piers, Rigs, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
+| Side sheets | beside the rail | Layers, Search, Views, Plan my trip, Long trip, Fishing piers, Rigs, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
 | Rules sheet | middle | Fishing rules: pick a fish, see if you can keep it, official pages |
 | Fish on! | bottom | Catch log sheet |
 | Today, Anchor alarm | bottom middle | Marine forecast card; anchor alarm settings. Same rules as the rules sheet |
@@ -106,4 +106,4 @@ would sit on (phone). Why: Samuel (Dec 23, voice). Test: `node dev/gaps-check.mj
 ## Testing
 
 A Playwright walk at 1280x800, 800x1280 and iPhone 15: pick wahoo, open the route card, jump to top spot 1, close the
-tap card, open Layers and tap the map, open Trip prep, the rules and Fish on!, and check what's open after each step.
+tap card, open Layers and tap the map, open Plan my trip, the rules and Fish on!, and check what's open after each step.
