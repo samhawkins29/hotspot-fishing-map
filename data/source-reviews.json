@@ -4212,6 +4212,78 @@
    "read": "yes",
    "area": "florida",
    "note": "Video: captions read in full Dec 24."
+  },
+  "josfc_surf": {
+   "title": "Jacksonville Offshore Sport Fishing Club: Surf fishing talk (Chip Brundage and Spencer Brogden, video)",
+   "url": "https://www.youtube.com/watch?v=3dqhOgU1imw",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "obs_ross_mullet": {
+   "title": "Orlando Boat Show 2026: Capt. Jim Ross seminar (52 City Walks, video)",
+   "url": "https://www.youtube.com/watch?v=A-ecT76kMeM",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "rh_grant_wahoo": {
+   "title": "Reel Hazardous: Wahoo seminar with Capt. Steve Grant (video)",
+   "url": "https://www.youtube.com/watch?v=dR1un5tunBs",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fsftv_tile": {
+   "title": "Florida Sport Fishing TV: Tilefish seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=__COXZkLwuU",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fsftv_snapper": {
+   "title": "Florida Sport Fishing TV: Snapper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=gXe_1fNz4ZE",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fsftv_yellowtail": {
+   "title": "Florida Sport Fishing TV: Yellowtail seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=VH1PdUc-qgk",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fsftv_mutton2": {
+   "title": "Florida Sport Fishing TV: Super-size mutton snapper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=WORnhYZ4ej0",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fsftv_sail": {
+   "title": "Florida Sport Fishing TV: Sailfish seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=uXxEjsIHKSI",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fsftv_shore": {
+   "title": "Florida Sport Fishing TV: Pier, bridge and surf seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=0VlYi1rXeR4",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
   }
  }
 }
