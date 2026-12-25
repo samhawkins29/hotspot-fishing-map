@@ -165,7 +165,7 @@ export function cuts(d, plan, extra = {}, boat = undefined) {
 export { check as checkRange, usableNm };
 
 // ---- weather for the day ----
-const LEVEL = { go: 0, think: 1, stay: 2 };
+const callFor = (args) => ({ args, call: goCall(args) }); // dayCall() joins the args of every stop
 /**
  * The marine forecast for one spot on one date.
  * -> { from: 'nws' | 'model' | null, zone, lines, call | null, issued, ageH }. No call past the days NWS forecasts.
@@ -183,17 +183,24 @@ export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy =
   const alerts = alertsFor(forecast, zone.id, Math.max(now, start)).filter((a) => a.ends || today);
   if (day.length) {
     return { from: 'nws', zone, issued, ageH, alerts, lines: day.map((p) => ({ name: p.name, text: periodLine(parsePeriod(p.text)) })),
-      call: goCall({ periods: day, n: day.length, alerts, buoy: today ? buoy : null, user, ageH, alertsKnown: forecast.alerts != null }) };
+      ...callFor({ periods: day, n: day.length, alerts, buoy: today ? buoy : null, user, ageH, alertsKnown: forecast.alerts != null }) };
   }
   const x = outlookDays(outlook, zone.id, all.at(-1)?.date, now).find((q) => q.d === date);
   return x ? { from: 'model', zone, issued: outlook.cycle || null, alerts, lines: [{ name: '', text: outlookLine(x) }], call: null } : { from: null, zone, lines: [], call: null, alerts };
 }
 
-/** One call for the whole day: the worst of the inlet and every spot. A spot with no forecast can't be a "Go". */
+/**
+ * One call for the whole day, from the inlet's and every spot's forecast together, so it gives the highest seas and
+ * wind of the day and not just the first stop's. A spot with no forecast can't be a "Go".
+ */
 export function dayCall(list) {
   const called = list.filter((w) => w.call?.level);
   if (!called.length) return null;
-  const worst = called.reduce((a, b) => (LEVEL[b.call.level] > LEVEL[a.call.level] ? b : a));
-  if (called.length < list.length && worst.call.level === 'go') return { level: 'think', label: 'Think twice', reason: 'There is no forecast for part of this day. Check it before you go.' };
-  return worst.call;
+  const all = called.map((w) => w.args), max = (k) => Math.max(...all.map((a) => a.buoy?.[k] ?? -Infinity));
+  const buoy = all.some((a) => a.buoy) ? Object.fromEntries(['windKt', 'gustKt', 'seasFt'].map((k) => [k, Number.isFinite(max(k)) ? max(k) : null])) : null;
+  const periods = all.flatMap((a) => a.periods);
+  const day = goCall({ periods, n: periods.length, alerts: all.flatMap((a) => a.alerts), buoy, user: all[0].user,
+    ageH: Math.max(...all.map((a) => a.ageH)), alertsKnown: all.every((a) => a.alertsKnown) });
+  if (called.length < list.length && day.level === 'go') return { level: 'think', label: 'Think twice', reason: 'There is no forecast for part of this day. Check it before you go.' };
+  return day;
 }

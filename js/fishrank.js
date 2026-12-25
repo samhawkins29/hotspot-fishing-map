@@ -1,7 +1,7 @@
 // Fish to target now (Plan > Fish to target now): every fish in reach of one inlet, best trip first,
 // using the same scores as the hot spot map. Works offline (all data is already on the device).
 //
-// initFishRank({ map, hotspots, ready, keep(id, region, inState), stale(), imageLine(), onShow(pick) }) -> { open(), close() }
+// initFishRank({ map, hotspots, ready, keep(id, { region, lon, lat }, inState), stale(), imageLine(), onShow(pick) }) -> { open(), close() }
 //   ready: promise that settles when today's fishing rules have loaded
 //   keep -> 'closed' | 'check' | 'open' for the water the fish's best spot is in (state or federal, Atlantic or Gulf)
 //   stale -> days since the rules on this device were checked, when too old to trust, else 0
@@ -99,7 +99,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     if (!hs) throw new Error('hot spots not loaded');
     const [rows, odds] = await Promise.all([hs.rankFish(start.exit || start, month, reach()), loadOdds(), ready]);
     for (const r of rows) r.odds = anglerOdds(odds, r.region, r.id, month);
-    return { from: start, rows, keep: new Map(rows.map((r) => { const w = watersOf(r); return [r.id, keep(r.id, w.region, w.inState)]; })) };
+    return { from: start, rows, keep: new Map(rows.map((r) => { const w = watersOf(r); return [r.id, keep(r.id, { region: w.region, lon: r.lon, lat: r.lat }, w.inState)]; })) };
   }
   /** The best open fish from an inlet with good water (60 or more), for Best ramp when the picked fish is slow there. */
   async function goodFrom(start, month, n = 5) {

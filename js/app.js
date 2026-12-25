@@ -9,7 +9,7 @@ import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { initRulesSheet } from './rules-sheet.js';
 import { initA11y } from './a11y.js';
-import { closureFor, cardDate, keepOnDate } from './closed-seasons.js';
+import { closureFor, cardDate, keepOnDate, isoDate } from './closed-seasons.js';
 import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
 import { buoyNow, userLimits } from './today.js';
 import { makeLUT, rgba } from './raster.js';
@@ -893,14 +893,11 @@ $('#btn-route').addEventListener('click', () => setRouteTool(!route?.showing));
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Season dot for a 0..1 season weight: "good time to fish", not legal open season.
-// Keeping this fish is closed in this region in this month? Today's FWC/NOAA rules for this month,
-// the closed-season calendar (data/closed-seasons.json) for months you are planning ahead.
+// Keeping this fish is closed in this region in this month? The FWC/NOAA season dates (today, or the middle of another
+// month), then the closed-season calendar (data/closed-seasons.json).
 function closedToKeep(id, region, month) {
-  if (month === new Date().getMonth() + 1) {
-    const c = closedNow(id, region);
-    if (c != null) return c;
-  }
-  return !!closureFor(id, region, cardDate(month));
+  const c = closedNow(id, region, isoDate(cardDate(month)));
+  return c != null && month === new Date().getMonth() + 1 ? c : c || !!closureFor(id, region, cardDate(month));
 }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function closedHint(region, month) {
@@ -1171,7 +1168,7 @@ $('#tm-ramps')?.addEventListener('click', () => {
 const fishRank = initFishRank({
   map, hotspots: () => hotspots, ready: fishRulesReady,
   // today's rules for the water the spot is in; when they are too old, the closed-season notes
-  keep: (id, region, inState) => keepAt(id, region, inState) ?? (closureFor(id, region, new Date()) ? 'closed' : 'open'),
+  keep: (id, water, inState) => keepAt(id, water, inState) ?? (closureFor(id, water.region, new Date()) ? 'closed' : 'open'),
   stale: rulesStale,
   imageLine() {
     const p = sat?.manifest?.products, day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
@@ -1212,7 +1209,7 @@ const tripPrep = initTripPrep({
   map, hotspots: () => hotspots, route: () => route, limits: userLimits, buoyAt: buoyNow,
   keepOn(id, spot, date) {
     const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
-    return keepOnDate(id, w.region, w.inState, date, STATE_WATERS_ONLY.has(id));
+    return keepOnDate(id, { region: w.region, lon: spot.lon, lat: spot.lat }, w.inState, date, STATE_WATERS_ONLY.has(id));
   },
   openFloatPlan: () => fromTrip(() => openTrip(floatPlan)),
   openChecklist: () => fromTrip(() => openTrip(checklist)),
@@ -1564,7 +1561,8 @@ function alertMsg(text) {
 const rulesSheet = initRulesSheet({
   fetchJSON,
   species: () => (hotspots?.species || []).filter((x) => !x.infoOnly).map((x) => ({ id: x.id, name: x.common_name })).sort((x, y) => x.name.localeCompare(y.name)),
-  region: () => { const c = map.getCenter(), id = hotspots?.species?.[0]?.id; return id ? hotspots.fishSeasonAt(id, c.lng, c.lat)?.region || null : null; },
+  // the point too, not just the area: redfish, snook and trout rules change along the coast
+  water: () => { const c = map.getCenter(), id = hotspots?.species?.[0]?.id, region = id && hotspots.fishSeasonAt(id, c.lng, c.lat)?.region; return region ? { region, lon: c.lng, lat: c.lat } : null; },
   onMap: () => (hotspots?.item.on ? hotspots.selected : []),
 });
 $('#btn-rules').addEventListener('click', async () => {
