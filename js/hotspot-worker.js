@@ -552,9 +552,10 @@ function rank(msg) {
     const all = [...s.near.values()], b = pickClose(all);
     if (!b) return null;
     // the pin and the number its card shows, on the reef or the best inshore water (as in snap)
-    const i = b.y * GRID.width + b.x, bay = inshore?.covers(b.id, i) ? inshore.bestIn(b.id, i, msg.month, true) : null, on = bay ? null : onReef(s.sp, evalCell(C, s.sp, envAt(i, b.x, b.y, env), msg.month, s.idx, S, true), i, msg.month);
+    const best = s.best, i = b.y * GRID.width + b.x, bay = inshore?.covers(b.id, i) ? inshore.bestIn(b.id, i, msg.month, true) : null, reef = bay ? null : onReef(s.sp, evalCell(C, s.sp, envAt(i, b.x, b.y, env), msg.month, s.idx, S, true), i, msg.month);
+    const on = reef && reef.score >= best - CLOSE ? reef : null; // a reef that isn't about equal to the best leaves the pin where the score is
     const pin = bay ? { lon: bay.lon, lat: bay.lat, spot: '' } : on ? { lon: S.lon[on.b], lat: S.lat[on.b], spot: S.names?.[on.b] || '', score: on.score } : { spot: '' };
-    return { ...b, ...pin, best: Math.max(...all.map((r) => r.score)), shore: shoreNm(depthCell, b.x, b.y) };
+    return { ...b, ...pin, best, shore: shoreNm(depthCell, b.x, b.y) };
   }).filter(Boolean);
   postMessage({ type: 'ranked', reqId: msg.reqId, rows, ms: Math.round(performance.now() - t0) });
 }
@@ -598,7 +599,7 @@ function daySpots(msg) {
       }
       const r = evalCell(C, sp, e, msg.month, idx, S, true);
       // on the reef or wreck behind the score when it is close and open to this fish
-      const on = onReef(sp, r, i, msg.month), b = on?.b;
+      const reef = onReef(sp, r, i, msg.month), on = reef && reef.score >= Math.min(c.score, top.score - CLOSE) ? reef : null, b = on?.b;
       return { score: Math.round(on ? on.score : c.score), run: c.run, lon: on ? S.lon[b] : lonCol[c.x], lat: on ? S.lat[b] : latRow[c.y], name: on ? S.names?.[b] || '' : '', onReef: !!on,
         depth: e.depth, region: C.regions[e.region].id, season: sp.season[e.region][msg.month - 1] || 0, shore: shoreNm(depthCell, c.x, c.y) };
     }) };

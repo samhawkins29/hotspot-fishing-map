@@ -125,7 +125,7 @@ ok(t === 'c,b,a,d', `near-equal fish with angler numbers trade places by them, t
 const odds = json('data/angler-odds.json'), cells = Object.values(odds.regions).flatMap((r) => Object.values(r));
 ok(cells.length > 100 && cells.every((f) => f.pct.length === 12 && f.pct.every((v, m) => (v == null ? f.trips[m] === 0 : v >= 0 && v <= 100 && f.trips[m] >= 30))), `angler numbers: ${cells.length} fish and areas, 30 trips or more behind each month`);
 ok(Object.values(odds.regions).every((r) => Object.keys(r).every((id) => C.byId[id])) && anglerOdds(odds, 'NE', 'red_drum', 12).trips > 30 && anglerOdds(odds, 'NE', 'nope', 12) === null, 'and every fish in them is one of ours');
-ok(dec.every((r) => r.best - r.score <= 6), 'every pick is about equal to the best in reach (within 3, and the reef under the pin may score up to 3 lower)');
+ok(dec.every((r) => r.best - r.score <= 3), 'every pick is about equal to the best in reach (within 3)');
 
 if (args.show) setFishRules(json('data/fish-rules.json'));
 if (args.show) for (const r of rank(args.show, Number(args.month) || new Date().getMonth() + 1)) console.log(r.id.padEnd(24), r.group.padEnd(17), String(r.score).padStart(3), `${r.run.toFixed(1)} nm`.padStart(8), `best ${r.best}`, `season ${r.season}`, `${r.shore.toFixed(1)} nm off`, watersOf(r).inState ? 'state' : 'federal', k(r.id, r));
