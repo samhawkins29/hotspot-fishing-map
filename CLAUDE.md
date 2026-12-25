@@ -121,6 +121,7 @@ node dev/bathy-check.mjs                        # depths vs what divers and trap
 node dev/relief-check.mjs                       # shaded relief: files, layer switch, tapped card (Playwright)
 node dev/hotspot-checks.mjs                     # engine sanity numbers
 node dev/one-score-check.mjs                     # map, Top spots, Plan and card give a spot the same score (if scoring, inshore or worker code changed)
+node dev/pick-check.mjs                          # Top spots: one start, list stays put, tap opens the named card; Search finds fish by the names people use (Playwright)
 node dev/reef-survey-check.mjs                  # reef fish spots vs held-back survey catches (if reef fish rules changed)
 node dev/survey-history-check.mjs                # survey catches in the score, tested on years it never saw (if scoring or survey data changed)
 node dev/gulf-stations-check.mjs                 # Gulf camera catches in the score, on stations it never saw (same cases)
