@@ -5,7 +5,7 @@
 // parseLatLon(text) -> { lat, lon } or null (pure; dev/spots-check.mjs)
 // spotsGPX(features) -> GPX text (pure)
 // initSpots(ctx) -> { open(), close(), openNew({ lon, lat, name }), openEdit(uid) }
-// ctx: { map, gpx, getMyPosition(), depthAt(lon, lat), goTo(spot), show(spot), beforeOpen(), toast(text) }
+// ctx: { map, gpx, getMyPosition(), depthNow(lon, lat), goTo(spot), show(spot), beforeOpen(), toast(text) }
 import { distanceNM, bearingDeg, formatLatLon } from './geo.js';
 
 const NOT_NAV = 'Fishing aid only. Not for navigation.';
@@ -131,8 +131,8 @@ export function initSpots(ctx) {
     const p = parseLatLon(form.pos);
     if (!form.pos.trim()) return '';
     if (!p) return '<p class="small sp-bad">I can\'t read that yet. Try 30 12.500 N 80 45.000 W, or 30.2083, -80.75.</p>';
-    const ft = ctx.depthAt(p.lon, p.lat);
-    return `<p class="small"><b>${esc(formatLatLon(p.lat, p.lon))}</b> · ${ft ? `about ${ft.toLocaleString()} ft deep` : 'land or no depth here'}</p>` +
+    const { ft, held } = ctx.depthNow(p.lon, p.lat);
+    return `<p class="small"><b>${esc(formatLatLon(p.lat, p.lon))}</b> · ${ft ? `about ${ft.toLocaleString()} ft deep${held ? '' : ' (average, the chart can show less)'}` : 'land or no depth here'}</p>` +
       (farAway(p) ? '<p class="warn">That is outside Florida waters. Check the numbers.</p>' : '');
   }
 

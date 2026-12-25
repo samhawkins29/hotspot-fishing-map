@@ -477,7 +477,7 @@ map.on('load', async () => {
   sat.renderAgeBadge($('#sat-badge'));
   gpx = initGPX(map, { onShow: () => panel?.updateItem('gpx', { on: true }) });
   spots = initSpots({
-    map, gpx, getMyPosition: () => myPosition, depthAt: depthNow,
+    map, gpx, getMyPosition: () => myPosition, depthNow,
     beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(spots); },
     show: (p) => { const w = gpx.getWaypoints().find((x) => x.uid === p.uid); goToPlace({ lon: p.lon, lat: p.lat, zoom: 11, wpt: w }); },
     toast: (t) => onWater?.toast(t),
@@ -1848,12 +1848,12 @@ function onFix(pos) {
 
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
-  const d = depthNow(lon, lat), danger = dangerNow({ lon, lat }, d, accuracy);
+  const { ft: d, held } = depthNow(lon, lat), danger = dangerNow({ lon, lat }, d, accuracy);
   // position box: latitude and longitude on their own lines, then speed, heading and depth, then a charted wreck or rock that stands above that depth
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
-    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>` +
+    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ${held ? '' : 'avg '}~${d} ft` : ''}</span>` +
     (danger ? `<span class="ro-danger">⚠ ${esc(danger)}</span>` : '');
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
   lastMotion = { kn, hdg: showHdg };
@@ -1962,7 +1962,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
   // the depth shown is never more than NOAA's chart; the average is what the bottom around it is like
   const avgTxt = fineDepth && depth && avgDepth - depth > 3 ? `~${avgDepth.toLocaleString()} ft` : '';
-  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : '';
+  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };

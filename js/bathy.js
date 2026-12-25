@@ -144,16 +144,20 @@ export async function depthFine(lon, lat) {
   return { ft, avg: ft, fine: false, held: false, steep: false };
 }
 
-/** Depth right now for the position box: the depth held to the chart when its tile is loaded (asks for it when not), else the coarse grid. */
+/**
+ * { ft, held } right now, for the position box and My spots: the depth held to the chart when its tile is loaded (asks for it when not).
+ * held is false when ft is only an average, which can be well over the chart: say so wherever ft is shown.
+ */
 export function depthNow(lon, lat) {
   if (!index) loadIndex().catch(() => {});
   else {
     const [r, c] = at(lon, lat), t = tiles.get(`${r}_${c}`);
     if (t?.d && !t.d.safe) tile(r, c).catch(() => {}); // asks again for the cut now and then
-    if (t?.d) { const v = read(t.d, r, c, lon, lat); if (v) return v.ft; }
+    if (t?.d) { const v = read(t.d, r, c, lon, lat); if (v) return { ft: v.ft, held: v.held }; }
     else if (!t) tile(r, c).catch(() => {});
   }
-  return depthAt(lon, lat);
+  const ft = depthAt(lon, lat);
+  return { ft, held: ft > 1200 }; // no fine tiles out there, and no chart depth that matters to a boat
 }
 
 // ---------------------------------------------------------------------------

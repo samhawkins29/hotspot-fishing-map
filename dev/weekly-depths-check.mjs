@@ -28,6 +28,22 @@ function week(name, change) {
   return at(name, 'depths');
 }
 const marks = (change) => (d) => { const f = join(d, 'charted-dangers.json'), j = json(f); j.marks = change(j.marks); save(f, j); };
+/** Change the cuts themselves: g is one tile, as in tools/bathy.py. */
+const cuts = (code) => (d) => {
+  const r = py('-c', `
+import gzip, json, math, sys
+import numpy as np
+sys.path.insert(0, 'tools')
+from bathy import pack
+D = sys.argv[1] + '/bathy/'
+for t in json.load(open(D + 'index.json'))['safe']:
+    b = np.frombuffer(gzip.decompress(open(D + t['f'], 'rb').read()), 'u1').reshape(2, -1); n = math.isqrt(b.shape[1])
+    g = np.cumsum(np.cumsum((b[0].astype('u2') | b[1].astype('u2') << 8).reshape(n, n), 0, dtype='u2'), 1, dtype='u2'); was = g.copy()
+    ${code}
+    if (g != was).any(): open(D + t['f'], 'wb').write(pack(g))
+`, d);
+  if (!r.good) throw new Error(r.text);
+};
 for (const [name, change] of [
   ['no wrecks', marks((m) => m.filter((x) => x[2] !== 0))],
   ['depths over dangers in feet, read as meters', marks((m) => m.map((x) => [x[0], x[1], x[2], x[3] && Math.floor(x[3] * 3.28), ...x.slice(4)]))],
@@ -37,6 +53,9 @@ for (const [name, change] of [
     const { safe } = json(join(d, 'bathy/index.json')), t = safe.find((x) => x.r === 6 && x.c === 6), f = join(d, 'bathy', t.f);
     writeFileSync(f, gzipSync(Buffer.alloc(gunzipSync(readFileSync(f)).length)));
   }],
+  ['no cuts in one 10 mile square', cuts('if (t["r"], t["c"]) == (6, 6): g[201:301, 201:301] = 0')],
+  ['every cut 3 ft smaller', cuts('g[(g > 3) & (g < 30000)] -= 3')],
+  ['5 in 100 dangers gone', marks((m) => m.filter((x, i) => i % 20))],
 ]) {
   const r = guard(week(name, change));
   ok(!r.good && /NOT RIGHT/.test(r.text), `refused: ${name}`);

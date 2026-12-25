@@ -5,6 +5,7 @@ import { distanceNM } from './geo.js';
 const NEAR_NM = 0.1;      // about 200 yards, like the squares the depths are averaged over
 const YD = 2025.4;        // yards in a nautical mile
 const RISE_FT = 3;        // less than this above the depth shown is not worth a warning
+const SHALLOW_FT = 6;     // a mark with no charted depth comes before those deeper than this
 const KINDS = ['wreck', 'obstruction', 'rock', 'fish haven'];
 
 let marks = null, loading = null, failed = 0;
@@ -30,17 +31,20 @@ function distTo(at, [lon, lat, , , ring]) {
   return inside ? 0 : best;
 }
 
-/** The marks within about 200 yards that stand above depthFt or have no charted depth: shallowest first, unknown last. */
-export function dangersNear(list, at, depthFt) {
-  const near = [];
+/**
+ * The marks within about 200 yards that stand above depthFt or have no charted depth, the worst first: shallow ones, then the ones
+ * with no charted depth (they may stand high), then the rest. extraNM: look this much further, for a rough GPS fix.
+ */
+export function dangersNear(list, at, depthFt, extraNM = 0) {
+  const near = [], reach = NEAR_NM + extraNM, far = reach / NEAR_NM;
   for (const m of list) {
-    if (!m[4] && (Math.abs(m[1] - at.lat) > 0.002 || Math.abs(m[0] - at.lon) > 0.0025)) continue;
+    if (!m[4] && (Math.abs(m[1] - at.lat) > 0.002 * far || Math.abs(m[0] - at.lon) > 0.0025 * far)) continue;
     if (m[4] && Math.abs(m[1] - at.lat) > 0.5) continue;
     if (m[3] != null && depthFt != null && m[3] > depthFt - RISE_FT) continue;
     const nm = distTo(at, m);
-    if (nm <= NEAR_NM) near.push({ kind: KINDS[m[2]], ft: m[3], yards: Math.round(nm * YD / 10) * 10 });
+    if (nm <= reach) near.push({ kind: KINDS[m[2]], ft: m[3], yards: Math.round(nm * YD / 10) * 10 });
   }
-  return near.sort((a, b) => (a.ft ?? 1e9) - (b.ft ?? 1e9) || a.yards - b.yards);
+  return near.sort((a, b) => (a.ft ?? SHALLOW_FT) - (b.ft ?? SHALLOW_FT) || a.yards - b.yards);
 }
 
 /** A short line for the position box: the worst charted danger near you, '' when there is none. accuracyM: how sure the GPS is. */
@@ -49,10 +53,11 @@ export function dangerNow(at, depthFt, accuracyM = 0) {
     if (!loading && Date.now() - failed > 30000) load().catch(() => {});
     return failed ? 'Charted wrecks not loaded' : '';
   }
-  const [near] = dangersNear(marks, at, depthFt);
+  const rough = accuracyM > 50;
+  const [near] = dangersNear(marks, at, depthFt, rough ? Math.min(accuracyM, 1000) / 1852 : 0);
   if (!near) return '';
   const { kind, ft, yards } = near, name = kind[0].toUpperCase() + kind.slice(1);
-  const where = accuracyM > 50 ? 'near' : yards < 30 ? 'here' : `${yards} yd`;
+  const where = rough ? 'near' : yards < 30 ? 'here' : `${yards} yd`;
   const over = ft == null ? 'depth unknown' : ft === 0 ? 'at the surface' : kind === 'fish haven' ? `${ft} ft minimum` : `${ft} ft over it`;
   return `${name} ${where} · ${over}`;
 }

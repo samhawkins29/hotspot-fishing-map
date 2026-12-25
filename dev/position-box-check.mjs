@@ -19,11 +19,12 @@ const URL0 = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
 const FLAT = [-81.0608, 30.3508], WRECK = [-82.94783, 27.9773], OBSTR = [-86.4224, 30.3142], HAVEN = [-80.0490, 26.8951];
 
-async function open(at, size, big) {
+async function open(at, size, big, before) {
   const c = await browser.newContext({ serviceWorkers: 'block', viewport: size, deviceScaleFactor: 2, permissions: ['geolocation'], geolocation: { longitude: at[0], latitude: at[1], accuracy: 5 } });
   await c.addInitScript(() => localStorage.setItem('hotspot.tour.v1', 'done'));
   const page = await c.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  await before?.(page);
   await page.goto(URL0);
   await page.waitForFunction(() => window.hotspot?.map?.getLayer('structures-circle'), null, { timeout: 40000 });
   await page.evaluate((b) => { [...document.querySelectorAll('button')].find((x) => /agree/i.test(x.textContent) && x.offsetParent)?.click(); if (b) document.documentElement.style.fontSize = b; }, big);
@@ -102,8 +103,22 @@ async function renamed() {
   await c.close();
 }
 await Promise.all([run('tablet', { width: 1280, height: 800 }), run('phone', { width: 390, height: 844 })]);
+/** The averages are on the device, the cuts for the chart are not: every place that shows the depth has to say it is an average. */
+async function onlyAverage() {
+  const { c, page, go } = await open(FLAT, { width: 390, height: 844 }, '', (p) => p.route(/bathy\/s_/, (r) => r.abort()));
+  const { nav } = await go([-81.3742, 30.3925]);
+  ok(/ · avg ~3\d ft$/.test(nav), `no cut for the chart: the box says it is an average: ${nav}`);
+  const sub = await page.evaluate(async () => {
+    const m = window.hotspot.map; m.jumpTo({ center: [-81.3742, 30.3925], zoom: 13 });
+    const pt = m.project([-81.3742, 30.3925]); m.fire('click', { point: pt, lngLat: m.unproject(pt), originalEvent: new MouseEvent('click') });
+    for (let k = 0; k < 60; k++) { const t = [...document.querySelectorAll('#info-body .sc-facts div')].find((d) => d.querySelector('dt').textContent === 'Depth')?.querySelector('small')?.textContent; if (t) return t; await new Promise((q) => { setTimeout(q, 100); }); }
+    return '';
+  });
+  ok(/average/.test(sub), `and so does the card: ${sub}`);
+  await c.close();
+}
 await Promise.all([run('phone-sideways', { width: 844, height: 390 }), run('small-phone-large-text', { width: 360, height: 740 }, '130%')]);
-await renamed();
+await Promise.all([renamed(), onlyAverage()]);
 await browser.close();
 server.close();
 console.log(fails ? `\n${fails} FAILED` : '\nposition box checks passed');

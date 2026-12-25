@@ -99,7 +99,7 @@ shallowest depth area touching the square, and not more than any depth number be
 The last two rows are what to expect between the chart's numbers. These are depths of the bottom. Wrecks, rocks and obstructions can stand
 far higher, so the card names the shallowest charted one within about 200 yards that rises more than 3 ft above the depth shown, or that
 has no charted depth (`data/charted-dangers.json`, from `tools/build_dangers.py`). A fish haven counts when NOAA gives a minimum depth for it, worded as the minimum for the whole area. The position box names the same one,
-in a yellow line under the depth ("Wreck 60 yd · 2 ft over it"; "near" without a distance when the GPS is off by more than 50 meters). The depth lines do not count them.
+in a yellow line under the depth ("Wreck 60 yd · 2 ft over it"; "near" without a distance when the GPS is off by more than 50 meters, and then it looks that much further). A mark with no charted depth comes before those with over 6 ft. The depth lines do not count them.
 
 The average is kept, because it is the better guess for fishing: against the Keys divers it is typically 3 ft off, the held depth 6 ft,
 always on the shallow side. So the card shows the average beside the depth when they differ by more than 3 ft, and the catch log,
@@ -118,15 +118,15 @@ The repository keeps a copy, used until there is a weekly set, or when the weekl
 
 **A bad download can't replace good depths.** The builders hold our depths to the download they get, so when that lacks something they come out too
 deep without a sign. First every depth on the chart is checked against the new tapped depths, then `tools/chart/check_depths.py` compares with last week's. It
-refuses when over 1% of the squares held to the chart now read more than 3 ft deeper (3% shallower, 15% in one degree tile), when a depth line is over 10% shorter, or when
-over 10% of a kind of danger, or half of them in one degree square, is gone. When it refuses, the sharp chart isn't published either, and last week's
+refuses when over 1% of the squares held to the chart now read 3 ft or more deeper (3% shallower), or half of those in any 10 mile block, when a depth line is over 10% shorter, or when
+over 3% of a kind of danger, or half of them in a quarter degree, is gone. When it refuses, the sharp chart isn't published either, and last week's
 of both stay. The way to accept a real change or go back a week is in [SHARP-CHART.md](SHARP-CHART.md#updating).
 
 Tried on Dec 25, 2026 with NOAA's own download, damaged on purpose: close-up depth numbers missing, feet instead of meters, wrecks missing, close-up depths missing
 in the Keys. All four were refused. With 1 in 100 depth numbers and dangers removed at random, like a normal week, it passed. Not noticed: a few missing marks, or a slow loss week after week.
 
 Tapped depth tiles get a new name when they change. An app that was open during an update takes the new name from the site; one with no signal uses the
-tile it saved last time, not the bare average (`js/bathy.js`). Old tiles are dropped once all the new ones are saved.
+tile it saved last time (`js/bathy.js`). When there is none, the position box, the card and My spots say that the depth is an average, because it can be over the chart. Old tiles are dropped once all the new ones are saved.
 
 ## What changed in hot spot scoring
 
