@@ -47,6 +47,7 @@ COI = -5                                   # seller/sponsor talking about gear
 POSTER_PRIOR = 3                           # zero-trust shrink: poster score = sum(other tips) / (n + 3)
 POSTER_ID_BONUS = 5                        # identity known and public (accountable), never more
 POSTER_CONFLICT = -10                      # each of their tips marked conflicts
+WIN_PTS = 5                                # tip about the fish they won a tournament on, win checked in published results
 CARRY = 0.25                               # share of the poster's grade added to each tip
 USE_AT = 40
 GRADES = [(80, "A"), (60, "B"), (40, "C"), (20, "D"), (0, "F")]
@@ -84,7 +85,8 @@ def collect():
     exp = load("expert-tips.json") or {"experts": [], "sources": [], "tips": []}
     for e in exp["experts"]:
         posters[e["id"]] = {"file": "expert", "id": e["id"], "name": e.get("name"),
-                            "identity": e.get("identity_confidence"), "coi": None, "communities": []}
+                            "identity": e.get("identity_confidence"), "coi": None, "communities": [],
+                            "won": {w["species"]: f"{w['event']} {w['year']}" for w in e.get("wins", [])}}
     for p in com["posters"]:
         if p["id"] in posters:
             continue
@@ -276,6 +278,10 @@ def main():
             add = max(REPLY_DISAGREE_CAP, REPLY_DISAGREE * rd); pts += add; why.append(f"{rd} reply(ies) pushed back {add:+d}")
         if (posters.get(t["poster"]) or {}).get("coi") and t.get("category") in GEAR_CATS:
             pts += COI; why.append(f"seller/sponsor talking about gear {COI:+d}")
+        won = (posters.get(t["poster"]) or {}).get("won") or {}
+        fish = next((x for x in t.get("species", []) if x in won), None)
+        if fish:
+            pts += WIN_PTS; why.append(f"won a tournament on this fish, checked ({won[fish]}) {WIN_PTS:+d}")
         own[t["id"]] = max(0, min(100, pts))
         reasons[t["id"]] = why
 
