@@ -555,7 +555,7 @@ function rank(msg) {
     const best = s.best, i = b.y * GRID.width + b.x, bay = inshore?.covers(b.id, i) ? inshore.bestIn(b.id, i, msg.month, true) : null, reef = bay ? null : onReef(s.sp, evalCell(C, s.sp, envAt(i, b.x, b.y, env), msg.month, s.idx, S, true), i, msg.month);
     const on = reef && reef.score >= best - CLOSE ? reef : null; // a reef that isn't about equal to the best leaves the pin where the score is
     const pin = bay ? { lon: bay.lon, lat: bay.lat, spot: '' } : on ? { lon: S.lon[on.b], lat: S.lat[on.b], spot: S.names?.[on.b] || '', score: on.score } : { spot: '' };
-    return { ...b, ...pin, best, shore: shoreNm(depthCell, b.x, b.y) };
+    return { ...b, ...pin, depth: depthCell[i], best, shore: shoreNm(depthCell, b.x, b.y) };
   }).filter(Boolean);
   postMessage({ type: 'ranked', reqId: msg.reqId, rows, ms: Math.round(performance.now() - t0) });
 }
@@ -569,14 +569,15 @@ function daySpots(msg) {
     const p = runParams(sp.group), idx = structIdx(sp, msg.month);
     const closed = CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [];
     const cells = [];
-    let past = null; // nearest good spot that is past the boat's range
+    let past = null; // nearest good spot that is past the limit (the boat's range, or how far you said you'll run)
+    const farther = []; // and every good one past it
     for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
       const i = y * GRID.width + x, d = D[i];
       if (!(d <= p.maxRun) || regionCell[i] < 0 || (areaCell[i] >= 0 && closed[areaCell[i]])) continue;
       const r = cellScore(sp, i, envAt(i, x, y, env), msg.month, idx);
       if (!r || !(r.score >= C.minScore)) continue;
-      if (d > msg.limitNm) { past = past == null ? d : Math.min(past, d); continue; }
       if (STATE_WATERS_ONLY.has(sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
+      if (d > msg.limitNm) { past = past == null ? d : Math.min(past, d); farther.push({ score: Math.min(100, r.score), run: d }); continue; }
       cells.push({ score: Math.min(100, r.score), run: d, x, y });
     }
     const away = (c, o) => Math.hypot((c.x - o.x) * Math.cos(latRow[o.y] * Math.PI / 180), c.y - o.y) * GRID.step * 60 >= APART_NM;
@@ -590,7 +591,8 @@ function daySpots(msg) {
       if (!next) break;
       picks.push(next);
     }
-    return { id: sp.id, group: sp.group, pastNm: past, top: top && { score: top.score, run: top.run }, spots: picks.map((c) => {
+    const far = pickClose(farther); // the spot we'd pick if you ran farther
+    return { id: sp.id, group: sp.group, pastNm: past, far: far && { score: Math.round(far.score), run: far.run }, top: top && { score: top.score, run: top.run }, spots: picks.map((c) => {
       const i = c.y * GRID.width + c.x, e = envAt(i, c.x, c.y, {});
       if (inshore?.covers(sp.id, i)) {
         const b = inshore.bestIn(sp.id, i, msg.month, true), d = inshore.detailAt(b.lon, b.lat, sp.id, msg.month);
