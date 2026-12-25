@@ -11,17 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
-
-- **What:** An app update on weak signal can no longer leave you with an app that won't open. The tablet keeps the version it has until every file of the new one is saved. Opening the app no longer downloads all its code again (101 files each time in the test). A new alarm looks at every data feed twice a day and opens a GitHub issue while one is overdue. The checks now run by themselves on every pull request. If the daily fishing rules can't be saved, the run now fails so it gets noticed. An empty answer from the red tide service no longer erases the last samples. Data tools are pinned to exact versions. New `tools/stamp_sw.py`, `tools/check_feeds.py`, `dev/update-check.mjs`, `dev/backend-check.py`, `.github/workflows/checks.yml`, `.github/workflows/feed-alarm.yml`. SW v108-safeupdate-1.
-- **Why:** Samuel (Dec 24) asked for the back end to be checked against best practices. In a test, losing 3 files during an update stopped the app opening offline. A feed that fails keeps its last good copy and the build stays green, so nothing would have said so.
-
 ### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
 
 - **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.
 - **Why:** Samuel (Dec 24): "Look for more of these to add" and "The info is what we want". Videos, leads and what was skipped: [docs/expert-tips-research/2026-12-24-youtube-more-captains.md](docs/expert-tips-research/2026-12-24-youtube-more-captains.md).
 
 ## 2026-12-24
+
+### 8:10 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
+
+- **What:** An app update on weak signal can no longer leave you with an app that won't open. The tablet keeps the version it has until every file of the new one is saved. Opening the app no longer downloads all its code again (101 files each time in the test). A new alarm looks at every data feed twice a day and opens a GitHub issue while one is overdue. The checks now run by themselves on every pull request. If the daily fishing rules can't be saved, the run now fails so it gets noticed. An empty answer from the red tide service no longer erases the last samples. Data tools are pinned to exact versions. New `tools/stamp_sw.py`, `tools/check_feeds.py`, `dev/update-check.mjs`, `dev/backend-check.py`, `.github/workflows/checks.yml`, `.github/workflows/feed-alarm.yml`. SW v108-safeupdate-1.
+- **Why:** Samuel (Dec 24) asked for the back end to be checked against best practices. In a test, losing 3 files during an update stopped the app opening offline. A feed that fails keeps its last good copy and the build stays green, so nothing would have said so.
 
 ### 7:06 PM — Fishing piers, all of them ([#127](https://github.com/samhawkins29/hotspot-fishing-map/pull/127))
 
