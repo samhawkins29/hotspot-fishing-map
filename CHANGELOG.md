@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — How captains catch them, area by area: 22 seminars, Jacksonville to the Keys
+### pending merge — How captains catch them, area by area: 22 seminars, Jacksonville to the Keys ([#130](https://github.com/samhawkins29/hotspot-fishing-map/pull/130))
 
 - **What:** What captains teach in 22 recorded seminars and talks is in the app, credited to them: 15 more from Capt. Mike Genoun, plus Jacksonville surf, bull reds and flounder, summer kings and wahoo, Capt. Jim Ross on the mullet run, and two Tampa Bay kingfish champions. 91 tips, each stored with its area; 38 pass the trust grade and can show in Trip prep. 36 new lines on the fish cards and 12 on what to do when it's slow, shown only where they apply. Two older tips about winter tripletail off Canaveral were rechecked, and the season one is now marked as disagreeing with the app. No scoring changed.
 - **Why:** Samuel (Dec 24): get the rest of Capt. Mike's seminars and Jacksonville captains' seminars into the app, so it shapes how people are told to catch each fish in each area. The full seminar list, and where captains disagree with the app: [docs/expert-tips-research/2026-12-25-seminars.md](docs/expert-tips-research/2026-12-25-seminars.md).
