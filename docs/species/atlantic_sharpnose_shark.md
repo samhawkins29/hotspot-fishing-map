@@ -45,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Northern Gulf surveys caught the most past 98 ft. Inside 33 ft they were mostly males. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- Northern Gulf surveys caught more in 33-98 ft than past 98 ft. Inside 33 ft males led 2 to 1. Past 98 ft it was nearly 3 females to each male. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 
 ## How to catch it
 

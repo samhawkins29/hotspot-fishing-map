@@ -5,6 +5,7 @@ import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
+import { dangerHTML } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { initRulesSheet } from './rules-sheet.js';
@@ -171,7 +172,7 @@ const LAYERS = [
   {
     id: 'contours', label: 'Depth lines', on: true, opacity: 1,
     hint: 'Find ledges and drop-offs',
-    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in close. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
+    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in close. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. The lines are held to NOAA\'s chart, but right beside channels and reef edges they can still be 10 to 20 ft off, so go by your sounder there. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
     get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1],
       ['contours-minor', 'line-opacity', 0.9], ['contours-minor-label', 'text-opacity', 1]],
@@ -179,7 +180,7 @@ const LAYERS = [
   {
     id: 'depthshade', label: 'Bottom depth', on: false, opacity: 0.7,
     hint: 'The shape of the bottom, in color',
-    note: 'Bathymetry is a map of the sea floor, like the hills and valleys on land. Red and yellow are shallow, green is around 100-200 ft, blue and purple are deep, and the shading shows slopes. Use it to spot ledges, humps, holes and the edge of the shelf at a glance. Marine charts show depth so boats do not run aground; they only tint the shallow water blue. This one is made for reading the bottom, not for judging safe water. It comes from NOAA surveys in squares about 200 yards wide out to 1,200 ft and half a mile wide past that, so a small ledge or a single wreck will not show.',
+    note: 'Bathymetry is a map of the sea floor, like the hills and valleys on land. Red and yellow are shallow, green is around 100-200 ft, blue and purple are deep, and the shading shows slopes. Use it to spot ledges, humps, holes and the edge of the shelf at a glance. Marine charts show depth so boats do not run aground; they only tint the shallow water blue. This one is made for reading the bottom, not for judging safe water: colors are averages, so a tap can read shallower. It comes from NOAA surveys in squares about 200 yards wide out to 1,200 ft and half a mile wide past that, so a small ledge or a single wreck will not show.',
     swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
     parts: [['depthshade', 'raster-opacity', 1]],
     render: renderDepthShade,
@@ -1713,7 +1714,7 @@ function nearestStructure(lon, lat, maxNM = 1) {
 
 async function catchContext(lon, lat, speciesId) {
   const c = {};
-  const { ft: grid, fine } = await depthFine(lon, lat);
+  const { avg: grid, fine } = await depthFine(lon, lat); // the average: the better guess for where fish were
   const chartFt = inshore?.chartDepthAt(lon, lat) ?? null;
   if (grid && (fine || !(grid < 40 && chartFt != null))) { c.depth_ft = grid; c.depth_source = fine ? 'NOAA depth surveys (~200 yd grid)' : 'depth grid (~0.5 nm)'; }
   else if (chartFt != null) { c.depth_ft = Math.max(1, Math.round(chartFt)); c.depth_source = 'chart (low tide)'; }
@@ -1939,7 +1940,7 @@ const SHALLOW_SST_FT = 6;
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds = [], charted = null) {
   const tap = ++infoTap;
   if (structure) structure = structuresData.features[structure.properties.i]; // the whole record, not just what the dot needs
-  const [{ ft: depth, fine: fineDepth }, survey] = await Promise.all([depthFine(at.lon, at.lat),
+  const [{ ft: depth, avg: avgDepth, fine: fineDepth, held, steep }, survey] = await Promise.all([depthFine(at.lon, at.lat),
     LAYERS.find((l) => l.id === 'relief').on ? surveyAt(at.lon, at.lat) : null]);
   if (tap !== infoTap) return; // another tap, or closed, came first
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null;
@@ -1958,17 +1959,23 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   // In view: what is here, depth and temps, position, then the picked fish. The rest is under "See more" (docs/CARDS.md)
   const p0 = structure?.properties, title = p0 ? p0.name || structureTypes[p0.structure_type]?.label || 'Structure' : wpt ? wpt.properties.name || 'Waypoint' : at.name || ''; // at.name: the spot tapped in Top spots
   const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
+  // the depth shown is never more than NOAA's chart; the average is what the bottom around it is like
+  const avgTxt = fineDepth && depth && avgDepth - depth > 3 ? `~${avgDepth.toLocaleString()} ft` : '';
+  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : '';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
   const where = esc(formatLatLon(at.lat, at.lon)), away = myPosition ? `<strong class="wpt-from">${fromYou()}</strong>` : '';
   let html = `<div class="sc-head">${title ? `<h3>${esc(title)}</h3><p>${where}</p>` : `<h3 class="sc-pos">${where}</h3>`}${away ? `<p>${away}</p>` : ''}</div>
     <dl class="kv sc-facts">
-      ${fact('Depth', ftTxt, useChart ? 'chart, low tide' : '')}
+      ${fact('Depth', ftTxt, depthSub)}
       ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, read ${old}` : sstAge) : 'no reading')}
       ${btm ? fact('Bottom temp', `~${Math.round(btm.f)} °F`, btm.old ? `${Math.round(btm.ageH / 24)} days old` : 'NOAA model') : ''}
     </dl>
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;
+  // safety lines, so they are not help notes that can be switched off
+  html += '<div class="sc-danger"></div>'; // a charted wreck or rock standing above this depth, filled in after the card shows
+  if (steep && !useChart) html += '<p class="hs-small depth-steep">Steep bottom here, like a channel side or reef edge. This depth and the depth lines can be 10 to 20 ft off. Go by your sounder.</p>';
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = useChart ? chartFt : depth;
   if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {
@@ -2003,7 +2010,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       <dt>Water temp</dt><dd>${v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>` : `<span class="muted">${sstOff}</span>`}</dd>
       ${bottom.row}${chlTxt}
     </dl><div class="buoy-wtmp"></div><div class="sc-wind"></div>
-    <p class="small muted">Depth is at low tide, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}. Use your sounder.</p>`;
+    <p class="small muted">Depth is at low tide${useChart ? '' : held ? `, held to what NOAA's chart shows here${avgTxt ? `. The average over about 200 yards is ${avgTxt}` : ''}` : `, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}`}. Wrecks and rocks can stand higher. Use your sounder.</p>`;
   html += moreHTML('More about this spot', (p0 ? moreHTML('This reef or wreck', structureHTML(p0), { sub: true, open: true }) : '') + moreHTML('Water, depth and buoys', water, { sub: true, open: !p0 }), { cls: 'sc-more' });
   html += onWater?.cardButtonsHTML({ saved: !structure && !!wpt?.properties?.uid, log: !!catchLog }) || '';
   $('#info-body').innerHTML = html;
@@ -2016,6 +2023,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const chartHTML = await charted;
   if (tap !== infoTap) return;
   if (chartHTML) $('#info-body .sc-buoy')?.insertAdjacentHTML('afterend', chartHTML);
+  const dangerSlot = $('#info-body .sc-danger');
+  dangerHTML(at, shallowFt).then((h) => { if (h && dangerSlot?.isConnected) dangerSlot.innerHTML = h; }).catch(() => {}); // not saved for offline yet
   const buoySlot = $('#info-body .buoy-wtmp');
   if (buoySlot) {
     const openFt = useChart ? chartFt : depth;

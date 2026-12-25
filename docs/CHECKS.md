@@ -23,12 +23,14 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/species-audit.mjs` | Prints each fish's heat-map water and Top spots by region (`--month 12 --mode ideal`). **It never fails: read the table.** A fish that lost its water shows up only there. |
 | `dev/contours-check.mjs` | Depth lines don't claim more water than NOAA's chart near the inlets (if `data/contours.json` changed; `--inlets` lists each inlet). |
 | `dev/fresh-water-check.mjs` | Sea fish get no score where the water is too fresh, and keep it where NOAA has them (about 100 s; `--table` lists the water each fish loses). |
+| `dev/fish-waters-check.mjs` | No fish is a hot spot past state waters where boats and trawl nets don't catch it, unless the reason it stays is written down; nothing else changes (about 60 s; `--table` lists the squares each fish loses). Ocean water inside the state line is not covered. |
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
 | `dev/close-calls-check.mjs` | Which spot goes first: the rule, and how big a score gap means more fish on held-back trap catches. |
 | `dev/score-scale-check.mjs` | Nothing scores over 95, missing data never lifts a score, the 90s stay rare for every fish, each band caught more than the one below it on held-back catches. |
-| `dev/bathy-check.mjs` | Depths against what divers and trap crews measured. |
+| `dev/bathy-check.mjs` | Depths against what divers and trap crews measured; no tapped depth near the inlets says more water than NOAA's chart; charted wrecks and rocks are found. |
+| `dev/depth-card-check.mjs` | Tapped depth on the card: average beside it, steep bottom and charted danger warnings. **Browser** |
 
 ## Scores against real catches
 
@@ -128,6 +130,7 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | `dev/freshness-check.mjs` | New satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu. **Browser.** |
 | `dev/chart-text-check.mjs` | Chart text keeps its size at every zoom (`--part zooms`), and a slow or dead chart server (`--part slow`). **Browser.** |
 | `dev/sharp-chart-check.mjs` | Sharp chart: safety rules of the drawing, switches, tap, offline. **Browser.** |
+| `dev/sharp-pieces-check.mjs` | Sharp chart files read piece by piece, on good and bad signal. No browser. |
 | `tools/chart/check_chart.py raw data/chart` | Sharp chart against NOAA's data (if `tools/chart/` changed; the weekly chart job runs it too). |
 | `tools/chart/check_last.py data/chart --last LAST_CHART` | The new sharp chart against the last good one: nothing much missing, no jump in depths (the weekly job runs it). |
 | `tools/chart/whole.py data/chart` | Every chart file arrived undamaged (the weekly job and the deploy run it). |

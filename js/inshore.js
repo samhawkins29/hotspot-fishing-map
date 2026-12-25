@@ -44,15 +44,17 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export async function initInshore(map, opts) {
   const { hotspots } = opts;
   const base = opts.base || 'data/';
-  const [index, R, rules, guide, salt, grades] = await Promise.all([
+  const [index, R, rules, guide, salt, waters, grades] = await Promise.all([
     fetch(base + 'inshore/index.json').then((r) => r.json()),
     fetch(base + 'inshore-rules.json').then((r) => r.json()),
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     loadGuide(base),
     readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null), // fresh, mixed and salty water
+    readTwice(base + 'fish-waters.json', (r) => r.json()).catch(() => null), // bay and beach fish far offshore
     readTwice(base + 'source-grades.json', (r) => r.json()).catch(() => null), // how good each source is: a limit on the score
   ]);
   if (salt) rules.salt = salt;
+  if (waters) rules.waters = waters;
   if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
   // federal and sanctuary closed areas (e.g. Keys no-take zones, Dry Tortugas Research Natural Area):

@@ -221,21 +221,46 @@ out as hot spots at Palatka, about 60 miles up the St. Johns. Now `tooFresh` in 
 score where the water is too fresh for it, or where nobody catches it, in both the grid and the inshore score. It never changes a score anywhere else.
 
 - **Where:** NOAA's salinity zones for each bay and river: fresh (under 0.5 ppt), mixed (0.5 to 25) and salty (over 25), yearly average.
-  Water up-river of a zone that NOAA didn't outline takes the zone below it. Northeast Florida's creeks,
-  sounds and Intracoastal (St. Marys to Flagler), which NOAA didn't outline either, count as one salty bay. Other water with no
-  zone nearby has no limit.
+  Water up-river of a zone that NOAA didn't outline takes the zone below it. The Atlantic side's creeks,
+  lagoons and Intracoastal that NOAA didn't outline either count as salty bays, one per area: St. Marys to Flagler; the Halifax River and
+  Tomoka Basin; the Loxahatchee, Lake Worth Lagoon and the Intracoastal down to Miami. Other water with no zone nearby has no limit.
 - **Which fish:** NOAA's estuary fish tables (ELMR) say, bay by bay, whether adults or young are found in each zone. Only "not
   present" rules a fish out; "rare" still scores. If a bay has no table for a fish, any Florida bay with that kind of water counts.
 - **What anglers caught comes first where NOAA only guessed.** Some table entries are marked "reasonable inference", and many fish
   have none. There, mixed water goes by NOAA's dockside interviews (MRIP, 2015 to 2025, 5,000 or more bay and river trips per area):
   a fish caught on fewer than 1 trip in 1,000 isn't scored. The 1 in 1,000 is our cut-off, not a NOAA number.
 - **Salty bay water** rules a fish out only if fewer than 1 in 3,000 of those trips caught it (our cut-off too). That takes cobia out of the whole St. Johns and the creeks:
-  0 of 14,570 trips in northeast Florida. Kingfish (3) and little tunny (1) go there too. Open Gulf shores (Big Bend, Ten Thousand Islands) are left alone.
+  0 of 14,570 trips in northeast Florida. Kingfish (3) and little tunny (1) go there too. Cobia are also out of the Halifax River
+  (2 of 20,689 trips in east central Florida) and the lagoons from Jupiter to Miami (1 of 8,887). Open Gulf shores (Big Bend, Ten Thousand Islands) are left alone.
 - **Sharks with no NOAA table, and lionfish:** none in fresh water, and none in mixed water unless the rules list them as inshore fish. Interviewers
   often write "shark" without the kind, and lionfish are speared, so the interviews can't decide. That is our cautious reading, not a NOAA finding.
 - **Limits:** interviews are by area, not by bay, and few anglers target some of these fish inside. The tables are from the 1990s and the zones are yearly averages. In a dry spell salty water, and the fish, reach farther up.
 
 Built by `tools/salinity_2026_12/build.py` into `data/salinity-zones.json`. Check: `node dev/fresh-water-check.mjs --table`.
+
+## Bay and beach fish far offshore
+
+Each fish in the rules has words for where it lives (`zones`: inshore, nearshore, offshore), but the score never used them. It
+went by depth and temperature, so bay fish such as croaker, black drum and silver perch came out as hot spots 20 to 60 miles off southwest
+Florida. Now `wrongWater` in `js/hotspot-engine.js` gives such a fish no score past state waters in areas where boats out there
+don't catch it. Like fresh water, it is decided before anything is added up, so no bonus can bring it back. It never changes a score anywhere else.
+
+- **Where:** past NOAA's state waters line: 9 nm on the Gulf side, 3 nm on the Atlantic. Around the Keys we use 9 nm on both sides,
+  because interviewers there ask about "10 miles".
+- **Which fish:** only fish the rules call inshore or nearshore, never offshore ones. Out of an area when all of these hold: fewer than 1 in
+  1,000 boats that fished out there caught one, in 2015-2020 and again in 2021-2025; fewer than 2 in 1,000 in its best three months; under 5% of its
+  best rate anywhere in Florida; and NOAA's trawl nets there caught it in fewer than 1 haul in 100 (where there are 100 hauls). Fish written
+  down only by family ("drum family") count as the fish. All these cut-offs are ours, not NOAA's.
+- **Southern flounder off southwest Florida** goes by a published range (GSMFC No. 83: absent south of Tampa Bay except the Caloosahatchee estuary) and 1
+  caught on 12,206 trips. Unnamed flounder are too common to use the rule.
+- **Left alone on purpose:** tarpon (few boats try far out, those that do catch them about as often as close in, and FWC says adults spawn
+  offshore), goliath grouper and mullet. Sailfish, wahoo, hogfish and a few others are also rarely caught in some areas, but few boats go for them there, or they are speared.
+- **Limits:** "boats don't catch it" is not "it isn't there": most of these boats were after snapper and grouper. Croaker, spot, drum and
+  flounder go offshore to spawn in fall and winter, and the Gulf trawl hauls are from summer. The area is where the boat landed. Water inside the state line isn't judged, because the
+  cleaned interviews leave out people fishing the ocean from shore. State waters are a legal line; fish don't stop at it.
+
+Built by `tools/fish_waters_2026_12/` into `data/fish-waters.json`. Check: `node dev/fish-waters-check.mjs --table`. It goes through every fish, and
+fails if one is a hot spot far offshore where boats and nets don't catch it and nobody has written down why it stays.
 
 ## Every card explains itself
 
@@ -278,6 +303,7 @@ A score, season, depth or habitat change is not done until all four are true ([w
 node dev/hotspot-checks.mjs                                  # engine numbers vs README sanity values
 node dev/one-score-check.mjs                                 # list, plan and card give a spot the same number (40 s)
 node dev/fresh-water-check.mjs                               # sea fish not scored in fresh water, nothing else changed (100 s)
+node dev/fish-waters-check.mjs                              # no bay or beach fish far offshore where boats do not catch it, nothing else changed (60 s)
 node dev/engine-check.mjs                                    # season gate/badges, cap, rings, tie-break, clouds (real worker)
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
 node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)

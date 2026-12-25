@@ -4330,6 +4330,27 @@
    "kind": "agency",
    "read": "yes",
    "area": "florida"
+  },
+  "noaa_dismap": {
+   "title": "NOAA bottom trawl surveys (SEAMAP), all hauls and catches, from the Distribution Mapping and Analysis Portal (DisMAP)",
+   "url": "https://apps-st.fisheries.noaa.gov/dismap/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_state_waters": {
+   "title": "NOAA Office for Coastal Management: U.S. State Submerged Lands (state waters line)",
+   "url": "https://coast.noaa.gov/arcgis/rest/services/Hosted/USStateSubmergedLands/FeatureServer",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gsmfc_flounder_83": {
+   "title": "Gulf States Marine Fisheries Commission No. 83: flounder profile, Gulf of Mexico",
+   "url": "https://www.gsmfc.org/publications/GSMFC%20Number%20083.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
   }
  }
 }

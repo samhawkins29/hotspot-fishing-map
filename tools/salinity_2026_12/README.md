@@ -7,7 +7,7 @@ Builds `data/salinity-zones.json`. What it does to scores, and its limits: docs/
      `gulf_of_mexico_salinity_3_zones` (.shp, .shx, .dbf), saved as `south_atlantic.*` and `gulf_of_mexico.*`
    - `arc0110/0163992/`: the Southeast CSV, saved as `elmr_southeast.csv`
    - `arc0110/0163993/`: the Gulf CSV, saved as `elmr_gulf.csv`
-2. `pip install numpy pyshp shapely scipy`
+2. `pip install numpy pyshp shapely scipy pillow`
 3. `python3 -I tools/salinity_2026_12/inland.py FOLDER` counts catches on bay and river trips into `inland.json` here. FOLDER holds the
    cleaned angler interviews (`trips.csv.gz`, `catches.csv.gz`) that `tools/angler_survey_2026_12/build.py` makes.
 4. `python3 -I tools/salinity_2026_12/build.py FOLDER`
@@ -26,3 +26,7 @@ Which record decides, in order:
 Cobia in the St. Johns shows why. NOAA's table has 3 (common) in salty and mixed water, marked reasonable inference. Interviews:
 0 of 14,570 bay and river trips in northeast Florida, 2015 to 2025. So they are out of the whole
 river, and out of the creeks, sounds and Intracoastal from St. Marys to Flagler, which NOAA didn't outline (`creeks()` adds them).
+
+The same back-check then found cobia still scored in the Halifax River at Daytona, the Loxahatchee and Lake Worth Lagoon, which NOAA
+didn't outline either. `creeks()` now covers them with their own area's interviews (cobia: 2 of 20,689 trips in east central Florida,
+1 of 8,887 in the southeast). The beach there is thinner than a grid square, so `inside()` finds the lagoons on the 50 m water outline.

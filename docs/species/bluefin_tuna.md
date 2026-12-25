@@ -27,7 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Apr-Jun. SW, BIGBEND, PAN: Spawning far offshore in the deep Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+- Apr-Jun. SW, BIGBEND, PAN: Spawning far offshore in the deep Gulf. Longline boats met the most in April and May. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A; [Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
 - Jan-Mar. SE, KEYS: Passing through the Straits of Florida into the Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
 - Mar-May. SW: Longline boats far out in the Gulf had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 

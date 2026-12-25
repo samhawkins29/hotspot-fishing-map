@@ -26,7 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Jun-Jul. SE, KEYS: Spawning season. Groups form in the week before the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+- Jun-Jul. SE, KEYS: Spawning season. Spawning is usually 4 to 8 days after the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 - Aug. SE, KEYS: Anglers land the most in July and August. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 - Aug-Oct. SE: A survey found a spawning gathering at about 200 ft off Homestead. ([Binder 2021](https://doi.org/10.3389/fmars.2021.671477) A)
 - **Still missing:** SE Nov-May; KEYS Sep-May.

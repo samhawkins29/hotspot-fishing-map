@@ -39,7 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. PAN: Still here in fall: longline boats offshore had them on 31% of sets from September to November. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Aug. NE: Summer visitors, on about 1 in 3 longline sets off the coast. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - all year. ECF: Out there all year: longline boats off the coast had them on 20 to 31% of sets in every season. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
-- May-Jun. SE: The best window for a light-tackle try, a captain says, in 200-800 ft. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- May-Jun. SE: The best window for a light-tackle try, one writer says, in 200-800 ft. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 - Aug-Sep. SW: Longline boats far offshore had them on 37% of sets in August and 48% in September. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jul-Oct. SW: Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current. ([Marlin](https://www.marlinmag.com/florida-west-coast-marlin-fishing/) C)
 - **Still missing:** NE May, Sep-Feb; SE Oct-Apr; KEYS Oct-Apr; SW Nov-Jun; PAN Nov-Apr.
@@ -92,7 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - Daytime. On Gulf longlines the catch rate was about six times higher by day than at night. ([Orbesen 2017](https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf) A)
-- May-Jun. SE: Around the full moon in May and June, a captain says. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- May-Jun. SE: Just before and after the full moon in May and June, one writer says. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 
 ### Bigger fish
 

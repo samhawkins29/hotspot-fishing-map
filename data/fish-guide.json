@@ -376,7 +376,7 @@
         {"text": "Crabs and fish, then snails (Caribbean study).", "src": ["randall1967"]}
       ],
       "temp": [
-        {"text": "A Virgin Islands spawning site was 83-84°F. No cold limit is known.", "src": ["heidmann2024"]}
+        {"text": "Water near a Virgin Islands spawning site was 83-84°F in summer. No cold limit is known.", "src": ["heidmann2024"]}
       ],
       "look": [
         {"text": "Reef edges, sand beside reef, and points on the outer reef.", "src": ["gcoos_mutton"]},
@@ -490,7 +490,7 @@
         {"text": "Coral and rocky reef offshore for grown fish.", "src": ["gcoos_cubera"]}
       ],
       "year": [
-        {"months": [6, 7], "regions": ["SE", "KEYS"], "text": "Spawning season. Groups form in the week before the full moon.", "src": ["gcoos_cubera"]},
+        {"months": [6, 7], "regions": ["SE", "KEYS"], "text": "Spawning season. Spawning is usually 4 to 8 days after the full moon.", "src": ["gcoos_cubera"]},
         {"months": [8], "regions": ["SE", "KEYS"], "text": "Anglers land the most in July and August.", "src": ["gcoos_cubera"]},
         {"months": [8, 9, 10], "regions": ["SE"], "text": "A survey found a spawning gathering at about 200 ft off Homestead.", "src": ["binder2021"]}
       ],
@@ -682,7 +682,7 @@
       "year": [
         {"months": [4, 5, 6], "text": "Peak spawning months.", "src": ["noaa_goldentile"]},
         {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["NE", "ECF"], "text": "In burrows at about 490-950 ft (measured off east-central Florida).", "src": ["able1993"]},
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SE", "KEYS", "SW"], "text": "A captain fishes flat, soft mud at about 700 to just over 1,000 ft, and names no season.", "src": ["tip:mike_genoun_golden_tile_where"]}
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SE", "KEYS", "SW"], "text": "A captain fishes flat, soft mud from 700 ft to well over 1,000 ft, and names no season.", "src": ["tip:mike_genoun_golden_tile_where"]}
       ],
       "catch": [
         {"regions": ["SE", "KEYS", "SW"], "text": "Whole squid on flat mud in 700-1,000 ft or more, away from rocks.", "src": ["tip:mike_genoun_golden_tile_where", "tip:mike_genoun_golden_tile_timing_bait"]}
@@ -738,7 +738,7 @@
     },
     "queen_snapper": {
       "wants": [
-        {"text": "Lanternfish and other small deep-water fish.", "src": ["williams2024"]}
+        {"text": "Squid, shrimp and deep-water fish such as lanternfish (Puerto Rico study).", "src": ["williams2024"]}
       ],
       "look": [
         {"text": "High, steep bottom on the deep slope, about 430-1,475 ft.", "src": ["williams2024"]}
@@ -1069,7 +1069,7 @@
     },
     "wahoo": {
       "wants": [
-        {"text": "Fish first: small tunas, flyingfish, blue runners and squid, by studies off North Carolina and in the northern Gulf.", "src": ["poland2014", "gcfi_wahoo2007"]}
+        {"text": "Fish first: blue runners, small mahi, small tunas and flyingfish, then squid, by studies off North Carolina and in the northern Gulf.", "src": ["poland2014", "gcfi_wahoo2007"]}
       ],
       "temp": [
         {"text": "Water of about 68-86°F. Tagged Pacific fish were mostly in 75-79°F.", "src": ["iccatwah2021", "sepulveda2011"]},
@@ -1242,7 +1242,7 @@
         {"regions": ["NE", "ECF"], "text": "Bait. A St. Augustine writer looks for cigar minnow schools on the sounder, and flyingfish. Sailfish mostly feed over 50 to 300 ft.", "src": ["fs_sail_north"]}
       ],
       "wants": [
-        {"text": "Small tunas and mackerels first, then squid, flyingfish, jacks, needlefish and herrings (778 southeast Florida stomachs).", "src": ["jolley1977"]}
+        {"text": "Small tunas and mackerels first, then squid, ballyhoo and other halfbeaks, jacks, needlefish and herrings (778 southeast Florida stomachs).", "src": ["jolley1977"]}
       ],
       "temp": [
         {"text": "Tagged fish were mostly in 77-84°F water, and only 5% of readings were below 75°F.", "src": ["lam2016"]},
@@ -1296,7 +1296,7 @@
         {"months": [3, 4, 5], "regions": ["NE"], "text": "A captain lists billfish in the spring trolling mix.", "src": ["tip:brian_middleton_spring_troll"]},
         {"months": [6, 7, 8], "regions": ["NE"], "text": "Longline boats off the coast had them on 67% of sets in these months, against 14% in fall.", "src": ["noaa_observer_log"]},
         {"months": [9, 10, 11, 12], "regions": ["NE"], "text": "Now a true fall and winter fishery off St. Augustine, a 2014 article says. Some come within 25 miles in fall.", "src": ["fs_sail_north", "mm_staug"]},
-        {"months": [11, 12, 1, 2, 3], "regions": ["ECF"], "text": "The winter run along the edge. Most tagged fish came back to the same stretch of coast.", "src": ["orbesen2008"]},
+        {"months": [11, 12, 1, 2, 3], "regions": ["ECF"], "text": "The winter run along the edge. About 9 in 10 tagged fish that were caught again turned up off the same coast.", "src": ["orbesen2008"]},
         {"months": [4, 5], "regions": ["ECF"], "text": "Reports of sailfish off Canaveral and Sebastian, out to about 280 ft.", "src": ["fs_canaveral_offshore"]},
         {"months": [6, 7, 8], "regions": ["ECF"], "text": "Longline boats off the coast had them on 56% of sets in these months, against 10% in winter.", "src": ["noaa_observer_log"]},
         {"months": [6, 7, 8], "regions": ["SE"], "text": "Longline boats off the coast had them on 44% of sets in these months, mostly in June.", "src": ["noaa_observer_log"]},
@@ -1336,7 +1336,7 @@
       ],
       "when": [
         {"text": "Daytime. On Gulf longlines the catch rate was about six times higher by day than at night.", "src": ["orbesen2017"]},
-        {"months": [5, 6], "regions": ["SE"], "text": "Around the full moon in May and June, a captain says.", "src": ["fs_se_marlin"]}
+        {"months": [5, 6], "regions": ["SE"], "text": "Just before and after the full moon in May and June, one writer says.", "src": ["fs_se_marlin"]}
       ],
       "bigger": [
         {"text": "The giants are all females. They reach about 1,800 lb, while males seldom pass 300 lb.", "src": ["scdnr_billfish"]}
@@ -1353,7 +1353,7 @@
         {"months": [9, 10], "regions": ["PAN"], "text": "Still here in fall: longline boats offshore had them on 31% of sets from September to November.", "src": ["noaa_observer_log"]},
         {"months": [6, 7, 8], "regions": ["NE"], "text": "Summer visitors, on about 1 in 3 longline sets off the coast.", "src": ["noaa_observer_log"]},
         {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["ECF"], "text": "Out there all year: longline boats off the coast had them on 20 to 31% of sets in every season.", "src": ["noaa_observer_log"]},
-        {"months": [5, 6], "regions": ["SE"], "text": "The best window for a light-tackle try, a captain says, in 200-800 ft.", "src": ["fs_se_marlin"]},
+        {"months": [5, 6], "regions": ["SE"], "text": "The best window for a light-tackle try, one writer says, in 200-800 ft.", "src": ["fs_se_marlin"]},
         {"months": [8, 9], "regions": ["SW"], "text": "Longline boats far offshore had them on 37% of sets in August and 48% in September.", "src": ["noaa_observer_log"]},
         {"months": [7, 8, 9, 10], "regions": ["SW"], "text": "Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current.", "src": ["mm_west_coast"]}
       ]
@@ -1398,7 +1398,7 @@
         {"text": "Florida is a nursery and a spawning ground. Some spawn in most months, with the peak April to July from the Keys to Cape Canaveral.", "src": ["taylor1992"], "regions": ["NE", "ECF", "SE", "KEYS"]}
       ],
       "wants": [
-        {"text": "Squid first: 72% of the food by weight in 131 stomachs from the Florida Straits. Then chub mackerel, pomfret and deep shrimp.", "src": ["heemsoth2009"]}
+        {"text": "Squid and their relatives first: 73% of the food by weight in 131 stomachs from the Florida Straits. In spring, fish made up more than half.", "src": ["heemsoth2009"]}
       ],
       "temp": [
         {"text": "Deep fish off southeast Florida stayed in 46-61°F by day and 75-86°F near the top at night.", "src": ["lerner2013"]}
@@ -1426,7 +1426,7 @@
         {"text": "A captain drops night baits as deep as 900 ft on a full moon, not the usual 300 ft.", "src": ["tip:boyle_sword_night_fullmoon"]}
       ],
       "bigger": [
-        {"text": "The giants are females. Past about 93 inches every fish checked off Florida was one, and females don't mature until about 170 lb.", "src": ["taylor1992"], "regions": ["NE", "ECF", "SE", "KEYS"]},
+        {"text": "The giants are females. Past about 90 inches (lower jaw to fork) they are all females, and half of females are mature at about 170 lb.", "src": ["taylor1992"], "regions": ["NE", "ECF", "SE", "KEYS"]},
         {"text": "Fish by day. Day fish ran about 4 inches longer than night fish off south Florida, a small and uncertain difference.", "src": ["davis2017"]},
         {"text": "A captain landed nine over 500 lb by day, and none over 400 lb in 16 years of nights. Another's biggest came at night.", "src": ["tip:boyle_sword_day_giants"]}
       ],
@@ -1543,7 +1543,7 @@
         {"text": "Deep Gulf water off the shelf, in the cooler eddies.", "src": ["teo_block2010"], "regions": ["SW", "BIGBEND", "PAN"]}
       ],
       "year": [
-        {"months": [4, 5, 6], "regions": ["SW", "BIGBEND", "PAN"], "text": "Spawning far offshore in the deep Gulf.", "src": ["muhling2011"]},
+        {"months": [4, 5, 6], "regions": ["SW", "BIGBEND", "PAN"], "text": "Spawning far offshore in the deep Gulf. Longline boats met the most in April and May.", "src": ["muhling2011", "teo_block2010"]},
         {"months": [1, 2, 3], "regions": ["SE", "KEYS"], "text": "Passing through the Straits of Florida into the Gulf.", "src": ["muhling2011"]},
         {"months": [3, 4, 5], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year.", "src": ["noaa_longline_log"]}
       ],
@@ -1819,7 +1819,7 @@
         {"months": [6, 7, 8], "regions": ["SE"], "text": "Best in Jun-Aug: anglers caught them on 28% of boat trips inside 3 miles, against 14% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
-        {"months": [7], "regions": ["PAN"], "text": "Topwater plugs took them off the beach in July, a forum report says.", "src": ["tip:td_capt_st_live_hardtail_kings"]}
+        {"months": [7], "regions": ["PAN"], "text": "Topwater plugs are fun for them off the beach, a forum post from July says.", "src": ["tip:td_capt_st_live_hardtail_kings"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1904,7 +1904,7 @@
     },
     "atlantic_sharpnose_shark": {
       "look": [
-        {"text": "Northern Gulf surveys caught the most past 98 ft. Inside 33 ft they were mostly males.", "src": ["drymon2010"]}
+        {"text": "Northern Gulf surveys caught more in 33-98 ft than past 98 ft. Inside 33 ft males led 2 to 1. Past 98 ft it was nearly 3 females to each male.", "src": ["drymon2010"]}
       ],
       "release": [
         {"text": "Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it.", "src": ["fwc_handling"]}
@@ -2054,7 +2054,7 @@
       ],
       "year": [
         {"months": [9, 10, 11], "regions": ["SW"], "text": "A captain says big ones work the mullet run.", "src": ["tip:garrett_drogue_fall_mullet_run_snook_reds"]},
-        {"months": [12, 1, 2], "regions": ["SW"], "text": "A captain says they move deep into the backcountry.", "src": ["tip:garrett_drogue_winter_snook_backcountry"]},
+        {"months": [12, 1, 2], "regions": ["SW"], "text": "A captain says they move farther back into the backcountry.", "src": ["tip:garrett_drogue_winter_snook_backcountry"]},
         {"months": [8], "regions": ["SW"], "text": "A captain fishes them at night under lights.", "src": ["tip:ray_markham_night_snook_lights"]},
         {"months": [8], "regions": ["SE"], "text": "One Stuart Inlet trip caught 35-40 on live sardines in strong tides.", "src": ["tip:td_boodreaux_stuart_inlet_sardines"]},
         {"months": [9, 10], "regions": ["BIGBEND"], "text": "A captain finds them at creek mouths south of Homosassa.", "src": ["tip:william_toney_snook_creek_mouths"]},
@@ -2221,7 +2221,7 @@
         {"months": [9], "regions": ["SW"], "text": "Cut blue crab or menhaden on the bottom at the Tampa Bay bridges in late September.", "src": ["tip:ray_markham_fall_tarpon_bridges"]}
       ],
       "when": [
-        {"months": [6, 7, 8], "regions": ["SW"], "text": "Smaller fish feed at night and until about 10 a.m. The hardest hours are 11 a.m. to 4 p.m.", "src": ["tip:greg_stamper_juvenile_tarpon_early"]},
+        {"months": [6, 7, 8], "regions": ["SW"], "text": "Smaller fish (7-30 lb) feed until about 10 a.m. in July, a captain says. In August heat, 11 a.m. to 4 p.m. was the hardest time for most fish.", "src": ["tip:greg_stamper_juvenile_tarpon_early"]},
         {"text": "Both day and night.", "src": ["flmnh_tarpon"]},
         {"months": [9, 10], "regions": ["ECF"], "text": "The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks.", "src": ["tip:jim_ross_yt_mullet_run_after_first_front"]}
       ],
@@ -2235,8 +2235,8 @@
     },
     "bonefish": {
       "temp": [
-        {"text": "Cold snaps kill them in shallow Florida Bay. No exact cold limit is known.", "src": ["btt2026"]},
-        {"text": "In the Bahamas they still used creeks at 93°F and left when it got near 97°F.", "src": ["murchie2011"]}
+        {"text": "Cold snaps kill them in shallow Florida Bay. In the 2010 freeze, water under 60°F was stressful, and four days at 52°F killed many warm-water fish.", "src": ["btt2026"]},
+        {"text": "In the Bahamas tagged fish still used creeks at 93°F, and others were caught there above 95°F.", "src": ["murchie2011"]}
       ],
       "look": [
         {"text": "In cold spells they shelter in the warmer water of canals.", "src": ["btt2026"]},
@@ -2270,7 +2270,7 @@
       ],
       "catch": [
         {"months": [4, 5], "regions": ["SW"], "text": "Wrecks off Naples: live crab on a 3/0-5/0 circle hook, 25 lb leader, 40-50 lb on big wrecks.", "src": ["tip:weston_bedell_pod_permit_wreck_tackle"]},
-        {"months": [6, 7, 9], "regions": ["SW"], "text": "Live crab on a 2/0 circle or 3/0 hook, on wrecks and reefs in 35-40 ft.", "src": ["tip:greg_stamper_permit_crabs_circle"]},
+        {"months": [6, 7, 9], "regions": ["SW"], "text": "Live crab on a 2/0 circle or 3/0 hook, on wrecks and rubble in 30-40 ft.", "src": ["tip:greg_stamper_permit_crabs_circle"]},
         {"months": [6], "regions": ["KEYS"], "text": "Live crab, a captain says.", "src": ["tip:jamie_connell_red_grouper_30ft"]},
         {"regions": ["KEYS"], "text": "On reefs to about 40 ft, let a live crab sink and feed it line. When the line speeds up, close the bail and wind.", "src": ["tip:ridge_murphy_yt_permit_reef_feed_it_back"]},
         {"regions": ["KEYS"], "text": "On the flats, land the crab right in front of the fish and leave it still. Leading it by 10 ft gives it time to say no, a captain says.", "src": ["fifr_permit"]},
@@ -2378,7 +2378,7 @@
         {"months": [11, 1], "text": "Spawning season, in deep inshore water.", "src": ["asmfc_blackdrum"]},
         {"months": [12], "regions": ["NE"], "text": "A club column fishes fresh shrimp, clams or crab on the bottom.", "src": ["tip:josfc_jeff_rodda_dec_black_drum_baits"]},
         {"months": [12, 1], "regions": ["PAN"], "text": "Big ones cruise the beaches. Bridges and jetties hold them too, a captain says.", "src": ["tip:gabrielle_barnes_beach_drum_baits"]},
-        {"months": [5, 6], "regions": ["NE"], "text": "A club column finds big ones in deep water at the rocks.", "src": ["tip:josfc_robert_vermillion_may_drum_rocks_crab"]},
+        {"months": [5, 6], "regions": ["NE"], "text": "A club column finds big drum in deep water at the rocks. It doesn't say if they are black or red.", "src": ["tip:josfc_robert_vermillion_may_drum_rocks_crab"]},
         {"months": [5], "regions": ["NE"], "text": "A captain fishes the river channel ledge.", "src": ["tip:cockerham_black_drum_ledge"]},
         {"months": [10], "regions": ["SW"], "text": "A captain catches 20-40 lb fish on cut crab.", "src": ["tip:greg_stamper_black_drum_crab_thirds"]},
         {"months": [9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
@@ -2392,7 +2392,7 @@
         {"months": [12, 1], "regions": ["PAN"], "text": "Oysters or sand fleas at bridges and jetties in early winter.", "src": ["tip:gabrielle_barnes_beach_drum_baits"]}
       ],
       "bigger": [
-        {"months": [5, 6], "regions": ["NE"], "text": "Deep water at the rocks, with a quarter of a crab on the bottom.", "src": ["tip:josfc_robert_vermillion_may_drum_rocks_crab"]}
+        {"months": [5, 6], "regions": ["NE"], "text": "Deep water at the rocks, with a quarter of a crab on the bottom, for big drum (the column doesn't say black or red).", "src": ["tip:josfc_robert_vermillion_may_drum_rocks_crab"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}

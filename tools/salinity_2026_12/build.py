@@ -33,9 +33,15 @@ ELMR_NAME = {
     "South Ten Thousand Islands": "TEN THOUSAND ISLANDS", "North Ten Thousand Islands": "TEN THOUSAND ISLANDS",
     "Rookery Bay": "TEN THOUSAND ISLANDS", "Sarasota Bay": "TAMPA BAY", "East Mississippi Sound": "MISSISSIPPI SOUND",
 }
-CREEKS = (-81.85, 29.42, -81.0, 30.75)   # west, south, east, north: the app's northeast area, St. Marys to Flagler
+# inside water NOAA didn't outline, by the app area whose interviews speak for it: west, south, east, north
+CREEKS = {
+    "Northeast Florida creeks": (-81.85, 29.42, -81.0, 30.75),       # St. Marys to Flagler
+    "East central Florida creeks": (-81.3, 27.2, -80.1, 29.42),      # Halifax River and Tomoka, St. Lucie River
+    "Southeast Florida creeks": (-80.6, 25.2, -80.0, 27.2),          # Loxahatchee, Lake Worth Lagoon, the Intracoastal to Miami
+}
 REGION = {   # the app area whose dock interviews speak for each bay
-    "St. Andrew/St. Simons Sounds": "NE", "St. Marys River/Cumberland Sound": "NE", "St. Johns River": "NE", "Northeast Florida creeks": "NE", "Indian River": "ECF",
+    "St. Andrew/St. Simons Sounds": "NE", "St. Marys River/Cumberland Sound": "NE", "St. Johns River": "NE", "Northeast Florida creeks": "NE", "East central Florida creeks": "ECF",
+    "Southeast Florida creeks": "SE", "Indian River": "ECF",
     "Biscayne Bay": "SE", "South Ten Thousand Islands": "SW", "North Ten Thousand Islands": "SW", "Rookery Bay": "SW",
     "Caloosahatchee River": "SW", "Charlotte Harbor": "SW", "Sarasota Bay": "SW", "Tampa Bay": "SW", "Suwannee River": "BIGBEND",
     "Apalachee Bay": "BIGBEND", "Apalachicola Bay": "BIGBEND", "Choctawhatchee Bay": "PAN", "Pensacola Bay": "PAN", "Perdido Bay": "PAN",
@@ -132,17 +138,44 @@ def spread(grid, ids, wet, sea):
 
 
 def creeks(grid, ids, wet, sea, water):
-    """Northeast Florida's creeks, sounds and Intracoastal that NOAA didn't outline: a salty zone of their own, so the interviews
-    speak for them too. Inside = more than a cell from water that is at least 4 cells (about 2 nm) wide all the way out to the open sea."""
+    """The Atlantic side's creeks, lagoons and Intracoastal that NOAA didn't outline: salty zones of their own, so the interviews
+    speak for them too. In the northeast, inside = more than a cell from water that is at least 4 cells (about 2 nm) wide all the
+    way out to the open sea. Farther south the beaches are too thin for that grid, so inside() looks at the 50 m water outline."""
     from scipy import ndimage as nd
     lab, _ = nd.label(nd.binary_opening(water, np.ones((4, 4))))
     ocean = nd.binary_dilation(np.isin(lab, np.unique(lab[(sea == 0) & (lab > 0)])))
     y, x = np.mgrid[:H, :W]
     lat, lon = NORTH - y * STEP, WEST + x * STEP
-    here = (wet | water) & ~ocean & (grid == 0) & (lat > CREEKS[1]) & (lat < CREEKS[3]) & (lon > CREEKS[0]) & (lon < CREEKS[2])
-    ids.append(["Northeast Florida creeks", 3])
-    grid[here] = len(ids)
+    behind = (wet | water) & inside()
+    for name, (w, s, e, n) in CREEKS.items():
+        ids.append([name, 3])
+        cells = (wet | water) & ~ocean if name.startswith("Northeast") else behind
+        grid[cells & (grid == 0) & (lat > s) & (lat < n) & (lon > w) & (lon < e)] = len(ids)
     return grid
+
+
+def inside(cols=(7, 8), rows=range(1, 7), half=8):
+    """Grid cells whose water is mostly cut off from the open sea once every gap under about 800 m (2 x half pixels) is shut."""
+    from PIL import Image
+    from scipy import ndimage as nd
+    index = json.load(open(os.path.join(DATA, "water", "index.json")))
+    px, tiles = index["fine_px_per_deg"], {(t["tx"], t["ty"]): t for t in index["tiles"]}
+    merc = lambda deg: np.log(np.tan(np.pi / 4 + np.radians(deg) / 2))
+    strips, lat = [], []
+    for ty in rows:
+        h = next(tiles[tx, ty]["h"] for tx in cols if "h" in tiles[tx, ty])
+        strips.append(np.hstack([np.array(Image.open(os.path.join(DATA, "water", tiles[tx, ty]["f"])).convert("RGBA"))[..., 3] > 0
+                                 if "f" in tiles[tx, ty] else np.full((h, px), tiles[tx, ty]["water"] > .5) for tx in cols]))
+        top, low = merc(NORTH - ty), merc(NORTH - ty - 1)
+        lat.append(np.degrees(2 * np.arctan(np.exp(top + (np.arange(h) + .5) / h * (low - top))) - np.pi / 2))
+    m, lat = np.vstack(strips), np.concatenate(lat)
+    lab, _ = nd.label(nd.distance_transform_edt(m) > half)
+    sea = nd.distance_transform_edt(lab != lab[lab.shape[0] // 2, -3]) <= half + 2
+    y = np.rint((NORTH - lat) / STEP).astype(int)
+    x = np.rint(((np.arange(m.shape[1]) + .5) / px + cols[0]) / STEP).astype(int)
+    cell = y[:, None] * W + x[None, :]
+    count = lambda k: np.bincount(cell[k], minlength=W * H).reshape(H, W)
+    return count(m & ~sea) > count(m & sea)
 
 
 def fish(src, ids, rules):

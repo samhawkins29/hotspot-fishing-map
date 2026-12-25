@@ -28,7 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Sep-Nov. SW: A captain says big ones work the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-- Dec-Feb. SW: A captain says they move deep into the backcountry. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Dec-Feb. SW: A captain says they move farther back into the backcountry. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Aug. SW: A captain fishes them at night under lights. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Aug. SE: One Stuart Inlet trip caught 35-40 on live sardines in strong tides. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Sep-Oct. BIGBEND: A captain finds them at creek mouths south of Homosassa. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
@@ -262,6 +262,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, D
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore: April joins the inlet/pass spawning pattern. Why: FIU/FWRI Shark River telemetry, over half of spawning runs Apr-Jun (Massie 2022).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jan 0.4, Feb 0.4, Mar 0.4, Apr 0.6, Nov 0.5, Dec 0.4; ECF Jan 0.7, Feb 0.6, Oct 1, Nov 1, Dec 0.85; SW Jan 0.65, Feb 0.7, Mar 0.85, Apr 0.95, Oct 1, Nov 0.9, Dec 0.75. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SW season: Jul 1 -> 0.9, Aug 1 -> 0.9. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: NE 0 of 3,516 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 
 ## Where the data lives
 

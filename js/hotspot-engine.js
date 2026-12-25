@@ -147,7 +147,7 @@ export function compileRules(rules) {
     };
   });
   const ra = rules.region_assignment || {};
-  const salt = compileSalt(rules.salt, species);
+  const salt = compileSalt(rules.salt, species), far = compileFar(rules.waters, regions, species);
   const mods = compileModifiers(rules, regions, species); // written modifiers (js/modifiers.js), sets sp.mod
   // sub-areas override their parent region's tiers inside their bbox (e.g. Treasure Coast, Biscayne)
   const subareas = (rules.regional_species?.subareas || []).map((a) => ({
@@ -155,7 +155,7 @@ export function compileRules(rules) {
     over: Object.fromEntries(['common', 'occasional', 'rare'].flatMap((k, i) => (a[k] || []).map((id) => [id, 2 - i]))),
   }));
   return {
-    salt, mods, subareas, localNames: rules.regional_species?.local_names || {},
+    salt, far, mods, subareas, localNames: rules.regional_species?.local_names || {},
     exclude: (ra.exclude_boxes || []).map((b) => b.bbox), fallbackDeg: ra.fallback_max_deg ?? Infinity,
     regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
     typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
@@ -190,6 +190,25 @@ export function tooFresh(C, sp, lon, lat) {
   if (!g || !sp.saltOut) return false;
   const x = Math.round((lon - g.west) / g.step), y = Math.round((g.north - lat) / g.step);
   return x >= 0 && y >= 0 && x < g.width && y < g.height && sp.saltOut[g.zone[y * g.width + x]] === 1;
+}
+
+/** Water past the state line (data/fish-waters.json, given as rules.waters; optional). Unpacks the grid and sets
+ *  sp.farOut[region] = 1 where boats out there don't catch the fish. How: docs/SCORING.md, "Bay and beach fish far offshore". */
+function compileFar(file, regions, species) {
+  if (!file?.far) return null;
+  const far = new Uint8Array(file.grid.width * file.grid.height);
+  for (let k = 0, i = 0; k < file.far.length; i += file.far[k++]) if (k % 2) far.fill(1, i, i + file.far[k]);
+  for (const sp of species) if (file.species[sp.id]) sp.farOut = Uint8Array.from(regions, (r) => (file.species[sp.id][r.id] ? 1 : 0));
+  return { ...file.grid, far };
+}
+
+/** True where this fish doesn't live, so it is never scored there: too fresh, or a bay or beach fish too far offshore. */
+export function wrongWater(C, sp, region, lon, lat) {
+  if (tooFresh(C, sp, lon, lat)) return true;
+  const g = C.far;
+  if (!g || !sp.farOut?.[region]) return false;
+  const x = Math.round((lon - g.west) / g.step), y = Math.round((g.north - lat) / g.step);
+  return x >= 0 && y >= 0 && x < g.width && y < g.height && g.far[y * g.width + x] === 1;
 }
 
 /** Region index for a point: first bbox in priority order, else the nearest bbox edge
@@ -502,7 +521,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.infoOnly || !(env.region >= 0)) return null;
   const season = localSeason(C, sp, env.region, env.lon, env.lat, month);
   // season gate: under 0.4 (or a fish not caught here) the fish is not shown
-  if (!(season >= SEASON_GATE) || tooFresh(C, sp, env.lon, env.lat)) return null;
+  if (!(season >= SEASON_GATE) || wrongWater(C, sp, env.region, env.lon, env.lat)) return null;
   const seasonW = seasonWeight(season);
   const depth = env.depth;
   if (!(depth > 0)) return null;

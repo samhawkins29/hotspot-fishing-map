@@ -6,6 +6,13 @@ import numpy as np
 DATA = pathlib.Path(__file__).resolve().parent.parent / 'data'
 
 
+def pack(t):
+    """(N+2) x (N+2) uint16 tile (one spare cell on each side) as the app reads it: differences left to right then top to bottom,
+    low bytes then high bytes, gzipped."""
+    d = np.diff(np.diff(t, axis=1, prepend=0), axis=0, prepend=0).astype('<u2')
+    return gzip.compress(d.view('u1').reshape(-1, 2).T.tobytes(), 9, mtime=0)
+
+
 class Bathy:
     def __init__(self, data=DATA):
         self.dir = pathlib.Path(data)

@@ -6,10 +6,12 @@ and captains, where the mistakes were. `fix_lines.py` holds every correction to 
 
 ## How far it got
 
-- The fish guide cites about 420 web pages. About 170 were opened and compared with the lines that cite them.
-- 72 are YouTube talks that can't be opened from here. They were not checked in this round.
-- The other 175 or so are not checked yet: Florida Museum profiles, several journal papers, some club newsletters,
-  forum threads and older magazine pages. Lines from them are unchanged, and not proven either way.
+- Round 1 (`fix_lines.py`): the fish guide cites about 420 web pages. About 175 were opened and compared with the lines that cite them.
+- Round 2 (`fix_lines_2.py`): the 228 pages with no proof of being read the first time. 205 were opened, 19 would not open and 4 are
+  data sets that scripts count. 21 lines were corrected. The list, page by page: `pages_round_2.json`.
+- The 19 that would not open (17 journal or agency papers, 2 Florida Sport Fishing articles) stay as they were. Our source notes say they were read when the
+  lines were written, but not checked again. 4 more opened only in part, and the file says what could not be confirmed.
+- 72 are YouTube talks that can't be opened from here. They were not checked.
 - Lines counted from survey data (NOAA interviews, reef divers, longline logbooks, FWC lagoon nets) were only sampled.
 
 **What it showed:** FWC, NOAA, stock assessment and journal lines nearly all matched. The mistakes are in lines taken from
@@ -29,6 +31,18 @@ magazines, clubs and captain reports. Forecast pages also get rewritten, so note
 | Red grouper | The FWC page cited for the 2005 red tide names goliath grouper. SEDAR61-WP-06 gives a red grouper figure |
 | Cobia, wahoo, queen snapper, swordfish, sheepshead | Dates, depths, months or "captains say" that the page gives for another place or fewer people |
 | Red drum, seatrout, black drum, kingfish, wahoo (last group) | The Jacksonville reports cited don't name the fish, or are from another month, or say it differently |
+
+## Why each line changed in round 2 (`fix_lines_2.py`)
+
+| Lines | Reason |
+|---|---|
+| Sharpnose shark | Said most were caught past 98 ft. The survey caught more in 33-98 ft |
+| Golden tilefish, permit, tarpon, snook, false albacore, blue marlin | Depth, hour, place or "a captain says" a little off from the page |
+| Black drum | The club column says "big drum", not which kind |
+| Swordfish | 73% squid, not 72%, and the rest of the sentence was not in the abstract. All are female past about 90 in, not 93 |
+| Queen snapper, wahoo, sailfish | Main foods left out: squid and shrimp, small mahi, ballyhoo |
+| Bonefish, mutton snapper, cubera snapper | Water temperature and moon days now as the page gives them |
+| Bluefin tuna, sailfish in winter | What the tagging and longline papers counted |
 
 Captain tips with the same faults were corrected in `data/expert-tips.json`; each one's `review.note` says what changed.
 The `randall1967` link opened a different paper and now opens the right one.

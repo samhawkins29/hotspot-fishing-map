@@ -26,10 +26,14 @@ const never = Object.entries(salt.species).filter(([, s]) => s.zones.some((z) =>
 ok(never.every((id) => Object.keys(inland.trips).some((r) => inland.trips[r] >= 5000 && (inland.caught[id][r] || 0) * 3000 < inland.trips[r])), `salty water only rules out a fish that next to no bay trip caught (${never.length} fish)`);
 
 // places people know
-const P = { palatka: [-81.63, 29.65], 'Lake George': [-81.6, 29.28], 'downtown Jacksonville': [-81.66, 30.32], Mayport: [-81.42, 30.395], 'Intracoastal at Palm Valley': [-81.39, 30.14], 'Nassau Sound': [-81.46, 30.52], 'ocean off Mayport': [-81.35, 30.4], 'St. Joseph Bay': [-85.36, 29.78], 'Apalachicola Bay': [-84.95, 29.68], 'Skyway bridge': [-82.65, 27.62] };
+const P = { palatka: [-81.63, 29.65], 'Lake George': [-81.6, 29.28], 'downtown Jacksonville': [-81.66, 30.32], Mayport: [-81.42, 30.395], 'Intracoastal at Palm Valley': [-81.39, 30.14], 'Nassau Sound': [-81.46, 30.52], 'ocean off Mayport': [-81.35, 30.4], 'St. Joseph Bay': [-85.36, 29.78], 'Apalachicola Bay': [-84.95, 29.68], 'Skyway bridge': [-82.65, 27.62],
+  'Halifax River at Ormond': [-81.049, 29.286], 'Halifax River at Port Orange': [-80.985, 29.145], 'Tomoka Basin': [-81.09, 29.35], 'Loxahatchee River': [-80.105, 26.955], 'Lake Worth Lagoon': [-80.045, 26.75],
+  'surf at Daytona': [-80.99, 29.22], 'ocean off Jupiter': [-80.04, 26.94], 'beach at Palm Beach': [-80.02, 26.75] };
 const out = (id, at) => tooFresh(C, C.byId[id], ...P[at]);
 for (const id of ['spanish_mackerel', 'bluefish']) ok(out(id, 'palatka') && out(id, 'Lake George') && !out(id, 'Mayport'), `${id}: not at Palatka or Lake George, still at Mayport`);
 for (const id of ['cobia', 'king_mackerel', 'little_tunny']) ok(['palatka', 'Lake George', 'downtown Jacksonville', 'Mayport', 'Intracoastal at Palm Valley', 'Nassau Sound'].every((at) => out(id, at)) && !out(id, 'ocean off Mayport'), `${id}: nowhere in the St. Johns, the creeks or the Intracoastal, still in the ocean off it`);
+for (const at of ['Halifax River at Ormond', 'Halifax River at Port Orange', 'Tomoka Basin', 'Loxahatchee River', 'Lake Worth Lagoon']) ok(out('cobia', at) && ['common_snook', 'sheepshead', 'crevalle_jack', 'gray_snapper'].every((id) => !out(id, at)), `${at}: no cobia, still snook, sheepshead, jacks and mangrove snapper`);
+ok(['surf at Daytona', 'ocean off Jupiter', 'beach at Palm Beach'].every((at) => !out('cobia', at)), 'cobia: still scored along the beaches outside those lagoons');
 for (const id of ['black_sea_bass', 'gag', 'gulf_kingfish']) ok(!out(id, 'downtown Jacksonville'), `${id}: anglers catch them in the lower St. Johns, so still scored`);
 for (const id of ['red_drum', 'spotted_seatrout', 'southern_flounder', 'atlantic_croaker', 'bull_shark']) ok(!out(id, 'palatka'), `${id}: kept at Palatka`);
 for (const id of ['cobia', 'spanish_mackerel', 'gag', 'king_mackerel']) ok(!out(id, 'St. Joseph Bay') && !out(id, 'Skyway bridge'), `${id}: kept in salty St. Joseph Bay and at the Skyway`);
