@@ -56,6 +56,7 @@ tips, so a tip can never boost itself.
 | Each independent contradiction | -20 |
 | Each logged catch that agrees, capped +20 / each that disagrees (later) | +5 / -5 |
 | First-hand (they did it or caught it) | +5 |
+| About a fish they won a tournament on, win checked in published results (`experts[].wins`) | +5 |
 | Specific and checkable (depth, temp, speed, or months plus region) | +5 |
 | Only the title of the source was read | -10 |
 | Timing, place or depth info 10+ years old | -10 |
@@ -106,7 +107,8 @@ On Dec 21, 541 YouTube transcript tips were added and cross-checked the same way
 are now usable (55 for NE Florida in December). See [expert-tips-research/2026-12-21-youtube.md](expert-tips-research/2026-12-21-youtube.md).
 On Dec 24, 80 tips from nine more Capt. Mike Genoun seminars were added: 430 of 1094 captain tips were usable.
 The same day 76 tips from 18 more Florida videos were added: 462 of 1170 were usable.
-Later on Dec 24, 91 tips from 22 recorded seminars were added: 506 of 1261 are now usable.
+Later on Dec 24, 91 tips from 22 recorded seminars were added: 506 of 1261 were usable.
+That evening 42 tips from tournament winners and podcasts were added: 535 of 1303 are now usable. A checked win counts for only 5 points: winning shows skill, but doesn't prove each tip.
 
 ### Grades never change scoring
 

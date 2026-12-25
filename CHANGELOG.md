@@ -18,18 +18,21 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-<<<<<<< HEAD
-### 9:00 PM — Yellowfin far off Canaveral ([#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136))
+### 9:05 PM — Yellowfin far off Canaveral ([#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136))
 
-- **What:** pick yellowfin and the deep water from Ponce Inlet to Fort Pierce now gets a low score, marked **Uncommon here**, starting at 1,000 ft of water (about 35 to 45 miles out). It was blank before. It shows which water holds them, not which spot in it is best. Jacksonville and southeast Florida stay blank. The trolling route on Auto no longer runs 93 miles from Mayport for them: when all the good water is over 60 miles from Mayport, it starts from the closest inlet. New `dev/yellowfin-catch-check.mjs`, `tools/yellowfin_2026_12/`. SW v111-yellowfin-1.
+- **What:** pick yellowfin and the deep water from Ponce Inlet to Fort Pierce now gets a low score, marked **Uncommon here**, starting at 1,000 ft of water (about 35 to 45 miles out). It was blank before. It shows which water holds them, not which spot in it is best. Jacksonville and southeast Florida stay blank. The trolling route on Auto no longer runs 93 miles from Mayport for them: when all the good water is over 60 miles from Mayport, it starts from the closest inlet. New `dev/yellowfin-catch-check.mjs`, `tools/yellowfin_2026_12/`. SW v113-yellowfin-1.
 - **Why:** NOAA longline boats had a yellowfin on about 6 in 10 sets in that water in 1999-2005, catches held back for testing, against about 2 in 10 closer in. The same test off Jacksonville did not hold up. Samuel picked "Ponce to Fort Pierce only" on Dec 24. Only 8 of 9,750 offshore trips interviewed there caught one, so the score is capped low.
-=======
+
+### 9:05 PM — Advice from tournament winners ([#139](https://github.com/samhawkins29/hotspot-fishing-map/pull/139))
+
+- **What:** How tournament winners fish is in the app, credited to them, from ten shows and two magazine articles: wahoo off Jacksonville (Capt. Kris Nowicki, Frank Vining, Rob Rowe), kings (Clayton Kirby, Capt. Nathan Stuart), sailfish (Capts. Art Sapp, Ray Rosher, Brandon Simmons), and permit off Naples. 42 tips, 21 of which pass the trust grade. 12 new lines on the fish cards and in "when it's slow", put first where they apply, with the rest folded as before. In Plan my trip, "What the captains say" shows the win next to the name and puts winners first for the fish they won on. Only wins found in published results count, and they add 5 points to a tip's grade. Hot spot scores are unchanged. SW v112-winners-1.
+- **Why:** Samuel (Dec 24): "We want high quality captain advice, you know? People who've won tournaments and stuff." Sources, which wins were checked, and where they disagree with the app: [docs/expert-tips-research/2026-12-24-podcast-winners.md](docs/expert-tips-research/2026-12-24-podcast-winners.md).
+
 ### 8:55 PM — Best months fixed for seven fish, after testing captains' advice on real catches ([#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131))
 
 - **What:** 165 checks from 110 captain tips, each compared with government catch records from the water it is about. 40 hold, 21 don't, 104 can't be judged. Captains know their seasons about twice as well as chance, but the app already matches them on most. Where they beat the app: tripletail off Canaveral in winter, sea bass, triggerfish, blackfin, gag, bonito, snook and redfish months. Round 2 checked the 91 seminar tips of #130 (17 could be tested, 29 checks: 10 hold, 4 don't, 15 can't be judged) and adds Keys mangrove snapper in winter to that list. 
 - **Months changed (Samuel's pick):** tripletail off Canaveral (now best November to January in the ocean, good in March, slow May to September; lagoon unchanged), black sea bass off Jacksonville (November to March), triggerfish off Jacksonville (September and October), blackfin in the Keys (August to October), gag off southwest Florida (November to March), bonito off southeast Florida (June to August) and southwest snook (July and August a little lower). Redfish were already right. Set on one half of the years and tested on the other, the new months beat the old ones for all seven. On 1990-2004, five held up; triggerfish is thin, and tripletail did best in spring back then, so winter being best is a pattern since 2005 and March and April were raised. Keys mangrove snapper is not changed. Round 3 tested five tournament captains' tips from #139 (10 checks: 1 holds, 3 don't, 6 can't be judged) and changed nothing. Method, tables and limits: [tools/captain_tests_2026_12/README.md](tools/captain_tests_2026_12/README.md).
 - **Why:** Samuel (Dec 24) asked whether captains' advice improves the numbers, using only the area each captain fishes. SW v111-captain-months-1.
->>>>>>> origin/main
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
 
