@@ -90,8 +90,9 @@ export function initCards(opts) {
     card.style.maxHeight = `${Math.max(60, Math.round(window.innerWidth < 700 ? Math.min(room, window.innerHeight * 0.42) : room))}px`;
   }
   function stack() {
-    const a = el('top-card'), b = el('route-card');
-    for (const c of [a, b]) if (c) { c.style.bottom = ''; c.style.maxHeight = ''; }
+    const a = el('top-card'); let b = el('route-card');
+    for (const c of [a, b]) if (c) { c.style.bottom = ''; c.style.maxHeight = ''; c.style.visibility = ''; }
+    if (b && desk() && getComputedStyle(b).visibility === 'hidden') b = null; // it waits for the spot card: Top spots takes its place
     const bars = [...document.querySelectorAll('.vw-toast')].filter((t) => !t.hidden && t.isConnected).map((t) => t.getBoundingClientRect());
     if (b && !b.hidden) liftAbove(b, bars);
     const q = el('mob-quick')?.getBoundingClientRect();
@@ -108,6 +109,12 @@ export function initCards(opts) {
     if (q?.width) for (const c of [a, b]) {
       const r = c && !c.hidden ? c.getBoundingClientRect() : null;
       if (r && r.left < q.right && q.left < r.right && r.top < q.bottom + 8 && r.bottom > q.top) c.style.maxHeight = `${Math.max(60, Math.round(r.bottom - q.bottom - 8))}px`;
+    }
+    const t = el(TAP);
+    if (t) {
+      t.style.maxHeight = '';
+      const r = t.getBoundingClientRect();
+      if (q?.width && r.height && r.left < q.right && q.left < r.right && r.top < q.bottom + 8 && r.bottom > q.bottom) t.style.maxHeight = `${Math.max(180, Math.round(r.bottom - q.bottom - 8))}px`;
     }
     // a small phone with the Go To bar up can run out of room: a card that would still touch the red button waits
     for (const c of [a, b]) if (c) {
@@ -208,7 +215,7 @@ export function initCards(opts) {
     }
   }
   function onHidden(id) {
-    if (id === TAP || besideOk().includes(id)) placeTap();
+    if (id === TAP || besideOk().includes(id)) placeTap(null); // swapping one panel for another: the new panel stays, not the older tap card
     if (id === TAP || SHEETS.has(id)) restore();
     if (id === TAP) hideCovered();
   }
@@ -224,7 +231,7 @@ export function initCards(opts) {
       lastH = h;
       requestAnimationFrame(() => {
         if (onSatBox(TAP)) opts.satLabel?.()?.foldLabel();
-        keepTapInView(); hideCovered(); });
+        stack(); keepTapInView(); hideCovered(); });
     }).observe(el(TAP));
   }
 
@@ -250,7 +257,7 @@ export function initCards(opts) {
       if (!id || seen.has(id) || !(id === TAP || SHEETS.has(id))) continue;
       seen.add(id);
       const now = !r.target.hidden;
-      if (last.get(id) === now) continue;
+      if ((last.get(id) || false) === now) continue; // hidden to start with: "hidden again" is no news
       last.set(id, now);
       now ? onShown(id) : onHidden(id);
     }

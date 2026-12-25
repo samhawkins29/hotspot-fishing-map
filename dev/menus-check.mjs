@@ -1,4 +1,5 @@
 // The left bar and its menus (docs/MENUS.md): node dev/menus-check.mjs   Needs Playwright.
+import { pressMap } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -16,8 +17,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } }); // no outside servers
 const MENUS = { 'btn-maps': 'maps-menu', 'btn-plan': 'plan-menu', 'btn-tools': 'tools-menu', 'btn-me': 'me-menu', 'btn-settings': 'settings-menu', 'btn-pin-add': 'pin-menu' };
 
-async function run(name, width, height, { tablet, full, pins, bar = 7 }) {
-  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce', geolocation: { latitude: 30.4, longitude: -81.2 }, permissions: ['geolocation'] });
+async function run(name, width, height, { tablet, full, pins, phone }) {
+  const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', geolocation: { latitude: 30.4, longitude: -81.2 }, permissions: ['geolocation'] });
   await ctx.addInitScript((p) => {
     localStorage.setItem('hotspot.tour.v1', 'done');
     if (p && !localStorage.getItem('hotspot.rail.pins.v1')) localStorage.setItem('hotspot.rail.pins.v1', JSON.stringify(p));
@@ -31,15 +32,16 @@ async function run(name, width, height, { tablet, full, pins, bar = 7 }) {
   await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((b) => { if (b.offsetHeight) b.click(); }));
 
   // every main button is whole and can be tapped
-  const cut = await page.evaluate(() => ['btn-search', 'btn-maps', 'btn-layers', 'btn-views', 'btn-plan', 'btn-tools', 'btn-me'].filter((id) => {
+  const BAR = phone ? ['btn-search', 'btn-map', 'btn-plan', 'btn-tools', 'btn-me'] : ['btn-search', 'btn-maps', 'btn-layers', 'btn-views', 'btn-plan', 'btn-tools', 'btn-me'];
+  const cut = await page.evaluate((ids) => ids.filter((id) => {
     const r = document.getElementById(id).getBoundingClientRect();
     return r.width < 44 || r.height < 44 || [[r.left + 3, r.top + r.height / 2], [r.right - 3, r.top + r.height / 2]].some(([x, y]) => document.elementFromPoint(x, y)?.closest('button')?.id !== id);
-  }));
-  ok(!cut.length, `${name}: all ${bar} bar buttons whole and at least 44 px ${cut.join(' ')}`);
+  }), BAR);
+  ok(!cut.length, `${name}: all ${BAR.length} bar buttons whole and at least 44 px ${cut.join(' ')}`);
 
   for (const [btn, menu] of Object.entries(MENUS)) {
-    if (!(await page.locator(`#${btn}`).isVisible())) { ok(btn === 'btn-pin-add' && !tablet, `${name}: ${btn} hidden only for + Pin off the tablet`); continue; }
-    await page.click(`#${btn}`);
+    if (!(btn === 'btn-maps' && phone) && !(await page.locator(`#${btn}`).isVisible())) { ok(btn === 'btn-pin-add' && !tablet, `${name}: ${btn} hidden only for + Pin off the tablet`); continue; }
+    await pressMap(page, btn);
     const m = await page.evaluate((id) => {
       const e = document.getElementById(id), r = e.getBoundingClientRect();
       return { open: [...document.querySelectorAll('.tools-menu')].filter((x) => !x.hidden).map((x) => x.id).join(), over: e.scrollHeight - e.clientHeight, side: e.scrollWidth - e.clientWidth, box: [r.left, r.top, r.right, r.bottom].map(Math.round).join(), on: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, emoji: [...e.querySelectorAll('.tm-ico')].filter((i) => !i.querySelector('svg')).map((i) => i.textContent) };
@@ -87,9 +89,9 @@ const pins = [['btn-breaks', 'Temperature breaks', '〰'], ['btn-savegpx', 'Save
 await Promise.all([
   run('tablet sideways', 1280, 800, { tablet: true, full: true, pins }),
   run('tablet upright', 800, 1280, { tablet: true }),
-  run('phone', 393, 660, {}),
-  run('small phone', 375, 600, {}),
-  run('phone sideways', 734, 343, {}),
+  run('phone', 393, 660, { phone: true }),
+  run('small phone', 375, 600, { phone: true }),
+  run('phone sideways', 734, 343, { phone: true }),
 ]);
 await browser.close(); server.close();
 console.log(fails ? `\n${fails} failed` : '\nAll good');

@@ -21,7 +21,7 @@ const ok = (c, what) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${what}`); if (!c)
 const browser = await chromium.launch();
 
 async function open({ reducedMotion = 'no-preference', from = null } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block', reducedMotion });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true, serviceWorkers: 'block', reducedMotion });
   await ctx.addInitScript((f) => { localStorage.setItem('hotspot.tour.v1', 'done'); if (f && !localStorage.getItem('hotspot.fishrank.from.v1')) localStorage.setItem('hotspot.fishrank.from.v1', f); }, from);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => ok(false, `page error: ${e.message}`));

@@ -15,7 +15,7 @@ moving boat find what they need right away? No tricks that push people into thin
 | Bigger still when things shake: 10 mm targets were missed 10% of the time, 15 mm 3%, 20 mm 1%. The authors suggest about 15 mm, and 20 mm for safety | [Avsar, Fischer and Rodden 2015](https://nottingham-repository.worktribe.com/OutputFile/757850), helicopter crew in a vibration test, not boaters | Man overboard on the map is about 85 to 103 px wide (13 to 16 mm). 20 mm would cover too much of a phone |
 | Never stop people enlarging the page | [axe meta-viewport rule](https://dequeuniversity.com/rules/axe/4.9/meta-viewport), WCAG 1.4.4 | The map does not need the lock: MapLibre handles two fingers on the map itself |
 | Text can grow to 200% | [Apple accessibility](https://developer.apple.com/tutorials/data/design/human-interface-guidelines/accessibility.json), WCAG 1.4.4 | Sizes in rem; `<meta name="text-scale" content="scale">` passes on the phone's own text size in [Chrome for Android](https://developer.chrome.com/docs/modern-web-guidance/guides/accessibility/respect-os-text-scale). Safari ignores that tag, so on an iPhone people enlarge a sheet with two fingers |
-| 3 to 5 places in a bottom bar | [Android navigation patterns](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) | The phone bar has 7. Merging Maps, Layers and Views is Samuel's call |
+| 3 to 5 places in a bottom bar | [Android navigation patterns](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) | The phone bar has 5: Maps, Layers and Views share one Map button. The tablet and desktop have the room for all 7 down the side |
 | Under time pressure, broad shallow menus were faster with fewer errors than deep ones | [Wallace, Anderson and Shneiderman 1987](https://lccd.umiacs.umd.edu/node/17428) | One "See more" per card, not folds in folds |
 | Too many choices hurt when they are complex, the task is hard and people don't know what they want | [Chernev, Böckenholt and Goodman 2015](https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/), 99 observations | That is a newcomer here. Lead with one answer or one question |
 | People stop seeing a warning that always looks the same: after 15 days, 55% heeded an unchanging one against 76% for one that changed | [Vance and others 2018](https://aisel.aisnet.org/misq/vol42/iss2/3), [figures](https://www.eurekalert.org/pub_releases/2018-05/byu-soa052318.php) | The "I agree" note shows once, then only when the terms change (Samuel, Dec 25) |
@@ -26,13 +26,30 @@ moving boat find what they need right away? No tricks that push people into thin
 "A menu may have 7 items, plus or minus 2": that number is about memory, and [a menu is read, not
 remembered](https://stephaniewalter.design/blog/your-menu-doesnt-need-millers-7±2-rule/) (a design blog, so a weak source).
 
+## One arrangement per screen
+
+Samuel (Dec 25, 2026, voice): fix the phone and desktop "so everything looks as good as it does on the tablet", and different
+sizes of screen "should probably use some different forms of organization". Same features everywhere; only the arrangement changes.
+`js/layout-boot.js` picks one and sets `<html data-layout>`; `css/layouts.css` draws it.
+
+| Layout | When | What is different from the tablet |
+|---|---|---|
+| `tablet` | everything else | The standard. A Galaxy tablet stays here with a mouse or pen, because Chrome on it says Linux with a touch screen |
+| `phone` | upright, up to 640 px wide | Five buttons on the bar. Sheets sit on the bar, edge to edge, near the thumb. Rows of choices slide sideways. Top spots and the route line up as one stack, and wait while a sheet is open |
+| `phone-side` | up to 500 px high | Panels down the left, spot card down the right, the Go To bar beside the position box |
+| `desktop` | a mouse, 1000 px wide or more, over 500 px high | Panels down the left, spot card down the right, both open at once, Top spots stays open. Buttons 46 px and text a step smaller, because a mouse on a desk is steady |
+
+- Change how the tablet looks in the other style files, and only the differences in `css/layouts.css`. Keep that file flat: iOS 16.4 has no nested CSS.
+- A Playwright page 1000 px wide or more with no `hasTouch` is a desktop. For the tablet, add `hasTouch: true`.
+- Check: `node dev/layouts-check.mjs`.
+
 ## What each part does
 
 - `js/a11y.js`: every sheet, side panel and menu gets a name, takes the focus when it opens, closes with Escape and hands the
   focus back. A new sheet needs nothing extra if it has class `sheet` or `panel`, toggles `hidden`, and has a `.close-btn`.
   When nothing is open and the page is still enlarged, it goes back to normal size, because two fingers on the map zoom the
   map and could not shrink the page again. Tested in Chrome's phone mode, not yet on a real phone or iPhone.
-- `css/screens.css`: loaded last. Tools and Settings switches say OFF as well as ON.
+- `css/screens.css`: Tools and Settings switches say OFF as well as ON.
 - `js/rules-sheet.js`: "Can I keep it?" first. The words are in `data/regulations.json` (`short`, `where`, `more`); limits come
   only from `data/fish-rules.json`. The line that says to confirm with FWC or NOAA is never folded.
 - `js/mob.js`: a red Man overboard button sits on the map while GPS is on. On phones it is beside the zoom buttons, and cards get
@@ -40,5 +57,5 @@ remembered](https://stephaniewalter.design/blog/your-menu-doesnt-need-millers-7�
 
 ## Open
 
-- Phone bar: 7 buttons.
+- The phone, laptop and desktop arrangements were checked in Chrome at those sizes, not on a real phone, iPhone or Windows PC.
 - Layers, Views, Top spots, the Plan screens and the first-run tips were sent to the threads that were rebuilding them.

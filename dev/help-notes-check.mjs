@@ -1,5 +1,6 @@
 // Helpful notes switch (Settings) and its "!" buttons: node dev/help-notes-check.mjs [--root dir] [--shots dir]
 // First that no safety text sits inside a hideable note, then the app in a browser. Needs Playwright.
+import { pressMap } from './map-button.mjs';
 import http from 'node:http';
 import { readFile, readdir, mkdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -54,7 +55,7 @@ async function run(name, opts) {
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
 
   const flip = async () => { await page.click('#btn-settings'); await page.click('#btn-notes'); };
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   await unfold(page);
   ok(!(await page.locator('.sp-bang').count()), `${name}: no "!" while notes are on`);
   await page.locator('.sp-item[data-id="contours"]').scrollIntoViewIfNeeded();
@@ -63,7 +64,7 @@ async function run(name, opts) {
   await shot('layers-on');
   const noHelp = await page.evaluate(() => [...document.querySelectorAll('.sp-section:not([data-sid="fish"]) .sp-item')].filter((e) => !e.querySelector('.sp-more')).map((e) => e.dataset.id));
   ok(!noHelp.length, `${name}: every map layer has a note ${noHelp}`);
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   await page.click('#btn-plan');
   ok(await vis(page, '#tm-today .hn-text'), `${name}: Plan rows show their note`);
   await shot('tools-on');
@@ -87,7 +88,7 @@ async function run(name, opts) {
   ok(await vis(page, '#tm-rigs .hn-text') && await vis(page, '#plan-menu'), `${name}: the "!" works from a keyboard`);
   await page.click('#btn-plan');
 
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   ok(!(await page.locator('.sp-hint:not(.sp-alert)').count()), `${name}: layer notes are hidden`);
   const was = await page.locator('.sp-item[data-id="contours"] input[type=checkbox]').isChecked();
   await page.locator('.sp-item[data-id="contours"]').scrollIntoViewIfNeeded();
@@ -95,7 +96,7 @@ async function run(name, opts) {
   ok(/marine charts/i.test(await page.innerText('.sp-item[data-id="contours"]')), `${name}: "!" on a layer row opens its note`);
   ok(await page.locator('.sp-item[data-id="contours"] input[type=checkbox]').isChecked() === was, `${name}: and does not switch the layer`);
   await shot('layers-off');
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
 
   await page.click('#btn-plan'); await page.click('#plan-more summary'); await page.click('#tm-guides');
   await page.waitForSelector('.gd-cards b');
@@ -108,7 +109,7 @@ async function run(name, opts) {
   // map views: the why is behind See more, whatever the notes switch says
   await page.keyboard.press('Escape');
   await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((x) => x.offsetParent && x.click()));
-  await page.click('#btn-views');
+  await pressMap(page, 'btn-views');
   ok(!(await vis(page, '.vw-more .more-body')), `${name}: the views sheet starts short`);
   await page.click('.vw-more > summary');
   ok(await vis(page, '.vw-more .more-body') && !(await page.locator('.vw-card.is-on').count()), `${name}: See more explains the views and does not start one`);

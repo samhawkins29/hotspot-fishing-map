@@ -37,6 +37,12 @@ isn't part of these rules.
 | **Tap card** | see left | no | | folds while the tap card is open, hidden if still under it | folds while the tap card is open, hidden if still under it |
 | **Top spots** | | | opening it yourself closes the tap card | | yes when side by side; when they would overlap (phone, upright tablet), opening one folds the other |
 
+**Desktop is roomier** ([UI-CHECK.md](UI-CHECK.md#one-arrangement-per-screen)): panels are down the left and the tap card down the right, so any sheet may stay open beside the tap card
+when 320 px of map is left between them, and Top spots stays open beside it. The route card waits when there isn't room for all three.
+When there is no room, the one you just opened stays. On a phone, Top spots and the route card are hidden while a sheet is open.
+
+**No card touches the red Man overboard button**, on any screen: cards get shorter instead (`stack()`).
+
 Why these pairs:
 
 - **Layers or Search + tap card:** you switch a layer on and tap again to read it. On a tablet held sideways there is
@@ -52,7 +58,7 @@ card that covered it closes. A card you folded or closed yourself stays that way
 ## Tap card size
 
 The tap card is never taller than 60% of the screen; the rest scrolls inside it. If it would cover the spot you tapped
-(or the top spot you jumped to), the map slides up so the spot sits above the card. This is checked again when the card grows as the fish text loads in, and after rotating.
+(or the top spot you jumped to), the map slides up so the spot sits above the card (sideways on a desktop or a phone on its side, where the card is on the right). This is checked again when the card grows as the fish text loads in, and after rotating.
 
 ## Essentials first, "See more" for the rest
 

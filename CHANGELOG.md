@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Phone, tablet and desktop each get their own layout ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+
+- **What:** Every feature is still there; only the arrangement changes with the screen. **Phone:** five buttons on the bar instead of seven. Maps, Layers and Views are three tabs behind one **Map** button. Sheets sit on the bar near your thumb, and Top spots and the route line up. **Phone on its side:** panels on the left, spot card on the right. **Laptop and desktop:** panels down the left, the spot card down the right, and Top spots stays open while you click through spots. **Tablet:** the same look, with all five Top spots in sight. On every screen, no card covers the red Man overboard button any more, and the Go To numbers no longer run into each other with large text.
+- **Why:** Samuel (Dec 25, voice): check the tablet, phone and desktop screens and "fix the UI so everything looks as good as it does on the tablet", and different screens "should probably use some different forms of organization". Android's guidance for a bottom bar is 3 to 5 buttons. Details: [docs/UI-CHECK.md](docs/UI-CHECK.md#one-arrangement-per-screen). Not tested on a real phone, iPhone or Windows PC.
+
 ## 2026-12-25
 
 ### 7:30 AM — Reef and wreck dots show at every zoom, and your own spots are purple pins ([#163](https://github.com/samhawkins29/hotspot-fishing-map/pull/163))
