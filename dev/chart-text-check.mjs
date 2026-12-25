@@ -31,6 +31,11 @@ const chart = http.createServer(async (req, res) => {
   asked.push({ z, size, dpi: q.get('DPI'), key: q.get('BBOX') });
   const m = mode, cors = { 'access-control-allow-origin': '*' };
   if (m === 'down') { req.socket.destroy(); return; }
+  if (m === 'failonce') { // no answer the first time, then the app's own retry, then late for the map itself
+    const n = asked.filter((a) => a.key === q.get('BBOX')).length;
+    if (n === 1) { res.writeHead(503, cors).end(); return; }
+    if (n > 2) await wait(1500);
+  }
   if (m === 'slow') await wait(SLOW_MS);
   if (m === 'hang' && nth++ % 5 < 2) await wait(42000); // what NOAA did on Dec 24: 4 in 10 hang for 42 s, the rest come at once
   if (m === 'empty') { res.writeHead(200, { ...cors, 'content-type': 'image/png' }).end(png(size, [0, 0, 0], true)); return; } // what NOAA sends when overloaded
@@ -53,7 +58,7 @@ const browser = await chromium.launch();
 /** Open the app with the chart alone on screen, the service worker in charge, and nothing but wide zooms saved. */
 async function open(opts) {
   mode = 'fast';
-  const ctx = await browser.newContext(opts);
+  const sw = opts.serviceWorkers !== 'block', ctx = await browser.newContext(opts);
   await ctx.addInitScript(() => {
     localStorage.setItem('hotspot.tour.v1', 'done');
     localStorage.setItem('hotspot.theme.auto.v1', '0'); // Night dims the chart after sunset, and the check reads its colors
@@ -62,9 +67,8 @@ async function open(opts) {
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload();
-  await page.waitForFunction(() => window.hotspot?.map?.getSource('chart')?.tiles?.[0]?.startsWith('http') && navigator.serviceWorker.controller, null, { timeout: 30000 });
+  if (sw) { await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); }
+  await page.waitForFunction((on) => window.hotspot?.map?.getSource('chart')?.tiles?.[0]?.startsWith('http') && (!on || navigator.serviceWorker.controller), sw, { timeout: 30000 });
   // only the chart: hide everything the app draws over it
   await page.evaluate(() => { const m = window.hotspot.map, hide = () => { for (const l of m.getStyle().layers) if (l.id !== 'chart' && l.id !== 'bg' && l.layout?.visibility !== 'none') m.setLayoutProperty(l.id, 'visibility', 'none'); }; hide(); window.__hide = hide; });
   return { ctx, page, errors };
@@ -98,7 +102,7 @@ const TABLET = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 };
 const DESKTOP = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 };
 
 // 1. every zoom shows the picture made for it, at the right pixel size
-if (PART !== 'slow') for (const [name, dev, size] of [['phone', PHONE, 512], ['tablet', TABLET, 512], ['desktop', DESKTOP, 256]]) {
+if (!PART || PART === 'zooms') for (const [name, dev, size] of [['phone', PHONE, 512], ['tablet', TABLET, 512], ['desktop', DESKTOP, 256]]) {
   const { ctx, page, errors } = await open(dev);
   for (const z of [6, 7.4, 8.7, 10.2, 12]) {
     asked = [];
@@ -112,8 +116,8 @@ if (PART !== 'slow') for (const [name, dev, size] of [['phone', PHONE, 512], ['t
 }
 
 // 2. Samuel's screenshot: zoomed in while the server is slow
-if (PART !== 'zooms') {
-  const { ctx, page } = await open(PHONE);
+if (!PART || PART === 'slow') {
+  const { ctx, page, errors } = await open(PHONE);
   // well east of where the app opens: a phone opens close in off Mayport, so those pieces are already here
   await go(page, 6.2, -75); await until(page, 7, 8000);
   mode = 'slow';
@@ -172,6 +176,20 @@ if (PART !== 'zooms') {
   mode = 'down'; await go(page, 9.9, -80.5);
   const old = await until(page, 11, 8000);
   ok(old.n[11] === 1 && old.sharp === 0, `area saved with the plain chart still shows offline, right size ${str(old)}`);
+  ok(!errors.length, `slow and dead server: no page errors ${errors.length} ${[...new Set(errors)].join('; ')}`);
+  await ctx.close();
+}
+
+// 7. a piece that failed is asked for again without stopping the map: MapLibre drew it before its picture was there, and every frame crashed
+if (!PART || PART === 'retry') {
+  const { ctx, page, errors } = await open({ ...DESKTOP, serviceWorkers: 'block' }); // no saved copies, so the map itself has to wait
+  await wait(2000); asked = []; mode = 'failonce'; await go(page, 9.4, -76);
+  await page.evaluate(() => { const m = window.hotspot.map; window.__t = setInterval(() => m.triggerRepaint(), 50); });
+  const s = await until(page, 10, 20000);
+  const again = asked.filter((a) => asked.filter((b) => b.key === a.key).length > 2).length;
+  ok(again > 0, `failed pieces were asked for again (${again} requests)`);
+  ok(s.n[10] === 1, `every failed piece came in the end ${str(s)}`);
+  ok(!errors.length, `the map kept drawing meanwhile: ${errors.length} errors ${[...new Set(errors)].join('; ')}`);
   await ctx.close();
 }
 await browser.close(); chart.close(); app.close();
