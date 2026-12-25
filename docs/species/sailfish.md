@@ -45,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-May. NE: A captain lists billfish in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Jun-Aug. NE: Longline boats off the coast had them on 67% of sets in these months, against 14% in fall. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Sep-Dec. NE: Now a true fall and winter fishery off St. Augustine, a 2014 article says. Some come within 25 miles in fall. ([Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [Marlin](https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/) C)
-- Nov-Mar. ECF: The winter run along the edge. Most tagged fish came back to the same stretch of coast. ([Orbesen 2008](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf) A)
+- Nov-Mar. ECF: The winter run along the edge. About 9 in 10 tagged fish that were caught again turned up off the same coast. ([Orbesen 2008](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf) A)
 - Apr-May. ECF: Reports of sailfish off Canaveral and Sebastian, out to about 280 ft. ([Florida](https://www.floridasportsman.com/editorial/east-central-offshore-action/397166) C)
 - Jun-Aug. ECF: Longline boats off the coast had them on 56% of sets in these months, against 10% in winter. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Aug. SE: Longline boats off the coast had them on 44% of sets in these months, mostly in June. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
@@ -67,7 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Small tunas and mackerels first, then squid, flyingfish, jacks, needlefish and herrings. About 85% of stomachs with food in them had fish. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
-- Small tunas and mackerels first, then squid, flyingfish, jacks, needlefish and herrings (778 southeast Florida stomachs). ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
+- Small tunas and mackerels first, then squid, ballyhoo and other halfbeaks, jacks, needlefish and herrings (778 southeast Florida stomachs). ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
 
 ### Stays put or follows
 

@@ -55,7 +55,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Squid and their kin are 72% of the food by weight, shortfin squid first. Then chub mackerel, pomfret and royal red shrimp. They eat what is around. ([Heemsoth 2009](https://nsuworks.nova.edu/occ_stuetd/132) A; [Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
-- Squid first: 72% of the food by weight in 131 stomachs from the Florida Straits. Then chub mackerel, pomfret and deep shrimp. ([Heemsoth 2009](https://nsuworks.nova.edu/occ_stuetd/132) A)
+- Squid and their relatives first: 73% of the food by weight in 131 stomachs from the Florida Straits. In spring, fish made up more than half. ([Heemsoth 2009](https://nsuworks.nova.edu/occ_stuetd/132) A)
 
 ### Stays put or follows
 
@@ -116,7 +116,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- NE, ECF, SE, KEYS: The giants are females. Past about 93 inches every fish checked off Florida was one, and females don't mature until about 170 lb. ([Taylor 1992](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf) A)
+- NE, ECF, SE, KEYS: The giants are females. Past about 90 inches (lower jaw to fork) they are all females, and half of females are mature at about 170 lb. ([Taylor 1992](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf) A)
 - Fish by day. Day fish ran about 4 inches longer than night fish off south Florida, a small and uncertain difference. ([Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
 - A captain landed nine over 500 lb by day, and none over 400 lb in 16 years of nights. Another's biggest came at night. ([Capt. RJ Boyle](https://sportfishingmag.com/?p=46823) C)
 

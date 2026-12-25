@@ -116,6 +116,7 @@ for _sid, _txt in _ADV.items():
 # River and bay fix, 2026-12-25: tools/salinity_2026_12/ (all 105 fish checked, reasons in its README).
 for _sid, _n in {"cobia": "none", "king_mackerel": "3", "little_tunny": "1"}.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 149, "merged", f"No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: {_n} caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water)."))
+MANUAL_CHANGES.setdefault("cobia", []).append(("2026-12-25", 157, "merged", "No score in the Halifax River and Tomoka Basin, nor from the Loxahatchee and Lake Worth Lagoon down the Intracoastal to Miami. Why: 2 caught on 20,689 bay and river trips in east central Florida, 1 on 8,887 in the southeast (docs/SCORING.md, Fresh and salt water)."))
 # Bay and beach fish far offshore, 2026-12-25: tools/fish_waters_2026_12/ (every fish checked, reasons in its README).
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fish-waters.json"), encoding="utf-8") as _f:
     _FAR = json.load(_f)["species"]
