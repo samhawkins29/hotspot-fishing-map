@@ -141,6 +141,7 @@ jobs:
           touch _site/.nojekyll
           echo "$GITHUB_SHA" > _site/build.txt
           ls -la _site/data/sat | head -20 || true
+          python3 -I tools/data_files.py _site
 
       - uses: actions/configure-pages@v6
 

@@ -46,7 +46,8 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'last-modified': new Date(site.published).toUTCString(), 'cache-control': 'max-age=600' }).end(b);
       return;
     }
-    res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(await readFile(join(ROOT, p)));
+    const b = await readFile(join(ROOT, p)); // first, so a missing file is a plain 404 (data/files.json is only made by the deploy)
+    res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(b);
   } catch { res.writeHead(404).end(); }
 });
 await new Promise((r) => server.listen(0, r));

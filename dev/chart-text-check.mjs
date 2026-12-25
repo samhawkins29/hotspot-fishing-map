@@ -55,6 +55,7 @@ async function open(opts) {
   const ctx = await browser.newContext(opts);
   await ctx.addInitScript(() => {
     localStorage.setItem('hotspot.tour.v1', 'done');
+    localStorage.setItem('hotspot.theme.auto.v1', '0'); // Night dims the chart after sunset, and the check reads its colors
     localStorage.setItem('hotspot.settings.v1', JSON.stringify({ layers: { land: { on: false }, contours: { on: false }, structures: { on: false } } }));
   });
   const page = await ctx.newPage(), errors = [];

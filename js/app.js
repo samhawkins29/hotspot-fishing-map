@@ -443,6 +443,10 @@ whenReady(map, () => {
   a?.classList.remove('maplibregl-compact-show');
   a?.removeAttribute('open');
 });
+// New water data or breaks: score the hot spots again. Before they are up (the app is still opening) it is only noted.
+let rescoreLate = false;
+let opening = true; // until the fish list and hot spots are up (or failed)
+function rescore() { if (hotspots) hotspots.refresh(); else rescoreLate = true; }
 map.on('load', async () => {
   initChartRetry(map, tileURL); // chart pieces that don't come are asked for again
   map.getSource('chart').setTiles([chartTemplate()]); // nothing below waits for the chart (js/map-ready.js)
@@ -456,7 +460,7 @@ map.on('load', async () => {
 
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
-    onChange: (why) => { if (why === 'refresh') satSeen = null; hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
+    onChange: (why) => { if (why === 'refresh') satSeen = null; rescore(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
     refreshAll, onChecked: () => { if (!$('#maps-menu').hidden) renderMapsMenu(); },
     onGaps: (on) => panel?.updateItem('filled', { on }), // the switch in the top label and the row in Layers agree
   });
@@ -488,8 +492,10 @@ map.on('load', async () => {
   renderMapsMenu();
   initBreaksAndRoute();
   buildPanel();
+  breaks?.onChange(rescore);
   try {
     hotspots = await initHotspots(map, {
+      structures: loadStructures(),
       // under the trolling breaks and route so the route line stays readable on the heat map
       beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
       getInputs: async () => {
@@ -516,15 +522,16 @@ map.on('load', async () => {
     // water temp fades while fish hot spots show, so the two color scales don't blend together
     const dimSat = setDim;
     hotspots.onChange(dimSat); dimSat();
-    breaks?.onChange(() => hotspots?.refresh?.());
-    try {
+    if (rescoreLate) hotspots.refresh();
+    buildPanel(); // the fish list is ready; the cobia band and inshore detail join it when they have loaded
+    const cobiaJob = (async () => { try {
       cobiaRun = await initCobiaRun(map, {
         beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
         getMonth: () => hotspots?.month,
         getSST: async () => (sat ? (await sat.getHotspotInputs()).sst?.grid || null : null),
       });
       hotspots.onChange(() => { if (cobiaRun && cobiaRun.month && cobiaRun.month !== hotspots.month) cobiaRun.refresh(); });
-    } catch (e) { console.warn('cobia beach run unavailable', e); }
+    } catch (e) { console.warn('cobia beach run unavailable', e); } })();
     // zoomed-in inshore detail (bays, rivers, ICW) for trout, redfish, sheepshead and other inshore fish
     try {
       inshore = await initInshore(map, {
@@ -538,6 +545,7 @@ map.on('load', async () => {
         },
       });
     } catch (e) { console.warn('inshore hot spots unavailable', e); }
+    await cobiaJob;
     topSpots = initTopSpots(map, {
       extraSpots: () => inshore?.spots || [],
       onExtraChange: (fn) => inshore?.onChange(fn),
@@ -560,6 +568,7 @@ map.on('load', async () => {
   } catch (e) {
     console.error('hot spots unavailable', e);
   }
+  opening = false;
 });
 
 // Every refresh button ends here: ask the site for newer satellite data, reload what is drawn from it, and
@@ -620,11 +629,24 @@ function initBreaksAndRoute() {
 }
 
 let structuresData = null, landData = null; // kept for the rail search
+let structuresJob = null;
+/** Reefs and wrecks (7.5 MB): read once, shared by the map, the hot spots and search. */
+function loadStructures() {
+  structuresJob ||= fetchJSON('data/structures.json').catch((e) => { structuresJob = null; throw e; });
+  return structuresJob;
+}
+/** What the map needs to draw the dots. The rest of each record (sources, history...) stays here: i finds it on a tap. */
+function structureDots(d) {
+  return { type: 'FeatureCollection', features: d.features.map((f, i) => {
+    const { name, category, hide } = f.properties;
+    return { type: 'Feature', geometry: f.geometry, properties: { i, category, ...(name && { name }), ...(hide && { hide }) } };
+  }) };
+}
 async function loadData() {
   const info = [];
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
-    fetchJSON('data/structures.json').then((d) => { structuresData = d; map.getSource('structures').setData(d); info.push(`${d.features.length.toLocaleString()} structure points`); }),
+    loadStructures().then((d) => { structuresData = d; map.getSource('structures').setData(structureDots(d)); info.push(`${d.features.length.toLocaleString()} structure points`); }),
     fetchJSON('data/land.json').then((d) => { landData = d; map.getSource('land').setData(d); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
     loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
@@ -1216,7 +1238,7 @@ const tripPrep = initTripPrep({
 // Guides (Plan > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
 // Download this area (Plan) + the offline pack saved in the background + the Offline badge (js/offline.js)
-const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
+const offline = initOffline({ map, getManifest: () => sat?.manifest || null, isOpening: () => opening, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Rigs (Plan > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)
@@ -1836,6 +1858,7 @@ const SHALLOW_SST_FT = 6;
 
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds = []) {
   const tap = ++infoTap;
+  if (structure) structure = structuresData.features[structure.properties.i]; // the whole record, not just what the dot needs
   const [{ ft: depth, fine: fineDepth }, survey] = await Promise.all([depthFine(at.lon, at.lat),
     LAYERS.find((l) => l.id === 'relief').on ? surveyAt(at.lon, at.lat) : null]);
   if (tap !== infoTap) return; // another tap, or closed, came first
@@ -1994,12 +2017,15 @@ function structureHTML(p) {
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   const hadController = !!navigator.serviceWorker.controller;
   const openedAt = Date.now();
+  let used = false;
+  window.addEventListener('pointerdown', () => { used = true; }, { once: true, capture: true });
   navigator.serviceWorker.register('sw.js').then((reg) => reg.update?.()).catch(() => {});
   // A new version took over: reload right away if the app was just opened,
   // otherwise offer a one-tap reload so nothing is interrupted on the water.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController) return; // first install, nothing old on screen
-    if (Date.now() - openedAt < 15000) { location.reload(); return; }
+    // not under someone's finger: once the app has been touched, the button waits for them
+    if (Date.now() - openedAt < 15000 && !used) { location.reload(); return; }
     const b = document.createElement('button');
     b.className = 'update-toast'; b.textContent = 'App updated. Tap to reload.';
     b.addEventListener('click', () => location.reload());

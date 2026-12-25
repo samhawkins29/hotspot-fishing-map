@@ -75,13 +75,17 @@ export function initSatellite(map, opts = {}) {
   }
 
   // ---------- data loading ----------
+  // Opening with a list saved on this device: read the pictures saved with it instead of waiting for the network
+  // (sw.js answers force-cache from the saved copy). The live check right after swaps in anything newer.
+  let fromSaved = false;
+  const how = () => (fromSaved ? { cache: 'force-cache' } : undefined);
   function get(url, Type) {
-    if (!cache.has(url)) cache.set(url, fetchArray(BASE + url, Type).catch((e) => { cache.delete(url); throw e; }));
+    if (!cache.has(url)) cache.set(url, fetchArray(BASE + url, Type, how()).catch((e) => { cache.delete(url); throw e; }));
     return cache.get(url);
   }
   async function getJSON(url) {
     const key = 'json:' + url;
-    if (!cache.has(key)) cache.set(key, fetch(BASE + url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); }).catch((e) => { cache.delete(key); throw e; }));
+    if (!cache.has(key)) cache.set(key, fetch(BASE + url, how()).then((r) => { if (!r.ok) throw new Error(url); return r.json(); }).catch((e) => { cache.delete(key); throw e; }));
     return cache.get(key);
   }
   function gridDef(kind) {
@@ -139,14 +143,13 @@ export function initSatellite(map, opts = {}) {
       try { water = +localStorage.getItem(waterKey) || 0; } catch { /* private mode */ }
       if (water && have >= (1 - CHL_BACK_MIN_GAP) * water) return null;
       const acc = chlBackInit(L);
-      for (const it of older) {
-        let raw, age = null;
-        try {
-          raw = await fetchArray(BASE + it.file, Uint16Array);
-          if (!it.age) continue; // without it the reading's age is unknown: skip the day
-          age = await fetchArray(BASE + it.age, Uint8Array);
-        } catch { continue; }
-        chlBackAdd(acc, L, raw, age, lagOf(it));
+      // asked for side by side (one after another this was 12 waits in a row, and the fish list waits for it),
+      // merged newest first. Without its age file a reading's age is unknown: skip the day.
+      const days = older.map((it) => (!it.age ? null : Promise.all([fetchArray(BASE + it.file, Uint16Array, how()), fetchArray(BASE + it.age, Uint8Array, how())]).catch(() => null)));
+      for (let k = 0; k < older.length; k++) {
+        const d = await days[k];
+        days[k] = null; // merged: let it go
+        if (d) chlBackAdd(acc, L, d[0], d[1], lagOf(older[k]));
       }
       try { if (have + acc.extra > water) localStorage.setItem(waterKey, String(have + acc.extra)); } catch { /* ignore */ }
       return acc.filled ? { grid: { ...latest, data: acc.data }, lag: acc.lag, filled: acc.filled } : null;
@@ -436,6 +439,14 @@ export function initSatellite(map, opts = {}) {
   let lastGenerated = null;
   let leftover = false; // the picture on screen is older than its list (see loadSST)
   async function firstLoad() {
+    const saved = await savedList();
+    if (saved) {
+      fromSaved = true;
+      await useManifest(saved);
+      if (state.sst) return;
+      state.manifest = null; // the list was saved but its picture wasn't
+      fromSaved = false;
+    }
     try {
       const res = await fetch(BASE + 'manifest.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
@@ -443,6 +454,15 @@ export function initSatellite(map, opts = {}) {
     } catch (e) {
       if (!state.manifest) refreshUI('Satellite data not available offline yet.');
     }
+  }
+  /** The list saved with the last complete set of pictures, or null. */
+  async function savedList() {
+    try {
+      if (!navigator.serviceWorker?.controller) return null;
+      const r = await (await caches.open('sat-v1')).match(new URL(BASE + 'manifest.json', location.href).href);
+      const m = r ? await r.json() : null;
+      return m?.generated && m.products && m.grids ? m : null;
+    } catch { return null; }
   }
   async function useManifest(m) {
     const first = lastGenerated === null;
@@ -471,6 +491,28 @@ export function initSatellite(map, opts = {}) {
     if (!res.ok) return null;
     return { res, body: await res.arrayBuffer() };
   }
+  const published = (r) => Date.parse(r.res.headers.get('last-modified') || '');
+  /**
+   * Most of an hourly update is the same as before (older days of water temp and color). The site lists a fingerprint
+   * of each file (data/files.json, tools/data_files.py): a saved file that matches is used again, dated like the update.
+   * -> f => { res, body } or null (changed, not saved, or no list: download it)
+   */
+  async function unchanged(at) {
+    try {
+      const r = await live('../files.json', 20000);
+      if (!r || !(published(r) >= at - 60000)) return () => null; // a list from before this update says nothing about it
+      const list = JSON.parse(new TextDecoder().decode(r.body)), c = await caches.open('sat-v1');
+      return async (f) => {
+        const hit = await c.match(new URL(BASE + f, location.href).href);
+        if (!hit) return null;
+        const body = await hit.arrayBuffer(), h = new Uint8Array(await crypto.subtle.digest('SHA-256', body));
+        if (Array.from(h.subarray(0, 5), (b) => b.toString(16).padStart(2, '0')).join('') !== list[`data/sat/${f}`]) return null;
+        const headers = new Headers(hit.headers);
+        headers.set('last-modified', r.res.headers.get('last-modified'));
+        return { res: { headers }, body };
+      };
+    } catch { return () => null; }
+  }
   /**
    * Ask the site itself for newer data. Downloads the whole new set before switching to it, so a
    * dropped signal leaves the old picture with its own (old) age, on screen and saved.
@@ -484,11 +526,13 @@ export function initSatellite(map, opts = {}) {
       if (lastGenerated && (m.generated < lastGenerated || (m.generated === lastGenerated && !leftover))) { markChecked(); return 'same'; }
       const made = Date.parse(m.generated);
       const got = [['manifest.json', head]];
+      const same = await unchanged(published(head));
       await Promise.all(satFiles(m, { latestOnly: true }).map(async (f) => {
+        const kept = await same(f);
+        if (kept) { got.unshift([f, kept]); return; }
         const r = await live(f, 60000);
         if (!r) return; // not on the site: its layer copes on its own
-        const published = Date.parse(r.res.headers.get('last-modified') || '');
-        if (published < made) throw new Error(`${f} is not updated yet`); // the web host is mid-switch
+        if (published(r) < made) throw new Error(`${f} is not updated yet`); // the web host is mid-switch
         got.unshift([f, r]);
       }));
       if (typeof caches !== 'undefined') {
@@ -497,6 +541,7 @@ export function initSatellite(map, opts = {}) {
           for (const [f, { res, body }] of got) await c.put(new URL(BASE + f, location.href).href, new Response(body, { headers: res.headers }));
         } catch { /* storage full or private mode: still show it */ }
       }
+      fromSaved = false;
       await useManifest(m);
       if (leftover) return 'fail';
       markChecked();
