@@ -2,9 +2,9 @@
 //
 // Idea: the hot spot engine scores every 0.01-degree cell in Florida for the fish this month (today's
 // water temp, color, breaks, depth, structure, season by region). Each ramp is then worth
-//     the closest spot BY WATER within 3 points of the best water (js/close-calls.js),
+//     the closest spot BY WATER about equal to the best score in reach (js/close-calls.js),
 //     with a little credit for a better ramp and a washdown.
-// Ramps that reach that water come first, shortest run first; then ramps whose best is 6 to 10 points lower, and so on.
+// Ramps that reach that water come first, shortest run first; then ramps whose best is 4 to 6 points lower, and so on.
 // How far counts as in reach depends on the kind of fish. See docs/RAMPS.md for every number and why.
 //
 // Distances by water come from tools/build_ramps.py: each ramp has a "near" list (blocks within
@@ -211,7 +211,7 @@ export function rankRamps(data, sea, score, GRID, opts) {
     bestReach = lo;
     const res = [];
     let left = ramps;
-    for (let thr = bestReach - CLOSE; left.length; thr -= CLOSE) {
+    for (let thr = bestReach - CLOSE; left.length; thr -= CLOSE || 1) {
       const cut = Math.max(floor, thr), got = new Map(reach(cut, left));
       for (const [r, b] of got) {
         const qPts = Q_WEIGHT * ((r.q ?? 70) - 70);
@@ -236,7 +236,7 @@ export function rankRamps(data, sea, score, GRID, opts) {
   let top = null, best = [];
   const topS = topCell >= 0 ? score[topCell] : Math.max(0, ...out.map((c) => c.score));
   if (topS > 0) {
-    const thr = Math.max(minSpot, topS - 3);
+    const thr = Math.max(minSpot, topS - CLOSE);
     const far = { ...p, k: 0.001, maxRun: 150 };
     const near0 = seaField(sea, bs, B, 0.001, thr, 300);
     const ctx2 = { score, GRID, bs, at, F: near0.F, O: near0.O, p: far, minSpot: thr };

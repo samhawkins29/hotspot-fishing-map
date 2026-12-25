@@ -1,7 +1,7 @@
 // Top spots: when a fish is picked, outline the best-scoring zones and list the
 // top few on screen so you don't have to tap around to find them.
 //
-// Close calls go to the shorter run: spots within 3 points of each other are listed nearest first (js/close-calls.js).
+// Best score first; spots within 3 points are about equal, so among those the shorter run goes first (js/close-calls.js).
 // The highest score is always in the list too. The run is by water from your position when GPS is on, else from the
 // inlet picked in Fish to target now, else from the inlet nearest the middle of the list's view: always one place to leave
 // from, so the runs compare. (The nearest inlet to each spot is used only when that reaches nothing, or for half of Florida.)
@@ -13,6 +13,7 @@ import { GRID, SEASON_GATE } from './hotspot-engine.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { INLETS, nearestInlet } from './inlets.js';
 import { byCloseCall, CLOSE, whyFirst } from './close-calls.js';
+import { TOP_SCORE, PRIME } from './score-scale.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 import { moreHTML } from './more.js';
 import { distanceNM, bearingDeg, viewBoxOf, viewMoved } from './geo.js';
@@ -185,6 +186,9 @@ export function initTopSpots(map, opts) {
     best.why = best.why ? `Highest score. ${best.why}` : 'Highest score';
   }
 
+  /** Too close to the best score in the list to call, and not the best itself. */
+  const sameAsTop = (z) => { const best = Math.max(...shown.map((q) => q.peak)); return z.peak < best && best - z.peak <= CLOSE; };
+
   /** What is at the spot: the reef or wreck, or the inshore habitat (without its depth: the card has the better one). */
   const nameOf = (z) => z.reef || cap((z.label || '').replace(/, ~\d+ ft$/, ''));
 
@@ -222,7 +226,13 @@ export function initTopSpots(map, opts) {
       if (p.score && p.score !== z.peak) { z.peak = z.score = p.score; rescored = true; }
       moved = true;
     });
-    if (rescored) { off.forEach((z) => { delete z.why; }); why(off); }
+    if (rescored) {
+      // the reef's own number can change the order: best score first again, behind the inshore spots
+      off.forEach((z) => { delete z.why; });
+      off.sort(byCloseCall(Math.max(...off.map((z) => z.peak))));
+      shown = [...shown.filter((z) => z.inshore), ...off].map((z, k) => Object.assign(z, { n: k + 1 }));
+      why(off);
+    }
     if (moved) { setPins(); renderCard(); }
   }
 
@@ -257,7 +267,7 @@ export function initTopSpots(map, opts) {
         const off = hotspots.selected.length === 1 ? hotspots.fishSeasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
         h += off && off.season < SEASON_GATE
           ? `<p class="ts-note">Not their season here in ${esc(off.monthName)}.${off.best ? ` Best months here: ${esc(off.best)}.` : ''}</p>`
-          : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more.</p>`;
+          : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more, or try another fish.</p>`;
       }
       else {
         if (moved()) h += '<button type="button" class="ts-refresh">Refresh for this view</button>';
@@ -265,10 +275,13 @@ export function initTopSpots(map, opts) {
         const name = (z) => nameOf(z) || (z.inshore ? 'Inshore habitat' : whereOf(z).split(', ')[0]);
         const far = (z) => (z.inshore ? '' : z.reef || z.label ? whereOf(z) : whereOf(z).split(', ').slice(1).join(', '));
         const row = (z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
-          <span class="ts-what">${esc(name(z))}<small>${z.fish && fishNames.length > 1 ? `${esc(z.fish)} · ` : ''}${esc(far(z))}</small>${same ? '' : pills[z.n - 1]}${z.n === 1 && z.why ? `<small class="ts-why">${esc(z.why)}</small>` : ''}</span>
+          <span class="ts-what">${esc(name(z))}<small>${z.fish && fishNames.length > 1 ? `${esc(z.fish)} · ` : ''}${esc(far(z))}${sameAsTop(z) ? ' · about equal to the best' : ''}</small>${same ? '' : pills[z.n - 1]}${z.n === 1 && z.why ? `<small class="ts-why">${esc(z.why)}</small>` : ''}</span>
           <span class="ts-score">${z.peak}</span></button></li>`;
         // a phone shows the first few, the rest under "See more", so the map stays in sight
         const first = window.innerWidth < 700 ? shown.slice(0, PHONE_LIST) : shown;
+        // say so when the best of it isn't much, so a list of low scores doesn't read as a list of hot spots
+        const best = Math.max(...shown.map((z) => z.peak));
+        if (best < 75) h += `<p class="ts-note ts-slow">${best < 60 ? 'Slow here right now: the best in view is only fair water.' : 'Nothing very good in view right now. These are the best of it.'}</p>`;
         h += `<ol class="ts-list">${first.map(row).join('')}</ol>`;
         if (first.length < shown.length) rest = `<ol class="ts-list">${shown.slice(first.length).map(row).join('')}</ol>`;
       }
@@ -276,10 +289,11 @@ export function initTopSpots(map, opts) {
     if (open || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
     if (open) {
       const grad = HEAT_STOPS.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', '), whys = shown.filter((z) => z.why && z.n > 1);
-      h += moreHTML('See more', `${rest}<div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
+      h += moreHTML('See more', `${rest}<div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>${TOP_SCORE}</span></div>
         <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>
+        <p class="ts-note">No spot scores over ${TOP_SCORE}, because nothing in fishing is a guarantee. ${PRIME} and up is rare: everything we check has to be right at that spot.</p>
         <p class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</p>
-        <p class="ts-note">${moved() ? 'This list is for where the map was.' : `Best spots for this view. When scores are within ${CLOSE} points, the shorter run goes first.`} Tap one to go there.</p>
+        <p class="ts-note">${moved() ? 'This list is for where the map was.' : `Best spots for this view. Scores within ${CLOSE} points are about equal, so the shorter run goes first.`} Tap one to go there.</p>
         ${whys.length ? `<ul class="ts-whys">${whys.map((z) => `<li><b>${z.n}.</b> ${esc(z.why)}</li>`).join('')}</ul>` : ''}`, { open: moreOpen, cls: 'ts-more' });
     }
     cardEl.innerHTML = h;
