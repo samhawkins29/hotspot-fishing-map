@@ -7,6 +7,8 @@ Code: `js/ramps.js` (sheet, map markers), `js/ramps-engine.js` (scoring, no DOM)
 Data: `data/ramps.json`, `data/ramps-sea.bin`, `data/ramp-extras.json`, `data/ramp-barriers.json`.
 Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and near Mayport, plus distance checks).
 
+**Near your inlet:** when the water is about equal, ramps within 15 nm of the inlet you picked go first, and one farther off says it is a drive (`DRIVE_NM`, our choice).
+
 ## How a ramp is picked
 
 **Where it looks** (since 2026-12-24): ramps within 50 nm of the inlet in "Leaving from", the nearest to the map unless you pick one.
