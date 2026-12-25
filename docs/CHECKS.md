@@ -27,9 +27,12 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
-| `dev/close-calls-check.mjs` | Shorter run first within 3 points: the rule, runs by water, held-back trap catches. |
+| `dev/close-calls-check.mjs` | Which spot goes first: the rule, and how big a score gap means more fish on held-back trap catches. |
+| `dev/score-scale-check.mjs` | Nothing scores over 95, missing data never lifts a score, the 90s stay rare for every fish, each band caught more than the one below it on held-back catches. |
 | `dev/bathy-check.mjs` | Depths against what divers and trap crews measured; no tapped depth near the inlets says more water than NOAA's chart; charted wrecks and rocks are found. |
 | `dev/depth-card-check.mjs` | Tapped depth on the card: average beside it, steep bottom and charted danger warnings. **Browser** |
+| `dev/position-box-check.mjs` | Position box: depth, charted wreck or rock close by, room beside Go To and Man overboard, and depth tiles renamed by a weekly update (if `js/bathy.js` or `js/dangers.js` changed). **Browser** |
+| `dev/weekly-depths-check.mjs` | The weekly depths: damaged sets are refused, a normal week passes, nothing half-finished goes on the site. |
 
 ## Scores against real catches
 
@@ -133,6 +136,7 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | `tools/chart/check_chart.py raw data/chart` | Sharp chart against NOAA's data (if `tools/chart/` changed; the weekly chart job runs it too). |
 | `tools/chart/check_last.py data/chart --last LAST_CHART` | The new sharp chart against the last good one: nothing much missing, no jump in depths (the weekly job runs it). |
 | `tools/chart/whole.py data/chart` | Every chart file arrived undamaged (the weekly job and the deploy run it). |
+| `tools/chart/check_depths.py DEPTHS --last LAST_DEPTHS` | The new depth lines, tapped depths and dangers against the last good ones (the weekly job runs it). |
 | `dev/speed-check.mjs` | Opens from saved copies and downloads only what changed (if `sw.js`, `js/satellite.js` or how data loads changed). **Browser.** |
 | `dev/chart-wait-check.mjs` | Hot spots and layers start while the NOAA chart server hangs. **Browser.** |
 | `dev/backend-check.py` | Version stamp and feed alarm. |

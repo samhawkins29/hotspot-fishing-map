@@ -423,12 +423,10 @@ export function initRoute(map, opts) {
       }
     }
     for (const c of all) c.port = inletNm(c);
-    // stay close to port: prefer the nearest good water, stretch only if nothing is closer
+    // how far from an inlet to look (Max from port). Inside it the best water wins, however long the run
     let reach = REACH[s.reach] || AUTO_REACH;
     let cands = all.filter((c) => c.port <= reach);
     if (!REACH[s.reach] && cands.length < 2) { reach = AUTO_REACH_MAX; cands = all.filter((c) => c.port <= reach); }
-    // with the home port on, water nearer an inlet ranks higher; with it off the best water wins
-    if (s.runout) cands = cands.map((c) => ({ ...c, value: c.value * (1 - 0.35 * (c.port / reach)) }));
     let start = pickStart(bx);
     // Auto starts from Mayport whenever it is on screen. If all the good water is farther than a normal run from there
     // (yellowfin off Ponce Inlet are 90 nm from Mayport), start from the inlet nearest the best of it instead.

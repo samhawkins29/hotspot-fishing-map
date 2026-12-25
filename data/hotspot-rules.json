@@ -684,6 +684,10 @@
     {
      "min": 75,
      "label": "very good"
+    },
+    {
+     "min": 90,
+     "label": "prime"
     }
    ],
    "max_species_per_cell_in_list": 5,

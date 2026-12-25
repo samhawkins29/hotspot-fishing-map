@@ -60,8 +60,8 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
   - SST: trapezoid on `sst_f` (min, opt_min, opt_max, max).
   - Cloud gaps: when an SST or chlorophyll image is loaded but this cell has no reading, the term is not dropped
     (that let a full gap beat measured, merely-fair water). SST uses the newest older daily blend that saw the cell
-    (`sstHist`), else a neutral 0.6; chlorophyll uses a neutral 0.7 (chl gaps cover over half the water on most days, so a lower value would dim good water everywhere; 0.7 still keeps a gap from beating measured fair water). Confidence still drops one level. With no image
-    at all (offline, first run), the term is dropped as before.
+    (`sstHist`), else a neutral 0.6; chlorophyll uses a neutral 0.7 (chl gaps cover over half the water on most days, so a lower value would dim good water everywhere; 0.7 still keeps a gap from beating measured fair water). Confidence still drops one level. The same
+    values count with no image at all (offline, first run), and the score can't pass 74 ([below](#how-high-a-score-can-go)).
   - Front: temperature break strength, warm/cold side; `front.floor` keeps a measured "no front" above a cloud gap.
   - Chlorophyll: preferred mg/m³ band plus color-edge bonus; coastal mask where satellite chl is unreliable.
   - Depth: core band `opt_min`–`opt_max`, `depth_ft_by_region`, `seasonal_depth` (with region limits).
@@ -87,36 +87,77 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
 - Reef fish score on the grid like every fish (the structure term is part of each cell's score). Rings are display only:
   a reef or wreck gets a heat-colored ring (60+) only when it is a structure candidate for the fish that scores best on its
   cell (never a no-take reef, never a type the fish doesn't use).
-- Display classes: 40 fair, 60 good, 75 very good. Top spots lists local peaks in view, at least 3 nm apart, with a cutoff that
+- Display classes: 40 fair, 60 good, 75 very good, 90 prime. Top spots lists local peaks in view, at least 3 nm apart, with a cutoff that
   follows the best water in view (40–55). Spots that tie on the shown score are ordered by the worker's `fine` value: the
   unrounded score with the structure term uncapped, plus a tie-break under 1 point (relief past full credit on a log scale,
   depth near the middle of the core band, nearness to steep bottom, distinct reefs within 0.25 nm). The shown score stays
-  0–100. When the best fish at a listed spot scores on structure, the pin moves onto that reef or wreck (within ~0.6 nm).
+  under 96. When the best fish at a listed spot scores on structure, the pin moves onto that reef or wreck (within ~0.6 nm).
 
-## Close calls
+## How high a score can go
 
-`js/close-calls.js`, used by Top spots, Fish to target now and Best ramp. **Spots within 3 points of the best count as equal, and the
-shortest run goes first.** Then the next 3 points, and so on. The scores themselves are not touched. Each spot, fish and ramp also says
-why it goes ahead of the next one (`whyFirst`), and says "about even" when there is no real reason.
+`js/score-scale.js`, used offshore and inshore (Samuel, Dec 24, 2026: "you shouldn't be able to get that unless it's actually in the hot
+spot", and no 100s). The factors say how well the water suits the fish. On top of that, limits say how high the score may go. **The lowest
+limit wins**, so one weak point can't be averaged away and a boost can't lift a spot past it. The season weight and any penalty come off after the limit.
 
-Why: a few points of score don't mean more fish, but they used to send people much farther. Test on trap catches the score had
-not seen (SERFS 2021 and 2022, six reef fish, eight ports, `node dev/close-calls-check.mjs`):
+| Limit | Highest score |
+|---|---|
+| Anything | 95. Even the best reefs come up empty on many trips |
+| Weakest main factor (15% or more of the fish's weights), at the spot itself: a cluster of reefs nearby doesn't count | 90 needs 0.9, 74 at 0.5, 59 at 0.2 |
+| A main factor nobody could read (clouds, no image, inshore no chart depth) | 74 |
+| A main factor from an older day (image over 3 days old, or cloud gap filled from before), or water color close to the coast | 89 |
+| A smaller factor (10 to 15%) under 0.7 or unread | 89 |
+| Nothing but depth and temperature to go by (swordfish, some sharks): fits wide water, points to no spot | 89 |
+| Share of the score with good cited sources ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)) | 95 at all, 90 at three quarters, 85 at half, 74 at none |
+| Reef fish, no survey catches there or too few visits | 84 |
+| Reef fish with survey catches, next to the area's best tenth of reefs | 95 at the same rate, 90 at nine tenths, 79 at half, 59 at none |
 
-| Which spot to pick | Best tenth: caught | run | Best 10 sites: caught | run |
+Where crews really caught the fish, a weak guess from the map about the bottom counts for less, by the same share as in the score.
+Water nobody read counts as poor to middling (temperature 0.6, color 0.7, no break), also when no image is loaded at all.
+
+**The bands (fair 40, good 60, very good 75, prime 90) and every limit above are judgment calls.** No paper gives them. They were checked on
+catches the scores had not seen: 57 reef fish and areas, survey catches before 2021 in the score, crew visits from 2021 on
+(`node dev/score-scale-check.mjs`; "the usual" = that fish in that area):
+
+| Band | Before: caught | Now: caught |
+|---|---|---|
+| 60-74 good | x0.82 the usual | x0.89 |
+| 75-89 very good | x1.08 | x1.26 |
+| 90 and up | x1.63 (30% of visits) | x1.81 (53% of visits) |
+
+**What this does not do:** it does not rank spots better. Rank match was 0.663 before and is 0.660 now. The number is more honest, the order is about
+the same. Eight in ten of the 90+ test visits are divers' counts in the Keys and southeast. **Not tested:** trolled fish, inshore fish and
+sharks, because no catches by exact spot exist for them. About 25 fish, such as yellowfin, white marlin and scamp, can't reach "very good" in their best month
+until better sources or catches back their values.
+
+## Which spot goes first
+
+`js/close-calls.js`, used by Top spots, Fish to target now, Best ramp and the day plan. **The better score goes first, however long the run. Scores
+within 3 points are about equal, so there the shorter run goes first**, and the list says "about equal to the best". Distance never changes a
+score. Each spot, fish and ramp says why it goes ahead of the next one (`whyFirst`), and "about even" when there is no real reason. Trip range limits
+(the farthest run for each kind of fish, your boat's range) still decide what is in reach, and the fish picked for a day must leave as much
+fishing as running ([DAY-PLAN.md](DAY-PLAN.md)). `CLOSE` = 0 would always put the best score first.
+
+**When is a longer run worth it?** SERFS traps, six reef fish, eight ports. Every spot scoring 75 or more against every lower-scored spot at least 10 nm closer,
+with survey catches from before the test years in the score. 95% ranges are from resampling six-mile squares:
+
+| The farther spot scores | 2021-22: farther caught | nearer | Difference | 2018-20: difference |
 |---|---|---|---|---|
-| Highest score | 35.3% | 36.5 nm | 41.2% | 37.2 nm |
-| **Close calls (3 points)** | 34.8% | 32.0 nm | 36.7% | 29.3 nm |
-| 1 point off per 1.5 nm (the old rule in Best ramp and Fish to target now) | 31.0% | 27.2 nm | 32.6% | 25.1 nm |
-| Nearest | 23.1% | 16.4 nm | 21.4% | 13.4 nm |
+| 1 to 3 more | 35% | 30% | +5 points (-1 to +12) | -1 (-12 to +8) |
+| 4 to 6 more | 34% | 26% | +9 (3 to 14) | +8 (0 to +18) |
+| 7 to 10 more | 34% | 20% | +14 (8 to 20) | +12 (-1 to +24) |
+| 11 to 20 more | 32% | 18% | +14 (7 to 22) | +14 (4 to 24) |
 
-So it beats the old per-mile charge on catch. Against always taking the highest score it gives up little on a long list and maybe 4 to 5
-points on a short one, for a run 12 to 21% shorter. Ten picks are few, so that gap could be from about 10 worse to 3 better. A 5 point
-margin was tried first and gave up more on short lists (32.8%).
-**Limits:** the margin was chosen on these same trap sets, all of them off northeast and east-central Florida. It is not tested on
-trolling fish or in the Gulf.
+So 1 to 3 points could be nothing, and 7 or more is worth a run. The 3 is a judgment call. **A list test leans the other way:** on the best 10 sites of 2021-22, always taking the best score
+caught 37% at 33 nm, this rule 31% at 30 nm; in 2018-20 it was 36% against 35%. Ten picks are few. A charge per mile (30%) and the nearest spot (21%) did worse.
+Check: `node dev/close-calls-check.mjs`.
 
-- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the inlet nearest the middle of the map, so every run in the list starts in one place.
-  The highest score always stays in the list, and the first spot says how many points it gives up and how many miles it saves.
+Example: red snapper from Mayport in December goes to a reef 54 nm out scoring 91, not to the close reefs at 84. Survey traps caught them there on 16 of 26 sets, and on 8 of 31
+within 3 nm of the closest one. In the newest years alone it is 6 of 12 against 7 of 18, too few to be sure. From St. Augustine the same reef is a 28 nm run.
+
+**Limits:** traps, not hooks; not tested on trolled or inshore fish or in the Gulf. Many reefs share a score.
+
+- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the inlet nearest the middle of the map.
+- **A slow day says so:** when the best in view is under 75, the list says nothing is very good; under 60, that it is only fair water.
 
 ## Fish to target now
 
@@ -124,9 +165,9 @@ Plan > **Fish to target now** (`js/fishrank.js`, `js/fishrank-engine.js`, `rank(
 fish in reach of one inlet for today. It adds no new science: it uses the same cell scores, season gate, caps and closed
 areas as the map.
 
-- **Best trip per fish:** the closest spot within 3 points of the best one in reach ([Close calls](#close-calls)). The longest run
+- **Best trip per fish:** the shortest run to a spot about equal to the best in reach ([Which spot goes first](#which-spot-goes-first)). The longest run
   comes from Best ramp ([RAMPS.md](RAMPS.md)).
-- **Order of the fish:** by score, with the same 3 point rule. Among fish within 3 points, those with angler numbers trade places, the
+- **Order of the fish:** by score, about equal scores by the shorter run. Among fish within 3 points, those with angler numbers trade places, the
   one caught most often first (`orderFish`). Never across groups: sorting everything by catch rate buried tarpon at Boca Grande in May
   under easy fish.
 - **Angler numbers** (`data/angler-odds.json`): on what share of boat trips after that fish did someone on the boat catch one, kept or
@@ -253,6 +294,7 @@ A score, season, depth or habitat change is not done until all four are true ([w
 | 2026-12-23 | Survey catches added to the reef fish score; food web; do reef fish follow food? | [FOOD-WEB.md](FOOD-WEB.md) |
 | 2026-12-24 | Season values against NOAA dockside interviews 2015-2025; 89 fish and areas corrected, tested on later years | [FISH-GUIDE.md](FISH-GUIDE.md#seasons-from-the-angler-survey) |
 | 2026-12-25 | Best months of seven fish, one area each, where captains beat the app; set from 2005-2025 interviews, tested on the other half of the years | [captain tests](../tools/captain_tests_2026_12/README.md#the-months-changed-samuels-pick-2026-12-25) |
+| 2026-12-25 | Stricter score scale: what each band caught on visits it never saw, re-tested by a second checker | [How high a score can go](#how-high-a-score-can-go) |
 | 2026-12-22 | Reef fish spots against real survey catches, NE and east-central Florida, the Keys, and coarsely the Gulf. First test against catch data | [tools/reef_survey_2026_12/README.md](../tools/reef_survey_2026_12/README.md) in this repo |
 
 ## Checks to run
@@ -266,7 +308,8 @@ node dev/engine-check.mjs                                    # season gate/badge
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
 node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)
 node dev/reef-survey-check.mjs                               # reef spots vs held-back survey catches (4 s)
-node dev/close-calls-check.mjs                               # shorter run first within 3 points, on held-back trap sets
+node dev/close-calls-check.mjs                               # how big a score gap means more fish, on held-back trap sets
+node dev/score-scale-check.mjs                               # top limit, how rare the 90s are, does each band catch more
 node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal
 node dev/species-audit.mjs --month 12 --mode real --sat DIR  # with downloaded data/sat

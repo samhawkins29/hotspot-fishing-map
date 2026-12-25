@@ -77,6 +77,8 @@ body {
 .readout .ro-pos { font-size: 1.05rem; white-space: nowrap; }
 .readout .ro-nav { font-size: .85rem; font-weight: 600; opacity: .92; white-space: nowrap; }
 
+.readout .ro-danger { font-size: .85rem; font-weight: 700; padding: 1px 6px; margin-top: 2px; border-radius: 6px; background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); }
+
 /* ---- Menus beside the rail ---- */
 .tm-head { margin: 2px 6px 0; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--row-hint); }
 a.tm-item { text-decoration: none; }
@@ -182,7 +184,7 @@ a.tm-item { text-decoration: none; }
   .rail-avatar { width: 1.45rem; height: 1.45rem; font-size: .9rem; }
   .readout { padding: 5px 9px; font-size: .85rem; }
   .readout .ro-pos { font-size: .92rem; }
-  .readout .ro-nav { font-size: .78rem; }
+  .readout .ro-nav, .readout .ro-danger { font-size: .78rem; }
   .gear-btn { width: 46px; height: 46px; font-size: 1.3rem; }
   #views-sheet, #ramps-sheet, #fishrank-sheet, #spots-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
 }
@@ -204,6 +206,6 @@ a.tm-item { text-decoration: none; }
   #rail { gap: 2px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
   .readout { padding: 3px 8px; min-height: 44px; font-size: .78rem; line-height: 1.15; }
   .readout .ro-pos { font-size: .85rem; }
-  .readout .ro-nav { font-size: .72rem; }
+  .readout .ro-nav, .readout .ro-danger { font-size: .72rem; }
   .gear-btn { width: 44px; height: 44px; font-size: 1.25rem; }
 }

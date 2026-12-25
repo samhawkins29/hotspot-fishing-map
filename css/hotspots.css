@@ -3,6 +3,7 @@
 .hs-card { border-left: 6px solid #ffbf2e; padding: 4px 0 4px 10px; margin: 10px 0; }
 .hs-card.hs-good { border-color: #ff8a1c; }
 .hs-card.hs-very-good { border-color: #c4122f; }
+.hs-card.hs-prime { border-color: #7d0a1f; }
 .hs-card.hs-info { border-color: var(--text-3); }
 .hs-card h3 { margin: 4px 0; font-size: 1.1rem; }
 .hs-card p { margin: 5px 0; }

@@ -13,10 +13,21 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### pending merge — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
+### 7:07 AM — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
 
 - **What:** When clouds hide at least half the water, the label at the top reads, for example, "Water temp about 20 h old · clouds". Tap it and one line says why: the satellite looks every hour but can't read water temp through clouds, so cloudy spots keep an older temp until it clears. A tapped spot under cloud now says "cloudy, temp from 27 h ago" instead of "read 27 h ago", because some of those temps are NASA's daily cloud-free estimate, not a direct reading. On a phone the label stays short ("Temp ~20 h"); the line is one tap away. No data or scores changed.
 - **Why:** Samuel (Dec 25, voice) asked why the temperature map was so old and if it was clouds, and to tell people so. It was: at 5 AM NOAA's separate cloud map called only 5% of our water clear, and none of it off Jacksonville. Updates were running about hourly. The daily polar satellite files, missing from our source since Dec 16, were tried from NOAA's other server and would not have made this map noticeably fresher.
+
+### 7:10 AM — Depths follow NOAA's chart every week, and the position box warns of wrecks ([#158](https://github.com/samhawkins29/hotspot-fishing-map/pull/158))
+
+- **What:** The depth lines, tapped depths and charted dangers are rebuilt every Sunday with the sharp chart. The new ones are compared with last week's and refused when a lot is missing or water got deeper, so a bad NOAA download can't replace good depths. With GPS on, the position box gets a yellow line when a charted wreck, rock, obstruction or fish haven within about 200 yards stands higher than the depth shown, such as "Wreck 60 yd · 2 ft over it". With no signal right after an update, the app uses last week's depth, and where only an average is saved the box says "avg".
+- **Why:** Samuel wants the data to stay current. The new depths (#150, #155) were from one download on Dec 25, and the position box could say 80 ft beside an obstruction with 2 ft over it.
+
+### 6:35 AM — Hot spot scores are harder to earn, and clearly better spots go first ([#156](https://github.com/samhawkins29/hotspot-fishing-map/pull/156))
+
+- **What:** Nothing scores over **95** any more, and the **90s are rare**: about 1 in 12,000 colored squares on the December map instead of 1 in 160. A score in the 90s (new top band, **Prime**) needs every main thing to be right at that exact spot. The weakest one holds the score down. A reef no survey crew has worked stops at 84. Missing satellite readings hold a spot to 74, old ones and weak sources also hold it down. The card says what is holding a spot back. **Best score first:** Top spots, Fish to target now, Best ramp and the day plan put a clearly better score first however long the run. Scores within 3 points are marked **about equal**, and there the shorter run goes first: on real catches a gap that small made no clear difference, and 7 points or more did. The trolling route no longer marks water down for being far from port. When nothing in view is very good, Top spots says so. New `js/score-scale.js`, `dev/score-scale-check.mjs`.
+- **Tested:** on 57 reef fish and areas with crew catches from 2021 on that the scores had not seen, spots scoring 90 and up caught the fish on 53% of visits (1.8 times the usual), against 30% (1.6 times) before. The order of spots is about as good as before, not better. The cut-offs are judgment calls checked on those catches. Trolled and inshore fish could not be tested. A second checker re-tested it. Details: [docs/SCORING.md](docs/SCORING.md#how-high-a-score-can-go).
+- **Why:** Samuel (Dec 24, voice): "it needs to be harder to get hundreds and high 90s", "a 100 sounds like it's a guarantee", and "it doesn't matter if you have to go out far or not".
 
 ### 6:18 AM — No cobia in the Halifax River or Lake Worth Lagoon, and 21 fish advice lines corrected ([#157](https://github.com/samhawkins29/hotspot-fishing-map/pull/157))
 
