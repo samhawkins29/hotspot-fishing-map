@@ -25,6 +25,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 9:25 PM — Gulf Stream no longer goes missing off Jacksonville ([#142](https://github.com/samhawkins29/hotspot-fishing-map/pull/142))
+
+- **What:** On days NOAA's satellite currents lose the Gulf Stream off north Florida, the layer is drawn from NOAA's ocean model instead, the same one the Currents layer uses. The tapped card says when that is so.
+- **Why:** A back-check of every layer (Dec 25) found the Gulf Stream layer on but empty north of Cape Canaveral, while the Currents layer had 3.6 kt off Jacksonville. Where both had the stream that day, off southeast Florida, their west edges were within 5 nm.
+
 ### 9:20 PM — Easier screens on a moving boat: rules, rigs, man overboard, text size ([#132](https://github.com/samhawkins29/hotspot-fishing-map/pull/132))
 
 - **What:** While GPS is on, a big red **Man overboard** button sits on the map (it was two taps away in Tools). When it runs, every other card leaves the screen and what to do comes first in large type. The time and place stay in sight after OK, a second tap asks before it changes anything, a reload brings it back, and a dragging anchor no longer covers it. **Fishing rules** opens with "Can I keep it?": pick a fish and see its rules for the water on screen, instead of a page-long paragraph; nothing was removed, the rest is under "See more". **Rigs** opens as a short list of groups instead of 98 rigs in a row. Switches in Tools and Settings say OFF as well as ON. "I agree" is in sight without scrolling on a phone, and it is asked once, then again only when the terms change (it was every day; Samuel's call, Dec 25). "Fishing aid only. Not for navigation." is now on the weather line you see each day and on the Weather and tides card. That line now also shows when no forecast is saved, and says so. You can enlarge any sheet with two fingers, and in Chrome on Android the app follows the phone's own text size. Every sheet closes with Escape and works with a screen reader. New `js/a11y.js`, `js/rules-sheet.js`, `css/screens.css`, `dev/ui-check.mjs`, [docs/UI-CHECK.md](docs/UI-CHECK.md). SW v115-screens-1.
