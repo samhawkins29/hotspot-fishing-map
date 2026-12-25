@@ -9152,7 +9152,7 @@
     "fwc_duval_guide",
     "oe_pulley2014",
     "usgs_groupers_edge",
-    "fwc_redtide2005",
+    "sedar61_redtide",
     "crosscheck_r1",
     "sedar42_dw04"
    ],
@@ -30082,6 +30082,12 @@
    "id": "fwc_redtide2005",
    "citation": "FWC: 2005 offshore red tide associated mortalities",
    "url": "https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/",
+   "type": "agency"
+  },
+  {
+   "id": "sedar61_redtide",
+   "citation": "SEDAR61-WP-06: index of red tide mortality on red grouper in the eastern Gulf (Chagaris and Sinnickson 2018)",
+   "url": "https://sedarweb.org/documents/sedar-61-wp-06-an-index-of-red-tide-mortality-on-red-grouper-in-the-eastern-gulf-of-mexico",
    "type": "agency"
   },
   {

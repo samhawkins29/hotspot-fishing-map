@@ -56,25 +56,25 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
-- A captain catches them on live shrimp on a jig head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Jig head and shrimp (reef). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C)
+- Rigs: Knocker rig (light), Jig head and shrimp (reef). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 
 ### Bait and lures
 
-- Bait: Fresh shrimp tails, Live shrimp, Small crabs. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C)
+- Bait: Fresh shrimp tails, Live shrimp, Small crabs. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 
 ### How to fish it
 
-- Sep-Oct. BIGBEND: Live shrimp on the bottom in 18-25 ft in fall. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Sep-Oct. BIGBEND: Live shrimp on the sand around rock, in 18-25 ft in fall. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
-- KEYS: Mostly speared on 40-50 ft reefs, and rarely hooked, a forum diver says. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
+- Dec-Mar. KEYS: Chum with shrimp over sea fans and sand in 25-35 ft, wait 15 minutes, then drop a fresh shrimp tail on a non-stainless circle hook. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- KEYS: Most here are speared, a forum diver says, so expect few on a hook. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
 - Tip, SW: Troll deep plugs 5-6 mph in 50-60 ft. ([GROUPERMVP](https://www.youtube.com/watch?v=Bppww3AXaIA) C)
-- Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C)
+- Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Circle hook with shrimp: required on the Gulf side and north of 28° N, and the safe choice everywhere. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 
 ### Best light, tide and moon
 
@@ -173,7 +173,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Jan, Feb, Mar, Apr, May, Jun, Nov, Dec |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Jig head and shrimp (reef); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Knocker rig (light), Jig head and shrimp (reef); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -227,6 +227,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 0, 'opt_min': 10, 'opt_max': 100, 'max': 250} -> {'min': 0, 'opt_min': 15, 'opt_max': 120, 'max': 250}; depth_ft_by_region set
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.58; Keys 0.35 -> 0.54. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Jan 1, Feb 1, Mar 0.5, Apr 0.5, May 0.5, Jun 0.5, Jul 0.5, Aug 0.5, Sep 0.5, Oct 0.5, Nov 1, Dec 1. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Rig is a knocker rig, or a jig head with a circle hook. Why: FWC's reef fish hook rule calls for circle hooks with natural bait in the Gulf and north of 28° N, and doesn't mention jig heads, so this is the safe reading.
 
 ## Where the data lives
 

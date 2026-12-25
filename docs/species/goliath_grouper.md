@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Young ones live in mangroves near oyster bars. Grown ones hold their own spot by a wreck, ledge or cave. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/goliath-grouper/) B)
-- Wrecks, bridges and caves. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Wrecks, bridges and caves. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and ledges; spots near mapped structure score higher. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
 
 ### Depth
@@ -41,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Lobster and crabs first, then slow fish. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Lobster and crabs first, then slow fish. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - Mostly crabs and other slow bottom animals, and fish. ([FWC](https://www.myfwc.com/Goliath) A)
 
 ### Stays put or follows
