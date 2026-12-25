@@ -457,6 +457,10 @@ async function sharpFile(req, event) {
   // the area download (js/offline.js) saves it itself and has its own time limit
   if (req.cache === 'no-store') return fetch(req.url, { cache: 'no-store', signal: req.signal }).catch(() => new Response('', { status: 504 }));
   const older = await olderPiece(chartPlace(req.url));
+  if (req.headers.has('range')) { // js/chart-tilefiles.js wants only the pieces on screen, and asks for the whole file afterwards
+    const stop = new AbortController(), wait = setTimeout(() => stop.abort(), older ? NET_WAIT_MS : NET_GIVE_UP_MS);
+    try { const res = await fetch(req, { signal: stop.signal }); return res.ok ? res : older || res; } catch { return older || new Response('', { status: 504 }); } finally { clearTimeout(wait); }
+  }
   // no answer at all: give up soon. Once it is coming, the big files (1.6 MB) get time on a slow signal
   const ctrl = new AbortController();
   let timer = setTimeout(() => ctrl.abort(), older ? NET_WAIT_MS : NET_GIVE_UP_MS);
@@ -482,8 +486,11 @@ async function olderPiece(place) {
   return null;
 }
 async function saveSharp(url, res) {
+  // a wifi login page also answers "200 OK": keep only what the name promises (it starts with the SHA-1 of what is inside)
+  const buf = await res.arrayBuffer(), sum = new Uint8Array(await crypto.subtle.digest('SHA-1', buf));
+  if (!url.includes(`.${[...sum.slice(0, 4)].map((x) => x.toString(16).padStart(2, '0')).join('')}.`)) return;
   const c = await caches.open(SHARP);
-  await c.put(url, res);
+  await c.put(url, new Response(buf, { headers: { 'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream' } }));
   for (const k of await c.keys()) if (k.url !== url && k.url.startsWith(chartPlace(url))) await c.delete(k); // the one it replaces
   await trimCache(c, MAX_SHARP_FILES, /\/(0-0-0|zones)\./); // the whole-state piece and the zone notes always stay
 }
