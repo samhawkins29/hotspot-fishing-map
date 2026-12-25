@@ -33,6 +33,7 @@ FILES = {  # own files: when they were built
     "data/sat/outlook_latest.json": (48, "Long-range wind and seas"),
     "data/sat/bottom_latest.json": (48, "Bottom temperature"),
     "data/fish-rules.json": (72, "Fishing rules (FWC and NOAA)"),
+    "data/chart/index.json": (240, "Sharp chart (weekly, see the last run of chart.yml)"),
 }
 
 
@@ -62,7 +63,8 @@ def overdue(get, now):
             look(label, limit, max(times)) if times else bad.append((label, "missing from the site"))
     for path, (limit, label) in FILES.items():
         try:
-            look(label, limit, parse(get(path)["generated"]))
+            d = get(path)
+            look(label, limit, parse(d.get("generated") or d["made"]))
         except Exception as e:  # noqa: BLE001
             bad.append((label, f"could not be read: {e}"))
     return bad
