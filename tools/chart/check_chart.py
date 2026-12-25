@@ -314,7 +314,9 @@ def main():
     for v in expect.values():
         for e in v:
             x, y = merc(e[3], e[4])
-            tiles[(int(x * 2 ** Z), int(y * 2 ** Z))].add(e[0])
+            r = 3 / 40075016 / math.cos(math.radians(e[4]))  # beside a tile's edge it may be drawn from the next tile
+            for i, j in ((-r, -r), (-r, r), (r, -r), (r, r)):
+                tiles[(int((x + i) * 2 ** Z), int((y + j) * 2 ** Z))].add(e[0])
     got = defaultdict(list)
     for (x, y) in tiles:
         for lay, feats in chart.tile(Z, x, y).items():
