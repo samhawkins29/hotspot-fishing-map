@@ -19,6 +19,7 @@ import { loadBite } from './fishguide.js';
 import { placeName } from './ramps.js';
 import { distNM } from './ramps-engine.js';
 import { formatLatLon } from './geo.js';
+import { initFishWater } from './fish-water.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
@@ -34,6 +35,11 @@ const TAP_PX = 30; // a finger this close to a numbered stop means that stop
 const DEFAULT_BACK = 15 * 60; // 3 PM, the float plan's default too
 const RAMP_NEAR_NM = 15;
 const MOVED_NM = 3;           // a newer pick this far off is worth a word
+const RUNS = [5, 10, 20, 30, 50, 75]; // "How far will you run?", nautical miles one way from the inlet
+const BETTER = 10;            // points: a spot past your limit has to beat the one inside it by this much to be worth a word
+const GOOD = 60;              // a spot scoring this inside your limit is good enough: nothing to say
+const NEAR_NM = 10;           // a run this short stays about where the near-shore boat counts are from
+const INLET_FT = 30;          // about how deep it is just outside an inlet
 const AHEAD = 7;              // days offered in the forecast row
 
 let longTrip = null;
@@ -52,7 +58,7 @@ const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); retur
 
 export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, hide, show }) {
   let bite = null, ramps = null, forecast = null, outlook = null, tides = null, wind = null;
-  let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '';
+  let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null;
 
   const day = () => { const t = getTrip(); t.day ||= {}; t.day.mins ||= {}; t.day.spots ||= {}; return t.day; };
   const month = () => Number(getTrip().date.split('-')[1]);
@@ -86,7 +92,12 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
 
   // ---- working it out ----
-  const limitNm = () => { const u = usableNm(); return u == null ? null : Math.max(0, u / 2 - dockNm().nm); };
+  /** How far you said you'll run, one way from the inlet, or null for any distance. */
+  const runPick = () => (RUNS.includes(day().run) ? day().run : null);
+  const boatLimit = () => { const u = usableNm(); return u == null ? null : Math.max(0, u / 2 - dockNm().nm); };
+  /** The farthest a spot may be from the inlet: your boat's range or the run you picked, whichever is shorter. */
+  const limitNm = () => { const all = [boatLimit(), runPick()].filter((v) => v != null); return all.length ? Math.min(...all) : null; };
+  const pickLimits = () => runPick() != null && limitNm() === runPick();
   const spotKey = () => [inlet().id, month(), Math.round(limitNm() ?? -1)].join('|');
   const placeOf = (s) => placeName(s, inlet());
   const stops = () => getTrip().fish.map((id) => ({ id, s: day().spots[id] })).filter((x) => x.s);
@@ -96,8 +107,11 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     // another inlet or other fish: never leave the old day on the screen while the new one is worked out
     if (plan && planFor !== what) { plan = null; busy = true; redraw(); }
     planFor = what;
-    [bite, ramps, forecast, outlook, tides, wind] = await Promise.all([loadBite(), load('data/ramps.json', Infinity),
-      load('data/sat/forecast_latest.json'), load('data/sat/outlook_latest.json'), load('data/sat/tides_latest.json'), load('data/sat/wind_latest.json')]);
+    let best, waters;
+    [bite, ramps, forecast, outlook, tides, wind, best, waters] = await Promise.all([loadBite(), load('data/ramps.json', Infinity),
+      load('data/sat/forecast_latest.json'), load('data/sat/outlook_latest.json'), load('data/sat/tides_latest.json'), load('data/sat/wind_latest.json'),
+      load('data/fish-best-water.json', Infinity), load('data/fish-waters.json', Infinity)]);
+    water ||= best && data().rules ? initFishWater({ facts: best, rules: data().rules, waters }) : null;
     if (my !== seq) return;
     if (!t.fish.length) { rows = plan = null; busy = false; redraw(); return; }
     const hs = hotspots();
@@ -222,10 +236,45 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   // ---- step 2: the spot of each stop ----
   const noteHTML = () => (note ? `<p class="dp-note" role="status">${esc(note)}</p>` : '');
   const pickBtn = (id) => `<button type="button" class="tp-btn" data-dp-map="${esc(id)}">Pick on the map</button>`;
+  const mins = (v) => { const kn = loadBoat().cruiseKn; return kn ? span(Math.round((v / kn) * 60 / 5) * 5 || 5) : ''; };
+  /** Is this spot the wrong water for the fish (too close in, too far out, too shallow, too deep)? */
+  const wrongFor = (id, s) => { const w = water?.waterNote({ id, area: s.region, month: month(), spots: [s] }); return !!w && w.kind !== 'ok'; };
+  /** Step 1: how far you want to run. */
+  function runHTML() {
+    const on = runPick();
+    return `<label class="tp-field"><span>How far will you run?</span><select class="vw-name" data-dp-run><option value="">Any distance</option>${RUNS.map((v) =>
+      `<option value="${v}"${v === on ? ' selected' : ''}>${v} nm${mins(v) ? ` (${mins(v)})` : ''}</option>`).join('')}</select></label>`;
+  }
+  /** A fish that isn't realistic inside the run you picked: { text, more } or null. Only from an answer for this very inlet, month and run. */
+  function shortRun(id) {
+    const r = pickLimits() && computed.startsWith(`${spotKey()}|`) ? rows?.get(id) : null, best = r?.spots[0];
+    if (!r?.far) return null;
+    const run = runPick(), where = `within ${run} nm of ${plain(inlet().name)}`, at = (v) => `${nm(v)}${mins(v) ? ` (${mins(v)})` : ''}`;
+    if (!best) { // nothing at all inside it: what boats close in caught, when that is about the water you'd fish
+      const i = start(), w = run <= NEAR_NM && water?.waterNote({ id, area: getTrip().region, month: month(), spots: [{ lat: i.lat, lon: i.lon, depth: INLET_FT }] });
+      return { text: `${name(id)} isn't realistic ${where}. ${r.far.run - r.pastNm < 5 ? `Plan on running about ${at(r.far.run)}.` : `The nearest fair water is about ${at(r.pastNm)} out, the best about ${at(r.far.run)}.`}`,
+        more: w && w.kind === 'close' ? `${w.text} ${w.more}` : '' };
+    }
+    const w = water?.waterNote({ id, area: best.region, month: month(), spots: r.spots }), top = Math.max(r.top.score, best.score);
+    const bad = ['close', 'shallow'].includes(w?.kind);
+    if (r.far.score - top < BETTER || (!bad && top >= GOOD)) return null;
+    return { text: w?.kind === 'ok' ? `${cap(where)} ${w.text.charAt(0).toLowerCase()}${w.text.slice(1)} Our best-scoring water is about ${at(r.far.run)} out.` : `${name(id)} ${bad ? 'isn\'t realistic' : 'is a long shot'} ${where}. Better water is about ${at(r.far.run)} out.`,
+      more: [w?.kind === 'ok' ? '' : w?.text, w?.more, `Best score ${where}: ${Math.round(top)} of 100. Farther out: ${r.far.score}.`].filter(Boolean).join(' ') };
+  }
+  /** Step 1: what your run rules out, one line a fish, the reason under See more. */
+  function shortRunHTML(fits) {
+    const out = getTrip().fish.map((id) => ({ id, s: shortRun(id) })).filter((x) => x.s);
+    const chips = fits.length && pickLimits() ? `<p>Better within ${runPick()} nm:</p><div class="rp-fishes">${fits.join('')}</div>` : '';
+    if (!out.length) return getTrip().fish.length || !chips ? '' : `<div class="tp-left">${chips}</div>`;
+    const more = out.filter((x) => x.s.more).map((x) => `<p>${out.length > 1 ? `<b>${esc(name(x.id))}:</b> ` : ''}${esc(x.s.more)}</p>`).join('');
+    return `<div class="tp-left" role="status">${out.map((x) => `<p><b>${esc(x.s.text)}</b></p>`).join('')}
+      ${chips}
+      ${more ? seeMore('run', 'See more', more) : ''}</div>`;
+  }
   /** A fish with no good spot in reach: why, and a way to pick one yourself. */
   function noSpotHTML(id) {
-    const r = rows.get(id), port = plain(inlet().name);
-    const why = r?.pastNm != null ? `The nearest good spot is about ${nm(r.pastNm)} out, too far for your boat's range from ${esc(port)}.` : `No good spot in reach of ${esc(port)} this month.`;
+    const r = rows.get(id), port = plain(inlet().name), short = shortRun(id);
+    const why = short ? esc(short.text) : r?.pastNm != null ? `The nearest good spot is about ${nm(r.pastNm)} out, too far for your boat's range from ${esc(port)}.` : `No good spot in reach of ${esc(port)} this month.`;
     return `<section class="tp-fish"><h3>${esc(name(id))}</h3><p>${why} Try another fish, or pick a spot yourself.</p><div class="tp-actions">${pickBtn(id)}</div></section>`;
   }
   const newerSpot = (id, s) => {
@@ -424,6 +473,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   function changeEv(e) {
     const el = e.target;
     if (el.dataset?.dpTime) { day()[el.dataset.dpTime] = el.value || null; settle(); return true; }
+    if ('dpRun' in (el.dataset || {})) { day().run = Number(el.value) || null; change(); return true; }
     if (el.dataset?.dpBoat) {
       const k = el.dataset.dpBoat, was = limitNm();
       saveBoat({ [k]: k === 'rangeOn' ? el.checked : el.value });
@@ -534,7 +584,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
 
   return {
-    compute, fitFish, tapStop, dayHTML, boatHTML, click, change: changeEv, inlet, nearRamps, fromName, limitNm,
+    compute, fitFish, tapStop, dayHTML, boatHTML, click, change: changeEv, runHTML, shortRunHTML, wrongFor, inlet, nearRamps, fromName, limitNm,
     setNote(s) { note = s; },
     /** Trip prep was opened: put the map bar away. */
     opened() { bar.hidden = true; clearStops(); },

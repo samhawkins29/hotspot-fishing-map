@@ -5,7 +5,7 @@ triggerfish or cobia, what to do when it's slow, a range check, and all of it se
 
 | Step | What you do |
 |---|---|
-| 1 Fish | Day, inlet, kind of trip. The fish are picked for you; tap to swap, up to 4. Folded: boat speed, range and ramp; saved days |
+| 1 Fish | Day, inlet, how far you'll run, kind of trip. The fish are picked for you; tap to swap, up to 4. Folded: boat speed, range and ramp; saved days |
 | 2 My day | Forecast and call for that date, times, and one card per stop. **See more** on a stop: how to catch it, why this spot, "If it's slow", other good spots, **Pick on the map**, a trolling line, more or less time |
 | 3 Get ready | Float plan, checklist, maps, pack list, gear per fish ([TRIP-PREP.md](TRIP-PREP.md)) |
 
@@ -17,6 +17,9 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 - **Spots** use the map's own scores and closed areas for that month. The best score in reach wins, and within 3 points (about equal) the shorter run does (`js/close-calls.js`).
   The map's zoom doesn't matter: it looks at all the water a boat can reach from the inlet. When our own pick scores under 75, the stop says nothing very good is in reach.
   The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
+- **How far will you run?** (step 1, any distance until you pick): miles one way from the inlet, with minutes once your cruising speed is set. It works with the range check: the shorter one
+  counts. A fish with nothing in reach "isn't realistic", one whose best spot inside scores under 60 and at least 10 below the water past it "is a long shot", with how far the better water is and up to four open
+  fish that do fit (`shortRun()`). The 60 and the 10 are our choice. The reason is under See more ([wrong water](SCORING.md#wrong-water-for-this-fish)).
 - **Fish that fit one trip**: the fish we pick are the best scores that fit together: up to three, an hour or more at each, and at least as much
   fishing as running. On an offshore trip the big fish always stays; if it alone is mostly running, others join only when they add 15 minutes of
   running or less. The hour and the 15 minutes are our choice, no source gives one (`fitStops()`). Fish you pick are never dropped. A day
