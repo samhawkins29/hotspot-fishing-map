@@ -20,6 +20,9 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails
     ok(JSON.stringify(by(all, id)) === JSON.stringify(by(least, id)), `${id}: stays with every detail switched off`);
   }
   ok(JSON.stringify(by(all, 'encm-depth').layout['symbol-sort-key']) === '["get","ft"]', 'depth numbers: the shallowest is placed first');
+  // US waters (IALA region B): CATLAM 1 green can, 2 red nun, 3 green over red can, 4 red over green nun
+  const icon = JSON.stringify(by(all, 'encm-buoy').layout['icon-image']);
+  ok(icon.includes('["get","CATLAM"],3]],"sc-can-GR"') && icon.includes('["get","CATLAM"],4]],"sc-nun-RG"'), 'marks where channels split: can with green on top, nun with red on top');
   const ids = all.map((l) => l.id);
   ok(new Set(ids).size === ids.length && !unlisted(ids).length, 'every chart layer has its place in the drawing order');
   const o = sortStack([...STACK.flatMap(([, x]) => x), ...ids]), at = (id) => o.indexOf(id);

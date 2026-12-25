@@ -14,6 +14,7 @@ It is a choice next to **NOAA chart**, which stays the default until Samuel says
   charts have one area for everything from 0 to 60 ft; it gets a middle blue.
 - **Dangers, buoys and lights can't be switched off** and never give way to other marks or words. They sit on top of water temperature and
   hot spot colors. From far out (below zoom 7) they are left off, as they would only be a carpet of dots.
+- **Nothing blinks out**: a danger, buoy or light on the wider chart stays until the detailed chart shows its own.
 - **Depth numbers**: when two would collide the shallower one is kept. Under 7 ft is red.
 - **Switches** (Maps menu): depth numbers, zones and rules, names and bottom type. With zones off, a tap still tells you what you are in.
 - **Tap** anything: "On the chart here" says in plain words what it is, its least depth, and which zones you are inside.

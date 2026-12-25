@@ -46,7 +46,7 @@ SERVICES = {'overview': 1, 'general': 2, 'coastal': 3, 'approach': 4, 'harbour':
 TAKEOVER = {1: 0, 2: 4, 3: 7, 4: 9, 5: 11, 6: 13}   # band -> map zoom it takes over at
 MAXZOOM = 13
 M2FT = 1 / 0.3048
-SAME_THING_M = {'snd': 2500, 'haz': 400, 'aid': 400}  # how far apart the same thing may be on two charts
+SAME_THING_M = {'snd': 2500, 'haz': 500, 'aid': 500}  # how far apart the same thing may be on two charts
 DEPTH_STEPS = (0, 6, 12, 18, 30, 60, 120, 300, 600)   # feet; dz = how many of these the shallow end reaches
 CHARTED_FT = (3, 6, 10, 12, 18, 24, 30, 36, 60, 90, 120, 150, 180, 240, 300, 360, 600, 900, 1200, 1500, 1800, 2400, 3000)
 
@@ -231,25 +231,52 @@ def one_mark(items):
 
 
 def clip_job(args):
-    (out, cls), items, cover = args
-    return (out, cls), [r for it in items for r in pieces(out, cls, *it, cover)]
+    (out, cls), items, cover, starts = args
+    return (out, cls), [r for it in items for r in pieces(out, cls, *it, cover, starts)]
 
 
 KIND = {'Polygon': 'Polygon', 'MultiPolygon': 'Polygon', 'LineString': 'LineString', 'MultiLineString': 'LineString', 'Point': 'Point', 'MultiPoint': 'Point'}
 
 
-def pieces(out, cls, band, g, p, cover):
+def start_zoom(out, band, g, p):
+    """The zoom a danger, line or area on one chart appears at."""
+    return max(TAKEOVER[band], scale_zoom(p.get('SCAMIN'), (g.bounds[1] + g.bounds[3]) / 2, 1 if out in ('haz', 'haza', 'hazl') else 0))
+
+
+def danger_starts(data):
+    """What the detailed charts have for dangers and from which zoom: {band: (areas and lines, points)}, each (tree, zooms)."""
+    found = defaultdict(lambda: ([], []))
+    for (out, _), items in data.items():
+        if out in ('haz', 'haza', 'hazl'):
+            for band, g, p in items:
+                found[band][out == 'haz'].append((g, start_zoom(out, band, g, p)))
+    return {b: [(STRtree([g for g, _ in v]), np.array([z for _, z in v])) for v in both if v] for b, both in found.items()}
+
+
+def hold_until(g, band, starts):
+    """A danger area or line stays until the detailed chart shows its own one there, as point_zooms() does for points."""
+    near = SAME_THING_M['haz'] / 111320
+    for tree, zooms in starts.get(band, []):
+        hit = tree.query(g, 'dwithin', near)
+        if len(hit):
+            return int(zooms[hit].max())
+    return 0
+
+
+def pieces(out, cls, band, g, p, cover, starts):
     """[(geom, minzoom, maxzoom or None, props)]: cut where a more detailed chart takes over."""
     start, res, rest = TAKEOVER[band], [], g
-    lat = (g.bounds[1] + g.bounds[3]) / 2
     if out in ('line', 'hazl', 'zline', 'botl', 'haza', 'bota', 'built', 'name', 'mark', 'bot', 'zpt'):
-        start = max(start, scale_zoom(p.get('SCAMIN'), lat, 1 if out in ('haza', 'hazl') else 0))
+        start = start_zoom(out, band, g, p)
     for b in sorted(c for c in cover if c > band):
         if not rest.intersects(cover[b]):
             continue
         inside = rest.intersection(cover[b])
-        if TAKEOVER[b] - 1 >= start:
-            res.append((inside, start, TAKEOVER[b] - 1, p))
+        last = TAKEOVER[b] - 1
+        if out in ('haza', 'hazl') and not inside.is_empty:
+            last = max(last, hold_until(inside, b, starts) - 1)
+        if last >= start:
+            res.append((inside, start, last, p))
         rest = rest.difference(cover[b])
         if rest.is_empty:
             break
@@ -263,7 +290,7 @@ def pieces(out, cls, band, g, p, cover):
     return ok
 
 
-def point_zooms(items, cover, within_m):
+def point_zooms(items, cover, within_m, starts=None):
     """Points: [(band, geom, props, own zoom)] -> [(geom, minzoom, maxzoom, props)].
     Where a detailed chart takes over, the coarser chart's point stays until the detailed chart's nearest one shows."""
     by_band = defaultdict(list)
@@ -275,16 +302,18 @@ def point_zooms(items, cover, within_m):
         mz, last = max(TAKEOVER[band], mz), None
         for b in sorted(c for c in cover if c > band):
             if cover[b].covers(g):
-                last = TAKEOVER[b] - 1
+                last, same = TAKEOVER[b] - 1, False
                 if b in trees:
                     tree, v = trees[b]
                     k = tree.nearest(g)
                     o = v[int(k)]
                     d = math.hypot((o[1].x - g.x) * math.cos(math.radians(g.y)), o[1].y - g.y) * 111320
                     if d <= within_m:
-                        last = max(last, max(TAKEOVER[b], o[3]) - 1)
+                        last, same = max(last, max(TAKEOVER[b], o[3]) - 1), True
                     else:
                         orphans += 1
+                if starts and not same:  # the detailed chart may call the same danger something else
+                    last = max(last, hold_until(g, b, starts) - 1)
                 break
         if last is None or last >= mz:
             out.append((g, mz, last, p))
@@ -431,8 +460,9 @@ def main():
                 pts[('haz', cls)].append((band, g.representative_point(), q, scale_zoom(p.get('SCAMIN'), g.centroid.y, 1)))
     marks = one_mark([(cls, it) for (out, cls), items in data.items() if out == 'aid' for it in items])
     pts[('aid', 'aid')] = [(band, g, q, scale_zoom(sc, g.y, 1)) for band, g, q, sc in marks]
+    starts = danger_starts(data)
     for (out, cls), items in pts.items():
-        done, orphans = point_zooms(items, cover, SAME_THING_M[out])
+        done, orphans = point_zooms(items, cover, SAME_THING_M[out], starts if out == 'haz' else None)
         for geom, lo, hi, p in done:
             write(files, work, out, geom, lo, hi, p)
         report[f'{out}.{cls}'] = {'noaa': dict(Counter(i[0] for i in items)), 'only on the coarser chart': orphans}
@@ -456,7 +486,7 @@ def main():
             if out in ('aid', 'haz', 'snd', 'zone'):
                 continue
             for i in range(0, len(items), 1500):
-                jobs.append(((out, cls), items[i:i + 1500], cover))
+                jobs.append(((out, cls), items[i:i + 1500], cover, starts if out in ('haza', 'hazl') else {}))
             report[f'{out}.{cls}'] = {'noaa': dict(Counter(i[0] for i in items))}
         for (out, cls), res in pool.imap_unordered(clip_job, jobs):
             for geom, lo, hi, p in res:

@@ -76,6 +76,8 @@ export function addChartSymbols(map, look) {
     g.globalCompositeOperation = 'source-over'; g.strokeStyle = rim; g.lineWidth = 1.1 * k; g.stroke();
   };
   for (const s of Object.keys(shape)) for (const [c, hex] of Object.entries(MARK_COLORS)) make(`sc-${s}-${c}`, 18, 18, (g) => paint(g, s, hex));
+  make('sc-can-GR', 18, 18, (g) => paint(g, 'can', MARK_COLORS.G, () => { g.fillStyle = MARK_COLORS.R; g.fillRect(0, 7.2, 18, 3.6); }));
+  make('sc-nun-RG', 18, 18, (g) => paint(g, 'nun', MARK_COLORS.R, () => { g.fillStyle = MARK_COLORS.G; g.fillRect(0, 7.6, 18, 3.6); }));
   make('sc-ball-RW', 18, 18, (g) => paint(g, 'ball', '#fff', () => { g.fillStyle = MARK_COLORS.R; g.fillRect(4, 0, 3.4, 18); g.fillRect(10.6, 0, 3.4, 18); }));
   make('sc-ball-KR', 18, 18, (g) => paint(g, 'ball', MARK_COLORS.K, () => { g.fillStyle = MARK_COLORS.R; g.fillRect(0, 7, 18, 4); }));
   // a light: a small flare up to the right, in the light's color
@@ -105,10 +107,12 @@ export function addChartSymbols(map, look) {
 
 const colorOf = ['slice', ['to-string', ['coalesce', ['get', 'COLOUR'], '']], 0, 2];
 const MARK_COLOR = ['match', colorOf, ['3', '3,'], 'R', ['4', '4,'], 'G', ['1', '1,'], 'W', ['2', '2,'], 'K', '11', 'O', ['6', '6,'], 'Y', 'W']; // white when NOAA gives no color
-const side = (r, g, other) => ['match', ['coalesce', ['get', 'CATLAM'], 0], [2, 3], r, [1, 4], g, other];
+const side = (r, g, other) => ['match', ['coalesce', ['get', 'CATLAM'], 0], 2, r, 1, g, other];
 const MARK_ICON = ['case',
   C(['boysaw', 'bcnsaw']), 'sc-ball-RW',
   C(['boyisd', 'bcnisd']), 'sc-ball-KR',
+  ['all', C(['boylat', 'bcnlat']), ['==', ['get', 'CATLAM'], 3]], 'sc-can-GR', // where channels split: the top band and the shape
+  ['all', C(['boylat', 'bcnlat']), ['==', ['get', 'CATLAM'], 4]], 'sc-nun-RG', // say which side the main channel's mark is
   C(['boylat', 'bcnlat']), ['concat', 'sc-', side('nun', 'can', 'ball'), '-', MARK_COLOR],
   C(['boyspp', 'litflt', 'boycar']), ['concat', 'sc-ball-', MARK_COLOR],
   C(['bcnspp', 'bcncar']), ['concat', 'sc-post-', MARK_COLOR],

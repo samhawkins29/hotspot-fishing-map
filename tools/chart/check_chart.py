@@ -6,12 +6,14 @@ Reads the finished files the way the app does and compares them with NOAA's raw 
 build_chart.py except the list of layers, so a mistake there shows up here.
 1. Every danger, buoy, beacon, light and depth number of the most detailed chart of its place is there at zoom 13,
    within 3 m, and its depth is never deeper than NOAA's.
-2. At random spots, the depth area, land and zones are the ones NOAA has there.
+2. Zooming in from chart to chart (zoom 8 to 16), no danger or mark goes away and comes back.
+3. At random spots, the depth area, land and zones are the ones NOAA has there.
 """
 import argparse
 import gzip
 import json
 import math
+import multiprocessing as mp
 import os
 import random
 import re
@@ -22,7 +24,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from scipy.spatial import cKDTree
 from shapely import STRtree, make_valid
-from shapely.geometry import Point, Polygon, shape
+from shapely.geometry import LineString, Point, Polygon, shape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from enc_layers import DRAWN  # noqa: E402
@@ -153,6 +155,64 @@ def merc(lon, lat):
     return (lon + 180) / 360, (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2
 
 
+DANGERS, BLINK_M = ('haz', 'haza', 'hazl'), 450
+
+
+def shown_near(job):
+    """For one tile zoom: which map zooms (as bits) show a danger / a mark within BLINK_M of each spot."""
+    folder, z, spots = job
+    chart, n = Chart(folder), 2 ** z
+    from shapely import points
+    res = {}
+    for kind, pts in spots.items():
+        P = points(pts)
+        r = BLINK_M / 40075016 / np.cos(np.radians(25))
+        tiles = {(int(x * n) + i, int(y * n) + j) for x, y in pts for i in (-1, 0, 1) for j in (-1, 0, 1)
+                 if (int((x + i * r) * n), int((y + j * r) * n)) == (int(x * n) + i, int(y * n) + j)}
+        geoms, bits = [], []
+        for x, y in tiles:
+            for lay, feats in chart.tile(z, x, y).items():
+                if lay not in (DANGERS if kind == 'danger' else ('aid',)):
+                    continue
+                for typ, parts, p in feats:
+                    lo, hi = p.get('mz', 0), p.get('xz', 30)
+                    b = sum(1 << k for k in ([z] if z < Z else range(Z, 17)) if lo <= k <= hi)
+                    for part in parts:
+                        ring = [((x + u) / n, (y + v) / n) for u, v in part]
+                        geoms.append(Polygon(ring) if typ == 3 and len(ring) > 2 else LineString(ring) if len(ring) > 1 else Point(ring[0]))
+                        bits.append(b)
+        out = np.zeros(len(pts), int)
+        if geoms:
+            i, j = STRtree(geoms).query(P, 'dwithin', r)
+            np.bitwise_or.at(out, i, np.array(bits)[j])
+        res[kind] = out
+    return res
+
+
+def blinks(folder, raw, best):
+    """Zooming in moves from chart to chart. A danger or mark that shows on the wider chart may not go away and come back."""
+    spots, what = {'danger': [], 'mark': []}, {'danger': [], 'mark': []}
+    for (out, cls), v in raw.items():
+        kind = 'danger' if out in DANGERS else 'mark' if out == 'aid' else None
+        for band, g, p in v if kind else []:
+            s = shape(g)
+            c = s if s.geom_type == 'Point' else s.interpolate(0.5, normalized=True) if 'Line' in s.geom_type else make_valid(s).representative_point()
+            if best(c.x, c.y)[0] > band:
+                spots[kind].append(merc(c.x, c.y))
+                what[kind].append((cls, band, round(c.x, 4), round(c.y, 4)))
+    with mp.Pool() as pool:
+        seen = pool.map(shown_near, [(folder, z, spots) for z in range(Z, 7, -1)], chunksize=1)
+    bad = 0
+    for kind, names in what.items():
+        total = np.bitwise_or.reduce([s[kind] for s in seen]) if names else []
+        # a gap: some zoom without it, between two that have it
+        gone = [(w, [k for k in range(8, 17) if not b >> k & 1 and b >> k and b & ((1 << k) - 1)]) for w, b in zip(names, total)]
+        gone = [g for g in gone if g[1]]
+        print(f'{kind}s of the wider charts: {len(names)}, {len(gone)} go away and come back while zooming', gone[:4])
+        bad += len(gone)
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('raw')
@@ -165,7 +225,7 @@ def main():
     for fn in filter(lambda f: f.endswith('.geojson'), os.listdir(a.raw)):
         service, name = fn[:-8].split('__')
         want = DRAWN.get(name, ('', ''))
-        if name != 'Coverage_area' and want[0] not in ('haz', 'aid', 'snd', 'water', 'land', 'zone', 'haza'):
+        if name != 'Coverage_area' and want[0] not in ('haz', 'aid', 'snd', 'water', 'land', 'zone', 'haza', 'hazl'):
             continue
         for f in json.load(open(os.path.join(a.raw, fn)))['features']:
             if not f['geometry']:
@@ -292,6 +352,7 @@ def main():
         dangers = noaa('haza')
         if dangers and {i[1] for i in dangers} - {p['c'] for p in at('haza')}:
             bad['danger area'] += 1
+    bad['blinks'] = blinks(a.chart, raw, best)
     print('checked', dict(done))
     if done['depth'] + done['land'] < 0.9 * a.samples:
         sys.exit('NOT RIGHT: NOAA data has neither depth nor land at many spots, so the download is not complete')
