@@ -1,11 +1,13 @@
 // Service worker: keeps the app and its data working offline.
-// Data files: network first, but if the network has not answered in NET_WAIT_MS and a saved copy exists,
-// the saved copy is used (weak signal offshore used to leave the map empty for a minute or more).
+// Data files that only change when we change them (reefs, depths, rules for scoring...): the saved copy at once, and
+// only files whose fingerprint changed are downloaded again (dataFile() below, data/files.json from the deploy).
+// Everything else (satellite, forecasts, FWC rules): network first, but if the network has not answered in NET_WAIT_MS
+// and a saved copy exists, the saved copy is used (weak signal offshore used to leave the map empty for a minute or more).
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
 // The deploy adds a code made from the app files to VERSION, e.g. 'v115-screens-1-3f9a2c41' (tools/stamp_sw.py).
-const VERSION = 'v117-advice-1';
+const VERSION = 'v118-rivers-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -13,6 +15,9 @@ const CHARTS = 'charts-v1'; // chart tiles viewed so far
 const MAX_CHART_TILES = 4000;
 const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (base map picker)
 const MAX_IMAGERY_TILES = 3000;
+const SHARP = 'sharp-v1';     // sharp chart files looked at so far (data/chart/); downloaded areas keep their own
+const MAX_SHARP_FILES = 500;
+const SHARP_GIVE_UP_MS = 180000; // a sharp chart file that has started to come: this long for all of it
 const NET_WAIT_MS = 3500;   // weak signal: use the saved copy after this long
 const NET_GIVE_UP_MS = 20000; // nothing saved and still no answer: give up so the app can say so
 const SHELL_GIVE_UP_MS = 60000; // an app file in an update that started and then hangs: ask again after this
@@ -36,6 +41,7 @@ const SHELL_FILES = [
   'js/relief.js',
   'js/map-ready.js',
   'js/chart-tiles.js',
+  'js/chart-sharp.js', 'js/chart-draw.js', 'js/chart-tilefiles.js', 'js/chart-explain.js',
   'js/calm.js',
   'js/raster.js',
   'js/basemap.js',
@@ -158,6 +164,7 @@ const CORE_DATA = [
   'data/fish-rules.json',
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
+  'data/salinity-zones.json',
   'data/reef-survey.json',
   'data/reef-fill.json',
   'data/food-web.json',
@@ -225,9 +232,16 @@ async function saveShell() {
   if (failed.length) throw new Error(`${failed.length} app files did not download; keeping the version that works`);
 }
 
+// A data file that hangs must not hold up the update.
+const getData = (u) => fetch(u, { cache: 'no-cache', signal: AbortSignal.timeout?.(SHELL_GIVE_UP_MS) });
+// An update downloads only the data files that changed since they were saved here.
 async function saveCoreData() {
   const data = await caches.open(DATA);
-  await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
+  await checkFiles({ force: true, refresh: false });
+  const core = CORE_DATA.map((u) => new URL(u, self.location.href).href);
+  await Promise.allSettled(core.map(async (u) => {
+    if (!await isCurrent(data, u)) await saveData(data, u, await getData(u));
+  }));
   await cacheWaterOutline(data);
 }
 
@@ -235,18 +249,17 @@ async function saveCoreData() {
 // rivers and lagoons look right offline anywhere in Florida.
 async function cacheWaterOutline(cache) {
   try {
-    const res = await fetch('data/water/index.json', { cache: 'reload' });
-    if (!res.ok) return;
-    const idx = await res.clone().json();
-    await cache.put('data/water/index.json', res);
-    const files = [idx.coarse?.f, ...idx.tiles.map((t) => t.f)].filter(Boolean).map((f) => 'data/water/' + f);
-    await Promise.allSettled(files.map((u) => cache.add(u)));
+    const at = (f) => new URL('data/water/' + f, self.location.href).href;
+    const get = async (u) => { if (!await isCurrent(cache, u)) await saveData(cache, u, await getData(u)); };
+    await get(at('index.json'));
+    const idx = await (await cache.match(at('index.json'))).json();
+    await Promise.allSettled([idx.coarse?.f, ...idx.tiles.map((t) => t.f)].filter(Boolean).map((f) => get(at(f))));
   } catch { /* optional: layers show unclipped without it */ }
 }
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = new Set([SHELL, DATA, SAT, CHARTS, IMAGERY]);
+    const keep = new Set([SHELL, DATA, SAT, CHARTS, SHARP, IMAGERY]);
     for (const k of await caches.keys()) if (!keep.has(k) && !k.startsWith('area-')) await caches.delete(k);
     await self.clients.claim();
   })());
@@ -274,15 +287,107 @@ self.addEventListener('fetch', (event) => {
     // cache: 'no-store' = js/satellite.js asking "is there anything newer?": only a live answer will do,
     // never the saved copy. The page saves the files itself once it has the whole set.
     if (req.cache === 'no-store') { event.respondWith(fetch(req.url, { cache: 'no-cache', signal: req.signal })); return; }
-    event.respondWith(networkFirst(req, SAT, event));
+    // cache: 'force-cache' = js/satellite.js opening with the set saved on this device; its live check follows
+    event.respondWith(req.cache === 'force-cache' ? savedFirst(req, SAT, event) : networkFirst(req, SAT, event));
+    return;
+  }
+  if (/\/data\/chart\/.+\.[0-9a-f]{8}\.(bin|json)$/.test(url.pathname)) {
+    event.respondWith(sharpFile(req, event));
     return;
   }
   if (url.pathname.includes('/data/')) {
-    event.respondWith(networkFirst(req, DATA, event));
+    event.respondWith(ALWAYS_ASK.test(url.pathname) ? networkFirst(req, DATA, event) : dataFile(req, event));
     return;
   }
   event.respondWith(appFile(req));
 });
+
+async function savedFirst(req, cacheName, event) {
+  return (await (await caches.open(cacheName)).match(req.url, { ignoreSearch: true })) || networkFirst(req, cacheName, event);
+}
+
+// ---------------------------------------------------------------------------
+// Data files that change only when we change them
+// ---------------------------------------------------------------------------
+// The site is published again every hour or so for new satellite pictures, and GitHub Pages then calls every file new.
+// Asking the network first meant downloading over 2 MB of reefs, depths and rules again on most opens, and waiting for
+// it. The deploy lists a fingerprint of each file (data/files.json, tools/data_files.py), so:
+//   - fingerprint matches the saved copy: use the saved copy, no network
+//   - it doesn't, or there is no list: network first, as for everything else
+//   - the list itself is looked at once per open, behind the map; files that changed are saved for next time
+// Closed areas and size, bag and season rules never take the short way.
+const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|closed-areas|regulations|files|chart\/index)\.json$/;
+// Relief pictures and depth tiles have a fingerprint in the name: a saved one is always right.
+const NAMED = /\/data\/(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
+const LIST = new URL('data/files.json', self.location.href).href;
+const SITE = new URL('./', self.location.href).href;
+const MARK = 'X-Fingerprint';
+const LIST_EVERY_MS = 10000;
+let list = null, listAt = 0, listJob = null; // { 'data/contours.json': '3f9a2c41d0', ... }
+const keyOf = (url) => decodeURIComponent(url.split('?')[0].slice(SITE.length));
+
+async function fingerprint(buf) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  return Array.from(h.subarray(0, 5), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+/** Save a data file with the fingerprint of what actually arrived (the site can be mid-switch, so never trust the list). */
+async function saveData(cache, url, res) {
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  const body = await res.arrayBuffer(), headers = new Headers(res.headers);
+  headers.delete('Content-Encoding'); headers.delete('Content-Length'); // the body here is already unpacked
+  headers.set(MARK, await fingerprint(body));
+  await cache.put(url.split('?')[0], new Response(body, { headers }));
+}
+/** Is the saved copy the one in the list? A copy saved before Dec 25 2026 has no mark yet: work it out once. */
+async function isCurrent(cache, url, hit) {
+  const want = list?.[keyOf(url)];
+  if (!want) return false;
+  hit ||= await cache.match(url, { ignoreSearch: true });
+  if (!hit) return false;
+  if (hit.headers.has(MARK)) return hit.headers.get(MARK) === want;
+  await saveData(cache, url, hit.clone());
+  return (await cache.match(url)).headers.get(MARK) === want;
+}
+async function loadList() {
+  if (!list) list = await (await caches.open(DATA)).match(LIST).then((r) => r?.json()).catch(() => null) || null;
+  return list;
+}
+/** Look at the site's list; when it changed, download the saved files that are out of date. */
+function checkFiles({ force = false, refresh = true } = {}) {
+  if (listJob) return force ? listJob.then(() => checkFiles({ force, refresh })) : listJob;
+  if (!force && Date.now() - listAt < LIST_EVERY_MS) return Promise.resolve();
+  listAt = Date.now();
+  listJob = (async () => {
+    const old = await loadList();
+    const res = await fetch(LIST, { cache: 'no-cache', signal: AbortSignal.timeout?.(NET_GIVE_UP_MS) });
+    const cache = await caches.open(DATA);
+    if (res.status === 404) { list = null; await cache.delete(LIST); return; } // a site without a list: network first
+    if (!res.ok) return;
+    const now = await res.clone().json();
+    await cache.put(LIST, res);
+    list = now;
+    if (!refresh || !old) return;
+    for (const f of Object.keys(now)) {
+      if (now[f] === old[f] || f.startsWith('data/sat/')) continue;
+      const url = SITE + f;
+      if (await cache.match(url)) await getData(url).then((r) => saveData(cache, url, r)).catch(() => {}); // asked for again when it is next used
+    }
+  })().catch(() => {}).finally(() => { listJob = null; });
+  return listJob;
+}
+
+async function dataFile(req, event) {
+  const cache = await caches.open(DATA);
+  if (NAMED.test(req.url)) return (await cache.match(req.url)) || networkFirst(req, DATA, event);
+  const known = await loadList();
+  // behind the map, and never before the files the map is waiting for
+  event.waitUntil(new Promise((r) => { setTimeout(r, 3000); }).then(() => checkFiles()));
+  if (known) {
+    const hit = await cache.match(req.url, { ignoreSearch: true });
+    if (hit && await isCurrent(cache, req.url, hit)) return hit;
+  }
+  return networkFirst(req, DATA, event);
+}
 
 // After one slow answer, the next requests use saved copies right away for a while (each one would
 // otherwise wait NET_WAIT_MS again), still refreshing them in the background.
@@ -293,7 +398,8 @@ async function networkFirst(req, cacheName, event) {
   const saved = async () => (await cache.match(req, { ignoreSearch: true })) || caches.match(req, { ignoreSearch: true });
   const started = Date.now();
   const net = fetch(req, { cache: 'no-cache' }).then((res) => {
-    if (res.ok) cache.put(req, res.clone()).catch(() => {}); // storage full: still return the data
+    // storage full: still return the data
+    if (res.ok) (cacheName === DATA ? saveData(cache, req.url, res.clone()) : cache.put(req, res.clone())).catch(() => {});
     if (Date.now() - started < NET_WAIT_MS) slowUntil = 0; // signal is back
     return res;
   });
@@ -339,6 +445,47 @@ async function appFile(req) {
     if (index) return index;
   }
   return new Response('Offline', { status: 503 });
+}
+
+// Sharp chart files have a hash of their contents in the name: a saved one is always right, so never ask the network for it.
+// No signal, and only the same place from before a chart update is saved: that one beats a hole in the chart. It is marked
+// X-Older-Chart (js/chart-tilefiles.js reads that), and never given to an area download, which would save it as the new one.
+const chartPlace = (url) => url.replace(/[0-9a-f]{8}\.(bin|json)$/, '');
+async function sharpFile(req, event) {
+  const hit = await caches.match(req.url);
+  if (hit) return hit;
+  // the area download (js/offline.js) saves it itself and has its own time limit
+  if (req.cache === 'no-store') return fetch(req.url, { cache: 'no-store', signal: req.signal }).catch(() => new Response('', { status: 504 }));
+  const older = await olderPiece(chartPlace(req.url));
+  // no answer at all: give up soon. Once it is coming, the big files (1.6 MB) get time on a slow signal
+  const ctrl = new AbortController();
+  let timer = setTimeout(() => ctrl.abort(), older ? NET_WAIT_MS : NET_GIVE_UP_MS);
+  try {
+    const res = await fetch(req.url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (res.ok) {
+      timer = setTimeout(() => ctrl.abort(), SHARP_GIVE_UP_MS);
+      const copy = res.clone();
+      event.waitUntil(saveSharp(req.url, copy).catch(() => {}).finally(() => clearTimeout(timer)));
+      return res;
+    }
+    if (res.status !== 404) return older || res;
+  } catch { clearTimeout(timer); /* no signal */ }
+  return older || new Response('', { status: 504 });
+}
+async function olderPiece(place) {
+  for (const name of await caches.keys()) {
+    if (name !== SHARP && !name.startsWith('area-')) continue;
+    const c = await caches.open(name), old = (await c.keys()).find((k) => k.url.startsWith(place));
+    if (old) return new Response(await (await c.match(old)).blob(), { headers: { 'X-Older-Chart': '1' } });
+  }
+  return null;
+}
+async function saveSharp(url, res) {
+  const c = await caches.open(SHARP);
+  await c.put(url, res);
+  for (const k of await c.keys()) if (k.url !== url && k.url.startsWith(chartPlace(url))) await c.delete(k); // the one it replaces
+  await trimCache(c, MAX_SHARP_FILES, /\/(0-0-0|zones)\./); // the whole-state piece and the zone notes always stay
 }
 
 // After a tile times out, tiles that aren't saved answer "not here" at once for a while: MapLibre asks for
@@ -419,11 +566,11 @@ async function chartTile(req, event, cacheName = CHARTS, max = MAX_CHART_TILES) 
 }
 
 let trimming = false;
-async function trimCache(cache, max) {
+async function trimCache(cache, max, keep) {
   if (trimming) return;
   trimming = true;
   try {
-    const keys = await cache.keys();
+    const keys = (await cache.keys()).filter((k) => !keep?.test(k.url));
     for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
   } finally {
     trimming = false;

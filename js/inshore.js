@@ -20,7 +20,7 @@ import { createInshoreModel, FEATURE_LABEL } from './inshore-model.js';
 import { compileClosedAreas, areaIndexAt, areaCloses, areaLabel } from './closed-areas.js';
 import { tideHTML } from './conditions.js';
 import { fishCardHTML, loadTackle } from './fishcard.js';
-import { renderMercator, showCanvas, makeLUT } from './raster.js';
+import { renderMercator, showCanvas, makeLUT, readTwice } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { TOP_SCORE, PRIME } from './score-scale.js';
 import { loadGuide, guideParts, catchLines } from './fishguide.js';
@@ -44,12 +44,14 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export async function initInshore(map, opts) {
   const { hotspots } = opts;
   const base = opts.base || 'data/';
-  const [index, R, rules, guide] = await Promise.all([
+  const [index, R, rules, guide, salt] = await Promise.all([
     fetch(base + 'inshore/index.json').then((r) => r.json()),
     fetch(base + 'inshore-rules.json').then((r) => r.json()),
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     loadGuide(base),
+    readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null), // fresh, mixed and salty water
   ]);
+  if (salt) rules.salt = salt;
   const C = compileRules(rules);
   // federal and sanctuary closed areas (e.g. Keys no-take zones, Dry Tortugas Research Natural Area):
   // no inshore hot spots for a fish the area closes, same as offshore

@@ -9,10 +9,12 @@ Offline badge). Checks: `node dev/offline-check.mjs`.
 | What | When it's saved | Where |
 |---|---|---|
 | App code, styles, fonts, icons (`SHELL_FILES`) | On install and every app update | `shell-<VERSION>` cache |
-| Core data (`CORE_DATA`: contours, land, reefs and wrecks, depth grid, rules, hot spot rules, ramps, tackle, Rig Book rigs, tips, guides, cobia band, satellite manifest, wind, tides) and the water outline | On install | `data-v1` |
+| Core data (`CORE_DATA`: contours, land, reefs and wrecks, depth grid, rules, hot spot rules, ramps, tackle, Rig Book rigs, tips, guides, cobia band, satellite manifest, wind, tides) and the water outline | On install; after that only the files that changed (below) | `data-v1` |
 | **Offline pack** (`PACK_STATIC` in `js/offline.js`): hard bottom, fish havens, ramp barriers, every guide in `data/guides/index.json`, every inshore tile in `data/inshore/index.json`, every fine depth tile in `data/bathy/index.json` (4 MB), the shaded relief pictures in `data/relief/index.json` except the closest-in level (15 MB) | A few seconds after the app opens with signal (also on a first visit, once the service worker takes over). Files already saved are skipped | `data-v1` |
 | Newest satellite files: latest SST + age (also draws the cloud gaps), fronts, breaks, Gulf Stream, chlorophyll edge, newest chlorophyll, weedlines, last 4 daily SST blends (hot spots use them), red tide, wind, tides, bottom temperature | Same time, again only when the data job has made new ones (`manifest.generated` changed) | `sat-v1` |
 | **Download this area**: NOAA chart tiles for the box, map zoom 5 to 12 (Normal) or 13 (Close-in) | When you press Download | `area-<id>` (one per area) |
+| The **sharp chart** for the box, all its zooms, instead of those tiles when that is the chart in use ([SHARP-CHART.md](SHARP-CHART.md)) | When you press Download; updates itself later | `area-<id>` |
+| Sharp chart pieces you look at | As you look | `sharp-v1` (500 max) |
 | Closest-in shaded relief pictures (level 14) in the box, usually under 2 MB | When you press Download, or as you look | `data-v1` |
 | All 7 days of every satellite product | When you press Download | `sat-v1` |
 | Chart tiles and photo tiles you look at | As you look | `charts-v1` (4,000 max), `imagery-v1` (3,000 max), oldest dropped first |
@@ -34,6 +36,39 @@ service worker finds a downloaded tile with a plain `caches.match()`.
 Size: about 13 KB per plain chart tile (measured Dec 2026), about 31 KB for the sharp ones phones and tablets use. A
 45 x 28 nm box off Mayport is about 435 tiles (5.4 MB plain, about 13 MB sharp) at Normal and about 1,700 tiles at Close-in. Boxes over 8,000 tiles are refused with a message.
 
+## Only what changed
+
+The site is published again about every hour for new satellite data, and GitHub Pages then marks **every** file as new, even
+ones that are the same byte for byte. Until Dec 25 2026 the app asked the network first for all its data, so most opens
+downloaded about 4.6 MB again and waited for it. Now:
+
+- The deploy writes `data/files.json`, a short fingerprint of every data file (`tools/data_files.py`, last thing done to
+  `_site/data`). Relief pictures and depth tiles are left out: their fingerprint is in their name.
+- `dataFile()` in `sw.js`: a saved copy whose fingerprint matches the list is used at once, with no network. If it doesn't
+  match, or the site has no list, it is network first as before.
+- The list is looked at 3 seconds after the app asks for data, behind the map. Saved files that changed are downloaded then
+  and used from the next open. An app update looks at the list first, so new code gets its new data.
+- **Always asked for, never taken the short way:** closed areas and size, bag and season rules (`ALWAYS_ASK`), and the satellite, wind and
+  forecast files.
+- Satellite pictures: the app opens with the set saved on the device and its true age, and the live check that follows
+  swaps in the newer one. Files in the new set that are the same as the saved ones are not downloaded again.
+- The big background pack starts nothing new while the app is opening, or while the map is moving or was just touched
+  (`calm()` in `js/offline.js`, held for a minute at most). Newest satellite files don't wait.
+
+`node dev/speed-check.mjs` counts the downloads after an update with nothing changed (must be none) and with one file changed.
+
+Measured Dec 25 2026, headless Chrome slowed to a quarter speed, 1 MB/s signal, 900 x 1280, satellite files unchanged.
+Time until the fish list and hot spots are ready:
+
+| | Before | After |
+|---|---|---|
+| First visit | 19.8 s | 9.2 s |
+| Opening again | 20.8 s | 6.8 s |
+| Opening after an hourly update | 21.3 s, 4.6 MB | 6.7 s, 0.3 MB |
+
+A real hourly update also brings the satellite files that changed. No GPU in that test, so it says nothing about how smooth
+the map moves on a tablet.
+
 ## App updates
 
 An update is all or nothing (`saveShell()` in `sw.js`). If even one app file doesn't come after three tries of up to a minute each, the browser
@@ -48,7 +83,7 @@ Check: `node dev/update-check.mjs`. On your own computer nothing adds the code: 
 
 ## Weak signal
 
-`networkFirst()` in `sw.js` waits up to `NET_WAIT_MS` (3.5 s) for the network. If it hasn't answered and a saved
+This is for files that are asked for on the network first (see above). `networkFirst()` in `sw.js` waits up to `NET_WAIT_MS` (3.5 s) for the network. If it hasn't answered and a saved
 copy exists, the saved copy is used and the download carries on in the background to refresh it. After one slow
 answer, the next 30 seconds of requests use saved copies right away (still refreshing in the background), so a
 screen that needs 20 files doesn't wait 3.5 s for each. A fast answer ends that.
