@@ -27,10 +27,13 @@
       {"regions": ["BIGBEND"], "moveMin": 15, "text": "A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down.", "src": ["fs_cobia_tactics"]}
     ],
     "king_mackerel": [
+      {"regions": ["NE", "SE"], "text": "Marking bait and know big fish are there? Stay. A tournament captain sat from 7 AM to 1 PM with nothing, then caught his big ones in the last three hours.", "src": ["pod_stuart_904"]},
       {"regions": ["SE"], "text": "Move to a different water depth, not just another spot in the same depth.", "src": ["sf_kings_12"]},
       {"regions": ["SE"], "text": "Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger.", "src": ["tip:mike_genoun_yt_deep_summer_midday"]}
     ],
     "wahoo": [
+      {"regions": ["NE"], "text": "Marking fish that won't hit lures, with boats all around? Switch to live bait. It took a later Wahoo Shootout winner until mid afternoon, then he caught four or five.", "src": ["tip:frank_vining_pod_wahoo_switch_to_live_bait"]},
+      {"regions": ["NE"], "text": "Go back late to where you got bit early. The 2026 Wahoo Shootout winner caught one of 70 lb that way about 4 PM.", "src": ["tip:kris_nowicki_pod_wahoo_back_through_the_bite"]},
       {"regions": ["NE"], "moveMin": 60, "text": "After an hour with no more strikes, a captain out of Mayport moved in to where the water changed by a couple of degrees.", "src": ["fs_ne_wahoo"]},
       {"regions": ["SE"], "text": "Speed up to cover more ground, or pick up and move, a captain says. Mix up the lures.", "src": ["sf_wahoo_techniques"]},
       {"regions": ["SE"], "text": "After a strike, pass over the same place from a different direction before you leave.", "src": ["fsf_wahoo_highway"]},
@@ -39,6 +42,7 @@
       {"regions": ["NE"], "text": "Fast lures not working? Slow to about 8 knots and pull ballyhoo. Be on your best spot for the hour before slack tide.", "src": ["rh_grant_wahoo"]}
     ],
     "sailfish": [
+      {"regions": ["SE"], "text": "Watch which bait they pick. If they swim past goggle-eyes to eat herring or sardines, change the rest.", "src": ["tip:art_sapp_pod_sail_change_to_what_they_eat"]},
       {"regions": ["SE", "KEYS"], "text": "Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits.", "src": ["sf_winter_sails"]},
       {"regions": ["SE", "KEYS"], "text": "Add a bait set deeper.", "src": ["sws_sailfish_depths"]},
       {"regions": ["SE"], "text": "One drift and no bites? Move. If you got bites, run back and do the same drift again.", "src": ["fsftv_sail"]}
@@ -205,6 +209,7 @@
     "josfc_surf": {"label": "Jacksonville", "url": "https://www.youtube.com/watch?v=3dqhOgU1imw", "grade": "C"},
     "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
     "pfbc_fueling": {"label": "Pennsylvania Fish and Boat Commission, on the Coast Guard Auxiliary rule", "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/safefueling.pdf", "grade": "B"},
+    "pod_stuart_904": {"label": "904", "url": "https://www.youtube.com/watch?v=HXhlMbtXLPY", "grade": "C"},
     "rh_grant_wahoo": {"label": "Reel", "url": "https://www.youtube.com/watch?v=dR1un5tunBs", "grade": "C"},
     "scdnr_bsb": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/blackseabass.html", "grade": "B"},
     "sedberry1993": {"label": "Sedberry 1993", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf", "grade": "A"},
@@ -213,12 +218,15 @@
     "sf_winter_sails": {"label": "Sport Fishing", "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/", "grade": "C"},
     "sws_fl_cobia": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/", "grade": "C"},
     "sws_sailfish_depths": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/", "grade": "C"},
+    "tip:art_sapp_pod_sail_change_to_what_they_eat": {"label": "Capt. Art Sapp", "url": "https://www.youtube.com/watch?v=Z9dv36mesyA", "grade": "C"},
     "tip:dave_ferrell_yt_trout_midday_potholes": {"label": "Dave Ferrell", "url": "https://www.youtube.com/watch?v=bx6TUSxftuA", "grade": "B"},
     "tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle": {"label": "Fisher Family Adventures", "url": "https://www.youtube.com/watch?v=oTKgqoBrDOA", "grade": "B"},
+    "tip:frank_vining_pod_wahoo_switch_to_live_bait": {"label": "Frank Vining", "url": "https://www.youtube.com/watch?v=lZ7B6u3KS34", "grade": "B"},
     "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"},
     "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
     "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
     "tip:josfc_club_wahoo_18kt_timing": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf", "grade": "B"},
+    "tip:kris_nowicki_pod_wahoo_back_through_the_bite": {"label": "Capt. Kris Nowicki", "url": "https://www.youtube.com/watch?v=SSeTn3DDIrM", "grade": "C"},
     "tip:mike_genoun_golden_tile_timing_bait": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "C"},
     "tip:mike_genoun_smoker_summer_heat": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html", "grade": "B"},
     "tip:mike_genoun_yt_deep_summer_midday": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc", "grade": "B"},
