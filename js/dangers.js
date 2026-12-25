@@ -1,11 +1,11 @@
-// Charted wrecks, rocks and obstructions near a tapped spot, with the least depth over them (data/charted-dangers.json, built by
+// Charted wrecks, rocks, obstructions and fish havens near a tapped spot, with the least depth over them (data/charted-dangers.json, built by
 // tools/build_dangers.py from NOAA's chart). The depths in the app are of the bottom; these can stand far higher.
 import { distanceNM } from './geo.js';
 
 const NEAR_NM = 0.1;      // about 200 yards, like the squares the depths are averaged over
 const YD = 2025.4;        // yards in a nautical mile
 const RISE_FT = 3;        // less than this above the depth shown is not worth a warning
-const KINDS = ['wreck', 'obstruction', 'rock'];
+const KINDS = ['wreck', 'obstruction', 'rock', 'fish haven'];
 
 let marks = null, loading = null;
 function load() {
@@ -51,5 +51,7 @@ export async function dangerHTML(at, depthFt) {
   const { kind, ft, yards } = near[0], more = near.length - 1;
   const where = yards < 30 ? 'right here' : `about ${yards} yards away`;
   const over = ft == null ? 'NOAA\'s chart gives no depth over it, so it may stand high' : ft === 0 ? 'at the surface or dry at low tide' : `only ${ft} ft of water over it at low tide`;
-  return `<p class="hs-small depth-danger">Charted ${kind} ${where}: ${over}.${more ? ` ${more} more within 200 yards.` : ''}</p>`;
+  // a fish haven's figure is the least depth allowed over the whole area, not a measured top
+  const says = kind === 'fish haven' ? (ft ? `parts can stand as high as ${ft} ft below the surface at low tide, NOAA's minimum for the area` : 'parts can reach the surface at low tide') : over;
+  return `<p class="hs-small depth-danger">Charted ${kind} ${where}: ${says}.${more ? ` ${more} more within 200 yards.` : ''}</p>`;
 }

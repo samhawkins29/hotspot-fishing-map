@@ -98,7 +98,7 @@ shallowest depth area touching the square, and not more than any depth number be
 
 The last two rows are what to expect between the chart's numbers. These are depths of the bottom. Wrecks, rocks and obstructions can stand
 far higher, so the card names the shallowest charted one within about 200 yards that rises more than 3 ft above the depth shown, or that
-has no charted depth (`data/charted-dangers.json`, from `tools/build_dangers.py`). The position box and the depth lines do not count them.
+has no charted depth (`data/charted-dangers.json`, from `tools/build_dangers.py`). A fish haven counts when NOAA gives a minimum depth for it, worded as the minimum for the whole area. The position box and the depth lines do not count them.
 
 The average is kept, because it is the better guess for fishing: against the Keys divers it is typically 3 ft off, the held depth 6 ft,
 always on the shallow side. So the card shows the average beside the depth when they differ by more than 3 ft, and the catch log,

@@ -5,9 +5,10 @@
     python3 tools/build_dangers.py RAW
 
 The depths in the app are of the bottom. A wreck or rock can stand far higher, and the chart gives its own least depth for it.
-A mark counts only where no more detailed chart covers the spot. Fish havens are left out: the card already shows them as reef areas.
+A mark counts only where no more detailed chart covers the spot. Fish havens count when NOAA gives a
+least depth: that is a minimum for the whole area, so the card words it that way.
 
-Each mark: [lon, lat, kind, ft] with kind 0 wreck, 1 obstruction, 2 rock. ft is the least depth at low tide in whole feet, as NOAA prints it;
+Each mark: [lon, lat, kind, ft] with kind 0 wreck, 1 obstruction, 2 rock, 3 fish haven. ft is the least depth at low tide in whole feet, as NOAA prints it;
 0 = at the surface or dries; null = NOAA gives no depth. Marks drawn as an area carry a fifth value, the outline as [lon, lat] pairs.
 """
 import json, math, os, sys
@@ -39,15 +40,16 @@ for i, b in enumerate(BANDS):
         for part in ('point', 'area'):
             for x in layer(RAW, b, f'{name}_{part}'):
                 p = x['properties']
-                if 'fish haven' in str(p.get('CATOBS') or '').lower():
-                    continue
+                haven = 'fish haven' in str(p.get('CATOBS') or '').lower()
+                if haven and p.get('VALSOU') is None:
+                    continue  # an old reef or rock pile with no figure: the reef layers show it
                 g = shape(x['geometry'])
                 c = g if part == 'point' else make_valid(g).representative_point()
                 if c.geom_type == 'MultiPoint':
                     c = c.geoms[0]
                 if not (WEST <= c.x <= EAST and SOUTH <= c.y <= NORTH) or (tree and len(tree.query(c, predicate='within'))):
                     continue
-                row = [round(c.x, 5), round(c.y, 5), kind, least(p)]
+                row = [round(c.x, 5), round(c.y, 5), 3 if haven else kind, least(p)]
                 if tuple(row) in seen:
                     continue
                 seen.add(tuple(row))

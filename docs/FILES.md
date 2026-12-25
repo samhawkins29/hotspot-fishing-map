@@ -35,7 +35,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/bottomtemp.js`: bottom temperature
 - `js/depth.js`: the half-mile depth grid
 - `js/bathy.js`: fine depths and the Bottom depth layer
-- `js/dangers.js`: charted wrecks, rocks and obstructions near a tapped spot
+- `js/dangers.js`: charted wrecks, rocks, obstructions and fish havens near a tapped spot
 - `js/relief.js`: shaded relief
 - `js/cobia-run.js`: cobia beach run band
 - `js/closed-areas.js`: closed areas, drawn and scored zero
@@ -180,7 +180,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/bathy/`: built, fine depth tiles
 - `data/relief/`: built, shaded relief pictures
 - `data/contours.json`: built, depth lines
-- `data/charted-dangers.json`: built, charted wrecks, rocks and obstructions with the least depth over them
+- `data/charted-dangers.json`: built, charted wrecks, rocks, obstructions and fish havens with the least depth over them
 - `data/land.json`: built, roads and towns
 - `data/water/`: built, water outline
 - `data/inshore/`: built, inshore habitat tiles

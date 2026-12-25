@@ -46,6 +46,10 @@ async function run(name, ctx) {
   const danger = await page.waitForSelector('#info-body .depth-danger', { timeout: 10000 }).then((e) => e.textContent(), () => '');
   ok(/^Charted obstruction .*only 2 ft of water over it at low tide/.test(danger), `${name}: ${danger}`);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, `danger-card-${name}.png`) });
+  await page.waitForTimeout(500);
+  await tap(-80.0490, 26.8951); // a fish haven, with the fish haven layer off as it is when the app opens
+  const haven = await page.waitForFunction(() => document.querySelector('#info-body .depth-danger')?.textContent.match(/fish haven.*/)?.[0], null, { timeout: 10000 }).then((h) => h.jsonValue(), () => '');
+  ok(/as high as 6 ft below the surface/.test(haven) && !(await page.evaluate(() => window.hotspot.viewState().layers.reefzones.on)), `${name}: ${haven}`);
   const flat = await tap(-81.0608, 30.3508);
   ok(/^~\d\d ft$/.test(flat.depth) && !flat.sub && !flat.warn, `${name}: flat bottom off Mayport: ${flat.depth}, no warning`);
   const deep = await tap(-79.6, 30.2);

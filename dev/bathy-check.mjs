@@ -49,7 +49,7 @@ ok(steep > 0.03 * read && steep < 0.4 * read, `${(100 * steep / read).toFixed(0)
 // charted wrecks, rocks and obstructions that stand above the bottom (js/dangers.js)
 const { dangersNear } = await import('../js/dangers.js');
 const { marks } = JSON.parse(readFileSync(new URL('data/charted-dangers.json', ROOT)));
-for (const [name, lat, lon, ft] of [['obstruction off Destin', 30.3142, -86.4224, 2], ['dangerous wreck off Key West', 24.6229, -81.9819, 3]]) {
+for (const [name, lat, lon, ft] of [['obstruction off Destin', 30.3142, -86.4224, 2], ['dangerous wreck off Key West', 24.6229, -81.9819, 3], ['fish haven off Palm Beach', 26.8951, -80.0490, 6], ['fish haven off Pompano Beach', 26.3073, -80.0712, 6]]) {
   const d = await depthFine(lon, lat), [m] = dangersNear(marks, { lon, lat }, d.ft);
   ok(m?.ft === ft && d.ft > ft + 10, `${name}: ${m?.ft} ft over it, ${m?.yards} yards from the tap (the bottom reads ${d.ft} ft)`);
 }
