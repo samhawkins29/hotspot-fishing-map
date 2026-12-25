@@ -11,6 +11,12 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — Hot spot scores are harder to earn, and the best spot goes first
+
+- **What:** Nothing scores over **95** any more, and the **90s are rare**: about 1 in 12,000 colored squares on the December map instead of 1 in 160. A score in the 90s (new top band, **Prime**) needs every main thing to be right at that exact spot. The weakest one holds the score down. A reef no survey crew has worked stops at 84. Missing satellite readings hold a spot to 74, old ones and weak sources also hold it down. The card says what is holding a spot back. **Best score first:** Top spots, Fish to target now, Best ramp and the day plan send you to the best score in reach however long the run, and only a tie goes to the shorter run. The trolling route no longer marks water down for being far from port. When nothing in view is very good, Top spots says so. New `js/score-scale.js`, `dev/score-scale-check.mjs`.
+- **Tested:** on 57 reef fish and areas with crew catches from 2021 on that the scores had not seen, spots scoring 90 and up caught the fish on 53% of visits (1.8 times the usual), against 30% (1.6 times) before. The order of spots is about as good as before, not better. The cut-offs are judgment calls checked on those catches. Trolled and inshore fish could not be tested. A second checker re-tested it. Details: [docs/SCORING.md](docs/SCORING.md#how-high-a-score-can-go).
+- **Why:** Samuel (Dec 24, voice): "it needs to be harder to get hundreds and high 90s", "a 100 sounds like it's a guarantee", and "it doesn't matter if you have to go out far or not".
+
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running
 
 - **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.

@@ -9,7 +9,8 @@ ask the owner first.
 Settings says it: "More fish, less time. We use real data to put you on your best shot, fast." (wording still a draft). In practice:
 
 - Judge a feature or a ranking by it: does it get someone on fish sooner? Check rankings against real catches where they exist.
-- A longer run has to buy something: spots within 3 points of each other go by the shorter run ([SCORING.md](SCORING.md#close-calls)).
+- Catching fish comes before a short run (Samuel, 2026-12-24): the best score goes first, and only a tie goes by the shorter run ([SCORING.md](SCORING.md#which-spot-goes-first)).
+- High scores are hard to earn (Samuel, 2026-12-24): the 90s are rare and need everything right at that exact spot, nothing scores over 95, and missing or weak data holds a score down ([SCORING.md](SCORING.md#how-high-a-score-can-go)).
 - It is about time and fish, not fuel. Don't ask for fuel prices, burn or boat numbers.
 
 Help people catch fish and learn why fish are where they are, all over Florida: offshore, reef, nearshore and inshore.
