@@ -321,4 +321,5 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
 - `dev/reef-survey/`: survey catches packed for the checks
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses
+- `dev/contours-soundings.json`: NOAA chart depths left out of the depth lines, to test them
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19
