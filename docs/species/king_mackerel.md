@@ -85,6 +85,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain works ledges, wrecks and hard bottom in 25-100 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
 - A captain watches for birds and bait jumping along the reef line. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - In summer, check for cold upwelling: it can drop beach water into the 50s°F within hours. ([Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
+- Mar-Apr, Oct-Nov. SW: Tampa Bay: find schools of Spanish mackerel and bait. No bait, no kings, and none in muddy water off the beach. ([Capt. Randy Keys](https://www.youtube.com/watch?v=aWVyUbPWDNc) C)
 
 ## How to catch it
 
@@ -113,15 +114,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE, ECF: Slow-troll live baits over wrecks and ledges, slow enough that they swim naturally. Net pogies by the beach, or jig up cigar minnows and sardines. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report) A; [Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) B)
 - Jun-Aug. NE: Troll circles around wrecks and reefs, not random stretches of beach. ([Salt Strong](https://www.youtube.com/watch?v=eKHDB95QbAY) B)
 - Jun. PAN: Live pinfish or cigar minnow on 8 in of wire and a 6/0 hook, out behind the boat with no weight. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
-- Sep-Nov. SW: Work crab trap lines and reefs at about 1.5 mph with a live blue runner, ladyfish or threadfin. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
+- Sep-Nov. SW: Work crab trap lines and reefs at about 1.5 mph with a live blue runner, ladyfish or threadfin. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) B; [Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
 - Jun-Aug. SE: Fish live goggle eyes under a kite, or let sardines drift back with no weight. ([Capt. Carl Torsen](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
 - Nov-Dec. KEYS: Slow-troll live ballyhoo or pilchards along the reef line, where birds are working and bait is jumping. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Jun-Sep. SE: Once the sun is up, go deep. Live baits on two downriggers at 2-3 knots, or ballyhoo behind two planers, one shallow and one deep. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) C)
+- Jun-Aug. NE: Live pogy with one small strong treble through the nose only, so it can open and close its mouth, and a second in the back. ([Capt. Don Dingman](https://www.youtube.com/watch?v=I3p4Axgwesk) B)
 - If it's slow: SE: Move to a different water depth, not just another spot in the same depth. ([Sport](https://www.sportfishingmag.com/?p=47156) C)
 - If it's slow: SE: Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B)
 - Tip, Jun-Aug. NE, ECF, SE: Summer: slow-troll two flat lines and two rigger baits; go deep with planers. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
 - Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Tip, Jun-Aug. NE: No live bait? Pull a number 4 drone spoon behind a planer. ([Capt. Don Dingman](https://www.youtube.com/watch?v=I3p4Axgwesk) C)
 - Tip, Jun-Aug. ECF: Never give a king slack. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
 - Tip, Jun-Aug. ECF: Slow troll with the trolling motor on 5. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
 - Catch bait first, then slow-troll at idle (bump the motor in and out of gear). Brown or coffee wire: kings bite through mono. Bait pods, the sea buoy, nearshore wrecks and reefs; the treble stinger catches short strikers. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.youtube.com/watch?v=YIyyIRVAmGc) C)
@@ -135,6 +138,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. ECF: In summer the big females move in close to the beach to spawn, in about 10-45 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
 - Mar-May. SE: Add only 6-8 in of light wire when you are after big spring kings. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - NE: Fish inside 3 miles: kept ones averaged 35.8 inches to the fork there, against 31.3 inches past 3 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Mar-Apr, Oct-Nov. SW: Live ladyfish or blue runner a foot long or more, trolled with the current as slowly as the boat goes. ([Capt. Randy Keys](https://www.youtube.com/watch?v=aWVyUbPWDNc) C; [Capt. Randy Keys](https://www.youtube.com/watch?v=aWVyUbPWDNc) B)
+- SE: Big live baits in 80-180 ft of green water, best around 130. Put two of six lines on downriggers at 40 and 60 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=R85vxlWIm80) C)
 
 ### Letting it go
 

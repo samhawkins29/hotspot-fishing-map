@@ -1167,7 +1167,6 @@ const ramps = initRamps({
     syncQuick();
     rampUndo = { before, after: viewState() };
   },
-  onFrom: () => topSpots?.startChanged(),
   goodFrom: (inlet, month) => fishRank.goodFrom(inlet, month),
   // Clear on the ramp banner takes the ramp pick off the map and puts the fish back the way they were
   async onClear() {
@@ -1198,8 +1197,8 @@ const fishRank = initFishRank({
     return `${[t && `Water temp from ${t}`, c && `${t ? 'water' : 'Water'} color from ${c}`].filter(Boolean).join(', ')}.`;
   },
   onShow: (r) => ramps.showTrip(r),
-  onFrom: () => topSpots?.startChanged(),
 });
+document.addEventListener('inletchange', () => topSpots?.startChanged());
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
 // Tides and solunar (Plan): tide table, tide curve, moon and feeding times, two weeks ahead (js/tidetable.js)
@@ -1212,8 +1211,18 @@ const floatPlan = initFloatPlan({
   getMyPosition: () => myPosition,
   getRoute: () => (route?.item?.on ? route.plan : null),
 });
-const checklist = initChecklist({ onOpenFloatPlan: () => openTrip(floatPlan) });
-// Trip prep (Plan > Trip prep): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
+const checklist = initChecklist({ onOpenFloatPlan: () => { const back = backToTrip; openTrip(floatPlan); backToTrip = back; } });
+// Opened from step 3 of Plan my trip: closing the sheet goes back to the trip, not to the map
+let backToTrip = false;
+function fromTrip(open) { open(); backToTrip = true; }
+document.addEventListener('click', (e) => {
+  if (!backToTrip || !e.target.closest(':is(#checklist-sheet, #floatplan-sheet, #offline-sheet) .close-btn')) return;
+  backToTrip = false;
+  openTrip({ open: () => tripPrep.open({ tab: 'ready' }) });
+});
+// Any screen can hand a fish (and a ramp) to the trip: new CustomEvent('plantrip', { detail: { fish: ['wahoo'], ramp } })
+document.addEventListener('plantrip', (e) => openTrip({ open: () => tripPrep.open(e.detail || {}) }));
+// Trip prep (Plan > Plan my trip): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
 // and plan the day hour by hour (js/dayplan.js)
 const tripPrep = initTripPrep({
   map, hotspots: () => hotspots, route: () => route, limits: userLimits, buoyAt: buoyNow,
@@ -1221,7 +1230,12 @@ const tripPrep = initTripPrep({
     const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
     return keepOnDate(id, w.region, w.inState, date, STATE_WATERS_ONLY.has(id));
   },
-  openFloatPlan: () => openTrip(floatPlan),
+  openFloatPlan: () => fromTrip(() => openTrip(floatPlan)),
+  openChecklist: () => fromTrip(() => openTrip(checklist)),
+  openOffline: () => fromTrip(() => offline.open()),
+  openRamps: () => $('#tm-ramps').click(),
+  openFishRank: () => openTrip(fishRank),
+  readyState: () => ({ checklist: checklist.progress, floatSent: floatPlan.sent }),
   // pick the fish on the map, go to its spot and let the route planner draw: true once a line is there
   async drawLine(id, spot) {
     if (!hotspots || !route) return false;
@@ -1267,6 +1281,7 @@ function openPier(id) { openTrip({ open: () => piers.open(id) }); }
 tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, offline, install];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
+  backToTrip = false;
   closeMenus();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
   views.close();
@@ -1281,7 +1296,14 @@ $('#tm-rigs')?.addEventListener('click', () => openTrip(rigs));
 $('#tm-longtrip')?.addEventListener('click', () => openTrip(longTrip));
 $('#tm-piers')?.addEventListener('click', () => openTrip(piers));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
-$('#tm-offline')?.addEventListener('click', () => offline.open());
+$('#tm-offline')?.addEventListener('click', () => { backToTrip = false; offline.open(); });
+// the Plan menu says what is planned
+function showPlanned(t) {
+  const el = $('#tm-trip-now');
+  if (el && t?.fishNames?.length) el.textContent = `${new Date(`${t.date}T12:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}: ${t.fishNames.join(', ')}`;
+}
+showPlanned(tripPrep.savedTrip);
+document.addEventListener('tripprep', (e) => showPlanned(e.detail));
 $('#me-install')?.addEventListener('click', () => install.open());
 
 // ---------------------------------------------------------------------------
@@ -1360,6 +1382,12 @@ function toggleMenu(id) {
   el.hidden = !show;
   $(MENUS[id]).setAttribute('aria-expanded', String(show));
 }
+// Plan > More makes the menu taller: put it back on the screen and show the rows that opened
+$('#plan-more').addEventListener('toggle', (e) => {
+  if ($('#plan-menu').hidden) return;
+  placeMenu($('#plan-menu'), $('#btn-plan'));
+  if (e.target.open) $('#plan-menu').scrollTop = $('#plan-menu').scrollHeight;
+});
 // Beside its rail button (top lined up, kept on screen); above it when the rail is a bottom bar;
 // under the gear for Settings.
 function placeMenu(el, btn) {

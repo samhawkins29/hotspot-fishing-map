@@ -50,7 +50,7 @@ export function dayTable(data, station, now, add = 0) {
 export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => false }) {
   let place = (() => { try { return localStorage.getItem(PLACE_KEY) || ''; } catch { return ''; } })(); // '' = nearest
   let near = null; // open(near): the table for one place, such as a pier, whatever station is saved
-  let add = 0, helpOpen = false, data = null, loadedAt = 0, seq = 0, view = null;
+  let add = 0, helpOpen = false, weeksOpen = false, data = null, loadedAt = 0, seq = 0, view = null;
 
   const sheet = document.createElement('section');
   sheet.id = 'tides-sheet';
@@ -180,8 +180,8 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
         <td>${tide(true)}</td><td>${tide(false)}</td><td>${sol('major')}</td><td class="tt-minor-col">${sol('minor')}</td>
         <td class="tt-moon-col">${d.turn ? `<b>${d.turn === 'full' ? 'Full' : 'New'} moon</b>` : `${Math.round(d.moon.lit * 100)}%`}<small>${STRENGTH[d.strength][0]}</small></td></tr>`);
     }
-    return `<h3>Next two weeks</h3><help-note class="small muted">Tap a day to see it above. Major and minor show the start time: majors last 2 hours, minors 1.</help-note>
-      <table class="tt-table tt-weeks"><thead><tr><th>Day</th><th>High</th><th>Low</th><th>Major</th><th class="tt-minor-col">Minor</th><th class="tt-moon-col">Moon</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    return `<details class="more" data-tt-weeks${weeksOpen ? ' open' : ''}><summary>Next two weeks</summary><div class="more-body"><help-note class="small muted">Tap a day to see it above. Major and minor show the start time: majors last 2 hours, minors 1.</help-note>
+      <table class="tt-table tt-weeks"><thead><tr><th>Day</th><th>High</th><th>Low</th><th>Major</th><th class="tt-minor-col">Minor</th><th class="tt-moon-col">Moon</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></details>`;
   }
 
   const helpHTML = () => `<button type="button" class="td-fold" data-act="help" aria-expanded="${helpOpen}">${helpOpen ? '▾' : '▸'} What are these, and how do I use them?</button>
@@ -237,6 +237,7 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
     else if (act === 'next') go(add + 1);
     else if (act === 'help') { helpOpen = !helpOpen; render(); }
   });
+  sheet.addEventListener('toggle', (e) => { if ('ttWeeks' in (e.target.dataset || {})) weeksOpen = e.target.open; }, true);
   sheet.addEventListener('pointerdown', readCurve);
   sheet.addEventListener('pointermove', readCurve);
   sheet.addEventListener('change', (e) => {
