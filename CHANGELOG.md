@@ -11,12 +11,12 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### A wreck with no charted depth no longer hides a known one beside it
+## 2026-12-25
+
+### 1:55 PM — A wreck with no charted depth no longer hides a known one beside it ([#168](https://github.com/samhawkins29/hotspot-fishing-map/pull/168))
 
 - **What:** When the first charted wreck, rock or obstruction near you has no depth on NOAA's chart, the card and the position box also name the shallowest one that does. Before, the card only said "1 more within 200 yards".
 - **Why:** A back-check found about a dozen spots like this. Near Mobile the card named an obstruction 130 yards off with no depth, while NOAA charts one with 14 ft over it right at the tap.
-
-## 2026-12-25
 
 ### 11:08 AM — Phone, tablet and desktop each get their own layout ([#166](https://github.com/samhawkins29/hotspot-fishing-map/pull/166))
 
