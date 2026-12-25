@@ -65,6 +65,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Tip, KEYS: Keys flats sharks: 3-5 ft beside a deep channel, and don't cast until you see one. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
 - FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
 
 ### Best light, tide and moon

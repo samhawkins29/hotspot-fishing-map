@@ -88,6 +88,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: Another uses pinfish, live or cut in chunks, and one bait can catch several. ([Capt 2016](https://fishingbooker.com/reports/view/6400) C)
 - Dec-Mar: In winter they are extra aggressive and may follow or hold the lead all the way up. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
 - If it's slow: NE: Move once you have caught the biggest ones on a spot. If they won't hit a jig, drop it back a foot or two. ([Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C)
+- Tip, ECF: Small jigs, 20-60 g, in 70-100 ft for mangrove and lane snapper and sea bass. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
 - Off Northeast Florida: December to mid April, mostly in 65-90 ft, when the water is about 60°F. Two-hook rig with cut squid over rock piles, reefs and hard bottom. Small fish crowd the bait: move if you only catch shorts. ([Florida](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon

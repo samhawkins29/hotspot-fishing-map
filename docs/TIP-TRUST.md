@@ -105,7 +105,8 @@ are usable (35 for NE Florida in December).
 On Dec 21, 541 YouTube transcript tips were added and cross-checked the same way: 359 of 1006 captain tips
 are now usable (55 for NE Florida in December). See [expert-tips-research/2026-12-21-youtube.md](expert-tips-research/2026-12-21-youtube.md).
 On Dec 24, 80 tips from nine more Capt. Mike Genoun seminars were added: 430 of 1094 captain tips were usable.
-The same day 76 tips from 18 more Florida videos were added: 462 of 1170 are now usable.
+The same day 76 tips from 18 more Florida videos were added: 462 of 1170 were usable.
+Later on Dec 24, 91 tips from 22 recorded seminars were added: 506 of 1261 are now usable.
 
 ### Grades never change scoring
 

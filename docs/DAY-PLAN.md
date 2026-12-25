@@ -45,7 +45,7 @@ After a change: `python3 -I tools/grade_sources.py`, `python3 -I tools/build_slo
 
 ## Gaps
 
-- Only 20 fish have their own slow-bite line, and 17 have best hours. Blue marlin and most others say no good source yet.
+- Only 25 fish have their own slow-bite line, and 17 have best hours. Blue marlin and most others say no good source yet.
 - Most slow-bite lines are magazine articles and captains (grade C), not tests.
 - Times leave out no-wake zones, waiting at the ramp and finding the spot. Range leaves out wind, current, sea state and load.
 - Best hours come from other days and places than yours. They have not been tested against catches.
