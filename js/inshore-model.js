@@ -7,7 +7,7 @@
 //   base: where data/ is; now: () => ms (checks only); maxTiles: decoded tiles to keep
 // m.setInputs({ sst, modInputs, tides }) before scoring; m.refreshTideNow(month) when the clock or month moves.
 import { GRID, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX, tooFresh } from './hotspot-engine.js';
-import { TOP_SCORE, UNSEEN_MAX, weakestMax, sourceMax, holdScore } from './score-scale.js';
+import { TOP_SCORE, UNSEEN_MAX, OLD_MAX, isOld, weakestMax, sourceMax, holdScore } from './score-scale.js';
 import { areaIndexAt, areaCloses } from './closed-areas.js';
 import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 
@@ -187,7 +187,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
   const ids = new Set(Object.keys(R.species).filter((id) => C.byId[id]));
   const tiles = new Map(); // key -> Promise<tile>
   const restrictedAt = restrictedLookup(R.restricted_areas || []);
-  let sstGrid = null;
+  let sstGrid = null, sstOld = false;
   let prevGrid = null, rtMask = null; // written modifiers: yesterday's SST, red tide bloom footprint
   const prevCache = new Map();
   const MULLET_INLET_M = 3704; // fall mullet run: within ~2 nm of an inlet or pass
@@ -404,7 +404,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     // under 0.4 the old faint multiplier, so out-of-season water reads as cold blue
     const seasonK = season >= SEASON_GATE ? seasonWeight(season) : season;
     // the lowest limit wins: habitat, chart depth, water temperature, how well sourced the fish's values are
-    const max = Math.min(h.max, sp.sourceMax ?? TOP_SCORE, sp.sst ? (Number.isFinite(sstC) ? weakestMax(tempFit) : UNSEEN_MAX) : TOP_SCORE);
+    const max = Math.floor(Math.min(h.max, sp.sourceMax, sp.sst ? (Number.isFinite(sstC) ? Math.min(weakestMax(tempFit), sstOld ? OLD_MAX : TOP_SCORE) : UNSEEN_MAX) : TOP_SCORE) + 1e-9);
     // slow month (0.4 to under 0.6) tops out at 74 like offshore, never "very good"
     // the season and any penalty take their share after the limit, as offshore
     const score = holdScore(Math.min(100 * h.hab * temp * Math.max(1, modK), max) * seasonK * Math.min(1, modK),
@@ -506,6 +506,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
   /** Water temperature (raw satellite grid), yesterday's temperature and red tide, tide times. */
   function setInputs({ sst = null, modInputs: mi = null, tides = null }) {
     sstGrid = sst;
+    sstOld = !!sst && isOld(mi?.sstDate);
     sstCache.clear();
     prevGrid = sstHistoryFields(mi?.sstHist, mi?.sstDate).prev;
     rtMask = mi?.redTide ? redTideMask(mi.redTide, C.mods, GRID) : null;

@@ -14,12 +14,18 @@ export const PRIME = 90;
 export const MAIN_SHARE = 0.15;
 /** Smaller factors, from this share up, can't hold a spot down much, but the 90s need them at least this good, and seen today. */
 export const MINOR_SHARE = 0.1, MINOR_MIN = 0.7;
-/** A fish scored on one main factor (swordfish: depth) covers wide water: nothing says which part of it is best. */
-export const ONE_FACTOR_MAX = 89;
+/** Main factors that point to a place. A fish without one (swordfish: depth; sharpnose shark: depth and temperature) fits wide
+ *  water and nothing says which part of it is best, so it stays under "prime". */
+export const PLACE_FACTORS = ['front', 'chl', 'struct', 'slope'];
+export const WIDE_MAX = 89;
 /** A main factor not read today (clouds, no image, no chart depth): just under "very good". */
 export const UNSEEN_MAX = 74;
 /** A main factor known only from an older day, or one satellites can't read near the coast: just under "prime". */
 export const OLD_MAX = 89;
+/** Days before a whole satellite image counts as old: the same 3 days that lower the confidence for water color. */
+export const OLD_DAYS = 3;
+/** Is the image from this day (YYYY-MM-DD) old? No date: yes, nobody can tell. */
+export const isOld = (date, now = Date.now()) => !(now - Date.parse(`${date}T23:59:59Z`) <= OLD_DAYS * 864e5);
 /** A reef nobody surveyed, a fish the surveys can't tell us about, or too few visits. On held-back catches these reefs did no better than the usual. */
 export const UNPROVEN_MAX = 84;
 

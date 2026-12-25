@@ -81,8 +81,8 @@ export async function initHotspots(map, opts = {}) {
     fetch(base + 'food-web.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     // points spread over mapped reef and hard bottom: optional
     fetch(base + 'reef-fill.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    // how good the source behind each rule value is: optional, without it every value counts in full
-    fetch(base + 'source-grades.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    // how good the source behind each rule value is: without it nothing counts as well sourced, so no score passes 74
+    readTwice(base + 'source-grades.json', (r) => r.json()).catch(() => null),
     loadGuide(base), // what to look for by month (cards only, never the score)
     // bays, rivers and beaches: optional, without them the half-mile grid scores that water too
     fetch(base + 'inshore/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),

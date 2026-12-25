@@ -223,7 +223,13 @@ export function initTopSpots(map, opts) {
       if (p.score && p.score !== z.peak) { z.peak = z.score = p.score; rescored = true; }
       moved = true;
     });
-    if (rescored) { off.forEach((z) => { delete z.why; }); why(off); }
+    if (rescored) {
+      // the reef's own number can change the order: best score first again, behind the inshore spots
+      off.forEach((z) => { delete z.why; });
+      off.sort(byCloseCall(Math.max(...off.map((z) => z.peak))));
+      shown = [...shown.filter((z) => z.inshore), ...off].map((z, k) => Object.assign(z, { n: k + 1 }));
+      why(off);
+    }
     if (moved) { setPins(); renderCard(); }
   }
 

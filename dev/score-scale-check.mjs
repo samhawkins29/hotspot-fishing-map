@@ -46,6 +46,7 @@ ok(!helped.length, `a main factor nobody could see holds a spot to ${UNSEEN_MAX}
 
 // ---- 2. how rare ----
 start(rules, json('data/reef-survey.json'));
+const today = new Date().toISOString().slice(0, 10), mild = (sstDate) => ({ type: 'inputs', chlAgeDays: 0, sst: { north: 31.5, south: 23.5, west: -88.5, east: -78.5, width: 2, height: 2, data: new Float32Array(4).fill(80) }, sstDate, front: null, chl: null, edge: null });
 const bands = [40, 60, 75, PRIME, 101], names = ['fair 40-59', 'good 60-74', 'very good 75-89', `prime ${PRIME}-${TOP_SCORE}`];
 const count = [0, 0, 0, 0];
 let top = 0;
@@ -58,12 +59,19 @@ const n = count.reduce((a, b) => a + b);
 console.log(`\nmonth ${MONTH}, no satellite data, all fish: ${count.map((c, k) => `${names[k]} ${(100 * c / n).toFixed(2)}%`).join(', ')}`);
 ok(top <= TOP_SCORE, `highest score on the map: ${top}`);
 ok(count[3] / n < 0.005, 'the 90s are under 1 in 200 of the colored water');
+// a warm June day that suits many fish everywhere: no single fish may paint the map with 90s
+send(mild(today));
+const wide = [], cells = (id) => { const { score } = send({ type: 'score', ids: [id], month: 6 }); let all = 0, p = 0; for (const s of score) if (s >= 40) { all++; if (s >= PRIME) p++; } return [p, all]; };
+for (const sp of C.species) { if (sp.infoOnly) continue; const [p, all] = cells(sp.id); if (p / all > 0.05) wide.push(`${sp.id} ${(100 * p / all).toFixed(1)}%`); }
+ok(!wide.length, `80 degree water everywhere in June: no fish has over 5% of its water in the 90s${wide.length ? `: ${wide}` : ''}`);
+send(mild('2020-01-01'));
+ok(cells('blacktip_shark')[0] === 0 && cells('pinfish')[0] === 0, 'an old temperature image gives no 90s to fish that go by temperature');
 
 // ---- 3. catches ----
 const { visits, fish } = readVisits(), reef = rules.species.filter((s) => s.group === 'reef_bottom').map((s) => s.id);
 start(rules, { fish, use: USE, areas: AREAS.map((a) => ({ ...a, years: [0, 0] })), cells: packVisits(visits.filter((v) => v.year < FROM), fish) });
 // water temperature is not saved for those days: the same mild water everywhere, so it can't tell spots apart
-send({ type: 'inputs', chlAgeDays: 0, sst: { north: 31.5, south: 23.5, west: -88.5, east: -78.5, width: 2, height: 2, data: new Float32Array(4).fill(80) }, front: null, chl: null, edge: null });
+send(mild(today));
 const at = scorer(reef), test = visits.filter((v) => v.year >= FROM && v.year < TO && AREAS[v.area].kind !== 'camera'), e = test.map((v) => at(v.lon, v.lat, v.month));
 const pool = names.map(() => ({ n: 0, hit: 0, usual: 0 }));
 let areas = 0, r = 0, t = 0;

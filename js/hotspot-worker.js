@@ -6,6 +6,7 @@ import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
 import { pickClose } from './close-calls.js';
 import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
+import { isOld } from './score-scale.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 import { createInshoreModel } from './inshore-model.js';
 
@@ -18,7 +19,7 @@ let CA = null, areaCell = null; // federal closed areas (js/closed-areas.js); In
 let areaStruct = null; // closed area holding each structure point, -1 = none
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
-const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '', chlBack: null, chlTime: 0 };
+const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sstOld: false, sarg: null, sargDate: '', chlBack: null, chlTime: 0 };
 // nearest temperature break that crosses the shelf-edge ledge: distance (nm), strength, °F change
 let ledgeD = null, ledgeS = null, ledgeT = null;
 const LEDGE_REACH_NM = 3;
@@ -222,6 +223,7 @@ function setInputs(msg) {
     inputs[k] = g ? { g, map: mapGrid(g) } : null;
   }
   inputs.chlAgeDays = msg.chlAgeDays || 0;
+  inputs.sstOld = !!msg.sst && isOld(msg.sstDate);
   // cloud gaps in today's chlorophyll: newest older daily per spot (lag = hours before today's image)
   const cb = msg.chlBack;
   inputs.chlBack = inputs.chl && cb?.data && cb.lag?.length === cb.data.length
@@ -329,7 +331,7 @@ function envAt(i, x, y, env) {
   env.dSteep = dSteep ? dSteep[i] : NaN; env.dBreak = dBreak ? dBreak[i] : NaN;
   env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN; env.sarg = NaN; env.sargDate = inputs.sargDate;
   // an image is loaded, so a missing reading here is a cloud gap (engine: neutral, not dropped)
-  env.hasSst = !!inputs.sst; env.hasChl = !!inputs.chl;
+  env.sstOld = inputs.sstOld; env.hasSst = !!inputs.sst; env.hasChl = !!inputs.chl;
   env.sstBackF = hist.backMap && (j0 = hist.backMap[i]) >= 0 ? hist.back.data[j0] : NaN;
   env.dLB = ledgeD ? ledgeD[i] : Infinity; env.sLB = ledgeS ? ledgeS[i] : 0; env.dTLB = ledgeT ? ledgeT[i] : 0;
   let j;
