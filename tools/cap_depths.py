@@ -66,6 +66,8 @@ for name, grid in (('average', avg), ('safe', safe)):
         over = v[m] - ft[m]
         print(f'{name}, {lo}-{hi} ft: {m.sum()} chart depths, says more water at {100 * np.mean(over >= 1):.1f}%, '
               f'by over 3 ft at {100 * np.mean(over > 3):.1f}%, over 10 ft at {100 * np.mean(over > 10):.1f}%')
+        if name == 'safe' and not HOLDOUT and (over >= 1).any():
+            sys.exit('NOT RIGHT: a tap would say more water than the chart')
 if HOLDOUT:
     raise SystemExit
 

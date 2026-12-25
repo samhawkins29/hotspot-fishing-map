@@ -7,12 +7,12 @@ const YD = 2025.4;        // yards in a nautical mile
 const RISE_FT = 3;        // less than this above the depth shown is not worth a warning
 const KINDS = ['wreck', 'obstruction', 'rock', 'fish haven'];
 
-let marks = null, loading = null;
+let marks = null, loading = null, failed = 0;
 function load() {
   loading ||= fetch('data/charted-dangers.json')
     .then((r) => { if (!r.ok) throw new Error('charted dangers ' + r.status); return r.json(); })
     .then((j) => { marks = j.marks; })
-    .catch((e) => { loading = null; throw e; }); // the next tap asks again
+    .catch((e) => { loading = null; failed = Date.now(); throw e; }); // the next tap asks again
   return loading;
 }
 
@@ -41,6 +41,20 @@ export function dangersNear(list, at, depthFt) {
     if (nm <= NEAR_NM) near.push({ kind: KINDS[m[2]], ft: m[3], yards: Math.round(nm * YD / 10) * 10 });
   }
   return near.sort((a, b) => (a.ft ?? 1e9) - (b.ft ?? 1e9) || a.yards - b.yards);
+}
+
+/** A short line for the position box: the worst charted danger near you, '' when there is none. accuracyM: how sure the GPS is. */
+export function dangerNow(at, depthFt, accuracyM = 0) {
+  if (!marks) {
+    if (!loading && Date.now() - failed > 30000) load().catch(() => {});
+    return failed ? 'Charted wrecks not loaded' : '';
+  }
+  const [near] = dangersNear(marks, at, depthFt);
+  if (!near) return '';
+  const { kind, ft, yards } = near, name = kind[0].toUpperCase() + kind.slice(1);
+  const where = accuracyM > 50 ? 'near' : yards < 30 ? 'here' : `${yards} yd`;
+  const over = ft == null ? 'depth unknown' : ft === 0 ? 'at the surface' : kind === 'fish haven' ? `${ft} ft minimum` : `${ft} ft over it`;
+  return `${name} ${where} · ${over}`;
 }
 
 /** One plain line for the card, '' when nothing stands up near the spot. Safety text: never a help note. */

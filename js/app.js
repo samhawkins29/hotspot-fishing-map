@@ -5,7 +5,7 @@ import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
-import { dangerHTML } from './dangers.js';
+import { dangerHTML, dangerNow } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { initRulesSheet } from './rules-sheet.js';
@@ -1848,12 +1848,13 @@ function onFix(pos) {
 
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
-  const d = depthNow(lon, lat);
-  // position box: latitude and longitude on their own lines, then speed, heading and depth
+  const d = depthNow(lon, lat), danger = dangerNow({ lon, lat }, d, accuracy);
+  // position box: latitude and longitude on their own lines, then speed, heading and depth, then a charted wreck or rock that stands above that depth
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
-    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
+    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>` +
+    (danger ? `<span class="ro-danger">⚠ ${esc(danger)}</span>` : '');
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
   lastMotion = { kn, hdg: showHdg };
   for (const fn of fixListeners) { try { fn(myPosition); } catch (err) { console.error(err); } }
