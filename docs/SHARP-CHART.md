@@ -81,6 +81,20 @@ A change to our own code uses that week's NOAA download again (kept 7 days), the
 release and redeploy the site. When NOAA adds a kind of thing we have no rule for, or a check fails, the last good chart stays. A
 pull request that touches `tools/chart/` runs the same build without publishing.
 
+**A bad download can't replace a good chart.** `check_chart.py` compares the chart with the download it was made from, so it can't see what NOAA's
+service left out or renamed: tested Dec 25, 2026, a download without wrecks, or with feet instead of meters, passed it. So `check_last.py` also
+compares with the last chart we published: how many of each kind of thing, their depths and details, and every area of about 20 miles.
+Too different (over 10% of a kind gone, depths 15% off, an area half empty) and nothing is published. If NOAA really changed
+that much, read the list in the failed run and start the workflow by hand with **accept** ticked. `fetch_enc.py` asks NOAA for a count as well as the
+list of each layer. `whole.py` checks that every file arrived, before the chart goes on the release and on the site. The release keeps
+the last three charts: delete the newest file there to go back one. The feed alarm opens an issue when the chart is over 10 days old.
+
+What it can't catch: one harbor chart missing somewhere in Florida may be too small a change to notice, and so is a slow loss of under 10% a week. The limits are
+our own judgment; adjust them if a normal Sunday is refused.
+
+Zones are numbered by what they say, not in order. A phone can hold tiles from before an update and the zone list from after it, and with numbers in
+order a tap then named the wrong zone, and one added zone made phones download up to 78 MB again.
+
 By hand (needs shapely, numpy, scipy and tippecanoe; NOAA's server takes 20 to 60 minutes for all of Florida):
 
 ```

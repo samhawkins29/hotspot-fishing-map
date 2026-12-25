@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 11:00 PM — A bad NOAA download can't replace a good sharp chart ([#151](https://github.com/samhawkins29/hotspot-fishing-map/pull/151))
+
+- **What:** The weekly rebuild now compares the new chart with the last good one and refuses to publish when a lot is missing or depths jumped. It asks NOAA for a count of everything it downloads, checks that every file arrived, keeps the last three charts, and an alarm opens when the chart is over 10 days old. Zones keep their number between updates, so a tap can't name the wrong zone after a half-finished update, and phones only download what changed. New `tools/chart/check_last.py` and `tools/chart/whole.py`.
+- **Why:** An independent check fed the rebuild damaged downloads: without wrecks, without buoys, with feet instead of meters. All of them passed the old check and would have gone live.
+
 ### 10:36 PM — Project files back-checked, shorter rules, and a check that keeps them right ([#148](https://github.com/samhawkins29/hotspot-fishing-map/pull/148))
 
 - **What:** Nothing changes on the map. Every project page was compared with the app and about 30 wrong or outdated lines were fixed. `CLAUDE.md`, the rules
