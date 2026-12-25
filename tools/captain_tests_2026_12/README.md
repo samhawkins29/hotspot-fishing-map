@@ -209,7 +209,7 @@ Two are less sure:
 - **Tripletail: winter being best is recent.** The months first proposed gave 0.98 (0.79 to 1.19) there, on 490 catches: March to June was best then, above all inside 3 miles. By month, 1990-2004:
   1.2 2.3 3.8 5.1 3.7 3.2 0.7 0.6 1.2 2.5 3.3 2.9%. In every period July and August are poor and November to March is not slow, and past 3 miles the new months win throughout. Recent years count most, so November to January stays
   on top, but March went up from 0.55 to 0.7 and April from 0.5 to 0.6 by hand after seeing this. With that the ocean ratio is 1.11 (0.89 to 1.37) in 1990-2004, 2.11 in 2005-2014 and 2.50 in 2015-2025; inside 3 miles the old spring run still favors the old months (0.73).
-- **Triggerfish: thin.** Past 3 miles 1.22 (0.95 to 1.53) on 106 catches. With the water inside 3 miles added there is no gain in the old years (0.94) and little since 2005 (1.08 and 1.09).
+- **Triggerfish: thin.** Past 3 miles 1.22 (0.95 to 1.53) on 106 catches, so the old years neither confirm nor contradict it.
 
 - **Red drum stayed as it was.** The app already has August to November as best. The dip the rest of the year mostly goes away among boats that were after redfish.
 - **Gag:** the captain's October and November held in the bays, where the fish are mostly small. Past the passes, where the app scores gag, November to March is best, so that is what was set. Keeping them is closed for part of that, and the app's closed season notes still apply.
