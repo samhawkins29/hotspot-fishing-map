@@ -14,7 +14,7 @@ const SMALL = 49152;  // files up to this size come whole at once
 const BLOCK = 16384;  // pieces are read in blocks; the list of tiles at the start of a file fits in the first one
 const RUN = 8;        // blocks in one request at most
 const PIECE_WAIT_MS = 30000;
-const QUIET_MS = 1500, AGAIN_MS = 20000, TRIES = 6;
+const QUIET_MS = 1500, AGAIN_MS = 20000, TRIES = 6, LONG_MS = 300000; // after 6 tries every 5 minutes
 
 let index = null, zones = null, latest = null, asking = null;
 const open = new Map(); // file name -> promise of { head, at, buf }
@@ -70,7 +70,14 @@ export function filesFor(idx, [w, s, e, n]) {
 function openFile(name) {
   let p = open.get(name);
   if (p) { open.delete(name); open.set(name, p); return p; } // most recently used last
-  return keepOpen(name, get(name).then(async (res) => unpack(await res.arrayBuffer(), res.headers.has('X-Older-Chart'))));
+  return keepOpen(name, wholeFile(name));
+}
+async function wholeFile(name) {
+  const res = await get(name), older = res.headers.has('X-Older-Chart'), buf = await res.arrayBuffer();
+  try { return await unpack(buf, older); } catch (e) { // not a chart file, such as a wifi login page: don't let it stay saved
+    if (globalThis.caches) for (const c of await caches.keys()) if (/^(sharp|area)-/.test(c)) await (await caches.open(c)).delete(abs(name));
+    throw e;
+  }
 }
 async function unpack(buf, older) {
   const len = new DataView(buf).getUint32(0, true);
@@ -178,16 +185,17 @@ async function fill() {
   let failed = false;
   for (const name of [...rest.keys()].reverse()) { // what was on screen last comes first
     if (busy || navigator.onLine === false) break;
-    const older = await openFile(name).then((f) => f.older, () => true);
-    if (!older) { rest.delete(name); parts.delete(name); continue; }
-    open.delete(name); // only the one from before a chart update: ask again
-    failed = true;
-    if (rest.get(name) >= TRIES) rest.delete(name); else rest.set(name, rest.get(name) + 1);
+    if (!Object.entries(latest.files).some(([n, [hash]]) => name === `${n}.${hash}.bin`)) { rest.delete(name); continue; } // replaced by a chart update
+    // not through openFile(): new tiles would have to wait for all of it
+    const f = await wholeFile(name).catch(() => null);
+    if (f && !f.older) { keepOpen(name, Promise.resolve(f)); rest.delete(name); parts.delete(name); continue; }
+    failed = true; // no signal, or only the one from before a chart update: ask again
+    rest.set(name, rest.get(name) + 1);
   }
   filling = false;
-  later(failed ? AGAIN_MS : QUIET_MS);
+  later(!failed ? QUIET_MS : Math.min(...rest.values()) < TRIES ? AGAIN_MS : LONG_MS);
 }
-globalThis.addEventListener?.('online', () => later());
+globalThis.addEventListener?.('online', () => { for (const name of rest.keys()) rest.set(name, 0); later(); });
 
 async function tile({ url }) {
   const at = url.split('/').slice(-3).map(Number);
@@ -207,9 +215,10 @@ async function readTile(z, x, y) {
   const empty = { data: new ArrayBuffer(0) };
   if (!n) return empty;
   const id = `${z}/${x}/${y}`, name = fileName(files, n), bytes = files[n][1];
-  if (!open.has(name) && bytes > SMALL && navigator.onLine !== false) {
+  if (!open.has(name) && bytes > SMALL && (navigator.onLine !== false || parts.has(name))) {
     rest.delete(name); rest.set(name, 0);
-    const data = await pieceOf(name, bytes, id);
+    // no answer: for close-ups go on below, where the one from before a chart update may still help
+    const data = await pieceOf(name, bytes, id).catch((e) => { if (z < SPLIT) throw e; return null; });
     if (data) return { data };
     if (data === undefined) return empty;
   }
@@ -223,6 +232,7 @@ async function readTile(z, x, y) {
     if (!f?.head[id]) throw new Error(`${id}: only an older chart is saved, without this piece`);
   }
   const at = f.head[id];
+  if (!at && f.older) throw new Error(`${id}: only an older chart is saved, without this piece`);
   if (!at) return empty;
   return { data: await gunzip(f.buf.slice(f.at + at[0], f.at + at[0] + at[1])) };
 }

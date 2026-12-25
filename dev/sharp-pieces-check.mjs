@@ -79,8 +79,9 @@ const whole = () => asked.filter((a) => a.whole && a.name.startsWith(`${NAME}.`)
 }
 {
   const get = await fresh();
-  broken = 1;
+  broken = 1e9;
   const e = await get(some[0][0]).catch((x) => x);
+  broken = 0;
   ok(e instanceof Error, 'no answer: an error, never an empty tile that looks like open water');
   ok(is(await both(get)), 'asked again later: it is there');
 }
