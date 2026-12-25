@@ -64,7 +64,9 @@ await page.close();
 page = await ctx.newPage();
 await page.goto(URL0);
 await page.waitForFunction(async () => (await caches.keys()).includes('shell-release-2') && !(await caches.keys()).includes('shell-release-1'), null, { timeout: 60000 }).catch(() => {});
-await page.waitForTimeout(1000);
+// a new tab: this one may be reloading itself onto the new version right now (js/app.js, controllerchange)
+await page.close();
+page = await ctx.newPage();
 await page.goto(URL0);
 ok(await started(page) === 2, 'with signal back, it moves to release 2');
 ok(await shells(page) === 'shell-release-2', 'and release 1 is cleared away');
