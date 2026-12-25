@@ -209,7 +209,7 @@ Display only; none of these change a score.
 | File | Source |
 |---|---|
 | `data/relief/` | NOAA BlueTopo surveys since 2000 and the NCEI multibeam mosaic: `tools/fetch_relief.py`, then `tools/build_relief.py` ([docs/RELIEF.md](docs/RELIEF.md)) |
-| `data/contours.json`, `data/depth.bin`, `data/bathy/` | NOAA BlueTopo and 2023 Coastal Relief Model, set to chart soundings: `tools/fetch_bathy.py`, then `tools/build_bathy.py`, `tools/build_contours.py` and `tools/apply_fine_depths.py` ([docs/DEPTHS.md](docs/DEPTHS.md)) |
+| `data/contours.json`, `data/depth.bin`, `data/bathy/` | NOAA BlueTopo and 2023 Coastal Relief Model, set to chart soundings: `tools/fetch_bathy.py`, then `tools/build_bathy.py`, `tools/build_contours.py`, `tools/cap_depths.py` and `tools/apply_fine_depths.py` ([docs/DEPTHS.md](docs/DEPTHS.md)) |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
 | `data/guides/` | Guides: `index.json` plus one JSON file per guide, each fact with its source. Check with `node dev/guides-check.mjs` |

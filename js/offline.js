@@ -192,7 +192,7 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
       const idx = async (u, f) => { try { const r = await fetch(u); if (r.ok) list.push(...f(await r.json())); } catch { /* next time */ } };
       await idx('data/guides/index.json', (j) => (j.guides || []).map((g) => `data/guides/${g.file || g.id + '.json'}`));
       await idx('data/inshore/index.json', (j) => (j.tiles || []).map((t) => `data/inshore/${t.f}`));
-      await idx('data/bathy/index.json', (j) => (j.tiles || []).map((t) => `data/bathy/${t.f}`));
+      await idx('data/bathy/index.json', (j) => [...(j.tiles || []), ...(j.safe || [])].map((t) => `data/bathy/${t.f}`));
       await idx('data/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/relief/${f}`));
       const todo = [];
       for (const u of new Set(list)) if (force || missing(u)) todo.push(u);

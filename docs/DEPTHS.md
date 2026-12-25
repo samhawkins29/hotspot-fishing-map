@@ -7,7 +7,7 @@ Where the app's depths come from, how good they are, and what uses them. Fishing
 | File | Cells | Covers | Used by |
 |---|---|---|---|
 | `data/depth.bin` + `depth.json` | 30 arc-seconds (~0.5 nm) | Whole map | Hot spot scoring, trolling route, ledge, satellite job, best ramp, low zooms |
-| `data/bathy/` (57 tiles, 4 MB, in the offline pack) | 6 arc-seconds (~0.1 nm, 200 yd) | Out to 1,200 ft, US waters | Tapped depths, catch log, position box, Bottom depth layer, and the depths of reefs nobody measured |
+| `data/bathy/` (57 `b_` tiles of averages, 59 `s_` tiles that hold them to NOAA's chart, 5.6 MB, in the offline pack) | 6 arc-seconds (~0.1 nm, 200 yd) | Out to 1,200 ft, US waters | Tapped depths, catch log, position box, Bottom depth layer, and the depths of reefs nobody measured |
 
 `data/contours.json` is drawn by `tools/build_contours.py`: from the fine depths out to 600 ft, held to NOAA's chart (see
 [Depth lines](#depth-lines)), and from the half-mile grid for 1000 and 1500 ft. The 100, 200, 600, 1000 and 1500 ft lines are
@@ -31,6 +31,7 @@ Rebuild (about 10 minutes, plus 20 to 60 for NOAA's chart data; needs `rasterio 
 python3 tools/fetch_bathy.py WORKDIR
 python3 -I tools/build_bathy.py WORKDIR            # --holdout reports the error on soundings left out
 python3 tools/build_contours.py RAW                # depth lines; RAW comes from tools/chart/fetch_enc.py
+python3 tools/cap_depths.py RAW                    # hold tapped depths to NOAA's chart
 python3 tools/apply_fine_depths.py                 # reef and wreck depths
 python3 tools/build_cobia_run.py                   # the cobia band is drawn on the depth grid
 ```
@@ -79,7 +80,31 @@ How many shallower depths sat on the deep side of the line:
 | 60 ft | 6.9% | 1.5% |
 
 What is left is mostly beside dredged channels and steep reef edges, narrower than one square (about 100 yards), and can still be 20 ft off. A shoal less than
-about 1.2 miles around gets no ring of its own. Tapped depths and the Bottom depth layer still use the plain 200 yard averages.
+about 1.2 miles around gets no ring of its own.
+
+## Tapped depths
+
+A tap, the position box and My spots show a depth that is never more than NOAA's chart shows there: not past the deep end of the
+shallowest depth area touching the square, and not more than any depth number beside it (`tools/cap_depths.py`). Checked against all
+226,000 chart depths out to 600 ft on the most detailed chart:
+
+| | Says more water than the chart | By over 3 ft | By over 10 ft |
+|---|---|---|---|
+| Average, as before (0-30 ft) | 32% | 12.4% | 1.6% |
+| Held to the chart (all depths) | 0 | 0 | 0 |
+| Held to the chart, on one in five numbers left out (0-30 ft) | 15% | 3.1% | 0.1% |
+| Same, 30-100 ft | 26% | 8.8% | 0.9% |
+
+The last two rows are what to expect between the chart's numbers. They do not count wrecks and rocks: those are marks on the chart, not depths.
+
+The average is kept, because it is the better guess for fishing: against the Keys divers it is typically 3 ft off, the held depth 6 ft,
+always on the shallow side. So the card shows the average beside the depth when they differ by more than 3 ft, and the catch log,
+reef depths and Bottom depth colors go by the average. Scoring uses the half-mile grid and did not change.
+
+Where shallow bottom (under 100 ft) changes by 10 ft or more within about 200 yards, the card says that the depth and the lines can be
+10 to 20 ft off. Left out chart numbers there were over 10 ft off six times as often as elsewhere (1.3% against 0.2%).
+
+With a weak signal the half-mile average can still answer first, not held to the chart; the card then says "rough, half-mile average".
 
 ## What changed in hot spot scoring
 

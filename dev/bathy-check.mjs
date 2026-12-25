@@ -19,11 +19,31 @@ for (const [name, file, floor] of [['Keys divers', 'rvc', 0.8], ['east Florida t
   const fine = [], coarse = [];
   for (const [lon, lat, ft] of [...seen.values()].sort((a, b) => a[0] - b[0])) {
     const d = await depthFine(lon, lat), c = depthAt(lon, lat);
-    if (d.fine && d.ft && c) { fine.push(Math.abs(d.ft - ft)); coarse.push(Math.abs(c - ft)); }
+    if (d.fine && d.avg && c) { fine.push(Math.abs(d.avg - ft)); coarse.push(Math.abs(c - ft)); }
   }
   const within = (a) => a.filter((v) => v <= 10).length / a.length;
   ok(fine.length > 0.95 * seen.size, `${name}: fine depth at ${fine.length} of ${seen.size} spots`);
-  ok(within(fine) >= floor, `${name}: within 10 ft at ${(100 * within(fine)).toFixed(0)}% of spots, typically ${mid(fine)} ft off (half-mile grid: ${(100 * within(coarse)).toFixed(0)}%, ${mid(coarse)} ft)`);
+  ok(within(fine) >= floor, `${name}: average within 10 ft at ${(100 * within(fine)).toFixed(0)}% of spots, typically ${mid(fine)} ft off (half-mile grid: ${(100 * within(coarse)).toFixed(0)}%, ${mid(coarse)} ft)`);
+}
+
+// A tapped depth is never more than NOAA's chart (tools/cap_depths.py): 5,300 depth numbers near the inlets
+const chart = JSON.parse(readFileSync(new URL('dev/contours-soundings.json', ROOT))).points.sort((a, b) => a[0] - b[0]);
+let read = 0, over = 0, before = 0, steep = 0;
+for (const [lon, lat, ft] of chart) {
+  const d = await depthFine(lon, lat);
+  if (!d.fine || !d.ft) continue; // land on our grid
+  read++; over += d.ft >= ft + 1 || d.ft > d.avg; before += d.avg >= ft + 1; steep += d.steep;
+}
+ok(read > 0.95 * chart.length && over === 0, `no tap says more water than the chart at ${read} of its depths near the inlets (the averages did at ${(100 * before / read).toFixed(0)}%)`);
+ok(steep > 0.03 * read && steep < 0.4 * read, `${(100 * steep / read).toFixed(0)}% of them get the steep bottom warning`);
+{
+  // the chart tile did not load: the average answers and does not claim to be held to the chart
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { if (/\/s_/.test(u)) throw new Error('no signal'); return real(u); };
+  const { depthFine: weak } = await import('../js/bathy.js?weak');
+  const w = await weak(-81.2, 30.35);
+  ok(w.fine && !w.held && w.ft === w.avg, 'without the chart tile a tap falls back to the average and says so');
+  globalThis.fetch = real;
 }
 
 ok((await depthFine(-81.9, 28.5)).ft === null, 'land near Orlando has no depth');
