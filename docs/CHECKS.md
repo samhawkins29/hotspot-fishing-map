@@ -23,7 +23,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/species-audit.mjs` | Prints each fish's heat-map water and Top spots by region (`--month 12 --mode ideal`). **It never fails: read the table.** A fish that lost its water shows up only there. |
 | `dev/contours-check.mjs` | Depth lines don't claim more water than NOAA's chart near the inlets (if `data/contours.json` changed; `--inlets` lists each inlet). |
 | `dev/fresh-water-check.mjs` | Sea fish get no score where the water is too fresh, and keep it where NOAA has them (about 100 s; `--table` lists the water each fish loses). |
-| `dev/fish-water-check.mjs` | The "wrong water for this fish" line: facts, sources, places people know, and never on a spot the map calls very good (about 60 s; `--clash` lists fish that score high where boats don't catch them). |
+| `dev/fish-water-check.mjs` | The "wrong water for this fish" line: facts, sources, places people know, and never on a spot the map calls very good; fish boats catch closer in stay fair past state waters (about 60 s; `--clash` lists fish that score high where boats don't catch them, `--held` the ones held at fair past state waters). |
 | `dev/fish-waters-check.mjs` | No fish is a hot spot past state waters where boats and trawl nets don't catch it, unless the reason it stays is written down; nothing else changes (about 60 s; `--table` lists the squares each fish loses). Ocean water inside the state line is not covered. |
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |

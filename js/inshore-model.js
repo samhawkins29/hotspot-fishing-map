@@ -6,8 +6,8 @@
 //   index, R: data/inshore/index.json and data/inshore-rules.json; C, CA: compiled rules and closed areas
 //   base: where data/ is; now: () => ms (checks only); maxTiles: decoded tiles to keep
 // m.setInputs({ sst, modInputs, tides }) before scoring; m.refreshTideNow(month) when the clock or month moves.
-import { GRID, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX, wrongWater } from './hotspot-engine.js';
-import { TOP_SCORE, UNSEEN_MAX, OLD_MAX, isOld, weakestMax, sourceMax, holdScore } from './score-scale.js';
+import { GRID, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX, wrongWater, rareOut } from './hotspot-engine.js';
+import { TOP_SCORE, UNSEEN_MAX, OLD_MAX, RARE_MAX, isOld, weakestMax, sourceMax, holdScore } from './score-scale.js';
 import { areaIndexAt, areaCloses } from './closed-areas.js';
 import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 
@@ -404,15 +404,20 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     // under 0.4 the old faint multiplier, so out-of-season water reads as cold blue
     const seasonK = season >= SEASON_GATE ? seasonWeight(season) : season;
     // the lowest limit wins: habitat, chart depth, water temperature, how well sourced the fish's values are
-    const max = Math.floor(Math.min(h.max, sp.sourceMax, sp.sst ? (Number.isFinite(sstC) ? Math.min(weakestMax(tempFit), sstOld ? OLD_MAX : TOP_SCORE) : UNSEEN_MAX) : TOP_SCORE) + 1e-9);
+    // past state waters, a fish boats catch closer in is fair at best, as offshore
+    const held = rareOut(C, sp, reg, month, Infinity, lon, lat);
+    const rare = held && (held.fair <= 1 || (cell || cellOf(pre.tile, pre.i, pre.cell)).depth >= held.fair) ? held : null;
+    const max = Math.floor(Math.min(rare ? RARE_MAX : TOP_SCORE, h.max, sp.sourceMax, sp.sst ? (Number.isFinite(sstC) ? Math.min(weakestMax(tempFit), sstOld ? OLD_MAX : TOP_SCORE) : UNSEEN_MAX) : TOP_SCORE) + 1e-9);
     // slow month (0.4 to under 0.6) tops out at 74 like offshore, never "very good"
     // the season and any penalty take their share after the limit, as offshore
-    const score = holdScore(Math.min(100 * h.hab * temp * Math.max(1, modK), max) * seasonK * Math.min(1, modK),
+    const raw = 100 * h.hab * temp * Math.max(1, modK);
+    const score = holdScore(Math.min(raw, max) * seasonK * Math.min(1, modK),
       season >= SEASON_GATE && season < 0.6 ? SLOW_MONTH_MAX : TOP_SCORE);
     if (!detail) return score;
     const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
     const tide = tideK !== 1 ? { k: tideK, falling: tst.falling, next: tst.next, nextKind: tst.nextKind, station: tideData.stations[si] } : null;
     return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal, modK, coldStress: mo.cold, tide,
+      rare: raw > max && max === RARE_MAX ? rare : null, // only when it decided the score
       notes: mo.notes.filter((n) => !(lethal && n.id === 'cold')), ...h };
   }
 
