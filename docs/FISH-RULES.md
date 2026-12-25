@@ -24,7 +24,10 @@ app or with FWC/NOAA** (owner's rule, 2026-12-19). `js/fishrules.js` adds that l
   year): closed when the day comes, "not announced yet" when planning. Check: `node dev/season-dates-check.mjs`.
 - When the file is more than 3 days old the app never says open. A fish the dates say is closed still says closed.
 - **Terms.** Where a fish may be kept only with something in hand (Atlantic red snapper: a declared trip and the Exempted
-  Fishing Permit; goliath: a permit and tag), `terms` in `tools/fishrules_map.py` replaces "Open now" with those words.
+  Fishing Permit; goliath: a permit and tag), `terms` in `tools/fishrules_map.py` replaces "Open now" with those words. When it is something
+  you can do yourself, `terms` also has one short line and links, what to do first on top (red snapper: FWC's page to declare
+  the trip). The app shows them on the fish card, in Fishing rules and in Plan my trip, only on days the season is open.
+  They are read by hand (red snapper: 2026-12-24): read FWC's page again when it announces the next season.
 
 Run it locally (needs `beautifulsoup4`):
 

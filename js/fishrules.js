@@ -211,6 +211,21 @@ export function rulesChip(id, water, { onlyStop = false } = {}) {
 }
 export const CHECK_LABEL = 'Special terms: read them first';
 
+/**
+ * What you must do before you may keep this fish at this spot on a date it is open: { text, short, url, links: [{ label, url }], until }, or null.
+ * until: the last day of the season published so far. Null when it is closed that day, because then there is nothing to declare.
+ */
+export function termsFor(id, water, iso = today()) {
+  const l = look(id, water, iso);
+  if (!l?.terms || l.state !== 'open') return null;
+  const p = l.main.find((x) => x.terms), end = (p.ahead || []).find((a) => a.from > iso && a.state && a.state !== 'open');
+  return { ...l.terms, until: end ? niceDate(isoOf(new Date(new Date(`${end.from}T12:00`) - 86400000))) : '' };
+}
+/** Its links, what to do first. only: just the first one. */
+export function termsLinks(t, { only = false } = {}) {
+  return (t.links || []).slice(0, only ? 1 : 9).map((x) => `<a class="fr-do" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ›</a>`).join(' ');
+}
+
 // "Closes Jan 1" / "Opens Mar 1": the next change within SOON_DAYS, so nobody plans past the end of a season
 const SOON_DAYS = 45;
 function nextChange(p) {
@@ -228,7 +243,9 @@ function nextChange(p) {
 export function rulesFold(id, water) {
   const body = rulesBlock(id, water);
   if (!body) return '';
-  return `<details class="more hs-rules-fold"><summary>Rules: size, bag, season ${rulesChip(id, water)}</summary><div class="more-body">${body}</div></details>`;
+  // something to do before you go (declare the trip) stays in view, with its link
+  const t = termsFor(id, water), first = t?.links ? `<p class="hs-warn fr-first">You may keep one ${esc(t.short[0].toLowerCase() + t.short.slice(1))} ${termsLinks(t, { only: true })}</p>` : '';
+  return `${first}<details class="more hs-rules-fold"><summary>Rules: size, bag, season ${rulesChip(id, water)}</summary><div class="more-body">${body}</div></details>`;
 }
 
 // HTML block for a species card. water = app region id (NE, ECF, SE, KEYS, SW, BIGBEND, PAN), a point { region, lon, lat } or null.
@@ -249,7 +266,7 @@ export function rulesBlock(id, water) {
   }
   h += '</div>';
   if (!fresh && main[0]) h += '<p class="fr-stale">These rules have not been re-checked for a few days, so open or closed may have changed.</p>';
-  if (l?.terms) h += `<p class="hs-warn">${esc(l.terms.text)} <a href="${esc(l.terms.url)}" target="_blank" rel="noopener">FWC page</a></p>`;
+  if (l?.terms) h += `<p class="hs-warn">${esc(l.terms.text)} ${l.terms.links && l.state === 'open' ? `${termsLinks(l.terms)} ` : ''}<a href="${esc(l.terms.url)}" target="_blank" rel="noopener">FWC page</a></p>`;
   for (const g of sameRules(main)) {
     h += placeHTML(g.p, main.length > 1 || rec.regional, g.label);
     const next = nextChange(g.p);
@@ -275,6 +292,20 @@ export function rulesBlock(id, water) {
   h += `<p class="hs-small">${links.join(' · ')}</p>`;
   h += disclaimerHTML() + '</div>';
   return h;
+}
+
+/** Fish open today only after you do something first (declare the trip), for the rules sheet: [{ id, coast, short, until, links }]. */
+export function termsNow() {
+  const out = [];
+  for (const [id, rec] of Object.entries(data?.species || {})) {
+    for (const p of rec.places || []) {
+      if (!p.terms?.links) continue;
+      const region = Object.keys(data.region_coast || {}).find((r) => p.coasts.includes(data.region_coast[r].coast));
+      const t = termsFor(id, region);
+      if (t) out.push({ id, coast: p.coasts.length > 1 ? '' : p.coasts[0] === 'gulf' ? 'Gulf side' : 'Atlantic side', ...t });
+    }
+  }
+  return out;
 }
 
 // Recent rule change notices for the rules sheet (js/rules-sheet.js), newest first in each list: [{ url, t }]
