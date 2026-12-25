@@ -51,7 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
-- A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 
 ## How to catch it
 
@@ -65,8 +65,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and reefs in 35-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
-- Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and reefs in 35-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- KEYS: On reefs to about 40 ft, let a live crab sink and feed it line. When the line speeds up, close the bail and wind. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
+- KEYS: On the flats, land the crab right in front of the fish and leave it still. Leading it by 10 ft gives it time to say no, a captain says. ([Florida](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
 - Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### Best light, tide and moon

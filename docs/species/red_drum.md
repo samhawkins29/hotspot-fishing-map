@@ -74,7 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Rigs: Jig head and soft plastic, Weedless gold spoon, Popping cork rig, Cut bait on the bottom (drum). Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Oct. SW: Dull a weedless spoon with flat black paint or steel wool. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
-- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Tip, Aug-Oct. NE: Three-way rig, 50-lb mono, 6/0 circle, 10-16 oz bank sinker. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) C)
 

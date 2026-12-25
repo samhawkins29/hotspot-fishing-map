@@ -29,8 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Dec. NE: A club column says they move in now: jetties, bridges and the ICW. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
 - Feb-Mar. NE: Two top club anglers target big ones offshore in 45-60 ft. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
-- Mar. SW: A captain catches them on rock piles with shrimp-tipped jigs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
-- Mar-Apr. PAN: A captain's best months. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) B)
+- Mar. SW: A captain catches them on rock piles with shrimp-tipped jigs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Mar-Apr. PAN: A captain's best months. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) A)
 - Mar-Apr: Usual spawning months, after they move nearshore in late winter. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - May-Jun. NE: A club column finds them on the rocks with reds and trout. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - May-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
@@ -40,6 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Feb-Mar. PAN: Best in Feb-Mar: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jan-Feb. SE: Best in Jan-Feb: anglers caught them on 4% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 13% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Feb-Mar: Sheepshead pile up to spawn in February and March. ([Dave Ferrell](https://www.youtube.com/watch?v=AV3jpZfd6Qk) B)
 - Tip, Mar. NE: March: sheepshead fire up, whiting in surf, pompano and flounder follow. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
 - **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Dec; KEYS May-Feb; SW May-Nov; BIGBEND May-Oct, Dec-Feb; PAN May-Jan.
 
@@ -62,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Oyster bars, seawalls and creeks. In late winter, rocks, artificial reefs and channel markers. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
+- Jan-Mar. SW: Tampa Bay: small rock piles and old bridge rubble in the middle of the bay, as well as the bridges. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) A)
 
 ## How to catch it
 
@@ -79,8 +81,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Dec. NE: Live shrimp, fiddler crab or a chunk of blue crab at jetties and bridges. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
 - Nov. NE: Fiddler crab on a size 2 hook with 1/8 oz or less. Let it pause on the bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
-- Mar. SW: A jig tipped with shrimp on the rock piles in March. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
+- Mar. SW: A jig tipped with shrimp on the rock piles in March. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Jan-Mar. PAN: The lightest tackle that will do, at deep docks, jetties and bridges near the pass. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- SW: Light graphite rod, 10 lb braid, 15-20 lb leader, split shot and a number 1 hook, so you can feel the bite. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) C)
+- If it's slow: Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth. ([Florida](https://www.youtube.com/watch?v=AV3jpZfd6Qk) C)
 
 ### Best light, tide and moon
 
@@ -89,6 +93,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - Feb-Mar. NE: Offshore in 45-60 ft. Once they bite, stay put: big and small school together. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
+- Dec-Feb. NE: Use the biggest fiddler crabs you can get. A Jacksonville captain says bigger fiddlers catch bigger sheepshead. ([Capt. Dave Sipler](https://www.youtube.com/watch?v=Zv_wDFOJIwo) B)
 
 ### Letting it go
 

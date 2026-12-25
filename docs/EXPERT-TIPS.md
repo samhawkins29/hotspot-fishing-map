@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 132 (every Florida city has at least four) |
-| Sources | 217, each with a link (82 YouTube videos) |
-| Tips | 1094 (430 pass the zero-trust grade) |
+| Experts | 134 (every Florida city has at least four) |
+| Sources | 235, each with a link (100 YouTube videos) |
+| Tips | 1170 (462 pass the zero-trust grade) |
 
 Main groups:
 
@@ -49,6 +49,8 @@ moment in the video in the tip's `timestamp`. They were cross-checked like every
 Videos, numbers, rule conflicts and leads: [expert-tips-research/2026-12-21-youtube.md](expert-tips-research/2026-12-21-youtube.md).
 On Dec 24 Samuel sent nine more of Capt. Mike Genoun's seminars. They were read in the built-in browser of the Claude app on his PC
 ("Show transcript" on the video page) and added by `tools/genoun_seminars_2026_12/`: 80 tips (46 pass), five rigs, and lines on the fish cards.
+The same day `tools/captain_videos_2026_12/` added 18 more Florida videos from Genoun and six other captains and hosts: 76 tips (27 pass) and 28 card and slow-bite
+lines ([notes](expert-tips-research/2026-12-24-youtube-more-captains.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.
