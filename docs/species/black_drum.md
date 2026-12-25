@@ -231,6 +231,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed water temp, depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jun 0.5; NE Feb 0.75, Nov 1; PAN Jun 0.4; SW Mar 0.65, Apr 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats; KEYS 3 of 8,886 boats; PAN 1 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 
 ## Where the data lives
 

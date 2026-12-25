@@ -18,34 +18,21 @@ import json, os, re, sys
 
 import contourpy
 import numpy as np
-from rasterio.features import rasterize
-from rasterio.transform import from_origin
 from scipy.ndimage import gaussian_filter, zoom
-from shapely import make_valid
-from shapely.geometry import LineString, shape
+from shapely.geometry import LineString
 
 from bathy import Bathy
+from chart_caps import NORTH, WEST, read
 
 RAW = sys.argv[1]
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-M_TO_FT = 3.28084
-WEST, NORTH = -88.5, 31.5
 LEVELS_FT = [100, 200, 600]                    # always drawn, labeled
 EXTRA_FT = [30, 60, 150, 300, 400]             # thin lines, zoomed in
 FAR_FT = [1000, 1500]                          # from the half-mile grid
-BANDS = ['general', 'coastal', 'approach', 'harbour']  # the more detailed chart wins
 UNDER = 0.5                                    # ft: a spot at the deep end of its depth area stays on the shallow side of that line
 ROUND = 1.5                                    # squares: how much the corners the caps leave are rounded off
 SPLIT = 2                                      # 6 arc-second squares cut into 3 arc-second ones
 MIN_DEG, MIN_DEG_EXTRA = .05, .02              # shortest line kept: about 3 miles, thin ones about 1.2
-
-
-def layer(band, name):
-    try:
-        with open(os.path.join(RAW, f'{band}__{name}.geojson')) as f:
-            return [x for x in json.load(f)['features'] if x['geometry']]
-    except FileNotFoundError:
-        return []  # NOAA has no such layer at this scale
 
 
 def smooth(grid, sigma):
@@ -82,34 +69,11 @@ del share, water
 n *= SPLIT
 
 # ---- cap 1: the deep end of NOAA's depth areas, most detailed chart last ----
-where = dict(out_shape=depth.shape, transform=from_origin(WEST, NORTH, 1 / n, 1 / n))
-band = np.zeros(depth.shape, 'u1')
-points = []
-for s, name in enumerate(BANDS, 1):
-    covered = rasterize([(shape(x['geometry']), 1) for x in layer(name, 'Coverage_area') if x['properties'].get('CATCOV') == 'coverage available'],
-                        dtype='uint8', **where).astype(bool)
-    ends = []
-    for x in layer(name, 'Depth_Area') + layer(name, 'Dredged_Area'):
-        p = x['properties']
-        if p.get('DRVAL1') is not None:
-            ends.append((make_valid(shape(x['geometry'])), float(p['DRVAL1'] if p.get('DRVAL2') is None else p['DRVAL2']) * M_TO_FT))
-    deep_end = rasterize(sorted(ends, key=lambda t: -t[1]), fill=np.inf, dtype='float32', **where)
-    # a more detailed chart takes the place of the one under it: start again from the app's depth there
-    if s == 1:
-        cap = np.full(depth.shape, np.inf, 'f4')
-    cap[covered] = deep_end[covered]
-    band[covered] = s
-    points += [(*x['geometry']['coordinates'][:2], float(x['properties']['Z']) * M_TO_FT, s) for x in layer(name, 'Sounding_point')]
+cap, q, y, x = read(RAW, n, depth.shape)
 depth = np.where(depth > 0, np.minimum(depth, np.maximum(cap - UNDER, .1)), 0).astype('f4')
 del cap
 
 # ---- cap 2: the chart's depth numbers, each for its square and the eight around it ----
-q = np.array(points)
-y, x = np.floor((NORTH - q[:, 1]) * n).astype(int), np.floor((q[:, 0] - WEST) * n).astype(int)
-ok = (y > 0) & (x > 0) & (y < depth.shape[0] - 1) & (x < depth.shape[1] - 1) & (q[:, 2] > 0)
-q, y, x = q[ok], y[ok], x[ok]
-ok = band[y, x] == q[:, 3]
-q, y, x = q[ok], y[ok], x[ok]
 inlets = [(float(b), float(a)) for a, b in re.findall(r"lat: ([\d.]+), lon: (-[\d.]+)", open(os.path.join(ROOT, 'js/inlets.js')).read().split('];')[0])]
 near = np.zeros(len(q), bool)
 for a, b in inlets:

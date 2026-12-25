@@ -2488,6 +2488,18 @@
   "noaa_elmr": {
    "grade": "A",
    "score": 80
+  },
+  "noaa_dismap": {
+   "grade": "A",
+   "score": 100
+  },
+  "noaa_state_waters": {
+   "grade": "A",
+   "score": 80
+  },
+  "gsmfc_flounder_83": {
+   "grade": "A",
+   "score": 80
   }
  },
  "matches": {

@@ -19,12 +19,43 @@ for (const [name, file, floor] of [['Keys divers', 'rvc', 0.8], ['east Florida t
   const fine = [], coarse = [];
   for (const [lon, lat, ft] of [...seen.values()].sort((a, b) => a[0] - b[0])) {
     const d = await depthFine(lon, lat), c = depthAt(lon, lat);
-    if (d.fine && d.ft && c) { fine.push(Math.abs(d.ft - ft)); coarse.push(Math.abs(c - ft)); }
+    if (d.fine && d.avg && c) { fine.push(Math.abs(d.avg - ft)); coarse.push(Math.abs(c - ft)); }
   }
   const within = (a) => a.filter((v) => v <= 10).length / a.length;
   ok(fine.length > 0.95 * seen.size, `${name}: fine depth at ${fine.length} of ${seen.size} spots`);
-  ok(within(fine) >= floor, `${name}: within 10 ft at ${(100 * within(fine)).toFixed(0)}% of spots, typically ${mid(fine)} ft off (half-mile grid: ${(100 * within(coarse)).toFixed(0)}%, ${mid(coarse)} ft)`);
+  ok(within(fine) >= floor, `${name}: average within 10 ft at ${(100 * within(fine)).toFixed(0)}% of spots, typically ${mid(fine)} ft off (half-mile grid: ${(100 * within(coarse)).toFixed(0)}%, ${mid(coarse)} ft)`);
 }
+
+// A tapped depth is never more than NOAA's chart (tools/cap_depths.py): 5,300 depth numbers near the inlets
+const chart = JSON.parse(readFileSync(new URL('dev/contours-soundings.json', ROOT))).points.sort((a, b) => a[0] - b[0]);
+let read = 0, over = 0, before = 0, steep = 0;
+for (const [lon, lat, ft] of chart) {
+  const d = await depthFine(lon, lat);
+  if (!d.fine || !d.ft) continue; // land on our grid
+  read++; over += d.ft >= ft + 1 || d.ft > d.avg; before += d.avg >= ft + 1; steep += d.steep;
+}
+ok(read > 0.95 * chart.length && over === 0, `no tap says more water than the chart at ${read} of its depths near the inlets (the averages did at ${(100 * before / read).toFixed(0)}%)`);
+ok(steep > 0.03 * read && steep < 0.4 * read, `${(100 * steep / read).toFixed(0)}% of them get the steep bottom warning`);
+{
+  // the chart tile did not load: the average answers and does not claim to be held to the chart
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { if (/\/s_/.test(u)) throw new Error('no signal'); return real(u); };
+  const { depthFine: weak } = await import('../js/bathy.js?weak');
+  const w = await weak(-81.2, 30.35);
+  ok(w.fine && !w.held && w.ft === w.avg, 'without the chart tile a tap falls back to the average and says so');
+  globalThis.fetch = real;
+}
+
+// charted wrecks, rocks and obstructions that stand above the bottom (js/dangers.js)
+const { dangersNear } = await import('../js/dangers.js');
+const { marks } = JSON.parse(readFileSync(new URL('data/charted-dangers.json', ROOT)));
+for (const [name, lat, lon, ft] of [['obstruction off Destin', 30.3142, -86.4224, 2], ['dangerous wreck off Key West', 24.6229, -81.9819, 3], ['fish haven off Palm Beach', 26.8951, -80.0490, 6], ['fish haven off Pompano Beach', 26.3073, -80.0712, 6]]) {
+  const d = await depthFine(lon, lat), [m] = dangersNear(marks, { lon, lat }, d.ft);
+  ok(m?.ft === ft && d.ft > ft + 10, `${name}: ${m?.ft} ft over it, ${m?.yards} yards from the tap (the bottom reads ${d.ft} ft)`);
+}
+ok(!dangersNear(marks, { lon: -81.0608, lat: 30.3508 }, 71).length, 'nothing charted at an empty spot off Mayport');
+const [area] = marks.filter((m) => m[4] && m[3] != null);
+ok(dangersNear([area], { lon: area[0], lat: area[1] }, 500)[0]?.yards === 0, 'inside a charted area counts as right here');
 
 ok((await depthFine(-81.9, 28.5)).ft === null, 'land near Orlando has no depth');
 const deep = await depthFine(-79.6, 30.2);
