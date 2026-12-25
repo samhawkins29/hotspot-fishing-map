@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### PR #132, pending merge — Easier screens on a moving boat: rules, rigs, man overboard, text size
+### pending merge — Easier screens on a moving boat: rules, rigs, man overboard, text size ([#132](https://github.com/samhawkins29/hotspot-fishing-map/pull/132))
 
 - **What:** While GPS is on, a big red **Man overboard** button sits on the map (it was two taps away in Tools). When it runs, every other card leaves the screen and what to do comes first in large type. **Fishing rules** opens with "Can I keep it?": pick a fish and see its rules for the water on screen, instead of a page-long paragraph; nothing was removed, the rest is under "See more". **Rigs** opens as a short list of groups instead of 98 rigs in a row. Switches in Tools and Settings say OFF as well as ON. "I agree" is in sight without scrolling on a phone. You can enlarge any sheet with two fingers, and in Chrome on Android the app follows the phone's own text size. Every sheet closes with Escape and works with a screen reader. New `js/a11y.js`, `js/rules-sheet.js`, `css/screens.css`, `dev/ui-check.mjs`, [docs/UI-CHECK.md](docs/UI-CHECK.md). SW v108-screens-1.
 - **Why:** Samuel (Dec 25, voice): check every screen against best practices, use psychology, and organize it so people "aren't confused, aren't overloaded". Each rule and its source is in docs/UI-CHECK.md.
