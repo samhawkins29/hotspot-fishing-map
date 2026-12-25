@@ -209,6 +209,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak J
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.2, 'struct': 0.15} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'struct': 0.1}; front floor 0.4
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.6, Jul 0.55, Aug 0.65, Nov 0.5, Dec 0.5; PAN Jun 0.6, Jul 0.65, Aug 0.65; SE Jan 0.55, Feb 0.55, Mar 0.6, Apr 0.65, Oct 0.55, Nov 0.5, Dec 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SE season: Mar 0.6 -> 0.5, Apr 0.65 -> 0.5, May 0.8 -> 0.65, Sep 0.8 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149) **(PR open, not live yet)**: No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 1 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 
 ## Where the data lives
 

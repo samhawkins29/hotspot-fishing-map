@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Sea fish no longer score up the rivers
+
+- **What:** Cobia, Spanish mackerel, bluefish, kingfish, sharks and other sea fish get no hot spots where the water is too fresh for them, such as Palatka and Lake George, and offshore and reef fish get none in the upper bays. NOAA's records of which fish live in fresh, mixed and salty water in each bay decide it, and where NOAA only guessed, what anglers met at the dock really caught. Cobia are gone from the whole St. Johns, jetties inward, and from northeast Florida's creeks and Intracoastal: none on 14,570 bay and river trips there. Kingfish (3) and little tunny (1) go too. Red drum, trout, flounder, croaker, snook, tarpon and bull sharks keep the rivers where NOAA has them. No score changes anywhere else. How it works and its limits: [docs/SCORING.md](docs/SCORING.md#fresh-and-salt-water).
+- **Why:** A back-check found cobia rated Fair at Palatka, about 60 miles up the St. Johns. Samuel had never heard of cobia in the river, and the interviews agree. It was not just cobia: 60 fish had hot spots in river and bay water where they don't live.
+
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running
 
 - **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.

@@ -58,14 +58,14 @@ Project files are the project's shared folder, outside this repo.
 | Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes |  |
 | Nearshore (coastal pelagic) | [Bull shark](bull_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Cero](cero.md) | low | weak |  | yes |  |
-| Nearshore (coastal pelagic) | [Cobia](cobia.md) | medium | strong |  |  |  |
+| Nearshore (coastal pelagic) | [Cobia](cobia.md) | medium | strong |  |  | #149 |
 | Nearshore (coastal pelagic) | [Crevalle jack](crevalle_jack.md) | medium | weak | yes |  |  |
 | Nearshore (coastal pelagic) | [Great barracuda](great_barracuda.md) | low | weak |  | yes |  |
 | Nearshore (coastal pelagic) | [Great hammerhead](great_hammerhead.md) | low | moderate |  |  | #33 |
 | Nearshore (coastal pelagic) | [Horse-eye jack](horse_eye_jack.md) | low | limited |  |  |  |
-| Nearshore (coastal pelagic) | [King mackerel (kingfish)](king_mackerel.md) | medium | strong |  | yes |  |
+| Nearshore (coastal pelagic) | [King mackerel (kingfish)](king_mackerel.md) | medium | strong |  | yes | #149 |
 | Nearshore (coastal pelagic) | [Lemon shark](lemon_shark.md) | medium | moderate |  |  | #33 |
-| Nearshore (coastal pelagic) | [Little tunny (false albacore, 'bonito')](little_tunny.md) | medium | weak |  | yes |  |
+| Nearshore (coastal pelagic) | [Little tunny (false albacore, 'bonito')](little_tunny.md) | medium | weak |  | yes | #149 |
 | Nearshore (coastal pelagic) | [Nurse shark](nurse_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Spanish mackerel](spanish_mackerel.md) | medium | moderate |  | yes | #33 |
 | Nearshore (coastal pelagic) | [Spinner shark](spinner_shark.md) | low | weak |  |  |  |
