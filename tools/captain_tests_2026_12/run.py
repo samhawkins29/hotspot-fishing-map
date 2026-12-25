@@ -2,7 +2,7 @@
 """Tests the captains' claims in claims.json against real catches from the area each claim is about. Method: README.md in this folder.
 
     python3 -I tools/captain_tests_2026_12/run.py CACHE longline.parquet       # needs pandas, numpy, pyarrow; about a minute
-    python3 -I tools/captain_tests_2026_12/run.py CACHE longline.parquet 2     # the second round: claims-2.json, results-2.json
+    python3 -I tools/captain_tests_2026_12/run.py CACHE longline.parquet 2     # a later round: claims-2.json, results-2.json (or 3)
 
 CACHE holds trips.pkl, catch.pkl and size.pkl from load.py and oi_YEAR.csv from sst.py. Writes results.json beside this file.
 """
@@ -101,9 +101,14 @@ def near_moon(full, c):
     return full.between(*c["window"]) if "window" in c else full.abs() <= c["days"]
 
 
+def in_counties(q, c):
+    return q[pd.to_numeric(q.CNTY).isin(c["counties"])] if "counties" in c else q
+
+
 def pick(c, years):
     """The boats a claim is tested on, and whether each caught the fish."""
     q = T[T.region.isin(c["regions"]) & T.year.between(*years) & ~T.year.isin(c.get("skip_years", []))]
+    q = in_counties(q, c)
     hit = q.ID_CODE.isin(BY.get(name(c["species"]), set()))
     water = c.get("water", "auto")
     if water == "auto":
@@ -204,7 +209,7 @@ def months(c):
         if x:
             out["vs_app"] = [x["ratio"], x["lo"], x["hi"]]
         # the same comparison in the years the app's seasons were corrected with: harder to beat, so a second check
-        n = T[T.region.isin(c["regions"]) & (T.year >= 2015) & (T.water == water)]
+        n = in_counties(T[T.region.isin(c["regions"]) & (T.year >= 2015) & (T.water == water)], c)
         z = by_month(n.assign(hit=n.ID_CODE.isin(BY.get(name(c["species"]), set()))), k, c["regions"])
         d = [e for e in (against_app(c, reg, sh) for reg, sh in z[3]) if e is not None] if z else []
         x = summary(np.nanmean(d, 0)) if d else None
@@ -432,7 +437,7 @@ def run(c):
 
 
 def main():
-    part = "-2" if sys.argv[3:] == ["2"] else ""
+    part = "-" + sys.argv[3] if len(sys.argv) > 3 else ""
     claims = json.load(open(os.path.join(HERE, f"claims{part}.json"), encoding="utf-8"))["claims"]
     if len(sys.argv) > 2:
         SURVEY["longline"] = longline()                                       # read once, before the work is shared out

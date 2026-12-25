@@ -7,6 +7,7 @@ The test changed nothing by itself. Samuel then picked the fish whose months to 
 |---|---|
 | `claims.json` | 165 checks from 110 tips, and the pass rules. Committed before any of them was compared with a catch |
 | `claims-2.json`, `results-2.json` | Round 2: the 91 seminar tips. Run with a final argument `2` |
+| `claims-3.json`, `results-3.json` | Round 3: tournament captains' podcasts. Run with a final argument `3` |
 | `seasons.py`, `season-changes.json` | The months changed afterwards |
 | `load.py`, `sst.py` | Fetch and pack the data |
 | `run.py` | Runs every check, about a minute. Writes `results.json`, one row per check with the tip id |
@@ -183,6 +184,19 @@ Against the app's own best months: better in 3, worse in 3, no clear difference 
 | mike_genoun_yt_sem_pier_first_third | common_snook | SE | months | 0.2 vs 0.7 | 0.35 (0.19 to 0.55) | 0.23 |
 
 The seatrout and snook rows are about where or how to fish in that season. What fails is only that the season is a good one for that fish near the beach.
+
+## Round 3: tournament captains' podcasts (pull request 139)
+
+`claims-3.json` was committed before anything was run; results in `results-3.json`. 10 checks from 5 tips: 1 holds, 3 don't, 6 can't be judged. Nothing in the app was changed.
+
+- **Wahoo in the four days after the full moon (Kris Nowicki): a promising sign, not proof.** On 4,816 longline sets off Jacksonville and Canaveral, 1.76 times the catch per hook of other days (1.46 to 2.40).
+  Nearly all of that is off Canaveral (1.93). Off Jacksonville alone, his own water, it is 1.16 and does not pass. Looked at afterwards: the four days before the full moon were as good, southeast Florida shows little (1.21, 0.95 to 2.52),
+  and the Keys (0.66) and Gulf (0.85) lean the other way. Longlines are not trolled lures, and these sets are from 1992 to 2005.
+- **Wahoo in the three days up to the new moon (Nowicki): no sign** (1.11 off Jacksonville, 0.97 with Canaveral).
+- **Kings off West Palm, January to March (Nathan Stuart): not more fish** (0.76, 0.65 to 0.86, all of southeast Florida), and the average fish is a bit shorter. Looked at afterwards, 42 inch and longer kings were a bigger share
+  of the measured fish in those months (9.4% against 3.6% in 2005-2014, 4.1% against 2.3% in 2015-2025), which is what a tournament captain is after.
+- **Sailfish off Stuart in July and August (Art Sapp): slow in 2005-2014** (0.51, 0.23 to 0.87, Martin and St. Lucie docks). In 2015-2025 those months did better there than the app's (1.74, 0.96 to 3.05), too close to call.
+- **Can't be judged:** wahoo in 100 to 130 ft off Jacksonville and at 67 to 69 F (no survey has the depth or temperature of trolled wahoo; 10 wahoo in 1,303 offshore interviews), sailfish in 80 to 200 ft in the Keys, and wreck permit off southwest Florida (7 catches).
 
 ## The months changed (Samuel's pick, 2026-12-25)
 
