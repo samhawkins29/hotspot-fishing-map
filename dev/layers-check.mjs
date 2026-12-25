@@ -102,6 +102,36 @@ const useView = async (page, id, how = 'usePreset') => {
   await page.waitForFunction(() => !document.querySelector('.vw-toast').hidden, null, { timeout: 20000 });
 };
 
+// the switch must show dots at the zoom the app opens at, and try again if the file did not come
+async function reefDots() {
+  const { ctx, page, errors } = await open({ width: 1280, height: 800 }, files(true));
+  const dots = () => page.evaluate(() => window.hotspot.map.queryRenderedFeatures({ layers: ['structures-circle'] }).length);
+  await page.waitForTimeout(1500);
+  const n = await dots(), z = await page.evaluate(() => window.hotspot.map.getZoom());
+  ok(n > 20 && z < 9, `reef and wreck dots show when the app opens (${n} at zoom ${z.toFixed(1)})`);
+  await ctx.close();
+  const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  await c2.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
+  const p2 = await c2.newPage();
+  await p2.route((u) => u.hostname !== 'localhost', (r) => r.abort());
+  let down = true;
+  await p2.route('**/data/structures.json', (r) => (down ? r.abort() : r.continue()));
+  await p2.goto(`http://localhost:${server.address().port}/`);
+  await p2.waitForFunction(() => window.hotspot?.map.getLayer('gpx-icon'), null, { timeout: 40000 });
+  await p2.waitForTimeout(6000);
+  await p2.evaluate(() => [...document.querySelectorAll('button')].find((b) => /agree/i.test(b.textContent))?.click());
+  down = false;
+  await p2.click('#btn-layers');
+  const sw = p2.locator('#layers-panel .sp-item[data-id="structures"] input[type=checkbox]').first();
+  const q = () => p2.evaluate(() => window.hotspot.map.queryRenderedFeatures({ layers: ['structures-circle'] }).length);
+  const none = await q();
+  await sw.uncheck(); await sw.check();
+  await p2.waitForTimeout(3500);
+  ok(none === 0 && (await q()) > 20, 'reef file failed at the start: turning the switch off and on loads it');
+  ok(!errors.length, 'no page errors');
+  await c2.close();
+}
+
 async function tablet() {
   const { ctx, page, errors } = await open({ width: 1280, height: 800 }, files(true));
   await page.evaluate(async () => {
@@ -170,7 +200,7 @@ async function phone() {
   ok(!errors.length, `no page errors ${errors.join(' | ')}`);
   await ctx.close();
 }
-await Promise.all([tablet(), phone(), firstOpen()]);
+await Promise.all([tablet(), phone(), firstOpen(), reefDots()]);
 await browser.close();
 server.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nAll layer checks passed');

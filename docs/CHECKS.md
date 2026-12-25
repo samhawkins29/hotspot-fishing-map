@@ -23,6 +23,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/species-audit.mjs` | Prints each fish's heat-map water and Top spots by region (`--month 12 --mode ideal`). **It never fails: read the table.** A fish that lost its water shows up only there. |
 | `dev/contours-check.mjs` | Depth lines don't claim more water than NOAA's chart near the inlets (if `data/contours.json` changed; `--inlets` lists each inlet). |
 | `dev/fresh-water-check.mjs` | Sea fish get no score where the water is too fresh, and keep it where NOAA has them (about 100 s; `--table` lists the water each fish loses). |
+| `dev/fish-water-check.mjs` | The "wrong water for this fish" line: facts, sources, places people know, and never on a spot the map calls very good (about 60 s; `--clash` lists fish that score high where boats don't catch them). |
 | `dev/fish-waters-check.mjs` | No fish is a hot spot past state waters where boats and trawl nets don't catch it, unless the reason it stays is written down; nothing else changes (about 60 s; `--table` lists the squares each fish loses). Ocean water inside the state line is not covered. |
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
@@ -31,6 +32,8 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/score-scale-check.mjs` | Nothing scores over 95, missing data never lifts a score, the 90s stay rare for every fish, each band caught more than the one below it on held-back catches. |
 | `dev/bathy-check.mjs` | Depths against what divers and trap crews measured; no tapped depth near the inlets says more water than NOAA's chart; charted wrecks and rocks are found. |
 | `dev/depth-card-check.mjs` | Tapped depth on the card: average beside it, steep bottom and charted danger warnings. **Browser** |
+| `dev/position-box-check.mjs` | Position box: depth, charted wreck or rock close by, room beside Go To and Man overboard, and depth tiles renamed by a weekly update (if `js/bathy.js` or `js/dangers.js` changed). **Browser** |
+| `dev/weekly-depths-check.mjs` | The weekly depths: damaged sets are refused, a normal week passes, nothing half-finished goes on the site. |
 
 ## Scores against real catches
 
@@ -111,6 +114,7 @@ Run when: anything people see.
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |
 | `dev/menus-check.mjs` | Left bar: every row in one home, menus fit the tablet, old pins still work. **Browser.** |
 | `dev/layers-check.mjs` | Every layer has its place, one picture at a time, map views, old saved views. **Browser.** |
+| `dev/dots-check.mjs` | Reef and wreck dots: some at every zoom, never crowded, all of them close in, your own spots are the only pins. |
 | `dev/toggle-check.mjs` | Turning a tool or map view off puts back what it turned on. |
 | `dev/help-notes-check.mjs` | Helpful notes switch and "!" buttons, no safety text can be hidden. **Browser.** |
 | `dev/theme-contrast.mjs` | Text contrast in Day, Night and Sunlight. |
@@ -134,6 +138,7 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | `tools/chart/check_chart.py raw data/chart` | Sharp chart against NOAA's data (if `tools/chart/` changed; the weekly chart job runs it too). |
 | `tools/chart/check_last.py data/chart --last LAST_CHART` | The new sharp chart against the last good one: nothing much missing, no jump in depths (the weekly job runs it). |
 | `tools/chart/whole.py data/chart` | Every chart file arrived undamaged (the weekly job and the deploy run it). |
+| `tools/chart/check_depths.py DEPTHS --last LAST_DEPTHS` | The new depth lines, tapped depths and dangers against the last good ones (the weekly job runs it). |
 | `dev/speed-check.mjs` | Opens from saved copies and downloads only what changed (if `sw.js`, `js/satellite.js` or how data loads changed). **Browser.** |
 | `dev/chart-wait-check.mjs` | Hot spots and layers start while the NOAA chart server hangs. **Browser.** |
 | `dev/backend-check.py` | Version stamp and feed alarm. |

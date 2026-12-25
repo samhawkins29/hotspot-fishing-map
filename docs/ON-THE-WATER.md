@@ -159,6 +159,13 @@ shown again (`hotspot.tour.v1` in local storage). Settings (gear) > **Show tips 
 
 ## My spots
 
+**Purple pins.** Every spot of your own, saved in the app or loaded from a GPX file, is a purple pin with a small picture for its
+kind. What the app knows about (reefs, wrecks, piers, catches) is a round dot. Samuel (Dec 25, 2026) first said gold, then "if
+there's a better color, let's pick that". Gold is almost the same as the reef orange and the hot spot colors, and the same to
+color-blind eyes. Of 12 colors compared with the 16 dot colors on the map, for normal and color-blind sight, only black, white and purple
+stayed clear of them all, and purple is the one that catches the eye. The
+600 ft depth line is purple too, but it is a line. Before, spots marked Wreck were red and Fish blue, like the app's own dots.
+
 Code: `js/spots.js` (list, form, reading coordinates, GPX file) and `js/gpx.js` (storage and the map layer). Test:
 `node dev/spots-check.mjs`.
 

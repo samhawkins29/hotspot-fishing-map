@@ -5,7 +5,7 @@ import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
-import { dangerHTML } from './dangers.js';
+import { dangerHTML, dangerNow } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { initRulesSheet } from './rules-sheet.js';
@@ -18,7 +18,8 @@ import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
-import { initGPX } from './gpx.js';
+import { initGPX, PIN_HEAD } from './gpx.js';
+import { dotZooms } from './dots.js';
 import { initSpots, parseLatLon } from './spots.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
@@ -198,7 +199,7 @@ const LAYERS = [
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
     hint: 'Things on the bottom that hold fish',
-    note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
+    note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Zoomed out you see some of the dots, so the map stays readable; zoom in and they all show. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
@@ -371,16 +372,16 @@ const map = new maplibregl.Map({
       },
       { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
       {
-        // from zoom 9 (about 1,000 dots buried the breaks and the Gulf Stream at zoom 8); wrecks that are always
+        // farther out than zoom 9 they thin out (js/dots.js: all 1,000 buried the breaks and the Gulf Stream); wrecks that are always
         // dry or awash, and wrecks/obstructions on land or in rivers without chart depth, are not drawn (hide: 1)
-        id: 'structures-circle', type: 'circle', source: 'structures', minzoom: 9, filter: ['all', ['!=', ['get', 'hide'], 1], ['any', ['!=', ['get', 'category'], 'obstruction'], ['>=', ['zoom'], 11]]],
+        id: 'structures-circle', type: 'circle', source: 'structures', filter: ['all', ['!=', ['get', 'hide'], 1], ['>=', ['zoom'], ['get', 'z']], ['any', ['!=', ['get', 'category'], 'obstruction'], ['>=', ['zoom'], 11]]],
         paint: {
           'circle-color': ['match', ['get', 'category'],
             'artificial_reef', CATEGORY_COLORS.artificial_reef,
             'wreck', CATEGORY_COLORS.wreck,
             'obstruction', CATEGORY_COLORS.obstruction,
             'natural_bottom', CATEGORY_COLORS.natural_bottom, '#888'],
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.6, 11, 5, 14, 9],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9], // js/map-theme.js sets it per look
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 11, 1.5],
         },
@@ -478,7 +479,7 @@ map.on('load', async () => {
   sat.renderAgeBadge($('#sat-badge'));
   gpx = initGPX(map, { onShow: () => panel?.updateItem('gpx', { on: true }) });
   spots = initSpots({
-    map, gpx, getMyPosition: () => myPosition, depthAt: depthNow,
+    map, gpx, getMyPosition: () => myPosition, depthNow,
     beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(spots); },
     show: (p) => { const w = gpx.getWaypoints().find((x) => x.uid === p.uid); goToPlace({ lon: p.lon, lat: p.lat, zoom: 11, wpt: w }); },
     toast: (t) => onWater?.toast(t),
@@ -648,16 +649,22 @@ function loadStructures() {
 }
 /** What the map needs to draw the dots. The rest of each record (sources, history...) stays here: i finds it on a tap. */
 function structureDots(d) {
+  const zooms = dotZooms(d.features);
   return { type: 'FeatureCollection', features: d.features.map((f, i) => {
     const { name, category, hide } = f.properties;
-    return { type: 'Feature', geometry: f.geometry, properties: { i, category, ...(name && { name }), ...(hide && { hide }) } };
+    return { type: 'Feature', geometry: f.geometry, properties: { i, category, z: zooms[i], ...(name && { name }), ...(hide && { hide }) } };
   }) };
+}
+async function showStructures() {
+  const d = await loadStructures();
+  if (!structuresData) { structuresData = d; map.getSource('structures').setData(structureDots(d)); }
+  return d;
 }
 async function loadData() {
   const info = [];
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
-    loadStructures().then((d) => { structuresData = d; map.getSource('structures').setData(structureDots(d)); info.push(`${d.features.length.toLocaleString()} structure points`); }),
+    showStructures().then((d) => { info.push(`${d.features.length.toLocaleString()} structure points`); }),
     fetchJSON('data/land.json').then((d) => { landData = d; map.getSource('land').setData(d); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
     loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
@@ -1005,6 +1012,7 @@ function buildPanel() {
     onToggle: (on) => {
       if (PICTURES.includes(l.id)) { setPicture(l.id, on); return; }
       l.on = on;
+      if (on && l.id === 'structures' && !structuresData) showStructures().catch(() => alertMsg('Reefs and wrecks did not load. Check your signal, then turn the switch off and on.'));
       if (on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
       applyLayer(l); persistLayer(l);
     },
@@ -1856,12 +1864,13 @@ function onFix(pos) {
 
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
-  const d = depthNow(lon, lat);
-  // position box: latitude and longitude on their own lines, then speed, heading and depth
+  const { ft: d, held } = depthNow(lon, lat), danger = dangerNow({ lon, lat }, d, accuracy);
+  // position box: latitude and longitude on their own lines, then speed, heading and depth, then a charted wreck or rock that stands above that depth
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
-    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
+    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ${held ? '' : 'avg '}~${d} ft` : ''}</span>` +
+    (danger ? `<span class="ro-danger">⚠ ${esc(danger)}</span>` : '');
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
   lastMotion = { kn, hdg: showHdg };
   for (const fn of fixListeners) { try { fn(myPosition); } catch (err) { console.error(err); } }
@@ -1911,7 +1920,8 @@ map.on('click', (e) => {
   for (const f of hits) {
     if (!['structures-circle', 'gpx-icon', 'piers-circle'].includes(f.layer.id)) continue;
     const p = map.project(f.geometry.coordinates);
-    const dd = (p.x - e.point.x) ** 2 + (p.y - e.point.y) ** 2;
+    const up = f.layer.id === 'gpx-icon' ? Math.max(0, Math.min(PIN_HEAD, p.y - e.point.y)) : 0; // anywhere on your pin counts as on it
+    const dd = (p.x - e.point.x) ** 2 + (p.y - up - e.point.y) ** 2;
     if (dd < best) { best = dd; nearest = f; }
   }
   const zone = hits.find((f) => f.layer.id === 'reefzones-fill');
@@ -1956,9 +1966,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   // Dec 2026 check against divers in under 40 ft, typically 3 ft off, the chart's areas 7 ft.)
   const useChart = chartFt != null && !(depth && (fineDepth || depth >= 40));
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
-  // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
+  // Under clouds a spot keeps an older clear reading, or the daily cloud-free blend: say so, so it doesn't read like the top label is wrong
   const old = v?.sstAgeH != null ? fmtAgeH(v.sstAgeH).replace(' old', ' ago') : '', cloudy = v?.sstFilled && v.sstAgeH >= 1;
-  const sstAge = cloudy ? `cloudy here, last clear reading ${old}` : v?.sstAgeH != null ? fmtAgeH(v.sstAgeH) : '';
+  const sstAge = cloudy ? `cloudy here, temp from ${old}` : v?.sstAgeH != null ? fmtAgeH(v.sstAgeH) : '';
   const sstOff = map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
     ? 'No satellite reading for this spot (clouds, land or data not loaded)' : 'No reading (water temp not loaded yet)';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
@@ -1969,7 +1979,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
   // the depth shown is never more than NOAA's chart; the average is what the bottom around it is like
   const avgTxt = fineDepth && depth && avgDepth - depth > 3 ? `~${avgDepth.toLocaleString()} ft` : '';
-  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : '';
+  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
@@ -1977,7 +1987,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   let html = `<div class="sc-head">${title ? `<h3>${esc(title)}</h3><p>${where}</p>` : `<h3 class="sc-pos">${where}</h3>`}${away ? `<p>${away}</p>` : ''}</div>
     <dl class="kv sc-facts">
       ${fact('Depth', ftTxt, depthSub)}
-      ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, read ${old}` : sstAge) : 'no reading')}
+      ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, temp from ${old}` : sstAge) : 'no reading')}
       ${btm ? fact('Bottom temp', `~${Math.round(btm.f)} °F`, btm.old ? `${Math.round(btm.ageH / 24)} days old` : 'NOAA model') : ''}
     </dl>
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;

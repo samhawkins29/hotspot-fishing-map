@@ -78,6 +78,7 @@ async function tablet() {
   await page.click('.sat-badge-main');
   const t = await text(page);
   ok(/Newest picture 2 h old/.test(t) && /(29|30)% of the water, filled with readings 32 h old/.test(t), `tap opens the box (${t.slice(0, 110)})`);
+  ok(/can't read water temp through clouds/.test(t), 'and says why: clouds');
   ok(!(await layerOn(page)), 'cloud gaps are off to start');
   await page.click('.sat-pop-switch');
   await page.waitForFunction(() => window.hotspot.map.getLayer('sat-gaps-age'));
@@ -99,8 +100,14 @@ async function tablet() {
 async function cloudy() {
   const { page } = await open({ width: 1280, height: 800 }, sat({ ageH: 2, cloud: 0.9, fill: 50 }));
   await agree(page); await chip(page);
-  ok(/about 2 days old/.test(await text(page)), 'mostly cloud: the button gives the age of the older readings');
+  ok(/about 2 days old · clouds/.test(await text(page)), 'mostly cloud: the button gives the age of the older readings');
   ok(await page.evaluate(() => document.querySelector('#sat-badge').classList.contains('is-old')), 'and turns amber');
+}
+async function clear() {
+  const { page } = await open({ width: 1280, height: 800 }, sat({ ageH: 2, cloud: 0, fill: 0 }));
+  await agree(page); await chip(page); await page.click('.sat-badge-main');
+  const t = await text(page);
+  ok(/Almost none/.test(t) && !/cloud(s|y spots)/i.test(t.replace('Cloud gaps', '').replace('Show cloud gaps', '')), 'a clear day: no cloud note');
 }
 async function phone() {
   const { page, errors } = await open({ width: 390, height: 844 }, sat({ ageH: 26, cloud: 0.3, fill: 30 }));
@@ -118,7 +125,7 @@ async function phone() {
   ok(!clash, 'phone: the box folds when the tap card would cover it');
   ok(!errors.length, `phone: no page errors ${errors.join('; ')}`);
 }
-await Promise.all([tablet(), cloudy(), phone()].map((p) => p.catch((e) => ok(false, e.message))));
+await Promise.all([tablet(), cloudy(), clear(), phone()].map((p) => p.catch((e) => ok(false, e.message))));
 await browser.close(); server.close();
 console.log(fails ? `${fails} failed` : 'all passed');
 process.exit(fails ? 1 : 0);
