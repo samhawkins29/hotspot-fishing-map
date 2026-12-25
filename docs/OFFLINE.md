@@ -34,6 +34,18 @@ service worker finds a downloaded tile with a plain `caches.match()`.
 Size: about 13 KB per plain chart tile (measured Dec 2026), about 31 KB for the sharp ones phones and tablets use. A
 45 x 28 nm box off Mayport is about 435 tiles (5.4 MB plain, about 13 MB sharp) at Normal and about 1,700 tiles at Close-in. Boxes over 8,000 tiles are refused with a message.
 
+## App updates
+
+An update is all or nothing (`saveShell()` in `sw.js`). If even one app file doesn't come after three tries, the browser
+throws the new version away and the tablet keeps the old one, which still works offline; the next open tries again and only
+needs the files that were missing. Saved app files are never swapped one at a time, so old and new code can't mix, and
+opening the app downloads none of them. Until Dec 24, 2026 a missing file was let through and the old copy was deleted: in a
+test, an update on weak signal left an app that would not open offline.
+
+`VERSION` gets a code made from the app files when the site is published (`tools/stamp_sw.py`), so an update reaches tablets
+even if nobody changed `VERSION` by hand, and a data-only update doesn't. The deploy stops if a file in `SHELL_FILES` doesn't exist.
+Check: `node dev/update-check.mjs`. On your own computer nothing adds the code: change `VERSION` or clear the site's data to see an edit.
+
 ## Weak signal
 
 `networkFirst()` in `sw.js` waits up to `NET_WAIT_MS` (3.5 s) for the network. If it hasn't answered and a saved

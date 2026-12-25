@@ -1,0 +1,81 @@
+// App updates on weak signal: node dev/update-check.mjs [--root dir]   (needs Playwright, about 40 s)
+// Release 1 is on the tablet. Release 2 comes out while a few of its files can't be downloaded, then the signal is gone:
+// the app must still open, on release 1. With signal back it must move to release 2, whole.
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const at = process.argv.indexOf('--root'), ROOT = at > 0 ? process.argv[at + 1] : '.';
+let fails = 0;
+const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const BAD = /js\/(tidetable|hotspots|piers)\.js$/;
+let release = 1, signal = 'good', shellAsked = 0;
+
+const server = http.createServer(async (req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
+  if (/^(js|css)\//.test(p)) shellAsked++;
+  if (signal === 'none' || (signal === 'weak' && BAD.test(p))) { req.socket.destroy(); return; }
+  try {
+    let b = await readFile(join(ROOT, p));
+    if (p === 'sw.js') b = Buffer.from(b.toString().replace(/const VERSION = '[^']+'/, `const VERSION = 'release-${release}'`));
+    if (p === 'js/geo.js') b = Buffer.concat([b, Buffer.from(`\nself.RELEASE = ${release};\n`)]);
+    res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(b);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise((r) => server.listen(0, r));
+const URL0 = `http://localhost:${server.address().port}/`;
+const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
+const ctx = await browser.newContext();
+const started = (page) => page.waitForFunction(() => window.hotspot && self.RELEASE, null, { timeout: 20000 }).then(() => page.evaluate(() => self.RELEASE)).catch(() => null);
+const shells = (page) => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('shell-')).join());
+
+let page = await ctx.newPage();
+await page.goto(URL0);
+await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 60000 });
+ok(await started(page) === 1, 'release 1 opens and is saved');
+
+shellAsked = 0;
+await page.reload();
+await started(page);
+await page.waitForTimeout(1500);
+ok(shellAsked === 0, `opening again downloads no app files (${shellAsked})`);
+
+release = 2; signal = 'weak';
+const result = await page.evaluate(async () => {
+  const reg = await navigator.serviceWorker.getRegistration();
+  await reg.update().catch(() => {});
+  const w = reg.installing;
+  if (!w) return 'nothing new';
+  return new Promise((done) => w.addEventListener('statechange', () => { if (w.state !== 'installing') done(w.state); }));
+});
+ok(result === 'redundant', `an update that can't get every file is thrown away (${result})`);
+
+signal = 'none';
+await page.close();
+page = await ctx.newPage();
+await page.goto(URL0).catch(() => {});
+ok(await started(page) === 1, 'with no signal after that, the app still opens, on release 1');
+
+signal = 'good';
+await page.close();
+page = await ctx.newPage();
+await page.goto(URL0);
+await page.waitForFunction(async () => (await caches.keys()).includes('shell-release-2') && !(await caches.keys()).includes('shell-release-1'), null, { timeout: 60000 }).catch(() => {});
+await page.waitForTimeout(1000);
+await page.goto(URL0);
+ok(await started(page) === 2, 'with signal back, it moves to release 2');
+ok(await shells(page) === 'shell-release-2', 'and release 1 is cleared away');
+
+signal = 'none';
+await page.close();
+page = await ctx.newPage();
+await page.goto(URL0).catch(() => {});
+ok(await started(page) === 2, 'release 2 opens with no signal');
+
+await browser.close();
+server.close();
+console.log(fails ? `\n${fails} FAILED` : '\nall update checks passed');
+process.exit(fails ? 1 : 0);
