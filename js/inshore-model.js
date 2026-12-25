@@ -523,17 +523,20 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
   /** Is the middle of hot spot grid cell k in inshore water (so the inshore score is the one that counts there)? */
   const covers = (id, k) => !!(cover && cover[k] && ids.has(id));
 
-  /** The best inshore cell inside hot spot grid cell k: { score, lon, lat, conf } (score 0 when nothing there suits the fish). */
+  /** The best inshore cell inside hot spot grid cell k: { score, lon, lat, conf } (score 0 when nothing there suits the fish).
+   *  withFine: also settle ties by habitat, for the few cells that get a pin. */
   const CONF = { high: 2, medium: 1, low: 0 }, HALF = Math.ceil(GRID.step / G.step / 2);
   function bestIn(id, k, month, withFine = false) {
     const x = k % GRID.width, y = (k / GRID.width) | 0;
     const [cx, cy] = gridXY(GRID.west + x * GRID.step, GRID.north - y * GRID.step);
-    let score = -1, fine = 0, bx = cx, by = cy;
+    let score = -1, fine = 0, bx = cx, by = cy, t = null, tx = NaN, ty = NaN, sc = null;
     for (let gy = cy - HALF; gy < cy + HALF; gy++) for (let gx = cx - HALF; gx < cx + HALF; gx++) {
-      const t = resolvedTile(gx, gy), i = t ? t.find(gx, gy) : -1;
+      const qx = Math.floor(gx / G.tile), qy = Math.floor(gy / G.tile);
+      if (qx !== tx || qy !== ty) { tx = qx; ty = qy; t = resolvedTile(gx, gy); sc = t && scoreTile(t, id, month); }
+      const i = t ? t.find(gx, gy) : -1;
       if (i < 0) continue;
-      const v = scoreTile(t, id, month)[i];
-      if (v < score) continue;
+      const v = sc[i];
+      if (v < score || (v === score && !withFine)) continue;
       const f = withFine && v > 0 ? fineAt(gx, gy, id, month) : 0;
       if (v > score || f > fine) { score = v; fine = f; bx = gx; by = gy; }
     }
@@ -554,8 +557,10 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     return r ? { ...r, cell } : null;
   }
 
+  const fineOf = (lon, lat, id, month) => fineAt(...gridXY(lon, lat), id, month);
+
   return {
-    ids, index, load, covers, bestIn, detailAt, shortReason, setInputs, refreshTideNow, loadTile, touch, tilesIn, cellOf, cellAt, evalCell, scoreTile, fineAt,
+    ids, index, load, fineOf, covers, bestIn, detailAt, shortReason, setInputs, refreshTideNow, loadTile, touch, tilesIn, cellOf, cellAt, evalCell, scoreTile, fineAt,
     nearestStation, restrictedAt, lonOf, latOf, tiles,
     get tideSig() { return tideSig; }, get hasTides() { return !!tideData; },
   };

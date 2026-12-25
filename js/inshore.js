@@ -19,10 +19,10 @@ import { compileRules, SEASON_GATE } from './hotspot-engine.js';
 import { createInshoreModel, FEATURE_LABEL } from './inshore-model.js';
 import { compileClosedAreas, areaIndexAt, areaCloses, areaLabel } from './closed-areas.js';
 import { tideHTML } from './conditions.js';
+import { fishCardHTML, loadTackle } from './fishcard.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
-import { rulesFold } from './fishrules.js';
-import { loadGuide, lookHTML, guideHTML, catchLines } from './fishguide.js';
+import { loadGuide, guideParts, catchLines } from './fishguide.js';
 
 export { habitatScore, tieBreak, unknownIsFlat, stationStage, tidePosition, tideMult, restrictedLookup, seasonalParams } from './inshore-model.js';
 
@@ -224,60 +224,49 @@ export async function initInshore(map, opts) {
     refreshTideNow();
     const results = ids.map((id) => ({ id, r: evalCell(C.byId[id], R.species[id], hotspots.month, c.lon, c.lat, cell, true) }))
       .filter((x) => x.r).sort((a, b) => b.r.score - a.r.score);
-    if (!results.length) return { html: '', ids }; // out of season here: not the offshore score either
+    if (!results.length) return null;
     const minS = hotspots.minScore ?? 40;
+    const kb = await loadTackle(null, base);
     let h = '<div class="hs">';
     h += await tideHTML(lon, lat).catch(() => ''); // once per card: tide stage at the nearest station
     for (const { id, r } of results) {
       const spRule = R.species[id], raw = C.byId[id].raw;
       const cls = r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
-      h += `<div class="hs-card hs-${cls.replace(' ', '-')}">`;
-      h += `<h3>${esc(raw.common_name)}: ${r.score}/100 <span class="hs-badge">${esc(cls)}</span> ${seasonPillHTML(r.season)} <span class="hs-conf">${esc(spRule.confidence || 'medium')} confidence</span></h3>`;
-      if (r.lethal) h += '<p class="hs-warn">Cold stress: water near here is at or below the cold-kill level for this fish. Leave fish in their deep refuges alone.</p>';
-      h += r.notes.map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
-      if (r.tide && !r.lethal && !r.coldStress) h += `<p class="hs-small hs-tide">${esc(tideLine(r.tide))}</p>`;
-      const top = r.terms.slice(0, 2);
-      if (top.length) {
-        h += `<p><strong>Why here:</strong> ${esc(top.map((t) => featureText(t)).join('; '))}. `;
-        const whyF = (f) => spRule.why_by_region?.[r.region]?.[f] ?? spRule.why?.[f];
-        h += `${esc(top.map((t) => whyF(t.f)).filter(Boolean).join(' '))}</p>`;
-      } else {
-        h += '<p><strong>Why here:</strong> no mapped grass, oysters, marsh edge, docks, bridges, rocks or drop-offs close by.</p>';
-      }
+      const cold = r.lethal || r.coldStress;
+      let warn = r.lethal ? '<p class="hs-warn">Cold stress: water near here is at or below the cold-kill level for this fish. Leave fish in their deep refuges alone.</p>' : '';
+      warn += r.notes.map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
+      if (r.tide && !cold) warn += `<p class="hs-small hs-tide">${esc(tideLine(r.tide))}</p>`;
+      const top = r.terms.slice(0, 2), whyF = (f) => spRule.why_by_region?.[r.region]?.[f] ?? spRule.why?.[f];
+      const why = top.length ? `${top.map((t) => featureText(t)).join(', ')}. ${top.map((t) => whyF(t.f)).filter(Boolean).join(' ')}`
+        : 'no mapped grass, oysters, marsh edge, docks, bridges, rocks or drop-offs close by.';
       const lim = [];
       if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart depth band about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart depth band about ${Math.round(cell.depth)} ft)`);
       if (r.season < SEASON_GATE) lim.push('not their season in this area');
       else if (r.season < 0.6 && spRule.season_by_region?.[r.region]) lim.push('most of these fish are somewhere else this time of year');
       if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
-      if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
-      if (!r.lethal && !r.coldStress) h += lookHTML(guide, id, r.region, hotspots.month);
-      // same layout as the offshore card: lead in view, the rest folded (docs/CARDS.md)
-      let more = '';
-      if (r.params.why.length) more += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
       // tiles keep one depth per cell, mostly the middle of the chart's depth band (e.g. 12-18 ft -> ~15 ft)
-      more += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      more += guideHTML(guide, id, r.region, hotspots.month, { leadShown: !r.lethal && !r.coldStress }) + cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
-      h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
-      if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
-      h += rulesFold(id, r.region);
-      h += '</div>';
+      const spot = (r.params.why.length ? `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>` : '')
+        + `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
+      h += fishCardHTML({ id, name: raw.common_name, score: r.score, cls, pill: seasonPillHTML(r.season), conf: spRule.confidence || 'medium', region: r.region, month: hotspots.month,
+        warn, why, limiting: lim.join('; '), spot, reg: raw.regulatory_note, ...cardParts(raw, r.region, hotspots.month, cold) }, { guide, kb, cold });
     }
     const links = (rules.regulations_reminder?.links || []).slice(0, 2);
     h += `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
     h += '</div>';
-    return { html: h, ids };
+    return { html: h, ids: results.map((x) => x.id) };
   }
 
-  // same extras as the offshore card: what they eat now, how people catch them, releasing
-  function cardExtras(raw, region, month, cold = false) {
+  // the same folded parts as the offshore card: how to catch it, season and where to look, what it eats
+  function cardParts(raw, region, month, cold = false) {
+    const g = guideParts(guide, raw.id, region, month);
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)) && !catchLines(guide, raw.id, region, month).length);
-    let h = '';
-    if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
-    if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
-    if (raw.release_tip && !guide?.fish[raw.id]?.release) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
-    return h;
+    let how = '';
+    if (tech.length && !cold) how += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
+    if (raw.release_tip && !guide?.fish[raw.id]?.release) how += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
+    how += g.how + '<p class="hs-small">Moving water around inlets, passes and creek mouths usually fishes best. Tide times are predictions; wind can change them.</p>';
+    return { how, where: g.where, food: forage.length ? `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>` : '' };
   }
 
   function emit() { listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); }
@@ -331,6 +320,6 @@ export async function initInshore(map, opts) {
     update: schedule,
     stats: () => ({ cells: index.cells, tiles: index.tiles.length, cached: model.tiles.size, ms: lastMs, tooMany }),
     /** Checks and dev scripts only: the real scoring path on cells of a tile. */
-    _debug: { evalCell, cellOf, loadTile, tilesIn, lonOf, latOf, fineAt, findSpots, scoreTile, update, refreshTideNow, nearestStation, rules: R, C, MAX_VIEW_TILES },
+    _debug: { evalCell, cellOf, cellAt, loadTile, tilesIn, lonOf, latOf, fineAt, findSpots, scoreTile, update, refreshTideNow, nearestStation, rules: R, C, MAX_VIEW_TILES },
   };
 }

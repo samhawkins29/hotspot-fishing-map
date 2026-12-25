@@ -4,7 +4,7 @@ import { compileSurvey } from './survey.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
-import { pickClose } from './close-calls.js';
+import { pickClose, CLOSE } from './close-calls.js';
 import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 import { createInshoreModel } from './inshore-model.js';
@@ -34,7 +34,11 @@ async function readyInshore(ids, at = null) {
 }
 /** A fish's score on a cell: inshore water by the inshore rules, the rest by the grid. */
 function cellScore(sp, i, env, month, idx) {
-  if (inshore?.covers(sp.id, i)) return inshore.bestIn(sp.id, i, month, true);
+  if (inshore?.covers(sp.id, i)) {
+    const b = inshore.bestIn(sp.id, i, month);
+    if (b.score >= C.minScore) b.fine = inshore.fineOf(b.lon, b.lat, sp.id, month);
+    return b;
+  }
   return evalCell(C, sp, env, month, idx, S);
 }
 const cellFine = (r) => (r.lon != null ? r.score * 100 + r.fine * 99 : r.fine * 100);
@@ -413,8 +417,21 @@ function score(msg) {
 // Top spots: move each listed spot onto the reef or wreck that earns its score, when the best
 // fish there scores on structure and the reef is close (within about one cell).
 const SNAP_NM = 0.6;
-// a reef in inshore water has its own inshore score: a spot next to that water keeps its place instead of moving there
-const reefInshore = (id, b) => !!(inshore?.ids.has(id) && inshore.cellAt(S.lon[b], S.lat[b]));
+/** Can the pin for cell i go on the reef or wreck behind its score (r from evalCell)? The reef can sit just over the line in the
+ *  next cell, and its card shows that cell's score. -> { b, score } with the reef's own score, or null: leave the pin where the
+ *  score is, because the reef is closed to this fish, in inshore water (its own score), or more than 3 points worse. */
+function onReef(sp, r, i, month) {
+  const b = r?.structBest ?? -1;
+  if (!(sp.w.struct > 0) || !(b >= 0) || r.structDist > SNAP_NM) return null;
+  if (areaStruct[b] >= 0 && areaCloses(CA, areaStruct[b], sp.id, month)) return null;
+  if (inshore?.ids.has(sp.id) && inshore.cellAt(S.lon[b], S.lat[b])) return null;
+  const x = Math.round((S.lon[b] - GRID.west) / GRID.step), y = Math.round((GRID.north - S.lat[b]) / GRID.step), j = y * GRID.width + x;
+  if (j === i) return { b, score: Math.min(100, r.score) };
+  if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height || !(depthCell[j] > 0) || regionCell[j] < 0) return null;
+  if (areaCell[j] >= 0 && areaCloses(CA, areaCell[j], sp.id, month)) return null;
+  const own = evalCell(C, sp, envAt(j, x, y, {}), month, structIdx(sp, month), S);
+  return own && own.score >= C.minScore && own.score >= r.score - CLOSE ? { b, score: Math.min(100, own.score) } : null;
+}
 function snap(msg) {
   const out = (msg.points || []).map((p) => {
     const x = Math.round((p.lon - GRID.west) / GRID.step), y = Math.round((GRID.north - p.lat) / GRID.step);
@@ -431,24 +448,15 @@ function snap(msg) {
       if (k >= 0 && areaCloses(CA, k, id, msg.month)) continue;
       if (inshore?.covers(id, i)) { // the best 200 m of this cell
         const b = inshore.bestIn(id, i, msg.month, true), d = b.score > 0 && inshore.detailAt(b.lon, b.lat, id, msg.month);
-        if (d && (!bestR || b.score > bestR.score)) bestR = { score: b.score, inshore: { lon: b.lon, lat: b.lat, name: '', label: inshore.shortReason(d) } };
+        if (d && (!bestR || b.score > bestR.score)) bestR = { score: b.score, pin: { lon: b.lon, lat: b.lat, name: '', label: inshore.shortReason(d) } };
         continue;
       }
       if (!(sp.w.struct > 0)) continue;
       const r = evalCell(C, sp, env, msg.month, structIdx(sp, msg.month), S, true);
-      if (!r || !(r.structBest >= 0) || r.structDist > SNAP_NM || reefInshore(id, r.structBest)) continue;
-      // the reef itself must be open to this fish this month (seasonal closures included)
-      const kr = areaStruct[r.structBest];
-      if (kr >= 0 && areaCloses(CA, kr, id, msg.month)) continue;
-      if (!bestR || r.score > bestR.score) bestR = Object.assign(r, { sp });
+      const on = onReef(sp, r, i, msg.month);
+      if (on && (!bestR || r.score > bestR.score)) bestR = { score: r.score, pin: { lon: S.lon[on.b], lat: S.lat[on.b], name: S.names?.[on.b] || '', score: on.score } };
     }
-    if (!bestR) return null;
-    if (bestR.inshore) return bestR.inshore;
-    const b = bestR.structBest;
-    // the reef can sit just over the line in the next cell: give the score its own card will show
-    const rx = Math.round((S.lon[b] - GRID.west) / GRID.step), ry = Math.round((GRID.north - S.lat[b]) / GRID.step), j = ry * GRID.width + rx;
-    const own = j === i || !(depthCell[j] > 0) || regionCell[j] < 0 ? bestR : evalCell(C, bestR.sp, envAt(j, rx, ry, env), msg.month, structIdx(bestR.sp, msg.month), S);
-    return { lon: S.lon[b], lat: S.lat[b], name: S.names?.[b] || '', score: Math.min(100, own?.score || 0) || null };
+    return bestR?.pin || null;
   });
   postMessage({ type: 'snapped', reqId: msg.reqId, points: out });
 }
@@ -536,7 +544,11 @@ function rank(msg) {
   }
   const rows = sps.map((s) => {
     const all = [...s.near.values()], b = pickClose(all);
-    return b && { ...b, best: Math.max(...all.map((r) => r.score)), shore: shoreNm(depthCell, b.x, b.y) };
+    if (!b) return null;
+    // the pin and the number its card shows, on the reef or the best inshore water (as in snap)
+    const i = b.y * GRID.width + b.x, bay = inshore?.covers(b.id, i) ? inshore.bestIn(b.id, i, msg.month, true) : null, on = bay ? null : onReef(s.sp, evalCell(C, s.sp, envAt(i, b.x, b.y, env), msg.month, s.idx, S, true), i, msg.month);
+    const pin = bay ? { lon: bay.lon, lat: bay.lat, spot: '' } : on ? { lon: S.lon[on.b], lat: S.lat[on.b], spot: S.names?.[on.b] || '', score: on.score } : { spot: '' };
+    return { ...b, ...pin, best: Math.max(...all.map((r) => r.score)), shore: shoreNm(depthCell, b.x, b.y) };
   }).filter(Boolean);
   postMessage({ type: 'ranked', reqId: msg.reqId, rows, ms: Math.round(performance.now() - t0) });
 }
@@ -580,9 +592,8 @@ function daySpots(msg) {
       }
       const r = evalCell(C, sp, e, msg.month, idx, S, true);
       // on the reef or wreck behind the score when it is close and open to this fish
-      const b = sp.w.struct > 0 && r?.structBest >= 0 && r.structDist <= SNAP_NM && !reefInshore(sp.id, r.structBest) ? r.structBest : -1;
-      const reef = b >= 0 && !(areaStruct[b] >= 0 && areaCloses(CA, areaStruct[b], sp.id, msg.month));
-      return { score: Math.round(c.score), run: c.run, lon: reef ? S.lon[b] : lonCol[c.x], lat: reef ? S.lat[b] : latRow[c.y], name: reef ? S.names?.[b] || '' : '', onReef: reef,
+      const on = onReef(sp, r, i, msg.month), b = on?.b;
+      return { score: Math.round(on ? on.score : c.score), run: c.run, lon: on ? S.lon[b] : lonCol[c.x], lat: on ? S.lat[b] : latRow[c.y], name: on ? S.names?.[b] || '' : '', onReef: !!on,
         depth: e.depth, region: C.regions[e.region].id, season: sp.season[e.region][msg.month - 1] || 0, shore: shoreNm(depthCell, c.x, c.y) };
     }) };
   });

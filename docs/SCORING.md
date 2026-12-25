@@ -151,7 +151,18 @@ areas as the map.
 
 ## Inshore species
 
-`js/inshore.js` scores ~200 m cells (`data/inshore/` tiles, about 750k cells) at zoom 9+ on mapped habitat (seagrass, oysters,
+**One spot, one score.** For the 16 fish in `data/inshore-rules.json`, bays, rivers and beach water are scored by the inshore rules
+only. `js/inshore-model.js` holds that scoring, and both the inshore card (`js/inshore.js`) and the hot spot worker
+(map color, rings, Top spots, Fish to target now, day plan, Best ramp, catch log) use it. A half-mile cell whose middle is in inshore water takes
+the best ~200 m cell inside it, and the pin goes there. Offshore, the pin goes on the reef or wreck behind the score only when that
+reef is open to the fish and its own card is no more than 3 points worse (`onReef` in the worker); the list shows the reef's number.
+Until Dec 24, 2026 the worker scored that water a second time from depth, temperature and distance to a reef alone, so it missed how far up a river a spot
+is and what habitat is mapped there. George Holt Reef, 16 nm from the Mayport inlet, came out 91 for sheepshead in the list and 49 on its card. With December
+water the two were 10 or more points apart on 77-97% of inshore cells, depending on the fish. The inshore score was kept because it uses more of
+what the sources say; neither has been tested against inshore catches. If the inshore files can't be read, the half-mile grid scores that water
+on both. Check: `node dev/one-score-check.mjs`.
+
+`js/inshore-model.js` scores ~200 m cells (`data/inshore/` tiles, about 750k cells) on mapped habitat (seagrass, oysters,
 mangrove and marsh edges, inlets, docks, bridges, jetties, seawalls, nearshore reefs, drop-offs), chart depth at low tide
 shifted by season, region season and nearest satellite SST (a cold snap switches to the winter pattern).
 
@@ -189,6 +200,7 @@ reminder (links only), confidence. Text is plain angler language.
 
 ```
 node dev/hotspot-checks.mjs                                  # engine numbers vs README sanity values
+node dev/one-score-check.mjs                                 # list, plan and card give a spot the same number (40 s)
 node dev/engine-check.mjs                                    # season gate/badges, cap, rings, tie-break, clouds (real worker)
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
 node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)

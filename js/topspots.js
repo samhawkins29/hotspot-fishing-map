@@ -13,11 +13,12 @@ import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { INLETS } from './inlets.js';
 import { byCloseCall, CLOSE, whyFirst } from './close-calls.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
+import { moreHTML } from './more.js';
 import { distanceNM, bearingDeg, viewBoxOf, viewMoved } from './geo.js';
 
 const OUTLINE = 'topspots-outline';
 const PTS = 'topspots-pts';
-const MAX_LIST = 5;
+const MAX_LIST = 5, PHONE_LIST = 3;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const lonOf = (x) => GRID.west + x * GRID.step;
@@ -30,7 +31,7 @@ const atInlet = (it) => ({ name: shortName(it), lat: it.lat, lon: it.lon, start:
 export function initTopSpots(map, opts) {
   const { hotspots, cardEl, onPick } = opts;
   let shown = [];
-  let open = true;
+  let open = true, moreOpen = false;
   // X hides the card down to a small "Top spots" chip; tap the chip to bring it back.
   // Remembered on this device so it stays out of the way until you want it.
   const HIDE_KEY = 'hotspot.topspots.hidden.v1';
@@ -228,15 +229,14 @@ export function initTopSpots(map, opts) {
       cardEl.innerHTML = `<button type="button" class="ts-show" aria-label="Show top spots for ${esc(title)}">★ Top spots</button>`;
       return;
     }
-    const grad = HEAT_STOPS.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', ');
-    let h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}">★ Top spots: ${esc(title)}</button>
+    const season = (z) => { const id = z.fishId || (fishNames.length === 1 ? hotspots.selected[0] : null); return id && !z.inshore && hotspots.seasonOf ? seasonPillHTML(hotspots.seasonOf(id, z.lon, z.lat), hotspots.peakOf ? hotspots.peakOf(id, z.lon, z.lat) : 1) : ''; };
+    // the same season badge on every spot is said once, in the title
+    const pills = shown.map(season), same = pills.length && pills.every((p) => p === pills[0]);
+    const sub = same && pills[0] ? pills[0] : shown.length ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
+    let rest = '', h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}" aria-label="Top spots: ${esc(title)}"><b>${esc(title)}</b>${sub.startsWith('<') ? sub : `<small>${sub}</small>`}</button>
       ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
-      <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>
-      <div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
-      <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>`;
-    if (open || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
+      <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>`;
     if (open) {
-      h += '<help-note class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</help-note>';
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
       const c0 = map.getCenter();
@@ -251,14 +251,27 @@ export function initTopSpots(map, opts) {
           : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more.</p>`;
       }
       else {
-        // each spot's fish: its season badge for that region (Hot month / Slow month / Uncommon here)
-        const pill = (z) => { const id = z.fishId || (fishNames.length === 1 ? hotspots.selected[0] : null); return id && !z.inshore && hotspots.seasonOf ? seasonPillHTML(hotspots.seasonOf(id, z.lon, z.lat), hotspots.peakOf ? hotspots.peakOf(id, z.lon, z.lat) : 1) : ''; };
         if (moved()) h += '<button type="button" class="ts-refresh">Refresh for this view</button>';
-        h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
-          <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''} ${pill(z)}<small>${z.inshore ? esc(z.label || 'inshore habitat') : `${z.reef || z.label ? `${esc(cap(z.reef || z.label))} · ` : ''}${esc(whereOf(z))}`}</small>${z.why ? `<small class="ts-why">${esc(z.why)}</small>` : ''}</span></button></li>`).join('') + '</ol>';
-        h += moved() ? '<p class="ts-note">This list is for where the map was. Tap a spot to go there.</p>'
-          : `<help-note class="ts-note">Best spots for this view. When scores are within ${CLOSE} points, the shorter run goes first. Tap one to go there.</help-note>`;
+        // one line for where, one for how far; why the first one is first stays in view, the rest is under "See more"
+        const name = (z) => (z.inshore ? cap(z.label || 'inshore habitat') : z.reef || cap(z.label || '') || whereOf(z).split(', ')[0]);
+        const far = (z) => (z.inshore ? '' : z.reef || z.label ? whereOf(z) : whereOf(z).split(', ').slice(1).join(', '));
+        const row = (z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
+          <span class="ts-what">${esc(name(z))}<small>${z.fish && fishNames.length > 1 ? `${esc(z.fish)} · ` : ''}${esc(far(z))}</small>${same ? '' : pills[z.n - 1]}${z.n === 1 && z.why ? `<small class="ts-why">${esc(z.why)}</small>` : ''}</span>
+          <span class="ts-score">${z.peak}</span></button></li>`;
+        // a phone shows the first few, the rest under "See more", so the map stays in sight
+        const first = window.innerWidth < 700 ? shown.slice(0, PHONE_LIST) : shown;
+        h += `<ol class="ts-list">${first.map(row).join('')}</ol>`;
+        if (first.length < shown.length) rest = `<ol class="ts-list">${shown.slice(first.length).map(row).join('')}</ol>`;
       }
+    }
+    if (open || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
+    if (open) {
+      const grad = HEAT_STOPS.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', '), whys = shown.filter((z) => z.why && z.n > 1);
+      h += moreHTML('See more', `${rest}<div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
+        <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>
+        <p class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</p>
+        <p class="ts-note">${moved() ? 'This list is for where the map was.' : `Best spots for this view. When scores are within ${CLOSE} points, the shorter run goes first.`} Tap one to go there.</p>
+        ${whys.length ? `<ul class="ts-whys">${whys.map((z) => `<li><b>${z.n}.</b> ${esc(z.why)}</li>`).join('')}</ul>` : ''}`, { open: moreOpen, cls: 'ts-more' });
     }
     cardEl.innerHTML = h;
   }
@@ -266,6 +279,7 @@ export function initTopSpots(map, opts) {
   // You opened the list: tell the card rules (js/cards.js) so cards that would cover it fold away
   const announceOpen = () => document.dispatchEvent(new CustomEvent('cardopen', { detail: { id: 'top-card' } }));
 
+  cardEl?.addEventListener('toggle', (e) => { if (e.target.matches('.ts-more')) moreOpen = e.target.open; }, true); // stays open through a redraw
   cardEl?.addEventListener('click', async (e) => {
     if (e.target.closest('.ts-close')) { setHidden(true); return; }
     if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }

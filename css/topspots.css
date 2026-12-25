@@ -1,15 +1,17 @@
 /* Top spots card (bottom left) */
 .top-card {
   position: absolute; z-index: 5; left: calc(var(--rail-w) + 8px); bottom: calc(var(--bottom-h) + 64px);
-  width: min(320px, calc(100% - 16px)); max-height: 50%; overflow-y: auto;
+  width: min(21em, calc(100% - var(--rail-w) - 16px)); max-height: 50%; overflow-y: auto;
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border); padding: 6px 8px;
 }
 .ts-head { display: flex; align-items: center; gap: 4px; }
 .ts-toggle {
   flex: 1; min-width: 0; min-height: var(--touch); text-align: left; border: none; background: transparent; color: inherit;
-  font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; padding: 0 6px;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 2px 8px; font: inherit; line-height: 1.2; cursor: pointer; padding: 0 6px;
 }
+.ts-toggle b { font-size: 1.1rem; }
+.ts-toggle small { color: var(--muted); font-size: .85rem; }
 .ts-close { flex: none; color: var(--muted); border-radius: var(--radius); }
 .ts-close:hover, .ts-close:focus-visible { color: var(--panel-fg); background: var(--surface-2); }
 /* closed: only a small chip stays, tap it to bring the card back */
@@ -18,23 +20,26 @@
   min-height: var(--touch); padding: 0 18px; border: none; background: transparent; color: inherit;
   font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; white-space: nowrap;
 }
-.ts-toggle::after { content: ' ▴'; color: var(--muted); }
-.ts-toggle[aria-expanded="false"]::after { content: ' ▾'; }
+.ts-toggle b::after { content: ' ▴'; color: var(--muted); }
+.ts-toggle[aria-expanded="false"] b::after { content: ' ▾'; }
 .ts-list { list-style: none; margin: 0; padding: 0; }
 .ts-list button {
   width: 100%; display: flex; align-items: center; gap: 10px; min-height: var(--touch); padding: 4px 6px;
   border: none; border-top: var(--border-w) solid var(--border); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
-.ts-list span { display: flex; flex-direction: column; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ts-what { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ts-score { flex: none; font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.ts-whys { margin: 4px 6px 6px; padding: 0; list-style: none; font-size: .85rem; }
+.ts-whys li { margin: 4px 0; }
 .ts-list small { font-weight: var(--weight-body); color: var(--muted); font-size: .85rem; }
 .ts-list small.ts-why { color: inherit; }
 .ts-n {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   background: var(--surface); color: var(--text); border: 2px solid var(--text);
 }
-.ts-legend { display: flex; align-items: center; gap: 8px; margin: 0 6px; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.ts-legend { display: flex; align-items: center; gap: 8px; margin: 0 6px; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .ts-legend i { flex: 1; height: 12px; border-radius: 6px; border: 1px solid var(--border-strong); }
-.ts-legend-cap { display: flex; justify-content: space-between; margin: 2px 30px 6px; font-size: .75rem; color: var(--muted); }
+.ts-legend-cap { display: flex; justify-content: space-between; margin: 2px 30px 6px; font-size: .85rem; color: var(--muted); }
 .ts-note { margin: 4px 6px 6px; font-size: .85rem; color: var(--muted); }
 /* the list stays put while you pan; this brings it up to date for the view on screen */
 .ts-refresh {

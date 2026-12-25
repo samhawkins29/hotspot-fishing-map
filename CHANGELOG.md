@@ -11,12 +11,22 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — One score per spot in bays, rivers and along beaches ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+
+- **What:** For 15 inshore fish (trout, redfish, sheepshead, snook, flounder and others), the map color, Top spots, Fish to target now and the day plan now use the same score as the spot's card. George Holt Reef in the St. Johns River now says 49 for sheepshead everywhere; the list used to say 91. Many river and bay spots that looked great from far out drop, and others come up. Pins sit on the best 200 yards or so, and say what is there ("Oyster bar, drop-off, ~5 ft"). A card never shows more than 100. Offshore scores are unchanged, but a pin no longer moves onto a reef or wreck that is closed to the fish or scores more than 3 points worse than the spot (some opened a card with no score, like wahoo on a wreck too shallow for them). New check: `node dev/one-score-check.mjs`. SW v109-onescore-1.
+- **Why:** Found Dec 24 while simplifying the cards. That water was scored twice, and the list used the rougher score, which knows depth, temperature and reefs but not how far a spot is from the inlet or what habitat is mapped there. From Mayport the app picked a trout spot scored 89 that was 4 on its own card.
+
 ### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
 
 - **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.
 - **Why:** Samuel (Dec 24): "Look for more of these to add" and "The info is what we want". Videos, leads and what was skipped: [docs/expert-tips-research/2026-12-24-youtube-more-captains.md](docs/expert-tips-research/2026-12-24-youtube-more-captains.md).
 
 ## 2026-12-24
+
+### 8:08 PM — Pick a fish and go: less to read, bigger map ([#134](https://github.com/samhawkins29/hotspot-fishing-map/pull/134))
+
+- **What:** The card for a spot now leads with the fish: score, why here, what to look for, how, and the rig and bait, with a button to the rig drawing. Everything else is still there under **See more**. Closures, warnings and today's rules stay in view. Go to, Save spot, Log catch and Share stay at the bottom of the card. **Top spots** gives name, run and score on each line. **Search** opens with the fish in season near you. Phones open on Mayport instead of half of Florida. The first run has two tips instead of three. Cards and text fit from a small phone with large text to a big screen. Advice written for your area and month comes first. Hot spot scores are unchanged. SW v108-simple-1.
+- **Why:** Samuel (Dec 24): the app got clunky and too detailed, and "we need to make sure we're not losing our simplicity". On a phone, the fish advice started below the bottom of the card.
 
 ### 7:06 PM — Fishing piers, all of them ([#127](https://github.com/samhawkins29/hotspot-fishing-map/pull/127))
 
