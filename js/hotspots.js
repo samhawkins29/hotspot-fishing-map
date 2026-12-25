@@ -14,13 +14,14 @@ import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packSt
 import { areaLabel } from './closed-areas.js';
 import { loadDepthGrid } from './depth.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
-import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
+import { preloadConditions, speciesNotesHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate } from './closed-seasons.js';
 import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
-import { loadGuide, lookHTML, guideHTML, catchLines } from './fishguide.js';
-import { FISH_GUIDES } from './tripprep-engine.js';
+import { loadGuide, guideParts, catchLines } from './fishguide.js';
+import { fishCardHTML, loadTackle } from './fishcard.js';
+import { moreHTML } from './more.js';
 import { bottomBite } from './bottomtemp.js';
 import { HEAT_STOPS } from './map-theme.js';
 
@@ -247,22 +248,22 @@ export async function initHotspots(map, opts = {}) {
   // research bookkeeping like "(not verified)" or "(general knowledge, not sourced)" is for us, not the card
   const TAG_RE = /\s*\((?=[^)]*\b(?:verified|sourced|general|lead only|estimate)\b)[^)]*\)/gi;
   const clean = (t) => String(t || '').replace(TAG_RE, '').trim();
-  // The fish card's folded parts: what they eat, how to catch them, release, caveats (info) and the FWC/NOAA rules.
-  function speciesCardInfo(sp, region, month, cold = false, depth = null, leadShown = false) {
+  // The fish card's folded parts, by question: how to catch it, season and where to look, what it eats (HTML)
+  function speciesParts(sp, region, month, { cold = false, depth = null } = {}) {
     const raw = sp.raw, web1 = foodWebHTML(sp.id, region, month, depth);
-    const about = guideHTML(guide, sp.id, region, month, { skipWants: !!web1, leadShown });
+    const g = guideParts(guide, sp.id, region, month, { skipWants: !!web1 });
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
       .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
-    let h = about;
-    if (web1) h += web1;
-    else if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     // the graded guide line replaces the older unrated one
-    if (tech.length && !cold && !catchLines(guide, sp.id, region, month).length) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
-    if (raw.release_tip && !guide?.fish[sp.id]?.release) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
-    if (raw.caveats) h += `<p class="hs-small">${esc(raw.caveats)}</p>`;
-    if (FISH_GUIDES[sp.id]) h += `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[sp.id]}">Full ${esc(sp.common.toLowerCase())} guide ›</button></p>`;
-    return h;
+    const old = tech.length && !cold && !catchLines(guide, sp.id, region, month).length
+      ? `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>` : '';
+    const rel = raw.release_tip && !guide?.fish[sp.id]?.release ? `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>` : '';
+    return {
+      how: old + rel + g.how,
+      where: speciesNotesHTML(sp.id, month) + g.where + (raw.caveats ? `<p class="hs-small">${esc(raw.caveats)}</p>` : ''),
+      food: web1 || (forage.length ? `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>` : ''),
+    };
   }
   // what it eats, which of that is around here now, does it follow its food, how it picks a reef
   function foodWebHTML(id, region, month, depth) {
@@ -301,8 +302,7 @@ export async function initHotspots(map, opts = {}) {
       if (k === 'closed' || closureFor(id, region, cardDate(month))) return ` <span class="hs-closed">Closed${today ? ' now' : ''}: release only</span>`;
       return k === 'check' ? ' <span class="hs-closed">Read NOAA\'s terms first</span>' : '';
     };
-    let h = `<details class="hs-more hs-reef"><summary>This reef in ${MONTHS_LONG[month - 1]}: fish and bait</summary><div>`;
-    h += '<ul class="hs-reef-list">' + rows.map((r) => {
+    let h = '<ul class="hs-reef-list">' + rows.map((r) => {
       const count = seen(r.id) ? ` <span class="hs-conf">${trap ? 'caught on' : 'seen on'} ${near.fish[r.id]} of ${near.visits} survey ${trap ? 'trap sets' : camera ? 'camera drops' : 'dives'}</span>` : '';
       return `<li><strong>${esc(C.byId[r.id].common)}</strong>${ruleTag(r.id)}${count}<br>Bait: ${esc(baitsNow(web, r.id, region, month, depth || r.depth).join('; ') || 'no data for this depth')}</li>`;
     }).join('') + '</ul>';
@@ -313,14 +313,12 @@ export async function initHotspots(map, opts = {}) {
     h += schools.length ? `<p><strong>Bait schools usually around:</strong> ${esc(schools.map((s) => s.name + (s.level === 3 ? ' (peak)' : '')).join(', '))}. If you mark or catch them here, a live one is worth a drop.</p>`
       : '<p>No bait school is known to be common at this depth this month.</p>';
     h += `<p class="hs-small">${near ? `Survey counts are within ${SURVEY_CARD_NM} nm, ${near.area.years.join('-')}${trap ? ', spring to fall only' : camera ? '; only red, vermilion and lane snapper, gag and red grouper were listed' : '; for snappers, grouper, hogfish and triggerfish only good-sized fish count'}. ` : 'No survey crew has worked this spot; these fish are the best fit for its depth and bottom. '}Bait comes from stomach studies and where each food is by month; many months are estimates. With natural bait on a reef, use circle hooks.</p>`;
-    return `${h}${rulesLine()}</div></details>`;
+    return moreHTML(`This reef in ${MONTHS_LONG[month - 1]}: fish and bait`, h + rulesLine(), { sub: true, cls: 'hs-reef' });
   }
-  function speciesCardRules(sp, region) {
-    const raw = sp.raw;
-    return (raw.regulatory_note ? `<p class="hs-reg">${esc(raw.regulatory_note)}</p>` : '') + rulesBlock(sp.id, region);
-  }
-  function speciesCardExtras(sp, region, month, cold = false) {
-    return speciesCardInfo(sp, region, month, cold) + speciesCardRules(sp, region);
+  // see-and-release fish: the same folds as a scored fish, without a score
+  function infoMore(sp, region) {
+    const p = speciesParts(sp, region, state.month);
+    return moreHTML('See more', moreHTML('How to handle it', p.how, { sub: true }) + moreHTML('Season and where to look', p.where, { sub: true }) + moreHTML('What it eats', p.food, { sub: true }));
   }
   // What "low / medium confidence" means, in one line
   const CONF_TEXT = {
@@ -349,39 +347,24 @@ export async function initHotspots(map, opts = {}) {
       : '';
     if (!shown.length && !info.length && !closedNote) return null;
     let h = '<div class="hs">' + closedNote;
-    // once per card: nearest buoy wind and seas (offshore and coastal fish only)
-    if (shown.some((r) => C.byId[r.id]?.group !== 'inshore')) h += await windHTML(lon, lat).catch(() => '');
+    const kb = await loadTackle(grades, base);
     for (const r of shown) {
       const sp = C.byId[r.id];
       const p = explainParts(C, sp, r);
-      h += `<div class="hs-card hs-${esc((p.cls || 'low').replace(' ', '-'))}">`;
-      // Lead: score, the reason and what holds it back stay in view; the rest folds (Samuel: short tap card)
-      h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> ${seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1)} <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
-      if (p.cold) {
-        h += `<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>`;
-      } else {
-        if (p.why.length) h += `<p><strong>Why here:</strong> ${esc(p.why.join(' '))}</p>`;
-        if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
-        h += lookHTML(guide, r.id, res.region, state.month);
-      }
-      h += modNotesHTML(p.notes);
+      const cold = p.cold || p.coldStress;
+      let warn = p.cold ? '<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>' : '';
+      warn += modNotesHTML(p.notes);
       // the FWC rules box shows open/closed for TODAY; planning another month needs the closed-season calendar
-      if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) h += closedSeasonHTML(r.id, res.region, state.month);
-      let more = '';
-      if (!p.cold && r.structName && r.structDist < 1) more += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
-      if (p.season) more += `<p class="hs-small">${esc(p.season)}</p>`;
-      more += speciesNotesHTML(r.id, state.month);
-      more += speciesCardInfo(sp, res.region, state.month, p.cold || p.coldStress, r.depth, !p.cold);
-      const confKey = String(p.confidence || '').toLowerCase();
-      if (CONF_TEXT[confKey]) more += `<p class="hs-small">${esc(CONF_TEXT[confKey])}</p>`;
-      if (more) h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
-      // permit notes (e.g. HMS permit for wahoo) stay in view; the size/bag/season block folds
-      if (sp.raw.regulatory_note) h += `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>`;
-      h += rulesFold(sp.id, res.region);
-      h += '</div>';
+      if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) warn += closedSeasonHTML(r.id, res.region, state.month);
+      const parts = speciesParts(sp, res.region, state.month, { cold, depth: r.depth });
+      const spot = (!p.cold && r.structName && r.structDist < 1 ? `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>` : '')
+        + `<p class="hs-small">${esc(CONF_TEXT[String(p.confidence || '').toLowerCase()] || '')}</p>`;
+      h += fishCardHTML({ id: r.id, name: p.name, score: p.score, cls: p.cls || 'low', pill: seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1), conf: p.confidence, region: res.region, month: state.month,
+        warn, why: p.why.join(' '), limiting: p.cold ? '' : p.limiting, spot, reg: sp.raw.regulatory_note,
+        ...parts, where: (p.season ? `<p>${esc(p.season)}</p>` : '') + parts.where }, { guide, kb, cold: p.cold });
     }
     for (const sp of info) {
-      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesNotesHTML(sp.id, state.month)}${speciesCardExtras(sp, res.region, state.month)}</div>`;
+      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${sp.raw.regulatory_note ? `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>` : ''}${rulesFold(sp.id, res.region)}${infoMore(sp, res.region)}</div>`;
     }
     h += rulesLine() + '</div>';
     return h;

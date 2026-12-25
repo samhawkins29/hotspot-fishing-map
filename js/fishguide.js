@@ -3,7 +3,6 @@
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const NOW_LINES = 2; // lines that stay in view on the tap card
 let guideP = null, biteP = null;
 
 /** data/slow-bite.json: what to do when the bite is slow, best hours as clock times, and their sources (or null). */
@@ -26,8 +25,9 @@ export function loadGuide(base = 'data/') {
   return guideP;
 }
 
-// lines for this region; one written for this region comes before one for all of Florida
-const here = (list, region) => (list || []).filter((e) => !e.regions || e.regions.includes(region)).sort((a, b) => !!b.regions - !!a.regions);
+// lines for this region; one written for this region comes before one for all of Florida, then one that names its months
+const near = (e) => (e.regions ? 2 : 0) + (e.months ? 1 : 0);
+const here = (list, region) => (list || []).filter((e) => !e.regions || e.regions.includes(region)).sort((a, b) => near(b) - near(a));
 
 /** Where the fish is in this region and month. */
 export function nowLines(guide, id, region, month) {
@@ -39,38 +39,36 @@ export function catchLines(guide, id, region, month) {
   return here(guide?.fish[id]?.catch, region).filter((e) => !e.months || e.months.includes(month));
 }
 
-/** In view on the tap card: this month here, then the first thing to look for. */
-export function lookHTML(guide, id, region, month) {
-  const f = guide?.fish[id];
-  if (!f) return '';
-  const now = nowLines(guide, id, region, month).slice(0, NOW_LINES).map((e) => e.text), look = here(f.look, region)[0]?.text;
-  return (now.length ? `<p><strong>${MONTHS[month - 1]} here:</strong> ${esc(now.join(' '))}</p>` : '')
-    + (look ? `<p><strong>Look for:</strong> ${esc(look)}</p>` : '');
-}
+/** The how-to line in view on the tap card: only one written for this region or month ('' when there is none). */
+export const topTip = (guide, id, region, month) => { const e = catchLines(guide, id, region, month)[0]; return e && near(e) ? e.text : ''; };
 
-/** Folded: the rest, with sources and their grades. `skipWants`: the food block already says what it eats.
- *  `leadShown`: lookHTML is on this card too; without it every line goes here. */
-export function guideHTML(guide, id, region, month, { skipWants = false, leadShown = true } = {}) {
+/** The first thing to look for here (in view on the tap card). */
+export const lookFor = (guide, id, region) => here(guide?.fish[id]?.look, region)[0]?.text || '';
+
+/** Every line, sorted by question, each part with its sources and their grades: { how, where } (HTML, '' when empty).
+ *  `skipWants`: the food block already says what it eats. */
+export function guideParts(guide, id, region, month, { skipWants = false } = {}) {
   const f = guide?.fish[id];
-  if (!f) return '';
-  const now = nowLines(guide, id, region, month), look = here(f.look, region), nowSkip = leadShown ? NOW_LINES : 0, lookSkip = leadShown ? 1 : 0, used = [], missing = [];
-  const line = (label, list) => {
-    if (!list?.length) return '';
-    used.push(...list.flatMap((e) => e.src));
-    return `<p><strong>${label}:</strong> ${esc(list.map((e) => e.text).join(' '))}</p>`;
+  if (!f) return { how: '', where: '' };
+  const now = nowLines(guide, id, region, month), look = here(f.look, region), missing = [];
+  const part = (rows) => {
+    const used = [], h = rows.map(([label, list]) => {
+      if (!list?.length) return '';
+      used.push(...list.flatMap((e) => e.src));
+      return `<p><strong>${label}:</strong> ${esc(list.map((e) => e.text).join(' '))}</p>`;
+    }).join('');
+    const src = [...new Set(used)].map((s) => guide.sources[s]).filter(Boolean)
+      .map((s) => `${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)} (${esc(s.grade)})`);
+    return { h, src: src.length ? `<p class="hs-small">Sources, graded A to C by how far we trust them: ${[...new Set(src)].join('; ')}.</p>` : '' };
   };
+  const gap = (list) => (list.length ? `<p class="hs-small">No good source found yet for ${esc(list.join(', or '))}.</p>` : '');
   const slow = here(f.slow, region).filter((e) => !e.months || e.months.includes(month));
-  // the lines in view count as used too, so their sources are listed
-  used.push(...now.slice(0, nowSkip).flatMap((e) => e.src), ...look.slice(0, lookSkip).flatMap((e) => e.src));
-  let h = line('Why it\'s there', here(f.why, region)) + line(leadShown ? `More on ${MONTHS[month - 1]} here` : `${MONTHS[month - 1]} here`, now.slice(nowSkip)) + line(leadShown ? 'Also look for' : 'Look for', look.slice(lookSkip))
-    + (skipWants ? '' : line('What it wants', f.wants)) + line('Water temperature', f.temp)
-    + line('How to catch it', catchLines(guide, id, region, month)) + line('If it\'s slow', slow) + line('Best time', here(f.when, region)) + line('Bigger ones', here(f.bigger, region)) + line('Letting it go', here(f.release, region));
+  const how = part([['How to catch it', catchLines(guide, id, region, month)], ['If it\'s slow', slow], ['Best time', here(f.when, region)],
+    ['Bigger ones', here(f.bigger, region)], ['Letting it go', here(f.release, region)]]);
+  const where = part([[`${MONTHS[month - 1]} here`, now], ['Look for', look], ['Why it\'s there', here(f.why, region)],
+    ['What it wants', skipWants ? null : f.wants], ['Water temperature', f.temp]]);
   if (!now.length) missing.push(`where it is here in ${MONTHS[month - 1]}`);
   if (!look.length) missing.push('what to look for');
   if (!f.temp) missing.push('the water temperature it likes');
-  if (!slow.length) missing.push('what to do when the bite is slow');
-  if (missing.length) h += `<p class="hs-small">No good source found yet for ${esc(missing.join(', or '))}.</p>`;
-  const src = [...new Set(used)].map((s) => guide.sources[s]).filter(Boolean)
-    .map((s) => `${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)} (${esc(s.grade)})`);
-  return src.length ? `${h}<p class="hs-small">Sources, graded A to C by how far we trust them: ${[...new Set(src)].join('; ')}.</p>` : h;
+  return { how: how.h + gap(slow.length ? [] : ['what to do when the bite is slow']) + how.src, where: where.h + gap(missing) + where.src };
 }
