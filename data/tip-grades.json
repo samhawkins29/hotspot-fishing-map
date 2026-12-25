@@ -37,7 +37,7 @@
   "alex_gorichky": {
    "file": "expert",
    "name": "Alex Gorichky",
-   "score": 1,
+   "score": 4,
    "grade": "F",
    "tips": 1,
    "usable_tips": 0
@@ -272,7 +272,7 @@
    "score": 27,
    "grade": "D",
    "tips": 30,
-   "usable_tips": 8
+   "usable_tips": 9
   },
   "dave_sipler": {
    "file": "expert",
@@ -1357,10 +1357,10 @@
   "travis_tanner": {
    "file": "expert",
    "name": "Travis Tanner",
-   "score": 11,
+   "score": 15,
    "grade": "F",
    "tips": 6,
-   "usable_tips": 1
+   "usable_tips": 3
   },
   "victor_landshark": {
    "file": "expert",
@@ -1518,12 +1518,13 @@
   "alex_gorichky_bight_wind_etiquette": {
    "file": "expert",
    "poster": "alex_gorichky",
-   "own": 5,
-   "score": 5,
+   "own": 15,
+   "score": 15,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
+    "months match app season for tripletail +10",
     "specific and checkable +5"
    ]
   },
@@ -4164,7 +4165,7 @@
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 44,
-   "score": 50,
+   "score": 51,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -4172,7 +4173,7 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.5"
+    "poster's grade from their other tips carries +6.7"
    ]
   },
   "dave_ferrell_yt_cobia_heavy_jig_long_cast": {
@@ -4185,14 +4186,14 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_cobia_leader_40_50": {
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 44,
-   "score": 50,
+   "score": 51,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -4200,14 +4201,14 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.5"
+    "poster's grade from their other tips carries +6.7"
    ]
   },
   "dave_ferrell_yt_flounder_fall_bait_from_the_creeks": {
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 59,
-   "score": 65,
+   "score": 66,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -4218,7 +4219,7 @@
     "2 independent poster(s) give matching numbers (months) +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.4"
+    "poster's grade from their other tips carries +6.6"
    ]
   },
   "dave_ferrell_yt_flounder_short_leader_in_current": {
@@ -4231,7 +4232,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_flounder_wind_tight_dont_swing": {
@@ -4246,7 +4247,7 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.6"
+    "poster's grade from their other tips carries +6.8"
    ]
   },
   "dave_ferrell_yt_grouper_bait_from_the_same_ledge": {
@@ -4261,7 +4262,7 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.6"
+    "poster's grade from their other tips carries +6.8"
    ]
   },
   "dave_ferrell_yt_grouper_chum_on_the_bottom": {
@@ -4274,14 +4275,14 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_grouper_shallow_gulf_winter": {
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 55,
-   "score": 61,
+   "score": 62,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -4292,7 +4293,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.4"
+    "poster's grade from their other tips carries +6.6"
    ]
   },
   "dave_ferrell_yt_grouper_wind_for_the_first_50_ft": {
@@ -4307,14 +4308,14 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.6"
+    "poster's grade from their other tips carries +6.8"
    ]
   },
   "dave_ferrell_yt_mangrove_offshore_at_night": {
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 44,
-   "score": 50,
+   "score": 51,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -4322,7 +4323,7 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.5"
+    "poster's grade from their other tips carries +6.7"
    ]
   },
   "dave_ferrell_yt_mangrove_step_the_leader_down": {
@@ -4337,14 +4338,14 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.6"
+    "poster's grade from their other tips carries +6.8"
    ]
   },
   "dave_ferrell_yt_sheepshead_february_march": {
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 69,
-   "score": 75,
+   "score": 76,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -4353,7 +4354,7 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.3"
+    "poster's grade from their other tips carries +6.5"
    ]
   },
   "dave_ferrell_yt_sheepshead_find_the_depth": {
@@ -4366,7 +4367,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_sheepshead_short_dropper": {
@@ -4379,7 +4380,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_sheepshead_weight_that_pulls_off": {
@@ -4392,7 +4393,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_surf_cast_past_the_bar": {
@@ -4405,7 +4406,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_surf_hold_the_bait_on": {
@@ -4418,7 +4419,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_surf_tight_line_sputnik": {
@@ -4432,7 +4433,7 @@
    "why": [
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.7"
+    "poster's grade from their other tips carries +6.9"
    ]
   },
   "dave_ferrell_yt_surf_two_droppers_with_floats": {
@@ -4445,7 +4446,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_tripletail_big_under_weed_mats": {
@@ -4458,19 +4459,20 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_tripletail_canaveral_winter": {
    "file": "expert",
    "poster": "dave_ferrell",
-   "own": 17,
-   "score": 24,
-   "grade": "D",
-   "use": false,
-   "label": "unverified: one angler's report",
+   "own": 47,
+   "score": 54,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
    "why": [
-    "hand back-check: differs -5",
+    "months match app season for tripletail +10",
+    "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
@@ -4487,7 +4489,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_tripletail_drop_down_when_it_dives": {
@@ -4500,7 +4502,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_tripletail_put_it_in_its_face": {
@@ -4515,7 +4517,7 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.6"
+    "poster's grade from their other tips carries +6.8"
    ]
   },
   "dave_ferrell_yt_tripletail_tackle": {
@@ -4529,14 +4531,14 @@
    "why": [
     "hand back-check: agrees +15",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.7"
+    "poster's grade from their other tips carries +6.9"
    ]
   },
   "dave_ferrell_yt_trout_big_ones_early_and_shallow": {
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 44,
-   "score": 50,
+   "score": 51,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -4544,7 +4546,7 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.5"
+    "poster's grade from their other tips carries +6.7"
    ]
   },
   "dave_ferrell_yt_trout_bottom_in_current": {
@@ -4557,14 +4559,14 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_ferrell_yt_trout_midday_potholes": {
    "file": "expert",
    "poster": "dave_ferrell",
    "own": 69,
-   "score": 75,
+   "score": 76,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -4573,7 +4575,7 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +6.3"
+    "poster's grade from their other tips carries +6.5"
    ]
   },
   "dave_ferrell_yt_trout_quiet_topwater_when_calm": {
@@ -4586,7 +4588,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.8"
+    "poster's grade from their other tips carries +7.0"
    ]
   },
   "dave_sipler_yt_sheepshead_big_fiddlers_big_fish": {
@@ -20737,82 +20739,84 @@
   "travis_tanner_tripletail_buoy_retrieve": {
    "file": "expert",
    "poster": "travis_tanner",
-   "own": 32,
-   "score": 34,
-   "grade": "D",
-   "use": false,
-   "label": "unverified: one angler's report",
+   "own": 42,
+   "score": 45,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
    "why": [
+    "months match app season for tripletail +10",
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +2.1"
+    "poster's grade from their other tips carries +3.0"
    ]
   },
   "travis_tanner_tripletail_season_depth": {
    "file": "expert",
    "poster": "travis_tanner",
-   "own": 12,
-   "score": 15,
-   "grade": "F",
-   "use": false,
-   "label": "don't use: not verified",
+   "own": 42,
+   "score": 45,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
    "why": [
-    "hand back-check: differs -5",
+    "months match app season for tripletail +10",
+    "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +2.7"
+    "poster's grade from their other tips carries +3.0"
    ]
   },
   "travis_tanner_tripletail_shrimp_hooking": {
    "file": "expert",
    "poster": "travis_tanner",
    "own": 0,
-   "score": 3,
+   "score": 4,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
-    "poster's grade from their other tips carries +3.1"
+    "poster's grade from their other tips carries +4.3"
    ]
   },
   "travis_tanner_tripletail_stay_30": {
    "file": "expert",
    "poster": "travis_tanner",
    "own": 0,
-   "score": 3,
+   "score": 4,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
-    "poster's grade from their other tips carries +3.1"
+    "poster's grade from their other tips carries +4.3"
    ]
   },
   "travis_tanner_tripletail_tackle": {
    "file": "expert",
    "poster": "travis_tanner",
    "own": 15,
-   "score": 18,
+   "score": 19,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
     "hand back-check: agrees +15",
-    "poster's grade from their other tips carries +2.6"
+    "poster's grade from their other tips carries +3.8"
    ]
   },
   "travis_tanner_tripletail_weedline_cork": {
    "file": "expert",
    "poster": "travis_tanner",
    "own": 39,
-   "score": 41,
+   "score": 42,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
    "why": [
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
-    "poster's grade from their other tips carries +1.8"
+    "poster's grade from their other tips carries +3.1"
    ]
   },
   "vernon_wahoo_landing": {
