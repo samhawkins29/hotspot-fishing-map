@@ -56,7 +56,9 @@ export function initMOB(ctx, goTo) {
   document.body.appendChild(sheet);
 
   // ---- marks on the map (MOB spot, anchor circle) ----
-  let mobMark = null;
+  let mobMarks = [];           // running man overboard marks, the one you steer to first
+  let marking = false;         // waiting for the first position
+  const mobOn = () => document.body.classList.contains('mob-on');
   function ensureLayers() {
     if (!map.getSource(SRC)) map.addSource(SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     if (!map.getLayer('onw-anchor-fill')) {
@@ -70,7 +72,7 @@ export function initMOB(ctx, goTo) {
     if (!isReady(map)) { whenReady(map, drawMarks); return; }
     ensureLayers();
     const f = [];
-    if (mobMark) f.push({ type: 'Feature', properties: { k: 'mob' }, geometry: { type: 'Point', coordinates: [mobMark.lon, mobMark.lat] } });
+    for (const m of mobMarks) f.push({ type: 'Feature', properties: { k: 'mob' }, geometry: { type: 'Point', coordinates: [m.lon, m.lat] } });
     if (anchor) {
       f.push({ type: 'Feature', properties: { k: 'circle' }, geometry: circlePolygon(anchor.lon, anchor.lat, anchor.r * 0.3048, 64) });
       f.push({ type: 'Feature', properties: { k: 'anchor' }, geometry: { type: 'Point', coordinates: [anchor.lon, anchor.lat] } });
@@ -79,13 +81,9 @@ export function initMOB(ctx, goTo) {
   }
 
   // ---- man overboard ----
-  function saveMob(m) {
-    try {
-      const list = JSON.parse(localStorage.getItem(MOB_KEY) || '[]');
-      list.unshift(m);
-      localStorage.setItem(MOB_KEY, JSON.stringify(list.slice(0, 20)));
-    } catch { /* storage blocked: the mark still shows */ }
-  }
+  // Every mark is kept on this device (newest first, 20). `on`: still running, so a reload brings it back.
+  const readMobs = () => { try { const l = JSON.parse(localStorage.getItem(MOB_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
+  function writeMobs(list) { try { localStorage.setItem(MOB_KEY, JSON.stringify(list.slice(0, 20))); } catch { /* storage blocked: the mark still shows */ } }
   function toast(html, cls = '') {
     banner.className = `onw-alarm ${cls}`;
     banner.innerHTML = html;
@@ -99,38 +97,103 @@ export function initMOB(ctx, goTo) {
   quick.innerHTML = `${iconSVG('ring')}<span>Man overboard</span>`;
   quick.addEventListener('click', () => mob());
   document.body.appendChild(quick);
-  const syncQuick = () => { quick.hidden = !ctx.gpsOn?.() || document.body.classList.contains('mob-on'); };
+  const syncQuick = () => { quick.hidden = !ctx.gpsOn?.() || mobOn(); };
 
-  async function mob() {
-    ctx.closeAll?.();
-    document.body.classList.add('mob-on'); // Top spots, route and the rest step aside (css/screens.css)
-    syncQuick();
-    beep({ n: 2, hz: 1320 });
-    const gpsWasOn = !!ctx.gpsOn?.();
-    ctx.holdGPS('mob');
-    toast('<b>🆘 Man overboard</b><span>Getting your position…</span>', 'is-mob');
-    const p = await ctx.getFreshPosition(10000, { gpsWasOn });
-    if (!p) {
-      ctx.releaseGPS('mob');
-      ctx.closeAll?.();
-      toast('<b>🆘 No GPS fix</b><span class="mob-do">Throw a flotation device. Keep eyes on the person. Call MAYDAY on VHF 16 if needed.</span><span>Could not get your position, so note the time.</span><button type="button" data-act="hide">OK</button>', 'is-mob');
-      return;
+  const DO = 'Throw a flotation device. Keep eyes on the person.';
+  const mobAt = (m) => `${m.t ? `${esc(timeStr(m.t))}, ` : ''}${esc(formatLatLon(m.lat, m.lon))}`;
+  const others = () => mobMarks.slice(1).map((m) => `<span class="mob-at">Also marked: ${mobAt(m)}</span>`).join('');
+  /** What to do, then the time and place a Mayday call needs. After OK the time and place stay (small). */
+  function mobBanner({ small = false } = {}) {
+    const m = mobMarks[0];
+    if (!m) return;
+    if (small) toast(`<b>🆘</b><span class="mob-at">${mobAt(m)}</span>${others()}<button type="button" data-act="mob-steps">What to do</button>`, 'is-mob is-small');
+    else {
+      toast(`<b>🆘 Marked ${m.t ? esc(timeStr(m.t)) : ''}</b><button type="button" data-act="mob-ok">OK</button><span class="mob-do">${DO}${others() ? '' : ' Steer back on the bar at the top.'} Call MAYDAY on VHF 16 if needed.</span><span class="mob-at">${esc(formatLatLon(m.lat, m.lon))}</span>${others()}` +
+        `${anchor && !others() ? '<span>The anchor alarm waits until you stop this.</span>' : ''}`, 'is-mob');
     }
-    const m = { lon: p.lon, lat: p.lat, t: Date.now(), acc: p.acc ?? null };
-    ctx.closeAll?.(); // a card that was still loading may have opened meanwhile
-    saveMob(m);
-    mobMark = m;
+  }
+  function startMob(m) {
+    mobMarks.unshift(m);
     drawMarks();
     goTo.start({ lon: m.lon, lat: m.lat, name: 'Man overboard' }, { kind: 'mob' });
     document.body.classList.add('mob-on'); syncQuick(); // starting Go To ends an earlier one, which cleared this
-    ctx.releaseGPS('mob'); // Go To holds GPS from here
-    toast(`<b>🆘 Marked ${esc(timeStr(m.t))}</b><span class="mob-do">Throw a flotation device. Keep eyes on the person. Steer back on the bar at the top. Call MAYDAY on VHF 16 if needed.</span><span class="mob-at">${esc(formatLatLon(m.lat, m.lon))}</span><button type="button" data-act="hide">OK</button>`, 'is-mob');
+    mobBanner();
     // the mark sits in the middle of the map that is still in sight, between the bar and the banner
     const barB = document.getElementById('goto-bar')?.getBoundingClientRect().bottom || 0;
     const midY = (barB + banner.getBoundingClientRect().top) / 2 - window.innerHeight / 2;
     map.easeTo({ center: [m.lon, m.lat], zoom: Math.max(map.getZoom(), 14), offset: [0, Math.round(midY)], duration: 600 });
   }
-  function mobStopped() { mobMark = null; document.body.classList.remove('mob-on'); syncQuick(); drawMarks(); if (banner.classList.contains('is-mob')) banner.hidden = true; }
+  const newMark = (p) => {
+    const m = { lon: p.lon, lat: p.lat, t: Date.now(), acc: p.acc ?? null, on: true };
+    writeMobs([m, ...readMobs()]);
+    return m;
+  };
+
+  // Tapped again while one is running (Tools, or a pinned button): never lose the first mark. This spot is
+  // saved right away, because the boat keeps moving while you answer.
+  let second = null;
+  function mobAgain() {
+    ctx.closeAll?.();
+    if (second) return; // already asking
+    const t = Date.now();
+    const mine = second = { mark: ctx.getFreshPosition(10000, { gpsWasOn: true }).then((p) => (p ? { lon: p.lon, lat: p.lat, t, acc: p.acc ?? null } : null)).catch(() => null) };
+    mine.mark.then((m) => { if (m) writeMobs([m, ...readMobs()]); });
+    toast(`<b>🆘 Already steering back</b><span class="mob-do">Same person, or someone else overboard?</span><span class="mob-at">First mark: ${mobAt(mobMarks[0])}</span>` +
+      '<button type="button" data-act="mob-same">Same person</button><button type="button" data-act="mob-new">Someone else</button>', 'is-mob');
+  }
+  async function mobNew() {
+    const mine = second;
+    if (!mine || mine.taken) return;
+    mine.taken = true;
+    toast(`<b>🆘 Man overboard</b><span class="mob-do">${DO}</span><span>Getting your position…</span>`, 'is-mob');
+    const m = await mine.mark;
+    if (second !== mine) return; // stopped meanwhile
+    second = null;
+    if (!m) { mobBanner(); banner.querySelector('.mob-do').textContent = `No GPS fix for the second person. ${DO} Still steering to the first mark.`; return; }
+    m.on = true;
+    writeMobs(readMobs().map((x) => (x.t === m.t && x.lon === m.lon && x.lat === m.lat ? m : x)));
+    startMob(m);
+  }
+
+  async function mob() {
+    if (marking) return;
+    if (goTo.active && goTo.kind === 'mob' && mobMarks.length) { mobAgain(); return; }
+    marking = true;
+    ctx.closeAll?.();
+    document.body.classList.add('mob-on'); // Top spots, route and the rest step aside (css/screens.css)
+    syncQuick();
+    hushAnchor();
+    beep({ n: 2, hz: 1320 });
+    const gpsWasOn = !!ctx.gpsOn?.();
+    ctx.holdGPS('mob');
+    toast(`<b>🆘 Man overboard</b><span class="mob-do">${DO}</span><span>Getting your position…</span>`, 'is-mob');
+    const p = await ctx.getFreshPosition(10000, { gpsWasOn }).catch(() => null);
+    marking = false;
+    ctx.closeAll?.(); // a card that was still loading may have opened meanwhile
+    if (!p) {
+      ctx.releaseGPS('mob');
+      toast(`<b>🆘 No GPS fix</b><span class="mob-do">${DO} Call MAYDAY on VHF 16 if needed.</span><span>Could not get your position, so note the time: ${esc(timeStr(Date.now()))}.</span><button type="button" data-act="hide">OK</button>`, 'is-mob');
+      return;
+    }
+    startMob(newMark(p));
+    ctx.releaseGPS('mob'); // Go To holds GPS from here
+  }
+  function mobStopped() {
+    mobMarks = []; second = null;
+    writeMobs(readMobs().map(({ on, ...m }) => m));
+    document.body.classList.remove('mob-on'); syncQuick(); drawMarks();
+    if (banner.classList.contains('is-mob')) banner.hidden = true;
+  }
+  // The app was reloaded in the middle of it: js/goto.js carries on steering (from a timer set before this one),
+  // so bring back the marks, the banner and the quiet screen too.
+  setTimeout(() => {
+    if (!goTo.active || goTo.kind !== 'mob' || mobMarks.length) return;
+    const t = goTo.target, same = (m) => m.lon === t.lon && m.lat === t.lat;
+    const saved = readMobs();
+    mobMarks = [saved.find(same) || { lon: t.lon, lat: t.lat }, ...saved.filter((m) => m.on && !same(m))];
+    document.body.classList.add('mob-on');
+    syncQuick(); hushAnchor(); drawMarks(); mobBanner();
+  }, 0);
 
   // ---- anchor alarm ----
   function renderSheet() {
@@ -162,7 +225,7 @@ export function initMOB(ctx, goTo) {
   const GPS_LOST_MS = 60000;
   let lastAnchorFix = 0, gpsLostWarned = 0, watchdog = null, silencedFt = 0;
   function checkGpsLost() {
-    if (!anchor) return;
+    if (!anchor || mobOn()) return;
     const now = Date.now();
     if (now - lastAnchorFix > GPS_LOST_MS && now - gpsLostWarned > GPS_LOST_MS) {
       gpsLostWarned = now;
@@ -175,6 +238,7 @@ export function initMOB(ctx, goTo) {
     const me = ctx.getMyPosition();
     if (!anchor || !me) return;
     lastAnchorFix = Date.now(); gpsLostWarned = 0;
+    if (mobOn()) return; // steering back to a person always leaves the circle, and they share this banner
     const r = anchorCheck(anchor, me, anchor.r, aState);
     // silenced, but the boat has dragged another full radius: alarm again
     if (silenced && r.alarm && r.ft > silencedFt + anchor.r) silenced = false;
@@ -190,6 +254,7 @@ export function initMOB(ctx, goTo) {
       if (banner.classList.contains('is-anchor')) banner.hidden = true;
     }
   }
+  function hushAnchor() { clearInterval(alarmTimer); alarmTimer = null; }
   function setAnchor(at, r = radius, t = Date.now()) {
     anchor = { lon: at.lon, lat: at.lat, t, r };
     aState.outCount = 0;
@@ -246,7 +311,11 @@ export function initMOB(ctx, goTo) {
   });
   banner.addEventListener('click', (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act;
-    if (act === 'hide') { banner.hidden = true; if (!mobMark) { document.body.classList.remove('mob-on'); syncQuick(); } }
+    if (act === 'hide') { banner.hidden = true; if (!mobMarks.length) { document.body.classList.remove('mob-on'); syncQuick(); } }
+    else if (act === 'mob-ok') mobBanner({ small: true });
+    else if (act === 'mob-steps') mobBanner();
+    else if (act === 'mob-same') { second = null; mobBanner({ small: true }); }
+    else if (act === 'mob-new') mobNew();
     else if (act === 'silence') { silenced = true; const me = ctx.getMyPosition(); silencedFt = anchor && me ? distanceNM(anchor, me) * FT_PER_NM : 0; clearInterval(alarmTimer); alarmTimer = null; const b = e.target.closest('button'); b.textContent = 'Silenced'; }
     else if (act === 'anchor-stop') stopAnchor();
   });

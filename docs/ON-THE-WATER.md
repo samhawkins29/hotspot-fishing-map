@@ -107,6 +107,9 @@ One tap on the red Tools row (pinnable to the bar): beeps, saves your position a
 kept), drops a red mark and starts Go To back to it (no off-line number: just steer back). If GPS was off it waits
 up to 10 s for a new fix and never uses an old one; with no fix it says so and tells you to note the time, throw a
 flotation device and call on VHF 16. Stopping asks first.
+What to do shows from the first second, before GPS answers. After **OK** the time and place stay in a small strip, for
+the radio call. A second tap never moves the first mark: it saves the new spot and asks **Same person** or **Someone else**
+(then both marks stay on the map). A reload brings it all back. The anchor alarm waits until you stop.
 
 ## Anchor alarm
 

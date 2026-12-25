@@ -91,6 +91,52 @@ async function sheets(browser, name, w, h) {
   await page.context().close();
 }
 
+// man overboard keeps the first mark, the time and the place, whatever is tapped or reloaded
+async function overboard(browser) {
+  const page = await open(browser, 393, 660), ctx = page.context();
+  await page.click('.safety-ok');
+  const at = (lat) => ctx.setGeolocation({ latitude: lat, longitude: -81.2 });
+  const text = () => page.innerText('#anchor-banner');
+  const says = (re) => page.waitForFunction((r) => new RegExp(r).test(document.getElementById('anchor-banner').innerText), re.source, { timeout: 15000 });
+  const nm = () => page.evaluate(() => parseFloat(document.querySelector('#goto-bar .onw-cell b')?.textContent));
+  const far = (v) => page.waitForFunction((x) => parseFloat(document.querySelector('#goto-bar .onw-cell b')?.textContent) > x, v, { timeout: 15000 });
+  const marks = () => page.evaluate(() => window.hotspot.map.getSource('onw-marks')?.serialize().data.features.filter((f) => f.properties.k === 'mob').length ?? 0);
+  // an anchor alarm is already set here
+  await press(page, 'tm-anchor'); await page.waitForSelector('[data-act="anchor-set"]:not([disabled])', { timeout: 15000 });
+  await page.click('[data-act="anchor-set"]'); await page.keyboard.press('Escape');
+  await page.click('#mob-quick'); await says(/Marked/);
+  await page.click('[data-act="mob-ok"]');
+  if (process.env.SHOT) await page.waitForTimeout(900), await page.screenshot({ path: process.env.SHOT + '-ok.png' });
+  ok(/\d+:\d\d/.test(await text()) && /30.*81/s.test(await text()), `overboard: after OK the time and place stay (${(await text()).replace(/\s+/g, ' ')})`);
+  await at(30.41); await far(0.5); await at(30.4101); await page.waitForTimeout(600); await at(30.4102); await page.waitForTimeout(600);
+  ok(!/ANCHOR/.test(await text()), 'overboard: the anchor alarm does not take over the banner');
+  await press(page, 'tm-mob'); await says(/someone else/);
+  ok(await nm() > 0.5, 'overboard: a second tap asks, and still steers to the first mark');
+  await page.click('[data-act="mob-same"]');
+  ok(await nm() > 0.5 && await marks() === 1, 'overboard: same person keeps the first mark');
+  await page.reload(); await says(/Marked/); await far(0.5);
+  ok(await page.locator('#mob-quick').isHidden() && await page.evaluate(() => document.body.classList.contains('mob-on')), 'overboard: a reload brings back the banner and the clear screen');
+  await page.waitForFunction(() => window.hotspot?.map?.getSource('onw-marks'), null, { timeout: 40000 });
+  ok(await marks() === 1, 'overboard: and the red mark');
+  await press(page, 'tm-mob'); await says(/someone else/); await page.click('[data-act="mob-new"]'); await says(/Also marked/);
+  ok(await nm() < 0.05 && await marks() === 2, 'overboard: someone else gets a second mark, the first stays on the map');
+  if (process.env.SHOT) await page.waitForTimeout(900), await page.screenshot({ path: process.env.SHOT + '-two.png' });
+  const fits = await page.evaluate(() => { const b = document.getElementById('anchor-banner').getBoundingClientRect(), g = document.getElementById('goto-bar').getBoundingClientRect(); return b.top - g.bottom; });
+  ok(fits > 100, `overboard: the map is still in sight between the bar and the banner (${Math.round(fits)} px)`);
+  await page.click('.onw-stop'); await says(/ANCHOR DRAGGING/).catch(() => {}); await at(30.4103); await page.waitForTimeout(600); await at(30.4104); await says(/ANCHOR DRAGGING/);
+  ok(true, 'overboard: after Stop the anchor alarm watches again');
+  await page.reload(); await page.waitForFunction(() => window.hotspot?.map); await page.waitForTimeout(800);
+  ok(!(await page.evaluate(() => document.body.classList.contains('mob-on'))), 'overboard: a stopped one does not come back');
+  // no fix yet: what to do comes first
+  await page.addInitScript(() => { localStorage.removeItem('hotspot.anchor.v1'); for (const f of ['getCurrentPosition', 'watchPosition']) Object.getPrototypeOf(navigator.geolocation)[f] = () => 1; });
+  await page.reload(); await page.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import')); await press(page, 'tm-mob');
+  ok(/Throw a flotation device.*Getting your position/s.test(await text()), 'overboard: while GPS is still looking, it already says what to do');
+  await says(/No GPS fix/);
+  ok(/note the time: \d/.test(await text()), 'overboard: with no fix it gives the time');
+  ok(!page.errs.length, `overboard: no errors ${page.errs.join(' | ')}`);
+  await ctx.close();
+}
+
 async function zoom(browser) {
   const page = await open(browser, 393, 660, { mobile: true });
   const cdp = await page.context().newCDPSession(page);
@@ -127,7 +173,9 @@ async function agreeOnce(browser) {
   const bar = await page.innerText('.td-bar');
   ok(/Not for navigation/.test(bar) && /No forecast yet/.test(bar), 'the daily weather bar says "Not for navigation", with no forecast saved too');
   await page.click('.td-bar-open');
-  ok(await page.locator('#today-sheet').getByText('Fishing aid only. Not for navigation.').isVisible(), 'and so does the card it opens');
+  const line = page.locator('#today-sheet').getByText('Fishing aid only. Not for navigation.');
+  await line.waitFor({ timeout: 15000 }).catch(() => {}); // the card fills in after it opens
+  ok(await line.isVisible(), 'and so does the card it opens');
   await page.keyboard.press('Escape');
   await press(page, 'btn-safety'); await page.waitForTimeout(200);
   ok(await page.locator('.safety-wrap').count() === 1, 'Settings > Safety note still opens it');
@@ -156,8 +204,7 @@ async function bigText(browser, name, w, h) {
 
 const [a, b] = await Promise.all([chromium.launch(OPTS), chromium.launch({ ...OPTS, args: ['--blink-settings=defaultFontSize=32'] })]);
 await Promise.all([sheets(a, 'tablet sideways', 1280, 800), sheets(a, 'phone', 393, 660)]);
-await Promise.all([zoom(a), bigText(b, 'phone', 393, 660), bigText(b, 'tablet', 1280, 800)]);
-await agreeOnce(a);
+await Promise.all([overboard(a), agreeOnce(a), zoom(a), bigText(b, 'phone', 393, 660), bigText(b, 'tablet', 1280, 800)]);
 await a.close(); await b.close(); server.close();
 console.log(fails ? `\n${fails} failed` : '\nAll good');
 process.exit(fails ? 1 : 0);
