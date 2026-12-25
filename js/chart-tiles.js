@@ -22,7 +22,7 @@ export const CHART_SHARP = `${WMS}&WIDTH=512&HEIGHT=512&DPI=192&BBOX={bbox-epsg-
 export const isSharp = () => (globalThis.devicePixelRatio || 1) >= 1.5;
 export const chartTemplate = () => (isSharp() ? CHART_SHARP : CHART_PLAIN);
 
-const PARALLEL = 4;             // be easy on NOAA's server, it is slow when this is needed
+const PARALLEL = 8;             // easy on NOAA's server, but a screen is about 20 pieces and half of the answers hang (sw.js chartFromNet)
 const WAIT_MS = 60000;          // it has taken 13 to 40 s a piece on a bad day
 const PAUSES_S = [1, 5, 15, 30, 60, 120]; // before try 1, 2, 3...; the last one repeats
 
@@ -91,6 +91,15 @@ export function initChartRetry(map, tileURL, source = 'chart') {
       if (r.height && r.top < window.innerHeight / 3) y = Math.max(y, r.bottom);
     }
     wait.style.top = `max(var(--top-h), ${Math.round(y) + 8}px)`;
+    // never on the Man overboard button: left of it, on two lines if it must, or under it where that is too narrow
+    wait.style.left = wait.style.maxWidth = '';
+    const mob = document.getElementById('mob-quick')?.getBoundingClientRect(), w = wait.getBoundingClientRect();
+    if (!mob?.height || w.right + 8 <= mob.left || w.left >= mob.right + 8 || w.bottom + 8 <= mob.top || w.top >= mob.bottom + 8) return;
+    const from = Math.max(0, w.left + w.right - window.innerWidth) + 8, room = mob.left - 8 - from; // from: past the left bar
+    if (room >= 120) {
+      if (w.width > room) wait.style.maxWidth = `${Math.floor(room)}px`;
+      wait.style.left = `${Math.round(mob.left - 8 - Math.min(w.width, room) / 2)}px`;
+    } else wait.style.top = `${Math.round(mob.bottom) + 8}px`;
   };
   let since = 0;
   setInterval(() => {

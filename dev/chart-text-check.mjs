@@ -23,7 +23,7 @@ function png(size, [r, g, b], clear = false) {
   const row = Buffer.alloc(1 + size * (clear ? 4 : 3)); if (!clear) for (let i = 0; i < size; i++) row.set([r, g, b], 1 + i * 3);
   return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', head), chunk('IDAT', deflateSync(Buffer.concat(Array(size).fill(row)))), chunk('IEND', Buffer.alloc(0))]);
 }
-let mode = 'fast', asked = [];
+let mode = 'fast', asked = [], nth = 0;
 const SLOW_MS = 12000; // longer than sw.js waits for a piece
 const chart = http.createServer(async (req, res) => {
   const q = new URL(req.url, 'http://x').searchParams, [w, , e] = q.get('BBOX').split(',').map(Number);
@@ -32,6 +32,7 @@ const chart = http.createServer(async (req, res) => {
   const m = mode, cors = { 'access-control-allow-origin': '*' };
   if (m === 'down') { req.socket.destroy(); return; }
   if (m === 'slow') await wait(SLOW_MS);
+  if (m === 'hang' && nth++ % 5 < 2) await wait(42000); // what NOAA did on Dec 24: 4 in 10 hang for 42 s, the rest come at once
   if (m === 'empty') { res.writeHead(200, { ...cors, 'content-type': 'image/png' }).end(png(size, [0, 0, 0], true)); return; } // what NOAA sends when overloaded
   if (m === 'errorpage') { res.writeHead(200, { ...cors, 'content-type': 'text/xml' }).end('<ServiceException/>'); return; }
   res.writeHead(200, { ...cors, 'content-type': 'image/png' }).end(png(size, [z * 15, size === 512 ? 255 : 0, 0]));
@@ -153,6 +154,12 @@ if (PART !== 'zooms') {
   mode = 'down'; await go(page, 12.4, -80.3); await wait(1000); asked = []; await wait(9000);
   const tiles = new Set(asked.map((a) => a.key)).size, most = Math.max(...[...new Set(asked.map((a) => a.key))].map((k) => asked.filter((a) => a.key === k).length));
   ok(asked.length > 0 && most <= 6, `10 s outage: ${asked.length} tries for ${tiles} pieces, at most ${most} each`);
+
+  // 5b. some requests hang, the others come at once: ask again instead of waiting for the hanging ones
+  mode = 'fast'; await go(page, 9.4, -76); await until(page, 10, 20000);
+  mode = 'hang'; const t0 = Date.now(); await go(page, 13.4, -76);
+  const h = await until(page, 14, 40000);
+  ok(h.n[14] === 1 && Date.now() - t0 < 20000, `4 in 10 requests hang for 42 s: the whole screen is there in ${((Date.now() - t0) / 1000).toFixed(1)} s ${str(h)}`);
 
   // 6. an area saved before the sharp chart still shows with no answer from NOAA
   await page.evaluate(async (host) => {
