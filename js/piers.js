@@ -6,6 +6,7 @@
 //   search() -> [{ name, lon, lat, id }] for the search box, empty until the list has loaded
 import { distanceNM } from './geo.js';
 import { rulesFold, keepAt, disclaimerHTML } from './fishrules.js';
+import { pickedInlet, shortInlet } from './inlets.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const niceDate = (d) => new Date(`${d}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -108,7 +109,7 @@ export function findPiers(data, { text = '', water = 'salt', from }) {
 export function initPiers({ map, getMyPosition = () => null, onMap, onTides, onRigs } = {}) {
   let water = 'salt';
   try { water = JSON.parse(localStorage.getItem(STORE))?.water || 'salt'; } catch { /* first time */ }
-  let data = null, err = '', text = '', shown = PAGE, picked = null, listTop = 0;
+  let data = null, err = '', text = '', shown = PAGE, picked = null, listTop = 0, atMap = false;
   const sheet = document.createElement('section');
   sheet.id = 'piers-sheet';
   sheet.className = 'sheet views-sheet piers-sheet';
@@ -118,10 +119,10 @@ export function initPiers({ map, getMyPosition = () => null, onMap, onTides, onR
   const close = '<button type="button" class="close-btn" data-pr-act="close" aria-label="Close">✕</button>';
 
   function listHTML() {
-    const me = getMyPosition(), c = map.getCenter();
+    const me = getMyPosition(), port = me || atMap ? null : pickedInlet(), c = port ? { lng: port.lon, lat: port.lat } : map.getCenter();
     const hits = findPiers(data, { text, water, from: me || { lon: c.lng, lat: c.lat } });
     if (!hits.length) return `<p>No piers match.${water === 'all' ? '' : ' Try All.'}</p>`;
-    return `<p class="small muted">${hits.length} ${hits.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : 'the middle of the map'} first. Miles are in a straight line.</p>
+    return `<p class="small muted">${hits.length} ${hits.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : port ? esc(shortInlet(port)) : 'the middle of the map'} first. Miles are in a straight line.${me || !pickedInlet() ? '' : ` <button type="button" class="dp-link" data-pr-act="near">Use ${port ? 'the middle of the map' : esc(shortInlet(pickedInlet()))}</button>`}</p>
       ${hits.slice(0, shown).map(({ p, mi }) => `<button type="button" class="pr-row" data-pr-id="${esc(p.id)}"><span class="pr-row-txt"><b>${esc(p.name)}</b><small>${esc(placeOf(p))} · ${mi < 10 ? mi.toFixed(1) : Math.round(mi)} mi</small></span>${chip(p)}</button>`).join('')}
       ${hits.length > shown ? '<button type="button" class="wide-btn" data-pr-act="more">Show more</button>' : ''}`;
   }
@@ -166,6 +167,7 @@ export function initPiers({ map, getMyPosition = () => null, onMap, onTides, onR
     else if (d.prAct === 'back') { picked = null; render(); sheet.scrollTop = listTop; }
     else if (d.prAct === 'more') { shown += PAGE; sheet.querySelector('.pr-list').innerHTML = listHTML(); }
     else if (d.prAct === 'all') { api.close(); onMap?.(null); }
+    else if (d.prAct === 'near') { atMap = !atMap; render(); }
     else if (d.prAct === 'map') { api.close(); onMap?.(picked); }
     else if (d.prAct === 'tides') onTides?.(picked);
   });

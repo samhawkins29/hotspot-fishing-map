@@ -98,7 +98,7 @@
 .td-bar-open b { font-size: 1.1rem; font-weight: 900; white-space: nowrap; }
 .td-bar-open small { font-size: .85rem; font-weight: 400; }
 .td-bar-x { flex: none; min-width: var(--touch); }
-body.any-sheet .td-bar, body:has(.rp-banner:not([hidden])) .td-bar { display: none; }
+body:has(#info-sheet:not([hidden])) .td-bar, body.any-sheet .td-bar, body:has(.rp-banner:not([hidden])) .td-bar { display: none; }
 .td-alert { margin: 6px 0; padding: 8px 12px; border-radius: var(--radius); background: var(--danger); color: var(--danger-fg); }
 .td-periods { list-style: none; padding: 0; margin: 4px 0; }
 .td-periods li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: var(--border-w) solid var(--border); }
