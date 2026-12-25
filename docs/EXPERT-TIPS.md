@@ -53,6 +53,9 @@ The same day `tools/captain_videos_2026_12/` added 18 more Florida videos from G
 lines ([notes](expert-tips-research/2026-12-24-youtube-more-captains.md)).
 Later on Dec 24 `tools/captain_seminars_2026_12/` added 22 recorded seminars: 15 more of Genoun's, and talks from Jacksonville, Orlando and Tampa Bay. 91 tips (38 pass) and
 48 card and slow-bite lines. The list of seminars, done and not done: [expert-tips-research/2026-12-25-seminars.md](expert-tips-research/2026-12-25-seminars.md).
+The same evening `tools/podcast_winners_2026_12/` added tournament winners and podcasts: 42 tips (21 pass) and 12 card and slow-bite lines, from Capts. Kris Nowicki,
+Art Sapp, Ray Rosher and Nathan Stuart, Frank Vining, Clayton Kirby and others. Which wins were checked, and where they disagree:
+[expert-tips-research/2026-12-24-podcast-winners.md](expert-tips-research/2026-12-24-podcast-winners.md).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.
@@ -71,7 +74,9 @@ Top level: `policy`, `enums`, `experts[]`, `sources[]`, `tips[]`.
 **Expert**: `id`, `name`, `role`, `home_port`, `city` (roster group, see `enums.city`), `known_for` (species ids),
 `region_ids`, `links`, `identity_confidence` and `identity_note` (how we know who this is), `permission`
 (`status`: not_asked / asked / granted / declined), and `owner_review` (something Samuel should decide before the
-expert is featured by name; `owner_review_status` pending/done).
+expert is featured by name; `owner_review_status` pending/done). `wins` (optional): tournaments won, each with `event`, `year`, `species`, `url`, `note`.
+Only wins checked in the event's own or published results go here; a claimed win goes in the source note. Trip prep shows the win next to the name, puts that
+person's tips on that fish ahead of others of the same kind, and the grader adds 5 points.
 
 **Source**: `id`, `expert_ids`, `type` (youtube, article, seminar, website, podcast, interview), `title`, `url`,
 `publisher`, `date`, `read` (full, summary, title_only), `note`.
