@@ -2428,6 +2428,42 @@
   "fsftv_mangrove": {
    "grade": "C",
    "score": 55
+  },
+  "josfc_surf": {
+   "grade": "C",
+   "score": 55
+  },
+  "obs_ross_mullet": {
+   "grade": "C",
+   "score": 55
+  },
+  "rh_grant_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_tile": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_snapper": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_yellowtail": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_mutton2": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_sail": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_shore": {
+   "grade": "C",
+   "score": 55
   }
  },
  "matches": {

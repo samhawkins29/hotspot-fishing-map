@@ -42,6 +42,14 @@ for (const visit of ['first visit', 'second visit']) {
   }
   ok(up && s < LIMIT_S, `${visit}: hot spots and the other layers start ${up ? `after ${s.toFixed(1)} s` : 'never'} with no answer from the chart server`);
   ok(asked > 0, `${visit}: the chart was asked for`);
+  const blank = await page.evaluate(async () => {
+    const { BLANK_TILE } = await import('./js/map-ready.js'), img = new Image();
+    img.src = BLANK_TILE; await img.decode();
+    const g = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+    g.drawImage(img, 0, 0); return g.getImageData(0, 0, 1, 1).data[3];
+  });
+  ok(blank === 0, `${visit}: the stand-in chart picture is see-through, so it can't tint the map (${blank})`);
+  ok(await page.locator('.chart-wait').isVisible(), `${visit}: a note says the chart is loading`);
   ok(!errors.length, `${visit}: no page errors ${errors.join('; ')}`);
   if (!sw) await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForTimeout(1500);

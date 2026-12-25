@@ -35,13 +35,13 @@
 .tt-cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0 20px; }
 .tt-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tt-table th, .tt-table td { padding: 7px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-.tt-table thead th { padding: 4px 6px; font-size: .8rem; font-weight: var(--weight-strong); color: var(--text-2); }
+.tt-table thead th { padding: 4px 6px; font-size: .85rem; font-weight: var(--weight-strong); color: var(--text-2); }
 .tt-table tbody th { font-weight: var(--weight-body); }
 .tt-table small { display: block; color: var(--text-2); }
 .tt-table .tt-hi th, .tt-table .tt-hi td { font-weight: 700; }
 .tt-table .tt-hi small { font-weight: var(--weight-body); }
 .tt-sky { display: grid; grid-template-columns: repeat(4, 1fr) 1.7fr; gap: 6px 10px; margin: 10px 0; }
-.tt-sky dt { font-size: .8rem; color: var(--text-2); }
+.tt-sky dt { font-size: .85rem; color: var(--text-2); }
 .tt-sky dd { margin: 0; font-weight: var(--weight-strong); }
 .tt-help { padding: 0 4px 6px; }
 .tt-help h4 { margin: 10px 0 2px; }
