@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Reef and wreck dots show at every zoom, and your own spots are purple pins (PR pending)
+### Reef and wreck dots show at every zoom, and your own spots are purple pins ([#163](https://github.com/samhawkins29/hotspot-fishing-map/pull/163))
 
 - **What:** Reef, wreck and natural bottom dots now show when the app opens. Zoomed out you see some of them, spaced out so they don't bury the map, with named reefs and wrecks first. Zoom in and they all show, as before. They are also a little bigger when zoomed out. If the reef file didn't load, turning the switch off and on tries again and says so if it fails. **Your own spots**, saved or loaded from a GPX file, are all purple pins, with a small picture for fish, wreck, reef or flag.
 - **Why:** Samuel (Dec 25, voice): "I'm not seeing our reef bubbles or structure bubbles pop up anymore", even with the switch on. Since Dec 19 (#42) no dot showed below zoom 9, and the app opens farther out than that, so the switch did nothing you could see. Saved spots were not the cause. They stood out poorly, though: a saved wreck was red like the app's own wrecks. Samuel suggested gold, then asked for a better color if there was one. Gold is nearly the reef orange, so purple. Details: [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md#my-spots), [docs/LAYERS.md](docs/LAYERS.md#calm-when-it-opens).
