@@ -138,7 +138,7 @@ async function missing() {
 }
 
 async function offline() {
-  const { ctx, page } = await open({ sw: 'allow', settings: { basemap: { mode: 'chart', sharp: true } } });
+  const { ctx, page, errors } = await open({ sw: 'allow', settings: { basemap: { mode: 'chart', sharp: true } } });
   await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 });
   await page.evaluate((c) => window.hotspot.map.jumpTo(c), { ...MAYPORT, zoom: 11 });
   await drawn(page);
@@ -169,6 +169,16 @@ async function offline() {
   chartThere = true; await ctx.setOffline(false);
   await drawn(page); await page.waitForFunction(() => document.querySelector('.chart-hole').hidden, null, { timeout: 15000 });
   ok(await hole() === '|', 'signal back: the chart comes by itself and the message goes');
+  // a piece asked for again counts as drawable before it is there (js/chart-tiles.js crashed on that): this chart must take it
+  const empty = await page.evaluate(async () => {
+    const m = window.hotspot.map, tm = m.style.tileManagers.seachart, all = tm._inViewTiles, t = all.getTileById(tm.getRenderableIds()[0]);
+    const kept = { state: t.state, buckets: t.buckets, latestFeatureIndex: t.latestFeatureIndex };
+    Object.assign(t, { state: 'expired', buckets: {}, latestFeatureIndex: undefined });
+    let frames = 0; const f = () => frames++; m.on('render', f);
+    for (let i = 0; i < 15; i++) { m.triggerRepaint(); await new Promise((r) => setTimeout(r, 60)); }
+    m.off('render', f); Object.assign(t, kept); return frames;
+  });
+  ok(empty > 5 && !errors.length, `a piece still on its way does not stop the map (${empty} frames) ${[...new Set(errors)].join(' | ')}`);
   await ctx.close();
 }
 

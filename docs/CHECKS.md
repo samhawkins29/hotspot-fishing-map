@@ -133,7 +133,7 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | `dev/offline-check.mjs` | Every data file saved for offline, area download tile addresses. |
 | `dev/update-check.mjs` | App updates on weak signal, opening offline after one (if sw.js changed). **Browser.** |
 | `dev/freshness-check.mjs` | New satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu. **Browser.** |
-| `dev/chart-text-check.mjs` | Chart text keeps its size at every zoom (`--part zooms`), and a slow or dead chart server (`--part slow`). **Browser.** |
+| `dev/chart-text-check.mjs` | Chart text keeps its size at every zoom (`--part zooms`), a slow or dead chart server (`--part slow`), and the map keeps drawing while a failed piece comes again (`--part retry`). **Browser.** |
 | `dev/sharp-chart-check.mjs` | Sharp chart: safety rules of the drawing, switches, tap, offline. **Browser.** |
 | `dev/sharp-pieces-check.mjs` | Sharp chart files read piece by piece, on good and bad signal. No browser. |
 | `tools/chart/check_chart.py raw data/chart` | Sharp chart against NOAA's data (if `tools/chart/` changed; the weekly chart job runs it too). |
