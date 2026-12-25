@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 # relief pictures and depth tiles carry their own fingerprint in the name, so a changed one is a new file (NAMED in sw.js)
-NAMED = re.compile(r'data/(relief|bathy)/\w+_[0-9a-f]{6}\.(webp|bin)$')
+# the sharp chart's tiles do too, and sw.js serves those on its own
+NAMED = re.compile(r'data/(relief|bathy)/\w+_[0-9a-f]{6}\.(webp|bin)$|data/chart/.*[0-9a-f]{8}\.(bin|json)$')
 
 
 def fingerprints(site: Path) -> dict:
