@@ -24,10 +24,12 @@ start(rules); // habitat only: survey catches in the score are tested in dev/sur
 // With all spots in, as in the app, the exact ones give 0.88, 0.73, 0.53 against 0.87, 0.74, 0.55 before.
 // Two Keys floors were lowered with the finer depths (js/bathy.js), each about the size of the noise: gray triggerfish from 0.48
 // (value 0.52 to 0.48 on 58 sites, noise 0.04) and lane snapper from 0.57 (0.58 to 0.56 on 144 sites, noise 0.02).
+// Keys lane snapper again on 2026-12-25 (0.55 to 0.54, noise 0.02): the stricter scale holds more reefs at the same limit when no catches
+// are used. With catches, as in the app, they rank the same or better (dev/score-scale-check.mjs).
 const FLOOR = {
   NE: { black_sea_bass: 0.80, red_porgy: 0.66, tomtate: 0.65, sand_perch: 0.65 },
   ECF: { tomtate: 0.67, vermilion_snapper: 0.48, gray_triggerfish: 0.52 },
-  KEYS: { mutton_snapper: 0.51, lane_snapper: 0.54, rock_hind: 0.64, gray_triggerfish: 0.45 },
+  KEYS: { mutton_snapper: 0.51, lane_snapper: 0.52, rock_hind: 0.64, gray_triggerfish: 0.45 },
 };
 // catch sites the app may score 0, at most: divers see Keys triggerfish on shallow reefs that used to be hidden (57%)
 const MAX_HIDDEN = { KEYS: { gray_triggerfish: 0.05 } };

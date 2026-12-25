@@ -7,7 +7,6 @@ import { readFileSync } from 'node:fs';
 import { GRID, compileRules, packStructures, SEASON_GATE } from '../js/hotspot-engine.js';
 import { waterRun, orderFish, watersOf, anglerOdds, runParams, MAX_RUN, SIDE_FISH } from '../js/fishrank-engine.js';
 import { INLETS } from '../js/inlets.js';
-import { CLOSE } from '../js/close-calls.js';
 // js/fishrules.js loads its file on import; hand it the local copy, dated today so the open/closed values count
 globalThis.fetch = async () => ({ ok: false });
 const { keepAt, closedNow, rulesStatus, setFishRules } = await import('../js/fishrules.js');
@@ -118,14 +117,14 @@ ok(k('gulfonly', keys(-81.8, 24.9)) === 'closed' && k('gulfonly', keys(-81.8, 24
 ok(closedNow('split', 'NE') === true && rulesStatus('split', 'NE') === 'mixed', 'a separate federal closure shows on the fish card, fish list and Top spots');
 
 const o = orderFish([{ id: 'far', run: 40, season: 1, score: 90 }, { id: 'near', run: 8, season: 0.5, score: 87 }, { id: 'low', run: 2, season: 1, score: 86 }, { id: 'shut', run: 1, season: 1, score: 100 }], (id) => id === 'shut');
-ok(o.open.map((r) => r.id).join() === 'near,far,low' && o.closed.map((r) => r.id).join() === 'shut', 'within 3 points the shorter run goes first, 4 points down does not jump ahead, closed fish are kept out');
+ok(o.open.map((r) => r.id).join() === 'far,near,low' && o.closed.map((r) => r.id).join() === 'shut', 'best score first however far it is, closed fish are kept out');
 const od = (id, score, pct, run = 5) => ({ id, run, season: 1, score, odds: pct == null ? null : { pct, trips: 99 } });
 const t = orderFish([od('a', 100, 20, 1), od('b', 99, null, 2), od('c', 98, 70, 30), od('d', 90, 99)]).open.map((r) => r.id).join();
 ok(t === 'c,b,a,d', `near-equal fish with angler numbers trade places by them, the rest stay put, a lower score never jumps up (${t})`);
 const odds = json('data/angler-odds.json'), cells = Object.values(odds.regions).flatMap((r) => Object.values(r));
 ok(cells.length > 100 && cells.every((f) => f.pct.length === 12 && f.pct.every((v, m) => (v == null ? f.trips[m] === 0 : v >= 0 && v <= 100 && f.trips[m] >= 30))), `angler numbers: ${cells.length} fish and areas, 30 trips or more behind each month`);
 ok(Object.values(odds.regions).every((r) => Object.keys(r).every((id) => C.byId[id])) && anglerOdds(odds, 'NE', 'red_drum', 12).trips > 30 && anglerOdds(odds, 'NE', 'nope', 12) === null, 'and every fish in them is one of ours');
-ok(dec.every((r) => r.best - r.score <= CLOSE), 'every pick is within 3 points of the best in reach');
+ok(dec.every((r) => Math.round(r.best) === Math.round(r.score)), 'every pick is the best score in reach, however far');
 
 if (args.show) setFishRules(json('data/fish-rules.json'));
 if (args.show) for (const r of rank(args.show, Number(args.month) || new Date().getMonth() + 1)) console.log(r.id.padEnd(24), r.group.padEnd(17), String(r.score).padStart(3), `${r.run.toFixed(1)} nm`.padStart(8), `best ${r.best}`, `season ${r.season}`, `${r.shore.toFixed(1)} nm off`, watersOf(r).inState ? 'state' : 'federal', k(r.id, r));

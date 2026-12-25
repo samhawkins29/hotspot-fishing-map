@@ -403,10 +403,11 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     // under 0.4 the old faint multiplier, so out-of-season water reads as cold blue
     const seasonK = season >= SEASON_GATE ? seasonWeight(season) : season;
     // the lowest limit wins: habitat, chart depth, water temperature, how well sourced the fish's values are
-    let max = Math.min(h.max, sp.sourceMax ?? TOP_SCORE, sp.sst ? (Number.isFinite(sstC) ? weakestMax(tempFit) : UNSEEN_MAX) : TOP_SCORE);
+    const max = Math.min(h.max, sp.sourceMax ?? TOP_SCORE, sp.sst ? (Number.isFinite(sstC) ? weakestMax(tempFit) : UNSEEN_MAX) : TOP_SCORE);
     // slow month (0.4 to under 0.6) tops out at 74 like offshore, never "very good"
-    if (season >= SEASON_GATE && season < 0.6) max = Math.min(max, SLOW_MONTH_MAX);
-    const score = holdScore(100 * seasonK * h.hab * temp * modK, max);
+    // the season and any penalty take their share after the limit, as offshore
+    const score = holdScore(Math.min(100 * h.hab * temp * Math.max(1, modK), max) * seasonK * Math.min(1, modK),
+      season >= SEASON_GATE && season < 0.6 ? SLOW_MONTH_MAX : TOP_SCORE);
     if (!detail) return score;
     const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
     const tide = tideK !== 1 ? { k: tideK, falling: tst.falling, next: tst.next, nextKind: tst.nextKind, station: tideData.stations[si] } : null;

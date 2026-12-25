@@ -100,6 +100,7 @@ const SHELL_FILES = [
   'js/fishrank.js',
   'js/fishrank-engine.js',
   'js/close-calls.js',
+  'js/score-scale.js',
   'js/tripprep.js',
   'js/dayplan.js',
   'js/dayplan-engine.js',

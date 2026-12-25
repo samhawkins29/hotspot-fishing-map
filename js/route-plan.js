@@ -357,8 +357,8 @@ export function planRoute(o) {
   const sClash = (c) => useS && stops.some((q) => distNm(q, c) < ((pattern(q)?.span || 0) + (pattern(c)?.span || 0)) / 2 + 0.2);
   const len = (arr) => arr.slice(1).reduce((sum, q, i) => sum + d(arr[i], q), 0);
 
-  // Greedy insertion by value per added mile. The run out counts toward the order
-  // (so the line starts near the inlet) but not toward the trolling-line budget.
+  // Greedy insertion: the best water first, then by value per mile added to the trolling line. The run out from the inlet
+  // never counts against a stop (Samuel, Dec 24, 2026: catching fish comes before a short run); it only settles a tie.
   const stops = [];
   let troll = 0, sRes = 0, sNoRoom = false;
   function greedy() {
@@ -375,17 +375,15 @@ export function planRoute(o) {
       if (sClash(c)) continue;
       for (let k = 0; k <= stops.length; k++) {
         const prev = stops[k - 1], next = stops[k];
-        let addTroll, addAll;
+        let addTroll;
         if (!prev) {
           addTroll = next ? d(c, next) : 0;
-          addAll = dIn(c) + addTroll - (next ? dIn(next) : 0);
         } else {
           addTroll = next ? d(prev, c) + d(c, next) - d(prev, next) : d(prev, c);
-          addAll = addTroll;
         }
-        if (!Number.isFinite(addTroll) || !Number.isFinite(addAll)) continue;
+        if (!Number.isFinite(addTroll)) continue;
         if (troll + addTroll + sRes + sNm(c) > maxNm) continue;
-        const score = (c.value * c.value) / (Math.max(0, addAll) + 2);
+        const score = (c.value * c.value) / (Math.max(0, addTroll) + 2) - 1e-6 * dIn(c);
         if (!best || score > best.score) best = { score, ci, k, addTroll };
       }
     }

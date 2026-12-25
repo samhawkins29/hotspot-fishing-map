@@ -11,7 +11,7 @@ globalThis.fetch = async () => ({ ok: false });
 const E = await import('../js/dayplan-engine.js');
 const { fitStops, MIN_STOP } = E;
 const B = await import('../js/boat.js');
-const { pickClose, CLOSE } = await import('../js/close-calls.js');
+const { pickClose } = await import('../js/close-calls.js');
 const { setFishRules } = await import('../js/fishrules.js');
 const { setClosedSeasons, keepOnDate } = await import('../js/closed-seasons.js');
 globalThis.fetch = realFetch;
@@ -103,7 +103,7 @@ B.saveBoat({ rangeNm: 'x' }); assert.equal(B.usableNm(), null, 'no number, no an
 ok('range check, reserve taken once, what to cut');
 
 // ---- picking a spot ----
-assert.deepEqual(pickClose([{ score: 90, run: 40 }, { score: 90 - CLOSE, run: 12 }, { score: 89 - CLOSE, run: 2 }]), { score: 90 - CLOSE, run: 12 });
+assert.deepEqual(pickClose([{ score: 90, run: 40 }, { score: 90, run: 32 }, { score: 89, run: 2 }]), { score: 90, run: 32 });
 ok('close calls go to the shorter run');
 
 // ---- weather for the date ----

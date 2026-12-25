@@ -160,7 +160,7 @@ export function compileRules(rules) {
     posErr: structCfg.position_error_nm || {}, density: structCfg.density_bonus || { per_candidate: 0.05, cap: 0.15, min_separation_nm: 0.1 },
     relief: structCfg.relief_scaling || null,
     minScore: sc.display?.min_score_to_show ?? 40,
-    classes: sc.display?.classes || [{ min: 40, label: 'fair' }, { min: 60, label: 'good' }, { min: 75, label: 'very good' }],
+    classes: sc.display?.classes || [{ min: 40, label: 'fair' }, { min: 60, label: 'good' }, { min: 75, label: 'very good' }, { min: 90, label: 'prime' }],
     coldRefugeFt: sc.gates?.cold_refuge_depth_ft ?? 6,
     chlMaskFt: sc.coastal_chl_mask?.inside_depth_ft ?? 66,
     sargReachNm: sargMod?.reach_nm ?? 2,
@@ -604,9 +604,8 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (modK === 0 && !detail) return null;
   // extras (written modifiers x ledge-break bonus) move the score at most 30% either way
   const extras = capExtras((1 + (lb ? lb.bonus : 0) * ledgeK) * modK);
-  const base = 100 * seasonW * gateLethal * extras;
   const peak = sp.peak?.[env.region] ?? 1;
-  // the lowest limit wins (js/score-scale.js); extras and good neighbors can't lift a spot past it
+  // the lowest limit wins (js/score-scale.js); a boost or good neighbors can't lift a spot past it
   let cap = sp.sourceMax, capBy = 'source';
   const limit = (m, why) => { if (m < cap) { cap = m; capBy = why; } };
   // fish caught here outweigh a weak guess about the bottom, by the same share as in the score
@@ -615,15 +614,16 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     const v = k === 'struct' ? sp.struct.floor + (1 - sp.struct.floor) * so.kOne : S_[k];
     if (Number.isFinite(v)) limit(weakestMax(v ** (1 - sure)), k);
   }
-  for (const k of sp.minor) if (how[k] || S_[k] < MINOR_MIN) limit(OLD_MAX, k);
+  for (const k of sp.minor) if (how[k] || S_[k] < MINOR_MIN) limit(OLD_MAX, `minor:${k}`);
   if (sp.main.length < 2) limit(ONE_FACTOR_MAX, 'one');
   if (sp.group === 'reef_bottom') {
     if (caught && caught.trust >= SURVEY_CONF_TRUST) limit(catchMax(caught.rate), 'catch');
     else limit(UNPROVEN_MAX, 'unproven');
   }
-  if (season < SEASON_SLOW_BELOW) limit(SLOW_MONTH_MAX, 'slow');
-  if (peak < SEASON_SLOW_BELOW) limit(UNCOMMON_MAX, 'uncommon');
-  const score = holdScore(base * hsi, cap);
+  // the season, a penalty (red tide, upwelling) and cold-kill water take their share after the limit, so they always show
+  const lift = 100 * Math.max(1, extras), take = seasonW * gateLethal * Math.min(1, extras);
+  const most = peak < SEASON_SLOW_BELOW ? UNCOMMON_MAX : season < SEASON_SLOW_BELOW ? SLOW_MONTH_MAX : TOP_SCORE;
+  const score = holdScore(Math.min(lift * hsi, cap) * take, most);
   // tie-break (under 1 point, never shown): taller relief past full credit (log scale), depth
   // near the middle of the core band, close to steep bottom, more distinct reefs within 0.25 nm
   let tb = 0;
@@ -636,14 +636,13 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (Number.isFinite(env.dSteep)) tb += 0.2 * Math.exp(-env.dSteep);
     if (so.near > 0) tb += 0.15 * Math.min(1, so.near / 5);
   }
-  let fine = score > 0 ? Math.max(0, base * hsiFine + tb) : 0;
-  fine = holdFine(fine, cap);
+  const fine = score > 0 ? holdFine(holdFine(lift * hsiFine, cap) * take + tb, most) : 0;
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (caught && caught.trust >= SURVEY_CONF_TRUST) conf = Math.max(conf, 1); // real catches nearby: at least medium
   if (!detail) return { score, conf, fine };
-  return { score, fine, conf, cap, capBy, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, fine, conf, cap, capBy, take, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
@@ -692,6 +691,21 @@ const MIN_W = 0.1;        // factors lighter than this never lead the card
 const WHY_MIN_S = 0.7;    // only give a factor as a reason when it is actually good here
 const HOLD_MIN_COST = 0.03; // a factor must cut the score by 3%+ to be named as holding it back
 
+const FACTOR_NAME = { sst: 'water temperature', front: 'temperature break', chl: 'water color', depth: 'depth', struct: 'reef or wreck', slope: 'drop-off' };
+/** What kept a good spot from scoring higher (js/score-scale.js), or null when the factors themselves say it. */
+function limitText(sp, r) {
+  if (!r.capBy || r.score < Math.floor(r.cap * r.take) - 1 || r.score < 60) return null; // the limit didn't decide this score
+  const [kind, k] = r.capBy.split(':');
+  if (kind === 'unseen') return `no satellite reading of the ${FACTOR_NAME[k]} here today, so it can't score as very good water`;
+  if (kind === 'old') return `the ${FACTOR_NAME[k]} here is not a reading from today`;
+  if (kind === 'minor') return `the ${FACTOR_NAME[k]} here is not strong, or could not be seen today`;
+  if (kind === 'one') return `we can only judge this fish by ${FACTOR_NAME[sp.main[0]] || 'one thing'}, and that fits a lot of water`;
+  if (kind === 'unproven') return 'no survey crew has shown how good this reef is for them';
+  if (kind === 'catch') return 'survey crews caught them here less often than on the best reefs in this area';
+  if (kind === 'source') return 'part of what we know about this fish has no strong source yet';
+  return null;
+}
+
 /** Why factor k is good here. The depth reason follows the band that was scored: this month's, then this region's. */
 function whyText(raw, r, k) {
   if (k === 'depth' && r.opt?.seasonal) return `This time of year they are most often in about ${r.opt.opt_min}-${r.opt.opt_max} ft here.`;
@@ -737,6 +751,8 @@ export function explainParts(C, sp, r) {
   const onLedgeBreak = r.ledgeK >= 0.15;
   if (worst && cost(worst) >= HOLD_MIN_COST && !(survey?.good && (worst === 'struct' || worst === 'depth')) && !(onLedgeBreak && (worst === 'front' || worst === 'slope'))) limits.push(limitingText(sp, worst, r));
   if (survey && !survey.good) limits.unshift(survey.text);
+  const held = limitText(sp, r);
+  if (held && !(survey && !survey.good && r.capBy === 'catch')) limits.push(held);
   const badge = r.badge ?? seasonBadge(r.season);
   return {
     name: raw.common_name,

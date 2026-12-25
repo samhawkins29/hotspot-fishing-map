@@ -1,9 +1,10 @@
-// Close calls: does "within 3 points, take the shorter run" keep the fish and save the miles?
+// Which spot goes first: does "best score first, the run only settles a tie" catch more than going by distance?
 //
 // Trap sets from 2021 and 2022 off northeast and east-central Florida, scored with survey catches from before 2021 only.
 // From each port, each rule picks its best tenth of the trap sites within 55 nm by water, then only its best 10. Reported: how
 // many of those sets caught the fish, and the mean run. Before that, the rule itself on made-up spots.
-// These are traps, not hooks, the ports share sites, and the 3 points were chosen on these same sets. Ten picks are few, so expect noise.
+// "3 points counted as equal" is the rule the app had on Dec 24, 2026. These are traps, not hooks, and the ports share sites. Ten picks
+// are few, so expect noise.
 //
 // Run: node dev/close-calls-check.mjs
 import { GRID } from '../js/hotspot-engine.js';
@@ -18,12 +19,13 @@ let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
 
 // ---- the rule ----
-ok([100, 97, 96, 94, 93].map((s) => callGroup(s, 100)).join() === '0,0,1,1,2', '3 points down still counts as equal, 4 does not');
-const spots = [{ score: 100, run: 43 }, { score: 97, run: 24 }, { score: 96, run: 2 }, { score: 98, run: Infinity }];
-ok([...spots].sort(byCloseCall(100)).map((s) => s.score).join() === '97,100,98,96', 'nearest first inside a group, no water route last in it');
-ok(/^better water today \(90 against 80\), 5 nm shorter/.test(whyFirst({ score: 90, run: 5 }, { score: 80, run: 10 })) && /70% of trips against 40%/.test(whyFirst({ score: 97, run: 9, pct: 70 }, { score: 98, run: 5, pct: 40 }))
-  && /about even/.test(whyFirst({ score: 97, run: 9 }, { score: 97, run: 9 })) && !/shorter|better/.test(whyFirst({ score: 97, run: 9 }, { score: 98, run: 5 })), 'why one goes before the next: only reasons that are true, else about even');
-ok(pickClose(spots).run === 24 && pickClose([]) === null, 'one pick: the shortest run within 3 points');
+ok([95, 94.6, 94, 90].map((s) => callGroup(s, 95)).join() === '0,0,1,5', 'only the same number on the card counts as a tie');
+const spots = [{ score: 90, run: 43 }, { score: 90, run: 24 }, { score: 89, run: 2 }, { score: 90, run: Infinity }];
+ok([...spots].sort(byCloseCall(90)).map((s) => s.run).join() === '24,43,Infinity,2', 'a closer spot never goes ahead of a better one, ties go to the shorter run, no water route last among them');
+ok(/^better water today \(90 against 80\), 5 nm shorter/.test(whyFirst({ score: 90, run: 5 }, { score: 80, run: 10 })) && /70% of trips against 40%/.test(whyFirst({ score: 87, run: 9, pct: 70 }, { score: 88, run: 5, pct: 40 }))
+  && /^better water today \(90 against 88\), but a 20 nm longer run$/.test(whyFirst({ score: 90, run: 30 }, { score: 88, run: 10 }))
+  && /about even/.test(whyFirst({ score: 87, run: 9 }, { score: 87, run: 9 })) && !/shorter|better/.test(whyFirst({ score: 87, run: 9 }, { score: 88, run: 5 })), 'why one goes before the next: only reasons that are true, else about even');
+ok(pickClose(spots).run === 24 && pickClose([]) === null, 'one pick: the best score, the shortest run among those tied for it');
 
 // ---- on catches ----
 const FISH = ['black_sea_bass', 'red_snapper', 'vermilion_snapper', 'gray_triggerfish', 'red_porgy', 'lane_snapper'];
@@ -39,9 +41,10 @@ const depth = Float32Array.from({ length: W * H }, (_, i) => {
 });
 const cell = (v) => Math.round((GRID.north - v.lat) / GRID.step) * W + Math.round((v.lon - GRID.west) / GRID.step);
 const ports = INLETS.filter((i) => i.lon > -81.5 && i.lat > 27.4 && i.id !== 'matanzas').map((p) => waterRun(depth, p.exit || p, 70));
+const near3 = (s, best) => Math.max(0, Math.ceil((best - s.score) / 3) - 1);
 const RULES = {
-  'highest score': () => (a, b) => b.score - a.score,
-  'close calls': byCloseCall,
+  'best score first': byCloseCall,
+  '3 points counted as equal': (best) => (a, b) => near3(a, best) - near3(b, best) || a.run - b.run || b.score - a.score,
   'a charge of 1 point per 1.5 nm': () => (a, b) => (b.score - b.run / 1.5) - (a.score - a.run / 1.5),
   nearest: () => (a, b) => a.run - b.run,
 };
@@ -63,14 +66,14 @@ function tryRules(share) {
   }
   return Object.fromEntries(Object.entries(res).map(([k, l]) => [k, [0, 1].map((j) => l.reduce((s, r) => s + r[j], 0) / l.length)]));
 }
-const top = 'highest score', close = 'close calls', charge = 'a charge of 1 point per 1.5 nm';
-for (const [name, share, most] of [['best tenth', 0.1, 0.02], ['best 10', 0, 0.06]]) {
+const top = 'best score first', near = '3 points counted as equal', charge = 'a charge of 1 point per 1.5 nm';
+for (const [name, share] of [['best tenth', 0.1], ['best 10', 0]]) {
   const r = tryRules(share);
   console.log(`\n${name} of ${test.length} trap sets within reach`);
   for (const k in r) console.log(`  ${k.padEnd(32)} caught ${(100 * r[k][0]).toFixed(1)}%   run ${r[k][1].toFixed(1)} nm`);
-  ok(r[close][0] > r[top][0] - most, `${name}: close calls give up less than ${100 * most} points of catch`);
-  ok(r[close][1] < r[top][1] - 3, `${name}: and save 3 nm or more each way`);
-  ok(r[close][0] > r[charge][0], `${name}: and catch more than a charge per mile`);
+  // on the best tenth the old 3 point rule came out even (32.5% each on Dec 25, 2026); on the short list it gave up fish
+  ok(r[top][0] > r[near][0] - (share ? 0.01 : 0), `${name}: best score first catches ${share ? 'at least about as much as' : 'more than'} "${near}"`);
+  for (const k of [charge, 'nearest']) ok(r[top][0] > r[k][0], `${name}: best score first catches more than "${k}"`);
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nClose calls check passed');

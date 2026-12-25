@@ -37,4 +37,4 @@ export const catchMax = (rate) => line(rate, [[0, 59], [0.5, 79], [0.9, PRIME], 
 
 /** Hold a score under its limit. Ranking values are squeezed, not cut, so spots at the same limit keep their order. */
 export const holdScore = (s, max) => Math.min(Math.round(s), Math.floor(max + 1e-9));
-export const holdFine = (f, max) => { const m = Math.floor(max + 1e-9); return f > m ? m + 0.99 * (1 - Math.exp((m - f) / 30)) : f; };
+export const holdFine = (f, max) => (f > max ? max + 0.99 * (1 - Math.exp((max - f) / 30)) : f);
