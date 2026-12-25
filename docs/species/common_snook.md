@@ -208,7 +208,7 @@ Sub-areas: Pasco to Cedar Key (south of the Suwannee) (BIGBEND): common.
 | ECF | 0.7 | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.8 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 |
 | KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 |
-| SW | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
+| SW | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 0.9 | 0.9 | 1 | 1 | 0.9 | 0.8 |
 | BIGBEND | 0.4 | 0.4 | 0.4 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -223,7 +223,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, D
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 1-20 ft of water.
 - **structure:** Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little.
-- **season:** Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Range is creeping north.
+- **season:** Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Southwest Florida is best April to June and in September and October. Range is creeping north.
 
 **Forage:**
 - all year: small fish, shrimp, crabs
@@ -261,6 +261,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, D
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): cold_rule text and caveats: actual 2010 kill trigger <=10C for >=6 h, survival days at 10-12C, lab 7.6-8.9C (blewett2014); 75.6% abundance drop (adams2012). Thresholds unchanged (evidence says keep 12C flag).
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore: April joins the inlet/pass spawning pattern. Why: FIU/FWRI Shark River telemetry, over half of spawning runs Apr-Jun (Massie 2022).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jan 0.4, Feb 0.4, Mar 0.4, Apr 0.6, Nov 0.5, Dec 0.4; ECF Jan 0.7, Feb 0.6, Oct 1, Nov 1, Dec 0.85; SW Jan 0.65, Feb 0.7, Mar 0.85, Apr 0.95, Oct 1, Nov 0.9, Dec 0.75. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SW season: Jul 1 -> 0.9, Aug 1 -> 0.9. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 
