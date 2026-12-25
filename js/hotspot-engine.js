@@ -736,7 +736,7 @@ function limitText(sp, r) {
   if (kind === 'old') return `we have no fresh satellite reading of the ${FACTOR_NAME[k]} here`;
   if (kind === 'minor') return `the ${FACTOR_NAME[k]} here is not strong, or could not be seen today`;
   if (kind === 'wide') return `we can only judge this fish by ${sp.main.map((m) => FACTOR_NAME[m]).join(' and ') || 'its season'}, and that fits a lot of water`;
-  if (kind === 'unproven') return r.survey ? 'too few survey visits right here to show how good this reef is for them' : 'no survey crew has shown how good this reef is for them';
+  if (kind === 'unproven') return 'we have no strong catch record for this fish right at this reef';
   if (kind === 'catch') return 'survey crews caught them here less often than on the best reefs in this area';
   if (kind === 'source') return 'part of what we know about this fish has no strong source yet';
   return null;
@@ -787,7 +787,8 @@ export function explainParts(C, sp, r) {
   const held = limitText(sp, r), onLedgeBreak = r.ledgeK >= 0.15;
   if (worst && cost(worst) >= HOLD_MIN_COST && !(survey?.good && (worst === 'struct' || worst === 'depth')) && !(onLedgeBreak && (worst === 'front' || worst === 'slope')) && !(held && r.capBy.startsWith('unseen'))) limits.push(limitingText(sp, worst, r));
   if (survey && !survey.good) limits.unshift(survey.text);
-  if (held && !(survey && !survey.good && r.capBy === 'catch')) limits.push(held);
+  // the same factor is not named twice
+  if (held && !(survey && !survey.good && r.capBy === 'catch') && !(limits.length && r.capBy === `minor:${worst}`)) limits.push(held);
   const badge = r.badge ?? seasonBadge(r.season);
   return {
     name: raw.common_name,
