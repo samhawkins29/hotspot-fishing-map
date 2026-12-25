@@ -30,6 +30,7 @@ import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
 import { initRoute } from './route.js';
 import { keepStack, switchPicture, onePicture, PICTURES } from './stack.js';
 import { initTopSpots } from './topspots.js';
+import { initFishWater } from './fish-water.js';
 import { initInshore } from './inshore.js';
 import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
@@ -440,6 +441,7 @@ let basemap = null;
 let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
+let fishWater = null; // which water each fish is really caught in (js/fish-water.js), null until its two small files are in
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
 let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
 
@@ -556,6 +558,13 @@ map.on('load', async () => {
       });
     } catch (e) { console.warn('inshore hot spots unavailable', e); }
     await cobiaJob;
+    // where boats do and don't catch each fish, for the "wrong water" line in Top spots
+    const readFile = (f) => fetch(`data/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    Promise.all([readFile('fish-best-water.json'), readFile('fish-waters.json')]).then(([facts, waters]) => {
+      if (!facts) return;
+      fishWater = initFishWater({ facts, waters, rules: { species: hotspots.ruleSpecies } });
+      topSpots.update();
+    });
     topSpots = initTopSpots(map, {
       extraSpots: () => inshore?.spots || [],
       onExtraChange: (fn) => inshore?.onChange(fn),
@@ -566,6 +575,10 @@ map.on('load', async () => {
         return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
       },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
+      waterNote: (id, spots, mid) => {
+        const all = spots.map((s) => ({ ...s, depth: depthAt(s.lon, s.lat) })).filter((s) => s.score != null || s.depth > 0), at = all[0] || mid, { region, month } = hotspots.seasonAt(at.lon, at.lat);
+        return region ? fishWater?.waterNote({ id, area: region, month, spots: all }) : null;
+      },
       startFrom: () => ({ me: watchId !== null ? myPosition : null, inlet: pickedInlet() }),
       onPick: (lon, lat, name) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });

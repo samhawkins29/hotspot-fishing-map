@@ -42,6 +42,28 @@ async function settled(page) {
 const pick = (page, id) => page.evaluate((f) => hotspot.getHotspots().setSelected([f]), id);
 
 const jobs = [];
+// all of the screen is the wrong water for the fish: one line says so, with the reason under See more (js/fish-water.js)
+jobs.push(async () => {
+  const page = await open();
+  await page.evaluate(() => hotspot.route.item.setOn(false));
+  // December, so the winter lines apply on any day
+  await page.evaluate(() => hotspot.getHotspots().setMonth(12));
+  const see = async (id, center, zoom) => {
+    await page.evaluate(([c, z]) => { hotspot.getHotspots().setSelected([]); hotspot.map.jumpTo({ center: c, zoom: z }); }, [center, zoom]);
+    await page.waitForTimeout(500);
+    await pick(page, id);
+    await page.waitForFunction(() => !document.querySelector('#top-card .ts-finding') && document.querySelector('#top-card .ts-upd'), null, { timeout: 30000 });
+    await page.waitForTimeout(1500);
+    return page.evaluate(() => ({ text: [...document.querySelectorAll('#top-card .ts-wrong, #top-card .ts-past .ts-note')].map((e) => e.innerText), why: document.querySelector('.ts-wrong-why')?.textContent || '' }));
+  };
+  const inside = await see('wahoo', [-80.86, 29.95], 10); // first: the line must be about the list it comes with, not the one before
+  const beach = await see('wahoo', [-81.3, 29.95], 10.2), blue = await see('cobia', [-79.7, 29.9], 9.8), ledge = await see('wahoo', [-80.28, 29.9], 9.5);
+  ok(inside.text.length === 1 && /inside the ledge/.test(inside.text[0]), `wahoo inside the ledge in winter: possible, not wrong ("${inside.text}")`);
+  ok(beach.text.length === 1 && /^Too shallow/.test(beach.text[0]) && beach.why, `wahoo by the beach: one line says it's the wrong water ("${beach.text}")`);
+  ok(blue.text.length === 1 && /^Too deep/.test(blue.text[0]) && blue.why, `cobia in blue water: the same ("${blue.text}")`);
+  ok(!/^Too/.test(ledge.text[0] || ''), `wahoo on the ledge: no such line ("${ledge.text}")`);
+  await page.context().close();
+});
 // clearly better water just past the edge of the screen (Samuel, Dec 25: wahoo picks inside the ledge, which was off screen).
 // No satellite data here, so the ledge doesn't stand out for wahoo: red snapper has the clear steps, wahoo tests the line.
 jobs.push(async () => {
