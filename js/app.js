@@ -565,9 +565,9 @@ map.on('load', async () => {
       },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
       startFrom: () => ({ me: watchId !== null ? myPosition : null, inlet: pickedInlet() }),
-      onPick: (lon, lat) => {
+      onPick: (lon, lat, name) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
-        showInfo({ lon, lat });
+        showInfo({ lon, lat, name });
       },
     });
     buildPanel();
@@ -1236,6 +1236,7 @@ const fishRank = initFishRank({
   onShow: (r) => ramps.showTrip(r),
 });
 document.addEventListener('inletchange', () => topSpots?.startChanged());
+document.addEventListener('tripshown', () => topSpots?.listThisView());
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
 // Tides and solunar (Plan): tide table, tide curve, moon and feeding times, two weeks ahead (js/tidetable.js)
@@ -1951,7 +1952,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
   const btm = bottomTemp?.at(at.lon, at.lat), bottom = bottomHTML(btm);
   // In view: what is here, depth and temps, position, then the picked fish. The rest is under "See more" (docs/CARDS.md)
-  const p0 = structure?.properties, title = p0 ? p0.name || structureTypes[p0.structure_type]?.label || 'Structure' : wpt ? wpt.properties.name || 'Waypoint' : '';
+  const p0 = structure?.properties, title = p0 ? p0.name || structureTypes[p0.structure_type]?.label || 'Structure' : wpt ? wpt.properties.name || 'Waypoint' : at.name || ''; // at.name: the spot tapped in Top spots
   const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
@@ -2002,9 +2003,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   html += moreHTML('More about this spot', (p0 ? moreHTML('This reef or wreck', structureHTML(p0), { sub: true, open: true }) : '') + moreHTML('Water, depth and buoys', water, { sub: true, open: !p0 }), { cls: 'sc-more' });
   html += onWater?.cardButtonsHTML({ saved: !structure && !!wpt?.properties?.uid, log: !!catchLog }) || '';
   $('#info-body').innerHTML = html;
-  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '', uid: structure ? null : wpt?.properties?.uid });
+  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || at.name || '', uid: structure ? null : wpt?.properties?.uid });
   $('#btn-catch-here')?.addEventListener('click', () => {
-    const mark = structure?.properties?.name || wpt?.properties?.name || null;
+    const mark = structure?.properties?.name || wpt?.properties?.name || at.name || null;
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
   });
   togglePanel('info-sheet', true);
