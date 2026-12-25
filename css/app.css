@@ -150,6 +150,17 @@ body.tap-beside #info-sheet {
 .tm-item[role="menuitemradio"][aria-pressed="true"]::after { content: '✓'; font-size: 1.2rem; background: none; color: var(--accent); }
 .tm-slider { display: flex; align-items: center; gap: 12px; min-height: var(--touch); padding: 0 8px; font-weight: 600; }
 .tm-slider input { flex: 1; min-width: 0; height: 36px; accent-color: var(--accent); }
+/* sharp chart: its details in the Maps menu, and "On the chart here" on the tapped card (js/chart-sharp.js) */
+.tm-details { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 8px 6px; }
+.tm-chip { flex: 1 1 auto; min-height: var(--touch); padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: 99px; background: var(--surface); color: var(--text-2); font: inherit; font-weight: 600; cursor: pointer; }
+.tm-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }
+.tm-chip[aria-pressed="true"]::before { content: '✓ '; }
+.sc-here h4 { margin: 10px 0 2px; font-size: .95rem; }
+.sc-item { border-top: 1px solid var(--border); }
+.sc-item > summary { display: flex; align-items: center; min-height: var(--touch); font-weight: 600; cursor: pointer; }
+.sc-item > summary::after { content: '▾'; margin-left: auto; padding: 0 6px; color: var(--text-3); }
+.sc-item[open] > summary::after { content: '▴'; }
+.sc-item ul { margin: 0 0 6px; padding-left: 20px; }
 /* the small refresh button (js/refresh.js): route card, Top spots, top label, Maps menu */
 .refresh-btn {
   flex: none; display: grid; place-items: center; min-width: var(--touch); min-height: var(--touch); padding: 0; border: none;

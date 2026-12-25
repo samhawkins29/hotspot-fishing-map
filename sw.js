@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v107-piers-1';
+const VERSION = 'v108-sharpchart-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -12,6 +12,8 @@ const CHARTS = 'charts-v1'; // chart tiles viewed so far
 const MAX_CHART_TILES = 4000;
 const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (base map picker)
 const MAX_IMAGERY_TILES = 3000;
+const SHARP = 'sharp-v1';     // sharp chart files looked at so far (data/chart/); downloaded areas keep their own
+const MAX_SHARP_FILES = 500;
 const NET_WAIT_MS = 3500;   // weak signal: use the saved copy after this long
 const NET_GIVE_UP_MS = 20000; // nothing saved and still no answer: give up so the app can say so
 const TILE_WAIT_MS = 5000;    // a chart or photo tile that isn't saved: tell the map "not here" after this
@@ -31,6 +33,7 @@ const SHELL_FILES = [
   'js/relief.js',
   'js/map-ready.js',
   'js/chart-tiles.js',
+  'js/chart-sharp.js', 'js/chart-draw.js', 'js/chart-tilefiles.js', 'js/chart-explain.js',
   'js/raster.js',
   'js/basemap.js',
   'js/satellite.js',
@@ -217,7 +220,7 @@ async function cacheWaterOutline(cache) {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = new Set([SHELL, DATA, SAT, CHARTS, IMAGERY]);
+    const keep = new Set([SHELL, DATA, SAT, CHARTS, SHARP, IMAGERY]);
     for (const k of await caches.keys()) if (!keep.has(k) && !k.startsWith('area-')) await caches.delete(k);
     await self.clients.claim();
   })());
@@ -246,6 +249,10 @@ self.addEventListener('fetch', (event) => {
     // never the saved copy. The page saves the files itself once it has the whole set.
     if (req.cache === 'no-store') { event.respondWith(fetch(req.url, { cache: 'no-cache', signal: req.signal })); return; }
     event.respondWith(networkFirst(req, SAT, event));
+    return;
+  }
+  if (/\/data\/chart\/.+\.[0-9a-f]{8}\.(bin|json)$/.test(url.pathname)) {
+    event.respondWith(sharpFile(req));
     return;
   }
   if (url.pathname.includes('/data/')) {
@@ -311,6 +318,28 @@ async function staleWhileRevalidate(req, cacheName) {
     if (index) return index;
   }
   return new Response('Offline', { status: 503 });
+}
+
+// Sharp chart files have a hash of their contents in the name: a saved one is always right, so never ask the network for it.
+// No signal, and only the same place from before a chart update is saved: that one beats a hole in the chart.
+async function sharpFile(req) {
+  const hit = await caches.match(req.url);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req.url, { cache: req.cache === 'no-store' ? 'no-store' : 'default', signal: AbortSignal.timeout?.(NET_GIVE_UP_MS) });
+    if (res.ok && req.cache !== 'no-store') { // no-store: the area download saves it itself
+      const copy = res.clone();
+      caches.open(SHARP).then(async (c) => { await c.put(req.url, copy); await trimCache(c, MAX_SHARP_FILES); }).catch(() => {});
+    }
+    if (res.ok || res.status !== 404) return res;
+  } catch { /* no signal */ }
+  const place = req.url.replace(/[0-9a-f]{8}\.(bin|json)$/, '');
+  for (const name of await caches.keys()) {
+    if (name !== SHARP && !name.startsWith('area-')) continue;
+    const c = await caches.open(name), old = (await c.keys()).find((k) => k.url.startsWith(place));
+    if (old) return c.match(old);
+  }
+  return new Response('', { status: 504 });
 }
 
 // After a tile times out, tiles that aren't saved answer "not here" at once for a while: MapLibre asks for

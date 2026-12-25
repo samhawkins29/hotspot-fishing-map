@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — Our own sharp chart, as a second choice
+
+- **What:** **Maps > Sharp chart (new)**: a nautical chart the app draws itself from NOAA's chart data, for all of Florida. Lines and numbers stay sharp at every zoom, and more detail opens up as you go in. It is calmer to look at: soft blues for depth, thin zone outlines, red and green marks that look like the real buoys, with Day, Night and Sunlight looks. Three switches for less on screen (depth numbers, zones and rules, names and bottom type); dangers, buoys and lights always show. Tap anything to see in plain words what it is. Works offline and with Download this area. It updates itself from NOAA every week, after checking every buoy, danger and depth against NOAA's data. The **NOAA chart stays the default**. New `js/chart-sharp.js`, `js/chart-draw.js`, `js/chart-tilefiles.js`, `js/chart-explain.js`, `tools/chart/`, `.github/workflows/chart.yml`, `dev/sharp-chart-check.mjs`, [docs/SHARP-CHART.md](docs/SHARP-CHART.md). Replaces the test page of [#26](https://github.com/samhawkins29/hotspot-fishing-map/pull/26). SW v108-sharpchart-1.
+- **Why:** Samuel (Dec 24): the nautical chart should be "almost like a GIS chart that can open and close and expand and be nice", with "no stretched pictures". NOAA's chart is a picture made on a slow server, so it can only be stretched or waited for.
+
 ### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
 
 - **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.

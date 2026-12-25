@@ -9,12 +9,13 @@ One list, `STACK` in `js/stack.js`, bottom to top:
 
 | Group | What is in it |
 |---|---|
-| base | photo, chart, roads |
+| base | photo, chart (or the sharp chart's shading, land and zones, `enc-*`), roads |
 | pictures | Bottom depth, water color, water temperature, bottom temperature, cloud gaps |
 | relief | Shaded relief, depth highlight: no full color of their own, so they can lie over any picture |
 | areas | hard bottom, fish havens, 1963 grounds, Gulf Stream tint, closed areas |
 | fish | hot spot colors, cobia band, weed |
 | weather | radar |
+| (sharp chart) | its lines, dangers, buoys and words, `encm-*`, just below the depth lines, so no color hides them |
 | lines | depth lines, area outlines, sea height, Gulf Stream edge, breaks, trolling route, warning outlines |
 | labels | names, depths, arrows (when two collide the higher one in the list is kept; towns give way first) |
 | marks | reef dots, hot spot rings, catches, waypoints, route stops, Top spots numbers |

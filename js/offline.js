@@ -2,6 +2,7 @@
 //
 // initOffline({ map, getManifest, beforeOpen }) -> { open(), close(), toggle(), warm(), isOpen() }
 //   getManifest() -> data/sat/manifest.json (from the satellite layer) or null
+//   sharpFiles(bbox) -> files of the sharp chart for a box, [{ url, bytes }], or null when the NOAA picture chart is in use
 //   beforeOpen()  -> closes the other panels and sheets (app.js)
 //
 // 1. Offline pack (no button): after the app opens with signal it quietly saves what the app needs with
@@ -145,7 +146,7 @@ export const ONLINE_ONLY = [
   'Source links to FWC, NOAA and other websites',
 ];
 
-export function initOffline({ map, getManifest = () => null, beforeOpen = () => {} } = {}) {
+export function initOffline({ map, getManifest = () => null, beforeOpen = () => {}, sharpFiles = () => null } = {}) {
   // ---------- keep saved data from being cleared ----------
   navigator.storage?.persist?.().catch(() => {});
 
@@ -186,6 +187,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       let ok = 0;
       await poolRun(todo, async (u) => { await satSaving; if (await fetchOK(u)) ok++; }, { parallel: 3 });
       await satSaving;
+      await updateAreas();
       await pruneSat(getManifest());
       return { tried: sat.tried + todo.length, ok: sat.ok + ok };
     })().finally(() => {
@@ -194,6 +196,23 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       if (warmAgain) { warmAgain = false; setTimeout(() => warm(), 0); }
     });
     return warming;
+  }
+  // Saved sharp chart areas follow NOAA's updates: fetch the files that changed, then drop the ones they replace.
+  async function updateAreas() {
+    for (const a of loadAreas().filter((x) => x.sharp)) {
+      const files = sharpFiles(a.bbox);
+      if (!files) return;
+      try {
+        const c = await caches.open(`area-${a.id}`), want = new Set(files.map((f) => f.url));
+        const have = new Set((await c.keys()).map((r) => r.url));
+        let ok = true;
+        await poolRun(files.filter((f) => !have.has(f.url)), async ({ url }) => {
+          const r = await fetch(url, { cache: 'no-store' }).catch(() => null);
+          if (r?.ok) await c.put(url, r); else ok = false;
+        }, { parallel: 2, stop: () => !ok });
+        if (ok) for (const url of have) if (!want.has(url)) await c.delete(url);
+      } catch { /* storage full or no signal: the older chart stays */ }
+    }
   }
   // drop satellite days the data job no longer lists (older than about a week)
   async function pruneSat(manifest) {
@@ -277,10 +296,11 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
 
   function estimate() {
     if (!box) return null;
-    const tiles = countTiles(box, AREA_ZMIN, tileZ(detail));
-    const m = getManifest();
+    const m = getManifest(), sharp = sharpFiles(box);
+    const tiles = sharp ? sharp.length : countTiles(box, AREA_ZMIN, tileZ(detail));
+    const chartBytes = sharp ? sharp.reduce((s, f) => s + f.bytes, 0) : tiles * tileKB() * 1e3;
     const sat = m ? satFiles(m).reduce((s, f) => s + satBytes(m, f), 0) : 0;
-    return { tiles, chartBytes: tiles * tileKB() * 1e3, satBytes: sat, bytes: tiles * tileKB() * 1e3 + sat, satDays: m?.products?.sst_blend?.items?.length || 0, tooBig: tiles > MAX_TILES };
+    return { tiles, sharp, chartBytes, satBytes: sat, bytes: chartBytes + sat, satDays: m?.products?.sst_blend?.items?.length || 0, tooBig: !sharp && tiles > MAX_TILES };
   }
 
   async function refreshStorage() {
@@ -308,14 +328,14 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     return `<ul class="off-status">${lines.join('')}</ul>${storage ? `<p class="small muted">Using ${esc(mb(storage.usage || 0))} on this device${storage.persisted ? ', kept safe from clean-up' : ''}.</p>` : ''}`;
   }
 
-  const sameArea = (b, z) => loadAreas().find((a) => a.zmax >= z && a.bbox[0] <= b[0] + 1e-3 && a.bbox[1] <= b[1] + 1e-3 && a.bbox[2] >= b[2] - 1e-3 && a.bbox[3] >= b[3] - 1e-3);
+  const sameArea = (b, z) => loadAreas().find((a) => !!a.sharp === !!sharpFiles(b) && a.zmax >= z && a.bbox[0] <= b[0] + 1e-3 && a.bbox[1] <= b[1] + 1e-3 && a.bbox[2] >= b[2] - 1e-3 && a.bbox[3] >= b[3] - 1e-3);
   function areasHTML() {
     const areas = loadAreas();
     if (!areas.length) return '';
     return `<h4>Downloaded areas</h4><div class="off-areas">${areas.map((a) => `
       <div class="off-area">
         <button type="button" class="off-area-go" data-off-go="${esc(a.id)}"><b>${esc(a.name)}</b>
-          <small>${esc(boxSize(a.bbox))} · to zoom ${a.zmax} · ${esc(mb(a.bytes))} · ${esc(fmtDate(a.at))}${a.missing ? ` · ${a.missing} tiles missing` : ''}</small></button>
+          <small>${esc(boxSize(a.bbox))} · ${a.sharp ? 'sharp chart' : `to zoom ${a.zmax}`} · ${esc(mb(a.bytes))} · ${esc(fmtDate(a.at))}${a.missing ? ` · ${a.missing} tiles missing` : ''}</small></button>
         <button type="button" class="off-area-del" data-off-del="${esc(a.id)}" aria-label="Delete ${esc(a.name)}">Delete</button>
       </div>`).join('')}</div>`;
   }
@@ -337,7 +357,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     } else if (est.tooBig) {
       action = `<p class="warn">That box is too big at this detail (${est.tiles.toLocaleString()} chart pieces). Zoom in, draw a smaller box, or pick Normal detail.</p>`;
     } else {
-      action = `<p class="off-est">Chart: about <b>${esc(mb(est.chartBytes))}</b> (${est.tiles.toLocaleString()} pieces, sharp to zoom ${DETAIL[detail]}). Water temp and water color for ${est.satDays} days: up to ${esc(mb(est.satBytes))} (less if already saved).</p>
+      action = `<p class="off-est">Chart: about <b>${esc(mb(est.chartBytes))}</b> (${est.tiles.toLocaleString()} ${est.sharp ? 'files, every zoom' : `pieces, sharp to zoom ${DETAIL[detail]}`}). Water temp and water color for ${est.satDays} days: up to ${esc(mb(est.satBytes))} (less if already saved).</p>
         <button type="button" class="off-btn off-btn-go" data-off-go-dl>Download</button>`;
     }
     sheet.innerHTML = `<button type="button" class="close-btn" data-off-close aria-label="Close">✕</button>
@@ -350,7 +370,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
         <button type="button" class="off-btn" data-off-draw ${job ? 'disabled' : ''}>✎ Draw a box</button>
         <button type="button" class="off-btn" data-off-screen ${job || boxFromScreen ? 'disabled' : ''}>▢ Use the map on screen</button>
       </div>
-      <div class="off-row" role="group" aria-label="Detail">
+      <div class="off-row" role="group" aria-label="Detail"${est?.sharp ? ' hidden' : ''}>
         <button type="button" class="off-seg" data-off-detail="normal" aria-pressed="${detail === 'normal'}" ${job ? 'disabled' : ''}>Normal detail</button>
         <button type="button" class="off-seg" data-off-detail="high" aria-pressed="${detail === 'high'}" ${job ? 'disabled' : ''}>Close-in detail (bigger)</button>
       </div>
@@ -480,7 +500,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     const jobBox = [...box], jobDetail = detail; // the sheet can move on while this runs
     const id = String(Date.now());
     const cacheName = `area-${id}`;
-    const tiles = tilesFor(jobBox, AREA_ZMIN, tileZ(jobDetail));
+    const tiles = est.sharp || tilesFor(jobBox, AREA_ZMIN, tileZ(jobDetail));
     const m = getManifest();
     const extra = (m ? satFiles(m) : []).map((f) => SAT_BASE + f);
     const ctrl = new AbortController();
@@ -495,11 +515,12 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     render();
     const cache = await caches.open(cacheName);
     await poolRun(tiles, async (t) => {
-      const url = tileURL(template, t);
+      const url = t.url || tileURL(template, t);
       try {
         // a tile another area already saved: copy it, no download
         let res = await caches.match(url), empty = false;
         const isImage = async (r) => {
+          if (t.url) return r.ok;
           if (!r.ok || !(r.headers.get('Content-Type') || '').startsWith('image/')) return false;
           empty = await isEmpty(await r.clone().blob());
           return !empty;
@@ -540,16 +561,17 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     const savedTiles = tiles.length - missing;
     const name = placeName({ lat: (jobBox[1] + jobBox[3]) / 2, lon: (jobBox[0] + jobBox[2]) / 2 });
     const Name = name.charAt(0).toUpperCase() + name.slice(1);
-    if (savedTiles < 20) {
+    const enough = est.sharp ? 1 : 20;
+    if (savedTiles < enough) {
       await caches.delete(cacheName);
     } else {
       const areas = loadAreas();
-      areas.unshift({ id, name: Name, bbox: jobBox, zmax: DETAIL[jobDetail], tiles: tiles.length, bytes: tileBytes, missing, at: Date.now() });
+      areas.unshift({ id, name: Name, bbox: jobBox, zmax: est.sharp ? 17 : DETAIL[jobDetail], ...(est.sharp && { sharp: true }), tiles: tiles.length, bytes: tileBytes, missing, at: Date.now() });
       saveAreas(areas);
     }
     lastResult = job.full ? 'The device ran out of room. Delete an area or free up space, then try again.'
-      : job.weak ? `The signal is too weak to download right now${savedTiles >= 20 ? ' (what loaded is kept)' : ''}. Try again at the dock or at home.`
-        : job.stop ? (savedTiles >= 20 ? 'Stopped. What loaded is kept.' : 'Stopped.')
+      : job.weak ? `The signal is too weak to download right now${savedTiles >= enough ? ' (what loaded is kept)' : ''}. Try again at the dock or at home.`
+        : job.stop ? (savedTiles >= enough ? 'Stopped. What loaded is kept.' : 'Stopped.')
           : job.failed || missing ? `Saved, but ${missing.toLocaleString()} chart pieces didn't load. Download again with better signal to fill them in.`
             : `Saved: ${Name}.`;
     job = null;

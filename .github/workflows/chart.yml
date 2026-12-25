@@ -1,0 +1,74 @@
+name: Update the sharp chart from NOAA
+
+# NOAA refreshes its chart data weekly. This rebuilds data/chart/ (docs/SHARP-CHART.md), checks it against NOAA's data and
+# keeps it as a download on the "chart-data" release, where pages.yml picks it up. The files are too big for the repository.
+on:
+  schedule:
+    - cron: "40 7 * * 0"   # Sundays, 2:40 or 3:40 AM Eastern
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/chart/**", ".github/workflows/chart.yml"]
+  pull_request:            # builds and checks, publishes nothing
+    paths: ["tools/chart/**", ".github/workflows/chart.yml"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: chart-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TIPPECANOE: 2.79.0
+
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install shapely numpy scipy
+
+      - name: Get tippecanoe
+        uses: actions/cache@v4
+        id: tip
+        with:
+          path: ~/tippecanoe
+          key: tippecanoe-${{ env.TIPPECANOE }}
+      - if: steps.tip.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get install -y libsqlite3-dev zlib1g-dev
+          git clone --depth 1 --branch "$TIPPECANOE" https://github.com/felt/tippecanoe /tmp/tip
+          make -C /tmp/tip -j4 tippecanoe
+          mkdir -p ~/tippecanoe && cp /tmp/tip/tippecanoe ~/tippecanoe/
+
+      # Finished layers are kept, so each try goes on where the last one stopped (NOAA's server has slow days)
+      - name: Download NOAA's chart data
+        run: |
+          for try in 1 2 3 4; do
+            python tools/chart/fetch_enc.py raw && exit 0
+            sleep 300
+          done
+          exit 1
+
+      - name: Build
+        run: python tools/chart/build_chart.py raw data/chart --tippecanoe ~/tippecanoe/tippecanoe --work work
+
+      - name: Check it against NOAA's data
+        run: python tools/chart/check_chart.py raw data/chart
+
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -cf chart.tar -C data chart
+          gh release view chart-data >/dev/null 2>&1 || gh release create chart-data --title "Sharp chart data" --latest=false \
+            --notes "Built from NOAA's public chart data by .github/workflows/chart.yml. Not for navigation."
+          gh release upload chart-data chart.tar --clobber
+          gh workflow run pages.yml --ref main
