@@ -13,10 +13,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### 7:08 AM — Top spots says "Finding spots…" while it works ([#162](https://github.com/samhawkins29/hotspot-fishing-map/pull/162))
+### 7:38 AM — Top spots says "Finding spots…" while it works ([#162](https://github.com/samhawkins29/hotspot-fishing-map/pull/162))
 
 - **What:** Right after opening, or after switching fish, the list says "Finding spots…" until the scores, runs and spot names are all in, then appears once, finished. It used to say "Nothing scores 55+ in view" for a few seconds, and rows swapped between miles and names. Scores and ranking don't change. Tested in `dev/pick-check.mjs` on a slowed-down browser.
 - **Why:** The Dec 25 check that the night's updates work together found it on the live app. It read as if there were no fish.
+
+### 7:33 AM — Top spots and the trolling route look past the edge of the screen ([#160](https://github.com/samhawkins29/hotspot-fishing-map/pull/160))
+
+- **What:** When clearly better water is up to 20 nautical miles past the edge of the map, **Top spots** says how good it is, how far and which way, with a **Show me** button. A new **trolling route** goes to the best water a boat can reach from the inlet, not only what is on screen; the card says so and offers **Show the line**. **Re-plan for this view** still plans for the screen. In **Plan my trip**, a stop says when nothing very good is in reach. No score changes.
+- **Why:** Samuel (Dec 25): "Why are the wahoo spots off st.augustine not showing on the ledge". The ledge was just past the edge of the screen, so the list showed reefs inside it.
 
 ### 7:30 AM — Reef and wreck dots show at every zoom, and your own spots are purple pins ([#163](https://github.com/samhawkins29/hotspot-fishing-map/pull/163))
 
@@ -40,7 +45,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** The depth lines, tapped depths and charted dangers are rebuilt every Sunday with the sharp chart. The new ones are compared with last week's and refused when a lot is missing or water got deeper, so a bad NOAA download can't replace good depths. With GPS on, the position box gets a yellow line when a charted wreck, rock, obstruction or fish haven within about 200 yards stands higher than the depth shown, such as "Wreck 60 yd · 2 ft over it". With no signal right after an update, the app uses last week's depth, and where only an average is saved the box says "avg".
 - **Why:** Samuel wants the data to stay current. The new depths (#150, #155) were from one download on Dec 25, and the position box could say 80 ft beside an obstruction with 2 ft over it.
 
-### 6:35 AM — Hot spot scores are harder to earn, and clearly better spots go first ([#156](https://github.com/samhawkins29/hotspot-fishing-map/pull/156))
+### 6:41 AM — Hot spot scores are harder to earn, and clearly better spots go first ([#156](https://github.com/samhawkins29/hotspot-fishing-map/pull/156))
 
 - **What:** Nothing scores over **95** any more, and the **90s are rare**: about 1 in 12,000 colored squares on the December map instead of 1 in 160. A score in the 90s (new top band, **Prime**) needs every main thing to be right at that exact spot. The weakest one holds the score down. A reef no survey crew has worked stops at 84. Missing satellite readings hold a spot to 74, old ones and weak sources also hold it down. The card says what is holding a spot back. **Best score first:** Top spots, Fish to target now, Best ramp and the day plan put a clearly better score first however long the run. Scores within 3 points are marked **about equal**, and there the shorter run goes first: on real catches a gap that small made no clear difference, and 7 points or more did. The trolling route no longer marks water down for being far from port. When nothing in view is very good, Top spots says so. New `js/score-scale.js`, `dev/score-scale-check.mjs`.
 - **Tested:** on 57 reef fish and areas with crew catches from 2021 on that the scores had not seen, spots scoring 90 and up caught the fish on 53% of visits (1.8 times the usual), against 30% (1.6 times) before. The order of spots is about as good as before, not better. The cut-offs are judgment calls checked on those catches. Trolled and inshore fish could not be tested. A second checker re-tested it. Details: [docs/SCORING.md](docs/SCORING.md#how-high-a-score-can-go).
