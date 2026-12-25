@@ -13,10 +13,20 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### 6:00 AM — Tapped depths no longer claim more water than NOAA's chart ([#155](https://github.com/samhawkins29/hotspot-fishing-map/pull/155))
+### 6:08 AM — Tapped depths no longer claim more water than NOAA's chart ([#155](https://github.com/samhawkins29/hotspot-fishing-map/pull/155))
 
 - **What:** Tap the water and the depth is never more than NOAA's chart shows there; the position box and My spots follow the same rule. Where the bottom around it averages more than 3 ft deeper, the card says so beside it. On a channel side or reef edge the card warns that the depth and the depth lines can be 10 to 20 ft off. A charted wreck, rock, obstruction or fish haven within about 200 yards that stands higher than the depth gets its own line, with the water over it. Fish scores, reef depths and the Bottom depth colors did not change. The offline pack grows by about 2 MB.
 - **Why:** Same cause as the depth lines (#150): averages over 200 yards. The old tapped depth said more water than the chart at 3 in 10 of the chart's own depth numbers.
+
+### 5:56 AM — Sharp chart: its note never covers the Man overboard button ([#154](https://github.com/samhawkins29/hotspot-fishing-map/pull/154))
+
+- **What:** On a phone with GPS on, "Chart loading…" and "Chart not saved for this spot and zoom" on the sharp chart now sit beside or under the **Man overboard** button, as they already did on the NOAA chart.
+- **Why:** A back-check found the note lying over the button's words. Taps still reached it, but in an emergency it has to be readable at a glance.
+
+### 5:54 AM — The sharp chart is complete two to three times sooner on a phone ([#153](https://github.com/samhawkins29/hotspot-fishing-map/pull/153))
+
+- **What:** The sharp chart downloads only the pieces on screen first, and the rest quietly once the map is still. On a simulated slow phone with weak signal, Mayport is complete in 2.9 seconds instead of 8.9, Miami in 3.0 instead of 6.1. What you look at is still saved for offline. A cut-off or wrong answer is thrown away and asked for again, and a wrong file (seen on a test server only: a wifi login page) is not saved as chart when you look at a place. Nothing on the chart is left out: all 347,221 pieces come out exactly as they were.
+- **Why:** Samuel (Dec 24), about the NOAA picture chart on the phone: "Rendering is slow", and "Lasting fix". The big chart files had to arrive whole before anything showed, though a phone screen needs about a tenth of them. Not tried on a real phone yet.
 
 ## 2026-12-24
 
