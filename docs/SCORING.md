@@ -180,16 +180,17 @@ out as hot spots at Palatka, about 60 miles up the St. Johns. Now `tooFresh` in 
 score where the water is too fresh for it, or where nobody catches it, in both the grid and the inshore score. It never changes a score anywhere else.
 
 - **Where:** NOAA's salinity zones for each bay and river: fresh (under 0.5 ppt), mixed (0.5 to 25) and salty (over 25), yearly average.
-  Water up-river of a zone that NOAA didn't outline takes the zone below it. Northeast Florida's creeks,
-  sounds and Intracoastal (St. Marys to Flagler), which NOAA didn't outline either, count as one salty bay. Other water with no
-  zone nearby has no limit.
+  Water up-river of a zone that NOAA didn't outline takes the zone below it. The Atlantic side's creeks,
+  lagoons and Intracoastal that NOAA didn't outline either count as salty bays, one per area: St. Marys to Flagler; the Halifax River and
+  Tomoka Basin; the Loxahatchee, Lake Worth Lagoon and the Intracoastal down to Miami. Other water with no zone nearby has no limit.
 - **Which fish:** NOAA's estuary fish tables (ELMR) say, bay by bay, whether adults or young are found in each zone. Only "not
   present" rules a fish out; "rare" still scores. If a bay has no table for a fish, any Florida bay with that kind of water counts.
 - **What anglers caught comes first where NOAA only guessed.** Some table entries are marked "reasonable inference", and many fish
   have none. There, mixed water goes by NOAA's dockside interviews (MRIP, 2015 to 2025, 5,000 or more bay and river trips per area):
   a fish caught on fewer than 1 trip in 1,000 isn't scored. The 1 in 1,000 is our cut-off, not a NOAA number.
 - **Salty bay water** rules a fish out only if fewer than 1 in 3,000 of those trips caught it (our cut-off too). That takes cobia out of the whole St. Johns and the creeks:
-  0 of 14,570 trips in northeast Florida. Kingfish (3) and little tunny (1) go there too. Open Gulf shores (Big Bend, Ten Thousand Islands) are left alone.
+  0 of 14,570 trips in northeast Florida. Kingfish (3) and little tunny (1) go there too. Cobia are also out of the Halifax River
+  (2 of 20,689 trips in east central Florida) and the lagoons from Jupiter to Miami (1 of 8,887). Open Gulf shores (Big Bend, Ten Thousand Islands) are left alone.
 - **Sharks with no NOAA table, and lionfish:** none in fresh water, and none in mixed water unless the rules list them as inshore fish. Interviewers
   often write "shark" without the kind, and lionfish are speared, so the interviews can't decide. That is our cautious reading, not a NOAA finding.
 - **Limits:** interviews are by area, not by bay, and few anglers target some of these fish inside. The tables are from the 1990s and the zones are yearly averages. In a dry spell salty water, and the fish, reach farther up.

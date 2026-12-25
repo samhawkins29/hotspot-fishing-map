@@ -37,7 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Lanternfish and other small deep-water fish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
+- Squid, shrimp and deep-water fish such as lanternfish (Puerto Rico study). ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
 
 ### Stays put or follows
 

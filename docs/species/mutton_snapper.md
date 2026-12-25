@@ -24,7 +24,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- A Virgin Islands spawning site was 83-84°F. No cold limit is known. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
+- Water near a Virgin Islands spawning site was 83-84°F in summer. No cold limit is known. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
 - The app: surface water best at 64.4-86 °F, found at 57.2-91.4 °F. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
 
 ### Breaks, color and drop-offs

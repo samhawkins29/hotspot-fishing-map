@@ -17,8 +17,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- Cold snaps kill them in shallow Florida Bay. No exact cold limit is known. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
-- In the Bahamas they still used creeks at 93°F and left when it got near 97°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
+- Cold snaps kill them in shallow Florida Bay. In the 2010 freeze, water under 60°F was stressful, and four days at 52°F killed many warm-water fish. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+- In the Bahamas tagged fish still used creeks at 93°F, and others were caught there above 95°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
 - The app: surface water best at 71.6-87.8 °F, found at 62.6-95 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Breaks, color and drop-offs

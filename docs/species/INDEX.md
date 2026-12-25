@@ -58,7 +58,7 @@ Project files are the project's shared folder, outside this repo.
 | Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes |  |
 | Nearshore (coastal pelagic) | [Bull shark](bull_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Cero](cero.md) | low | weak |  | yes |  |
-| Nearshore (coastal pelagic) | [Cobia](cobia.md) | medium | strong |  |  |  |
+| Nearshore (coastal pelagic) | [Cobia](cobia.md) | medium | strong |  |  | #157 |
 | Nearshore (coastal pelagic) | [Crevalle jack](crevalle_jack.md) | medium | weak | yes |  |  |
 | Nearshore (coastal pelagic) | [Great barracuda](great_barracuda.md) | low | weak |  | yes |  |
 | Nearshore (coastal pelagic) | [Great hammerhead](great_hammerhead.md) | low | moderate |  |  | #33 |

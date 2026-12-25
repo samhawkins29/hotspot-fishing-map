@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — No cobia in the Halifax River or Lake Worth Lagoon, and 21 fish advice lines corrected
+
+- **What:** (1) The river fix now covers the lagoons NOAA didn't outline from Daytona to Miami: the Halifax River, Tomoka Basin, the Loxahatchee, Lake Worth Lagoon and the Intracoastal. Cobia and other sea fish that anglers there almost never catch inside get no hot spots in them. The beaches and the ocean outside are unchanged. (2) 21 lines on the fish cards now say what their source says. The biggest: sharpnose sharks are thickest in 33 to 98 ft, not past 98 ft. (3) `tools/advice_check_2026_12/` lists every page read, and the 19 that would not open.
+- **Why:** A second check of the river fix still found cobia in the Halifax River and up to 57 in Lake Worth Lagoon. NOAA interviewers near Daytona met 2 on 20,689 bay and river trips. The advice lines come from finishing the source check of Dec 24: no advice should stand without a checked source.
+
 ## 2026-12-24
 
 ### 11:00 PM — A bad NOAA download can't replace a good sharp chart ([#151](https://github.com/samhawkins29/hotspot-fishing-map/pull/151))
