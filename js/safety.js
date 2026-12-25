@@ -28,10 +28,10 @@ export function showSafetyNote({ force = false } = {}) {
       <li>Know your boat's fuel range. Keep a third in reserve.</li>
       <li>Check current FWC rules (state waters) and NOAA Fisheries rules (federal waters). They change often.</li>
     </ul>
-    <p class="safety-links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>
-    <p class="safety-foot">Fishing aid only. Not for navigation.</p>
+    <details class="more safety-more"><summary>Forecast, float plan and rules pages</summary><div class="more-body safety-links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></details>
+    <div class="safety-end"><p class="safety-foot">Fishing aid only. Not for navigation.</p>
     <p class="safety-terms">By tapping "I agree" you accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
-    <button type="button" class="safety-ok">I agree</button>
+    <button type="button" class="safety-ok">I agree</button></div>
   </div>`;
   document.body.appendChild(wrap);
   const close = () => {

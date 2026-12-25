@@ -3,7 +3,7 @@
 .catch-sheet h2 { font-size: 1.35rem; }
 .tm-catch { border-color: var(--warn-line); background: var(--warn-bg); color: var(--warn-fg); }
 .cl-where { margin: 4px 0 8px; font-size: 1.05rem; }
-.cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; }
+.cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5em), 1fr)); gap: 8px; margin: 8px 0; }
 .cl-fish {
   min-height: 72px; padding: 6px 10px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong);
   background: var(--surface); color: var(--text); font-size: 1.15rem; font-weight: 700; cursor: pointer; line-height: 1.2;

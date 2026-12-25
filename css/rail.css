@@ -144,11 +144,11 @@ a.tm-item { text-decoration: none; }
    --------------------------------------------------------------------------- */
 /* Tablet portrait (Galaxy Tab S11 upright is about 800 x 1280) */
 @media (min-width: 700px) and (orientation: portrait) {
-  :root { --fs: 18.5px; --touch: 58px; --touch-sm: 50px; --touch-lg: 66px; --check: 44px; --rail-btn: 68px; --map-btn: 54px; --rail-size: 84px; }
+  :root { --fs: 1.15625rem; --touch: 58px; --touch-sm: 50px; --touch-lg: 66px; --check: 44px; --rail-btn: 68px; --map-btn: 54px; --rail-size: 84px; }
 }
 /* Tablet landscape (Tab S11 sideways is about 1280 x 800) and laptop / desktop windows */
 @media (min-width: 1000px) and (min-height: 650px) and (orientation: landscape) {
-  :root { --fs: 19px; --touch: 60px; --touch-sm: 52px; --touch-lg: 68px; --check: 46px; --rail-btn: 72px; --map-btn: 56px; --rail-size: 90px; }
+  :root { --fs: 1.1875rem; --touch: 60px; --touch-sm: 52px; --touch-lg: 68px; --check: 46px; --rail-btn: 72px; --map-btn: 56px; --rail-size: 90px; }
   .rail-btn { font-size: .74rem; }
   .rail-ico { font-size: 1.6rem; }
 }

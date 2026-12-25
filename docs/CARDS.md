@@ -12,7 +12,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 | Card | Where | What it is |
 |---|---|---|
 | Side sheets | beside the rail | Layers, Search, Views, Trip prep, Long trip, Fishing piers, Rigs, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
-| Rules sheet | middle | Fishing rules reminder |
+| Rules sheet | middle | Fishing rules: pick a fish, see if you can keep it, official pages |
 | Fish on! | bottom | Catch log sheet |
 | Today, Anchor alarm | bottom middle | Marine forecast card; anchor alarm settings. Same rules as the rules sheet |
 | Tap card | bottom middle | What's at the spot you tapped (`#info-sheet`) |

@@ -2,7 +2,7 @@
   --radius: 10px;
   /* Sizes. The defaults suit a phone or a small window; the @media blocks at the end of this file
      make them bigger on the tablet (landscape and portrait). Everything else reads these. */
-  --fs: 17px;          /* base text size; rem sizes scale from this */
+  --fs: 1.0625rem;     /* base text size, 17px at the normal setting. In rem, so it follows the text size set on the phone or in the browser (js/a11y.js, docs/UI-CHECK.md) */
   --touch: 52px;       /* standard button / row height */
   --touch-sm: 44px;    /* small secondary buttons */
   --touch-lg: 60px;    /* menu rows and list rows */
@@ -147,7 +147,7 @@ body.tap-beside #info-sheet {
 .tm-item[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }
 .tm-item[aria-pressed="true"] :is(small, help-note) { color: var(--accent-soft-fg); }
 .tm-item[aria-pressed="true"]::after { content: 'ON'; margin-left: auto; font-size: .8rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
-.tm-item[role="menuitemradio"][aria-pressed="true"]::after { content: '✓'; font-size: 1.2rem; background: none; color: var(--accent); }
+.tm-item[data-map][aria-pressed="true"]::after { content: '✓'; font-size: 1.2rem; background: none; color: var(--accent); }
 .tm-slider { display: flex; align-items: center; gap: 12px; min-height: var(--touch); padding: 0 8px; font-weight: 600; }
 .tm-slider input { flex: 1; min-width: 0; height: 36px; accent-color: var(--accent); }
 /* the small refresh button (js/refresh.js): route card, Top spots, top label, Maps menu */

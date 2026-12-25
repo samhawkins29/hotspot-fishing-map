@@ -1,0 +1,65 @@
+/* Best-practice fixes for the screens reached from Tools, Me and Settings, the rules, rigs and guides sheets, the start
+   note and man overboard (docs/UI-CHECK.md). Loaded last. Colors only from css/theme.css tokens. */
+
+/* Sheets take focus when they open (js/a11y.js): no ring around the whole box, the ring is for its buttons */
+.sheet:focus, .panel:focus, .tools-menu:focus { outline: none; }
+:is(button, a, summary, select, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#rail :focus-visible, .tools-menu :focus-visible { outline-offset: -3px; }
+
+/* A switch says both ways, so nobody has to guess what a plain row means */
+:is(#settings-menu, #tools-menu) .tm-item[aria-pressed="false"]::after {
+  content: 'OFF'; margin-left: auto; padding: 2px 8px; border-radius: 99px; border: var(--border-w) solid var(--border-strong);
+  color: var(--text-2); font-size: .8rem; font-weight: 700;
+}
+.tools-menu .tm-txt :is(small, help-note), .tools-menu .tm-hint, .theme-hint { font-size: .88rem; }
+.tools-menu .tm-head { font-size: .85rem; }
+
+/* Long text: about 70 characters a line reads best */
+:is(#guides-sheet, #rigs-sheet, #rules-sheet, #anchor-sheet, #install-sheet, #spots-sheet) :is(p, li) { max-width: 42em; }
+
+/* Fishing rules */
+#rules-sheet h3 { margin: 16px 0 6px; font-size: 1.1rem; }
+#rules-fish { width: 100%; margin-top: 4px; }
+.rl-where { margin: 4px 0; padding-left: 1.2em; }
+.rl-where li { margin: 6px 0; }
+.rl-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr)); gap: 8px; }
+.rl-news { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rl-link {
+  display: flex; align-items: center; min-height: var(--touch-sm); padding: 6px 12px; border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius); background: var(--surface); color: var(--link); font-weight: 600; line-height: 1.25; text-decoration: none;
+}
+
+/* Rigs: groups folded, with how many are inside */
+.rg-n { margin-left: auto; padding: 1px 10px; border-radius: 99px; background: var(--surface-2); color: var(--text-2); font-size: .85rem; }
+.rg-group > .gd-sec-body { padding: 0 8px 8px; }
+
+/* Guides: two lines on the list, all of it inside the guide */
+.gd-card-txt small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.gd-src { font-size: .85rem; }
+
+/* Start note: the answer is always in sight, without scrolling to find it */
+.safety-more { margin: 6px 0; }
+/* in em, so with very large text it scrolls with the rest instead of covering it */
+@media (min-height: 32em) { .safety-end { position: sticky; bottom: -18px; } }
+.safety-end { margin: 0 -18px -18px; padding: 2px 18px 18px; background: var(--panel); }
+.safety-end .safety-foot { margin: 6px 0; }
+.safety-end .safety-terms { margin: 0 0 8px; }
+
+/* Man overboard: one tap on the map while GPS is on. About 15 mm on the tablet: the size that stayed accurate in a
+   shaking test (Avsar 2015); under the zoom buttons, and under the Go To bar when that is up */
+#mob-quick {
+  position: absolute; z-index: 5; right: calc(8px + env(safe-area-inset-right));
+  top: max(calc(var(--top-h) + var(--map-btn) * 2 + 28px), calc(var(--goto-b, 0px) + 8px));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 5.4rem; min-height: 5.1rem; padding: 6px 4px;
+  border: 3px solid var(--surface); border-radius: 16px; background: var(--danger); color: var(--danger-fg); box-shadow: var(--shadow-2);
+  font-size: .85rem; font-weight: 800; line-height: 1.1; text-align: center; cursor: pointer;
+}
+#mob-quick[hidden] { display: none; }
+#mob-quick .ico { width: 2rem; height: 2rem; }
+@media (max-width: 640px) { #mob-quick { width: 5rem; min-height: 4.9rem; } }
+@media (max-height: 500px) { #mob-quick { top: auto; bottom: calc(var(--bottom-h) + 40px); } }
+/* while it runs, only the map, the bar that steers you back and what to do are on screen */
+body.mob-on :is(#top-card, #route-card, #sat-badge, .vw-toast, .rp-banner, .measure-box) { display: none !important; }
+.onw-alarm.is-mob .mob-do { flex: 1 1 16em; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.onw-alarm.is-mob .mob-at { flex: 0 1 auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.onw-alarm button { font-size: 1.1rem; min-width: 5rem; }

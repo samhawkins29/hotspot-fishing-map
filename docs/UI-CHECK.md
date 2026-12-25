@@ -1,0 +1,44 @@
+# Screens against best practices
+
+Samuel (Dec 25, 2026, voice): check "all of our UIs" against best practices, "use psychology, if possible", keep everything
+the app can do, but organized "so people aren't confused, aren't overloaded". The test for every screen: can someone on a
+moving boat find what they need right away? No tricks that push people into things.
+
+29 screens were opened and measured at 7 sizes (360 x 600 phone to 2560 x 1440 monitor) on Dec 25. Check:
+`node dev/ui-check.mjs`.
+
+## The rules we follow, and where they come from
+
+| Rule | Source | How we use it |
+|---|---|---|
+| Buttons 48 dp (about 9 mm) with 8 dp between them | [Android accessibility help](https://support.google.com/accessibility/android/answer/7101858?hl=en). WCAG 2.2 asks for [24 px at least, 44 px for the stricter level](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) | 44 px is the floor for a button, `--touch` (52 to 60 px) the normal size |
+| Bigger still when things shake: 10 mm targets were missed 10% of the time, 15 mm 3%, 20 mm 1%. The authors suggest about 15 mm, and 20 mm for safety | [Avsar, Fischer and Rodden 2015](https://nottingham-repository.worktribe.com/OutputFile/757850), helicopter crew in a vibration test, not boaters | Man overboard on the map is about 85 to 103 px wide (13 to 16 mm). 20 mm would cover too much of a phone |
+| Never stop people enlarging the page | [axe meta-viewport rule](https://dequeuniversity.com/rules/axe/4.9/meta-viewport), WCAG 1.4.4 | The map does not need the lock: MapLibre handles two fingers on the map itself |
+| Text can grow to 200% | [Apple accessibility](https://developer.apple.com/tutorials/data/design/human-interface-guidelines/accessibility.json), WCAG 1.4.4 | Sizes in rem; `<meta name="text-scale" content="scale">` passes on the phone's own text size in [Chrome for Android](https://developer.chrome.com/docs/modern-web-guidance/guides/accessibility/respect-os-text-scale). Safari ignores that tag, so on an iPhone people enlarge a sheet with two fingers |
+| 3 to 5 places in a bottom bar | [Android navigation patterns](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) | The phone bar has 7. Merging Maps, Layers and Views is Samuel's call |
+| Under time pressure, broad shallow menus were faster with fewer errors than deep ones | [Wallace, Anderson and Shneiderman 1987](https://lccd.umiacs.umd.edu/node/17428) | One "See more" per card, not folds in folds |
+| Too many choices hurt when they are complex, the task is hard and people don't know what they want | [Chernev, Böckenholt and Goodman 2015](https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/), 99 observations | That is a newcomer here. Lead with one answer or one question |
+| People stop seeing a warning that always looks the same: after 15 days, 55% heeded an unchanging one against 76% for one that changed | [Vance and others 2018](https://aisel.aisnet.org/misq/vol42/iss2/3), [figures](https://www.eurekalert.org/pub_releases/2018-05/byu-soa052318.php) | The daily "I agree" note (open question below) |
+| Saying how unsure a number is costs little trust | [van der Bles and others 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7149229), five experiments | Keep showing data age and low confidence |
+
+**Not used, because they don't hold up as rules.** "More choices is always worse": across 50 experiments the average effect was
+[about zero](https://edoc-vmtest.ub.unibas.ch/48789/1/20130423160206_5176945e2bba6.pdf), it depends on the situation above.
+"A menu may have 7 items, plus or minus 2": that number is about memory, and [a menu is read, not
+remembered](https://stephaniewalter.design/blog/your-menu-doesnt-need-millers-7±2-rule/) (a design blog, so a weak source).
+
+## What each part does
+
+- `js/a11y.js`: every sheet, side panel and menu gets a name, takes the focus when it opens, closes with Escape and hands the
+  focus back. A new sheet needs nothing extra if it has class `sheet` or `panel`, toggles `hidden`, and has a `.close-btn`.
+  When nothing is open and the page is still enlarged, it goes back to normal size, because two fingers on the map zoom the
+  map and could not shrink the page again. Tested in Chrome's phone mode, not yet on a real phone or iPhone.
+- `css/screens.css`: loaded last. Tools and Settings switches say OFF as well as ON.
+- `js/rules-sheet.js`: "Can I keep it?" first. The words are in `data/regulations.json` (`short`, `where`, `more`); limits come
+  only from `data/fish-rules.json`. The line that says to confirm with FWC or NOAA is never folded.
+- `js/mob.js`: a red Man overboard button sits on the map while GPS is on. While it runs, everything else leaves the screen.
+
+## Open
+
+- The start note asks for "I agree" every day.
+- Phone bar: 7 buttons.
+- Layers, Views, Top spots, the Plan screens and the first-run tips were sent to the threads that were rebuilding them.

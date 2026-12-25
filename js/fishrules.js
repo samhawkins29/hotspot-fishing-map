@@ -203,14 +203,9 @@ export function rulesBlock(id, region) {
   return h;
 }
 
-// Extra content for the "Check the rules" sheet: freshness, recent notices, app links
-export function rulesSheetHTML() {
-  if (!data) return '';
-  let h = disclaimerHTML();
-  const n = [...(data.notices?.fwc_executive_orders || []).slice(0, 4).map((e) => ({ ...e, t: `FWC ${e.id}: ${e.title}` })),
+// Recent rule change notices for the rules sheet (js/rules-sheet.js), newest first in each list: [{ url, t }]
+export function rulesNotices() {
+  if (!data) return [];
+  return [...(data.notices?.fwc_executive_orders || []).slice(0, 4).map((e) => ({ ...e, t: `FWC ${e.id}: ${e.title}` })),
     ...(data.notices?.noaa_bulletins || []).slice(0, 4).map((b) => ({ ...b, t: `NOAA ${b.date}: ${b.title}` }))];
-  if (n.length) {
-    h += '<h3>Recent rule change notices</h3><ul>' + n.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('') + '</ul>';
-  }
-  return h;
 }

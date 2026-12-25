@@ -11,6 +11,7 @@
 import { isReady, whenReady } from './map-ready.js';
 import { distanceNM, circlePolygon, formatLatLon } from './geo.js';
 import { beep } from './beep.js';
+import { iconSVG } from './icons.js';
 
 export const FT_PER_NM = 6076.12;
 export const ANCHOR_DEFAULT_FT = 150;
@@ -90,8 +91,20 @@ export function initMOB(ctx, goTo) {
     banner.innerHTML = html;
     banner.hidden = false;
   }
+  // Red button on the map while GPS is on: one tap instead of Tools > Man overboard
+  const quick = document.createElement('button');
+  quick.type = 'button';
+  quick.id = 'mob-quick';
+  quick.hidden = true;
+  quick.innerHTML = `${iconSVG('ring')}<span>Man overboard</span>`;
+  quick.addEventListener('click', () => mob());
+  document.body.appendChild(quick);
+  const syncQuick = () => { quick.hidden = !ctx.gpsOn?.() || document.body.classList.contains('mob-on'); };
+
   async function mob() {
     ctx.closeAll?.();
+    document.body.classList.add('mob-on'); // Top spots, route and the rest step aside (css/screens.css)
+    syncQuick();
     beep({ n: 2, hz: 1320 });
     const gpsWasOn = !!ctx.gpsOn?.();
     ctx.holdGPS('mob');
@@ -99,19 +112,25 @@ export function initMOB(ctx, goTo) {
     const p = await ctx.getFreshPosition(10000, { gpsWasOn });
     if (!p) {
       ctx.releaseGPS('mob');
-      toast('<b>🆘 No GPS fix</b><span>Could not get your position. Note the time, throw a flotation device and call on VHF 16.</span><button type="button" data-act="hide">OK</button>', 'is-mob');
+      ctx.closeAll?.();
+      toast('<b>🆘 No GPS fix</b><span class="mob-do">Throw a flotation device. Keep eyes on the person. Call MAYDAY on VHF 16 if needed.</span><span>Could not get your position, so note the time.</span><button type="button" data-act="hide">OK</button>', 'is-mob');
       return;
     }
     const m = { lon: p.lon, lat: p.lat, t: Date.now(), acc: p.acc ?? null };
+    ctx.closeAll?.(); // a card that was still loading may have opened meanwhile
     saveMob(m);
     mobMark = m;
     drawMarks();
     goTo.start({ lon: m.lon, lat: m.lat, name: 'Man overboard' }, { kind: 'mob' });
+    document.body.classList.add('mob-on'); syncQuick(); // starting Go To ends an earlier one, which cleared this
     ctx.releaseGPS('mob'); // Go To holds GPS from here
-    map.easeTo({ center: [m.lon, m.lat], zoom: Math.max(map.getZoom(), 14), duration: 600 });
-    toast(`<b>🆘 Marked ${esc(timeStr(m.t))}</b><span>${esc(formatLatLon(m.lat, m.lon))}. Steer back on the bar at the top. Throw a flotation device, keep eyes on the person, call MAYDAY on VHF 16 if needed.</span><button type="button" data-act="hide">OK</button>`, 'is-mob');
+    toast(`<b>🆘 Marked ${esc(timeStr(m.t))}</b><span class="mob-do">Throw a flotation device. Keep eyes on the person. Steer back on the bar at the top. Call MAYDAY on VHF 16 if needed.</span><span class="mob-at">${esc(formatLatLon(m.lat, m.lon))}</span><button type="button" data-act="hide">OK</button>`, 'is-mob');
+    // the mark sits in the middle of the map that is still in sight, between the bar and the banner
+    const barB = document.getElementById('goto-bar')?.getBoundingClientRect().bottom || 0;
+    const midY = (barB + banner.getBoundingClientRect().top) / 2 - window.innerHeight / 2;
+    map.easeTo({ center: [m.lon, m.lat], zoom: Math.max(map.getZoom(), 14), offset: [0, Math.round(midY)], duration: 600 });
   }
-  function mobStopped() { mobMark = null; drawMarks(); if (banner.classList.contains('is-mob')) banner.hidden = true; }
+  function mobStopped() { mobMark = null; document.body.classList.remove('mob-on'); syncQuick(); drawMarks(); if (banner.classList.contains('is-mob')) banner.hidden = true; }
 
   // ---- anchor alarm ----
   function renderSheet() {
@@ -227,7 +246,7 @@ export function initMOB(ctx, goTo) {
   });
   banner.addEventListener('click', (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act;
-    if (act === 'hide') banner.hidden = true;
+    if (act === 'hide') { banner.hidden = true; if (!mobMark) { document.body.classList.remove('mob-on'); syncQuick(); } }
     else if (act === 'silence') { silenced = true; const me = ctx.getMyPosition(); silencedFt = anchor && me ? distanceNM(anchor, me) * FT_PER_NM : 0; clearInterval(alarmTimer); alarmTimer = null; const b = e.target.closest('button'); b.textContent = 'Silenced'; }
     else if (act === 'anchor-stop') stopAnchor();
   });
@@ -237,6 +256,9 @@ export function initMOB(ctx, goTo) {
     const a = JSON.parse(localStorage.getItem(ANCHOR_KEY) || 'null');
     if (a && Number.isFinite(a.lon)) { ctx.holdGPS('anchor'); setAnchor(a, a.r || radius, a.t); }
   } catch { /* nothing saved */ }
+
+  document.addEventListener('gpschange', syncQuick);
+  syncQuick();
 
   return {
     mob,
