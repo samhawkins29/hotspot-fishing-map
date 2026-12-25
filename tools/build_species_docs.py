@@ -71,7 +71,7 @@ MANUAL_CHANGES = {
     "scamp": [("2026-12-18", 22, "open", "NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.")],
 }
 JAX_PR = 32
-FAR_PR = 151
+FAR_PR = 152
 MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver."))
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
 MANUAL_CHANGES["yellowfin_tuna"].append(("2026-12-25", 136, "open", "ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick."))
