@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — Bay and beach fish no longer show far offshore
+
+- **What:** Southern flounder, croaker, black drum, sand seatrout, silver perch, spot, whiting, snook and bonefish get no hot spots past state waters (9 miles on the Gulf side, 3 on the Atlantic) in areas where boats out there don't catch them. Most of it was off southwest Florida. Nothing changes closer in, and no other fish changes. A new automatic check goes through every fish on every change and fails if one shows far offshore where boats and survey nets don't catch it.
+- **Why:** After cobia turned up in the St. Johns, Samuel asked where every fish really lives. The app knew which fish are bay fish, but the score never used it: croaker rated up to 82 far off southwest Florida, where 3 of 12,206 boats caught one. Details: [docs/SCORING.md](docs/SCORING.md#bay-and-beach-fish-far-offshore).
+
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running
 
 - **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.

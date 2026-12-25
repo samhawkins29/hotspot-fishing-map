@@ -71,6 +71,7 @@ MANUAL_CHANGES = {
     "scamp": [("2026-12-18", 22, "open", "NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.")],
 }
 JAX_PR = 32
+FAR_PR = 151
 MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver."))
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
 MANUAL_CHANGES["yellowfin_tuna"].append(("2026-12-25", 136, "open", "ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick."))
@@ -115,6 +116,13 @@ for _sid, _txt in _ADV.items():
 # River and bay fix, 2026-12-25: tools/salinity_2026_12/ (all 105 fish checked, reasons in its README).
 for _sid, _n in {"cobia": "none", "king_mackerel": "3", "little_tunny": "1"}.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 149, "merged", f"No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: {_n} caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water)."))
+# Bay and beach fish far offshore, 2026-12-25: tools/fish_waters_2026_12/ (every fish checked, reasons in its README).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fish-waters.json"), encoding="utf-8") as _f:
+    _FAR = json.load(_f)["species"]
+for _sid, _n in {"southern_flounder": ["SW"], "atlantic_croaker": ["SW"], "black_drum": ["SW", "KEYS", "PAN"], "silver_perch": ["SW", "BIGBEND", "PAN"],
+                 "sand_seatrout": ["SW", "PAN"], "spot": ["SW"], "southern_kingfish": ["SW", "BIGBEND", "PAN"], "gulf_kingfish": ["BIGBEND"], "common_snook": ["NE"], "bonefish": ["KEYS"]}.items():
+    _t = "; ".join(f"{g} {_FAR[_sid][g]['caught']} of {_FAR[_sid][g]['trips']:,} boats" for g in _n)
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", FAR_PR, "open", f"No score past state waters where boats out there don't catch it: {_t} (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore)."))
 # "Uncommon here" review, 2026-12-21 (PR 75): raised only where a public source backs a regular catch.
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-21", 75, "open", "SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate."))
 MANUAL_CHANGES.setdefault("gag", []).append(("2026-12-21", 75, "open", "ECF season 0.5 -> 0.6 all year (same as NE), so gag off Canaveral and Fort Pierce lose the Uncommon here badge. Why: SEDAR 71-WP05 puts east Florida far above every other South Atlantic state for gag recreational landings; NOAA notes gag spawning aggregations on the Oculina reefs from Fort Pierce to Cape Canaveral. Month shape is an estimate."))

@@ -116,15 +116,15 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Yellowedge grouper](yellowedge_grouper.md) | low | weak |  |  |  |
 | Reef / bottom | [Yellowfin grouper](yellowfin_grouper.md) | low | weak |  |  |  |
 | Reef / bottom | [Yellowtail snapper](yellowtail_snapper.md) | medium | weak |  |  | #gaps-2026-12-21 |
-| Inshore and flats | [Atlantic croaker](atlantic_croaker.md) | low | weak |  |  |  |
-| Inshore and flats | [Black drum](black_drum.md) | medium | moderate | yes |  |  |
-| Inshore and flats | [Bonefish](bonefish.md) | low | weak | yes |  |  |
+| Inshore and flats | [Atlantic croaker](atlantic_croaker.md) | low | weak |  |  | #151 |
+| Inshore and flats | [Black drum](black_drum.md) | medium | moderate | yes |  | #151 |
+| Inshore and flats | [Bonefish](bonefish.md) | low | weak | yes |  | #151 |
 | Inshore and flats | [Bonnethead](bonnethead.md) | low | weak |  |  |  |
-| Inshore and flats | [Common snook](common_snook.md) | medium | strong | yes |  | #33 |
+| Inshore and flats | [Common snook](common_snook.md) | medium | strong | yes |  | #151, #33 |
 | Inshore and flats | [Florida pompano](florida_pompano.md) | medium | moderate | yes |  |  |
 | Inshore and flats | [Gafftopsail catfish](gafftopsail_catfish.md) | low | limited |  |  |  |
 | Inshore and flats | [Gulf flounder](gulf_flounder.md) | low | moderate | yes |  | #33 |
-| Inshore and flats | [Gulf kingfish (whiting)](gulf_kingfish.md) | low | weak |  |  |  |
+| Inshore and flats | [Gulf kingfish (whiting)](gulf_kingfish.md) | low | weak |  |  | #151 |
 | Inshore and flats | [Hardhead catfish](hardhead_catfish.md) | low | limited |  |  |  |
 | Inshore and flats | [Ladyfish](ladyfish.md) | low | weak | yes |  |  |
 | Inshore and flats | [Northern kingfish](northern_kingfish.md) | low | weak |  |  |  |
@@ -132,12 +132,12 @@ Project files are the project's shared folder, outside this repo.
 | Inshore and flats | [Pigfish](pigfish.md) | low | moderate |  |  |  |
 | Inshore and flats | [Pinfish](pinfish.md) | medium | moderate |  |  |  |
 | Inshore and flats | [Red drum (redfish)](red_drum.md) | medium | moderate | yes |  | #33 |
-| Inshore and flats | [Sand seatrout (white trout)](sand_seatrout.md) | low | weak |  |  |  |
+| Inshore and flats | [Sand seatrout (white trout)](sand_seatrout.md) | low | weak |  |  | #151 |
 | Inshore and flats | [Sheepshead](sheepshead.md) | medium | weak | yes |  | #33 |
-| Inshore and flats | [Silver perch](silver_perch.md) | low | limited |  |  |  |
-| Inshore and flats | [Southern flounder](southern_flounder.md) | low | weak | yes |  |  |
-| Inshore and flats | [Southern kingfish (whiting)](southern_kingfish.md) | low | weak |  |  |  |
-| Inshore and flats | [Spot](spot.md) | low | weak |  |  |  |
+| Inshore and flats | [Silver perch](silver_perch.md) | low | limited |  |  | #151 |
+| Inshore and flats | [Southern flounder](southern_flounder.md) | low | weak | yes |  | #151 |
+| Inshore and flats | [Southern kingfish (whiting)](southern_kingfish.md) | low | weak |  |  | #151 |
+| Inshore and flats | [Spot](spot.md) | low | weak |  |  | #151 |
 | Inshore and flats | [Spotted seatrout](spotted_seatrout.md) | medium | moderate | yes |  |  |
 | Inshore and flats | [Striped mullet](striped_mullet.md) | low | weak |  |  |  |
 | Inshore and flats | [Tarpon](tarpon.md) | medium | strong | yes |  |  |
