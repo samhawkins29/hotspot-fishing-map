@@ -68,7 +68,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/tripprep-engine.js`: builds the gear rundown
 - `js/dayplan.js`: Plan my trip, step 2, My day
 - `js/dayplan-engine.js`: order, hours and miles of the day
-- `js/boat.js`: cruising speed and range check
+- `js/boat.js`: the boat: length, lowest side, engines, cruising speed and range check
 - `js/longtrip.js`: Long trip page
 - `js/longtrip-engine.js`: its fuel math
 - `js/ramps.js`: Best ramp, the sheet
@@ -88,7 +88,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 ### On the water
 
 - `js/onwater.js`: ties the on-the-water tools together
-- `js/today.js`: Weather and tides, and the daily line
+- `js/today.js`: Weather and tides, your boat, and the daily line
 - `js/forecast.js`: reads the marine forecast and makes the go / no-go call
 - `js/goto.js`: Go To
 - `js/mob.js`: man overboard and anchor alarm

@@ -2,7 +2,7 @@
 // share link round trip, Go To math against measure.js / geo.js, anchor drift trigger.
 // node dev/onwater-check.mjs
 import { readFileSync } from 'node:fs';
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine } from '../js/forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, boatLine, feet, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine } from '../js/forecast.js';
 import { encodeShare, decodeShare, sharedGPX, MAX_SHARE_POINTS } from '../js/share.js';
 import { navTo, etaMin, fmtEta, fmtXte, brg3 } from '../js/goto.js';
 import { anchorCheck, FT_PER_NM } from '../js/mob.js';
@@ -235,6 +235,38 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   b = buoyTempText(data, 30.2, -80.6, map(70.4), now, 112);
   ok(/At that buoy, the satellite map reads 4 °F warmer/.test(b.warn), 'a map that is off at the buoy still warns');
   ok(!buoyTempText(data, 30.2, -80.6, map(null), now, 112).warn, 'no map reading at the buoy: no warning');
+}
+
+{
+  // the call for your boat: Coast Guard formula, normal and odd big seas, steep waves, wind by size
+  const P = (t) => [{ name: 'Saturday', text: t }], go = (l, s, t, more = {}) => goCall({ periods: P(t), user: { lengthFt: l, sideIn: s }, ...more });
+  const near = 'Northeast winds 10 to 15 knots. Seas 3 to 4 feet, occasionally to 5 feet. Wave Detail: Northeast 4 feet at 7 seconds.';
+  const far = 'Northeast winds 10 to 15 knots. Seas 3 to 5 feet, occasionally to 6 feet. Wave Detail: Northeast 4 feet at 8 seconds.';
+  ok(Math.abs(boatLine(28, 28) - 5.1333) < 0.001 && feet(boatLine(33, 28)) === '5.6' && feet(boatLine(20, 12)) === '3', 'the boat number: length / 10 + lowest side');
+  const want = [[17, 18, 'stay', 'stay'], [24.75, 25, 'think', 'stay'], [28, 28, 'go', 'think'], [32.17, 28, 'go', 'think']];
+  for (const [l, s, a, b] of want) ok(go(l, s, near).level === a && go(l, s, far).level === b, `${l} ft boat on Dec 26: ${a} inside 20 miles, ${b} past it (what Samuel approved)`);
+  ok(goCall({ periods: P(near) }).level === 'think' && goCall({ periods: P(far) }).level === 'stay', 'no boat added: the same call as before');
+  ok(goCall({ periods: P(far), user: { lengthFt: 28, sideIn: null } }).level === 'stay', 'only a length: the boat is not used');
+  ok(go(20, 12, 'N winds 5 kt. Seas 3 ft.').level === 'stay', 'seas right at the number: Stay in');
+  const steep = go(28, 28, 'N winds 10 kt. Seas 3 to 5 feet, occasionally to 6 feet. Wave Detail: North 5 feet at 5 seconds.');
+  ok(steep.level === 'stay' && /steep/.test(steep.reason), `odd big waves that are steep: Stay in (${steep.reason})`);
+  const st = go(40, 36, 'N winds 10 kt. Seas 3 to 4 feet. Wave Detail: North 4 feet at 4 seconds and east 2 feet at 9 seconds.');
+  ok(st.level === 'think' && /4 ft at 4 seconds/.test(st.reason), `steep waves are never a Go (${st.reason})`);
+  ok(parsePeriod('Seas 3 ft. Wave Detail: North 3 feet at 4 seconds.').steep === null && parsePeriod('Seas 5 ft, dominant period 5 seconds.').steep.ft === 5, 'steep only when the seconds are no more than the feet');
+  ok(go(40, 36, 'N winds 10 kt. Seas 4 to 6 ft.').level === 'think' && go(28, 40, 'N winds 10 kt. Seas 5 ft.').level === 'think' && go(24, 40, 'N winds 10 kt. Seas 4 ft.').level === 'think', 'over the Go seas for its size, under its number: Think twice');
+  ok(go(24, 30, 'N winds 21 kt. Seas 1 ft.').level === 'stay' && go(25, 30, 'N winds 21 kt. Seas 1 ft.').level === 'think' && go(25, 30, 'N winds 26 kt. Seas 1 ft.').level === 'stay', 'wind: over 20 kt under 25 ft, over 25 kt from 25 ft');
+  ok(go(60, 70, 'N winds 5 kt. Seas 1 ft.', { alerts: [{ event: 'Small Craft Advisory' }] }).level === 'stay' && go(60, 70, 'N winds 5 kt. Seas 1 ft. Small Craft Advisory in effect.').level === 'stay', 'a small craft advisory beats any boat');
+  ok(go(60, 70, 'N winds 5 kt. Seas 1 ft.', { alertsKnown: false }).level === 'think' && go(60, 70, 'N winds 5 kt. Seas 1 ft.', { ageH: 20 }).level === 'think' && go(60, 70, 'N winds 5 kt. Seas 1 ft. Dense fog.').level === 'think' && go(60, 70, 'N winds 5 kt. Showers.').level === 'think', 'old forecast, no alert check, fog, unread text: never Go for a big boat either');
+  ok(go(28, 28, 'N winds 10 kt. Seas 2 ft.', { buoy: { seasFt: 5.4 } }).level === 'stay', 'the buoy counts as normal seas');
+  ok(go(28, 28, 'N winds 10 kt. Occasional seas to 6 ft.').level === 'stay', 'only an "occasional" number: it counts in full');
+  // found by an independent check, Dec 25
+  ok(go(26, 24, 'North winds 10 to 15 knots. Bay waters rough.').level === 'think' && go(32, 40, 'North winds 10 to 15 knots. Bay waters very rough.').level === 'stay', 'rough bay waters: a bigger boat gets no more room');
+  ok(go(30, 40, 'Northwest winds 20 to 25 knots with frequent gusts to gale force. Seas 3 to 5 feet.').level === 'stay', 'gusts "to gale force": Stay in');
+  ok(go(30, 30, 'N winds 10 kt. Seas 4 feet. Dominant period 4 to 5 seconds.').level === 'think', 'a period given as a range: the short end counts');
+  ok(go(28, 28, near).reason === "Seas to 4 ft, at times 5, wind to 15 kt. Your boat's limit is 5.1 ft." && /gusts 25/.test(go(30, 30, 'N winds 10 kt, gusts to 25 kt. Seas 2 ft.').reason), 'a Go says the odd big waves and the gusts');
+  const both = goCall({ n: 2, periods: [...P('N winds 10 kt. Seas 3 ft. Wave Detail: North 3 feet at 3 seconds.'), ...P(far)], user: { lengthFt: 28, sideIn: 28 } });
+  ok(both.level === 'think', 'steep waves in one period do not make another period\'s odd waves count');
+  ok(limits({ lengthFt: 28, sideIn: 28, goSeas: 6, goWind: 25 }).goSeas === 4 && limits({ lengthFt: 28, sideIn: 28, goSeas: 6, goWind: 25 }).goWind === 15 && limits({ lengthFt: 28, sideIn: 28, goSeas: 2 }).goSeas === 2, 'numbers set by hand can only make the boat\'s call stricter');
 }
 
 console.log(`\n${n - fails}/${n} passed`);

@@ -24,6 +24,7 @@ import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
 import { dayLabel, sourceLine } from './forecast.js';
+import { limits as callLimits, feet } from './forecast.js';
 import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, dayCall } from './dayplan-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -303,7 +304,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   function weatherHTML() {
     const t = getTrip(), w = weather(t.date), call = dayCall(w);
     let h = '';
-    if (call) h += `<div class="td-call td-${call.level}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;
+    if (call) h += `<div class="td-call td-${call.level}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div><p class="small">${esc(boatLineText())}</p>`;
     // an alert the call already names is not said twice
     for (const a of new Set(w.flatMap((x) => (x.alerts || []).map((q) => q.event)))) if (!call?.reason.includes(a)) h += `<p class="td-alert">⚠ <b>${esc(a)}</b></p>`;
     const seen = new Set(), zones = [];
@@ -326,6 +327,11 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (chips) h += `<div class="dp-days" role="group" aria-label="Move the day">${chips}</div>`;
     if (zones.length) h += seeMore('wx', zones.length > 1 ? 'Wind and seas, near and far' : 'Wind and seas', zones.join(''));
     return `<section class="tp-fish"><h3>Wind and seas</h3>${h}<p class="small muted">A rough guide from the NWS forecast. You're the captain: read the full forecast and look at the water.</p></section>`;
+  }
+  /** Whose numbers the call goes by. The boat is typed in on Weather and tides, only there. */
+  function boatLineText() {
+    const L = callLimits(limits());
+    return L.line ? `For your ${L.lengthFt} ft boat: limit ${feet(L.line)} ft.` : 'Same numbers for every boat until you add yours in Plan > Weather and tides.';
   }
   function rangeHTML() {
     const b = plan.boat, slot = '<div id="tp-longtrip"></div>';
