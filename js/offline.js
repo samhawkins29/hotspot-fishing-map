@@ -146,7 +146,7 @@ export const ONLINE_ONLY = [
   'Source links to FWC, NOAA and other websites',
 ];
 
-export function initOffline({ map, getManifest = () => null, beforeOpen = () => {}, sharpFiles = () => null, sharpRefresh = () => {} } = {}) {
+export function initOffline({ map, getManifest = () => null, isOpening = () => false, beforeOpen = () => {}, sharpFiles = () => null, sharpRefresh = () => {} } = {}) {
   // ---------- keep saved data from being cleared ----------
   navigator.storage?.persist?.().catch(() => {});
 
@@ -167,6 +167,15 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     });
     return satSaving;
   }
+  // The rest of the pack is about 20 MB the first time. It gives way to the person: nothing new is started while the app
+  // is still opening, or while the map is moving or was touched in the last moment. Never held up for over a minute.
+  let touched = 0;
+  for (const ev of ['pointerdown', 'wheel', 'keydown']) window.addEventListener(ev, () => { touched = Date.now(); }, { passive: true, capture: true });
+  const HOLD_MS = 60000, CALM_MS = 1500;
+  const calm = async () => {
+    const until = Date.now() + HOLD_MS;
+    while (Date.now() < until && (isOpening() || map.isMoving() || Date.now() - touched < CALM_MS)) await new Promise((r) => { setTimeout(r, 300); });
+  };
   let warming = null, warmAgain = false;
   async function warm({ force = false } = {}) {
     // e.g. the satellite list arrived mid-way: save those files now (the pack waits for them), and run once more after
@@ -174,7 +183,10 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     if (!hasCaches() || !online() || !navigator.serviceWorker?.controller) return null;
     warming = (async () => {
       const sat = await saveSat(force);
-      const missing = async (u) => !(await caches.match(abs(u), { ignoreSearch: true }).catch(() => null));
+      if (!force) await calm();
+      // one list of what is saved, instead of asking for 900 files one by one
+      const saved = new Set((await (await caches.open('data-v1')).keys()).map((q) => q.url.split('?')[0]));
+      const missing = (u) => !saved.has(abs(u));
       // index files tell us which guides and inshore tiles exist
       const list = [...PACK_STATIC];
       const idx = async (u, f) => { try { const r = await fetch(u); if (r.ok) list.push(...f(await r.json())); } catch { /* next time */ } };
@@ -183,9 +195,9 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       await idx('data/bathy/index.json', (j) => (j.tiles || []).map((t) => `data/bathy/${t.f}`));
       await idx('data/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/relief/${f}`));
       const todo = [];
-      for (const u of new Set(list)) if (force || await missing(u)) todo.push(u);
+      for (const u of new Set(list)) if (force || missing(u)) todo.push(u);
       let ok = 0;
-      await poolRun(todo, async (u) => { await satSaving; if (await fetchOK(u)) ok++; }, { parallel: 3 });
+      await poolRun(todo, async (u) => { await satSaving; if (!force) await calm(); if (await fetchOK(u)) ok++; }, { parallel: 3 });
       await satSaving;
       await updateAreas();
       await pruneSat(getManifest());

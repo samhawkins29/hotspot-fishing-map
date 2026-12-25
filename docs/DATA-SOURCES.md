@@ -71,7 +71,7 @@ read it directly. Instead of a proxy server:
    `python3 -I tools/sst_breaks.py sst_latest.bin --age sst_latest_age.bin --manifest manifest.json --depth .`
    Then `tools/fetch_ocean.py` adds `currents_*.json` and `height_*.json` for today and the next two days ([CURRENTS.md](CURRENTS.md)). NOAA runs that model once a day, so other builds reuse the last build's files.
 4. If a product fails, `tools/pull_previous_sat.py` restores it from the live site, or from the copy of the last build kept in the GitHub Actions cache (`.sat_cache`), so the app never loses a layer. The app labels old images "out of date" with their date.
-5. The site is deployed to GitHub Pages. `data/sat/` is gitignored and only exists in the deployed site.
+5. `tools/data_files.py` lists a fingerprint of every data file in `data/files.json`, so devices download only what changed ([OFFLINE.md](OFFLINE.md), "Only what changed"). It must run after everything that writes to `_site/data`. The site is deployed to GitHub Pages. `data/sat/` is gitignored and only exists in the deployed site.
 6. The app reads `manifest.json` on open and when it comes back online, colorizes grids in the browser and reprojects them
    to Web Mercator so they line up with the chart.
 
