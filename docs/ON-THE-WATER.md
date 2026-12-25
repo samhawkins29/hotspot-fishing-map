@@ -34,7 +34,10 @@ The card shows the call, warnings, the next three forecast periods, buoy, tide a
     If you raise the go numbers for a bigger boat, the stay-in numbers stay at least 2 ft / 5 kt above them.
   - **Think twice**: anything in between, any other marine alert (for example dense fog), or "small craft should
     exercise caution" in the forecast.
-  - Seas use the highest number the period gives, including "occasionally to N ft". Bay zones give "light chop",
+  - **Storms and fog** in the forecast text: thunderstorms that are likely, numerous or severe, waterspouts, dense fog, or visibility of a mile or less
+    make it at most Think twice. A chance of storms, or patchy fog, leaves the call alone and is said in the reason.
+  - Seas use the highest number of feet in any sentence about seas or waves, however it is worded ("2 to 3 feet, then 5 to
+    7 feet after midnight", "except 4 to 6 ft in the Gulf Stream"), including "occasionally to N ft". Bay zones give "light chop",
     "choppy" and so on instead of feet; those count as about 1, 3 ft and so on for the call.
 - **Marine forecast**: the NWS zone the map center is in (point-in-outline), or the nearest zone within 80 nm.
   Every period NWS writes (through about day 5) as one line each with its date (wind, gusts, seas, wave period), and
@@ -98,7 +101,8 @@ line from where you started to the spot. Within 0.1 nm it beeps and turns green 
 after you've been more than 0.2 nm away, and re-arms if you leave again. Big red **Stop**.
 
 While it runs it keeps the screen on and turns GPS on if it was off; Stop puts both back the way they were (GPS
-goes back off only if Go To turned it on). A Go To in progress survives a reload. Math: great-circle distance and
+goes back off only if Go To turned it on). If no new position comes for 20 seconds it beeps, fades the numbers and says
+how long GPS has been gone and not to steer by them; it clears itself on the next position. A Go To in progress survives a reload. Math: great-circle distance and
 initial bearing from `js/geo.js` (same as Measure), cross-track from the standard spherical formula.
 
 ## Man overboard

@@ -11,6 +11,10 @@ in data/hotspot-rules.json.
             (FWC defers to federal HMS rules)
   noaa      names to look up in the NOAA seasonal-closure tables ({'atlantic': [...], 'gulf': [...]})
   hms       key into HMS_CURATED below (federal Atlantic HMS limits)
+  yearly    True when the agency sets the season again every year though the page gives plain dates: after
+            this year's dates the app says "not announced" instead of repeating them
+  terms     {coast: [text, url]} what you must have before you may keep one while it is open (our words, from that page)
+  federal_closed  True when the page says all federal waters are closed in words the season reader can't see
   words     extra words that identify this fish in FWC executive orders and NOAA bulletins
 """
 import re
@@ -53,6 +57,10 @@ SPECIES = {
     'lemon_shark': {'page': 'sharks', 'kind': 'shark', 'shark': 'lemon', 'hms': 'shark_other'},
     # ---- snappers ----
     'red_snapper': {'page': 'snappers', 'match': r'\|\s*red\s*\|', 'noaa': {'atlantic': ['Red Snapper'], 'gulf': ['Red Snapper']},
+                    'yearly': True, 'terms': {'atlantic': [
+                        'Atlantic side: only on a trip you declared in FWC\'s Atlantic Red Snapper Reporting System before leaving the dock, '
+                        'with a copy of the Exempted Fishing Permit aboard. If you did not declare the trip, you may not keep red snapper.',
+                        FWC_BASE + 'atlantic-red-snapper/']},
                     'extra_links': [['FWC Atlantic red snapper season', FWC_BASE + 'atlantic-red-snapper/']]},
     'vermilion_snapper': {'page': 'snappers', 'match': r'\|\s*vermilion', 'noaa': {'gulf': ['Vermilion Snapper']}, 'words': ['beeliner']},
     'gray_snapper': {'page': 'snappers', 'match': r'\|\s*gray', 'noaa': {'gulf': ['Gray Snapper']}, 'words': ['mangrove snapper']},
@@ -64,7 +72,7 @@ SPECIES = {
     'queen_snapper': {'page': 'snappers', 'match': r'\|[^|]*\bqueen\b', 'noaa': {'gulf': ['Mid-water snapper']}},
     'blackfin_snapper': {'page': 'snappers', 'match': r'\|[^|]*\bblackfin\b', 'noaa': {'gulf': ['Mid-water snapper']}},
     # ---- groupers and other reef fish ----
-    'gag': {'page': 'groupers', 'match': r'\|\s*gag\s*\|', 'noaa': {'atlantic': ['Gag'], 'gulf': ['Gag']}},
+    'gag': {'yearly': True, 'page': 'groupers', 'match': r'\|\s*gag\s*\|', 'noaa': {'atlantic': ['Gag'], 'gulf': ['Gag']}},
     'red_grouper': {'page': 'groupers', 'match': r'\|\s*red\s*\|', 'noaa': {'atlantic': ['Red Grouper'], 'gulf': ['Red Grouper']}},
     'black_grouper': {'page': 'groupers', 'match': r'\|\s*black\s*\|', 'noaa': {'atlantic': ['Black Grouper'], 'gulf': ['Shallow-water grouper']}},
     'scamp': {'page': 'groupers', 'match': r'\|\s*scamp\s*\|', 'noaa': {'atlantic': ['Scamp'], 'gulf': ['Shallow-water grouper']}},
@@ -73,7 +81,9 @@ SPECIES = {
     'rock_hind': {'page': 'groupers', 'match': r'rock hind', 'noaa': {'atlantic': ['Shallow Water Grouper']}},
     'snowy_grouper': {'page': 'groupers', 'match': r'\|\s*snowy\s*\|', 'noaa': {'atlantic': ['Snowy Grouper'], 'gulf': ['Deep water grouper']}},
     'yellowedge_grouper': {'page': 'groupers', 'match': r'yellowedge', 'noaa': {'gulf': ['Deep water grouper']}},
-    'goliath_grouper': {'page': 'goliath', 'match': r'goliath harvest program', 'noaa': {'gulf': ['Goliath Grouper']},
+    'goliath_grouper': {'page': 'goliath', 'match': r'goliath harvest program', 'noaa': {'gulf': ['Goliath Grouper']}, 'federal_closed': True,
+                        'terms': {'atlantic': ['Only with an FWC goliath permit and tag, won in a yearly lottery. Everyone else must release goliath right away.', FWC_BASE + 'goliath/'],
+                                  'gulf': ['Only with an FWC goliath permit and tag, won in a yearly lottery. Everyone else must release goliath right away.', FWC_BASE + 'goliath/']},
                         'note': 'Harvest only with an FWC goliath permit and tag (a yearly lottery). Everyone else must release goliath right away.'},
     'greater_amberjack': {'page': 'amberjack', 'match': r'greater amberjack', 'noaa': {'atlantic': ['Greater Amberjack'], 'gulf': ['Greater Amberjack']}},
     'banded_rudderfish': {'page': 'amberjack', 'match': r'banded rudderfish', 'noaa': {'gulf': ['Jacks Complex']}},
@@ -166,12 +176,14 @@ HMS_CURATED = {
 GULF_REGIONS = re.compile(r'panhandle|big bend|tampa bay|sarasota|charlotte harbor|southwest', re.I)
 ATL_REGIONS = re.compile(r'northeast|indian river|southeast', re.I)
 
+# Every FWC region an app region touches. With a point, js/fishrules.js picks the one region the point is in
+# (fwcRegion, same lines as FWC's pages); without one it shows them all and only says "open" when they agree.
 REGION_COAST = {
     'NE': ('atlantic', ['Northeast Region']),
     'ECF': ('atlantic', ['Indian River Lagoon Region', 'Northeast Region']),
-    'SE': ('atlantic', ['Southeast Region']),
+    'SE': ('atlantic', ['Southeast Region', 'Indian River Lagoon Region']),
     'KEYS': ('atlantic', ['Southwest Region']),
-    'SW': ('gulf', ['Southwest Region', 'Charlotte Harbor Region']),
-    'BIGBEND': ('gulf', ['Big Bend Region', 'Tampa Bay Region']),
+    'SW': ('gulf', ['Tampa Bay Region', 'Sarasota Bay Region', 'Charlotte Harbor Region', 'Southwest Region']),
+    'BIGBEND': ('gulf', ['Big Bend Region', 'Panhandle Region']),
     'PAN': ('gulf', ['Panhandle Region']),
 }

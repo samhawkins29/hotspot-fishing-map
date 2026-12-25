@@ -37,7 +37,7 @@ function rigHTML(kb, id) {
 }
 
 /**
- * f: { id, name, score, cls, pill, conf, region, month, warn, why, limiting, reg } and the folded parts { spot, how, where, food } (HTML).
+ * f: { id, name, score, cls, pill, conf, region, lon, lat, month, warn, why, limiting, reg } and the folded parts { spot, how, where, food } (HTML).
  * cold: leave the fish alone, so no advice in view. kb: loadTackle().
  */
 export function fishCardHTML(f, { guide, kb, cold = false }) {
@@ -45,12 +45,12 @@ export function fishCardHTML(f, { guide, kb, cold = false }) {
   const spot = (f.why && !cold ? `<p>${esc(cap(f.why))}</p>` : '') + (f.limiting ? `<p><strong>Holding it back:</strong> ${esc(f.limiting)}.</p>` : '') + (f.spot || '');
   const guideBtn = FISH_GUIDES[f.id] ? `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[f.id]}">Full ${esc(f.name.toLowerCase())} guide ›</button></p>` : '';
   return `<div class="hs-card hs-${esc(f.cls.replace(' ', '-'))}">
-    <div class="hs-chips"><h3>${esc(f.name)}: ${f.score}/100</h3> <span class="hs-badge">${esc(cap(f.cls))}</span> ${f.pill} ${rulesChip(f.id, f.region, { onlyStop: true })} <span class="hs-conf">${esc(f.conf)} confidence</span></div>
+    <div class="hs-chips"><h3>${esc(f.name)}: ${f.score}/100</h3> <span class="hs-badge">${esc(cap(f.cls))}</span> ${f.pill} ${rulesChip(f.id, f, { onlyStop: true })} <span class="hs-conf">${esc(f.conf)} confidence</span></div>
     ${f.warn || ''}
     ${why ? `<p><strong>Why here:</strong> ${esc(cap(why))}</p>` : ''}${look ? `<p><strong>Look for:</strong> ${esc(look)}</p>` : ''}${tip ? `<p><strong>How:</strong> ${esc(tip)}</p>` : ''}
     ${cold ? '' : rigHTML(kb, f.id)}
     ${f.reg ? `<p class="hs-reg">${esc(f.reg)}</p>` : ''}
-    ${rulesFold(f.id, f.region)}
+    ${rulesFold(f.id, f)}
     ${moreHTML('See more', moreHTML('Why this spot', spot, { sub: true, open: true }) + moreHTML('How to catch it', (f.how || '') + guideBtn, { sub: true })
     + moreHTML('Season and where to look', f.where, { sub: true }) + moreHTML('What it eats', f.food, { sub: true }), { cls: 'hs-more-fish' })}
   </div>`;
