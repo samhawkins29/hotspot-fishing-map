@@ -662,19 +662,19 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   const extras = capExtras((1 + (lb ? lb.bonus : 0) * ledgeK) * modK);
   const peak = sp.peak?.[env.region] ?? 1;
   // the lowest limit wins (js/score-scale.js); a boost or good neighbors can't lift a spot past it
-  let cap = Math.floor(sp.sourceMax), capBy = 'source';
-  const limit = (m, why) => { if (Math.floor(m + 1e-9) < cap) { cap = Math.floor(m + 1e-9); capBy = why; } }; // whole points, as shown
+  let cap = Math.floor(sp.sourceMax), capKind = 'source', capKey = '';
+  const limit = (m, kind, k) => { const c = Math.floor(m + 1e-9); if (c < cap) { cap = c; capKind = kind; capKey = k; } }; // whole points, as shown
   // fish caught here outweigh a weak guess about the bottom, by the same share as in the score
   for (const k of sp.main) {
-    if (how[k]) limit(how[k] === 'unseen' ? UNSEEN_MAX : OLD_MAX, `${how[k]}:${k}`);
+    if (how[k]) limit(how[k] === 'unseen' ? UNSEEN_MAX : OLD_MAX, how[k], k);
     const v = k === 'struct' ? sp.struct.floor + (1 - sp.struct.floor) * so.kOne : S_[k];
-    if (Number.isFinite(v)) limit(weakestMax(v ** (1 - sure)), k);
+    if (Number.isFinite(v)) limit(weakestMax(sure > 0 ? v ** (1 - sure) : v), k, '');
   }
-  for (const k of sp.minor) if (how[k] || S_[k] < MINOR_MIN) limit(OLD_MAX, `minor:${k}`);
-  if (sp.wide) limit(WIDE_MAX, 'wide');
+  for (const k of sp.minor) if (how[k] || S_[k] < MINOR_MIN) limit(OLD_MAX, 'minor', k);
+  if (sp.wide) limit(WIDE_MAX, 'wide', '');
   if (sp.group === 'reef_bottom') {
-    if (caught && caught.trust >= SURVEY_CONF_TRUST) limit(catchMax(caught.rate), 'catch');
-    else limit(UNPROVEN_MAX, 'unproven');
+    if (caught && caught.trust >= SURVEY_CONF_TRUST) limit(catchMax(caught.rate), 'catch', '');
+    else limit(UNPROVEN_MAX, 'unproven', '');
   }
   // the season, a penalty (red tide, upwelling) and cold-kill water take their share after the limit, so they always show
   const lift = 100 * Math.max(1, extras), take = seasonW * gateLethal * Math.min(1, extras);
@@ -697,7 +697,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (caught && caught.trust >= SURVEY_CONF_TRUST) conf = Math.max(conf, 1); // real catches nearby: at least medium
   if (!detail) return { score, conf, fine };
-  return { score, fine, conf, cap, capBy, take, how, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, fine, conf, cap, capBy: capKey ? `${capKind}:${capKey}` : capKind, take, how, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none

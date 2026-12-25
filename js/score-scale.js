@@ -29,17 +29,21 @@ export const isOld = (date, now = Date.now()) => !(now - Date.parse(`${date}T23:
 /** A reef nobody surveyed, a fish the surveys can't tell us about, or too few visits. On held-back catches these reefs did no better than the usual. */
 export const UNPROVEN_MAX = 84;
 
-const line = (x, pts) => {
-  if (!(x > pts[0][0])) return pts[0][1];
-  for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
-  return pts[pts.length - 1][1];
+// straight lines between points, set up once: these run for every fish on every square of the map
+const curve = (...pts) => {
+  const X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), n = pts.length;
+  return (x) => {
+    if (!(x > X[0])) return Y[0];
+    for (let i = 1; i < n; i++) if (x <= X[i]) return Y[i - 1] + (Y[i] - Y[i - 1]) * (x - X[i - 1]) / (X[i] - X[i - 1]);
+    return Y[n - 1];
+  };
 };
 /** Highest score with a main factor this good (0..1): 90 needs 0.9, "very good" just over half. */
-export const weakestMax = (v) => line(v, [[0, 40], [0.2, 59], [0.5, 74], [0.9, PRIME], [1, TOP_SCORE]]);
+export const weakestMax = curve([0, 40], [0.2, 59], [0.5, 74], [0.9, PRIME], [1, TOP_SCORE]);
 /** Highest score when this share (0..1) of what is scored rests on good cited sources. */
-export const sourceMax = (share) => line(share, [[0, 74], [0.5, 85], [0.75, PRIME], [1, TOP_SCORE]]);
+export const sourceMax = curve([0, 74], [0.5, 85], [0.75, PRIME], [1, TOP_SCORE]);
 /** Highest score where survey crews worked: catch rate next to the area's best tenth of reefs (0..1). */
-export const catchMax = (rate) => line(rate, [[0, 59], [0.5, 79], [0.9, PRIME], [1, TOP_SCORE]]);
+export const catchMax = curve([0, 59], [0.5, 79], [0.9, PRIME], [1, TOP_SCORE]);
 
 /** Hold a score under its limit. Ranking values are squeezed, not cut, so spots at the same limit keep their order. */
 export const holdScore = (s, max) => Math.min(Math.round(s), Math.floor(max + 1e-9));
