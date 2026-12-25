@@ -2,7 +2,7 @@
 // the water on screen. Then which rules apply where, the official pages, new notices, and the rest under "See more".
 // Limits come only from data/fish-rules.json (js/fishrules.js). The confirm line always shows, never folded.
 //
-// initRulesSheet({ fetchJSON, species(), region(), onMap() }) -> { open() }
+// initRulesSheet({ fetchJSON, species(), water(), onMap() }) -> { open() }
 import { fishRulesReady, fishRulesData, rulesBlock, rulesNotices, disclaimerHTML } from './fishrules.js';
 import { moreHTML } from './more.js';
 
@@ -12,13 +12,13 @@ const linkRow = (l) => `<a class="rl-link" href="${esc(l.url)}" target="_blank" 
 const PLAIN = 'Check current FWC rules for state waters and NOAA Fisheries rules for federal waters before you fish.';
 const NOTICES_FIRST = 2;
 
-export function initRulesSheet({ fetchJSON, species, region, onMap }) {
+export function initRulesSheet({ fetchJSON, species, water, onMap }) {
   const sheet = document.getElementById('rules-sheet'), body = document.getElementById('rules-body');
   let picked = null; // fish chosen in the box, for this visit
 
   function fishBlock() {
     const out = body.querySelector('#rules-fish-out');
-    out.innerHTML = picked ? rulesBlock(picked, region()) : '';
+    out.innerHTML = picked ? rulesBlock(picked, water()) : '';
     body.querySelector('#rules-short').hidden = !!picked; // the fish's own rules end with the same line
   }
   // the fish list comes with the hot spots, which can load after this sheet is opened on a slow start

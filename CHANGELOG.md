@@ -25,6 +25,17 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 9:35 PM — Safety back-check: seasons turn over on the day, redfish in the lagoon, a more careful Go call ([#143](https://github.com/samhawkins29/hotspot-fishing-map/pull/143))
+
+- **What:** (1) Redfish from New Smyrna Beach to the Martin / Palm Beach line show **catch and release only**, as FWC says; the app said open, keep 1. Redfish, snook and trout now use the FWC region the spot is really in, which also fixes trout around Apalachicola (3 a day, closed in February; the app said 5, open all year) and Stuart. (2) Seasons open and close on their date by themselves, with no signal too, and cards say "Closes Jan 1". A trip planned for later goes by that day's season. (3) Atlantic red snapper and goliath no longer say plain "Open now": the card says what you must have first. (4) The Go call reads every sea height in the forecast ("2 to 3 feet, then 5 to 7 feet after midnight" was read as 3), and says Think twice for likely or severe thunderstorms and dense fog. (5) Go To says when GPS has stopped, instead of freezing on the last distance. (6) The float plan gives the time of an old position and warns when the times don't make sense. (7) Two captain tips no longer say a descending device or venting tool is required in Gulf federal waters; that rule ended in January 2026. The rules job also no longer stops on leap years. New `dev/season-dates-check.mjs` and `dev/season-reader-check.py`. SW v115-screens-1.
+- **Also:** The Go call in Plan my trip gives the highest seas of every stop. With a stop past 20 miles it could still quote the near water's ("to 8 ft" for a Sunday forecast at up to 10 out there). "At times to 6 ft" now marks the odd big sea, and every call says it is the National Weather Service's and when it was issued. Samuel asked where "seas to 6 feet" came from.
+- **Why:** Samuel (Dec 24, voice): "make sure we're back checking back checks". Each of these could get someone fined or hurt. On January 1, 12 seasons close, and the job that updates them has been running between 10:43 AM and 2:51 PM.
+
+### 9:26 PM — Yellowfin far off Canaveral ([#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136))
+
+- **What:** pick yellowfin and the deep water from Ponce Inlet to Fort Pierce now gets a low score, marked **Uncommon here**, starting at 1,000 ft of water (about 35 to 45 miles out). It was blank before. It shows which water holds them, not which spot in it is best. Jacksonville and southeast Florida stay blank. The trolling route on Auto no longer runs 93 miles from Mayport for them: when all the good water is over 60 miles from Mayport, it starts from the closest inlet. New `dev/yellowfin-catch-check.mjs`, `tools/yellowfin_2026_12/`. SW v116-yellowfin-1.
+- **Why:** NOAA longline boats had a yellowfin on about 6 in 10 sets in that water in 1999-2005, catches held back for testing, against about 2 in 10 closer in. The same test off Jacksonville did not hold up. Samuel picked "Ponce to Fort Pierce only" on Dec 24. Only 8 of 9,750 offshore trips interviewed there caught one, so the score is capped low.
+
 ### 9:25 PM — Gulf Stream no longer goes missing off Jacksonville ([#142](https://github.com/samhawkins29/hotspot-fishing-map/pull/142))
 
 - **What:** On days NOAA's satellite currents lose the Gulf Stream off north Florida, the layer is drawn from NOAA's ocean model instead, the same one the Currents layer uses. The tapped card says when that is so.

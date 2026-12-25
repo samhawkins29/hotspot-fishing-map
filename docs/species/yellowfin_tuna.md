@@ -13,7 +13,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 600-6000 ft, found in 300-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+- The app: best in 600-6000 ft, found in 300-25000 ft; ECF best in 2000-6000 ft, found in 1000-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
 
 ### Water temperature
 
@@ -115,7 +115,10 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Where and when in Florida
 - PAN: the app gives a spring bump (Mar-May 0.6); the Gulf model data are from Mar-Jun [teo_block2010]. No Florida monthly data.
-- All other regions: flat low weights (0.2-0.35), estimates.
+- ECF (Ponce Inlet to Fort Pierce), 2026-12-25: shown as "Uncommon here" past 1,000 ft. In NOAA's longline logbooks 1992-2005 a yellowfin was on about half the sets past 2,000 ft and 1 in 6 inside 1,000 ft [noaa_longline_log]. The score picks the right water, not the best spot in it. No month shape: June to October looked better in some years, not enough to rank.
+- Day boats rarely get there: 8 of 9,750 offshore trips NOAA interviewed in ECF (2015-2025) caught one, and 6 of the 20 that were after them [mrip].
+- NE: tried the same way and left blank. On held-back sets the score was no better than a coin flip (0.47, 133 sets), and the 1,000 ft line is 66 nm from Mayport.
+- All other regions: flat low weights (0.2-0.5), estimates.
 
 ### Spawning
 - Not covered by any source read this round.
@@ -150,6 +153,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Offshore blue water (zones: offshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 300 / 600-6000 / 25000; confidence low |
+| Depth in ECF | 1000 / 2000-6000 / 25000 |
 | Water temp °F (min / best / max) | 68 / 75.2-84.2 / 87.8; cold kill -; confidence low |
 | Weights | sst 0.25, front 0.3, chl 0.1, depth 0.25, slope 0.1 |
 | Temperature breaks | weight 0.3, warm side, floor 0.35 |
@@ -171,14 +175,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
 | BIGBEND | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | PAN | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 |
 
-NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
+NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0, front 0.95, chlorophyll 0, slope 0.9.
 
@@ -205,7 +209,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 
 **Rules note:** Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.
 
-**Rules-file sources:** [hoolihan2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf); [utmsi_yellowfin2024](https://utmsi.utexas.edu/following-the-flow-study-identifies-the-best-habitat-for-yellowfin-tuna/); [aoml2016](https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419)
+**Rules-file sources:** [noaa_longline_log](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40); [hoolihan2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf); [utmsi_yellowfin2024](https://utmsi.utexas.edu/following-the-flow-study-identifies-the-best-habitat-for-yellowfin-tuna/); [aoml2016](https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419)
 
 ## Changes made to this fish
 
@@ -213,6 +217,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 - 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Panhandle Dec-Feb season 0.6 -> 0.3. Why: it painted ~27k cells of deep Gulf; December reports show only sporadic FAD fish.
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.25, 'front': 0.3, 'chl': 0.1, 'depth': 0.25, 'slope': 0.1, 'struct': 0}; depth {'min': 600, 'opt_min': 1000, 'opt_max': 20000, 'max': 25000} -> {'min': 300, 'opt_min': 600, 'opt_max': 6000, 'max': 25000}; slope set; front floor 0.35
+- 2026-12-25 [#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136) **(PR open, not live yet)**: ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick.
 
 ## Where the data lives
 
