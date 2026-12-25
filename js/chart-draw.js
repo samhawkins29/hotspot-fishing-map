@@ -180,7 +180,7 @@ export function chartLayers(theme = 'day', off = []) {
   add(OVER, 'contour', 'line', 'line', { filter: SHOWN, layout: { 'line-join': 'round' }, paint: { 'line-color': k.contour, 'line-opacity': ZOOM(5, 0.45, 9, 0.8), 'line-width': ZOOM(5, 0.4 * k.w, 11, ['case', MAIN, 1.1 * k.w, 0.7 * k.w], 15, ['case', MAIN, 1.6 * k.w, 1 * k.w]) } });
   add(OVER, 'channel', 'line', 'water', { minzoom: 10, filter: C(['drgare']), paint: { 'line-color': k.channel, 'line-opacity': ZOOM(10, 0.45, 14, 0.75), 'line-width': ZOOM(10, 0.6 * k.w, 14, 1.2 * k.w), 'line-dasharray': [5, 2.5] } });
   const SOFT = ['any', has('CATCOA', ['marshy shore', 'mangrove']), C(['rivers_l'])];
-  add(OVER, 'shore', 'line', 'shore', { filter: only(C(['coalne', 'lndare_l', 'rivers_l', 'causwy_l', 'dykcon_l'])), layout: { 'line-join': 'round' },
+  add(OVER, 'shore', 'line', 'shore', { filter: only(C(['coalne', 'lndare_l', 'rivers_l', 'causwy_l', 'dykcon_l'])),
     paint: { 'line-color': k.shore, 'line-opacity': ['case', SOFT, 0.4, 0.9], 'line-width': ZOOM(5, 0.4 * k.w, 10, 0.8 * k.w, 15, 1.4 * k.w) } });
   add(OVER, 'shorework', 'line', 'shore', { minzoom: 11, filter: only(C(['slcons_l', 'ponton_l', 'morfac_l', 'berths_l', 'damcon_l', 'gatcon_l', 'oilbar', 'watfal_l'])), paint: { 'line-color': k.shore, 'line-width': ZOOM(11, 0.9 * k.w, 15, 2.2 * k.w) } });
   add(OVER, 'bridge', 'line', 'shore', { minzoom: 9, filter: only(C(['bridge_l'])), paint: { 'line-color': k.built, 'line-width': ZOOM(9, 1.4 * k.w, 15, 5 * k.w) } });
