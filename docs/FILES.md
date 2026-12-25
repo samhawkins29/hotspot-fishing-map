@@ -53,6 +53,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/score-scale.js`: how high a score can go, and the bands (fair, good, very good, prime)
 - `js/topspots.js`: Top spots list
 - `js/fishrank.js`: Fish to target now, the sheet
+- `js/fish-water.js`: the one line that says you're in the wrong water for a fish
 - `js/fishrank-engine.js`: Fish to target now, the ranking
 - `js/fishcard.js`: the fish part of the tap card
 - `js/fishguide.js`: where, when and what to look for on the fish card
@@ -164,6 +165,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/florida-waters.json`: built, our water temperatures by month
 - `data/reef-survey.json`: built, survey catches per cell
 - `data/salinity-zones.json`: built, fresh, mixed and salty water in bays and rivers
+- `data/fish-best-water.json`: built, which side of the state waters line boats catch each fish on, and lines written by hand for wahoo and cobia
 - `data/fish-waters.json`: built, bay and beach fish not scored past state waters, by area, and why
 - `data/reef-fill.json`: built, points on mapped reef
 - `data/angler-odds.json`: built, how often boats after a fish caught one
@@ -287,7 +289,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/advice_check_2026_12/`: Dec 25 re-read of the sourced fish advice, what was wrong and why (applied once)
 - `tools/captain_tests_2026_12/`: captains' claims tested on real catches
 - `tools/salinity_2026_12/`: builds `data/salinity-zones.json`
-- `tools/fish_waters_2026_12/`: builds `data/fish-waters.json` from dock interviews and trawl nets
+- `tools/fish_waters_2026_12/`: builds `data/fish-waters.json` from dock interviews and trawl nets, and `data/fish-best-water.json` (`best_water.py`)
 - `tools/catch_records_2026_12/`: catches by month, longliners and lagoon nets
 - `tools/food_web_2026_12/`: builds the survey catches
 - `tools/gulf_reef_2026_12/`: Gulf cameras and reef fish depths

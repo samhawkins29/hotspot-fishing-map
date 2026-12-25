@@ -18,6 +18,23 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 7:12 AM — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
+
+- **What:** When clouds hide at least half the water, the label at the top reads, for example, "Water temp about 20 h old · clouds". Tap it and one line says why: the satellite looks every hour but can't read water temp through clouds, so cloudy spots keep an older temp until it clears. A tapped spot under cloud now says "cloudy, temp from 27 h ago" instead of "read 27 h ago", because some of those temps are NASA's daily cloud-free estimate, not a direct reading. On a phone the label stays short ("Temp ~20 h"); the line is one tap away. No data or scores changed.
+- **Why:** Samuel (Dec 25, voice) asked why the temperature map was so old and if it was clouds, and to tell people so. It was: at 5 AM NOAA's separate cloud map called only 5% of our water clear, and none of it off Jacksonville. Updates were running about hourly. The daily polar satellite files, missing from our source since Dec 16, were tried from NOAA's other server and would not have made this map noticeably fresher.
+
+### 7:06 AM — Plan my trip says when a run is too short for a fish ([#159](https://github.com/samhawkins29/hotspot-fishing-map/pull/159))
+
+- **What:** Step 1 has a new choice, **How far will you run?** It starts on any distance. Pick 10 miles from Mayport with wahoo and it says wahoo isn't realistic there, how far the nearest fair
+  water and the best water are, and which open fish do fit. The reason is under See more. The app also stops picking a fish for you in water where boats hardly catch it.
+- **Why:** Samuel (Dec 25, voice): "if they hit plan, hey, I want to fish for wahoo within 20 minutes of the beach, it's just not going to happen in Jacksonville. You've got to go out farther."
+- **Evidence:** NOAA dock interviews 2015-2025, NOAA longline observers, captains and sourced depths. 74 fish can get a line, 31 can't yet. No score changed.
+
+### 7:10 AM — Depths follow NOAA's chart every week, and the position box warns of wrecks ([#158](https://github.com/samhawkins29/hotspot-fishing-map/pull/158))
+
+- **What:** The depth lines, tapped depths and charted dangers are rebuilt every Sunday with the sharp chart. The new ones are compared with last week's and refused when a lot is missing or water got deeper, so a bad NOAA download can't replace good depths. With GPS on, the position box gets a yellow line when a charted wreck, rock, obstruction or fish haven within about 200 yards stands higher than the depth shown, such as "Wreck 60 yd · 2 ft over it". With no signal right after an update, the app uses last week's depth, and where only an average is saved the box says "avg".
+- **Why:** Samuel wants the data to stay current. The new depths (#150, #155) were from one download on Dec 25, and the position box could say 80 ft beside an obstruction with 2 ft over it.
+
 ### 6:35 AM — Hot spot scores are harder to earn, and clearly better spots go first ([#156](https://github.com/samhawkins29/hotspot-fishing-map/pull/156))
 
 - **What:** Nothing scores over **95** any more, and the **90s are rare**: about 1 in 12,000 colored squares on the December map instead of 1 in 160. A score in the 90s (new top band, **Prime**) needs every main thing to be right at that exact spot. The weakest one holds the score down. A reef no survey crew has worked stops at 84. Missing satellite readings hold a spot to 74, old ones and weak sources also hold it down. The card says what is holding a spot back. **Best score first:** Top spots, Fish to target now, Best ramp and the day plan put a clearly better score first however long the run. Scores within 3 points are marked **about equal**, and there the shorter run goes first: on real catches a gap that small made no clear difference, and 7 points or more did. The trolling route no longer marks water down for being far from port. When nothing in view is very good, Top spots says so. New `js/score-scale.js`, `dev/score-scale-check.mjs`.
@@ -48,6 +65,13 @@ Move each one into its date below, with the merge time, when it merges.
 
 - **What:** The sharp chart downloads only the pieces on screen first, and the rest quietly once the map is still. On a simulated slow phone with weak signal, Mayport is complete in 2.9 seconds instead of 8.9, Miami in 3.0 instead of 6.1. What you look at is still saved for offline. A cut-off or wrong answer is thrown away and asked for again, and a wrong file (seen on a test server only: a wifi login page) is not saved as chart when you look at a place. Nothing on the chart is left out: all 347,221 pieces come out exactly as they were.
 - **Why:** Samuel (Dec 24), about the NOAA picture chart on the phone: "Rendering is slow", and "Lasting fix". The big chart files had to arrive whole before anything showed, though a phone screen needs about a tenth of them. Not tried on a real phone yet.
+
+## 2026-12-25
+
+### 6:05 AM — Bay and beach fish no longer show far offshore ([#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152))
+
+- **What:** Southern flounder, croaker, black drum, sand seatrout, silver perch, spot, whiting, snook and bonefish get no hot spots past state waters (9 miles on the Gulf side, 3 on the Atlantic) in areas where boats out there don't catch them. Most of it was off southwest Florida. Nothing changes closer in, and no other fish changes. A new automatic check goes through every fish on every change and fails if one shows far offshore where boats and survey nets don't catch it.
+- **Why:** After cobia turned up in the St. Johns, Samuel asked where every fish really lives. The app knew which fish are bay fish, but the score never used it: croaker rated up to 82 far off southwest Florida, where 3 of 12,206 boats caught one. Details: [docs/SCORING.md](docs/SCORING.md#bay-and-beach-fish-far-offshore).
 
 ## 2026-12-24
 

@@ -329,11 +329,13 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       <div class="tp-row tp-when">
         <label class="tp-field"><span>Day</span><input type="date" class="vw-name tp-date" value="${esc(trip.date)}" min="${esc(iso(new Date()))}"></label>
         <label class="tp-field"><span>Leaving from</span><select class="vw-name tp-from">${INLETS.map((i) => `<option value="${esc(i.id)}"${i.id === planner.inlet().id ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}</select></label>
+        ${planner.runHTML()}
       </div>
       <div class="rp-scope tp-kinds" role="group" aria-label="Kind of trip">${kinds.map(([id, k]) => `<button type="button" data-tp-kind="${esc(id)}" aria-pressed="${trip.kind === id}">${esc(k.label)}</button>`).join('')}</div>
       <h3 class="tp-h">Your fish</h3>
       ${picking ? '<p class="rp-busy">Checking the water for the best fish…</p>' : mine ? `<div class="rp-fishes tp-mine">${mine}</div>` : ''}
       ${pickNote && !picking ? `<p class="small tp-picknote" role="status">${esc(pickNote)}</p>` : ''}
+      ${picking ? '' : planner.shortRunHTML(fitsRun())}
       ${picking ? '' : leftOutHTML()}
       ${trip.auto ? '' : '<button type="button" class="dp-link" data-tp-pick>Pick good fish for me</button>'}
       <p class="small muted tp-hint">Tap to add or take off, up to ${MAX_FISH}. <span class="tp-dot tp-dot-peak"></span> peak <span class="tp-dot tp-dot-fair"></span> fair <span class="tp-dot tp-dot-off"></span> slow this month here.</p>
@@ -374,6 +376,13 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (near.key === nearKey() || sheet.hidden) return;
     if (!hs) { setTimeout(findLeftOut, 1000); return; }
     rankHere(hs).then(() => { if (!sheet.hidden && tab === 'fish' && !picking) render(); }).catch((e) => console.warn('fish left out', e));
+  }
+  /** Good fish inside the run you picked, any kind, open to keep as far as we know: up to four to tap. */
+  function fitsRun() {
+    if (near.key !== nearKey() || !kb) return [];
+    const rows = near.rows.filter((r) => r.season >= 0.4 && kb.species[r.id] && !trip.fish.includes(r.id) && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id]
+      && !planner.wrongFor(r.id, r) && !['closed', 'check'].includes(keepOn(r.id, r, trip.date).state));
+    return orderFish(rows).open.slice(0, 4).map((r) => chip({ id: r.id, name: fishName(r.id), season: r.season }));
   }
   const fishName = (id) => (rules.species.find((s) => s.id === id)?.common_name || id).replace(/\s*\(.*\)$/, '');
   /** In season and in reach, but closed or with terms on that day, so we never pick it for you. */
@@ -418,7 +427,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       if (my !== pickSeq) return;
       for (const r of ranked) r.odds = anglerOdds(odds, r.region, r.id, month());
       const rows = orderFish(ranked.filter((r) => r.season >= 0.4 && kb.species[r.id]
-        && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id] && !['closed', 'check'].includes(keepOn(r.id, r, trip.date).state))).open;
+        && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id] && !planner.wrongFor(r.id, r) && !['closed', 'check'].includes(keepOn(r.id, r, trip.date).state))).open;
       const of = (test, n) => rows.filter(test).slice(0, n).map((r) => r.id);
       const group = (g) => (r) => r.group === g;
       const big = trip.kind === 'offshore' ? of((r) => hs.isTrolled(r.id) && r.group === 'offshore_pelagic', 1) : [];
@@ -553,6 +562,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     },
   });
   sheet.addEventListener('change', (e) => {
+    if ('dpRun' in e.target.dataset && planner.change(e)) { refresh(); return; }
     if (planner.change(e)) { if (e.target.dataset.dpBoat && trip.auto && trip.picked !== pickKey()) pickForMe(); return; }
     if (e.target.classList.contains('tp-date')) { trip.date = e.target.value || tomorrow(); refresh(); }
     if (e.target.classList.contains('tp-from')) { pickInlet(e.target.value); }

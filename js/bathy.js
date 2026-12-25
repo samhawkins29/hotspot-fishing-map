@@ -45,9 +45,30 @@ async function unpack(res, w) {
 
 const getTile = (f, w) => fetch(BASE + f).then((res) => { if (!res.ok) throw new Error(`${f}: ${res.status}`); return unpack(res, w); });
 
+/**
+ * The cut for the chart. It gets a new name most weeks, so the one asked for can be gone from the site (the app stayed open) or not
+ * saved yet (no signal): then the one the site has now, or last time's from this device. Either is far better than the bare average.
+ */
+async function getCut(f, own, key, w) {
+  try { return await getTile(f, w); } catch { /* look for another */ }
+  try {
+    const j = await (await fetch(BASE + 'index.json')).json(), now = byPlace(j.safe || []).get(key);
+    if (now && now !== f && byPlace(j.tiles).get(key) === own) return await getTile(now, w);
+  } catch { /* no signal */ }
+  try {
+    const names = (await (await caches.open('data-v1')).keys()).map((q) => q.url.split('/').pop());
+    // a cut only fits the averages it was made for: with two sets of those saved, there is no telling which
+    if (names.some((n) => n.startsWith(`b_${key}_`) && n !== own)) return null;
+    const last = names.filter((n) => n.startsWith(`s_${key}_`)).pop();
+    if (last) return await getTile(last, w);
+  } catch { /* nothing saved */ }
+  return null;
+}
+
 /** Both sets of depths in one tile: { avg, safe }. safe is null when only the cut for the chart could not be loaded. */
-async function bothDepths(f, cut, w) {
-  const [avg, less] = await Promise.all([f ? getTile(f, w) : new Uint16Array(w * w).fill(index.deep), cut ? getTile(cut, w).catch(() => null) : 0]);
+async function bothDepths(f, cut, key, w) {
+  const [avg, less] = await Promise.all([f ? getTile(f, w) : new Uint16Array(w * w).fill(index.deep), cut ? getCut(cut, f, key, w) : 0]);
+  if (!less && less !== 0) failedAt.set(cut, Date.now());
   if (!f && !less) throw new Error(`${cut}: not loaded`);
   return { avg, safe: less === 0 ? avg : less && avg.map((v, i) => v - less[i]) }; // wraps at 65,536, as tools/cap_depths.py packs it
 }
@@ -59,10 +80,11 @@ async function tile(r, c) {
   if (!f) return null;
   if (tooSoon(f)) throw new Error(`${f}: waiting to retry`);
   let t = tiles.get(key);
+  if (t?.d && !t.d.safe && !tooSoon(cut)) t = null; // only the average so far: ask for the cut again
   if (t) tiles.delete(key);
   else {
     t = { d: null };
-    t.p = bothDepths(own, cut, ix.cells + 2)
+    t.p = bothDepths(own, cut, key, ix.cells + 2)
       .then((d) => (t.d = d)).catch((e) => { if (tiles.get(key) === t) tiles.delete(key); failedAt.set(f, Date.now()); throw e; });
   }
   tiles.set(key, t);
@@ -122,15 +144,20 @@ export async function depthFine(lon, lat) {
   return { ft, avg: ft, fine: false, held: false, steep: false };
 }
 
-/** Depth right now for the position box: the depth held to the chart when its tile is loaded (asks for it when not), else the coarse grid. */
+/**
+ * { ft, held } right now, for the position box and My spots: the depth held to the chart when its tile is loaded (asks for it when not).
+ * held is false when ft is only an average, which can be well over the chart: say so wherever ft is shown.
+ */
 export function depthNow(lon, lat) {
   if (!index) loadIndex().catch(() => {});
   else {
     const [r, c] = at(lon, lat), t = tiles.get(`${r}_${c}`);
-    if (t?.d) { const v = read(t.d, r, c, lon, lat); if (v) return v.ft; }
+    if (t?.d && !t.d.safe) tile(r, c).catch(() => {}); // asks again for the cut now and then
+    if (t?.d) { const v = read(t.d, r, c, lon, lat); if (v) return { ft: v.ft, held: v.held }; }
     else if (!t) tile(r, c).catch(() => {});
   }
-  return depthAt(lon, lat);
+  const ft = depthAt(lon, lat);
+  return { ft, held: ft > 1200 }; // no fine tiles out there, and no chart depth that matters to a boat
 }
 
 // ---------------------------------------------------------------------------

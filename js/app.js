@@ -5,7 +5,7 @@ import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
-import { dangerHTML } from './dangers.js';
+import { dangerHTML, dangerNow } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { initRulesSheet } from './rules-sheet.js';
@@ -478,7 +478,7 @@ map.on('load', async () => {
   sat.renderAgeBadge($('#sat-badge'));
   gpx = initGPX(map, { onShow: () => panel?.updateItem('gpx', { on: true }) });
   spots = initSpots({
-    map, gpx, getMyPosition: () => myPosition, depthAt: depthNow,
+    map, gpx, getMyPosition: () => myPosition, depthNow,
     beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(spots); },
     show: (p) => { const w = gpx.getWaypoints().find((x) => x.uid === p.uid); goToPlace({ lon: p.lon, lat: p.lat, zoom: 11, wpt: w }); },
     toast: (t) => onWater?.toast(t),
@@ -1856,12 +1856,13 @@ function onFix(pos) {
 
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
-  const d = depthNow(lon, lat);
-  // position box: latitude and longitude on their own lines, then speed, heading and depth
+  const { ft: d, held } = depthNow(lon, lat), danger = dangerNow({ lon, lat }, d, accuracy);
+  // position box: latitude and longitude on their own lines, then speed, heading and depth, then a charted wreck or rock that stands above that depth
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
-    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
+    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ${held ? '' : 'avg '}~${d} ft` : ''}</span>` +
+    (danger ? `<span class="ro-danger">⚠ ${esc(danger)}</span>` : '');
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
   lastMotion = { kn, hdg: showHdg };
   for (const fn of fixListeners) { try { fn(myPosition); } catch (err) { console.error(err); } }
@@ -1957,9 +1958,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   // Dec 2026 check against divers in under 40 ft, typically 3 ft off, the chart's areas 7 ft.)
   const useChart = chartFt != null && !(depth && (fineDepth || depth >= 40));
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
-  // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
+  // Under clouds a spot keeps an older clear reading, or the daily cloud-free blend: say so, so it doesn't read like the top label is wrong
   const old = v?.sstAgeH != null ? fmtAgeH(v.sstAgeH).replace(' old', ' ago') : '', cloudy = v?.sstFilled && v.sstAgeH >= 1;
-  const sstAge = cloudy ? `cloudy here, last clear reading ${old}` : v?.sstAgeH != null ? fmtAgeH(v.sstAgeH) : '';
+  const sstAge = cloudy ? `cloudy here, temp from ${old}` : v?.sstAgeH != null ? fmtAgeH(v.sstAgeH) : '';
   const sstOff = map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
     ? 'No satellite reading for this spot (clouds, land or data not loaded)' : 'No reading (water temp not loaded yet)';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
@@ -1970,7 +1971,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
   // the depth shown is never more than NOAA's chart; the average is what the bottom around it is like
   const avgTxt = fineDepth && depth && avgDepth - depth > 3 ? `~${avgDepth.toLocaleString()} ft` : '';
-  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : '';
+  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
@@ -1978,7 +1979,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   let html = `<div class="sc-head">${title ? `<h3>${esc(title)}</h3><p>${where}</p>` : `<h3 class="sc-pos">${where}</h3>`}${away ? `<p>${away}</p>` : ''}</div>
     <dl class="kv sc-facts">
       ${fact('Depth', ftTxt, depthSub)}
-      ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, read ${old}` : sstAge) : 'no reading')}
+      ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, temp from ${old}` : sstAge) : 'no reading')}
       ${btm ? fact('Bottom temp', `~${Math.round(btm.f)} °F`, btm.old ? `${Math.round(btm.ageH / 24)} days old` : 'NOAA model') : ''}
     </dl>
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;
