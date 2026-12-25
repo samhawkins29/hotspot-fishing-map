@@ -166,7 +166,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 40 / 70-220 / 400; confidence medium |
 | Depth in ECF | 40 / 60-135 / 300 |
 | Depth in KEYS | 5 / 30-220 / 400 |
@@ -190,7 +190,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| NE | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 | 0.8 | 0.7 | 0.6 |
 | ECF | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
@@ -198,7 +198,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
+NE: peak Sep, Oct; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.9, front 0, chlorophyll 0, slope 0.
 
@@ -209,7 +209,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/1
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 80-200 ft of water.
 - **structure:** Sticks close to artificial reefs, ledges, hard bottom, rock piles, sunken ships and steel reefs; spots near mapped structure score higher.
-- **season:** On offshore hard bottom year-round.
+- **season:** On offshore hard bottom year-round; off NE Florida anglers do best September and October.
 
 **Forage:**
 - all year: bivalves (natural reefs), barnacles (artificial reefs), crabs, sea urchins, sand dollars, shrimp, worms, snails
@@ -232,6 +232,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/1
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 70-220 -> 60-135 ft; Keys from 5 ft, best from 30 ft (was hidden under 40 ft). Why: SERFS traps; Keys divers saw good-sized fish on shallow reefs the app hid.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.62 -> 0.67. Helps only on reefs with a survey close by. Depth, season and other values unchanged. Not used off NE (it got worse, 0.47 -> 0.40) or east-central Florida: tagged triggerfish often switch reefs.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): No change. Note: traps rarely caught them in bottom water under 68 F, best near 81 F (SEDAR41-DW11). The app has no bottom temperature.
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131) **(PR open, not live yet)**: NE season: Jan 0.8 -> 0.5, Feb 0.8 -> 0.5, Mar 0.8 -> 0.55, Apr 0.8 -> 0.55, May 0.8 -> 0.55, Jun 0.8 -> 0.55, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Nov 0.8 -> 0.65, Dec 0.8 -> 0.55. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 

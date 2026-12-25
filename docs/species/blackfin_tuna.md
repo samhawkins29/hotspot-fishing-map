@@ -204,12 +204,12 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 0.6 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| KEYS | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 1 | 1 | 0.9 | 0.7 | 0.6 |
 | SW | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 |
 | PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Aug, Sep, Oct; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.
 
@@ -220,7 +220,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Most often found in about 150-1500 ft of water.
 - **structure:** Often feeds around ledges, hard bottom, sunken ships and wrecks, so nearby structure adds a little.
-- **season:** Year-round off SE Florida and the Keys with a May-Jun spawning peak; year-round at the Gulf Stream edge farther north, best spring to fall.
+- **season:** Year-round off SE Florida and the Keys: best August to October in the Keys, with bigger fish in May off SE Florida. Year-round at the Gulf Stream edge farther north, best spring to fall.
 - **slope:** Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher.
 
 **Forage:**
@@ -250,6 +250,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): BACKCHECK fail: pruzinsky2020 does not say where blackfin spawn (puts juveniles farther from the shelf break); removed 'offshore of the shelf break' from spawning.where and dropped pruzinsky2020 from sources. weights {'sst': 0.35, 'front': 0.25, 'chl': 0.15, 'depth': 0.15, 'struct': 0.15} -> {'sst': 0.389, 'front': 0.222, 'chl': 0.167, 'depth': 0.111, 'slope': 0.056, 'struct': 0.056}; depth {'min': 100, 'opt_min': 150, 'opt_max': 800, 'max': 6000} -> {'min': 100, 'opt_min': 150, 'opt_max': 1200, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.6, Jul 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131) **(PR open, not live yet)**: KEYS season: Jan 0.9 -> 0.6, Feb 0.9 -> 0.6, Mar 0.9 -> 0.65, Apr 0.9 -> 0.7, May 1 -> 0.6, Aug 0.9 -> 1, Sep 0.9 -> 1, Nov 0.9 -> 0.65, Dec 0.9 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 

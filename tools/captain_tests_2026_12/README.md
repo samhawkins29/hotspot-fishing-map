@@ -1,12 +1,13 @@
 # Captains' claims against real catches (2026-12-25)
 
 Samuel (Dec 24) asked whether captains' advice makes the hot spots better, tested only on catches from the water each captain fishes.
-**Nothing in the app's scores was changed.**
+The test changed nothing by itself. Samuel then picked the fish whose months to change: see [the last section](#the-months-changed-samuels-pick-2026-12-25).
 
 | File | What it is |
 |---|---|
 | `claims.json` | 165 checks from 110 tips, and the pass rules. Committed before any of them was compared with a catch |
 | `claims-2.json`, `results-2.json` | Round 2: the 91 seminar tips. Run with a final argument `2` |
+| `seasons.py`, `season-changes.json` | The months changed afterwards |
 | `load.py`, `sst.py` | Fetch and pack the data |
 | `run.py` | Runs every check, about a minute. Writes `results.json`, one row per check with the tip id |
 
@@ -182,3 +183,28 @@ Against the app's own best months: better in 3, worse in 3, no clear difference 
 | mike_genoun_yt_sem_pier_first_third | common_snook | SE | months | 0.2 vs 0.7 | 0.35 (0.19 to 0.55) | 0.23 |
 
 The seatrout and snook rows are about where or how to fish in that season. What fails is only that the season is a good one for that fish near the beach.
+
+## The months changed (Samuel's pick, 2026-12-25)
+
+Samuel chose to change the months of the fish where captains beat the app. `seasons.py` works them out from the 2005-2025 interviews (method in the file), `season-changes.json` holds
+old and new values, and `tools/angler_survey_2026_12/apply_seasons.py` puts them in the app. Only the area named changes, and no fish's best value goes up.
+
+Test: months worked out from one set of years, scored on the other. Boats that caught one in the season's four best months, app's old months against new:
+
+| Fish | Area | New best months | 2015-2025 (set from 2005-2014) | 2005-2014 (set from 2015-2025) |
+|---|---|---|---|---|
+| tripletail | off Canaveral, ocean | Nov-Jan | 1.0% to 2.1% | 1.0% to 2.0% |
+| black sea bass | Jacksonville | Nov-Mar | 22.2% to 30.0% | 38.7% to 53.0% |
+| gray triggerfish | Jacksonville | Sep-Oct | 11.3% to 14.6% | 8.5% to 13.5% |
+| blackfin tuna | Keys | Aug-Oct | 12.7% to 17.0% | 7.6% to 11.1% |
+| gag | southwest, past the passes | Nov-Mar | 16.8% to 25.0% | 20.6% to 27.5% |
+| little tunny | southeast | Jun-Aug | 21.1% to 22.0% | 21.1% to 22.5% |
+| snook | southwest | Apr-Jun, Sep-Oct | 18.8% to 20.2% | 9.4% to 10.3% |
+| red drum | southwest | no change | 14.7% | 14.4% |
+
+- **Red drum stayed as it was.** The app already has August to November as best. The dip the rest of the year mostly goes away among boats that were after redfish.
+- **Gag:** the captain's October and November held in the bays, where the fish are mostly small. Past the passes, where the app scores gag, November to March is best, so that is what was set. Keeping them is closed for part of that, and the app's closed season notes still apply.
+- **Tripletail:** the ocean only. In the lagoon they do the opposite, so the inshore map keeps its old months (`season_by_region` in `data/inshore-rules.json`).
+- **Sea bass and triggerfish off Jacksonville:** NOAA trap crews (April to September) caught sea bass as well in late summer as in spring, and triggerfish best in April and May. So sea bass gets one value for April to October and triggerfish one for April to August. The traps are not set in winter, so they can't confirm that winter is better.
+- No month goes under 0.5, so a slow month never hides a fish.
+- This shows what anglers caught, not how many fish were there.
