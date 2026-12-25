@@ -46,7 +46,7 @@ downloaded about 4.6 MB again and waited for it. Now:
   match, or the site has no list, it is network first as before.
 - The list is looked at 3 seconds after the app asks for data, behind the map. Saved files that changed are downloaded then
   and used from the next open. An app update looks at the list first, so new code gets its new data.
-- **Always asked for, never taken the short way:** size, bag and season rules (`ALWAYS_ASK`), and the satellite, wind and
+- **Always asked for, never taken the short way:** closed areas and size, bag and season rules (`ALWAYS_ASK`), and the satellite, wind and
   forecast files.
 - Satellite pictures: the app opens with the set saved on the device and its true age, and the live check that follows
   swaps in the newer one. Files in the new set that are the same as the saved ones are not downloaded again.

@@ -13,7 +13,7 @@
 import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, SURVEY_CARD_NM, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
 import { areaLabel } from './closed-areas.js';
 import { loadDepthGrid } from './depth.js';
-import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
+import { readTwice, renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate } from './closed-seasons.js';
 import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
@@ -69,8 +69,8 @@ export async function initHotspots(map, opts = {}) {
   // the water data takes the longest, so it is asked for first; nothing below waits for it until a score is wanted
   const firstInputs = readInputs();
   const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide] = await Promise.all([
-    fetch(base + 'hotspot-rules.json').then((r) => r.json()),
-    opts.structures || fetch(base + 'structures.json').then((r) => r.json()),
+    readTwice(base + 'hotspot-rules.json', (r) => r.json()),
+    opts.structures || readTwice(base + 'structures.json', (r) => r.json()),
     loadDepthGrid(base), // the copy js/depth.js already reads for tapped depths
     // federal closed areas (MPAs, Oculina, Madison-Swanson...): optional, the map still works without them
     fetch(base + 'closed-areas.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),

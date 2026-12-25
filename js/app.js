@@ -9,7 +9,7 @@ import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from '.
 import { closureFor, cardDate, keepOnDate } from './closed-seasons.js';
 import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
 import { buoyNow, userLimits } from './today.js';
-import { makeLUT, rgba } from './raster.js';
+import { makeLUT, readTwice, rgba } from './raster.js';
 import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
@@ -662,11 +662,7 @@ async function loadData() {
 
 let structureTypes = {};
 
-async function fetchJSON(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  return res.json();
-}
+function fetchJSON(url) { return readTwice(url, (res) => res.json()); }
 
 // A layer file that isn't saved on this device yet (offline or weak signal) says how to fix it.
 function lazyFailText(l) {
