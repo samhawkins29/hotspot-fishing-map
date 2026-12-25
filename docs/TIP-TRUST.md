@@ -108,7 +108,7 @@ are now usable (55 for NE Florida in December). See [expert-tips-research/2026-1
 On Dec 24, 80 tips from nine more Capt. Mike Genoun seminars were added: 430 of 1094 captain tips were usable.
 The same day 76 tips from 18 more Florida videos were added: 462 of 1170 were usable.
 Later on Dec 24, 91 tips from 22 recorded seminars were added: 506 of 1261 were usable.
-That evening 42 tips from tournament winners and podcasts were added: 532 of 1303 are now usable. A checked win counts for only 5 points: winning shows skill, but doesn't prove each tip.
+That evening 42 tips from tournament winners and podcasts were added: 535 of 1303 are now usable. A checked win counts for only 5 points: winning shows skill, but doesn't prove each tip.
 
 ### Grades never change scoring
 
