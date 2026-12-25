@@ -2,7 +2,7 @@
 //
 // initSharpChart(map, maplibregl) -> { show('all' | 'marks' | 'none'), setOff(ids), tapHTML(point), ready(), files(bbox) }
 //   'marks' = lines, dangers, buoys and words without the shading, for use over a satellite photo.
-import { chartSource, chartIndex, filesFor, zoneDetails } from './chart-tilefiles.js';
+import { chartSource, chartIndex, latestIndex, refreshIndex, filesFor, zoneDetails } from './chart-tilefiles.js';
 import { SRC, UNDER, OVER, MARKS, chartLayers, chartLook, addChartSymbols } from './chart-draw.js';
 import { describe } from './chart-explain.js';
 import { getTheme } from './theme.js';
@@ -10,7 +10,7 @@ import { getTheme } from './theme.js';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function initSharpChart(map, maplibregl) {
-  let mode = 'none', off = [], drawn = '', index = null;
+  let mode = 'none', off = [], drawn = '';
 
   function draw() {
     const theme = getTheme(), want = mode === 'none' ? '' : `${theme}|${off}`;
@@ -88,8 +88,10 @@ export function initSharpChart(map, maplibregl) {
     setOff(ids) { off = [...ids]; draw(); },
     tapHTML,
     /** Ready once this is done; fails when the chart can't be had. */
-    async ready() { index = await chartIndex(); },
+    async ready() { await chartIndex(); },
+    /** Ask if the chart was rebuilt since the app was opened. */
+    refresh: refreshIndex,
     /** The chart's files for a box, to save for offline. */
-    files: (bbox) => filesFor(index, bbox),
+    files: (bbox) => filesFor(latestIndex(), bbox),
   };
 }

@@ -1274,7 +1274,7 @@ const tripPrep = initTripPrep({
 // Guides (Plan > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
 // Download this area (Plan) + the offline pack saved in the background + the Offline badge (js/offline.js)
-const offline = initOffline({ map, getManifest: () => sat?.manifest || null, sharpFiles: (box) => (settings.basemap.sharp && sharpChart ? sharpChart.files(box) : null), beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
+const offline = initOffline({ map, getManifest: () => sat?.manifest || null, sharpRefresh: () => sharpChart?.refresh(), sharpFiles: (box) => (settings.basemap.sharp && sharpChart ? sharpChart.files(box) : null), beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Rigs (Plan > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)

@@ -9,7 +9,7 @@ const WIDE = 8, SPLIT = 11, APART = 5; // same numbers as in build_chart.py
 export const CHART_MAXZOOM = 13;
 const KEEP_OPEN = 60; // files kept in memory
 
-let index = null, zones = null;
+let index = null, zones = null, latest = null, asking = null;
 const open = new Map(); // file name -> promise of { head, at, buf }
 
 const abs = (f) => new URL(DIR + f, document.baseURI).href;
@@ -24,8 +24,16 @@ async function gunzip(bytes) {
 
 /** The list of files: { made, newest, zones: [file, bytes], files: { '8-70-104': [hash, bytes, 1 = close-ups inside] } }. */
 export function chartIndex() {
-  index ||= get('index.json').then((r) => r.json()).catch((e) => { index = null; throw e; });
+  index ||= get('index.json').then((r) => r.json()).then((i) => (latest = i)).catch((e) => { index = null; throw e; });
   return index;
+}
+export const latestIndex = () => latest;
+/** The chart is rebuilt weekly and the old files go: an app left open needs the new list. Asks at most once a minute. */
+export function refreshIndex() {
+  asking ||= get('index.json').then((r) => r.json()).then((i) => {
+    if (JSON.stringify(i) !== JSON.stringify(latest)) { latest = i; index = Promise.resolve(i); zones = null; }
+  }).catch(() => {}).finally(() => setTimeout(() => { asking = null; }, 60000));
+  return asking;
 }
 
 /** Name (without hash) of the file that holds tile z/x/y, or null when there is no chart there. */
@@ -56,9 +64,9 @@ function openFile(name) {
   let p = open.get(name);
   if (p) { open.delete(name); open.set(name, p); return p; } // most recently used last
   p = (async () => {
-    const buf = await (await get(name)).arrayBuffer();
+    const res = await get(name), buf = await res.arrayBuffer();
     const len = new DataView(buf).getUint32(0, true);
-    return { buf, at: 4 + len, head: JSON.parse(new TextDecoder().decode(await gunzip(buf.slice(4, 4 + len)))) };
+    return { buf, older: res.headers.has('X-Older-Chart'), at: 4 + len, head: JSON.parse(new TextDecoder().decode(await gunzip(buf.slice(4, 4 + len)))) };
   })();
   open.set(name, p);
   p.catch(() => open.delete(name)); // ask again next time
@@ -67,13 +75,30 @@ function openFile(name) {
 }
 
 async function tile({ url }) {
-  const [z, x, y] = url.split('/').slice(-3).map(Number);
+  const at = url.split('/').slice(-3).map(Number);
+  try { return await readTile(...at); } catch (e) {
+    const was = latest;
+    await refreshIndex();
+    if (latest === was) throw e;
+    return readTile(...at);
+  }
+}
+async function readTile(z, x, y) {
   const { files } = await chartIndex();
   const n = fileFor(files, z, x, y);
   const empty = { data: new ArrayBuffer(0) };
   if (!n) return empty;
-  const f = await openFile(fileName(files, n));
-  const at = f.head[`${z}/${x}/${y}`];
+  const id = `${z}/${x}/${y}`;
+  let f = await openFile(fileName(files, n)).catch((e) => { if (z < SPLIT) throw e; return null; });
+  if (z >= SPLIT && !f?.head[id] && (!f || f.older)) {
+    // Only the piece from before a chart update is saved, and close-ups may have moved between the wide file and their own
+    // since. Look in the other one (sw.js finds it by its place). In neither: an error, so the map keeps the wider zoom
+    // on screen. An empty tile would look like open water.
+    const d = z - (n.startsWith('8-') ? SPLIT : WIDE), other = `${z - d}-${x >> d}-${y >> d}`;
+    f = await openFile(`${other}.00000000.bin`).catch(() => null);
+    if (!f?.head[id]) throw new Error(`${id}: only an older chart is saved, without this piece`);
+  }
+  const at = f.head[id];
   if (!at) return empty;
   return { data: await gunzip(f.buf.slice(f.at + at[0], f.at + at[0] + at[1])) };
 }

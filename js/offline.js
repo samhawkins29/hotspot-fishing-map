@@ -146,7 +146,7 @@ export const ONLINE_ONLY = [
   'Source links to FWC, NOAA and other websites',
 ];
 
-export function initOffline({ map, getManifest = () => null, beforeOpen = () => {}, sharpFiles = () => null } = {}) {
+export function initOffline({ map, getManifest = () => null, beforeOpen = () => {}, sharpFiles = () => null, sharpRefresh = () => {} } = {}) {
   // ---------- keep saved data from being cleared ----------
   navigator.storage?.persist?.().catch(() => {});
 
@@ -197,19 +197,29 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     });
     return warming;
   }
+  const placeOf = (url) => url.replace(/[0-9a-f]{8}\.\w+$/, '');
+  const waitFor = (bytes = 0) => FETCH_WAIT_MS + bytes / 12; // a big sharp chart file (up to 1.6 MB) needs longer: 12 KB a second, 4 at a time on 0.4 Mbit/s
   // Saved sharp chart areas follow NOAA's updates: fetch the files that changed, then drop the ones they replace.
   async function updateAreas() {
     for (const a of loadAreas().filter((x) => x.sharp)) {
+      if (job) return; // a download is running: it saves what is new itself
       const files = sharpFiles(a.bbox);
       if (!files) return;
       try {
         const c = await caches.open(`area-${a.id}`), want = new Set(files.map((f) => f.url));
         const have = new Set((await c.keys()).map((r) => r.url));
         let ok = true;
-        await poolRun(files.filter((f) => !have.has(f.url)), async ({ url }) => {
-          const r = await fetch(url, { cache: 'no-store' }).catch(() => null);
-          if (r?.ok) await c.put(url, r); else ok = false;
-        }, { parallel: 2, stop: () => !ok });
+        try {
+          await poolRun(files.filter((f) => !have.has(f.url)), async ({ url, bytes }) => {
+            const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout?.(waitFor(bytes)) }).catch(() => null);
+            if (r?.ok) await c.put(url, r); else ok = false;
+          }, { parallel: 2, stop: () => !ok });
+        } finally {
+          // what the list says: a place counts as saved with the older piece too, that one still shows
+          const now = (await c.keys()).map((r) => r.url), places = new Set(now.map(placeOf)), saved = new Set(now);
+          if (!loadAreas().some((x) => x.id === a.id)) await caches.delete(`area-${a.id}`); // deleted meanwhile
+          else saveAreas(loadAreas().map((x) => (x.id === a.id ? { ...x, tiles: files.length, missing: files.filter((f) => !places.has(placeOf(f.url))).length, bytes: files.reduce((s, f) => s + (saved.has(f.url) ? f.bytes : 0), 0) || x.bytes } : x)));
+        }
         if (ok) for (const url of have) if (!want.has(url)) await c.delete(url);
       } catch { /* storage full or no signal: the older chart stays */ }
     }
@@ -335,7 +345,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     return `<h4>Downloaded areas</h4><div class="off-areas">${areas.map((a) => `
       <div class="off-area">
         <button type="button" class="off-area-go" data-off-go="${esc(a.id)}"><b>${esc(a.name)}</b>
-          <small>${esc(boxSize(a.bbox))} · ${a.sharp ? 'sharp chart' : `to zoom ${a.zmax}`} · ${esc(mb(a.bytes))} · ${esc(fmtDate(a.at))}${a.missing ? ` · ${a.missing} tiles missing` : ''}</small></button>
+          <small>${esc(boxSize(a.bbox))} · ${a.sharp ? 'sharp chart' : `to zoom ${a.zmax}`} · ${esc(mb(a.bytes))} · ${esc(fmtDate(a.at))}${a.missing ? ` · not complete, ${a.missing} pieces missing` : ''}</small></button>
         <button type="button" class="off-area-del" data-off-del="${esc(a.id)}" aria-label="Delete ${esc(a.name)}">Delete</button>
       </div>`).join('')}</div>`;
   }
@@ -343,7 +353,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
   function render() {
     if (!isOpen()) return;
     const est = estimate();
-    const off = !online();
+    const off = !online(), already = box && sameArea(box, DETAIL[detail]);
     let action;
     if (job) {
       const pct = job.total ? Math.round(job.done / job.total * 100) : 0;
@@ -375,7 +385,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
         <button type="button" class="off-seg" data-off-detail="high" aria-pressed="${detail === 'high'}" ${job ? 'disabled' : ''}>Close-in detail (bigger)</button>
       </div>
       ${lastResult && !job ? `<p class="${/^Saved: /.test(lastResult) ? 'off-done' : 'warn'}" role="status">${esc(lastResult)}</p>` : ''}
-      ${!job && box && sameArea(box, DETAIL[detail]) ? `<p class="small muted">This box is already downloaded (${esc(sameArea(box, DETAIL[detail]).name)}). Download again to refresh it.</p>` : ''}
+      ${!job && already ? `<p class="small muted">${already.missing ? `This box is only partly downloaded (${esc(already.name)}): ${already.missing} pieces are missing. Download again to get them.` : `This box is already downloaded (${esc(already.name)}). Download again to refresh it.`}</p>` : ''}
       ${action}
       ${areasHTML()}
       <details class="off-more"><summary>What needs internet</summary>
@@ -485,28 +495,34 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
   }
   async function download() {
     if (job || !box || !online()) return;
+    await sharpRefresh(); // the app may have been open since before a chart update
+    if (job || !box) return;
     const est = estimate();
     if (!est || est.tooBig) return;
     const template = map.getSource('chart')?.tiles?.[0];
     if (!template || !hasCaches()) return;
+    // the sharp chart for a box that is already there: go on with that one, don't save it all twice
+    const again = est.sharp && sameArea(box, DETAIL[detail]);
+    const jobBox = [...(again ? again.bbox : box)], jobDetail = detail; // the sheet can move on while this runs
+    const id = again ? again.id : String(Date.now());
+    const cacheName = `area-${id}`;
+    const tiles = est.sharp ? sharpFiles(jobBox) : tilesFor(jobBox, AREA_ZMIN, tileZ(jobDetail));
+    const have = new Set(again ? (await (await caches.open(cacheName)).keys()).map((r) => r.url) : []);
+    const need = est.sharp ? est.satBytes + tiles.reduce((s, t) => s + (have.has(t.url) ? 0 : t.bytes), 0) : est.bytes;
     // room on the device?
     try {
       const q = await navigator.storage?.estimate?.();
-      if (q?.quota && q.quota - (q.usage || 0) < est.bytes * 1.2) {
-        lastResult = `Not enough room on this device: this area needs about ${mb(est.bytes)} and about ${mb(Math.max(0, q.quota - (q.usage || 0)))} is free. Delete an area or pick a smaller box.`;
+      if (q?.quota && q.quota - (q.usage || 0) < need * 1.2) {
+        lastResult = `Not enough room on this device: this area needs about ${mb(need)} and about ${mb(Math.max(0, q.quota - (q.usage || 0)))} is free. Delete an area or pick a smaller box.`;
         render(); return;
       }
     } catch { /* no estimate: go ahead */ }
-    const jobBox = [...box], jobDetail = detail; // the sheet can move on while this runs
-    const id = String(Date.now());
-    const cacheName = `area-${id}`;
-    const tiles = est.sharp || tilesFor(jobBox, AREA_ZMIN, tileZ(jobDetail));
     const m = getManifest();
     const extra = (m ? satFiles(m) : []).map((f) => SAT_BASE + f);
     const ctrl = new AbortController();
-    job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, failed: 0, inARow: 0, stop: false, weak: false, full: false, ctrl };
+    job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, saved: 0, failed: 0, inARow: 0, stop: false, weak: false, full: false, ctrl };
     lastResult = '';
-    const signal = () => (AbortSignal.any && AbortSignal.timeout ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(FETCH_WAIT_MS)]) : ctrl.signal);
+    const signal = (bytes) => (AbortSignal.any && AbortSignal.timeout ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(waitFor(bytes))]) : ctrl.signal);
     // too many failures in a row, or nothing downloaded at all after 45 s: the signal is too weak
     const giveUp = () => { job.weak = true; job.stop = true; ctrl.abort(); renderProgress(); };
     const failed = () => { job.failed++; if (++job.inARow >= GIVE_UP_AFTER) giveUp(); };
@@ -516,6 +532,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     const cache = await caches.open(cacheName);
     await poolRun(tiles, async (t) => {
       const url = t.url || tileURL(template, t);
+      if (have.has(url)) { job.saved++; job.bytes += t.bytes; job.done++; return; }
       try {
         // a tile another area already saved: copy it, no download
         let res = await caches.match(url), empty = false;
@@ -528,14 +545,14 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
         if (res && !await isImage(res)) res = null;
         const fromNet = !res;
         if (!res) {
-          res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() });
-          if (!await isImage(res) && !job.stop) res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() }); // one retry
+          res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal(t.bytes) });
+          if (!await isImage(res) && !job.stop) res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal(t.bytes) }); // one retry
         }
         // the chart server sometimes answers 200 with an error page: only keep real pictures
         if (await isImage(res)) {
           const blob = await res.blob();
           await cache.put(url, new Response(blob, { headers: { 'Content-Type': res.headers.get('Content-Type') } }));
-          job.bytes += blob.size;
+          job.bytes += blob.size; job.saved++;
           if (fromNet) { job.netOK = true; job.inARow = 0; }
         } else if (empty) { job.netOK = true; job.failed++; } // the server answered: not a weak signal
         else failed();
@@ -546,7 +563,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       job.done++;
       if (job.done % 4 === 0 || job.done === job.total) renderProgress();
     }, { stop: () => job.stop });
-    const tileBytes = job.bytes, missing = job.total - job.done + job.failed;
+    const tileBytes = job.bytes, missing = tiles.length - job.saved; // also the ones on their way when it stopped
     // all days of water temp and water color, and close-in relief (go through sw.js, which keeps them)
     if (!job.stop) try { extra.push(...reliefFiles((await (await fetch('data/relief/index.json', { signal: signal() })).json()).files, jobBox).map((f) => `data/relief/${f}`)); } catch { /* relief stays at pack detail */ }
     if (!job.stop && extra.length) {
@@ -563,13 +580,14 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     const Name = name.charAt(0).toUpperCase() + name.slice(1);
     const enough = est.sharp ? 1 : 20;
     if (savedTiles < enough) {
-      await caches.delete(cacheName);
+      if (!again) await caches.delete(cacheName);
     } else {
-      const areas = loadAreas();
+      if (again && !missing) { const want = new Set(tiles.map((t) => t.url)); for (const url of have) if (!want.has(url)) await cache.delete(url); } // from before a chart update
+      const areas = loadAreas().filter((a) => a.id !== id);
       areas.unshift({ id, name: Name, bbox: jobBox, zmax: est.sharp ? 17 : DETAIL[jobDetail], ...(est.sharp && { sharp: true }), tiles: tiles.length, bytes: tileBytes, missing, at: Date.now() });
       saveAreas(areas);
     }
-    lastResult = job.full ? 'The device ran out of room. Delete an area or free up space, then try again.'
+    lastResult = job.full ? `The device ran out of room${savedTiles >= enough ? `: ${missing.toLocaleString()} of ${tiles.length.toLocaleString()} chart pieces are missing (what loaded is kept)` : ''}. Delete an area or free up space, then try again.`
       : job.weak ? `The signal is too weak to download right now${savedTiles >= enough ? ' (what loaded is kept)' : ''}. Try again at the dock or at home.`
         : job.stop ? (savedTiles >= enough ? 'Stopped. What loaded is kept.' : 'Stopped.')
           : job.failed || missing ? `Saved, but ${missing.toLocaleString()} chart pieces didn't load. Download again with better signal to fill them in.`
