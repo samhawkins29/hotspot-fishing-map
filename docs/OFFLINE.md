@@ -36,7 +36,7 @@ Size: about 13 KB per plain chart tile (measured Dec 2026), about 31 KB for the 
 
 ## App updates
 
-An update is all or nothing (`saveShell()` in `sw.js`). If even one app file doesn't come after three tries, the browser
+An update is all or nothing (`saveShell()` in `sw.js`). If even one app file doesn't come after three tries of up to a minute each, the browser
 throws the new version away and the tablet keeps the old one, which still works offline; the next open tries again and only
 needs the files that were missing. Saved app files are never swapped one at a time, so old and new code can't mix, and
 opening the app downloads none of them. Until Dec 24, 2026 a missing file was let through and the old copy was deleted: in a

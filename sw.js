@@ -15,6 +15,7 @@ const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (b
 const MAX_IMAGERY_TILES = 3000;
 const NET_WAIT_MS = 3500;   // weak signal: use the saved copy after this long
 const NET_GIVE_UP_MS = 20000; // nothing saved and still no answer: give up so the app can say so
+const SHELL_GIVE_UP_MS = 60000; // an app file in an update that started and then hangs: ask again after this
 const TILE_WAIT_MS = 5000;    // a chart or photo tile that isn't saved: tell the map "not here" after this
 const TILE_GIVE_UP_MS = 60000; // but keep asking this long, and save it for when the map asks again (js/chart-tiles.js)
 const IMAGERY_HOSTS = new Set(['tiles.maps.eox.at', 'imagery.nationalmap.gov', 'gibs.earthdata.nasa.gov']);
@@ -210,7 +211,7 @@ async function saveShell() {
     if (await shell.match(u)) return;
     for (let i = 0; ; i++) {
       // cache: 'reload' skips the browser HTTP cache so an update never installs stale files
-      try { await shell.add(new Request(u, { cache: 'reload' })); return; } catch (e) { if (i === 2) throw e; }
+      try { await shell.add(new Request(u, { cache: 'reload', signal: AbortSignal.timeout?.(SHELL_GIVE_UP_MS) })); return; } catch (e) { if (i === 2) throw e; }
       await new Promise((r) => setTimeout(r, 1000 * (i + 1)));
     }
   };
