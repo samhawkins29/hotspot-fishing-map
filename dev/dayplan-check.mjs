@@ -103,7 +103,7 @@ B.saveBoat({ rangeNm: 'x' }); assert.equal(B.usableNm(), null, 'no number, no an
 ok('range check, reserve taken once, what to cut');
 
 // ---- picking a spot ----
-assert.deepEqual(pickClose([{ score: 90, run: 40 }, { score: 90, run: 32 }, { score: 89, run: 2 }]), { score: 90, run: 32 });
+assert.deepEqual(pickClose([{ score: 90, run: 40 }, { score: 87, run: 12 }, { score: 86, run: 2 }]), { score: 87, run: 12 });
 ok('close calls go to the shorter run');
 
 // ---- weather for the date ----

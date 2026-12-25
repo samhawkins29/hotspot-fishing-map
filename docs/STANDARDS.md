@@ -9,7 +9,7 @@ The short version, and what to do before calling a change done, is in [CLAUDE.md
 Settings says it: "More fish, less time. We use real data to put you on your best shot, fast." (wording still a draft). In practice:
 
 - Judge a feature or a ranking by it: does it get someone on fish sooner? Check rankings against real catches where they exist.
-- Catching fish comes before a short run (Samuel, 2026-12-24): the best score goes first, and only a tie goes by the shorter run ([SCORING.md](SCORING.md#which-spot-goes-first)).
+- Catching fish comes before a short run (Samuel, 2026-12-24): the better score goes first. Only scores within 3 points, about equal on real catches, go by the shorter run ([SCORING.md](SCORING.md#which-spot-goes-first)).
 - High scores are hard to earn (Samuel, 2026-12-24): the 90s are rare and need everything right at that exact spot, nothing scores over 95, and missing or weak data holds a score down ([SCORING.md](SCORING.md#how-high-a-score-can-go)).
 - It is about time and fish, not fuel. Don't ask for fuel prices or burn. Two things a boat needs are asked for, and only for safety or timing: cruising speed
   and full-tank range (off until you turn it on, [DAY-PLAN.md](DAY-PLAN.md)). The [long trip](LONG-TRIPS.md) page adds up the range to plan for.

@@ -48,7 +48,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/inshore.js`: inshore layer and card
 - `js/modifiers.js`: cold snap, red tide, upwelling and other written extras
 - `js/survey.js`: survey catches in the reef fish score
-- `js/close-calls.js`: best score first, a tie goes to the shorter run
+- `js/close-calls.js`: best score first, about equal scores (within 3 points) go to the shorter run
 - `js/score-scale.js`: how high a score can go, and the bands (fair, good, very good, prime)
 - `js/topspots.js`: Top spots list
 - `js/fishrank.js`: Fish to target now, the sheet

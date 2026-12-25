@@ -24,8 +24,8 @@ your inlet is under 60, the sheet says the fish is slow there and lists what is 
    - `exits`: where it reaches open water (water at least ~1 km from land: ocean, Gulf, big bays, wide rivers),
      one per sensible way out. In the app one distance search runs across open water from all good spots at once,
      so a ramp's best spot is min over exits of (ramp to exit + exit to spot).
-3. **Best water first, ties to the shorter run** (see [SCORING.md](SCORING.md#which-spot-goes-first)). Ramps that reach the best score in reach
-   come first, then ramps a point lower, and so on. Among ramps with the same score the shortest run wins. A washdown or a
+3. **Best water first, about equal scores to the shorter run** (see [SCORING.md](SCORING.md#which-spot-goes-first)). Ramps that reach water
+   within 3 points of the best in reach come first, then the next 3 points. Inside a group the shortest run wins. A washdown or a
    better ramp counts as some miles off the run, never as better water.
 
 | Kind of fish | What 1 point of ramp quality is worth | Farthest run | Small-boat ramps |

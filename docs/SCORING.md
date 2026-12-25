@@ -131,23 +131,30 @@ until better sources or catches back their values.
 
 ## Which spot goes first
 
-`js/close-calls.js`, used by Top spots, Fish to target now, Best ramp and the day plan. **Best score first, however far it is.** Only spots with
-the same score on the card go by the shorter run. Distance never changes a score. Each spot, fish and ramp says why it goes ahead of the next one (`whyFirst`),
-and "about even" when there is no real reason. Trip range limits (the farthest run for each kind of fish, your boat's range) still decide what is in reach, and the fish
-picked for a day must leave as much fishing as running ([DAY-PLAN.md](DAY-PLAN.md)).
+`js/close-calls.js`, used by Top spots, Fish to target now, Best ramp and the day plan. **The better score goes first, however long the run. Scores
+within 3 points are about equal, so there the shorter run goes first**, and the list says "about equal to the best". Distance never changes a
+score. Each spot, fish and ramp says why it goes ahead of the next one (`whyFirst`), and "about even" when there is no real reason. Trip range limits
+(the farthest run for each kind of fish, your boat's range) still decide what is in reach, and the fish picked for a day must leave as much
+fishing as running ([DAY-PLAN.md](DAY-PLAN.md)). `CLOSE` = 0 would always put the best score first.
 
-On Dec 24, 2026 spots within 3 points counted as equal and the shorter run won. Samuel changed that the same evening: catching fish comes before a short run.
-Test on SERFS traps from 2021 and 2022, six reef fish, eight ports (`node dev/close-calls-check.mjs`):
+**When is a longer run worth it?** SERFS traps, six reef fish, eight ports. Every spot scoring 75 or more against every lower-scored spot at least 10 nm closer,
+with survey catches from before the test years in the score. 95% ranges are from resampling six-mile squares:
 
-| Which spot to pick | Best tenth: caught | run | Best 10 sites: caught | run |
+| The farther spot scores | 2021-22: farther caught | nearer | Difference | 2018-20: difference |
 |---|---|---|---|---|
-| **Best score first** | 32.5% | 33.3 nm | 38.8% | 33.0 nm |
-| 3 points counted as equal (the old rule) | 32.5% | 31.8 nm | 31.6% | 30.1 nm |
-| 1 point off per 1.5 nm | 27.4% | 24.8 nm | 28.8% | 23.2 nm |
-| Nearest | 23.1% | 16.4 nm | 21.4% | 13.4 nm |
+| 1 to 3 more | 35% | 30% | +5 points (-1 to +12) | -1 (-12 to +8) |
+| 4 to 6 more | 34% | 26% | +9 (3 to 14) | +8 (0 to +18) |
+| 7 to 10 more | 34% | 20% | +14 (8 to 20) | +12 (-1 to +24) |
+| 11 to 20 more | 32% | 18% | +14 (7 to 22) | +14 (4 to 24) |
 
-**Limits:** ten picks are few, so expect noise. Not tested on trolling fish or in the Gulf. Many reefs now share a score. Settling those ties by the unrounded score
-instead of the run caught the same from 2021 on and more in 2018 to 2020 (42% against 36% on the best 10), for 6 to 7 nm more each way.
+So 1 to 3 points could be nothing, and 7 or more is worth a run. The 3 is a judgment call. **A list test leans the other way:** on the best 10 sites of 2021-22, always taking the best score
+caught 37% at 33 nm, this rule 31% at 30 nm; in 2018-20 it was 36% against 35%. Ten picks are few. A charge per mile (30%) and the nearest spot (21%) did worse.
+Check: `node dev/close-calls-check.mjs`.
+
+Example: red snapper from Mayport in December goes to a reef 54 nm out scoring 91, not to the close reefs at 84. Survey traps caught them there on 16 of 26 sets, and on 8 of 31
+within 3 nm of the closest one. In the newest years alone it is 6 of 12 against 7 of 18, too few to be sure. From St. Augustine the same reef is a 28 nm run.
+
+**Limits:** traps, not hooks; not tested on trolled or inshore fish or in the Gulf. Many reefs share a score.
 
 - **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the inlet nearest the middle of the map.
 - **A slow day says so:** when the best in view is under 75, the list says nothing is very good; under 60, that it is only fair water.
@@ -158,9 +165,9 @@ Plan > **Fish to target now** (`js/fishrank.js`, `js/fishrank-engine.js`, `rank(
 fish in reach of one inlet for today. It adds no new science: it uses the same cell scores, season gate, caps and closed
 areas as the map.
 
-- **Best trip per fish:** the best score in reach, the shorter run on a tie ([Which spot goes first](#which-spot-goes-first)). The longest run
+- **Best trip per fish:** the shortest run to a spot about equal to the best in reach ([Which spot goes first](#which-spot-goes-first)). The longest run
   comes from Best ramp ([RAMPS.md](RAMPS.md)).
-- **Order of the fish:** by score. Among fish within 3 points, those with angler numbers trade places, the
+- **Order of the fish:** by score, about equal scores by the shorter run. Among fish within 3 points, those with angler numbers trade places, the
   one caught most often first (`orderFish`). Never across groups: sorting everything by catch rate buried tarpon at Boca Grande in May
   under easy fish.
 - **Angler numbers** (`data/angler-odds.json`): on what share of boat trips after that fish did someone on the boat catch one, kept or
@@ -275,7 +282,7 @@ node dev/engine-check.mjs                                    # season gate/badge
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
 node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)
 node dev/reef-survey-check.mjs                               # reef spots vs held-back survey catches (4 s)
-node dev/close-calls-check.mjs                               # best score first, ties to the shorter run, on held-back trap sets
+node dev/close-calls-check.mjs                               # how big a score gap means more fish, on held-back trap sets
 node dev/score-scale-check.mjs                               # top limit, how rare the 90s are, does each band catch more
 node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal

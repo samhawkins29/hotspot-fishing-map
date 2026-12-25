@@ -80,13 +80,13 @@ for (const id of want) {
     const picks = pickDistinct(r.list, 3);
     console.log(`\n${sp.common} (${sp.group}) ${scope === 'state' ? 'whole state' : 'near ' + near.join(',')}: best water ${r.top ? `${r.top.score} at ${r.top.lat.toFixed(2)},${r.top.lon.toFixed(2)}` : 'none'}  [${ms} ms, ${r.list.length} ramps reach good water]`);
     if (scope === 'near' && r.list.some((c) => distNM(near[0], near[1], c.ramp.lat, c.ramp.lon) > 50)) fail('a ramp far from the start was offered');
-    if (r.list.length && !(r.list[0].group === 0)) fail('first pick does not reach the best water in reach');
+    if (r.list.length && !(r.list[0].group === 0)) fail('first pick is not about equal to the best in reach');
     if (r.best[0]) { const c = r.best[0]; console.log(`  best-water ramp: ${c.ramp.name} (${c.ramp.county}) fish ${c.score} run ${c.run.toFixed(1)} nm ${c.via === 'exit' ? 'via ' + (inletNear(c.exitAt) || 'open water') : '(close by)'}  floor ${r.minSpot}`); }
     for (const c of picks) {
       const R = c.ramp;
       console.log(`  ${String(c.group).padStart(3)}  ${R.name.slice(0, 48).padEnd(48)} ${R.county.padEnd(12)} fish ${c.score} run ${c.run.toFixed(1)} nm ${c.via === 'exit' ? 'via ' + (inletNear(c.exitAt) || 'open water') : '(close by)'}  q${R.q}${c.wash ? ' WASH' : ''}`);
       const P = GROUP_PARAMS[sp.group];
-      if (r.bestReach - c.score > c.group + 1) fail(`${R.name}: ${c.score} is not in group ${c.group} of ${r.bestReach}`);
+      if (r.bestReach - c.score > 3 * (c.group + 1)) fail(`${R.name}: ${c.score} is not in group ${c.group} of ${r.bestReach}`);
       if (c.run > P.maxRun + 1e-6) fail(`${R.name}: run ${c.run} > ${P.maxRun}`);
       if (R.closed) fail(`${R.name}: closed ramp picked`);
       if (R.small && !P.allowSmall) fail(`${R.name}: small-boat ramp picked for ${sp.group}`);

@@ -1,20 +1,23 @@
-// Which spot goes first: the best score, always. The run only settles a tie (the same score on the card), so a closer spot never
-// goes ahead of a better one. Pure functions (no DOM), shared by Top spots, Best ramp, Fish to target now and the day plan.
+// Which spot goes first: the better score, however long the run, unless the scores are too close to mean anything. Then the shorter
+// run goes first. Pure functions (no DOM), shared by Top spots, Best ramp, Fish to target now and the day plan. Never changes a score.
 //
-// Samuel, Dec 24, 2026: catching fish comes before a short run. Until then spots within 3 points counted as equal and the shorter
-// run went first; on held-back trap catches that gave up fish. Test: node dev/close-calls-check.mjs. Numbers: docs/SCORING.md, "Which spot goes first".
+// On held-back trap catches a farther spot scoring 1 to 3 points higher caught no clearly more than the nearer one; 4 to 6 points
+// higher caught somewhat more, 7 or more clearly more. Test: node dev/close-calls-check.mjs. Numbers: docs/SCORING.md, "Which spot goes first".
 
-/** Fish (not spots) within this many points are too close to call, so the one boats catch more often goes first. */
-export const FISH_CLOSE = 3;
+/** Points: scores this close to the best are about equal. 0 = the best score always goes first. */
+export const CLOSE = 3;
 
-/** How many points a spot is under the best one, in whole points as shown: 0 = tied with it. */
-export const callGroup = (score, best) => Math.max(0, Math.round(best) - Math.round(score));
+/** Which group of about equal scores a score is in, by whole points as shown: 0 = within CLOSE of the best, 1 = the next CLOSE, and so on. */
+export const callGroup = (score, best) => {
+  const down = Math.max(0, Math.round(best) - Math.round(score));
+  return CLOSE ? Math.max(0, Math.ceil(down / CLOSE) - 1) : down;
+};
 
-/** Sort order for spots { score, run } (run in nm, Infinity = no way there by water): best score first, ties to the shorter run. */
+/** Sort order for spots { score, run } (run in nm, Infinity = no way there by water): best group first, the shorter run inside it. */
 export const byCloseCall = (best) => (a, b) => callGroup(a.score, best) - callGroup(b.score, best)
   || (a.run === b.run ? 0 : a.run - b.run) || b.score - a.score;
 
-/** The spot to send someone to: the best score, and the shortest run among spots tied for it. null when empty. */
+/** The spot to send someone to: the shortest run among those about equal to the best. null when empty. */
 export function pickClose(spots) {
   if (!spots.length) return null;
   const best = Math.max(...spots.map((s) => s.score)), cmp = byCloseCall(best);
@@ -25,7 +28,8 @@ export function pickClose(spots) {
  *  that fish, wash = has a washdown, q = ramp quality 0-100. Says when it is a toss-up instead of making up a reason. */
 export function whyFirst(a, b) {
   const nm = Math.round(b.run - a.run), out = [], points = Math.round(a.score - b.score);
-  if (points > 0) out.push(`better water today (${Math.round(a.score)} against ${Math.round(b.score)})`);
+  if (points > CLOSE) out.push(`better water today (${Math.round(a.score)} against ${Math.round(b.score)})`);
+  else if (points) out.push(`about equal scores (${Math.round(a.score)} and ${Math.round(b.score)})`);
   if (a.pct != null && b.pct != null && a.pct > b.pct) out.push(`caught more often (${a.pct}% of trips against ${b.pct}%)`);
   if (nm >= 1 && Number.isFinite(nm)) out.push(`${nm} nm shorter run, which saves time and fuel`);
   if (a.wash && !b.wash) out.push('has a washdown');

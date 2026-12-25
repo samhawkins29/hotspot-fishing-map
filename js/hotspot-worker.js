@@ -4,7 +4,7 @@ import { compileSurvey } from './survey.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
-import { pickClose } from './close-calls.js';
+import { pickClose, CLOSE } from './close-calls.js';
 import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
 import { isOld } from './score-scale.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
@@ -516,7 +516,7 @@ function runField(msg) {
 }
 
 // Fish to target now (js/fishrank.js): the best trip for each fish from one inlet, using the same scores
-// and closed areas as the map: the best score in reach, by the shortest run among ties
+// and closed areas as the map: the shortest run to a spot about equal to the best in reach
 // (js/close-calls.js). Only fish that make the map's cut (minScore) come back.
 // limitNm: farthest run to consider (the boat's range check, js/boat.js), Infinity when it is off.
 function rank(msg) {
@@ -535,15 +535,15 @@ function rank(msg) {
     const k = areaCell[i];
     for (const s of sps) {
       if (d > s.p.maxRun || (k >= 0 && s.closed[k])) continue;
-      // only the best score matters: skip water that can't beat what we have (inshore water has its own scoring)
+      // only the best score and those about equal to it matter: skip water that can't be one, or can't beat a closer spot (inshore water has its own scoring)
       const most = inshore?.covers(s.sp.id, i) ? 100 : scoreCeiling(C, s.sp, env, msg.month);
-      if (most < s.best || (most === s.best && s.near.get(most)?.run <= d)) continue;
+      if (most < s.best - CLOSE || (most <= s.best && s.near.get(s.best)?.run <= d)) continue;
       const r = cellScore(s.sp, i, env, msg.month, s.idx);
       if (!r || !(r.score >= C.minScore)) continue;
       const score = Math.min(100, r.score);
-      if (score < s.best || s.near.get(score)?.run <= d) continue;
+      if (score < s.best - CLOSE || s.near.get(score)?.run <= d) continue;
       if (STATE_WATERS_ONLY.has(s.sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
-      s.best = score;
+      s.best = Math.max(s.best, score);
       s.near.set(score, { id: s.sp.id, group: s.sp.group, score, run: d, conf: r.conf, x, y, lon: lonCol[x], lat: latRow[y],
         season: s.sp.season[env.region][msg.month - 1] || 0, region: C.regions[env.region].id });
     }
@@ -560,7 +560,7 @@ function rank(msg) {
 }
 
 // Day planner (js/dayplan.js): for each fish, the spot to run to from one inlet, the best-scoring spot in reach and other
-// choices well apart from both. Same scores and closed areas as the map; the pick is the best score, ties to the shorter run (js/close-calls.js).
+// choices well apart from both. Same scores and closed areas as the map; the pick is the shortest run among those about equal to the best (js/close-calls.js).
 const APART_NM = 3;
 function daySpots(msg) {
   const { D } = runFrom([msg.start], MAX_RUN), env = {};
