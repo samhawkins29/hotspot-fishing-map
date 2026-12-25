@@ -1832,6 +1832,7 @@ function steerIn() {
   if (!to) { renderHeadIn(true); placeMenu($('#here-menu'), $('#gps-readout')); return; }
   closeMenus();
   onWater.goTo.start({ lon: to.lon, lat: to.lat, name: to.name });
+  onWater.toast('Straight line to the inlet: steer around land and shoals.');
 }
 $('#gps-readout').addEventListener('click', () => {
   if (watchId === null) { startGPS(); return; }

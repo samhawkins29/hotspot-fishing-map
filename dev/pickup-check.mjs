@@ -117,6 +117,7 @@ async function run(name, size, extra = {}) {
   await page.click('#here-inlets [data-inlet="mayport"]'); await page.waitForTimeout(800);
   const go = await page.evaluate(() => ({ t: document.querySelector('#goto-bar:not([hidden]) .onw-to')?.textContent || '', bar: document.querySelector('#goto-bar').getBoundingClientRect().bottom, top: document.querySelector('#top-card').getBoundingClientRect(), list: !!document.querySelector('.ts-list') }));
   say(/Mayport/.test(go.t), `Head in steers to the inlet ("${go.t}")`);
+  say(/steer around land and shoals/.test(await page.locator('.onw-toast:not([hidden])').innerText()), 'and says it is a straight line');
   say(!go.list && go.top.top >= go.bar, 'Top spots folds clear of the Go To bar');
   await shot('4-head-in');
   await page.locator('#top-card .ts-head button, #top-card .ts-head').first().click(); await page.waitForTimeout(800);
