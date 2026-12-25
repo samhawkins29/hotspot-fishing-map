@@ -152,6 +152,7 @@ async function drawTile(z, tx, ty, colorOf) {
   const canvas = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(SIZE, SIZE) : Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE });
   const ctx = canvas.getContext('2d'), img = ctx.createImageData(SIZE, SIZE), px = new Uint32Array(img.data.buffer);
   const cellFt = 364800 / q.n; // north-south size of a cell in feet
+  const relief = z >= 12 ? 1 : z === 11 ? 0.8 : z === 10 ? 0.5 : 0.3; // zoomed out, full shading only muddies the colors
   let drew = false;
   for (let py = 0; py < SIZE; py++) {
     const lat = tileLat(ty + (py + 0.5) / SIZE, z), fy = (q.nn - lat) * q.n - y0, y = Math.floor(fy), v = fy - y;
@@ -168,7 +169,7 @@ async function drawTile(z, tx, ty, colorOf) {
       const l = d[o - 1], r = d[o + 2], t = d[o - w], s = d[o + 2 * w];
       if (a && b && c && e && l && r && t && s) {
         const gx = ((b - l) * (1 - u) + (r - a) * u) / (2 * cellFt * cos), gy = ((c - t) * (1 - v) + (s - a) * v) / (2 * cellFt);
-        shade = -Math.tanh((gx + gy) * 90 * Math.min(1, 150 / ft)); // deep slopes are far steeper, so they get less
+        shade = -relief * Math.tanh((gx + gy) * 90 * Math.min(1, 150 / ft)); // deep slopes are far steeper, so they get less
       }
       px[py * SIZE + i] = colorOf(ft, shade);
       drew = true;

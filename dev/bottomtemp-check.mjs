@@ -59,7 +59,7 @@ await new Promise((r) => server.once('listening', r));
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
 async function run(name, viewport) {
   const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', deviceScaleFactor: SHOTS ? 2 : 1 });
-  await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
+  await ctx.addInitScript(() => { localStorage.setItem('hotspot.calm.v1', '1'); if (!localStorage.getItem('hotspot.sat.v1')) localStorage.setItem('hotspot.sat.v1', JSON.stringify({ v: 2, sst: { on: true } })); localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
   const page = await ctx.newPage(), errors = [];
   page.setDefaultTimeout(12000);
   page.on('pageerror', (e) => errors.push(e.message));
@@ -69,9 +69,10 @@ async function run(name, viewport) {
   const vis = (id, want = false) => page.waitForFunction((l) => { const m = window.hotspot.map; return !!m.getLayer(l) && m.getLayoutProperty(l, 'visibility') !== 'none'; }, id, { timeout: want ? 5000 : 50 }).then(() => true, () => false);
   await page.waitForFunction(() => window.hotspot?.bottomTemp?.at(-80.5, 30) && window.hotspot.map.getLayer('sat-sst'), null, { timeout: 20000 });
   ok(!(await vis('bottom-temp')) && await vis('sat-sst', true), `${name}: off to start, surface temp on`);
+  const unfold = async () => { for (const id of ['water', 'map']) { const h = page.locator(`.sp-section[data-sid="${id}"] .sp-head[aria-expanded="false"]`); if (await h.count()) await h.click(); } }; // these groups start folded
   const box = () => page.locator('#layers-panel .sp-item[data-id="bottomtemp"] input[type=checkbox]').first();
   const sstBox = () => page.locator('#layers-panel .sp-item[data-id="sst"] input[type=checkbox]').first();
-  await page.click('#btn-layers');
+  await page.click('#btn-layers'); await unfold();
   await box().check();
   ok(await vis('bottom-temp', true) && !(await vis('sat-sst')) && !(await sstBox().isChecked()), `${name}: on shows it and hides the surface temp`);
   await page.locator('#layers-panel .sp-item[data-id="bottomtemp"] .sp-more').click();
@@ -86,7 +87,7 @@ async function run(name, viewport) {
   await page.waitForSelector('#info-sheet:not([hidden]) .kv');
   if (!real) ok(/Cold water on the bottom/.test(await page.locator('#info-sheet').innerText()), `${name}: cold water note works with the surface temp off`);
   await page.click('#info-sheet .close-btn');
-  await page.click('#btn-layers');
+  await page.click('#btn-layers'); await unfold();
   await box().uncheck();
   await page.waitForFunction(() => { const m = window.hotspot.map; return m.getLayer('sat-sst') && m.getLayoutProperty('sat-sst', 'visibility') !== 'none'; }, null, { timeout: 10000 }).catch(() => {});
   ok(!(await vis('bottom-temp')) && await vis('sat-sst', true), `${name}: off puts the surface temp back, even after a restart`);
@@ -104,7 +105,7 @@ async function run(name, viewport) {
     await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((b) => b.offsetParent && b.click()));
   };
   await reefView();
-  await page.click('#btn-layers'); await box().check(); await page.click('#layers-panel .close-btn');
+  await page.click('#btn-layers'); await unfold(); await box().check(); await page.click('#layers-panel .close-btn');
   const wasOn = await vis('bottom-temp', true);
   await reefView();
   ok(wasOn && await vis('sat-sst', true) && !(await vis('bottom-temp')), `${name}: turning a view off never leaves both on`);

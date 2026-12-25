@@ -86,7 +86,7 @@ async function picking() {
   ok(await shown(page, 'chart') && !asked.length, 'NOAA chart is the default, and nothing of the sharp chart is downloaded');
   await pick(page, SHARP);
   await drawn(page);
-  ok(!await shown(page, 'chart') && await shown(page, 'encm-danger'), 'Maps > Sharp chart: it shows, the picture chart is gone');
+  ok(!await shown(page, 'chart') && !await shown(page, 'chart-under') && await shown(page, 'encm-danger'), 'Maps > Sharp chart: it shows, the picture chart and its stand-in are gone');
   const before = noaa.length;
   await page.evaluate(() => window.hotspot.map.jumpTo({ zoom: 14 }));
   await page.waitForTimeout(800);

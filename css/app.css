@@ -103,6 +103,12 @@ body.tap-beside #info-sheet {
 .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: var(--bottom-h); }
 .maplibregl-ctrl-group button { width: var(--map-btn); height: var(--map-btn); }
 .maplibregl-ctrl-scale { font-size: 13px; }
+.chart-wait {
+  position: absolute; z-index: 6; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); top: var(--top-h);
+  width: max-content; max-width: calc(100% - var(--rail-w) - 2 * var(--map-btn) - 40px); box-sizing: border-box; text-align: center; pointer-events: none;
+  border: var(--border-w) solid var(--border); box-shadow: var(--shadow-1); padding: 4px 12px; border-radius: 99px; background: var(--surface-glass); color: var(--text); font-size: .9rem; font-weight: 600;
+} /* js/chart-tiles.js: over the fish cards (z 5), under sheets */
+.chart-wait[hidden], body.any-sheet .chart-wait { display: none; }
 
 
 /* Rail menus (Maps, Tools, Me, Pin, Settings) open beside their button; js/app.js places them.
@@ -219,7 +225,7 @@ body.tap-beside #info-sheet {
 /* Map views sheet (Tools > Views) */
 .views-sheet { max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); width: min(44em, calc(100% - 16px)); }
 .vw-intro { margin-top: 0; }
-.vw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.vw-grid { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
 .vw-card {
   display: flex; flex-direction: column; gap: 3px; text-align: left; width: 100%; min-height: calc(var(--touch-lg) + 4px);
   padding: 10px 12px; border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); color: inherit; cursor: pointer;
@@ -230,10 +236,8 @@ body.tap-beside #info-sheet {
 .vw-card.is-on { border-color: var(--accent); background: var(--row-sel, var(--accent-soft)); }
 .vw-on { font-size: .8rem; font-weight: 800; color: var(--accent); }
 .vw-shows { font-size: .92rem; }
-.vw-why { font-size: .85rem; margin: 0; color: var(--muted); }
 .vw-what { font-size: .8rem; color: var(--muted); }
 /* preset cards: the list of layers a view turns on shows only on the view that is on (keeps the cards short) */
-.vw-card[data-preset]:not(.is-on) .vw-what { display: none; }
 .vw-mine-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .vw-mine-row { display: flex; gap: 8px; align-items: stretch; }
 .vw-mine-row .vw-card { flex: 1; }
@@ -355,7 +359,6 @@ help-note .hn-btn { display: none; }
   [data-notes="off"] .sheet :is(h2, h3, h4) + help-note + * { clear: right; } /* clear of the round X */
   [data-notes="off"] .vw-card:has(help-note) { flex-direction: row; flex-wrap: wrap; align-items: center; }
   [data-notes="off"] .vw-card > b { flex: 1; }
-  [data-notes="off"] .vw-card > :is(.vw-on, .vw-what, .vw-shows) { width: 100%; }
   [data-notes="off"] .vw-card > help-note { display: contents; }
   [data-notes="off"] .vw-card .hn-text { width: 100%; margin-top: 0; }
   [data-notes="off"] .tm-txt:has(help-note) { flex-direction: row; flex-wrap: wrap; align-items: center; }
