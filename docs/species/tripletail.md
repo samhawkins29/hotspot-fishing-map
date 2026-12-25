@@ -139,7 +139,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Travis Tanner and Dave Ferrell say December to February off Canaveral; the app has winter slow. NOAA dockside interviews 2005-2025 side with them in the ocean (2.1% of boats caught one in those months, 0.85% the rest of the year, 186 catches) but not in the lagoon. Season not changed yet, Samuel decides. [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app

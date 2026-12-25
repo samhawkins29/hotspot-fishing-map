@@ -170,7 +170,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun's big ones in 150-250 ft is half right. On Florida observer trips (SEDAR79-DW-04, 2009-2022, read off its Figure 3), Keys mutton averaged 13.4 in under 100 ft and 17.6-19.3 in past it, but 150-250 ft was no better than 100-130. Off southeast Florida depth made little difference (14 to 14.8 in). Fish kept September to February were not bigger. [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app
