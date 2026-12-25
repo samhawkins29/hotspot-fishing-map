@@ -287,6 +287,21 @@ body.sheet-open .rp-banner { display: none; }
 /* in the two card headers: tight side padding, so the title keeps its width */
 .rt-refresh, .ts-again { min-width: 48px; }
 
+/* "See more" (js/more.js, docs/CARDS.md): one per card, full width, the card's essentials stay above it.
+   .more-sub = a plain heading inside it that folds too. */
+.more { margin: 8px 0; }
+.more > summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: var(--touch-sm); padding: 4px 12px; cursor: pointer; list-style: none;
+  border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); color: var(--link); font-size: 1rem; font-weight: 700; line-height: 1.25;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: ''; flex: none; width: .5em; height: .5em; margin: -.25em 4px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.more[open] > summary::after { margin-top: .25em; transform: rotate(-135deg); }
+.more > summary:focus-visible { outline: none; box-shadow: var(--focus); }
+.more-body { padding: 4px 2px; overflow-wrap: anywhere; }
+.more-sub { margin: 0; }
+.more-sub > summary { padding: 4px 2px; border: none; border-bottom: var(--border-w) solid var(--border); border-radius: 0; color: var(--text); }
+
 /* Helpful notes (js/notes.js). On: a normal paragraph. Off: a small "!" that opens the note on tap. */
 help-note { display: block; margin: 1em 0; }
 .theme-switch help-note { order: 1; margin: 0; }
