@@ -133,7 +133,9 @@ async function weatherLine() {
     r.fulfill({ json: { stations: [{ id: 'T', name: 'Test', lat: c[0], lon: c[1], wspd_kt: 25, gst_kt: 30, t: iso, wvht_ft: 9, t_wave: iso }] } });
   });
   await start();
-  ok(await page.locator('.tour-wrap').count() === 1 && await page.locator('.td-bar').isHidden(), 'first run: the tips, no weather line');
+  await page.waitForSelector('.tour-wrap', { timeout: 10000 }).catch(() => {});
+  const tips = await page.locator('.tour-wrap').count(), early = await page.locator('.td-bar').isVisible();
+  ok(tips === 1 && !early, `first run: the tips (${tips}), no weather line (${early ? 'shown' : 'none'})`);
   await page.click('.tour-skip');
   await start();
   await page.waitForSelector('.td-bar', { timeout: 15000 });

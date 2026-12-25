@@ -32,7 +32,7 @@ import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 import { refreshBtnHTML, clockText, initStamps } from './refresh.js';
 import { initCatchLog } from './catchlog.js';
-import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
+import { conditionsFor, distNM, buoyTempHTML, windHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS, pickedInlet } from './inlets.js';
@@ -56,6 +56,7 @@ import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initRigs } from './rigs.js';
 import { initCards } from './cards.js';
+import { moreHTML } from './more.js';
 import { restoreState } from './restore.js';
 import { initOnWater } from './onwater.js';
 
@@ -70,7 +71,7 @@ const safetyShown = showSafetyNote(); // true when the start screen is up (first
 const START_CENTER = [-81.4, 30.4]; // Mayport
 // Bounds centered on Mayport, wide enough to reach the Gulf Stream.
 const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
-// Upright tablet (taller than wide): fit Mayport out to the Gulf Stream by width, coast to the west wall,
+// Upright tablet or phone (taller than wide): fit Mayport out to the Gulf Stream by width, coast to the west wall,
 // instead of the landscape box that zoomed out to Hilton Head - Daytona (Samuel's back-check, Dec 21)
 const START_BOUNDS_UPRIGHT = [[-81.6, 30.05], [-79.7, 30.75]];
 const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
@@ -257,8 +258,8 @@ const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack
 
 const map = new maplibregl.Map({
   container: 'map',
-  ...(window.innerHeight > window.innerWidth * 1.15 && window.innerWidth >= 700
-    ? { bounds: START_BOUNDS_UPRIGHT, fitBoundsOptions: { padding: { left: 90, right: 10, top: 10, bottom: 10 } } } // clear of the rail
+  ...(window.innerHeight > window.innerWidth * 1.15
+    ? { bounds: START_BOUNDS_UPRIGHT, fitBoundsOptions: { padding: { left: window.innerWidth >= 700 ? 90 : 0, right: 10, top: 10, bottom: 10 } } } // clear of the rail
     : { bounds: START_BOUNDS }),
   maxBounds: [[-100, 15], [-65, 40]],
   minZoom: 4,
@@ -555,6 +556,7 @@ map.on('load', async () => {
       },
     });
     buildPanel();
+    rail?.refreshSearch();
     fishRulesReady.then(() => buildPanel()); // add the "Closed to keeping" lines once today's rules arrive
     route?.schedule();
   } catch (e) {
@@ -1475,6 +1477,8 @@ rail = initRail({
       .map((f) => ({ name: f.properties.n, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kind: 'Town', zoom: 11, rank: f.properties.p || 0 })),
   ],
   piers: () => piers.search(),
+  // Search with nothing typed: the fish that are around here this month, best season first
+  inSeason: () => { const c = map.getCenter(); return hotspots?.suggestedSpecies(c.lng, c.lat).map((s) => s.id) || []; },
   reefs: reefList,
   waypoints: () => gpx?.getWaypoints() || [],
   coords: (text) => { const p = parseLatLon(text); return p && { ...p, label: formatLatLon(p.lat, p.lon) }; },
@@ -1532,6 +1536,12 @@ initCards({
     togglePanel('info-sheet', false);
     map.getSource('tap')?.setData(emptyFC);
   },
+});
+
+// "Rigs" on a fish card: Plan > Rigs, with that fish picked
+$('#info-body').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rigs-for]');
+  if (b) { closeTrip(); rigs.open(b.dataset.rigsFor); }
 });
 
 document.querySelectorAll('[data-close]').forEach((b) =>
@@ -1626,7 +1636,7 @@ document.addEventListener('visibilitychange', applyWakeLock);
 applyWakeLock();
 
 // ---------------------------------------------------------------------------
-// Catch log ("Fish on!"): Tools row, "Log a catch here" on the tap card, yellow dots on the map
+// Catch log ("Fish on!"): Tools row, "Log catch" on the tap card, yellow dots on the map
 // ---------------------------------------------------------------------------
 function nearestStructure(lon, lat, maxNM = 1) {
   let best = null, bd = Infinity;
@@ -1873,43 +1883,43 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const useChart = chartFt != null && !(depth && (fineDepth || depth >= 40));
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
   // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
-  const sstAge = v?.sstAgeH != null ? (v.sstFilled && v.sstAgeH >= 1 ? `cloudy here, last clear reading ${fmtAgeH(v.sstAgeH).replace(' old', ' ago')}` : fmtAgeH(v.sstAgeH)) : '';
-  const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>`
-    : map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
-      ? '<span class="muted">No satellite reading for this spot (clouds, land or data not loaded)</span>'
-      : '<span class="muted">No reading (water temp not loaded yet)</span>';
+  const old = v?.sstAgeH != null ? fmtAgeH(v.sstAgeH).replace(' old', ' ago') : '', cloudy = v?.sstFilled && v.sstAgeH >= 1;
+  const sstAge = cloudy ? `cloudy here, last clear reading ${old}` : v?.sstAgeH != null ? fmtAgeH(v.sstAgeH) : '';
+  const sstOff = map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
+    ? 'No satellite reading for this spot (clouds, land or data not loaded)' : 'No reading (water temp not loaded yet)';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
-  const bottom = bottomHTML(bottomTemp?.at(at.lon, at.lat));
-  let html = `<dl class="kv big">
-      <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
-      <dt>Depth</dt><dd>${depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
-      ${depth || chartFt != null ? surveyHTML(survey) : ''}
-      <dt>Water temp</dt><dd>${sstTxt}</dd>
-      ${bottom.row}
-      ${chlTxt}
-      ${ocean?.tapRows(at.lon, at.lat, depth) || ''}
-    </dl>${bottom.notes}`;
+  const btm = bottomTemp?.at(at.lon, at.lat), bottom = bottomHTML(btm);
+  // In view: what is here, depth and temps, position, then the picked fish. The rest is under "See more" (docs/CARDS.md)
+  const p0 = structure?.properties, title = p0 ? p0.name || structureTypes[p0.structure_type]?.label || 'Structure' : wpt ? wpt.properties.name || 'Waypoint' : '';
+  const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
+  const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
+  const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
+  const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
+  const where = esc(formatLatLon(at.lat, at.lon)), away = myPosition ? `<strong class="wpt-from">${fromYou()}</strong>` : '';
+  let html = `<div class="sc-head">${title ? `<h3>${esc(title)}</h3><p>${where}</p>` : `<h3 class="sc-pos">${where}</h3>`}${away ? `<p>${away}</p>` : ''}</div>
+    <dl class="kv sc-facts">
+      ${fact('Depth', ftTxt, useChart ? 'chart, low tide' : '')}
+      ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, read ${old}` : sstAge) : 'no reading')}
+      ${btm ? fact('Bottom temp', `~${Math.round(btm.f)} °F`, btm.old ? `${Math.round(btm.ageH / 24)} days old` : 'NOAA model') : ''}
+    </dl>
+    ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = useChart ? chartFt : depth;
   if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {
     html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
   }
-  html += '<div class="buoy-wtmp"></div>'; // nearest buoy thermometer, filled in after the card shows
-  if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
-  html += onWater?.cardButtonsHTML({ saved: !structure && !!wpt?.properties?.uid }) || '';
+  if (p0) html += structureWarn(p0);
+  html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
+  html += '<div class="sc-fish"></div>'; // the picked fish, filled in after the card shows
   if (caught && catchLog) html += catchLog.describe(caught.properties);
-  const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
   if (wpt) {
-    html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
+    if (wpt.properties.desc) html += `<p class="small">${esc(wpt.properties.desc)}</p>`;
     // a waypoint card always says how far it is, or how to get that
-    html += myPosition ? `<p class="wpt-from"><strong>${fromYou()}</strong></p>` : '<p class="small muted wpt-from">Turn on GPS for distance (tap the position box, top right).</p>';
-  } else if (myPosition) {
-    html += `<p class="small muted">${fromYou()}</p>`;
+    if (!myPosition) html += '<p class="small muted wpt-from">Turn on GPS for distance (tap the position box, top right).</p>';
   }
   if (brk && breaks) html += breaks.describe(brk.properties, at);
   if (gs && gulfStream) html += gulfStream.describe(gs, at);
-  if (structure) html += structureHTML(structure.properties);
   if (zone) {
     const p = zone.properties;
     html += `<h3>${esc(p.name || 'Fish haven / reef area')}</h3><p class="small">Charted reef area${p.min_depth_ft ? `, minimum depth ${esc(p.min_depth_ft)} ft` : ''}. Source: ${esc(p.source || 'NOAA chart')}.</p>`;
@@ -1923,7 +1933,14 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   }
   if (grounds.length) html += oldGroundsHTML(grounds);
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
-  html += `<p class="small muted">Depth is at low tide, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}. Use your sounder.</p>`;
+  const water = `<dl class="kv">
+      <dt>Depth</dt><dd>${ftTxt}</dd>
+      <dt>Water temp</dt><dd>${v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>` : `<span class="muted">${sstOff}</span>`}</dd>
+      ${bottom.row}${chlTxt}
+    </dl><div class="buoy-wtmp"></div><div class="sc-wind"></div>
+    <p class="small muted">Depth is at low tide, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}. Use your sounder.</p>`;
+  html += moreHTML('More about this spot', (p0 ? moreHTML('This reef or wreck', structureHTML(p0), { sub: true, open: true }) : '') + moreHTML('Water, depth and buoys', water, { sub: true, open: !p0 }), { cls: 'sc-more' });
+  html += onWater?.cardButtonsHTML({ saved: !structure && !!wpt?.properties?.uid, log: !!catchLog }) || '';
   $('#info-body').innerHTML = html;
   onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '', uid: structure ? null : wpt?.properties?.uid });
   $('#btn-catch-here')?.addEventListener('click', () => {
@@ -1935,17 +1952,25 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   if (buoySlot) {
     const openFt = useChart ? chartFt : depth;
     buoyTempHTML(at.lon, at.lat, (x, y) => sat?.valueAt(x, y)?.sstF ?? null, openFt)
-      .then((h) => { if (h && buoySlot.isConnected) buoySlot.innerHTML = h; }) // skip if another tap replaced the card
+      .then((h) => {
+        if (!h || !buoySlot.isConnected) return; // skip if another tap replaced the card
+        buoySlot.innerHTML = h;
+        const off = buoySlot.querySelector('.sst-warn')?.textContent.match(/^At that buoy, (the satellite map reads .*? than the buoy)/)?.[1];
+        if (off) $('#info-body .sc-buoy').innerHTML = `<p class="hs-small sst-warn">Check your temp gauge: ${esc(off)}.</p>`;
+      })
       .catch(() => {});
   }
+  windHTML(at.lon, at.lat).then((h) => { const el = $('#info-body .sc-wind'); if (h && el && tap === infoTap) el.innerHTML = h; }).catch(() => {});
   if (hotspots) {
+    const slot = $('#info-body .sc-fish'); // gone from the page when another tap replaces the card
+    const add = (h) => { if (h && slot?.isConnected) slot.insertAdjacentHTML('beforeend', h); };
     try {
       const ins = inshore ? await inshore.explainAt(at.lon, at.lat).catch(() => null) : null;
-      if (ins && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', ins.html);
-      const hs = await hotspots.explainAt(at.lon, at.lat, ins?.ids || null);
-      if (hs && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', hs);
+      add(ins?.html);
+      add(await hotspots.explainAt(at.lon, at.lat, ins?.ids || null));
       const reef = await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
-      if (reef && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', reef);
+      // no fish picked: what lives on this reef is the answer, so it gets its own row in view
+      if (reef && slot?.isConnected) (slot.childElementCount ? $('#info-body .sc-more > .more-body') : slot)?.insertAdjacentHTML('afterbegin', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }
   }
 }
@@ -1970,6 +1995,12 @@ function areaText(km2) {
   if (km2 >= 1) return `${km2.toFixed(1)} km²`;
   const ac = km2 * 247.105;
   return ac < 10 ? `${ac.toFixed(1)} acres` : `${Math.round(ac)} acres`;
+}
+
+/** Rules and doubts about a reef or wreck: always in view. */
+function structureWarn(p) {
+  return (p.regulation_note ? `<p class="warn">${esc(p.regulation_note)}</p>` : '')
+    + (p.needs_verification ? '<p class="warn">Unconfirmed lead (for example a chart &quot;hard&quot; bottom note, which can be packed sand). Check it on your sounder.</p>' : '');
 }
 
 function structureHTML(p) {
@@ -1998,10 +2029,8 @@ function structureHTML(p) {
     ['From shore', p.dist_shore_nm != null ? `${p.dist_shore_nm} nm` : null],
     ['Confidence', p.confidence],
   ].filter(([, v]) => v !== null && v !== undefined && v !== '');
-  let html = `<h3>${esc(p.name || typeInfo.label || 'Structure')}</h3>`;
+  let html = '';
   if (p.aka) html += `<p class="small muted">Also called: ${esc(Array.isArray(p.aka) ? p.aka.join(', ') : p.aka)}</p>`;
-  if (p.regulation_note) html += `<p class="warn">${esc(p.regulation_note)}</p>`;
-  if (p.needs_verification) html += `<p class="warn">Unconfirmed lead (for example a chart &quot;hard&quot; bottom note, which can be packed sand). Check it on your sounder.</p>`;
   if (p.description) html += `<p>${esc(p.description)}</p>`;
   if (p.history && !/^ENC /.test(p.history)) html += `<p class="small">${esc(p.history)}</p>`;
   html += `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;

@@ -18,10 +18,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### 8:07 PM — A simpler Plan menu ([#133](https://github.com/samhawkins29/hotspot-fishing-map/pull/133))
+### 8:15 PM — A simpler Plan menu ([#133](https://github.com/samhawkins29/hotspot-fishing-map/pull/133))
 
-- **What:** Plan went from 12 rows to 7, with the rest under **More**. **Trip prep** is now **Plan my trip**, in 3 steps instead of 4: the fish are picked for you, each stop is one short card with **See more** (why, other spots, what to do when it's slow), and **Get ready** has the float plan, checklist, maps and one pack list, with each fish's gear folded. You say where you leave from once, and the whole app uses it. **Plan this trip** on a fish or ramp puts it in the plan. **Today** is now **Weather and tides**; instead of opening over the map every day, it shows one line with the call (Go, Think twice, Stay in), and a tap opens the rest. Tides, Best ramp, Fish to target now and Long trip show the main thing first. Small print is bigger, and the tide page no longer slides sideways on narrow phones. Changing the inlet no longer shows the old day for a moment. Nothing was removed, and warnings are never folded. New `js/more.js`, `dev/plan-check.mjs`. SW v108-plan-1.
+- **What:** Plan went from 12 rows to 7, with the rest under **More**. **Trip prep** is now **Plan my trip**, in 3 steps instead of 4: the fish are picked for you, each stop is one short card with **See more** (why, other spots, what to do when it's slow), and **Get ready** has the float plan, checklist, maps and one pack list, with each fish's gear folded. You say where you leave from once, and the whole app uses it. **Plan this trip** on a fish or ramp puts it in the plan. **Today** is now **Weather and tides**; instead of opening over the map every day, it shows one line with the call (Go, Think twice, Stay in), and a tap opens the rest. Tides, Best ramp, Fish to target now and Long trip show the main thing first. Small print is bigger, and the tide page no longer slides sideways on narrow phones. Changing the inlet no longer shows the old day for a moment. Nothing was removed, and warnings are never folded. New `dev/plan-check.mjs`. SW v109-plan-1.
 - **Why:** Samuel (Dec 24): "it's clunky. It feels slow. It's hard to use", and "concentrate our information a little bit more".
+
+### 8:08 PM — Pick a fish and go: less to read, bigger map ([#134](https://github.com/samhawkins29/hotspot-fishing-map/pull/134))
+
+- **What:** The card for a spot now leads with the fish: score, why here, what to look for, how, and the rig and bait, with a button to the rig drawing. Everything else is still there under **See more**. Closures, warnings and today's rules stay in view. Go to, Save spot, Log catch and Share stay at the bottom of the card. **Top spots** gives name, run and score on each line. **Search** opens with the fish in season near you. Phones open on Mayport instead of half of Florida. The first run has two tips instead of three. Cards and text fit from a small phone with large text to a big screen. Advice written for your area and month comes first. Hot spot scores are unchanged. SW v108-simple-1.
+- **Why:** Samuel (Dec 24): the app got clunky and too detailed, and "we need to make sure we're not losing our simplicity". On a phone, the fish advice started below the bottom of the card.
 
 ### 7:06 PM — Fishing piers, all of them ([#127](https://github.com/samhawkins29/hotspot-fishing-map/pull/127))
 
