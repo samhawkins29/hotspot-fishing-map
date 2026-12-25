@@ -1882,6 +1882,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
   }
   if (p0) html += structureWarn(p0);
+  html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
   html += '<div class="sc-fish"></div>'; // the picked fish, filled in after the card shows
   if (caught && catchLog) html += catchLog.describe(caught.properties);
   if (wpt) {
@@ -1923,7 +1924,12 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   if (buoySlot) {
     const openFt = useChart ? chartFt : depth;
     buoyTempHTML(at.lon, at.lat, (x, y) => sat?.valueAt(x, y)?.sstF ?? null, openFt)
-      .then((h) => { if (h && buoySlot.isConnected) buoySlot.innerHTML = h; }) // skip if another tap replaced the card
+      .then((h) => {
+        if (!h || !buoySlot.isConnected) return; // skip if another tap replaced the card
+        buoySlot.innerHTML = h;
+        const off = buoySlot.querySelector('.sst-warn')?.textContent.match(/^At that buoy, (the satellite map reads .*? than the buoy)/)?.[1];
+        if (off) $('#info-body .sc-buoy').innerHTML = `<p class="hs-small sst-warn">Check your temp gauge: ${esc(off)}.</p>`;
+      })
       .catch(() => {});
   }
   windHTML(at.lon, at.lat).then((h) => { const el = $('#info-body .sc-wind'); if (h && el && tap === infoTap) el.innerHTML = h; }).catch(() => {});
