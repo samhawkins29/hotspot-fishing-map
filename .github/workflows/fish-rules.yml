@@ -47,10 +47,12 @@ jobs:
           git add data/fish-rules.json
           git commit -m "Daily fishing rules check $(date -u +%F)"
           for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
             sleep $((i * 10))
           done
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "::error::The new rules could not be saved to main."; exit 1   # a red run: GitHub emails about it
 
       - name: Deploy the site with the new rules
         if: steps.commit.outputs.changed == 'true'
@@ -59,7 +61,7 @@ jobs:
         run: gh workflow run pages.yml --ref main
 
       - name: Report changes and problems in an issue
-        if: steps.rules.outputs.news == 'true'
+        if: always() && steps.rules.outputs.news == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

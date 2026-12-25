@@ -11,12 +11,22 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Dec 24, evening — Advice from tournament winners
+### pending merge — Plan: Go to on every stop, days that are more fishing than running
 
-- **What:** How tournament winners fish is in the app, credited to them, from ten shows and two magazine articles: wahoo off Jacksonville (Capt. Kris Nowicki, Frank Vining, Rob Rowe), kings (Clayton Kirby, Capt. Nathan Stuart), sailfish (Capts. Art Sapp, Ray Rosher, Brandon Simmons), and permit off Naples. 42 tips, 21 of which pass the trust grade. 12 new lines on the fish cards and in "when it's slow", put first where they apply, with the rest folded as before. In Plan my trip, "What the captains say" shows the win next to the name and puts winners first for the fish they won on. Only wins found in published results count, and they add 5 points to a tip's grade. Hot spot scores are unchanged. SW v110-winners-1.
-- **Why:** Samuel (Dec 24): "We want high quality captain advice, you know? People who've won tournaments and stuff." Sources, which wins were checked, and where they disagree with the app: [docs/expert-tips-research/2026-12-24-podcast-winners.md](docs/expert-tips-research/2026-12-24-podcast-winners.md).
+- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
+- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
 
 ## 2026-12-24
+
+### 8:58 PM — Advice from tournament winners ([#139](https://github.com/samhawkins29/hotspot-fishing-map/pull/139))
+
+- **What:** How tournament winners fish is in the app, credited to them, from ten shows and two magazine articles: wahoo off Jacksonville (Capt. Kris Nowicki, Frank Vining, Rob Rowe), kings (Clayton Kirby, Capt. Nathan Stuart), sailfish (Capts. Art Sapp, Ray Rosher, Brandon Simmons), and permit off Naples. 42 tips, 21 of which pass the trust grade. 12 new lines on the fish cards and in "when it's slow", put first where they apply, with the rest folded as before. In Plan my trip, "What the captains say" shows the win next to the name and puts winners first for the fish they won on. Only wins found in published results count, and they add 5 points to a tip's grade. Hot spot scores are unchanged. SW v111-winners-1.
+- **Why:** Samuel (Dec 24): "We want high quality captain advice, you know? People who've won tournaments and stuff." Sources, which wins were checked, and where they disagree with the app: [docs/expert-tips-research/2026-12-24-podcast-winners.md](docs/expert-tips-research/2026-12-24-podcast-winners.md).
+
+### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
+
+- **What:** An app update on weak signal can no longer leave you with an app that won't open. The tablet keeps the version it has until every file of the new one is saved. Opening the app no longer downloads all its code again (101 files each time in the test). A new alarm looks at every data feed twice a day and opens a GitHub issue while one is overdue. The checks now run by themselves on every pull request. If the daily fishing rules can't be saved, the run now fails so it gets noticed. An empty answer from the red tide service no longer erases the last samples. Data tools are pinned to exact versions. New `tools/stamp_sw.py`, `tools/check_feeds.py`, `dev/update-check.mjs`, `dev/backend-check.py`, `.github/workflows/checks.yml`, `.github/workflows/feed-alarm.yml`. SW v110-safeupdate-1.
+- **Why:** Samuel (Dec 24) asked for the back end to be checked against best practices. In a test, losing 3 files during an update stopped the app opening offline. A feed that fails keeps its last good copy and the build stays green, so nothing would have said so.
 
 ### 8:18 PM — A simpler Plan menu ([#133](https://github.com/samhawkins29/hotspot-fishing-map/pull/133))
 

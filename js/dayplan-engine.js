@@ -129,6 +129,29 @@ export function planDay(d) {
   return { ...best, why };
 }
 
+export const MIN_STOP = 60; // minutes: a stop we pick for you gets at least an hour (our choice, no source gives one)
+/**
+ * Which of these stops make one trip: up to three, the best fish first. d.stops is in that order, with no times set.
+ * Every stop gets MIN_STOP or more, and there is at least as much fishing as running. When even the first fish alone is
+ * mostly running (wahoo on the ledge), a stop may still join if it is on the way: no more than CLOSE_MIN of extra running.
+ * -> indexes into d.stops. keepFirst: the first fish is what the trip is for, so it always stays.
+ */
+export function fitStops(d, { keepFirst = false, most = 3 } = {}) {
+  const day = { ...d, cruiseKn: d.cruiseKn || NO_CLOCK_KN, order: null }, all = d.stops.map((_, k) => k);
+  const lay = (set) => { const p = planDay({ ...day, stops: set.map((k) => d.stops[k]), dist: (a, b) => d.dist(a < 0 ? -1 : set[a], b < 0 ? -1 : set[b]) }); return { run: p.runMin, fish: p.rows.reduce((a, r) => a + r.mins, 0), least: Math.min(...p.rows.map((r) => r.mins)) }; };
+  const alone = all.map((k) => lay([k]));
+  const base = keepFirst ? 0 : all.reduce((a, k) => (alone[k].fish - alone[k].run > alone[a].fish - alone[a].run ? k : a), 0);
+  const sets = (n, from = 0) => (n ? all.slice(from).flatMap((k) => sets(n - 1, k + 1).map((s) => [k, ...s])) : [[]]);
+  for (let n = Math.min(most, all.length); n > 0; n--) {
+    for (const set of sets(n)) {
+      if (keepFirst && set[0] !== 0) continue;
+      const p = lay(set);
+      if (p.least >= MIN_STOP && (p.fish >= p.run || (set.includes(base) && p.run <= alone[base].run + CLOSE_MIN))) return set;
+    }
+  }
+  return [base];
+}
+
 /** Which one stop to drop when the day is past the boat's range: [{ k, savesNm, fits }], the ones that fit first. */
 export function cuts(d, plan, extra = {}, boat = undefined) {
   if (plan.order.length < 2) return [];

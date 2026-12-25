@@ -24,6 +24,7 @@ export const MIN_SPOT = 55;          // spots under this score are not worth a t
 export const Q_WEIGHT = 0.12;        // points per ramp-quality point above/below 70
 export const WASHDOWN_BONUS = 6;     // Samuel: washdown is a high priority
 export const FISHCLEAN_BONUS = 1.5;
+export const DRIVE_NM = 15;          // past this from the inlet you picked, a ramp is a drive: near-equal water closer by goes first (our choice)
 export const NEAR_HERE_NM = 50;      // "Near the map" keeps ramps within this many nm (straight line)
 
 const NM_PER_DEG = 60;
@@ -215,12 +216,13 @@ export function rankRamps(data, sea, score, GRID, opts) {
       for (const [r, b] of got) {
         const qPts = Q_WEIGHT * ((r.q ?? 70) - 70);
         const wash = r.washdown === true || marks.has(r.id);
+        const away = opts.center ? distNM(opts.center.lat, opts.center.lon, r.lat, r.lon) : 0;
         const extra = qPts + (wash ? WASHDOWN_BONUS : 0) + (r.fishClean ? FISHCLEAN_BONUS : 0);
         res.push({
           ramp: r, score: b.s, run: b.run, via: b.via, exit: b.exit, spot: cellPt(GRID, b.cell),
           exitAt: b.exit >= 0 ? { lon: B.west + (b.exit % B.width) * B.step, lat: B.north - Math.floor(b.exit / B.width) * B.step } : null,
           wash, washMine: r.washdown !== true && marks.has(r.id),
-          group: callGroup(b.s, bestReach),
+          group: callGroup(b.s, bestReach), away, far: away > DRIVE_NM,
           credit: extra * p.k, // nm the ramp's own quality is worth
         });
       }
@@ -229,7 +231,7 @@ export function rankRamps(data, sea, score, GRID, opts) {
     }
     return res;
   }
-  out.sort((a, b) => a.group - b.group || (a.run - a.credit) - (b.run - b.credit) || b.score - a.score);
+  out.sort((a, b) => a.group - b.group || a.far - b.far || (a.run - a.credit) - (b.run - b.credit) || b.score - a.score);
   // the best water itself, and which ramps get there with the shortest run (any distance)
   let top = null, best = [];
   const topS = topCell >= 0 ? score[topCell] : Math.max(0, ...out.map((c) => c.score));
