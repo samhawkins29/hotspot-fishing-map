@@ -47,6 +47,8 @@
   border: var(--border-w) solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--accent-fg);
   font: inherit; font-weight: 700; cursor: pointer;
 }
+.ts-past { margin-bottom: 6px; }
+.ts-past .ts-note { color: inherit; }
 .ts-refresh:focus-visible { outline: none; box-shadow: var(--focus); }
 .ts-closed { color: inherit; font-weight: 700; border-left: 4px solid var(--danger); padding-left: 8px; }
 .update-toast {
