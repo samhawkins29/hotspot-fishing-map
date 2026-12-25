@@ -1,0 +1,26 @@
+{"rules": {
+ "written": "2026-12-25, before any check in this file was run. The rules in claims.json apply unchanged. The correction for many claims is made within this file",
+ "source": "Tips added by pull request 139 (tournament captains' podcasts)",
+ "window": "Days from the nearest full moon, negative before it. The new moon is 14.77 days after",
+ "counties": "Only docks in these counties (85 Martin, 111 St. Lucie)"
+},
+"claims": [
+{"kind": "months", "tip": "paul_dozier_pod_wahoo_winter_100_125_ft", "species": "wahoo", "regions": ["NE"], "months": [11, 12, 1, 2, 3], "water": "auto", "note": "The season only; the survey has no depths", "direction": "more", "n": 194},
+{"kind": "months", "tip": "nathan_stuart_pod_kings_january_west_palm", "species": "king_mackerel", "regions": ["SE"], "months": [1, 2, 3], "water": "auto", "seen": "round 1 tested June to August and a six-month window across the east coast", "direction": "more", "n": 195},
+{"kind": "size", "tip": "nathan_stuart_pod_kings_january_west_palm", "species": "king_mackerel", "regions": ["SE"], "months": [1, 2, 3], "direction": "bigger", "n": 196},
+{"kind": "months", "tip": "art_sapp_pod_sail_summer_stuart", "species": "sailfish", "regions": ["SE"], "months": [7, 8], "water": "auto", "counties": [85, 111], "note": "Martin and St. Lucie counties, the docks by Stuart", "seen": "round 1 tested the same months for all of southeast Florida, which failed", "direction": "more", "n": 197},
+{"kind": "months", "tip": "weston_bedell_pod_permit_wreck_tackle", "species": "permit", "regions": ["SW"], "months": [4, 5], "water": "off", "note": "The season he fishes the wrecks", "direction": "more", "n": 198},
+{"kind": "moon_longline", "tip": "kris_nowicki_pod_wahoo_new_moon", "species": "wahoo", "regions": ["NE"], "window": [11.76, 14.77], "note": "three days up to the new moon", "direction": "more", "n": 199},
+{"kind": "moon_longline", "tip": "kris_nowicki_pod_wahoo_new_moon", "species": "wahoo", "regions": ["NE"], "window": [0, 4], "note": "days after the full moon", "direction": "more", "n": 200},
+{"kind": "moon_longline", "tip": "kris_nowicki_pod_wahoo_new_moon", "species": "wahoo", "regions": ["NE", "ECF"], "window": [11.76, 14.77], "note": "three days up to the new moon; wider water, only in case his own area has too few", "direction": "more", "n": 201},
+{"kind": "moon_longline", "tip": "kris_nowicki_pod_wahoo_new_moon", "species": "wahoo", "regions": ["NE", "ECF"], "window": [0, 4], "note": "days after the full moon; wider water, only in case his own area has too few", "direction": "more", "n": 202},
+{"kind": "moon", "tip": "kris_nowicki_pod_wahoo_new_moon", "species": "wahoo", "regions": ["NE"], "window": [11.76, 14.77], "water": "auto", "direction": "more", "n": 203}
+],
+"not_tested": {
+ "frank_vining_pod_wahoo_inshore_of_ledge_120_130": "No catch survey records depth for trolled wahoo inside the ledge",
+ "rob_rowe_pod_wahoo_130_ft_live_bottom": "Same",
+ "paul_dozier_pod_wahoo_winter_100_125_ft (depth part)": "Same",
+ "kris_nowicki_pod_wahoo_run_to_the_jump": "Needs the water temperature at each catch, on the ledge",
+ "brandon_simmons_pod_sail_powder_edge_80_200": "Dock interviews give a distance band, not a depth",
+ "the other tips in that pull request": "Rig, bait, technique or conditions no survey records"
+}}
