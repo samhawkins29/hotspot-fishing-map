@@ -103,8 +103,12 @@ body.tap-beside #info-sheet {
 .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: var(--bottom-h); }
 .maplibregl-ctrl-group button { width: var(--map-btn); height: var(--map-btn); }
 .maplibregl-ctrl-scale { font-size: 13px; }
-.chart-wait { padding: 4px 10px; border-radius: 99px; background: var(--surface-glass); color: var(--text); font-size: .9rem; font-weight: 600; } /* js/chart-tiles.js */
-.chart-wait[hidden] { display: none; }
+.chart-wait {
+  position: absolute; z-index: 6; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); top: var(--top-h);
+  width: max-content; max-width: calc(100% - var(--rail-w) - 2 * var(--map-btn) - 40px); box-sizing: border-box; text-align: center; pointer-events: none;
+  border: var(--border-w) solid var(--border); box-shadow: var(--shadow-1); padding: 4px 12px; border-radius: 99px; background: var(--surface-glass); color: var(--text); font-size: .9rem; font-weight: 600;
+} /* js/chart-tiles.js: over the fish cards (z 5), under sheets */
+.chart-wait[hidden], body.any-sheet .chart-wait { display: none; }
 
 
 /* Rail menus (Maps, Tools, Me, Pin, Settings) open beside their button; js/app.js places them.

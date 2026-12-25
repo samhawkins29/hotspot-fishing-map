@@ -53,6 +53,25 @@ for (const visit of ['first visit', 'second visit']) {
   ok(!errors.length, `${visit}: no page errors ${errors.join('; ')}`);
   if (!sw) await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForTimeout(1500);
+  if (sw) for (const [name, width, height] of [['phone', 393, 760], ['upright tablet', 800, 1280], ['tablet', 1280, 800]]) {
+    // the fish cards, the route card and the Go To bar must not hide the note
+    await page.setViewportSize({ width, height });
+    for (const step of ['wahoo view', 'Go To on']) {
+      if (step === 'wahoo view') await page.evaluate(() => window.hotspot.views.usePreset('wahoo'));
+      else {
+        await page.evaluate(() => { const m = window.hotspot.map, lngLat = { lng: -80.6, lat: 30.2 }; m.fire('click', { point: m.project(lngLat), lngLat }); });
+        await page.locator('#info-sheet button:has-text("Go to")').first().click({ timeout: 15000 });
+      }
+      await page.waitForTimeout(3000);
+      const seen = await page.evaluate(() => {
+        const el = document.querySelector('.chart-wait'), r = el.getBoundingClientRect(); el.style.pointerEvents = 'auto';
+        const at = [.02, .25, .5, .75, .98].map((f) => document.elementFromPoint(r.left + r.width * f, r.top + r.height / 2)); el.style.pointerEvents = '';
+        return { covered: at.filter((x) => x !== el).map((x) => x?.id || x?.className || 'off screen'), on: r.height > 0 && r.left >= 0 && r.right <= innerWidth };
+      });
+      ok(seen.on && !seen.covered.length, `${name}, ${step}: nothing covers the chart note ${seen.covered.join(', ')}`);
+    }
+    await page.locator('#goto-bar .onw-stop').click();
+  }
   await page.close();
 }
 await ctx.close();

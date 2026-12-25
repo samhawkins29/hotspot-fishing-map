@@ -80,9 +80,18 @@ export function initChartRetry(map, tileURL, source = 'chart') {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
   map.on('moveend', plan);
   // say so while the plain background stands in for chart pieces that are late, so nobody takes it for the chart
-  const wait = Object.assign(document.createElement('div'), { className: 'maplibregl-ctrl chart-wait', hidden: true });
+  const wait = Object.assign(document.createElement('div'), { className: 'chart-wait', hidden: true });
   wait.setAttribute('role', 'status');
-  map.addControl({ onAdd: () => wait, onRemove: () => wait.remove() }, 'bottom-left');
+  map.getContainer().after(wait);
+  // under whatever stands along the top (Go To bar, today's call, water temp label), clear of the cards at the bottom
+  const place = () => {
+    let y = 0;
+    for (const el of document.querySelectorAll('.onw-bar, .measure-box, .sat-badge')) {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top < window.innerHeight / 3) y = Math.max(y, r.bottom);
+    }
+    wait.style.top = `max(var(--top-h), ${Math.round(y) + 8}px)`;
+  };
   let since = 0;
   setInterval(() => {
     const late = !document.hidden && shown() && (!map.isSourceLoaded(source) || [...missing.values()].some(wanted));
@@ -90,6 +99,7 @@ export function initChartRetry(map, tileURL, source = 'chart') {
     const show = !!since && Date.now() - since > 1500;
     if (show) { const t = navigator.onLine === false ? 'Chart not saved for this spot and zoom' : 'Chart loading…'; if (wait.textContent !== t) wait.textContent = t; }
     if (wait.hidden === show) wait.hidden = !show;
+    if (show) place();
   }, 500);
   return { missing: () => missing.size };
 }
