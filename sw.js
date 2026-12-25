@@ -301,7 +301,7 @@ async function savedFirst(req, cacheName, event) {
 //   - it doesn't, or there is no list: network first, as for everything else
 //   - the list itself is looked at once per open, behind the map; files that changed are saved for next time
 // Size, bag and season rules (the daily FWC/NOAA job) never take the short way.
-const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|regulations|files)\.json$/;
+const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|closed-areas|regulations|files)\.json$/;
 // Relief pictures and depth tiles have a fingerprint in the name: a saved one is always right.
 const NAMED = /\/data\/(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
 const LIST = new URL('data/files.json', self.location.href).href;

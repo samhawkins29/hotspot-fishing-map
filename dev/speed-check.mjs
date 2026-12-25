@@ -71,7 +71,7 @@ async function open() {
   return page;
 }
 const saved = (page, f) => page.evaluate(async (u) => (await (await caches.open('data-v1')).match(u))?.text(), url + f);
-const counted = () => [...new Set(asked)].filter((f) => !/fish-rules|closed-seasons|regulations|files\.json/.test(f)); // these are always asked for
+const counted = () => [...new Set(asked)].filter((f) => !/fish-rules|closed-seasons|closed-areas|regulations|files\.json/.test(f)); // these are always asked for
 
 // 1. first visit: everything needed is saved, with its fingerprint
 let page = await open();
