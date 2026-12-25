@@ -16,27 +16,27 @@ Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 
 Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md), [docs/](docs/), [fish index](docs/species/INDEX.md).
 
-## What's in it (step 2: core map)
+## What's in it: the core map
 
 - NOAA nautical charts (NOAA Chart Display Service, WMS) as the base map
 - Roads and towns on land (FDOT interstates, US highways, state roads and cities; USGS place names), so you can see where you are; smaller places appear as you zoom in
 - Depth contours at 100, 200, 600, 1000 and 1500 ft, labeled
 - Live GPS position with heading (course over ground) and speed in knots
 - Tap anywhere for lat/long in degrees and decimal minutes, estimated depth, and details of the nearest reef or wreck
-- 8,823 reefs, wrecks, obstructions and natural bottom sites for all of Florida (FWC artificial reefs, NOAA chart wrecks, sanctuary and park sites)
+- 11,484 reefs, wrecks, obstructions and natural bottom sites for all of Florida (FWC artificial reefs, NOAA chart wrecks, reef survey, sanctuary and park sites)
 - Optional layers: FWC-FWRI mapped hard bottom and coral, charted fish havens, and 187 party, charter and commercial fishing grounds from a 1963 state survey
 - Every layer explains what it is for and why it is (or is not) on marine charts. Settings ⚙ > Helpful notes hides the
   explanations and leaves a small "!" to tap.
 - Toggle and opacity slider for every layer, Day, Night and Sunlight looks (Settings ⚙ > Look), keep-screen-on option
 - Fishing rules reminder linking to FWC and NOAA Fisheries
 
-## Step 3: fishing layers and tools
+## Fishing layers and tools
 
-- Water temperature (surface): Latest (GOES-19 hourly composite), Single pass (ACSPO daily) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen water temp label that folds to a small button (always showing the picture's age), opens when tapped and folds with X, with a refresh button and the time it was last refreshed
+- Water temperature (surface): Latest (GOES-19 hourly composite), Single pass (ACSPO daily, when NOAA has it; none since the S-NPP satellite retired) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen water temp label that folds to a small button (always showing the picture's age), opens when tapped and folds with X, with a refresh button and the time it was last refreshed
 - Water color (chlorophyll, NOAA-21 VIIRS, Sentinel-3A backup), same date chips
 - Cloud gaps filled from the newest older clear reading, with a per-spot age and an optional "Cloud gaps and how old they are" layer (gray over cloudy water, darker = older, age written on each patch; also a switch in the water temp label)
 - The app checks for newer data every time it opens or comes back online
-- Fish hot spots: per-species habitat scores from `data/hotspot-rules.json` (59 species), with a tap-to-explain card (why here, what's holding it back, forage, technique, release tip, rules reminder)
+- Fish hot spots: per-species habitat scores from `data/hotspot-rules.json` (105 fish), with a tap-to-explain card (why here, what's holding it back, forage, technique, release tip, rules reminder)
 - Reef cards: tap a reef for the fish survey crews caught there, bait for each this month, and bait schools usually around ([docs/FOOD-WEB.md](docs/FOOD-WEB.md))
 - One searchable panel for every layer and species
 - **My spots** (Me > My spots, or Save spot on any tap card): save, name, edit and delete your own places, type in coordinates, save them all as GPX. Search also reads coordinates
@@ -44,16 +44,16 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 
 ## Temperature breaks and trolling route
 
-- **Temperature breaks** (also called trolling breaks): lines where the water temperature changes 3 °F or more within about 5 nm, built every 2 hours from the latest SST by `tools/sst_breaks.py` (`data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines; the 77 °F line is dashed white. Tap a line for details.
+- **Temperature breaks** (also called trolling breaks): lines where the water temperature changes 3 °F or more within about 5 nm, built on every data run from the latest SST by `tools/sst_breaks.py` (`data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines; the 77 °F line is dashed white. Tap a line for details.
 - **Trolling route (wahoo line)**: an automatic trolling line through the best hot spots and breaks on screen. It starts at the end nearest your inlet (Mayport when it is in view, your GPS position, or the nearest inlet); the run out to it is drawn dashed and is not in the GPX. It only shows for trolled fish (wahoo, mahi, tunas, marlin, sailfish, kingfish, Spanish mackerel and similar) and hides for bottom, reef and inshore fish. Waypoints and S-turns sit in each fish's core depth band (wahoo 120–300 ft, preferring 150–250 ft along the ledge; other fish use depth_ft.opt_min–opt_max from the rules) and the runs between them never go under a safety floor (wahoo 110 ft). Lone deep pixels in shallow water are skipped and within 60 nm of the nearest inlet (stretching to 100 nm only when nothing good is closer). The line stays put while you pan; tap **Re-plan for this view** on the card for a new one (a new fish or a settings change re-plans by itself). Card title: start and length, e.g. "From Mayport · 24.2 nm". Card controls: run out from, max from port, line length, S-turns (about 20° each side). Save or share the line as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
 - **Bottom temperature** (off by default): how warm the water is on the sea floor in 40 to 600 ft, from NOAA's RTOFS ocean model, built by `tools/fetch_bottom_temp.py`. Also on the tap card and the reef card. A model estimate: off by 1.5 °F on average off northeast Florida in 40 to 200 ft, about 3 °F too warm when cold water is on the bottom. Display only.
-- **Gulf Stream**: today's Gulf Stream (and the Loop Current in the Gulf) as a light blue band with edge lines and flow arrows, built every 2 hours by `tools/gulf_stream.py` (`data/sat/gulfstream_latest.json`). The band comes from NOAA satellite-altimetry currents (about 1 kt or faster); where the latest SST shows a warm wall, the edge snaps to it and is drawn bold, otherwise it is dashed. Zoom in for speed in knots; tap for speed and direction. Display only: it does not change hot spot scores.
+- **Gulf Stream**: today's Gulf Stream (and the Loop Current in the Gulf) as a light blue band with edge lines and flow arrows, built on every data run by `tools/gulf_stream.py` (`data/sat/gulfstream_latest.json`). The band comes from NOAA satellite-altimetry currents (about 1 kt or faster); where the latest SST shows a warm wall, the edge snaps to it and is drawn bold, otherwise it is dashed. Zoom in for speed in knots; tap for speed and direction. Display only: it does not change hot spot scores.
 - **Currents** and **Sea surface height**: two separate layers, off until you turn them on, for today and the next two days. Currents = arrows (longer is faster, knots when zoomed in). Sea surface height = lines in inches above or below level, with HIGH and LOW marked. Tap the map for the numbers. From NOAA's Global RTOFS ocean model, built by `tools/fetch_ocean.py`. Display only: no effect on hot spots. See [docs/CURRENTS.md](docs/CURRENTS.md)
 - `node dev/route-check.mjs` checks the planner (line only, wahoo 120–300 ft waypoints, 110 ft legs and S-turns, length budget, mixed fish).
 
 ## Layout
 
-A narrow rail of icon buttons runs down the left side: **Search**, **Maps**, **Layers**, **Views**, **Tools**, any
+A narrow rail of icon buttons runs down the left side: **Search**, **Maps**, **Layers**, **Views**, **Plan** (before you go), **Tools** (on the water), any
 icons you pinned, **+** to pin more, and **Me** at the bottom (your waypoints, saved views, terms). Each opens its panel
 beside the rail. Top right: the ⚙ settings gear (Day / Night / Sunlight look, GPS, keep screen on) and the blue position box (lat/long,
 speed, heading, depth; tap it to start GPS). On a phone held upright the rail becomes a bottom bar. Buttons and text
@@ -80,7 +80,7 @@ when that was checked, what it costs, what anglers catch there this month, how t
 
 Plan > **Best ramp for a fish**: pick any fish and the app finds the best water for it in Florida right now, then the
 ramp to launch from (closest to that water, plus the best trips weighing run by water, ramp quality and washdown). Shows
-the reasons on each card and works offline. 530 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
+the reasons on each card and works offline. 529 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
 rebuild: [docs/RAMPS.md](docs/RAMPS.md).
 
 **Fish to target now** (Plan): every fish in reach of your inlet, best bets first, from the season, today's water and the
@@ -105,7 +105,7 @@ a spot for each. Next is a plan for the day (order, times, forecast, what to do 
 boat's range) that fills the float plan ([docs/DAY-PLAN.md](docs/DAY-PLAN.md)), and a rundown
 of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release
 gear, gear rules and each fish's FWC/NOAA rules block, plus a pack list and a night-before list. Print or save it as a
-PDF (2 pages for 1-2 fish). Built from `data/tackle.json`, a sourced tackle knowledge base for all 85 fish. Each fish
+PDF (2 pages for 1-2 fish). Built from `data/tackle.json`, a sourced tackle knowledge base for all 105 fish. Each fish
 also shows up to 3 rigs from Samuel's [Rig Book](https://samhawkins29.github.io/Rig-Book/) and a button to step through
 it in the Rig Book. Every rig is a drawing you can tap: tap a hook, leader, swivel, sinker, crimp or knot to see what it
 is and why it's used. Rigs with size options have a Size drop-down that redraws the whole matched set. Works offline. Details: [docs/TRIP-PREP.md](docs/TRIP-PREP.md).
@@ -142,7 +142,7 @@ python3 -I tools/build_inshore.py /tmp/inshore_raw .
 
 Narrow charted channels (like the ICW land cut at Palm Valley) and charted river and canal areas near other inshore water are included.
 
-Gaps: tidal creeks the NOAA chart doesn't draw are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N; no tide input yet.
+Gaps: tidal creeks the NOAA chart doesn't draw are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N.
 
 ## Offline
 
@@ -173,7 +173,7 @@ steps on iPhone and iPad. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 
 ## On the water: Today, Go To, man overboard, anchor alarm, share by link
 
-- **Plan > Weather and tides** (once a day a one-line call on the map opens it): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, every day NWS writes, about 5), a fold with NOAA's wave model for the days after that (to about 16 days, unchecked by a forecaster), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
+- **Plan > Weather and tides** (once a day a one-line call on the map opens it): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, every day NWS writes, about 5), a fold with NOAA's wave model for the days after that (to about 16 days, unchecked by a forecaster), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` on every data run.
 - **Plan > Tides and solunar**: today's high and low tides, a tide curve you can touch, solunar feeding times (major and minor), sun and moon, and a two-week table, for the nearest NOAA tide station or one you pick. Works offline. Solunar times are an old rule of thumb, not proven, and don't change the hot spots. Details: [docs/TIDES.md](docs/TIDES.md).
 - **Go to** on any tap card: big bar with distance, bearing, ETA and how far off the line you are, beep on arrival (0.1 nm), keeps the screen on, Stop puts GPS back.
 - **Man overboard** (red Tools row, pinnable): one tap marks your spot and time and steers you back.
@@ -191,10 +191,10 @@ steps on iPhone and iPad. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 
 ## Card notes: moon, wind and seas, tide
 
-Display only; none of these change a score.
+These notes are display only. One thing does count: a rising or falling tide moves the inshore score by at most 15% ([docs/SCORING.md](docs/SCORING.md#inshore-dec-21)).
 
 - **Moon** (swordfish, mutton snapper, cubera snapper, goliath grouper): moon phase worked out on the device (`js/moon.js`, mean synodic month, good to about a day) with a one-line note. For a month other than this one, the card lists that month's full or new moons.
-- **Wind and seas** (offshore and coastal cards, once per card): latest reading from the nearest NOAA buoy or C-MAN station within 60 nm, with its age; hidden when older than 6 h. Yellowfin and sailfish get a one-line wind hint. Data: `tools/fetch_wind.py` (NDBC realtime2) writes `data/sat/wind_latest.json` every 2 hours.
+- **Wind and seas** (offshore and coastal cards, once per card): latest reading from the nearest NOAA buoy or C-MAN station within 60 nm, with its age; hidden when older than 6 h. Yellowfin and sailfish get a one-line wind hint. Data: `tools/fetch_wind.py` (NDBC realtime2) writes `data/sat/wind_latest.json` on every data run.
 - **Buoy water temp** (every tap card with a water temp): the nearest NOAA buoy's own thermometer within 30 nm (under 6 h old), with a warning (open water or within 10 nm of the buoy) when the satellite map differs from it by 2 °F or more, plus a note in water under about 6 ft that satellite temps can be well off there.
 - **Tide** (inshore card): rising or falling, next high and low in the phone's local time, at the nearest NOAA tide station within 25 nm. Data: `tools/fetch_tides.py` (NOAA CO-OPS high/low predictions, ~80 Florida stations, 15 days ahead, refreshed about daily) writes `data/sat/tides_latest.json`, so tides keep working offline for a two-week trip.
 - `node dev/notes-check.mjs` checks moon dates, buoy parsing and tide stage against the samples in `dev/samples/`.
@@ -209,24 +209,24 @@ Display only; none of these change a score.
 | File | Source |
 |---|---|
 | `data/relief/` | NOAA BlueTopo surveys since 2000 and the NCEI multibeam mosaic: `tools/fetch_relief.py`, then `tools/build_relief.py` ([docs/RELIEF.md](docs/RELIEF.md)) |
-| `data/contours.json`, `data/depth.bin`, `data/bathy/` | NOAA BlueTopo and 2023 Coastal Relief Model, set to chart soundings: `tools/fetch_bathy.py`, then `tools/build_bathy.py` and `tools/apply_fine_depths.py` ([docs/DEPTHS.md](docs/DEPTHS.md)) |
+| `data/contours.json`, `data/depth.bin`, `data/bathy/` | NOAA BlueTopo and 2023 Coastal Relief Model, set to chart soundings: `tools/fetch_bathy.py`, then `tools/build_bathy.py`, `tools/build_contours.py` and `tools/apply_fine_depths.py` ([docs/DEPTHS.md](docs/DEPTHS.md)) |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
 | `data/guides/` | Guides: `index.json` plus one JSON file per guide, each fact with its source. Check with `node dev/guides-check.mjs` |
-| `data/tackle.json` | Trip prep tackle knowledge base: rods, rigs, bait and focus for every fish, each with sources (FWC, FWRI, UF/IFAS, Florida Sportsman, In The Spread, project research). Edit by hand; check with `node dev/tackle-check.mjs` |
+| `data/tackle.json` | Tackle knowledge base for Plan my trip and Rigs: rods, rigs, bait and focus for every fish, each with sources (FWC, FWRI, UF/IFAS, Florida Sportsman, In The Spread, project research). Edit by hand; check with `node dev/tackle-check.mjs` |
 | `data/rigbook.json`, `data/rig-sizing.json`, `data/rig-knots.json` | Florida rigs, the swivel/crimp sizing charts and the how-to-tie knot drawings copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
 | `js/rig-art.js`, `css/rig-art.css`, `data/rig-parts.json` | Tappable rig drawings and the "what is it, why it's used" text for every part and knot. Checked by `node dev/rig-art-check.mjs` |
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
-| `data/sat/outlook_latest.json` (built in CI) | Wind and seas after the NWS forecast ends, to 16 days, from NOAA's GFS-Wave model, by `tools/fetch_outlook.py` (Today card, More days) |
-| `data/sat/forecast_latest.json` (built in CI) | NWS marine zone forecasts, zone outlines and active marine alerts for Florida from api.weather.gov, by `tools/fetch_forecast.py` every 2 hours (Today card) |
+| `data/sat/outlook_latest.json` (built in CI) | Wind and seas after the NWS forecast ends, to 16 days, from NOAA's GFS-Wave model, by `tools/fetch_outlook.py` (Plan > Weather and tides, More days) |
+| `data/sat/forecast_latest.json` (built in CI) | NWS marine zone forecasts, zone outlines and active marine alerts for Florida from api.weather.gov, by `tools/fetch_forecast.py` (Plan > Weather and tides) |
 
 Chart tiles come live from NOAA and are cached as you view them.
 
 ## Base maps
 
-Pick the base map under Layers > Map > **Base map**. Everything else (depth lines, reefs, water temp, hot spots, route) draws on top. Tiles are cached as you view them (up to ~3,000).
+Pick the base map under the **Maps** button. Everything else (depth lines, reefs, water temp, hot spots, route) draws on top. Tiles are cached as you view them (up to 4,000 chart and 3,000 photo tiles).
 
 | Choice | Source | Freshness | Notes |
 |---|---|---|---|
@@ -238,19 +238,8 @@ No keys, no paid services. MapLibre needs each host to allow cross-origin loadin
 
 ## Rebuild the depth data
 
-```
-pip install numpy netCDF4 contourpy shapely
-curl -o srtm.nc "https://coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus.nc?z%5B(23.5):1:(31.5)%5D%5B(-88.5):1:(-78.5)%5D"
-python tools/build_bathy.py srtm.nc
-```
+The steps, and what the depths were checked against, are in [docs/DEPTHS.md](docs/DEPTHS.md#sources).
 
 ## Licenses
 
 MapLibre GL JS (BSD-3-Clause, `vendor/maplibre/LICENSE.txt`). Noto Sans glyphs (SIL OFL 1.1, `vendor/fonts/OFL.txt`). Data are US government or Florida public records, except the Sentinel-2 cloudless base map (EOX IT Services GmbH, CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).
-
-## Back-check changes (19 Dec 2026)
-
-- **Closed season note**: `data/closed-seasons.json` (read by `js/closed-seasons.js`) adds "Closed season now" to the card, with the dates, a release tip and "check the FWC Fish Rules app". Seeded with Atlantic gag, scamp, black, red and other shallow-water grouper (Jan 1–Apr 30), Atlantic amberjack (April) and Gulf gag outside its 2026 September season. The daily FWC rules check keeps the file current. `node dev/closed-seasons-check.mjs` tests it.
-- **Season only where the fish are caught**: fish caught in a region but hidden by a low season number were raised (researched values, or peak 0.5 occasional / 0.6 common from the regional species list). Yellowfin stays hidden off NE, east-central and southeast Florida. List of changes: `dev/backcheck-2026-12-19-season-changes.json`.
-- **Wahoo months**: NE and east-central Florida reworked from tournament timing, tagging and temperature preference: winter peak with January best; NE summer stays hidden.
-- **Sailfish**: water color 20% to 10%, temperature break 25% to 35%. **Scamp**: Atlantic spawning depth starts at about 140 ft (SAFMC: 130–210 ft); the Gulf keeps 190 ft.
