@@ -6,6 +6,7 @@ import { chartSource, chartIndex, latestIndex, refreshIndex, filesFor, zoneDetai
 import { SRC, UNDER, OVER, MARKS, chartLayers, chartLook, addChartSymbols } from './chart-draw.js';
 import { describe } from './chart-explain.js';
 import { getTheme } from './theme.js';
+import { placeNote } from './chart-tiles.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -51,11 +52,7 @@ function watchHoles(map, shown, overPhoto) {
     const text = gone.length ? (navigator.onLine === false ? 'Chart not saved for this spot and zoom' : 'Chart did not load for this spot and zoom') : late && Date.now() - since > 1500 ? 'Chart loading…' : '';
     if (text && pill.textContent !== text) pill.textContent = text;
     if (pill.hidden === !!text) pill.hidden = !text;
-    if (text) { // clear of whatever stands along the top, as in js/chart-tiles.js
-      let y = 0;
-      for (const el of document.querySelectorAll('.onw-bar, .measure-box, .sat-badge')) { const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight / 3) y = Math.max(y, r.bottom); }
-      pill.style.top = `max(var(--top-h), ${Math.round(y) + 8}px)`;
-    }
+    if (text) placeNote(pill);
     if (gone.length && !busy && navigator.onLine !== false && !document.hidden && Date.now() > next) again();
   }
   window.addEventListener('online', () => { tries = 0; next = 0; });

@@ -83,24 +83,6 @@ export function initChartRetry(map, tileURL, source = 'chart') {
   const wait = Object.assign(document.createElement('div'), { className: 'chart-wait', hidden: true });
   wait.setAttribute('role', 'status');
   map.getContainer().after(wait);
-  // under whatever stands along the top (Go To bar, today's call, water temp label), clear of the cards at the bottom
-  const place = () => {
-    let y = 0;
-    for (const el of document.querySelectorAll('.onw-bar, .measure-box, .sat-badge')) {
-      const r = el.getBoundingClientRect();
-      if (r.height && r.top < window.innerHeight / 3) y = Math.max(y, r.bottom);
-    }
-    wait.style.top = `max(var(--top-h), ${Math.round(y) + 8}px)`;
-    // never on the Man overboard button: left of it, on two lines if it must, or under it where that is too narrow
-    wait.style.left = wait.style.maxWidth = '';
-    const mob = document.getElementById('mob-quick')?.getBoundingClientRect(), w = wait.getBoundingClientRect();
-    if (!mob?.height || w.right + 8 <= mob.left || w.left >= mob.right + 8 || w.bottom + 8 <= mob.top || w.top >= mob.bottom + 8) return;
-    const from = Math.max(0, w.left + w.right - window.innerWidth) + 8, room = mob.left - 8 - from; // from: past the left bar
-    if (room >= 120) {
-      if (w.width > room) wait.style.maxWidth = `${Math.floor(room)}px`;
-      wait.style.left = `${Math.round(mob.left - 8 - Math.min(w.width, room) / 2)}px`;
-    } else wait.style.top = `${Math.round(mob.bottom) + 8}px`;
-  };
   let since = 0;
   setInterval(() => {
     const late = !document.hidden && shown() && (!map.isSourceLoaded(source) || [...missing.values()].some(wanted));
@@ -108,9 +90,31 @@ export function initChartRetry(map, tileURL, source = 'chart') {
     const show = !!since && Date.now() - since > 1500;
     if (show) { const t = navigator.onLine === false ? 'Chart not saved for this spot and zoom' : 'Chart loading…'; if (wait.textContent !== t) wait.textContent = t; }
     if (wait.hidden === show) wait.hidden = !show;
-    if (show) place();
+    if (show) placeNote(wait);
   }, 500);
   return { missing: () => missing.size };
+}
+
+/**
+ * Put a note about the chart under whatever stands along the top (Go To bar, today's call, water temp label), clear of the
+ * cards at the bottom. Also for the sharp chart's note (js/chart-sharp.js).
+ */
+export function placeNote(wait) {
+  let y = 0;
+  for (const el of document.querySelectorAll('.onw-bar, .measure-box, .sat-badge')) {
+    const r = el.getBoundingClientRect();
+    if (r.height && r.top < window.innerHeight / 3) y = Math.max(y, r.bottom);
+  }
+  wait.style.top = `max(var(--top-h), ${Math.round(y) + 8}px)`;
+  // never on the Man overboard button: left of it, on two lines if it must, or under it where that is too narrow
+  wait.style.left = wait.style.maxWidth = '';
+  const mob = document.getElementById('mob-quick')?.getBoundingClientRect(), w = wait.getBoundingClientRect();
+  if (!mob?.height || w.right + 8 <= mob.left || w.left >= mob.right + 8 || w.bottom + 8 <= mob.top || w.top >= mob.bottom + 8) return;
+  const from = Math.max(0, w.left + w.right - window.innerWidth) + 8, room = mob.left - 8 - from; // from: past the left bar
+  if (room >= 120) {
+    if (w.width > room) wait.style.maxWidth = `${Math.floor(room)}px`;
+    wait.style.left = `${Math.round(mob.left - 8 - Math.min(w.width, room) / 2)}px`;
+  } else wait.style.top = `${Math.round(mob.bottom) + 8}px`;
 }
 
 /**
