@@ -280,7 +280,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/trap_sizes_2026_12/`: fish size by depth
 - `tools/university_2026_12/`: changes from university studies
 - `tools/yellowfin_2026_12/`: yellowfin catches off Canaveral
-- `tools/content_fixes_2026_12_21.py`: text fixes of Dec 21
+- `tools/content_fixes_2026_12_21.py`: Dec 21 fixes: hides four bad structures, drops a duplicate ramp
 
 ### Applied once: kept as a record, do not run again
 

@@ -3,7 +3,7 @@
 What each check proves and when to run it. Run the group for what you changed.
 
 - **Run on GitHub by themselves** on every pull request (`.github/workflows/checks.yml`): every `dev/*.mjs` that needs no browser, except the two `jax-` ones, plus
-  `update-check.mjs`, `backend-check.py`, `data-clock-check.py`, `outlook-check.py`, `check_fish_files.py`, `check_expert_tips.py` and `check_community_tips.py`. A new
+  `update-check.mjs`, `backend-check.py`, `data-clock-check.py`, `outlook-check.py`, `season-reader-check.py`, `check_fish_files.py`, `check_expert_tips.py` and `check_community_tips.py`. A new
   `dev/*.mjs` is picked up by itself. Red doesn't stop a merge, so look.
 - **Browser** means it opens the app in headless Chrome (Playwright). Except for `update-check.mjs`, GitHub does not run these: run them yourself. Run
   `plan-check.mjs` alone, because it fails when other browser checks run beside it.
@@ -20,7 +20,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/engine-check.mjs` | Season gate and badges, slow-month cap, rings, ties, cloud gaps, through the real worker. |
 | `dev/modifiers-check.mjs` | Written modifiers (cold snap, red tide, mullet run...) and the x0.7 to x1.3 cap. |
 | `dev/one-score-check.mjs` | Map, Top spots, Plan and card give a spot the same score. |
-| `dev/species-audit.mjs` | Every fish shows where it's in season (`--month 12 --mode ideal`). |
+| `dev/species-audit.mjs` | Prints each fish's heat-map water and Top spots by region (`--month 12 --mode ideal`). **It never fails: read the table.** A fish that lost its water shows up only there. |
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |

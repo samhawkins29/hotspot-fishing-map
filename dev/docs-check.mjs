@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const read = (f) => readFileSync(f, 'utf8'), json = (f) => JSON.parse(read(f));
-const ls = (d, re) => readdirSync(d).filter((f) => re.test(f)).map((f) => `${d}/${f}`);
+const ls = (d, re) => readdirSync(d).filter((f) => re.test(f) && !/^(\.|__pycache__)/.test(f)).map((f) => `${d}/${f}`);
 const problems = [];
 const bad = (file, text) => problems.push(`${file}: ${text}`);
 
@@ -17,8 +17,13 @@ const all = [...guides, 'CHANGELOG.md', ...ls('docs/species', /\.md$/), ...ls('d
 
 // ---- links and headings ----
 const slug = (h) => h.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
+const headings = (f) => { // a heading used twice gets -1, -2 like on GitHub
+  const seen = {}, out = new Set();
+  for (const [, h] of read(f).matchAll(/^#+ (.*)$/gm)) { const s = slug(h), n = seen[s] = (seen[s] ?? -1) + 1; out.add(n ? `${s}-${n}` : s); }
+  return out;
+};
 const anchors = {};
-const anchorsOf = (f) => (anchors[f] ??= new Set([...read(f).matchAll(/^#+ (.*)$/gm)].map((m) => slug(m[1]))));
+const anchorsOf = (f) => (anchors[f] ??= headings(f));
 for (const f of all) {
   for (const [, link] of read(f).matchAll(/\]\(([^)\s]+)\)/g)) {
     if (/^(https?|mailto|file):/.test(link)) continue;
@@ -39,10 +44,14 @@ for (const f of guides) {
   }
 }
 
+for (const [, p] of read('docs/FILES.md').matchAll(/`((?:js|css|dev|tools|data|docs|\.github)\/[\w./-]*)`/g)) {
+  if (!p.startsWith('data/sat/') && p !== 'data/files.json' && !existsSync(p)) bad('docs/FILES.md', `has a line for something that isn't there: ${p}`);
+}
+
 // ---- every file is listed ----
 const listed = read('docs/FILES.md') + read('docs/CHECKS.md');
-const files = [...ls('js', /\.js$/), ...ls('css', /\.css$/), ...ls('dev', /\.(mjs|py|html)$/), ...ls('data', /^(?!sat$)/),
-  ...ls('tools', /^(?!requirements\.txt|__pycache__)/), ...ls('.github/workflows', /\.yml$/)]
+const files = [...ls('js', /\.js$/), ...ls('css', /\.css$/), ...ls('dev', /^/), ...ls('data', /^(?!sat$)/),
+  ...ls('tools', /^(?!requirements\.txt)/), ...ls('.github/workflows', /\.yml$/)]
   .filter((p) => p !== 'data/files.json').map((p) => (statSync(p).isDirectory() ? `${p}/` : p));
 for (const p of files) if (!listed.includes(`\`${p}\``)) bad('docs/FILES.md', `no line for ${p}`);
 const claude = read('CLAUDE.md');
@@ -54,7 +63,7 @@ for (const part of read('index.html').split('<div class="tm-title"><h2>').slice(
   menus[part.match(/^\w+/)[0]] = [...part.matchAll(/class="tm-txt">([^<]+)/g)].map((m) => m[1].replace(/&amp;/g, '&').trim());
 }
 for (const m of ['Plan', 'Tools', 'Me']) if (!menus[m]?.length) bad('index.html', `could not read the ${m} menu, so menu names were not checked`);
-const own = { Plan: ['Get ready', 'More'], Tools: [], Me: ['Load waypoints'] }; // steps and buttons inside a menu that aren't rows
+const own = { Plan: ['Get ready', 'More'], Tools: ['Measure distance'], Me: ['Load waypoints'] }; // steps and buttons inside a menu that aren't rows
 for (const f of guides.filter((g) => g !== 'docs/HISTORY.md')) {
   for (const [, menu, row] of read(f).matchAll(/\b(Plan|Tools|Me) > \**([A-Z][^*`|\n]{2,40})/g)) {
     const names = [...(menus[menu] || []), ...own[menu]];

@@ -35,7 +35,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
   earlier "never show limits" rule). They come only from `data/fish-rules.json`, rebuilt every morning from FWC and NOAA
   pages by `.github/workflows/fish-rules.yml` (see `docs/FISH-RULES.md`). Every place that shows them also says they are
   copied automatically, can be wrong or out of date, and must be confirmed in the FWC Fish Rules app or with FWC/NOAA.
-  Open/closed badges are shown only when the season text was read with confidence and the data is under 3 days old.
+  "Open" is shown only when the season text was read with confidence and the data is under 3 days old. A fish the dates say is closed still says closed on older data.
   Keep the rules reminder and links to FWC (state waters: 3 nm Atlantic, 9 nm Gulf) and NOAA Fisheries / SAFMC / GMFMC /
   HMS (federal waters). Rules change mid-season by emergency order.
 - **Season values mean biology, not law.** "In season" in the app means the fish are around. Label it that way.

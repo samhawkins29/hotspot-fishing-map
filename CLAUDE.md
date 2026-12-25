@@ -57,7 +57,8 @@ Say what you did **not** test. Don't write "checked" for something you only read
      or `PACK_STATIC` (`js/offline.js`), or they won't work offline. `VERSION` needs no bump.
    - **New or dropped data source:** `terms.html` section 8 and [DATA-SOURCES](docs/DATA-SOURCES.md).
    - **GPS or personal data:** the privacy section of `terms.html`, the same list in `privacy.html`, and Data safety in [STORE](docs/STORE.md).
-   - **Anything about a fish:** rebuild its file: `python3 -I tools/build_species_docs.py` (`--cards` without project files), then
+   - **Anything about a fish:** put what you learned in its "What we've learned" or Notes section, add a `MANUAL_CHANGES` note in
+     `tools/build_species_docs.py` for a change the build can't see, then rebuild: `python3 -I tools/build_species_docs.py` (`--cards` without project files), then
      `python3 -I tools/check_fish_files.py`. [FISH-FILES](docs/FISH-FILES.md)
 4. Write the description for an angler: what changes on the boat, why, how it was tested, what wasn't.
 

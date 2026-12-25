@@ -32,7 +32,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 
 ## Fishing layers and tools
 
-- Water temperature (surface): Latest (GOES-19 hourly composite), Single pass (ACSPO daily) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen water temp label that folds to a small button (always showing the picture's age), opens when tapped and folds with X, with a refresh button and the time it was last refreshed
+- Water temperature (surface): Latest (GOES-19 hourly composite), Single pass (ACSPO daily, when NOAA has it; none since the S-NPP satellite retired) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen water temp label that folds to a small button (always showing the picture's age), opens when tapped and folds with X, with a refresh button and the time it was last refreshed
 - Water color (chlorophyll, NOAA-21 VIIRS, Sentinel-3A backup), same date chips
 - Cloud gaps filled from the newest older clear reading, with a per-spot age and an optional "Cloud gaps and how old they are" layer (gray over cloudy water, darker = older, age written on each patch; also a switch in the water temp label)
 - The app checks for newer data every time it opens or comes back online
@@ -80,7 +80,7 @@ when that was checked, what it costs, what anglers catch there this month, how t
 
 Plan > **Best ramp for a fish**: pick any fish and the app finds the best water for it in Florida right now, then the
 ramp to launch from (closest to that water, plus the best trips weighing run by water, ramp quality and washdown). Shows
-the reasons on each card and works offline. 530 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
+the reasons on each card and works offline. 529 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
 rebuild: [docs/RAMPS.md](docs/RAMPS.md).
 
 **Fish to target now** (Plan): every fish in reach of your inlet, best bets first, from the season, today's water and the
