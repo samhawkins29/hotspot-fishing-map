@@ -11,6 +11,12 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — The map no longer freezes when a NOAA chart piece comes late
+
+- **What:** when a piece of the NOAA chart failed and was asked for again, the map could freeze, about a second at a time, until that piece came. Now it keeps moving. The sharp chart did not have this.
+- **Why:** Found in a check of the live app on Dec 25: with NOAA slow, 5 of 12 openings hit it. The map tried to draw the piece before its picture was there.
+- **Tested:** with every piece failing once and then coming late, 95 drawing errors before and 0 after, and every piece still came. Not tried on a real phone or tablet.
+
 ## 2026-12-25
 
 ### 7:49 AM — Fish boats catch closer in no longer score high far out ([#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164))

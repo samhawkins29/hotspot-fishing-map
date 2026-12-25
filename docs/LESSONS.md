@@ -41,6 +41,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 |---|---|---|
 | "It's clunky": features piled up until Tools had 21 rows and the map opened with many layers on (Dec 24) | New things start off or folded away. Plan opens on seven rows. The map opens on the chart | Part: `dev/layers-check.mjs` for the layers. The number of rows by hand |
 | The chart showed blown-up, blurry pieces while NOAA's server was slow (Dec 24) | No stretched pictures. Show something plain and clean until the right piece is there | `dev/chart-text-check.mjs` |
+| The map froze for about a second at a time while a late chart piece came. The slow-server check passed because it never looked at the page's errors (Dec 25) | Every browser check also fails on a page error | `dev/chart-text-check.mjs --part retry` for this one. Not every browser check does it yet |
 | Cards covered each other, and the Man overboard button | Safety controls are never covered. Cards follow [CARDS.md](CARDS.md) | `dev/cards-rigs-check.mjs`, `dev/ui-check.mjs` |
 | The map's look changed and Samuel saw it only when it was live | Before and after pictures go to Samuel first | By hand |
 
