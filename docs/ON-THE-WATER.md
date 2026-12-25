@@ -9,7 +9,7 @@ GPX file carry that line.
 | Weather and tides (was "Today card") | Plan > Weather and tides; the first time you open the app each day, a one-line bar on the map gives the call and opens it | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
 | My spots | **Me > My spots**, "Save spot" on any tap card, or type coordinates in Search | Yes (saved on the device) |
 | Go To | "Go to" on any tap card (hot spot, top spot, reef or wreck, your GPX waypoint), and on a shared route or spot | Yes (GPS and math) |
-| Man overboard | Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
+| Man overboard | Red button on the map while GPS is on; also Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
 | Anchor alarm | Tools > Anchor alarm | Yes |
 | Share by link | "Share" on tap cards and on the trolling route card | Making a link: yes (it is built on the device). Sending it needs a signal for the text or email app. Opening a link: yes once the app is installed and cached. |
 | First-run tips | After "I agree" on the very first run; Settings (gear) > Show tips again | Yes |
@@ -50,8 +50,10 @@ The card shows the call, warnings, the next three forecast periods, buoy, tide a
 - **Buoy now**, **Tide** (next high and low) and **Moon**: same data as the tap cards (`js/conditions.js`, `js/moon.js`).
 - **Water temp**: how old the newest satellite reading is (from `data/sat/manifest.json`).
 - Moves with the map: pan to the water you plan to fish and the card updates.
-- Shown once a day: after the start screen ("I agree") on the first open of the day, after the first-run tips on
+- Shown once a day: on the first open of the day, after the first-run tips on
   the very first run. Not shown when the app was opened from a shared link or a Go To was running.
+  It carries "Fishing aid only. Not for navigation.", because the "I agree" note shows only once. With no forecast saved it says
+  so and still shows.
 
 ### Data: `data/sat/forecast_latest.json`
 
@@ -109,6 +111,9 @@ One tap on the red Tools row (pinnable to the bar): beeps, saves your position a
 kept), drops a red mark and starts Go To back to it (no off-line number: just steer back). If GPS was off it waits
 up to 10 s for a new fix and never uses an old one; with no fix it says so and tells you to note the time, throw a
 flotation device and call on VHF 16. Stopping asks first.
+What to do shows from the first second, before GPS answers. After **OK** the time and place stay in a small strip, for
+the radio call. A second tap never moves the first mark: it saves the new spot and asks **Same person** or **Someone else**
+(then both marks stay on the map). A reload brings it all back. The anchor alarm waits until you stop.
 
 ## Anchor alarm
 
