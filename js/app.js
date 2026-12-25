@@ -30,6 +30,7 @@ import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
 import { initRoute } from './route.js';
 import { keepStack, switchPicture, onePicture, PICTURES } from './stack.js';
 import { initTopSpots } from './topspots.js';
+import { initFishWater } from './fish-water.js';
 import { initInshore } from './inshore.js';
 import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
@@ -61,6 +62,7 @@ import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initRigs } from './rigs.js';
 import { initCards } from './cards.js';
+import { initMapTabs } from './map-tabs.js';
 import { moreHTML } from './more.js';
 import { restoreState } from './restore.js';
 import { initOnWater } from './onwater.js';
@@ -440,6 +442,7 @@ let basemap = null;
 let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
+let fishWater = null; // which water each fish is really caught in (js/fish-water.js), null until its two small files are in
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
 let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
 
@@ -556,6 +559,13 @@ map.on('load', async () => {
       });
     } catch (e) { console.warn('inshore hot spots unavailable', e); }
     await cobiaJob;
+    // where boats do and don't catch each fish, for the "wrong water" line in Top spots
+    const readFile = (f) => fetch(`data/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    Promise.all([readFile('fish-best-water.json'), readFile('fish-waters.json')]).then(([facts, waters]) => {
+      if (!facts) return;
+      fishWater = initFishWater({ facts, waters, rules: { species: hotspots.ruleSpecies } });
+      topSpots.update();
+    });
     topSpots = initTopSpots(map, {
       extraSpots: () => inshore?.spots || [],
       onExtraChange: (fn) => inshore?.onChange(fn),
@@ -566,6 +576,10 @@ map.on('load', async () => {
         return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
       },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
+      waterNote: (id, spots, mid) => {
+        const all = spots.map((s) => ({ ...s, depth: depthAt(s.lon, s.lat) })).filter((s) => s.score != null || s.depth > 0), at = all[0] || mid, { region, month } = hotspots.seasonAt(at.lon, at.lat);
+        return region ? fishWater?.waterNote({ id, area: region, month, spots: all }) : null;
+      },
       startFrom: () => ({ me: watchId !== null ? myPosition : null, inlet: pickedInlet() }),
       onPick: (lon, lat, name) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -1363,6 +1377,11 @@ $('#me-install')?.addEventListener('click', () => install.open());
 // Left rail, its panels and menus
 // ---------------------------------------------------------------------------
 // Panels slide out beside the rail (one at a time); menus pop out next to their button.
+// `Map` on phones: Layers, Views and Maps behind one button (js/map-tabs.js)
+initMapTabs({
+  open: (id) => (id === 'maps-menu' ? toggleMenu(id) : id === 'views-sheet' ? openViews() : togglePanel(id, true)),
+  close: (id) => (id === 'maps-menu' ? closeMenus() : id === 'views-sheet' ? views.close() : togglePanel(id, false)),
+});
 const PANELS = { 'layers-panel': '#btn-layers', 'search-panel': '#btn-search' };
 const MENUS = { 'maps-menu': '#btn-maps', 'plan-menu': '#btn-plan', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings' };
 
@@ -1403,6 +1422,7 @@ function syncChromeSize() {
   const tr = $('#top-right').getBoundingClientRect();
   root.setProperty('--top-h', `${Math.round(tr.bottom)}px`);
   root.setProperty('--ro-w', `${Math.round(W - tr.left)}px`);
+  document.dispatchEvent(new CustomEvent('mobquick')); // the red button hangs under this box: the cards move clear of it
 }
 syncChromeSize();
 if ('ResizeObserver' in window) {
@@ -1450,6 +1470,7 @@ function placeMenu(el, btn) {
   const railW = parseFloat(cs.getPropertyValue('--rail-w')) || 0;
   const bottomH = parseFloat(cs.getPropertyValue('--bottom-h')) || 0;
   el.style.left = el.style.top = el.style.right = el.style.bottom = el.style.maxHeight = '';
+  if (document.documentElement.dataset.layout.startsWith('phone')) return; // css/layouts.css: they sit on the bar
   const w = el.offsetWidth, h = el.offsetHeight;
   let left, top;
   if (btn.id === 'btn-settings') {

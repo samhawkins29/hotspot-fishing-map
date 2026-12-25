@@ -111,6 +111,7 @@ Run when: anything people see.
 | Check | What it proves |
 |---|---|
 | `dev/ui-check.mjs` | Every sheet: focus, name, Escape, 44 px buttons, 200% text, two-finger zoom, man overboard. **Browser.** |
+| `dev/layouts-check.mjs` | Phone, phone sideways, tablet, laptop and desktop each get their own arrangement; every sheet fits, no card touches Man overboard, also with large text. **Browser.** |
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |
 | `dev/menus-check.mjs` | Left bar: every row in one home, menus fit the tablet, old pins still work. **Browser.** |
 | `dev/layers-check.mjs` | Every layer has its place, one picture at a time, map views, old saved views. **Browser.** |

@@ -269,7 +269,8 @@ fails if one is a hot spot far offshore where boats and nets don't catch it and 
 ## Wrong water for this fish
 
 Samuel (Dec 25, 2026, voice): a wahoo search inside the ledge should say so, and a plan too short for the fish should say that. `js/fish-water.js` turns facts into one line, or nothing. It never
-changes a score. Used by Plan my trip ([DAY-PLAN](DAY-PLAN.md)).
+changes a score. Used by Plan my trip ([DAY-PLAN](DAY-PLAN.md)) and by Top spots, when one fish is picked: the line comes first, better water just past the screen follows in
+the same line, and the reason is under See more. With nothing listed, Top spots looks at 36 points across the view. It never points to more of the same wrong water.
 
 1. **Boats on this side hardly catch it.** NOAA dock interviews 2015-2025, inside against past the state waters line (3 nm Atlantic, 9 nm Gulf and Keys). At least 300 boats on each side, 15 with
    the fish, 5 times the rate, 2.5 times in both halves of the years. Silent in months when the poor side does at least 0.4 times as well (a single month needs 30 boats on each side), and where boats that **went for** the fish do 0.6 times as well there: gag inside

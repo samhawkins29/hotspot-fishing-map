@@ -7,6 +7,7 @@
 // from, so the runs compare. (The nearest inlet to each spot is used only when that reaches nothing, or for half of Florida.)
 //
 // const top = initTopSpots(map, { hotspots, cardEl, onPick(lon, lat, name), beforeLayerId, startFrom() });
+//   waterNote(id, spots, center) -> { text, more, kind } or null: all of these spots are the wrong water for the fish (js/fish-water.js)
 //   startFrom() -> { me: { lat, lon } | null, inlet: one of INLETS | null }
 import { whenReady } from './map-ready.js';
 import { GRID, SEASON_GATE } from './hotspot-engine.js';
@@ -83,6 +84,7 @@ export function initTopSpots(map, opts) {
   let coast = null, mine = [], runSeq = 0; // mine: from GPS, then the picked inlet, then the inlet nearest the middle of the view
   const WIDE = 4; // degrees north to south: a list for more than this has no one inlet to leave from
   const PAST_NM = 20; // how far past the edge of the list's view to look for clearly better water
+  let wrong = null;   // all of the list is the wrong water for this fish: { text, more, kind }
   let past = null;    // the best of it: { score, lat, lon, nm (from the nearest spot listed), dir }
   const near = (a, b) => a && b && distanceNM(a, b) < 0.5;
   const field = async (starts) => ({ starts, ...(await hotspots.runTo(starts.map((s) => s.start), RUN_CAP)) });
@@ -189,6 +191,9 @@ export function initTopSpots(map, opts) {
       pickedAt = Date.now();
       past = ahead;
       shown = l.map((z, k) => Object.assign(z, { n: k + 1 }));
+      wrong = wrongWater(shown);
+      // never send someone from wrong water to more of the same
+      if (past && wrong && wrong.kind !== 'ok' && opts.waterNote(hotspots.selected[0], [{ lat: past.lat, lon: past.lon, score: null }], past)?.kind === wrong.kind) past = null;
       setPins();
       renderCard();
     };
@@ -277,8 +282,21 @@ export function initTopSpots(map, opts) {
     return [...list.filter((z) => z.inshore), ...off];
   }
 
-  const pastHTML = (here) => `<div class="ts-past"><p class="ts-note">Better water just off your screen: <b>${past.score}</b>, about ${Math.max(1, Math.round(past.nm))} nm ${past.dir}. ${here}</p>
+  /** Is all of what's on screen the wrong water for the fish picked? { text, more, kind } or null (js/fish-water.js). With an empty list
+   *  it looks at the water in the view instead. One fish only: with several, most water is wrong for one of them. */
+  function wrongWater(list) {
+    const [id, other] = hotspots.selected, b = listBox;
+    if (!id || other || !b || !opts.waterNote || b.n - b.s > WIDE) return null;
+    let spots = list.map((z) => ({ lat: z.lat, lon: z.lon, score: z.peak }));
+    if (!spots.length) for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) spots.push({ lat: b.s + (b.n - b.s) * (i + 0.5) / 6, lon: b.w + (b.e - b.w) * (j + 0.5) / 6 });
+    return opts.waterNote(id, spots, { lat: (b.n + b.s) / 2, lon: (b.w + b.e) / 2 });
+  }
+
+  // one line only: the wrong water leads, and the better water just past the edge follows it
+  const pastHTML = (here) => `<div class="ts-past"><p class="ts-note">${wrong ? `${esc(wrong.text)} ` : ''}Better water just off your screen: <b>${past.score}</b>, about ${Math.max(1, Math.round(past.nm))} nm ${past.dir}. ${here}</p>
     <button type="button" class="ts-refresh ts-go">Show me</button></div>`;
+
+  const wrongHTML = () => `<p class="ts-note ts-wrong">${esc(wrong.text)}</p>`;
 
   function renderCard() {
     if (!cardEl) return;
@@ -311,7 +329,8 @@ export function initTopSpots(map, opts) {
       else if (!shown.length) {
         const c = map.getCenter();
         const off = hotspots.selected.length === 1 ? hotspots.fishSeasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
-        if (past && !moved()) h += pastHTML('Nothing good in view.');
+        if (past && !moved()) h += pastHTML(wrong ? '' : 'Nothing good in view.');
+        else if (wrong && !moved() && !(off && off.season < SEASON_GATE)) h += wrongHTML();
         else h += off && off.season < SEASON_GATE
           ? `<p class="ts-note">Not their season here in ${esc(off.monthName)}.${off.best ? ` Best months here: ${esc(off.best)}.` : ''}</p>`
           : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more, or try another fish.</p>`;
@@ -330,6 +349,7 @@ export function initTopSpots(map, opts) {
         const best = Math.max(...shown.map((z) => z.peak));
         // clearly better water just past the edge says more than "nothing very good here", so it takes that line's place
         if (past && !moved()) h += pastHTML(`The best here is ${best}.`);
+        else if (wrong && !moved()) h += wrongHTML();
         else if (best < 75) h += `<p class="ts-note ts-slow">${best < 60 ? 'Slow here right now: the best in view is only fair water.' : 'Nothing very good in view right now. These are the best of it.'}</p>`;
         h += `<ol class="ts-list">${first.map(row).join('')}</ol>`;
         if (first.length < shown.length) rest = `<ol class="ts-list">${shown.slice(first.length).map(row).join('')}</ol>`;
@@ -338,7 +358,7 @@ export function initTopSpots(map, opts) {
     if ((open && !busy) || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
     if (open && !busy) {
       const grad = HEAT_STOPS.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', '), whys = shown.filter((z) => z.why && z.n > 1);
-      h += moreHTML('See more', `${rest}<div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>${TOP_SCORE}</span></div>
+      h += moreHTML('See more', `${rest}${wrong && h.includes(esc(wrong.text)) ? `<p class="ts-note ts-wrong-why">${esc(wrong.more)}</p>` : ''}<div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>${TOP_SCORE}</span></div>
         <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>
         <p class="ts-note">No spot scores over ${TOP_SCORE}, because nothing in fishing is a guarantee. ${PRIME} and up is rare: everything we check has to be right at that spot.</p>
         <p class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</p>

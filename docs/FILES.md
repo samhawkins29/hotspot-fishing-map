@@ -114,6 +114,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/theme.js`: Day, Night and Sunlight
 - `js/theme-boot.js`: opens in the right look with no flash
 - `js/map-theme.js`: map colors for each look
+- `js/layout-boot.js`: picks the arrangement for this screen (phone, phone on its side, tablet, desktop) before the page draws
+- `js/map-tabs.js`: phones: one Map button with three tabs for Layers, Views and Maps
 - `js/sun.js`: is it night here, for Auto Night
 - `js/safety.js`: the "I agree" note
 - `js/tour.js`: first-run tips
@@ -126,7 +128,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `css/theme.css`: every color, for each look. Colors go nowhere else
 - `css/app.css`: the base styles
 - `css/rail.css`: the bar and menus, and at its end the button and text sizes for each screen
-- `css/screens.css`: loaded last: switches say OFF, large text, small screens
+- `css/screens.css`: switches say OFF, large text, small screens
+- `css/layouts.css`: loaded last: what the phone and the desktop arrange differently from the tablet
 - `css/panel.css`: Layers and Search
 - `css/hotspots.css`: fish and spot cards
 - `css/topspots.css`: Top spots
@@ -329,6 +332,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 ## Test pages and samples: `dev/`
 
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
+- `dev/map-button.mjs`: for the checks: opens Maps, Layers or Views on any screen size
 - `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
 - `dev/reef-survey/`: survey catches packed for the checks
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses

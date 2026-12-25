@@ -107,8 +107,10 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
   use them instead of fixed px for anything tappable.
 - **Layout (Samuel, 2026-12-20):** a left icon rail like the Claude app: Search, Maps, Layers, Views, Plan, Tools, your pinned
   icons, "+" to pin more, and Me at the bottom. Each opens its panel beside the rail. Top right: settings gear and the
-  blue position box. On phones held upright the rail becomes a bottom bar. No top bar. New controls go into one of the
+  blue position box. On phones held upright the rail becomes a bottom bar of five, with Maps, Layers and Views behind one Map button. No top bar. New controls go into one of the
   rail panels or the gear ([MENUS.md](MENUS.md)), never as loose buttons on the map. The one exception is Man overboard, on the map while GPS is on.
+- **Each size of screen gets its own arrangement, and all of them look as good as the tablet** (Samuel, 2026-12-25, voice): phone, phone on its side, tablet, desktop. Same features on all. The desktop uses
+  46 px buttons, because a mouse is steady. [UI-CHECK.md](UI-CHECK.md#one-arrangement-per-screen).
 - One searchable panel for every layer and fish, with filter chips (Offshore blue water, Reef/bottom, Nearshore,
   Inshore and flats) and season dots (green peak, yellow fair, gray slow).
 - Each layer has an on/off switch and a see-through slider. Sub-layers sit under their parent (trolling route under
