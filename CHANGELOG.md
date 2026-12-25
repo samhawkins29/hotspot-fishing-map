@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — A simpler Plan menu
+
+- **What:** Plan went from 12 rows to 7, with the rest under **More**. **Trip prep** is now **Plan my trip**, in 3 steps instead of 4: the fish are picked for you, each stop is one short card with **See more** (why, other spots, what to do when it's slow), and **Get ready** has the float plan, checklist, maps and one pack list, with each fish's gear folded. You say where you leave from once, and the whole app uses it. **Plan this trip** on a fish or ramp puts it in the plan. **Today** is now **Weather and tides**; instead of opening over the map every day, it shows one line with the call (Go, Think twice, Stay in), and a tap opens the rest. Tides, Best ramp, Fish to target now and Long trip show the main thing first. Small print is bigger, and the tide page no longer slides sideways on narrow phones. Changing the inlet no longer shows the old day for a moment. Nothing was removed, and warnings are never folded. New `js/more.js`, `dev/plan-check.mjs`. SW v108-plan-1.
+- **Why:** Samuel (Dec 24): "it's clunky. It feels slow. It's hard to use", and "concentrate our information a little bit more".
+
 ### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
 
 - **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.

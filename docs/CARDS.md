@@ -21,7 +21,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 
 The ramp banner (after Best ramp > Show on map, or a tap on a fish in Fish to target now) and the Views undo bar sit at the bottom middle. Top spots and the route card are lifted above them when they share a column, and the ramp banner steps aside while a side sheet is open. On a phone or upright tablet, where the banner shares a column with Top spots, Top spots folds while the banner shows and opens again when you Clear it.
 
-The Today card that opens by itself once a day stays shut when something else is already open. While the Go To or man
+The weather line that shows once a day at the bottom of the map (`.td-bar`) steps aside while any sheet or the ramp banner is open. While the Go To or man
 overboard bar is up, every sheet and side panel starts below it (`--goto-b`, set in js/goto.js), so the X and the top
 rows stay in reach. Check: `node dev/cards-rigs-check.mjs`.
 

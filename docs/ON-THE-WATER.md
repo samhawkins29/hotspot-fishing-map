@@ -6,7 +6,7 @@ GPX file carry that line.
 
 | Tool | Where | Works offline? |
 |---|---|---|
-| Today card | Plan > Today; also opens once a day on the first open (after the start screen) | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
+| Weather and tides (was "Today card") | Plan > Weather and tides; the first time you open the app each day, a one-line bar on the map gives the call and opens it | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
 | My spots | **Me > My spots**, "Save spot" on any tap card, or type coordinates in Search | Yes (saved on the device) |
 | Go To | "Go to" on any tap card (hot spot, top spot, reef or wreck, your GPX waypoint), and on a shared route or spot | Yes (GPS and math) |
 | Man overboard | Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
@@ -18,7 +18,11 @@ Code: `js/onwater.js` (glue), `js/forecast.js` (forecast parsing and the call), 
 `js/mob.js` (man overboard + anchor), `js/share.js`, `js/tour.js`, `js/beep.js`, `css/onwater.css`.
 Checks: `node dev/onwater-check.mjs`.
 
-## Today card
+## Weather and tides (was "Today card")
+
+It used to open by itself over the map once a day. Now that is one line (`dailyBar()` in js/today.js): the call, the reason and where it is for. A tap
+opens the rest, ✕ puts it away until tomorrow. It is skipped the very first time, when the tips show, and when there is no forecast or buoy to go by.
+The card shows the call, warnings, the next three forecast periods, buoy, tide and water temp; later days, the full NWS text and the go numbers are under See more.
 
 - **The call**: "Go", "Think twice" or "Stay in" with the reason, from the first two forecast periods (today and
   tonight), active marine alerts and the nearest buoy right now (whichever is worst wins). It is labeled a rough

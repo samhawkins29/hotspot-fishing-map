@@ -72,15 +72,15 @@ export function initOnWater(ctx) {
     root?.querySelector('[data-onw="share"]')?.addEventListener('click', () => share.shareSpot(spot));
   }
 
-  // ---- shared link in the address, first-run tips, then the daily Today card ----
+  // ---- shared link in the address, first-run tips, then the daily weather line ----
   // Opened from a shared link: show what was shared once the start screen is closed, and leave the
   // first-run tips for the next open, so cards never stack on top of each other.
   const sharedOnOpen = /share=/.test(location.hash);
   const afterSafety = (fn) => (ctx.safetyShown ? document.addEventListener('safetyclosed', fn, { once: true }) : fn());
   afterSafety(async () => {
     if (sharedOnOpen) { share.openFromHash(); return; }
-    await showTour();
-    if (!goTo.active) today.maybeShowDaily();
+    // the first time is for the tips only; the weather line starts the next time you open the app
+    if (!(await showTour()) && !goTo.active) today.dailyBar();
   });
 
   return { goTo, mob, share, today, toast, cardButtonsHTML, wireCardButtons };
