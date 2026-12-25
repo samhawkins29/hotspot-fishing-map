@@ -88,6 +88,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Dec. SW: Live shrimp under a popping cork over grass in 2-4 ft as the water cools. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Sep-Nov. BIGBEND: A jig and soft plastic 18-24 in under a popping cork, over broken bottom in 3-5 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - SW: Over grass 5-10 ft deep, put 4 or 5 ft of leader under a popping cork. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=bx6TUSxftuA) C)
+- Jun-Jul. NE: From the beach on calm west-wind mornings: live shrimp under a slip float, just behind the breakers. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - If it's slow: Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)

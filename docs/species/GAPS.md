@@ -21,7 +21,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | How to catch it | Bait and lures | 76 | 0 | 1 | 23 | 5 |
 | How to catch it | How to fish it | 76 | 0 | 0 | 24 | 5 |
 | How to catch it | Best light, tide and moon | 29 | 0 | 0 | 71 | 5 |
-| How to catch it | Bigger fish | 37 | 0 | 0 | 63 | 5 |
+| How to catch it | Bigger fish | 39 | 0 | 0 | 61 | 5 |
 | How to catch it | Letting it go | 104 | 0 | 0 | 1 | 0 |
 | Checks | Studies from elsewhere | 94 | 0 | 0 | 11 | 0 |
 | Checks | Size, bag and season rules | 105 | 0 | 0 | 0 | 0 |
@@ -102,9 +102,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Blackfin tuna](blackfin_tuna.md) | 3 | **gap** | **gap** | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Blueline tilefish](blueline_tilefish.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
 | [Common snook](common_snook.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | 7 |
-| [Florida pompano](florida_pompano.md) | 3 | part | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Gag grouper](gag.md) | 3 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 1 |
-| [Golden tilefish](golden_tilefish.md) | 3 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Greater amberjack](greater_amberjack.md) | 3 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 0 |
 | [Lane snapper](lane_snapper.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | ✓ | 4 |
 | [Southern flounder](southern_flounder.md) | 3 | ✓ | ✓ | **gap** | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 8 |
@@ -113,6 +111,8 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Yellowfin tuna](yellowfin_tuna.md) | 3 | ✓ | ✓ | part | part | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Bonefish](bonefish.md) | 2 | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | [Cobia](cobia.md) | 2 | ✓ | ✓ | ✓ | part | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
+| [Florida pompano](florida_pompano.md) | 2 | part | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 4 |
+| [Golden tilefish](golden_tilefish.md) | 2 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Goliath grouper](goliath_grouper.md) | 2 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 1 |
 | [Gray (mangrove) snapper](gray_snapper.md) | 2 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Hogfish](hogfish.md) | 2 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |

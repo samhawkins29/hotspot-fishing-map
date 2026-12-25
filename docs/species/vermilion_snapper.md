@@ -59,7 +59,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Big areas of hard bottom matter more than one tall piece. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-- A captain keeps one bait halfway up, not only on the bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- A captain keeps one bait halfway up, not only on the bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- KEYS: Low wrecks and reef in 225-275 ft off Marathon, often on the down-current side. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=mBxaKjYw_yc) C)
 
 ## How to catch it
 
@@ -75,10 +76,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+- NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) B)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- SE, KEYS: Thin 2/0 circle hooks and narrow strips of squid: they have small mouths. Touch bottom, then wind up about 10 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=mBxaKjYw_yc) C)
 - If it's slow: If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding. ([Florida](https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html) C)
+- If it's slow: SE: They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave. ([Florida](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 

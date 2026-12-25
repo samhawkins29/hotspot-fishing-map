@@ -11,10 +11,10 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
+### pending merge — How captains catch them, area by area: 22 seminars, Jacksonville to the Keys
 
-- **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.
-- **Why:** Samuel (Dec 24): "Look for more of these to add" and "The info is what we want". Videos, leads and what was skipped: [docs/expert-tips-research/2026-12-24-youtube-more-captains.md](docs/expert-tips-research/2026-12-24-youtube-more-captains.md).
+- **What:** What captains teach in 22 recorded seminars and talks is in the app, credited to them: 15 more from Capt. Mike Genoun, plus Jacksonville surf, bull reds and flounder, summer kings and wahoo, Capt. Jim Ross on the mullet run, and two Tampa Bay kingfish champions. 91 tips, each stored with its area; 38 pass the trust grade and can show in Trip prep. 36 new lines on the fish cards and 12 on what to do when it's slow, shown only where they apply. Two older tips about winter tripletail off Canaveral were rechecked, and the season one is now marked as disagreeing with the app. No scoring changed.
+- **Why:** Samuel (Dec 24): get the rest of Capt. Mike's seminars and Jacksonville captains' seminars into the app, so it shapes how people are told to catch each fish in each area. The full seminar list, and where captains disagree with the app: [docs/expert-tips-research/2026-12-25-seminars.md](docs/expert-tips-research/2026-12-25-seminars.md).
 
 ## 2026-12-24
 
@@ -22,6 +22,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 - **What:** new **Plan > Fishing piers**, for a day without the boat: all 640 public piers, jetties and fishing bridges on the state's list, nearest first, or search by pier, town or county. A pier card says if it is **really open** (the big ones were checked on Dec 24 and link the page; the rest say Not checked), what it costs, hours, if you need your own license, tides, and directions. **What anglers catch there this month** comes from 52,422 anglers NOAA interviewed on Florida piers, jetties and bridges: tap a fish for how to catch it, its rigs and its rules. Below that: how to fish a pier, what to bring, the shark permit, and how to free a hooked pelican. Piers are also a map layer (Layers > Fishing piers, off at first) and in Search. Works offline. New `js/piers.js`, `css/piers.css`, `data/piers.json`, `tools/piers/`, `dev/piers-check.mjs`, [docs/PIERS.md](docs/PIERS.md). SW v107-piers-1.
 - **Why:** Samuel sent a pier fishing video and asked for a pier section with all Florida piers. The state's list calls every pier open, even ones hurricanes destroyed, so the app checks for itself and says when it hasn't.
+
+### 7:04 PM — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
+
+- **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.
+- **Why:** Samuel (Dec 24): "Look for more of these to add" and "The info is what we want". Videos, leads and what was skipped: [docs/expert-tips-research/2026-12-24-youtube-more-captains.md](docs/expert-tips-research/2026-12-24-youtube-more-captains.md).
 
 ### 5:29 PM — Nine Capt. Mike Genoun seminars: tips, five rigs and new lines on the fish cards ([#126](https://github.com/samhawkins29/hotspot-fishing-map/pull/126))
 

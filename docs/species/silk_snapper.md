@@ -59,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SE: Drift ledges in 300-750 ft with a two-hook rig. Most of the snapper take the upper hook, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
 - Shelf-edge drop-off, multi-hook rigs with squid. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon

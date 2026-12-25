@@ -51,6 +51,8 @@ On Dec 24 Samuel sent nine more of Capt. Mike Genoun's seminars. They were read 
 ("Show transcript" on the video page) and added by `tools/genoun_seminars_2026_12/`: 80 tips (46 pass), five rigs, and lines on the fish cards.
 The same day `tools/captain_videos_2026_12/` added 18 more Florida videos from Genoun and six other captains and hosts: 76 tips (27 pass) and 28 card and slow-bite
 lines ([notes](expert-tips-research/2026-12-24-youtube-more-captains.md)).
+On Dec 25 `tools/captain_seminars_2026_12/` added 22 recorded seminars: 15 more of Genoun's, and talks from Jacksonville, Orlando and Tampa Bay. 91 tips (38 pass) and
+48 card and slow-bite lines. The list of seminars, done and not done: [expert-tips-research/2026-12-25-seminars.md](expert-tips-research/2026-12-25-seminars.md).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.
