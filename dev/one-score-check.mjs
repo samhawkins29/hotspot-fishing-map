@@ -28,7 +28,7 @@ const send = (m) => new Promise((done, fail) => {
   waiting.set(reqId, (r) => (r.type === 'error' ? fail(new Error(r.message)) : done(r)));
   globalThis.onmessage({ data: { ...m, reqId } });
 });
-const rules = json('data/hotspot-rules.json'), C = compileRules(rules), dh = json('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
+const rules = { ...json('data/hotspot-rules.json'), trust: json('data/source-grades.json').trust }, C = compileRules(rules), dh = json('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
 const init = { type: 'init', rules, depth: { hdr: dh, data: Uint16Array.from({ length: dh.width * dh.height }, (_, i) => db.readUInt16LE(i * 2)) },
   structures: packStructures(json('data/structures.json'), json('data/reef-fill.json')), closedAreas: json('data/closed-areas.json'), survey: null };
 const inputs = () => ({ type: 'inputs', chlAgeDays: 0, sst: sstGrid(66), front: null, chl: null, edge: null, tides });

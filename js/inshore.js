@@ -22,6 +22,7 @@ import { tideHTML } from './conditions.js';
 import { fishCardHTML, loadTackle } from './fishcard.js';
 import { renderMercator, showCanvas, makeLUT, readTwice } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
+import { TOP_SCORE, PRIME } from './score-scale.js';
 import { loadGuide, guideParts, catchLines } from './fishguide.js';
 
 export { habitatScore, tieBreak, unknownIsFlat, stationStage, tidePosition, tideMult, restrictedLookup, seasonalParams } from './inshore-model.js';
@@ -43,16 +44,18 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export async function initInshore(map, opts) {
   const { hotspots } = opts;
   const base = opts.base || 'data/';
-  const [index, R, rules, guide, salt, waters] = await Promise.all([
+  const [index, R, rules, guide, salt, waters, grades] = await Promise.all([
     fetch(base + 'inshore/index.json').then((r) => r.json()),
     fetch(base + 'inshore-rules.json').then((r) => r.json()),
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     loadGuide(base),
     readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null), // fresh, mixed and salty water
     readTwice(base + 'fish-waters.json', (r) => r.json()).catch(() => null), // bay and beach fish far offshore
+    readTwice(base + 'source-grades.json', (r) => r.json()).catch(() => null), // how good each source is: a limit on the score
   ]);
   if (salt) rules.salt = salt;
   if (waters) rules.waters = waters;
+  if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
   // federal and sanctuary closed areas (e.g. Keys no-take zones, Dry Tortugas Research Natural Area):
   // no inshore hot spots for a fish the area closes, same as offshore
@@ -120,7 +123,7 @@ export async function initInshore(map, opts) {
       const v = score[k];
       if (best[k] === 255 || v < SHOW_MIN) return 0;
       if (v < minS) return ((lut[0] & 0x00ffffff) | (Math.round(80 + 50 * (v - SHOW_MIN) / (minS - SHOW_MIN)) << 24)) >>> 0;
-      const t = Math.max(0, Math.min(1, (v - minS) / (100 - minS)));
+      const t = Math.max(0, Math.min(1, (v - minS) / (TOP_SCORE - minS)));
       return ((lut[Math.round(t * 255)] & 0x00ffffff) | (Math.round(170 + 85 * t) << 24)) >>> 0;
     };
     // cell centers -> grid def for renderMercator (row 0 = north)
@@ -235,7 +238,7 @@ export async function initInshore(map, opts) {
     h += await tideHTML(lon, lat).catch(() => ''); // once per card: tide stage at the nearest station
     for (const { id, r } of results) {
       const spRule = R.species[id], raw = C.byId[id].raw;
-      const cls = r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
+      const cls = r.score >= PRIME ? 'prime' : r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
       const cold = r.lethal || r.coldStress;
       let warn = r.lethal ? '<p class="hs-warn">Cold stress: water near here is at or below the cold-kill level for this fish. Leave fish in their deep refuges alone.</p>' : '';
       warn += r.notes.map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');

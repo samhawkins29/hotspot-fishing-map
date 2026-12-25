@@ -80,7 +80,7 @@ Read the one for what you are changing.
 
 | Page | What is in it |
 |---|---|
-| [SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
+| [SCORING.md](docs/SCORING.md) | How hot spots are scored, how high a score can go, which spot goes first, the rules file, validation and audits |
 | [species/INDEX.md](docs/species/INDEX.md) | One file per fish: what we've learned, live values, changes and why, where the data is |
 | [FISH-FILES.md](docs/FISH-FILES.md) | The shared sections of every fish file, where each is filled from, how to fill a gap |
 | [species/GAPS.md](docs/species/GAPS.md) | Built: what is still missing, fish by fish |

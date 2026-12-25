@@ -7,6 +7,7 @@
 //   base: where data/ is; now: () => ms (checks only); maxTiles: decoded tiles to keep
 // m.setInputs({ sst, modInputs, tides }) before scoring; m.refreshTideNow(month) when the clock or month moves.
 import { GRID, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX, wrongWater } from './hotspot-engine.js';
+import { TOP_SCORE, UNSEEN_MAX, OLD_MAX, isOld, weakestMax, sourceMax, holdScore } from './score-scale.js';
 import { areaIndexAt, areaCloses } from './closed-areas.js';
 import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 
@@ -49,8 +50,13 @@ export function habitatScore(R, spRule, month, cold, cell, region = null) {
     pull = d <= n0 ? 1 : d >= f0 ? floor : 1 - (1 - floor) * (d - n0) / (f0 - n0);
   }
   const hab = Hn * (0.25 + 0.75 * depthR) * pull;
-  return { hab, H: Hn, depthR, pull, terms, params: p };
+  return { hab, max: habitatMax(Hn * pull, depthR, Number.isFinite(cell.depth)), H: Hn, depthR, pull, terms, params: p };
 }
+
+// highest score with this habitat mix and depth fit (js/score-scale.js); no chart depth can't count as the right depth
+const habitatMax = (H, depthR, charted) => Math.min(weakestMax(H), charted ? weakestMax(depthR) : UNSEEN_MAX);
+/** Water temperature nobody could read: neutral, so it never beats measured, merely fair water. */
+const TEMP_UNSEEN = 0.6;
 
 /** Ranking tie-break for Top spots only (0..1, never shown): habitats this fish uses within ~300 m,
  *  nearness to a drop-off, and how close the chart depth sits to the middle of the fish's best band.
@@ -181,7 +187,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
   const ids = new Set(Object.keys(R.species).filter((id) => C.byId[id]));
   const tiles = new Map(); // key -> Promise<tile>
   const restrictedAt = restrictedLookup(R.restricted_areas || []);
-  let sstGrid = null;
+  let sstGrid = null, sstOld = false;
   let prevGrid = null, rtMask = null; // written modifiers: yesterday's SST, red tide bloom footprint
   const prevCache = new Map();
   const MULLET_INLET_M = 3704; // fall mullet run: within ~2 nm of an inlet or pass
@@ -312,7 +318,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
 
   // ---- scoring ----
   // habitatScore() for a whole tile: the tiles keep each distance and depth as one byte, so every value is worked out once per
-  // fish, month and region and then looked up. Same numbers, about ten times faster. -> (tile, cell index) => hab
+  // fish, month and region and then looked up. Same numbers, about ten times faster. -> (tile, cell index) => { hab, max }
   const fastHab = new WeakMap();
   function habitatOf(spRule, month, cold, region) {
     const p = seasonalParams(spRule, month, cold, region);
@@ -332,6 +338,8 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
       return d <= n0 ? 1 : d >= f0 ? floor : 1 - (1 - floor) * (d - n0) / (f0 - n0);
     });
     const chans = used.map((f) => CH[f]), n = used.length;
+    const depthMax = table((q) => (q === 255 ? UNSEEN_MAX : weakestMax(trap(q / 4, p.depth, 0))));
+    const out = { hab: 0, max: 0 }; // filled again for every cell
     const fn = (planes, i) => {
       let a = 0, b = 0, c = 0; // the three habitats that count most
       const g = planes[CH.grass][i];
@@ -340,7 +348,10 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
         if (v > a) { c = b; b = a; a = v; } else if (v > b) { c = b; b = v; } else if (v > c) c = v;
       }
       const H = 0.55 * a + 0.3 * b + 0.15 * c;
-      return (p.Hmax > 0 ? Math.min(1, H / p.Hmax) : 0) * depthK[planes[CH.depth][i]] * pull[planes[CH.inlet][i]];
+      const near = (p.Hmax > 0 ? Math.min(1, H / p.Hmax) : 0) * pull[planes[CH.inlet][i]];
+      out.hab = near * depthK[planes[CH.depth][i]];
+      out.max = Math.min(weakestMax(near), depthMax[planes[CH.depth][i]]);
+      return out;
     };
     fastHab.set(p, fn);
     return fn;
@@ -364,16 +375,16 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     if (season <= 0) return null;
     const sstF = pre ? pre.sstF : sstNear(lon, lat);
     const sstC = Number.isFinite(sstF) ? (sstF - 32) * 5 / 9 : NaN;
-    let temp = 1;
+    let temp = 1, tempFit = 1; // fish with no temperature range in the rules: not held against the spot
     // optional inshore temperature band (°F) by region: e.g. NE Florida trout feed in 55°F creeks
     // once they are on their winter holes, so the statewide grass-flat optimum is too warm there
     const bandF = spRule.sst_f_by_region?.[C.regions[reg]?.id];
     if (sp.sst && Number.isFinite(sstC)) {
       if (sp.lethal != null && sstC <= sp.lethal) temp = 0.3; // cold stress: fish crowd into deep refuges, do not target
-      else temp = 0.35 + 0.65 * (bandF ? trap(sstF, bandF, 0) : trap(sstC, sp.sst, 0));
-    }
+      else temp = 0.35 + 0.65 * (tempFit = bandF ? trap(sstF, bandF, 0) : trap(sstC, sp.sst, 0));
+    } else if (sp.sst) temp = 0.35 + 0.65 * TEMP_UNSEEN;
     const cold = spRule.cold_trigger_f != null && Number.isFinite(sstF) && sstF < spRule.cold_trigger_f;
-    const h = pre ? { hab: pre.habitat(reg, cold)(pre.tile.planes, pre.i) } : habitatScore(R, spRule, month, cold, cell, C.regions[reg].id);
+    const h = pre ? pre.habitat(reg, cold)(pre.tile.planes, pre.i) : habitatScore(R, spRule, month, cold, cell, C.regions[reg].id);
     if (pre) { // most of a tile is water with nothing for this fish: done
       if (!(h.hab > 0)) return 0;
       if (sp.mod || (tideNow && R.tide?.species?.[sp.id]?.amp > 0)) cell = cellOf(pre.tile, pre.i, pre.cell);
@@ -392,9 +403,12 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     // season: from 0.4 up the shared gentle weight (habitat ranks spots, slow months still show);
     // under 0.4 the old faint multiplier, so out-of-season water reads as cold blue
     const seasonK = season >= SEASON_GATE ? seasonWeight(season) : season;
-    let score = Math.min(100, Math.round(100 * seasonK * h.hab * temp * modK));
+    // the lowest limit wins: habitat, chart depth, water temperature, how well sourced the fish's values are
+    const max = Math.floor(Math.min(h.max, sp.sourceMax, sp.sst ? (Number.isFinite(sstC) ? Math.min(weakestMax(tempFit), sstOld ? OLD_MAX : TOP_SCORE) : UNSEEN_MAX) : TOP_SCORE) + 1e-9);
     // slow month (0.4 to under 0.6) tops out at 74 like offshore, never "very good"
-    if (season >= SEASON_GATE && season < 0.6) score = Math.min(score, SLOW_MONTH_MAX);
+    // the season and any penalty take their share after the limit, as offshore
+    const score = holdScore(Math.min(100 * h.hab * temp * Math.max(1, modK), max) * seasonK * Math.min(1, modK),
+      season >= SEASON_GATE && season < 0.6 ? SLOW_MONTH_MAX : TOP_SCORE);
     if (!detail) return score;
     const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
     const tide = tideK !== 1 ? { k: tideK, falling: tst.falling, next: tst.next, nextKind: tst.nextKind, station: tideData.stations[si] } : null;
@@ -492,6 +506,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
   /** Water temperature (raw satellite grid), yesterday's temperature and red tide, tide times. */
   function setInputs({ sst = null, modInputs: mi = null, tides = null }) {
     sstGrid = sst;
+    sstOld = !!sst && isOld(mi?.sstDate);
     sstCache.clear();
     prevGrid = sstHistoryFields(mi?.sstHist, mi?.sstDate).prev;
     rtMask = mi?.redTide ? redTideMask(mi.redTide, C.mods, GRID) : null;

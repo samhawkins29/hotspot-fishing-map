@@ -135,7 +135,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
       : c.washMine ? '<li class="rp-good">💧 Washdown: yes (you marked it on this device).</li>'
         : `<li class="rp-muted">💧 Washdown: not in public records.${r.fishClean ? ' Fish cleaning station listed.' : ''}</li>`;
     const down = (result?.bestReach ?? 0) - c.score;
-    const sum = kind === 'best' ? '' : `${down <= 0 ? 'best water in reach' : down <= CLOSE ? `within ${CLOSE} points of the best in reach (${result.bestReach}), a close call` : `${down} points under the best in reach (${result.bestReach})`}`;
+    const sum = kind === 'best' ? '' : `${down <= 0 ? 'best water in reach' : down <= CLOSE ? `about equal to the best in reach (${result.bestReach})` : `${down} points under the best in reach (${result.bestReach})`}`;
     const beat = !next ? '' : next.far && !c.far && next.group === c.group ? `no long drive from ${shortInlet(from)}` : whyFirst({ ...c, q: c.ramp.q }, { ...next, q: next.ramp.q });
     const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
     const marked = marks.has(r.id);
@@ -194,7 +194,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
     const sameAsFirst = b0 && picks[0] && b0.ramp.id === picks[0].ramp.id;
     if (b0 && !sameAsFirst) {
       h += `<h3>Closest ramp to that water</h3>${card(b0, 0, sp, hs, 'best')}`;
-      h += `<h3>Best trips <span class="rp-muted">(best water first; close calls go to the shorter run)</span></h3>`;
+      h += `<h3>Best trips <span class="rp-muted">(best water first; about equal scores go to the shorter run)</span></h3>`;
     } else h += '<h3>Best ramps</h3>';
     h += picks.map((c, i) => card(c, i, sp, hs, 'list', picks[i + 1])).join('');
     return h;

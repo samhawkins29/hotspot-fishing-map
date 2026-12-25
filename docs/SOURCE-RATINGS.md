@@ -61,6 +61,8 @@ Reading them again also found a mistake: the queen snapper study gives no depth 
 A value's trust is its best usable source, plus 5 points for each further usable one, up to 100. No usable source is 0.
 In `js/hotspot-engine.js` each factor's weight is multiplied by `0.5 + 0.5 × trust`. The weights are averaged, so this
 shifts a fish's score toward its better sourced factors. An unsourced factor still counts, at half weight.
+Since 2026-12-25 it also limits how high the fish can score: 95 when all of its score rests on good sources, 90 at three quarters, 85 at half,
+74 at none ([SCORING.md](SCORING.md#how-high-a-score-can-go)). Before that, weak sourcing only moved weight around and could even raise a score.
 
 **Why half and not zero:** with zero, fish with no temperature study would lose temperature completely. Floors of 0.75,
 0.5 and 0.25 were tried against the survey catches (`node dev/reef-survey-check.mjs --all`). Average rank of real catches

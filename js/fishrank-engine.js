@@ -2,7 +2,7 @@
 // dev/fishrank-check.mjs. How it works and why: docs/SCORING.md, "Fish to target now".
 //
 // Every fish is already scored on every cell of the hot spot grid. Here each fish gets the best trip from
-// one inlet: the shortest run by water to a spot within 3 points of the best in reach (js/close-calls.js). The
+// one inlet: the shortest run by water to a spot about equal to the best in reach (js/close-calls.js). The
 // longest run is the Best ramp one (js/ramps-engine.js), so the two tools agree.
 import { byCloseCall, callGroup } from './close-calls.js';
 import { GRID } from './hotspot-engine.js';
