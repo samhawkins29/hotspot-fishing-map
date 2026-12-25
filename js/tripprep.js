@@ -13,7 +13,7 @@
 //   open({ fish: ['wahoo'] }) puts that fish in the trip and shows the day (the 'plantrip' event in js/app.js)
 // The planned trip is saved in localStorage 'hotspot.tripprep.v1' (the day plan is its `day`) and announced with a
 // 'tripprep' event on document, so the float plan can show where the trip is going. Days you keep: 'hotspot.days.v1'.
-import { buildRundown, fishForKind, MAX_FISH } from './tripprep-engine.js';
+import { buildRundown, fishForKind, seasonKey, MAX_FISH } from './tripprep-engine.js';
 import { rulesBlock, fishRulesReady, termsLinks } from './fishrules.js';
 import { moonPhase } from './moon.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
@@ -39,7 +39,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
 // the group we pick from for each kind of trip (offshore adds one trolled fish)
 const MAIN_GROUP = { offshore: 'reef_bottom', reef: 'reef_bottom', nearshore: 'coastal_pelagic', inshore: 'inshore' };
-const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', off: 'tp-dot-off' };
+const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', slow: 'tp-dot-slow', off: 'tp-dot-off' };
 
 let kbP = null, rulesP = null, tipsP = null, bookP = null, gradesP = null;
 /** The tackle knowledge base, fish rules, tips, Rig Book rigs and the premium parts. Shared with Plan > Rigs (js/rigs.js). */
@@ -249,14 +249,14 @@ export function rundownHTML(r, { printing = false, isOpen = () => false } = {}) 
   if (!printing) {
     return `<div class="tp-doc">${pack}
       <h3 class="tp-h">Rigs, bait and rules for each fish</h3>${fish}
-      <p class="tp-muted">"Peak" and "slow" mean when the fish are around, not legal seasons. Open a fish to check its rules.</p>
+      <p class="tp-muted">"Hot month" and "slow month" mean when the fish are around, not legal seasons. Open a fish to check its rules.</p>
       ${before}${foot}</div>`;
   }
   return `<div class="tp-doc">
     <header class="tp-head">
       <h2 class="tp-title">Trip plan: ${esc(day)}</h2>
       <p class="tp-sub">${esc(r.regionName)} · ${esc(r.fish.map((f) => f.name.replace(/\s*\(.*\)$/, '')).join(', '))} · Moon: ${esc(moon.name)}, ${Math.round(moon.lit * 100)}% lit</p>
-      <p class="tp-muted">"Peak" and "slow" mean when the fish are around, not legal seasons. Check the rules block for each fish.</p>
+      <p class="tp-muted">"Hot month" and "slow month" mean when the fish are around, not legal seasons. Check the rules block for each fish.</p>
     </header>
     ${fish}${pack}${before}${foot}
   </div>`;
@@ -303,7 +303,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
 
   function chip(s) {
     const on = trip.fish.includes(s.id);
-    const key = s.season >= 0.75 ? 'peak' : s.season >= 0.4 ? 'fair' : 'off';
+    const key = seasonKey(s.season);
     return `<button type="button" class="rp-fish tp-fish-chip${on ? ' on' : ''}" data-tp-fish="${esc(s.id)}" aria-pressed="${on}"><span class="tp-dot ${DOT[key]}" aria-hidden="true"></span>${esc(s.name)}</button>`;
   }
 

@@ -1480,12 +1480,14 @@
    "steps": [
     "Anchor up-current of the reef so the slick runs over it.",
     "Wait 15-20 min after the chum goes in.",
-    "Free-spool a small bait back with the chum; close the bail when line speeds up."
+    "Free-spool a small bait back with the chum; close the bail when line speeds up.",
+    "For snapper with natural bait on the Gulf side or north of 28° N, use a non-stainless, non-offset circle hook, or a jig head with one."
    ],
    "when": "Yellowtail and other reef snapper in 70-120 ft along the reef line.",
    "basis": "sourced",
    "sources": [
-    "fs_yellowtail"
+    "fs_yellowtail",
+    "fwc_gear"
    ],
    "art": {
     "parts": [
@@ -4731,7 +4733,7 @@
    "name": "Jig head and shrimp (reef)",
    "kind": "bottom",
    "parts": [
-    "1/2 oz jig head",
+    "1/2 oz jig head with a non-stainless, non-offset circle hook",
     "18 in of 20 lb fluorocarbon",
     "Fresh shrimp tail or live shrimp",
     "12 lb line on spinning gear",
@@ -4739,12 +4741,14 @@
    ],
    "steps": [
     "Chum the spot and wait about 15 minutes.",
-    "Drop the shrimp-tipped jig into the chum and keep it near bottom."
+    "Drop the shrimp-tipped jig into the chum and keep it near bottom.",
+    "The magazine's captain doesn't say which hook. The reef fish hook rule doesn't mention jig heads, so a circle hook is the safe choice with bait."
    ],
    "when": "Hogfish on sea fans and sand in 25-35 ft (Keys, winter to March); also porgies and small snapper.",
    "basis": "sourced",
    "sources": [
-    "fs_hogfish"
+    "fs_hogfish",
+    "fwc_gear"
    ],
    "art": {
     "parts": [
@@ -4761,7 +4765,7 @@
      },
      {
       "type": "jig",
-      "label": "Jig head",
+      "label": "Jig head with a circle hook",
       "size": "1/2 oz"
      },
      {
@@ -7559,7 +7563,7 @@
    ],
    "variations": [
     "A sabiki cut down to two hooks as a light chicken rig.",
-    "A small jig tipped with squid."
+    "A small jig with a circle hook, tipped with squid."
    ],
    "basis": "sourced",
    "sources": [
@@ -8945,6 +8949,7 @@
     "light_spin"
    ],
    "rigs": [
+    "knocker_light",
     "jighead_shrimp"
    ],
    "baits": [
@@ -8955,6 +8960,7 @@
    "lures": [],
    "focus": [
     "Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March.",
+    "Circle hook with shrimp: required on the Gulf side and north of 28° N, and the safe choice everywhere.",
     "Chum with shrimp/shellfish chum, wait 15 minutes, then drop.",
     "Hogfish rarely eat cut bait."
    ],
@@ -8963,7 +8969,8 @@
    ],
    "basis": "sourced",
    "sources": [
-    "fs_hogfish"
+    "fs_hogfish",
+    "fwc_gear"
    ]
   },
   "black_sea_bass": {
@@ -10179,11 +10186,12 @@
   ]
  },
  "gear_rules": {
-  "checked": "2026-12-20",
-  "note": "Gear rules copied by hand from the FWC gear rules and shark pages on 2026-12-20. They change: confirm with FWC (state waters) and NOAA Fisheries (federal waters) before you go.",
+  "checked": "2026-12-25",
+  "note": "Gear rules copied by hand from the FWC gear rules and shark pages on 2026-12-20 and read again on 2026-12-25. They change: confirm with FWC (state waters) and NOAA Fisheries (federal waters) before you go.",
   "reef": {
-   "atlantic": "Atlantic reef fish (snapper, grouper, sea bass, porgy, triggerfish, amberjack, hogfish, tilefish): with natural bait, non-stainless, non-offset circle hooks north of 28° N (about Melbourne) and non-stainless hooks south of it. Carry a dehooking tool. Have a descending device or venting tool rigged and ready in state waters; a descending device on board in federal waters.",
-   "gulf": "Gulf reef fish (snapper, grouper, amberjack, triggerfish and more): non-stainless circle hooks with natural bait (non-offset in state waters), a dehooking tool, and a descending device or venting tool rigged and ready."
+   "atlantic": "Atlantic reef fish (snapper, grouper, sea bass, porgy, triggerfish, amberjack, hogfish, tilefish): with natural bait, non-stainless, non-offset circle hooks north of 28° N (about Melbourne) and non-stainless hooks south of it. Carry a dehooking tool. Have a descending device or venting tool rigged and ready in state waters; a descending device on board in federal waters. The rule doesn't mention jig heads, so to be safe put natural bait on a jig head with a circle hook.",
+   "gulf": "Gulf reef fish (snapper, grouper, amberjack, triggerfish and more): non-stainless circle hooks with natural bait (non-offset in state waters), a dehooking tool, and a descending device or venting tool rigged and ready. The rule doesn't mention jig heads, so to be safe put natural bait on a jig head with a circle hook.",
+   "keys": "Keys reef fish (snapper, grouper, hogfish, amberjack and more): the hook rule changes with the side you fish. Gulf side: non-stainless circle hooks with natural bait (non-offset in state waters). Atlantic side: non-stainless hooks. A non-stainless, non-offset circle hook is right on both sides. The rule doesn't mention jig heads, so to be safe put natural bait on a jig head with a circle hook. Carry a dehooking tool and have a descending device rigged and ready."
   },
   "shark": "Sharks: hook and line only, no treble hooks with natural bait; non-offset, non-stainless circle hooks with natural bait; carry a tool that can quickly cut the leader or hook. Shore fishing for sharks needs FWC's free shore-based shark permit and course (16 and older).",
   "sources": [
