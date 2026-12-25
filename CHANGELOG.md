@@ -18,10 +18,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### 8:10 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
+### 8:15 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
 
-- **What:** An app update on weak signal can no longer leave you with an app that won't open. The tablet keeps the version it has until every file of the new one is saved. Opening the app no longer downloads all its code again (101 files each time in the test). A new alarm looks at every data feed twice a day and opens a GitHub issue while one is overdue. The checks now run by themselves on every pull request. If the daily fishing rules can't be saved, the run now fails so it gets noticed. An empty answer from the red tide service no longer erases the last samples. Data tools are pinned to exact versions. New `tools/stamp_sw.py`, `tools/check_feeds.py`, `dev/update-check.mjs`, `dev/backend-check.py`, `.github/workflows/checks.yml`, `.github/workflows/feed-alarm.yml`. SW v108-safeupdate-1.
+- **What:** An app update on weak signal can no longer leave you with an app that won't open. The tablet keeps the version it has until every file of the new one is saved. Opening the app no longer downloads all its code again (101 files each time in the test). A new alarm looks at every data feed twice a day and opens a GitHub issue while one is overdue. The checks now run by themselves on every pull request. If the daily fishing rules can't be saved, the run now fails so it gets noticed. An empty answer from the red tide service no longer erases the last samples. Data tools are pinned to exact versions. New `tools/stamp_sw.py`, `tools/check_feeds.py`, `dev/update-check.mjs`, `dev/backend-check.py`, `.github/workflows/checks.yml`, `.github/workflows/feed-alarm.yml`. SW v109-safeupdate-1.
 - **Why:** Samuel (Dec 24) asked for the back end to be checked against best practices. In a test, losing 3 files during an update stopped the app opening offline. A feed that fails keeps its last good copy and the build stays green, so nothing would have said so.
+
+### 8:08 PM — Pick a fish and go: less to read, bigger map ([#134](https://github.com/samhawkins29/hotspot-fishing-map/pull/134))
+
+- **What:** The card for a spot now leads with the fish: score, why here, what to look for, how, and the rig and bait, with a button to the rig drawing. Everything else is still there under **See more**. Closures, warnings and today's rules stay in view. Go to, Save spot, Log catch and Share stay at the bottom of the card. **Top spots** gives name, run and score on each line. **Search** opens with the fish in season near you. Phones open on Mayport instead of half of Florida. The first run has two tips instead of three. Cards and text fit from a small phone with large text to a big screen. Advice written for your area and month comes first. Hot spot scores are unchanged. SW v108-simple-1.
+- **Why:** Samuel (Dec 24): the app got clunky and too detailed, and "we need to make sure we're not losing our simplicity". On a phone, the fish advice started below the bottom of the card.
 
 ### 7:06 PM — Fishing piers, all of them ([#127](https://github.com/samhawkins29/hotspot-fishing-map/pull/127))
 

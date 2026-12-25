@@ -75,7 +75,8 @@ export function initCards(opts) {
     if (floor === Infinity) return;
     const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
     card.style.bottom = `${Math.round(window.innerHeight - floor + 8)}px`;
-    card.style.maxHeight = `${Math.max(60, Math.round(floor - 8 - topH - 8))}px`;
+    const room = floor - 8 - topH - 8; // on a phone the list leaves at least half the screen for the map
+    card.style.maxHeight = `${Math.max(60, Math.round(window.innerWidth < 700 ? Math.min(room, window.innerHeight * 0.42) : room))}px`;
   }
   function stack() {
     const a = el('top-card'), b = el('route-card');

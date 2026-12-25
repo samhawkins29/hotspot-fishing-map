@@ -70,7 +70,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/TIDES.md](docs/TIDES.md) | Tides and solunar table: NOAA tide times, how solunar times are worked out, how weak the evidence is |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/MENUS.md](docs/MENUS.md) | The left bar and its menus: what goes in Plan, Tools, Me, Layers, Views and Settings, and how to add a row |
-| [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), tap card size, water temp legend fold |
+| [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), what is in view and what goes under "See more", tap card size, water temp legend fold |
 | [docs/HELP-NOTES.md](docs/HELP-NOTES.md) | Helpful notes: the Settings switch, the "!" button, how to write a note, what must never be hidden |
 | [docs/LAYERS.md](docs/LAYERS.md) | What is drawn on top of what, one full-color picture at a time, how the Layers list is grouped, how to add a layer |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
@@ -93,7 +93,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 ```
 index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, terms, privacy policy, PWA manifest, service worker
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
-js/        app.js (map, layers, tap-to-read), map-ready.js (add layers without waiting for the NOAA chart), chart-tiles.js (chart picture size, asks again for missing pieces), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
+js/        app.js (map, layers, tap-to-read), more.js (the one "See more" fold), fishcard.js (fish part of the tap card), map-ready.js (add layers without waiting for the NOAA chart), chart-tiles.js (chart picture size, asks again for missing pieces), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js + spots.js (My spots: saved places, typed coordinates), measure.js,
            cobia-run.js, relief.js (shaded relief of the bottom), views.js (map views), stack.js (drawing order of every layer, one picture at a time), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), close-calls.js (within 3 points the shorter run goes first), floatplan.js + checklist.js (before you go), safety.js, depth.js + bathy.js (depth grid, fine depths and the Bottom depth layer), raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Plan > Trip prep, gear rundown), dayplan.js + dayplan-engine.js (its spots and hour by hour day), boat.js (cruising speed, range check), piers.js (Plan > Fishing piers, pier dots), longtrip.js + longtrip-engine.js (Plan > Long trip: fuel, gear and permits for the Tortugas and Bahamas), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Plan > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Plan > Guides), rigs.js (Plan > Rigs),
@@ -165,7 +165,7 @@ python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # r
 ```
 
 - Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.
-- Bump `VERSION` in `sw.js` when shell files change, and add new shell files to `SHELL_FILES`, or the tablet keeps old code.
+- Add new shell files to `SHELL_FILES` in `sw.js`, or they are missing offline. `VERSION` needs no bump: the deploy adds a code made from the app files.
   A new data file the app loads goes in `CORE_DATA` (sw.js) or `PACK_STATIC` (js/offline.js), or it won't work offline.
 - If a data source changes, update the credits in `terms.html` (section 8) and [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
 - If GPS or data handling changes, update the privacy section of `terms.html` and the same list in `privacy.html` (store listings link it), and the Data safety answers in docs/STORE.md.

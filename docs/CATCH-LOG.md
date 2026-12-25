@@ -11,7 +11,7 @@ Merge and check tool: `tools/merge_catches.py`. Checks: `node dev/catchlog-check
 
 - **Tools > Fish on! Log a catch** logs at your GPS spot. If GPS is off it asks for one fix; if there's no fix you can
   log at the middle of the map instead.
-- **Log a catch here** on a tap card logs at the spot you tapped. If you tapped a reef, wreck or your own waypoint, its
+- **Log catch** on a tap card logs at the spot you tapped. If you tapped a reef, wreck or your own waypoint, its
   name is saved as the mark.
 - The sheet shows up to 9 big fish buttons: the fish you've logged lately, then the fish picked on the map, then the fish
   in season at that spot. "Other fish" takes any name (a fish the app doesn't know is saved as `other:<name>`).
