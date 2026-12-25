@@ -15,6 +15,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 - **What:** The sharp chart downloads only the pieces on screen first, and the rest quietly once the map is still. On a simulated slow phone with weak signal, Mayport is complete in 2.9 seconds instead of 8.9, Miami in 3.0 instead of 6.1. What you look at is still saved for offline. A cut-off or wrong answer is thrown away and asked for again, and a marina wifi login page can no longer be saved as chart. Nothing on the chart is left out: all 347,221 pieces come out exactly as they were.
 - **Why:** Samuel (Dec 24), about the NOAA picture chart on the phone: "Rendering is slow", and "Lasting fix". The big chart files had to arrive whole before anything showed, though a phone screen needs about a tenth of them. Not tried on a real phone yet.
+
 ## 2026-12-24
 
 ### 10:25 PM — Plan my trip says why red snapper isn't picked, and links to where you declare the trip ([#146](https://github.com/samhawkins29/hotspot-fishing-map/pull/146))
