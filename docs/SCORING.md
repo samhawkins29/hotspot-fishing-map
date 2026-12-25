@@ -221,6 +221,26 @@ don't catch it. Like fresh water, it is decided before anything is added up, so 
 Built by `tools/fish_waters_2026_12/` into `data/fish-waters.json`. Check: `node dev/fish-waters-check.mjs --table`. It goes through every fish, and
 fails if one is a hot spot far offshore where boats and nets don't catch it and nobody has written down why it stays.
 
+## Wrong water for this fish
+
+Samuel (Dec 25, 2026, voice): a wahoo search inside the ledge should say so, and a plan too short for the fish should say that. `js/fish-water.js` turns facts into one line, or nothing. It never
+changes a score. Used by Plan my trip ([DAY-PLAN](DAY-PLAN.md)).
+
+1. **Boats on this side hardly catch it.** NOAA dock interviews 2015-2025, inside against past the state waters line (3 nm Atlantic, 9 nm Gulf and Keys). At least 300 boats on each side, 15 with
+   the fish, 5 times the rate, 2.5 times in both halves of the years. Silent in months when the poor side does at least 0.4 times as well, and where boats that **went for** the fish do 0.6 times as well there: gag inside
+   9 miles off the Big Bend looked poor only because trout boats fish there. Also silent when the depth points the other way.
+2. **Lines written by hand**, each with its tips or data: wahoo and the ledge off northeast Florida, cobia past 600 ft.
+3. **Far outside its usual depths:** less than half, or more than twice, when the depth has a source graded about B or better. Not for fish that also live in bays, or sharks.
+
+- **People off one boat** are interviewed one after the other. We count interviews in a row with the same dock, day, water and hours as one boat, so the counts are "about".
+- **All of what is on screen must be wrong**, and no spot in it may score 75 or more, so the screen never says two things. `--clash` lists fish that do score that high where boats rarely catch them:
+  catfish, bluefish, jack crevalle and black drum past state waters are the biggest. Those scores haven't been changed.
+- **Winter wahoo inside the ledge is not called wrong:** three captains put it at 100 to 130 ft, against one club newsletter for 200 to 500 ft.
+- **No message for 30 fish** (Spanish mackerel, gray snapper, permit, croaker and most sharks among them): too little known, or no clear side.
+- **Limits:** the interviews know two sides of a line, not a depth or a reef. The cut-offs are ours. Few winter boats stay close to shore off northeast Florida.
+
+Build: `python3 -I tools/fish_waters_2026_12/best_water.py FOLDER`. Check: `node dev/fish-water-check.mjs`.
+
 ## Every card explains itself
 
 Why here, what's holding it back (weighted by importance), forage, technique for the region and month, release tip, rules

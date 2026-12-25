@@ -531,14 +531,14 @@ export async function initHotspots(map, opts = {}) {
       return { score: res.score, ids: res.ids };
     },
     /** Fish to target now: each fish's best trip from a start point { lat, lon } (js/fishrank.js), unordered.
-     *  limitNm: farthest run to consider (the boat's range), or null. */
+     *  limitNm: farthest run to consider (the boat's range or the run you picked), or null. far: { score, run } of the best past it. */
     async rankFish(start, month, limitNm = null) {
       await inputsReady();
       const ids = C.species.filter((sp) => !sp.infoOnly).map((sp) => sp.id);
       return (await call({ type: 'rank', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
     },
-    /** Day planner: spots to choose from for each fish, [{ id, top, pastNm, spots: [{ score, run, lat, lon, name, ... }] }], best pick first.
-     *  limitNm: farthest run to consider (the boat's range), or null. */
+    /** Day planner: spots to choose from for each fish, [{ id, top, pastNm, far, spots: [{ score, run, lat, lon, name, ... }] }], best pick first.
+     *  limitNm: farthest run to consider (the boat's range or the run you picked), or null. far: { score, run } of the best past it. */
     async daySpots(start, ids, month, limitNm = null) {
       await inputsReady();
       return (await call({ type: 'dayspots', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
