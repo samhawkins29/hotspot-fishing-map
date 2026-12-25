@@ -42,6 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Oct. NE: Best in Jul-Oct: anglers caught them on 13% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul-Sep. SW: Best in Jul-Sep: anglers caught them on 26% of trips in bays and rivers, against 15% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Nov-May.
@@ -79,14 +80,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Cut fresh ballyhoo or pilchard halves, Live shrimp inshore, Small live pilchards. Lures: Small jigs. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
 
 - NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - BIGBEND: Live shrimp on a 1/8 oz jighead over rock piles. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
+- KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
 - If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
+- Tip, ECF: Small jigs, 20-60 g, in 70-100 ft for mangrove and lane snapper and sea bass. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
+- Tip, Sep-Nov. KEYS: Jig just heavy enough to hang mid-column; cast parallel to the bridge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon

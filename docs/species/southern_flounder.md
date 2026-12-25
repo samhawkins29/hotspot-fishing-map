@@ -26,7 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Oct-Nov. NE: A captain's fall run, set off by rain and cooling water. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
+- Oct-Nov. NE: A captain's fall run, set off by rain and cooling water. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) B)
 - Dec-Jan. NE: Offshore to spawn. Tagged fish were at about 50-100 ft. ([White 2020](https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open) B)
 - Mar. NE: A club column says the spring run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
 - Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
@@ -74,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C; [Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Aug-Sep. NE: A 1/4 oz painted jighead with a small finger mullet or mud minnow. Lift it straight up and down, and set the hook once. ([Capt. Roger Bump](https://www.youtube.com/watch?v=cHhyWSyqpA4) B)
 - ECF: In a fast inlet such as Sebastian, keep the leader to 12 inches or less so the bait stays near the bottom. ([Florida](https://www.youtube.com/watch?v=b-iSNsAAcNM) C)
+- Sep-Nov. NE: St. Johns pilings: a white 4 in soft bait on a 1/4 oz jighead, worked slowly so it never leaves the bottom. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
 - Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
@@ -81,8 +82,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - Aug. NE: The falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) B)
+- Sep-Dec. NE: After the first cold front of fall they leave the river for the inlet. Big ones go offshore in November and early December. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) A)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
-- Tip, Sep-Nov. NE, ECF: Fall flounder wait for bait washing out on big tides. ([Dave Ferrell](https://www.youtube.com/watch?v=b-iSNsAAcNM) C)
+- Tip, Sep-Nov. NE, ECF: Fall flounder wait for bait washing out on big tides. ([Dave Ferrell](https://www.youtube.com/watch?v=b-iSNsAAcNM) B)
 
 ### Bigger fish
 

@@ -64,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live mullet. Lures: Topwater plugs, Swimbaits. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+- Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
 

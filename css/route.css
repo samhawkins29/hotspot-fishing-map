@@ -1,7 +1,7 @@
 /* Trolling route card (bottom right) */
 .route-card {
   position: absolute; z-index: 5; right: calc(8px + env(safe-area-inset-right)); bottom: calc(var(--bottom-h) + 34px);
-  width: min(380px, calc(100% - 16px)); max-height: 60%; overflow-y: auto;
+  width: min(23em, calc(100% - 16px)); max-height: 60%; overflow-y: auto;
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border); padding: 6px 8px;
 }
@@ -72,3 +72,5 @@
 .rt-reset { margin-top: 6px; min-height: var(--touch-sm); width: 100%; font: inherit; font-weight: 600; border-radius: 8px; border: var(--border-w) solid var(--border); background: transparent; color: inherit; cursor: pointer; }
 .rt-gpx:disabled { background: var(--surface-2); color: var(--text-3); border-color: var(--border); opacity: 1; }
 .rt-toggle { white-space: normal; } /* never cut the title off; it wraps (see .rt-title) */
+/* Phone: folded to one row; the time it was made shows when the card is open */
+@media (max-width: 640px) { .route-card:has(.rt-toggle[aria-expanded="false"]) .rt-upd:has(.upd-line) { display: none; } }

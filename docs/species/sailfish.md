@@ -83,6 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: A captain searches where green water turns blue, out to about 100-120 ft, and watches for flying fish. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B)
 - KEYS: Frigate birds and showering bait along the reef line, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - NE: The ledge in about 170 ft with bait on the sounder: cigar minnow schools and flyingfish. ([Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- Dec-Apr. SE: Clean blue water in 80-180 ft with the current running north. Free-jumping sails are a good sign. Dark green water: leave. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=uXxEjsIHKSI) B)
 
 ## How to catch it
 
@@ -112,6 +113,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. SW: Slow-troll live baits as slowly as the boat will go, a captain says. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - If it's slow: SE, KEYS: Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits. ([Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
 - If it's slow: SE, KEYS: Add a bait set deeper. ([Salt](https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/) C)
+- If it's slow: SE: One drift and no bites? Move. If you got bites, run back and do the same drift again. ([Florida](https://www.youtube.com/watch?v=uXxEjsIHKSI) C)
 - Tip, Jan. SE: January sails: kite live baits on the narrow shelf depths, drift anchor. ([Tom Twyford, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) A)
 - Best on the reef edge after a winter cold front, with a north wind against the current. Circle hooks only with bait; reel tight, don't jerk. Bridle baits so the hook point stays free. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 

@@ -65,6 +65,8 @@ const SHELL_FILES = [
   'js/survey.js',
   'js/foodweb.js',
   'js/fishguide.js',
+  'js/fishcard.js',
+  'js/more.js',
   'js/modifiers.js',
   'js/inshore.js',
   'js/cobia-run.js',

@@ -66,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
+- SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
 
 ## How to catch it
 
@@ -73,9 +74,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: 30-50 lb trolling, Medium-heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, SE: 12-15 ft of 30-50 lb fluoro; float, egg sinker. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, Sep. KEYS: Start on 30-lb fluoro; add wire only if cut off. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Tip: Deeper water wants thinner line, not heavier. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
-- Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
@@ -89,6 +90,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: At midday drop a slow-pitch jig to the bottom in 400-600 ft and work it up 100-200 ft. Expect bites as it falls. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A; [Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - KEYS: Hold just up-current of the hump, throw live pilchards and drift one back on a hook among them. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
 - If it's slow: SE: Gone from the edge at midday? A captain drops a jig to the bottom in 400-600 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A)
+- If it's slow: SE: From 10 to 4, look for a fuzzy layer of squid off the bottom in 350-500 ft and jig the lowest 50 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
+- Tip, SE: 10 to 4: jig the bottom 50 ft in 350-500 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
 - Tip, KEYS: Trickle live pilchards, then toss a dozen to fire them up. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - Tip, KEYS: Heavy drag on the humps, or the sharks get the tuna. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
 - Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
@@ -99,6 +102,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Dec. KEYS: Sunrise and sunset on the humps. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - SE: Low light on the edge. In bright midday sun a captain finds them deep, on tiny squid near the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A)
+- May-Jun. SE: May and June for the biggest ones. Before dawn, anchor in about 130 ft and throw live pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
 
 ### Bigger fish
 

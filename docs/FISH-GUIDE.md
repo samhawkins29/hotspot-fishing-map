@@ -2,9 +2,9 @@
 
 `data/fish-guide.json`, shown on the fish card by `js/fishguide.js`. All 105 fish have an entry. It does not change any score.
 
-- **In view on the card:** "June here" (up to two lines for the month and area) and "Look for" (one line).
-- **Folded under "Season, food and how to fish":** the rest, the water temperature, what it wants, and the sources with
-  their grades.
+- **In view on the card:** "Look for" (one line) and "How" (one line, only if a line names this area or month).
+  Lines for the area come first, then lines that name the month.
+- **Under "See more":** every line, the water temperature, what it wants, and the sources with their grades.
 - **Gaps are shown.** "No good source found yet for the water temperature it likes." Do not fill one with a guess.
 
 ## Format
