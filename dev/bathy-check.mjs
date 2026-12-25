@@ -62,7 +62,8 @@ const deep = await depthFine(-79.6, 30.2);
 ok(!deep.fine && deep.ft > 1200, `past 1,200 ft the half-mile grid answers (${deep.ft} ft)`);
 ok((await depthFine(-95, 27)).ft === null, 'outside the map there is no depth');
 const here = await depthFine(-81.2, 30.35);
-ok(depthNow(-81.2, 30.35) === here.ft, `the position box reads the same depth as a tap off Mayport (${here.ft} ft)`);
+const box = depthNow(-81.2, 30.35);
+ok(box.ft === here.ft && box.held === true, `the position box reads the same depth as a tap, held to the chart, off Mayport (${here.ft} ft)`);
 // no step where two tiles meet (30.5 N, 81.5 W and so on)
 let worst = 0;
 for (let lon = -81.2; lon < -80.6; lon += 0.013) {
