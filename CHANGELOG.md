@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ### pending merge — The nautical chart fills in much faster when NOAA is slow ([#147](https://github.com/samhawkins29/hotspot-fishing-map/pull/147))
 
-- **What:** a chart piece that is late is asked for again after 2.5 seconds instead of waited for. At the spot in Samuel's phone picture (St. Johns River, zoomed in) the screen filled in 10 to 15 seconds in three tries; before, it was not full after 75. Still no stretched pictures, and pieces are still saved for offline. SW v116-chartwait-1.
+- **What:** a chart piece that is late is asked for again after 2.5 seconds instead of waited for. At the spot in Samuel's phone picture (St. Johns River, zoomed in) the screen filled in 10 to 15 seconds in three tries; before, it was not full after 75. Still no stretched pictures, and pieces are still saved for offline. With GPS on, the "Chart loading…" note no longer sits on the corner of the **Man overboard** button on phones: it stands beside it, with large text too. SW v116-chartwait-1.
 - **Why:** Samuel (Dec 24, 8:52 PM): "Rendering is slow". NOAA's server left about 4 in 10 requests hanging for 42 seconds and answered the others almost at once, and the app waited for the hanging ones. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Chart pictures".
 
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running

@@ -85,7 +85,7 @@ they should be, blurry, with a seam at the edge of the wider piece. Now:
   through. At 30° 08.5' N 81° 33.9' W on a phone the screen filled in 10, 11 and 15 s, instead of over 75 s.
 - **No stretched pictures** (Samuel, Dec 24). A piece from a wider zoom is never blown up to fill a hole (`neverStretch`).
   Until the right piece comes you see plain land and water drawn from the app's own shoreline (`chart-under`), with depth
-  lines and reefs on top, and "Chart loading…" at the top, clear of the fish cards, after 1.5 s. Offline it says "Chart not saved for this spot
+  lines and reefs on top, and "Chart loading…" at the top, clear of the fish cards and the Man overboard button, after 1.5 s. Offline it says "Chart not saved for this spot
   and zoom". The stand-in picture used
   before the first chart request (`BLANK_TILE`) must stay fully see-through, or it tints the map. `neverStretch` reaches into MapLibre, so test it again after a MapLibre update (the check above does).
 - **Sharp screens** (pixel ratio 1.5 or more) ask for 512 px pieces with `DPI=192`, so NOAA draws text and lines at twice
