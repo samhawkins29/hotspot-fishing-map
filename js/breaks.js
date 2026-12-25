@@ -23,7 +23,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export function initBreaks(map, opts = {}) {
   const base = opts.base || 'data/sat/';
   const saved = (() => { try { return JSON.parse(localStorage.getItem('hotspot.breaks.v1')) || {}; } catch { return {}; } })();
-  const state = { on: saved.on ?? true, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, file: null, info: null,
+  const state = { on: saved.on ?? false, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, file: null, info: null,
     ledgeFc: { type: 'FeatureCollection', features: [] } };
   let ledge = null;
   async function getLedge() {

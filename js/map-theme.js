@@ -44,6 +44,7 @@ const OVERLAY = { 'raster-brightness-max': T(1, 0.85, 1) };
 
 export const MAP_THEME = {
   bg: { 'background-color': T('#cfe3ee', '#0d1418', '#cfe3ee') },
+  'chart-under': CHART,
   chart: CHART,
   'base-s2': PHOTO,
   'base-naip': PHOTO,

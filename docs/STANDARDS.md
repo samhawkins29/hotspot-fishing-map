@@ -83,10 +83,14 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 ## UI
 
 - **Very simple and seamless.** Few knobs, good defaults, advanced options folded under "⋯" or "Adjust".
+- **Calm first** (Samuel, 2026-12-24: "make sure we're not losing our simplicity"): the app opens on the chart with depth
+  lines, reefs and your waypoints, and nothing else. New layers start off. A view shows only what decides where you fish.
+  Closed areas, storm warnings and safety alerts are never hidden to tidy up. See [LAYERS.md](LAYERS.md#calm-when-it-opens).
+- **No stretched pictures** (Samuel, 2026-12-24): while the right map piece loads, show something plain and clean.
 - **Helpful notes can be turned off** (Samuel, 2026-12-23): Settings > Helpful notes hides the explanations and leaves a
   small "!" to tap. On by default, for newcomers. Every map layer says what it is for and why it is, or isn't, on marine
   charts. Safety, rules, closures and data age always show. How to write one: [HELP-NOTES.md](HELP-NOTES.md).
-- **Large touch targets** (at least 48 px), readable in direct sun, with three looks in Settings: Day (clean light), Night (dark, dimmed chart) and Sunlight (black on white, bold, for direct sun). **Auto Night** (on by default, Samuel's Dec 21 list): with Day picked, Night after sunset and Day after sunrise at the map center; never replaces Sunlight; a manual pick holds until the next sunrise or sunset. Hot spot heat uses its own warm ramp (pale yellow to deep red); the blue-to-red rainbow is for water temperature only. Colors come only from the tokens in `css/theme.css` and map colors from `js/map-theme.js`; never hardcode a UI color, and keep `node dev/theme-contrast.mjs` passing. Sizes step up by
+- **Large touch targets** (at least 48 px), readable in direct sun, with three looks in Settings: Day (clean light), Night (dark, dimmed chart) and Sunlight (black on white, bold, for direct sun). **Auto Night** (from Samuel's Dec 21 list; off by default since the calm map change, because Night turns the chart black): with Day picked, Night after sunset and Day after sunrise at the map center; never replaces Sunlight; a manual pick holds until the next sunrise or sunset. Hot spot heat uses its own warm ramp (pale yellow to deep red); the blue-to-red rainbow is for water temperature only. Colors come only from the tokens in `css/theme.css` and map colors from `js/map-theme.js`; never hardcode a UI color, and keep `node dev/theme-contrast.mjs` passing. Sizes step up by
   screen: tablet landscape biggest (60 px buttons, 19 px text), tablet portrait next, phone smallest. All sizes are CSS
   variables (`--touch`, `--touch-sm`, `--touch-lg`, `--check`, `--rail-btn`, `--fs`) set at the end of `css/rail.css`;
   use them instead of fixed px for anything tappable.

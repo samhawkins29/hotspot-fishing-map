@@ -5,7 +5,7 @@
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
 // The deploy adds a code made from the app files to VERSION, e.g. 'v110-safeupdate-1-3f9a2c41' (tools/stamp_sw.py).
-const VERSION = 'v113-onescore-1';
+const VERSION = 'v114-calm-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -33,6 +33,7 @@ const SHELL_FILES = [
   'js/relief.js',
   'js/map-ready.js',
   'js/chart-tiles.js',
+  'js/calm.js',
   'js/raster.js',
   'js/basemap.js',
   'js/satellite.js',
