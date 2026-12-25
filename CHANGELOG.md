@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 7:38 AM — Top spots says "Finding spots…" while it works ([#162](https://github.com/samhawkins29/hotspot-fishing-map/pull/162))
+
+- **What:** Right after opening, or after switching fish, the list says "Finding spots…" until the scores, runs and spot names are all in, then appears once, finished. It used to say "Nothing scores 55+ in view" for a few seconds, and rows swapped between miles and names. Scores and ranking don't change. Tested in `dev/pick-check.mjs` on a slowed-down browser.
+- **Why:** The Dec 25 check that the night's updates work together found it on the live app. It read as if there were no fish.
+
 ### 7:33 AM — Top spots and the trolling route look past the edge of the screen ([#160](https://github.com/samhawkins29/hotspot-fishing-map/pull/160))
 
 - **What:** When clearly better water is up to 20 nautical miles past the edge of the map, **Top spots** says how good it is, how far and which way, with a **Show me** button. A new **trolling route** goes to the best water a boat can reach from the inlet, not only what is on screen; the card says so and offers **Show the line**. **Re-plan for this view** still plans for the screen. In **Plan my trip**, a stop says when nothing very good is in reach. No score changes.

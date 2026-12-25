@@ -65,7 +65,10 @@ export function initTopSpots(map, opts) {
   // where they happen to sit in the grid.
   const SEP_NM = 3, PEAK_R = 3, MIN_SHOW_MAX = 55, MIN_SHOW_MIN = 40;
   let minShow = MIN_SHOW_MAX;
-  let snapSeq = 0, snapping = null; // snapping: the pins are still moving to their reef or best water
+  // A list goes on screen once it is final: scores, runs by water, and each spot moved to its reef and named. Until then
+  // the one before it stays, or "Finding spots…" for a new fish, so rows never swap names and nothing says "no fish" too early.
+  let pickSeq = 0, preparing = false, runsBusy = false;
+  const finding = () => !!hotspots.waiting || (preparing && !shown.length);
   // The list stays put once shown (Samuel, Dec 21): panning doesn't re-rank it. It is picked for `listBox`
   // (the view when it was made); "Refresh for this view" shows once the map has moved well away from
   // `seenBox` (the list's view, or where a tap on a spot flew to). A new fish pick refreshes on its own.
@@ -89,14 +92,16 @@ export function initTopSpots(map, opts) {
     const b = listBox || viewBoxOf(map), mid = b.n - b.s > WIDE ? null : nearestInlet((b.n + b.s) / 2, (b.w + b.e) / 2);
     const want = [me && { name: 'you', lat: me.lat, lon: me.lon, start: me }, inlet && atInlet(inlet), mid && mid.id !== inlet?.id && atInlet(mid)].filter(Boolean);
     const have = want.map((w) => mine.find((m) => m.starts[0].name === w.name && near(m.starts[0], w)));
-    if (coast && have.length === mine.length && have.every(Boolean)) return;
+    runsBusy = !(coast && have.length === mine.length && have.every(Boolean));
+    if (!runsBusy) return;
     try {
       const all = coast || await field(EVERY), own = [];
       for (const [k, w] of want.entries()) own.push(have[k] || await field([w]));
       if (seq !== runSeq) return;
       coast = all; mine = own;
-    } catch (e) { console.warn('runs by water', e); return; }
-    if (shown.length) pickVisible();
+    } catch (e) { console.warn('runs by water', e); if (seq !== runSeq) return; }
+    runsBusy = false;
+    if (shown.length || preparing) pickVisible(false, false);
   }
   // the first of `mine` that reaches something in view, else the nearest inlet to each spot
   function runsFor(cand) {
@@ -115,12 +120,15 @@ export function initTopSpots(map, opts) {
     return `${Math.round(bd)} nm ${String(Math.round(bearingDeg(best, z)) % 360).padStart(3, '0')}°T from ${best.name}, straight line`;
   }
 
-  function pickVisible(fresh = false) {
-    pickedAt = Date.now();
+  function pickVisible(fresh = false, runs = true) {
+    const seq = ++pickSeq;
+    preparing = true;
+    if (fishKey() !== listKey) shown = []; // another fish's spots
     if (fresh || !listBox) { listBox = viewBoxOf(map); seenBox = listBox; listKey = fishKey(); away = false; }
-    loadRuns(); // picks again if a new start changes the runs
+    if (runs) loadRuns(); // picks again when it is done
+    if (hotspots.waiting) { shown = []; setPins(); renderCard(); return; } // update() picks when the scores are in
     const g = hotspots.scoreGrid();
-    shown = []; past = null;
+    let list = [], ahead = null;
     minShow = MIN_SHOW_MAX;
     if (g) {
       const b = listBox, W = GRID.width, H = GRID.height, sc = g.score, fn = g.fine;
@@ -155,28 +163,38 @@ export function initTopSpots(map, opts) {
       const all = cand.map(spot), top = all[0];
       if (top) all.sort(byCloseCall(top.score));
       for (const z of all) {
-        if (shown.some((q) => distanceNM(z, q) < SEP_NM)) continue;
-        shown.push(z);
-        if (shown.length >= MAX_LIST) break;
+        if (list.some((q) => distanceNM(z, q) < SEP_NM)) continue;
+        list.push(z);
+        if (list.length >= MAX_LIST) break;
       }
       // the highest score stays in the list, even when closer spots fill it
-      if (top && !shown.some((z) => z.peak === top.peak)) {
-        const far = shown.filter((z) => distanceNM(z, top) >= SEP_NM);
-        shown = [...far.slice(0, MAX_LIST - 1), top].sort(byCloseCall(top.score));
+      if (top && !list.some((z) => z.peak === top.peak)) {
+        const far = list.filter((z) => distanceNM(z, top) >= SEP_NM);
+        list = [...far.slice(0, MAX_LIST - 1), top].sort(byCloseCall(top.score));
       }
-      why(shown);
-      past = betterPast(g, b, R, best);
+      why(list);
+      ahead = betterPast(g, b, R, best);
     }
     // zoomed in on a bay or river: the detailed inshore spots come first
     // (only while the map still shows the list's view: somewhere else they are other water's spots)
     const bb = listBox;
     if (!away && !moved()) extras = opts.extraSpots?.() || [];
     const extra = extras.filter((z) => z.lon >= bb.w && z.lon <= bb.e && z.lat >= bb.s && z.lat <= bb.n);
-    if (extra.length) shown = [...extra, ...shown.filter((z) => !extra.some((x) => distanceNM(x, z) < 1))].slice(0, MAX_LIST);
-    shown = shown.map((z, k) => ({ ...z, n: k + 1 }));
-    setPins();
+    if (extra.length) list = [...extra, ...list.filter((z) => !extra.some((x) => distanceNM(x, z) < 1))].slice(0, MAX_LIST);
+    if (runsBusy) { renderCard(); return; } // loadRuns() picks again
+    list = list.map((z) => ({ ...z }));
+    const put = (l) => {
+      if (seq !== pickSeq) return; // a newer list is on its way
+      preparing = false;
+      pickedAt = Date.now();
+      past = ahead;
+      shown = l.map((z, k) => Object.assign(z, { n: k + 1 }));
+      setPins();
+      renderCard();
+    };
+    if (!list.some((z) => !z.inshore) || !hotspots.snapSpots) { put(list); return; }
     renderCard();
-    snapping = snapToReefs();
+    snapToReefs(list).then(put);
   }
 
   /** Water just past the view that scores clearly better (more than CLOSE points) than anything in it. null when there is none, no way
@@ -225,6 +243,7 @@ export function initTopSpots(map, opts) {
     if (refreshing) return;
     refreshing = true; clearTimeout(flashTimer); flash = 'Checking for newer satellite data…';
     pickVisible(true);
+    renderCard();
     let res = { how: 'fail', age: '' };
     try { res = (await opts.refreshData?.()) || res; } catch (e) { console.warn('top spots refresh', e); }
     refreshing = false; flash = resultText(res, navigator.onLine !== false);
@@ -238,29 +257,24 @@ export function initTopSpots(map, opts) {
   }
 
   // Reef fish: put the pin on the reef or wreck that earns the score (the grid cell is ~0.6 nm).
-  async function snapToReefs() {
-    const my = ++snapSeq;
-    const off = shown.filter((z) => !z.inshore);
-    if (!off.length || !hotspots.snapSpots) return;
+  async function snapToReefs(list) {
+    const off = list.filter((z) => !z.inshore);
     let res;
-    try { res = await hotspots.snapSpots(off); } catch { return; }
-    if (my !== snapSeq) return;
-    let moved = false, rescored = false;
+    try { res = await hotspots.snapSpots(off); } catch { return list; }
+    let rescored = false;
     off.forEach((z, k) => {
       const p = res[k];
       if (!p) return;
       z.lon = p.lon; z.lat = p.lat; z.reef = p.name || ''; z.label = p.label || '';
       if (p.score && p.score !== z.peak) { z.peak = z.score = p.score; rescored = true; }
-      moved = true;
     });
     if (rescored) {
       // the reef's own number can change the order: best score first again, behind the inshore spots
       off.forEach((z) => { delete z.why; });
       off.sort(byCloseCall(Math.max(...off.map((z) => z.peak))));
-      shown = [...shown.filter((z) => z.inshore), ...off].map((z, k) => Object.assign(z, { n: k + 1 }));
       why(off);
     }
-    if (moved) { setPins(); renderCard(); }
+    return [...list.filter((z) => z.inshore), ...off];
   }
 
   const pastHTML = (here) => `<div class="ts-past"><p class="ts-note">Better water just off your screen: <b>${past.score}</b>, about ${Math.max(1, Math.round(past.nm))} nm ${past.dir}. ${here}</p>
@@ -278,10 +292,11 @@ export function initTopSpots(map, opts) {
       cardEl.innerHTML = `<button type="button" class="ts-show" aria-label="Show top spots for ${esc(title)}">★ Top spots</button>`;
       return;
     }
+    const busy = finding();
     const season = (z) => { const id = z.fishId || (fishNames.length === 1 ? hotspots.selected[0] : null); return id && !z.inshore && hotspots.seasonOf ? seasonPillHTML(hotspots.seasonOf(id, z.lon, z.lat), hotspots.peakOf ? hotspots.peakOf(id, z.lon, z.lat) : 1) : ''; };
     // the same season badge on every spot is said once, in the title
-    const pills = shown.map(season), same = pills.length && pills.every((p) => p === pills[0]);
-    const sub = same && pills[0] ? pills[0] : shown.length ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
+    const pills = busy ? [] : shown.map(season), same = pills.length && pills.every((p) => p === pills[0]);
+    const sub = same && pills[0] ? pills[0] : shown.length && !busy ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
     let rest = '', h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}" aria-label="Top spots: ${esc(title)}"><b>${esc(title)}</b>${sub.startsWith('<') ? sub : `<small>${sub}</small>`}</button>
       ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
       <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>`;
@@ -291,7 +306,8 @@ export function initTopSpots(map, opts) {
       const c0 = map.getCenter();
       const closed = opts.closedNote?.(hotspots.selected, c0.lng, c0.lat);
       if (closed) h += `<p class="ts-note ts-closed">${esc(closed)}</p>`;
-      if (!shown.length && hint) { /* the zoom-in hint says it all */ }
+      if (busy) h += '<p class="ts-note ts-finding" role="status">Finding spots…</p>';
+      else if (!shown.length && hint) { /* the zoom-in hint says it all */ }
       else if (!shown.length) {
         const c = map.getCenter();
         const off = hotspots.selected.length === 1 ? hotspots.fishSeasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
@@ -319,8 +335,8 @@ export function initTopSpots(map, opts) {
         if (first.length < shown.length) rest = `<ol class="ts-list">${shown.slice(first.length).map(row).join('')}</ol>`;
       }
     }
-    if (open || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
-    if (open) {
+    if ((open && !busy) || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
+    if (open && !busy) {
       const grad = HEAT_STOPS.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', '), whys = shown.filter((z) => z.why && z.n > 1);
       h += moreHTML('See more', `${rest}<div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>${TOP_SCORE}</span></div>
         <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>
@@ -336,7 +352,7 @@ export function initTopSpots(map, opts) {
   const announceOpen = () => document.dispatchEvent(new CustomEvent('cardopen', { detail: { id: 'top-card' } }));
 
   cardEl?.addEventListener('toggle', (e) => { if (e.target.matches('.ts-more')) moreOpen = e.target.open; }, true); // stays open through a redraw
-  cardEl?.addEventListener('click', async (e) => {
+  cardEl?.addEventListener('click', (e) => {
     if (e.target.closest('.ts-close')) { setHidden(true); return; }
     if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
     if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
@@ -353,7 +369,6 @@ export function initTopSpots(map, opts) {
     const b = e.target.closest('button[data-n]');
     if (!b) return;
     const n = Number(b.dataset.n);
-    await snapping; // so the card opens on the exact spot the score is for
     const z = shown.find((s) => s.n === n);
     if (!z) return;
     map.stop();

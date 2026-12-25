@@ -128,6 +128,7 @@ export async function initHotspots(map, opts = {}) {
     on: true,
     opacity: 0.75,
     last: null, // last scored result
+    lastFor: '', // the fish and month `last` is for
   };
   const listeners = new Set();
   const emit = () => listeners.forEach((fn) => { try { fn(controller); } catch (e) { console.error(e); } });
@@ -240,19 +241,25 @@ export async function initHotspots(map, opts = {}) {
   }
 
   let scoring = null, again = false;
+  const wanted = () => `${[...state.selected].sort().join()}|${state.month}`;
   async function recompute() {
     if (scoring) { again = true; return scoring; }
     scoring = (async () => {
       do {
         again = false;
         await inputsReady();
-        if (!state.selected.size) { state.last = null; draw(); break; }
+        if (!state.selected.size) { state.last = null; state.lastFor = ''; draw(); break; }
+        const want = wanted();
         const res = await call({ type: 'score', ids: [...state.selected], month: state.month });
         state.last = res;
+        state.lastFor = want;
         draw();
       } while (again);
     })();
-    try { await scoring; } finally { scoring = null; emit(); }
+    try { await scoring; } catch (e) {
+      if (state.lastFor !== wanted()) { state.last = null; state.lastFor = wanted(); } // nobody is left waiting, or shown another fish's scores
+      throw e;
+    } finally { scoring = null; emit(); }
   }
 
   // ---- explanation HTML ----
@@ -505,6 +512,8 @@ export async function initHotspots(map, opts = {}) {
       if (!r || !state.selected.size || !state.on) return null;
       return { grid: GRID, score: r.score, fine: r.fine || null, best: r.best, ids: r.ids, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
     },
+    /** Are the scores for the fish and month picked now still being worked out? (New water data for the same fish doesn't count.) */
+    get waiting() { return state.on && state.selected.size > 0 && state.lastFor !== wanted(); },
     /** For Top spots: the reef or wreck behind each point's score ([{lon, lat, name} | null]), when the
      *  best fish there scores on structure and the reef is within about one cell. */
     async snapSpots(points) {
