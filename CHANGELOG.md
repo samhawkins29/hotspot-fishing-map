@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Sharp chart: its note never covers the Man overboard button
+## 2026-12-25
+
+### 5:55 AM — Sharp chart: its note never covers the Man overboard button ([#154](https://github.com/samhawkins29/hotspot-fishing-map/pull/154))
 
 - **What:** On a phone with GPS on, "Chart loading…" and "Chart not saved for this spot and zoom" on the sharp chart now sit beside or under the **Man overboard** button, as they already did on the NOAA chart.
 - **Why:** A back-check found the note lying over the button's words. Taps still reached it, but in an emergency it has to be readable at a glance.
