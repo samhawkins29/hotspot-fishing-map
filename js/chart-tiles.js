@@ -57,7 +57,11 @@ export function initChartRetry(map, tileURL, source = 'chart') {
       const res = await fetch(url, { cache: 'reload', signal: AbortSignal.timeout?.(WAIT_MS) });
       if (!res.ok || !(res.headers.get('Content-Type') || '').startsWith('image/')) throw new Error('not a picture');
       await res.blob();
-      if (wanted(m)) map.refreshTiles(source, [m.id]);
+      if (wanted(m)) {
+        map.refreshTiles(source, [m.id]);
+        // MapLibre now calls the piece 'expired' and draws it as if it had a picture. It has none yet, and every frame crashed until it came
+        if (m.tile.state === 'expired' && !m.tile.texture) m.tile.state = 'loading';
+      }
       missing.delete(`${m.id.z}/${m.id.x}/${m.id.y}`);
     } catch {
       m.tries++;

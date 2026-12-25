@@ -118,6 +118,9 @@ they should be, blurry, with a seam at the edge of the wider piece. Now:
   hung for 42 s while the others were answered in a tenth of a second, and hanging ones block the browser's few connections
   to the server. Each try gets 2.5 s, 2.5, 2.5, 6, 15, then 60 s, so a server that is slow for every piece still gets
   through. At 30° 08.5' N 81° 33.9' W on a phone the screen filled in 10, 11 and 15 s, instead of over 75 s.
+- **Asked for again without a freeze** (Dec 25). After `refreshTiles` MapLibre calls a failed piece `expired` and draws it as if it had its picture,
+  which crashed every frame until the picture came. `ask()` in js/chart-tiles.js sets it back to `loading`. Test: `--part retry`. The sharp
+  chart is not made of pictures and does not have this.
 - **No stretched pictures** (Samuel, Dec 24). A piece from a wider zoom is never blown up to fill a hole (`neverStretch`).
   Until the right piece comes you see plain land and water drawn from the app's own shoreline (`chart-under`), with depth
   lines and reefs on top, and "Chart loading…" at the top, clear of the fish cards and the Man overboard button, after 1.5 s. Offline it says "Chart not saved for this spot

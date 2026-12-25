@@ -13,6 +13,12 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 1:48 PM — The map no longer freezes when a NOAA chart piece comes late ([#167](https://github.com/samhawkins29/hotspot-fishing-map/pull/167))
+
+- **What:** when a piece of the NOAA chart failed and was asked for again, the map could freeze, about a second at a time, until that piece came. Now it keeps moving. The sharp chart did not have this.
+- **Why:** Found in a check of the live app on Dec 25: with NOAA slow, 5 of 12 openings hit it. The map tried to draw the piece before its picture was there.
+- **Tested:** with every piece failing once and then coming late, 95 drawing errors before and 0 after, and every piece still came. Not tried on a real phone or tablet.
+
 ### 11:08 AM — Phone, tablet and desktop each get their own layout ([#166](https://github.com/samhawkins29/hotspot-fishing-map/pull/166))
 
 - **What:** Every feature is still there; only the arrangement changes with the screen. **Phone:** five buttons on the bar instead of seven. Maps, Layers and Views are three tabs behind one **Map** button. Sheets sit on the bar near your thumb, and Top spots and the route line up. **Phone on its side:** panels on the left, spot card on the right. **Laptop and desktop:** panels down the left, the spot card down the right, and Top spots stays open while you click through spots. **Tablet:** the same look, with all five Top spots in sight. On every screen, no card covers the red Man overboard button any more, and the Go To numbers no longer run into each other with large text.
