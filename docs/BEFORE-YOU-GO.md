@@ -1,6 +1,6 @@
 # Before you go: boat checklist and float plan
 
-Two rows in **Plan > Get ready**, under Trip prep.
+Two rows in **Plan**, also step 3 of Plan my trip (closing them there goes back to the trip). In the float plan, your contact and the trip fold to one line once they are filled in.
 Both open as sheets beside the rail, save on the device and work offline.
 
 Code: `js/checklist.js`, `js/floatplan.js`, `css/trip.css`, wired in `js/app.js` (search "Before you go").

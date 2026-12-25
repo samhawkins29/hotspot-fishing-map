@@ -1,0 +1,155 @@
+// Plan my trip, start to finish (docs/TRIP-PREP.md, docs/DAY-PLAN.md): node dev/plan-check.mjs   Needs Playwright.
+// Fish picked for you, the day in one tap, one inlet for the whole app, folds that stay open, sheets that come back to the
+// trip, a fish handed over from the map, and nothing wider than its box, also at Chrome's 150% text size.
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname } from 'node:path';
+import { createRequire } from 'node:module';
+
+let fails = 0;
+const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer(async (req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
+  try { const b = await readFile(p); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(b); } catch { res.writeHead(404).end(); }
+});
+await new Promise((r) => server.listen(0, r));
+const { chromium } = createRequire(import.meta.url)('playwright');
+const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } }); // no outside servers
+const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('hotspot.tripprep.v1')));
+
+async function run(name, width, height, { full = false, sheets = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/New_York' });
+  await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
+  const page = await ctx.newPage(), errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`http://localhost:${server.address().port}/`);
+  await page.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import'), null, { timeout: 60000 });
+  await page.locator('button:has-text("I agree")').first().click();
+  const settled = () => page.waitForFunction(() => !document.querySelector('#trip-sheet .rp-busy') && document.querySelector('#trip-sheet .dp-next'), null, { timeout: 40000 });
+  const open = () => page.evaluate(() => [...document.querySelectorAll('.sheet')].filter((e) => !e.hidden).map((e) => e.id).join());
+  // text or a button that sticks out of its own box, or a sheet that scrolls sideways
+  const fits = async (what) => {
+    const w = await page.evaluate(() => {
+      const s = [...document.querySelectorAll('.sheet, .tools-menu')].find((e) => !e.hidden);
+      const bad = [...s.querySelectorAll('button, summary, .tp-field')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent.trim().slice(0, 30));
+      return s.scrollWidth > s.clientWidth + 1 ? [`${s.id} scrolls sideways`, ...bad] : bad;
+    });
+    ok(!w.length, `${name}: ${what} fits its boxes ${w.join(' | ')}`);
+  };
+  const mine = () => page.$$eval('.tp-mine button', (x) => x.map((e) => e.dataset.tpFish));
+
+  await page.click('#btn-plan');
+  await fits('the Plan menu');
+  await page.click('#plan-more summary');
+  await fits('Plan > More');
+  await page.click('#tm-trip');
+  await settled();
+  const first = await mine();
+  ok(first.length > 0, `${name}: fish are picked for you (${first.join(', ')})`);
+  await fits('step 1');
+  await page.click('.dp-next button');
+  await settled();
+  ok((await page.$$('.dp-stop')).length > 0, `${name}: one tap more shows the day`);
+  await fits('step 2');
+  await page.fill('#trip-sheet [data-dp-boat="cruiseKn"]', '25');
+  await page.keyboard.press('Tab');
+  await page.waitForSelector('[data-dp-time="leave"]');
+  await page.click('.dp-stop .more > summary >> nth=0');
+  await page.click('.dp-stop .more-sub > summary >> nth=0');
+  await page.click('[data-dp-min][data-by="15"] >> nth=0');
+  ok((await page.$$('.dp-stop .more[open]')).length === 2, `${name}: what you opened stays open after a change`);
+  await fits('an opened stop');
+  await page.click('.dp-link[data-fish] >> nth=0');
+  ok((await page.$$('.tp-gearfold[open]')).length === 1, `${name}: "Show me the gear" opens that fish only`);
+  await fits('one fish\'s gear');
+  await page.click('[data-tp-act="checklist"]');
+  ok(await open() === 'checklist-sheet', `${name}: the checklist opens from step 3`);
+  await page.click('#checklist-sheet .close-btn');
+  ok(await open() === 'trip-sheet' && await page.isVisible('.tp-todos'), `${name}: closing it goes back to step 3`);
+  await page.click('[data-tp-act="float"]');
+  ok((await saved(page)).day.text === await page.locator('#floatplan-sheet textarea[data-k="where"]').inputValue(), `${name}: the float plan already has the day in it`);
+  await fits('the float plan');
+  await page.click('#floatplan-sheet .close-btn');
+
+  if (sheets) {
+    for (const id of ['tm-today', 'tm-fishrank', 'tm-checklist', 'tm-tides', 'tm-ramps', 'tm-longtrip']) {
+      await page.evaluate((x) => document.getElementById(x).click(), id);
+      await page.waitForFunction(() => { const s = [...document.querySelectorAll('.sheet')].find((e) => !e.hidden); return s && s.innerText.length > 150 && !s.querySelector('.rp-busy'); }, null, { timeout: 40000 }).catch(() => {});
+      await page.evaluate(() => document.querySelectorAll('.sheet:not([hidden]) details').forEach((d) => { d.open = true; }));
+      await page.waitForTimeout(200);
+      await fits(`${id}, everything unfolded,`);
+      const tiny = await page.evaluate(() => [...new Set([...document.querySelectorAll('.sheet:not([hidden]) *')].filter((e) => e.offsetWidth && !e.closest('svg') && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13.6 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 - 0.1).map((e) => e.className || e.tagName))]);
+      ok(!tiny.length, `${name}: ${id} has no tiny text ${tiny.join(', ')}`);
+    }
+  }
+  if (full) {
+    // one inlet for the whole app
+    await page.click('.dp-tabs [data-tp-tab="fish"]');
+    await page.selectOption('.tp-from', 'destin');
+    await settled();
+    ok((await mine()).length > 0 && (await saved(page)).day.from === 'destin', 'a new inlet gets new picks');
+    await page.click('[data-tp-rank]');
+    await page.waitForSelector('.fk-row', { timeout: 40000 });
+    ok(await page.locator('[data-fk-from]').inputValue() === 'destin', 'Fish to target now leaves from the same inlet');
+    await page.selectOption('[data-fk-from]', 'mayport');
+    await page.waitForFunction(() => document.querySelector('.fk-row') && !document.querySelector('.fishrank-sheet .rp-busy'), null, { timeout: 40000 });
+    ok((await saved(page)).day.from === 'mayport', 'and changing it there changes the trip');
+    // hand a fish to the trip from the map
+    const id = await page.getAttribute('.fk-row >> nth=1', 'data-fish');
+    await page.click('.fk-row >> nth=1');
+    await page.click('.rp-plan', { timeout: 20000 });
+    await settled();
+    const kept = (await saved(page)).fish.join(), stops = (await page.$$('.dp-stop')).length;
+    ok(kept === id && stops === 1, `"Plan this trip" plans a day for that fish (${id}; saved ${kept}, ${stops} stops)`);
+    if (stops !== 1) console.log((await page.innerText('#trip-sheet')).slice(0, 900));
+    // your own fish are never swapped
+    await page.click('.dp-tabs [data-tp-tab="fish"]');
+    await page.click('[data-tp-kind="reef"]');
+    await page.selectOption('.tp-from', 'staug');
+    await settled();
+    ok((await mine()).join() === id, 'fish you chose stay when the inlet or kind of trip changes');
+    await page.click('#trip-sheet .close-btn');
+    ok(await open() === '', 'X on the trip goes to the map');
+    await page.click('#btn-plan');
+    ok(/:/.test(await page.innerText('#tm-trip-now')), 'the Plan menu says what is planned');
+  }
+  ok(!errors.length, `${name}: no errors ${errors.join(' | ')}`);
+  await ctx.close();
+}
+// the first open of the day: the weather call in one line, never a card over the map
+async function weatherLine() {
+  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/New_York' });
+  const page = await ctx.newPage(), iso = new Date().toISOString();
+  const start = async () => {
+    await page.goto(`http://localhost:${server.address().port}/`);
+    await page.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import'), null, { timeout: 60000 });
+    await page.locator('button:has-text("I agree")').first().click({ timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+  };
+  // one fresh buoy with rough seas at the middle of the map, no forecast file
+  await page.route('**/data/sat/wind_latest.json', async (r) => {
+    const c = await page.evaluate(() => { const m = window.hotspot?.map?.getCenter(); return m ? [m.lat, m.lng] : [30.4, -81.2]; }).catch(() => [30.4, -81.2]);
+    r.fulfill({ json: { stations: [{ id: 'T', name: 'Test', lat: c[0], lon: c[1], wspd_kt: 25, gst_kt: 30, t: iso, wvht_ft: 9, t_wave: iso }] } });
+  });
+  await start();
+  await page.waitForSelector('.tour-wrap', { timeout: 10000 }).catch(() => {});
+  const tips = await page.locator('.tour-wrap').count(), early = await page.locator('.td-bar').isVisible();
+  ok(tips === 1 && !early, `first run: the tips (${tips}), no weather line (${early ? 'shown' : 'none'})`);
+  await page.click('.tour-skip');
+  await start();
+  await page.waitForSelector('.td-bar', { timeout: 15000 });
+  const box = await page.locator('.td-bar').boundingBox();
+  ok(/^Stay in/.test(await page.innerText('.td-bar')) && box.height < 130 && await page.locator('#today-sheet').isHidden(), `next open: one line with the call (${Math.round(box.height)} px tall)`);
+  await page.click('.td-bar-open');
+  ok(await page.locator('#today-sheet').isVisible() && await page.locator('.td-bar').isHidden(), 'a tap opens Weather and tides');
+  await start();
+  ok(await page.locator('.td-bar').isHidden(), 'only once a day');
+  await ctx.close();
+}
+await Promise.all([run('tablet sideways', 1280, 800, { full: true }), run('tablet upright', 800, 1280), run('phone', 393, 852)]);
+await Promise.all([run('narrow phone', 360, 740, { sheets: true }), weatherLine()]);
+await Promise.all([run('tablet, 150% text', 853, 533, { sheets: true }), run('phone, 150% text', 262, 568, { sheets: true }), run('upright tablet, 150% text', 533, 853, { sheets: true })]);
+await browser.close(); server.close();
+console.log(fails ? `\n${fails} failed` : '\nAll good');
+process.exit(fails ? 1 : 0);

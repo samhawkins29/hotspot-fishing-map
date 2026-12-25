@@ -1,7 +1,7 @@
-# Trip prep (Plan > Trip prep)
+# Plan my trip (called Trip prep until Dec 2026)
 
-Pick the day, where you leave from and up to 4 fish. Steps 2 and 3 plan the day hour by hour: [DAY-PLAN.md](DAY-PLAN.md). This page is about
-step 4, **Gear**: the app builds a rundown for the trip: what to focus on, rods and reels,
+Three steps: **1 Fish**, **2 My day**, **3 Get ready**. The first two are in [DAY-PLAN.md](DAY-PLAN.md). This page is about
+step 3: float plan, boat checklist, saving the maps, one pack list for the trip, then each fish's gear folded under its name. For each fish the app builds a rundown for the trip: what to focus on, rods and reels,
 rigs to tie (hooks, leaders, weights, line), bait and lures, what else people use, release gear and gear rules, and
 the daily FWC/NOAA rules block for each fish, then a pack list and a "night before" list. **Print or save as PDF**
 gives a compact two-column sheet: 2 pages for 1-2 fish, about 3 for 3-4 fish. Works offline.
@@ -11,6 +11,15 @@ Data: `data/tackle.json` (knowledge base), plus `data/hotspot-rules.json` (seaso
 depth, forage, technique notes, release tip) and `data/fish-rules.json` (limits, via `js/fishrules.js`).
 Check: `node dev/tackle-check.mjs`.
 
+## How it stays simple (Samuel, Dec 24, 2026: "it's clunky ... we need to be more streamlined")
+
+- **Fish are picked for you** (`trip.auto`), and picked again when the inlet, month or kind of trip changes, until you tap a fish. Then they are yours.
+- **One inlet for the whole app** (`js/inlets.js`, `inletchange` event): the trip, Fish to target now, Best ramp and Long trip never ask twice.
+- **Any screen can hand over a fish**: `new CustomEvent('plantrip', { detail: { fish: ['wahoo'], ramp } })`. It joins the fish you chose and replaces the ones we picked.
+- **Folded, never gone.** "See more" is the shared fold (`js/more.js`). What you open stays open when the sheet is drawn again. Warnings, closed fish and the go / no-go call are never folded.
+- The checklist, float plan and offline sheet, opened from step 3, come back to step 3 when closed.
+
+Check: `node dev/plan-check.mjs` (five screen sizes, also with 150% text).
 
 ## Plan > Rigs
 

@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 8:18 PM — A simpler Plan menu ([#133](https://github.com/samhawkins29/hotspot-fishing-map/pull/133))
+
+- **What:** Plan went from 12 rows to 7, with the rest under **More**. **Trip prep** is now **Plan my trip**, in 3 steps instead of 4: the fish are picked for you, each stop is one short card with **See more** (why, other spots, what to do when it's slow), and **Get ready** has the float plan, checklist, maps and one pack list, with each fish's gear folded. You say where you leave from once, and the whole app uses it. **Plan this trip** on a fish or ramp puts it in the plan. **Today** is now **Weather and tides**; instead of opening over the map every day, it shows one line with the call (Go, Think twice, Stay in), and a tap opens the rest. Tides, Best ramp, Fish to target now and Long trip show the main thing first. Small print is bigger, and the tide page no longer slides sideways on narrow phones. Changing the inlet no longer shows the old day for a moment. Nothing was removed, and warnings are never folded. New `dev/plan-check.mjs`. SW v109-plan-1.
+- **Why:** Samuel (Dec 24): "it's clunky. It feels slow. It's hard to use", and "concentrate our information a little bit more".
+
 ### 8:10 PM — How captains catch them, area by area: 22 seminars, Jacksonville to the Keys ([#130](https://github.com/samhawkins29/hotspot-fishing-map/pull/130))
 
 - **What:** What captains teach in 22 recorded seminars and talks is in the app, credited to them: 15 more from Capt. Mike Genoun, plus Jacksonville surf, bull reds and flounder, summer kings and wahoo, Capt. Jim Ross on the mullet run, and two Tampa Bay kingfish champions. 91 tips, each stored with its area; 38 pass the trust grade and can show in Trip prep. 36 new lines on the fish cards and 12 on what to do when it's slow, shown only where they apply. Two older tips about winter tripletail off Canaveral were rechecked, and the season one is now marked as disagreeing with the app. No scoring changed.
