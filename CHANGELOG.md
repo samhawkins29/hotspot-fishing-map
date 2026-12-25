@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — The app opens about three times faster ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+### pending merge — The app opens about three times faster ([#138](https://github.com/samhawkins29/hotspot-fishing-map/pull/138))
 
 - **What:** The fish list and hot spots are ready in about 7 seconds instead of 21 when you open the app again, and about 9 instead of 20 on a first visit (test computer slowed down to act like a slow tablet). The app opens with what is saved on the device and downloads only the files that changed: 0.3 MB instead of 4.6 MB after an hourly site update that has no new satellite pictures. Picking a fish takes less work too. The big background download for offline use waits while you move the map. An app update no longer reloads the screen once you have started tapping. Hot spot scores, offline use and safety features are the same, and size, bag and season rules are still asked for every time. New `tools/data_files.py`, `dev/speed-check.mjs`. `dev/chart-text-check.mjs` no longer fails after sunset. SW v109-speed-1.
 - **Why:** Samuel (Dec 24): the app feels clunky and slow. Every hourly satellite update made devices download all the reefs, depths and rules again, and the hot spots waited for one thing after another. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Only what changed".
