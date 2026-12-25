@@ -9,7 +9,7 @@ inlet nearest the best of it (2026-12-25: yellowfin off Ponce Inlet drew a 93 nm
 
 ## Trolling breaks
 
-Lines where water temperature changes **3 °F or more within about 5 nm**, built every 2 hours from the latest SST
+Lines where water temperature changes **3 °F or more within about 5 nm**, built on every data run from the latest SST
 (`tools/sst_breaks.py` → `data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines.
 The 77 °F line is dashed white. Breaks show in shallow water too; only the route applies depth rules.
 
@@ -42,7 +42,7 @@ route's line settings (gear on the route card) are kept. What to put back is sav
 | Solid deep water | A stop counts only if most samples 0.5 and 1 nm around it (10 of 16) are at the leg floor or deeper | No lone deep pixels inside shallow water. |
 | What's in the GPX | The trolling line only, first stop to last stop, starting at the end nearest the inlet. The run out from the inlet is drawn dashed with distance and bearing, and is **not** in the GPX points. Positions in decimal degrees. The file, route and point names carry the local day and time (`hotspot-route-2026-12-21-0930.gpx`, route `HOTSPOT 12-21 0930`, points `HS10930`, `TURN20930`, 10 characters at most because older Garmin units cut names at 10) | The owner runs out, then trolls the line. Garmin units merge waypoints that share a name, so a second route the same day used to clash with the first. |
 | Waypoint list | On the route card, **📍 Waypoints (degrees and minutes)** opens a list of the same points as `30° 24.000' N  080° 30.000' W`; folded away by default | For typing into a plotter by hand. |
-| Close to port | Auto: within 60 nm of the nearest inlet, stretching to 100 nm only when nothing good is closer. Fixed 20–150 nm options. Closer water ranks higher. | Fuel and time. |
+| Close to port | Auto: within 60 nm of the nearest inlet, stretching to 100 nm only when nothing good is closer. Fixed 20–150 nm options. Closer water ranks higher. | Time: a shorter run is more fishing. |
 | S-turns | About 20° each side, optional; narrowed or dropped where they would cross the floor. At least 2 zigs (3 points); when stops are close, the zigs get shorter and the swing narrower at the same angle so the pattern fits 80% of the gap (under ~0.1 nm swing it runs straight and says so). Length is set aside only at stops where the pattern fits. Two patterns never overlap; when two don't fit, the line runs straight with 2+ stops and says so. Wahoo (and any fish with a top to its band) swing **along the depth contour**, so the pattern stays on the ledge; the temperature edge sets the direction only off the ledge (no band top, or flat bottom) | Until 2026-12-21 a 1-zig pattern was allowed but never drawn, so S-turns silently vanished unless stops were ~5 nm apart, and length was still reserved for them. Swinging along the SST edge pointed patterns across the ledge. |
 | Start from | Auto: Mayport when in view, else GPS position, else nearest inlet (changeable under Line settings). With Home port off, the line is the best water on screen with no run out (only which end it starts from looks at the port). | Home port first. |
 | Run out water | 12 ft, or 6 ft within 3 nm of an inlet point (the ~0.5 nm depth grid reads dredged channels shallower than they are). Inlet points sit on water the grid reads as 7 ft+ (`js/inlets.js`; Marco's was on land) | |
@@ -54,7 +54,7 @@ route's line settings (gear on the route card) are kept. What to put back is sav
 People comparing files see three ranges for wahoo off NE Florida. They answer different questions:
 
 - **Route waypoints: 120-300 ft, prefer 150-250 ft** (`js/route.js`). Where to put the trolling line: the Jacksonville captain band on the ledge.
-- **Trip prep trolling plan: bottom about 110-200 ft, core 120-140 ft** (`data/tackle.json`, NE wahoo entries). The bottom depth captains report when they hook up, from their own trip write-ups.
+- **Plan my trip, trolling plan: bottom about 110-200 ft, core 120-140 ft** (`data/tackle.json`, NE wahoo entries). The bottom depth captains report when they hook up, from their own trip write-ups.
 - **Hot spot rules: best 150-600 ft, hard max 6,000 ft** (`data/hotspot-rules.json`). Where the habitat model says wahoo can be anywhere in the region, including past the ledge on the Gulf Stream edge.
 
 High-speed troll speed for NE Florida is written as **about 12-18 knots** (hot spot text and the trolling library); other regions keep the numbers their own captains report (Southeast 14-20, Panhandle 14-18). Slow trolling with planers or rigged baits is about 6.5-9 knots.

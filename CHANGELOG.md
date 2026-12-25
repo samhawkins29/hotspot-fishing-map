@@ -13,6 +13,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 10:36 PM — Project files back-checked, shorter rules, and a check that keeps them right ([#148](https://github.com/samhawkins29/hotspot-fishing-map/pull/148))
+
+- **What:** Nothing changes on the map. Every project page was compared with the app and about 30 wrong or outdated lines were fixed. `CLAUDE.md`, the rules
+  every change starts from, is less than half as long and says what to do before calling a change done: compare every fish with where it lives and with real catches, a guess
+  isn't proof, open the source, tell Samuel before scores change, before and after pictures for a new look. New: `docs/LESSONS.md` (what went wrong and the rule it left),
+  `docs/CHECKS.md`, `docs/FILES.md`, and `dev/docs-check.mjs`, which fails when a page names a file, menu or count that is no longer right.
+- **Why:** Samuel (Dec 24, voice): "back check and work with our markdown files and update our markdown files with our best new best practices."
+
 ### 10:28 PM — Depth lines no longer claim more water than NOAA's chart ([#150](https://github.com/samhawkins29/hotspot-fishing-map/pull/150))
 
 - **What:** The 30 to 600 ft depth lines are redrawn. Wherever NOAA's most detailed chart is shallower than our survey squares, the line moves to the shallow side. Near the inlets, shallower chart depths on the deep side of the 30 ft line went from 9.1% to 0.9%, and of the 60 ft line from 6.9% to 1.5%.
@@ -650,6 +658,13 @@ Keep the last good satellite image (PR pending): when a NOAA download fails, eve
   port, line length, number of stops, and Reset to defaults. Defaults are unchanged; settings are saved on the device.
 - **Why:** The owner wanted to adjust the line (pattern, depth, start, stops) without cluttering the card, keeping the simple
   default view.
+
+### Season, sailfish and scamp fixes from a back-check (time not recorded, moved here from the README)
+
+- **Closed season note**: `data/closed-seasons.json` (read by `js/closed-seasons.js`) adds "Closed season now" to the card, with the dates, a release tip and "check the FWC Fish Rules app". Seeded with Atlantic gag, scamp, black, red and other shallow-water grouper (Jan 1–Apr 30), Atlantic amberjack (April) and Gulf gag outside its 2026 September season. The daily FWC rules check keeps the file current. `node dev/closed-seasons-check.mjs` tests it.
+- **Season only where the fish are caught**: fish caught in a region but hidden by a low season number were raised (researched values, or peak 0.5 occasional / 0.6 common from the regional species list). Yellowfin stays hidden off NE, east-central and southeast Florida. List of changes: `dev/backcheck-2026-12-19-season-changes.json`.
+- **Wahoo months**: NE and east-central Florida reworked from tournament timing, tagging and temperature preference: winter peak with January best; NE summer stays hidden.
+- **Sailfish**: water color 20% to 10%, temperature break 25% to 35%. **Scamp**: Atlantic spawning depth starts at about 140 ft (SAFMC: 130–210 ft); the Gulf keeps 190 ft.
 
 ### Project docs, this changelog and the fish knowledge base (reached main through #28 and #30; PR #20 closed)
 - **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE). Added

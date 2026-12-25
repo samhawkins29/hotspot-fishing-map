@@ -1,4 +1,4 @@
-// Cards never pile up, nothing hides under the Go To bar, and Tools > Rigs: node dev/cards-rigs-check.mjs [--root dir]
+// Cards never pile up, nothing hides under the Go To bar, and Plan > Rigs: node dev/cards-rigs-check.mjs [--root dir]
 // Needs Playwright. Rules: docs/CARDS.md. Rigs: docs/TRIP-PREP.md.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';

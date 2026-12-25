@@ -70,4 +70,4 @@ icons: `PRESET_ICONS` in `js/views.js`.
 ## Changing presets
 
 Edit `PRESET_VIEWS` in `js/views.js`. Keep layer ids to the `MANAGED` list, keep `shows` and `why` to one or two short
-sentences in angler language, with a source for every fact, and update the table above. Bump `VERSION` in `sw.js`.
+sentences in angler language, with a source for every fact, and update the table above.
