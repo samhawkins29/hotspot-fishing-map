@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — Yellowfin far off Canaveral ([#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136))
+
+- **What:** pick yellowfin and the deep water from Ponce Inlet to Fort Pierce now gets a low score, marked **Uncommon here**, starting at 1,000 ft of water (about 35 to 45 miles out). It was blank before. It shows which water holds them, not which spot in it is best. Jacksonville and southeast Florida stay blank. The trolling route on Auto no longer runs 93 miles from Mayport for them: when all the good water is over 60 miles from Mayport, it starts from the closest inlet. New `dev/yellowfin-catch-check.mjs`, `tools/yellowfin_2026_12/`. SW v108-yellowfin-1.
+- **Why:** NOAA longline boats had a yellowfin on about 6 in 10 sets in that water in 1999-2005, catches held back for testing, against about 2 in 10 closer in. The same test off Jacksonville did not hold up. Samuel picked "Ponce to Fort Pierce only" on Dec 24. Only 8 of 9,750 offshore trips interviewed there caught one, so the score is capped low.
+
 ### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
 
 - **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.
