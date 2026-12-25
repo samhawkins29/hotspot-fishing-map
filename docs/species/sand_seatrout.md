@@ -196,6 +196,7 @@ NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not show
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN Mar 0.45, Apr 0.45, May 0.5, Jun 0.45, Jul 0.4, Aug 0.45; SW May 0.5, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 
 ## Where the data lives
 

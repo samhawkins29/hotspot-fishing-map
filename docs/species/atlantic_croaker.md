@@ -202,6 +202,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 8/12 months; ECF: peak May, Ju
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.45, Apr 0.45, May 0.65, Dec 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 
 ## Where the data lives
 

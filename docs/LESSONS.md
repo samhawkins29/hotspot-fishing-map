@@ -8,7 +8,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 
 | What went wrong | The rule | What catches it |
 |---|---|---|
-| The live map showed cobia and other sea fish far up fresh rivers, such as cobia at Palatka on the St. Johns (Dec 25). Scores there came from depth and temperature alone, and nobody had asked whether the fish live in fresh water | Compare every fish a change touches with where it lives: fresh, brackish or salt, depth, area, month | Part: `dev/fresh-water-check.mjs` for water too fresh for a fish. Depth, area and month by hand |
+| The live map showed cobia and other sea fish far up fresh rivers, such as cobia at Palatka on the St. Johns (Dec 25). Scores there came from depth and temperature alone, and nobody had asked whether the fish live in fresh water | Compare every fish a change touches with where it lives: fresh, brackish or salt, depth, area, month | Part: `dev/fresh-water-check.mjs` for rivers and bays, `dev/fish-waters-check.mjs` for past state waters. Ocean water inside the state line is not covered. Depth and month by hand |
 | NOAA's older table has cobia as common in the lower St. Johns, but marks it a "reasonable inference", which is a guess. NOAA's interviewers met no cobia on 14,570 bay and river trips in northeast Florida, 2015 to 2025 | An entry marked as a guess is not proof. Real catches decide, and the page says which was used | By hand |
 | Top spots said 91 for sheepshead at a reef and its own card said 49, because two scorings covered the same water (Dec 24) | One spot, one score, wherever it shows | `dev/one-score-check.mjs` |
 | Best months set from dockside interviews showed a summer dip for sea bass and triggerfish that NOAA's traps don't show. One busy dock or a short legal season can also fake a season | Look at a second kind of record before changing a season. Judge on years the change was not made from | Part: `dev/reef-survey-check.mjs` for sea bass off northeast Florida. Other fish, triggerfish too, by hand with the [catch checks](CHECKS.md#scores-against-real-catches) |
@@ -53,7 +53,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 
 ## Checks worth building
 
-- **Where a fish lives.** A small table per fish (fresh, brackish or salt, depth, areas) with a source for each entry and a mark on every guess, and a check that fails
-  when a hot spot falls outside it. It would cover all 105 fish and depth and area too, not only fresh water.
+- **Where a fish lives, what is still missing.** Rivers, bays and water past state waters have checks. Not yet: ocean water inside the state line (it needs
+  the shore fishing interviews our cleaned set leaves out), sharks (interviewers often write only "shark"), usual depth, and month.
 - **Guesses stay marked.** A check that fails when a source or table entry marked as an inference is the only thing behind a scored value.
 - **Quotes for magazine and captain lines.** Store the date read and the sentence with each line, so a wrong one shows up without opening the page.

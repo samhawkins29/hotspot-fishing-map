@@ -7,7 +7,7 @@
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
 // The deploy adds a code made from the app files to VERSION, e.g. 'v115-screens-1-3f9a2c41' (tools/stamp_sw.py).
-const VERSION = 'v118-rivers-1';
+const VERSION = 'v119-waters-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -165,6 +165,7 @@ const CORE_DATA = [
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
   'data/salinity-zones.json',
+  'data/fish-waters.json',
   'data/reef-survey.json',
   'data/reef-fill.json',
   'data/food-web.json',

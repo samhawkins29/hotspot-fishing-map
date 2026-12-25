@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 6:13 AM — Bay and beach fish no longer show far offshore ([#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152))
+
+- **What:** Southern flounder, croaker, black drum, sand seatrout, silver perch, spot, whiting, snook and bonefish get no hot spots past state waters (9 miles on the Gulf side, 3 on the Atlantic) in areas where boats out there don't catch them. Most of it was off southwest Florida. Nothing changes closer in, and no other fish changes. A new automatic check goes through every fish on every change and fails if one shows far offshore where boats and survey nets don't catch it.
+- **Why:** After cobia turned up in the St. Johns, Samuel asked where every fish really lives. The app knew which fish are bay fish, but the score never used it: croaker rated up to 82 far off southwest Florida, where 3 of 12,206 boats caught one. Details: [docs/SCORING.md](docs/SCORING.md#bay-and-beach-fish-far-offshore).
+
 ### 6:08 AM — Tapped depths no longer claim more water than NOAA's chart ([#155](https://github.com/samhawkins29/hotspot-fishing-map/pull/155))
 
 - **What:** Tap the water and the depth is never more than NOAA's chart shows there; the position box and My spots follow the same rule. Where the bottom around it averages more than 3 ft deeper, the card says so beside it. On a channel side or reef edge the card warns that the depth and the depth lines can be 10 to 20 ft off. A charted wreck, rock, obstruction or fish haven within about 200 yards that stands higher than the depth gets its own line, with the water over it. Fish scores, reef depths and the Bottom depth colors did not change. The offline pack grows by about 2 MB.
