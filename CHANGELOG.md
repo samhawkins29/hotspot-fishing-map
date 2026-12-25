@@ -13,13 +13,18 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### 10:31 PM — Project files back-checked, shorter rules, and a check that keeps them right ([#148](https://github.com/samhawkins29/hotspot-fishing-map/pull/148))
+### 10:36 PM — Project files back-checked, shorter rules, and a check that keeps them right ([#148](https://github.com/samhawkins29/hotspot-fishing-map/pull/148))
 
 - **What:** Nothing changes on the map. Every project page was compared with the app and about 30 wrong or outdated lines were fixed. `CLAUDE.md`, the rules
   every change starts from, is less than half as long and says what to do before calling a change done: compare every fish with where it lives and with real catches, a guess
   isn't proof, open the source, tell Samuel before scores change, before and after pictures for a new look. New: `docs/LESSONS.md` (what went wrong and the rule it left),
   `docs/CHECKS.md`, `docs/FILES.md`, and `dev/docs-check.mjs`, which fails when a page names a file, menu or count that is no longer right.
 - **Why:** Samuel (Dec 24, voice): "back check and work with our markdown files and update our markdown files with our best new best practices."
+
+### 10:28 PM — Depth lines no longer claim more water than NOAA's chart ([#150](https://github.com/samhawkins29/hotspot-fishing-map/pull/150))
+
+- **What:** The 30 to 600 ft depth lines are redrawn. Wherever NOAA's most detailed chart is shallower than our survey squares, the line moves to the shallow side. Near the inlets, shallower chart depths on the deep side of the 30 ft line went from 9.1% to 0.9%, and of the 60 ft line from 6.9% to 1.5%.
+- **Why:** Found Dec 25 while making the new chart easy to read: off Mayport our 30 ft line ran through water NOAA's chart has at 22 ft. The lines were averaged and smoothed over a few hundred yards, which rounds off channel edges and shoals.
 
 ### 10:25 PM — Plan my trip says why red snapper isn't picked, and links to where you declare the trip ([#146](https://github.com/samhawkins29/hotspot-fishing-map/pull/146))
 

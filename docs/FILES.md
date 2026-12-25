@@ -252,6 +252,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/fetch_bathy.py`: downloads depths
 - `tools/build_bathy.py`: builds the depth files
 - `tools/apply_fine_depths.py`: depths of reefs and wrecks
+- `tools/build_contours.py`: depth lines, held to NOAA's chart
 - `tools/bathy.py`: reads the finished depths
 - `tools/fetch_chart_soundings.py`: chart soundings
 - `tools/fetch_relief.py`: downloads relief surveys

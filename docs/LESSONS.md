@@ -32,6 +32,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 | A season that changes overnight stayed as it was until the daily job ran, which GitHub often starts hours late | Seasons turn over on their date, with no signal. Not sure means never "open" | `dev/season-dates-check.mjs` |
 | The go / no-go call used the forecast for one zone while the run crossed a rougher one, and didn't say who issued it or when | Name the source and issue time. The roughest zone on the run decides | Part: `dev/onwater-check.mjs`, `dev/dayplan-check.mjs` |
 | An app update cut off by weak signal could leave the app unable to open offline | Test updates and saved data with the signal cut half way | Part: `dev/update-check.mjs` for the app's own files. Saved map areas and data by hand |
+| The 30 ft depth line off Mayport ran through water NOAA's chart has at 22 ft, because the lines were smoothed (Dec 25) | A drawn depth never claims more water than NOAA's chart. Test against chart depths left out when it was made ([DEPTHS.md](DEPTHS.md#depth-lines)) | Part: `dev/contours-check.mjs` for the lines near the inlets |
 | Data feeds stopped and nobody noticed | Every feed has an age on screen and an alarm | `tools/check_feeds.py` |
 
 ## Screens
