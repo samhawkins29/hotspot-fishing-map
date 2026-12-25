@@ -4,7 +4,8 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v110-safety-1';
+// The deploy adds a code made from the app files to VERSION, e.g. 'v111-safety-1-3f9a2c41' (tools/stamp_sw.py).
+const VERSION = 'v111-safety-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -14,6 +15,7 @@ const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (b
 const MAX_IMAGERY_TILES = 3000;
 const NET_WAIT_MS = 3500;   // weak signal: use the saved copy after this long
 const NET_GIVE_UP_MS = 20000; // nothing saved and still no answer: give up so the app can say so
+const SHELL_GIVE_UP_MS = 60000; // an app file in an update that started and then hangs: ask again after this
 const TILE_WAIT_MS = 5000;    // a chart or photo tile that isn't saved: tell the map "not here" after this
 const TILE_GIVE_UP_MS = 60000; // but keep asking this long, and save it for when the map asks again (js/chart-tiles.js)
 const IMAGERY_HOSTS = new Set(['tiles.maps.eox.at', 'imagery.nationalmap.gov', 'gibs.earthdata.nasa.gov']);
@@ -193,16 +195,35 @@ const CORE_DATA = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const shell = await caches.open(SHELL);
-    // allSettled: one missing optional file must not break installing the app
-    // cache: 'reload' skips the browser HTTP cache so an update never installs stale files
-    await Promise.allSettled(SHELL_FILES.map((u) => shell.add(new Request(u, { cache: 'reload' }))));
-    const data = await caches.open(DATA);
-    await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
-    await cacheWaterOutline(data);
+    await saveShell();
+    await saveCoreData();
     await self.skipWaiting();
   })());
 });
+
+// Every app file, or no update at all: one that didn't come makes the install fail, the browser throws this
+// version away and the tablet keeps the old one, which still works offline. The files that did come stay, so the
+// next try only needs the rest. (Until Dec 24 2026 missing files were let through: a weak-signal update deleted
+// the good copy and the app would not open offline.)
+async function saveShell() {
+  const shell = await caches.open(SHELL);
+  const save = async (u) => {
+    if (await shell.match(u)) return;
+    for (let i = 0; ; i++) {
+      // cache: 'reload' skips the browser HTTP cache so an update never installs stale files
+      try { await shell.add(new Request(u, { cache: 'reload', signal: AbortSignal.timeout?.(SHELL_GIVE_UP_MS) })); return; } catch (e) { if (i === 2) throw e; }
+      await new Promise((r) => setTimeout(r, 1000 * (i + 1)));
+    }
+  };
+  const failed = (await Promise.allSettled(SHELL_FILES.map(save))).filter((r) => r.status === 'rejected');
+  if (failed.length) throw new Error(`${failed.length} app files did not download; keeping the version that works`);
+}
+
+async function saveCoreData() {
+  const data = await caches.open(DATA);
+  await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
+  await cacheWaterOutline(data);
+}
 
 // The water outline that clips color layers to water (data/water/, ~0.8 MB): all of it, so
 // rivers and lagoons look right offline anywhere in Florida.
@@ -254,8 +275,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(networkFirst(req, DATA, event));
     return;
   }
-  // app shell: cache first, refresh in the background
-  event.respondWith(staleWhileRevalidate(req, SHELL));
+  event.respondWith(appFile(req));
 });
 
 // After one slow answer, the next requests use saved copies right away for a while (each one would
@@ -301,13 +321,13 @@ async function networkFirst(req, cacheName, event) {
   }
 }
 
-async function staleWhileRevalidate(req, cacheName) {
-  const cache = await caches.open(cacheName);
+// App files come from this version's saved set and are never swapped one by one, so old and new code can't mix.
+// New code arrives as a whole new version: the deploy puts a code made from the app files in VERSION (tools/stamp_sw.py).
+async function appFile(req) {
+  const cache = await caches.open(SHELL);
   const hit = await cache.match(req, { ignoreSearch: true });
-  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()).catch(() => {}); return res; }).catch(() => null);
   if (hit) return hit;
-  const res = await net;
-  if (res) return res;
+  try { return await fetch(req); } catch { /* offline */ }
   if (req.mode === 'navigate') {
     const index = await cache.match('index.html');
     if (index) return index;

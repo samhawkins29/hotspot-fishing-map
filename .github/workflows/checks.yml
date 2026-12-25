@@ -1,0 +1,57 @@
+name: Checks (does a change break the app?)
+
+# Runs on every pull request and every change to main. Green or red shows on the pull request; it doesn't block a merge
+# or the data updates by itself. New checks in dev/ are picked up on their own: any dev/*.mjs that doesn't use a browser.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    name: Code, data and scoring
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - run: pip install -r tools/requirements.txt
+      - name: Every file can be read
+        run: |
+          for f in js/*.js sw.js; do node --check "$f"; done
+          python3 -m compileall -q tools dev
+          find data .github -name '*.json' -print0 | xargs -0 -n 200 python3 -I -c 'import json,sys; [json.load(open(f, encoding="utf8")) for f in sys.argv[1:]]'
+      - name: Checks that need no browser
+        run: |
+          { grep -L playwright dev/*.mjs | grep -v 'dev/jax-'; echo dev/backend-check.py; echo dev/data-clock-check.py; echo dev/outlook-check.py; echo dev/season-reader-check.py
+            echo tools/check_fish_files.py; echo tools/check_expert_tips.py; echo tools/check_community_tips.py; } |
+          xargs -P 4 -I{} bash -c 'case {} in *.py) r="python3 -I" ;; *) r=node ;; esac
+            if out=$(timeout 300 $r {} 2>&1); then echo "ok   {}"; else echo "::error::{} failed"; echo "$out" | tail -40; exit 1; fi'
+
+  update:
+    name: Opens offline after an update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node dev/update-check.mjs

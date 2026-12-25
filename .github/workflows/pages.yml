@@ -140,6 +140,7 @@ jobs:
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude 'dev' --exclude 'tools' ./ _site/
           touch _site/.nojekyll
           echo "$GITHUB_SHA" > _site/build.txt
+          python3 -I tools/stamp_sw.py --site _site
           ls -la _site/data/sat | head -20 || true
 
       - uses: actions/configure-pages@v6

@@ -103,7 +103,7 @@ export function initGoTo(ctx) {
   function askGps() {
     navigator.geolocation?.getCurrentPosition((p) => {
       const me = ctx.getMyPosition();
-      if (me && distanceNM(me, { lon: p.coords.longitude, lat: p.coords.latitude }) < 0.02) seenAt = p.timestamp || Date.now();
+      if (me && distanceNM(me, { lon: p.coords.longitude, lat: p.coords.latitude }) < 0.02) seenAt = Date.now(); // maximumAge: the answer is from the last seconds
     }, () => { /* no answer: checkGps says so */ }, { enableHighAccuracy: true, timeout: 5000, maximumAge: 2000 });
   }
   function checkGps() {
