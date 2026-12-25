@@ -139,6 +139,7 @@ export function compileRules(rules) {
     };
   });
   const ra = rules.region_assignment || {};
+  const salt = compileSalt(rules.salt, species);
   const mods = compileModifiers(rules, regions, species); // written modifiers (js/modifiers.js), sets sp.mod
   // sub-areas override their parent region's tiers inside their bbox (e.g. Treasure Coast, Biscayne)
   const subareas = (rules.regional_species?.subareas || []).map((a) => ({
@@ -146,7 +147,7 @@ export function compileRules(rules) {
     over: Object.fromEntries(['common', 'occasional', 'rare'].flatMap((k, i) => (a[k] || []).map((id) => [id, 2 - i]))),
   }));
   return {
-    mods, subareas, localNames: rules.regional_species?.local_names || {},
+    salt, mods, subareas, localNames: rules.regional_species?.local_names || {},
     exclude: (ra.exclude_boxes || []).map((b) => b.bbox), fallbackDeg: ra.fallback_max_deg ?? Infinity,
     regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
     typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
@@ -158,6 +159,29 @@ export function compileRules(rules) {
     chlMaskFt: sc.coastal_chl_mask?.inside_depth_ft ?? 66,
     sargReachNm: sargMod?.reach_nm ?? 2,
   };
+}
+
+/** Fresh, mixed and salty water in bays and rivers (data/salinity-zones.json, given as rules.salt; optional). Unpacks the
+ *  zone grid and sets sp.saltOut[zone] = 1 where the fish isn't found. How: docs/SCORING.md, "Fresh and salt water". */
+function compileSalt(file, species) {
+  if (!file?.rle) return null;
+  const zone = new Uint8Array(file.grid.width * file.grid.height);
+  for (let k = 0, i = 0; k < file.rle.length; k += 2) { zone.fill(file.rle[k], i, i + file.rle[k + 1]); i += file.rle[k + 1]; }
+  for (const sp of species) {
+    const out = file.species[sp.id]?.zones;
+    if (!out) continue;
+    sp.saltOut = new Uint8Array(file.zones.length + 1);
+    for (const z of out) sp.saltOut[z] = 1;
+  }
+  return { ...file.grid, zone };
+}
+
+/** True where the water is too fresh for this fish, so it is never scored there (cobia up the St. Johns at Palatka). */
+export function tooFresh(C, sp, lon, lat) {
+  const g = C.salt;
+  if (!g || !sp.saltOut) return false;
+  const x = Math.round((lon - g.west) / g.step), y = Math.round((g.north - lat) / g.step);
+  return x >= 0 && y >= 0 && x < g.width && y < g.height && sp.saltOut[g.zone[y * g.width + x]] === 1;
 }
 
 /** Region index for a point: first bbox in priority order, else the nearest bbox edge
@@ -461,7 +485,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.infoOnly || !(env.region >= 0)) return null;
   const season = localSeason(C, sp, env.region, env.lon, env.lat, month);
   // season gate: under 0.4 (or a fish not caught here) the fish is not shown
-  if (!(season >= SEASON_GATE)) return null;
+  if (!(season >= SEASON_GATE) || tooFresh(C, sp, env.lon, env.lat)) return null;
   const seasonW = seasonWeight(season);
   const depth = env.depth;
   if (!(depth > 0)) return null;
