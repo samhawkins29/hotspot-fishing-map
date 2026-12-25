@@ -72,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE, KEYS: By day a captain works humps, holes and upwellings in 1,600-1,800 ft, with the bait 50-100 ft off the bottom. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A)
 - PAN: A captain fishes the sharpest contours at the Spur, the Elbow and the Steps. ([Capt. Jeremy Williams](https://www.floridasportsman.com/editorial/regions_ph_050258/401594) B)
 - NE, ECF, SE, KEYS: Temperature breaks help off the Keys: about 1.4 times the catch on the strongest ones. No difference from Canaveral north. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- SE: By day off Miami: 1,600-2,000 ft, on bumps and holes just east of the steep drop. Start south and drift north. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) A)
 
 ## How to catch it
 
@@ -88,6 +89,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Bait: Bonito or dolphin belly strips, Large rigged squid, Tinker mackerel, mullet or horse ballyhoo, At night: live blue runner, goggle-eye or tinker mackerel. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 - Tip, Jan. PAN: Winter swords on fresh bonito or squid strips. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Tip, SE: Carry a variety: eel, bonito belly, squid. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
+- Tip, SE: Mahi belly over a deep crater. ([Capt. RJ Boyle](https://www.marlinmag.com/travel/capt-rj-boyle-interview/) C)
 
 ### How to fish it
 
@@ -96,12 +98,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dead bait does nearly all the work: about 9 in 10 fish reported off south Florida, day and night. ([Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
 - Tough baits hold up to the bill: bonito belly, mahi belly or a big squid under an octopus skirt. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
 - PAN: The current is lighter than the Gulf Stream, so a captain gets down on 12 lb, breaks it off and fishes 2-3 lb. ([Capt. Adam Peeples](https://www.saltwatersportsman.com/?p=69333) C)
+- If it's slow: SE: Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) C)
+- Tip, KEYS: Watch the rod tips. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) B)
 - Tip, SE: Let a whacking sword load up before winding. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) C)
 - Tip, SE: Three rods: tip rod plus two buoy rods. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
-- Tip, KEYS: Watch the rod tips. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
+- Tip, SE: Sword bite: a small change in the rod tip. Drop back 50 ft, wait, wind 100. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) C)
 - Tip: Sword bite is a small tap; rip the bait away to set. ([Capt. Blake Rigby](https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters) C)
 - Tip, SE: Drop heading north, turn into current near 1,600. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=ugFo1s5HPcM) C)
-- Tip, SE: Drop back 30-40 revs, then neutral and get tight. ([Cody (Real Guides)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
 - Daytime: baits near the bottom in about 1,200-1,800 ft. Night: drift baits at mid-depth with lights. By day most crews use a 9/0-11/0 J hook, not a circle. About 90% of bites come within a quarter mile of the bottom structure you picked. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 
 ### Best light, tide and moon

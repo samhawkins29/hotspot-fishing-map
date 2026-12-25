@@ -76,20 +76,24 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Anchor up-current, chum a while first, then let an unweighted bait drift back at the speed of the chum. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
 - Keep the chum steady, about a 7 lb box an hour, and let a bait drift back with it on 20 lb line. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
 - If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- If it's slow: KEYS: Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C; [Florida](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, SE: Free-spool the bait at the same speed as the chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
 - Tip, KEYS: Feel line through your fingers; faster than current means a bite. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
 - Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
 - KEYS: Dawn and daytime: tagged Dry Tortugas fish were on the reef edge most then, and least at night. ([SEDAR64-RD03](https://sedarweb.org/documents/sedar-64-rd-03-examining-movement-patterns-of-yellowtail-snapper-ocyurus-chrysurus-in-the-dry-tortugas-florida) A)
+- Dec-Feb. KEYS: Winter is the best time on patch reefs in 30-40 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
 
 ### Bigger fish
 
 - KEYS: Go deeper: divers saw fish of 8.2 in on average in 60-100 ft, against 6.5 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SE: Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SW: Fish past 10 miles: kept ones averaged 12.4 inches to the fork there, against 11.2 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- KEYS: Flags are in 80-120 ft, where you can't see the bottom. Hide the bait in a tennis-ball lump of sand, oats and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
 
 ### Letting it go
 

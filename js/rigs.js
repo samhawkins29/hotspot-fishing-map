@@ -90,7 +90,7 @@ export function initRigs({ hotspots, onTripPrep } = {}) {
       ${body}
       ${compareHTML(cmp).replace('<details class="tp-cmp" open>', '<details class="tp-cmp">')}
       ${knots.length ? `<h4 class="rg-kind">Knots, step by step</h4>${knots.map((k) => knotGuideHTML(k)).join('')}` : ''}
-      <p><button type="button" class="gd-link" data-rg-trip>Plan the whole trip in Trip prep ›</button></p>
+      <p><button type="button" class="gd-link" data-rg-trip>Plan the whole trip ›</button></p>
       <p class="gd-muted">Rigs and sizes are a starting point from the sources listed on each one. Captains named on a rig have not reviewed or endorsed this app. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = top;
   }

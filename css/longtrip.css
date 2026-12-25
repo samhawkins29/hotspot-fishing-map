@@ -19,7 +19,7 @@
 .lt-verdict { font-weight: 700; padding: 8px 12px; border-radius: var(--radius); }
 .lt-ok { background: var(--success); color: var(--success-fg); }
 .lt-short { background: var(--warn-bg); color: var(--warn-fg); border: 2px solid var(--warn-line); }
-.lt-src, .lt-srcs, .lt-checked { font-size: .82rem; }
+.lt-src, .lt-srcs, .lt-checked { font-size: .85rem; }
 .lt-src { font-weight: 400; color: var(--link); }
 .lt-sec > summary::after { content: ' ▾'; color: var(--muted); }
 .lt-sec[open] > summary::after { content: ' ▴'; }
