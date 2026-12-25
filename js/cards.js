@@ -84,7 +84,14 @@ export function initCards(opts) {
     const bars = [...document.querySelectorAll('.vw-toast')].filter((t) => !t.hidden && t.isConnected).map((t) => t.getBoundingClientRect());
     if (b && !b.hidden) liftAbove(b, bars);
     if (a && !a.hidden) liftAbove(a, b && !b.hidden ? [...bars, b.getBoundingClientRect()] : bars);
+    // nor under the red Man overboard button: a card that reaches it gets shorter and scrolls
+    const q = el('mob-quick')?.getBoundingClientRect();
+    if (q?.width) for (const c of [a, b]) {
+      const r = c && !c.hidden ? c.getBoundingClientRect() : null;
+      if (r && r.left < q.right && q.left < r.right && r.top < q.bottom + 8 && r.bottom > q.top) c.style.maxHeight = `${Math.max(60, Math.round(r.bottom - q.bottom - 8))}px`;
+    }
   }
+  document.addEventListener('mobquick', () => requestAnimationFrame(() => requestAnimationFrame(stack)));
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(() => requestAnimationFrame(stack));
     const watch = () => ['top-card', 'route-card'].forEach((id) => { const e = el(id); if (e) ro.observe(e); });

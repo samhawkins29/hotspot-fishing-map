@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Rocky ledges and jetties. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Rocky ledges and jetties. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -38,12 +38,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, about two thirds of the diet. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
-- Crabs, about two thirds of what they eat, then fish (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Crabs, about two thirds of the diet. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
+- Crabs, about two thirds of what they eat, then fish (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 
 ## What to look for
 
@@ -81,7 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 

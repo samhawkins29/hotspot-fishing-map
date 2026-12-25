@@ -29,11 +29,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Aug-Sep. NE, ECF: Peak spawning near inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 - Oct-Nov. NE: A captain starts at the inlet and works up the river, following shrimp and mullet. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
-- Jan-Apr. NE: A captain rates April among the best months and the cold months strong too, in the river. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
 - Aug-Nov. SW: Big schools in the nearshore Gulf between Tampa Bay and Charlotte Harbor. ([FWC](https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/) A)
 - Dec-Feb. BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Nov. PAN: A captain finds menhaden schools first to find big ones. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-- Dec-Jan. PAN: A captain catches them on the beach with large shrimp. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Dec-Jan. PAN: Big ones cruise the beaches. Bridges and jetties hold them too, a captain says. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Oct-Feb. ECF: In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Oct-Dec. BIGBEND: Best in Oct-Dec: anglers caught them on 29% of boat trips inside 10 miles, against 20% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Nov. ECF: Best in Sep-Nov: anglers caught them on 16% of trips in bays and rivers, against 10% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -45,7 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Sep-Oct. ECF: The mullet run starts around September 1, on a front or storm. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, Sep-Nov. SW: Fall: big snook and reds around the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-- **Still missing:** NE May-Jul, Dec; ECF Mar-Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Sep; PAN Feb-Jul.
+- **Still missing:** NE Dec-Jul; ECF Mar-Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Sep; PAN Feb-Jul.
 
 ### Spawning
 
@@ -113,7 +112,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Letting it go
 
 - 84 to 96% lived in studies, but over half of those hooked in the throat or gut died. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
-- Aug-Oct. NE: Land a big one in about 8 minutes, then hold it facing the current until it recovers. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) A)
+- Aug-Oct. NE: Land a big one in about 8 minutes, then hold it facing the current for a moment before you let go. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) A)
 - Tip, Sep-Dec. NE: Keep bull reds in the water and release fast. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) A)
 
 ## Checks

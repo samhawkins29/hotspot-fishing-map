@@ -7,7 +7,7 @@
 // all it says plainly that the forecast needs a signal.
 //
 // const today = initToday({ map, getManifest });  today.open(); today.dailyBar(); today.close()
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS } from './forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS } from './forecast.js';
 import { windText, tideText, distNM } from './conditions.js';
 import { moonPhase, nextMoon } from './moon.js';
 import { pickedInlet, shortInlet } from './inlets.js';
@@ -92,6 +92,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const sub = (id, title, body) => `<details class="more more-sub" data-td-fold="${id}"${folds.has(id) ? ' open' : ''}><summary>${title}</summary><div class="more-body">${body}</div></details>`;
     let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>☀ Weather and tides</h2>`;
     h += `<p class="small muted td-where">${useMe ? 'For the water where you are (GPS).' : port ? `For ${esc(shortInlet(port))}, where you leave from. <button type="button" class="dp-link" data-act="map">Use the middle of the map</button>` : `For the water at the middle of the map.${pickedInlet() ? ` <button type="button" class="dp-link" data-act="port">Use ${esc(shortInlet(pickedInlet()))}</button>` : ' Turn on GPS to use where you are.'}`}</p>`;
+    h += '<p class="small"><b>Fishing aid only. Not for navigation.</b></p>'; // also on the daily bar
     // the call
     const lvl = call.level || 'none';
     h += `<div class="td-call td-${lvl}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;
@@ -110,7 +111,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
         if (lines.length > FIRST) more += `<ul class="td-periods">${lines.slice(FIRST).join('')}</ul>`;
         more += sub('text', 'Full forecast text', periods.map((p) => `<p class="small"><b>${esc(p.name)}:</b> ${esc(p.text)}</p>`).join('') + `<p class="small muted">Word for word from NWS, zone ${esc(zone.id)}.</p>`);
       } else h += '<p class="warn">Every day in the saved NWS forecast is over. Get a fresh one when you have a signal.</p>';
-      const age = ageLine(issued, online);
+      const age = `${sourceLine(issued)} ${ageLine(issued, online)}`.trim();
       h += `<p class="small ${fcAgeH > FORECAST_OLD_H ? 'warn' : 'muted'}">${esc(age)}${fcAgeH > FORECAST_OLD_H ? ' This is old: check again when you have a signal.' : ''}</p>`;
       // the days after NWS forecasters stop: NOAA's own model, kept apart and folded
       const later = outlookDays(outlook, zone.id, periods.at(-1)?.date);
@@ -214,10 +215,12 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
   bar.addEventListener('click', (e) => { if (e.target.closest('.td-bar-x')) markSeen(); else open(); });
   async function dailyBar() {
     try { if (localStorage.getItem(SEEN_KEY) === today()) return; } catch { return; }
-    const { call, useMe, port } = await here().catch(() => ({}));
-    if (!call?.level || !sheet.hidden) return; // no forecast saved: Plan > Weather and tides says so
-    bar.className = `vw-toast td-bar td-${call.level}`;
-    bar.innerHTML = `<button type="button" class="td-bar-open"><b>${esc(call.label)}</b><span>${esc(call.reason)} <small>${useMe ? 'Where you are.' : port ? `At ${esc(shortInlet(port))}.` : 'At the middle of the map.'}</small></span></button><button type="button" class="td-bar-x" aria-label="Close">✕</button>`;
+    const { call, useMe, port, issued } = await here().catch(() => ({}));
+    if (!sheet.hidden) return;
+    const c = call?.level ? call : { level: 'none', label: 'No forecast yet', reason: 'Check the NWS marine forecast before you go.' };
+    bar.className = `vw-toast td-bar td-${c.level}`;
+    // "Not for navigation" is here because the "I agree" note shows only once: this bar is what you see each day
+    bar.innerHTML = `<button type="button" class="td-bar-open"><b>${esc(c.label)}</b><span>${esc(c.reason)}${call?.level ? ` <small>${useMe ? 'Where you are.' : port ? `At ${esc(shortInlet(port))}.` : 'At the middle of the map.'} ${esc(sourceLine(issued))}</small>` : ''}</span><small class="td-bar-nav">Fishing aid only. Not for navigation.</small></button><button type="button" class="td-bar-x" aria-label="Close">✕</button>`;
     bar.hidden = false;
   }
   // warm the offline copy

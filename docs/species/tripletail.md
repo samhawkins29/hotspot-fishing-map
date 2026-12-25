@@ -68,7 +68,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Sep-Oct. NE: Live shrimp under a popping cork, cast to the buoys off Mayport and the St. Johns River. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Sep-Oct. NE: Shrimp, or a mud minnow when they won't take shrimp, at the buoys off Mayport and in the St. Johns River. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: Live shrimp or a plastic shrimp under a cork, by crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - ECF: Drop live shrimp by buoys that hold bait. The dirtier the buoy, the better. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - SE: Drop a small bait right in front of one by floating debris and set the hook hard. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)

@@ -123,7 +123,12 @@ const model = E.weatherAt({ forecast: fc, outlook: out, date: '2026-12-27', lat:
 assert.ok(model.from === 'model' && model.call === null, 'the model days get no Go');
 assert.equal(E.dayCall([W('2026-12-22'), W('2026-12-23')]).level, 'stay', 'the worst spot decides');
 assert.equal(E.dayCall([W('2026-12-22'), W('2026-12-29')]).level, 'think', 'a spot with no forecast is never a Go');
-ok('the forecast and the call follow the date');
+// near and far water, both "Stay in": the far one's bigger seas and the near one's stronger wind are both said, whatever the order
+const spot = (id, lat, text) => ({ id, name: id, lat, lon: -81.2, rings: [], updated: '2026-12-21T04:00:00-05:00', periods: [per('Today', 'E winds 5 kt. Seas 2 ft.'), per('Tuesday and Tuesday Night', text)] });
+const two = { generated: fc.generated, alerts: [], zones: [spot('NEAR', 30.4, 'NW winds 25 to 30 kt. Seas 4 to 6 ft, occasionally to 8 ft.'), spot('FAR', 29.4, 'NW winds 20 to 25 kt. Seas 5 to 8 ft, occasionally to 10 ft.')] };
+const at = (lat) => E.weatherAt({ forecast: two, outlook: null, date: '2026-12-22', lat, lon: -81.2, now });
+for (const l of [[at(30.4), at(29.4)], [at(29.4), at(30.4)]]) assert.equal(E.dayCall(l).reason, 'Seas at times to 10 ft Tuesday, day and night and wind to 30 kt Tuesday, day and night.');
+ok('the forecast and the call follow the date, with the highest seas and wind of every stop');
 
 // ---- closed fish ----
 const fr = json('fish-rules.json');

@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - KEYS: More common on deeper reef: divers saw one of any size on 15% of dives in 0-15 ft and 43% in 60-100 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- Reef edges and rubble next to sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- Reef edges and rubble next to sand. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
 
 ### Depth
@@ -51,12 +51,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, fish and snails. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
-- Crabs and fish, then snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Crabs, fish and snails. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- Crabs and fish, then snails (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
 
 ## What to look for
 
@@ -80,7 +80,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- KEYS: A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C; [Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
+- KEYS: A long leader between the sinker and the hook. Some keep it to 20 ft of 40 lb or lighter, others use 50 ft or more. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
+- KEYS: Anchor up-current, about 50 ft off the reef. ([Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
 - SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - KEYS: Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
 - KEYS: Drifting slower than 1 mph, 6-8 oz is enough. Faster than that, back into the current to slow the boat, with only two baits out. ([Florida](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
@@ -110,7 +111,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Studies from elsewhere
 
 - [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B, from elsewhere in the US Atlantic, used for sst, depth, spawning, guide temp: matches ours on bottom temp f yes (Bottom water at 80 ft, June to August. Ours is the summer surface in the Keys, because we have no bottom record there.); depth ft yes (Half of the detections were in 60-72 ft. Our reef edge has those depths.); bottom yes (The same kind of reef.); season yes (Same part of the year.). Stock: Same species, US Virgin Islands fish.
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 

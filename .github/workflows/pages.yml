@@ -96,6 +96,11 @@ jobs:
         timeout-minutes: 8
         run: python tools/fetch_ocean.py --out data/sat --cache .sat_cache
 
+      # some days the satellite currents lose the stream off north Florida: redraw it from the model fetched above
+      - name: Fill a gap in the Gulf Stream
+        continue-on-error: true
+        run: python tools/gulf_stream_gap.py --out data/sat
+
       - name: Fetch buoy wind and seas (NOAA NDBC)
         continue-on-error: true
         run: python tools/fetch_wind.py --out data/sat
@@ -142,6 +147,7 @@ jobs:
           echo "$GITHUB_SHA" > _site/build.txt
           python3 -I tools/stamp_sw.py --site _site
           ls -la _site/data/sat | head -20 || true
+          python3 -I tools/data_files.py _site
 
       - uses: actions/configure-pages@v6
 

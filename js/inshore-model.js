@@ -6,7 +6,7 @@
 //   index, R: data/inshore/index.json and data/inshore-rules.json; C, CA: compiled rules and closed areas
 //   base: where data/ is; now: () => ms (checks only); maxTiles: decoded tiles to keep
 // m.setInputs({ sst, modInputs, tides }) before scoring; m.refreshTideNow(month) when the clock or month moves.
-import { GRID, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX } from './hotspot-engine.js';
+import { GRID, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX, tooFresh } from './hotspot-engine.js';
 import { areaIndexAt, areaCloses } from './closed-areas.js';
 import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 
@@ -351,6 +351,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     if (pre ? pre.blocked : restrictedAt(lon, lat)) return null;
     const ak = pre ? pre.area : areaIndexAt(CA, lon, lat);
     if (ak >= 0 && areaCloses(CA, ak, sp.id, month)) return null;
+    if (tooFresh(C, sp, lon, lat)) return null;
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
     // cells outside every scoring region (Georgia, Alabama, inland river tiles) have no season: skip them
     // instead of throwing, which used to stop every inshore cell in view from drawing

@@ -2542,6 +2542,14 @@
     "opt_max": 6000,
     "max": 25000
    },
+   "depth_ft_by_region": {
+    "ECF": {
+     "min": 1000,
+     "opt_min": 2000,
+     "opt_max": 6000,
+     "max": 25000
+    }
+   },
    "depth_confidence": "low",
    "structure": {
     "weight": 0.0,
@@ -2591,18 +2599,18 @@
      0.35
     ],
     "ECF": [
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "SE": [
      0.25,
@@ -2738,9 +2746,15 @@
     "season": "Best in the central and northern Gulf in winter and spring; mostly a far-offshore fish in Florida.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
+   "why_by_region": {
+    "ECF": {
+     "depth": "Far offshore: from 1992 to 2005, longline boats out here had them on about half their sets past 2,000 ft, and 1 in 6 inside 1,000 ft."
+    }
+   },
    "overall_confidence": "low",
    "caveats": "The temperature range is rough. Stays in the top 330 ft of water most of the day. Eddy and current maps would help, but they are not in the app.",
    "sources": [
+    "noaa_longline_log",
     "hoolihan2014",
     "utmsi_yellowfin2024",
     "aoml2016",
@@ -9134,7 +9148,7 @@
     "fwc_duval_guide",
     "oe_pulley2014",
     "usgs_groupers_edge",
-    "fwc_redtide2005",
+    "sedar61_redtide",
     "crosscheck_r1",
     "sedar42_dw04"
    ],
@@ -30064,6 +30078,12 @@
    "id": "fwc_redtide2005",
    "citation": "FWC: 2005 offshore red tide associated mortalities",
    "url": "https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/",
+   "type": "agency"
+  },
+  {
+   "id": "sedar61_redtide",
+   "citation": "SEDAR61-WP-06: index of red tide mortality on red grouper in the eastern Gulf (Chagaris and Sinnickson 2018)",
+   "url": "https://sedarweb.org/documents/sedar-61-wp-06-an-index-of-red-tide-mortality-on-red-grouper-in-the-eastern-gulf-of-mexico",
    "type": "agency"
   },
   {
