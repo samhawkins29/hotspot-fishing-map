@@ -22,7 +22,7 @@ export const CHART_SHARP = `${WMS}&WIDTH=512&HEIGHT=512&DPI=192&BBOX={bbox-epsg-
 export const isSharp = () => (globalThis.devicePixelRatio || 1) >= 1.5;
 export const chartTemplate = () => (isSharp() ? CHART_SHARP : CHART_PLAIN);
 
-const PARALLEL = 4;             // be easy on NOAA's server, it is slow when this is needed
+const PARALLEL = 8;             // easy on NOAA's server, but a screen is about 20 pieces and half of the answers hang (sw.js chartFromNet)
 const WAIT_MS = 60000;          // it has taken 13 to 40 s a piece on a bad day
 const PAUSES_S = [1, 5, 15, 30, 60, 120]; // before try 1, 2, 3...; the last one repeats
 

@@ -5,7 +5,7 @@
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
 // The deploy adds a code made from the app files to VERSION, e.g. 'v115-screens-1-3f9a2c41' (tools/stamp_sw.py).
-const VERSION = 'v115-screens-1';
+const VERSION = 'v116-chartwait-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -343,7 +343,8 @@ async function appFile(req) {
 // After a tile times out, tiles that aren't saved answer "not here" at once for a while: MapLibre asks for
 // tiles 16 at a time, and slow ones hold up the rest. One tile per wave still tries the network. For the chart,
 // js/chart-tiles.js asks again for each missing tile with cache: 'reload', and that request waits for the answer.
-let tilesSlowUntil = 0, probing = false;
+let tilesSlowUntil = 0, probing = false, lastTile = 0;
+
 const tilesOnTheWay = new Map(); // address -> promise, so a tile is never asked for twice at the same time
 const isPicture = (res) => res.ok && (res.headers.get('Content-Type') || '').startsWith('image/');
 
@@ -364,19 +365,36 @@ async function savedTile(url) {
   return url.includes('/NOAAChartDisplay/') && await isEmpty(await hit.clone().blob()) ? null : hit;
 }
 
+// NOAA's chart server leaves about 4 in 10 requests hanging for 42 seconds and answers the others in a tenth of a second
+// (measured Dec 24 2026: 15 of 36). A hanging one also takes up one of the few connections a browser opens to a server, so
+// a handful of them stop the whole chart. So: give up early and ask again. The waits grow, for when it is really slow.
+const TRY_MS = [2500, 2500, 2500, 6000, 15000, TILE_GIVE_UP_MS];
+async function chartFromNet(req) {
+  for (let i = 0; ; i++) {
+    try {
+      // no-store from the second try on: otherwise the browser may hold it back for the first one
+      const res = await fetch(req, { ...(i && { cache: 'no-store' }), signal: AbortSignal.timeout(TRY_MS[i]) });
+      return { res, body: await res.blob() }; // all of it, or this throws
+    } catch (e) {
+      if (e.name !== 'TimeoutError' || i === TRY_MS.length - 1) throw e; // no signal, or the server is down
+    }
+  }
+}
+
 function tileFromNet(req, cacheName, max) {
   const going = tilesOnTheWay.get(req.url);
   if (going) return going;
   const started = Date.now();
   const p = (async () => {
-    const res = await fetch(req, { signal: AbortSignal.timeout?.(TILE_GIVE_UP_MS) });
+    const { res, body } = cacheName === CHARTS ? await chartFromNet(req)
+      : await fetch(req, { signal: AbortSignal.timeout?.(TILE_GIVE_UP_MS) }).then(async (r) => ({ res: r, body: await r.blob() }));
     // the chart server sometimes answers 200 with an error page: never save that as if it were the chart
     if (!isPicture(res)) return new Response('', { status: 502 });
-    const copy = res.clone(), body = await res.blob(); // all of it, or this throws
     if (cacheName === CHARTS && await isEmpty(body)) return new Response('', { status: 502 });
+    lastTile = Date.now();
     if (Date.now() - started < TILE_WAIT_MS / 2) tilesSlowUntil = 0; // signal is back
     // storage full: still show the tile, just don't save it
-    try { const cache = await caches.open(cacheName); await cache.put(req.url, copy); trimCache(cache, max); } catch { /* quota */ }
+    try { const cache = await caches.open(cacheName); await cache.put(req.url, new Response(body, { headers: res.headers })); trimCache(cache, max); } catch { /* quota */ }
     return new Response(body, { headers: { 'Content-Type': res.headers.get('Content-Type') } });
   })().finally(() => tilesOnTheWay.delete(req.url));
   tilesOnTheWay.set(req.url, p);
@@ -410,7 +428,8 @@ async function chartTile(req, event, cacheName = CHARTS, max = MAX_CHART_TILES) 
       : await Promise.race([answer, new Promise((_, no) => { timer = setTimeout(no, TILE_WAIT_MS, new Error('slow')); })]);
     return res.ok ? res : (await smallChart(req.url)) || res;
   } catch {
-    if (!patient) tilesSlowUntil = Date.now() + 30000;
+    // others are still coming in: only this piece is late, so keep asking for the rest
+    if (!patient && Date.now() - lastTile > TILE_WAIT_MS) tilesSlowUntil = Date.now() + 30000;
     return patient ? new Response('', { status: 504 }) : notHere();
   } finally {
     clearTimeout(timer);
