@@ -11,10 +11,12 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Tapped depths no longer claim more water than NOAA's chart
+## 2026-12-25
+
+### 6:00 AM — Tapped depths no longer claim more water than NOAA's chart ([#155](https://github.com/samhawkins29/hotspot-fishing-map/pull/155))
 
 - **What:** Tap the water and the depth is never more than NOAA's chart shows there; the position box and My spots follow the same rule. Where the bottom around it averages more than 3 ft deeper, the card says so beside it. On a channel side or reef edge the card warns that the depth and the depth lines can be 10 to 20 ft off. A charted wreck, rock, obstruction or fish haven within about 200 yards that stands higher than the depth gets its own line, with the water over it. Fish scores, reef depths and the Bottom depth colors did not change. The offline pack grows by about 2 MB.
-- **Why:** Same cause as the depth lines below: averages over 200 yards. The old tapped depth said more water than the chart at 3 in 10 of the chart's own depth numbers.
+- **Why:** Same cause as the depth lines (#150): averages over 200 yards. The old tapped depth said more water than the chart at 3 in 10 of the chart's own depth numbers.
 
 ## 2026-12-24
 
