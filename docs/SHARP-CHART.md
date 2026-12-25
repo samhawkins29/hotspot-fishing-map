@@ -60,9 +60,27 @@ NOAA's own, and NOAA's chart has the same edges.
 ## Size and speed
 
 All of Florida is about 93 MB in 2,481 files (GitHub Pages allows 1 GB for the site). A file holds the zooms you are likely to need
-next for one area; half are under 6 KB, the biggest, coasts full of marsh and mangrove creeks, are 1 to 1.7 MB. A first look at
-Jacksonville downloads 2.3 to 3.6 MB. After that, zooming in and out there needs little or nothing new. None of it is
-downloaded until somebody picks the sharp chart.
+next for one area; half are under 6 KB, the biggest, coasts full of marsh and mangrove creeks, are 1 to 1.7 MB. None of it is downloaded until somebody picks the sharp chart.
+
+A phone screen needs about a tenth of the big files it touches. So for files over 48 KB `js/chart-tilefiles.js` reads the pieces on screen
+first, straight out of the middle of the file (HTTP Range). Once the map has been quiet for 1.5 seconds it fetches the whole files, one by
+one, and `sw.js` saves them for offline. The first pieces are downloaded twice, which adds about a fifth. An answer that can't be right
+(cut off, not chart data) is thrown away and the whole file is asked for instead; no answer is an error, never an empty tile. GitHub Pages answers Range
+requests with the plain bytes (checked in Chrome on the live site, Dec 25, 2026).
+
+Time until the chart on screen is complete, new place, nothing saved. **Simulated phone** (360 x 780 at 3x, processor slowed to a
+quarter, 1.6 Mbit/s signal), Dec 25, 2026. The cloud machine has no graphics chip, so the drawing itself is not in these numbers:
+
+| Place | Whole files | Pieces first | Download before it is complete |
+|---|---|---|---|
+| St. Johns River, 0.3 nm scale | 3.1 s | 1.7 s | 467 to 92 KB |
+| Mayport inlet | 8.9 s | 2.9 s | 1,622 to 305 KB |
+| Marshes north of Mayport | 10.9 s | 3.2 s | 1,998 to 369 KB |
+| Miami | 6.1 s | 3.0 s | 1,029 to 290 KB |
+| Key West | 5.1 s | 2.4 s | 897 to 161 KB |
+| Jacksonville, wide | 3.0 s | 2.3 s | 476 to 209 KB |
+
+`node dev/sharp-pieces-check.mjs` tests the reading (`--chart data/chart` compares every tile of a full build, about a minute).
 
 ## Offline
 
