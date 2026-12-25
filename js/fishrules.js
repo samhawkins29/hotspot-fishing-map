@@ -44,12 +44,12 @@ function on(o, key, iso) {
 }
 
 // The FWC management region a point is in, by the lines on FWC's redfish, snook and trout pages (read 2026-12-24):
-// Lytle Ave in New Smyrna Beach, the Martin / Palm Beach line, 26 15.227 N, 27 04.727 N, State Road 64, Fred Howard Park
+// Lytle Ave in New Smyrna Beach (29 01.755 N), the Martin / Palm Beach line, 26 15.227 N, 27 04.727 N, State Road 64, Fred Howard Park
 // (28 09.350 N) and 84 20.800 W. Good to about a mile: rivers that belong to a neighbor region are not split out.
 export function fwcRegion(region, lon, lat) {
   if (!Number.isFinite(lon) || !Number.isFinite(lat)) return null;
   if (region === 'KEYS') return 'Southwest Region';
-  if (['NE', 'ECF', 'SE'].includes(region)) return lat > 29.0275 ? 'Northeast Region' : lat > 26.97 ? 'Indian River Lagoon Region' : 'Southeast Region';
+  if (['NE', 'ECF', 'SE'].includes(region)) return lat > 29.0292 ? 'Northeast Region' : lat > 26.97 ? 'Indian River Lagoon Region' : 'Southeast Region';
   if (!['SW', 'BIGBEND', 'PAN'].includes(region)) return null;
   if (lat > 28.1558) return lon < -84.3467 ? 'Panhandle Region' : 'Big Bend Region';
   return lat > 27.497 ? 'Tampa Bay Region' : lat > 27.0788 ? 'Sarasota Bay Region' : lat > 26.2538 ? 'Charlotte Harbor Region' : 'Southwest Region';

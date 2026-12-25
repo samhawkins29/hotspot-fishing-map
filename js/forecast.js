@@ -83,11 +83,12 @@ export function parsePeriod(text) {
   }
   if (highs.length) { out.windLo = Math.min(...lows); out.windHi = Math.max(...highs); }
   else if (/winds? (?:light|calm)|light winds/i.test(windTxt)) { out.windLo = 0; out.windHi = 5; }
-  // seas: every number of feet in a sentence about seas or waves, so no wording hides the high one: "Seas 4 to 6 ft",
+  // seas: every number of feet outside the wave detail, so no wording hides the high one: "Seas 4 to 6 ft",
+  // "Seas 2 to 3 feet. In the Gulf Stream, 5 to 8 feet.",
   // "Seas 2 ft or less", "3 to 5 ft, building to 6 to 8 ft", "2 to 3 feet, then 5 to 7 feet after midnight",
   // "2 to 3 ft, except 4 to 6 ft in the Gulf Stream". "Occasionally to 10 ft" is the odd big one (seasOcc).
   for (const s of noGust.split(/(?<=\.)\s/)) {
-    if (!/\b(?:seas|waves)\b/i.test(s) || /wave detail/i.test(s)) continue;
+    if (/wave detail|visibilit/i.test(s)) continue;
     for (const m of s.matchAll(/(occasional\w*(?:\s+[a-z]+){0,3}?\s+|less than\s+)?(\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet|foot)\b/gi)) {
       const hi = num(m[3] ?? m[2]), word = m[1] || '';
       if (/^occ/i.test(word)) { out.seasOcc = Math.max(out.seasOcc ?? 0, hi); continue; }
@@ -98,11 +99,12 @@ export function parsePeriod(text) {
   }
   // storms and fog: 'likely' changes the call, 'maybe' is only said ("Winds and seas higher in and near thunderstorms" is neither)
   for (const s of t.split(/(?<=\.)\s/)) {
-    if (/waterspout/i.test(s) || (/thunderstorm/i.test(s) && !/near thunderstorms/i.test(s))) {
+    if (/waterspout/i.test(s) || (/thunderstorm/i.test(s) && !/near thunderstorms|\bno (?:showers or )?thunderstorms/i.test(s))) {
       const sure = /severe|strong|numerous|widespread|thunderstorms? likely|waterspout/i.test(s) || !/chance|isolated|scattered|possible/i.test(s);
       out.storms = sure ? 'likely' : out.storms || 'maybe';
     }
-    if (/\bfog\b/i.test(s)) out.fog = /dense/i.test(s) || /visibilit\w+[^.]*?\b(?:one|1|1\/[24]|3\/4|half|quarter|less than)\b/i.test(s) ? 'dense' : out.fog || 'some';
+    if (/\bdense fog\b/i.test(s) || /visibilit\w+[^.]*?\b(?:one|1|1\/[24]|3\/4|half|quarter|less than|below|under|near zero)\b/i.test(s)) out.fog = 'dense';
+    else if (/\bfog\b/i.test(s)) out.fog ||= 'some';
   }
   const p = noGust.match(/dominant period (\d+) seconds/i) || noGust.match(/at (\d+) seconds/i);
   if (p) out.periodS = num(p[1]);
@@ -184,7 +186,7 @@ export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 
   if (ps.some((p) => p.caution)) return { level: 'think', label: 'Think twice', reason: 'NWS says small craft should exercise caution.' };
   // calm water is no help in lightning or thick fog
   const bad = ps.find((p) => p.storms === 'likely') || ps.find((p) => p.fog === 'dense');
-  if (bad) return { level: 'think', label: 'Think twice', reason: `${bad.storms === 'likely' ? 'Thunderstorms' : 'Dense fog'} in the forecast (${(bad.name || 'today').toLowerCase()}).` };
+  if (bad) return { level: 'think', label: 'Think twice', reason: `${bad.storms === 'likely' ? 'Thunderstorms' : 'Thick fog or poor visibility'} in the forecast (${(bad.name || 'today').toLowerCase()}).` };
   // "Go" only when the forecast itself was read in full, is fresh and the alert check worked; otherwise
   // the best the card says is "Think twice", with the reason.
   if (!ps.length) return { level: 'think', label: 'Think twice', reason: 'No NWS forecast here, only the buoy reading, and no advisory check. Check the marine forecast before you go.' };

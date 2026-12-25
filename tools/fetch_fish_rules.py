@@ -323,6 +323,10 @@ def parse_closure_table(html):
 
 def noaa_status(text, today):
     t = (text or '').strip()
+    # "Georgia & Florida: January 1 - April 30 North Carolina & South Carolina: January 1 - May 31": only Florida's part
+    m = re.search(r'\bFlorida:\s*(.*?)(?=\s*(?:(?:North|South) Carolina|Georgia)\b|$)', t, re.S)
+    if m:
+        t = m.group(1).strip()
     if not t:
         return 'unknown', 'blank on the NOAA table'
     if re.fullmatch(r'none\.?', t, re.I):
@@ -448,7 +452,7 @@ def monitors(f, since):
 
 def noaa_ahead(text, today):
     # "The 2026 Season is currently CLOSED": says nothing about next year
-    last = dt.date(today.year, 12, 31) if re.search(r'currently (closed|open)', text or '', re.I) else None
+    last = dt.date(today.year, 12, 31) if noaa_status(text, today)[1].startswith('NOAA says currently') else None
     return [{'from': d, 'status': st} for d, st in status_ahead(lambda x: noaa_status(text, x)[0], today, horizon(today), last)]
 
 

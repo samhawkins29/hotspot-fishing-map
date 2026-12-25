@@ -103,6 +103,9 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(maybe.level === 'go' && /Thunderstorms possible/.test(maybe.reason), 'a slight chance of storms: still Go, and it says so');
   ok(!/Thunderstorms/.test(goCall({ periods: P('S winds 10 kt. Seas 2 ft. Winds and seas higher in and near thunderstorms.') }).reason), 'the standing NWS line about seas near storms is not a storm forecast');
   ok(lvl('S winds 5 kt. Seas 1 ft. Areas of dense fog with visibility 1 NM or less.') === 'think' && lvl('S winds 5 kt. Seas 1 ft. Patchy fog.') === 'go', 'dense fog: Think twice, patchy fog: Go with a word about it');
+  ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. In the Gulf Stream, 5 to 8 feet.') === 'stay', 'feet in the sentence after the seas count too');
+  ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. Fog. Visibility below 1 mile.') === 'think', 'visibility below 1 mile in its own sentence: Think twice');
+  ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. No thunderstorms expected.') === 'go', '"No thunderstorms expected" is not a storm forecast');
   ok(goCall({ buoy: { windKt: 8, seasFt: 1.5 } }).level === 'think', 'buoy only makes a call, but never Go without a forecast');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alertsKnown: false }).level === 'think', 'alerts could not be checked: Think twice, not Go');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), ageH: 20 }).level === 'think', 'forecast 20 h old: Think twice, not Go');

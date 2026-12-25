@@ -58,6 +58,8 @@ ok(F.keepAt('red_snapper', 'NE', true) !== 'open', 'Atlantic red snapper is neve
 if (real.checked_date < '2027-01-01') {
   const jan = (id, r, s = false) => F.keepAt(id, r, s, '2027-01-01');
   ok(['red_grouper', 'black_grouper', 'scamp', 'red_hind', 'rock_hind', 'graysby', 'yellowfin_grouper', 'gag'].every((id) => jan(id, 'NE') === 'closed'), 'Atlantic shallow-water grouper: closed January 1');
+  ok(F.keepAt('red_snapper', 'PAN', false, '2027-01-02') !== 'closed' && F.keepAt('red_snapper', 'PAN', false, '2027-01-10') === 'unset', 'Gulf red snapper: the last announced days are January 1 to 4');
+  ok(F.keepAt('red_grouper', 'NE', false, '2027-04-30') === 'closed' && F.keepAt('red_grouper', 'NE', false, '2027-05-02') === 'open', 'Atlantic red grouper opens May 1 in Florida; the May 31 date on NOAA\'s table is for the Carolinas');
   ok(jan('scamp', 'PAN') === 'closed' && jan('gray_triggerfish', 'PAN') === 'closed' && jan('black_grouper', 'SW') === 'closed', 'Gulf scamp, triggerfish and black grouper offshore: closed January 1');
 }
 console.log(`${n} season date checks passed`);

@@ -1440,12 +1440,7 @@
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "unknown",
       "status_why": "private anglers follow the state-managed season; see FWC",
-      "ahead": [
-       {
-        "from": "2027-01-01",
-        "status": "unset"
-       }
-      ]
+      "ahead": []
      }
     ]
    },
@@ -2302,7 +2297,7 @@
         "status": "closed"
        },
        {
-        "from": "2027-06-01",
+        "from": "2027-05-01",
         "status": "open"
        }
       ]
