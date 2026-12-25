@@ -28,7 +28,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 - **Times need your cruising speed**, asked once. Without it you get the order and miles, never made-up times.
 - **Miles** are rough distances by water on the depth grid, plus trolling at the top speed in our sourced trolling notes. Where no speed is
   sourced the card says those miles aren't counted. Ramp to inlet comes from the ramp file.
-- **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the worst one makes the call. A stop with no forecast can't be a Go.
+- **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the highest seas and strongest wind of them all make the call, and the line under it says who issued the forecast and when. A stop with no forecast can't be a Go.
   NOAA's model days show wind and seas but no call.
 - **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
