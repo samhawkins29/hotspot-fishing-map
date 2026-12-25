@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### pending merge — The map says when clouds are why the water temp is old (PRNUM)
+
+- **What:** When clouds hide at least half the water, the label at the top reads, for example, "Water temp about 20 h old · clouds". Tap it and one line says why: the satellite looks every hour but can't read water temp through clouds, so cloudy spots keep an older temp until it clears. A tapped spot under cloud now says "cloudy, temp from 27 h ago" instead of "read 27 h ago", because some of those temps are NASA's daily cloud-free estimate, not a direct reading. On a phone the label stays short ("Temp ~20 h"); the line is one tap away. No data or scores changed.
+- **Why:** Samuel (Dec 25, voice) asked why the temperature map was so old and if it was clouds, and to tell people so. It was: at 5 AM NOAA's separate cloud map called only 5% of our water clear, and none of it off Jacksonville. Updates were running about hourly. The daily polar satellite files, missing from our source since Dec 16, were tried from NOAA's other server and would not have made this map noticeably fresher.
+
 ### 6:18 AM — No cobia in the Halifax River or Lake Worth Lagoon, and 21 fish advice lines corrected ([#157](https://github.com/samhawkins29/hotspot-fishing-map/pull/157))
 
 - **What:** (1) The river fix now covers the lagoons NOAA didn't outline from Daytona to Miami: the Halifax River, Tomoka Basin, the Loxahatchee, Lake Worth Lagoon and the Intracoastal. Cobia and other sea fish that anglers there almost never catch inside get no hot spots in them. The beaches and the ocean outside are unchanged. (2) 21 lines on the fish cards now say what their source says. The biggest: sharpnose sharks are thickest in 33 to 98 ft, not past 98 ft. (3) `tools/advice_check_2026_12/` lists every page read, and the 19 that would not open.
