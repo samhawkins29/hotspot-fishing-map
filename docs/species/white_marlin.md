@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Edges and food. 16 of 28 tagged white marlin spent over 60% of their time at breaks and eddy edges. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
-- ECF, SE, KEYS: Spring is the best season for them around here, and they spawn off the east coast and in the Straits. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A; [Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+- ECF, SE, KEYS: They spawn off the east coast, and their young turn up in the Straits. Atlantic spawning runs April to July, mostly April and May. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 - PAN: They gather around the DeSoto Canyon in summer, with the peak in August. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
 - Not a home-reef fish. Canyons, humps and steep drop-offs in deep water. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 
@@ -32,8 +32,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-May. ECF, SE, KEYS: Peak spawning off eastern Florida and in the Straits. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- Sep-Oct. PAN: A Destin crew talks of 6 to 10 shots a day in September and October. ([Marlin](https://www.marlinmag.com/destin-offshore-fishing/) C)
-- Jun-Sep. PAN: The Gulf season, with whites best from mid-August to mid-September. ([Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C; [Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
+- Sep-Oct. PAN: The season off Destin: a writer reports 6 to 10 shots a day in September and October. An older article calls October the peak. ([Marlin](https://www.marlinmag.com/destin-offshore-fishing/) C; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- Jun-Oct. PAN: The Gulf season runs June to October. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
 - Mar-May, Sep-Nov. ECF: Longline boats off the coast had them on 30% of sets in spring and 27% in fall. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Nov. SW: Longline boats far offshore had them on 22 to 28% of sets from June to November, against 6% in winter. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun. NE: A fish tagged in the Bahamas in March was caught in June about 230 miles out, east of St. Augustine. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
@@ -74,8 +74,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- PAN: Small lures, with skirts of 7 to 9 inches, on the long riggers at 120-140 ft back, and plain ballyhoo at 80-100 ft. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
-- Small ballyhoo on light leader and a circle hook. ([Salt](https://www.saltwatersportsman.com/?p=54124) C)
+- PAN: Lures with 7 to 9 inch skirts on the riggers, 120-140 ft back, get most of the bites. Add a plain ballyhoo at 80-100 ft. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
+- Extra small ballyhoo on 60 lb fluorocarbon and a circle hook. ([Salt](https://www.saltwatersportsman.com/?p=54124) C)
 - Troll current edges and color changes. Circle hooks on natural bait; quick release in the water. Billfish tournaments require non-offset circle hooks with natural bait. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
 
 ### Best light, tide and moon

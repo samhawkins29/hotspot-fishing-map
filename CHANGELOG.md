@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Fish advice re-read at the source, and safer hooks
+
+- **What:** **Hooks:** hogfish, mangrove snapper and sea bass advice no longer puts natural bait on a plain jig head where circle hooks are required. It says a circle hook, which is the safe choice because FWC's rule doesn't mention jig heads. In the Keys, Plan my trip now gives the hook rule for both sides, not just the Atlantic. **Fish cards:** 62 lines corrected or taken out after reading their sources again: advice given for another fish, wrong months or places, old days written as if they were now, and lines their source doesn't say. A dozen captain tips got the same fixes. **Slow month** now means the same on the map and in Plan my trip. No scores changed. Every change and its reason: [tools/advice_check_2026_12/README.md](tools/advice_check_2026_12/README.md).
+- **Why:** Samuel (Dec 25) asked for back checks on every process. Reading 60 sourced lines at random found 6 wrong and 7 partly right, and hook advice that could break the reef fish rule.
+
 ## 2026-12-24
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))

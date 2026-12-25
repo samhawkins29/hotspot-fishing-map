@@ -40,7 +40,7 @@ directly or with a reviewed patch script, then run the check. The seed script re
 | `profiles` | Shared tackle for fish that fish alike (reef_light, reef_heavy, deep, inshore, surf, shark, pelagic_troll) |
 | `species` | One entry per fish in the hot spot rules (105). Names a profile and/or lists its own setups, rigs, baits, lures, focus, variations. Species fields replace the profile's |
 | `release` | Release gear by fish group (reef fish: descending device and dehooker) |
-| `gear_rules` | Hook and release-gear rules copied by hand from FWC (reef fish Atlantic/Gulf, sharks), with the date checked |
+| `gear_rules` | Hook and release-gear rules copied by hand from FWC (reef fish Atlantic/Gulf/Keys, sharks), with the date checked. The Keys text covers both coasts, because a Keys boat can fish either side |
 | `night_before` | Prep notes by kind of fishing (troll, live, bottom, deep, inshore, surf); picked from the rigs a trip uses |
 | `kinds` | The four "kind of trip" buttons and which fish groups they show |
 | `compare` | Fish whose rigs get mixed up (kingfish and wahoo): a side-by-side table, and `rigs` (`tackle:<id>` or `book:<id>`) saying who each rig is for and what to change for the other fish. Depth and water temp rows are read live from `hotspot-rules.json`. A new kingfish or wahoo rig needs an entry here or the check fails |
@@ -69,7 +69,11 @@ seminars: `wahoo_plug`, `mutton_unclip`, `slow_pitch` (3 sizes), `grouper_weak_l
 **Never put limits here.** Size, bag and season come only from `data/fish-rules.json`; the check fails on limit-like
 text. "Peak/fair/slow" in the rundown is when the fish are around (hot spot season), not legal seasons.
 
-**Gear rules are dated.** `gear_rules` was copied from the FWC gear rules and shark pages on 2026-12-20 and is shown
+**Jig heads with bait.** FWC's reef fish hook rule doesn't mention jig heads. Where circle hooks are required, a reef fish rig or line with natural bait on a jig head says to use one with a circle hook, the safe reading.
+
+**Season words match the map.** Hot month, Fair month, Slow month, Not around now and Uncommon here use the cut-offs in `js/hotspot-engine.js`.
+
+**Gear rules are dated.** `gear_rules` was copied from the FWC gear rules and shark pages on 2026-12-20 (reef hooks read again 2026-12-25) and is shown
 with "confirm with FWC". Re-check it when FWC changes reef fish gear rules, and update `checked`.
 
 ## Main sources

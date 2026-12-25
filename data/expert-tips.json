@@ -8191,8 +8191,8 @@
    "where_note": "Florida coast (spot not named)",
    "months": [],
    "category": "technique",
-   "summary": "Slow-troll and flatline live baits for tarpon and kings",
-   "claim": "With a charter captain he flatlined live baits and slow-trolled three more behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks.",
+   "summary": "Flatline live baits for tarpon and kings",
+   "claim": "With a charter captain he fished flatlines and three live baits behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -8209,8 +8209,8 @@
    "evidence": "first_hand",
    "review": {
     "status": "agrees",
-    "note": "Fits hotspot king technique (slow-troll live bait) and tackle.json live_flatline.",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the page says three live baits behind the boat, not that they were slow-trolled.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -17300,7 +17300,7 @@
    ],
    "category": "timing",
    "summary": "Jacksonville cobia: start mid-April, best late April, biggest early May",
-   "claim": "Start looking for cobia off Jacksonville around April 15. The last two weeks of April are best, and the biggest fish usually come the first week of May.",
+   "claim": "A Jacksonville regular usually starts running the beaches for rays the second week of April and likes the last two weeks best. The biggest fish usually come the first week of May.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -17317,8 +17317,8 @@
    "evidence": "reported",
    "review": {
     "status": "agrees",
-    "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in NE.",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the April 15 start was an angler talking about Pensacola. The Jacksonville dates here are what Altman writes. Months fit app season in NE.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -19795,7 +19795,7 @@
    ],
    "category": "location",
    "summary": "Fall mahi on weed lines in 250-300 ft; small lures and ballyhoo",
-   "claim": "In early fall look for weed lines in 250 to 300 ft; small lures with small ballyhoo work best, and trolling also turns up sailfish.",
+   "claim": "In early fall look for weed lines in 250 to 300 ft; small lures with small ballyhoo work best, and trolling also turns up sailfish, not only along the weeds.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -21549,8 +21549,8 @@
     8
    ],
    "category": "boat_handling",
-   "summary": "Bump-troll on one engine across the current; stop every quarter mile",
-   "claim": "In calm weather troll live baits on one engine, tacking across the current at an angle, and stop about every quarter mile to let baits swim. Helium balloons keep kites up when the wind dies.",
+   "summary": "Bump-troll live baits on one engine across the current",
+   "claim": "Bumps along slowly on one engine with a four-line spread of live baits, tacking across the current at an angle.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -21567,8 +21567,8 @@
    "evidence": "reported",
    "review": {
     "status": "agrees",
-    "note": "Matches tackle.json kite_bait (helium balloon on no-wind days) and sailfish variations (slow-troll live baits).",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the stop every quarter mile is the writer (Rick Ryals), not Fawcett, so it was taken off. Matches tackle.json sailfish variations (slow-troll live baits).",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -22814,7 +22814,7 @@
    ],
    "category": "bait",
    "summary": "Winter mangroves on 4-8 ft grass: thumb-size cut ballyhoo",
-   "claim": "After the spawn, mangrove snapper hold over grass in 4-8 ft of the backcountry as the water cools. Chum heavily and fish a thumb-size piece of cut ballyhoo on a jig head.",
+   "claim": "After the spawn, mangrove snapper hold over grass in 4-8 ft of the backcountry as the water cools. Chum heavily and fish a thumb-size piece of cut ballyhoo on a jig head. (App note: on the Gulf side use one with a circle hook. The rule there calls for circle hooks with natural bait.)",
    "quote": "Chum a lot and use a cut ballyhoo the size of your thumb on a jig head.",
    "timestamp": null,
    "gear": {
@@ -22836,7 +22836,7 @@
    "review": {
     "status": "agrees",
     "note": "4-8 ft inside app gray_snapper range (0-300) with KEYS season 1.0; FWC profile lists seagrass as gray snapper habitat.",
-    "last_checked": "2026-12-20"
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -23150,14 +23150,13 @@
     "src_fsf_fs_keys_forecast"
    ],
    "species": [
-    "king_mackerel",
-    "wahoo",
-    "blackfin_tuna"
+    "crevalle_jack",
+    "great_barracuda"
    ],
    "regions": [
     "KEYS"
    ],
-   "where_note": "Lower Keys offshore",
+   "where_note": "Lower Keys, around bait schools",
    "months": [
     9
    ],
@@ -23180,8 +23179,8 @@
    "evidence": "first_hand",
    "review": {
     "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: blackfin_tuna months fit app season in KEYS; king_mackerel months fit app season in KEYS; wahoo months fit app season in KEYS.",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the paragraph is about fish on bait schools and names jacks and barracuda among them, not kings, wahoo or blackfin. Report of Sep 26-28.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -24726,7 +24725,7 @@
    ],
    "category": "bait",
    "summary": "Rock piles: live shrimp on a 1/8-oz jighead",
-   "claim": "On the rock piles his best bait is live shrimp on a 1/8-oz jighead.",
+   "claim": "On the rock piles his best bait is live shrimp on a 1/8-oz jighead. (App note: for snapper, use a jighead with a circle hook. The Gulf rule calls for circle hooks with natural bait.)",
    "quote": "The best bait is live shrimp on a 1/8 th oz. jighead.",
    "timestamp": null,
    "gear": {
@@ -24744,7 +24743,7 @@
    "review": {
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gray_snapper months fit app season in BIGBEND; sheepshead months fit app season in BIGBEND.",
-    "last_checked": "2026-12-20"
+    "last_checked": "2026-12-25"
    }
   },
   {
@@ -24857,7 +24856,7 @@
    ],
    "category": "depth",
    "summary": "Fall hogfish in 18-25 ft on live shrimp",
-   "claim": "In fall hogfish were in 18-25 ft, caught on live shrimp on a jighead.",
+   "claim": "In fall hogfish were in 18-25 ft, caught on live shrimp on a jighead. (App note: use a jighead with a circle hook. The Gulf rule calls for circle hooks with natural bait.)",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -24879,7 +24878,7 @@
    "review": {
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: hogfish depth fits app core 15-120 ft; hogfish months fit app season in BIGBEND.",
-    "last_checked": "2026-12-20"
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -25818,8 +25817,8 @@
     1
    ],
    "category": "bait",
-   "summary": "Beach drum on oysters or sand fleas; reds on big shrimp",
-   "claim": "On the beaches in early winter, black drum ate oysters or sand fleas and redfish took larger shrimp.",
+   "summary": "Early winter drum: oysters or sand fleas; reds on big shrimp",
+   "claim": "Big black drum and redfish cruise the beaches for sand fleas and ghost shrimp. At bridges and jetties, oysters and sand fleas work best for black drum and bigger shrimp for redfish.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -25836,8 +25835,8 @@
    "evidence": "first_hand",
    "review": {
     "status": "agrees",
-    "note": "Matches tackle.json black_drum baits ('Clams, oysters') and rigs.surf_dropper (black drum in the trough). Shrimp for reds is in red_drum baits.",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the baits were for bridges and jetties; on the beach she says they pick up sand fleas and ghost shrimp. Matches tackle.json black_drum baits.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -26106,7 +26105,7 @@
    ],
    "category": "technique",
    "summary": "Winter: troll big diving plugs 100 ft back, bumping bottom",
-   "claim": "In winter troll the shallows with large diving plugs about 100 ft back so they bump bottom, and swap the rear treble for a large extra-strong single hook.",
+   "claim": "In winter troll the shallows for grouper with large diving plugs about 100 ft back so they bump bottom, and swap the rear treble for a large extra-strong single hook.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -26123,8 +26122,8 @@
    "evidence": "first_hand",
    "review": {
     "status": "agrees",
-    "note": "Fits tackle.json species.gag variation (trolled deep plugs over Big Bend rocks); that entry says May-Nov, Lanier trolls in winter.",
-    "last_checked": "2026-12-20"
+    "note": "Fits tackle.json species.gag variation (trolled deep plugs over Big Bend rocks); that entry says May-Nov, Lanier trolls in winter. Re-read Dec 25: he says grouper, not gag by name.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -26506,8 +26505,8 @@
     11
    ],
    "category": "bait",
-   "summary": "Beeliners and scamp: 4-6 in whole squid, try mid-water",
-   "claim": "For vermilion (beeliners) and scamp use 4-6-inch whole squid, and try one bait halfway up the water column.",
+   "summary": "Beeliners and scamp: whole 4-6 in squid",
+   "claim": "For vermilion (beeliners) and scamp use whole 4 to 6 inch squid.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -26524,8 +26523,8 @@
    "evidence": "first_hand",
    "review": {
     "status": "agrees",
-    "note": "Matches tackle.json species.vermilion_snapper (small hooks, cut squid, try a few cranks up).",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the halfway-up advice in the same report was for red snapper, so it was taken off this tip. Whole small squid matches tackle.json species.vermilion_snapper.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -26553,15 +26552,15 @@
     4
    ],
    "category": "rig",
-   "summary": "Spanish: Coho Killer spoon with 1/4-1/2 oz ahead, 20-lb fluoro",
-   "claim": "Cast Coho Killer spoons with a 1/4-1/2 oz weight ahead of the lure, on light spinning gear and about 20-lb fluorocarbon.",
+   "summary": "Spanish: Coho Killer spoon with 1/4-1/2 oz ahead",
+   "claim": "Cast Coho Killer spoons with a 1/4 to 1/2 oz weight ahead of the lure.",
    "quote": null,
    "timestamp": null,
    "gear": {
-    "rod": "light spinning",
+    "rod": null,
     "reel": null,
     "main_line": null,
-    "leader": "about 20-lb fluorocarbon",
+    "leader": null,
     "hook": null,
     "weight": "1/4-1/2 oz ahead of spoon",
     "lure_or_bait": "Coho Killer spoon",
@@ -26571,8 +26570,8 @@
    "evidence": "first_hand",
    "review": {
     "status": "agrees",
-    "note": "Matches tackle.json spoon_spanish and light_spin (15-20 lb fluoro leader).",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the 20-lb fluorocarbon was general inshore advice in another report, so it was taken off. Matches tackle.json spoon_spanish.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -26602,7 +26601,7 @@
    ],
    "category": "tackle",
    "summary": "Spring: 1/2-oz gold or silver spoons for shallow reds; sand fleas for pompano",
-   "claim": "In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano ate sand fleas and shrimp, with inshore water in the low 70s.",
+   "claim": "In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano along the beaches ate sand fleas and shrimp, with inshore water in the low 70s.",
    "quote": null,
    "timestamp": null,
    "gear": {
@@ -26644,8 +26643,7 @@
     "src_fsf_fs_northwest_forecast"
    ],
    "species": [
-    "red_snapper",
-    "gag"
+    "red_snapper"
    ],
    "regions": [
     "PAN"
@@ -26674,8 +26672,8 @@
    "evidence": "first_hand",
    "review": {
     "status": "agrees",
-    "note": "Matches tackle.json species.red_snapper baits (cut squid, sardine, bonito) and profiles.reef_heavy (cut bonito when live is scarce).",
-    "last_checked": "2026-12-20"
+    "note": "Re-read Dec 25: the report is about red snapper. For gag the same captain calls live bait best, so gag was taken off. Matches tackle.json species.red_snapper baits.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],

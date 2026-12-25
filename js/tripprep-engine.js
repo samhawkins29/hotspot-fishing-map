@@ -4,6 +4,8 @@
 //
 // Size, bag and season limits never come from here; js/tripprep.js adds the daily FWC/NOAA block.
 
+import { SEASON_GATE, SEASON_HOT, SEASON_SLOW_BELOW } from './hotspot-engine.js';
+
 export const MAX_FISH = 4;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const GULF = new Set(['SW', 'BIGBEND', 'PAN']);
@@ -33,10 +35,15 @@ export function seasonOf(rulesSp, region, month) {
   return Array.isArray(arr) ? arr[month - 1] || 0 : 0;
 }
 
-export function seasonWord(v) {
-  if (v >= 0.75) return { key: 'peak', text: 'Peak time: the fish are around' };
-  if (v >= 0.4) return { key: 'fair', text: 'Fair: some fish around' };
-  return { key: 'off', text: 'Slow month: few fish around' };
+/** Season dot: the same four steps as the map's fish list (js/panel.js, js/hotspot-engine.js). */
+export const seasonKey = (v) => (v >= SEASON_HOT ? 'peak' : v >= SEASON_SLOW_BELOW ? 'fair' : v >= SEASON_GATE ? 'slow' : 'off');
+const SEASON_TEXT = { peak: 'Hot month: the fish are around', fair: 'Fair month: some fish around', slow: 'Slow month: few fish around', off: 'Not around now' };
+
+/** Season words for a fish this month, matching the map. best = its best month in the region, rare = hardly ever caught there. */
+export function seasonWord(v, best = 1, rare = false) {
+  if (rare) return { key: 'off', text: 'Rarely caught here' };
+  const key = seasonKey(v);
+  return { key, text: key !== 'off' && best < SEASON_SLOW_BELOW ? 'Uncommon here' : SEASON_TEXT[key] };
 }
 
 /** Best months in a region, like "Nov–Mar", or ''. */
@@ -253,7 +260,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
   const group = rs.group;
   const release = uniq([...(isShark ? kb.release.shark : kb.release[group] || [])]);
   let gearRule = '';
-  if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[coastOf(region)];
+  if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[region === 'KEYS' ? 'keys' : coastOf(region)]; // the Keys have both coasts' rules
   if (isShark) gearRule = kb.gear_rules.shark;
   const sst = rs.sst_f && rs.uses_sst_for_scoring !== false ? { min: rs.sst_f.opt_min, max: rs.sst_f.opt_max } : null;
   // same order as the hot spot engine: this month's depth band, then this region's, then the general one
@@ -262,7 +269,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
   const depth = band ? { min: band.opt_min ?? band.min, max: band.opt_max ?? band.max } : null;
   return {
     id, name: rs.common_name, group, kind: kindOfGroup(group),
-    season, seasonWord: seasonWord(season), best: bestMonths(rs, region),
+    season, seasonWord: seasonWord(season, Math.max(0, ...(rs.season?.[region] || [])), !!rules.regional_species?.regions?.[region]?.rare?.includes(id)), best: bestMonths(rs, region),
     sst, depth,
     forage: uniq((rs.forage || []).filter((f) => inMonths(f.months, month)).flatMap((f) => f.items || [])).slice(0, 4),
     focus: uniq([...t.focus, ...techniques]).slice(0, 5),
