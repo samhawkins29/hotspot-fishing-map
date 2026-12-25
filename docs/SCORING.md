@@ -115,7 +115,7 @@ margin was tried first and gave up more on short lists (32.8%).
 **Limits:** the margin was chosen on these same trap sets, all of them off northeast and east-central Florida. It is not tested on
 trolling fish or in the Gulf.
 
-- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the nearest inlet.
+- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the inlet nearest the middle of the map, so every run in the list starts in one place.
   The highest score always stays in the list, and the first spot says how many points it gives up and how many miles it saves.
 
 ## Fish to target now
@@ -173,6 +173,29 @@ e.g. flounder mostly offshore in Jan-Feb while the offshore layer still shows th
 Mayport, 33 CFR 334.500/505) are never scored. Tile patches that fix chart coding (Mayport and Fernandina jetties coded as piers)
 live in `tools/inshore_patches/` and are applied on a full rebuild too. Check NE output with `node dev/jax-inshore.mjs --month 12 --sst 58`.
 
+## Fresh and salt water
+
+The half-mile grid used to score sea fish on depth and temperature alone, so cobia, Spanish mackerel, bluefish and sharks came
+out as hot spots at Palatka, about 60 miles up the St. Johns. Now `tooFresh` in `js/hotspot-engine.js` gives a fish no
+score where the water is too fresh for it, or where nobody catches it, in both the grid and the inshore score. It never changes a score anywhere else.
+
+- **Where:** NOAA's salinity zones for each bay and river: fresh (under 0.5 ppt), mixed (0.5 to 25) and salty (over 25), yearly average.
+  Water up-river of a zone that NOAA didn't outline takes the zone below it. Northeast Florida's creeks,
+  sounds and Intracoastal (St. Marys to Flagler), which NOAA didn't outline either, count as one salty bay. Other water with no
+  zone nearby has no limit.
+- **Which fish:** NOAA's estuary fish tables (ELMR) say, bay by bay, whether adults or young are found in each zone. Only "not
+  present" rules a fish out; "rare" still scores. If a bay has no table for a fish, any Florida bay with that kind of water counts.
+- **What anglers caught comes first where NOAA only guessed.** Some table entries are marked "reasonable inference", and many fish
+  have none. There, mixed water goes by NOAA's dockside interviews (MRIP, 2015 to 2025, 5,000 or more bay and river trips per area):
+  a fish caught on fewer than 1 trip in 1,000 isn't scored. The 1 in 1,000 is our cut-off, not a NOAA number.
+- **Salty bay water** rules a fish out only if fewer than 1 in 3,000 of those trips caught it (our cut-off too). That takes cobia out of the whole St. Johns and the creeks:
+  0 of 14,570 trips in northeast Florida. Kingfish (3) and little tunny (1) go there too. Open Gulf shores (Big Bend, Ten Thousand Islands) are left alone.
+- **Sharks with no NOAA table, and lionfish:** none in fresh water, and none in mixed water unless the rules list them as inshore fish. Interviewers
+  often write "shark" without the kind, and lionfish are speared, so the interviews can't decide. That is our cautious reading, not a NOAA finding.
+- **Limits:** interviews are by area, not by bay, and few anglers target some of these fish inside. The tables are from the 1990s and the zones are yearly averages. In a dry spell salty water, and the fish, reach farther up.
+
+Built by `tools/salinity_2026_12/build.py` into `data/salinity-zones.json`. Check: `node dev/fresh-water-check.mjs --table`.
+
 ## Every card explains itself
 
 Why here, what's holding it back (weighted by importance), forage, technique for the region and month, release tip, rules
@@ -202,6 +225,7 @@ reminder (links only), confidence. Text is plain angler language.
 ```
 node dev/hotspot-checks.mjs                                  # engine numbers vs README sanity values
 node dev/one-score-check.mjs                                 # list, plan and card give a spot the same number (40 s)
+node dev/fresh-water-check.mjs                               # sea fish not scored in fresh water, nothing else changed (100 s)
 node dev/engine-check.mjs                                    # season gate/badges, cap, rings, tie-break, clouds (real worker)
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
 node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)

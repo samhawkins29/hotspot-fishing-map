@@ -13,6 +13,8 @@ Offline badge). Checks: `node dev/offline-check.mjs`.
 | **Offline pack** (`PACK_STATIC` in `js/offline.js`): hard bottom, fish havens, ramp barriers, every guide in `data/guides/index.json`, every inshore tile in `data/inshore/index.json`, every fine depth tile in `data/bathy/index.json` (4 MB), the shaded relief pictures in `data/relief/index.json` except the closest-in level (15 MB) | A few seconds after the app opens with signal (also on a first visit, once the service worker takes over). Files already saved are skipped | `data-v1` |
 | Newest satellite files: latest SST + age (also draws the cloud gaps), fronts, breaks, Gulf Stream, chlorophyll edge, newest chlorophyll, weedlines, last 4 daily SST blends (hot spots use them), red tide, wind, tides, bottom temperature | Same time, again only when the data job has made new ones (`manifest.generated` changed) | `sat-v1` |
 | **Download this area**: NOAA chart tiles for the box, map zoom 5 to 12 (Normal) or 13 (Close-in) | When you press Download | `area-<id>` (one per area) |
+| The **sharp chart** for the box, all its zooms, instead of those tiles when that is the chart in use ([SHARP-CHART.md](SHARP-CHART.md)) | When you press Download; updates itself later | `area-<id>` |
+| Sharp chart pieces you look at | As you look | `sharp-v1` (500 max) |
 | Closest-in shaded relief pictures (level 14) in the box, usually under 2 MB | When you press Download, or as you look | `data-v1` |
 | All 7 days of every satellite product | When you press Download | `sat-v1` |
 | Chart tiles and photo tiles you look at | As you look | `charts-v1` (4,000 max), `imagery-v1` (3,000 max), oldest dropped first |
@@ -110,11 +112,15 @@ the zoom on screen. On its own, MapLibre stretches a piece from a wider zoom ove
 On Dec 24, with NOAA's server taking 10 to 60 s a piece, that left Samuel's phone with depths about twice as big as
 they should be, blurry, with a seam at the edge of the wider piece. Now:
 
-- **Missing pieces are asked for again** (after 1, 5, 15, 30, 60, then every 120 s, 4 at a time) while they are on screen.
+- **Missing pieces are asked for again** (after 1, 5, 15, 30, 60, then every 120 s, 8 at a time) while they are on screen.
   That request carries `cache: 'reload'`, which tells `sw.js` to wait up to a minute for it.
+- **A late piece is asked for again, not waited for** (`chartFromNet()` in `sw.js`). Measured on Dec 24: 15 of 36 requests
+  hung for 42 s while the others were answered in a tenth of a second, and hanging ones block the browser's few connections
+  to the server. Each try gets 2.5 s, 2.5, 2.5, 6, 15, then 60 s, so a server that is slow for every piece still gets
+  through. At 30° 08.5' N 81° 33.9' W on a phone the screen filled in 10, 11 and 15 s, instead of over 75 s.
 - **No stretched pictures** (Samuel, Dec 24). A piece from a wider zoom is never blown up to fill a hole (`neverStretch`).
   Until the right piece comes you see plain land and water drawn from the app's own shoreline (`chart-under`), with depth
-  lines and reefs on top, and "Chart loading…" at the top, clear of the fish cards, after 1.5 s. Offline it says "Chart not saved for this spot
+  lines and reefs on top, and "Chart loading…" at the top, clear of the fish cards and the Man overboard button, after 1.5 s. Offline it says "Chart not saved for this spot
   and zoom". The stand-in picture used
   before the first chart request (`BLANK_TILE`) must stay fully see-through, or it tints the map. `neverStretch` reaches into MapLibre, so test it again after a MapLibre update (the check above does).
 - **Sharp screens** (pixel ratio 1.5 or more) ask for 512 px pieces with `DPI=192`, so NOAA draws text and lines at twice

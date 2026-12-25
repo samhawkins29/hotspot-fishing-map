@@ -68,7 +68,7 @@ export async function initHotspots(map, opts = {}) {
   const base = opts.base || 'data/';
   // the water data takes the longest, so it is asked for first; nothing below waits for it until a score is wanted
   const firstInputs = readInputs();
-  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules] = await Promise.all([
+  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules, salt] = await Promise.all([
     readTwice(base + 'hotspot-rules.json', (r) => r.json()),
     opts.structures || readTwice(base + 'structures.json', (r) => r.json()),
     loadDepthGrid(base), // the copy js/depth.js already reads for tapped depths
@@ -86,7 +86,10 @@ export async function initHotspots(map, opts = {}) {
     // bays, rivers and beaches: optional, without them the half-mile grid scores that water too
     fetch(base + 'inshore/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch(base + 'inshore-rules.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    // fresh, mixed and salty water: optional, without it sea fish score up the rivers
+    readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null),
   ]);
+  if (salt) rules.salt = salt;
   if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
   const S = packStructures(structFC, fill);

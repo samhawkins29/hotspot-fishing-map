@@ -139,10 +139,47 @@ jobs:
           path: .sat_cache
           key: sat-${{ github.run_id }}
 
+      # The sharp chart is built weekly by chart.yml and kept on a release. Kept in a cache too, so the chart
+      # stays on the site when the download fails.
+      - name: Restore the last sharp chart
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .chart
+          key: chart-none
+          restore-keys: chart-
+
+      - name: Get the sharp chart
+        id: chart
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .chart
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/chart-data" -q '.assets[] | select(.name == "chart.tar") | "\(.id)-\(.size)"')
+          if [ -n "$id" ] && [ "$(cat .chart/id 2>/dev/null)" != "$id" ]; then
+            rm -rf .chart.new && mkdir .chart.new
+            gh release download chart-data -p chart.tar -O - | tar -x -C .chart.new
+            echo "$id" > .chart.new/id
+            rm -rf .chart && mv .chart.new .chart
+            echo "new=$id" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Put the sharp chart on the site
+        run: if [ -f .chart/chart/index.json ]; then rm -rf data/chart && cp -r .chart/chart data/chart; else echo "no sharp chart yet"; fi
+
+      - name: Keep the sharp chart for the next build
+        if: steps.chart.outputs.new
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .chart
+          key: chart-${{ steps.chart.outputs.new }}
+
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude 'dev' --exclude 'tools' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude '.chart' --exclude 'dev' --exclude 'tools' ./ _site/
           touch _site/.nojekyll
           echo "$GITHUB_SHA" > _site/build.txt
           python3 -I tools/stamp_sw.py --site _site
