@@ -1949,9 +1949,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   // Dec 2026 check against divers in under 40 ft, typically 3 ft off, the chart's areas 7 ft.)
   const useChart = chartFt != null && !(depth && (fineDepth || depth >= 40));
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
-  // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
+  // Under clouds a spot keeps an older clear reading, or the daily cloud-free blend: say so, so it doesn't read like the top label is wrong
   const old = v?.sstAgeH != null ? fmtAgeH(v.sstAgeH).replace(' old', ' ago') : '', cloudy = v?.sstFilled && v.sstAgeH >= 1;
-  const sstAge = cloudy ? `cloudy here, last clear reading ${old}` : v?.sstAgeH != null ? fmtAgeH(v.sstAgeH) : '';
+  const sstAge = cloudy ? `cloudy here, temp from ${old}` : v?.sstAgeH != null ? fmtAgeH(v.sstAgeH) : '';
   const sstOff = map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
     ? 'No satellite reading for this spot (clouds, land or data not loaded)' : 'No reading (water temp not loaded yet)';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
@@ -1970,7 +1970,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   let html = `<div class="sc-head">${title ? `<h3>${esc(title)}</h3><p>${where}</p>` : `<h3 class="sc-pos">${where}</h3>`}${away ? `<p>${away}</p>` : ''}</div>
     <dl class="kv sc-facts">
       ${fact('Depth', ftTxt, depthSub)}
-      ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, read ${old}` : sstAge) : 'no reading')}
+      ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, temp from ${old}` : sstAge) : 'no reading')}
       ${btm ? fact('Bottom temp', `~${Math.round(btm.f)} °F`, btm.old ? `${Math.round(btm.ageH / 24)} days old` : 'NOAA model') : ''}
     </dl>
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;

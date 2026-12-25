@@ -54,6 +54,8 @@ Not sourced? Leave it out. Checked line by line on 2026-12-23. "Rating" is how s
 | Mahi and tuna along breaks and the Gulf Stream edge | [Florida Sportsman, offshore currents](https://floridasportsman.com/editorial/features_050730/397086) | Magazine |
 | Wahoo on breaks at the ledge off NE Florida | [Florida Sportsman, NE Florida wahoo](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) | Magazine |
 | Wahoo and mahi on Gulf Stream edges; low chlorophyll = clearer water; fish have temperature ranges; a break moved 15 miles in six hours | [Salt Water Sportsman](https://www.saltwatersportsman.com/satellite-data-and-fishing-eyes-in-sky/) | Magazine |
+| The satellite can't read water temp through clouds (water temp box on the map label) | [NOAA CoastWatch satellite data primer](https://coastwatch.noaa.gov/cw_html/pdfs/SatelliteDataPrimer.pdf): "SST from IR measurements can not measure through clouds" | Agency |
+| The satellite looks every hour | GOES-19 posts one water temp file an hour ([DATA-SOURCES.md](DATA-SOURCES.md)) | Agency |
 | Mahi and jacks under Sargassum | [Casazza 2008](https://core.ac.uk/download/149230643.pdf) (off North Carolina) | Thesis |
 | Cobia beach run | sources in `data/cobia-run.json` | Mixed |
 | 1963 grounds | [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md) | Agency |
