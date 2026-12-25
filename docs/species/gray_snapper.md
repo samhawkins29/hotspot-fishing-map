@@ -186,7 +186,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun says winter is best on Keys patch reefs; the app rates every month the same. NOAA dockside interviews side with him: 41% of boats close to shore caught them December to February, 30% the rest of the year (2005-2014, and again 2015-2025). Among boats that said they were after them there was no difference, so it may partly be what people fish for in winter. His May and June and July and August peaks did not show. Season not changed, Samuel decides. [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app

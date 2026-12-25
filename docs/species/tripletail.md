@@ -30,6 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- Tip, Dec-Feb. ECF: Canaveral tripletail in winter, on white shrimp. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
+- Tip, Dec-Feb. ECF: Bight tripletail Dec-Feb at 68-70 F; hits at 6-12 ft. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 - **Still missing:** NE Dec-Feb; ECF Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Dec-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
 
 ### Spawning
@@ -71,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Drop live shrimp by buoys that hold bait. The dirtier the buoy, the better. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - SE: Drop a small bait right in front of one by floating debris and set the hook hard. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - If it's slow: ECF: It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat. ([Florida](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
+- Tip, Dec-Feb. ECF: Two laps per buoy; reel 3 ft, pause, tap. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 - Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
 ### Best light, tide and moon
@@ -139,7 +142,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Travis Tanner and Dave Ferrell say December to February off Canaveral; the app has winter slow. NOAA dockside interviews 2005-2025 side with them in the ocean (2.1% of boats caught one in those months, 0.85% the rest of the year, 186 catches) but not in the lagoon. Samuel picked the change on 2026-12-25: the ocean season now peaks November to January; In 1990-2004 spring was best (490 catches), so winter on top is a recent pattern, and March is rated close behind; the lagoon keeps its old months. [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app
@@ -171,14 +174,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.2 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.3 | 0.1 |
-| ECF | 0.3 | 0.3 | 0.3 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.3 |
+| ECF | 0.7 | 0.6 | 0.7 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.7 | 0.8 | 0.8 |
 | SE | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.1 | 0.1 |
 
-NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 5/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 5/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.8, front 0, chlorophyll 0, slope 0.
 
@@ -189,7 +192,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Apr, May, Jun, Ju
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 3-40 ft of water.
 - **structure:** Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet.
-- **season:** Mainly spring through fall; some stay through winter in the Keys and south Florida.
+- **season:** Mainly spring through fall; off Cape Canaveral best November to January in the ocean, good again in March and slow May to September. Some stay through winter in the Keys and south Florida.
 
 **Forage:**
 - all year: small fish, shrimp
@@ -216,6 +219,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Apr, May, Jun, Ju
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 30/57 before, 57/57 after).
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE season Mar 0.05 -> 0.25, Oct 0.9 -> 0.7, Nov 0.7 -> 0.3. Why: Georgia estuary tagging (Streich 2013): fish leave in early October near 75F, return late March.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.4, May 0.4, Jun 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): ECF season: Jan 0.3 -> 0.7, Feb 0.3 -> 0.6, Mar 0.3 -> 0.7, Apr 0.8 -> 0.6, May 0.8 -> 0.5, Jun 0.8 -> 0.5, Jul 0.8 -> 0.5, Aug 0.8 -> 0.5, Sep 0.8 -> 0.5, Oct 0.8 -> 0.65, Dec 0.3 -> 0.8. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 

@@ -1,11 +1,14 @@
+import './calm.js'; // first: it tidies saved layer choices before anything reads them
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
-import { chartTemplate, initChartRetry } from './chart-tiles.js';
+import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { addReliefLayer, surveyAt } from './relief.js';
-import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
+import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
+import { initRulesSheet } from './rules-sheet.js';
+import { initA11y } from './a11y.js';
 import { closureFor, cardDate, keepOnDate } from './closed-seasons.js';
 import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
 import { buoyNow, userLimits } from './today.js';
@@ -78,13 +81,13 @@ const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
 
 // Roads and towns over land (data/land.json, FDOT open data). Neutral slate grays so the land context
 // reads clearly but never competes with the colored fishing layers on the water.
-const ROAD_COLORS = { i: '#263238', t: '#37474f', u: '#455a64', s: '#78909c' };
+const ROAD_COLORS = { i: '#7f8d95', t: '#8a979e', u: '#9aa6ac', s: '#b3bcc1' }; // light: roads are context, the chart comes first
 const ROAD_COLORS_HC = { i: '#000000', t: '#000000', u: '#212121', s: '#424242' };
 const ROAD_COLORS_NIGHT = { i: '#8a949c', t: '#7d8790', u: '#6f7a83', s: '#5a646c' }; // dim: land is context, not the point
 // Shore communities ("w") are usually printed on the NOAA chart already: on the chart base they hide close in,
 // so the same name never appears twice.
 // The chart prints those names only at harbor scale (zoom 13+), so below that they still show.
-const townFilter = (chartShown) => ['all', ['has', 'n'], ['>=', ['zoom'], ['get', 'z']],
+const townFilter = (chartShown) => ['all', ['has', 'n'], ['>=', ['zoom'], ['+', ['get', 'z'], ['case', ['has', 'c'], 1, 0]]], // small places one zoom later than their z
   ...(chartShown ? [['any', ['!', ['has', 'w']], ['<', ['zoom'], 13]]] : [])];
 const TOWN_COLOR = ['case', ['==', ['get', 'c'], 2], '#455a64', '#1b1b1b'];
 const roadColorExpr = (c) => ['match', ['get', 'k'], 'i', c.i, 't', c.t, 'u', c.u, c.s];
@@ -93,10 +96,10 @@ const roadWidthExpr = (boost = 1) => ['interpolate', ['linear'], ['zoom'],
   8, ['*', boost, ['match', ['get', 'k'], 'i', 2.4, 't', 2, 'u', 1.5, 0.9]],
   12, ['*', boost, ['match', ['get', 'k'], 'i', 4.5, 't', 4, 'u', 3.2, 2.2]],
   15, ['*', boost, ['match', ['get', 'k'], 'i', 7, 't', 6, 'u', 5, 3.5]]];
-// Interstates from zoom 5, US highways from 6, state roads from 8 (the filter keeps the state map clean).
+// Interstates from zoom 5, US highways from 6, state roads from 9.5 (the filter keeps the state map clean).
 const ROAD_FILTER = ['any', ['match', ['get', 'k'], ['i', 't'], true, false],
   ['all', ['==', ['get', 'k'], 'u'], ['>=', ['zoom'], 6]],
-  ['all', ['==', ['get', 'k'], 's'], ['>=', ['zoom'], 8]]];
+  ['all', ['==', ['get', 'k'], 's'], ['>=', ['zoom'], 9.5]]];
 // Cities sized by population; census places (c 1) and communities (c 2, from GNIS) are small and show close in.
 const townSizeExpr = (add = 0) => ['case', ['has', 'c'], ['match', ['get', 'c'], 1, 12.5 + add, 12 + add],
   ['interpolate', ['linear'], ['get', 'p'], 3000, 12.5 + add, 50000, 14 + add, 300000, 17 + add]];
@@ -168,7 +171,7 @@ const LAYERS = [
   {
     id: 'contours', label: 'Depth lines', on: true, opacity: 1,
     hint: 'Find ledges and drop-offs',
-    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
+    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in close. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
     get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1],
       ['contours-minor', 'line-opacity', 0.9], ['contours-minor-label', 'text-opacity', 1]],
@@ -309,7 +312,8 @@ const map = new maplibregl.Map({
         paint: { 'text-color': '#4a148c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 },
       },
       {
-        id: 'contours-minor', type: 'line', source: 'contours', minzoom: 8.5, filter: ['has', 'minor'],
+        id: 'contours-minor', type: 'line', source: 'contours', minzoom: 11, // the chart prints its own depths: thin lines only close in
+        filter: ['has', 'minor'],
         layout: { 'line-join': 'round', 'line-cap': 'round' },
         paint: { 'line-color': '#4d6a78', 'line-opacity': 0.9, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.8, 13, 1.4] },
       },
@@ -324,7 +328,7 @@ const map = new maplibregl.Map({
         paint: { 'line-color': contourColorExpr(CONTOUR_COLORS), 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6] },
       },
       {
-        id: 'contours-minor-label', type: 'symbol', source: 'contours', minzoom: 10, filter: ['has', 'minor'],
+        id: 'contours-minor-label', type: 'symbol', source: 'contours', minzoom: 11.5, filter: ['has', 'minor'],
         layout: {
           'symbol-placement': 'line', 'symbol-spacing': 450,
           'text-field': ['concat', ['to-string', ['get', 'depth_ft']], ' ft'],
@@ -367,16 +371,16 @@ const map = new maplibregl.Map({
       {
         // from zoom 9 (about 1,000 dots buried the breaks and the Gulf Stream at zoom 8); wrecks that are always
         // dry or awash, and wrecks/obstructions on land or in rivers without chart depth, are not drawn (hide: 1)
-        id: 'structures-circle', type: 'circle', source: 'structures', minzoom: 9, filter: ['!=', ['get', 'hide'], 1],
+        id: 'structures-circle', type: 'circle', source: 'structures', minzoom: 9, filter: ['all', ['!=', ['get', 'hide'], 1], ['any', ['!=', ['get', 'category'], 'obstruction'], ['>=', ['zoom'], 11]]],
         paint: {
           'circle-color': ['match', ['get', 'category'],
             'artificial_reef', CATEGORY_COLORS.artificial_reef,
             'wreck', CATEGORY_COLORS.wreck,
             'obstruction', CATEGORY_COLORS.obstruction,
             'natural_bottom', CATEGORY_COLORS.natural_bottom, '#888'],
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.6, 11, 5, 14, 9],
           'circle-stroke-color': '#ffffff',
-          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5],
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 11, 1.5],
         },
       },
       {
@@ -445,6 +449,8 @@ whenReady(map, () => {
   a?.removeAttribute('open');
 });
 map.on('load', async () => {
+  neverStretch(map);
+  addChartUnder(maplibregl, map);
   initChartRetry(map, tileURL); // chart pieces that don't come are asked for again
   map.getSource('chart').setTiles([chartTemplate()]); // nothing below waits for the chart (js/map-ready.js)
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
@@ -671,14 +677,13 @@ function persistLayer(l) {
   saveSettings();
 }
 
-let depthDim = 1; // Bottom depth fades while fish hot spots show (setDim)
 function applyLayer(l) {
   if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
   if (!isReady(map)) return;
   const visible = new Set();
   for (const [layerId, prop, factor] of l.parts) {
     if (!map.getLayer(layerId)) continue;
-    map.setPaintProperty(layerId, prop, l.opacity * factor * (l.id === 'depthshade' ? depthDim : 1));
+    map.setPaintProperty(layerId, prop, l.opacity * factor);
     visible.add(layerId);
   }
   for (const layerId of visible) map.setLayoutProperty(layerId, 'visibility', l.on ? 'visible' : 'none');
@@ -693,6 +698,7 @@ function syncChart() {
   l.on = mode === 'chart' || settings.basemap.overlay > 0;
   l.opacity = mode === 'chart' ? 1 : settings.basemap.overlay;
   applyLayer(l);
+  if (map.getLayer('chart-under')) map.setLayoutProperty('chart-under', 'visibility', mode === 'chart' ? 'visible' : 'none');
   if (map.getLayer('land-town')) map.setFilter('land-town', townFilter(l.on && l.opacity >= 0.5));
 }
 function setBasemap(mode) {
@@ -724,7 +730,7 @@ async function refreshFromMaps() {
 function renderMapsMenu() {
   const mode = basemap?.mode || settings.basemap.mode;
   $('#maps-choices').innerHTML = BASEMAP_CHOICES.map((c) =>
-    `<button type="button" class="tm-item" role="menuitemradio" data-map="${esc(c.id)}" aria-pressed="${c.id === mode}" aria-checked="${c.id === mode}">` +
+    `<button type="button" class="tm-item" data-map="${esc(c.id)}" aria-pressed="${c.id === mode}">` +
     `<span class="tm-ico">${MAP_ICONS[c.id] || '▦'}</span><span class="tm-txt">${esc(c.id === 'chart' ? 'NOAA chart' : c.label)}` +
     `${c.id !== 'chart' && navigator.onLine === false ? '<small>Needs internet: only places you looked at with signal show</small>'
       : c.id === 'today' && mode === 'today' && basemap ? `<small>${esc(basemap.hint())}</small>` : `<help-note>${esc(MAP_HELP[c.id] || '')}</help-note>`}</span></button>`).join('');
@@ -777,9 +783,7 @@ satFold.addEventListener('toggle', () => { try { localStorage.setItem(SAT_FOLD_K
 function setDim() {
   const f = hotspots?.selected.length && hotspots.item.on ? 0.45 : 1;
   sat?.setDim?.(f); bottomTemp?.setDim(f);
-  // bottom depth fades less: reef fish spots are rings, which read on it, and the bottom's shape is the point
-  const d = f < 1 ? 0.75 : 1;
-  if (d !== depthDim) { depthDim = d; applyLayer(LAYERS.find((l) => l.id === 'depthshade')); }
+  // Bottom depth does not fade: reef fish spots are rings, which read on it, and faded it only looked muddy
 }
 
 // Full-color pictures (water temp, water color, bottom temp, bottom depth) cover the map, so one shows at a time
@@ -918,14 +922,14 @@ map.on('moveend', () => {
 // end of its default group (map layers: On the bottom; satellite and ocean layers: Edges and currents).
 // `rare` ones wait behind "More" until they are switched on or searched for, so the list stays short.
 const PANEL_GROUPS = {
-  color: ['sst', 'chl', 'bottomtemp', 'depthshade'],
-  water: ['breaks', 'gulfstream', 'sarg', 'currents', 'height'],
-  map: ['contours', 'relief', 'structures', 'hardbottom', 'piers', 'gpx', 'reefzones', 'oldgrounds'],
+  main: ['sst', 'contours', 'structures', 'gpx'], // what most people use; the other groups start folded
+  water: ['chl', 'breaks', 'gulfstream', 'sarg', 'bottomtemp', 'currents', 'height'],
+  map: ['depthshade', 'relief', 'hardbottom', 'piers', 'reefzones', 'oldgrounds'],
 };
-const PANEL_RARE = new Set(['reefzones', 'oldgrounds']);
+const PANEL_RARE = new Set();
 /** Rows sorted into their groups. */
 function panelGroups(mapItems, waterItems) {
-  const out = { color: [], water: [], map: [] };
+  const out = { main: [], water: [], map: [] };
   const home = (id, dflt) => Object.keys(PANEL_GROUPS).find((g) => PANEL_GROUPS[g].includes(id)) || dflt;
   for (const [items, dflt] of [[mapItems, 'map'], [waterItems, 'water']]) {
     for (const it of items) out[it.parent ? home(it.parent, dflt) : home(it.id, dflt)].push(PANEL_RARE.has(it.id) ? { ...it, rare: true } : it);
@@ -988,9 +992,11 @@ function buildPanel() {
     note: 'Water temperature at the sea floor, 40 to 600 ft deep. This is an estimate from NOAA\'s RTOFS ocean model, not a reading. Use it to spot cold water sliding in under a warm surface, which a satellite can\'t see. Survey traps caught red snapper, vermilion, triggerfish and white grunt more readily in warmer bottom water, and black sea bass in cooler (Bacheler and Shertzer 2020). Nautical charts have no symbol for water temperature. Checked against 142 thermometer drops off northeast Florida in 40 to 200 ft, it was off by 1.5°F on average, but about 3°F too warm when the bottom was cold. Deeper water and the rest of Florida have had few checks. It does not change the hot spots. Turning it on hides surface temperature and water color, so the colors don\'t mix.' }));
   const groups = panelGroups(mapItems, water);
   const sections = [
-    { id: 'color', title: 'Color the map', sub: 'one at a time', fixed: true, items: groups.color },
-    { id: 'water', title: 'Edges and currents', fixed: true, items: groups.water },
-    { id: 'map', title: 'Depth, reefs and waypoints', fixed: true, items: groups.map },
+    { id: 'main', title: 'Most used', fixed: true, items: groups.main },
+  ];
+  const folded = [
+    { id: 'water', title: 'More about the water', fixed: true, collapsed: true, items: groups.water },
+    { id: 'map', title: 'More about the bottom, and piers', fixed: true, collapsed: true, items: groups.map },
   ];
   if (hotspots) {
     const c = map.getCenter();
@@ -1038,7 +1044,7 @@ function buildPanel() {
       species.splice(ci >= 0 ? ci + 1 : species.length, 0, runItem);
     }
     sections.push({
-      id: 'fish', title: 'Fish hot spots', limit: 8,
+      id: 'fish', title: 'Fish hot spots', limit: 5,
       legend: `Fish caught around ${seas.areaName || seas.regionName}. Good time to fish now (${MONTH_NAMES[seas.month - 1]})`,
       filters: [
         { id: 'offshore_pelagic', label: 'Offshore blue water' },
@@ -1051,6 +1057,7 @@ function buildPanel() {
     });
   }
   else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling', onToggle: (on) => setRouteTool(on, { pickFish: false }) })] });
+  sections.push(...folded);
   panelSections = sections;
   if (panel) panel.setSections(sections);
   else panel = createSearchPanel($('#layer-list'), { sections });
@@ -1399,13 +1406,8 @@ document.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.tools-menu, [aria-haspopup]')) return;
   closeMenus();
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  closeMenus();
-  for (const p of Object.keys(PANELS)) togglePanel(p, false);
-  views.close();
-  closeTrip();
-});
+// Escape, focus and screen reader names for every sheet and menu: js/a11y.js
+initA11y();
 // Rail pins and search-everything (js/rail.js)
 const GENERIC_STRUCT = /^(charted|mapped|survey-confirmed|foul ground|fish haven)/i;
 let reefIndex = null;
@@ -1558,18 +1560,15 @@ function alertMsg(text) {
   togglePanel('info-sheet', true);
 }
 
-// Rules reminder
+// Fishing rules (js/rules-sheet.js): "Can I keep it?" for the water on screen, then where each rule book applies
+const rulesSheet = initRulesSheet({
+  fetchJSON,
+  species: () => (hotspots?.species || []).filter((x) => !x.infoOnly).map((x) => ({ id: x.id, name: x.common_name })).sort((x, y) => x.name.localeCompare(y.name)),
+  region: () => { const c = map.getCenter(), id = hotspots?.species?.[0]?.id; return id ? hotspots.fishSeasonAt(id, c.lng, c.lat)?.region || null : null; },
+  onMap: () => (hotspots?.item.on ? hotspots.selected : []),
+});
 $('#btn-rules').addEventListener('click', async () => {
-  try {
-    const r = await fetchJSON('data/regulations.json');
-    $('#rules-text').textContent = r.text;
-    $('#rules-links').innerHTML = (r.links || []).map((l) =>
-      `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
-    await fishRulesReady;
-    $('#rules-live').innerHTML = rulesSheetHTML();
-  } catch {
-    $('#rules-text').textContent = 'Check current FWC rules for state waters and NOAA Fisheries rules for federal waters before you fish.';
-  }
+  await rulesSheet.open();
   togglePanel('layers-panel', false);
   closeMenus();
   togglePanel('rules-sheet', true);
@@ -1738,6 +1737,7 @@ function startGPS() {
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
   settings.gps = true; saveSettings();
+  document.dispatchEvent(new CustomEvent('gpschange'));
   holdWake('gps'); // web apps lose GPS when the screen sleeps
 }
 function stopGPS() {
@@ -1750,6 +1750,7 @@ function stopGPS() {
   map.getSource('meAcc')?.setData(emptyFC);
   settings.gps = false; saveSettings();
   gpsByTools = false;
+  document.dispatchEvent(new CustomEvent('gpschange'));
   releaseWake('gps');
 }
 function onGpsError(err) {

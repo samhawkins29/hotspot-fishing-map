@@ -24,7 +24,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Colder bottom water, better bite: in a Carolinas to Florida trap study, how readily they went in the trap fell by about four fifths from the coldest to the warmest water. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
-- A captain goes after them off northeast Florida when the water is around 60°F. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B)
+- A captain finds the best bite off northeast Florida with water around 60°F. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B)
 - The southern stock does better in cooler years. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
 - Mixed evidence: survey traps off east Florida caught them most in the warmest, shallowest water. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Still missing:** a source for the surface temperature value the score uses.
@@ -83,7 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Drop squid, shrimp or cut bait to the bottom on a non-stainless, non-offset circle hook. Light to medium tackle is enough. A jig with a circle hook, tipped with squid, works too. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Drop squid, shrimp or cut bait to the bottom, or a jig tipped with squid. Light to medium tackle is enough. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
 - Dec-Feb. NE: A Jacksonville captain did well about 11 miles out on squid and frozen sardines. ([Capt 2017](https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm) C)
 - NE: Another uses pinfish, live or cut in chunks, and one bait can catch several. ([Capt 2016](https://fishingbooker.com/reports/view/6400) C)
 - Dec-Mar: In winter they are extra aggressive and may follow or hold the lead all the way up. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
@@ -181,7 +181,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 15 / 45-160 / 350; confidence low |
 | Depth in SW | 4 / 8-60 / 150 |
 | Depth in BIGBEND | 4 / 8-60 / 150 |
@@ -209,7 +209,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| NE | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.8 | 0.9 |
 | ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -217,7 +217,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | BIGBEND | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
-NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 7/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
+NE: peak Jan, Feb, Mar, Nov, Dec; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 7/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
 
@@ -228,7 +228,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 30-150 ft of water.
 - **structure:** Sticks close to bottom structure such as rock piles, artificial reef modules, ledges and hard bottom; spots near mapped structure score higher.
-- **season:** Year-round; most common off NE Florida.
+- **season:** Year-round; most common off NE Florida, where November to March is best.
 
 ### Techniques in the app
 
@@ -247,7 +247,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - 2026-12-21 [#gaps-2026-12-21](https://github.com/samhawkins29/hotspot-fishing-map/pull/gaps-2026-12-21) **(PR open, not live yet)**: Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best depth 45-160 -> 45-70 ft (15-300). Why: SERFS traps caught them on most sets at 60-75 ft but under 10% of sets at 135-180 ft; on held-back 2021-22 sites the rank went 0.57 -> 0.87.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.87 -> 0.96; East-central 0.55 -> 0.80. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
-- 2026-12-25 [#advice-check](https://github.com/samhawkins29/hotspot-fishing-map/pull/advice-check) **(PR open, not live yet)**: Squid and shrimp line now says circle hook. Why: FWC reef fish hook rule.
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): NE season: Apr 1 -> 0.65, May 1 -> 0.65, Jun 1 -> 0.65, Jul 1 -> 0.65, Aug 1 -> 0.65, Sep 1 -> 0.65, Oct 1 -> 0.65, Nov 1 -> 0.85, Dec 1 -> 0.9. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 

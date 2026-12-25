@@ -624,7 +624,8 @@
    ],
    "season": [
     "alvarez2020",
-    "collins2017"
+    "collins2017",
+    "mrip"
    ],
    "structure": [
     "collins2017",
@@ -777,6 +778,9 @@
    "forage": [
     "gsmfc_gtf",
     "fwc_triggerfish"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "hogfish": {
@@ -807,7 +811,8 @@
    ],
    "season": [
     "vecchio2025",
-    "safmc_spawning"
+    "safmc_spawning",
+    "mrip"
    ],
    "structure": [
     "vecchio2025",

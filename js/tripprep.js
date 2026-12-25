@@ -83,11 +83,12 @@ function sourcesHTML(srcs) {
   return `<p class="tp-src">Sources: ${srcs.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)) + (s.grade ? ` <span class="tp-grade" title="Source grade, A best to F">${esc(s.grade)}</span>` : '')).join(' · ')}</p>`;
 }
 
+const won = (t) => (t.won ? ` (won the ${t.won.year} ${esc(t.won.event)})` : '');
 function tipsHTML(tips, printing) {
   if (!tips?.length) return '';
   const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
-  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
-  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${t.grade ? ` <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>` : ''}${src(t)}</li>`).join('')}</ul>
+  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}${won(t)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
+  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}</b>${won(t)}<b>:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${t.grade ? ` <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>` : ''}${src(t)}</li>`).join('')}</ul>
     <p class="tp-muted">Public advice in our own words, credited with a link. These captains have not reviewed or endorsed this app.</p>`;
 }
 

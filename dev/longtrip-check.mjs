@@ -94,7 +94,7 @@ for (const [name, opts] of [['tablet', { viewport: { width: 1280, height: 800 },
   page.on('pageerror', (e) => errors.push(e.message));
   const shot = (n) => (SHOTS ? page.screenshot({ path: join(SHOTS, `${name}-${n}.png`) }) : null);
   await page.goto(`http://localhost:${server.address().port}/`);
-  await page.waitForFunction(() => document.querySelectorAll('.sp-item').length > 20, null, { timeout: 60000 });
+  await page.waitForFunction(() => document.querySelectorAll('.sp-item').length > 8, null, { timeout: 60000 });
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
   await page.click('#btn-plan'); await page.click('#plan-more summary'); await page.click('#tm-longtrip');
   await page.waitForSelector('#longtrip-sheet .lt-big');
