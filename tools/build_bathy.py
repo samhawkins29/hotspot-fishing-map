@@ -15,11 +15,14 @@ The depth lines are drawn from these by tools/build_contours.py.
 Depths are feet below chart datum (mean lower low water), like the numbers on a NOAA chart. --holdout leaves every fifth
 sounding out of the chart corrections and reports the error on those.
 """
-import argparse, glob, gzip, hashlib, json, os
+import argparse, glob, hashlib, json, os, sys
 
 import netCDF4
 import numpy as np
 from scipy.ndimage import gaussian_filter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves this folder out
+from bathy import pack  # noqa: E402
 
 M_TO_FT = 3.28084
 WEST, EAST, SOUTH, NORTH = -88.5, -78.5, 23.5, 31.5
@@ -163,12 +166,6 @@ known = fine_src.reshape(NY // FINE, FINE, NX // FINE, FINE).any((1, 3))
 out = np.where(fine > 0, np.where((fine <= DEEP_FT) & known, fine, DEEP), 0).astype('i4')
 N = round(1 / STEP / FINE)
 
-def pack(t):
-    """(N+2) x (N+2) uint16 (one spare cell on each side), as differences left to right then top to bottom,
-    low bytes then high bytes, gzipped."""
-    d = np.diff(np.diff(t, axis=1, prepend=0), axis=0, prepend=0).astype('<u2')
-    return gzip.compress(d.view('u1').reshape(-1, 2).T.tobytes(), 9, mtime=0)
-
 os.makedirs(f'{a.out}/bathy', exist_ok=True)
 for old in glob.glob(f'{a.out}/bathy/*.bin'):
     os.remove(old)
@@ -187,4 +184,4 @@ for r in range(out.shape[0] // N):
 json.dump({'source': SOURCE, 'north': NORTH, 'west': WEST, 'cells': N, 'deep': DEEP, 'deep_ft': DEEP_FT, 'tiles': tiles},
           open(f'{a.out}/bathy/index.json', 'w'), separators=(',', ':'))
 
-print(f'{len(tiles)} fine tiles, {size / 1e6:.1f} MB. Now redraw the depth lines: tools/build_contours.py')
+print(f'{len(tiles)} fine tiles, {size / 1e6:.1f} MB. Now redraw the depth lines (tools/build_contours.py) and hold the taps to the chart (tools/cap_depths.py)')

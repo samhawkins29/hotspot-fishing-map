@@ -27,7 +27,8 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
 | `dev/close-calls-check.mjs` | Shorter run first within 3 points: the rule, runs by water, held-back trap catches. |
-| `dev/bathy-check.mjs` | Depths against what divers and trap crews measured. |
+| `dev/bathy-check.mjs` | Depths against what divers and trap crews measured; no tapped depth near the inlets says more water than NOAA's chart; charted wrecks and rocks are found. |
+| `dev/depth-card-check.mjs` | Tapped depth on the card: average beside it, steep bottom and charted danger warnings. **Browser** |
 
 ## Scores against real catches
 
