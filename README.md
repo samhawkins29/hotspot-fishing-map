@@ -56,7 +56,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 A narrow rail of icon buttons runs down the left side: **Search**, **Maps**, **Layers**, **Views**, **Plan** (before you go), **Tools** (on the water), any
 icons you pinned, **+** to pin more, and **Me** at the bottom (your waypoints, saved views, terms). Each opens its panel
 beside the rail. Top right: the ⚙ settings gear (Day / Night / Sunlight look, GPS, keep screen on) and the blue position box (lat/long,
-speed, heading, depth; tap it to start GPS). On a phone held upright the rail becomes a bottom bar. Buttons and text
+speed, heading, depth; tap it to start GPS, then to save this spot, follow the boat or head in). On a phone held upright the rail becomes a bottom bar. Buttons and text
 are biggest on a tablet in landscape.
 
 - **Search** finds anything: fish, layers, tools, map views, inlets and towns, reefs and wrecks by name, and your GPX

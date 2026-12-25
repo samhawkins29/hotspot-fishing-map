@@ -7,11 +7,13 @@
 #rail :focus-visible, .tools-menu :focus-visible { outline-offset: -3px; }
 
 /* A switch says both ways, so nobody has to guess what a plain row means */
-:is(#settings-menu, #tools-menu) .tm-item[aria-pressed="false"]::after {
+:is(#settings-menu, #tools-menu, #here-menu) .tm-item[aria-pressed="false"]::after {
   content: 'OFF'; margin-left: auto; padding: 2px 8px; border-radius: 99px; border: var(--border-w) solid var(--border-strong);
   color: var(--text-2); font-size: .8rem; font-weight: 700;
 }
 .tools-menu .tm-txt :is(small, help-note), .tools-menu .tm-hint, .theme-hint { font-size: .88rem; }
+#here-other { align-self: flex-start; min-height: var(--touch); padding: 0 12px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; cursor: pointer; }
+:is(#here-other[hidden], #here-inlets:empty) { display: none; }
 .tools-menu .tm-head { font-size: .85rem; }
 
 /* Long text: about 70 characters a line reads best */

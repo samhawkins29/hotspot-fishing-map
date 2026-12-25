@@ -33,6 +33,8 @@ const SHELL_FILES = [
   'css/app.css',
   'js/app.js',
   'js/a11y.js',
+  'js/back.js',
+  'js/resume.js',
   'js/rules-sheet.js',
   'css/screens.css',
   'css/layouts.css',

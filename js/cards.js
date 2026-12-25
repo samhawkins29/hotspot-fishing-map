@@ -79,12 +79,14 @@ export function initCards(opts) {
   // Nothing sits on top of Top spots or the route card: the ramp banner and the Views undo bar (bottom middle)
   // lift them up when they share a column, and in one column (phone, upright tablet) Top spots sits right above
   // the route card, never under it, so every title line stays in reach.
+  // the lists end under the position box, and under the Go To bar while it is up
+  const underTop = () => { const cs = getComputedStyle(document.documentElement); return Math.max(...['--top-h', '--goto-b'].map((v) => parseFloat(cs.getPropertyValue(v)) || 0)); };
   function liftAbove(card, below) {
     const r = card.getBoundingClientRect();
     let floor = Infinity;
     for (const o of below) if (r.left < o.right && o.left < r.right && r.bottom > o.top - 8) floor = Math.min(floor, o.top);
     if (floor === Infinity) return;
-    const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+    const topH = underTop();
     card.style.bottom = `${Math.round(window.innerHeight - floor + 8)}px`;
     const room = floor - 8 - topH - 8; // on a phone the list leaves at least half the screen for the map
     card.style.maxHeight = `${Math.max(60, Math.round(window.innerWidth < 700 ? Math.min(room, window.innerHeight * 0.42) : room))}px`;
@@ -98,7 +100,7 @@ export function initCards(opts) {
     const q = el('mob-quick')?.getBoundingClientRect();
     // phone: the open route leaves room for the Top spots line above it, and both stay under the red button
     if (oneColumn() && b && !b.hidden) {
-      const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+      const topH = underTop();
       const from = (q?.width ? q.bottom : topH) + 8 + (a && !a.hidden ? (a.querySelector('.ts-head') || a).offsetHeight + 24 : 0);
       const r = b.getBoundingClientRect();
       // too little left to read (the Go To bar is up): fold it to its title line
@@ -235,6 +237,8 @@ export function initCards(opts) {
     }).observe(el(TAP));
   }
 
+  // Go To started: you have picked your spot, so Top spots folds to its title line and stays that way until you open it
+  document.addEventListener('gotostart', () => { folded.delete('top'); if (topSpots()?.isOpen) topSpots().setOpen(false); });
   document.addEventListener('cardclose', restore); // X on the water temp box: Top spots opens again if the box folded it
   // You opened Top spots or the route card yourself
   document.addEventListener('cardopen', (e) => {

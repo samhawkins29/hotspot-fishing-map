@@ -4,13 +4,14 @@
 //
 // parseLatLon(text) -> { lat, lon } or null (pure; dev/spots-check.mjs)
 // spotsGPX(features) -> GPX text (pure)
-// initSpots(ctx) -> { open(), close(), openNew({ lon, lat, name }), openEdit(uid) }
-// ctx: { map, gpx, getMyPosition(), depthNow(lon, lat), goTo(spot), show(spot), beforeOpen(), toast(text) }
+// initSpots(ctx) -> { open(), close(), openNew({ lon, lat, name }), openEdit(uid), saveHere({ lon, lat, acc }) }
+// ctx: { map, gpx, getMyPosition(), depthNow(lon, lat), goTo(spot), show(spot), beforeOpen(), toast(text, { label, run }) }
 import { distanceNM, bearingDeg, formatLatLon } from './geo.js';
 
 const NOT_NAV = 'Fishing aid only. Not for navigation.';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MAX_NAME = 40;
+const ROUGH_M = 50; // GPS worse than this is said when a spot is saved with one tap
 const FIRST = 40; // rows drawn before "Show all" (an imported file can hold thousands)
 
 /**
@@ -205,6 +206,18 @@ export function initSpots(ctx) {
     ctx.show({ lon: at.lon, lat: at.lat, uid });
     ctx.toast(kept ? `Saved: ${name}` : `${name} is on the map, but this device would not store it. It will be gone when you close the app.`);
   }
+  /** Save where the boat is right away, with the next free name; the name can wait for a calm moment. */
+  async function saveHere(at) {
+    if (busy) return;
+    busy = true;
+    try {
+      await gpx.ready; // or a name already in the saved list could be given twice
+      const name = nextName(spots().map((f) => f.properties.name));
+      const { kept, uid } = await gpx.addSpot({ lon: at.lon, lat: at.lat }, { name });
+      const rough = at.acc > ROUGH_M ? ` GPS was only good to about ${Math.round((at.acc * 3.28084) / 50) * 50} ft.` : '';
+      ctx.toast(kept ? `Saved: ${name}.${rough}` : `${name} is on the map, but this device would not store it. It will be gone when you close the app.`, { label: 'Name it', run: () => openEdit(uid) });
+    } finally { busy = false; }
+  }
   function showErr() { const e = $('.sp-err'); e.textContent = err; e.hidden = !err; }
 
   function download() {
@@ -249,5 +262,5 @@ export function initSpots(ctx) {
     }
   });
 
-  return { open, close, openNew, openEdit };
+  return { open, close, openNew, openEdit, saveHere };
 }

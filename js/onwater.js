@@ -14,12 +14,20 @@ export function initOnWater(ctx) {
   const $ = (s) => document.querySelector(s);
 
   let toastEl = null, toastTimer = null;
-  function toast(text) {
+  // action: { label, run } adds a button, and the toast stays up longer
+  function toast(text, action = null) {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'onw-toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
     toastEl.textContent = text;
+    if (action) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = action.label;
+      b.addEventListener('click', () => { toastEl.hidden = true; action.run(); });
+      toastEl.append(b);
+    }
+    toastEl.classList.toggle('has-btn', !!action);
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 4000);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, action ? 8000 : 4000);
   }
 
   // A position right now for man overboard. If GPS was already on, a fix from the last few seconds will do;
@@ -85,5 +93,5 @@ export function initOnWater(ctx) {
     if (!(await showTour()) && !goTo.active) today.dailyBar();
   });
 
-  return { goTo, mob, share, today, toast, cardButtonsHTML, wireCardButtons };
+  return { goTo, mob, share, today, toast, getFreshPosition, cardButtonsHTML, wireCardButtons };
 }

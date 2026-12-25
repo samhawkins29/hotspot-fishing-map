@@ -41,7 +41,9 @@ import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML, windHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
-import { INLETS, pickedInlet, startBox } from './inlets.js';
+import { INLETS, nearInlets, pickedInlet, pickInlet, startBox, wayIn } from './inlets.js';
+import { initResume } from './resume.js';
+import { brg3 } from './goto.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
@@ -263,11 +265,15 @@ const emptyFC = { type: 'FeatureCollection', features: [] };
 // MapLibre needs an absolute glyph URL; build it by hand so the {tokens} stay unescaped.
 const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack}/{range}.pbf';
 
+const resume = initResume();
+// a shared link shows its own water
+const lastPlace = resume.start?.center && !/share=/.test(location.hash) ? { center: resume.start.center, zoom: resume.start.zoom } : null;
+
 const map = new maplibregl.Map({
   container: 'map',
-  ...(window.innerHeight > window.innerWidth * 1.15
+  ...(lastPlace || (window.innerHeight > window.innerWidth * 1.15
     ? { bounds: startBox(START_BOUNDS_UPRIGHT) || START_BOUNDS_UPRIGHT, fitBoundsOptions: { padding: { left: window.innerWidth >= 700 ? 90 : 0, right: 10, top: 10, bottom: 10 } } } // clear of the rail
-    : { bounds: startBox(START_BOUNDS) || START_BOUNDS }),
+    : { bounds: startBox(START_BOUNDS) || START_BOUNDS })),
   maxBounds: [[-100, 15], [-65, 40]],
   minZoom: 4,
   maxZoom: 17,
@@ -484,7 +490,7 @@ map.on('load', async () => {
     map, gpx, getMyPosition: () => myPosition, depthNow,
     beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(spots); },
     show: (p) => { const w = gpx.getWaypoints().find((x) => x.uid === p.uid); goToPlace({ lon: p.lon, lat: p.lat, zoom: 11, wpt: w }); },
-    toast: (t) => onWater?.toast(t),
+    toast: (t, action) => onWater?.toast(t, action),
   });
   tripSheets.push(spots);
   $('#tm-spots')?.addEventListener('click', () => spots.open());
@@ -530,7 +536,11 @@ map.on('load', async () => {
         };
       },
     });
-    hotspots.onChange(() => { route?.schedule(); syncQuick(); });
+    if (resume.start?.picked.length) { // the fish you had, before anything asks for scores
+      hotspots.setSelected(resume.start.picked).catch((e) => console.warn('last fish not scored', e));
+      if (!resume.start.fishOn) hotspots.item.setOn(false);
+    }
+    hotspots.onChange(() => { route?.schedule(); syncQuick(); resume.save(); });
     // water temp fades while fish hot spots show, so the two color scales don't blend together
     const dimSat = setDim;
     hotspots.onChange(dimSat); dimSat();
@@ -1258,7 +1268,7 @@ const fishRank = initFishRank({
   },
   onShow: (r) => ramps.showTrip(r),
 });
-document.addEventListener('inletchange', () => topSpots?.startChanged());
+document.addEventListener('inletchange', () => { topSpots?.startChanged(); resume.forgetMap(); });
 document.addEventListener('tripshown', () => topSpots?.listThisView());
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
@@ -1383,7 +1393,7 @@ initMapTabs({
   close: (id) => (id === 'maps-menu' ? closeMenus() : id === 'views-sheet' ? views.close() : togglePanel(id, false)),
 });
 const PANELS = { 'layers-panel': '#btn-layers', 'search-panel': '#btn-search' };
-const MENUS = { 'maps-menu': '#btn-maps', 'plan-menu': '#btn-plan', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings' };
+const MENUS = { 'maps-menu': '#btn-maps', 'plan-menu': '#btn-plan', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings', 'here-menu': '#gps-readout' };
 
 function togglePanel(id, force) {
   const el = document.getElementById(id);
@@ -1473,8 +1483,10 @@ function placeMenu(el, btn) {
   if (document.documentElement.dataset.layout.startsWith('phone')) return; // css/layouts.css: they sit on the bar
   const w = el.offsetWidth, h = el.offsetHeight;
   let left, top;
-  if (btn.id === 'btn-settings') {
+  if (btn.id === 'btn-settings' || btn.id === 'gps-readout') {
     left = Math.max(railW + 8, W - w - 8);
+    const q = btn.id === 'gps-readout' ? $('#mob-quick')?.getBoundingClientRect() : null; // on the water: beside the red button, never over it
+    if (q?.width && q.left - w - 8 >= railW + 8) left = q.left - w - 8;
     top = b.bottom + 8;
     el.style.maxHeight = `${Math.round(H - bottomH - top - 8)}px`; // it starts lower than the others: scroll, never run off the screen
   } else if (railW > 0) {
@@ -1487,7 +1499,7 @@ function placeMenu(el, btn) {
   el.style.left = `${Math.round(left)}px`;
   el.style.top = `${Math.round(top)}px`;
 }
-for (const [id, btn] of Object.entries(MENUS)) $(btn).addEventListener('click', () => toggleMenu(id));
+for (const [id, btn] of Object.entries(MENUS)) if (id !== 'here-menu') $(btn).addEventListener('click', () => toggleMenu(id)); // the position box: see Live GPS
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close-menu]')) closeMenus(); });
 // tapping the map or another button outside a menu closes it
 document.addEventListener('pointerdown', (e) => {
@@ -1805,8 +1817,41 @@ function releaseGPS(tag) {
 }
 const fixListeners = new Set();
 let lastMotion = { kn: null, hdg: null };
-// tapping the position box while GPS is off turns it on
-$('#gps-readout').addEventListener('click', () => { if (watchId === null) startGPS(); });
+// The position box: turns GPS on while it is off, else opens what you need where you are (#here-menu)
+const runText = (to) => (to.nm == null ? '' : `${to.nm.toFixed(1)} nm at ${brg3(to.brg)}`);
+function renderHeadIn(choose) {
+  const to = wayIn(myPosition, pickedInlet()), near = choose ? nearInlets(myPosition) : [];
+  $('#here-in-now').textContent = to ? `${[to.name, runText(to)].filter(Boolean).join(', ')}. Straight line: steer around land and shoals.` : 'Pick your inlet once, the app remembers it';
+  $('#here-other').hidden = !to || choose;
+  $('#here-inlets').innerHTML = !choose ? '' : near.length
+    ? near.map((x) => `<button type="button" class="tm-item" data-inlet="${esc(x.id)}"><span class="tm-txt">${esc(x.name)}<small>${esc(runText(x))}</small></span></button>`).join('')
+    : `<p class="tm-hint">${myPosition ? `No inlet we know within 100 nm.` : 'Waiting for GPS. Try again in a moment.'}</p>`;
+}
+function steerIn() {
+  const to = wayIn(myPosition, pickedInlet());
+  if (!to) { renderHeadIn(true); placeMenu($('#here-menu'), $('#gps-readout')); return; }
+  closeMenus();
+  onWater.goTo.start({ lon: to.lon, lat: to.lat, name: to.name });
+  onWater.toast('Straight line to the inlet: steer around land and shoals.');
+}
+$('#gps-readout').addEventListener('click', () => {
+  if (watchId === null) { startGPS(); return; }
+  renderHeadIn(false);
+  $('#here-follow').setAttribute('aria-pressed', String(follow));
+  toggleMenu('here-menu');
+});
+$('#here-save').addEventListener('click', async () => {
+  closeMenus();
+  const at = await onWater.getFreshPosition(8000);
+  if (at) spots?.saveHere(at); else onWater.toast('No GPS position right now, so nothing was saved. Try again in a moment.');
+});
+$('#here-follow').addEventListener('click', () => { closeMenus(); $('#btn-follow').click(); });
+$('#here-in').addEventListener('click', steerIn);
+$('#here-other').addEventListener('click', () => { renderHeadIn(true); placeMenu($('#here-menu'), $('#gps-readout')); });
+$('#here-inlets').addEventListener('click', (e) => {
+  const id = e.target.closest('[data-inlet]')?.dataset.inlet;
+  if (id) { pickInlet(id); steerIn(); }
+});
 $('#btn-follow').addEventListener('click', () => {
   follow = !follow;
   $('#btn-follow').setAttribute('aria-pressed', String(follow));
@@ -1815,8 +1860,9 @@ $('#btn-follow').addEventListener('click', () => {
   if (follow && watchId === null) { startGPS(); followStartedGPS = true; }
   if (follow && myPosition) map.easeTo({ center: [myPosition.lon, myPosition.lat], duration: 500 });
   if (follow) closeMenus();
+  resume.save();
 });
-map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); } });
+map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); resume.save(); } });
 
 let startFix = false; // GPS was just turned on: the next fix is the first
 function startGPS() {
@@ -1888,7 +1934,11 @@ function onFix(pos) {
   lastMotion = { kn, hdg: showHdg };
   for (const fn of fixListeners) { try { fn(myPosition); } catch (err) { console.error(err); } }
 }
-if (settings.gps) startGPS();
+if (settings.gps) {
+  startGPS();
+  if (resume.start?.follow) { follow = true; followStartedGPS = resume.start.followGPS; $('#btn-follow').setAttribute('aria-pressed', 'true'); syncQuick(); }
+}
+resume.watch({ map, read: () => ({ picked: hotspots?.selected, fishOn: hotspots?.item.on, follow, followGPS: followStartedGPS }) });
 
 // On the water (js/onwater.js): Today card, Go To, man overboard, anchor alarm, share by link, first-run tips
 onWater = initOnWater({

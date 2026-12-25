@@ -2,10 +2,12 @@
 // Modules only have to toggle `hidden`; this file does the rest:
 //   - a name and role for screen readers (its own aria-label, else its heading)
 //   - focus moves into it when it opens and goes back to the button that opened it when it closes
-//   - Escape closes the top one (its own ✕ button is pressed, so each module's clean-up runs)
+//   - Escape, and Back on Android (js/back.js), close the top one (its own ✕ button is pressed, so each module's clean-up runs)
 //   - Tab stays inside the two real dialogs (the start note and the tips)
 //   - page zoom: people can enlarge the sheets with two fingers; once nothing is open the page goes back to
 //     normal size, because two fingers on the map zoom the map and could not shrink the page again
+import { initBack } from './back.js';
+
 const BOX = '.sheet, .panel, .tools-menu';
 const shown = (e) => !!e && e.isConnected && !e.hidden && e.getClientRects().length > 0;
 const boxes = () => [...document.querySelectorAll(BOX)];
@@ -22,6 +24,15 @@ export function initA11y() {
   const openers = new Map(); // box -> the element that had focus when it opened
   let last = null;           // the control used last (a menu row is hidden by the time its sheet opens)
   const was = new WeakSet(); // boxes known to be open
+
+  /** Close the box on top. False when nothing is open. */
+  function closeTop() {
+    const top = openBoxes().sort((a, b) => (+getComputedStyle(a).zIndex || 0) - (+getComputedStyle(b).zIndex || 0)).pop();
+    top?.querySelector('.close-btn')?.click();
+    if (top) queue(); // Back used up its watcher: look again, also when the card stayed open
+    return !!top;
+  }
+  const back = initBack({ close: closeTop });
 
   function opened(box) {
     was.add(box);
@@ -52,9 +63,11 @@ export function initA11y() {
       const s = shown(b);
       if (s && !was.has(b)) opened(b); else if (!s && was.has(b)) closed(b);
     }
+    back.set(openBoxes().length > 0);
     if (!openBoxes().length && !document.querySelector('[aria-modal="true"]')) resetZoom();
   }
-  new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(check); } })
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+  new MutationObserver(queue)
     .observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: false });
 
   // enlarged by accident with nothing open (two fingers on the bar): back to normal once the fingers are off
@@ -67,8 +80,7 @@ export function initA11y() {
     const modal = [...document.querySelectorAll('[aria-modal="true"]')].filter(shown).pop();
     if (e.key === 'Escape') {
       if (modal) { modal.querySelector('[data-act="skip"]')?.click(); return; } // the start note needs an answer
-      const top = openBoxes().sort((a, b) => (+getComputedStyle(a).zIndex || 0) - (+getComputedStyle(b).zIndex || 0)).pop();
-      top?.querySelector('.close-btn')?.click();
+      if (closeTop()) e.preventDefault(); // or js/back.js would hear the same key and close a second one
     } else if (e.key === 'Tab' && modal) {
       const f = [...modal.querySelectorAll('button, a[href], input, select, summary')].filter(shown);
       const edge = e.shiftKey ? f[0] : f[f.length - 1];

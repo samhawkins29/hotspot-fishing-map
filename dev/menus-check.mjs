@@ -58,7 +58,8 @@ async function run(name, width, height, { tablet, full, pins, phone }) {
   }
 
   if (full) {
-    const rows = await page.evaluate(() => [...document.querySelectorAll('.tools-menu:not(#pin-menu) .tm-item')].map((b) => (b.querySelector('.tm-txt')?.firstChild?.textContent || b.textContent).trim().toLowerCase()).filter(Boolean));
+    // #here-menu (tap the position box) is a shortcut on purpose: its Follow me presses the Tools row (docs/MENUS.md)
+    const rows = await page.evaluate(() => [...document.querySelectorAll('.tools-menu:not(#pin-menu, #here-menu) .tm-item')].map((b) => (b.querySelector('.tm-txt')?.firstChild?.textContent || b.textContent).trim().toLowerCase()).filter(Boolean));
     const twice = rows.filter((r, i) => rows.indexOf(r) !== i);
     ok(rows.length > 25 && !twice.length, `every row has one home (${rows.length} rows) ${twice.join(', ')}`);
     // old pins: a row that moved keeps its pin, a row that left turns into what replaced it

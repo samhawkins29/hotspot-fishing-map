@@ -125,6 +125,12 @@ body:has(#info-sheet:not([hidden])) .td-bar, body.any-sheet .td-bar, body:has(.r
   background: var(--toast-bg); color: var(--toast-fg); border-radius: var(--radius); box-shadow: var(--shadow-2); font-weight: 600;
 }
 .onw-toast[hidden] { display: none; }
+.onw-toast.has-btn { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; width: max-content; }
+.onw-toast.has-btn[hidden] { display: none; }
+.onw-toast button {
+  flex: none; min-height: var(--touch-sm); padding: 0 16px; border: 2px solid currentColor; border-radius: var(--radius);
+  background: transparent; color: inherit; font: inherit; font-weight: 800; cursor: pointer;
+}
 
 /* ---- first-run tips ---- */
 .tour-wrap { position: fixed; inset: 0; z-index: 30; background: var(--scrim); }

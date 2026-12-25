@@ -13,6 +13,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 5:24 PM — Reopen where you left off, Back closes the card, and Head in from the blue box ([#169](https://github.com/samhawkins29/hotspot-fishing-map/pull/169))
+
+- **What:** (1) Reopen the app the same day and your fish, map and Follow me are back. A new day still opens calm on your inlet. (2) **Back** on Android closes the open card instead of
+  the app. (3) With GPS on, tap the **blue position box** for **Save this spot**, **Follow me** and **Head in**, which steers to your inlet. It asks for the inlet once and remembers it.
+  Top spots folds when Go To starts, so the bar no longer covers it. No score changes.
+- **Why:** Samuel (Dec 25, voice) asked for quality of life improvements and picked these three from a list of seven.
+- **Not tested:** a real Android Back swipe, the real tablet or a phone, or a moving boat. Head in is a straight line; it does not steer around land or shoals.
+
 ### 1:55 PM — A wreck with no charted depth no longer hides a known one beside it ([#168](https://github.com/samhawkins29/hotspot-fishing-map/pull/168))
 
 - **What:** When the first charted wreck, rock or obstruction near you has no depth on NOAA's chart, the card and the position box also name the shallowest one that does. Before, the card only said "1 more within 200 yards".
