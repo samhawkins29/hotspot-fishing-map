@@ -189,16 +189,18 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
       const missing = (u) => !saved.has(abs(u));
       // index files tell us which guides and inshore tiles exist
       const list = [...PACK_STATIC];
+      let depths = [];
       const idx = async (u, f) => { try { const r = await fetch(u); if (r.ok) list.push(...f(await r.json())); } catch { /* next time */ } };
       await idx('data/guides/index.json', (j) => (j.guides || []).map((g) => `data/guides/${g.file || g.id + '.json'}`));
       await idx('data/inshore/index.json', (j) => (j.tiles || []).map((t) => `data/inshore/${t.f}`));
-      await idx('data/bathy/index.json', (j) => [...(j.tiles || []), ...(j.safe || [])].map((t) => `data/bathy/${t.f}`));
+      await idx('data/bathy/index.json', (j) => (depths = [...(j.tiles || []), ...(j.safe || [])].map((t) => `data/bathy/${t.f}`)));
       await idx('data/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/relief/${f}`));
       const todo = [];
       for (const u of new Set(list)) if (force || missing(u)) todo.push(u);
       let ok = 0;
       await poolRun(todo, async (u) => { await satSaving; if (!force) await calm(); if (await fetchOK(u)) ok++; }, { parallel: 3 });
       await satSaving;
+      if (depths.length && ok === todo.length) await pruneDepths(depths);
       await updateAreas();
       await pruneSat(getManifest());
       return { tried: sat.tried + todo.length, ok: sat.ok + ok };
@@ -235,6 +237,13 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
         if (ok) for (const url of have) if (!want.has(url)) await c.delete(url);
       } catch { /* storage full or no signal: the older chart stays */ }
     }
+  }
+  // depth tiles get a new name when NOAA's chart changes: once all the new ones are saved, drop the old
+  async function pruneDepths(files) {
+    try {
+      const c = await caches.open('data-v1'), keep = new Set([...files, 'data/bathy/index.json'].map(abs));
+      for (const q of await c.keys()) { const u = q.url.split('?')[0]; if (u.startsWith(abs('data/bathy/')) && !keep.has(u)) await c.delete(q); }
+    } catch { /* tried again next time */ }
   }
   // drop satellite days the data job no longer lists (older than about a week)
   async function pruneSat(manifest) {
