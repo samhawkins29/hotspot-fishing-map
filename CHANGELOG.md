@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### The weather call fits your own boat
+### The weather call fits your own boat ([#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170))
 
 - **What:** **Plan > Weather and tides > Add your boat**: type the length and the height of the lowest side above the water. Go, Think twice and Stay in then use that boat's own limit, from a Coast Guard
   formula (length / 10 + lowest side), and Go sea limits the Coast Guard sets for its own and volunteer boats. Wave spacing now counts: steep waves are never a Go. A small craft advisory or worse still
