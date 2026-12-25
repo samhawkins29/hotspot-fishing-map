@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — Sharp chart: its note never covers the Man overboard button
+
+- **What:** On a phone with GPS on, "Chart loading…" and "Chart not saved for this spot and zoom" on the sharp chart now sit beside or under the **Man overboard** button, as they already did on the NOAA chart.
+- **Why:** A back-check found the note lying over the button's words. Taps still reached it, but in an emergency it has to be readable at a glance.
+
+### pending merge — Plan: Go to on every stop, days that are more fishing than running
+
+- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
+- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
+
 ## 2026-12-24
 
 ### 10:25 PM — Plan my trip says why red snapper isn't picked, and links to where you declare the trip ([#146](https://github.com/samhawkins29/hotspot-fishing-map/pull/146))
