@@ -16,12 +16,37 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** Southern flounder, croaker, black drum, sand seatrout, silver perch, spot, whiting, snook and bonefish get no hot spots past state waters (9 miles on the Gulf side, 3 on the Atlantic) in areas where boats out there don't catch them. Most of it was off southwest Florida. Nothing changes closer in, and no other fish changes. A new automatic check goes through every fish on every change and fails if one shows far offshore where boats and survey nets don't catch it.
 - **Why:** After cobia turned up in the St. Johns, Samuel asked where every fish really lives. The app knew which fish are bay fish, but the score never used it: croaker rated up to 82 far off southwest Florida, where 3 of 12,206 boats caught one. Details: [docs/SCORING.md](docs/SCORING.md#bay-and-beach-fish-far-offshore).
 
-### pending merge — Plan: Go to on every stop, days that are more fishing than running
-
-- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
-- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
-
 ## 2026-12-24
+
+### 10:36 PM — Project files back-checked, shorter rules, and a check that keeps them right ([#148](https://github.com/samhawkins29/hotspot-fishing-map/pull/148))
+
+- **What:** Nothing changes on the map. Every project page was compared with the app and about 30 wrong or outdated lines were fixed. `CLAUDE.md`, the rules
+  every change starts from, is less than half as long and says what to do before calling a change done: compare every fish with where it lives and with real catches, a guess
+  isn't proof, open the source, tell Samuel before scores change, before and after pictures for a new look. New: `docs/LESSONS.md` (what went wrong and the rule it left),
+  `docs/CHECKS.md`, `docs/FILES.md`, and `dev/docs-check.mjs`, which fails when a page names a file, menu or count that is no longer right.
+- **Why:** Samuel (Dec 24, voice): "back check and work with our markdown files and update our markdown files with our best new best practices."
+
+### 10:28 PM — Depth lines no longer claim more water than NOAA's chart ([#150](https://github.com/samhawkins29/hotspot-fishing-map/pull/150))
+
+- **What:** The 30 to 600 ft depth lines are redrawn. Wherever NOAA's most detailed chart is shallower than our survey squares, the line moves to the shallow side. Near the inlets, shallower chart depths on the deep side of the 30 ft line went from 9.1% to 0.9%, and of the 60 ft line from 6.9% to 1.5%.
+- **Why:** Found Dec 25 while making the new chart easy to read: off Mayport our 30 ft line ran through water NOAA's chart has at 22 ft. The lines were averaged and smoothed over a few hundred yards, which rounds off channel edges and shoals.
+
+### 10:25 PM — Plan my trip says why red snapper isn't picked, and links to where you declare the trip ([#146](https://github.com/samhawkins29/hotspot-fishing-map/pull/146))
+
+- **What:** A fish that is in season but left out of our picks now says why. **Red snapper** on the Atlantic side shows the last open day, that you must declare the trip with FWC before leaving the dock, a **Declare your trip** link and an **Add** button. The link is also on the red snapper card, on its stop in **My day**, in **Get ready** and in **Fishing rules**. Closed fish are folded under **Also not picked**, with the day they open.
+- **Why:** Samuel (Dec 24, voice), planning from St. Augustine: "Why doesn't it show red snapper?" and "if you just have to declare for it, it should tell the user and it should offer a link". The planner skipped any fish with special terms and never said so. The terms are from FWC's Atlantic red snapper page, read Dec 24.
+
+### 10:18 PM — The nautical chart fills in much faster when NOAA is slow ([#147](https://github.com/samhawkins29/hotspot-fishing-map/pull/147))
+
+- **What:** a chart piece that is late is asked for again after 2.5 seconds instead of waited for. At the spot in Samuel's phone picture (St. Johns River, zoomed in) the screen filled in 10 to 15 seconds in three tries; before, it was not full after 75. Still no stretched pictures, and pieces are still saved for offline. With GPS on, the "Chart loading…" note no longer sits on the corner of the **Man overboard** button on phones: it stands beside it, with large text too.
+- **Why:** Samuel (Dec 24, 8:52 PM): "Rendering is slow". NOAA's server left about 4 in 10 requests hanging for 42 seconds and answered the others almost at once, and the app waited for the hanging ones. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Chart pictures".
+
+### 10:05 PM — Our own sharp chart, as a second choice ([#135](https://github.com/samhawkins29/hotspot-fishing-map/pull/135))
+
+- **What:** **Maps > Sharp chart (new)**: a nautical chart the app draws itself from NOAA's chart data, for all of Florida. Lines and numbers stay sharp at every zoom, and more detail opens up as you go in. It is calmer to look at: soft blues for depth, thin zone outlines, red and green marks that look like the real buoys, with Day, Night and Sunlight looks. Three switches for less on screen (depth numbers, zones and rules, names and bottom type); dangers, buoys and lights always show. Tap anything to see in plain words what it is. Works offline and with Download this area. It updates itself from NOAA every week, after checking every buoy, danger and depth against NOAA's data. The **NOAA chart stays the default**. New `js/chart-sharp.js`, `js/chart-draw.js`, `js/chart-tilefiles.js`, `js/chart-explain.js`, `tools/chart/`, `.github/workflows/chart.yml`, `dev/sharp-chart-check.mjs`, [docs/SHARP-CHART.md](docs/SHARP-CHART.md). Replaces the test page of [#26](https://github.com/samhawkins29/hotspot-fishing-map/pull/26). SW v111-sharpchart-1.
+- **Easy to read:** NOAA's dangers, lights and buoys are drawn over our own reef and wreck dots, never under them. Depths and buoy numbers are bigger, and white marks are dimmed at night. On both charts, words like "Charted obstruction" are no longer written on the map: tap the dot.
+- **Offline:** a saved area is never spoiled by losing signal in the middle of a chart update, a spot that isn't saved says so on grey instead of looking like open water, a half-finished download says so, and downloading again only gets what is missing.
+- **Why:** Samuel (Dec 24): the nautical chart should be "almost like a GIS chart that can open and close and expand and be nice", with "no stretched pictures". NOAA's chart is a picture made on a slow server, so it can only be stretched or waited for.
 
 ### 9:57 PM — Picking a spot: one start, a list that stays put, names on the cards ([#145](https://github.com/samhawkins29/hotspot-fishing-map/pull/145))
 
@@ -84,6 +109,11 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** 165 checks from 110 captain tips, each compared with government catch records from the water it is about. 40 hold, 21 don't, 104 can't be judged. Captains know their seasons about twice as well as chance, but the app already matches them on most. Where they beat the app: tripletail off Canaveral in winter, sea bass, triggerfish, blackfin, gag, bonito, snook and redfish months. Round 2 checked the 91 seminar tips of #130 (17 could be tested, 29 checks: 10 hold, 4 don't, 15 can't be judged) and adds Keys mangrove snapper in winter to that list. 
 - **Months changed (Samuel's pick):** tripletail off Canaveral (now best November to January in the ocean, good in March, slow May to September; lagoon unchanged), black sea bass off Jacksonville (November to March), triggerfish off Jacksonville (September and October), blackfin in the Keys (August to October), gag off southwest Florida (November to March), bonito off southeast Florida (June to August) and southwest snook (July and August a little lower). Redfish were already right. Set on one half of the years and tested on the other, the new months beat the old ones for all seven. On 1990-2004, five held up; triggerfish is thin, and tripletail did best in spring back then, so winter being best is a pattern since 2005 and March and April were raised. Keys mangrove snapper is not changed. Round 3 tested five tournament captains' tips from #139 (10 checks: 1 holds, 3 don't, 6 can't be judged) and changed nothing. Method, tables and limits: [tools/captain_tests_2026_12/README.md](tools/captain_tests_2026_12/README.md).
 - **Why:** Samuel (Dec 24) asked whether captains' advice improves the numbers, using only the area each captain fishes. SW v111-captain-months-1.
+
+### 8:49 PM — Plan: Go to on every stop, days that are more fishing than running ([#141](https://github.com/samhawkins29/hotspot-fishing-map/pull/141))
+
+- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
+- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
 
@@ -633,6 +663,13 @@ Keep the last good satellite image (PR pending): when a NOAA download fails, eve
   port, line length, number of stops, and Reset to defaults. Defaults are unchanged; settings are saved on the device.
 - **Why:** The owner wanted to adjust the line (pattern, depth, start, stops) without cluttering the card, keeping the simple
   default view.
+
+### Season, sailfish and scamp fixes from a back-check (time not recorded, moved here from the README)
+
+- **Closed season note**: `data/closed-seasons.json` (read by `js/closed-seasons.js`) adds "Closed season now" to the card, with the dates, a release tip and "check the FWC Fish Rules app". Seeded with Atlantic gag, scamp, black, red and other shallow-water grouper (Jan 1–Apr 30), Atlantic amberjack (April) and Gulf gag outside its 2026 September season. The daily FWC rules check keeps the file current. `node dev/closed-seasons-check.mjs` tests it.
+- **Season only where the fish are caught**: fish caught in a region but hidden by a low season number were raised (researched values, or peak 0.5 occasional / 0.6 common from the regional species list). Yellowfin stays hidden off NE, east-central and southeast Florida. List of changes: `dev/backcheck-2026-12-19-season-changes.json`.
+- **Wahoo months**: NE and east-central Florida reworked from tournament timing, tagging and temperature preference: winter peak with January best; NE summer stays hidden.
+- **Sailfish**: water color 20% to 10%, temperature break 25% to 35%. **Scamp**: Atlantic spawning depth starts at about 140 ft (SAFMC: 130–210 ft); the Gulf keeps 190 ft.
 
 ### Project docs, this changelog and the fish knowledge base (reached main through #28 and #30; PR #20 closed)
 - **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE). Added

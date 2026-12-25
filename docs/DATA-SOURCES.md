@@ -8,6 +8,7 @@ because NOAA moves and drops services without notice. Region covered: Florida pl
 | Layer | Source | Endpoint | CORS | How it reaches the app |
 |---|---|---|---|---|
 | Nautical charts | NOAA Chart Display Service (WMS) | `gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer` | OK | Live from the browser, cached as viewed. Often slow; see "Chart pictures" in [OFFLINE.md](OFFLINE.md). The old `tileservice.charts.noaa.gov` is shut down. |
+| Sharp chart (drawn by the app) | NOAA ENC Direct to GIS, all six chart scales | `gis.charttools.noaa.gov/arcgis/rest/services/encdirect/enc_*/MapServer` | Built in CI | Weekly, `chart.yml` to the `chart-data` release; [SHARP-CHART.md](SHARP-CHART.md) |
 | Depths: grid, fine tiles, contours | NOAA BlueTopo (4-16 m, CC0), NCEI Coastal Relief Model 2023 where BlueTopo is empty or wrong, SRTM15+ over the Bahamas and the far southwest corner, all set to NOAA ENC chart soundings | BlueTopo `noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/`; relief model `gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer` (`Name LIKE 'crm_vol%_2023'`); soundings from ENC Direct (general, coastal, approach); SRTM15+ `coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus` | n/a | Prebuilt by `tools/fetch_bathy.py`, `tools/build_bathy.py`, `tools/apply_fine_depths.py`. See [DEPTHS.md](DEPTHS.md). |
 | Shaded relief | NOAA BlueTopo surveys that ended in 2000 or later (CC0, some CC BY 4.0), NOAA NCEI multibeam mosaic (3 arc-seconds) | BlueTopo as above; mosaic `gis.ngdc.noaa.gov/arcgis/rest/services/multibeam_mosaic/ImageServer` | n/a | Prebuilt by `tools/fetch_relief.py` and `tools/build_relief.py`. See [RELIEF.md](RELIEF.md). |
 | SST, latest | GOES-19 ABI-L2-SSTF (hourly, ~1 h lag) | `noaa-goes19.s3.amazonaws.com` | n/a | CI job |
@@ -39,8 +40,8 @@ because NOAA moves and drops services without notice. Region covered: Florida pl
 | Fishing piers (Plan > Fishing piers, since 2026-12-24, `data/piers.json`) | FWC Florida Fishing Pier Finder (640 public piers, jetties and bridges); status, prices and hours from city, county, state park and local pages; what anglers catch from NOAA MRIP interviews 2015-2025 | `services2.arcgis.com/z6TmTIyYXEYhuNM0/arcgis/rest/services/Fishing_Piers_Jetties_and_Bridges_Public/FeatureServer/0` | OK | Built by `tools/piers/build.py`, see [PIERS.md](PIERS.md) |
 | Currents, sea surface height | NOAA Global RTOFS ocean model (1/12°, one run a day, 8-day forecast), read in small pieces | S3 `noaa-nws-rtofs-pds`: `rtofs_glo_3dz_fHHH_6hrly_hvr_US_east.nc` (u, v at the surface) and `rtofs_glo_2ds_fHHH_diag.nc` (ssh). See [CURRENTS.md](CURRENTS.md) |
 | Weedlines (Sargassum) | USF Alternative Floating Algae Index (AFAI) 1-day, 0.015°, on NOAA AOML Atlantic OceanWatch ERDDAP (`noaa_aoml_atlantic_oceanwatch_AFAI_1D`; 3- and 7-day composites only as fallbacks) | `cwcgom.aoml.noaa.gov/erddap/griddap` | n/a (server side) | CI job `tools/fetch_sargassum.py`. Cloud gaps filled from up to 2 earlier days; if the newest day is still under 25% readable it walks back (up to 10 days) to the newest clear day, writes that day's image with `from_date`, and notes the cloudy newest day as `newest` so the app says "old image, too cloudy". The host is not on the Claude cloud session's network allowlist; check it through the Actions log. |
-| Wind and seas after day 5 (Today card, "More days") | NOAA GFS-Wave model, Atlantic 0.16 degree grid, 3-hourly to 384 h, 4 runs a day | `noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.YYYYMMDD/HH/wave/gridded/gfswave.tHHz.atlocn.0p16.fNNN.grib2` + `.idx` (byte ranges) | not needed (CI) | CI job `tools/fetch_outlook.py` → `data/sat/outlook_latest.json`; keeps the last good file. Computer model, not a forecaster's forecast. See `docs/ON-THE-WATER.md`. |
-| Marine forecast and alerts (Today card) | NOAA National Weather Service zone forecasts for every Florida coastal and offshore marine zone (AMZ/GMZ), zone outlines, active marine alerts | `api.weather.gov/zones/forecast/{zone}/forecast`, `/zones/coastal/{zone}`, `/zones?type=coastal&area=AM\|GM`, `/alerts/active?zone=...` | OK (but needs a User-Agent; not reachable from the Claude cloud sandbox) | CI job `tools/fetch_forecast.py` → `data/sat/forecast_latest.json` every 2 h; generic User-Agent; keeps the last good file when NWS fails. Parsed in the app by `js/forecast.js`. See `docs/ON-THE-WATER.md`. |
+| Wind and seas after day 5 (Plan > Weather and tides, "More days") | NOAA GFS-Wave model, Atlantic 0.16 degree grid, 3-hourly to 384 h, 4 runs a day | `noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.YYYYMMDD/HH/wave/gridded/gfswave.tHHz.atlocn.0p16.fNNN.grib2` + `.idx` (byte ranges) | not needed (CI) | CI job `tools/fetch_outlook.py` → `data/sat/outlook_latest.json`; keeps the last good file. Computer model, not a forecaster's forecast. See `docs/ON-THE-WATER.md`. |
+| Marine forecast and alerts (Plan > Weather and tides) | NOAA National Weather Service zone forecasts for every Florida coastal and offshore marine zone (AMZ/GMZ), zone outlines, active marine alerts | `api.weather.gov/zones/forecast/{zone}/forecast`, `/zones/coastal/{zone}`, `/zones?type=coastal&area=AM\|GM`, `/alerts/active?zone=...` | OK (but needs a User-Agent) | CI job `tools/fetch_forecast.py` → `data/sat/forecast_latest.json` on every data run; generic User-Agent; keeps the last good file when NWS fails. Parsed in the app by `js/forecast.js`. See `docs/ON-THE-WATER.md`. |
 | Rules reminder | FWC, NOAA Fisheries, SAFMC, GMFMC, HMS links | — | — | `data/regulations.json` and `regulations_reminder` in `data/hotspot-rules.json` |
 | Size, bag and season rules | FWC species pages (`myfwc.com/fishing/saltwater/recreational/<page>/`), NOAA South Atlantic and Gulf seasonal-closure tables, FWC executive orders, NOAA Fishery Bulletins; watched only: eCFR 50 CFR 622/635 change dates, Federal Register, NOAA HMS compliance guide | see `docs/FISH-RULES.md` | n/a (server side) | Daily job `.github/workflows/fish-rules.yml` → `data/fish-rules.json` |
 
@@ -81,7 +82,7 @@ Pages source must be set to **GitHub Actions** in the repo settings.
 ## Structure database
 
 Built outside the app (project files `structures/`, scripts included) and copied in as `data/structures.json`.
-v2 (2026-12-18): 10,741 points (artificial reef, wreck, obstruction, natural bottom) with `structure_type`, `depth_ft`,
+v2 (2026-12-18), 11,484 points since the exact survey spots below were added (artificial reef, wreck, obstruction, natural bottom) with `structure_type`, `depth_ft`,
 confidence, material, history, and `regulated_areas` / `regulation_note` for points inside one of 103 official closed or
 regulated areas. 20,096 hard bottom polygons. Survey station positions are rounded to ~1 km by the publisher.
 
@@ -119,12 +120,11 @@ zero trust and are graded by `tools/grade_tips.py` into `data/tip-grades.json`. 
 - divespots.com: their terms forbid republishing; removed in v2, do not re-add.
 - The owner's own ActiveCaptain waypoints are fine once exported to GPX and uploaded by the owner.
 
-## Blocked or missing (as of 2026-12-18)
+## Blocked or missing
 
-- NCEI Coastal Relief Model THREDDS (`www.ngdc.noaa.gov`, `www.ncei.noaa.gov`) times out; the chart-sounding correction
-  stands in for it. Rebuild with CRM when it answers (adds St Johns, ICW and lagoon depths).
+- NCEI Coastal Relief Model THREDDS timed out in December; the same model is read from the `DEM_all` image service instead (Depths row above).
 - AWOIS wreck names/history: service stopped, no working download found.
-- NOAA angler survey (MRIP) interviews: open since 2026-12-24 at `apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/` (public domain, no key). Built by `tools/angler_survey_2026_12/build.py`; used for text on the fish cards, not scored. The query tool itself was not used.
+- NOAA angler survey (MRIP) interviews: open since 2026-12-24 at `apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/` (public domain, no key). Built by `tools/angler_survey_2026_12/build.py`; used for text on the fish cards and, since 2026-12-24, to correct season values that feed the score ([FISH-GUIDE.md](FISH-GUIDE.md#seasons-from-the-angler-survey)). The query tool itself was not used.
 - `geodata.myfwc.com` and `www.arcgis.com`: blocked from the build environment; use `gis.myfwc.com` services.
 - CoastWatch drops datasets intermittently; the job tries alternates and keeps the last good copy.
 - Dec 18-21 2026: `coastwatch.noaa.gov/erddap` was up but listed **no datasets** (every ID 404). The STAR THREDDS
@@ -138,7 +138,7 @@ zero trust and are graded by `tools/grade_tips.py` into `data/tip-grades.json`. 
 
 ## Trip prep tackle notes
 
-`data/tackle.json` (Plan > Trip prep) cites its sources per rig, setup and fish: FWC gear rules, shark, fish
+`data/tackle.json` (Plan > Plan my trip) cites its sources per rig, setup and fish: FWC gear rules, shark, fish
 handling and fishing basics pages; FWC-FWRI snook release and Boca Grande tarpon gear notes; UF/IFAS notes;
 Florida Sportsman and In The Spread how-to articles (read 2026-12-20); project research files. Facts only, in our own
 words. No FishTrack, Navionics or divespots content. Details: [TRIP-PREP.md](TRIP-PREP.md).

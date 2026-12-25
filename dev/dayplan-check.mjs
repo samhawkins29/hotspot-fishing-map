@@ -1,4 +1,4 @@
-// Day planner checks (Tools > Trip prep, "My day"): node dev/dayplan-check.mjs
+// Day planner checks (Plan > Plan my trip, "My day"): node dev/dayplan-check.mjs
 // Order, hours, miles, range, forecast for the date, closures, and that every line of data/slow-bite.json is sourced.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

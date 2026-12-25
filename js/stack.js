@@ -5,7 +5,7 @@
 
 export const STACK = [
   // the map itself
-  ['base', ['bg', 'base-s2', 'base-naip', 'base-today', 'chart-under', 'chart', 'land-road-casing', 'land-road']],
+  ['base', ['bg', 'base-s2', 'base-naip', 'base-today', 'chart-under', 'chart-hole', 'chart', 'land-road-casing', 'land-road']],
   // full-color pictures of the water or the bottom: only one shows at a time (PICTURES)
   ['pictures', ['depthshade', 'sat-chl', 'sat-sst', 'bottom-temp', 'sat-gaps']],
   // shading with no color of its own, so it can lie over any picture
@@ -36,13 +36,19 @@ export const STACK = [
 const ORDER = STACK.flatMap(([, ids]) => ids);
 const RANK = new Map(ORDER.map((id, i) => [id, i]));
 const UNLISTED = RANK.get('onw-anchor-fill') - 0.5;
-const rank = (id) => RANK.get(id) ?? UNLISTED;
+// the sharp chart (js/chart-draw.js) has many layers, already in order: its shading sits where the NOAA chart does, its lines,
+// marks and words above the color layers, so a buoy or a wreck is never buried under water temperature or hot spots
+const RUNS = [['enc-', RANK.get('chart') + 0.5], ['encm-', RANK.get('contours-minor') - 0.5]];
+// its dangers, lights and buoys go over our own reef and wreck dots, or the dot would hide the mark that keeps you safe
+const OVER_DOTS = new Set(['encm-danger', 'encm-light', 'encm-buoy']);
+const run = (id) => (OVER_DOTS.has(id) ? RANK.get('structures-label') + 0.5 : RUNS.find(([start]) => id.startsWith(start))?.[1]);
+const rank = (id) => RANK.get(id) ?? run(id) ?? UNLISTED;
 
 /** Layer ids in the order they should be drawn. */
 export const sortStack = (ids) => ids.map((id, i) => [id, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([id]) => id);
 
 /** Ids that have no place in the list yet. */
-export const unlisted = (ids) => ids.filter((id) => !RANK.has(id));
+export const unlisted = (ids) => ids.filter((id) => !RANK.has(id) && !run(id));
 
 /** Move any layer that is out of place. */
 export function tidyStack(map) {

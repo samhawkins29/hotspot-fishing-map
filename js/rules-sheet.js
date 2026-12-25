@@ -3,7 +3,7 @@
 // Limits come only from data/fish-rules.json (js/fishrules.js). The confirm line always shows, never folded.
 //
 // initRulesSheet({ fetchJSON, species(), water(), onMap() }) -> { open() }
-import { fishRulesReady, fishRulesData, rulesBlock, rulesNotices, disclaimerHTML } from './fishrules.js';
+import { fishRulesReady, fishRulesData, rulesBlock, rulesNotices, termsNow, termsLinks, disclaimerHTML } from './fishrules.js';
 import { moreHTML } from './more.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,6 +19,10 @@ export function initRulesSheet({ fetchJSON, species, water, onMap }) {
   function fishBlock() {
     const out = body.querySelector('#rules-fish-out');
     out.innerHTML = picked ? rulesBlock(picked, water()) : '';
+    // in view, because it has a deadline and a step to do; the picked fish's own rules already say it
+    const names = new Map(species().map((s) => [s.id, s.name]));
+    body.querySelector('#rules-first').innerHTML = termsNow().filter((t) => names.has(t.id) && !(t.id === picked && out.querySelector('.fr-do')))
+      .map((t) => `<p class="hs-warn"><b>${esc(names.get(t.id))}${t.coast ? `, ${t.coast}` : ''}:</b> open${t.until ? ` through ${esc(t.until)}` : ''}, but ${esc(t.short[0].toLowerCase() + t.short.slice(1))} ${termsLinks(t, { only: true })}</p>`).join('');
     body.querySelector('#rules-short').hidden = !!picked; // the fish's own rules end with the same line
   }
   // the fish list comes with the hot spots, which can load after this sheet is opened on a slow start
@@ -44,7 +48,8 @@ export function initRulesSheet({ fetchJSON, species, water, onMap }) {
     const newsList = (a) => `<ul class="rl-news">${a.map((n) => `<li>${linkRow({ url: n.url, label: n.t })}</li>`).join('')}</ul>`;
     body.innerHTML = `${list.length ? `<label class="gd-pick-lbl" for="rules-fish">Can I keep it? Pick your fish
         <select id="rules-fish" class="gd-select"><option value="">Choose a fish</option>${list.map((s) => `<option value="${esc(s.id)}"${s.id === picked ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
-      <div id="rules-fish-out" aria-live="polite"></div>` : '<div id="rules-fish-out"></div>'}
+      <div id="rules-first"></div>
+      <div id="rules-fish-out" aria-live="polite"></div>` : '<div id="rules-first"></div><div id="rules-fish-out"></div>'}
       <p class="warn" id="rules-short">${esc(r.short)}</p>
       <h3>Which rules apply</h3>
       <ul class="rl-where">${r.where.map((x) => `<li>${txt(x)}</li>`).join('')}</ul>

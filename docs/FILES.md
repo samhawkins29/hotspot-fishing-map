@@ -1,0 +1,327 @@
+# Files
+
+What every file and folder is. One line per file, so pull requests don't clash: add yours in the group it fits.
+`node dev/docs-check.mjs` fails if one is missing. The top of each file says more. Checks are in [CHECKS.md](CHECKS.md).
+
+At the top of the repo: `index.html` and `sw.js` (the app page and the service worker), `terms.html`, `privacy.html`, `manifest.webmanifest`, `icons/`,
+`store/` (Play store icon and files for the samhawkins29.github.io repo, [STORE.md](STORE.md)), `vendor/` (MapLibre GL JS and fonts).
+
+## The app: `js/`
+
+### Map and layers
+
+- `js/app.js`: starts everything; the map, the Layers list, tap-to-read
+- `js/map-ready.js`: adds layers without waiting for the NOAA chart
+- `js/chart-tiles.js`: chart picture size, asks again for missing pieces, never stretches one
+- `js/chart-sharp.js`: the sharp chart, on and off and taps ([SHARP-CHART.md](SHARP-CHART.md))
+- `js/chart-draw.js`: how the sharp chart looks
+- `js/chart-tilefiles.js`: where its tiles come from
+- `js/chart-explain.js`: what chart features mean, in plain words
+- `js/basemap.js`: Maps button: chart, satellite photo, today's pass
+- `js/stack.js`: drawing order of every layer, one picture at a time
+- `js/calm.js`: calm start, turns old layer switches off once
+- `js/views.js`: map views, one-tap setups and saved ones
+- `js/restore.js`: tools and views put back what they turned on
+- `js/panel.js`: the searchable list of layers and fish
+- `js/raster.js`: draws data grids so they line up with the chart
+- `js/watermask.js`: clips color layers to the water
+- `js/geo.js`: coordinates and nautical math
+- `js/satellite.js`: water temperature, water color, weed
+- `js/gapmap.js`: cloud gaps and their age
+- `js/breaks.js`: temperature breaks
+- `js/ledge.js`: finds the shelf-edge ledge
+- `js/gulfstream.js`: Gulf Stream layer
+- `js/ocean.js`: Currents and Sea surface height
+- `js/bottomtemp.js`: bottom temperature
+- `js/depth.js`: the half-mile depth grid
+- `js/bathy.js`: fine depths and the Bottom depth layer
+- `js/relief.js`: shaded relief
+- `js/cobia-run.js`: cobia beach run band
+- `js/closed-areas.js`: closed areas, drawn and scored zero
+
+### Scores and fish
+
+- `js/hotspot-engine.js`: the scoring math, no page
+- `js/hotspot-worker.js`: runs the scoring over Florida in the background
+- `js/hotspots.js`: draws the hot spots and their reasons
+- `js/inshore-model.js`: inshore scoring, shared by the card and the worker
+- `js/inshore.js`: inshore layer and card
+- `js/modifiers.js`: cold snap, red tide, upwelling and other written extras
+- `js/survey.js`: survey catches in the reef fish score
+- `js/close-calls.js`: within 3 points the shorter run goes first
+- `js/topspots.js`: Top spots list
+- `js/fishrank.js`: Fish to target now, the sheet
+- `js/fishrank-engine.js`: Fish to target now, the ranking
+- `js/fishcard.js`: the fish part of the tap card
+- `js/fishguide.js`: where, when and what to look for on the fish card
+- `js/foodweb.js`: what fish eat, bait now
+- `js/fishrules.js`: size, bag and season block
+- `js/closed-seasons.js`: closed-season note on the card
+- `js/conditions.js`: buoy, tide and moon notes on the card
+
+### Planning
+
+- `js/tripprep.js`: Plan my trip, steps 1 and 3
+- `js/tripprep-engine.js`: builds the gear rundown
+- `js/dayplan.js`: Plan my trip, step 2, My day
+- `js/dayplan-engine.js`: order, hours and miles of the day
+- `js/boat.js`: cruising speed and range check
+- `js/longtrip.js`: Long trip page
+- `js/longtrip-engine.js`: its fuel math
+- `js/ramps.js`: Best ramp, the sheet
+- `js/ramps-engine.js`: Best ramp, the ranking
+- `js/piers.js`: Fishing piers
+- `js/guides.js`: Guides
+- `js/rigs.js`: Rigs
+- `js/rig-art.js`: tappable rig drawings and sizes
+- `js/rig-premium.js`: Everyday / Premium switch
+- `js/floatplan.js`: Float plan
+- `js/checklist.js`: Boat checklist
+- `js/inlets.js`: Florida inlets, and the one you picked
+- `js/tidetable.js`: Tides and solunar
+- `js/solunar.js`: sun, moon and solunar math
+- `js/moon.js`: moon phase and notes
+
+### On the water
+
+- `js/onwater.js`: ties the on-the-water tools together
+- `js/today.js`: Weather and tides, and the daily line
+- `js/forecast.js`: reads the marine forecast and makes the go / no-go call
+- `js/goto.js`: Go To
+- `js/mob.js`: man overboard and anchor alarm
+- `js/beep.js`: alarm sounds
+- `js/route.js`: trolling route, the card and the line
+- `js/route-plan.js`: trolling route, the planner
+- `js/measure.js`: Measure distance
+- `js/catchlog.js`: Fish on! and My catches
+- `js/spots.js`: My spots
+- `js/gpx.js`: stored waypoints and GPX files
+- `js/share.js`: share a spot or route by link
+
+### Screens
+
+- `js/rail.js`: the bar, pins and Search
+- `js/cards.js`: which cards may share the screen
+- `js/more.js`: the one "See more" fold
+- `js/a11y.js`: names, focus, Escape and zoom for every sheet
+- `js/notes.js`: Helpful notes switch and the "!" button
+- `js/refresh.js`: round-arrow refresh button and the "Updated" line
+- `js/icons.js`: line icons
+- `js/theme.js`: Day, Night and Sunlight
+- `js/theme-boot.js`: opens in the right look with no flash
+- `js/map-theme.js`: map colors for each look
+- `js/sun.js`: is it night here, for Auto Night
+- `js/safety.js`: the "I agree" note
+- `js/tour.js`: first-run tips
+- `js/rules-sheet.js`: Tools > Fishing rules
+- `js/offline.js`: Download this area, offline pack, Offline badge
+- `js/install.js`: Install the app
+
+## Styles: `css/`
+
+- `css/theme.css`: every color, for each look. Colors go nowhere else
+- `css/app.css`: the base styles
+- `css/rail.css`: the bar and menus, and at its end the button and text sizes for each screen
+- `css/screens.css`: loaded last: switches say OFF, large text, small screens
+- `css/panel.css`: Layers and Search
+- `css/hotspots.css`: fish and spot cards
+- `css/topspots.css`: Top spots
+- `css/route.css`: trolling route card
+- `css/satellite.css`: satellite label, legend and dates
+- `css/tripprep.css`: Plan my trip
+- `css/trip.css`: boat checklist and float plan
+- `css/longtrip.css`: Long trip
+- `css/piers.css`: Fishing piers
+- `css/tides.css`: Tides and solunar
+- `css/guides.css`: Guides
+- `css/rig-art.css`: rig drawings
+- `css/onwater.css`: Weather and tides, Go To, man overboard, anchor
+- `css/catchlog.css`: Fish on!
+- `css/offline.css`: Download this area
+
+## Data: `data/`
+
+"Built" files come from a tool: change the tool or its input, not the file. `data/sat/` is built when the site is published and is not in the repo.
+
+### Scoring and fish (kept by hand unless it says built)
+
+- `data/hotspot-rules.json`: **source of truth** for scoring 105 fish
+- `data/inshore-rules.json`: inshore scoring, 16 fish
+- `data/fish-guide.json`: the lines on the fish cards, every one sourced
+- `data/food-web.json`: who eats what, where and when
+- `data/slow-bite.json`: when to move and best hours, every line sourced
+- `data/closed-areas.json`: where fishing is closed
+- `data/closed-seasons.json`: closed-season notes
+- `data/regulations.json`: rules reminder words and links, no limits
+- `data/fish-rules.json`: size, bag and season limits, built by the daily job. Never edit
+- `data/source-reviews.json`: every source, what kind it is, how much we read
+- `data/value-sources.json`: which source backs which scored value
+- `data/source-match.json`: how a study from elsewhere compares with our water
+- `data/source-grades.json`: built, a grade for each source
+- `data/florida-waters.json`: built, our water temperatures by month
+- `data/reef-survey.json`: built, survey catches per cell
+- `data/salinity-zones.json`: built, fresh, mixed and salty water in bays and rivers
+- `data/fish-waters.json`: built, bay and beach fish not scored past state waters, by area, and why
+- `data/reef-fill.json`: built, points on mapped reef
+- `data/angler-odds.json`: built, how often boats after a fish caught one
+- `data/expert-tips.json`: captain tips
+- `data/community-tips.json`: forum, club and store tips
+- `data/tip-grades.json`: built, a grade for every tip
+
+### Map
+
+- `data/structures.json`: reefs, wrecks and natural bottom
+- `data/structure_types.json`: names for the structure types
+- `data/hardbottom.json`: mapped reef and hard bottom
+- `data/reef_zones.json`: fish havens
+- `data/old-grounds.json`: built, the 1963 fishing grounds
+- `data/depth.bin`: built, half-mile depth grid
+- `data/depth.json`: built, its size and place
+- `data/bathy/`: built, fine depth tiles
+- `data/relief/`: built, shaded relief pictures
+- `data/contours.json`: built, depth lines
+- `data/land.json`: built, roads and towns
+- `data/water/`: built, water outline
+- `data/inshore/`: built, inshore habitat tiles
+- `data/cobia-run.json`: cobia band by area and month
+- `data/cobia-run.png`: built, the band
+- `data/sample-waypoints.gpx`: a GPX file to test with
+
+### Planning
+
+- `data/tackle.json`: rods, rigs and bait for every fish
+- `data/rigbook.json`: rigs copied from the Rig Book
+- `data/rig-parts.json`: what each rig part is and why
+- `data/rig-premium.json`: premium parts, sizes and brands
+- `data/rig-sizing.json`: swivel and crimp charts from the Rig Book
+- `data/rig-knots.json`: how-to-tie drawings from the Rig Book
+- `data/guides/`: one file per how-to guide, and the list
+- `data/ramps.json`: built, boat ramps
+- `data/ramps-sea.bin`: built, distances by water
+- `data/ramp-extras.json`: washdowns, closures and fixes by hand
+- `data/ramp-barriers.json`: water a ramp route must not use
+- `data/piers.json`: built, fishing piers
+- `data/long-trip.json`: long trip page, every line sourced
+
+## Tools: `tools/`
+
+### Run by GitHub
+
+- `tools/fetch_satellite.py`: water temperature and color
+- `tools/sst_breaks.py`: temperature breaks
+- `tools/gulf_stream.py`: Gulf Stream band
+- `tools/gulf_stream_gap.py`: Gulf Stream from the ocean model when the satellite currents lose it
+- `tools/fetch_sargassum.py`: weedlines
+- `tools/fetch_red_tide.py`: red tide samples
+- `tools/fetch_wind.py`: buoys
+- `tools/fetch_tides.py`: tide predictions
+- `tools/fetch_forecast.py`: NWS marine forecast and warnings
+- `tools/fetch_outlook.py`: wave model after day 5
+- `tools/rtofs.py`: reads NOAA's ocean model
+- `tools/fetch_ocean.py`: currents and sea height
+- `tools/fetch_bottom_temp.py`: bottom temperature
+- `tools/pull_previous_sat.py`: keeps the last good file when a source fails
+- `tools/needs_update.py`: is there anything new to publish
+- `tools/data_clock.py`: starts updates on time
+- `tools/stamp_sw.py`: version code for app updates
+- `tools/check_feeds.py`: feed alarm
+- `tools/data_files.py`: fingerprints of the data files, so the app downloads only what changed
+- `tools/chart/`: builds and checks the sharp chart from NOAA's data (`data/chart/`, not kept in the repo)
+- `tools/fetch_fish_rules.py`: daily rules job
+- `tools/fishrules_fwc.py`: reads FWC pages
+- `tools/fishrules_season.py`: open or closed from season text
+- `tools/fishrules_map.py`: which FWC block belongs to which fish
+- `tools/test_fishrules_season.py`: test of the season reader
+
+### Run by hand after a change
+
+- `tools/build_species_docs.py`: rebuilds the fish files
+- `tools/fish_card.py`: the shared sections in them
+- `tools/check_fish_files.py`: are they alike and up to date
+- `tools/grade_sources.py`: source grades
+- `tools/grade_long_trip.py`: grades on the long trip page
+- `tools/grade_tips.py`: tip grades
+- `tools/build_fish_guide.py`: source names and grades in the fish guide
+- `tools/build_slow_bite.py`: the same for the slow-bite lines
+- `tools/check_expert_tips.py`: checks captain tips
+- `tools/check_community_tips.py`: checks forum, club and store tips
+- `tools/import_rigbook.py`: copies rigs from the Rig Book
+- `tools/merge_catches.py`: merges catch logs and tests them against the scores
+
+### Rebuild map data
+
+- `tools/fetch_bathy.py`: downloads depths
+- `tools/build_bathy.py`: builds the depth files
+- `tools/apply_fine_depths.py`: depths of reefs and wrecks
+- `tools/build_contours.py`: depth lines, held to NOAA's chart
+- `tools/bathy.py`: reads the finished depths
+- `tools/fetch_chart_soundings.py`: chart soundings
+- `tools/fetch_relief.py`: downloads relief surveys
+- `tools/build_relief.py`: draws shaded relief
+- `tools/build_land.py`: roads and towns
+- `tools/water_fetch.sh`: downloads the water outline
+- `tools/build_water_mask.py`: builds it
+- `tools/build_inshore.py`: inshore tiles
+- `tools/inshore_fetch/`: downloads for them
+- `tools/inshore_patches/`: fixes to chart coding
+- `tools/build_ramps.py`: boat ramps
+- `tools/build_cobia_run.py`: cobia band
+- `tools/piers/`: piers. `notes.json` there is kept by hand
+- `tools/florida_waters.py`: our water temperatures
+- `tools/build_store_assets.py`: app icons
+
+### Research rounds: tests and builds that can be run again
+
+- `tools/angler_odds_2026_12/`: builds the angler odds
+- `tools/angler_survey_2026_12/`: best months, sizes and seasons from dockside interviews
+- `tools/assessment_papers_2026_12/`: spawning months
+- `tools/billfish_2026_12/`: sailfish and marlin, tested on observer sets
+- `tools/bottom_temp_2026_12/`: how good the bottom temperature is
+- `tools/advice_check_2026_12/`: Dec 25 re-read of the sourced fish advice, what was wrong and why (applied once)
+- `tools/captain_tests_2026_12/`: captains' claims tested on real catches
+- `tools/salinity_2026_12/`: builds `data/salinity-zones.json`
+- `tools/fish_waters_2026_12/`: builds `data/fish-waters.json` from dock interviews and trawl nets
+- `tools/catch_records_2026_12/`: catches by month, longliners and lagoon nets
+- `tools/food_web_2026_12/`: builds the survey catches
+- `tools/gulf_reef_2026_12/`: Gulf cameras and reef fish depths
+- `tools/old_grounds_1963/`: builds the 1963 grounds
+- `tools/reef_fill_2026_12/`: builds the reef points
+- `tools/reef_survey_2026_12/`: reef fish depths against survey catches
+- `tools/regional_lists_2026_12_21/`: which fish are common, occasional or rare where
+- `tools/swordfish_2026_12/`: swordfish rules from longline catches
+- `tools/trap_sizes_2026_12/`: fish size by depth
+- `tools/university_2026_12/`: changes from university studies
+- `tools/yellowfin_2026_12/`: yellowfin catches off Canaveral
+- `tools/content_fixes_2026_12_21.py`: Dec 21 fixes: hides four bad structures, drops a duplicate ramp
+
+### Applied once: kept as a record, do not run again
+
+- `tools/add_wfs_hardbottom.py`: Gulf live bottom
+- `tools/captain_seminars_2026_12/`: tips from 22 seminars
+- `tools/captain_videos_2026_12/`: tips from 18 captain videos
+- `tools/exact_reefs_2026_12/`: exact reef survey spots off east Florida
+- `tools/genoun_seminars_2026_12/`: tips and rigs from nine Capt. Mike Genoun videos
+- `tools/jax_inshore_2026_12/`: northeast Florida inshore tune-up
+- `tools/podcast_winners_2026_12/`: tips from tournament winners
+- `tools/rig_art_2026_12/`: rig drawings
+- `tools/rig_sets_2026_12/`: the Dec 23 rigs
+- `tools/science_2026_12/`: the Dec 18 science round
+- `tools/tackle_2026_12/`: the first tackle file
+
+## Jobs: `.github/workflows/`
+
+- `.github/workflows/pages.yml`: builds the satellite data when NOAA has a new hour, and publishes the site
+- `.github/workflows/data-clock.yml`: starts that on time
+- `.github/workflows/chart.yml`: weekly, rebuilds the sharp chart and keeps it on the chart-data release
+- `.github/workflows/checks.yml`: checks on every pull request
+- `.github/workflows/feed-alarm.yml`: twice a day, opens an issue while a data feed is overdue
+- `.github/workflows/fish-rules.yml`: daily FWC and NOAA rules check, opens an issue on changes
+
+## Test pages and samples: `dev/`
+
+- `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
+- `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
+- `dev/reef-survey/`: survey catches packed for the checks
+- `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses
+- `dev/contours-soundings.json`: NOAA chart depths left out of the depth lines, to test them
+- `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19

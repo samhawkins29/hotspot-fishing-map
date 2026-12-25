@@ -1407,8 +1407,23 @@
       }
      ],
      "terms": {
-      "text": "Atlantic side: only on a trip you declared in FWC's Atlantic Red Snapper Reporting System before leaving the dock, with a copy of the Exempted Fishing Permit aboard. If you did not declare the trip, you may not keep red snapper.",
-      "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/"
+      "text": "Atlantic side: only on a trip you declared in FWC's Atlantic Red Snapper Reporting System before leaving the dock. Everyone 16 and older declares, except paying customers on a charter. Private anglers also need a saltwater license and the free State Reef Fish Angler sign-up, unless exempt. Carry a copy of the Exempted Fishing Permit. Reporting your catch afterward is asked for, not required. If you did not declare the trip, you may not keep red snapper.",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/",
+      "short": "Only if you declare the trip with FWC before you leave the dock.",
+      "links": [
+       {
+        "label": "Declare your trip",
+        "url": "https://app.myfwc.com/crossdoi/EFP/"
+       },
+       {
+        "label": "Permit copy to carry",
+        "url": "https://www.fisheries.noaa.gov/s3/2026-09/fwc-efp_09212026.pdf"
+       },
+       {
+        "label": "State Reef Fish Angler sign-up",
+        "url": "https://myfwc.com/fishing/saltwater/recreational/state-reef-fish-survey/"
+       }
+      ]
      }
     }
    ],
