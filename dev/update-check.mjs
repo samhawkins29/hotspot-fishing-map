@@ -71,7 +71,10 @@ signal = 'good';
 await page.close();
 page = await ctx.newPage();
 await page.goto(URL0);
-await page.waitForFunction(async () => (await caches.keys()).includes('shell-release-2') && !(await caches.keys()).includes('shell-release-1'), null, { timeout: 60000 }).catch(() => {});
+// asked again and again from here: waitForFunction does not wait for an async answer, it came back at once and the tab closed mid-update
+for (const until = Date.now() + 60000; Date.now() < until; await new Promise((r) => setTimeout(r, 200))) {
+  if (await shells(page).catch(() => '') === 'shell-release-2') break; // no answer while the page reloads itself
+}
 // a new tab: this one may be reloading itself onto the new version right now (js/app.js, controllerchange)
 await page.close();
 page = await ctx.newPage();
