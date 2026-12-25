@@ -12,7 +12,7 @@ The store apps are thin wrappers around the live site, so there is still one app
 |---|---|---|---|
 | Android, Google Play | Trusted Web Activity (TWA): the site full screen in Chrome, no address bar | [PWABuilder](https://www.pwabuilder.com) (Android package) | Web changes show up by themselves. Re-upload only for a new icon, name or manifest change, or Play's yearly target-API rule |
 | Windows, Microsoft Store | MSIX package that opens the site in Edge's web app runtime | PWABuilder (Windows package) | Same as Android |
-| Windows, no store | Install straight from Chrome or Edge (address bar install icon, or the app's Install button once PR 73 is in) | Nothing to build | Always current |
+| Windows, no store | Install straight from Chrome or Edge (address bar install icon, or the app's Install button) | Nothing to build | Always current |
 | iPhone | Safari > Share > Add to Home Screen | Nothing to build | Always current (no App Store version planned yet) |
 
 ## Done in the repo (Dec 21)
@@ -107,7 +107,7 @@ Without this, the Android app shows a Chrome address bar at the top. Android rea
 ## Windows
 
 ### Right now, no store needed
-Open the app in Chrome or Edge on Windows and click the install icon at the right of the address bar (or the app's Install button once PR 73 is in). It gets a Start menu and taskbar icon, its own window, and works offline like on the tablet.
+Open the app in Chrome or Edge on Windows and click the install icon at the right of the address bar (or the app's Install button). It gets a Start menu and taskbar icon, its own window, and works offline like on the tablet.
 
 ### Microsoft Store
 1. Microsoft developer account at [Partner Center](https://learn.microsoft.com/en-us/windows/apps/get-started/sign-up): free for individuals since Sep 2025 ([Windows blog](https://blogs.windows.com/windowsdeveloper/2025/09/10/free-developer-registration-for-individual-developers-on-microsoft-store/)). ID check.

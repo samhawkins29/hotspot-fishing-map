@@ -155,18 +155,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           mkdir -p .chart
-          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/chart-data" -q '.assets[] | select(.name == "chart.tar") | "\(.id)-\(.size)"')
+          read -r id name <<< "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/chart-data" -q '[.assets[] | select(.state == "uploaded" and (.name | test("^chart.*[.]tar$")))] | sort_by(.created_at) | last | select(.) | "\(.id)-\(.size) \(.name)"')"
           if [ -n "$id" ] && [ "$(cat .chart/id 2>/dev/null)" != "$id" ]; then
             rm -rf .chart.new && mkdir .chart.new
-            gh release download chart-data -p chart.tar -O - | tar -x -C .chart.new
+            gh release download chart-data -p "$name" -O - | tar -x -C .chart.new
+            python3 -I tools/chart/whole.py .chart.new/chart
             echo "$id" > .chart.new/id
             rm -rf .chart && mv .chart.new .chart
             echo "new=$id" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Put the sharp chart on the site
-        run: if [ -f .chart/chart/index.json ]; then rm -rf data/chart && cp -r .chart/chart data/chart; else echo "no sharp chart yet"; fi
+        run: if python3 -I tools/chart/whole.py .chart/chart; then rm -rf data/chart && cp -r .chart/chart data/chart; else echo "::warning::no sharp chart on the site"; fi
 
       - name: Keep the sharp chart for the next build
         if: steps.chart.outputs.new

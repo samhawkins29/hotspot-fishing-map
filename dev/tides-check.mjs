@@ -1,4 +1,4 @@
-// Tides and solunar (Tools > Tides and solunar): node dev/tides-check.mjs [--shots DIR]
+// Tides and solunar (Plan > Tides and solunar): node dev/tides-check.mjs [--shots DIR]
 // The sun and moon math against an astronomy library, tide and clock helpers, then the sheet in a browser with saved
 // NOAA tide times and the clock set to Dec 23, 2026. The browser part needs Playwright.
 import http from 'node:http';

@@ -9,8 +9,9 @@ Where the app's depths come from, how good they are, and what uses them. Fishing
 | `data/depth.bin` + `depth.json` | 30 arc-seconds (~0.5 nm) | Whole map | Hot spot scoring, trolling route, ledge, satellite job, best ramp, low zooms |
 | `data/bathy/` (57 tiles, 4 MB, in the offline pack) | 6 arc-seconds (~0.1 nm, 200 yd) | Out to 1,200 ft, US waters | Tapped depths, catch log, position box, Bottom depth layer, and the depths of reefs nobody measured |
 
-`data/contours.json` is drawn from the fine depths out to 1,200 ft and the half-mile grid past that. The 100, 200, 600, 1000
-and 1500 ft lines are always on; thin 30, 60, 150, 300 and 400 ft lines show from about zoom 8.5.
+`data/contours.json` is drawn by `tools/build_contours.py`: from the fine depths out to 600 ft, held to NOAA's chart (see
+[Depth lines](#depth-lines)), and from the half-mile grid for 1000 and 1500 ft. The 100, 200, 600, 1000 and 1500 ft lines are
+always on; thin 30, 60, 150, 300 and 400 ft lines show from zoom 11.
 
 All depths are feet below mean lower low water (low tide), like the numbers on a NOAA chart.
 
@@ -24,11 +25,12 @@ All depths are feet below mean lower low water (low tide), like the numbers on a
 4. **NOAA chart soundings** (177,000): used to move the depths to chart datum (1 to 7 ft, by area) and to correct deep water where
    BlueTopo itself says it is unsure.
 
-Rebuild (about 10 minutes, most of it downloading; needs `rasterio numpy scipy contourpy shapely netCDF4`):
+Rebuild (about 10 minutes, plus 20 to 60 for NOAA's chart data; needs `rasterio numpy scipy contourpy shapely netCDF4`):
 
 ```
 python3 tools/fetch_bathy.py WORKDIR
 python3 -I tools/build_bathy.py WORKDIR            # --holdout reports the error on soundings left out
+python3 tools/build_contours.py RAW                # depth lines; RAW comes from tools/chart/fetch_enc.py
 python3 tools/apply_fine_depths.py                 # reef and wreck depths
 python3 tools/build_cobia_run.py                   # the cobia band is drawn on the depth grid
 ```
@@ -60,6 +62,24 @@ What this does not mean:
 - Large parts of the shelf still rest on old, widely spaced surveys that NOAA fills in between. Straight streaks in the shading are survey tracks, not bottom.
 
 - The best ramp distances (`data/ramps-sea.bin`) were measured with the old half-mile grid and were not rebuilt.
+
+## Depth lines
+
+Until Dec 25, 2026 the lines came straight from the 200 yard squares, smoothed over about 500 yards. That rounds off channel
+edges and shoals: the 30 ft line off Mayport ran through water NOAA's chart has at 22 ft. Source age and tide datum were not the cause:
+the survey itself, unsmoothed, was wrong about half as often. Now each line starts from squares half that size and is
+pulled to the shallow side wherever NOAA's most detailed chart is shallower, by its depth areas and its depth numbers. The chart never makes a line deeper.
+
+Checked with 5,300 chart depths within 6 miles of the inlets, left out when the lines were drawn (`node dev/contours-check.mjs --inlets`).
+How many shallower depths sat on the deep side of the line:
+
+| Line | Before | Now |
+|---|---|---|
+| 30 ft | 9.1% | 0.9% |
+| 60 ft | 6.9% | 1.5% |
+
+What is left is mostly beside dredged channels and steep reef edges, narrower than one square (about 100 yards), and can still be 20 ft off. A shoal less than
+about 1.2 miles around gets no ring of its own. Tapped depths and the Bottom depth layer still use the plain 200 yard averages.
 
 ## What changed in hot spot scoring
 
