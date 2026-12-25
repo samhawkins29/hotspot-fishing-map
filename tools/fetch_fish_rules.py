@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bs4 import BeautifulSoup  # noqa: E402
 from fishrules_fwc import parse_page, clean  # noqa: E402
 from fishrules_map import SPECIES, FWC_BASE, HMS_CURATED, HMS_GUIDE_PAGE, REGION_COAST, GULF_REGIONS, ATL_REGIONS  # noqa: E402
-from fishrules_season import status, split_state_federal, NO_HARVEST  # noqa: E402
+from fishrules_season import status, split_state_federal, last_set_day, status_ahead, NO_HARVEST  # noqa: E402
 
 UA = 'HotspotFishingMap/1.0 (free non-commercial fishing map; daily regulations check; +https://github.com/samhawkins29/hotspot-fishing-map)'
 NOAA = 'https://www.fisheries.noaa.gov'
@@ -200,6 +200,22 @@ def split_by_coast(p):
     return out
 
 
+def horizon(today):
+    """How far ahead open/closed is worked out: the end of next year, so the list doesn't change every day."""
+    return dt.date(today.year + 1, 12, 31)
+
+
+def place_ahead(sf, today, yearly):
+    """Dates when a place opens or closes: [{'from': '2027-01-01', 'state': 'closed', 'federal': 'closed'}, ...].
+    The app applies them on the day itself, so a season that ends at midnight is right offshore and before the
+    morning job has run, and a trip planned for next month gets that month's answer."""
+    by_day = {}
+    for side in ('state', 'federal'):
+        for d, st in status_ahead(lambda x, ls=sf[side]: status(ls, x)[0], today, horizon(today), last_set_day(sf[side], today, yearly)):
+            by_day.setdefault(d, {'from': d})[side] = st
+    return [by_day[d] for d in sorted(by_day)]
+
+
 def build_species(sid, cfg, page, today):
     """Return (record, problems)."""
     probs = []
@@ -230,7 +246,12 @@ def build_species(sid, cfg, page, today):
                     notes = [ln for ln in e['other'] if re.search(r'federal|permit|report', ln, re.I)]
                     places.append({'coasts': ['atlantic', 'gulf'], 'label': '', 'size': [], 'bag': [], 'season': [],
                                    'notes': notes[:3]})
-                continue
+                    continue
+                # a management region where the page only says "Catch-and-Release only." (redfish, Indian River Lagoon)
+                shut = [ln for ln in e['other'] if NO_HARVEST.search(ln) and len(ln) < 60]
+                if not (cfg.get('regional') and shut):
+                    continue
+                e = {**e, 'season': shut[:1]}
             coasts = coast_of(block_text(e))
             label = place_label(e)
             if cfg.get('regional') and coasts == ['atlantic', 'gulf']:
@@ -253,13 +274,21 @@ def build_species(sid, cfg, page, today):
     if not places:
         probs.append(f'{sid}: nothing found on {url} (block "{cfg.get("match", "")}")')
     for p in places:
-        if kind != 'hms_only' and not p['bag'] and not p['size']:
+        if kind != 'hms_only' and not p['bag'] and not p['size'] and not any(NO_HARVEST.search(x) for x in p['season']):
             probs.append(f'{sid}: no size or bag limit found for "{p["label"] or "all"}" on {url}')
         sf = split_state_federal(p['season'])
         if not p['season'] and any(NO_HARVEST.search(x) for x in p['bag']):
             sf = {'state': ['Harvest prohibited'], 'federal': ['Harvest prohibited']}
+        if cfg.get('federal_closed'):
+            sf['federal'] = ['Harvest prohibited']
         p['status_state'], p['status_state_why'] = status(sf['state'], today)
         p['status_federal'], p['status_federal_why'] = status(sf['federal'], today)
+        p['ahead'] = place_ahead(sf, today, cfg.get('yearly', False))
+        terms = next((t for c, t in (cfg.get('terms') or {}).items() if c in p['coasts']), None)
+        if terms:
+            p['terms'] = {'text': terms[0], 'url': terms[1]}
+            if len(terms) > 2:
+                p['terms'].update(short=terms[2], links=[{'label': a, 'url': b} for a, b in terms[3]])
         if p['season'] and p['status_state'] == 'unknown':
             probs.append(f'{sid}: could not read season "{" | ".join(p["season"])[:140]}" ({p["status_state_why"]})')
         for k in ('size', 'bag', 'season', 'notes'):
@@ -296,6 +325,10 @@ def parse_closure_table(html):
 
 def noaa_status(text, today):
     t = (text or '').strip()
+    # "Georgia & Florida: January 1 - April 30 North Carolina & South Carolina: January 1 - May 31": only Florida's part
+    m = re.search(r'\bFlorida:\s*(.*?)(?=\s*(?:(?:North|South) Carolina|Georgia)\b|$)', t, re.S)
+    if m:
+        t = m.group(1).strip()
     if not t:
         return 'unknown', 'blank on the NOAA table'
     if re.fullmatch(r'none\.?', t, re.I):
@@ -419,6 +452,12 @@ def monitors(f, since):
     return mon
 
 
+def noaa_ahead(text, today):
+    # "The 2026 Season is currently CLOSED": says nothing about next year
+    last = dt.date(today.year, 12, 31) if noaa_status(text, today)[1].startswith('NOAA says currently') else None
+    return [{'from': d, 'status': st} for d, st in status_ahead(lambda x: noaa_status(text, x)[0], today, horizon(today), last)]
+
+
 # ---------------------------------------------------------------- closed seasons (for js/hotspots.js)
 def closed_seasons(species, today):
     """Small list the hot-spot cards read: which fish are closed today and where."""
@@ -483,6 +522,15 @@ def check_closed_seasons(path, species, today):
 
 
 # ---------------------------------------------------------------- report
+def without_dates(x):
+    """Rules without the worked-out open/closed dates: those move with the calendar, the rule did not change."""
+    if isinstance(x, list):
+        return [without_dates(v) for v in x]
+    if isinstance(x, dict):
+        return {k: without_dates(v) for k, v in x.items() if k != 'ahead'}
+    return x
+
+
 def diff_species(old, new):
     changes = []
     for sid, rec in new.items():
@@ -496,7 +544,7 @@ def diff_species(old, new):
                 if not op or op.get(k) != p.get(k):
                     where = f"{'/'.join(p['coasts'])}{' ' + p['label'] if p['label'] else ''}"
                     changes.append(f"- **{sid}** ({where}) {k}: `{' | '.join(op.get(k, [])) if op else '-'}` → `{' | '.join(p.get(k, []))}`")
-        if json.dumps(o.get('federal'), sort_keys=True) != json.dumps(rec.get('federal'), sort_keys=True):
+        if json.dumps(without_dates(o.get('federal')), sort_keys=True) != json.dumps(without_dates(rec.get('federal')), sort_keys=True):
             changes.append(f'- **{sid}** federal closure text changed')
     return changes
 
@@ -541,6 +589,7 @@ def main():
             for r in rows:
                 r['url'] = url
                 r['status'], r['status_why'] = noaa_status(r['recreational'], today)
+                r['ahead'] = noaa_ahead(r['recreational'], today)
             noaa_rows[coast] = rows
         except Exception as e:  # noqa: BLE001
             problems.append(f'NOAA closure table failed: {url} ({str(e)[:160]})')
@@ -573,7 +622,7 @@ def main():
         problems += probs
         prev = old_species.get(sid, {})
         rec['checked'] = today.isoformat()
-        same = prev and json.dumps(prev.get('places'), sort_keys=True) == json.dumps(rec['places'], sort_keys=True)
+        same = prev and json.dumps(without_dates(prev.get('places')), sort_keys=True) == json.dumps(without_dates(rec['places']), sort_keys=True)
         rec['changed'] = prev.get('changed', today.isoformat()) if same else today.isoformat()
         if page.get('alerts'):
             rec['fwc_alerts'] = page['alerts'][:3]

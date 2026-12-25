@@ -22,6 +22,7 @@ import { distNM } from './ramps-engine.js';
 const STORE = 'hotspot.floatplan.v1';
 const TRIP_KEY = 'hotspot.tripprep.v1';
 const OVERDUE_GRACE_H = 1;
+const POSITION_OLD_MS = 10 * 60e3;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -79,7 +80,11 @@ export function buildMessage(p, { now = new Date(), position = null, back = fals
     if (p[k]) L.push(`- ${label}: ${p[k]}`);
   }
   if (p.vehicle) L.push(`- Truck and trailer: ${p.vehicle}`);
-  if (position) { L.push(''); L.push(`Our position when I sent this: ${formatLatLon(position.lat, position.lon)}`); }
+  if (position) {
+    // an old fix (GPS off since the dock) says its time, so nobody searches there thinking it is new
+    const at = position.t ? new Date(position.t) : now;
+    L.push(''); L.push(`Our position ${now - at > POSITION_OLD_MS ? `at ${niceTime(at)}` : 'when I sent this'}: ${formatLatLon(position.lat, position.lon)}`);
+  }
   L.push('');
   L.push(`IF WE'RE LATE: if you haven't heard from us by ${lateBy ? niceTime(lateBy) : `${OVERDUE_GRACE_H} hour after our back-by time`}, ${p.skipperPhone ? `try the captain's cell (${p.skipperPhone}) first. If you can't reach us, call` : 'call'} the Coast Guard (or 911 and ask for the Coast Guard) and read them this message.`);
   L.push('');
@@ -181,6 +186,15 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     }
   }
 
+  // times that would make the person ashore call too early, too late or not at all
+  function timeProblem() {
+    const leave = fromLocalInput(p.leave), ret = fromLocalInput(p.back);
+    if (!ret) return 'Set a Back by time. It tells them when to call the Coast Guard.';
+    if (leave && ret <= leave) return 'Back by is before Leaving. Check both times.';
+    if (!p.sentAt && ret < new Date()) return 'Back by has already passed. Check the time.';
+    return '';
+  }
+
   // the Email / Text buttons follow the contact fields as you type (no full redraw, so the keyboard stays put)
   function renderSend() {
     const haveTo = p.toEmail || p.toPhone;
@@ -194,6 +208,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
           <button type="button" class="cl-small" data-act="copy">Copy the text</button>
           <button type="button" class="cl-small" data-act="preview" aria-expanded="${!!p.fromDay}">Preview</button>
         </div>
+        ${timeProblem() ? `<p class="warn" role="alert">${esc(timeProblem())}</p>` : ''}
         ${haveTo ? '' : '<p id="fp-need" class="small muted">Add their email or mobile number above, or use Share.</p>'}
         ${typeof navigator !== 'undefined' && navigator.onLine === false ? '<p class="small fp-offline" role="note">You\'re offline. Sending needs signal: your email or text app keeps the message and sends it when you get signal. Send it at the dock if you can.</p>' : ''}
         ${p.fromDay ? '<p class="fp-spots">This message has your fishing spots in it. Read it before you send it, and take out anything you want to keep to yourself.</p>' : ''}
@@ -282,7 +297,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     // the message on screen is always the one that would be sent
     const pre = sheet.querySelector('.fp-preview');
     if (pre && !pre.hidden) pre.textContent = msg().body;
-    if (k === 'toEmail' || k === 'toPhone' || k === 'toName') renderSend();
+    if (['toEmail', 'toPhone', 'toName', 'leave', 'back'].includes(k)) renderSend();
   });
 
   function open() {

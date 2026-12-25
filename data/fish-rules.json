@@ -50,7 +50,8 @@
   "SE": {
    "coast": "atlantic",
    "fwc_regions": [
-    "Southeast Region"
+    "Southeast Region",
+    "Indian River Lagoon Region"
    ]
   },
   "KEYS": {
@@ -62,15 +63,17 @@
   "SW": {
    "coast": "gulf",
    "fwc_regions": [
-    "Southwest Region",
-    "Charlotte Harbor Region"
+    "Tampa Bay Region",
+    "Sarasota Bay Region",
+    "Charlotte Harbor Region",
+    "Southwest Region"
    ]
   },
   "BIGBEND": {
    "coast": "gulf",
    "fwc_regions": [
     "Big Bend Region",
-    "Tampa Bay Region"
+    "Panhandle Region"
    ]
   },
   "PAN": {
@@ -104,7 +107,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     },
     {
      "coasts": [
@@ -123,7 +127,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -155,7 +160,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -190,7 +196,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -228,7 +235,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -266,7 +274,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -305,7 +314,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -339,7 +349,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -373,7 +384,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -407,7 +419,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -441,7 +454,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -479,7 +493,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -512,7 +527,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -543,7 +559,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -563,7 +580,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -576,7 +594,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -607,7 +626,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -620,7 +640,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    },
@@ -661,7 +682,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -693,7 +715,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -706,7 +729,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -734,7 +758,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     },
     {
      "coasts": [
@@ -754,7 +779,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     },
     {
      "coasts": [
@@ -772,7 +798,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -806,7 +833,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -841,7 +869,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -875,7 +904,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -896,7 +926,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -930,7 +961,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -964,7 +996,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -997,7 +1030,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1034,7 +1068,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1071,7 +1106,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1108,7 +1144,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1145,7 +1182,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1179,7 +1217,8 @@
      "status_state": "closed",
      "status_state_why": "harvest not allowed",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1213,7 +1252,8 @@
      "status_state": "closed",
      "status_state_why": "harvest not allowed",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1247,7 +1287,8 @@
      "status_state": "closed",
      "status_state_why": "harvest not allowed",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1281,7 +1322,8 @@
      "status_state": "closed",
      "status_state_why": "harvest not allowed",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1328,7 +1370,14 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-05",
+       "state": "unset",
+       "federal": "unset"
+      }
+     ]
     },
     {
      "coasts": [
@@ -1349,7 +1398,33 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "unset",
+       "federal": "unset"
+      }
+     ],
+     "terms": {
+      "text": "Atlantic side: only on a trip you declared in FWC's Atlantic Red Snapper Reporting System before leaving the dock. Everyone 16 and older declares, except paying customers on a charter. Private anglers also need a saltwater license and the free State Reef Fish Angler sign-up, unless exempt. Carry a copy of the Exempted Fishing Permit. Reporting your catch afterward is asked for, not required. If you did not declare the trip, you may not keep red snapper.",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/",
+      "short": "Only if you declare the trip with FWC before you leave the dock.",
+      "links": [
+       {
+        "label": "Declare your trip",
+        "url": "https://app.myfwc.com/crossdoi/EFP/"
+       },
+       {
+        "label": "Permit copy to carry",
+        "url": "https://www.fisheries.noaa.gov/s3/2026-09/fwc-efp_09212026.pdf"
+       },
+       {
+        "label": "State Reef Fish Angler sign-up",
+        "url": "https://myfwc.com/fishing/saltwater/recreational/state-reef-fish-survey/"
+       }
+      ]
+     }
     }
    ],
    "links": [
@@ -1368,7 +1443,8 @@
       "recreational": "See (d) Below",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "unknown",
-      "status_why": "see notes"
+      "status_why": "see notes",
+      "ahead": []
      }
     ],
     "gulf": [
@@ -1378,7 +1454,8 @@
       "recreational": "For-Hire Jan 1 - May 31 The 2026 Season is currently CLOSED as of October 26, 2026. Private Under state management through Reef Fish Amendment 50 see Fishery Bulletin FB20-006",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "unknown",
-      "status_why": "private anglers follow the state-managed season; see FWC"
+      "status_why": "private anglers follow the state-managed season; see FWC",
+      "ahead": []
      }
     ]
    },
@@ -1435,7 +1512,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1455,7 +1533,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1468,7 +1547,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1500,7 +1580,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1525,7 +1606,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1538,7 +1620,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1568,7 +1651,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1591,7 +1675,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1604,7 +1689,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1634,7 +1720,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1657,7 +1744,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1670,7 +1758,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1702,7 +1791,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1725,7 +1815,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1738,7 +1829,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1770,7 +1862,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1792,7 +1885,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1805,7 +1899,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1835,7 +1930,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1855,7 +1951,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1868,7 +1965,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1898,7 +1996,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1918,7 +2017,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1931,7 +2031,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -1961,7 +2062,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -1981,7 +2083,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -1994,7 +2097,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -2025,7 +2129,14 @@
      "status_state": "closed",
      "status_state_why": "closed until 2027-09-01",
      "status_federal": "closed",
-     "status_federal_why": "closed until 2027-09-01"
+     "status_federal_why": "closed until 2027-09-01",
+     "ahead": [
+      {
+       "from": "2027-09-01",
+       "state": "unknown",
+       "federal": "unknown"
+      }
+     ]
     },
     {
      "coasts": [
@@ -2047,7 +2158,14 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "outside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "unset",
+       "federal": "unset"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2060,7 +2178,17 @@
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -2070,7 +2198,13 @@
       "recreational": "Jan 1 - August 31 The 2026 Season is currently CLOSED as of October 1, 2026.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "closed",
-      "status_why": "NOAA says currently closed"
+      "status_why": "NOAA says currently closed",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "unset"
+       }
+      ]
      }
     ]
    },
@@ -2122,7 +2256,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -2145,7 +2280,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2158,7 +2305,17 @@
       "recreational": "Georgia & Florida: January 1 - April 30 North Carolina & South Carolina: January 1 - May 31 (e)",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -2168,7 +2325,8 @@
       "recreational": "",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "unknown",
-      "status_why": "blank on the NOAA table"
+      "status_why": "blank on the NOAA table",
+      "ahead": []
      }
     ]
    },
@@ -2220,7 +2378,17 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "outside closed dates"
+     "status_federal_why": "outside closed dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-07-01",
+       "federal": "open"
+      }
+     ]
     },
     {
      "coasts": [
@@ -2244,7 +2412,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2257,7 +2437,17 @@
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -2267,7 +2457,8 @@
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "unknown",
-      "status_why": "see notes"
+      "status_why": "see notes",
+      "ahead": []
      }
     ]
    },
@@ -2305,7 +2496,19 @@
      "status_state": "open",
      "status_state_why": "outside closed dates",
      "status_federal": "open",
-     "status_federal_why": "outside closed dates"
+     "status_federal_why": "outside closed dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-07-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     },
     {
      "coasts": [
@@ -2325,7 +2528,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2338,7 +2553,17 @@
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -2348,7 +2573,8 @@
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "unknown",
-      "status_why": "see notes"
+      "status_why": "see notes",
+      "ahead": []
      }
     ]
    },
@@ -2387,7 +2613,17 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "outside closed dates"
+     "status_federal_why": "outside closed dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-07-01",
+       "federal": "open"
+      }
+     ]
     },
     {
      "coasts": [
@@ -2407,7 +2643,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2420,7 +2668,17 @@
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -2430,7 +2688,8 @@
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "unknown",
-      "status_why": "see notes"
+      "status_why": "see notes",
+      "ahead": []
      }
     ]
    }
@@ -2460,7 +2719,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -2482,7 +2742,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2495,7 +2767,17 @@
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
@@ -2525,7 +2807,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -2547,7 +2830,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2560,7 +2855,17 @@
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
@@ -2590,7 +2895,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -2610,7 +2916,19 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "outside open dates",
+     "ahead": [
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-06-07",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2623,7 +2941,17 @@
       "recreational": "January 1 - April 30 July 1 - December 31",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "closed",
-      "status_why": "inside closed dates"
+      "status_why": "inside closed dates",
+      "ahead": [
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "closed"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -2633,7 +2961,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    },
@@ -2671,7 +3000,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -2691,7 +3021,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -2704,7 +3035,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -2736,7 +3068,21 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "harvest not allowed",
+     "ahead": [
+      {
+       "from": "2027-03-01",
+       "state": "open"
+      },
+      {
+       "from": "2027-06-01",
+       "state": "closed"
+      }
+     ],
+     "terms": {
+      "text": "Only with an FWC goliath permit and tag, won in a yearly lottery. Everyone else must release goliath right away.",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/goliath/"
+     }
     }
    ],
    "checked": "2026-12-24",
@@ -2749,7 +3095,8 @@
       "recreational": "HARVEST PROHIBITED",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "closed",
-      "status_why": "harvest prohibited"
+      "status_why": "harvest prohibited",
+      "ahead": []
      }
     ]
    }
@@ -2781,7 +3128,14 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "outside open dates",
+     "ahead": [
+      {
+       "from": "2026-12-25",
+       "state": "unset",
+       "federal": "unset"
+      }
+     ]
     },
     {
      "coasts": [
@@ -2804,7 +3158,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-04-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -2817,7 +3183,17 @@
       "recreational": "April 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-04-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -2827,7 +3203,13 @@
       "recreational": "August 1 - August 31 November 1 - July 31 The 2026 recreational season is currently CLOSED as of October 14, 2026.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "closed",
-      "status_why": "NOAA says currently closed"
+      "status_why": "NOAA says currently closed",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "unset"
+       }
+      ]
      }
     ]
    },
@@ -2866,7 +3248,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -2879,7 +3262,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -2913,7 +3297,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -2926,7 +3311,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -2956,7 +3342,29 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-08-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     },
     {
      "coasts": [
@@ -2978,7 +3386,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -2991,7 +3400,25 @@
       "recreational": "January 1 - end of February June 1-July 31",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-03-01",
+        "status": "open"
+       },
+       {
+        "from": "2027-06-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-08-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
@@ -3025,7 +3452,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3056,7 +3484,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3079,7 +3508,19 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "outside open dates",
+     "ahead": [
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-11-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -3092,7 +3533,17 @@
       "recreational": "January 1 - April 30 November 1 - December 31",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "closed",
-      "status_why": "inside closed dates"
+      "status_why": "inside closed dates",
+      "ahead": [
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2027-11-01",
+        "status": "closed"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -3102,7 +3553,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -3130,7 +3582,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3148,7 +3601,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3187,7 +3641,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3207,7 +3662,19 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "outside open dates",
+     "ahead": [
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-07-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -3220,7 +3687,17 @@
       "recreational": "January 1 - April 30 July 1 - December 31",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "closed",
-      "status_why": "inside closed dates"
+      "status_why": "inside closed dates",
+      "ahead": [
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "closed"
+       }
+      ]
      }
     ]
    }
@@ -3250,7 +3727,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3270,7 +3748,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3290,7 +3769,14 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3310,7 +3796,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3323,7 +3810,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ],
     "gulf": [
@@ -3333,7 +3821,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    }
@@ -3361,7 +3850,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3381,7 +3871,19 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "outside open dates",
+     "ahead": [
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3402,7 +3904,19 @@
      "status_state": "closed",
      "status_state_why": "outside open dates",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates"
+     "status_federal_why": "outside open dates",
+     "ahead": [
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3423,7 +3937,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3436,7 +3951,17 @@
       "recreational": "January 1 - April 30 September 1 - December 31",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "closed",
-      "status_why": "inside closed dates"
+      "status_why": "inside closed dates",
+      "ahead": [
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       },
+       {
+        "from": "2027-09-01",
+        "status": "closed"
+       }
+      ]
      }
     ],
     "gulf": [
@@ -3446,7 +3971,8 @@
       "recreational": "None",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
       "status": "open",
-      "status_why": "no federal seasonal closure listed"
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
      }
     ]
    },
@@ -3488,7 +4014,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3522,7 +4049,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3556,7 +4084,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3592,7 +4121,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -3623,7 +4153,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3643,7 +4195,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3663,7 +4237,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3683,7 +4279,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3703,7 +4321,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-10-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3723,7 +4363,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-10-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3745,7 +4407,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-02-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-15",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3765,7 +4449,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-02-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-15",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -3785,7 +4491,29 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-02-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-06-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-09-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-12-15",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -3816,7 +4544,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3836,7 +4565,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3856,7 +4586,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3876,7 +4607,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3896,7 +4628,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3916,7 +4649,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3938,7 +4672,25 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Indian River Lagoon Region",
+     "size": [],
+     "bag": [],
+     "season": [
+      "Catch-and-Release only."
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
     },
     {
      "coasts": [
@@ -3958,11 +4710,30 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
+    },
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [],
+     "season": [
+      "Commercial harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
-   "changed": "2026-12-19"
+   "changed": "2026-12-24"
   },
   "spotted_seatrout": {
    "id": "spotted_seatrout",
@@ -3992,7 +4763,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-02-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-03-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     },
     {
      "coasts": [
@@ -4014,7 +4797,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4036,7 +4820,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4058,7 +4843,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4080,7 +4866,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4102,7 +4889,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4125,7 +4913,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4146,7 +4935,19 @@
      "status_state": "closed",
      "status_state_why": "inside closed dates",
      "status_federal": "closed",
-     "status_federal_why": "inside closed dates"
+     "status_federal_why": "inside closed dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "open",
+       "federal": "open"
+      },
+      {
+       "from": "2027-11-01",
+       "state": "closed",
+       "federal": "closed"
+      }
+     ]
     },
     {
      "coasts": [
@@ -4166,7 +4967,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4196,7 +4998,8 @@
      "status_state": "closed",
      "status_state_why": "harvest not allowed",
      "status_federal": "closed",
-     "status_federal_why": "harvest not allowed"
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4226,7 +5029,8 @@
      "status_state": "closed",
      "status_state_why": "harvest not allowed",
      "status_federal": "closed",
-     "status_federal_why": "harvest not allowed"
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4262,7 +5066,19 @@
      "status_state": "open",
      "status_state_why": "outside closed dates",
      "status_federal": "open",
-     "status_federal_why": "outside closed dates"
+     "status_federal_why": "outside closed dates",
+     "ahead": [
+      {
+       "from": "2027-04-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-08-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     },
     {
      "coasts": [
@@ -4287,7 +5103,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4329,7 +5146,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4365,7 +5183,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4399,7 +5218,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4435,7 +5255,19 @@
      "status_state": "open",
      "status_state_why": "outside closed dates",
      "status_federal": "open",
-     "status_federal_why": "outside closed dates"
+     "status_federal_why": "outside closed dates",
+     "ahead": [
+      {
+       "from": "2027-10-15",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -4471,7 +5303,19 @@
      "status_state": "open",
      "status_state_why": "outside closed dates",
      "status_federal": "open",
-     "status_federal_why": "outside closed dates"
+     "status_federal_why": "outside closed dates",
+     "ahead": [
+      {
+       "from": "2027-10-15",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-12-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -4501,7 +5345,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4520,7 +5365,8 @@
      "status_state": "unknown",
      "status_state_why": "no season text",
      "status_federal": "unknown",
-     "status_federal_why": "no season text"
+     "status_federal_why": "no season text",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4555,7 +5401,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4589,7 +5436,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4623,7 +5471,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4657,7 +5506,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4691,7 +5541,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4726,7 +5577,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4757,7 +5609,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4777,7 +5630,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4808,7 +5662,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -4828,7 +5683,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4862,7 +5718,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4896,7 +5753,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4930,7 +5788,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4964,7 +5823,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -4998,7 +5858,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5032,7 +5893,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5066,7 +5928,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5101,7 +5964,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5136,7 +6000,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5171,7 +6036,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5206,7 +6072,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5241,7 +6108,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5276,7 +6144,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5311,7 +6180,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5346,7 +6216,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5381,7 +6252,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5415,7 +6287,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5446,7 +6319,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -5469,7 +6343,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -5500,7 +6375,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     },
     {
      "coasts": [
@@ -5522,7 +6398,19 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
     }
    ],
    "checked": "2026-12-24",
@@ -5535,7 +6423,17 @@
       "recreational": "January 1 - April 30",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
       "status": "open",
-      "status_why": "outside closed dates"
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
@@ -5567,7 +6465,8 @@
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
-     "status_federal_why": "inside open dates"
+     "status_federal_why": "inside open dates",
+     "ahead": []
     }
    ],
    "checked": "2026-12-24",
@@ -6175,6 +7074,27 @@
    "waters": "state and federal",
    "season_text": "Closed Season: December 15 – January 31, and June 1 – August 31",
    "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "red_drum",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Indian River Lagoon Region",
+   "waters": "state and federal",
+   "season_text": "Catch-and-Release only.",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/red-drum/"
+  },
+  {
+   "species": "red_drum",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Commercial harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/red-drum/"
   },
   {
    "species": "spotted_seatrout",

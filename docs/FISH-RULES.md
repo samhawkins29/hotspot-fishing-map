@@ -17,7 +17,17 @@ app or with FWC/NOAA** (owner's rule, 2026-12-19). `js/fishrules.js` adds that l
 - It compares the hand-kept `data/closed-seasons.json` (closed-season note on hot spot cards) with what FWC says today
   and lists every disagreement in the issue, so a person fixes the hand file.
 - If a page fails, that fish keeps its last good values (marked `stale`) and the problem is listed in the issue.
-- The app hides open/closed badges when the file is more than 3 days old.
+- **Dates ahead.** GitHub often starts the job hours late (Dec 20 to 24, 2026: between 10:43 AM and 2:51 PM Eastern) and a
+  tablet offshore can't fetch it, so every place and NOAA row also carries `ahead`: the dates it opens or closes through the
+  end of next year, from the same season text. `js/fishrules.js` applies them on the day, and the day planner uses them for
+  a later date. `unset` = the season for that date has not been announced (red snapper, gag, Gulf amberjack are set each
+  year): closed when the day comes, "not announced yet" when planning. Check: `node dev/season-dates-check.mjs`.
+- When the file is more than 3 days old the app never says open. A fish the dates say is closed still says closed.
+- **Terms.** Where a fish may be kept only with something in hand (Atlantic red snapper: a declared trip and the Exempted
+  Fishing Permit; goliath: a permit and tag), `terms` in `tools/fishrules_map.py` replaces "Open now" with those words. When it is something
+  you can do yourself, `terms` also has one short line and links, what to do first on top (red snapper: FWC's page to declare
+  the trip). The app shows them on the fish card, in Fishing rules and in Plan my trip, only on days the season is open.
+  They are read by hand (red snapper: 2026-12-24): read FWC's page again when it announces the next season.
 
 Run it locally (needs `beautifulsoup4`):
 
@@ -55,9 +65,11 @@ links to it. No other paid or third-party rule sites (e.g. eRegulations) are rea
    the first Actions run shows whether they answer.
 6. **Fish with no season line on the FWC page** (dolphin, cobia, black sea bass, weakfish, some tilefish entries) get no
    open/closed badge, only the size and bag text.
-7. **Regions are approximate.** App regions map to FWC coasts and management regions (`REGION_COAST`): ECF shows the
-   Indian River Lagoon region first, KEYS the Southwest region, Monroe County exceptions are not modeled. The card lists
-   every other region under "Other areas and federal closures".
+7. **Regions.** For redfish, snook and trout a tapped spot or pier gets the one FWC management region it is in (`fwcRegion` in
+   `js/fishrules.js`, the lines on FWC's pages, good to about a mile; rivers that belong to a neighbor region are not split
+   out). Trip prep and the guides only know the app region, so they show every FWC region it touches (`REGION_COAST`) and
+   say "Depends on the area" when those differ. Monroe County exceptions are not modeled. The card lists every other region
+   under "Other areas and federal closures".
 8. **State vs federal**: when FWC gives one value for both, the badge covers both. Where NOAA's table says closed and FWC
    doesn't, the card adds a separate "Closed now in federal waters (NOAA)" badge.
 9. **"Unregulated" fish** (almaco jack, queen triggerfish, white grunt, spadefish, whiting, jacks, ladyfish) show the default

@@ -248,7 +248,7 @@ export async function initInshore(map, opts) {
       // tiles keep one depth per cell, mostly the middle of the chart's depth band (e.g. 12-18 ft -> ~15 ft)
       const spot = (r.params.why.length ? `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>` : '')
         + `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      h += fishCardHTML({ id, name: raw.common_name, score: r.score, cls, pill: seasonPillHTML(r.season), conf: spRule.confidence || 'medium', region: r.region, month: hotspots.month,
+      h += fishCardHTML({ id, name: raw.common_name, score: r.score, cls, pill: seasonPillHTML(r.season), conf: spRule.confidence || 'medium', region: r.region, lon, lat, month: hotspots.month,
         warn, why, limiting: lim.join('; '), spot, reg: raw.regulatory_note, ...cardParts(raw, r.region, hotspots.month, cold) }, { guide, kb, cold });
     }
     const links = (rules.regulations_reminder?.links || []).slice(0, 2);

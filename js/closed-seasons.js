@@ -1,7 +1,7 @@
 // "Closed season now" note for the hot spot card, from data/closed-seasons.json.
 // The map keeps showing where the fish live; the note says harvest is closed and
 // always points people to the FWC Fish Rules app (rules change, sometimes mid-season).
-import { keepAt } from './fishrules.js';
+import { keepAt, termsFor } from './fishrules.js';
 
 let DATA = null;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -43,20 +43,34 @@ export function closedSeasonHTML(speciesId, region, month, now = new Date()) {
     + `Release any you catch, using a descending device if it comes up from deep water. ${esc(check)}</p>`;
 }
 
-const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 /**
  * May this fish be kept at a spot on a date ('YYYY-MM-DD')? For planning ahead (js/dayplan.js):
- * { state: 'closed' | 'check' | 'open' | null, text }. The daily rules only know today, so another date uses the
- * closed-season calendar, and a fish that is closed today says so. When in doubt it says check, never open.
+ * { state: 'closed' | 'check' | 'open' | null, text }. Another date uses the closed-season calendar and the season dates FWC
+ * and NOAA have published. When in doubt it says check, never open. water: a region id or { region, lon, lat }.
  */
-export function keepOnDate(id, region, inState, date, stateOnly = false, now = new Date()) {
-  const [y, m, d] = date.split('-').map(Number), today = date === isoDate(now);
-  const cal = closureFor(id, region, new Date(y, m - 1, d)), rule = keepAt(id, region, inState);
+export function keepOnDate(id, water, inState, date, stateOnly = false, now = new Date()) {
+  const [y, m, d] = date.split('-').map(Number), today = date === isoDate(now), region = water?.region ?? water;
+  const cal = closureFor(id, region, new Date(y, m - 1, d)), rule = keepAt(id, water, inState, date);
+  const shutNow = !today && keepAt(id, water, inState, isoDate(now)) === 'closed';
   if (stateOnly && !inState) return { state: 'check', text: 'Never kept from federal waters. Make sure this spot is in state waters, or let it go.' };
   if (cal) return { state: 'closed', text: `Closed on your date in ${cal.waters} (${fmt(cal.from)} to ${fmt(cal.to)}): catch and release only. Check the FWC Fish Rules app.` };
-  if (rule === 'closed') return today ? { state: 'closed', text: 'Closed to keeping today: catch and release only. Check the FWC Fish Rules app.' }
-    : { state: 'check', text: 'Closed to keeping today. Check the FWC Fish Rules app to see if it opens by your date. If not, it is catch and release only.' };
+  if (rule === 'closed') return { state: 'closed', text: `Closed to keeping ${today ? 'today' : 'on your date, by the season dates published so far'}: catch and release only. Check the FWC Fish Rules app.` };
+  if (rule === 'unset') return { state: 'check', text: 'No open season has been announced for your date yet. Plan to let it go, and check the FWC Fish Rules app before you leave.' };
+  if (shutNow) return { state: 'check', text: 'Closed to keeping today. The season dates say it opens by your date. Check the FWC Fish Rules app before you keep one.' };
+  const terms = rule === 'check' ? termsFor(id, water, date) : null;
+  if (terms) return { state: 'check', terms, text: `Open on your date${terms.until ? ` (through ${terms.until})` : ''}${terms.short ? `, but ${terms.short[0].toLowerCase()}${terms.short.slice(1)}` : `. ${terms.text}`}` };
   if (rule === 'check') return { state: 'check', text: 'Special rules: check FWC and NOAA before you keep one.' };
   if (rule == null) return { state: null, text: 'We could not check if this fish is open. Look in the FWC Fish Rules app before you keep one.' };
   return { state: 'open', text: '' };
+}
+
+/** The first day after `date` that this fish may be kept there by the dates published so far ('May 1, 2027'), or '' when none is known. */
+export function opensAfter(id, water, inState, date, days = 400) {
+  const [y, m, d] = date.split('-').map(Number), region = water?.region ?? water;
+  for (let n = 1; n <= days; n++) {
+    const day = new Date(y, m - 1, d + n);
+    if (['open', 'check'].includes(keepAt(id, water, inState, isoDate(day))) && !closureFor(id, region, day)) return day.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  return '';
 }

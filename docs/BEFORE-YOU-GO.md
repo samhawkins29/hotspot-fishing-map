@@ -48,3 +48,7 @@ Check: `node dev/trip-check.mjs`.
 
 - No automatic overdue alert (needs a server; the app has none by design).
 - The checklist does not change by boat size (bigger boats need more gear); one list fits a typical 18–30 ft center console.
+
+**Position and times (Dec 25).** The message gives your position only if the app has one. If that fix is more than 10 minutes
+old it says the time it was taken, not "when I sent this". The sheet warns when Back by is missing, already past, or before
+Leaving, because that time tells the person ashore when to call the Coast Guard.

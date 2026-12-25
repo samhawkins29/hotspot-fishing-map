@@ -124,12 +124,19 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
     const kept = (await saved(page)).fish.join(), stops = (await page.$$('.dp-stop')).length;
     ok(kept === id && stops === 1, `"Plan this trip" plans a day for that fish (${id}; saved ${kept}, ${stops} stops)`);
     if (stops !== 1) console.log((await page.innerText('#trip-sheet')).slice(0, 900));
-    // your own fish are never swapped
+    // your own fish are never swapped (the button that asks for our picks is still there)
     await page.click('.dp-tabs [data-tp-tab="fish"]');
     await page.click('[data-tp-kind="reef"]');
     await page.selectOption('.tp-from', 'staug');
     await settled();
     ok((await mine()).join() === id, 'fish you chose stay when the inlet or kind of trip changes');
+    // a fish we leave out says why, and its button adds it (FWC's terms or closures change, so read which from the page)
+    await page.waitForSelector('.tp-left', { state: 'attached', timeout: 20000 });
+    const left = await page.$$eval('.tp-left', (x) => x.map((e) => ({ id: e.querySelector('[data-tp-fish]')?.dataset.tpFish, text: e.innerText || e.textContent })));
+    ok(left.filter((l) => l.id).every((l) => /closed|only if|open|rules|federal/i.test(l.text)), `each fish left out says why (${left.length})`);
+    const add = left.find((l) => l.id)?.id;
+    await page.evaluate((x) => document.querySelector(`.tp-left [data-tp-fish="${x}"]`).click(), add);
+    ok((await mine()).includes(add), `its button adds it (${add})`);
     await page.click('#trip-sheet .close-btn');
     ok(await open() === '', 'X on the trip goes to the map');
     await page.click('#btn-plan');

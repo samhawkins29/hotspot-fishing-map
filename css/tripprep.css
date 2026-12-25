@@ -171,3 +171,9 @@
 /* Plan pages: lines short enough to read on a wide tablet, source links big enough to tap */
 :is(#trip-sheet, #longtrip-sheet, #tides-sheet, #today-sheet, #floatplan-sheet, #ramps-sheet, #fishrank-sheet) :is(p, li) { max-width: 40em; }
 .tp-src a, .lt-src, .gd-src a { display: inline-block; padding: 3px 0; }
+/* a fish left out of our picks, or one with something to do first: why, the link, and a button to add it */
+.tp-left { margin: 8px 0; padding: 6px 10px; border-left: 4px solid var(--info-line); background: var(--info-bg); border-radius: 0 var(--radius) var(--radius) 0; }
+.tp-left p { margin: 4px 0; }
+.tp-left-row { display: flex; align-items: center; gap: 8px; }
+.tp-left-row p { flex: 1; }
+a.tp-todo { text-decoration: none; }

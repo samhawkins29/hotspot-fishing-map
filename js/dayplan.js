@@ -12,6 +12,7 @@
 // stops in order), cruiseKn, date, el }, el being
 // the empty #tp-longtrip box under the range line. setLongTrip(fn) lets a long-trip module add miles: fn(detail) ->
 // { kind, addNm, why: [] } or null (js/boat.js check()).
+import { termsLinks } from './fishrules.js';
 import { INLETS, pickedInlet, nearestInlet } from './inlets.js';
 import { loadBite } from './fishguide.js';
 import { placeName } from './ramps.js';
@@ -210,7 +211,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   const factsOf = (s) => [s.depth > 0 ? `${Math.round(s.depth)} ft` : '', formatLatLon(s.lat, s.lon)].filter(Boolean).join(' · ');
   function keepHTML(id, s) {
     const k = keepOn(id, s, getTrip().date);
-    return k.text ? `<p class="${k.state === 'closed' ? 'warn' : 'tp-gear'}">${esc(k.text)}</p>` : '';
+    return k.text ? `<p class="${k.state === 'closed' ? 'warn' : 'tp-gear'}">${esc(k.text)}${k.terms?.links ? ` ${termsLinks(k.terms)}` : ''}</p>` : '';
   }
   const srcHTML = (keys) => [...new Set(keys)].map((k) => bite?.sources[k]).filter(Boolean)
     .map((s) => `${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)} <span class="tp-grade" title="Source grade, A best to F">${esc(s.grade)}</span>`).join(' · ');

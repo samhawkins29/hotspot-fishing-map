@@ -152,6 +152,8 @@ node dev/bottomtemp-check.mjs                    # bottom temperature: file, lay
 node dev/help-notes-check.mjs                       # Helpful notes switch and "!" buttons, no safety text can be hidden (Playwright)
 node dev/ocean-check.mjs                         # Currents and Sea surface height: math, separate switches, day buttons, old data (Playwright)
 node dev/spots-check.mjs                         # My spots: typed coordinates, save, edit, delete, GPX, search (Playwright)
+node dev/season-dates-check.mjs                  # open or closed on any date, the right FWC region for a point (if the rules job or js/fishrules.js changed)
+python3 -I dev/season-reader-check.py             # reads FWC season text right on any date (if tools/fishrules_season.py changed)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/tides-check.mjs                        # tide table, solunar and moon times against an astronomy library (Playwright)
 node dev/update-check.mjs                         # app updates on weak signal, opening offline after one (if sw.js changed, Playwright)
