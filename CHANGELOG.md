@@ -11,12 +11,12 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Top spots says "Finding spots…" while it works ([#162](https://github.com/samhawkins29/hotspot-fishing-map/pull/162))
+## 2026-12-25
+
+### 7:08 AM — Top spots says "Finding spots…" while it works ([#162](https://github.com/samhawkins29/hotspot-fishing-map/pull/162))
 
 - **What:** Right after opening, or after switching fish, the list says "Finding spots…" until the scores, runs and spot names are all in, then appears once, finished. It used to say "Nothing scores 55+ in view" for a few seconds, and rows swapped between miles and names. Scores and ranking don't change. Tested in `dev/pick-check.mjs` on a slowed-down browser.
 - **Why:** The Dec 25 check that the night's updates work together found it on the live app. It read as if there were no fish.
-
-## 2026-12-25
 
 ### 7:10 AM — Depths follow NOAA's chart every week, and the position box warns of wrecks ([#158](https://github.com/samhawkins29/hotspot-fishing-map/pull/158))
 
