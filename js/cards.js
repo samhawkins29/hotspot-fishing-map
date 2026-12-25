@@ -122,7 +122,7 @@ export function initCards(opts) {
       c.style.visibility = q?.width && r.height && r.left < q.right && q.left < r.right && r.top < q.bottom && r.bottom > q.top ? 'hidden' : '';
     }
   }
-  document.addEventListener('mobquick', () => requestAnimationFrame(() => requestAnimationFrame(stack)));
+  document.addEventListener('mobquick', () => { stack(); requestAnimationFrame(() => requestAnimationFrame(stack)); }); // now, and again once everything has settled
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(() => requestAnimationFrame(stack));
     const watch = () => ['top-card', 'route-card'].forEach((id) => { const e = el(id); if (e) ro.observe(e); });
