@@ -200,7 +200,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 48/72 before, 72/72 after).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; BIGBEND 1 of 2,776 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
-- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164) **(PR open, not live yet)**: Fair at best (59) past state waters, where boats rarely catch it: NE 1 of about 1,310 boats, against 31 of about 540 closer in; ECF 8 of about 3,190 boats, against 17 of about 1,170 closer in; BIGBEND 1 of about 980 boats, against 36 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 1 of about 1,310 boats, against 31 of about 540 closer in; ECF 8 of about 3,190 boats, against 17 of about 1,170 closer in; BIGBEND 1 of about 980 boats, against 36 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 
 ## Where the data lives
 
