@@ -18,7 +18,8 @@ import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
-import { initGPX } from './gpx.js';
+import { initGPX, PIN_HEAD } from './gpx.js';
+import { dotZooms } from './dots.js';
 import { initSpots, parseLatLon } from './spots.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
@@ -197,7 +198,7 @@ const LAYERS = [
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
     hint: 'Things on the bottom that hold fish',
-    note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
+    note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Zoomed out you see some of the dots, so the map stays readable; zoom in and they all show. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
@@ -370,16 +371,16 @@ const map = new maplibregl.Map({
       },
       { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
       {
-        // from zoom 9 (about 1,000 dots buried the breaks and the Gulf Stream at zoom 8); wrecks that are always
+        // farther out than zoom 9 they thin out (js/dots.js: all 1,000 buried the breaks and the Gulf Stream); wrecks that are always
         // dry or awash, and wrecks/obstructions on land or in rivers without chart depth, are not drawn (hide: 1)
-        id: 'structures-circle', type: 'circle', source: 'structures', minzoom: 9, filter: ['all', ['!=', ['get', 'hide'], 1], ['any', ['!=', ['get', 'category'], 'obstruction'], ['>=', ['zoom'], 11]]],
+        id: 'structures-circle', type: 'circle', source: 'structures', filter: ['all', ['!=', ['get', 'hide'], 1], ['>=', ['zoom'], ['get', 'z']], ['any', ['!=', ['get', 'category'], 'obstruction'], ['>=', ['zoom'], 11]]],
         paint: {
           'circle-color': ['match', ['get', 'category'],
             'artificial_reef', CATEGORY_COLORS.artificial_reef,
             'wreck', CATEGORY_COLORS.wreck,
             'obstruction', CATEGORY_COLORS.obstruction,
             'natural_bottom', CATEGORY_COLORS.natural_bottom, '#888'],
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.6, 11, 5, 14, 9],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9], // js/map-theme.js sets it per look
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 11, 1.5],
         },
@@ -647,16 +648,22 @@ function loadStructures() {
 }
 /** What the map needs to draw the dots. The rest of each record (sources, history...) stays here: i finds it on a tap. */
 function structureDots(d) {
+  const zooms = dotZooms(d.features);
   return { type: 'FeatureCollection', features: d.features.map((f, i) => {
     const { name, category, hide } = f.properties;
-    return { type: 'Feature', geometry: f.geometry, properties: { i, category, ...(name && { name }), ...(hide && { hide }) } };
+    return { type: 'Feature', geometry: f.geometry, properties: { i, category, z: zooms[i], ...(name && { name }), ...(hide && { hide }) } };
   }) };
+}
+async function showStructures() {
+  const d = await loadStructures();
+  if (!structuresData) { structuresData = d; map.getSource('structures').setData(structureDots(d)); }
+  return d;
 }
 async function loadData() {
   const info = [];
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
-    loadStructures().then((d) => { structuresData = d; map.getSource('structures').setData(structureDots(d)); info.push(`${d.features.length.toLocaleString()} structure points`); }),
+    showStructures().then((d) => { info.push(`${d.features.length.toLocaleString()} structure points`); }),
     fetchJSON('data/land.json').then((d) => { landData = d; map.getSource('land').setData(d); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
     loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
@@ -1004,6 +1011,7 @@ function buildPanel() {
     onToggle: (on) => {
       if (PICTURES.includes(l.id)) { setPicture(l.id, on); return; }
       l.on = on;
+      if (on && l.id === 'structures' && !structuresData) showStructures().catch(() => alertMsg('Reefs and wrecks did not load. Check your signal, then turn the switch off and on.'));
       if (on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
       applyLayer(l); persistLayer(l);
     },
@@ -1904,7 +1912,8 @@ map.on('click', (e) => {
   for (const f of hits) {
     if (!['structures-circle', 'gpx-icon', 'piers-circle'].includes(f.layer.id)) continue;
     const p = map.project(f.geometry.coordinates);
-    const dd = (p.x - e.point.x) ** 2 + (p.y - e.point.y) ** 2;
+    const up = f.layer.id === 'gpx-icon' ? Math.max(0, Math.min(PIN_HEAD, p.y - e.point.y)) : 0; // anywhere on your pin counts as on it
+    const dd = (p.x - e.point.x) ** 2 + (p.y - up - e.point.y) ** 2;
     if (dd < best) { best = dd; nearest = f; }
   }
   const zone = hits.find((f) => f.layer.id === 'reefzones-fill');

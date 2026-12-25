@@ -13,10 +13,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### 7:20 AM — Top spots and the trolling route look past the edge of the screen ([#160](https://github.com/samhawkins29/hotspot-fishing-map/pull/160))
+### 7:33 AM — Top spots and the trolling route look past the edge of the screen ([#160](https://github.com/samhawkins29/hotspot-fishing-map/pull/160))
 
 - **What:** When clearly better water is up to 20 nautical miles past the edge of the map, **Top spots** says how good it is, how far and which way, with a **Show me** button. A new **trolling route** goes to the best water a boat can reach from the inlet, not only what is on screen; the card says so and offers **Show the line**. **Re-plan for this view** still plans for the screen. In **Plan my trip**, a stop says when nothing very good is in reach. No score changes.
 - **Why:** Samuel (Dec 25): "Why are the wahoo spots off st.augustine not showing on the ledge". The ledge was just past the edge of the screen, so the list showed reefs inside it.
+
+### 7:30 AM — Reef and wreck dots show at every zoom, and your own spots are purple pins ([#163](https://github.com/samhawkins29/hotspot-fishing-map/pull/163))
+
+- **What:** Reef, wreck and natural bottom dots now show when the app opens. Zoomed out you see some of them, spaced out so they don't bury the map, with named reefs and wrecks first. Zoom in and they all show, as before. They are also a little bigger when zoomed out. If the reef file didn't load, turning the switch off and on tries again and says so if it fails. **Your own spots**, saved or loaded from a GPX file, are all purple pins, with a small picture for fish, wreck, reef or flag.
+- **Why:** Samuel (Dec 25, voice): "I'm not seeing our reef bubbles or structure bubbles pop up anymore", even with the switch on. Since Dec 19 (#42) no dot showed below zoom 9, and the app opens farther out than that, so the switch did nothing you could see. Saved spots were not the cause. They stood out poorly, though: a saved wreck was red like the app's own wrecks. Samuel suggested gold, then asked for a better color if there was one. Gold is nearly the reef orange, so purple. Details: [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md#my-spots), [docs/LAYERS.md](docs/LAYERS.md#calm-when-it-opens).
 
 ### 7:12 AM — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
 
