@@ -18,6 +18,16 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** Right after opening, or after switching fish, the list says "Finding spots…" until the scores, runs and spot names are all in, then appears once, finished. It used to say "Nothing scores 55+ in view" for a few seconds, and rows swapped between miles and names. Scores and ranking don't change. Tested in `dev/pick-check.mjs` on a slowed-down browser.
 - **Why:** The Dec 25 check that the night's updates work together found it on the live app. It read as if there were no fish.
 
+### 7:30 AM — Reef and wreck dots show at every zoom, and your own spots are purple pins ([#163](https://github.com/samhawkins29/hotspot-fishing-map/pull/163))
+
+- **What:** Reef, wreck and natural bottom dots now show when the app opens. Zoomed out you see some of them, spaced out so they don't bury the map, with named reefs and wrecks first. Zoom in and they all show, as before. They are also a little bigger when zoomed out. If the reef file didn't load, turning the switch off and on tries again and says so if it fails. **Your own spots**, saved or loaded from a GPX file, are all purple pins, with a small picture for fish, wreck, reef or flag.
+- **Why:** Samuel (Dec 25, voice): "I'm not seeing our reef bubbles or structure bubbles pop up anymore", even with the switch on. Since Dec 19 (#42) no dot showed below zoom 9, and the app opens farther out than that, so the switch did nothing you could see. Saved spots were not the cause. They stood out poorly, though: a saved wreck was red like the app's own wrecks. Samuel suggested gold, then asked for a better color if there was one. Gold is nearly the reef orange, so purple. Details: [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md#my-spots), [docs/LAYERS.md](docs/LAYERS.md#calm-when-it-opens).
+
+### 7:12 AM — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
+
+- **What:** When clouds hide at least half the water, the label at the top reads, for example, "Water temp about 20 h old · clouds". Tap it and one line says why: the satellite looks every hour but can't read water temp through clouds, so cloudy spots keep an older temp until it clears. A tapped spot under cloud now says "cloudy, temp from 27 h ago" instead of "read 27 h ago", because some of those temps are NASA's daily cloud-free estimate, not a direct reading. On a phone the label stays short ("Temp ~20 h"); the line is one tap away. No data or scores changed.
+- **Why:** Samuel (Dec 25, voice) asked why the temperature map was so old and if it was clouds, and to tell people so. It was: at 5 AM NOAA's separate cloud map called only 5% of our water clear, and none of it off Jacksonville. Updates were running about hourly. The daily polar satellite files, missing from our source since Dec 16, were tried from NOAA's other server and would not have made this map noticeably fresher.
+
 ### 7:06 AM — Plan my trip says when a run is too short for a fish ([#159](https://github.com/samhawkins29/hotspot-fishing-map/pull/159))
 
 - **What:** Step 1 has a new choice, **How far will you run?** It starts on any distance. Pick 10 miles from Mayport with wahoo and it says wahoo isn't realistic there, how far the nearest fair
