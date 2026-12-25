@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "40 7 * * 0"   # Sundays, 2:40 or 3:40 AM Eastern
   workflow_dispatch:
+    inputs:
+      accept:
+        description: "Publish although it differs a lot from the last chart (read the list in the failed run first)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["tools/chart/**", ".github/workflows/chart.yml"]
@@ -92,13 +97,42 @@ jobs:
       - name: Check it against NOAA's data
         run: python tools/chart/check_chart.py raw data/chart
 
-      - name: Publish
-        if: github.event_name != 'pull_request'
+      # check_chart.py can't see what NOAA's service left out or renamed: the download lacks it too. So compare with last time.
+      # Not reaching GitHub stops the job, and so does having no last chart (then look at the new one and run this by hand with "accept").
+      - name: Get the last good chart
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tar -cf chart.tar -C data chart
+          set -o pipefail
+          name=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" -q '[.[] | select(.tag_name == "chart-data") | .assets[] | select(.state == "uploaded" and (.name | test("^chart.*[.]tar$")))] | sort_by(.created_at) | last | .name // ""')
+          if [ -n "$name" ]; then
+            mkdir last
+            gh release download chart-data -p "$name" -O last.tar
+            tar -xf last.tar -C last && rm last.tar
+            python3 -I tools/chart/whole.py last/chart
+          fi
+
+      - name: Compare it with the last good chart
+        env:
+          # A pull request only shows the list; publishing needs it empty or accepted by hand
+          ACCEPT: ${{ (inputs.accept || github.event_name == 'pull_request') && '--accept' || '' }}
+        run: |
+          python3 -I tools/chart/whole.py data/chart
+          if [ -d last/chart ]; then python tools/chart/check_last.py data/chart --last last/chart $ACCEPT
+          elif [ -z "$ACCEPT" ]; then echo "::error::no last good chart to compare with"; exit 1; fi
+
+      # Under a new name, so the last chart is there until the new one is up. Three are kept: deleting the newest one goes back.
+      - name: Publish
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          new="chart-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.tar"
+          tar -cf "$new" -C data chart
           gh release view chart-data >/dev/null 2>&1 || gh release create chart-data --title "Sharp chart data" --latest=false \
             --notes "Built from NOAA's public chart data by .github/workflows/chart.yml. Not for navigation."
-          gh release upload chart-data chart.tar --clobber
+          gh release upload chart-data "$new"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/chart-data" -q '[.assets[] | select(.name | test("^chart.*[.]tar$"))] | sort_by(.created_at) | reverse | .[3:][].id' |
+            while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id"; done || echo "::warning::old charts not cleaned up"
           gh workflow run pages.yml --ref main

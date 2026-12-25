@@ -1,0 +1,55 @@
+// Charted wrecks, rocks and obstructions near a tapped spot, with the least depth over them (data/charted-dangers.json, built by
+// tools/build_dangers.py from NOAA's chart). The depths in the app are of the bottom; these can stand far higher.
+import { distanceNM } from './geo.js';
+
+const NEAR_NM = 0.1;      // about 200 yards, like the squares the depths are averaged over
+const YD = 2025.4;        // yards in a nautical mile
+const RISE_FT = 3;        // less than this above the depth shown is not worth a warning
+const KINDS = ['wreck', 'obstruction', 'rock'];
+
+let marks = null, loading = null;
+function load() {
+  loading ||= fetch('data/charted-dangers.json')
+    .then((r) => { if (!r.ok) throw new Error('charted dangers ' + r.status); return r.json(); })
+    .then((j) => { marks = j.marks; })
+    .catch((e) => { loading = null; throw e; }); // the next tap asks again
+  return loading;
+}
+
+/** Nautical miles from a spot to a mark: 0 inside its outline. */
+function distTo(at, [lon, lat, , , ring]) {
+  if (!ring) return distanceNM(at, { lon, lat });
+  const kx = Math.cos(at.lat * Math.PI / 180) * 60, xy = ring.map(([x, y]) => [(x - at.lon) * kx, (y - at.lat) * 60]);
+  let inside = false, best = Infinity;
+  for (let i = 0, j = xy.length - 1; i < xy.length; j = i++) {
+    const [ax, ay] = xy[j], [bx, by] = xy[i], dx = bx - ax, dy = by - ay;
+    if ((ay > 0) !== (by > 0) && 0 < ax + (0 - ay) / dy * dx) inside = !inside;
+    const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return inside ? 0 : best;
+}
+
+/** The marks within about 200 yards that stand above depthFt or have no charted depth: shallowest first, unknown last. */
+export function dangersNear(list, at, depthFt) {
+  const near = [];
+  for (const m of list) {
+    if (!m[4] && (Math.abs(m[1] - at.lat) > 0.002 || Math.abs(m[0] - at.lon) > 0.0025)) continue;
+    if (m[4] && Math.abs(m[1] - at.lat) > 0.5) continue;
+    if (m[3] != null && depthFt != null && m[3] > depthFt - RISE_FT) continue;
+    const nm = distTo(at, m);
+    if (nm <= NEAR_NM) near.push({ kind: KINDS[m[2]], ft: m[3], yards: Math.round(nm * YD / 10) * 10 });
+  }
+  return near.sort((a, b) => (a.ft ?? 1e9) - (b.ft ?? 1e9) || a.yards - b.yards);
+}
+
+/** One plain line for the card, '' when nothing stands up near the spot. Safety text: never a help note. */
+export async function dangerHTML(at, depthFt) {
+  await load();
+  const near = dangersNear(marks, at, depthFt);
+  if (!near.length) return '';
+  const { kind, ft, yards } = near[0], more = near.length - 1;
+  const where = yards < 30 ? 'right here' : `about ${yards} yards away`;
+  const over = ft == null ? 'NOAA\'s chart gives no depth over it, so it may stand high' : ft === 0 ? 'at the surface or dry at low tide' : `only ${ft} ft of water over it at low tide`;
+  return `<p class="hs-small depth-danger">Charted ${kind} ${where}: ${over}.${more ? ` ${more} more within 200 yards.` : ''}</p>`;
+}

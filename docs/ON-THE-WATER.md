@@ -57,7 +57,7 @@ The card shows the call, warnings, the next three forecast periods, buoy, tide a
 
 ### Data: `data/sat/forecast_latest.json`
 
-`tools/fetch_forecast.py` runs in the 2-hour data job (one step in `.github/workflows/pages.yml`, after the buoy and
+`tools/fetch_forecast.py` runs in the satellite data job (one step in `.github/workflows/pages.yml`, after the buoy and
 tide steps, `continue-on-error`, 5 minute limit). It asks api.weather.gov for:
 
 - `GET /zones/forecast/{zoneId}/forecast` (falls back to `/zones/coastal/{zoneId}/forecast`) for every Florida

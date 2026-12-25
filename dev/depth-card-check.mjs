@@ -42,6 +42,10 @@ async function run(name, ctx) {
   ok(/Steep bottom here/.test(edge.warn) && /10 to 20 ft off/.test(edge.warn), `${name}: and it warns that the depth and the lines can be off`);
   ok(/held to what NOAA's chart shows here/.test(edge.all) && edge.wide <= 0, `${name}: "See more" says where the number comes from, nothing sticks out`);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, `depth-card-${name}.png`) });
+  await tap(-86.4224, 30.3142); // charted obstruction off Destin, 2 ft over it
+  const danger = await page.waitForSelector('#info-body .depth-danger', { timeout: 10000 }).then((e) => e.textContent(), () => '');
+  ok(/^Charted obstruction .*only 2 ft of water over it at low tide/.test(danger), `${name}: ${danger}`);
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, `danger-card-${name}.png`) });
   const flat = await tap(-81.0608, 30.3508);
   ok(/^~\d\d ft$/.test(flat.depth) && !flat.sub && !flat.warn, `${name}: flat bottom off Mayport: ${flat.depth}, no warning`);
   const deep = await tap(-79.6, 30.2);

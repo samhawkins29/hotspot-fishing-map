@@ -32,6 +32,7 @@ python3 tools/fetch_bathy.py WORKDIR
 python3 -I tools/build_bathy.py WORKDIR            # --holdout reports the error on soundings left out
 python3 tools/build_contours.py RAW                # depth lines; RAW comes from tools/chart/fetch_enc.py
 python3 tools/cap_depths.py RAW                    # hold tapped depths to NOAA's chart
+python3 tools/build_dangers.py RAW                 # charted wrecks, rocks and obstructions for the card
 python3 tools/apply_fine_depths.py                 # reef and wreck depths
 python3 tools/build_cobia_run.py                   # the cobia band is drawn on the depth grid
 ```
@@ -95,7 +96,9 @@ shallowest depth area touching the square, and not more than any depth number be
 | Held to the chart, on one in five numbers left out (0-30 ft) | 15% | 3.1% | 0.1% |
 | Same, 30-100 ft | 26% | 8.8% | 0.9% |
 
-The last two rows are what to expect between the chart's numbers. They do not count wrecks and rocks: those are marks on the chart, not depths.
+The last two rows are what to expect between the chart's numbers. These are depths of the bottom. Wrecks, rocks and obstructions can stand
+far higher, so the card names the shallowest charted one within about 200 yards that rises more than 3 ft above the depth shown, or that
+has no charted depth (`data/charted-dangers.json`, from `tools/build_dangers.py`). The position box and the depth lines do not count them.
 
 The average is kept, because it is the better guess for fishing: against the Keys divers it is typically 3 ft off, the held depth 6 ft,
 always on the shallow side. So the card shows the average beside the depth when they differ by more than 3 ft, and the catch log,

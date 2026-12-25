@@ -46,6 +46,17 @@ ok(steep > 0.03 * read && steep < 0.4 * read, `${(100 * steep / read).toFixed(0)
   globalThis.fetch = real;
 }
 
+// charted wrecks, rocks and obstructions that stand above the bottom (js/dangers.js)
+const { dangersNear } = await import('../js/dangers.js');
+const { marks } = JSON.parse(readFileSync(new URL('data/charted-dangers.json', ROOT)));
+for (const [name, lat, lon, ft] of [['obstruction off Destin', 30.3142, -86.4224, 2], ['dangerous wreck off Key West', 24.6229, -81.9819, 3]]) {
+  const d = await depthFine(lon, lat), [m] = dangersNear(marks, { lon, lat }, d.ft);
+  ok(m?.ft === ft && d.ft > ft + 10, `${name}: ${m?.ft} ft over it, ${m?.yards} yards from the tap (the bottom reads ${d.ft} ft)`);
+}
+ok(!dangersNear(marks, { lon: -81.0608, lat: 30.3508 }, 71).length, 'nothing charted at an empty spot off Mayport');
+const [area] = marks.filter((m) => m[4] && m[3] != null);
+ok(dangersNear([area], { lon: area[0], lat: area[1] }, 500)[0]?.yards === 0, 'inside a charted area counts as right here');
+
 ok((await depthFine(-81.9, 28.5)).ft === null, 'land near Orlando has no depth');
 const deep = await depthFine(-79.6, 30.2);
 ok(!deep.fine && deep.ft > 1200, `past 1,200 ft the half-mile grid answers (${deep.ft} ft)`);

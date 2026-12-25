@@ -5,6 +5,7 @@ import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
+import { dangerHTML } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { initRulesSheet } from './rules-sheet.js';
@@ -1972,7 +1973,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       ${btm ? fact('Bottom temp', `~${Math.round(btm.f)} °F`, btm.old ? `${Math.round(btm.ageH / 24)} days old` : 'NOAA model') : ''}
     </dl>
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;
-  // a safety line, so it is not a help note that can be switched off
+  // safety lines, so they are not help notes that can be switched off
+  html += '<div class="sc-danger"></div>'; // a charted wreck or rock standing above this depth, filled in after the card shows
   if (steep && !useChart) html += '<p class="hs-small depth-steep">Steep bottom here, like a channel side or reef edge. This depth and the depth lines can be 10 to 20 ft off. Go by your sounder.</p>';
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = useChart ? chartFt : depth;
@@ -2008,7 +2010,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       <dt>Water temp</dt><dd>${v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>` : `<span class="muted">${sstOff}</span>`}</dd>
       ${bottom.row}${chlTxt}
     </dl><div class="buoy-wtmp"></div><div class="sc-wind"></div>
-    <p class="small muted">Depth is at low tide${useChart ? '' : held ? `, held to what NOAA's chart shows here${avgTxt ? `. The average over about 200 yards is ${avgTxt}` : ''}` : `, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}`}. Use your sounder.</p>`;
+    <p class="small muted">Depth is at low tide${useChart ? '' : held ? `, held to what NOAA's chart shows here${avgTxt ? `. The average over about 200 yards is ${avgTxt}` : ''}` : `, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}`}. Wrecks and rocks can stand higher. Use your sounder.</p>`;
   html += moreHTML('More about this spot', (p0 ? moreHTML('This reef or wreck', structureHTML(p0), { sub: true, open: true }) : '') + moreHTML('Water, depth and buoys', water, { sub: true, open: !p0 }), { cls: 'sc-more' });
   html += onWater?.cardButtonsHTML({ saved: !structure && !!wpt?.properties?.uid, log: !!catchLog }) || '';
   $('#info-body').innerHTML = html;
@@ -2021,6 +2023,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const chartHTML = await charted;
   if (tap !== infoTap) return;
   if (chartHTML) $('#info-body .sc-buoy')?.insertAdjacentHTML('afterend', chartHTML);
+  const dangerSlot = $('#info-body .sc-danger');
+  dangerHTML(at, shallowFt).then((h) => { if (h && dangerSlot?.isConnected) dangerSlot.innerHTML = h; }).catch(() => {}); // not saved for offline yet
   const buoySlot = $('#info-body .buoy-wtmp');
   if (buoySlot) {
     const openFt = useChart ? chartFt : depth;

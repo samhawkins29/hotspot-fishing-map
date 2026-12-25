@@ -127,7 +127,7 @@ Source of truth, edited by hand.
 - `fish`: `eats` (food, `main` / `some` / `little`, optional `ft` range), `diet`, `diet_basis` (where the stomachs came from),
   `moves` (`stays`, `moves`, `follows`), `follows_food`, `finds_its_rock`, `bottom_temp`, `feeds`, `src`.
 
-27 reef fish are in, plus kingfish, wahoo, sailfish, blue marlin and white marlin. To add a fish, add its entry and any new food, then run
+27 reef fish are in, plus kingfish, wahoo, sailfish, blue marlin, white marlin and swordfish. To add a fish, add its entry and any new food, then run
 `node dev/food-web-check.mjs`. No size, bag or season limits go in this file.
 
 Weak spots: many month levels outside NE Florida are estimates (each food's `note` says which). Several diets come from
@@ -135,7 +135,7 @@ the Caribbean or the Carolinas. Wahoo stomachs are all from North Carolina.
 
 ## On the cards
 
-- **Fish card** (under "Season, food and how to fish"): what it eats, food around at that depth this month, bait that copies
+- **Fish card** (See more > What it eats): what it eats, food around at that depth this month, bait that copies
   it, whether it follows food, how it picks a spot, sources. "Why here" gives the survey count when it moved the score, or says survey crews did well or poorly within 3 nm.
 - **This reef in <month>: fish and bait** (tap any reef, wreck, hard bottom or surveyed spot): up to 5 reef fish, survey
   counts within 1.5 nm, bait for each, and bait schools usually around. Closed fish are tagged; fish closed by a no-take area are left out.

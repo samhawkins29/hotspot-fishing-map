@@ -38,6 +38,7 @@ const SHELL_FILES = [
   'js/geo.js',
   'js/depth.js',
   'js/bathy.js',
+  'js/dangers.js',
   'js/relief.js',
   'js/map-ready.js',
   'js/chart-tiles.js',
