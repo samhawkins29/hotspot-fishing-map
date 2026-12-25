@@ -71,6 +71,11 @@ reef bottom fishing, inshore (sheepshead, flounder, trout), cobia run, or just t
 the layers and the fish (reef and inshore pick the fish in season where the map is). Save your own views by name; they
 stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).
 
+## Fishing piers
+
+Plan > **Fishing piers**: every public pier, jetty and fishing bridge in Florida (640, from FWC), nearest first. Each one says if it is open and
+when that was checked, what it costs, what anglers catch there this month, how to fish it and the pier rules. Details: [docs/PIERS.md](docs/PIERS.md).
+
 ## Best ramp for a fish
 
 Plan > **Best ramp for a fish**: pick any fish and the app finds the best water for it in Florida right now, then the

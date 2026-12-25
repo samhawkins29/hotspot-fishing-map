@@ -58,6 +58,7 @@ const P = {
   chat: '<path d="M4 5h16v11H10l-4 4v-4H4V5z"/><path d="M8 9h8M8 12h5"/>',
   warn: '<path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v5M12 17.3v.4"/>',
   hook: '<circle cx="15" cy="4.5" r="1.8"/><path d="M15 6.3V15a5 5 0 0 1-10 0v-3l3 3"/>',
+  pier: '<path d="M2 9h20M5 9v11M12 9v11M19 9v11M5 14h14"/><path d="M19 9V5l3-2"/>',
   tackle: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
 };
 
@@ -68,7 +69,7 @@ const BY_SYMBOL = {
   '◎': 'gps', '💡': 'screen', '📄': 'file', '📏': 'ruler', '🛣': 'road', '🐟': 'fish', '🐬': 'fish', '👑': 'crown',
   '🪸': 'reef', '🦀': 'crab', '🦈': 'shark', '⚓': 'anchor', '🛰': 'satellite', '☁': 'cloud', '◧': 'square',
   '🗓': 'calendar', '☀': 'sun', '🚤': 'boat', '⛽': 'fuel', '🆘': 'ring', '⤓': 'save', '📲': 'install', '💬': 'chat', '⚠': 'warn',
-  '🪝': 'hook', '★': 'star', '📝': 'note', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish', '📨': 'mail', '☑': 'checklist', '🧾': 'tackle', '📘': 'book', '🌙': 'moon',
+  '🪝': 'hook', '★': 'star', '📝': 'note', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish', '📨': 'mail', '☑': 'checklist', '🧾': 'tackle', '📘': 'book', '🌙': 'moon', '🌉': 'pier',
 };
 
 export function iconSVG(name, cls = 'ico') {

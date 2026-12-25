@@ -48,6 +48,7 @@ import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initLongTrip } from './longtrip.js';
+import { initPiers, pierDots, PIER_COLORS } from './piers.js';
 import { longTripExtra } from './longtrip-engine.js';
 import { loadBoat, check as checkRange } from './boat.js';
 import { setLongTrip } from './dayplan.js';
@@ -196,6 +197,14 @@ const LAYERS = [
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
   {
+    id: 'piers', label: 'Fishing piers', on: false, opacity: 1,
+    hint: 'Where to fish without a boat',
+    note: 'Every public fishing pier, jetty and fishing bridge on the state list. Tap a dot to see if it is open, what it costs and what people catch there.',
+    swatches: [{ label: 'Salt water', color: PIER_COLORS.salt }, { label: 'Fresh water', color: PIER_COLORS.fresh }, { label: 'Closed', color: PIER_COLORS.shut }],
+    lazy: 'data/piers.json', toDots: pierDots,
+    parts: [['piers-circle', 'circle-opacity', 1], ['piers-circle', 'circle-stroke-opacity', 1], ['piers-label', 'text-opacity', 1]],
+  },
+  {
     id: 'hardbottom', label: 'Hard bottom and coral', on: false, opacity: 0.8,
     hint: 'Natural rock where reef fish live',
     note: 'Shaded areas are natural rock, live bottom and coral, where many snapper and grouper live. Marine charts mark the bottom type too, with short letters such as S for sand or Co for coral, because captains need to know it when they pick a place to anchor. Please anchor in sand, not on coral. From FWC-FWRI maps of all Florida. Large file, loads when switched on.',
@@ -269,6 +278,7 @@ const map = new maplibregl.Map({
       hardbottom: { type: 'geojson', data: emptyFC },
       reefzones: { type: 'geojson', data: emptyFC },
       oldgrounds: { type: 'geojson', data: emptyFC },
+      piers: { type: 'geojson', data: emptyFC },
       me: { type: 'geojson', data: emptyFC },
       meAcc: { type: 'geojson', data: emptyFC },
       tap: { type: 'geojson', data: emptyFC },
@@ -371,6 +381,22 @@ const map = new maplibregl.Map({
       {
         id: 'structures-label', type: 'symbol', source: 'structures', minzoom: 11.5,
         filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'name'], 'Mapped live bottom'], ['!=', ['get', 'hide'], 1]],
+        layout: {
+          'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
+          'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
+        },
+        paint: { 'text-color': '#1a1a1a', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 },
+      },
+      {
+        id: 'piers-circle', type: 'circle', source: 'piers',
+        paint: {
+          'circle-color': ['match', ['get', 'look'], 'salt', PIER_COLORS.salt, 'fresh', PIER_COLORS.fresh, PIER_COLORS.shut],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2.5, 8, 5, 11, 8, 14, 11],
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 2],
+        },
+      },
+      {
+        id: 'piers-label', type: 'symbol', source: 'piers', minzoom: 10.5,
         layout: {
           'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
           'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
@@ -628,7 +654,7 @@ async function loadLazy(layer) {
   lazyLoaded.add(layer.id);
   try {
     const d = await fetchJSON(layer.lazy);
-    map.getSource(layer.id).setData(d);
+    map.getSource(layer.id).setData(layer.toDots ? layer.toDots(d) : d);
   } catch (e) {
     lazyLoaded.delete(layer.id);
     throw e;
@@ -892,7 +918,7 @@ map.on('moveend', () => {
 const PANEL_GROUPS = {
   color: ['sst', 'chl', 'bottomtemp', 'depthshade'],
   water: ['breaks', 'gulfstream', 'sarg', 'currents', 'height'],
-  map: ['contours', 'relief', 'structures', 'hardbottom', 'gpx', 'reefzones', 'oldgrounds'],
+  map: ['contours', 'relief', 'structures', 'hardbottom', 'piers', 'gpx', 'reefzones', 'oldgrounds'],
 };
 const PANEL_RARE = new Set(['reefzones', 'oldgrounds']);
 /** Rows sorted into their groups. */
@@ -913,7 +939,7 @@ let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
     id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity,
-    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'piers' ? 'pier jetty bridge dock shore no boat' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
     keyOpen: PICTURES.includes(l.id),
     onToggle: (on) => {
       if (PICTURES.includes(l.id)) { setPicture(l.id, on); return; }
@@ -1198,7 +1224,22 @@ const rigs = initRigs({ hotspots: () => hotspots, onTripPrep: () => openTrip(tri
 // Long trip (Plan > Long trip): fuel, gear and permits for the Dry Tortugas and the Bahamas (js/longtrip.js)
 setLongTrip(longTripExtra); // long days count the extra miles in Trip prep's range check too
 const longTrip = initLongTrip({ map, getBoat: loadBoat, checkRange, onFloatPlan: () => openTrip(floatPlan), onDownload: () => offline.open() });
-tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, rigs, guides, offline, install];
+// Fishing piers (Plan > Fishing piers): every public pier, open or not, and what people catch there (js/piers.js)
+const piers = initPiers({
+  map, getMyPosition: () => myPosition, onRigs: (fish) => { closeTrip(); rigs.open(fish); },
+  onTides: (p) => openTrip({ open: () => tideTable.open(p) }),
+  onMap: (p) => {
+    const l = LAYERS.find((x) => x.id === 'piers');
+    l.on = true;
+    loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
+    applyLayer(l); persistLayer(l); buildPanel();
+    if (!p) return;
+    map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } });
+    map.flyTo({ center: [p.lon, p.lat], zoom: 14, duration: 1200 });
+  },
+});
+function openPier(id) { openTrip({ open: () => piers.open(id) }); }
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, offline, install];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -1213,6 +1254,7 @@ $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
 $('#tm-rigs')?.addEventListener('click', () => openTrip(rigs));
 $('#tm-longtrip')?.addEventListener('click', () => openTrip(longTrip));
+$('#tm-piers')?.addEventListener('click', () => openTrip(piers));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
 $('#tm-offline')?.addEventListener('click', () => offline.open());
 $('#me-install')?.addEventListener('click', () => install.open());
@@ -1384,6 +1426,7 @@ function railTools() {
 }
 // Fly to a place, reef or saved spot and open its card.
 function goToPlace(h) {
+  if (h.pier) { openPier(h.pier); return; }
   map.flyTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), h.zoom || 11), duration: 1200 });
   map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } });
   const wpt = h.wpt ? { properties: { name: h.wpt.name, desc: h.wpt.desc, uid: h.wpt.uid } } : null;
@@ -1403,6 +1446,7 @@ rail = initRail({
     ...(landData?.features || []).filter((f) => f.geometry.type === 'Point' && f.properties.n)
       .map((f) => ({ name: f.properties.n, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kind: 'Town', zoom: 11, rank: f.properties.p || 0 })),
   ],
+  piers: () => piers.search(),
   reefs: reefList,
   waypoints: () => gpx?.getWaypoints() || [],
   coords: (text) => { const p = parseLatLon(text); return p && { ...p, label: formatLatLon(p.lat, p.lon) }; },
@@ -1442,6 +1486,7 @@ initCards({
     shut('tides-sheet', () => tideTable.close());
     shut('trip-sheet', () => tripPrep.close());
     shut('longtrip-sheet', () => longTrip.close());
+    shut('piers-sheet', () => piers.close());
     shut('rigs-sheet', () => rigs.close());
     shut('guides-sheet', () => guides.close());
     shut('today-sheet', () => onWater?.today?.close());
@@ -1748,13 +1793,13 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = [...(catchLog ? [catchLog.tapLayer] : []), 'structures-circle', 'reefzones-fill', 'hardbottom-fill', 'oldgrounds-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = [...(catchLog ? [catchLog.tapLayer] : []), 'structures-circle', 'piers-circle', 'reefzones-fill', 'hardbottom-fill', 'oldgrounds-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
   let nearest = null, best = Infinity;
   for (const f of hits) {
-    if (f.layer.id !== 'structures-circle' && f.layer.id !== 'gpx-icon') continue;
+    if (!['structures-circle', 'gpx-icon', 'piers-circle'].includes(f.layer.id)) continue;
     const p = map.project(f.geometry.coordinates);
     const dd = (p.x - e.point.x) ** 2 + (p.y - e.point.y) ** 2;
     if (dd < best) { best = dd; nearest = f; }
@@ -1769,6 +1814,7 @@ map.on('click', (e) => {
 
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
+  if (nearest?.layer.id === 'piers-circle') { openPier(nearest.properties.id); return; }
   const gs = hits.find((f) => f.layer.id === 'gs-edge') || hits.find((f) => f.layer.id === 'gs-fill');
   const caught = catchLog ? hits.find((f) => f.layer.id === catchLog.tapLayer) : null;
   showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs, caught, grounds);
