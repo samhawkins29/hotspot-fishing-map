@@ -3,14 +3,15 @@
 //
 // Close calls go to the shorter run: spots within 3 points of each other are listed nearest first (js/close-calls.js).
 // The highest score is always in the list too. The run is by water from your position when GPS is on, else from the
-// inlet picked in Fish to target now, else from the nearest inlet to each spot.
+// inlet picked in Fish to target now, else from the inlet nearest the middle of the list's view: always one place to leave
+// from, so the runs compare. (The nearest inlet to each spot is used only when that reaches nothing, or for half of Florida.)
 //
-// const top = initTopSpots(map, { hotspots, cardEl, onPick(lon, lat), beforeLayerId, startFrom() });
+// const top = initTopSpots(map, { hotspots, cardEl, onPick(lon, lat, name), beforeLayerId, startFrom() });
 //   startFrom() -> { me: { lat, lon } | null, inlet: one of INLETS | null }
 import { whenReady } from './map-ready.js';
 import { GRID, SEASON_GATE } from './hotspot-engine.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
-import { INLETS } from './inlets.js';
+import { INLETS, nearestInlet } from './inlets.js';
 import { byCloseCall, CLOSE, whyFirst } from './close-calls.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 import { moreHTML } from './more.js';
@@ -68,19 +69,22 @@ export function initTopSpots(map, opts) {
   // (the view when it was made); "Refresh for this view" shows once the map has moved well away from
   // `seenBox` (the list's view, or where a tap on a spot flew to). A new fish pick refreshes on its own.
   let listBox = null, seenBox = null, listKey = '', flying = false;
+  let away = false, extras = []; // away: a tap on a spot flew the map there; extras: the inshore spots in the list
   const fishKey = () => hotspots.selected.slice().sort().join(',');
   const moved = () => !!(shown.length && seenBox && viewMoved(seenBox, viewBoxOf(map)));
   let pickedAt = 0, refreshing = false, flash = '', flashTimer = null; // refresh button on the card
   // Runs by water: { starts: [{ name, lat, lon, start }], D: nm per cell, from: which start }. The whole-coast one is
   // worked out once; yours is redone when the list is made again after you have moved.
   const EVERY = INLETS.map(atInlet);
-  let coast = null, mine = [], runSeq = 0; // mine: from GPS, then from the picked inlet
+  let coast = null, mine = [], runSeq = 0; // mine: from GPS, then the picked inlet, then the inlet nearest the middle of the view
+  const WIDE = 4; // degrees north to south: a list for more than this has no one inlet to leave from
   const near = (a, b) => a && b && distanceNM(a, b) < 0.5;
   const field = async (starts) => ({ starts, ...(await hotspots.runTo(starts.map((s) => s.start), RUN_CAP)) });
   async function loadRuns() {
     if (!hotspots.runTo) return;
     const seq = ++runSeq, { me = null, inlet = null } = opts.startFrom?.() || {};
-    const want = [me && { name: 'you', lat: me.lat, lon: me.lon, start: me }, inlet && atInlet(inlet)].filter(Boolean);
+    const b = listBox || viewBoxOf(map), mid = b.n - b.s > WIDE ? null : nearestInlet((b.n + b.s) / 2, (b.w + b.e) / 2);
+    const want = [me && { name: 'you', lat: me.lat, lon: me.lon, start: me }, inlet && atInlet(inlet), mid && mid.id !== inlet?.id && atInlet(mid)].filter(Boolean);
     const have = want.map((w) => mine.find((m) => m.starts[0].name === w.name && near(m.starts[0], w)));
     if (coast && have.length === mine.length && have.every(Boolean)) return;
     try {
@@ -91,7 +95,7 @@ export function initTopSpots(map, opts) {
     } catch (e) { console.warn('runs by water', e); return; }
     if (shown.length) pickVisible();
   }
-  // your GPS when it reaches something in view, else your picked inlet, else the nearest inlet to each spot (another coast)
+  // the first of `mine` that reaches something in view, else the nearest inlet to each spot
   function runsFor(cand) {
     return mine.find((m) => cand.some(([, x, y]) => m.D[y * GRID.width + x] < Infinity)) || coast;
   }
@@ -109,9 +113,9 @@ export function initTopSpots(map, opts) {
   }
 
   function pickVisible(fresh = false) {
-    loadRuns(); // picks again if a new start changes the runs
     pickedAt = Date.now();
-    if (fresh || !listBox) { listBox = viewBoxOf(map); seenBox = listBox; listKey = fishKey(); }
+    if (fresh || !listBox) { listBox = viewBoxOf(map); seenBox = listBox; listKey = fishKey(); away = false; }
+    loadRuns(); // picks again if a new start changes the runs
     const g = hotspots.scoreGrid();
     shown = [];
     minShow = MIN_SHOW_MAX;
@@ -160,8 +164,10 @@ export function initTopSpots(map, opts) {
       why(shown);
     }
     // zoomed in on a bay or river: the detailed inshore spots come first
+    // (only while the map still shows the list's view: somewhere else they are other water's spots)
     const bb = listBox;
-    const extra = (opts.extraSpots?.() || []).filter((z) => z.lon >= bb.w && z.lon <= bb.e && z.lat >= bb.s && z.lat <= bb.n);
+    if (!away && !moved()) extras = opts.extraSpots?.() || [];
+    const extra = extras.filter((z) => z.lon >= bb.w && z.lon <= bb.e && z.lat >= bb.s && z.lat <= bb.n);
     if (extra.length) shown = [...extra, ...shown.filter((z) => !extra.some((x) => distanceNM(x, z) < 1))].slice(0, MAX_LIST);
     shown = shown.map((z, k) => ({ ...z, n: k + 1 }));
     setPins();
@@ -178,6 +184,9 @@ export function initTopSpots(map, opts) {
     first.why = `${best.peak - first.peak} point${best.peak - first.peak === 1 ? '' : 's'} under the best, ${nm < Infinity ? `${nm} nm closer` : 'much closer'}`;
     best.why = best.why ? `Highest score. ${best.why}` : 'Highest score';
   }
+
+  /** What is at the spot: the reef or wreck, or the inshore habitat (without its depth: the card has the better one). */
+  const nameOf = (z) => z.reef || cap((z.label || '').replace(/, ~\d+ ft$/, ''));
 
   // The refresh button: this view first (instant), then newer satellite data if there is any. New scores
   // come back through hotspots.onChange -> update().
@@ -253,7 +262,7 @@ export function initTopSpots(map, opts) {
       else {
         if (moved()) h += '<button type="button" class="ts-refresh">Refresh for this view</button>';
         // one line for where, one for how far; why the first one is first stays in view, the rest is under "See more"
-        const name = (z) => (z.inshore ? cap(z.label || 'inshore habitat') : z.reef || cap(z.label || '') || whereOf(z).split(', ')[0]);
+        const name = (z) => nameOf(z) || (z.inshore ? 'Inshore habitat' : whereOf(z).split(', ')[0]);
         const far = (z) => (z.inshore ? '' : z.reef || z.label ? whereOf(z) : whereOf(z).split(', ').slice(1).join(', '));
         const row = (z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
           <span class="ts-what">${esc(name(z))}<small>${z.fish && fishNames.length > 1 ? `${esc(z.fish)} · ` : ''}${esc(far(z))}</small>${same ? '' : pills[z.n - 1]}${z.n === 1 && z.why ? `<small class="ts-why">${esc(z.why)}</small>` : ''}</span>
@@ -292,9 +301,11 @@ export function initTopSpots(map, opts) {
     await snapping; // so the card opens on the exact spot the score is for
     const z = shown.find((s) => s.n === n);
     if (!z) return;
+    map.stop();
+    flying = away = true;
+    // before flyTo: with animations off on the device, the move is over before flyTo returns
+    map.once('moveend', () => { flying = false; seenBox = viewBoxOf(map); renderCard(); onPick?.(z.lon, z.lat, nameOf(z)); });
     map.flyTo({ center: [z.lon, z.lat], zoom: Math.max(map.getZoom(), z.inshore || z.label ? 12.5 : 9.5), duration: 1200 });
-    flying = true;
-    map.once('moveend', () => { flying = false; seenBox = viewBoxOf(map); renderCard(); onPick?.(z.lon, z.lat); });
   });
 
   // new scores: a different fish pick makes a fresh list for the view on screen; new satellite data for the
@@ -312,10 +323,14 @@ export function initTopSpots(map, opts) {
     if (!shown.length) pickVisible(true); else renderCard();
   });
   // inshore spots arrive when zoomed into a bay: they belong to the view on screen
-  opts.onExtraChange?.(() => { if (hotspots.scoreGrid()) pickVisible(!shown.length || !moved()); else renderCard(); });
+  // (after a tap on a spot the map is somewhere else on purpose, so the list stays as it was)
+  opts.onExtraChange?.(() => {
+    if (flying || !hotspots.scoreGrid() || (shown.length && (away || moved()))) renderCard();
+    else pickVisible(true);
+  });
 
   return {
-    update, startChanged: loadRuns, show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; },
+    update, startChanged: loadRuns, listThisView: () => pickVisible(true), show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; },
     // fold to the title line or open the list again, without closing the card (used by js/cards.js)
     get isOpen() { return !!cardEl && !cardEl.hidden && open && !hidden; },
     setOpen(v) { if (open !== !!v) { open = !!v; renderCard(); } },

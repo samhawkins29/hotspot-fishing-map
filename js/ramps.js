@@ -265,6 +265,13 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
       layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Regular'], 'text-size': 14, 'text-offset': [0, 1.6], 'text-anchor': 'top', 'text-max-width': 12 },
       paint: { 'text-color': '#000', 'text-halo-color': '#fff', 'text-halo-width': 2 } });
   }
+  /** Show both ends of the run; Top spots then lists the water on screen (js/app.js), not where the map was. */
+  function fit(pts) {
+    const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]);
+    map.stop();
+    map.once('moveend', () => document.dispatchEvent(new CustomEvent('tripshown')));
+    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 90, maxZoom: 12, duration: 800 });
+  }
   async function show(c) {
     const hs = hotspots();
     close();
@@ -278,9 +285,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
       if (c.exitAt) feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[c.exitAt.lon, c.exitAt.lat], [c.spot.lon, c.spot.lat]] } });
     }
     map.getSource(SRC).setData({ type: 'FeatureCollection', features: feats });
-    const pts = [[r.lon, r.lat], ...(c.spot ? [[c.spot.lon, c.spot.lat]] : [])];
-    const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]);
-    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 90, maxZoom: 12, duration: 800 });
+    fit([[r.lon, r.lat], ...(c.spot ? [[c.spot.lon, c.spot.lat]] : [])]);
     banner.innerHTML = `<span>Launch at ${esc(r.name)}${c.spot ? `, ${Math.round(c.run)} nm to ${c.score}/100 water. Tap the ring for why.` : ''}</span>${planBtn}<button type="button" class="vw-undo rp-clear">Clear</button>`;
     planFor = { fish: [fish], ramp: r.id };
     banner.hidden = false;
@@ -297,7 +302,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
       { type: 'Feature', properties: { k: 'ramp', label: port }, geometry: { type: 'Point', coordinates: [from.lon, from.lat] } },
       { type: 'Feature', properties: { k: 'spot', label: `${name} ${score}/100` }, geometry: { type: 'Point', coordinates: at } },
     ] });
-    map.fitBounds([[Math.min(from.lon, at[0]), Math.min(from.lat, at[1])], [Math.max(from.lon, at[0]), Math.max(from.lat, at[1])]], { padding: 90, maxZoom: 12, duration: 800 });
+    fit([[from.lon, from.lat], at]);
     banner.innerHTML = `<span>${esc(name)}: ${score}/100 water, ${nm < 1 ? 'right by' : `${Math.round(nm)} nm from`} ${esc(port)}${spot ? ` at ${esc(spot)}` : ''}. Tap the ring for why.</span>${planBtn}<button type="button" class="vw-undo rp-clear">Clear</button>`;
     planFor = { fish: [id] };
     banner.hidden = false;

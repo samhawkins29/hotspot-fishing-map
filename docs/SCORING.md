@@ -115,7 +115,7 @@ margin was tried first and gave up more on short lists (32.8%).
 **Limits:** the margin was chosen on these same trap sets, all of them off northeast and east-central Florida. It is not tested on
 trolling fish or in the Gulf.
 
-- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the nearest inlet.
+- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the inlet nearest the middle of the map, so every run in the list starts in one place.
   The highest score always stays in the list, and the first spot says how many points it gives up and how many miles it saves.
 
 ## Fish to target now
