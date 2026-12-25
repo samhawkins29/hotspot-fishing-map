@@ -70,6 +70,9 @@ What you look at is saved (`sharp-v1`, 500 files at most, oldest out first). **D
 instead of NOAA's pictures when that is the chart you use, at every zoom. Each file has its content in its name, so an update only downloads
 what changed; saved areas update themselves when the app opens with signal, and the old piece keeps showing until the new one is there.
 No signal and nothing saved: the NOAA chart shows instead, with a message.
+**A place that isn't saved never looks like open water**: "Chart not saved for this spot and zoom" shows, on grey instead of blue, also when a
+wider piece is stretched over the hole (`watchHoles()` in `js/chart-sharp.js`). It asks again after 5, 15, 30, then every 60 seconds, and at once
+when signal returns. The Maps menu and the tap card say what day the chart was put together (`made` in `index.json`).
 
 ## Updating
 

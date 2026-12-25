@@ -155,6 +155,20 @@ async function offline() {
   ok(true, 'with no signal the downloaded area draws, zoomed in too');
   const old = await page.evaluate(async () => { const c = await caches.open((await caches.keys()).find((k) => k.startsWith('area-'))); const f = (await c.keys()).find((r) => r.url.endsWith('.bin')).url; const r = await fetch(f.replace(/[0-9a-f]{8}\.bin$/, '00000000.bin')); return r.ok; });
   ok(old, 'after a chart update, the older saved piece still shows until the new one is there');
+  // a place that isn't saved must never look like open water
+  const hole = () => page.evaluate(() => { const m = window.hotspot.map, p = document.querySelector('.chart-hole'); return `${p && !p.hidden ? p.textContent : ''}|${m.getLayer('chart-hole') && m.getLayoutProperty('chart-hole', 'visibility') !== 'none' ? 'grey' : ''}`; });
+  ok(await hole() === '|', 'a saved place: no message');
+  await page.evaluate(async () => { for (const k of await caches.keys()) if (/^(area-|sharp-)/.test(k)) await caches.delete(k); });
+  await page.reload(); await ready(page);
+  await page.evaluate((c) => window.hotspot.map.jumpTo(c), MAYPORT);
+  await page.waitForFunction(() => document.querySelector('.chart-hole')?.hidden === false, null, { timeout: 15000 }).catch(() => {});
+  ok(await hole() === 'Chart not saved for this spot and zoom|grey', `not saved, no signal: it says so, on grey instead of water blue (${await hole()})`);
+  await pick(page, CLASSIC); await page.waitForTimeout(600);
+  ok(await hole() === '|', 'and that goes away with the NOAA chart'); // which has its own message
+  await pick(page, SHARP); await page.keyboard.press('Escape');
+  chartThere = true; await ctx.setOffline(false);
+  await drawn(page); await page.waitForFunction(() => document.querySelector('.chart-hole').hidden, null, { timeout: 15000 });
+  ok(await hole() === '|', 'signal back: the chart comes by itself and the message goes');
   await ctx.close();
 }
 

@@ -2,12 +2,71 @@
 //
 // initSharpChart(map, maplibregl) -> { show('all' | 'marks' | 'none'), setOff(ids), tapHTML(point), ready(), files(bbox) }
 //   'marks' = lines, dangers, buoys and words without the shading, for use over a satellite photo.
-import { chartSource, chartIndex, latestIndex, refreshIndex, filesFor, zoneDetails } from './chart-tilefiles.js';
+import { chartSource, chartIndex, latestIndex, refreshIndex, filesFor, zoneDetails, tryTile } from './chart-tilefiles.js';
 import { SRC, UNDER, OVER, MARKS, chartLayers, chartLook, addChartSymbols } from './chart-draw.js';
 import { describe } from './chart-explain.js';
 import { getTheme } from './theme.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/**
+ * A piece of the chart that isn't there must never look like open water. While one is missing on screen: say so, show grey
+ * instead of the water color where nothing is drawn, and keep asking for it. (A wider piece may be stretched over the
+ * hole: useful, but the close-in dangers are not on it, so the words are the same.)
+ */
+function watchHoles(map, shown, overPhoto) {
+  const missing = new Map(); // 'z/x/y' -> the map's tile
+  const PAUSES_S = [5, 15, 30, 60];
+  let since = 0, tries = 0, next = 0, busy = false, grey = false;
+  const holes = () => { for (const [k, t] of missing) if (t.state !== 'errored' || !t.uses) missing.delete(k); return [...missing.values()]; };
+  map.on('error', (e) => {
+    const c = e.sourceId === SRC && e.tile?.tileID?.canonical;
+    if (c) { missing.set(`${c.z}/${c.x}/${c.y}`, e.tile); look(); }
+  });
+  const pill = Object.assign(document.createElement('div'), { className: 'chart-wait chart-hole', hidden: true });
+  pill.setAttribute('role', 'status');
+  map.getContainer().after(pill);
+  const paint = (on) => {
+    if (grey === on) return;
+    if (!map.getLayer('chart-hole')) map.addLayer({ id: 'chart-hole', type: 'background', paint: { 'background-color': '#cfcfcf' } }); // js/stack.js puts it in its place
+    map.setPaintProperty('chart-hole', 'background-color', getTheme() === 'night' ? '#3a3d40' : '#cfcfcf');
+    map.setLayoutProperty('chart-hole', 'visibility', on ? 'visible' : 'none');
+    grey = on;
+  };
+  async function again() {
+    busy = true;
+    for (const t of holes()) {
+      const { z, x, y } = t.tileID.canonical;
+      // read first, then hand over: what stands in stays on screen until the piece is there
+      try { await tryTile({ z, x, y }); if (t.state === 'errored' && t.uses) map.refreshTiles(SRC, [{ z, x, y }]); tries = 0; } catch { break; }
+    }
+    next = Date.now() + 1000 * PAUSES_S[Math.min(tries++, PAUSES_S.length - 1)];
+    busy = false;
+  }
+  function look() {
+    const on = shown(), gone = on ? holes() : [];
+    paint(gone.length > 0 && !overPhoto());
+    const late = on && !gone.length && !map.isSourceLoaded(SRC);
+    since = late ? since || Date.now() : 0;
+    const text = gone.length ? (navigator.onLine === false ? 'Chart not saved for this spot and zoom' : 'Chart did not load for this spot and zoom') : late && Date.now() - since > 1500 ? 'Chart loading…' : '';
+    if (text && pill.textContent !== text) pill.textContent = text;
+    if (pill.hidden === !!text) pill.hidden = !text;
+    if (text) { // clear of whatever stands along the top, as in js/chart-tiles.js
+      let y = 0;
+      for (const el of document.querySelectorAll('.onw-bar, .measure-box, .sat-badge')) { const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight / 3) y = Math.max(y, r.bottom); }
+      pill.style.top = `max(var(--top-h), ${Math.round(y) + 8}px)`;
+    }
+    if (gone.length && !busy && navigator.onLine !== false && !document.hidden && Date.now() > next) again();
+  }
+  window.addEventListener('online', () => { tries = 0; next = 0; });
+  map.on('moveend', look);
+  document.addEventListener('themechange', () => { if (grey) { grey = false; look(); } });
+  setInterval(look, 500);
+  return look;
+}
+
+/** '2026-12-25' -> 'Dec 25, 2026' */
+const day = (s) => (/^\d{4}-\d\d-\d\d$/.test(s || '') ? new Date(`${s}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '');
 
 export function initSharpChart(map, maplibregl) {
   let mode = 'none', off = [], drawn = '';
@@ -31,6 +90,8 @@ export function initSharpChart(map, maplibregl) {
     }
   }
   document.addEventListener('themechange', draw);
+  const lookForHoles = watchHoles(map, () => mode !== 'none' && !!map.getSource(SRC), () => mode === 'marks');
+  const made = () => day(latestIndex()?.made);
 
   // ---- tap
   const POINTS = ['buoy', 'danger', 'light', 'landmark', 'bottom'].map((x) => OVER + x);
@@ -80,11 +141,13 @@ export function initSharpChart(map, maplibregl) {
     return `<div class="sc-here"><h3>On the chart here</h3>${depth ? `<p class="small">Charted depth: ${esc(depth)}</p>` : ''}${few.map(item).join('')}
       ${rest.length ? `<details class="sc-item"><summary>${rest.length} more close by</summary>${rest.map(item).join('')}</details>` : ''}
       ${zones.length ? `<h4>You are inside</h4>${zones.map(item).join('')}` : ''}
-      <p class="small muted">From NOAA's chart data. Not for navigation.</p></div>`;
+      <p class="small muted">From NOAA's chart data${made() ? `, put together ${esc(made())}` : ''}. Not for navigation.</p></div>`;
   }
 
   return {
-    show(m) { mode = m; draw(); },
+    show(m) { mode = m; draw(); lookForHoles(); },
+    /** The day this chart was put together from NOAA's data, in words. */
+    made,
     setOff(ids) { off = [...ids]; draw(); },
     tapHTML,
     /** Ready once this is done; fails when the chart can't be had. */

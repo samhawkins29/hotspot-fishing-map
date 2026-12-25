@@ -5,7 +5,7 @@
 
 export const STACK = [
   // the map itself
-  ['base', ['bg', 'base-s2', 'base-naip', 'base-today', 'chart-under', 'chart', 'land-road-casing', 'land-road']],
+  ['base', ['bg', 'base-s2', 'base-naip', 'base-today', 'chart-under', 'chart-hole', 'chart', 'land-road-casing', 'land-road']],
   // full-color pictures of the water or the bottom: only one shows at a time (PICTURES)
   ['pictures', ['depthshade', 'sat-chl', 'sat-sst', 'bottom-temp', 'sat-gaps']],
   // shading with no color of its own, so it can lie over any picture

@@ -783,6 +783,7 @@ function renderMapsMenu() {
   if (sharp && sharpChart && (mode === 'chart' || settings.basemap.overlay > 0)) {
     extra.push(`<div class="tm-details" role="group" aria-label="Show on the sharp chart">${CHART_DETAILS.map((d) =>
       `<button type="button" class="tm-chip" data-detail="${d.id}" aria-pressed="${!settings.basemap.off.includes(d.id)}">${esc(d.label)}</button>`).join('')}</div>`);
+    if (sharpChart.made()) extra.push(`<p class="small muted tm-made">Sharp chart put together from NOAA's data on ${esc(sharpChart.made())}</p>`);
   }
   if (mode !== 'chart') {
     extra.push(`<label class="tm-slider">Chart on top <input type="range" id="maps-overlay" min="0" max="1" step="0.05" value="${settings.basemap.overlay}"></label>`);
@@ -796,7 +797,7 @@ function renderMapsMenu() {
     `${times ? times.split('   |   ').map((t) => `<small>${esc(t)}</small>`).join('') : ''}</span>${refreshBtnHTML({ attrs: 'id="maps-refresh"', tip: 'Refresh the map', busy: mapsRefreshing })}</div>`);
   $('#maps-extra').innerHTML = extra.join('');
   $('#maps-hint').innerHTML = navigator.onLine === false
-    ? 'Offline: the NOAA chart shows where you looked or downloaded (Plan &gt; Download this area). Photo maps need internet.'
+    ? 'Offline: a chart shows where you looked or downloaded (Plan &gt; Download this area). Photo maps need internet.'
     : mode !== 'chart' ? '<help-note>Depth lines, reefs, water temp and hot spots stay on top. Photos are saved as you view them.</help-note>' : '';
 }
 window.addEventListener('online', renderMapsMenu);

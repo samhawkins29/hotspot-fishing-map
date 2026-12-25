@@ -83,6 +83,8 @@ async function tile({ url }) {
     return readTile(...at);
   }
 }
+/** Is this piece to be had now? Fails if not. What it reads stays in memory, so the map gets it at once after this. */
+export const tryTile = ({ z, x, y }) => tile({ url: `${z}/${x}/${y}` });
 async function readTile(z, x, y) {
   const { files } = await chartIndex();
   const n = fileFor(files, z, x, y);
