@@ -35,15 +35,43 @@ for (const visit of ['first visit', 'second visit']) {
   const s = (Date.now() - start) / 1000;
   await page.locator('button:has-text("I agree")').first().click().catch(() => {});
   if (up) { // a layer drawn on the device, switched on while the chart hangs
+    await page.evaluate(() => document.querySelector('.sp-section[data-sid="map"] .sp-head[aria-expanded="false"]')?.click()); // starts folded
     await page.evaluate(() => [...document.querySelectorAll('#layer-list label.sp-toggle')].find((l) => /Bottom depth/.test(l.textContent)).querySelector('input').click());
     const drawn = await page.waitForFunction(() => window.hotspot.map.getLayer('depthshade') && window.hotspot.map.isSourceLoaded('depthshade'), null, { timeout: 15000 }).then(() => true, () => false);
     ok(drawn, `${visit}: Bottom depth draws while the chart hangs`);
   }
   ok(up && s < LIMIT_S, `${visit}: hot spots and the other layers start ${up ? `after ${s.toFixed(1)} s` : 'never'} with no answer from the chart server`);
   ok(asked > 0, `${visit}: the chart was asked for`);
+  const blank = await page.evaluate(async () => {
+    const { BLANK_TILE } = await import('./js/map-ready.js'), img = new Image();
+    img.src = BLANK_TILE; await img.decode();
+    const g = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+    g.drawImage(img, 0, 0); return g.getImageData(0, 0, 1, 1).data[3];
+  });
+  ok(blank === 0, `${visit}: the stand-in chart picture is see-through, so it can't tint the map (${blank})`);
+  ok(await page.locator('.chart-wait').isVisible(), `${visit}: a note says the chart is loading`);
   ok(!errors.length, `${visit}: no page errors ${errors.join('; ')}`);
   if (!sw) await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForTimeout(1500);
+  if (sw) for (const [name, width, height] of [['phone', 393, 760], ['upright tablet', 800, 1280], ['tablet', 1280, 800]]) {
+    // the fish cards, the route card and the Go To bar must not hide the note
+    await page.setViewportSize({ width, height });
+    for (const step of ['wahoo view', 'Go To on']) {
+      if (step === 'wahoo view') await page.evaluate(() => window.hotspot.views.usePreset('wahoo'));
+      else {
+        await page.evaluate(() => { const m = window.hotspot.map, lngLat = { lng: -80.6, lat: 30.2 }; m.fire('click', { point: m.project(lngLat), lngLat }); });
+        await page.locator('#info-sheet button:has-text("Go to")').first().click({ timeout: 15000 });
+      }
+      await page.waitForTimeout(3000);
+      const seen = await page.evaluate(() => {
+        const el = document.querySelector('.chart-wait'), r = el.getBoundingClientRect(); el.style.pointerEvents = 'auto';
+        const at = [.02, .25, .5, .75, .98].map((f) => document.elementFromPoint(r.left + r.width * f, r.top + r.height / 2)); el.style.pointerEvents = '';
+        return { covered: at.filter((x) => x !== el).map((x) => x?.id || x?.className || 'off screen'), on: r.height > 0 && r.left >= 0 && r.right <= innerWidth };
+      });
+      ok(seen.on && !seen.covered.length, `${name}, ${step}: nothing covers the chart note ${seen.covered.join(', ')}`);
+    }
+    await page.locator('#goto-bar .onw-stop').click();
+  }
   await page.close();
 }
 await ctx.close();

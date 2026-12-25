@@ -1,5 +1,5 @@
 /* Satellite (SST / chlorophyll) controls */
-.sat-chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin; }
+.sat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 8px; }
 .sat-chip {
   flex: none; min-height: var(--touch, 54px); min-width: 72px; padding: 0 14px;
   border: var(--border-w) solid var(--border-strong); border-radius: 22px; background: var(--surface); color: var(--text);

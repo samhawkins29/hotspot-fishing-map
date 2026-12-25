@@ -50,6 +50,7 @@ const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', b
 async function open(viewport, files) {
   const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await ctx.addInitScript(() => {
+    localStorage.setItem('hotspot.calm.v1', '1'); if (!localStorage.getItem('hotspot.sat.v1')) localStorage.setItem('hotspot.sat.v1', JSON.stringify({ v: 2, sst: { on: true } })); // water temp on, as if switched on before
     localStorage.setItem('hotspot.tour.v1', 'done');
     localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA'));
   });
@@ -68,10 +69,10 @@ const layerOn = (page) => page.evaluate(() => { const m = window.hotspot.map; re
 async function tablet() {
   const { page, errors } = await open({ width: 1280, height: 800 }, sat({ ageH: 2, cloud: 0.3, fill: 30 }));
   await page.waitForTimeout(7500);
-  ok(/Latest hourly/.test(await text(page)), 'the full line waits while the start screen covers it');
+  ok(/^Water temp 2 h old/.test(await text(page)), 'the full line waits while the start screen covers it');
   await agree(page);
   await page.waitForTimeout(2000);
-  ok(/Latest hourly/.test(await text(page)), 'then it shows in full');
+  ok(/^Water temp 2 h old/.test(await text(page)), 'then it shows in full');
   await chip(page);
   ok(/Water temp 2 h old/.test(await text(page)), 'and slides in to a small button that keeps the age');
   await page.click('.sat-badge-main');
@@ -105,7 +106,7 @@ async function phone() {
   const { page, errors } = await open({ width: 390, height: 844 }, sat({ ageH: 26, cloud: 0.3, fill: 30 }));
   await agree(page);
   await page.waitForTimeout(7000);
-  ok(/SST 26 h/.test(await text(page)) && await page.locator('.sat-badge-refresh').isVisible(), 'phone: old picture keeps its age and Refresh on the button');
+  ok(/Temp 26 h/.test(await text(page)) && await page.locator('.sat-badge-refresh').isVisible(), 'phone: old picture keeps its age and Refresh on the button');
   await page.click('.sat-badge-main');
   const fit = () => page.evaluate(() => { const r = document.querySelector('#sat-badge').getBoundingClientRect(), x = document.querySelector('.sat-pop-x').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && x.width >= 44 && x.height >= 44; });
   ok(await fit(), 'phone: the box fits and X is at least 44 px');

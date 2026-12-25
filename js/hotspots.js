@@ -65,7 +65,7 @@ function drawClosedAreas(map, data) {
 export async function initHotspots(map, opts = {}) {
   const getInputs = opts.getInputs || (async () => ({}));
   const base = opts.base || 'data/';
-  const [rules, structFC, depthHdr, depthBuf, closedAreas, survey, web, fill, grades, guide] = await Promise.all([
+  const [rules, structFC, depthHdr, depthBuf, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules] = await Promise.all([
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     opts.structures ? Promise.resolve(opts.structures) : fetch(base + 'structures.json').then((r) => r.json()),
     fetch(base + 'depth.json').then((r) => r.json()),
@@ -81,6 +81,9 @@ export async function initHotspots(map, opts = {}) {
     // how good the source behind each rule value is: optional, without it every value counts in full
     fetch(base + 'source-grades.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     loadGuide(base), // what to look for by month (cards only, never the score)
+    // bays, rivers and beaches: optional, without them the half-mile grid scores that water too
+    fetch(base + 'inshore/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(base + 'inshore-rules.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
@@ -105,7 +108,8 @@ export async function initHotspots(map, opts = {}) {
     pending.set(reqId, { resolve, reject });
     worker.postMessage({ ...msg, reqId }, transfer);
   });
-  await call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S, closedAreas, survey });
+  await call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S, closedAreas, survey,
+    inshore: inshoreIndex && inshoreRules ? { index: inshoreIndex, R: inshoreRules, base: new URL(base, document.baseURI).href } : null });
   drawClosedAreas(map, closedAreas);
   const V = compileSurvey(survey);
 
@@ -202,6 +206,8 @@ export async function initHotspots(map, opts = {}) {
     if (msg.chlBack) transfer.push(msg.chlBack.data.buffer, msg.chlBack.lag.buffer);
     msg.chlTime = inp.chlTime || null;
     msg.redTide = inp.redTide || null;
+    // tide times for the inshore score, the same file the inshore card reads
+    msg.tides = await fetch(base + 'sat/tides_latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     await call(msg, transfer);
     inputsLoaded = true;
   }
@@ -318,7 +324,7 @@ export async function initHotspots(map, opts = {}) {
     const ids = [...state.selected].filter((id) => !skip || !skip.includes(id));
     if (!ids.length) return null;
     const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
-    const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1 || r.coldStress).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
+    const shown = res.results.filter((r) => !r.inshore && (r.score >= C.minScore || r.gateLethal < 1 || r.coldStress)).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
     const closedNote = res.closed?.ids.length
       ? `<p class="hs-warn"><strong>Closed area: ${esc(res.closed.name)}.</strong> ${esc(res.closed.text)} Closed here for: ${esc(res.closed.ids.map((id) => C.byId[id]?.common || id).join(', '))}. <span class="hs-small">(${esc(res.closed.cite)}; check ${/^FWC/.test(res.closed.cite) ? 'FWC' : 'NOAA Fisheries'} before fishing near the line.)</span></p>`

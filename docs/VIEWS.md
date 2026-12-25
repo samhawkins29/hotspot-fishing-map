@@ -9,7 +9,7 @@ Users can also save their own views. Code: `js/views.js` (presets, saved views, 
 - A preset sets every layer in its managed list (`MANAGED` in `js/views.js`) on or off and picks the fish.
   It leaves alone: opacity sliders, waypoints, the cloud gaps layer, GPS, the Day/Night/Sunlight look, screen-on, route line settings
   and where the map is.
-- Each card says in plain words what the view **shows** (always there) and **why** (a helpful note). Each view has at most
+- Each card has its name and one line. **See more** at the bottom of the sheet says why each view is set up that way and what it turns on. Each view has at most
   one full-color picture ([LAYERS.md](LAYERS.md)).
 - On a phone, Top spots and the route card start folded when you turn a view on, so you see the map.
 - Fish for "Bottom fish the reefs" and "Inshore" are picked when tapped: the top 3 for where the map is centered this
@@ -33,22 +33,22 @@ Layer choices follow the sourced fish guide (`data/fish-guide.json`; source name
 spot rule weights. Checked again on Dec 24, 2026 when the bottom depth, bottom temperature, currents, sea height, 1963
 grounds and shaded relief layers came in.
 
+Each view shows only what decides where you fish (Dec 24, 2026, Samuel: keep the views simple). At most one color picture
+and two or three other things; anything else is a tap away in Layers.
+
 | Preset | Picture | Also on | Fish | Why |
 |---|---|---|---|---|
-| Troll for wahoo | Water temp | Depth lines, reefs, breaks, Gulf Stream, weed, route | Wahoo | Water of about 68-86°F [iccatwah2021]. Steep bottom [safmc_dw_hapc]. Color changes and weed lines near the Ledge [josfc_club_wahoo_ledge_depth_temp]. Weights: sst 0.30, front 0.20, slope 0.20. The magenta glow is where a break crosses the ledge ([ROUTE.md](ROUTE.md)). |
-| Troll blue water for mahi | Water color | Depth lines, weed, breaks, Gulf Stream, route | Mahi | Clear blue water with weed lines on it; 73% of angler-caught mahi in one study came with weed [farrell2014]. |
-| Kingfish nearshore | Water temp | Depth lines, reefs, hard bottom, breaks, route | King mackerel | 68°F is the line that moves them [gsmfc_kgm]. Ledges, wrecks and hard bottom in 25-100 ft [joe_palermo_kings_structure_depth]. They eat schooling bait [saloman1983]. |
-| Bottom fish the reefs | Bottom depth | Shaded relief, depth lines, reefs, hard bottom | Top 3 reef fish in season here | Ledges and hard bottom [bacheler2016, wall2014], rough natural bottom [bacheler2025], tall broken bottom [gsmfc_scamp]. Weights: struct ~0.50-0.55, depth ~0.40, sst 0.05. |
+| Troll for wahoo | Water temp | Depth lines, breaks, route | Wahoo | Water of about 68-86°F [iccatwah2021]. Steep bottom [safmc_dw_hapc]. Color changes near the Ledge [josfc_club_wahoo_ledge_depth_temp]. Weights: sst 0.30, front 0.20, slope 0.20. The magenta glow is where a break crosses the ledge ([ROUTE.md](ROUTE.md)). |
+| Troll blue water for mahi | Water color | Depth lines, weed, route | Mahi | Clear blue water with weed lines on it; 73% of angler-caught mahi in one study came with weed [farrell2014]. |
+| Kingfish nearshore | Water temp | Depth lines, reefs, route | King mackerel | 68°F is the line that moves them [gsmfc_kgm]. Ledges, wrecks and hard bottom in 25-100 ft [joe_palermo_kings_structure_depth]. They eat schooling bait [saloman1983]. |
+| Bottom fish the reefs | Bottom depth | Depth lines, reefs | Top 3 reef fish in season here | Ledges and hard bottom [bacheler2016, wall2014], rough natural bottom [bacheler2025], tall broken bottom [gsmfc_scamp]. Weights: struct ~0.50-0.55, depth ~0.40, sst 0.05. |
 | Inshore: sheepshead, flounder, trout | none (satellite photo, chart 40% on top) | Reefs (jetties, rubble) | Top 3 of sheepshead, southern/gulf flounder, seatrout, redfish in season here | Oyster bars and creeks [fwc_sheepshead, fwc_tampa_guide], docks and creek mouths [cockerham_flounder_falling_tide], seagrass [asmfc_trout_habitat2025]: the photo shows them. |
-| Cobia run | Water temp | Depth lines, reefs, cobia beach run | Cobia | Most Florida tag signals came at 68-86°F [perkinson2018]. Captains check rays, and wrecks too [josh_jorgensen_cobia_cobia_manta, joel_brandenburg_cobia_gulf_wrecks]. |
-| Just the chart | none | Depth lines, reefs | none (hot spots off) | Clean reset. |
+| Cobia run | Water temp | Reefs, cobia beach run | Cobia | Most Florida tag signals came at 68-86°F [perkinson2018]. Captains check rays, and wrecks too [josh_jorgensen_cobia_cobia_manta, joel_brandenburg_cobia_gulf_wrecks]. |
+| Just the chart | none | Depth lines | none (hot spots off) | Clean reset. |
 
 **Mahi under clouds.** Clouds can hide most of the water color (Dec 16 to 22, 2026: 0 to 82% of the water off Jacksonville
 had a reading). When less than half the water on screen has one, the view shows water temp instead and says so
 (`standIn`). Water temp has no gaps, because older readings fill them.
-
-**Shaded relief** (docs/RELIEF.md) only covers surveyed
-bottom, so Bottom depth stays on under it.
 
 **Not in any view, on purpose:**
 
@@ -56,6 +56,8 @@ bottom, so Bottom depth stays on under it.
   fishing needs most. A tap shows the bottom temperature in any view.
 - Currents and sea height: no fish guide line depends on them, and the current model was up to 1 kt off between the Keys
   and Miami ([CURRENTS.md](CURRENTS.md)).
+- Shaded relief: over Bottom depth it made the reef view muddy, and it only covers surveyed bottom ([RELIEF.md](RELIEF.md)).
+- Hard bottom and the Gulf Stream: still counted in the hot spot scores, one tap away in Layers.
 - Fish havens (where reefs may be built, not where they are) and the 1963 grounds (rough boxes, history).
 
 ## Pinning views to the rail
