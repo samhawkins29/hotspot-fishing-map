@@ -13,10 +13,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### 7:15 AM — Top spots and the trolling route look past the edge of the screen ([#160](https://github.com/samhawkins29/hotspot-fishing-map/pull/160))
+### 7:20 AM — Top spots and the trolling route look past the edge of the screen ([#160](https://github.com/samhawkins29/hotspot-fishing-map/pull/160))
 
 - **What:** When clearly better water is up to 20 nautical miles past the edge of the map, **Top spots** says how good it is, how far and which way, with a **Show me** button. A new **trolling route** goes to the best water a boat can reach from the inlet, not only what is on screen; the card says so and offers **Show the line**. **Re-plan for this view** still plans for the screen. In **Plan my trip**, a stop says when nothing very good is in reach. No score changes.
 - **Why:** Samuel (Dec 25): "Why are the wahoo spots off st.augustine not showing on the ledge". The ledge was just past the edge of the screen, so the list showed reefs inside it.
+
+### 7:12 AM — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
+
+- **What:** When clouds hide at least half the water, the label at the top reads, for example, "Water temp about 20 h old · clouds". Tap it and one line says why: the satellite looks every hour but can't read water temp through clouds, so cloudy spots keep an older temp until it clears. A tapped spot under cloud now says "cloudy, temp from 27 h ago" instead of "read 27 h ago", because some of those temps are NASA's daily cloud-free estimate, not a direct reading. On a phone the label stays short ("Temp ~20 h"); the line is one tap away. No data or scores changed.
+- **Why:** Samuel (Dec 25, voice) asked why the temperature map was so old and if it was clouds, and to tell people so. It was: at 5 AM NOAA's separate cloud map called only 5% of our water clear, and none of it off Jacksonville. Updates were running about hourly. The daily polar satellite files, missing from our source since Dec 16, were tried from NOAA's other server and would not have made this map noticeably fresher.
 
 ### 7:06 AM — Plan my trip says when a run is too short for a fish ([#159](https://github.com/samhawkins29/hotspot-fishing-map/pull/159))
 

@@ -628,7 +628,7 @@ export function initSatellite(map, opts = {}) {
       // instead of "2 h old" (Dec 21 2026 back-check: 99% of the map was 2 days old, 1-8 F warm).
       parts.push(productId === 'sst_latest'
         ? (fi && fi.share >= 0.5
-          ? `Water temp about ${fmtAge(fi.median + ageH)}`
+          ? `Water temp about ${fmtAge(fi.median + ageH)} · clouds`
           : `Water temp ${fmtAge(ageH)}`)
         : `Water temp: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
     }
@@ -690,7 +690,7 @@ export function initSatellite(map, opts = {}) {
   function chipText() {
     const rest = badgeShort().split(' · ');
     if (!layerState.sst.on || !state.sstPick) return rest.join(' · ').replace(/^Color /, 'Water color ');
-    return [`Water temp ${mostlyFill() ? 'about ' : ''}${fmtAge(sstRealAgeH())}`, ...rest.slice(1)].join(' · ');
+    return [`Water temp ${mostlyFill() ? 'about ' : ''}${fmtAge(sstRealAgeH())}${mostlyFill() ? ' · clouds' : ''}`, ...rest.slice(1)].join(' · ');
   }
   function setBadgeMode(m) {
     if (badgeMode === m) return;
@@ -719,6 +719,7 @@ export function initSatellite(map, opts = {}) {
 
   function openHTML(refreshBtn, info) {
     const rows = [];
+    let why = ''; // why part of the picture is old (source: docs/HELP-NOTES.md)
     const g = gapPicture();
     if (layerState.sst.on && state.sstPick) {
       const { productId, item } = state.sstPick, h = sstAgeH();
@@ -729,6 +730,7 @@ export function initSatellite(map, opts = {}) {
         const st = gapStats(g.age, g.over);
         const a = fmtAge(st.newest + h), b = fmtAge(st.oldest + h);
         const pct = Math.floor(st.share * 100);
+        if (st.share >= 0.05) why = `${productId === 'sst_latest' ? 'The satellite looks every hour, but it can\'t' : 'The satellite can\'t'} read water temp through clouds. Cloudy spots keep an older temp until it clears.`;
         rows.push(['Cloud gaps', st.share < 0.01 ? 'Almost none' : `${pct}% of the water, filled with readings ${a === b ? a : `${a.replace(/ old$/, '')} to ${b}`}`]);
       }
     }
@@ -743,6 +745,7 @@ export function initSatellite(map, opts = {}) {
     return `<div class="sat-pop-head"><strong>${layerState.sst.on ? 'Water temperature' : 'Satellite picture'}</strong>${refreshBtn}<button type="button" class="sat-pop-x" aria-label="Fold water temperature box">✕</button></div>
       ${refreshMsg ? `<p class="sat-pop-msg" role="status">${esc(refreshMsg)}</p>` : ''}
       <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${why ? `<p class="sat-pop-note sat-pop-why">${esc(why)}</p>` : ''}
       ${gaps}${info ? `<p class="sat-pop-note">${esc(info)}</p>` : ''}`;
   }
 

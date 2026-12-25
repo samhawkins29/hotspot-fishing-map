@@ -70,7 +70,7 @@ Every card and sheet uses the same fold, `moreHTML()` in `js/more.js` (styles: `
 Built by `showInfo` in js/app.js; the fish part by `js/fishcard.js`, the same for offshore and inshore fish.
 
 1. The place name or position, then depth, water temperature and bottom temperature. Under clouds the water
-   temperature says how old the last clear reading is.
+   temperature says how old the temp shown is.
 2. Warnings for the spot, such as steep bottom where the depth can be well off, or the satellite map and the nearest buoy disagreeing on water temperature.
 3. Each picked fish: score, season, closed or "Read NOAA's terms first" (red), confidence, warnings, then one line each
    for **Why here**, **Look for**, **How** (only when a sourced line is written for this area or month) and **Use** (rig
