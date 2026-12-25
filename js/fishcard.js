@@ -1,0 +1,57 @@
+// The fish part of the tap card, the same for offshore (js/hotspots.js) and inshore (js/inshore.js) fish.
+// In view: score, season, warnings, one line on why, what to look for, the rig and bait, today's rules.
+// Under "See more": every other line, by question. Rules for what goes where: docs/CARDS.md.
+import { moreHTML, firstLine } from './more.js';
+import { rulesFold, rulesChip } from './fishrules.js';
+import { lookFor, topTip } from './fishguide.js';
+import { resolveFish, gradedRig, FISH_GUIDES } from './tripprep-engine.js';
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+let tackleP = null;
+
+/** data/tackle.json with the source grades on it, or null when it can't be read (the card shows without rig and bait). */
+export function loadTackle(grades, base = 'data/') {
+  tackleP ??= fetch(`${base}tackle.json`).then((r) => (r.ok ? r.json() : null)).then((kb) => { if (kb && grades?.sources) kb.source_grades = grades.sources; return kb; })
+    .catch(() => { tackleP = null; return null; });
+  return tackleP;
+}
+
+/** The rig that comes first on Plan > Rigs and what to put on it: { rig, bait, estimate } or null. */
+export function firstRig(kb, id) {
+  const t = resolveFish(kb, id);
+  if (!t) return null;
+  const rig = t.rigs.filter((r) => kb.rigs[r]).map((r) => gradedRig(kb, { id: r, ...kb.rigs[r] })).sort((a, b) => a.weak - b.weak)[0];
+  if (!rig) return null;
+  // a lure rig takes a lure, unless its name says it carries bait
+  const lure = (rig.kind === 'troll' || rig.kind === 'lure') && !/bait|ballyhoo|shrimp/i.test(rig.name);
+  const bait = (lure ? t.lures[0] : t.baits[0]) || t.baits[0] || t.lures[0] || '';
+  return { rig: rig.name, bait: bait.replace(/\s*\([^)]{22,}\)/g, ''), estimate: t.basis === 'estimate' };
+}
+
+function rigHTML(kb, id) {
+  const f = kb && firstRig(kb, id);
+  if (!f) return '';
+  return `<p class="hs-rig"><span><strong>Use:</strong> ${esc(f.rig)}${f.bait ? `. ${esc(f.bait)}` : ''}${f.estimate ? ' (our estimate)' : ''}.</span>
+    <button type="button" class="hs-rig-btn" data-rigs-for="${esc(id)}">Rigs ›</button></p>`;
+}
+
+/**
+ * f: { id, name, score, cls, pill, conf, region, month, warn, why, limiting, reg } and the folded parts { spot, how, where, food } (HTML).
+ * cold: leave the fish alone, so no advice in view. kb: loadTackle().
+ */
+export function fishCardHTML(f, { guide, kb, cold = false }) {
+  const look = cold ? '' : firstLine(lookFor(guide, f.id, f.region)), why = cold ? '' : firstLine(f.why), tip = cold ? '' : firstLine(topTip(guide, f.id, f.region, f.month));
+  const spot = (f.why && !cold ? `<p>${esc(cap(f.why))}</p>` : '') + (f.limiting ? `<p><strong>Holding it back:</strong> ${esc(f.limiting)}.</p>` : '') + (f.spot || '');
+  const guideBtn = FISH_GUIDES[f.id] ? `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[f.id]}">Full ${esc(f.name.toLowerCase())} guide ›</button></p>` : '';
+  return `<div class="hs-card hs-${esc(f.cls.replace(' ', '-'))}">
+    <div class="hs-chips"><h3>${esc(f.name)}: ${f.score}/100</h3> <span class="hs-badge">${esc(cap(f.cls))}</span> ${f.pill} ${rulesChip(f.id, f.region, { onlyStop: true })} <span class="hs-conf">${esc(f.conf)} confidence</span></div>
+    ${f.warn || ''}
+    ${why ? `<p><strong>Why here:</strong> ${esc(cap(why))}</p>` : ''}${look ? `<p><strong>Look for:</strong> ${esc(look)}</p>` : ''}${tip ? `<p><strong>How:</strong> ${esc(tip)}</p>` : ''}
+    ${cold ? '' : rigHTML(kb, f.id)}
+    ${f.reg ? `<p class="hs-reg">${esc(f.reg)}</p>` : ''}
+    ${rulesFold(f.id, f.region)}
+    ${moreHTML('See more', moreHTML('Why this spot', spot, { sub: true, open: true }) + moreHTML('How to catch it', (f.how || '') + guideBtn, { sub: true })
+    + moreHTML('Season and where to look', f.where, { sub: true }) + moreHTML('What it eats', f.food, { sub: true }), { cls: 'hs-more-fish' })}
+  </div>`;
+}

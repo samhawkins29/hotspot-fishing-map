@@ -1,13 +1,12 @@
-// First-run tips: three short cards after the "I agree" screen on the very first run (the left rail, pick a
-// fish, tap the map). Next / Skip; never shown again (remembered on this device). Settings > Show tips again.
+// First-run tips: two short cards after the "I agree" screen on the very first run (pick a fish, tap a
+// spot). Next / Skip; never shown again (remembered on this device). Settings > Show tips again.
 //
 // showTour({ force }) -> Promise that settles when the tips close (right away if already seen).
 const KEY = 'hotspot.tour.v1';
 
 const TIPS = [
-  { sel: '#rail', title: 'Everything is on the left', text: 'Search, Maps, Layers and Views change the map. Plan is for before you go, Tools is for on the water. Tap one to open it, tap again to close. On a phone held upright it sits along the bottom.' },
-  { sel: '#btn-layers', title: 'Pick a fish', text: 'Open Layers and switch on a fish (or tap Views for a one-tap setup). The map lights up where that fish should be this month, with the best spots numbered.' },
-  { sel: '#map', title: 'Tap the map', text: 'Tap any spot, reef or wreck for depth, water temp, why fish hold there, and buttons to log a catch, go to it or share it.' },
+  { sel: '#btn-search', title: 'Pick a fish', text: 'Tap Search and pick one. The map lights up where it should be this month, with the best spots numbered.' },
+  { sel: '#map', title: 'Tap a number', text: 'You see why fish hold there, the rig to use, and Go to. You can tap anywhere else on the map too.' },
 ];
 
 export function tourSeen() {

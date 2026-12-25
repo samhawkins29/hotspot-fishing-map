@@ -112,9 +112,10 @@ if (PART !== 'slow') for (const [name, dev, size] of [['phone', PHONE, 512], ['t
 // 2. Samuel's screenshot: zoomed in while the server is slow
 if (PART !== 'zooms') {
   const { ctx, page } = await open(PHONE);
-  await go(page, 6.2); await until(page, 7, 8000);
+  // well east of where the app opens: a phone opens close in off Mayport, so those pieces are already here
+  await go(page, 6.2, -75); await until(page, 7, 8000);
   mode = 'slow';
-  await go(page, 7.42);
+  await go(page, 7.42, -75);
   await wait(6500); // past the wait in sw.js
   const early = await seen(page);
   ok(early.n.none === 1, `slow server: no stretched picture while the right one is on its way ${str(early)}`);
