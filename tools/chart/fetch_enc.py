@@ -69,10 +69,15 @@ def features(url, ids):
 
 
 def layer_ids(job):
+    """The ids of everything in the box. Counted by a second question, so a list that was cut short is never taken for all of it."""
     band, lid, _, box = job
-    return ask(f'{BASE}/enc_{band}/MapServer/{lid}/query',
-               dict(geometry=box, geometryType='esriGeometryEnvelope', inSR=4326, spatialRel='esriSpatialRelIntersects', where='1=1',
-                    returnIdsOnly='true', f='json')).get('objectIds') or []
+    url, what = f'{BASE}/enc_{band}/MapServer/{lid}/query', dict(
+        geometry=box, geometryType='esriGeometryEnvelope', inSR=4326, spatialRel='esriSpatialRelIntersects', where='1=1', f='json')
+    d, n = ask(url, what | {'returnIdsOnly': 'true'}), ask(url, what | {'returnCountOnly': 'true'})['count']
+    ids = d['objectIds'] or []  # NOAA says null when there is nothing
+    if len(ids) != n or d.get('exceededTransferLimit'):
+        raise RuntimeError(f'the list has {len(ids)} things, NOAA counts {n}')
+    return ids
 
 
 def save(path, feats):
