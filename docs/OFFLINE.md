@@ -67,6 +67,18 @@ Time until the fish list and hot spots are ready:
 A real hourly update also brings the satellite files that changed. No GPU in that test, so it says nothing about how smooth
 the map moves on a tablet.
 
+## App updates
+
+An update is all or nothing (`saveShell()` in `sw.js`). If even one app file doesn't come after three tries of up to a minute each, the browser
+throws the new version away and the tablet keeps the old one, which still works offline; the next open tries again and only
+needs the files that were missing. Saved app files are never swapped one at a time, so old and new code can't mix, and
+opening the app downloads none of them. Until Dec 24, 2026 a missing file was let through and the old copy was deleted: in a
+test, an update on weak signal left an app that would not open offline.
+
+`VERSION` gets a code made from the app files when the site is published (`tools/stamp_sw.py`), so an update reaches tablets
+even if nobody changed `VERSION` by hand, and a data-only update doesn't. The deploy stops if a file in `SHELL_FILES` doesn't exist.
+Check: `node dev/update-check.mjs`. On your own computer nothing adds the code: change `VERSION` or clear the site's data to see an edit.
+
 ## Weak signal
 
 This is for files that are asked for on the network first (see above). `networkFirst()` in `sw.js` waits up to `NET_WAIT_MS` (3.5 s) for the network. If it hasn't answered and a saved
