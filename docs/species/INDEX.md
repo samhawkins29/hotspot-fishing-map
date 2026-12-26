@@ -72,7 +72,7 @@ Project files are the project's shared folder, outside this repo.
 | Nearshore (coastal pelagic) | [Tiger shark](tiger_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Tripletail](tripletail.md) | low | weak | yes |  | #171, #33 |
 | Reef / bottom | [African pompano](african_pompano.md) | low | weak |  |  | #171 |
-| Reef / bottom | [Almaco jack](almaco_jack.md) | low | weak |  |  |  |
+| Reef / bottom | [Almaco jack](almaco_jack.md) | low | weak |  |  | #172 |
 | Reef / bottom | [Atlantic spadefish](atlantic_spadefish.md) | low | weak |  |  |  |
 | Reef / bottom | [Bank sea bass](bank_sea_bass.md) | low | limited |  |  |  |
 | Reef / bottom | [Black grouper](black_grouper.md) | medium | weak |  |  | #33 |
@@ -110,7 +110,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Spottail pinfish](spottail_pinfish.md) | low | limited |  |  |  |
 | Reef / bottom | [Tomtate](tomtate.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Vermilion snapper (beeliner)](vermilion_snapper.md) | medium | moderate |  |  | #33 |
-| Reef / bottom | [White grunt](white_grunt.md) | low | moderate |  |  | #33 |
+| Reef / bottom | [White grunt](white_grunt.md) | low | moderate |  |  | #172, #33 |
 | Reef / bottom | [White margate](margate.md) | low | weak |  |  |  |
 | Reef / bottom | [Whitebone porgy](whitebone_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Yellowedge grouper](yellowedge_grouper.md) | low | weak |  |  |  |

@@ -118,6 +118,10 @@ for _sid, _txt in _ADV.items():
 for _sid, _n in {"cobia": "none", "king_mackerel": "3", "little_tunny": "1"}.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 149, "merged", f"No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: {_n} caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water)."))
 MANUAL_CHANGES.setdefault("cobia", []).append(("2026-12-25", 157, "merged", "No score in the Halifax River and Tomoka Basin, nor from the Loxahatchee and Lake Worth Lagoon down the Intracoastal to Miami. Why: 2 caught on 20,689 bay and river trips in east central Florida, 1 on 8,887 in the southeast (docs/SCORING.md, Fresh and salt water)."))
+# Two reef fish set to how often boats really catch them, Samuel's card tap 2026-12-25: tools/consensus_2026_12/README.md.
+SCORE_PR = 172
+MANUAL_CHANGES.setdefault("white_grunt", []).append(("2026-12-25", SCORE_PR, "open", "NE and ECF now \"Uncommon here\": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting."))
+MANUAL_CHANGES.setdefault("almaco_jack", []).append(("2026-12-25", SCORE_PR, "open", "NE season 0.5 -> 0.8 all year, no longer \"Uncommon here\". Why: caught by 143 of 1,596 reef boats past 3 nm (9.0%), 2015-2025, as often as greater amberjack (9.2%). Charters catch most of them (25.7% of charters, 3.2% of private boats)."))
 # Bay and beach fish far offshore, 2026-12-25: tools/fish_waters_2026_12/ (every fish checked, reasons in its README).
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fish-waters.json"), encoding="utf-8") as _f:
     _FAR = json.load(_f)["species"]
