@@ -96,6 +96,7 @@ Run when: weather, Go To, man overboard, tides, spots, catch log, trolling route
 | Check | What it proves |
 |---|---|
 | `dev/onwater-check.mjs` | Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm. |
+| `dev/boat-call-check.mjs` | Your boat on Weather and tides: typed in, bad numbers refused, kept, the call follows it, also in Plan my trip. **Browser.** |
 | `dev/notes-check.mjs` | Moon dates, buoy reading and tide stage on the tap cards. |
 | `dev/tides-check.mjs` | Tide table, solunar and moon times against an astronomy library. **Browser.** |
 | `dev/spots-check.mjs` | My spots: typed coordinates, save, edit, delete, GPX, search. **Browser.** |

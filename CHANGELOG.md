@@ -13,6 +13,16 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 10:05 PM — The weather call fits your own boat ([#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170))
+
+- **What:** **Plan > Weather and tides > Add your boat**: type the length and the height of the lowest side above the water. Go, Think twice and Stay in then use that boat's own limit, from a Coast Guard
+  formula (length / 10 + lowest side), and Go sea limits the Coast Guard sets for its own and volunteer boats. Wave spacing now counts: steep waves are never a Go. A small craft advisory or worse still
+  always means Stay in. With no boat added the call is the same as before. Plan my trip uses the same boat. No score changes.
+- **Why:** Samuel (Dec 25, voice) asked why 3 to 5 ft at 8 seconds said Stay in, and wanted the call to depend on the boat. Samuel approved the calculation before it was built.
+- **Changes on the boat:** for Saturday, Dec 26 the app said Think twice within 20 miles and Stay in from 20 to 60. A 28 ft boat with 28 in sides gets Go and Think twice; a 17 ft skiff with 18 in sides gets Stay in for both.
+- **Judgment, not a source:** using an inlet formula on open water, and well-spaced odd big waves meaning Think twice. Engines and horsepower don't change the call; no source ties them to wave height.
+- **Not tested:** on a real boat or the real tablet.
+
 ### pending merge — 218 facts from research papers on the fish cards ([#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171))
 
 - **What:** 76 fish gain sourced lines under **See more**: water temperature, where the bigger ones are, best light and moon, and a new line, **Does it stay or move**. For example, a reef camera off Georgia was 2 to 4 times

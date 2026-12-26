@@ -164,3 +164,8 @@ body.goto-on:not(#_) .sheet { max-height: calc(100% - var(--goto-b) - var(--bott
 body.goto-on:not(#_) #info-sheet { max-height: min(calc(100% - var(--goto-b) - var(--bottom-h) - 16px), 60vh); }
 body.goto-on:not(#_) :is(.panel, .views-sheet, .trip-sheet) { top: calc(var(--goto-b) + 8px); max-height: none; }
 body.goto-on .measure-box { top: calc(max(var(--top-h), var(--goto-b)) + 8px); }
+.td-boat { margin-top: 0; }
+.td-engs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.td-engs > span { font-weight: 600; }
+.td-eng { min-height: var(--touch-sm); padding: 0 14px; border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.td-eng[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-fg); font-weight: 800; }

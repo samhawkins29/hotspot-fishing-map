@@ -1,6 +1,8 @@
-// The boat: cruising speed and, if you switch it on, a range check. One setting for the whole app, kept on this device.
+// The boat: length, lowest side and engines for the weather call, cruising speed and, if you switch it on, a range check. One setting for the whole app, kept on this device.
 //
-//   localStorage 'hotspot.boat.v1' = { cruiseKn, rangeOn, rangeNm }
+//   localStorage 'hotspot.boat.v1' = { cruiseKn, rangeOn, rangeNm, lengthFt, sideIn, engines }
+//   lengthFt, sideIn: length in feet and the lowest side above the water in inches; js/forecast.js needs both.
+//   engines: 1, 2 (two or more) or null. It never changes the call; one engine only shows a note.
 //   rangeNm is the FULL-TANK range as typed in, in nautical miles. The reserve is taken off here and nowhere else.
 //   A change fires 'boatchange' on document.
 //
@@ -13,7 +15,10 @@ export const BOAT_SOURCE = {
   url: 'https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/safefueling.pdf',
 };
 const num = (v, max) => { const n = Number(v); return Number.isFinite(n) && n > 0 && n <= max ? n : null; };
-const clean = (b) => ({ cruiseKn: num(b?.cruiseKn, 80), rangeOn: !!b?.rangeOn, rangeNm: num(b?.rangeNm, 3000) });
+export const BOAT_MIN = { lengthFt: 8, sideIn: 4 }, BOAT_MAX = { lengthFt: 65, sideIn: 72 };
+const size = (v, k) => { const n = num(v, BOAT_MAX[k]); return n != null && n >= BOAT_MIN[k] ? n : null; };
+const clean = (b) => ({ lengthFt: size(b?.lengthFt, 'lengthFt'), sideIn: size(b?.sideIn, 'sideIn'), engines: [1, 2].includes(Number(b?.engines)) ? Number(b.engines) : null,
+  cruiseKn: num(b?.cruiseKn, 80), rangeOn: !!b?.rangeOn, rangeNm: num(b?.rangeNm, 3000) });
 
 export function loadBoat() {
   try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch { return clean(null); }
