@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It likes rough surf, such as sandbars, where breaking waves stir food out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/) A)
+- SW, BIGBEND, PAN: Southern kingfish live from under 16 ft to about 89 ft, most in 16 ft or less (Texas Gulf side). ([Harding 1987](https://consensus.app/papers/details/w:39cc09aa-5245-4dc5-9d1c-af57dc1d9766/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -32,7 +33,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Apr-Aug. Off the Southeast, most from April to early June. ([Smith 1985](https://consensus.app/papers/details/w:59df451c-973d-4030-8d41-121352a3a39f/) A)
 
 ## What it's looking for
 
@@ -147,6 +148,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
 | Structure | prefers concrete, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Two-hook surf (pompano) rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -201,6 +203,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 48/72 before, 72/72 after).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; BIGBEND 1 of 2,776 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 1 of about 1,310 boats, against 31 of about 540 closer in; ECF 8 of about 3,190 boats, against 17 of about 1,170 closer in; BIGBEND 1 of about 980 boats, against 36 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

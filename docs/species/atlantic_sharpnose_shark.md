@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes inshore in spring to mate and moves to deeper water as winter comes. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/) B)
+- ECF: Off Cape Canaveral, sharpnose were about three times as common in 20-66 ft troughs as on shoals under 20 ft, most of all in summer and fall. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
 
 ### Depth
 
@@ -25,7 +26,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Jun-Aug. NE, ECF: Tagged sharpnose spread out widely in winter and commonly came south into east Florida by summer. ([Ahr 2025](https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/) A)
+- Jun-Aug. NE: In summer they are one of the three most common sharks inside northeast Florida's bays and rivers, with blacktips and bonnetheads. ([McCallister 2013](https://consensus.app/papers/details/w:4e07b020-85e0-402c-9b8f-8c444de395d6/) A)
+- **Still missing:** NE Sep-May; ECF Sep-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 

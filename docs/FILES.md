@@ -316,6 +316,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/exact_reefs_2026_12/`: exact reef survey spots off east Florida
 - `tools/genoun_seminars_2026_12/`: tips and rigs from nine Capt. Mike Genoun videos
 - `tools/jax_inshore_2026_12/`: northeast Florida inshore tune-up
+- `tools/consensus_2026_12/`: facts from research papers found with Consensus, the quote behind each, what was left out, score questions tested on real catches
 - `tools/podcast_winners_2026_12/`: tips from tournament winners
 - `tools/rig_art_2026_12/`: rig drawings
 - `tools/rig_sets_2026_12/`: the Dec 23 rigs

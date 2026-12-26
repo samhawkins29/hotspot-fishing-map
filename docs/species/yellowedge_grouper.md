@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN, BIGBEND, SW: Spawning fish came from about 275-930 ft in the northern Gulf, averaging about 640 ft. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
+- PAN, BIGBEND, SW: Try the mud beside the rock too: on one site off Texas 25 of 66 were in burrows and 39 among rocks, near 870-950 ft. Only 2 were in the open. ([Jones 1989](https://consensus.app/papers/details/w:f562fd7b-a8b5-4edd-9982-db2427dc2698/) A)
 - The app: Lives around ledges and rough bottom on the upper slope, but almost none of that is mapped, so the map scores depth only. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
 
 ### Depth
@@ -17,7 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- PAN, BIGBEND, SW: Spawning fish were caught where the bottom water was 52-68°F, about 61°F on average. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
 
 ### Breaks, color and drop-offs
 
@@ -65,7 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- PAN, BIGBEND, SW: Do not wait for the moon: Gulf commercial catch rates did not change with it. ([Pulver 2017](https://consensus.app/papers/details/w:1f46601e-ffc1-472e-8849-961715267248/) A)
 
 ### Bigger fish
 

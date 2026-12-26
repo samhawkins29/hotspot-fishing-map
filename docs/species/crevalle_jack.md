@@ -47,7 +47,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Grown fish travel: they appear to make regular long trips from Florida to the northern Gulf. ([Bloom 2025](https://consensus.app/papers/details/w:bd53158c-8b78-435f-86ee-3e8acf301348/) A)
 
 ## What to look for
 
@@ -77,7 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- In Texas, the ones anglers kept offshore in summer were clearly bigger than the ones kept inshore. ([Getz 2024](https://consensus.app/papers/details/w:ee37e17c-f910-4c75-837e-5595fad79996/) A)
 
 ### Letting it go
 

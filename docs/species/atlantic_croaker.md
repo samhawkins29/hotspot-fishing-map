@@ -18,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE: Croaker were caught in 48-89°F bottom water, and most above 75°F (South Carolina bays). ([Miglarese 1982](https://consensus.app/papers/details/w:c59491bb-74bd-4d26-9f30-769d6959b0a0/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -40,10 +41,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Small fish and invertebrates. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
+- PAN: Croaker near Pensacola ate worms, small animals such as shrimp and crabs, and fish. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: Near Pensacola, croaker and pinfish move offshore in fall to spawn; some grown fish return in winter and spring. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A)
 
 ## What to look for
 
@@ -71,7 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- PAN: In the northern Gulf, big croaker are found in water deeper than about 130 ft, near platforms or the Mississippi mouth. ([GSMFC](https://consensus.app/papers/details/w:d7816c8a-2597-467b-a4d9-c46c751b6af9/) B)
 
 ### Letting it go
 

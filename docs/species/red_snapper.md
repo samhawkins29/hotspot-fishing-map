@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: On artificial reefs off east-central Florida, survey hook lines did best on rubble reefs deeper than 130 ft. More fish in summer. ([McCallister 2022](https://consensus.app/papers/details/w:f4d65753-a870-4349-b4c9-387b32269fe1/) A)
 - Any reef, wreck or ledge with sand around it, at every shelf depth off Jacksonville. The reef's own track record says more than depth or bait. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as sunken ships, concrete rubble and bridge spans, artificial reef modules and steel reefs; spots near mapped structure score higher. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A; [Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B; [Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
 
@@ -59,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - The reef keeps producing. Survey traps catch them on the same reefs year after year. While on a reef, tagged fish keep within about 100 ft of it from spring to fall, but single fish do move: half had left their first reef within about 6 weeks. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
+- SW: Storms move them: on very low-pressure days about 7 in 100 tagged west Florida fish left the area, against almost none on a normal day. ([Lowerre 2025](https://consensus.app/papers/details/w:68608637-1136-45ec-b707-693ae7511013/) A)
 
 ## What to look for
 
@@ -105,6 +107,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - PAN, BIGBEND, SW: Morning or midday on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
+- PAN: Stomachs were fuller by day than at dusk on northern Gulf artificial reefs. ([Ouzts 2003](https://consensus.app/papers/details/w:a4f4b1a6-b040-489a-8152-7656d877e9e7/) A)
 - Tip, Jun-Jul. PAN: Tarpon come through in June and July, the same window as the main red snapper trips; redfish and trout are year-round, and he reads tides, weather and structure to find feeding reds. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
 
 ### Bigger fish

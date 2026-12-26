@@ -36,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Small crabs and other crustaceans that the surf digs up, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/) A)
+- PAN: Gulf kingfish in the surf eat bottom prey: coquina clams, sand fleas and worms (Mississippi). ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 
 ### Stays put or follows
 

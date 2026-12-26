@@ -25,23 +25,23 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Mar-May. KEYS: Thought to spawn in spring, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
 - Jul. ECF: A crew trolls tube lures around wrecks. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jun-Jul, Sep. ECF: Best in Jun-Jul and Sep: anglers caught them on 11% of boat trips past 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 11% of boat trips inside 3 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. SW: Best in Aug: anglers caught them on 9% of boat trips past 10 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS Jun-Feb; SW Sep-Jul; BIGBEND all year; PAN all year.
+- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS all year; SW Sep-Jul; BIGBEND all year; PAN all year.
 
 ### Spawning
 
-- The app: Mar-May. Believed to breed in spring in the Keys, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+- The app: Apr-Oct. Around the Keys from spring through fall, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B; [Kadison 2010](https://consensus.app/papers/details/w:ad379c6d-56ad-4f20-841f-f5f51386a660/) A)
 
 ## What it's looking for
 
 ### Food
 
 - Jacks, grunts, snappers, small tunas, mullet and herrings. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+- SE, KEYS: Off south Florida grown ones ate puffers and their kin, ballyhoo-type fish and jacks most often. ([Williams 1966](https://consensus.app/papers/details/w:96c4af57-3203-4904-93a5-5c74ea1e73da/) A)
 
 ### Stays put or follows
 
@@ -152,7 +152,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.35, front 0.05, depth 0.2, struct 0.35 |
 | Structure | prefers coral_reef, patch_reef, vessel, charted_wreck, ledge, reef_modules; reach 1 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Mar, Apr, May |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct |
 | Trolling route | yes: listed for the trolling route |
 | Trip prep tackle | Tube lure on wire (barracuda), Short wire drift rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -207,6 +207,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ma
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/30 before, 40/40 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.55, Feb 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

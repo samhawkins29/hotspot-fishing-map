@@ -43,6 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Almost anything: algae, worms, shrimp, crabs and small fish. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
+- SW, BIGBEND, PAN: Hardheads eat mostly crustaceans (the crab and shrimp family); gafftopsail eat mostly fish (northern Gulf). ([Osowski 2023](https://consensus.app/papers/details/w:b43e61e3-0024-446a-90cb-af69000194ed/) A)
 
 ### Stays put or follows
 

@@ -14,7 +14,7 @@ const check = (name, problems) => { console.log(problems.length ? 'FAIL' : 'PASS
 const lines = Object.entries(guide.fish).flatMap(([id, f]) => Object.entries(f).flatMap(([part, list]) => list.map((e) => ({ id, part, ...e }))));
 
 check('every fish in the rules has an entry, and no extras', [...ids.filter((i) => !guide.fish[i]), ...Object.keys(guide.fish).filter((i) => !ids.includes(i))]);
-const PARTS = ['why', 'wants', 'look', 'catch', 'when', 'bigger', 'release', 'year', 'temp'];
+const PARTS = ['why', 'wants', 'look', 'catch', 'when', 'bigger', 'release', 'year', 'temp', 'follows'];
 check('parts are ' + PARTS.join(', '), lines.filter((l) => !PARTS.includes(l.part)).map((l) => l.id + ' ' + l.part));
 check('every line has text and a source', lines.filter((l) => !l.text || !l.src?.length).map((l) => l.id + ': ' + l.text));
 check('every source is graded C or better', lines.flatMap((l) => l.src.filter((s) => (s.startsWith('tip:') ? !tipGrades[s.slice(4)]?.use : !(grades.sources[s]?.score >= 40))).map((s) => l.id + ' ' + s)));
@@ -34,7 +34,7 @@ for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++
   // the line in view is only a first sentence, so "See more" must carry every line in full
   const plainText = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f = guide.fish[id], here = (l) => (l || []).filter((e) => (!e.regions || e.regions.includes(region)) && (!e.months || e.months.includes(m)));
-  if ([...nowLines(guide, id, region, m), ...['look', 'why', 'wants', 'temp', 'catch', 'slow', 'when', 'bigger', 'release'].flatMap((k) => here(f[k]))].some((e) => !h.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
+  if ([...nowLines(guide, id, region, m), ...['look', 'why', 'follows', 'wants', 'temp', 'catch', 'slow', 'when', 'bigger', 'release'].flatMap((k) => here(f[k]))].some((e) => !h.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
   if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
 }
 check('every card reads clean and shows its gaps', broken);

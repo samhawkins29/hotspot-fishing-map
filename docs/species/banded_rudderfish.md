@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Medium height bottom, not the biggest reef. Counts peaked at middle relief and fell as hard bottom spread. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 

@@ -37,7 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Snails, hermit crabs and small worms, mostly rooted from the sand beside the reef. Bigger ones add fish and urchins. ([Sedberry 1989](https://consensus.app/papers/details/w:69db170f-dac4-433c-a2d8-c994711b1909/) A)
 
 ### Stays put or follows
 

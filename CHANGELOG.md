@@ -13,6 +13,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### pending merge — 218 facts from research papers on the fish cards ([#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171))
+
+- **What:** 76 fish gain sourced lines under **See more**: water temperature, where the bigger ones are, best light and moon, and a new line, **Does it stay or move**. For example, a reef camera off Georgia was 2 to 4 times
+  more likely to see amberjack when scad were there, and gray triggerfish come to bait mostly from down-current. Corrected where papers disagreed with us: spawning months for cobia, barracuda, black drum, red hind and gulf
+  flounder, and what blackfin tuna eat off southeast Florida (herrings and sardines, not squid). 80 of 513 blanks in the fish files are filled. No score moves.
+- **Why:** Samuel (Dec 25, voice) connected Consensus, a search engine for research papers, and asked to fill in what our fish files were missing and check it through. Every fact was checked by someone who didn't find it.
+- **Not done:** most facts were checked against the paper's abstract, not the whole paper. Facts from other waters wait until we compare the water. Two score changes the catches support wait on Samuel ([details](tools/consensus_2026_12/README.md)).
+
 ### 5:24 PM — Reopen where you left off, Back closes the card, and Head in from the blue box ([#169](https://github.com/samhawkins29/hotspot-fishing-map/pull/169))
 
 - **What:** (1) Reopen the app the same day and your fish, map and Follow me are back. A new day still opens calm on your inlet. (2) **Back** on Android closes the open card instead of

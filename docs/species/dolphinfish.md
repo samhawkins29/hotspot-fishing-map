@@ -71,7 +71,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF, SE, KEYS: Keeps moving: fish tagged off Florida and caught again up toward the Carolinas had averaged about 28 miles a day. ([Merten 2013](https://consensus.app/papers/details/w:45cca2c3-e688-47b7-8114-69967ad9123b/) A)
+- ECF, SE, KEYS: Only about 3 or 4 in 100 fish tagged off Florida were caught again to the south, and most of those moves were in fall. ([Merten 2013](https://consensus.app/papers/details/w:45cca2c3-e688-47b7-8114-69967ad9123b/) A)
 
 ## What to look for
 
@@ -118,11 +119,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - Mostly daytime: it hunts by sight. It may also feed at night under a bright moon. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/) B)
+- Near the surface mostly by day; longer, deeper dives come at night. Six tagged bulls spent two thirds of all their time in the top 33 ft. ([Merten 2014](https://consensus.app/papers/details/w:34dcbe13-e6ac-496a-bf7a-47d46a35d0e2/) A)
 
 ### Bigger fish
 
 - SE, KEYS: Big lures, such as a bonito imitation, pick out bigger fish. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
 - SE, KEYS: Leave the schoolies. A captain looks for a few low frigatebirds and pulls just two rods with whole big squid or ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- The bigger ones, over about 32 inches, were caught more often away from the weed mats than on them, along the East Coast. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 
 ### Letting it go
 

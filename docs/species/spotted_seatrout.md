@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Below 50°F they move to deep channels. Long cold snaps kill them (Carolina data). ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+- NE: In a South Carolina river, trout called to spawn in 72-86°F water, mostly in deep holes with fallen trees. ([Montie 2015](https://consensus.app/papers/details/w:c7d654f2-1124-42c2-949e-a9fc2ecae838/) A)
 - The app: surface water best at 64.4-82.4 °F, found at 50-91.4 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -55,7 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Tagged trout at a Texas bay used grass by day, then moved onto bare bottom and roamed more at night. ([Moulton 2016](https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/) A)
 
 ## What to look for
 
@@ -98,12 +99,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jul-Nov. BIGBEND: The outgoing tide, over rock and grass in 3-6 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Often on an incoming tide, when it feeds in the shallows. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
+- SW: At a Tampa Bay spawning site, tagged trout came to spawn more often near the full moon. ([Lowerre 2013](https://consensus.app/papers/details/w:f43fb33e-1585-4f4e-90ac-24e2f6090f4a/) A)
 
 ### Bigger fish
 
 - ECF: First light, sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) C)
 - Oct-Nov. SW: Deeper channels, to 10 ft, held fish near the top of the slot. Reel a hooked one slowly: others follow it. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Right after first light, in inches of water along the shoreline. Stay quiet and cast far. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) C)
+- SW: In lower Tampa Bay, bigger, older trout were more common at the inlet spawning site than inside. Fish moved in late in the day. ([Lowerre 2009](https://consensus.app/papers/details/w:6e7fd3c9-0fd5-49d6-bbb1-d3c4b45d02b4/) A)
 
 ### Letting it go
 

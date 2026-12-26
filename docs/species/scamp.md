@@ -22,6 +22,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Grown fish are recorded in bottom water of about 57-82°F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
+- NE, ECF: Females about to spawn were caught in bottom water of about 70°F on average (61-81°F), at about 170 ft on average. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 - The app: surface water best at 60.8-86 °F, found at 53.6-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -76,11 +77,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: A computer model puts peak spawning near the new moon, on tall ridges at 157-167 ft in 67-71°F bottom water (South Carolina). ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
+- NE, ECF: Spawning is likely in late afternoon and evening, with more fish spawning around the new and full moons, late February to mid-July. ([Harris 2002](https://consensus.app/papers/details/w:5c77b3d0-0e66-4909-9652-6f76b3d09d5c/) A)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SW, BIGBEND, PAN: Go deeper: Gulf camera surveys found longer scamp in deeper water. How strongly varied by survey. ([Coffill 2026](https://consensus.app/papers/details/w:1ffe9166-98f7-490a-af24-3a6569a89b37/) A)
 
 ### Letting it go
 

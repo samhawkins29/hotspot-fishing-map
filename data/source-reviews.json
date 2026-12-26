@@ -4351,6 +4351,1084 @@
    "kind": "agency",
    "read": "yes",
    "area": "florida"
+  },
+  "lam2014": {
+   "title": "Lam et al. 2014. Movements and oceanographic associations of bigeye tuna (Thunnus obesus) in the Northwest Atlantic. Canadian Journal of Fisheries and Aquatic Sciences",
+   "url": "https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hsu2015": {
+   "title": "Hsu et al. 2015. Tuna and swordfish catch in the U.S. northwest Atlantic longline fishery in relation to mesoscale eddies. Fisheries Oceanography",
+   "url": "https://consensus.app/papers/details/w:940615d5-5e7e-462a-b4e4-7e672a3f3c59/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "walli2009": {
+   "title": "Walli et al. 2009. Seasonal Movements, Aggregations and Diving Behavior of Atlantic Bluefin Tuna (Thunnus thynnus) Revealed with Archival Tags. PLoS ONE",
+   "url": "https://consensus.app/papers/details/w:e7903125-6b08-4b89-91d9-559bb84e2957/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "butler2010": {
+   "title": "Butler et al. 2010. Feeding ecology of Atlantic bluefin tuna (Thunnus thynnus) in North Carolina: diet, daily ration, and consumption of Atlantic menhaden (Brevoortia tyrannus).",
+   "url": "https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "galuardi2012": {
+   "title": "Galuardi et al. 2012. Dispersal Routes and Habitat Utilization of Juvenile Atlantic Bluefin Tuna, Thunnus thynnus, Tracked with Mini PSAT and Archival Tags. PLoS ONE",
+   "url": "https://consensus.app/papers/details/w:11400d1f-7484-4854-a4a6-9003f6cb052c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "boustany2001": {
+   "title": "Boustany et al. 2001. Movements and Temperature Preferences of Atlantic Bluefin Tuna (Thunnus thynnus) off North Carolina: A Comparison of Acoustic, Archival and Pop-Up Satellite Tags. Reviews: Methods and Technologies in Fish Biology and Fisheries",
+   "url": "https://consensus.app/papers/details/w:04981df8-337d-44ee-bea1-e5477ef0881f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "moore2014": {
+   "title": "Moore 2014. Trophic Dynamics and Feeding Ecology of the Southeast Florida Coastal Pelagic Fish Community. HCNSO Student Theses and Dissertations",
+   "url": "https://core.ac.uk/download/51078416.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ahrabinejad2014": {
+   "title": "Ahrabi-Nejad 2014. Reproductive Parameters of Two Coastal Pelagic Fishes off Southeast Florida: Blackfin Tuna, Thunnus atlanticus, and Little Tunny, Euthynnus alletteratus. Marine & Environmental Sciences Faculty Proceedings, Presentations, Speeches, Lectures",
+   "url": "https://consensus.app/papers/details/w:1e744e1a-50c0-4373-8a17-279af110136b/",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "lovell2024": {
+   "title": "Lovell et al. 2024. Seasonal variability in the feeding ecology of an oceanic predator. Scientific Reports",
+   "url": "https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "price2022": {
+   "title": "Price et al. 2022. Temporal and Spatial Relationships of Yellowfin Tuna to Deepwater Petroleum Platforms in the Northern Gulf of Mexico. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "power1991": {
+   "title": "Power et al. 1991. Satellite observed sea-surface temperatures and yellowfin tuna catch and effort in the Gulf of Mexico. OakTrust (Texas A&M University Libraries)",
+   "url": "https://consensus.app/papers/details/w:bc5b9035-6a74-4c64-9534-c39b555b3f3e/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "merten2013": {
+   "title": "Merten et al. 2013. Movements of dolphinfish (Coryphaena hippurus) along the U.S. east coast as determined through mark and recapture data. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:45cca2c3-e688-47b7-8114-69967ad9123b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "merten2014": {
+   "title": "Merten et al. 2014. Diel vertical movements of adult male dolphinfish (Coryphaena hippurus) in the western central Atlantic as determined by use of pop-up satellite archival transmitters. Marine Biology",
+   "url": "https://consensus.app/papers/details/w:34dcbe13-e6ac-496a-bf7a-47d46a35d0e2/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "manooch1985": {
+   "title": "Manooch et al. 1985. Foods of little tunny Euthynnus alletteratus collected along the Southeastern and Gulf Coasts of the United States. NIPPON SUISAN GAKKAISHI",
+   "url": "https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "cummings2003": {
+   "title": "Cummings 2003. Information on the general biology of silk and queen snapper in the Caribbean (SEDAR 4 DW-07). NOAA NMFS SEFSC working paper, SEDAR 4",
+   "url": "https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "wechsler2024": {
+   "title": "Wechsler et al. 2024. Age- and Size- Based Reproductive Potential of Gray Snapper (Lutjanus griseus) in the Eastern Gulf of Mexico. Fishes",
+   "url": "https://consensus.app/papers/details/w:a498feef-366b-4de1-a6aa-1f644093b28a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bacheler2020_snapper": {
+   "title": "Bacheler et al. 2020. Spatial Patterns in Relative Abundance and Habitat Use of Adult Gray Snapper off the Southeastern Coast of the United States. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:adb85add-fd58-4259-b448-891b5a09799c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "luo2009": {
+   "title": "Luo et al. 2009. Movement of gray snapper Lutjanus griseus among subtropical seagrass, mangrove, and coral reef habitats. Marine Ecology Progress Series",
+   "url": "https://doi.org/10.3354/meps07911",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "anderson2022": {
+   "title": "Anderson et al. 2022. Distribution, Maturity, Age and Growth of Gray Snapper (Lutjanus griseus) in the Northwestern Gulf of Mexico. Gulf and Caribbean Research",
+   "url": "https://consensus.app/papers/details/w:2db0985d-7d41-444f-bf38-e436e949d9b9/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gleason2011": {
+   "title": "Gleason et al. 2011. Geomorphic Characterization of Reef Fish Aggregation Sites in the Upper Florida Keys, USA, Using Single-Beam Acoustics. The Professional Geographer",
+   "url": "https://consensus.app/papers/details/w:92964a9c-fc9a-4af1-8d50-e500f8af3d1a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "herbig2018": {
+   "title": "Herbig et al. 2018. Examining movement patterns of yellowtail snapper, Ocyurus chrysurus, in the Dry Tortugas, Florida. Bulletin of Marine Science",
+   "url": "https://consensus.app/papers/details/w:d9dd78e0-349f-4941-a1fd-ca173adbe628/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "lowerrebarbieri2025": {
+   "title": "Lowerre‐Barbieri et al. 2025. Movement traits important to conservation and fisheries management: an example with red snapper. Scientific Reports",
+   "url": "https://consensus.app/papers/details/w:68608637-1136-45ec-b707-693ae7511013/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mccallister2022": {
+   "title": "McCallister et al. 2022. Fish community assessment of shelf-edge artificial reefs along east-central Florida. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:f4d65753-a870-4349-b4c9-387b32269fe1/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "ouzts2003": {
+   "title": "Ouzts et al. 2003. Diel Feeding Patterns of Red Snapper on Artificial Reefs in the North‐Central Gulf of Mexico. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:a4f4b1a6-b040-489a-8152-7656d877e9e7/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "johnson2010": {
+   "title": "Johnson et al. 2010. Age, Growth, Mortality, and Diet Composition of Vermilion Snapper from the North‐Central Gulf of Mexico. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:6080707f-a605-4494-9254-c69ff836cb0f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "cuellae1996": {
+   "title": "Cuellae et al. 1996. Reproductive seasonality, maturation, fecundity, and spawning frequency of the vermilion snapper, Rhomboplites aurorubens, off the southeastern United States. The South Carolina State Library Digital Collections (South Carolina State Library)",
+   "url": "https://consensus.app/papers/details/w:4a4c8c07-3495-42ba-b706-7568862c1e18/",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brownpeterson2000_cobia": {
+   "title": "Brown-Peterson et al. 2000. Reproductive Biology of Cobia, Rachycentron canadum, from Coastal Waters of the Southern United States. Harold W. Manter Laboratory of Parasitology: Faculty and Staff Publications",
+   "url": "https://consensus.app/papers/details/w:1620e8e0-1d62-4f41-914b-e8964d78d8bd/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "meyer1996": {
+   "title": "Meyer et al. 1996. Food of Cobia, Rachycentron canadum, from the Northcentral Gulf of Mexico. Gulf Research Reports",
+   "url": "https://consensus.app/papers/details/w:214a5771-fbfd-4ceb-a02f-65dcd0c9cdb0/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "streich2026": {
+   "title": "Streich et al. 2026. Seasonal movements and habitat use of cobia (Rachycentron canadum) in the Gulf of Mexico. Animal Biotelemetry",
+   "url": "https://consensus.app/papers/details/w:0dd8261f-6903-4c9d-997d-d8e4fcc4712c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gottesman2021": {
+   "title": "Gottesman 2021. Investigating the seasonal migration of Cobia (Rachycentron canadum) and the influence of temperature on movement ecology. eCommons (Cornell University)",
+   "url": "https://consensus.app/papers/details/w:9cca3345-9fd2-4c91-82eb-59ee31518185/",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "schaefer1994": {
+   "title": "Schaefer et al. 1994. King Mackerel, Scomberomorus cavalla, Mark-Recapture Studies Off Florida's East Coast. Marine Fisheries Review 56(3)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "wall2006": {
+   "title": "Wall 2006. Linkages between environmental conditions and recreational king mackerel catch off west-central Florida. USF Tampa Graduate Theses and Dissertations",
+   "url": "https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "finucane1986": {
+   "title": "Finucane et al. 1986. Reproductive biology of king mackerel, Scomberomorus cavalla, from the southeastern United States.",
+   "url": "https://spo.nmfs.noaa.gov/content/reproductive-biology-king-mackerel-scomberomorus-cavalla-southeastern-united-states",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "schrandt2016": {
+   "title": "Schrandt et al. 2016. Differential Predictors of Adult versus Juvenile Distributions of Two Coastal Pelagic, Surf Zone Fishes along the Northern Gulf of Mexico. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "finucane1984": {
+   "title": "Finucane et al. 1984. Reproductive Biology of Cero, Scomberomorus regalis, from the Coastal Waters of South Florida. Northeast Gulf Science",
+   "url": "https://consensus.app/papers/details/w:ccbc3db8-ed88-4bf3-bbbe-99b088078ce2/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "shepherd2006": {
+   "title": "Shepherd et al. 2006. The migration patterns of bluefish (Pomatomus saltatrix) along the Atlantic coast determined from tag recoveries. Fishery Bulletin",
+   "url": "https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bloom2025": {
+   "title": "Bloom et al. 2025. Observation to Action: A Stakeholder Driven Analysis and Assessment of a Data-Limited Fishery.",
+   "url": "https://consensus.app/papers/details/w:bd53158c-8b78-435f-86ee-3e8acf301348/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "getz2024": {
+   "title": "Getz et al. 2024. Seasonality, distribution, and harvest trends of Crevalle Jack in Texas. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:ee37e17c-f910-4c75-837e-5595fad79996/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brown2010": {
+   "title": "Brown et al. 2010. Movement patterns and home ranges of a pelagic carangid fish, Caranx crysos, around a petroleum platform complex. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "keenan2002": {
+   "title": "Keenan 2002. The importance of zooplankton in the diets of blue runner (Caranx crysos) near offshore petroleum platforms in the northern Gulf of Mexico. Louisiana State University and Agricultural and Mechanical College",
+   "url": "https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "moran2025": {
+   "title": "Moran et al. 2025. Age, Growth, Diet and Reproduction of African Pompano (Alectis ciliaris). Aquaculture Fish and Fisheries",
+   "url": "https://doi.org/10.1002/aff2.70145",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "kadison2010": {
+   "title": "Kadison et al. 2010. Age, Growth, and Reproductive Patterns of the Great Barracuda, Sphyraena Barracuda, from the Florida Keys. Bulletin of Marine Science",
+   "url": "https://consensus.app/papers/details/w:ad379c6d-56ad-4f20-841f-f5f51386a660/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "williams1966": {
+   "title": "Williams et al. 1966. Systematics and Life History of the Great Barracuda, Sphyraena barracuda (Walbaum). Copeia",
+   "url": "https://consensus.app/papers/details/w:96c4af57-3203-4904-93a5-5c74ea1e73da/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "ushakow2024": {
+   "title": "Ushakow et al. 2024. Estuarine residency and habitat preferences of Atlantic Tripletail in the northwestern Gulf of Mexico. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:f0963930-ebf5-48c1-9c8b-bbbe751304b6/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "saillant2014": {
+   "title": "Saillant et al. 2014. Culture of Lobotes surinamensis (Tripletail). Gulf Coast Research Laboratory, The University of Southern Mississippi",
+   "url": "https://consensus.app/papers/details/w:d6df061d-e0af-4cf8-80aa-60437060093d/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "strelcheck2004": {
+   "title": "Strelcheck et al. 2004. Age, Growth, Diet, and Reproductive Biology of the Tripletail, Lobotes surinamensis, From the North-Central Gulf of Mexico. Gulf of Mexico Science",
+   "url": "https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brownscombe2020": {
+   "title": "Brownscombe et al. 2020. Seasonal occupancy and connectivity amongst nearshore flats and reef habitats by permit Trachinotus falcatus: considerations for fisheries management. Journal of Fish Biology",
+   "url": "https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "crabtree2002": {
+   "title": "Crabtree et al. 2002. Age, growth, and reproduction of permit (Trachinotus falcatus) in Florida waters.",
+   "url": "https://consensus.app/papers/details/w:bc8f1872-e13c-40db-8bab-540040eaf797/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "alevizon1980": {
+   "title": "Alevizon 1980. THE DIET OF THE FLORIDA POMPANO (TRACHINOTUS CAROLINUS) ALONG THE EAST COAST OF CENTRAL FLORIDA.",
+   "url": "https://repository.fit.edu/oems_faculty/112",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "sedberry1987": {
+   "title": "Sedberry 1987. Feeding Habits of Sheepshead, Archosargus probatocephalus, in Offshore Reef Habitats of the Southeastern Continental Shelf. Northeast Gulf Science",
+   "url": "https://aquila.usm.edu/goms/vol9/iss1/3",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "reeves2018": {
+   "title": "Reeves et al. 2018. Sheepshead Foraging Patterns at Oil and Gas Platforms in the Northern Gulf of Mexico. North American Journal of Fisheries Management",
+   "url": "https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "pagel2026": {
+   "title": "Pagel et al. 2026. Spatial and temporal use of Sheepshead (Archosargus probatocephalus) in north-central Gulf of Mexico and surrounding estuarine sub-systems. SSRN Electronic Journal",
+   "url": "https://consensus.app/papers/details/w:69f53933-c445-4957-a611-e79d34aa70ba/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "froeschke2020": {
+   "title": "Froeschke et al. 2020. Spatio-Temporal Models of Juvenile and Adult Sheepshead (Archosargus probatocephalus) in Tampa Bay, Florida from 1996 to 2016. Gulf and Caribbean Research",
+   "url": "https://consensus.app/papers/details/w:1b5469d3-c080-42eb-85d1-60ef242f12eb/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "cummings2026": {
+   "title": "Cummings et al. 2026. Timing and trends of the Southern Flounder spawning migration in two Texas tidal inlets. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:3a587122-d92f-4808-85ce-d06d75942044/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "craig2015": {
+   "title": "Craig et al. 2015. Estuarine Residency and Migration of Southern Flounder Inferred from Conventional Tag Returns at Multiple Spatial Scales. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tucker2011": {
+   "title": "Tucker 2011. Reproductive analysis of southern and Gulf flounders ( Paralichthys lethostigma and P. albigutta) in South Carolina based on scuba surveys. ProQuest Demo Repository",
+   "url": "https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "lowerrebarbieri2008": {
+   "title": "Lowerre‐Barbieri et al. 2008. Use of Passive Acoustics to Determine Red Drum Spawning in Georgia Waters. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:db8adb5a-e3cf-4b1b-85ff-8d0e342ad33e/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "montie2015": {
+   "title": "Montie et al. 2015. Seasonal and Spatial Patterns of Fish Sound Production in the May River, South Carolina. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:c7d654f2-1124-42c2-949e-a9fc2ecae838/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "dresser2007": {
+   "title": "Dresser et al. 2007. Site fidelity and movement patterns of wild subadult red drum, Sciaenops ocellatus (Linnaeus), within a salt marsh‐dominated estuarine landscape. Fisheries Management and Ecology",
+   "url": "https://consensus.app/papers/details/w:a59c1c59-1628-4507-9a53-ebead46774b5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bacheler2009": {
+   "title": "Bacheler et al. 2009. Variation in movement patterns of red drum (Sciaenops ocellatus) inferred from conventional tagging and ultrasonic telemetry. NCSU Libraries Repository (North Carolina State University Libraries)",
+   "url": "https://consensus.app/papers/details/w:c8200ec2-3b86-4d06-87e6-53b81bda808a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "reyier2010": {
+   "title": "Reyier et al. 2010. Movement patterns of adult red drum, Sciaenops ocellatus, in shallow Florida lagoons as inferred through autonomous acoustic telemetry. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "luo2012": {
+   "title": "Luo et al. 2012. Vertical movement rates and habitat use of Atlantic tarpon. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:f3b780d9-4788-43b6-85c3-92e7c458f982/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "griffin2023": {
+   "title": "Griffin et al. 2023. Individual variation and repeatability of Atlantic tarpon Megalops atlanticus migrations in the southern US: implications for conservation and management. Marine Biology",
+   "url": "https://consensus.app/papers/details/w:9e7d42cf-eab0-4ef8-9d90-a4a3395b4f35/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "griffin2021": {
+   "title": "Griffin et al. 2021. Seasonal variation in the phenology of Atlantic tarpon in the Florida Keys: migration, occupancy, repeatability, and management implications. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "murphy1989": {
+   "title": "Murphy et al. 1989. Reproduction and Growth of Black Drum, Pogonias cromis, in Northeast Florida. Northeast Gulf Science",
+   "url": "https://consensus.app/papers/details/w:1b31a01c-f192-49a4-97f3-24cd70ae97ed/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "locascio2011": {
+   "title": "Locascio et al. 2011. Diel and seasonal timing of sound production by black drum (Pogonias cromis).",
+   "url": "https://consensus.app/papers/details/w:298478c1-1f19-4f4c-a755-778e8f827ebe/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "saucier1993": {
+   "title": "Saucier et al. 1993. Spawning site selection by spotted seatrout,Cynoscion nebulosus, and black drum,Pogonias cromis, in Louisiana. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:044c4d6b-3834-4a98-82b7-093b4cf74bd9/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "reyier2020": {
+   "title": "Reyier et al. 2020. Residency and dispersal of three sportfish species from a coastal marine reserve: Insights from a regional-scale acoustic telemetry network. Global Ecology and Conservation",
+   "url": "https://consensus.app/papers/details/w:7425619b-44e2-4452-9b1e-79f928149cca/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "lowerrebarbieri2009": {
+   "title": "Lowerre‐Barbieri et al. 2009. Defining a spawning population (spotted seatrout Cynoscion nebulosus) over temporal, spatial, and demographic scales. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:6e7fd3c9-0fd5-49d6-bbb1-d3c4b45d02b4/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "lowerrebarbieri2013": {
+   "title": "Lowerre‐Barbieri et al. 2013. Site fidelity and reproductive timing at a spotted seatrout spawning aggregation site: individual versus population scale behavior. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:f43fb33e-1585-4f4e-90ac-24e2f6090f4a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "moulton2016": {
+   "title": "Moulton et al. 2016. Habitat Partitioning and Seasonal Movement of Red Drum and Spotted Seatrout. Estuaries and Coasts",
+   "url": "https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "ault2021": {
+   "title": "Ault et al. 2021. Offshore behavioral contingent of an estuarine fish population, common snook Centropomus undecimalis. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "young2014": {
+   "title": "Young et al. 2014. Spatiotemporal dynamics of spawning aggregations of common snook on the east coast of Florida. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:4d958b29-6267-4903-9406-e9fa2daea512/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "lowerrebarbieri2014": {
+   "title": "Lowerre‐Barbieri et al. 2014. Spawning Site Selection and Contingent Behavior in Common Snook, Centropomus undecimalis. PLoS ONE",
+   "url": "https://consensus.app/papers/details/w:2915a781-9098-4f86-825f-007367f114b8/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "blewett2006": {
+   "title": "Blewett et al. 2006. Feeding Habits of Common Snook, Centropomus undecimalis, in Charlotte Harbor, Florida. Gulf and Caribbean Research",
+   "url": "https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "humston2005": {
+   "title": "Humston et al. 2005. Movements and site fidelity of the bonefish Albula vulpes in northern Florida Keys determined by acoustic telemetry. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:10b5ab80-581b-4779-bea0-c129c2639b55/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "biesinger2013": {
+   "title": "Biesinger et al. 2013. Gag (Mycteroperca microlepis) space-use correlations with landscape structure and environmental conditions. Journal of Experimental Marine Biology and Ecology",
+   "url": "https://consensus.app/papers/details/w:6949992f-7168-4769-acb0-d792c72b1a25/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tharp2024": {
+   "title": "Tharp et al. 2024. Artificial structure selection by economically important reef fishes at North Carolina artificial reefs. Frontiers in Marine Science",
+   "url": "https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "kendall2008": {
+   "title": "Kendall et al. 2008. Influence of Benthic Features and Fishing Pressure on Size and Distribution of Three Exploited Reef Fishes from the Southeastern United States. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:aaa3d236-f507-4667-8d99-a3411058598a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "harris2002": {
+   "title": "Harris et al. 2002. Age, growth, and reproduction of scamp, Mycteroperca phenax, in the Southwestern North Atlantic, 1979-1997. Bulletin of Marine Science",
+   "url": "https://consensus.app/papers/details/w:5c77b3d0-0e66-4909-9652-6f76b3d09d5c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "coffillrivera2026": {
+   "title": "Coffill‐Rivera et al. 2026. Using Fishery-Independent Video Surveys to Describe Spatial Dynamics and Habitat Use of Scamp Mycteroperca phenax. Fishes",
+   "url": "https://consensus.app/papers/details/w:1ffe9166-98f7-490a-af24-3a6569a89b37/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "grss2017": {
+   "title": "Grüss et al. 2017. Ontogenetic spatial distributions of red grouper (Epinephelus morio) and gag grouper (Mycteroperca microlepis) in the U.S. Gulf of Mexico. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:620151d8-9bb3-4e28-b7e7-b558f1ff467b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "vecchio2022": {
+   "title": "Vecchio et al. 2022. Lifetime-scale ontogenetic movement and diets of red grouper inferred using a combination of instantaneous and archival methods. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:d854b322-7214-48ee-968a-0b45762715ef/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "locascio2015": {
+   "title": "Locascio et al. 2015. A passive acoustic survey of fish sound production at Riley’s Hump within Tortugas South Ecological Reserve; implications regarding spawning and habitat use. Fishery Bulletin",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/locascio.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keller2020": {
+   "title": "Keller et al. 2020. Grouper Tales: Use of Acoustic Telemetry to Evaluate Grouper Movements at Western Dry Rocks in the Florida Keys. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:ff34bdc9-088f-427d-a1c2-e5a8d9c4c147/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "koch2011": {
+   "title": "Koch 2011. The Spatial Ecology of Black Groupers (Mycteroperca bonaci) in the Upper Florida Keys.",
+   "url": "https://consensus.app/papers/details/w:b69bf2f5-a7ab-47df-bdd3-057c899cff15/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "paxton2021": {
+   "title": "Paxton et al. 2021. Four decades of reef observations illuminate deep‐water grouper hotspots. Fish and Fisheries",
+   "url": "https://consensus.app/papers/details/w:b2c89626-3055-4575-b3f3-edc7e539049b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "kolmos2019": {
+   "title": "Kolmos et al. 2019. Temporal changes in the life history of snowy grouper (Hyporthodus niveatus) off North and South Carolina, and factors that influence spawning dynamics. Fishery Bulletin",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Kolmos.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "cook2007": {
+   "title": "Cook 2007. Population dynamics, structure, and per-recruit analyses of yellowedge grouper, Epinephelus flavolimbatus, from the northern Gulf of Mexico (SEDAR22-RD05). PhD dissertation, University of Southern Mississippi",
+   "url": "https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "jones1989": {
+   "title": "Jones et al. 1989. Burrow utilization by yellowedge grouper, Epinephelus flavolimbatus, in the northwestern Gulf of Mexico. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:f562fd7b-a8b5-4edd-9982-db2427dc2698/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "pulver2017": {
+   "title": "Pulver 2017. Does the Lunar Cycle Affect Reef Fish Catch Rates?. North American Journal of Fisheries Management",
+   "url": "https://consensus.app/papers/details/w:1f46601e-ffc1-472e-8849-961715267248/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tuzsulub2015": {
+   "title": "Tuz-Sulub et al. 2015. Spawning aggregations of three protogynous groupers in the southern Gulf of Mexico. Journal of Fish Biology",
+   "url": "https://consensus.app/papers/details/w:9f8a68f6-5370-49aa-bc4f-c65d14e2913b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "burton2015": {
+   "title": "Burton et al. 2015. Age, growth, and natural mortality of yellowfin grouper (Mycteroperca venenosa) from the southeastern United States. PeerJ",
+   "url": "https://peerj.com/articles/1099",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sluka1998": {
+   "title": "Sluka et al. 1998. Density, species, and size distribution of groupers (Serranidae) in three habitats at Elbow Reef, Florida Keys. Biology Faculty Articles",
+   "url": "https://consensus.app/papers/details/w:a475f67b-976c-4abc-83c8-2949ee6b281c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "harborne2022": {
+   "title": "Harborne et al. 2022. Drivers of fine‐scale diurnal space use by a coral‐reef mesopredatory fish. Journal of Fish Biology",
+   "url": "https://consensus.app/papers/details/w:549fad03-69e3-470e-be01-e92a14b6b045/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "sluka2001": {
+   "title": "Sluka et al. 2001. Influence of habitat on grouper abundance in the Florida Keys, U.S.A. Journal of Fish Biology",
+   "url": "https://consensus.app/papers/details/w:7444588a-eb36-462f-a09e-020a7acc9e8a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "barans1993": {
+   "title": "Barans et al. 1993. Trends in Tilefish Distribution and Relative Abundance off South Carolina and Georgia. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:0863dfc4-4ff0-475d-8326-990c15d04868/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "sedar22_tilefish": {
+   "title": "SEDAR 22 2010. Golden tilefish (Lopholatilus chamaeleonticeps) age, growth, and reproduction from the northeastern Gulf of Mexico: 1985, 1997-2009. Technical report",
+   "url": "https://sedarweb.org/documents/s22dw01-golden-tilefish-lopholatilus-chamaeleonticeps-age-growth-and-reproduction-from-the-northeastern-gulf-of-mexico-19851997-2009",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "low2026": {
+   "title": "Low et al. 2026. Maturity, spawning seasonality, and sex ratios of U.S. Atlantic Blueline Tilefish. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:f467967f-0df4-4d16-b104-3bb4b8549fc7/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "ross1982": {
+   "title": "Ross 1982. Feeding-Habits Of The Gray Tilefish, Caulolatilus-microps (Goode And Bean, 1878) From North-Carolina And South-Carolina Waters. VIMS Articles",
+   "url": "https://consensus.app/papers/details/w:294fefbd-f475-4e6b-98d4-96f937768f14/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "robinson2018": {
+   "title": "Robinson et al. 2018. Predictions of the presence of coastal pelagic fishes off Georgia, USA, from local oceanographic and biological conditions.",
+   "url": "https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bacheler2022": {
+   "title": "Bacheler et al. 2022. Using stationary video data to infer relative abundance and distribution of four Seriola species along the southeast United States Atlantic coast. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gcfi_amberjack_tags": {
+   "title": "GCFI. Preliminary analysis of tag recapture data of greater amberjack Seriola dumerili in the southeastern United States. Technical report",
+   "url": "https://proceedings.gcfi.org/proceedings/preliminary-analysis-of-tag-recapture-data-of-greater-amberjack-seriola-dumerili-in-the-southeastern-united-states/",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tharp2025": {
+   "title": "Tharp et al. 2025. Home ranges of economically important reef fishes at North Carolina artificial reefs. Animal Biotelemetry",
+   "url": "https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bacheler2019": {
+   "title": "Bacheler et al. 2019. Tropical storms influence the movement behavior of a demersal oceanic fish species. Scientific Reports",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6365635/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bacheler2018": {
+   "title": "Bacheler et al. 2018. Behavior of gray triggerfish Balistes capriscus around baited fish traps determined from fine-scale acoustic tracking. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "mackichan2007": {
+   "title": "MacKichan et al. 2007. Reproductive behavior of the gray triggerfish, Balistes capriscus, in the northeastern Gulf of Mexico.",
+   "url": "https://consensus.app/papers/details/w:15cc1b35-38b5-442a-9736-48be0bbc421c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "collins2014": {
+   "title": "Collins et al. 2014. Variations in reproductive potential between nearshore and offshore spawning contingents of hogfish in the eastern Gulf of Mexico.",
+   "url": "https://consensus.app/papers/details/w:775f8e32-aaf4-4d79-b568-db1eada43b7b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bacheler2023": {
+   "title": "Bacheler et al. 2023. Low recruitment drives the decline of red porgy (Pagrus pagrus) along the southeast USA Atlantic coast: Inferences from fishery-independent trap and video monitoring. PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0286078",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bacheler2025_grunt": {
+   "title": "Bacheler et al. 2025. Spatial dynamics, temporal abundance, and habitat use of White Grunt in the southeastern United States. Marine and Coastal Fisheries",
+   "url": "https://doi.org/10.1093/mcfafs/vtaf019",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tulevech1994": {
+   "title": "Tulevech et al. 1994. Acoustic tracking of adult white grunt, Haemulon plumieri, in Puerto Rico and Florida. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:87a6a10c-bd8d-4a6c-8216-75d8b37e8868/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "mccallister2018": {
+   "title": "McCallister et al. 2018. Diel Activity Patterns and Movement of Invasive Lionfish (Pterois volitans/P. miles) in the Florida Keys Identified Using Acoustic Telemetry.",
+   "url": "https://consensus.app/papers/details/w:b4bae8c1-796c-4032-9286-17f983d857b3/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "fogg2017": {
+   "title": "Fogg et al. 2017. Reproductive life history characteristics of invasive red lionfish (Pterois volitans) in the northern Gulf of Mexico. Bulletin of Marine Science",
+   "url": "https://consensus.app/papers/details/w:d12e5a0f-2619-4cfa-a0fd-82647a304b3b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bacheler2015": {
+   "title": "Bacheler et al. 2015. Movement of invasive adult lionfish Pterois volitans using telemetry: importance of controls to estimate and explain variable detection probabilities. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:212e7356-0f7f-4283-a78b-49bea9a79986/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "sedberry1989": {
+   "title": "Sedberry 1989. Feeding habits of Whitebone Porgy, Calamus leucosteus (Teleostei: Sparidae), associated with hard bottom reefs off the Southeastern United States.",
+   "url": "https://consensus.app/papers/details/w:69db170f-dac4-433c-a2d8-c994711b1909/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "whitfield2014": {
+   "title": "Whitfield et al. 2014. Native fish community structure and Indo-Pacific lionfish Pterois volitans densities along a depth-temperature gradient in Onslow Bay, North Carolina, USA. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:8a8d2c1a-0748-4194-b33c-7fa56ed3270e/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "nicholson1978": {
+   "title": "Nicholson 1978. Movements and Population Structure of Atlantic Menhaden Indicated by Tag Returns. Estuaries",
+   "url": "https://consensus.app/papers/details/w:ef2d0706-236d-44ef-bd41-4d5a4306d2ca/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "kroger1973": {
+   "title": "Kroger et al. 1973. Migrations of Tagged Juvenile Atlantic Menhaden. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:031ef9b6-c050-4121-8eee-bd660a60662d/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "chagaris2015": {
+   "title": "Chagaris et al. 2015. Temporal and spatial availability of Atlantic Thread Herring, Opisthonema oglinum, in relation to oceanographic drivers and fishery landings on the Florida Panhandle. Fisheries Oceanography",
+   "url": "https://consensus.app/papers/details/w:5cd33e6c-fa7a-4026-818b-5ede65feea36/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "mcbride2003": {
+   "title": "McBride et al. 2003. Spawning cycles and habitats for ballyhoo (Hemiramphus brasiliensis) and balao (H. balao) in south Florida. Fishery Bulletin",
+   "url": "https://consensus.app/papers/details/w:48fe28dd-90e3-4f9b-8c3c-c1c580854a55/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "michael2025": {
+   "title": "Michael et al. 2025. Flying Fish Habitat and Co-Occurrence With Seabirds in the Northern Gulf of Mexico. Fisheries Oceanography",
+   "url": "https://consensus.app/papers/details/w:1c829af4-2ed7-4093-8cae-28f3c21f485a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "kennedy1981": {
+   "title": "Kennedy et al. 1981. Spawning and Recruitment of Pink Shrimp, Penaeus duorarum, off Eastern Florida. Journal of Crustacean Biology",
+   "url": "https://consensus.app/papers/details/w:db67dbc2-9114-43f5-ac32-7aa837e576d4/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bowers2025": {
+   "title": "Bowers et al. 2025. Seasonal distribution and environmental predictors of the movement of male blacktip sharks Carcharhinus limbatus off the US East Coast. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "reyier2023": {
+   "title": "Reyier et al. 2023. Sharks associated with a large sand shoal complex: Community insights from longline and acoustic telemetry surveys. PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0286664",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ryburn2026": {
+   "title": "Ryburn et al. 2026. Using DNA Metabarcoding of Cloacal Swabs to Elucidate the Diets of Four Coastal Shark Species. Wild",
+   "url": "https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "ahr2025": {
+   "title": "Ahr et al. 2025. Multi-year migrations of four coastal shark species in the southeastern USA: trends in timing and temperature. Marine Ecology Progress Series",
+   "url": "https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "mccallister2013": {
+   "title": "McCallister et al. 2013. Abundance and Distribution of Sharks in Northeast Florida Waters and Identification of Potential Nursery Habitat. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:4e07b020-85e0-402c-9b8f-8c444de395d6/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "keller2024": {
+   "title": "Keller et al. 2024. The spatiotemporal effect of sea surface temperature on the seasonal migrations of the bonnethead, Sphyrna tiburo. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:a1c3cd0c-b75e-4d51-b47b-bf54b9fa4b66/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "mullins2021": {
+   "title": "Mullins et al. 2021. Defining distribution and habitat use of west-central Florida's coastal sharks through a research and education program. Ecology and Evolution",
+   "url": "https://doi.org/10.1002/ece3.8277",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "hammerschlag2012": {
+   "title": "Hammerschlag et al. 2012. A Comparison of Spatial and Movement Patterns between Sympatric Predators: Bull Sharks (Carcharhinus leucas) and Atlantic Tarpon (Megalops atlanticus). PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0045958",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "curtis2011": {
+   "title": "Curtis et al. 2011. Seasonal Distribution and Habitat Associations of Bull Sharks in the Indian River Lagoon, Florida: A 30-Year Synthesis. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:2badbc24-fafa-4e10-964d-95454d825433/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "casselberry2025": {
+   "title": "Casselberry et al. 2025. Migratory patterns and seasonal habitat use of great hammerhead sharks (Sphyrna mokarran) in the southeastern United States. Journal of Fish Biology",
+   "url": "https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "myers2020": {
+   "title": "Myers et al. 2020. Striped Mullet Migration Patterns in the Indian River Lagoon: A Network Analysis Approach to Spatial Fisheries Management. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bacheler2005": {
+   "title": "Bacheler et al. 2005. Movements and Mortality Rates of Striped Mullet in North Carolina. North American Journal of Fisheries Management",
+   "url": "https://consensus.app/papers/details/w:e7a80d36-a00e-4653-b69e-f646ea4d29d5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "pafford1983": {
+   "title": "Pafford 1983. Life History Aspects of the Striped Mullet, Mugil cephalus, in Georgia's St. Simons Estuarine System. Georgia Southern thesis",
+   "url": "https://digitalcommons.georgiasouthern.edu/etd_legacy/1020",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "collins1981": {
+   "title": "Collins 1981. The feeding periodicity of striped mullet, Mugil cephalus L., in two Florida habitats. Journal of Fish Biology",
+   "url": "https://consensus.app/papers/details/w:7343f550-23d2-441c-95ae-7fc2def7bd8a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "krause2020": {
+   "title": "Krause et al. 2020. Using Acoustic Telemetry to Estimate Weakfish Survival Rates along the U.S. East Coast. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:dc071904-dca2-4059-b120-6e96139fec4f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "merriner1976": {
+   "title": "Merriner 1976. Aspects Of Reproductive-Biology Of Weakfish, Cynoscion-Regalis (Sciaenidae), In North-Carolina. VIMS Articles",
+   "url": "https://consensus.app/papers/details/w:a33126ed-a7d7-4cf9-93cd-f7b5bf1b44d6/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "luczkovich1999": {
+   "title": "Luczkovich et al. 1999. DELIMITING SPAWNING AREAS OF WEAKFISH CYNOSCION REGALIS (FAMILY SCIAENIDAE) IN PAMLICO SOUND, NORTH CAROLINA USING PASSIVE HYDROACOUSTIC SURVEYS. Bioacoustics",
+   "url": "https://consensus.app/papers/details/w:b0cc8e10-2a82-4fc9-8017-e955dea35fbc/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tringali2011": {
+   "title": "Tringali et al. 2011. A Dispersal-Dependent Zone of Introgressive Hybridization between Weakfish, Cynoscion regalis, and Sand Seatrout, C. arenarius, (Sciaenidae) in the Florida Atlantic. Journal of Heredity",
+   "url": "https://consensus.app/papers/details/w:02ff783e-df2e-418d-85a8-256b1bd2ee4e/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "knapp2008": {
+   "title": "Knapp et al. 2008. Relative Abundance and Distribution of Sand Seatrout (Cynoscion arenarius) in Relation to Environmental Conditions, Habitat, and River Discharge in Two Florida Estuaries. Gulf of Mexico Science",
+   "url": "https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "ditty1991": {
+   "title": "Ditty et al. 1991. Life History and Ecology of Sand Seatrout Cynoscion arenarius Ginsburg, in the Northern Gulf of Mexico: A Review. Northeast Gulf Science",
+   "url": "https://consensus.app/papers/details/w:6a5cf3fe-7621-486e-89fa-7cda6de08392/",
+   "kind": "paper",
+   "read": "part",
+   "area": "range"
+  },
+  "smith1985": {
+   "title": "Smith et al. 1985. Biology of the Southern Kingfish in the South Atlantic Bight. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:59df451c-973d-4030-8d41-121352a3a39f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "harding1987": {
+   "title": "Harding et al. 1987. Reproduction, movements, and population dynamics of the southern kingfish, Menticirrhus Americanus, in the northwestern Gulf of Mexico. University of Michigan Library Repository",
+   "url": "https://consensus.app/papers/details/w:39cc09aa-5245-4dc5-9d1c-af57dc1d9766/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "modde1983": {
+   "title": "Modde et al. 1983. Trophic Relationships of Fishes Occurring Within a Surf Zone Habitat in the Northern Gulf of Mexico. Northeast Gulf Science",
+   "url": "https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "miglarese1982": {
+   "title": "Miglarese et al. 1982. Seasonal Abundance of Atlantic Croaker (Micropogonias undulatus) in Relation to Bottom Salinity and Temperature in South Carolina Estuaries. Estuaries",
+   "url": "https://consensus.app/papers/details/w:c59491bb-74bd-4d26-9f30-769d6959b0a0/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gsmfc_croaker": {
+   "title": "GSMFC. Biological Profile For The Atlantic Croaker Fishery In The Gulf Of Mexico. Technical report",
+   "url": "https://consensus.app/papers/details/w:d7816c8a-2597-467b-a4d9-c46c751b6af9/",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hansen1970": {
+   "title": "Hansen 1970. Food, growth, migration, reproduction, and abundance of pinfish, Lagodon rhomboides, and Atlantic croaker, Micropogon undulatus, near Pensacola, Florida, 1963-65. OakTrust (Texas A&M University Libraries)",
+   "url": "https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "allen2024": {
+   "title": "Allen et al. 2024. Long-term dynamics of larval and early juvenile spot (Leiostomus xanthurus) off the U.S. East Coast: relating ocean origins, estuarine ingress, and changing environmental conditions. Fishery Bulletin",
+   "url": "https://consensus.app/papers/details/w:1e8df8b4-e912-4749-8a7f-97d7e61678f6/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "nelson2002": {
+   "title": "Nelson 2002. Age, growth, mortality, and distribution of pinfish (Lagodon rhomboides) in Tampa Bay and adjacent Gulf of Mexico waters.",
+   "url": "https://consensus.app/papers/details/w:c682b79b-5a93-44ac-b573-2b22f117d0ba/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sutter1987": {
+   "title": "Sutter et al. 1987. Species Profiles. Life Histories and Environmental Requirements of Coastal Fishes and Invertebrates (Gulf of Mexico). Pigfish. OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)",
+   "url": "https://consensus.app/papers/details/w:980a1180-4b72-4e0e-9534-69c897f1a8c1/",
+   "kind": "paper",
+   "read": "part",
+   "area": "range"
+  },
+  "rudershausen2001": {
+   "title": "Rudershausen et al. 2001. Dietary Habits of the Gafftopsail Catfish, Bagre marinus, in Tarpon Bay and Pine Island South, Florida. Gulf of Mexico Science",
+   "url": "https://consensus.app/papers/details/w:7bc8d021-d2cb-4b82-a686-808085fde1a5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "walton2022": {
+   "title": "Walton et al. 2022. Determining the influence of abiotic factors on spatial–temporal patterns of marine catfish (family: Ariidae) within the Apalachicola Bay System, Florida. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:cdfdf57d-ffee-41dc-9fc2-db66c623e018/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "osowski2023": {
+   "title": "Osowski et al. 2023. Dietary Habits of Hardhead (Ariopsis felis) and Gafftopsail (Bagre marinus) Catfish Revealed through DNA Barcoding of Stomach Contents. Fishes",
+   "url": "https://consensus.app/papers/details/w:b43e61e3-0024-446a-90cb-af69000194ed/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
   }
  }
 }

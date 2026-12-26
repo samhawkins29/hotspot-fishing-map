@@ -41,10 +41,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Small fish, shrimp and squid. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+- PAN: In summer they eat a lot of tiny drifting food: crab and shrimp larvae and baby fish. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: Around oil rigs in the northern Gulf, most tagged fish stayed near one rig for at least three days. ([Brown 2010](https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/) A)
 
 ## What to look for
 
@@ -69,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- PAN: At rigs in the Gulf they fed as hard at night as by day, and took bigger food such as small fish at night. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A)
 
 ### Bigger fish
 

@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Young fish live in about 47-92°F. Spawning starts as water falls from about 86°F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+- NE: In a South Carolina river the August-September spawning calls came as water ran 79-82°F. ([Montie 2015](https://consensus.app/papers/details/w:c7d654f2-1124-42c2-949e-a9fc2ecae838/) A)
 - The app: surface water best at 60.8-84.2 °F, found at 48.2-92.3 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -38,17 +39,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. ECF: Best in Sep-Nov: anglers caught them on 16% of trips in bays and rivers, against 10% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Nov. PAN: Best in Aug-Nov: anglers caught them on 16% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 17% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Jun. ECF: In the northern Indian River Lagoon most big reds stay all year and hold one area from winter to early summer. ([Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
 - Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Sep-Oct. ECF: The mullet run starts around September 1, on a front or storm. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, Sep-Nov. SW: Fall: big snook and reds around the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-- **Still missing:** NE Dec-Jul; ECF Mar-Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Sep; PAN Feb-Jul.
+- **Still missing:** NE Dec-Jul; ECF Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Sep; PAN Feb-Jul.
 
 ### Spawning
 
-- The app: Aug-Nov. Nearshore Gulf between Tampa Bay and Charlotte Harbor (Aug-mid Nov, surface 'golden vortex'); Atlantic inlets and deep inside the Indian River Lagoon Jul-Oct. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+- The app: Aug-Nov. Nearshore Gulf between Tampa Bay and Charlotte Harbor (Aug-mid Nov, surface 'golden vortex'); Atlantic inlets and deep inside the Indian River Lagoon Jul-Oct. St. Marys channel at Cumberland Sound, over 45 ft deep, August to mid-October. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B; [Lowerre 2008](https://consensus.app/papers/details/w:db8adb5a-e3cf-4b1b-85ff-8d0e342ad33e/) A)
 
 ## What it's looking for
 
@@ -58,7 +60,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE: Young reds (10-15 in) in a Georgia marsh came back to the same spot at low tide and spread out on the rising tide by day. ([Dresser 2007](https://consensus.app/papers/details/w:a59c1c59-1628-4507-9a53-ebead46774b5/) A)
+- North Carolina's big reds winter in the ocean, come in through the inlets in spring and summer, and leave in fall. ([Bacheler 2009](https://consensus.app/papers/details/w:c8200ec2-3b86-4d06-87e6-53b81bda808a/) A)
 
 ## What to look for
 
@@ -101,6 +104,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Aug. NE: The incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Oct-Nov. SW: The first of the incoming tide. Oyster bars at low water, mangroves at high. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A; [Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- NE: At that St. Marys channel site the spawning noise mostly peaked from 4 to 7 p.m. ([Lowerre 2008](https://consensus.app/papers/details/w:db8adb5a-e3cf-4b1b-85ff-8d0e342ad33e/) A)
 - Tip, Aug-Oct. NE: Many spots produce best as the current slows near the top or bottom of the tide; some spots favor incoming and others outgoing. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) C)
 
 ### Bigger fish

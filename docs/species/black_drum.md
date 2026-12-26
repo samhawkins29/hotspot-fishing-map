@@ -41,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Jan-Apr. Deep inshore water: sounds, passes and channels. In northeast Florida January to April, strongest in March and April. ([Murphy 1989](https://consensus.app/papers/details/w:1b31a01c-f192-49a4-97f3-24cd70ae97ed/) A; [Locascio 2011](https://consensus.app/papers/details/w:298478c1-1f19-4f4c-a755-778e8f827ebe/) A; [Saucier 1993](https://consensus.app/papers/details/w:044c4d6b-3834-4a98-82b7-093b4cf74bd9/) A)
 
 ## What it's looking for
 
@@ -51,7 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- ECF: Tagged fish near Cape Canaveral stay in the same waters for months, but roam more when it is time to spawn. ([Reyier 2020](https://consensus.app/papers/details/w:7425619b-44e2-4452-9b1e-79f928149cca/) A)
 
 ## What to look for
 
@@ -85,7 +85,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- SW: In southwest Florida spawning schools drum from late afternoon into the night, January to March, in 64-72°F water. ([Locascio 2011](https://consensus.app/papers/details/w:298478c1-1f19-4f4c-a755-778e8f827ebe/) A)
+- Louisiana spawning schools were often in deep moving water between islands and in channels, drumming from about 6 to 10 p.m. ([Saucier 1993](https://consensus.app/papers/details/w:044c4d6b-3834-4a98-82b7-093b4cf74bd9/) A)
 
 ### Bigger fish
 
@@ -170,7 +171,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
 | Structure | prefers concrete, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jan, Feb, Mar, Apr, Nov, Dec |
+| Spawning | Jan, Feb, Mar, Apr |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Cut bait on the bottom (drum), Jig head and soft plastic; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -232,6 +233,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed water temp, depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jun 0.5; NE Feb 0.75, Nov 1; PAN Jun 0.4; SW Mar 0.65, Apr 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats; KEYS 3 of 8,886 boats; PAN 1 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

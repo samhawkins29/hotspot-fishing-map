@@ -25,12 +25,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Mar-May: Spawning in spring. Males carry the eggs in their mouths and do not eat. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/gafftop) B; [Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+- Mar-May: Off Texas and Louisiana they spawn in spring. Males carry the eggs in their mouths and do not eat. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/gafftop) B; [Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
 - May, Aug-Oct. BIGBEND: Best in May and Aug-Oct: anglers caught them on 8% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-Aug. ECF: Best in Apr-Aug: anglers caught them on 9% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Oct. NE: Best in Jun-Oct: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. SW: Best in May-Sep: anglers caught them on 6% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Nov-Feb; ECF Sep-Feb; SW Oct-Feb; BIGBEND Jun-Jul, Nov-Feb; PAN Jun-Feb.
+- May-Aug. PAN, BIGBEND: Both sea catfish are most common in Apalachicola Bay before and during spawning, May to August. ([Walton 2022](https://consensus.app/papers/details/w:cdfdf57d-ffee-41dc-9fc2-db66c623e018/) A)
+- **Still missing:** NE Nov-Feb; ECF Sep-Feb; SW Oct-Feb; BIGBEND Nov-Feb; PAN Sep-Feb.
 
 ### Spawning
 
@@ -40,7 +41,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- SW: Gafftopsail over about 12 inches eat mostly fish; small ones eat pink shrimp and tiny crustaceans (Pine Island Sound). ([Rudershausen 2001](https://consensus.app/papers/details/w:7bc8d021-d2cb-4b82-a686-808085fde1a5/) A)
+- SW: In December to February, gafftopsail ate mostly herring-family baitfish (Pine Island Sound). ([Rudershausen 2001](https://consensus.app/papers/details/w:7bc8d021-d2cb-4b82-a686-808085fde1a5/) A)
 
 ### Stays put or follows
 

@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- SW, BIGBEND, PAN: Grown pigfish live in saltier coastal water and out to offshore reefs and platforms (Gulf). ([Sutter 1987](https://consensus.app/papers/details/w:980a1180-4b72-4e0e-9534-69c897f1a8c1/) B)
 - The app: Grass flats and channel edges are not in this map; nearshore reefs are. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
 
 ### Depth

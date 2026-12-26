@@ -30,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. ECF: Young sharks winter in the surf off Cape Canaveral. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
 - Mar-Apr. ECF: Young sharks leave between late February and early May. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
 - Dec-Feb. SE: Grown sharks gather off southeast Florida in winter, every year. ([Kessel 2014](https://doi.org/10.3354/meps10966) A)
-- **Still missing:** NE all year; ECF May-Nov; SE Mar-Nov; KEYS all year; SW all year.
+- Mar-Nov. NE: Tagged lemon sharks spend spring through fall along the coast from northeast Florida to the Carolinas and winter off east-central Florida. ([Ahr 2025](https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/) A)
+- **Still missing:** NE Dec-Feb; ECF May-Nov; SE Mar-Nov; KEYS all year; SW all year.
 
 ### Spawning
 

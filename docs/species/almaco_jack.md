@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: On the outer shelf: survey traps only caught them in 120-200 ft, averaging 10 lb. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Tall wrecks first: nine tagged almaco off North Carolina kept picking vessels over lower reef pieces. ([Tharp 2024](https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/) A)
 - Tall wrecks and ledges. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
 - The app: Hangs around sunken ships, wrecks, ledges, steel reefs and concrete rubble; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
@@ -20,7 +21,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Southeast reef cameras counted more almaco over taller bottom and in warmer bottom water. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -31,7 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Sep. NE, ECF: Survey traps only caught them at about 130-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. SE: Survey divers saw them most at 60-80 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Aug-Oct. SE: Best in Aug-Oct: anglers caught them on 7% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- all year. NE, ECF: Not rare: almaco showed on 26% of reef videos from North Carolina to Florida, against 18% for greater amberjack, and rose from 2011 to 2019. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- **Still missing:** SE Dec-Apr; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -46,12 +49,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Partly. In southeast Florida dives it was seen more often on reefs with a history of holding bait. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
+- NE: Almaco show up with scad too: 1.2 to 2.6 times more likely on a Georgia reef camera when scad were there. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
 
 ## What to look for
 
 ### Signs to look for
 
-- Hard bottom on the outer shelf. Cameras saw them on 18% of Southeast survey videos. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Hard bottom on the outer shelf. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
 ## How to catch it
 

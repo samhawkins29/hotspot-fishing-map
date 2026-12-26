@@ -10,6 +10,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It stays mostly in the top 330 ft of open water and gathers under drifting things such as driftwood. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
+- PAN: Deep oil rigs hold them. Off the Mississippi delta tagged fish stayed longer at rigs in deeper water and hopped between rigs. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
+- SW, BIGBEND, PAN: In the northwest Gulf, 6,000 longline sets showed no more yellowfin near surface temperature breaks than elsewhere. ([Power 1991](https://consensus.app/papers/details/w:bc5b9035-6a74-4c64-9534-c39b555b3f3e/) A)
+- NE: North of about Jacksonville, U.S. longline catches were highest in cool-core eddies, not warm ones. ([Hsu 2015](https://consensus.app/papers/details/w:940615d5-5e7e-462a-b4e4-7e672a3f3c59/) A)
 
 ### Depth
 
@@ -42,10 +45,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Whatever is there: flyingfish, sardines, anchovies, small tunas, squid and crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
+- PAN: In the northern Gulf: squid and flyingfish in spring, young jacks such as blue runner in summer, and mullet in fall for the bigger ones. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- SW, BIGBEND, PAN: Many stay in one part of the Gulf for weeks: most tagged fish moved under about 60 miles, though three went about 255 to 700. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 
 ## What to look for
 

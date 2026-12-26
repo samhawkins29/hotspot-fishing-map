@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: A deep-shelf fish: survey traps caught them on 47% of sets in 200-400 ft, 21% in 120-200 ft and almost never inside 120 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- NE, ECF: Go deep: Southeast reef cameras saw few inside 200 ft, then more and more from 200 to 330 ft. ([Bacheler 2023](https://doi.org/10.1371/journal.pone.0286078) A)
 - Low live bottom on the outer shelf, 100-300 ft. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A; Our 2016 A)
 - The app: Sticks close to hard bottom, ledges, rock piles, artificial reefs and wrecks; spots near mapped structure score higher. ([South Atlantic Council](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 

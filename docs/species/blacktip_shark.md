@@ -10,6 +10,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It stays in the top 100 ft near bays and river mouths, and follows trawlers for scraps. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/) B)
+- ECF: Off Cape Canaveral, about twice as many blacktips were caught in under 20 ft as in the 20-66 ft troughs beside the shoals. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
+- SW: In summer near Tarpon Springs, blacktips (many young) favored grass beds in under about 13 ft, in water above 88°F. ([Mullins 2021](https://doi.org/10.1002/ece3.8277) A)
 
 ### Depth
 
@@ -29,7 +31,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan-Mar. SE: The peak, in huge schools along the beach. Counts fell between 2011 and 2021. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
 - Mar-Apr. ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - Jun-Aug. SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
-- **Still missing:** NE all year; ECF May-Feb; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Dec-Feb. NE, ECF: In winter, tagged male blacktips ranged from South Carolina to southeast Florida. In summer they were off North Carolina to New Jersey. ([Bowers 2025](https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/) A)
+- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -40,6 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Small schooling fish: sardines, menhaden, mullet, herring and anchovies. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/) B)
+- NE: In summer off North Carolina, DNA from just 6 blacktips turned up menhaden most, then shrimp. ([Ryburn 2026](https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/) A)
 
 ### Stays put or follows
 

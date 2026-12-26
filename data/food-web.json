@@ -4,6 +4,12 @@
  "about": "What each fish eats, where that food is and when, by area. Source of truth, edit by hand. Format and method: docs/FOOD-WEB.md.",
  "levels": { "0": "not around", "1": "a few", "2": "around", "3": "peak" },
  "sources": {
+  "michael2025": {"title": "Michael et al. 2025. Flying Fish Habitat and Co-Occurrence With Seabirds in the Northern Gulf of Mexico. Fisheries Oceanography", "url": "https://consensus.app/papers/details/w:1c829af4-2ed7-4093-8cae-28f3c21f485a/"},
+  "kennedy1981": {"title": "Kennedy et al. 1981. Spawning and Recruitment of Pink Shrimp, Penaeus duorarum, off Eastern Florida. Journal of Crustacean Biology", "url": "https://consensus.app/papers/details/w:db67dbc2-9114-43f5-ac32-7aa837e576d4/"},
+  "chagaris2015": {"title": "Chagaris et al. 2015. Temporal and spatial availability of Atlantic Thread Herring, Opisthonema oglinum, in relation to oceanographic drivers and fishery landings on the Florida Panhandle. Fisheries Oceanography", "url": "https://consensus.app/papers/details/w:5cd33e6c-fa7a-4026-818b-5ede65feea36/"},
+  "mcbride2003": {"title": "McBride et al. 2003. Spawning cycles and habitats for ballyhoo (Hemiramphus brasiliensis) and balao (H. balao) in south Florida. Fishery Bulletin", "url": "https://consensus.app/papers/details/w:48fe28dd-90e3-4f9b-8c3c-c1c580854a55/"},
+  "kroger1973": {"title": "Kroger et al. 1973. Migrations of Tagged Juvenile Atlantic Menhaden. Transactions of the American Fisheries Society", "url": "https://consensus.app/papers/details/w:031ef9b6-c050-4121-8eee-bd660a60662d/"},
+  "nicholson1978": {"title": "Nicholson 1978. Movements and Population Structure of Atlantic Menhaden Indicated by Tag Returns. Estuaries", "url": "https://consensus.app/papers/details/w:ef2d0706-236d-44ef-bd41-4d5a4306d2ca/"},
   "jolley1977": {"title": "Jolley 1977, Florida Marine Research Publications 28: southeast Florida sailfish stomachs (778 fish)", "url": "https://core.ac.uk/download/11016907.pdf"},
   "iccatbum": {"title": "ICCAT Manual, chapter 2.1.6: description of blue marlin", "url": "https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf"},
   "iccatwhm2013": {"title": "ICCAT Manual, chapter 2.1.7: description of white marlin", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf"},
@@ -76,7 +82,7 @@
    ],
    "basis": "paper",
    "src": ["hales1987", "klima", "guide", "gulf_trawl"],
-   "note": "Off the Atlantic coast they spread over the shelf in summer and fall and pull out to about 90-360 ft in winter and spring. Southeast, Keys, southwest and Big Bend months are estimates. Measured in Gulf trawls July to October: in about 1 in 4 off the Panhandle and Big Bend, 1 in 5 off southwest Florida."
+   "note": "Off the Atlantic coast they spread over the shelf in summer and fall and pull out to about 90-360 ft in winter and spring. Southeast, Keys, southwest and Big Bend months are estimates. Measured in Gulf trawls July to October: in about 1 in 4 off the Panhandle and Big Bend, 1 in 5 off southwest Florida. In winter, trawls caught more over live bottom than over sand, in water above 59°F."
   },
   "spanish_sardine": {
    "name": "Spanish sardines",
@@ -114,8 +120,8 @@
     }
    ],
    "basis": "measured",
-   "src": ["seamap_trawl", "ifas_bait", "guide"],
-   "note": "Measured off NE Florida April to November (in about half to four fifths of trawls); other months and areas are estimates."
+   "src": ["seamap_trawl", "ifas_bait", "guide", "chagaris2015"],
+   "note": "Measured off NE Florida April to November (in about half to four fifths of trawls); other months and areas are estimates. Off the Panhandle they go where the water is greener, fed by river flow (a model checked against boat catches)."
   },
   "scaled_sardine": {
    "name": "pilchards (scaled sardines, whitebait)",
@@ -144,8 +150,8 @@
     }
    ],
    "basis": "estimate",
-   "src": ["seamap_trawl", "guide"],
-   "note": "Trawls off NE Florida hold them most in April and May. Captains net them on the beach all summer."
+   "src": ["seamap_trawl", "guide", "nicholson1978", "kroger1973"],
+   "note": "Trawls off NE Florida hold them most in April and May. Captains net them on the beach all summer. Tags: grown fish winter offshore off the Southeast; young ones come down as far as Florida in fall and winter."
   },
   "anchovies": {
    "name": "anchovies (glass minnows)",
@@ -174,8 +180,8 @@
     }
    ],
    "basis": "paper",
-   "src": ["mcbride1996", "guide"],
-   "note": "Peak October to February over reefs in 30-50 ft in southeast Florida and the Keys. Other areas are estimates."
+   "src": ["mcbride1996", "guide", "mcbride2003"],
+   "note": "Peak October to February over reefs in 30-50 ft in southeast Florida and the Keys. Other areas are estimates. In spring and summer, spawning fish are along the reef, inshore of it and on Florida Bay banks."
   },
   "mullet": {
    "name": "mullet",
@@ -217,7 +223,7 @@
     }
    ],
    "basis": "estimate",
-   "src": ["poland2014", "saloman1983"]
+   "src": ["poland2014", "saloman1983", "michael2025"], "note": "In the northern Gulf, thickest in warm, clear water from spring to early fall."
   },
   "bullet_tuna": {
    "name": "bullet and frigate tunas",
@@ -338,8 +344,8 @@
     }
    ],
    "basis": "measured",
-   "src": ["seamap_trawl", "gulf_trawl"],
-   "note": "Measured off NE Florida beaches April to November (in 6 to 10 of every 10 trawls). Other areas are estimates. Gulf trawls had pink shrimp in 3 to 4 of every 10 tows, July to October."
+   "src": ["seamap_trawl", "gulf_trawl", "kennedy1981"],
+   "note": "Measured off NE Florida beaches April to November (in 6 to 10 of every 10 trawls). Other areas are estimates. Gulf trawls had pink shrimp in 3 to 4 of every 10 tows, July to October. Off NE Florida pink shrimp move out to about 85-130 ft in fall and again in spring."
   },
   "rock_shrimp": {
    "name": "rock shrimp",

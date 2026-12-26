@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Not only on rock: older studies also found them over mud bottom, grown fish most of all. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -46,6 +47,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Rocky ledges in very deep water, mostly off south Florida. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/silk-snapper/) A)
+- At night they are reported to move up into shallower water to feed. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
 
 ## How to catch it
 

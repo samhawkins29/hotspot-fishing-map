@@ -12,7 +12,7 @@
 `why`, `catch`, `when`, `bigger` and `release` are filled where a source was found and left out where none was. See [species/GAPS.md](species/GAPS.md) for what is still missing.
 Size by depth comes from survey traps (`tools/trap_sizes_2026_12/build.py`) off northeast and east-central Florida, and from diver counts (`divers.py`, same folder) in the Keys and southeast Florida. Divers work in summer daylight down to about 100 ft and guess each length, so those lines compare depths; they don't say what you will catch. `year` lines from diver counts name the smallest fish counted.
 
-Each fish has up to nine lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
+Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
 
 | List | Meaning | Extra |
 |---|---|---|
@@ -25,6 +25,7 @@ Each fish has up to nine lists, the hows, whats and whys (Samuel, Dec 23). Every
 | `bigger` | How to find bigger ones | optional `regions` |
 | `release` | Letting it go in good shape | optional `regions` |
 | `year` | Where it is | `months`, optional `regions` (none = all of Florida) |
+| `follows` | Whether it stays on one spot, travels, or goes where the bait goes | optional `regions` |
 
 `src` is an id from `data/source-reviews.json`, or `tip:` plus a captain or forum tip id. Only sources and tips graded C or
 better are allowed. A tip is always worded as what a captain, club or crew says, not as fact. No size, bag or season limits.
