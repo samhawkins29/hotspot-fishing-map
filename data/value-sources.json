@@ -279,6 +279,9 @@
    "forage": [
     "gsmfc_kgm",
     "iccat_kgm"
+   ],
+   "spawning": [
+    "finucane1986"
    ]
   },
   "spanish_mackerel": {
@@ -308,7 +311,8 @@
     "flmnh_cero"
    ],
    "spawning": [
-    "flmnh_cero"
+    "flmnh_cero",
+    "finucane1984"
    ],
    "forage": [
     "flmnh_cero"
@@ -335,6 +339,9 @@
    ],
    "front": [
     "perkinson2018"
+   ],
+   "spawning": [
+    "brownpeterson2000_cobia"
    ]
   },
   "bluefish": {
@@ -379,6 +386,9 @@
    ],
    "structure": [
     "fwc_tripletail"
+   ],
+   "spawning": [
+    "saillant2014"
    ]
   },
   "great_barracuda": {
@@ -394,7 +404,8 @@
     "flmnh_barracuda"
    ],
    "spawning": [
-    "flmnh_barracuda"
+    "flmnh_barracuda",
+    "kadison2010"
    ],
    "forage": [
     "flmnh_barracuda"
@@ -419,7 +430,8 @@
    ],
    "spawning": [
     "iccat_lta",
-    "flmnh_littletunny"
+    "flmnh_littletunny",
+    "ahrabinejad2014"
    ],
    "forage": [
     "iccat_lta",
@@ -547,6 +559,9 @@
    ],
    "forage": [
     "fwc_graysnapper"
+   ],
+   "spawning": [
+    "wechsler2024"
    ]
   },
   "mutton_snapper": {
@@ -773,7 +788,8 @@
     "herbig2014"
    ],
    "spawning": [
-    "gsmfc_gtf"
+    "gsmfc_gtf",
+    "mackichan2007"
    ],
    "forage": [
     "gsmfc_gtf",
@@ -873,7 +889,8 @@
     "noaa_bluelinetile"
    ],
    "spawning": [
-    "noaa_bluelinetile"
+    "noaa_bluelinetile",
+    "low2026"
    ],
    "forage": [
     "noaa_bluelinetile"
@@ -892,6 +909,9 @@
    ],
    "slope": [
     "sedberry2006"
+   ],
+   "spawning": [
+    "wyanski2000"
    ]
   },
   "yellowedge_grouper": {
@@ -956,7 +976,8 @@
     "asmfc_reddrum"
    ],
    "spawning": [
-    "asmfc_reddrum"
+    "asmfc_reddrum",
+    "lowerrebarbieri2008"
    ]
   },
   "spotted_seatrout": {
@@ -1024,7 +1045,8 @@
     "fwc_permit"
    ],
    "spawning": [
-    "fwc_permit"
+    "fwc_permit",
+    "crabtree2002"
    ]
   },
   "florida_pompano": {
@@ -1080,6 +1102,11 @@
    ],
    "front": [
     "asmfc_blackdrum"
+   ],
+   "spawning": [
+    "murphy1989",
+    "locascio2011",
+    "saucier1993"
    ]
   },
   "southern_flounder": {
@@ -1109,13 +1136,22 @@
     "fitzhugh2008"
    ],
    "spawning": [
-    "fitzhugh2008"
+    "fitzhugh2008",
+    "tucker2011"
    ]
   },
-  "weakfish": {},
+  "weakfish": {
+   "spawning": [
+    "merriner1976",
+    "luczkovich1999"
+   ]
+  },
   "southern_kingfish": {
    "season": [
     "clardy2014"
+   ],
+   "spawning": [
+    "smith1985"
    ]
   },
   "ladyfish": {
@@ -1135,6 +1171,9 @@
    ],
    "forage": [
     "fwc_mullet"
+   ],
+   "spawning": [
+    "pafford1983"
    ]
   },
   "white_grunt": {
@@ -1168,7 +1207,8 @@
     "nemeth2007"
    ],
    "spawning": [
-    "nemeth2007"
+    "nemeth2007",
+    "locascio2015"
    ]
   },
   "rock_hind": {
@@ -1230,7 +1270,11 @@
     "scdnr_spade"
    ]
   },
-  "african_pompano": {},
+  "african_pompano": {
+   "spawning": [
+    "moran2025"
+   ]
+  },
   "banded_rudderfish": {
    "front": [
     "smithvaniz2002"
@@ -1243,6 +1287,9 @@
    "depth": [
     "ncrmp",
     "kimball2004"
+   ],
+   "spawning": [
+    "fogg2017"
    ]
   },
   "bigeye_tuna": {
@@ -1316,6 +1363,9 @@
   "sand_seatrout": {
    "season": [
     "mrip"
+   ],
+   "spawning": [
+    "ditty1991"
    ]
   },
   "gulf_kingfish": {},
@@ -1330,7 +1380,11 @@
     "fwc_nkingfish"
    ]
   },
-  "spot": {},
+  "spot": {
+   "spawning": [
+    "allen2024"
+   ]
+  },
   "bank_sea_bass": {
    "depth": [
     "serfs",

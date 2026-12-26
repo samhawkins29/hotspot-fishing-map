@@ -40,6 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Fish, squid and shrimp-like animals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- SE, KEYS: Off southeast Florida they eat mostly herrings and sardines; shrimp turned up in about one in five. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 
 ### Stays put or follows
 
@@ -67,7 +68,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- SW, BIGBEND, PAN: A daytime fish: Gulf longline boats caught them clearly better on day sets than on night sets. ([Orbesen 2017](https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf) A)
 
 ### Bigger fish
 

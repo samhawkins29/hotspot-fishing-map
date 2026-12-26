@@ -40,6 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Growth on structure and small drifting animals. They feed by day. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- Jellyfish work as bait: that is how a South Carolina study hooked them. Left alone they mostly eat growth off the reef. (Hayse 1990 C)
 
 ### Stays put or follows
 

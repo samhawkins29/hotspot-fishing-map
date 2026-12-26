@@ -35,13 +35,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Apr-Nov. Off the shelf in water of 25 C or more, in several batches. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/) C)
+- The app: Apr-Nov. Off the shelf in water of 25 C or more, in several batches. Off southeast Florida, April to August. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/) C; [Ahrabi-Nejad 2014](https://consensus.app/papers/details/w:1e744e1a-50c0-4373-8a17-279af110136b/) A)
 
 ## What it's looking for
 
 ### Food
 
 - Mostly herrings and sardines, then squid. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- Mostly sardines and herrings, then anchovies, scads and squid, by 1,212 stomachs from the Southeast and Gulf coasts. ([Manooch 1985](https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/) A)
 
 ### Stays put or follows
 

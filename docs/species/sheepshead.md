@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It scrapes barnacles off rocks and pilings, so it lives on structure. It goes offshore to spawn in late winter and early spring. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sheepshead/) B)
+- NE: On natural reefs from South Carolina to Jacksonville, net tows caught few, but more in 52-72 ft than in 75-121 ft. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A)
 - The app: Sticks close to bottom structure such as artificial reef modules, concrete rubble and bridge spans, rock piles and bottom snags; spots near mapped structure score higher. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 
 ### Depth
@@ -40,9 +41,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Feb-Mar. PAN: Best in Feb-Mar: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jan-Feb. SE: Best in Jan-Feb: anglers caught them on 4% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 13% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Nov. SW: In Tampa Bay, adults were found more often near the inlets in September to November, and in the saltiest parts of the bay. ([Froeschke 2020](https://consensus.app/papers/details/w:1b5469d3-c080-42eb-85d1-60ef242f12eb/) A)
 - Tip, Feb-Mar: Sheepshead pile up to spawn in February and March. ([Dave Ferrell](https://www.youtube.com/watch?v=AV3jpZfd6Qk) B)
 - Tip, Mar. NE: March: sheepshead fire up, whiting in surf, pompano and flounder follow. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-- **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Dec; KEYS May-Feb; SW May-Nov; BIGBEND May-Oct, Dec-Feb; PAN May-Jan.
+- **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Dec; KEYS May-Feb; SW May-Aug; BIGBEND May-Oct, Dec-Feb; PAN May-Jan.
 
 ### Spawning
 
@@ -53,10 +55,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Barnacles, crabs and shrimp, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
+- NE: On offshore reefs from the Carolinas to north Florida it eats growths scraped off the rock. Barnacles and crabs were a smaller part. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: About half of tagged Mississippi fish stayed in one bay system all year. The rest left in the spawning months. ([Pagel 2026](https://consensus.app/papers/details/w:69f53933-c445-4957-a611-e79d34aa70ba/) A)
 
 ## What to look for
 
@@ -88,7 +91,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- At Gulf rigs it fed more often, and longer, the further the tide was from slack. ([Reeves 2018](https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/) A)
 
 ### Bigger fish
 

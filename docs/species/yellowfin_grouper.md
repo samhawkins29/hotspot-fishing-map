@@ -41,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF, SE, KEYS: A rare catch for anglers from the Carolinas to the Keys, but a big one: it is prized as a trophy. ([Burton 2015](https://peerj.com/articles/1099) A)
 
 ## What to look for
 

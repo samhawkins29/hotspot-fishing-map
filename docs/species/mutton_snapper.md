@@ -64,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
 - SE, KEYS: The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- KEYS: In the upper Keys their gathering sites sit by drowned rock ridges just seaward of the reef, beside a steep slope. ([Gleason 2011](https://consensus.app/papers/details/w:92964a9c-fc9a-4af1-8d50-e500f8af3d1a/) A)
 
 ## How to catch it
 

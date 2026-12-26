@@ -42,7 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- KEYS: In the upper Keys, few tagged fish kept to one flat. They used the study area for anywhere from 3 days to 2 months. ([Humston 2005](https://consensus.app/papers/details/w:10b5ab80-581b-4779-bea0-c129c2639b55/) A)
 
 ## What to look for
 

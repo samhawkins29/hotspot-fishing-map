@@ -47,7 +47,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF, SE: They travel with the seasons: tagged fish moved between the Mid-Atlantic and Florida. Some stay in Florida. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A)
 
 ## What to look for
 
@@ -76,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: In winter look farther out for the big ones: fish over about 18 inches spend winter offshore. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A)
 
 ### Letting it go
 

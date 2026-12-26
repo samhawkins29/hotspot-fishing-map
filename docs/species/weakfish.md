@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- NE: Around the St. Johns River, weakfish and sand seatrout live side by side and cross-breed, so some fish are a mix. ([Tringali 2011](https://consensus.app/papers/details/w:02ff783e-df2e-418d-85a8-256b1bd2ee4e/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -27,11 +28,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Apr-Oct. NE: Spawning, nearshore or in the bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
 - Dec-Feb. NE: Offshore and south for the cold months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
-- **Still missing:** NE Mar, Nov.
+- Nov. NE: In North Carolina, weakfish leaving the bays for the ocean peak in the first week of November. ([Krause 2020](https://consensus.app/papers/details/w:dc071904-dca2-4059-b120-6e96139fec4f/) A)
+- **Still missing:** NE Mar.
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Apr-Jun. In North Carolina mostly late April through June, near inlets. ([Merriner 1976](https://consensus.app/papers/details/w:a33126ed-a7d7-4cf9-93cd-f7b5bf1b44d6/) A; [Luczkovich 1999](https://consensus.app/papers/details/w:b0cc8e10-2a82-4fc9-8017-e955dea35fbc/) A)
 
 ## What it's looking for
 
@@ -147,7 +149,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
 | Structure | prefers concrete, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct |
+| Spawning | Apr, May, Jun |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Jig head and soft plastic, Popping cork rig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -209,6 +211,7 @@ NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 7/7 before, 7/7 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Apr-Oct, nearshore/estuarine (fwc_weakfish).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 5 of about 1,310 boats, against 16 of about 540 closer in; ECF 9 of about 3,190 boats, against 15 of about 1,170 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

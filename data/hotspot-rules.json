@@ -3737,10 +3737,9 @@
      6,
      7,
      8,
-     9,
-     10
+     9
     ],
-    "where": "Outer continental shelf, 35-180 m, water above 20 C; Atlantic peak around September, highest spawning fraction May-Jun.",
+    "where": "Off the Carolinas and in the northern Gulf, mostly May through September.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -4288,7 +4287,7 @@
      11,
      12
     ],
-    "where": "Offshore, year-round off Florida.",
+    "where": "Coastal waters off south Florida, most of the year, with a peak in May.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -4533,14 +4532,14 @@
    ],
    "spawning": {
     "months": [
-     3,
      4,
      5,
      6,
      7,
-     8
+     8,
+     9
     ],
-    "where": "Inshore in spring and summer, possibly on the shelf; northern Gulf Apr-Sep.",
+    "where": "Coastal waters from the Carolinas to Cape Canaveral and in the Gulf, most from May to July.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -5378,8 +5377,13 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Not sourced.",
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "where": "In Mississippi waters, late spring and summer.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -5626,11 +5630,15 @@
    ],
    "spawning": {
     "months": [
-     3,
      4,
-     5
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
     ],
-    "where": "Believed to breed in spring in the Keys, probably offshore.",
+    "where": "Around the Keys from spring through fall, probably offshore.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -5886,7 +5894,7 @@
      10,
      11
     ],
-    "where": "Off the shelf in water of 25 C or more, in several batches.",
+    "where": "Off the shelf in water of 25 C or more, in several batches. Off southeast Florida, April to August.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -7503,7 +7511,7 @@
      7,
      8
     ],
-    "where": "Offshore reefs; Western Dry Rocks (Keys) is a tagged aggregation site.",
+    "where": "Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September.",
     "protected_sites_note": "Western Dry Rocks (Keys) is closed part of the year; check current FWC rules."
    },
    "techniques": [
@@ -10759,7 +10767,7 @@
      7,
      8
     ],
-    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017).",
+    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -12132,7 +12140,7 @@
      11,
      12
     ],
-    "where": "Year-round, peak May.",
+    "where": "Year-round, peak May and June off the Southeast.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -13202,7 +13210,7 @@
      10,
      11
     ],
-    "where": "Nearshore Gulf between Tampa Bay and Charlotte Harbor (Aug-mid Nov, surface 'golden vortex'); Atlantic inlets and deep inside the Indian River Lagoon Jul-Oct.",
+    "where": "Nearshore Gulf between Tampa Bay and Charlotte Harbor (Aug-mid Nov, surface 'golden vortex'); Atlantic inlets and deep inside the Indian River Lagoon Jul-Oct. St. Marys channel at Cumberland Sound, over 45 ft deep, August to mid-October.",
     "protected_sites_note": "Big spawners; release them carefully. Check current state and federal rules."
    },
    "techniques": [
@@ -14286,7 +14294,7 @@
      9,
      10
     ],
-    "where": "Offshore over reefs 33-100 ft; may be year-round in the Keys.",
+    "where": "Offshore over reefs 33-100 ft, with ready-to-spawn females found May to July; may be year-round in the Keys.",
     "protected_sites_note": "Western Dry Rocks (multi-species aggregation site) closed Apr 1-Jul 31; info only, check current rules."
    },
    "techniques": [
@@ -15051,14 +15059,12 @@
    ],
    "spawning": {
     "months": [
-     11,
-     12,
      1,
      2,
      3,
      4
     ],
-    "where": "Deep inshore waters (Florida), peak Feb-Mar, at 18-22 C.",
+    "where": "Deep inshore water: sounds, passes and channels. In northeast Florida January to April, strongest in March and April.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -15584,9 +15590,11 @@
      10,
      11,
      12,
-     1
+     1,
+     2,
+     3
     ],
-    "where": "Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov.",
+    "where": "Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov. Off South Carolina, January to March.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -15828,13 +15836,9 @@
     "months": [
      4,
      5,
-     6,
-     7,
-     8,
-     9,
-     10
+     6
     ],
-    "where": "Nearshore and in estuaries.",
+    "where": "In North Carolina mostly late April through June, near inlets.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16048,8 +16052,14 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Not sourced.",
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "where": "Off the Southeast, most from April to early June.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16496,14 +16506,14 @@
    ],
    "spawning": {
     "months": [
-     9,
      10,
      11,
      12,
      1,
-     2
+     2,
+     3
     ],
-    "where": "Offshore in large schools after staging in estuaries (SW Florida spawning season Sep-Feb; roe season late fall-winter).",
+    "where": "At sea. Off Georgia October through March, most in November.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16996,11 +17006,13 @@
    ],
    "spawning": {
     "months": [
-     12,
      1,
-     2
+     2,
+     3,
+     4,
+     5
     ],
-    "where": "USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81°F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar.",
+    "where": "Riley's Hump off the Dry Tortugas: their calls run January to May and peak about March, but no one has seen them spawn there. In the Virgin Islands, late December to about February 20, on shelf-edge reef at about 98-197 ft.",
     "protected_sites_note": "Spawning-season closures apply; check current rules."
    },
    "techniques": [
@@ -18957,8 +18969,12 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Unknown.",
+    "months": [
+     6,
+     7,
+     8
+    ],
+    "where": "Off Georgia and South Carolina, mostly June through August. Florida months are not known.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -19454,7 +19470,7 @@
      11,
      12
     ],
-    "where": "Year-round, every few days (morris2009, not verified).",
+    "where": "In the northern Gulf in almost any month, most from May to December.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -21992,7 +22008,7 @@
      8,
      9
     ],
-    "where": "Near bay mouths and in the nearshore Gulf (not verified).",
+    "where": "Mostly in lower bays and the shallow Gulf, in about 23-49 ft.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -22701,10 +22717,9 @@
      11,
      12,
      1,
-     2,
-     3
+     2
     ],
-    "where": "Offshore on the shelf (not verified).",
+    "where": "Near the outer edge of the shelf, mostly south of Cape Hatteras.",
     "protected_sites_note": "None."
    },
    "techniques": [

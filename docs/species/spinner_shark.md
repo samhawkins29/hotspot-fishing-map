@@ -25,7 +25,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Jun-Sep. ECF: Off Cape Canaveral, survey lines caught spinner sharks mostly in the warm season, and about 3 in 4 were newborns. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
+- **Still missing:** NE all year; ECF Oct-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 

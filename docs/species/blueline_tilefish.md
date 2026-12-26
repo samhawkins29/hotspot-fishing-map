@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Bottom water of about 59-73°F. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- NE, ECF: Eight catches of spawning blueline tilefish came from about 330-670 ft, in 59-61°F bottom water. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 
 ### Breaks, color and drop-offs
 
@@ -33,13 +34,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: all year. Year-round, peak May. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- The app: all year. Year-round, peak May and June off the Southeast. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B; [Low 2026](https://consensus.app/papers/details/w:f467967f-0df4-4d16-b104-3bb4b8549fc7/) A)
 
 ## What it's looking for
 
 ### Food
 
 - Crabs, shrimp, snails, worms, urchins and small fish. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- NE, ECF: Crabs first, then shrimp and small fish. Bigger ones eat bigger prey, so a bigger bait is worth a try. ([Ross 1982](https://consensus.app/papers/details/w:294fefbd-f475-4e6b-98d4-96f937768f14/) A)
 
 ### Stays put or follows
 

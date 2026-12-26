@@ -25,7 +25,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- all year. KEYS: Grown ones that stay in the Keys all year use inshore channels in spring and summer, then reefs from summer through winter. Others migrate. ([Casselberry 2025](https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/) A)
+- **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 

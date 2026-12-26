@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It hunts crabs in shallow bays, down to about 40 ft. Pups live in the grass beds. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
+- SW: In summer near Tarpon Springs, bonnetheads favored water under about 13 ft and warmer than 86°F, by grass beds and barrier islands. ([Mullins 2021](https://doi.org/10.1002/ece3.8277) A)
 
 ### Depth
 
@@ -27,7 +28,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - May-Jul. NE: Best in May-Jul: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Aug-Apr; ECF all year; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Dec-Feb. NE, ECF: Bonnetheads that summer in South Carolina spend winter just off the beach from Georgia to central Florida. ([Keller 2024](https://consensus.app/papers/details/w:a1c3cd0c-b75e-4d51-b47b-bf54b9fa4b66/) A)
+- **Still missing:** NE Mar-Apr, Aug-Nov; ECF Mar-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 

@@ -87,6 +87,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - KEYS: Dawn and daytime: tagged Dry Tortugas fish were on the reef edge most then, and least at night. ([SEDAR64-RD03](https://sedarweb.org/documents/sedar-64-rd-03-examining-movement-patterns-of-yellowtail-snapper-ocyurus-chrysurus-in-the-dry-tortugas-florida) A)
 - Dec-Feb. KEYS: Winter is the best time on patch reefs in 30-40 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
+- KEYS: Tagged Dry Tortugas fish were more often away from the listening posts in summer. Only 15 fish. ([Herbig 2018](https://consensus.app/papers/details/w:d9dd78e0-349f-4941-a1fd-ca173adbe628/) A)
 
 ### Bigger fish
 

@@ -29,12 +29,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Oct. KEYS: Keys guides call this the prime season, on reefs and flats. They spawn over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - Sep-Nov. SW: A captain says they show up in fall. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Mar-Sep. KEYS: In the lower Keys, more permit are out on the reef line (50-130 ft of water) from March to September, most in April and May. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
-- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Mar; SW Dec-Aug.
+- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Feb; SW Dec-Aug.
 
 ### Spawning
 
-- The app: Mar-Oct. Offshore over reefs 33-100 ft; may be year-round in the Keys. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+- The app: Mar-Oct. Offshore over reefs 33-100 ft, with ready-to-spawn females found May to July; may be year-round in the Keys. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A; [Crabtree 2002](https://consensus.app/papers/details/w:bc8f1872-e13c-40db-8bab-540040eaf797/) A)
 
 ## What it's looking for
 
@@ -44,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- KEYS: They stay in the area but move around: three out of four tagged fish in the Keys used both the flats and the reef. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
 
 ## What to look for
 

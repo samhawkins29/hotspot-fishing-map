@@ -30,7 +30,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Oct-Feb. Near the outer edge of the shelf, mostly south of Cape Hatteras. ([Allen 2024](https://consensus.app/papers/details/w:1e8df8b4-e912-4749-8a7f-97d7e61678f6/) A)
 
 ## What it's looking for
 
@@ -140,7 +140,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.45, front 0.05, depth 0.45, struct 0.05 |
 | Structure | prefers concrete, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jan, Feb, Mar, Oct, Nov, Dec |
+| Spawning | Jan, Feb, Oct, Nov, Dec |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Two-hook surf (pompano) rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -192,6 +192,7 @@ NE: peak Sep, Oct, Nov; shown 12/12 months; ECF: peak none; shown 7/12 months; S
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 2 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

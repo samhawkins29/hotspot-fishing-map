@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- NE, ECF: Lone wrecks, artificial reefs and boulders on open sand can hold far more deep grouper than the bottom around them (six spots, NC to Canaveral). ([Paxton 2021](https://consensus.app/papers/details/w:b2c89626-3055-4575-b3f3-edc7e539049b/) A)
 - Deep ledges and wrecks, best around 525 ft. (Bielsa 1987 A; [Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
 
 ### Depth
@@ -18,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Cool bottom water. Catches fall off above about 59°F. ([Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
+- NE, ECF: Spawning snowy grouper were caught in cold bottom water, about 56°F on average (48-59°F). ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 
 ### Breaks, color and drop-offs
 
@@ -31,7 +33,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Apr-Sep. Upper slope at about 615-990 ft off the Carolinas (Sedberry 2006); 575-730 ft in the council's summary. Mostly May to August, when up to 31% of females were ready. ([Wyanski 2000](https://fishbase.se/references/FBRefSummary.php?ID=45886) C)
 
 ## What it's looking for
 
@@ -70,11 +72,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Most spawning happens around the new moon (off the Carolinas). ([Kolmos 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Kolmos.pdf) A)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Go deeper: in survey catches off the Carolinas, longer fish came from deeper water. ([Wyanski 2000](https://fishbase.se/references/FBRefSummary.php?ID=45886) C)
 
 ### Letting it go
 

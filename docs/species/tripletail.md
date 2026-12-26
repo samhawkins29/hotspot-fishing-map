@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It gathers at buoys, markers, pilings and wrecks, and in summer moves into bays and near inlets. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
+- In Texas bays they bunch up near the inlets and along shores the wind blows onto. ([Ushakow 2024](https://consensus.app/papers/details/w:f0963930-ebf5-48c1-9c8b-bbbe751304b6/) A)
 - The app: Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 
 ### Depth
@@ -18,7 +19,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE: In a Georgia sound, tagged fish were around only from March to November, in water that stayed above about 70°F. ([Streich 2013](https://doi.org/10.1080/19425120.2013.829144) C)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -36,13 +38,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: May-Aug. In Mississippi waters, late spring and summer. ([Saillant 2014](https://consensus.app/papers/details/w:d6df061d-e0af-4cf8-80aa-60437060093d/) A)
 
 ## What it's looking for
 
 ### Food
 
 - Small fish such as menhaden and anchovies, plus crabs and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
+- PAN: Off Alabama they ate mostly shrimp, small fish and swimming crabs. The bigger the fish, the more fish it ate. ([Strelcheck 2004](https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/) A)
 
 ### Stays put or follows
 
@@ -78,7 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- NE: They ride the tide: every tagged fish in a Georgia sound went up the river on the flood and back to the sound on the ebb. ([Streich 2013](https://doi.org/10.1080/19425120.2013.829144) C)
 
 ### Bigger fish
 
@@ -158,6 +161,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.35, front 0.1, depth 0.2, struct 0.1 |
 | Structure | prefers wellhead, obstruction; reach 0.5 nm |
 | Temperature breaks | weight 0.1, any side |
+| Spawning | May, Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Shrimp under a float (tripletail), Live bait under a small float; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -220,6 +224,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 1
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE season Mar 0.05 -> 0.25, Oct 0.9 -> 0.7, Nov 0.7 -> 0.3. Why: Georgia estuary tagging (Streich 2013): fish leave in early October near 75F, return late March.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.4, May 0.4, Jun 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): ECF season: Jan 0.3 -> 0.7, Feb 0.3 -> 0.6, Mar 0.3 -> 0.7, Apr 0.8 -> 0.6, May 0.8 -> 0.5, Jun 0.8 -> 0.5, Jul 0.8 -> 0.5, Aug 0.8 -> 0.5, Sep 0.8 -> 0.5, Oct 0.8 -> 0.65, Dec 0.3 -> 0.8. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

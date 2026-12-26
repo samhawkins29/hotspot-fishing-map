@@ -20,6 +20,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+- NE, ECF: Off Georgia and South Carolina the best catches came from 55-58°F bottom water at about 635-665 ft. ([Barans 1993](https://consensus.app/papers/details/w:0863dfc4-4ff0-475d-8326-990c15d04868/) A)
+- NE, ECF: Twelve catches of spawning tilefish came from about 615-785 ft, in 50-61°F bottom water. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 
 ### Breaks, color and drop-offs
 
@@ -83,6 +85,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - SE, KEYS: Squid with a strip of fresh fish, and a big bait: small ones leave it alone, a captain says. ([Florida](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- PAN, BIGBEND: Go deeper for older fish in the northeast Gulf. Four in five commercial samples came from about 655-1,310 ft. ([SEDAR 2010](https://sedarweb.org/documents/s22dw01-golden-tilefish-lopholatilus-chamaeleonticeps-age-growth-and-reproduction-from-the-northeastern-gulf-of-mexico-19851997-2009) B)
 
 ### Letting it go
 

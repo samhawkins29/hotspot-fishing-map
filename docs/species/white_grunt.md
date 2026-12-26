@@ -18,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Off the Carolinas they were most common over tall, unbroken rock in 65-200 ft where the bottom water was above about 77°F. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -29,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. SW, BIGBEND, PAN: Peak spawning on reefs in 33-82 ft, strongest at the full moon. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
 - May-Nov. KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Still missing:** NE all year; ECF all year; SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
+- all year. NE, ECF: Rare on reefs off northeast and east-central Florida. That survey's main group is off southern North Carolina and northern South Carolina. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
 
 ### Spawning
 
@@ -68,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Around dusk and dawn some leave the reef: 3 of 5 tagged off Key Largo went about 425 to 1,840 ft, mostly to feed at night. ([Tulevech 1994](https://consensus.app/papers/details/w:87a6a10c-bd8d-4a6c-8216-75d8b37e8868/) A)
 
 ### Bigger fish
 

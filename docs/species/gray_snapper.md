@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Grown fish live by structure: reefs, mangroves and seagrass. They spawn from June to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
+- NE, ECF: Grown fish offshore are mostly on tall hard bottom south of St. Augustine, in warm water under about 165 ft. ([Bacheler 2020](https://consensus.app/papers/details/w:adb85add-fd58-4259-b448-891b5a09799c/) A)
 - Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
@@ -49,7 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Jun-Aug. Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September. ([Wechsler 2024](https://consensus.app/papers/details/w:a498feef-366b-4de1-a6aa-1f644093b28a/) A)
 
 ## What it's looking for
 
@@ -61,6 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
+- KEYS: Tagged Keys fish moved from bay to ocean in spawning season. At night they used shallow grass, by day mangroves and other cover. ([Luo 2009](https://doi.org/10.3354/meps07911) A)
 
 ## What to look for
 
@@ -116,6 +118,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Fish past 3 miles: kept ones averaged 13.1 inches to the fork there, against 11.3 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - SW: Fish past 10 miles: kept ones averaged 14.8 inches to the fork there, against 11.2 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - KEYS: Let a whole small pinfish or ballyhoo sit still on the bottom at the back of the chum, behind the small ones. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
+- They seem to move offshore at about 16 inches, around 3 years old, by a comparison of Texas catches. ([Anderson 2022](https://consensus.app/papers/details/w:2db0985d-7d41-444f-bf38-e436e949d9b9/) A)
 
 ### Letting it go
 
