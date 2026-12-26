@@ -211,7 +211,7 @@ NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 7/7 before, 7/7 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Apr-Oct, nearshore/estuarine (fwc_weakfish).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 5 of about 1,310 boats, against 16 of about 540 closer in; ECF 9 of about 3,190 boats, against 15 of about 1,170 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
-- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

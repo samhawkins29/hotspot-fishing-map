@@ -13,6 +13,12 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 10:09 PM — White grunt scores lower and almaco jack higher off northeast Florida ([#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172))
+
+- **What:** (1) **White grunt** now shows as "Uncommon here" from the Georgia line to Fort Pierce, so it can't score over 59 there (it reached 84). (2) **Almaco jack** is no longer "Uncommon here" off northeast Florida: its best score goes from 59 to 76. No other fish or area changes.
+- **Why:** NOAA dock interviews, 2015-2025: past 3 nm off northeast Florida, 15 of 1,596 reef boats caught a white grunt (0.9%) and 143 caught an almaco (9.0%, the same as greater amberjack). Samuel picked both changes on a card.
+- **Trade-off:** white grunt is commoner off Indian River and St. Lucie counties (4.0% of boats) but shares the east central setting, so it scores low there too. Charters catch most of the almaco: 25.7% of charters, 3.2% of private boats.
+
 ### 10:05 PM — The weather call fits your own boat ([#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170))
 
 - **What:** **Plan > Weather and tides > Add your boat**: type the length and the height of the lowest side above the water. Go, Think twice and Stay in then use that boat's own limit, from a Coast Guard
@@ -23,7 +29,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Judgment, not a source:** using an inlet formula on open water, and well-spaced odd big waves meaning Think twice. Engines and horsepower don't change the call; no source ties them to wave height.
 - **Not tested:** on a real boat or the real tablet.
 
-### pending merge — 218 facts from research papers on the fish cards ([#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171))
+### 9:51 PM — 218 facts from research papers on the fish cards ([#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171))
 
 - **What:** 76 fish gain sourced lines under **See more**: water temperature, where the bigger ones are, best light and moon, and a new line, **Does it stay or move**. For example, a reef camera off Georgia was 2 to 4 times
   more likely to see amberjack when scad were there, and gray triggerfish come to bait mostly from down-current. Corrected where papers disagreed with us: spawning months for cobia, barracuda, black drum, red hind and gulf

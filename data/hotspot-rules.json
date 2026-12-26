@@ -10397,18 +10397,18 @@
    },
    "season": {
     "NE": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
     ],
     "ECF": [
      0.5,
@@ -16638,29 +16638,29 @@
      0.4,
      0.4,
      0.5,
-     0.7,
-     0.9,
-     1.0,
-     1.0,
-     1.0,
-     0.9,
-     0.8,
-     0.6,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
      0.4
     ],
     "ECF": [
-     0.6,
-     0.6,
-     0.7,
-     0.8,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     0.9,
-     0.8,
-     0.7,
-     0.6
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "SE": [
      0.8,
@@ -16799,7 +16799,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 25-120 ft of water.",
     "structure": "Holds tight to ledges, live bottom, rock and patch reefs by day; spots near mapped structure score higher.",
-    "season": "Present statewide. Year-round in SE Florida and the Keys; strongest in spring and summer in the north, with fish moving to deeper bottom in winter."
+    "season": "Year-round in SE Florida and the Keys, spring and summer on the Gulf side. Uncommon from the Georgia line to Fort Pierce: few reef boats there catch one."
    },
    "overall_confidence": "low",
    "caveats": "Spawning depth and timing come from one eastern Gulf (Tampa Bay) study; general depth and habitat come from an older synopsis not re-checked. No temperature study exists; the range is a best guess. The proposed winter shift to deeper bottom in NE, BIGBEND and PAN (about 60-150 ft, Dec-Mar) is NOT encoded as seasonal_depth because seasonal_depth has no per-region option and would wrongly move Keys fish deeper. Seasons are estimates.",
@@ -27880,7 +27880,6 @@
      "southern_flounder",
      "southern_kingfish",
      "striped_mullet",
-     "white_grunt",
      "atlantic_spadefish",
      "lionfish",
      "atlantic_sharpnose_shark",
@@ -27898,7 +27897,8 @@
      "silver_perch",
      "spottail_pinfish",
      "tomtate",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "almaco_jack"
     ],
     "occasional": [
      "sailfish",
@@ -27915,7 +27915,6 @@
      "lane_snapper",
      "red_grouper",
      "goliath_grouper",
-     "almaco_jack",
      "hogfish",
      "golden_tilefish",
      "blueline_tilefish",
@@ -27937,7 +27936,8 @@
      "northern_kingfish",
      "jolthead_porgy",
      "nurse_shark",
-     "pigfish"
+     "pigfish",
+     "white_grunt"
     ],
     "rare": [
      "bluefin_tuna",
@@ -27999,7 +27999,6 @@
      "southern_kingfish",
      "ladyfish",
      "striped_mullet",
-     "white_grunt",
      "atlantic_spadefish",
      "lionfish",
      "atlantic_sharpnose_shark",
@@ -28053,7 +28052,8 @@
      "pigfish",
      "silver_perch",
      "spottail_pinfish",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "white_grunt"
     ],
     "rare": [
      "bluefin_tuna",
