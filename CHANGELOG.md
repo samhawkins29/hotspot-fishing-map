@@ -13,11 +13,21 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### pending merge — White grunt scores lower and almaco jack higher off northeast Florida ([#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172))
+### 10:09 PM — White grunt scores lower and almaco jack higher off northeast Florida ([#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172))
 
 - **What:** (1) **White grunt** now shows as "Uncommon here" from the Georgia line to Fort Pierce, so it can't score over 59 there (it reached 84). (2) **Almaco jack** is no longer "Uncommon here" off northeast Florida: its best score goes from 59 to 76. No other fish or area changes.
 - **Why:** NOAA dock interviews, 2015-2025: past 3 nm off northeast Florida, 15 of 1,596 reef boats caught a white grunt (0.9%) and 143 caught an almaco (9.0%, the same as greater amberjack). Samuel picked both changes on a card.
 - **Trade-off:** white grunt is commoner off Indian River and St. Lucie counties (4.0% of boats) but shares the east central setting, so it scores low there too. Charters catch most of the almaco: 25.7% of charters, 3.2% of private boats.
+
+### 10:05 PM — The weather call fits your own boat ([#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170))
+
+- **What:** **Plan > Weather and tides > Add your boat**: type the length and the height of the lowest side above the water. Go, Think twice and Stay in then use that boat's own limit, from a Coast Guard
+  formula (length / 10 + lowest side), and Go sea limits the Coast Guard sets for its own and volunteer boats. Wave spacing now counts: steep waves are never a Go. A small craft advisory or worse still
+  always means Stay in. With no boat added the call is the same as before. Plan my trip uses the same boat. No score changes.
+- **Why:** Samuel (Dec 25, voice) asked why 3 to 5 ft at 8 seconds said Stay in, and wanted the call to depend on the boat. Samuel approved the calculation before it was built.
+- **Changes on the boat:** for Saturday, Dec 26 the app said Think twice within 20 miles and Stay in from 20 to 60. A 28 ft boat with 28 in sides gets Go and Think twice; a 17 ft skiff with 18 in sides gets Stay in for both.
+- **Judgment, not a source:** using an inlet formula on open water, and well-spaced odd big waves meaning Think twice. Engines and horsepower don't change the call; no source ties them to wave height.
+- **Not tested:** on a real boat or the real tablet.
 
 ### 9:51 PM — 218 facts from research papers on the fish cards ([#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171))
 

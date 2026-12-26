@@ -7,9 +7,10 @@
 // all it says plainly that the forecast needs a signal.
 //
 // const today = initToday({ map, getManifest });  today.open(); today.dailyBar(); today.close()
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS } from './forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS, feet } from './forecast.js';
 import { windText, tideText, distNM } from './conditions.js';
 import { moonPhase, nextMoon } from './moon.js';
+import { loadBoat, saveBoat, BOAT_MIN, BOAT_MAX } from './boat.js';
 import { pickedInlet, shortInlet } from './inlets.js';
 
 const SEEN_KEY = 'hotspot.today.seen';
@@ -45,8 +46,10 @@ export function buoyNow(wind, lat, lon, now = Date.now()) {
   return { windKt: w?.wspd_kt ?? null, gustKt: w?.gst_kt ?? null, seasFt: v?.wvht_ft ?? null };
 }
 
-/** The go numbers set on the Today card. */
-export const userLimits = () => { try { return JSON.parse(localStorage.getItem(LIMITS_KEY)) || {}; } catch { return {}; } };
+const handLimits = () => { try { return JSON.parse(localStorage.getItem(LIMITS_KEY)) || {}; } catch { return {}; } };
+const saveHand = (x) => { try { localStorage.setItem(LIMITS_KEY, JSON.stringify(x)); } catch { /* storage blocked */ } };
+/** What the call goes by: go numbers set by hand, and the boat's length and lowest side. */
+export const userLimits = () => { const { lengthFt, sideIn } = loadBoat(); return { ...handLimits(), lengthFt, sideIn }; };
 
 export function initToday({ map, getManifest = () => null, getMyPosition = () => null, gpsOn = () => false, openTides = null }) {
   const sheet = document.createElement('section');
@@ -97,6 +100,8 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const lvl = call.level || 'none';
     h += `<div class="td-call td-${lvl}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;
     h += '<p class="small muted td-rough">A rough small-boat guide. You\'re the captain: check the full NWS forecast and look at the water. This call is for one forecast area only. Going farther out? Plan my trip checks every stop.</p>';
+    const boat = loadBoat();
+    h += `<p class="small td-boat">${L.line ? `For your ${esc(boat.lengthFt)} ft boat: limit ${feet(L.line)} ft.${boat.engines === 1 ? ' One engine, so no backup to get home on.' : ''}` : 'Same numbers for every boat until you add yours.'} <button type="button" class="dp-link" data-act="boat">${L.line ? 'Change' : 'Add your boat'}</button></p>`;
     // alerts
     if (alerts.length) h += alerts.map((a) => `<p class="td-alert">⚠ <b>${esc(a.event)}</b>${a.ends ? ` until ${esc(new Date(a.ends).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}` : ''}</p>`).join('');
     else if (zone && fc?.alerts === null) h += '<p class="small muted">Marine alerts could not be checked on the last update.</p>';
@@ -146,28 +151,70 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     h += `<dl class="kv td-kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
     if (openTides) h += '<button type="button" class="td-fold" data-act="tides">▸ Tide table and solunar times</button>';
     // adjust
-    more += sub('adjust', 'Set the go numbers for your boat', `<p class="small">Go at seas ${L.goSeas} ft or less and wind ${L.goWind} kt or less. Stay in at ${L.staySeas} ft, ${L.stayWind} kt or any small craft advisory.</p><div class="td-adjust">
+    more += sub('adjust', 'Your boat', `${boatHTML(boat, L)}<div class="td-adjust">
+        <p class="small">${L.line ? 'Want it stricter? Lower these.' : 'Or set the go numbers by hand.'}</p>
         <div class="onw-step" role="group" aria-label="Go if seas at most"><span>Seas up to</span>
           <button type="button" class="onw-stepbtn" data-act="seas-" aria-label="Less">−</button><output>${L.goSeas} ft</output>
           <button type="button" class="onw-stepbtn" data-act="seas+" aria-label="More">+</button></div>
         <div class="onw-step" role="group" aria-label="Go if wind at most"><span>Wind up to</span>
           <button type="button" class="onw-stepbtn" data-act="wind-" aria-label="Less">−</button><output>${L.goWind} kt</output>
           <button type="button" class="onw-stepbtn" data-act="wind+" aria-label="More">+</button></div>
-        <button type="button" class="td-reset" data-act="reset">Back to ${DEFAULT_LIMITS.goSeas} ft / ${DEFAULT_LIMITS.goWind} kt</button></div>`);
+        <button type="button" class="td-reset" data-act="reset">Back to ${L.line ? `your boat's numbers` : `${DEFAULT_LIMITS.goSeas} ft / ${DEFAULT_LIMITS.goWind} kt`}</button></div>`);
     more += '<p class="small muted">Forecast and alerts: NOAA National Weather Service. Buoys: NOAA NDBC. Tides: NOAA CO-OPS.</p>';
     h += `<p class="small"><a href="https://www.weather.gov/marine/" target="_blank" rel="noopener">Full NWS marine forecast</a>${online ? '' : ` <span class="muted">(${esc(NO_SIGNAL)})</span>`}</p>`;
     h += `<details class="more" data-td-fold="all"${folds.has('all') ? ' open' : ''}><summary>See more</summary><div class="more-body">${more}</div></details>`;
-    const top = sheet.scrollTop;
+    const top = sheet.scrollTop, was = document.activeElement;
+    if (typing() || pressed) { waiting = true; return; }
+    waiting = false;
+    const keep = sheet.contains(was) && (was.dataset.tdBoat ? `[data-td-boat="${was.dataset.tdBoat}"]` : was.dataset.act ? `[data-act="${was.dataset.act}"]` : '');
     sheet.innerHTML = h;
     sheet.scrollTop = top;
+    if (keep) sheet.querySelector(keep)?.focus({ preventScroll: true });
   }
+
+  let boatErr = '', waiting = false, pressed = false;
+  const soon = () => setTimeout(() => { if (!sheet.hidden) render(); }, 50);
+  function boatHTML(b, L) {
+    const field = (k, label, ph) => `<label class="tp-field"><span>${label}</span><input type="number" inputmode="decimal" min="${BOAT_MIN[k]}" max="${BOAT_MAX[k]}" step="any" class="vw-name" data-td-boat="${k}" value="${b[k] ?? ''}" placeholder="${ph}"></label>`;
+    const eng = (n, t) => `<button type="button" class="td-eng" data-act="eng${n}" aria-pressed="${b.engines === n}">${t}</button>`;
+    return `<div class="tp-row">${field('lengthFt', 'Length (feet)', 'From the paperwork')}${field('sideIn', 'Lowest side above the water (inches)', 'Measure at the dock')}</div>
+      <p class="small">Measure from the water up to the lowest point of the side or transom, with your usual people, fuel and gear aboard.</p>
+      <div class="td-engs" role="group" aria-label="Engines"><span>Engines</span>${eng(1, 'One')}${eng(2, 'Two or more')}</div>
+      ${boatErr ? `<p class="warn" role="alert">${esc(boatErr)}</p>` : ''}
+      <p class="small" role="status">${L.line ? `<b>Your boat's limit: ${feet(L.line)} ft.</b> Go: seas ${L.goSeas} ft or less, wind ${L.goWind} kt or less, no steep waves. Stay in: seas at your limit (Think twice if only the odd big wave reaches it, unless the waves are steep), wind over ${L.stayWind} kt, or any small craft advisory.`
+      : `${b.lengthFt || b.sideIn ? 'Both numbers are needed. ' : ''}Until then: go at seas ${L.goSeas} ft or less and wind ${L.goWind} kt or less. Stay in at ${L.staySeas} ft, ${L.stayWind} kt or any small craft advisory.`}</p>
+      <p class="small muted">The limit is a Coast Guard formula: length ÷ 10 + lowest side, in feet. It was written for rough inlets on the <a href="https://www.law.cornell.edu/cfr/text/33/165.1325" target="_blank" rel="noopener">Oregon and Washington coast</a>. Using it here is our choice. We found no source that ties engines or horsepower to a safe wave height, so they don't change the call.</p>`;
+  }
+  sheet.addEventListener('change', (e) => {
+    const k = e.target.dataset?.tdBoat;
+    if (!k) return;
+    const v = e.target.value.trim(), n = Number(v), what = k === 'lengthFt' ? 'Length' : 'The lowest side', unit = k === 'lengthFt' ? 'feet' : 'inches';
+    e.target.defaultValue = e.target.value; // done typing: a redraw may replace the field
+    boatErr = '';
+    if ((v || e.target.validity.badInput) && !(n >= BOAT_MIN[k] && n <= BOAT_MAX[k])) { // a slip never switches the boat off
+      const was = loadBoat()[k];
+      boatErr = `${what} should be ${BOAT_MIN[k]} to ${BOAT_MAX[k]} ${unit}.${was ? ` Still using ${was}.` : ''}`;
+      soon();
+      return;
+    }
+    const had = !!limits(userLimits()).line;
+    saveBoat({ [k]: v });
+    // The boat's numbers take over: go numbers set before it stay only when stricter than the usual ones. They stop: a number
+    // set with the boat (forBoat) stays when it is no looser than the usual one, and comes back with the boat.
+    const has = !!limits(userLimits()).line, hand = handLimits();
+    if (had !== has && !(has && hand.forBoat)) saveHand(Object.fromEntries(Object.entries(hand).filter(([n, x]) => (n === 'forBoat' ? !has : has ? x < DEFAULT_LIMITS[n] : x <= DEFAULT_LIMITS[n]))));
+  });
+  document.addEventListener('boatchange', () => { if (!sheet.hidden) soon(); });
 
   function setLimit(k, d) {
     const u = { ...limits(userLimits()) };
     const next = { goSeas: u.goSeas, goWind: u.goWind };
     next[k] = next[k] + d;
-    const L = limits(next);
-    try { localStorage.setItem(LIMITS_KEY, JSON.stringify({ goSeas: L.goSeas, goWind: L.goWind })); } catch { /* storage blocked */ }
+    if (u.line) { // only the one you changed, so the other keeps following the boat
+      const { lengthFt, sideIn } = loadBoat(), most = limits({ lengthFt, sideIn }), hand = { ...handLimits(), forBoat: true, [k]: limits({ [k]: Math.max(1, next[k]) })[k] };
+      if (hand[k] >= most[k]) delete hand[k];
+      saveHand(hand);
+    } else { const L = limits(next); saveHand({ goSeas: L.goSeas, goWind: L.goWind }); }
     render();
   }
   sheet.addEventListener('click', (e) => {
@@ -180,6 +227,11 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     else if (act === 'seas+') setLimit('goSeas', 1);
     else if (act === 'wind-') setLimit('goWind', -5);
     else if (act === 'wind+') setLimit('goWind', 5);
+    else if (act === 'boat') {
+      for (const id of ['all', 'adjust']) { folds.add(id); const f = sheet.querySelector(`[data-td-fold="${id}"]`); if (f) f.open = true; }
+      sheet.querySelector('[data-td-fold="adjust"]')?.scrollIntoView({ block: 'start' });
+      sheet.querySelector('[data-td-boat="lengthFt"]')?.focus({ preventScroll: true });
+    } else if (act === 'eng1' || act === 'eng2') { const n = Number(act.slice(3)); saveBoat({ engines: loadBoat().engines === n ? null : n }); }
     else if (act === 'reset') { try { localStorage.removeItem(LIMITS_KEY); } catch { /* ignore */ } render(); }
   });
   sheet.addEventListener('toggle', (e) => {
@@ -187,6 +239,11 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     if (id) { if (e.target.open) folds.add(id); else folds.delete(id); }
   }, true);
   map.on('moveend', () => { if (!sheet.hidden) render(); });
+  // a redraw waits for a half-typed number and for a finger or mouse button that is still down
+  const typing = () => { const el = document.activeElement; return sheet.contains(el) && el.dataset.tdBoat && (el.value !== el.defaultValue || el.validity.badInput); };
+  document.addEventListener('pointerdown', (e) => { pressed = sheet.contains(e.target); }, true);
+  for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, () => { pressed = false; if (waiting) soon(); }, true);
+  sheet.addEventListener('focusout', () => { if (waiting) soon(); });
   window.addEventListener('online', () => { if (!sheet.hidden) render(); });
   window.addEventListener('offline', () => { if (!sheet.hidden) render(); });
 

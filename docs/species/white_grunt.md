@@ -214,7 +214,7 @@ NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak a
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.47 -> 0.52. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.47 -> 0.43 (worse).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.5, Jun 0.5, Jul 0.6, Aug 0.55, Sep 0.45, Oct 0.55. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172) **(PR open, not live yet)**: NE and ECF now "Uncommon here": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting.
+- 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE and ECF now "Uncommon here": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting.
 
 ## Where the data lives
 

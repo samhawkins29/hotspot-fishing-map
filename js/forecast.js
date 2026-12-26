@@ -11,6 +11,12 @@ export const FORECAST_OLD_H = 12;       // older than this: say so loudly
 export const DEFAULT_LIMITS = { goSeas: 3, goWind: 15 }; // small-boat defaults (owner approved)
 export const STAY_SEAS = 6, STAY_WIND = 25;
 
+// With your boat's length and lowest side saved (js/boat.js), the call uses these instead. Sources, and which parts
+// are our own judgment: docs/ON-THE-WATER.md, "The call for your boat".
+/** The Coast Guard's own number for a boat, in feet: length / 10 + lowest side above the water (33 CFR 165.1325). */
+export const boatLine = (lengthFt, sideIn) => lengthFt / 10 + sideIn / 12;
+const BOAT_GO = [{ under: 25, seas: 3, stayWind: 20 }, { under: 30, seas: 4, stayWind: 25 }, { under: Infinity, seas: 5, stayWind: 25 }];
+
 // Alerts that mean "stay in" for a small boat; any other marine alert means "think twice".
 const STAY_EVENTS = /small craft advisory|gale|storm warning|hurricane|tropical storm|special marine warning|hazardous seas|high wind|waterspout/i;
 
@@ -56,12 +62,12 @@ const SPEED = new RegExp(`(\\d+)\\s*(?:to\\s*(\\d+)\\s*)?${KT}|less than\\s*(\\d
 
 /**
  * Read one NWS marine period text into numbers.
- * -> { dir, windLo, windHi, gust, seasLo, seasHi, seasOcc, periodS, bay, sca, caution, storms, fog, text }
+ * -> { dir, windLo, windHi, gust, seasLo, seasHi, seasOcc, periodS, steep, bay, sca, caution, storms, fog, text }
  * Highs are the most the text says in the period (an "increasing to 20 to 25 kt" counts).
  */
 export function parsePeriod(text) {
   const t = String(text || '').replace(/\s+/g, ' ');
-  const out = { dir: null, windLo: null, windHi: null, gust: null, seasLo: null, seasHi: null, seasOcc: null, periodS: null, bay: null, sca: false, caution: false, storms: null, fog: null, text: t };
+  const out = { dir: null, windLo: null, windHi: null, gust: null, seasLo: null, seasHi: null, seasOcc: null, periodS: null, steep: null, bay: null, sca: false, caution: false, storms: null, fog: null, text: t };
   out.sca = /small craft advisory/i.test(t);
   out.gale = /gale warning|storm warning|hurricane (force wind )?warning|tropical storm warning/i.test(t);
   out.caution = /exercise caution/i.test(t);
@@ -108,6 +114,11 @@ export function parsePeriod(text) {
   }
   const p = noGust.match(/dominant period (\d+) seconds/i) || noGust.match(/at (\d+) seconds/i);
   if (p) out.periodS = num(p[1]);
+  // steep: a set of waves with no more seconds between them than feet of height; keeps the highest such set
+  const sets = [...t.matchAll(/(\d+) (?:feet|foot|ft) at (\d+)(?: to \d+)? seconds?/gi)].map((m) => ({ ft: num(m[1]), s: num(m[2]) }));
+  const range = t.match(/period (\d+)(?: to \d+)? seconds/i), one = out.periodS ?? (range ? num(range[1]) : null);
+  if (!sets.length && one && out.seasHi != null) sets.push({ ft: out.seasHi, s: one });
+  for (const w of sets) if (w.s <= w.ft && (!out.steep || w.ft > out.steep.ft)) out.steep = w;
   // bay waters have a word, not a seas number ("Bay waters a light to moderate chop, becoming extremely rough.", "Choppy."):
   // take the worst one, with a rough number for the call (light chop ~1 ft, choppy ~3 ft, rough 4+)
   if (out.seasHi == null) {
@@ -140,10 +151,18 @@ export function alertsFor(data, zoneId, now = Date.now()) {
   return (data?.alerts || []).filter((a) => (a.zones || []).includes(zoneId) && !(a.ends && Date.parse(a.ends) < now));
 }
 
-/** Limits with sane bounds; stay-in numbers move up if someone sets a bigger boat's go numbers. */
+/**
+ * Limits with sane bounds; stay-in numbers move up if someone sets a bigger boat's go numbers.
+ * With user.lengthFt and user.sideIn (both needed) they come from the boat, and line is the boat's own number in feet.
+ * Go numbers set by hand can then only make it stricter.
+ */
 export function limits(user = {}) {
   const goSeas = Math.min(10, Math.max(1, Number(user.goSeas) || DEFAULT_LIMITS.goSeas));
   const goWind = Math.min(35, Math.max(5, Number(user.goWind) || DEFAULT_LIMITS.goWind));
+  if (user.lengthFt > 0 && user.sideIn > 0) {
+    const size = BOAT_GO.find((g) => user.lengthFt < g.under), line = boatLine(user.lengthFt, user.sideIn);
+    return { goSeas: Math.min(size.seas, Number(feet(line)), user.goSeas ? goSeas : Infinity), goWind: Math.min(DEFAULT_LIMITS.goWind, goWind), staySeas: line, stayWind: size.stayWind, line, lengthFt: user.lengthFt };
+  }
   return { goSeas, goWind, staySeas: Math.max(STAY_SEAS, goSeas + 2), stayWind: Math.max(STAY_WIND, goWind + 5) };
 }
 
@@ -171,16 +190,28 @@ export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 
     if (buoy.gustKt != null && (gust == null || buoy.gustKt > gust)) gust = Math.round(buoy.gustKt);
     if (buoy.seasFt != null && (seas == null || buoy.seasFt > seas)) { seas = Math.round(buoy.seasFt * 10) / 10; seasFrom = 'at the buoy now'; seasOdd = false; }
   }
+  if (L.line) {
+    const own = boatSeas(ps, buoy, L);
+    const stay = own.stay ? [own.stay] : [];
+    const gale = ps.find((p) => /gusts? (?:up )?to (?:near )?(?:gale|storm)\b/i.test(p.text)); // gusts given as a word
+    if (wind != null && wind > L.stayWind) stay.push(`wind to ${wind} kt ${windFrom}`);
+    else if (gale) stay.push(`gusts to gale force ${whenOf(gale.name)}`);
+    else if (gust != null && gust >= L.stayWind + 5) stay.push(`gusts to ${gust} kt`);
+    if (stay.length) return { level: 'stay', label: 'Stay in', reason: cap(`${stay.join(' and ')}.${own.stay && own.limit ? ` ${own.limit}` : ''}`) };
+    const think = own.think ? [own.think] : [];
+    if (wind != null && wind > L.goWind) think.push(`wind to ${wind} kt ${windFrom}`);
+    if (think.length) return { level: 'think', label: 'Think twice', reason: cap(`${think.join(' and ')}.${own.overLine ? ` ${own.limit}` : ` Go for your boat is ${L.goSeas} ft and ${L.goWind} kt or less${own.steep ? ', with no steep waves' : ''}.`}`) };
+  }
   if (wind == null && seas == null) return { level: null, label: 'No call', reason: 'No forecast or buoy reading here.' };
   const seasTo = `seas ${seasOdd ? 'at times ' : ''}to ${seas} ft ${seasFrom}`; // "at times": the "occasionally to 6 feet" in the forecast
   const why = [];
-  if (seas != null && seas >= L.staySeas) why.push(seasTo);
-  if (wind != null && wind >= L.stayWind) why.push(`wind to ${wind} kt ${windFrom}`);
+  if (!L.line && seas != null && seas >= L.staySeas) why.push(seasTo);
+  if (L.line) { /* done above */ } else if (wind != null && wind >= L.stayWind) why.push(`wind to ${wind} kt ${windFrom}`);
   else if (gust != null && gust >= L.stayWind + 5) why.push(`gusts to ${gust} kt`);
   if (why.length) return { level: 'stay', label: 'Stay in', reason: cap(`${why.join(' and ')}.`) };
   const over = [];
-  if (seas != null && seas > L.goSeas) over.push(seasTo);
-  if (wind != null && wind > L.goWind) over.push(`wind to ${wind} kt ${windFrom}`);
+  if (!L.line && seas != null && seas > L.goSeas) over.push(seasTo);
+  if (!L.line && wind != null && wind > L.goWind) over.push(`wind to ${wind} kt ${windFrom}`);
   const otherAlert = alerts[0];
   if (over.length) return { level: 'think', label: 'Think twice', reason: cap(`${over.join(' and ')}. Over your ${L.goSeas} ft / ${L.goWind} kt line.`) };
   if (otherAlert) return { level: 'think', label: 'Think twice', reason: `${otherAlert.event} in effect.` };
@@ -196,8 +227,44 @@ export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 
   if (ageH > FORECAST_OLD_H) return { level: 'think', label: 'Think twice', reason: `The forecast is ${Math.round(ageH)} h old. Get a fresh one before you go.` };
   const watch = `${ps.some((p) => p.storms) ? ' Thunderstorms possible: watch the sky.' : ''}${ps.some((p) => p.fog) ? ' Some fog possible.' : ''}`;
   const parts = [seas != null ? `seas ${seas} ft or less` : '', wind != null ? `wind ${wind} kt or less` : ''].filter(Boolean);
+  if (L.line) {
+    const top = Math.max(0, ...ps.map((p) => p.seasHi ?? 0), buoy?.seasFt != null ? Math.round(buoy.seasFt * 10) / 10 : 0);
+    return { level: 'go', label: 'Go', reason: `Seas to ${top} ft${seas > top ? `, at times ${seas}` : ''}, wind to ${wind} kt${gust > wind ? `, gusts ${gust}` : ''}. Your boat's limit is ${feet(L.line)} ft.${watch}` };
+  }
   return { level: 'go', label: 'Go', reason: cap(`${parts.join(', ')}.${seas == null ? ' No seas number here.' : ''}${wind == null ? ' No wind number here.' : ''}${watch}`) };
 }
+/**
+ * Seas against the boat's own number, period by period: the normal seas count in full; the odd bigger waves
+ * ("occasionally to") mean Think twice, or Stay in when the waves of that period are steep.
+ * -> { stay, think, overLine, steep, limit }: stay and think are the reason in words, or ''.
+ */
+function boatSeas(ps, buoy, L) {
+  const rows = ps.map((p) => ({ sea: p.seasHi ?? p.seasOcc, occ: p.seasHi == null ? null : p.seasOcc, steep: p.steep, bay: p.bay, when: whenOf(p.name) }));
+  if (buoy?.seasFt != null) rows.push({ sea: Math.round(buoy.seasFt * 10) / 10, occ: null, steep: null, when: 'at the buoy now' });
+  const over = (ft) => ft != null && ft >= L.line - 1e-9;
+  const top = (list, k) => list.reduce((a, r) => (r[k] != null && (!a || r[k] > a[k]) ? r : a), null);
+  const big = top(rows, 'sea'), odd = top(rows.filter((r) => over(r.occ)), 'occ'), oddSteep = top(rows.filter((r) => over(r.occ) && r.steep), 'occ');
+  const steep = top(rows.filter((r) => r.steep).map((r) => ({ ...r, ft: r.steep.ft })), 'ft');
+  const say = (r) => `seas to ${r.sea} ft ${r.when}`, sayOdd = (r) => `seas at times to ${r.occ} ft ${r.when}`;
+  const saySteep = (r) => `steep waves, ${r.steep.ft} ft at ${r.steep.s} seconds, ${r.when}`;
+  const out = { stay: '', think: '', overLine: false, steep: !!steep, limit: `Your boat's limit is ${feet(L.line)} ft.` };
+  // bay waters come as a word, not feet, so a big boat gets no more room than anyone: the usual numbers apply too
+  const bay = top(rows.filter((r) => r.bay), 'sea');
+  if (over(big?.sea)) out.stay = say(big);
+  else if (bay?.sea >= STAY_SEAS) { out.stay = `bay waters ${bay.bay} ${bay.when}`; out.limit = ''; }
+  else if (oddSteep) out.stay = `${sayOdd(oddSteep)}, with ${saySteep(oddSteep).replace(`, ${oddSteep.when}`, '')}`;
+  else if (odd) { out.think = sayOdd(odd); out.overLine = true; }
+  else {
+    const why = [];
+    if (big && big.sea > L.goSeas) why.push(say(big));
+    else if (bay?.sea > DEFAULT_LIMITS.goSeas) why.push(`bay waters ${bay.bay} ${bay.when}`);
+    if (steep) why.push(saySteep(steep));
+    out.think = why.join(' and ');
+  }
+  return out;
+}
+/** One decimal, always rounded down, so a limit is never shown higher than it is. */
+export const feet = (n) => String(Math.floor(n * 10 + 1e-6) / 10);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 /** A period name inside a sentence: "Rest Of Today" -> "rest of today", "Saturday and Saturday Night" -> "Saturday, day and night". */
 const whenOf = (name) => String(name || '').toLowerCase()

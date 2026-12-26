@@ -276,7 +276,7 @@ NE: peak Jun; shown 9/12 months; ECF: peak Jan, Feb, Nov, Dec; shown 11/12 month
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.4, Nov 0.5, Dec 0.5; ECF Jul 0.7, Sep 0.6, Oct 0.5, Nov 0.8; SE Jan 0.5, Feb 0.5, Mar 0.5, Apr 0.5, May 0.5, Sep 0.4, Oct 0.4, Dec 0.5; KEYS Jan 0.6, Feb 0.5, Mar 0.5, Apr 0.4, May 0.4, Sep 0.4, Oct 0.5, Nov 0.6, Dec 0.6; SW Mar 0.4, Nov 0.7, Dec 0.6; PAN Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: none caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 - 2026-12-25 [#157](https://github.com/samhawkins29/hotspot-fishing-map/pull/157): No score in the Halifax River and Tomoka Basin, nor from the Loxahatchee and Lake Worth Lagoon down the Intracoastal to Miami. Why: 2 caught on 20,689 bay and river trips in east central Florida, 1 on 8,887 in the southeast (docs/SCORING.md, Fresh and salt water).
-- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171) **(PR open, not live yet)**: Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

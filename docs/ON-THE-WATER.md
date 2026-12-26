@@ -27,8 +27,8 @@ The card shows the call, warnings, the next three forecast periods, buoy, tide a
 - **The call**: "Go", "Think twice" or "Stay in" with the reason, from the first two forecast periods (today and
   tonight), active marine alerts and the nearest buoy right now (whichever is worst wins). It is labeled a rough
   small-boat guide, not a safety decision.
-  - **Go**: seas 3 ft or less and wind 15 kt or less (both numbers can be changed under "Adjust the go numbers for
-    your boat"; kept on the device).
+With no boat added, the call uses the same numbers for everyone (next lines). With your boat added, see [The call for your boat](#the-call-for-your-boat).
+  - **Go**: seas 3 ft or less and wind 15 kt or less (both numbers can be changed under **See more > Your boat**; kept on the device).
   - **Stay in**: seas 6 ft or more, wind 25 kt or more (gusts 30+), or a Small Craft Advisory, Gale, Storm, Tropical
     Storm or Hurricane Warning, Special Marine Warning or Hazardous Seas Warning in effect or written in the forecast.
     If you raise the go numbers for a bigger boat, the stay-in numbers stay at least 2 ft / 5 kt above them.
@@ -39,6 +39,37 @@ The card shows the call, warnings, the next three forecast periods, buoy, tide a
   - Seas use the highest number of feet in any sentence about seas or waves, however it is worded ("2 to 3 feet, then 5 to
     7 feet after midnight", "except 4 to 6 ft in the Gulf Stream"), including "occasionally to N ft". Bay zones give "light chop",
     "choppy" and so on instead of feet; those count as about 1, 3 ft and so on for the call.
+
+### The call for your boat
+
+Asked for and approved by Samuel on Dec 25, 2026. Typed in under **Weather and tides > Add your boat** (length, lowest side, engines), kept on the device
+in `hotspot.boat.v1`, used by the card, the daily line and Plan my trip. It needs both the length and the side. We never guess a side height from a boat's name or type.
+
+**The boat's number** = length / 10 + lowest side above the water, in feet (`boatLine()` in js/forecast.js).
+
+| Call | Rule |
+|---|---|
+| **Stay in** | Normal seas reach the number; or the odd big waves ("occasionally to") reach it in a period with steep waves; or wind over 20 kt (under 25 ft) or 25 kt (25 ft and up); or gusts 5 kt above that; or any advisory or warning that already meant Stay in |
+| **Go** | Normal seas no more than 3 ft (under 25 ft), 4 ft (25 to under 30) or 5 ft (30 and up), odd big waves under the number, no steep waves, wind 15 kt or less, and every other check (storms, fog, age, alerts read) passes |
+| **Think twice** | Everything between |
+
+Steep = a set of waves with no more seconds between them than feet of height. A buoy reading counts as normal seas. Bay waters come as a word and not in feet, so there the usual numbers apply too: "rough" is never a Go and "very rough"
+is Stay in, for any boat. Gusts "to gale force" mean Stay in. Smaller gusts don't change a Go, but the reason names them. Go numbers set by hand can only make a boat's call stricter.
+
+| Part | Where it comes from | Grade |
+|---|---|---|
+| length / 10 + side | US Coast Guard, [33 CFR 165.1325](https://www.law.cornell.edu/cfr/text/33/165.1325): "unsafe condition" on Oregon and Washington bars. Also 165.1196, northern California | B |
+| 3 ft and 20 kt under 25 ft; 5 ft and 25 kt from 25 ft | Coast Guard Sector Delaware Bay, [limits for Auxiliary boats, 2022](https://5nr.org/downloads/operations/OP%20COM%20and%20OIA%20Guidance%202022.pdf) | B |
+| 4 ft from 25 to under 30 ft (stricter than Delaware Bay) | Coast Guard Station Cortez, Florida: [29-foot boat, 4 ft](https://wow.uscgaux.info/Uploads_wowII/070-08-01/USCG_Cortez_Nav_Standards_5_2_16_2.pdf); Auxiliary Division 11: [under 30 ft, 4 ft](https://wow.uscgaux.info/Uploads_wowII/070-11/2017_Division_11_Operations_Manual_and_Navigation_Standards_v1_s_.pdf) | A, B |
+| Wind 15 kt | NWS Jacksonville [caution starts at 15 kt](https://www.weather.gov/jax/marine_glossary) | A |
+| Steep waves | NWS Eureka: [steep when the period is no more than the height](https://www.weather.gov/media/eka/northcoasthazards.pdf) | B |
+
+**Our judgment, not from a source:** using a rule for rough inlets on open Florida water; not rounding the number up as the regulation does (stricter); odd big waves with
+good spacing being Think twice and not Stay in. In 2009 [people told the Coast Guard](https://www.govinfo.gov/content/pkg/FR-2009-11-17/pdf/E9-27516.pdf) the formula was too strict and left out wave spacing; it kept it.
+
+**Not used:** engines, horsepower and hull type. We found no source that ties them to a safe wave height. (The federal horsepower formula, 33 CFR 183.53, only sets the biggest outboard for boats under
+20 ft.) One engine shows a "no backup" note. **Not in the app:** FishTrack's wave numbers, because it doesn't say where they come from.
+
 - **Marine forecast**: the NWS zone the map center is in (point-in-outline), or the nearest zone within 80 nm.
   Every period NWS writes (through about day 5) as one line each with its date (wind, gusts, seas, wave period), and
   the full NWS text word for word in a fold. Periods already over are dropped, so a forecast saved at the dock starts
