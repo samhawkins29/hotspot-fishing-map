@@ -472,7 +472,7 @@ map.on('load', async () => {
   const noaa = initChartRetry(map, tileURL); // chart pieces that don't come are asked for again
   chartBackup = initChartBackup({ // and when they still don't, the other chart stands in
     map, noaaLate: noaa.late, sharpHole: () => sharpChart?.hole() || 0, noaaURLs: (t) => [chartTemplate(), CHART_PLAIN].map((u) => tileURL(u, t)),
-    on: () => LAYERS.find((x) => x.id === 'chart').on, showsSharp, loading: () => wantSharp() && !sharpChart,
+    on: () => LAYERS.find((x) => x.id === 'chart').on, showsSharp, pickedSharp: () => settings.basemap.sharp, loading: () => wantSharp() && !sharpChart,
     getSharp: async () => { await loadSharp(); if (!sharpChart) throw new Error('no sharp chart'); return sharpChart; },
     show: (sharp) => { standIn = sharp !== settings.basemap.sharp; sharpFailed = false; syncChart(); renderMapsMenu(); return standIn; },
   });

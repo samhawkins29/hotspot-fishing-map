@@ -16,7 +16,7 @@ none, and the app opened on that server's pictures. So now one chart stands in f
   pieces keep coming, and runs on while the server is silent.
 - **Sharp chart picked, a hole for 3 seconds, and the NOAA chart is saved for that spot** (an area downloaded before Dec 28): the NOAA chart takes over.
 - Only when the other one is really to be had for the spot on screen (it is read first), so one hole is never swapped for another.
-- It stays until you pick a chart, open the app again, or it has a hole itself. The Maps menu keeps your choice and says why the other one shows.
+- It stays until you pick a chart, open the app again, or it has a hole itself. The sharp chart, when that is the one you picked, comes back by itself once there is signal. The Maps menu keeps your choice and says why the other one shows.
 - The list of files opens from the saved copy, and a newer one is looked for 8 seconds later; if there is one the chart is drawn again.
 
 Check: `node dev/chart-backup-check.mjs`.

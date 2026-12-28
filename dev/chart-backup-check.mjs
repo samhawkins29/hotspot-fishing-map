@@ -130,11 +130,14 @@ const cases = {
     s.sharp = 'gone'; s.noaa = 'down'; await ctx.setOffline(true);
     await page.reload(); await up();
     ok(await until(page, 'noaa', 15000) < 15, `the sharp chart isn't saved here but the NOAA chart is: that one shows (${await showing(page)}, "${await note(page)}")`);
+    s.sharp = 'fast'; s.noaa = 'fast'; await ctx.setOffline(false);
+    ok(await until(page, 'sharp', 25000) < 25, 'signal is back: the sharp chart, the one picked, comes back by itself');
+    await wait(4000); ok(await showing(page) === 'sharp', 'and stays');
     ok(!s.errors.length, `no errors ${s.errors.join(' | ')}`); await close();
   },
   async 'our own site hangs'() {
     const { s, page, close } = await open({ sharp: 'hang', sw: 'block' });
-    await wait(3000);
+    await wait(3500);
     ok(/Chart loading/.test(await note(page)), `the sharp chart's list doesn't come: it says it is loading ("${await note(page)}")`);
     ok(await until(page, 'noaa', 30000) < 30 && !s.errors.length, 'and then the NOAA chart shows'); await close();
   },

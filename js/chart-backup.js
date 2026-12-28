@@ -3,10 +3,12 @@
 //
 // The other chart takes over only when it is really to be had for the spot on screen, so the map never swaps one hole for
 // another. It then stays until you pick a chart, the app is opened again, or it has a hole itself: no flipping back and forth.
+// One exception: the sharp chart, when that is the one you picked, comes back by itself once there is signal.
 //
 // initChartBackup({ map, ... }) -> { reset() }
 //   on()          is a chart on the map at all?
 //   showsSharp()  is it the sharp one?
+//   pickedSharp() is the sharp one the one you picked?
 //   noaaLate()    ms the NOAA chart has been incomplete; sharpHole() ms the sharp chart has had a hole
 //   getSharp()    -> promise of the sharp chart (js/chart-sharp.js), fails when it can't be had
 //   loading()     the sharp chart is wanted and its list of files isn't here yet
@@ -32,7 +34,7 @@ function onScreen(map, z) {
   return [...all.values()];
 }
 
-export function initChartBackup({ map, on, showsSharp, noaaLate, sharpHole, getSharp, noaaURLs, loading = () => false, show }) {
+export function initChartBackup({ map, on, showsSharp, pickedSharp, noaaLate, sharpHole, getSharp, noaaURLs, loading = () => false, show }) {
   let busy = false, next = 0, turn = 0;
   const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
   const note = Object.assign(document.createElement('div'), { className: 'chart-wait chart-swap', hidden: true });
@@ -50,14 +52,18 @@ export function initChartBackup({ map, on, showsSharp, noaaLate, sharpHole, getS
   async function toSharp() {
     const mine = turn;
     await inTime(getSharp().then((sharp) => sharp.has(onScreen(map, sharp.zoom()))));
-    while (mine === turn && noaaLate() && noaaLate() < SWAP_MS) await wait(200);
-    if (mine !== turn || !on() || showsSharp() || !noaaLate()) return; // NOAA came after all, or you picked something
+    const back = pickedSharp(); // nothing to wait for
+    while (!back && mine === turn && noaaLate() && noaaLate() < SWAP_MS) await wait(200);
+    if (mine !== turn || !on() || showsSharp() || !(back || noaaLate())) return; // NOAA came after all, or you picked something
     if (show(true)) say(navigator.onLine === false ? 'NOAA chart not saved here. Sharp chart is on' : 'NOAA isn\'t answering. Sharp chart is on');
   }
   async function toNoaa() {
     const mine = turn, z = Math.max(0, Math.round(map.getZoom() + 1)); // 256 px pieces: one zoom closer than the map
     const saved = globalThis.caches ? await Promise.all(noaaURLs(onScreen(map, z)[0]).map((u) => caches.match(u))) : [];
     if (!saved.some(Boolean)) throw new Error('not saved');
+    // signal just back: the sharp chart fills its own holes, one by one. Leave it be if it can be had
+    const coming = await Promise.race([getSharp().then((sharp) => sharp.has(onScreen(map, sharp.zoom()))).then(() => true, () => false), wait(HOLE_MS)]);
+    if (coming) throw new Error('on its way');
     if (mine !== turn || !on() || !showsSharp() || !sharpHole()) return;
     if (show(false)) say('Sharp chart not saved here. NOAA chart is on');
   }
@@ -66,7 +72,7 @@ export function initChartBackup({ map, on, showsSharp, noaaLate, sharpHole, getS
     if (loadingSince && Date.now() - loadingSince > 1500) { say('Chart loading…'); clearTimeout(noteOff); } else if (note.textContent === 'Chart loading…') note.hidden = true;
     if (!note.hidden) placeNote(note); // GPS or a Go To may have started since
     if (busy || document.hidden || !on() || Date.now() < next) return;
-    const go = showsSharp() ? sharpHole() > HOLE_MS && toNoaa : noaaLate() > READY_MS && toSharp;
+    const go = showsSharp() ? sharpHole() > HOLE_MS && toNoaa : (noaaLate() > READY_MS || (pickedSharp() && !loading() && navigator.onLine !== false)) && toSharp;
     if (!go) return;
     busy = true;
     try { await go(); } catch { next = Date.now() + AGAIN_MS; }

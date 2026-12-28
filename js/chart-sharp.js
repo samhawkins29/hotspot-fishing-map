@@ -61,7 +61,7 @@ function watchHoles(map, shown, overPhoto) {
   map.on('moveend', look);
   document.addEventListener('themechange', () => { if (grey) { grey = false; look(); } });
   setInterval(look, 500);
-  return { look, hole: () => (holeSince ? Date.now() - holeSince : 0) };
+  return { look, hole: () => (holeSince && shown() && holes().length ? Date.now() - holeSince : 0) };
 }
 
 /** '2026-12-25' -> 'Dec 25, 2026' */
