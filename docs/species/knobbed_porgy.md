@@ -198,7 +198,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 2-5 -> 3-7 (peak April-May). Why: Sedberry 2006.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.4, May 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

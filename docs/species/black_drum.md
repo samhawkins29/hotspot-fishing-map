@@ -237,7 +237,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jun 0.5; NE Feb 0.75, Nov 1; PAN Jun 0.4; SW Mar 0.65, Apr 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats; KEYS 3 of 8,886 boats; PAN 1 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
-- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

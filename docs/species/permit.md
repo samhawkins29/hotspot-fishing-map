@@ -233,7 +233,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; s
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 31/36 before, 36/36 after).
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning adds March. Why: Brownscombe 2023 Keys telemetry (FIU/BTT/FWRI).
-- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

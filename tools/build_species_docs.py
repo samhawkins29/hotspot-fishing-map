@@ -76,7 +76,7 @@ MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR,
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
 MANUAL_CHANGES["yellowfin_tuna"].append(("2026-12-25", 136, "open", "ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick."))
 CONSENSUS_PR = 171
-BAIT_PR = 0
+BAIT_PR = 181
 
 
 def _food_web_new():

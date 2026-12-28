@@ -210,7 +210,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak no
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/29 before, 29/29 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.25, 'chl': 0.25, 'depth': 0.1, 'slope': 0.05, 'struct': 0.0}; depth {'min': 200, 'opt_min': 400, 'opt_max': 20000, 'max': 25000} -> {'min': 150, 'opt_min': 300, 'opt_max': 20000, 'max': 25000}; slope set; front floor 0.3
-- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

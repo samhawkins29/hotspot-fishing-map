@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### What each fish eats, and the bait to match: 101 of 105 fish ([#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0))
+### What each fish eats, and the bait to match: 101 of 105 fish ([#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181))
 
 - **What:** the **What it eats** part of a fish's card now has stomach studies behind it for 101 fish, up from 33. Redfish, trout, flounder and the other bay fish get it too. It lists what they eat, which of that food is
   around this area this month, and the bait that copies it. Where no study says whether a fish follows its food, the card says so. Mullet, scaled sardines (pilchards), thread herring, blue runners and ballyhoo have months
