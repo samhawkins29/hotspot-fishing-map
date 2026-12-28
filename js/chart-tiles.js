@@ -88,15 +88,21 @@ export function initChartRetry(map, tileURL, source = 'chart') {
   wait.setAttribute('role', 'status');
   map.getContainer().after(wait);
   let since = 0;
+  // For js/chart-backup.js: how long has this chart been incomplete? A new view starts the clock again, but only while pieces keep
+  // coming: with a server that is silent it runs on, however much the map is moved.
+  let lateSince = 0, came = false;
+  map.on('data', (e) => { if (e.sourceId === source && e.tile?.state === 'loaded') came = true; });
+  map.on('moveend', () => { if (came && lateSince) lateSince = Date.now(); came = false; });
   setInterval(() => {
     const late = !document.hidden && shown() && (!map.isSourceLoaded(source) || [...missing.values()].some(wanted));
     since = late ? since || Date.now() : 0;
+    lateSince = late ? lateSince || Date.now() : 0;
     const show = !!since && Date.now() - since > 1500;
     if (show) { const t = navigator.onLine === false ? 'Chart not saved for this spot and zoom' : 'Chart loading…'; if (wait.textContent !== t) wait.textContent = t; }
     if (wait.hidden === show) wait.hidden = !show;
     if (show) placeNote(wait);
   }, 500);
-  return { missing: () => missing.size };
+  return { missing: () => missing.size, late: () => (lateSince ? Date.now() - lateSince : 0) }; // late: ms this chart has been incomplete on screen
 }
 
 /**

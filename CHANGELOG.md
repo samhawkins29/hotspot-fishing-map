@@ -11,6 +11,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — The map always comes up, also when NOAA's chart server is down
+
+- **What:** The app now opens on the **Sharp chart**, which comes from our own site. If you pick the NOAA chart and it isn't there after 5 seconds, the Sharp chart takes over by itself and says so. It works the
+  other way too: with no signal, a spot you only saved with the NOAA chart shows that one. Everybody is moved to the Sharp chart once; **Map > Maps > NOAA chart** switches back and stays that way.
+- **Why:** Samuel (Dec 27, phone): "Map taking forever to load on phone and never loading." NOAA's chart server was taking calls and answering none, and the app waited for it forever.
+- **Tested:** a simulated phone with a weak signal and NOAA's real server down: no chart in 60 seconds before, about 6 seconds now when you reopen the app, about 19 on a very first visit. Not tested on a real phone.
+- **Also fixed:** when the Sharp chart couldn't load, each new try set it up again and slowed the app.
+
 ## 2026-12-25
 
 ### 10:09 PM — White grunt scores lower and almaco jack higher off northeast Florida ([#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172))

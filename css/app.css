@@ -108,7 +108,8 @@ body.tap-beside #info-sheet {
   width: max-content; max-width: calc(100% - var(--rail-w) - 2 * var(--map-btn) - 40px); box-sizing: border-box; text-align: center; pointer-events: none;
   border: var(--border-w) solid var(--border); box-shadow: var(--shadow-1); padding: 4px 12px; border-radius: 99px; background: var(--surface-glass); color: var(--text); font-size: .9rem; font-weight: 600;
 } /* js/chart-tiles.js: over the fish cards (z 5), under sheets */
-.chart-wait[hidden], body.any-sheet .chart-wait { display: none; }
+.chart-swap { border-radius: 16px; } /* two or three lines on a phone */
+.chart-wait[hidden], body.any-sheet .chart-wait, body:has(.chart-swap:not([hidden])) .chart-wait:not(.chart-swap) { display: none; } /* one note at a time: which chart is showing (js/chart-backup.js) goes first */
 
 
 /* Rail menus (Maps, Tools, Me, Pin, Settings) open beside their button; js/app.js places them.

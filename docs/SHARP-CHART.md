@@ -4,7 +4,22 @@ Samuel (Dec 24, 2026): "We need that nautical chart to be almost like a GIS char
 nice", and "No stretched pictures." So this chart is drawn from NOAA's own chart data, line by line, on the tablet itself.
 There is no picture in it that could be stretched. Fishing aid only. Not for navigation.
 
-It is a choice next to **NOAA chart**, which stays the default until Samuel says otherwise.
+**It is the chart the app opens on** (Dec 28, 2026). **NOAA chart** is the second choice in the Maps menu. Every device had the old choice saved, so
+the switch is made once for everybody (`sharpFirst` in js/app.js); whoever then picks the NOAA chart keeps it.
+
+## When the chart you picked doesn't come
+
+Samuel (Dec 27, 2026, from the phone): "Map taking forever to load on phone and never loading." NOAA's chart server took every call and answered
+none, and the app opened on that server's pictures. So now one chart stands in for the other (`js/chart-backup.js`):
+
+- **NOAA chart picked, not complete after 5 seconds:** the sharp chart takes over, with a note for 8 seconds. The clock starts again with each new view while
+  pieces keep coming, and runs on while the server is silent.
+- **Sharp chart picked, a hole for 3 seconds, and the NOAA chart is saved for that spot** (an area downloaded before Dec 28): the NOAA chart takes over.
+- Only when the other one is really to be had for the spot on screen (it is read first), so one hole is never swapped for another.
+- It stays until you pick a chart, open the app again, or it has a hole itself. The Maps menu keeps your choice and says why the other one shows.
+- The list of files opens from the saved copy, and a newer one is looked for 8 seconds later; if there is one the chart is drawn again.
+
+Check: `node dev/chart-backup-check.mjs`.
 
 ## What you see
 
@@ -46,6 +61,7 @@ NOAA Office of Coast Survey, [ENC Direct to GIS](https://nauticalcharts.noaa.gov
 | `tools/chart/check_chart.py` | Compares the finished files with NOAA's data: every danger, mark and depth number, and random spots for areas |
 | `js/chart-tilefiles.js` | Reads the files |
 | `js/chart-draw.js` | Colors, symbols, layers, Day / Night / Sunlight |
+| `js/chart-backup.js` | Which chart shows when the one you picked doesn't come |
 | `js/chart-sharp.js`, `js/chart-explain.js` | On, off, taps; the plain-word explanations |
 | `.github/workflows/chart.yml` | Rebuilds it every Sunday from NOAA's fresh data |
 | `dev/sharp-chart-check.mjs` | Tests it in the app, with a small chart of Mayport (`dev/sharp-chart/`) |
@@ -60,7 +76,7 @@ NOAA's own, and NOAA's chart has the same edges.
 ## Size and speed
 
 All of Florida is about 93 MB in 2,481 files (GitHub Pages allows 1 GB for the site). A file holds the zooms you are likely to need
-next for one area; half are under 6 KB, the biggest, coasts full of marsh and mangrove creeks, are 1 to 1.7 MB. None of it is downloaded until somebody picks the sharp chart.
+next for one area; half are under 6 KB, the biggest, coasts full of marsh and mangrove creeks, are 1 to 1.7 MB. Only what is on screen is downloaded.
 
 A phone screen needs about a tenth of the big files it touches. So for files over 48 KB `js/chart-tilefiles.js` reads the pieces on screen
 first, straight out of the middle of the file (HTTP Range). Once the map has been quiet for 1.5 seconds it fetches the whole files, one by
@@ -87,7 +103,7 @@ quarter, 1.6 Mbit/s signal), Dec 25, 2026. The cloud machine has no graphics chi
 What you look at is saved (`sharp-v1`, 500 files at most, oldest out first). **Download this area** saves the sharp chart for the box
 instead of NOAA's pictures when that is the chart you use, at every zoom. Each file has its content in its name, so an update only downloads
 what changed; saved areas update themselves when the app opens with signal, and the old piece keeps showing until the new one is there.
-No signal and nothing saved: the NOAA chart shows instead, with a message.
+No signal and its list of files isn't saved: the NOAA chart shows instead.
 **A place that isn't saved never looks like open water**: "Chart not saved for this spot and zoom" shows, on grey instead of blue, also when a
 wider piece is stretched over the hole (`watchHoles()` in `js/chart-sharp.js`). It asks again after 5, 15, 30, then every 60 seconds, and at once
 when signal returns. The Maps menu and the tap card say what day the chart was put together (`made` in `index.json`).

@@ -2,7 +2,8 @@ import './calm.js'; // first: it tidies saved layer choices before anything read
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
-import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
+import { chartTemplate, CHART_PLAIN, initChartRetry, neverStretch, addChartUnder } from './chart-tiles.js';
+import { initChartBackup } from './chart-backup.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { dangerHTML, dangerNow } from './dangers.js';
@@ -248,7 +249,8 @@ function saveSettings() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch { /* storage full or blocked */ }
 }
 settings.layers = settings.layers || {};
-settings.basemap = { mode: 'chart', overlay: 0, lastPhoto: 'photo', sharp: false, off: [], ...(settings.basemap || {}) }; // sharp: which chart; off: its details switched off
+settings.basemap = { mode: 'chart', overlay: 0, lastPhoto: 'photo', sharp: true, off: [], ...(settings.basemap || {}) }; // sharp: which chart; off: its details switched off
+if (!settings.basemap.sharpFirst) settings.basemap.sharp = settings.basemap.sharpFirst = true; // once: the sharp chart is the first choice since Dec 28 2026, and every device had the old one saved
 for (const l of LAYERS) {
   if (l.id === 'chart') continue; // the chart follows the base map picker (syncChart)
   const s = settings.layers[l.id];
@@ -299,7 +301,7 @@ const map = new maplibregl.Map({
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#cfe3ee' } },
-      { id: 'chart', type: 'raster', source: 'chart', paint: { 'raster-opacity': 1, 'raster-fade-duration': 0 } },
+      { id: 'chart', type: 'raster', source: 'chart', layout: { visibility: settings.basemap.sharp ? 'none' : 'visible' }, paint: { 'raster-opacity': 1, 'raster-fade-duration': 0 } },
       {
         id: 'land-road-casing', type: 'line', source: 'land', filter: ['all', ['has', 'k'], ROAD_FILTER],
         layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['match', ['get', 'k'], 'i', 4, 't', 3, 'u', 2, 1] },
@@ -466,12 +468,17 @@ function rescore() { if (hotspots) hotspots.refresh(); else rescoreLate = true; 
 map.on('load', async () => {
   neverStretch(map);
   addChartUnder(maplibregl, map);
-  initChartRetry(map, tileURL); // chart pieces that don't come are asked for again
+  const noaa = initChartRetry(map, tileURL); // chart pieces that don't come are asked for again
+  chartBackup = initChartBackup({ // and when they still don't, the other chart stands in
+    map, noaaLate: noaa.late, sharpHole: () => sharpChart?.hole() || 0, noaaURLs: (t) => [chartTemplate(), CHART_PLAIN].map((u) => tileURL(u, t)),
+    on: () => LAYERS.find((x) => x.id === 'chart').on, showsSharp, loading: () => wantSharp() && !sharpChart,
+    getSharp: async () => { await loadSharp(); if (!sharpChart) throw new Error('no sharp chart'); return sharpChart; },
+    show: (sharp) => { standIn = sharp !== settings.basemap.sharp; sharpFailed = false; syncChart(); renderMapsMenu(); return standIn; },
+  });
   map.getSource('chart').setTiles([chartTemplate()]); // nothing below waits for the chart (js/map-ready.js)
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
   basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); renderMapsMenu(); } });
   if (basemap.mode !== 'chart') basemap.set(basemap.mode);
-  syncChart();
   applyAllLayers();
   themeMap(map, appMapTheme());
   loadData();
@@ -739,7 +746,7 @@ function applyLayer(l) {
   }
   for (const layerId of visible) map.setLayoutProperty(layerId, 'visibility', l.on ? 'visible' : 'none');
 }
-function applyAllLayers() { LAYERS.forEach(applyLayer); }
+function applyAllLayers() { for (const l of LAYERS) if (l.id !== 'chart') applyLayer(l); syncChart(); } // which chart shows is up to syncChart
 
 // Base map: the chart is full strength in Chart mode; over a satellite photo it shows only as much as
 // the "Chart on top" slider says (0 = photo only).
@@ -749,31 +756,37 @@ function syncChart() {
   l.on = mode === 'chart' || settings.basemap.overlay > 0;
   l.opacity = mode === 'chart' ? 1 : settings.basemap.overlay;
   // the sharp chart takes the picture chart's place, so the pictures aren't even asked for
-  const useSharp = settings.basemap.sharp && !sharpFailed;
-  if (useSharp) loadSharp();
-  const instead = useSharp && !!sharpChart;
+  if (wantSharp()) loadSharp();
+  const instead = showsSharp();
   sharpChart?.setOff(settings.basemap.off);
   sharpChart?.show(!instead || !l.on ? 'none' : mode === 'chart' ? 'all' : 'marks');
-  applyLayer(instead ? { ...l, on: false } : l);
+  applyLayer(wantSharp() ? { ...l, on: false } : l); // not while the sharp chart is on its way either
   if (map.getLayer('chart-under')) map.setLayoutProperty('chart-under', 'visibility', mode === 'chart' && !instead ? 'visible' : 'none');
   if (map.getLayer('land-town')) map.setFilter('land-town', townFilter(!instead && l.on && l.opacity >= 0.5));
 }
-// The sharp chart's code and data are only fetched once somebody picks it. If that fails, the NOAA chart stays.
-let sharpChart = null, sharpFailed = false, sharpLoading = null;
+// ask for its code and list of files now, not after the map is up: on a weak signal everything else would go first
+if (settings.basemap.sharp) import('./chart-sharp.js').then((m) => m.chartIndex()).catch(() => {});
+// The sharp chart's code and data are only fetched when it is wanted. If that fails, the NOAA chart shows.
+let sharpChart = null, sharpMade = null, sharpFailed = false, sharpLoading = null, sharpAsked = false; // asked: somebody just tapped it
+let standIn = false, chartBackup = null; // standIn: the chart that was not picked is showing (js/chart-backup.js)
+const wantSharp = () => settings.basemap.sharp !== standIn && !sharpFailed;
+const showsSharp = () => wantSharp() && !!sharpChart;
 function loadSharp() {
   sharpLoading ||= import('./chart-sharp.js').then(async (m) => {
-    const c = m.initSharpChart(map, maplibregl);
-    await c.ready();
-    sharpChart = c;
+    sharpMade ||= m.initSharpChart(map, maplibregl); // once: it is asked for again and again when it can't be had
+    await sharpMade.ready();
+    sharpChart = sharpMade;
   }).catch((e) => {
     console.warn('sharp chart', e);
-    sharpFailed = true; sharpLoading = null;
-    alertMsg('The sharp chart could not load here, so the NOAA chart is showing. Pick it again when you have signal.');
-  }).finally(() => { syncChart(); renderMapsMenu(); });
+    if (wantSharp()) sharpFailed = true;
+    sharpLoading = null;
+    if (sharpAsked) alertMsg('The sharp chart could not load here, so the NOAA chart is showing. Pick it again when you have signal.');
+  }).finally(() => { sharpAsked = false; syncChart(); renderMapsMenu(); });
+  return sharpLoading;
 }
 function setBasemap(mode, sharp) {
   settings.basemap.mode = mode;
-  if (sharp !== undefined) { settings.basemap.sharp = sharp; sharpFailed = false; }
+  if (sharp !== undefined) { settings.basemap.sharp = sharp; sharpFailed = false; standIn = false; sharpAsked = sharp && !sharpChart; chartBackup?.reset(); }
   if (mode !== 'chart') settings.basemap.lastPhoto = mode;
   saveSettings();
   basemap?.set(mode);
@@ -804,15 +817,17 @@ async function refreshFromMaps() {
 function renderMapsMenu() {
   const mode = basemap?.mode || settings.basemap.mode;
   const sharp = settings.basemap.sharp;
-  $('#maps-choices').innerHTML = BASEMAP_CHOICES.flatMap((c) => (c.id === 'chart' ? [{ ...c, label: 'NOAA chart' }, { ...c, label: 'Sharp chart (new)', sharp: true }] : [c])).map((c) => {
+  $('#maps-choices').innerHTML = BASEMAP_CHOICES.flatMap((c) => (c.id === 'chart' ? [{ ...c, label: 'Sharp chart', sharp: true }, { ...c, label: 'NOAA chart' }] : [c])).map((c) => {
     const on = c.id === mode && (c.id !== 'chart' || !!c.sharp === sharp);
+    const out = c.id === 'chart' && standIn && !!c.sharp === sharp; // picked, but the other one is showing
     return `<button type="button" class="tm-item" data-map="${esc(c.id)}"${c.id === 'chart' ? ` data-sharp="${c.sharp ? 1 : ''}"` : ''} aria-pressed="${on}">` +
     `<span class="tm-ico">${MAP_ICONS[c.id] || '▦'}</span><span class="tm-txt">${esc(c.label)}` +
-    `${c.id !== 'chart' && navigator.onLine === false ? '<small>Needs internet: only places you looked at with signal show</small>'
+    `${out ? `<small>Not coming in right now, so the ${sharp ? 'NOAA' : 'Sharp'} chart is showing. Tap to try again</small>`
+      : c.id !== 'chart' && navigator.onLine === false ? '<small>Needs internet: only places you looked at with signal show</small>'
       : c.id === 'today' && mode === 'today' && basemap ? `<small>${esc(basemap.hint())}</small>` : `<help-note>${esc(MAP_HELP[c.sharp ? 'sharp' : c.id] || '')}</help-note>`}</span></button>`;
   }).join('');
   const extra = [];
-  if (sharp && sharpChart && (mode === 'chart' || settings.basemap.overlay > 0)) {
+  if (showsSharp() && (mode === 'chart' || settings.basemap.overlay > 0)) {
     extra.push(`<div class="tm-details" role="group" aria-label="Show on the sharp chart">${CHART_DETAILS.map((d) =>
       `<button type="button" class="tm-chip" data-detail="${d.id}" aria-pressed="${!settings.basemap.off.includes(d.id)}">${esc(d.label)}</button>`).join('')}</div>`);
     if (sharpChart.made()) extra.push(`<p class="small muted tm-made">Sharp chart put together from NOAA's data on ${esc(sharpChart.made())}</p>`);
@@ -1332,7 +1347,7 @@ const tripPrep = initTripPrep({
 // Guides (Plan > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
 // Download this area (Plan) + the offline pack saved in the background + the Offline badge (js/offline.js)
-const offline = initOffline({ map, getManifest: () => sat?.manifest || null, isOpening: () => opening, sharpRefresh: () => sharpChart?.refresh(), sharpFiles: (box) => (settings.basemap.sharp && sharpChart ? sharpChart.files(box) : null), beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
+const offline = initOffline({ map, getManifest: () => sat?.manifest || null, isOpening: () => opening, sharpRefresh: () => sharpChart?.refresh(), sharpFiles: (box) => (showsSharp() ? sharpChart.files(box) : null), beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Rigs (Plan > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)

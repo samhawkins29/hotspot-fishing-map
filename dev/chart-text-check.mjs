@@ -62,7 +62,7 @@ async function open(opts) {
   await ctx.addInitScript(() => {
     localStorage.setItem('hotspot.tour.v1', 'done');
     localStorage.setItem('hotspot.theme.auto.v1', '0'); // Night dims the chart after sunset, and the check reads its colors
-    localStorage.setItem('hotspot.settings.v1', JSON.stringify({ layers: { land: { on: false }, contours: { on: false }, structures: { on: false } } }));
+    localStorage.setItem('hotspot.settings.v1', JSON.stringify({ basemap: { mode: 'chart', sharp: false, sharpFirst: true }, layers: { land: { on: false }, contours: { on: false }, structures: { on: false } } }));
   });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -130,7 +130,7 @@ if (!PART || PART === 'slow') {
   const s = await until(page, 8, 30000);
   ok(s.n[8] === 1, `slow server: the right picture replaces it by itself ${str(s)}`);
   await wait(1200);
-  ok(!(await page.locator('.chart-wait').isVisible()), 'and the note goes away');
+  ok(!(await page.locator('.chart-wait:not([hidden])').first().isVisible()), 'and the note goes away');
 
   // 3. the server drops out, then comes back
   mode = 'down'; await go(page, 9.4); await wait(2500);
