@@ -12,7 +12,7 @@
 import { GRID } from './hotspot-engine.js';
 import { rankRamps, pickDistinct, decodeSea, distNM } from './ramps-engine.js';
 import { CLOSE, whyFirst } from './close-calls.js';
-import { INLETS, pickedInlet, pickInlet, nearestInlet, shortInlet } from './inlets.js';
+import { INLETS, fromButtonHTML, pickedInlet, nearestInlet, shortInlet } from './inlets.js';
 import { bearingDeg, formatLatLon } from './geo.js';
 import { closedSeasonHTML } from './closed-seasons.js';
 
@@ -213,10 +213,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
         <button type="button" data-scope="near" aria-pressed="${scope === 'near'}">Near ${esc(shortInlet(start()))}</button>
         <button type="button" data-scope="state" aria-pressed="${scope === 'state'}">All of Florida</button>
       </div>
-      ${scope === 'near' ? `<label class="fk-from"><span>Leaving from</span><select data-rp-from>
-        <option value="">Nearest to the map</option>
-        ${INLETS.map((i) => `<option value="${esc(i.id)}"${pickedInlet()?.id === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}
-      </select></label>` : ''}
+      ${scope === 'near' ? `<div class="fk-from"><span>Leaving from</span>${fromButtonHTML('ramps-sheet', pickedInlet() ? '' : `Nearest: ${shortInlet(start())}`)}</div>` : ''}
       <input type="search" class="vw-name rp-search" placeholder="Search fish (cobia, grouper, tuna…)" value="${esc(query)}" aria-label="Search fish">
       <div class="rp-fishes">${now.map(chip).join('') || (query ? '' : '<span class="small muted">Loading fish…</span>')}</div>
       ${rest.length ? `<details class="more" data-rp-fold="fish"${query || folds.has('fish') ? ' open' : ''}><summary>${now.length ? 'More fish' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
@@ -337,11 +334,6 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
     const id = e.target.dataset?.rpFold;
     if (id) { if (e.target.open) folds.add(id); else folds.delete(id); }
   }, true);
-  sheet.addEventListener('change', (e) => {
-    if (!e.target.matches('[data-rp-from]')) return;
-    pickInlet(e.target.value);
-    if (fish) run(); else render();
-  });
   sheet.addEventListener('input', (e) => {
     if (!e.target.classList.contains('rp-search')) return;
     query = e.target.value;
@@ -351,7 +343,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
     inp.focus(); try { inp.setSelectionRange(pos, pos); } catch { /* */ }
   });
 
-  function open() { banner.hidden = true; render(); sheet.hidden = false; load().catch(() => {}); }
+  function open() { banner.hidden = true; render(); sheet.hidden = false; if (fish && scope === 'near' && from && from.id !== start().id) run(); else load().catch(() => {}); }
   function close() { sheet.hidden = true; }
   return { open, close, toggle() { sheet.hidden ? open() : close(); }, showTrip, clearMap, get result() { return result; } };
 }

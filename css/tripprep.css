@@ -116,6 +116,7 @@
 .dp-next .tp-btn { flex: 1; }
 .dp-tabs button:disabled { opacity: .45; cursor: default; }
 .tp-when .tp-field { flex: 1 1 8.5em; min-width: 0; }
+.tp-when .tp-fromrow { flex: 1 1 100%; } /* the names are long */
 .tp-h { margin: 14px 0 6px; font-size: 1.08rem; }
 .tp-boat summary small { display: block; font-weight: var(--weight-body); color: var(--text-2); }
 .tp-todos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }

@@ -11,6 +11,18 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+## 2026-12-27
+
+### 10:39 PM — Leaving from: switch your ramp, marina or inlet from the map ([#173](https://github.com/samhawkins29/hotspot-fishing-map/pull/173))
+
+- **What:** a **Leaving from** button at the top left of the map. Tap it, then tap a boat ramp, marina or inlet; your last five are one tap. Search finds them by name or town. 836 marinas are new, from the state's list.
+  Plan my trip, Fish to target now, Best ramp, Top spots, weather and tides all follow it, and the map moves to the new inlet. Plan my trip adds the run from your dock to the inlet. The three long drop-downs of inlets,
+  and the ramp drop-down under My boat, are gone.
+- **Why:** Samuel (Dec 27): "make it easier to toggle what dock you are leaving boat ramp marina inlet". The choice was buried in drop-downs of 44 inlets, and marinas were missing.
+- **Also fixed:** a ramp now goes with its nearest inlet by water. 57 ramps got the wrong one, and some got Matanzas Inlet, which is closed to boats.
+- **Moved:** the water temp label sits under the new button on a phone and an upright tablet.
+- **Not tested:** on a real phone or tablet. FWC last checked most marinas 2014 to 2018. Details: [LEAVING.md](docs/LEAVING.md).
+
 ## 2026-12-25
 
 ### 10:09 PM — White grunt scores lower and almaco jack higher off northeast Florida ([#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172))

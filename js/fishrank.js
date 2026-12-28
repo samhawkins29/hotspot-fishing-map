@@ -9,7 +9,7 @@
 //   onShow -> put the fish and the spot on the map (js/ramps.js showTrip)
 //
 // Scoring: rank() in js/hotspot-worker.js and js/fishrank-engine.js. See docs/SCORING.md.
-import { INLETS, pickedInlet, pickInlet, nearestInlet, shortInlet as short } from './inlets.js';
+import { fromButtonHTML, pickedInlet, nearestInlet, shortInlet as short } from './inlets.js';
 import { orderFish, watersOf, anglerOdds, SIDE_FISH } from './fishrank-engine.js';
 import { seasonPillHTML } from './hotspots.js';
 import { placeName } from './ramps.js';
@@ -25,7 +25,6 @@ let oddsJob = null;
 export const loadOdds = () => (oddsJob ||= fetch('data/angler-odds.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { oddsJob = null; return null; }));
 
 export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imageLine = () => '', onShow }) {
-  let from = pickedInlet()?.id || ''; // '' = nearest to the map
   let kind = 'all', more = false, details = false, about = false, busy = false, err = '', result = null, seq = 0;
 
   const sheet = document.createElement('section');
@@ -36,7 +35,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
   document.body.appendChild(sheet);
 
   const near = () => { const c = map.getCenter(); return nearestInlet(c.lat, c.lng); };
-  const inlet = () => INLETS.find((i) => i.id === from) || near();
+  const inlet = () => pickedInlet() || near();
 
   function row(r, n, next) {
     const hs = hotspots();
@@ -72,16 +71,13 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
   }
 
   function render() {
-    const auto = near(), scroll = sheet.scrollTop;
+    const scroll = sheet.scrollTop;
     const img = imageLine(), lim = reach();
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-fk-close aria-label="Close">✕</button>
       <h2>Fish to target now</h2>
       <help-note class="small muted vw-intro">Best scores first, from the season and today's water. Tap one to see its spot.</help-note>
-      <label class="fk-from"><span>Leaving from</span><select data-fk-from>
-        <option value="">Nearest: ${esc(short(auto))}</option>
-        ${INLETS.map((i) => `<option value="${esc(i.id)}"${from === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}
-      </select></label>
+      <div class="fk-from"><span>Leaving from</span>${fromButtonHTML('fishrank-sheet', pickedInlet() ? '' : `Nearest: ${short(near())}`)}</div>
       <div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>
       ${lim == null ? '' : `<p class="small muted">Only spots within ${Math.floor(lim)} nm: your boat's range out and back with a third kept in reserve. It leaves out wind, seas and current. Change it in Plan my trip.</p>`}
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
@@ -138,15 +134,8 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     if (r) { close(); onShow({ ...r, from: result.from }); }
   });
   sheet.addEventListener('toggle', (e) => { if ('fkAbout' in (e.target.dataset || {})) about = e.target.open; }, true);
-  sheet.addEventListener('change', (e) => {
-    if (!e.target.matches('[data-fk-from]')) return;
-    from = e.target.value;
-    pickInlet(from);
-    more = false;
-    run();
-  });
 
-  function open() { from = pickedInlet()?.id || ''; more = false; sheet.scrollTop = 0; sheet.hidden = false; run(); }
+  function open() { more = false; sheet.scrollTop = 0; sheet.hidden = false; run(); }
   function close() { sheet.hidden = true; }
   return { open, close, goodFrom, get result() { return result; } };
 }

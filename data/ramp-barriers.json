@@ -1,5 +1,5 @@
 {
- "note": "Places the ramp finder must not route a boat through, and inlets that need a warning. Blocked segments are drawn as land on the routing grid by tools/build_ramps.py. Add an entry only with a source.",
+ "note": "Places the ramp finder must not route a boat through, and inlets that need a warning. Blocked segments are drawn as land on the routing grid by tools/build_ramps.py. Open lines are real channels the water outline leaves out, drawn as water. Add an entry only with a source.",
  "blocked": [
   {
    "name": "Matanzas Inlet",
@@ -35,6 +35,84 @@
     ]
    ],
    "source": "https://www.offshoreblue.com/cruise/inlets-fl-east.php"
+  }
+ ],
+ "open": [
+  {
+   "name": "Canaveral Barge Canal",
+   "why": "A 12-foot channel from the Intracoastal Waterway through land cuts in Merritt Island, across Banana River and through Canaveral Lock to Port Canaveral. The water outline leaves out the land cuts, so runs from Titusville and Merritt Island went the long way around.",
+   "line": [
+    [
+     -80.722,
+     28.4085
+    ],
+    [
+     -80.683,
+     28.409
+    ]
+   ],
+   "source": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C12_WEB.pdf (Coast Pilot 4, chapter 12, paragraph 342)"
+  },
+  {
+   "name": "South Sound Creek, Key Largo",
+   "why": "A dredged channel leads from Hawk Channel through South Sound Creek into Largo Sound (Pennekamp park marina). The water outline breaks it in several places.",
+   "line": [
+    [
+     -80.4015,
+     25.1225
+    ],
+    [
+     -80.4015,
+     25.1175
+    ],
+    [
+     -80.4035,
+     25.1165
+    ],
+    [
+     -80.4045,
+     25.1125
+    ],
+    [
+     -80.4055,
+     25.1095
+    ],
+    [
+     -80.404,
+     25.1055
+    ]
+   ],
+   "source": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C11_WEB.pdf (Coast Pilot 4, chapter 11, paragraph 67)"
+  },
+  {
+   "name": "Marvin D. Adams Waterway, Key Largo",
+   "why": "A dredged channel from Blackwater Sound to Largo Sound under US-1; fixed spans with 14 ft clearance. The water outline breaks it at the highway.",
+   "line": [
+    [
+     -80.397,
+     25.145
+    ],
+    [
+     -80.394,
+     25.142
+    ]
+   ],
+   "source": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C11_WEB.pdf (Coast Pilot 4, chapter 11, paragraph 68)"
+  },
+  {
+   "name": "Port Largo canal, west end",
+   "why": "FWC lists the marinas at its west end (Marina Del Mar, Holiday Inn, Courtyard) on Hawk Channel; the water outline stops the canal short of them.",
+   "line": [
+    [
+     -80.4372,
+     25.0955
+    ],
+    [
+     -80.43,
+     25.0955
+    ]
+   ],
+   "source": "https://gis.myfwc.com/hosting/rest/services/Open_Data/Marinas_Florida/MapServer/6 (waterbody name of those marinas)"
   }
  ],
  "caution": [
