@@ -67,7 +67,7 @@
   <!-- Top right: settings gear and the position box. Tap the box to start GPS, then again for Save this spot, Follow me and Head in. -->
   <div id="top-right">
     <button id="btn-settings" class="gear-btn" aria-expanded="false" aria-controls="settings-menu" aria-haspopup="dialog" aria-label="Settings">⚙</button>
-    <button type="button" id="gps-readout" class="readout" aria-expanded="false" aria-controls="here-menu" aria-haspopup="dialog">GPS off · tap to start</button>
+    <button type="button" id="gps-readout" class="readout is-off" aria-expanded="false" aria-controls="here-menu" aria-haspopup="dialog">GPS off · tap to start</button>
   </div>
 
   <!-- Opens from the position box while GPS is on: what you need where the boat is. Follow me lives in Tools; this row presses that one. -->
@@ -135,6 +135,7 @@
     <p class="tm-head">On this device</p>
     <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span><span class="tm-txt">GPS position<help-note>Shows your boat on the map</help-note></span></button>
     <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span><span class="tm-txt">Keep screen on<help-note>Uses more battery</help-note></span></button>
+    <button id="btn-zoom" class="tm-item" aria-pressed="false" data-kw="plus minus zoom buttons"><span class="tm-ico">＋</span><span class="tm-txt">Zoom buttons<help-note>Or pinch, or double tap the map</help-note></span></button>
     <button id="btn-notes" class="tm-item" aria-pressed="true" data-kw="help hints explain tooltip exclamation notes"><span class="tm-ico">📝</span><span class="tm-txt">Helpful notes<small>Off hides them and leaves a ! you can tap</small></span></button>
     <p class="tm-head">About</p>
     <button id="btn-safety" class="tm-item"><span class="tm-ico">⚠</span><span class="tm-txt">Safety note<small>Fishing aid only. Not for navigation.</small></span></button>
@@ -153,6 +154,7 @@
     <button id="me-views" class="tm-item"><span class="tm-ico">▦</span><span class="tm-txt">My map views<help-note>Save the map the way you like it</help-note></span></button>
     <div id="gpx-slot" class="tm-gpx"></div>
     <p class="tm-head">This app</p>
+    <button id="me-settings" class="tm-item" data-kw="gear options night day sunlight text gps"><span class="tm-ico">⚙</span><span class="tm-txt">Settings<help-note>Day or night look, screen, safety note</help-note></span></button>
     <button id="me-pins" class="tm-item"><span class="tm-ico">＋</span><span class="tm-txt">Pin buttons to the bar<help-note>Your favorites, one tap away</help-note></span></button>
     <button id="me-install" class="tm-item"><span class="tm-ico">📲</span><span class="tm-txt">Install the app<help-note>Own icon, full screen, keeps saved maps</help-note></span></button>
     <p id="me-info" class="tm-hint"></p>

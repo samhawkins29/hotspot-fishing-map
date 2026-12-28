@@ -49,15 +49,13 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 /* Settings opens from the gear at the top; under the position box, so that stays in sight */
 :root[data-layout="phone"] body :is(#_, #settings-menu) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 8px); }
 /* the spot card leaves the spot in sight */
-:root[data-layout="phone"] body :is(#_, #info-sheet) { max-height: min(60vh, 100% - var(--bottom-h) - var(--top-h) - 8px); }
+:root[data-layout="phone"] body :is(#_, #info-sheet) { max-height: min(42vh, 100% - var(--bottom-h) - var(--top-h) - 8px); }
+:root[data-layout="phone"] body :is(#_, #info-sheet.is-tall) { max-height: min(76vh, 100% - var(--bottom-h) - var(--top-h) - 8px); }
 :root[data-layout="phone"] .rail-top { flex: 4 1 0; }
 :root[data-layout="phone"] .rail-top .rail-btn:not(.rail-pin) { min-width: 52px; }
 :root[data-layout="phone"] .rail-me { flex: 1 1 0; max-width: none; min-width: 48px; }
 :root[data-layout="phone"] .rail-top .rail-pin { flex: 1 0 60px; }
 
-/* Top spots and the trolling route line up as one stack */
-:root[data-layout="phone"] :is(#top-card, #route-card) { left: 8px; right: 8px; width: auto; }
-:root[data-layout="phone"] #top-card.is-hidden { right: auto; }
 /* one short title line for the route: Line settings is a row inside the card, and so is refresh while it is folded */
 :root[data-layout^="phone"] :is(#route-card .rt-gear, #route-card:has(.rt-toggle[aria-expanded="false"]) .rt-refresh) { display: none; }
 :root[data-layout^="phone"] .rt-title { font-size: .95rem; }
@@ -68,6 +66,102 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 /* one thing at a time: nothing shows around the edges of an open sheet */
 :root[data-layout^="phone"] body.any-sheet :is(#top-card, #route-card) { visibility: hidden; }
 :root[data-layout="phone"] .rt-title { flex-flow: row wrap; gap: 0 8px; align-items: baseline; }
+
+/* ---- Phone held upright: the map first (js/phone-screen.js; docs/UI-CHECK.md, "The phone screen") ---- */
+#dock, #find-me, .grip, #me-settings, #btn-zoom { display: none; }
+:root[data-layout="phone"] :is(#me-settings, #btn-zoom) { display: flex; }
+:root[data-layout="phone"] #btn-settings { display: none; } /* Settings is a row in Me */
+
+/* one bar across the top: Leaving from on the left, your position on the right while GPS is on */
+:root[data-layout="phone"] #top-right {
+  top: 0; left: 0; right: 0; max-width: none; min-height: calc(48px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top);
+  justify-content: flex-end; background: var(--surface); border-bottom: var(--border-w) solid var(--border); box-shadow: var(--shadow-1);
+}
+:root[data-layout="phone"] body .from-btn:not(#_) {
+  z-index: 6; top: env(safe-area-inset-top); left: 0; width: 100%; max-width: none; min-height: 48px; padding: 2px 14px;
+  flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+:root[data-layout="phone"] .from-btn small { flex: none; }
+:root[data-layout="phone"] .from-btn b { min-width: 0; }
+:root[data-layout="phone"] body:has(#gps-readout:not(.is-off)) .from-btn:not(#_) { width: calc(100% - 14.6em); padding-right: 0; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; }
+:root[data-layout="phone"] .readout { padding: 3px 12px; min-height: 48px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text); max-width: 100%; }
+:root[data-layout="phone"] .readout.is-off { display: none; }
+/* speed, heading and depth first: the numbers you read while running. The position goes under them, on one line */
+:root[data-layout="phone"] .readout:has(.ro-pos) { display: grid; grid-template-columns: auto auto; gap: 0 8px; justify-content: end; align-content: center; }
+:root[data-layout="phone"] .readout .ro-nav { grid-row: 1; grid-column: 1 / -1; font-size: 1rem; font-weight: 800; opacity: 1; }
+:root[data-layout="phone"] .readout .ro-pos { font-size: .8rem; font-weight: 600; color: var(--text-2); }
+:root[data-layout="phone"] .readout .ro-danger { grid-column: 1 / -1; white-space: normal; }
+
+/* a phone with its text turned up: Leaving from gets a line of its own over the numbers */
+@media (max-width: 21.25em) and (orientation: portrait) {
+  :root[data-layout="phone"] body:has(#gps-readout:not(.is-off)):not(.goto-on, .mob-on) #top-right { padding-top: calc(48px + env(safe-area-inset-top)); }
+  :root[data-layout="phone"] body:has(#gps-readout:not(.is-off)) .from-btn:not(#_) { width: 100%; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; }
+  :root[data-layout="phone"] .sat-badge:not(.is-open) { top: calc(var(--top-h) + 6px) !important; }
+}
+/* the map's own corners: no zoom buttons unless you want them (Settings), a scale without a box, a quiet (i) */
+:root[data-layout="phone"] body:not(.zoom-on) .maplibregl-ctrl-top-right { display: none; }
+:root[data-layout="phone"] .maplibregl-ctrl-top-right { top: auto; bottom: calc(var(--bottom-h) + var(--dock-h, 0px) + 68px); }
+:root[data-layout="phone"] :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right) { bottom: calc(var(--bottom-h) + var(--dock-h, 0px)); }
+:root[data-layout="phone"] .maplibregl-ctrl-scale { background: none; border-width: 0 2px 2px; font-size: 12px; font-weight: 700; line-height: 1.2; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); margin: 0 0 8px 10px; }
+:root[data-layout="phone"] .maplibregl-ctrl-bottom-right { right: auto; left: 0; bottom: calc(var(--bottom-h) + var(--dock-h, 0px) + 22px); }
+:root[data-layout="phone"] .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { background: none; opacity: .6; }
+
+/* the chart on its way: a thin line under the top bar (its words stay for screen readers). Every other note about the chart keeps its words */
+:root[data-layout="phone"] body .chart-wait.is-loading:not(#_) { left: 0 !important; right: 0; top: max(var(--top-h), var(--goto-b, 0px)) !important; width: auto; max-width: none !important; transform: none; height: 4px; padding: 0; overflow: hidden; border: 0; border-radius: 0; box-shadow: none; background: var(--accent-soft); color: transparent; font-size: 1px; }
+.chart-wait.is-loading::after { content: ''; position: absolute; inset: 0 60% 0 0; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .chart-wait.is-loading::after { animation: chart-line 1.4s ease-in-out infinite alternate; } }
+@keyframes chart-line { to { transform: translateX(150%); } }
+
+/* find me and follow */
+:root[data-layout="phone"] #find-me {
+  position: absolute; z-index: 4; right: calc(10px + env(safe-area-inset-right)); bottom: calc(var(--bottom-h) + var(--dock-h, 0px) + 12px); display: grid; place-items: center;
+  width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--surface); color: var(--link); box-shadow: var(--shadow-2); cursor: pointer;
+}
+:root[data-layout="phone"] #find-me[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+#find-me .ico { width: 26px; height: 26px; }
+:root[data-layout="phone"] body:is(.any-sheet, .spot-open, .mob-on) #find-me { display: none; }
+:root[data-layout="phone"] body:has(:is(#top-card, #route-card):not([hidden], .is-folded)) #find-me { display: none; }
+
+/* the fish and the route: one line that is part of the bottom bar */
+:root[data-layout="phone"] #dock:not([hidden]) {
+  position: absolute; z-index: 6; left: 0; right: 0; bottom: var(--bottom-h); display: flex; background: var(--surface); color: var(--text);
+  border-top: var(--border-w) solid var(--border); border-bottom: var(--border-w) solid var(--border);
+}
+:root[data-layout="phone"] body:is(.any-sheet, .spot-open, .mob-on) #dock:not(#_) { display: none; }
+/* one list open and nothing to switch to: its own title and X do the job of the line */
+:root[data-layout="phone"] body:has(#top-card:not([hidden], .is-folded)) #dock:not(.is-two, #_), :root[data-layout="phone"] body:has(#route-card:not([hidden], .is-folded)) #dock:not(.is-two, #_) { display: none; }
+.dock-half { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 4px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#dock.is-two .dock-half:first-child { flex-grow: 1.7; }
+.dock-half + .dock-half { border-left: var(--border-w) solid var(--border); }
+.dock-half[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent-soft-fg); }
+.dock-half::after { content: '\25B4'; flex: none; color: var(--muted); }
+.dock-half[aria-expanded="true"]::after { content: '\25BE'; }
+.dock-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+.dock-txt b { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 1rem; white-space: nowrap; }
+@media (max-width: 21.25em) { #dock.is-two .dock-txt .hs-season, #dock.is-two .dock-half::after { display: none; } }
+@media (max-height: 640px) { :root[data-layout="phone"] body.goto-on #find-me { right: calc(5.4rem + 20px); } } /* clear of the red button on a short screen */
+.dock-txt small { font-size: .85rem; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-closed { padding: 0 8px; border-radius: 99px; background: var(--danger); color: var(--danger-fg); font-style: normal; font-size: .8rem; }
+
+/* their lists open on that line, edge to edge, and give the map back when you fold them */
+:root[data-layout="phone"] :is(#top-card, #route-card) {
+  left: 0; right: 0; width: auto; bottom: calc(var(--bottom-h) + var(--dock-h, 0px)); max-height: 48%; border-width: var(--border-w) 0 0; border-radius: 16px 16px 0 0; padding: 4px 10px;
+}
+:root[data-layout="phone"] :is(#top-card, #route-card).is-folded { display: none; }
+/* so do the day's weather line and the other notes along the bottom */
+:root[data-layout="phone"] .vw-toast { left: 0; right: 0; width: auto; max-width: none; transform: none; bottom: calc(var(--bottom-h) + var(--dock-h, 0px)); border-radius: 0; }
+:root[data-layout="phone"] .onw-toast { bottom: calc(var(--bottom-h) + var(--dock-h, 0px) + 12px); }
+
+/* on the way to a spot: the numbers you steer by join the top bar */
+:root[data-layout="phone"] body .onw-bar:not(#_) { top: var(--top-h); left: 0; right: 0; border-width: 0 0 3px; border-radius: 0; padding: 4px 12px; }
+:root[data-layout="phone"] #mob-quick { right: 10px; top: calc(max(var(--top-h), var(--goto-b, 0px)) + 10px); }
+:root[data-layout="phone"] body:has(#mob-quick:not([hidden])) .sat-badge:not(.is-open) { max-width: calc(100% - 5rem - 30px); }
+:root[data-layout="phone"] .sat-short { white-space: nowrap; }
+:root[data-layout="phone"] .sat-badge.is-open { top: calc(var(--top-h) + 6px); }
+
+/* the spot card opens low, and grows when you read on or tap its handle */
+:root[data-layout="phone"] #info-sheet .grip { display: block; position: sticky; top: -14px; z-index: 2; width: 100%; height: 22px; margin: -14px 0 0; border: 0; background: var(--panel); cursor: pointer; }
+.grip::before { content: ''; display: block; width: 40px; height: 5px; margin: auto; border-radius: 99px; background: var(--border-strong); }
 
 /* ---- Phone on its side: panels down the left from top to bottom, the spot card down the right, the map between ---- */
 :root[data-layout="phone-side"] body :is(#_, .sheet, .panel, .tools-menu) {

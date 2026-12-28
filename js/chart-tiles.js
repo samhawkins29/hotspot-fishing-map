@@ -110,6 +110,7 @@ export function initChartRetry(map, tileURL, source = 'chart') {
  * cards at the bottom. Also for the sharp chart's note (js/chart-sharp.js).
  */
 export function placeNote(wait) {
+  wait.classList.toggle('is-loading', wait.textContent === 'Chart loading…'); // a phone draws this one as a thin line (css/layouts.css)
   let y = 0;
   for (const el of document.querySelectorAll('.onw-bar, .measure-box, .sat-badge')) {
     const r = el.getBoundingClientRect();

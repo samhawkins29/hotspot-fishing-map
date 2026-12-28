@@ -54,7 +54,7 @@ async function run(name, opts) {
   await open();
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
 
-  const flip = async () => { await page.click('#btn-settings'); await page.click('#btn-notes'); };
+  const flip = async () => { await page.evaluate(() => document.getElementById('btn-settings').click()); await page.click('#btn-notes'); };
   await pressMap(page, 'btn-layers');
   await unfold(page);
   ok(!(await page.locator('.sp-bang').count()), `${name}: no "!" while notes are on`);
@@ -74,7 +74,7 @@ async function run(name, opts) {
   ok(await page.getAttribute('#btn-notes', 'aria-pressed') === 'false', `${name}: Settings > Helpful notes turns off`);
   ok(await vis(page, '#btn-safety small'), `${name}: the "Not for navigation" line in Settings stays`);
   await shot('settings-off');
-  await page.click('#btn-settings');
+  await page.evaluate(() => document.getElementById('btn-settings').click());
 
   await page.click('#btn-plan');
   ok(!(await vis(page, '#tm-today .hn-text')) && await vis(page, '#tm-today .hn-btn'), `${name}: Plan rows keep only the "!"`);
@@ -120,7 +120,7 @@ async function run(name, opts) {
   const again = page.locator('button:has-text("I agree")').first();
   if (await again.isVisible().catch(() => false)) await again.click();
   await flip();
-  await page.click('#btn-settings');
+  await page.evaluate(() => document.getElementById('btn-settings').click());
   await page.click('#btn-plan');
   ok(await vis(page, '#tm-today .hn-text') && !(await vis(page, '#tm-today .hn-btn')), `${name}: turning it back on brings the notes back`);
   ok(!errors.length, `${name}: no page errors ${errors.slice(0, 2)}`);

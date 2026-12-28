@@ -119,6 +119,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/theme-boot.js`: opens in the right look with no flash
 - `js/map-theme.js`: map colors for each look
 - `js/layout-boot.js`: picks the arrangement for this screen (phone, phone on its side, tablet, desktop) before the page draws
+- `js/phone-screen.js`: phone held upright: the fish and route line on the bottom bar, Find me, the spot card's handle
 - `js/map-tabs.js`: phones: one Map button with three tabs for Layers, Views and Maps
 - `js/sun.js`: is it night here, for Auto Night
 - `js/safety.js`: the "I agree" note

@@ -1,4 +1,5 @@
 // Best-practice checks for the screens (docs/UI-CHECK.md): node dev/ui-check.mjs   Needs Playwright.
+import { openTop } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -142,6 +143,7 @@ async function clear(browser, w, h) {
   const page = await open(browser, w, h, { mobile: true });
   await page.click('.safety-ok'); await press(page, 'btn-gps');
   await press(page, 'btn-search'); await page.fill('#search-input', 'wahoo'); await page.locator('.srch-go').first().click();
+  await openTop(page);
   await page.waitForFunction(() => document.querySelector('.ts-close')?.getClientRects().length, null, { timeout: 40000 });
   await page.waitForTimeout(1200);
   const look = () => page.evaluate(() => {

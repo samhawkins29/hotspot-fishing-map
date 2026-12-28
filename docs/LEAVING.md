@@ -2,7 +2,7 @@
 
 Samuel (Dec 27, 2026): "We need to make it easier to toggle what dock you are leaving boat ramp marina inlet."
 
-The button at the **top left of the map** says where the trip starts. Tap it to switch to another boat ramp, marina or inlet. The last
+The button at the **top left of the map** says where the trip starts. On a phone it is the bar across the top. Tap it to switch to another boat ramp, marina or inlet. The last
 five places are at the top as one-tap buttons. The same list opens from **Leaving from** in Plan my trip, Fish to target now and Best ramp.
 
 Code: `js/leaving.js` (button, list), `js/inlets.js` (the choice). Data: `data/launches.json`, built by `tools/build_launches.py`.
