@@ -119,6 +119,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Sheepshead live on hard, barnacle-covered structure: oyster bars, seawalls, pilings, docks and rocks. In late winter and early spring they school up nearshore over rocks, reefs and markers to spawn, then spread back into bays, creeks and canals. Almost none of this has hard numbers behind it.
 
+### Checked on survey nets (Dec 28, 2026)
+- Tested on FWC survey nets, not put on the inshore catch map: the map found them again in later nets, but fits photographed catches clearly worse: anglers catch them on docks and bridges, where nets don't work. Inshore spots top out at 84. Big Bend bays, November: better (season 0.6 to 0.95), in both NOAA interviews and FWC nets. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Around oyster bars, seawalls and tidal creeks [fwc_tampa; fwc_shp].
 - Late winter-early spring: gather nearshore over rocks, artificial reefs and navigation markers [fwc_tampa; fwc_shp].
@@ -254,6 +257,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Ma
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF max depth 60 -> 120 ft, so offshore reef sheepshead show. Why: on 18% of NOAA SERFS reef videos off Florida, 2% or less elsewhere (Bacheler 2019).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.6, May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4; BIGBEND Apr 0.65, Jun 0.4, Jul 0.4; ECF Apr 0.7, Jun 0.45, Jul 0.45, Aug 0.4, Sep 0.4; NE Apr 0.75, May 0.45, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.45, Nov 0.9; PAN May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179) **(PR open, not live yet)**: Tested on FWC survey nets, not put on the inshore catch map: the map found them again in later nets, but fits photographed catches clearly worse: anglers catch them on docks and bridges, where nets don't work. Inshore spots top out at 84. Big Bend bays, November: better (season 0.6 to 0.95), in both NOAA interviews and FWC nets.
 
 ## Where the data lives
 

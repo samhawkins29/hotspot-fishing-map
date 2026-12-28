@@ -143,6 +143,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 - Food web, 2026-12-23: Crabs, small fish and shrimp. (West Indies stomachs.) Follows its food? The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. [docs/FOOD-WEB.md]
 
+### Checked on survey nets (Dec 28, 2026)
+- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.55 (0.5 = coin flip); the best-scored fifth of a bay caught 1.5 times the usual (was 1.1). Southwest bays, November to April: a little slower (season 0.9 to 0.72-0.79), in both NOAA interviews and FWC nets. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Coastal waters near structure: reefs, mangroves and seagrass. No depth is given [fwc_gs]. Juveniles live in creeks, mangroves and grass beds. Adults live nearshore or offshore on coral or rocky reefs [fwc_keys].
 - SE US video: substrate highly significant. A southern, shallower species (31% deviance explained) [bacheler2016].
@@ -271,6 +274,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.30 -> 0.45; southeast 0.52 -> 0.45, back to 0.63 with survey catches.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jan 0.65, Nov 0.55, Dec 0.6; NE May 0.5, Jun 0.55, Nov 0.45; PAN Nov 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179) **(PR open, not live yet)**: Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.55 (0.5 = coin flip); the best-scored fifth of a bay caught 1.5 times the usual (was 1.1). Southwest bays, November to April: a little slower (season 0.9 to 0.72-0.79), in both NOAA interviews and FWC nets.
 
 ## Where the data lives
 

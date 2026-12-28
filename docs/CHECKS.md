@@ -44,6 +44,7 @@ Run when: a score, season or depth changed. This is the "real catches" half of t
 | `dev/reef-survey-check.mjs` | Reef fish spots against survey catches held back from the score. |
 | `dev/survey-history-check.mjs` | Survey catches in the score, tested on years it never saw. |
 | `dev/gulf-stations-check.mjs` | Gulf camera catches in the score, on stations it never saw. |
+| `dev/inshore-catch-check.mjs` | Inshore scores against FWC nets from 2015 to 2023, with a catch map made only from earlier nets. |
 | `dev/swordfish-catch-check.mjs` | Swordfish score against longline catches it never saw. |
 | `dev/yellowfin-catch-check.mjs` | Yellowfin color off Canaveral against longline catches it never saw. |
 

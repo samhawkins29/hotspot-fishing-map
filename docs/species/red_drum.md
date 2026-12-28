@@ -136,6 +136,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Redfish live statewide in shallow estuaries on grass, oyster bars, marsh and mangrove edges and docks, and drop into deeper channels in the hottest and coldest weeks. Big adults leave the estuary to spawn near passes and nearshore from late summer to fall, with the best-documented aggregations between Tampa Bay and Charlotte Harbor.
 
+### Checked on survey nets (Dec 28, 2026)
+- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Inshore near grass beds, oyster bars and dock pilings; deeper channels in the warmest and coolest months [fwc_tampa].
 - Juveniles use marsh, seagrass, oyster reef and tidal creeks and favor where seagrass meets sand. Juveniles in winter use river channels 30-49 ft (9-15 m) deep. Subadults (about 8 in / 200 mm) move to the surf and inlets. Adults use the surf, artificial reefs, hard bottom, tide rips and river plumes; Essential Fish Habitat runs out to 164 ft (50 m) [asmfc_rd].
@@ -268,6 +271,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed depth, why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 72/72 before, 72/72 after).
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Cold-kill level 37.4F (3C) for winter-acclimated fish. Why: Procarione & King 1993.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jul 0.8, Aug 0.8; NE Dec 1; PAN Mar 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179) **(PR open, not live yet)**: Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0).
 
 ## Where the data lives
 

@@ -69,7 +69,7 @@ export async function initHotspots(map, opts = {}) {
   const base = opts.base || 'data/';
   // the water data takes the longest, so it is asked for first; nothing below waits for it until a score is wanted
   const firstInputs = readInputs();
-  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules, salt, waters, best] = await Promise.all([
+  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules, salt, waters, best, inshoreSurvey] = await Promise.all([
     readTwice(base + 'hotspot-rules.json', (r) => r.json()),
     opts.structures || readTwice(base + 'structures.json', (r) => r.json()),
     loadDepthGrid(base), // the copy js/depth.js already reads for tapped depths
@@ -92,7 +92,9 @@ export async function initHotspots(map, opts = {}) {
     // bay and beach fish that aren't caught far offshore: optional, without it they score out there on depth alone
     readTwice(base + 'fish-waters.json', (r) => r.json()).catch(() => null),
     readTwice(base + 'fish-best-water.json', (r) => r.json()).catch(() => null), // which side of the state line boats catch each fish on
+    readTwice(base + 'inshore-survey.json', (r) => r.json()).catch(() => null), // where FWC nets caught each inshore fish
   ]);
+  if (inshoreRules && inshoreSurvey) inshoreRules.survey = inshoreSurvey;
   if (salt) rules.salt = salt;
   if (waters) rules.waters = waters;
   if (best) rules.bestWater = best;

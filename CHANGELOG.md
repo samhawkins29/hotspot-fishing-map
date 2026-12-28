@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Pending merge — Inshore spots now follow where FWC's nets found the fish ([#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179))
+
+- **What, in the bays:** for seatrout, redfish, black drum, snook, both flounders, permit, pompano, mangrove snapper and ladyfish, the score now also counts where FWC survey nets caught fish of 10 inches or
+  more, 1996 to 2023. The card says how that water did. Places no net worked near, and the other six inshore fish, top out at 84.
+- **What, by month:** seatrout in northeast bays are slower June to September, mangrove snapper in southwest bays a little slower November to April, sheepshead in Big Bend bays better in November.
+- **Why:** Samuel (Dec 28, voice): "We need to get all of that information and use that ... For all species." The first test on real inshore catches showed the old score picked water inside a bay no better than a coin flip.
+- **Tested:** on 13,950 nets from 2015 to 2023 with a map made only from earlier nets, the best-scored fifth of a bay caught 1.2 to 1.9 times the usual (was 1.0 to 1.3). A second reader repeated it from the raw data.
+  Not tested: hook and line by exact spot, bridges, channels and inlets, a real phone or tablet, on the water.
+
 ## 2026-12-28
 
 ### 3:08 PM — Troll back toward the inlet: the far end of the line first ([#178](https://github.com/samhawkins29/hotspot-fishing-map/pull/178))

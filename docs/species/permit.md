@@ -104,6 +104,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Permit split their time between inshore flats, channels and holes and offshore wrecks and reefs. From spring through summer the big fish gather on wrecks and reefs in 33-100 ft to spawn, especially in the Keys and southeast Florida. They are cold-sensitive.
 
+### Checked on survey nets (Dec 28, 2026)
+- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Adults: offshore wrecks, oil platforms and artificial reefs; inshore grass and sand flats, deep channels and holes [fwc_permit].
 - Spawning over reefs 33-100 ft deep [fwc_permit].
@@ -231,6 +234,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; s
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 31/36 before, 36/36 after).
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning adds March. Why: Brownscombe 2023 Keys telemetry (FIU/BTT/FWRI).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179) **(PR open, not live yet)**: Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3).
 
 ## Where the data lives
 

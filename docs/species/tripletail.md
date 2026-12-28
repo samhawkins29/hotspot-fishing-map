@@ -108,6 +108,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Tripletail hang under floating and standing objects such as buoys, channel markers, crab-trap floats and debris. In Florida they are mostly a spring-to-fall fish, and most stay within about 20 nm of where they were tagged. The number of floating objects matters more than water temperature.
 
+### Checked on survey nets (Dec 28, 2026)
+- Tested on FWC survey nets, not put on the inshore catch map: only 105 long nets had one of 10 inches or more, too few. Inshore spots top out at 84. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Bays and estuaries out to offshore waters [fwc_tt]. The app's 3-40 ft core is an estimate.
 
@@ -225,6 +228,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 1
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.4, May 0.4, Jun 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): ECF season: Jan 0.3 -> 0.7, Feb 0.3 -> 0.6, Mar 0.3 -> 0.7, Apr 0.8 -> 0.6, May 0.8 -> 0.5, Jun 0.8 -> 0.5, Jul 0.8 -> 0.5, Aug 0.8 -> 0.5, Sep 0.8 -> 0.5, Oct 0.8 -> 0.65, Dec 0.3 -> 0.8. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179) **(PR open, not live yet)**: Tested on FWC survey nets, not put on the inshore catch map: only 105 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 
 ## Where the data lives
 

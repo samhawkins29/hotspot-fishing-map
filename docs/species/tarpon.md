@@ -129,6 +129,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Tarpon winter from south of Fort Lauderdale through the Keys and Everglades, gather in the Keys and Florida Bay in April as water reaches about 79°F, and spread north up both coasts as that warm water moves north. Look at passes, bridges, harbors and beaches; Boca Grande Pass and the Keys bridges are the classic spring-summer spots.
 
+### Checked on survey nets (Dec 28, 2026)
+- Tested on FWC survey nets, not put on the inshore catch map: only 238 long nets had one of 10 inches or more, too few. Inshore spots top out at 84. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Mostly inshore near bridges, pilings, rock walls, harbors and flats [fwc_tampa].
 - No depth-use figures were found in the part of the tagging paper that was read [luo2019]. The app's 0-120 ft band (best 3-25 ft) is an estimate.
@@ -268,6 +271,7 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, depth, why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 41/42 before, 50/50 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_min 75.2->71.6F, max 93.2->95.0F (Nov-Apr 20-26C, max 35C); spawning May-Sep -> Apr-Jul, slope 100-200 m S of Keys and W of Boca Grande (luo2019, replacing press release um_tarpon2020).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Mar 0.6; SW Mar 0.4, Nov 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179) **(PR open, not live yet)**: Tested on FWC survey nets, not put on the inshore catch map: only 238 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 
 ## Where the data lives
 

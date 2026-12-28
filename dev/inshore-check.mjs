@@ -39,8 +39,12 @@ export function viewBounds(lon, lat, z, width = 1280, height = 800) {
 }
 
 /** initInshore with a stubbed map (no drawing), file fetch, fixed SST (°F or NaN), tides and clock. */
-export async function inshoreHarness({ sstF = NaN, tides = null, now = null, selected = ['red_drum'], month = 12, modInputs = null } = {}) {
+export async function inshoreHarness({ sstF = NaN, tides = null, now = null, selected = ['red_drum'], month = 12, modInputs = null, survey } = {}) {
   installFileFetch();
+  if (survey !== undefined) { // another catch map than the app's, or null for none (tools/inshore_catch_2026_12)
+    const files = globalThis.fetch;
+    globalThis.fetch = async (u) => (String(u).endsWith('inshore-survey.json') ? { ok: true, status: 200, json: async () => survey } : files(u));
+  }
   // zoom 0 = layer hidden, so the app's own scheduled redraws (which need a canvas) do nothing here;
   // set view.zoom >= 9 only around explainAt / update calls that stop before drawing
   const view = { lon: -81.5, lat: 30.4, zoom: 0, width: 1280, height: 800 };
