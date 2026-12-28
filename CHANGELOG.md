@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — The map always comes up, also when NOAA's chart server is down ([#174](https://github.com/samhawkins29/hotspot-fishing-map/pull/174))
+## 2026-12-27
+
+### 10:40 PM — The map always comes up, also when NOAA's chart server is down ([#174](https://github.com/samhawkins29/hotspot-fishing-map/pull/174))
 
 - **What:** The app now opens on the **Sharp chart**, which comes from our own site. If you pick the NOAA chart and it isn't there after 5 seconds, the Sharp chart takes over by itself and says so. It works the
   other way too: with no signal, a spot you only saved with the NOAA chart shows that one. Everybody is moved to the Sharp chart once; **Map > Maps > NOAA chart** switches back and stays that way.
