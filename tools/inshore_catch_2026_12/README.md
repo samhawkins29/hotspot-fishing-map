@@ -33,6 +33,10 @@ Changed only where interviews in three blocks of years and nets in both halves d
 - Mangrove snapper, southwest, November-April: a little slower (0.9 to 0.72-0.79).
 - Sheepshead, Big Bend, November: better (0.6 to 0.95).
 
+**Second look, not used to set anything:** one Amelia Island guide's public trip log, 245 dated days, 2010-2019 (The Anglers Mark, our grade C). Seatrout were caught on 63 of
+82 days in June-August (77%), 139 of 151 in the other months but September (92%), and 12 of 12 in September. So it backs the slower summer, but not the slower September,
+which rests on the interviews and nets. One guide, and blank days are rarely published.
+
 ## Independent check
 A second reader wrote their own tests from the raw data. The gain held for all ten fish; ignoring nets within 2 km, nine of ten still gained, some by half as much. They found bridges got worse, thin spots counted in full, and weak month changes. All fixed here.
 
