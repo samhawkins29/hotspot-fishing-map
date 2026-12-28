@@ -273,9 +273,11 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   function spotHTML(id, s, moves) {
     const others = (rows?.get(id)?.spots || []).map((o, n) => ({ o, n })).filter(({ o }) => distNM(o.lat, o.lon, s.lat, s.lon) > 0.5);
     const line = route()?.plan;
-    const lineBtn = !trolled(id) || s.line ? '' : line?.points?.length > 1 && route().showing
+    // a line already in the day stays as it was; the one on the map is offered again once it is another line or runs the other way
+    const same = s.line && line?.points?.length > 1 && distNM(line.points[0].lat, line.points[0].lon, s.lat, s.lon) < 0.1 && distNM(line.points.at(-1).lat, line.points.at(-1).lon, s.line.outLat, s.line.outLon) < 0.1;
+    const lineBtn = !trolled(id) || same ? '' : line?.points?.length > 1 && route().showing
       ? `<button type="button" class="tp-btn" data-dp-line="${esc(id)}">Use the trolling line on the map (${nm(line.totalNm)})</button>`
-      : drawLine ? `<button type="button" class="tp-btn" data-dp-draw="${esc(id)}">Draw a trolling line here</button>` : '';
+      : drawLine && !s.line ? `<button type="button" class="tp-btn" data-dp-draw="${esc(id)}">Draw a trolling line here</button>` : '';
     return `<p><b>Why here:</b> ${esc(whyHTML(id, s))}</p>
       <help-note class="small muted">You get the best score in reach. Spots within ${CLOSE} points are about equal, so there the shorter run goes first. The score is how well the water suits the fish, not a promise of a bite. Spots use the season on your date and the newest satellite water on this device, so look again the day before.</help-note>
       ${seeMore(`spot-${id}`, 'Change this stop', `${moves}

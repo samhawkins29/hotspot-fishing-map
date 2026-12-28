@@ -7,6 +7,7 @@
 // Checks: every waypoint (stops, S-turns, TURN points) in 120-300 ft, every leg sampled every 0.01 nm
 // at 110 ft or deeper, S-turns drawn when picked, at least one hot spot stop, nothing in the Bahamas
 // boxes, at least 2 stops, stops in one direction (no doubling back), length inside the limit, and
+// the first stop the end farthest from the inlet ("Go first to" turns it around), and
 // dead-end inlets either fall back to an inlet that reaches deep water or say so.
 // Options: --verbose (one line per view)
 import { readFileSync } from 'node:fs';
@@ -301,6 +302,23 @@ for (const [id, v, mode] of [...Object.entries(dead).map(([k, b]) => [k, b, k]),
     gps = { lat, lon };
     const r = await run(makeRoute({}), NE);
     say(r.plan?.startName === from, `GPS on ${where}: from ${r.plan?.startName}`);
+  }
+  // farthest first, the switch, and GPS on the way back: the line must not turn around under you
+  {
+    gps = null;
+    const seq = (p) => p.points.filter((q) => q.kind !== 'turn').map((q) => `${q.lon.toFixed(3)},${q.lat.toFixed(3)}`).join(' '), far = (await run(makeRoute({}), NE)).plan, near = (await run(makeRoute({ far: false }), NE)).plan;
+    const staug = INLETS.find((i) => i.id === 'staug'), a = far.points[0], z = far.points.at(-1);
+    say(distNm(staug, a) > distNm(staug, z), `goes to the far end first: stops ${far.points.map((q) => distNm(staug, q).toFixed(1)).join(', ')} nm out`);
+    say(seq(near) === seq(far).split(' ').reverse().join(' '), 'Near end: the same stops the other way around');
+    for (const [where, p] of [['at the far end', a], ['halfway back', far.points[far.points.length >> 1]], ['at the last stop', z]]) {
+      gps = { lat: p.lat, lon: p.lon };
+      const g = (await run(makeRoute({}), NE)).plan;
+      say(g.startName === 'My position' && distNm(g.points[0], a) < 0.1, `GPS ${where}: the far stop is still number 1`);
+    }
+    gps = null;
+    const s1 = (await run(makeRoute({ sturns: true }), NE)).plan, st = (n) => s1.points.filter((q) => q.kind === 's' && q.stop === n);
+    const next = s1.points.find((q) => q.stop === 2), one = st(1);
+    say(one.length && distNm(one.at(-1), next) < distNm(one[0], next), 'S-turns at the far stop end toward the next stop');
   }
   gps = null;
   // a start set in the old Line settings gives way to the place you pick now
