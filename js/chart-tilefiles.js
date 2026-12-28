@@ -20,8 +20,8 @@ let index = null, zones = null, latest = null, asking = null;
 const open = new Map(); // file name -> promise of { head, at, buf }
 
 const abs = (f) => new URL(DIR + f, document.baseURI).href;
-async function get(f, signal) {
-  const res = await fetch(abs(f), { signal });
+async function get(f, { ms = 180000, priority = 'high', cache } = {}) { // never wait for ever, also on a first visit, before sw.js is there to give up
+  const res = await fetch(abs(f), { signal: AbortSignal.timeout?.(ms), priority, ...(cache && { cache }) }); // on screen: before the reefs, depths and rules that load behind it
   if (!res.ok) throw new Error(`${f}: ${res.status}`);
   return res;
 }
@@ -31,13 +31,14 @@ async function gunzip(bytes) {
 
 /** The list of files: { made, newest, zones: [file, bytes], files: { '8-70-104': [hash, bytes, 1 = close-ups inside] } }. */
 export function chartIndex() {
-  index ||= get('index.json').then((r) => r.json()).then((i) => (latest = i)).catch((e) => { index = null; throw e; });
+  // force-cache: sw.js gives the saved list at once, so a weak signal doesn't hold up a saved chart. js/chart-sharp.js then asks for a newer one
+  index ||= get('index.json', { ms: 20000, cache: 'force-cache' }).then((r) => r.json()).then((i) => (latest = i)).catch((e) => { index = null; throw e; });
   return index;
 }
 export const latestIndex = () => latest;
 /** The chart is rebuilt weekly and the old files go: an app left open needs the new list. Asks at most once a minute. */
 export function refreshIndex() {
-  asking ||= get('index.json').then((r) => r.json()).then((i) => {
+  asking ||= get('index.json', { ms: 20000, cache: 'no-cache', priority: 'low' }).then((r) => r.json()).then((i) => {
     if (JSON.stringify(i) !== JSON.stringify(latest)) { latest = i; index = Promise.resolve(i); zones = null; }
   }).catch(() => {}).finally(() => setTimeout(() => { asking = null; }, 60000));
   return asking;
@@ -72,8 +73,8 @@ function openFile(name) {
   if (p) { open.delete(name); open.set(name, p); return p; } // most recently used last
   return keepOpen(name, wholeFile(name));
 }
-async function wholeFile(name) {
-  const res = await get(name), older = res.headers.has('X-Older-Chart'), buf = await res.arrayBuffer();
+async function wholeFile(name, priority) {
+  const res = await get(name, { priority }), older = res.headers.has('X-Older-Chart'), buf = await res.arrayBuffer();
   try { return await unpack(buf, older); } catch (e) { // not a chart file, such as a wifi login page: don't let it stay saved
     if (globalThis.caches) for (const c of await caches.keys()) if (/^(sharp|area)-/.test(c)) await (await caches.open(c)).delete(abs(name));
     throw e;
@@ -97,7 +98,7 @@ let wanted = [], round = 0;
 /** One request for blocks a to b (b not included). Resolves to the bytes, or null when the whole file came instead (now in open). */
 async function askBlocks(name, bytes, a, b) {
   const from = a * BLOCK, to = Math.min(b * BLOCK, bytes);
-  const res = await fetch(abs(name), { headers: { Range: `bytes=${from}-${to - 1}` }, signal: AbortSignal.timeout?.(PIECE_WAIT_MS) });
+  const res = await fetch(abs(name), { headers: { Range: `bytes=${from}-${to - 1}` }, signal: AbortSignal.timeout?.(PIECE_WAIT_MS), priority: 'high' });
   if (res.status === 200) { // it is saved on this device (or only the one from before a chart update), or the server doesn't do pieces
     const older = res.headers.has('X-Older-Chart'), buf = await res.arrayBuffer();
     if (!older && buf.byteLength !== bytes) throw new BadPiece(name);
@@ -187,7 +188,7 @@ async function fill() {
     if (busy || navigator.onLine === false) break;
     if (!Object.entries(latest.files).some(([n, [hash]]) => name === `${n}.${hash}.bin`)) { rest.delete(name); continue; } // replaced by a chart update
     // not through openFile(): new tiles would have to wait for all of it
-    const f = await wholeFile(name).catch(() => null);
+    const f = await wholeFile(name, 'low').catch(() => null);
     if (f && !f.older) { keepOpen(name, Promise.resolve(f)); rest.delete(name); parts.delete(name); continue; }
     failed = true; // no signal, or only the one from before a chart update: ask again
     rest.set(name, rest.get(name) + 1);

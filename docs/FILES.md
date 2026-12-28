@@ -13,6 +13,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/app.js`: starts everything; the map, the Layers list, tap-to-read
 - `js/map-ready.js`: adds layers without waiting for the NOAA chart
 - `js/chart-tiles.js`: chart picture size, asks again for missing pieces, never stretches one
+- `js/chart-backup.js`: when the chart you picked doesn't come, the other one stands in
 - `js/chart-sharp.js`: the sharp chart, on and off and taps ([SHARP-CHART.md](SHARP-CHART.md))
 - `js/chart-draw.js`: how the sharp chart looks
 - `js/chart-tilefiles.js`: where its tiles come from

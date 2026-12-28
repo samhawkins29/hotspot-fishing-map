@@ -121,6 +121,7 @@ they should be, blurry, with a seam at the edge of the wider piece. Now:
 - **Asked for again without a freeze** (Dec 25). After `refreshTiles` MapLibre calls a failed piece `expired` and draws it as if it had its picture,
   which crashed every frame until the picture came. `ask()` in js/chart-tiles.js sets it back to `loading`. Test: `--part retry`. The sharp
   chart is not made of pictures and does not have this.
+- **Still not there after 5 seconds: the sharp chart stands in** (Dec 28). See [SHARP-CHART.md](SHARP-CHART.md#when-the-chart-you-picked-doesnt-come).
 - **No stretched pictures** (Samuel, Dec 24). A piece from a wider zoom is never blown up to fill a hole (`neverStretch`).
   Until the right piece comes you see plain land and water drawn from the app's own shoreline (`chart-under`), with depth
   lines and reefs on top, and "Chart loading…" at the top, clear of the fish cards and the Man overboard button, after 1.5 s. Offline it says "Chart not saved for this spot

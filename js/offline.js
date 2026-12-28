@@ -201,6 +201,8 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
       await poolRun(todo, async (u) => { await satSaving; if (!force) await calm(); if (await fetchOK(u)) ok++; }, { parallel: 3 });
       await satSaving;
       if (depths.length && ok === todo.length) await pruneDepths(depths);
+      // the sharp chart's list of files: on a first visit it was read before sw.js was there to save it
+      if (missing('data/chart/index.json')) await fetchOK('data/chart/index.json');
       await updateAreas();
       await pruneSat(getManifest());
       return { tried: sat.tried + todo.length, ok: sat.ok + ok };

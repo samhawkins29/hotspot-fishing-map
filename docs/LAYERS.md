@@ -5,7 +5,7 @@ simple for everybody." Every layer keeps its own switch. The app takes care of w
 
 ## Calm when it opens
 
-Samuel (Dec 24, 2026): "make sure we're not losing our simplicity." The app opens on the NOAA chart with three things on
+Samuel (Dec 24, 2026): "make sure we're not losing our simplicity." The app opens on the sharp chart with three things on
 it: depth lines, reefs and wrecks, and your own waypoints. Water temperature, breaks, the Gulf Stream and everything else
 are one tap away, off until you want them. What you turn on stays on the next time.
 
