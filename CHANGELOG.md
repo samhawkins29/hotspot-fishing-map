@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### The phone screen: the map first ([#175](https://github.com/samhawkins29/hotspot-fishing-map/pull/175))
+## 2026-12-28
+
+### 1:25 AM — The phone screen: the map first ([#175](https://github.com/samhawkins29/hotspot-fishing-map/pull/175))
 
 - **What:** on a phone held upright, the boxes are off the map. One slim bar across the top has **Leaving from** and, with GPS on, your speed, heading, depth and position. The fish and the trolling route are one line on
   the bottom bar: tap to open the list, tap again to get the map back. A spot's card opens lower and grows when you pull it up. One round button finds you and follows the boat. **Settings** is in **Me**, and the zoom buttons
