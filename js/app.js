@@ -44,7 +44,7 @@ import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { initPhoneScreen } from './phone-screen.js';
 import { initLeaving } from './leaving.js';
-import { INLETS, nearInlets, pickedInlet, pickInlet, startBox, wayIn } from './inlets.js';
+import { INLETS, nearInlets, pickedInlet, outAtSea, pickInlet, startBox, wayIn } from './inlets.js';
 import { initResume } from './resume.js';
 import { brg3 } from './goto.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
@@ -599,7 +599,8 @@ map.on('load', async () => {
         const all = spots.map((s) => ({ ...s, depth: depthAt(s.lon, s.lat) })).filter((s) => s.score != null || s.depth > 0), at = all[0] || mid, { region, month } = hotspots.seasonAt(at.lon, at.lat);
         return region ? fishWater?.waterNote({ id, area: region, month, spots: all }) : null;
       },
-      startFrom: () => ({ me: watchId !== null ? myPosition : null, inlet: pickedInlet() }),
+      // from where you are, except at home or at the dock with a place picked
+      startFrom: () => ({ me: watchId !== null && (atSea || !pickedInlet()) ? myPosition : null, inlet: pickedInlet() }),
       onPick: (lon, lat, name) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
         showInfo({ lon, lat, name });
@@ -1374,7 +1375,7 @@ const piers = initPiers({
 const leaving = initLeaving({
   map, getMe: () => (watchId !== null ? myPosition : null), openSheet: openTrip, toast: (t) => onWater.toast(t), onBestRamp: () => $('#tm-ramps').click(),
   box: () => (window.innerHeight > window.innerWidth ? START_BOUNDS_UPRIGHT : START_BOUNDS),
-  backTo: { 'trip-sheet': () => openTrip({ open: () => tripPrep.open({ tab: 'fish' }) }), 'fishrank-sheet': () => openTrip(fishRank), 'ramps-sheet': () => $('#tm-ramps').click() },
+  backTo: { 'trip-sheet': () => openTrip({ open: () => tripPrep.open({ tab: 'fish' }) }), 'fishrank-sheet': () => openTrip(fishRank), 'ramps-sheet': () => $('#tm-ramps').click(), 'route-card': () => route?.unfold() },
 });
 function openPier(id) { openTrip({ open: () => piers.open(id) }); }
 tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, offline, install, leaving];
@@ -1826,6 +1827,7 @@ function initCatchLogUI() {
 // Live GPS
 // ---------------------------------------------------------------------------
 let watchId = null;
+let atSea = false; // GPS shows the boat outside the inlets (js/inlets.js)
 let follow = false;
 let followStartedGPS = false; // Follow me turned GPS on, so turning Follow me off turns it back off
 let lastFix = null;      // {lon, lat, t}
@@ -1914,7 +1916,7 @@ function startGPS() {
 }
 function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-  watchId = null;
+  watchId = null; atSea = false;
   topSpots?.startChanged(); // runs from your inlet again
   $('#btn-gps').setAttribute('aria-pressed', 'false');
   $('#gps-readout').textContent = 'GPS off · tap to start';
@@ -1954,7 +1956,8 @@ function onFix(pos) {
   const first = !myPosition || startFix;
   startFix = false;
   myPosition = { lon, lat, acc: accuracy, t: now };
-  if (first) topSpots?.startChanged(); // runs from where you are
+  const out = outAtSea(myPosition, depthAt(lon, lat));
+  if (first || out !== atSea) { atSea = out; topSpots?.startChanged(); } // runs from where you are, once you are out
 
   const props = showHdg !== null ? { heading: showHdg } : {};
   map.getSource('me')?.setData({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: [lon, lat] } });

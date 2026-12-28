@@ -16,7 +16,7 @@
 // where and when, what to do if overdue). Privacy: nothing leaves the device unless you send it.
 import { formatLatLon } from './geo.js';
 import { placeName } from './ramps.js';
-import { INLETS, DEFAULT_INLET } from './inlets.js';
+import { INLETS, DEFAULT_INLET, pickedInlet } from './inlets.js';
 import { distNM } from './ramps-engine.js';
 
 const STORE = 'hotspot.floatplan.v1';
@@ -101,9 +101,9 @@ export function describeWhere({ route, center }) {
   if (route?.points?.length >= 2) {
     const pts = route.points;
     const first = pts[0], last = pts[pts.length - 1];
-    const lines = [`Trolling line ${placeName(first)}${route.totalNm ? `, about ${Math.round(route.totalNm)} nm long` : ''}, ${pts.length} stops:`];
+    const lines = [`Trolling line ${placeName(first, route.leave ? pickedInlet() : null)}${route.totalNm ? `, about ${Math.round(route.totalNm)} nm long` : ''}, ${pts.length} stops:`];
     for (const p of pts) lines.push(`- ${p.name ? `${p.name}: ` : ''}${formatLatLon(p.lat, p.lon)}`);
-    if (route.runIn?.from) lines.push(`Running out from ${route.runIn.from}.`);
+    if (route.runIn?.from) lines.push(route.leave ? `Leaving from ${route.leave.name}, running out from ${route.leave.inlet}.` : `Running out from ${route.runIn.from}.`);
     return { where: lines.join('\n'), near: last };
   }
   if (center) return { where: `Fishing around ${formatLatLon(center.lat, center.lon)} (${placeName(center)}).`, near: center };
