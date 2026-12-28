@@ -342,7 +342,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       ${picking ? '' : planner.shortRunHTML(fitsRun())}
       ${picking ? '' : leftOutHTML()}
       ${trip.auto ? '' : '<button type="button" class="dp-link" data-tp-pick>Pick good fish for me</button>'}
-      <p class="small muted tp-hint">Tap to add or take off, up to ${MAX_FISH}. <span class="tp-dot tp-dot-peak"></span> peak <span class="tp-dot tp-dot-fair"></span> fair <span class="tp-dot tp-dot-off"></span> slow this month here.</p>
+      <p class="small muted tp-hint">Tap to add or take off, up to ${MAX_FISH}. <span class="tp-dot tp-dot-peak"></span> peak <span class="tp-dot tp-dot-fair"></span> fair <span class="tp-dot tp-dot-slow"></span> slow this month here.</p>
       <div class="rp-fishes">${now.map(chip).join('') || '<span class="small muted">No other fish of this kind are around here this month. Look under "More fish".</span>'}</div>
       ${rest.length ? `<details class="more" data-tp-fold="more"${isOpen('more') ? ' open' : ''}><summary>More fish (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
       <button type="button" class="dp-link" data-tp-rank>See every fish ranked for today</button>

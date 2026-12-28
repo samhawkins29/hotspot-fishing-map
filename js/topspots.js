@@ -13,7 +13,7 @@ import { whenReady } from './map-ready.js';
 import { GRID, SEASON_GATE } from './hotspot-engine.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { INLETS, nearestInlet } from './inlets.js';
-import { byCloseCall, CLOSE, whyFirst } from './close-calls.js';
+import { byCloseCall, CLOSE, EVEN, whyFirst } from './close-calls.js';
 import { TOP_SCORE, PRIME } from './score-scale.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 import { moreHTML } from './more.js';
@@ -230,7 +230,10 @@ export function initTopSpots(map, opts) {
   // Say why each spot goes before the next one, and which one has the highest score when that isn't the first.
   function why(list) {
     const best = list.reduce((a, b) => (b.peak > a.peak ? b : a), list[0]), first = list[0];
-    list.forEach((z, k) => { if (list[k + 1]) z.why = `Ahead of the next one: ${whyFirst({ ...z, score: z.peak }, { ...list[k + 1], score: list[k + 1].peak })}`; });
+    list.forEach((z, k) => { 
+      const n = list[k + 1], w = n && whyFirst({ ...z, score: z.peak }, { ...n, score: n.peak });
+      if (w) z.why = w === EVEN ? 'About even with the next one' : `Ahead of the next one: ${w}`;
+    });
     if (!first || first.peak === best.peak || !(first.run < Infinity)) return;
     const nm = Math.round(best.run - first.run);
     first.why = `${best.peak - first.peak} point${best.peak - first.peak === 1 ? '' : 's'} under the best, ${nm < Infinity ? `${nm} nm closer` : 'much closer'}`;
@@ -324,7 +327,8 @@ export function initTopSpots(map, opts) {
     const pills = busy ? [] : shown.map(season), same = pills.length && pills.every((p) => p === pills[0]);
     const sub = same && pills[0] ? pills[0] : shown.length && !busy ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
     const c1 = map.getCenter(), first = shown[0];
-    line = { title, badge: same ? pills[0] : '', closed: !!opts.closedNote?.(hotspots.selected, c1.lng, c1.lat),
+    const special = opts.specialNote?.(hotspots.selected, first?.lon ?? c1.lng, first?.lat ?? c1.lat) || [];
+    line = { title, badge: special.length ? '<i class="hs-season ts-special">Special rules</i>' : same ? pills[0] : '', closed: !!opts.closedNote?.(hotspots.selected, c1.lng, c1.lat),
       text: busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1: ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
     let rest = '', h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}" aria-label="Top spots: ${esc(title)}"><b>${esc(title)}</b>${sub.startsWith('<') ? sub : `<small>${sub}</small>`}</button>
       ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
@@ -335,6 +339,7 @@ export function initTopSpots(map, opts) {
       const c0 = map.getCenter();
       const closed = opts.closedNote?.(hotspots.selected, c0.lng, c0.lat);
       if (closed) h += `<p class="ts-note ts-closed">${esc(closed)}</p>`;
+      if (special.length) h += `<p class="ts-note ts-special">${esc(special.join(', '))}: special rules. Check FWC and NOAA before you keep one. Tap a spot to read them.</p>`;
       if (busy) h += '<p class="ts-note ts-finding" role="status">Finding spots…</p>';
       else if (!shown.length && hint) { /* the zoom-in hint says it all */ }
       else if (!shown.length) {
@@ -362,6 +367,8 @@ export function initTopSpots(map, opts) {
         if (past && !moved()) h += pastHTML(`The best here is ${best}.`);
         else if (wrong && !moved()) h += wrongHTML();
         else if (best < 75) h += `<p class="ts-note ts-slow">${best < 60 ? 'Slow here right now: the best in view is only fair water.' : 'Nothing very good in view right now. These are the best of it.'}</p>`;
+        // a higher number further down reads as a mistake: say why it is there
+        if (shown.some((z, i) => i && z.peak > shown[i - 1].peak)) h += `<p class="ts-note">Up to ${CLOSE} points apart is a tie: shorter run first.</p>`;
         h += `<ol class="ts-list">${first.map(row).join('')}</ol>`;
         if (first.length < shown.length) rest = `<ol class="ts-list">${shown.slice(first.length).map(row).join('')}</ol>`;
       }
@@ -376,6 +383,7 @@ export function initTopSpots(map, opts) {
         <p class="ts-note">${moved() ? 'This list is for where the map was.' : `Best spots for this view. Scores within ${CLOSE} points are about equal, so the shorter run goes first.`} Tap one to go there.</p>
         ${whys.length ? `<ul class="ts-whys">${whys.map((z) => `<li><b>${z.n}.</b> ${esc(z.why)}</li>`).join('')}</ul>` : ''}`, { open: moreOpen, cls: 'ts-more' });
     }
+    if (open && opts.clearFish) h += `<button type="button" class="dp-link ts-clear">Take ${esc(fishNames.length === 1 ? title.toLowerCase() : 'these fish')} off the map</button>`;
     cardEl.innerHTML = h;
   }
 
@@ -387,6 +395,7 @@ export function initTopSpots(map, opts) {
     if (e.target.closest('.ts-close')) { if (phone()) { open = false; renderCard(); } else setHidden(true); return; }
     if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
     if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
+    if (e.target.closest('.ts-clear')) { opts.clearFish(); return; }
     if (e.target.closest('.ts-again')) { refreshNow(); return; }
     if (e.target.closest('.ts-go')) {
       const p = past;

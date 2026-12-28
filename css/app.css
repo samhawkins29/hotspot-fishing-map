@@ -137,7 +137,6 @@ body.tap-beside #info-sheet {
 .tm-more summary { display: flex; align-items: center; gap: 8px; min-height: var(--touch); padding: 0 10px; font-weight: var(--weight-strong); color: var(--link); cursor: pointer; }
 .tm-more summary::after { content: '▾'; }
 .tm-more[open] summary::after { content: '▴'; }
-.tm-title .close-btn { width: var(--touch-sm); height: var(--touch-sm); min-width: 0; min-height: 0; }
 /* the map scale starts right of the bar, not under it */
 .maplibregl-ctrl-bottom-left { left: var(--rail-w); }
 #measure-slot, #maps-extra { display: contents; }
@@ -275,7 +274,7 @@ body.tap-beside #info-sheet {
 .rp-fishes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .rp-fish { padding: 0 12px; font-weight: var(--weight-body); }
 .rp-more { margin-bottom: 8px; }
-.rp-more summary { min-height: var(--touch); display: flex; align-items: center; cursor: pointer; font-weight: var(--weight-strong); }
+.rp-more summary { list-style: none; min-height: var(--touch); display: flex; align-items: center; cursor: pointer; font-weight: var(--weight-strong); }
 .rp-results h3 { margin: 14px 0 6px; }
 .rp-top { padding: 10px 48px 10px 12px; border-left: 5px solid var(--info-line); background: var(--info-bg); border-radius: var(--radius); }
 .rp-card { border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
@@ -350,9 +349,9 @@ body.sheet-open .rp-banner { display: none; }
   display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: var(--touch-sm); padding: 4px 12px; cursor: pointer; list-style: none;
   border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); color: var(--link); font-size: 1rem; font-weight: 700; line-height: 1.25;
 }
-.more > summary::-webkit-details-marker { display: none; }
-.more > summary::after { content: ''; flex: none; width: .5em; height: .5em; margin: -.25em 4px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.more[open] > summary::after { margin-top: .25em; transform: rotate(-135deg); }
+:is(.more, .rp-more, .off-more, .gd-sec) > summary::-webkit-details-marker { display: none; }
+:is(.more, .rp-more, .off-more, .gd-sec) > summary::after { content: ''; flex: none; width: .5em; height: .5em; margin: -.25em 4px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:is(.more, .rp-more, .off-more, .gd-sec)[open] > summary::after { margin-top: .25em; transform: rotate(-135deg); }
 .more > summary:focus-visible { outline: none; box-shadow: var(--focus); }
 /* straight on the card (a reef with no fish picked) it looks like the card's other rows */
 .sc-fish > .more-sub > summary { padding: 4px 12px; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); color: var(--link); }

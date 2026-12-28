@@ -63,7 +63,7 @@
   min-height: var(--sp-chip); padding: 0 14px; border: var(--border-w) solid var(--border-strong); border-radius: 99px;
   background: transparent; color: inherit; font: inherit; font-size: 1.05rem; cursor: pointer;
 }
-.sp-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.sp-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); font-weight: 700; }
 .sp-empty { color: var(--muted); padding: 6px 2px; }
 
 

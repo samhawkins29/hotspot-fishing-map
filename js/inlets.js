@@ -109,9 +109,10 @@ export function waterOff(i, [[w, s], [e, n]]) {
   if (i.lon < -81.6) return [[i.lon - (e - m.lon), i.lat - H / 2], [i.lon + (m.lon - w), i.lat + H / 2]];
   return [[i.lon + (w - m.lon), i.lat - H / 2], [i.lon + (e - m.lon), i.lat + H / 2]];
 }
-export function nearestInlet(lat, lon) {
+/** The inlet closest to a point. Matanzas is closed to boats (docs/LEAVING.md), so no trip starts there unless you pick it yourself: any = count it too. */
+export function nearestInlet(lat, lon, { any = false } = {}) {
   let best = INLETS[0], bd = Infinity;
-  for (const it of INLETS) { const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
+  for (const it of INLETS) { if (it.id === 'matanzas' && !any) continue; const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
   return best;
 }
 /**
@@ -133,7 +134,7 @@ export function wayIn(at, picked) {
  */
 export function outAtSea(me, depth) {
   if (!me || depth == null) return false;
-  const i = nearestInlet(me.lat, me.lon), kx = 60 * Math.cos(i.lat * Math.PI / 180);
+  const i = nearestInlet(me.lat, me.lon, { any: true }), kx = 60 * Math.cos(i.lat * Math.PI / 180);
   // which way the open water is: the same three coasts as waterOff()
   const out = i.lon < -84 || i.lat < 25.2 ? (i.lat - me.lat) * 60 : i.lon < -81.6 ? (i.lon - me.lon) * kx : (me.lon - i.lon) * kx;
   return out > 1;

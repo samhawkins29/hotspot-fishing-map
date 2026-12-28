@@ -30,7 +30,7 @@
 
 /* ---- alarm / man overboard banner: along the bottom, above the sheets ---- */
 .onw-alarm {
-  position: absolute; z-index: 10; left: calc(var(--rail-w) + 8px); right: 8px; bottom: calc(var(--bottom-h) + 8px);
+  position: absolute; z-index: 10; left: calc(var(--rail-w) + 8px); right: calc(8px + env(safe-area-inset-right)); bottom: calc(var(--bottom-h) + 8px);
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px;
   background: var(--danger); color: var(--danger-fg); border-radius: var(--radius); box-shadow: var(--shadow-2);
 }

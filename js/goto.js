@@ -181,7 +181,18 @@ export function initGoTo(ctx) {
     document.dispatchEvent(new CustomEvent('gotostart')); // js/cards.js folds Top spots
     bar.hidden = false;
     render();
+    if (!opts.restore && kind !== 'mob') requestAnimationFrame(() => requestAnimationFrame(showWay)); // once the bar has its place
     return true;
+  }
+  /** Where you are and where you are going, both on the map, clear of the bars. While Follow me is on, the map stays with the boat. */
+  function showWay() {
+    if (!target || ctx.following?.()) return;
+    const cs = getComputedStyle(document.documentElement), px = (v) => parseFloat(cs.getPropertyValue(v)) || 0, me = ctx.getMyPosition(), barB = bar.getBoundingClientRect().bottom; // measured here: --goto-b can be a moment behind
+    const wide = window.innerWidth >= 700, padding = { top: Math.max(px('--top-h'), barB) + 30, bottom: px('--bottom-h') + px('--dock-h') + 40, left: px('--rail-w') + 30, right: wide ? 130 : 100 };
+    if (padding.top + padding.bottom > window.innerHeight - 60) { padding.top = barB + 10; padding.bottom = 10; } // a phone on its side
+    const at = [target.lon, target.lat];
+    if (!me) { map.easeTo({ center: at, offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2], duration: 600 }); return; }
+    map.fitBounds([[Math.min(at[0], me.lon), Math.min(at[1], me.lat)], [Math.max(at[0], me.lon), Math.max(at[1], me.lat)]], { padding, maxZoom: Math.max(map.getZoom(), 12), duration: 800 });
   }
   function stop() {
     if (!target) return;

@@ -91,7 +91,11 @@ const STEPS = {
   },
   mac: {
     title: 'Mac (Chrome, Edge or Safari)',
-    steps: ['<b>Chrome or Edge</b>: click the install icon at the right end of the address bar, then <b>Install</b>.', '<b>Safari</b> (macOS Sonoma or newer): <b>File</b> → <b>Add to Dock</b>.'],
+    // Safari can wipe a site's saved data after 7 days of use without a visit, and the Dock app starts with none of it (webkit.org/blog/10218, support.apple.com/104996)
+    safari: { steps: ['In Safari (macOS Sonoma or newer), click <b>File</b> → <b>Add to Dock</b>.', 'Open <b>Hotspot</b> from the Dock.'],
+      note: 'Always use the Dock icon: Safari can erase spots and maps saved in a tab after 7 days unused. The Dock app starts empty, so if you already saved spots, save them as a GPX file first (Me → My spots) and load that file in the Dock app.' },
+    steps: ['Click the install icon at the right end of the address bar, then <b>Install</b>.', 'No icon? <b>Chrome</b>: <b>⋮</b> menu → <b>Cast, save, and share</b> → <b>Install page as app</b>. <b>Edge</b>: <b>…</b> menu → <b>Apps</b> → <b>Install this site as an app</b>.', 'Open <b>Hotspot Fishing Map</b> from the Dock or the Applications folder.'],
+    note: 'Safari works too (macOS Sonoma or newer): <b>File</b> → <b>Add to Dock</b>.',
   },
   computer: {
     title: 'Chromebook or Linux (Chrome)',
@@ -101,7 +105,8 @@ const STEPS = {
 const ORDER = ['android', 'ios', 'windows', 'mac', 'computer'];
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const stepsHTML = (k) => `<ol class="inst-steps">${STEPS[k].steps.map((s) => `<li>${s}</li>`).join('')}</ol>${STEPS[k].note ? `<p class="small muted">${STEPS[k].note}</p>` : ''}`;
+const macSafari = () => /Macintosh/.test(navigator.userAgent) && /Version\/[\d.]+ Safari/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+const stepsHTML = (k0, s = k0 === 'mac' && macSafari() ? STEPS.mac.safari : STEPS[k0]) => `<ol class="inst-steps">${s.steps.map((s) => `<li>${s}</li>`).join('')}</ol>${s.note ? `<p class="small muted">${s.note}</p>` : ''}`;
 
 export function initInstall({ beforeOpen = () => {} } = {}) {
   const device = detectDevice();
@@ -128,7 +133,7 @@ export function initInstall({ beforeOpen = () => {} } = {}) {
     sheet.innerHTML = `<button type="button" class="close-btn" data-inst-close aria-label="Close">✕</button>
       <h3>Install the app</h3>
       ${done
-        ? `<p class="off-done" role="status">Installed ✓ ${justInstalled || (relatedInstalled && !standaloneMQ?.matches) ? 'Open it from its icon on your home screen or Start menu.' : 'You\'re using the installed app.'}</p>`
+        ? `<p class="off-done" role="status">Installed ✓ ${justInstalled || (relatedInstalled && !standaloneMQ?.matches) ? `Open it from its icon ${device === 'mac' ? 'in the Dock or the Applications folder' : device === 'windows' ? 'in the Start menu' : 'on your home screen'}.` : 'You\'re using the installed app.'}</p>`
         : `<help-note class="small muted">Installed, the app opens from its own icon, full screen, and keeps its saved maps for no-signal days. It's free and has no app store wait. Already installed? Open it from its icon instead of the browser.</help-note>`}
       ${canTap ? '<button type="button" class="off-btn off-btn-go" data-inst-go>📲 Install on this device</button><help-note class="small muted">One tap. Your browser asks you to confirm.</help-note>' : ''}
       ${wrongBrowser ? `<p class="warn">This browser can't install apps here. Open this page in ${device === 'ios' ? '<b>Safari</b>' : '<b>Chrome</b> or <b>Edge</b>'} and try again.</p>` : ''}

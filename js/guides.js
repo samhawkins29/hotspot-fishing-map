@@ -7,6 +7,7 @@
 //
 // initGuides({ beforeOpen }) -> { open(id?), close(), toggle() }
 // openGuide(id) opens one guide from anywhere (trip prep rundowns link here).
+import { iconFor, iconSVG } from './icons.js';
 import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
 import { loadPremium, buildView } from './rig-premium.js';
@@ -139,7 +140,7 @@ export function guideHTML(g, ctx) {
   const secs = g.sections.map((s, i) => `<details class="gd-sec" id="gd-${esc(g.id)}-${esc(s.id)}"${i === 0 || ctx.open?.has(s.id) ? ' open' : ''} data-gd-sec="${esc(s.id)}">
       <summary>${esc(s.title)}</summary><div class="gd-sec-body">${blocksHTML(s.blocks, ctx)}</div></details>`).join('');
   return `<article class="gd-doc">
-    <h2 class="gd-title">${g.icon ? `<span aria-hidden="true">${esc(g.icon)}</span> ` : ''}${esc(g.title)}</h2>
+    <h2 class="gd-title">${esc(g.title)}</h2>
     ${g.summary ? `<p class="gd-sum">${txt(g.summary)}</p>` : ''}
     <nav class="gd-toc" aria-label="Jump to">${toc}</nav>
     ${secs}
@@ -169,7 +170,7 @@ export function initGuides({ beforeOpen } = {}) {
       const idx = await loadIndex();
       if (current) return;
       sheet.querySelector('.gd-cards').innerHTML = idx.guides.map((g) => `<button type="button" class="gd-card" data-gd-open="${esc(g.id)}">
-          <span class="gd-card-ico" aria-hidden="true">${esc(g.icon || '📘')}</span><span class="gd-card-txt"><b>${esc(g.title)}</b><small>${esc(g.summary || '')}</small></span></button>`).join('');
+          <span class="gd-card-ico" aria-hidden="true">${iconSVG(iconFor(g.icon) || 'book')}</span><span class="gd-card-txt"><b>${esc(g.title)}</b><small>${esc(g.summary || '')}</small></span></button>`).join('');
     } catch {
       sheet.querySelector('.gd-cards').textContent = 'Guides could not load. Open the app once with signal so they are saved for offline.';
     }

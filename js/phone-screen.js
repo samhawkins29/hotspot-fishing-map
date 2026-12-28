@@ -74,7 +74,18 @@ export function initPhoneScreen({ topSpots, route, findMe }) {
     if (!v) card.scrollTop = 0;
   };
   card.prepend(grip);
-  grip.addEventListener('click', () => tall(!card.classList.contains('is-tall')));
+  // pull it up to read on, down to make it low again, down once more to close it; a plain tap switches between the two
+  let from = null, dragged = false;
+  grip.addEventListener('pointerdown', (e) => { from = e.clientY; dragged = false; try { grip.setPointerCapture(e.pointerId); } catch { /* gone already */ } });
+  grip.addEventListener('pointerup', (e) => {
+    const d = from === null ? 0 : e.clientY - from;
+    from = null;
+    if (Math.abs(d) < 20) return;
+    dragged = true;
+    if (d < 0) { tall(true); card.scrollTop = 0; } else if (card.classList.contains('is-tall')) tall(false); else card.querySelector(':scope > .close-btn')?.click();
+  });
+  grip.addEventListener('pointercancel', () => { from = null; });
+  grip.addEventListener('click', () => { if (dragged) { dragged = false; return; } tall(!card.classList.contains('is-tall')); });
   card.addEventListener('scroll', () => { if (card.scrollTop > 12 && !card.classList.contains('is-tall')) tall(true); }, { passive: true });
   new MutationObserver(() => { if (card.hidden) tall(false); }).observe(card, { attributes: true, attributeFilter: ['hidden'] });
   tall(false);

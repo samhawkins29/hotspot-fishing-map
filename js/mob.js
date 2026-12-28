@@ -214,7 +214,8 @@ export function initMOB(ctx, goTo) {
         <p class="small muted">Radius: about twice your anchor line out. You set the spot where the boat sits, and the boat can swing all the way round to the other side of the anchor. GPS wanders 15 to 30 ft, so don't go much under 100 ft.</p>
         <button type="button" class="wide-btn onw-go-btn" data-act="anchor-set" ${me ? '' : 'disabled'}>⚓ Set anchor here</button>
         ${me ? '' : '<p class="small">Waiting for GPS… (GPS turns on when you open this.)</p>'}`}
-      <p class="warn">Keep the screen on and the app open: a web app loses GPS when the screen sleeps or you switch apps. The screen stays on while the alarm runs. Plug in the tablet; this uses battery.</p>
+      <p class="warn">Keep the screen on and the app open: a web app loses GPS when the screen sleeps or you switch apps. The screen stays on while the alarm runs. Plug in this device; it uses battery.</p>
+      <p class="warn wake-no">This device did not let the app keep the screen on. Set its own screen timeout (Auto-Lock) to Never while you are anchored.</p>
       <p class="small muted">Fishing aid only. Not for navigation. Don't rely on it alone overnight.</p>`;
   }
   function anchorNowText() {

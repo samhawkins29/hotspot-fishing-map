@@ -41,9 +41,10 @@
 
 /* Start note: the answer is always in sight, without scrolling to find it */
 .safety-more { margin: 6px 0; }
-/* in em, so with very large text it scrolls with the rest instead of covering it */
-@media (min-height: 32em) { .safety-end { position: sticky; bottom: -18px; } }
-.safety-end { margin: 0 -18px -18px; padding: 2px 18px 18px; background: var(--panel); }
+/* also on a phone on its side and with large text; only with next to no height does it scroll with the rest */
+@media (min-height: 13em) { .safety-end { position: sticky; bottom: -18px; } }
+.safety-end { margin: 0 -18px -18px; padding: 2px 18px 18px; background: var(--panel); border-top: var(--border-w) solid var(--border); }
+@media (max-height: 32em) { .safety-end { padding-bottom: 10px; } .safety-end .safety-foot { margin: 4px 0; } .safety-end .safety-terms { margin: 0 0 4px; font-size: .9rem; } }
 .safety-end .safety-foot { margin: 6px 0; }
 .safety-end .safety-terms { margin: 0 0 8px; }
 
@@ -79,3 +80,19 @@ body.mob-on :is(#top-card, #route-card, #sat-badge, .vw-toast, .rp-banner, .meas
 .onw-alarm.is-mob b { flex: 1 1 auto; }
 .onw-alarm.is-mob:not(.is-small) .mob-at { flex-basis: 100%; }
 .onw-alarm.is-small b { flex: none; }
+
+/* the device said no to "Keep screen on" (js/app.js): say so where people count on it */
+.wake-no { display: none; }
+body.wake-failed .wake-no { display: block; }
+
+/* Windows high contrast throws away our colors: draw what is picked, what is a warning and the season dots another way */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-current="step"], [aria-checked="true"], .on, .rail-btn[aria-expanded="true"]) { outline: 3px solid Highlight; outline-offset: -3px; }
+  :is(.td-call, .td-alert, .hs-closed, .onw-lost, .onw-alarm, #mob-quick, .ts-closed, .warn) { border: 3px solid CanvasText; }
+  :is(.sp-dot, .tp-dot) { forced-color-adjust: none; }
+}
+/* a mouse shows what it is on */
+@media (hover: hover) {
+  .ts-list button:hover { background: var(--surface-2); }
+  :is(.from-btn, .gear-btn):hover { border-color: var(--accent); }
+}

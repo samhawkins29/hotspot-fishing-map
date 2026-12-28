@@ -201,7 +201,7 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
     const my = ++seq;
     await load();
     if (my !== seq || sheet.hidden) return;
-    const head = '<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>🌙 Tides and solunar</h2>';
+    const head = '<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>Tides and solunar</h2>';
     if (!data) {
       sheet.innerHTML = `${head}<p class="warn">No tide times saved on this device yet. ${navigator.onLine === false ? 'They need a signal the first time, then work offline.' : 'They load with the next data update.'}</p>`;
       return;

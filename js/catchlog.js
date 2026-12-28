@@ -234,7 +234,7 @@ export function initCatchLog(map, opts = {}) {
     for (const id of getSuggested(where.lon, where.lat)) add(id); // picked on the map, then in season here
     const btns = ids.map((id) => `<button class="cl-fish" data-catch="log" data-id="${esc(id)}">${esc(speciesName(id))}</button>`).join('');
     const options = getSpecies().map((s) => `<option value="${esc(s.name)}"></option>`).join('');
-    show(`${head('🎣 Fish on!')}
+    show(`${head('Fish on!')}
       <p class="cl-where"><strong>${esc(whereText(where))}</strong><br><span class="small muted">${esc(formatLatLon(where.lat, where.lon))}</span></p>
       ${where.source !== 'gps' ? '<button class="cl-small" data-catch="usegps">Use my GPS spot instead</button>' : ''}
       <help-note class="small muted">Tap the fish to log it. Time, spot and conditions fill in by themselves.</help-note>
@@ -282,7 +282,7 @@ export function initCatchLog(map, opts = {}) {
         <span class="small">${esc(catchLine(r) || r.lat_dm + '  ' + r.lon_dm)}</span></button></li>`).join('');
     const canShare = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.json', { type: 'application/json' })] }); } catch { return false; } })();
     show(`${head(`My catches (${n})`)}
-      <button class="wide-btn" data-catch="new">🎣 Log a catch</button>
+      <button class="wide-btn" data-catch="new">Log a catch</button>
       ${n ? `<div class="cl-export">
         <label class="cl-field">Your name on shared catches<input id="cl-angler" value="${esc(angler())}" placeholder="e.g. Samuel" autocomplete="name"></label>
         <button class="wide-btn" data-catch="share">${canShare ? 'Send to our catch log' : 'Save file for our catch log'}</button>
@@ -403,7 +403,7 @@ export function initCatchLog(map, opts = {}) {
     if (w) { where = w; pickView(); return; }
     where = gpsWhere();
     if (where) { pickView(); return; }
-    show(`${head('🎣 Fish on!')}<p class="cl-where">Finding your GPS spot…</p>
+    show(`${head('Fish on!')}<p class="cl-where">Finding your GPS spot…</p>
       <button class="wide-btn" data-catch="center">Use the middle of the map</button>`);
     sheet.querySelector('[data-catch="center"]').addEventListener('click', () => { where = { ...mapCenterWhere(), center: true }; pickView(); }, { once: true });
     const g = await askGPS();
@@ -416,7 +416,7 @@ export function initCatchLog(map, opts = {}) {
   function describe(p) {
     const r = all.find((x) => x.id === p.id);
     if (!r || r.deleted) return '';
-    return `<h3>🎣 ${esc(r.species_name)}${r.count > 1 ? ` ×${r.count}` : ''}</h3><p class="small">${esc(r.time_local)}${r.kept === true ? ', kept' : r.kept === false ? ', released' : ''}${r.length_in ? `, ${esc(r.length_in)} in` : ''}${r.angler ? `, ${esc(r.angler)}` : ''}</p>`
+    return `<h3>${esc(r.species_name)}${r.count > 1 ? ` ×${r.count}` : ''}</h3><p class="small">${esc(r.time_local)}${r.kept === true ? ', kept' : r.kept === false ? ', released' : ''}${r.length_in ? `, ${esc(r.length_in)} in` : ''}${r.angler ? `, ${esc(r.angler)}` : ''}</p>`
       + `<p class="small">${esc(catchLine(r))}</p>${r.notes ? `<p class="small">${esc(r.notes)}</p>` : ''}`
       + `<button class="cl-small" data-catch-open="${esc(r.id)}">Edit this catch</button>`;
   }

@@ -14,7 +14,7 @@
 .cl-go { min-height: var(--touch); padding: 0 18px; border-radius: var(--radius); border: 2px solid var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 700; cursor: pointer; }
 .cl-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
 .cl-opt { flex: 1; min-height: 60px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
-.cl-opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.cl-opt[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }
 .cl-count span { flex: 1; font-weight: 600; }
 .cl-count strong { min-width: 2.2em; text-align: center; font-size: 1.4rem; }
 .cl-step { width: 60px; height: 60px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 1.6rem; font-weight: 800; cursor: pointer; }
