@@ -93,7 +93,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     // behind "See more": later days, the full text, the model days, moon, go numbers
     let more = '';
     const sub = (id, title, body) => `<details class="more more-sub" data-td-fold="${id}"${folds.has(id) ? ' open' : ''}><summary>${title}</summary><div class="more-body">${body}</div></details>`;
-    let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>☀ Weather and tides</h2>`;
+    let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>Weather and tides</h2>`;
     h += `<p class="small muted td-where">${useMe ? 'For the water where you are (GPS).' : port ? `For ${esc(shortInlet(port))}, where you leave from. <button type="button" class="dp-link" data-act="map">Use the middle of the map</button>` : `For the water at the middle of the map.${pickedInlet() ? ` <button type="button" class="dp-link" data-act="port">Use ${esc(shortInlet(pickedInlet()))}</button>` : ' Turn on GPS to use where you are.'}`}</p>`;
     h += '<p class="small"><b>Fishing aid only. Not for navigation.</b></p>'; // also on the daily bar
     // the call

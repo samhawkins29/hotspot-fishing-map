@@ -405,10 +405,11 @@ export function initRoute(map, opts) {
     timer = null;
     if (!s.on) return;
     ensureLayers();
-    if (depthAt(-81.0, 30.3) == null) { note = 'Loading depth data…'; renderCard(); schedule(1500); return; }
+    // no trolled fish, no card: checked before the depths, or an empty card flashes up while the app opens
     const tr = trolled();
     if (hiddenForFish !== !tr.ok) { hiddenForFish = !tr.ok; apply(); }
     if (hiddenForFish) { plan = null; draw(); renderCard(); return; }
+    if (depthAt(-81.0, 30.3) == null) { note = 'Loading depth data…'; renderCard(); schedule(1500); return; }
     // a different set of trolled fish: plan for the view on screen
     const key = tr.ids.slice().sort().join(',');
     if (key !== fishKey) { fishKey = key; planBox = null; useView = false; }

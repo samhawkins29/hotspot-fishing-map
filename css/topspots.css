@@ -5,7 +5,7 @@
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border); padding: 6px 8px;
 }
-.ts-head { display: flex; align-items: center; gap: 4px; }
+.ts-head { position: sticky; top: -6px; z-index: 1; display: flex; align-items: center; gap: 4px; background: var(--panel); } /* the fish and the X stay while the list scrolls */
 .ts-toggle {
   flex: 1; min-width: 0; min-height: var(--touch); text-align: left; border: none; background: transparent; color: inherit;
   display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 2px 8px; font: inherit; line-height: 1.2; cursor: pointer; padding: 0 6px;
@@ -58,3 +58,7 @@
 }
 /* keep the Layers panel clean: hide the top spots card behind it while it is open */
 body:has(#layers-panel:not([hidden])) #top-card { display: none; }
+/* open, but only with something done first (red snapper: declare the trip) */
+.ts-note.ts-special { padding: 4px 8px; border-left: 4px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-fg); font-weight: 600; }
+i.ts-special { padding: 1px 8px; border-radius: 99px; background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); font-style: normal; font-size: .8rem; font-weight: 700; }
+body.goto-on #route-card.is-folded .rt-pair { display: none; } /* under way: "Re-plan" is not the button to hit by mistake; open the card for it */

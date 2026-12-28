@@ -89,8 +89,9 @@ export function initOnWater(ctx) {
   const afterSafety = (fn) => (ctx.safetyShown ? document.addEventListener('safetyclosed', fn, { once: true }) : fn());
   afterSafety(async () => {
     if (sharedOnOpen) { share.openFromHash(); return; }
-    // the first time is for the tips only; the weather line starts the next time you open the app
-    if (!(await showTour()) && !goTo.active) today.dailyBar();
+    // after the tips on the first open too: someone new must not pick a far spot without seeing that today is a day to stay in
+    await showTour();
+    if (!goTo.active) today.dailyBar();
   });
 
   return { goTo, mob, share, today, toast, getFreshPosition, cardButtonsHTML, wireCardButtons };

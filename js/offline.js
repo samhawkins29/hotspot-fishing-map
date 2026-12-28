@@ -357,7 +357,7 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
       ? `<li>✓ ${areas.length} chart area${areas.length > 1 ? 's' : ''} downloaded (below)</li>`
       : `<li>Charts: only places you've looked at. Download an area below to be sure.</li>`);
     const notInstalled = !isInstalled();
-    if (notInstalled) lines.push('<li>Tip: <button type="button" class="off-link" data-off-install>install the app</button> so the tablet keeps these saved maps.</li>');
+    if (notInstalled) lines.push('<li>Tip: <button type="button" class="off-link" data-off-install>install the app</button> so this device keeps these saved maps.</li>');
     return `<ul class="off-status">${lines.join('')}</ul>${storage ? `<p class="small muted">Using ${esc(mb(storage.usage || 0))} on this device${storage.persisted ? ', kept safe from clean-up' : ''}.</p>` : ''}`;
   }
 

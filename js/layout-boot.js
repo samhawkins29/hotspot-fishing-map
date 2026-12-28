@@ -14,7 +14,8 @@
   }
   function pick() {
     if (mq('(max-width: 640px) and (orientation: portrait)')) return 'phone';
-    if (mq('(max-height: 500px)')) return 'phone-side';
+    if (mq('(max-height: 500px) and (min-width: 560px)')) return 'phone-side';
+    if (mq('(max-width: 640px)') && mq('(max-height: 640px)')) return 'phone'; // half of a phone's screen: wider than tall, still a phone
     return mouse() && mq('(min-width: 1000px)') ? 'desktop' : 'tablet';
   }
   function set() {
@@ -22,5 +23,6 @@
     if (root.getAttribute('data-layout') !== l) root.setAttribute('data-layout', l);
   }
   set();
+  try { window.matchMedia('(pointer: fine)').addEventListener('change', set); } catch (e) { /* old browser */ } // the keyboard came off a touch laptop
   window.addEventListener('resize', set); // turning the phone, or making the window smaller
 })();

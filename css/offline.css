@@ -16,7 +16,7 @@
   background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer;
 }
 .off-btn:disabled, .off-seg:disabled { opacity: .5; cursor: default; }
-.off-seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.off-seg[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }
 .off-btn-go { width: 100%; background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-size: 1.1rem; min-height: var(--touch-lg); }
 .off-est { margin: 10px 0 6px; }
 .off-progress { height: 14px; margin: 12px 0 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border-strong); overflow: hidden; }

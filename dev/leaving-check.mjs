@@ -62,7 +62,7 @@ const place = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('hot
 
 async function flow() {
   const { ctx, page, errors } = await app(393, 852);
-  ok(/Choose/.test(await btn(page)), 'nothing picked: the button asks');
+  ok(/Nearest inlet/.test(await btn(page)), 'nothing picked: the button says what is used');
   await page.click('#btn-from');
   await page.waitForSelector('.lv-row');
   await page.fill('.lv-search', 'zzzz');

@@ -201,8 +201,8 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     const el = sheet.querySelector('#fp-send');
     if (!el) return;
     el.innerHTML = `
-        ${p.toEmail || !p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="email"${p.toEmail ? '' : ' aria-describedby="fp-need"'}>📨 Email it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
-        ${p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="sms">💬 Text it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
+        ${p.toEmail || !p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="email"${p.toEmail ? '' : ' aria-describedby="fp-need"'}>Email it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
+        ${p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="sms">Text it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
         <div class="cl-row">
           ${canShare ? '<button type="button" class="cl-small" data-act="share">Share another way</button>' : ''}
           <button type="button" class="cl-small" data-act="copy">Copy the text</button>

@@ -26,6 +26,7 @@ const TAP = 'info-sheet';
 const BESIDE_MIN = 560; // px of map needed right of a panel for the tap card to sit beside it
 const DESK_MAP = 320; // px of map left between a panel and the tap card on a desktop
 const desk = () => document.documentElement.dataset.layout === 'desktop';
+const deskWide = () => desk() && window.innerWidth >= 1150; // room for the Top spots list, the spot and the tap card side by side
 const oneColumn = () => document.documentElement.dataset.layout === 'phone';
 
 export function initCards(opts) {
@@ -58,7 +59,7 @@ export function initCards(opts) {
   function restore() {
     if ([...SHEETS].some(visible) || (folded.has('top') && bannerCovers())) return;
     if (visible(TAP)) { // desktop: a panel closed beside the tap card, so Top spots comes back; the route waits for the card
-      if (desk() && folded.delete('top')) topSpots()?.setOpen(true);
+      if (deskWide() && folded.delete('top')) topSpots()?.setOpen(true);
       return;
     }
     if (folded.has('top')) topSpots()?.setOpen(true);
@@ -90,7 +91,8 @@ export function initCards(opts) {
     if (floor === Infinity) return;
     const topH = underTop();
     card.style.bottom = `${Math.round(window.innerHeight - floor + 8)}px`;
-    const room = floor - 8 - topH - 8; // on a phone the list leaves at least half the screen for the map
+    const tall = window.innerHeight > window.innerWidth ? window.innerHeight * 0.55 : Infinity; // a tablet held upright: as in css/layouts.css
+    const room = Math.min(tall, floor - 8 - topH - 8); // on a phone the list leaves at least half the screen for the map
     card.style.maxHeight = `${Math.max(60, Math.round(window.innerWidth < 700 ? Math.min(room, window.innerHeight * 0.42) : room))}px`;
   }
   // Phone: an open list stands on the bottom bar (css/layouts.css) and takes at most half the screen. It ends under the red button.
@@ -139,7 +141,21 @@ export function initCards(opts) {
       c.style.visibility = q?.width && r.height && r.left < q.right && q.left < r.right && r.top < q.bottom && r.bottom > q.top ? 'hidden' : '';
     }
   }
-  document.addEventListener('mobquick', () => { stack(); requestAnimationFrame(() => requestAnimationFrame(stack)); }); // now, and again once everything has settled
+  // Tablet: a wide sheet or menu would cover the red button, so the button waits in the bar on the left (css/layouts.css). On a phone
+  // it goes to the top bar whenever a sheet is open, without help from here.
+  function dockMob() {
+    const body = document.body, q = el('mob-quick');
+    body.classList.remove('mob-dock');
+    if (!q || q.hidden || document.documentElement.dataset.layout !== 'tablet') return;
+    const a = q.getBoundingClientRect();
+    const over = [...document.querySelectorAll('.sheet:not([hidden]), .panel:not([hidden]), .tools-menu:not([hidden])')].some((s) => {
+      const b = s.getBoundingClientRect();
+      return s.id !== TAP && b.width && a.left < b.right && b.left < a.right; // the width alone: a sheet grows as its text loads, and the button must not move under a finger
+    });
+    body.classList.toggle('mob-dock', over);
+  }
+  const grows = 'ResizeObserver' in window ? new ResizeObserver(() => dockMob()) : null; // a sheet gets taller as its text loads
+  document.addEventListener('mobquick', () => { dockMob(); stack(); requestAnimationFrame(() => requestAnimationFrame(stack)); }); // now, and again once everything has settled
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(() => requestAnimationFrame(stack));
     const watch = () => ['top-card', 'route-card'].forEach((id) => { const e = el(id); if (e) ro.observe(e); });
@@ -179,7 +195,8 @@ export function initCards(opts) {
   }
 
   // Keep the tapped spot in sight: if the tap card covers it, slide the map up so the spot sits above the card.
-  function keepTapInView() {
+  // brought: the map was sent to this spot or turned with the screen, so also fetch a spot that is off the screen altogether.
+  function keepTapInView(brought = false) {
     const src = map.getSource('tap');
     const data = src?.serialize?.().data;
     const c = data?.geometry?.coordinates || data?.features?.[0]?.geometry?.coordinates;
@@ -187,17 +204,19 @@ export function initCards(opts) {
     if (!c || !sheet || sheet.hidden) return;
     const p = map.project(c);
     const r = sheet.getBoundingClientRect();
-    if (p.y < r.top - 24 || p.x < r.left - 24 || p.x > r.right + 24) return;
-    const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+    const cs = getComputedStyle(document.documentElement), px = (v) => parseFloat(cs.getPropertyValue(v)) || 0;
+    const topH = Math.max(px('--top-h'), px('--goto-b')), W = window.innerWidth, H = window.innerHeight;
+    const lost = brought && (p.y < topH + 8 || p.y > H - px('--bottom-h') - 8 || p.x < px('--rail-w') + 8 || p.x > W - 8);
+    if (!lost && (p.y < r.top - 24 || p.x < r.left - 24 || p.x > r.right + 24)) return;
     // desktop and a phone on its side: the card is tall and on the right, so the spot moves to the middle of the map left of it
     if (desk() || document.documentElement.dataset.layout === 'phone-side') {
       const left = desk() ? [...SHEETS, 'top-card'].filter(visible) : ['rail'];
       const from = Math.max(0, ...left.map((id) => el(id).getBoundingClientRect().right));
-      map.panBy([Math.round(p.x - (from + r.left) / 2), 0], { duration: 350 });
+      map.panBy([Math.round(p.x - (from + r.left) / 2), lost ? Math.round(p.y - (topH + H) / 2) : 0], { duration: 350 });
       return;
     }
     const target = Math.max(topH + 40, r.top / 2);
-    map.panBy([0, p.y - target], { duration: 350 });
+    map.panBy([lost ? Math.round(p.x - (px('--rail-w') + W) / 2) : 0, p.y - target], { duration: 350 });
   }
 
   // The opened water temp box and another card share screen space?
@@ -208,18 +227,20 @@ export function initCards(opts) {
     return r1.left < r2.right && r2.left < r1.right && r1.top < r2.bottom && r2.top < r1.bottom;
   }
 
-  // The card is down the right side (desktop, phone on its side): a jump to a spot can end after the card opened
+  // A jump to a spot can end after the card opened
   let tapAt = 0;
+  map.on('dragstart', () => { tapAt = 0; }); // you moved the map yourself: leave it there
   map.on('moveend', () => {
-    if (visible(TAP) && performance.now() - tapAt < 2500 && /desktop|phone-side/.test(document.documentElement.dataset.layout)) keepTapInView();
+    if (visible(TAP) && performance.now() - tapAt < 2500) keepTapInView(true);
   });
+  map.on('resize', () => { if (visible(TAP)) requestAnimationFrame(() => keepTapInView(true)); }); // the tablet or phone was turned
 
   function onShown(id) {
     if (id === TAP) tapAt = performance.now();
     requestAnimationFrame(() => { if (onSatBox(id)) opts.satLabel?.()?.foldLabel(); });
     if (id === TAP) {
       closeSheetsExcept(besideOk());
-      if (desk()) fold('route'); else foldBoth();
+      if (deskWide()) fold('route'); else foldBoth();
       placeTap(TAP);
       requestAnimationFrame(() => { keepTapInView(); hideCovered(); });
       return;
@@ -284,9 +305,11 @@ export function initCards(opts) {
     document.body.classList.toggle('sheet-open', SIDE.some(visible));
     // the Measure box waits while any sheet is open, so it never sits on top of one; the points stay on the map
     document.body.classList.toggle('any-sheet', [...SHEETS].some(visible));
+    dockMob();
+    for (const r of recs) if (grows && !r.target.hidden && r.target.matches?.('.sheet, .panel, .tools-menu')) grows.observe(r.target);
     requestAnimationFrame(stack); // top/route cards show and hide as fish and routes change
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
-  window.addEventListener('resize', () => { placeTap(); separate('route-card'); stack(); requestAnimationFrame(() => { keepTapInView(); hideCovered(); }); });
+  window.addEventListener('resize', () => { dockMob(); placeTap(); separate('route-card'); stack(); requestAnimationFrame(() => { keepTapInView(); hideCovered(); }); });
   return { separate, placeTap, stack };
 }

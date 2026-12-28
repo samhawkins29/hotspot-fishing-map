@@ -207,7 +207,7 @@ export function initRail(actions) {
       hits = [];
       // nothing typed yet: the fish that are around, one tap away
       hits = (actions.inSeason?.() || []).map((id) => ({ g: 'fish', id, label: actions.fishName?.(id) || id, on: (actions.showingFish?.() || []).includes(id) }));
-      results.innerHTML = (hits.length ? `<section class="srch-group"><h3>In season here now</h3><div class="srch-fish">${hits.map((h, i) => `<button type="button" class="srch-go" data-hit="${i}" aria-pressed="${h.on}">${esc(short(h.label, 30))}</button>`).join('')}</div></section>`
+      results.innerHTML = (hits.length ? `<section class="srch-group"><h3>Around here now</h3><div class="srch-fish">${hits.map((h, i) => `<button type="button" class="srch-go" data-hit="${i}" aria-pressed="${h.on}">${esc(short(h.label, 30))}</button>`).join('')}</div></section>`
         : '<p class="srch-empty">Fish are still loading.</p>')
         + '<help-note class="srch-empty">Or type any fish, reef, wreck, town, inlet, tool, or coordinates (30 12.5 N 80 45.0 W).</help-note>'
         + (actions.reefs() ? '' : '<p class="srch-empty small">Reefs and wrecks are still loading.</p>');

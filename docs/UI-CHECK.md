@@ -35,13 +35,23 @@ sizes of screen "should probably use some different forms of organization". Same
 | Layout | When | What is different from the tablet |
 |---|---|---|
 | `tablet` | everything else | The standard. A Galaxy tablet stays here with a mouse or pen, because Chrome on it says Linux with a touch screen |
-| `phone` | upright, up to 640 px wide | Five buttons on the bar. Sheets sit on the bar, edge to edge, near the thumb. Rows of choices slide sideways. The map comes first: see [The phone screen](#the-phone-screen) |
-| `phone-side` | up to 500 px high | Panels down the left, spot card down the right, the Go To bar beside the position box |
+| `phone` | upright, up to 640 px wide, or half of a phone's screen (under 560 px wide and up to 640 px high) | Five buttons on the bar. Sheets sit on the bar, edge to edge, near the thumb. Rows of choices slide sideways. The map comes first: see [The phone screen](#the-phone-screen) |
+| `phone-side` | up to 500 px high and 560 px wide or more | Panels down the left, spot card down the right, the Go To bar beside the position box |
 | `desktop` | a mouse, 1000 px wide or more, over 500 px high | Panels down the left, spot card down the right, both open at once, Top spots stays open. Buttons 46 px and text a step smaller, because a mouse on a desk is steady |
 
 - Change how the tablet looks in the other style files, and only the differences in `css/layouts.css`. Keep that file flat: iOS 16.4 has no nested CSS.
 - A Playwright page 1000 px wide or more with no `hasTouch` is a desktop. For the tablet, add `hasTouch: true`.
 - Check: `node dev/layouts-check.mjs`.
+
+**Windows and Mac look the same**, on purpose: the same arrangement, spots and scores (Dec 28, 2026, in Chromium with each system's letter widths). What does differ:
+Windows always shows its scroll bars, and Safari on a Mac has its own way to install the app (`js/install.js`) and can clear saved maps after 7 days without a visit.
+
+**Man overboard stays in reach** while a sheet or menu is open and GPS is on. Phone: it takes the place of Leaving from in the top bar, and nothing opens over that
+bar. Tablet: it moves to the left bar, above Me, when the sheet shares its side of the screen (`dockMob()` in `js/cards.js`). A press on it must never close a menu first,
+because that moves the button from under the finger. Test it with a real press, not a scripted click: `node dev/screens-check.mjs`.
+
+**Every tablet sheet opens in the same place** beside the left bar, 44 em wide. Download this area stays narrow, because you draw on the map next to it.
+The title of a sheet stays at the top with its X. Folds have an arrow. A picked choice is light blue; solid blue is for the one button that does the job.
 
 ## The phone screen
 
@@ -53,13 +63,12 @@ upright nothing floats on the map unless you asked for it. `js/phone-screen.js` 
 | Top bar | Leaving from. With GPS on: speed, heading and depth, the position under them, and any charted danger. The Go To bar joins it underneath |
 | Line on the bottom bar | One half for the fish (season or **Closed**, score and run of spot 1), one for the trolling route. Not there with no fish and no route. A tap opens that list, one at a time, up to half the screen; a tap again or its X folds it |
 | Find me | Round button: GPS on and the boat in the middle. A second tap lets go of the map, GPS stays on. GPS off is in Settings |
-| Man overboard | Same size as before, top right while GPS is on. Lists get shorter rather than touch it |
-| Spot card | Opens at 42% of the screen, so the water around the spot shows. Its handle, or reading on, makes it 76% |
+| Man overboard | Same size as before, top right while GPS is on. Lists get shorter rather than touch it. In the top bar while a sheet or menu is open |
+| Spot card | Opens at 42% of the screen, so the water around the spot shows. Which fish, its score and any closure come first, then depth and temperatures. Pull the handle up, or read on, for 76%; pull it down to make it small again, and once more to close it |
 | Chart loading | A thin moving line under the top bar. Every other note about the chart keeps its words |
 
 Moved, not deleted: Settings is a row in **Me**; the zoom buttons are off (pinch, or double tap) with a switch in Settings that only a phone has.
 Something new for the map goes in one of these parts, never in a box of its own. A closure is never folded away. Check: `node dev/phone-screen-check.mjs`.
-Not changed: a phone on its side, tablets and computers.
 
 ## What each part does
 
@@ -73,7 +82,7 @@ Not changed: a phone on its side, tablets and computers.
 - `js/rules-sheet.js`: "Can I keep it?" first. The words are in `data/regulations.json` (`short`, `where`, `more`); limits come
   only from `data/fish-rules.json`. The line that says to confirm with FWC or NOAA is never folded.
 - `js/mob.js`: a red Man overboard button sits on the map while GPS is on. On phones it is at the top right under the bar, and cards get
-  shorter rather than slide under it (`js/cards.js`). While it runs, everything else leaves the screen.
+  shorter rather than slide under it (`js/cards.js`). Tapping it closes every sheet and menu, and while it runs everything else leaves the screen.
 
 ## Open
 

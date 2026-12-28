@@ -457,12 +457,17 @@ let satSeen = null; // satellite update the breaks and Gulf Stream were loaded f
 let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
-whenReady(map, () => {
-  if (window.innerWidth > 600) return;
+function foldCredits() {
+  if (document.documentElement.dataset.layout !== 'phone') return;
   const a = document.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact');
   a?.classList.remove('maplibregl-compact-show');
   a?.removeAttribute('open');
-});
+}
+whenReady(map, foldCredits);
+new MutationObserver(foldCredits).observe(document.documentElement, { attributes: true, attributeFilter: ['data-layout'] }); // a window made narrow
+// A laptop's touchpad enlarges the whole page when two fingers land on the bar or a panel. While it is enlarged, a pinch over the map
+// works on the page too, so pinching the other way anywhere brings everything back.
+map.getContainer().addEventListener('wheel', (e) => { if (e.ctrlKey && window.visualViewport?.scale > 1.02) e.stopPropagation(); }, { capture: true, passive: true });
 // New water data or breaks: score the hot spots again. Before they are up (the app is still opening) it is only noted.
 let rescoreLate = false;
 let opening = true; // until the fish list and hot spots are up (or failed)
@@ -594,6 +599,12 @@ map.on('load', async () => {
         const names = ids.filter((id) => closedToKeep(id, sa.region, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
         return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
       },
+      // open, but only with something done first (red snapper: declare the trip)
+      specialNote: (ids, lon, lat) => {
+        const sa = hotspots.seasonAt(lon, lat);
+        return ids.filter((id) => keepAt(id, { region: sa.region, lon, lat }, false) === 'check').map((id) => hotspots.speciesName?.(id) || id);
+      },
+      clearFish: async () => { await hotspots.setSelected([]); buildPanel(); syncQuick(); rail?.renderPins(); },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
       waterNote: (id, spots, mid) => {
         const all = spots.map((s) => ({ ...s, depth: depthAt(s.lon, s.lat) })).filter((s) => s.score != null || s.depth > 0), at = all[0] || mid, { region, month } = hotspots.seasonAt(at.lon, at.lat);
@@ -1505,17 +1516,19 @@ function placeMenu(el, btn) {
   const bottomH = parseFloat(cs.getPropertyValue('--bottom-h')) || 0;
   el.style.left = el.style.top = el.style.right = el.style.bottom = el.style.maxHeight = '';
   if (document.documentElement.dataset.layout.startsWith('phone')) return; // css/layouts.css: they sit on the bar
+  const under = parseFloat(cs.getPropertyValue('--goto-b')) || 0; // the Go To bar: its numbers and Stop stay in sight
+  if (under) el.style.maxHeight = `${Math.round(H - bottomH - under - 16)}px`;
   const w = el.offsetWidth, h = el.offsetHeight;
   let left, top;
   if (btn.id === 'btn-settings' || btn.id === 'gps-readout') {
     left = Math.max(railW + 8, W - w - 8);
-    const q = btn.id === 'gps-readout' ? $('#mob-quick')?.getBoundingClientRect() : null; // on the water: beside the red button, never over it
+    const q = document.body.classList.contains('mob-dock') ? null : $('#mob-quick')?.getBoundingClientRect(); // on the water: beside the red button, never over it
     if (q?.width && q.left - w - 8 >= railW + 8) left = q.left - w - 8;
-    top = b.bottom + 8;
+    top = Math.max(b.bottom, under) + 8;
     el.style.maxHeight = `${Math.round(H - bottomH - top - 8)}px`; // it starts lower than the others: scroll, never run off the screen
   } else if (railW > 0) {
     left = railW + 8;
-    top = Math.max(8, Math.min(b.top, H - bottomH - h - 8));
+    top = Math.max(under + 8, Math.min(b.top, H - bottomH - h - 8));
   } else {
     left = Math.max(8, Math.min(b.left + (b.width - w) / 2, W - w - 8));
     top = Math.max(8, H - bottomH - h - 8);
@@ -1527,7 +1540,7 @@ for (const [id, btn] of Object.entries(MENUS)) if (id !== 'here-menu') $(btn).ad
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close-menu]')) closeMenus(); });
 // tapping the map or another button outside a menu closes it
 document.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.tools-menu, [aria-haspopup]')) return;
+  if (e.target.closest('.tools-menu, [aria-haspopup], #mob-quick')) return; // Man overboard stands elsewhere while a menu is open: closing it here would move the button from under the finger
   closeMenus();
 });
 // Escape, focus and screen reader names for every sheet and menu: js/a11y.js
@@ -1735,9 +1748,13 @@ const wakeBtn = $('#btn-wake');
 const wakeHolds = new Set();
 const wakeWanted = () => !!settings.wake || wakeHolds.size > 0;
 async function applyWakeLock() {
-  wakeBtn.setAttribute('aria-pressed', String(wakeWanted()));
-  syncQuick();
-  if (!('wakeLock' in navigator)) { wakeBtn.disabled = true; return; }
+  const show = (ok) => { // ON only when the screen really stays on
+    document.body.classList.toggle('wake-failed', !ok && wakeWanted());
+    wakeBtn.setAttribute('aria-pressed', String(ok && wakeWanted()));
+    syncQuick();
+  };
+  if (!('wakeLock' in navigator)) { wakeBtn.disabled = true; show(false); return; }
+  show(true);
   try {
     if (wakeWanted() && !wakeLock && document.visibilityState === 'visible') {
       wakeLock = await navigator.wakeLock.request('screen');
@@ -1745,14 +1762,14 @@ async function applyWakeLock() {
     } else if (!wakeWanted() && wakeLock) {
       await wakeLock.release(); wakeLock = null;
     }
-  } catch { /* denied, e.g. battery saver */ }
+  } catch { show(false); } // the device said no, e.g. battery saver, or an app on the Home Screen of an iPhone before iOS 18.4
 }
 function holdWake(tag) { wakeHolds.add(tag); applyWakeLock(); }
 function releaseWake(tag) { if (wakeHolds.delete(tag)) applyWakeLock(); }
 // tapping it while it is on (by you or by GPS) turns it off for now; tapping it while off turns it on for good.
 // Go To and the anchor alarm keep their holds: a dark screen there would hide a steer-back or a dragging anchor.
 wakeBtn.addEventListener('click', () => {
-  if (wakeWanted()) { settings.wake = false; wakeHolds.delete('gps'); wakeHolds.delete('follow'); } else settings.wake = true;
+  if (wakeWanted() && (settings.wake || !document.body.classList.contains('wake-failed'))) { settings.wake = false; wakeHolds.delete('gps'); wakeHolds.delete('follow'); } else settings.wake = true;
   saveSettings(); applyWakeLock();
 });
 
@@ -1894,7 +1911,10 @@ $('#btn-follow').addEventListener('click', () => {
   if (follow) closeMenus();
   resume.save();
 });
-map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); resume.save(); } });
+function stopFollow() { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); resume.save(); } }
+map.on('dragstart', stopFollow);
+// Going to look at another place lets go of the boat as well, or the next GPS position would pull the map straight back.
+for (const go of ['flyTo', 'fitBounds']) { const was = map[go]; map[go] = function (...a) { stopFollow(); return was.apply(this, a); }; }
 
 // The round button on a phone: GPS on and the boat in the middle. A second tap lets go of the map and leaves GPS on.
 function findMe() {
@@ -1987,6 +2007,7 @@ onWater = initOnWater({
   map, getMyPosition: () => myPosition, getMotion: () => lastMotion,
   onFix: (fn) => { fixListeners.add(fn); return () => fixListeners.delete(fn); },
   holdGPS, releaseGPS, holdWake, releaseWake, gpsOn: () => watchId !== null,
+  following: () => follow,
   getManifest: () => sat?.manifest || null,
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); infoTap++; togglePanel('info-sheet', false); },
   openTides: () => openTrip(tideTable),
@@ -2088,7 +2109,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
-  const where = esc(formatLatLon(at.lat, at.lon)), away = myPosition ? `<strong class="wpt-from">${fromYou()}</strong>` : '';
+  const where = formatLatLon(at.lat, at.lon).split(/\s{2,}/).map((half) => `<span class="sc-half">${esc(half)}</span>`).join('  '), // breaks between the two halves, never inside one
+     away = myPosition ? `<strong class="wpt-from">${fromYou()}</strong>` : '';
   let html = `<div class="sc-head">${title ? `<h3>${esc(title)}</h3><p>${where}</p>` : `<h3 class="sc-pos">${where}</h3>`}${away ? `<p>${away}</p>` : ''}</div>
     <dl class="kv sc-facts">
       ${fact('Depth', ftTxt, depthSub)}
@@ -2097,6 +2119,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     </dl>
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;
   // safety lines, so they are not help notes that can be switched off
+  html = html.replace('<dl class="kv sc-facts">', '<div class="sc-now"></div>$&'); // phones: the fish, its score and any closure come first (css/layouts.css)
   html += '<div class="sc-danger"></div>'; // a charted wreck or rock standing above this depth, filled in after the card shows
   if (steep && !useChart) html += '<p class="hs-small depth-steep">Steep bottom here, like a channel side or reef edge. This depth and the depth lines can be 10 to 20 ft off. Go by your sounder.</p>';
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
@@ -2168,6 +2191,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       const ins = inshore ? await inshore.explainAt(at.lon, at.lat).catch(() => null) : null;
       add(ins?.html);
       add(await hotspots.explainAt(at.lon, at.lat, ins?.ids || null));
+      const now = $('#info-body .sc-now'), chips = slot?.isConnected ? [...slot.querySelectorAll('.hs-card > .hs-chips')] : [];
+      if (now && chips.length) { now.classList.toggle('is-one', chips.length === 1); now.replaceChildren(...chips.map((c) => c.cloneNode(true))); }
       const reef = await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
       // no fish picked: what lives on this reef is the answer, so it gets its own row in view
       if (reef && slot?.isConnected) (slot.childElementCount ? $('#info-body .sc-more > .more-body') : slot)?.insertAdjacentHTML('afterbegin', reef);

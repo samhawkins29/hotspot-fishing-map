@@ -76,7 +76,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-fk-close aria-label="Close">✕</button>
       <h2>Fish to target now</h2>
-      <help-note class="small muted vw-intro">Best scores first, from the season and today's water. Tap one to see its spot.</help-note>
+      <help-note class="small muted vw-intro">Best first. Scores within 3 points count as equal, so the fish caught more often or the shorter run goes first. Tap one to see its spot.</help-note>
       <div class="fk-from"><span>Leaving from</span>${fromButtonHTML('fishrank-sheet', pickedInlet() ? '' : `Nearest: ${short(near())}`)}</div>
       <div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>
       ${lim == null ? '' : `<p class="small muted">Only spots within ${Math.floor(lim)} nm: your boat's range out and back with a third kept in reserve. It leaves out wind, seas and current. Change it in Plan my trip.</p>`}

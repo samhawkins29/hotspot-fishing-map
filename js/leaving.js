@@ -56,7 +56,7 @@ export function initLeaving({ map, getMe = () => null, openSheet, backTo = {}, o
   }
   const showButton = () => {
     const v = fromLabel();
-    btn.innerHTML = `<small>Leaving from</small><b><span>${esc(v || 'Choose')}</span></b>`;
+    btn.innerHTML = `<small>Leaving from</small><b><span>${esc(v || 'Nearest inlet')}</span></b>`;
     btn.setAttribute('aria-label', v ? `Leaving from ${v}. Change` : 'Choose where you are leaving from');
   };
 

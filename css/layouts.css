@@ -11,7 +11,7 @@
 .sp-more, .sp-showall { min-height: 44px; }
 /* all five spots in sight, and the route's title on one line */
 #top-card { max-height: 66%; }
-#route-card { width: min(27em, 100% - 16px); }
+#route-card { width: min(27em, 100% - var(--rail-w) - 16px); }
 body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--bottom-h) - 72px); }
 .sp-input { min-width: 0; } /* large text: the search box stays inside its panel */
 /* four kinds of trip in two even rows where they don't fit in one */
@@ -108,8 +108,8 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 
 /* the chart on its way: a thin line under the top bar (its words stay for screen readers). Every other note about the chart keeps its words */
 :root[data-layout="phone"] body .chart-wait.is-loading:not(#_) { left: 0 !important; right: 0; top: max(var(--top-h), var(--goto-b, 0px)) !important; width: auto; max-width: none !important; transform: none; height: 4px; padding: 0; overflow: hidden; border: 0; border-radius: 0; box-shadow: none; background: var(--accent-soft); color: transparent; font-size: 1px; }
-.chart-wait.is-loading::after { content: ''; position: absolute; inset: 0 60% 0 0; background: var(--accent); }
-@media (prefers-reduced-motion: no-preference) { .chart-wait.is-loading::after { animation: chart-line 1.4s ease-in-out infinite alternate; } }
+:root[data-layout="phone"] .chart-wait.is-loading::after { content: ''; position: absolute; inset: 0 60% 0 0; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { :root[data-layout="phone"] .chart-wait.is-loading::after { animation: chart-line 1.4s ease-in-out infinite alternate; } }
 @keyframes chart-line { to { transform: translateX(150%); } }
 
 /* find me and follow */
@@ -160,22 +160,24 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 :root[data-layout="phone"] .sat-badge.is-open { top: calc(var(--top-h) + 6px); }
 
 /* the spot card opens low, and grows when you read on or tap its handle */
-:root[data-layout="phone"] #info-sheet .grip { display: block; position: sticky; top: -14px; z-index: 2; width: 100%; height: 22px; margin: -14px 0 0; border: 0; background: var(--panel); cursor: pointer; }
+:root[data-layout="phone"] #info-sheet .grip { display: block; position: sticky; top: -14px; z-index: 2; width: 100%; height: 22px; margin: -14px 0 0; border: 0; background: var(--panel); cursor: grab; touch-action: none; }
 .grip::before { content: ''; display: block; width: 40px; height: 5px; margin: auto; border-radius: 99px; background: var(--border-strong); }
 
 /* ---- Phone on its side: panels down the left from top to bottom, the spot card down the right, the map between ---- */
 :root[data-layout="phone-side"] body :is(#_, .sheet, .panel, .tools-menu) {
-  left: var(--rail-w); right: auto; top: 0; bottom: 0; transform: none; width: min(27em, 100% - var(--rail-w)); max-height: none;
+  left: var(--rail-w); right: auto; top: 0; bottom: env(safe-area-inset-bottom); transform: none; width: min(27em, 100% - var(--rail-w)); max-height: none;
   border-width: 0 var(--border-w) 0 0; border-radius: 0;
 }
 :root[data-layout="phone-side"] body :is(#_, #trip-sheet, #tides-sheet, #longtrip-sheet, #rigs-sheet, #guides-sheet, #plan-menu) { width: min(34em, 100% - var(--rail-w)); }
 :root[data-layout="phone-side"] .map-tabs:not([hidden]) { right: auto; width: min(27em, 100% - var(--rail-w)); }
 :root[data-layout="phone-side"] body :is(#_, #layers-panel, #views-sheet, #maps-menu) { bottom: 61px; }
-:root[data-layout="phone-side"] body :is(#_, #settings-menu) { left: auto; right: 0; border-width: 0 0 0 var(--border-w); }
-:root[data-layout="phone-side"] body :is(#_, #info-sheet) { left: auto; right: 0; width: min(24rem, 50%); border-width: 0 0 0 var(--border-w); }
+:root[data-layout="phone-side"] body :is(#_, #settings-menu) { left: auto; right: env(safe-area-inset-right); border-width: 0 0 0 var(--border-w); }
+/* with GPS on, Settings opens beside the red button, not over it */
+:root[data-layout="phone-side"] body:has(#mob-quick:not([hidden])) :is(#_, #settings-menu) { right: calc(var(--map-btn) + 5rem + 28px + env(safe-area-inset-right)); }
+:root[data-layout="phone-side"] body :is(#_, #info-sheet) { left: auto; right: env(safe-area-inset-right); width: min(24rem, 50%); border-width: 0 0 0 var(--border-w); } /* clear of the camera */
 :root[data-layout="phone-side"] body :is(#_, #info-sheet) .sc-facts { gap: 4px 12px; }
 /* the red button moves beside the card, never under it */
-:root[data-layout="phone-side"] body:has(#info-sheet:not([hidden])) #mob-quick { right: calc(min(24rem, 50%) + 8px); top: max(8px + env(safe-area-inset-top), var(--goto-b, 0px) + 8px); }
+:root[data-layout="phone-side"] body:has(#info-sheet:not([hidden])) #mob-quick { right: calc(min(24rem, 50%) + 8px + env(safe-area-inset-right)); top: max(8px + env(safe-area-inset-top), var(--goto-b, 0px) + 8px); }
 :root[data-layout="phone-side"] body:has(#info-sheet:not([hidden])) .chart-wait { display: none; }
 
 /* five buttons leave room for their names */
@@ -241,3 +243,57 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 :root[data-layout="phone"] body.goto-on :is(#_#_, #layers-panel, #views-sheet, #maps-menu) { max-height: calc(100% - var(--goto-b) - var(--bottom-h) - 69px); }
 :root[data-layout="phone"] body.goto-on :is(#_#_, #search-panel, #layers-panel) { top: calc(var(--goto-b) + 8px); }
 :root[data-layout="desktop"] body.goto-on :is(#_#_, #info-sheet) { max-height: min(100% - var(--top-h) - var(--map-btn) * 2 - 62px, 100% - var(--goto-b) - 50px); }
+
+/* half of a phone's screen, wider than tall: the buttons are down the left (css/rail.css), so everything starts beside them */
+@media (orientation: landscape) {
+  :root[data-layout="phone"] body :is(#_#_, .sheet, .panel, .tools-menu, .from-btn, .onw-bar, #top-card, #route-card, #dock, .vw-toast, .map-tabs, .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right) { left: var(--rail-w); }
+  :root[data-layout="phone"] body:has(#gps-readout:not(.is-off)) .from-btn:not(#_#_) { width: calc(100% - var(--rail-w) - 14.6em); }
+}
+
+/* ---- The red Man overboard button stays in reach while a sheet or menu is open and GPS is on ---- */
+/* phone: it takes the place of Leaving from in the top bar, and nothing opens over that bar */
+:root[data-layout="phone"] body:has(#mob-quick:not([hidden])):has(:is(.sheet, .panel, .tools-menu):not(#info-sheet, [hidden])) #mob-quick {
+  z-index: 11; top: env(safe-area-inset-top); left: var(--rail-w); right: auto; width: calc(100% - var(--rail-w) - 14.6em); min-width: 6.6rem; min-height: 48px; padding: 2px 6px; flex-direction: row; gap: 6px; font-size: .9rem; line-height: 1.15; border: 0; border-radius: 0; box-shadow: none;
+}
+:root[data-layout="phone"] body:has(#mob-quick:not([hidden])):has(:is(.sheet, .panel, .tools-menu):not(#info-sheet, [hidden])) .from-btn:not(#_) { visibility: hidden; }
+:root[data-layout="phone"] body:has(#mob-quick:not([hidden])):not(.goto-on) :is(#_#_, .sheet, .panel, .tools-menu):not(#info-sheet) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 4px); }
+:root[data-layout="phone"] body:has(#mob-quick:not([hidden])):not(.goto-on) :is(#_#_#_, #layers-panel, #views-sheet, #maps-menu) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 65px); }
+:root[data-layout="phone"] body:has(#mob-quick:not([hidden])):not(.goto-on) :is(#_#_, #search-panel, #layers-panel) { top: calc(var(--top-h) + 4px); }
+@media (max-width: 380px) { /* a narrow phone: the words alone, so the position beside it stays whole */
+  :root[data-layout="phone"] body:has(#mob-quick:not([hidden])):has(:is(.sheet, .panel, .tools-menu):not(#info-sheet, [hidden])) #mob-quick { min-width: 5.4rem; }
+  :root[data-layout="phone"] body:has(:is(.sheet, .panel, .tools-menu):not(#info-sheet, [hidden])) #mob-quick .ico { display: none; }
+}
+/* tablet: a wide sheet would cover it, so it moves to the bar, above Me (js/cards.js adds mob-dock) */
+:root[data-layout="tablet"] body.mob-dock #mob-quick { z-index: 11; left: 3px; right: auto; top: auto; bottom: calc(var(--rail-btn) + 22px + env(safe-area-inset-bottom)); width: calc(var(--rail-w) - 6px); min-height: 5.1rem; padding: 4px 2px; border-width: 0; font-size: min(.8rem, 15px); }
+:root[data-layout="tablet"] body.mob-dock .rail-top { margin-bottom: 5.8rem; }
+
+/* ---- Tablet: every sheet opens in the same place and the same width, beside the bar. Download this area stays narrow, because you draw on the map next to it ---- */
+:root[data-layout="tablet"] body :is(#_, .sheet:not(#info-sheet, #offline-sheet)) { left: calc(var(--rail-w) + 8px); right: auto; transform: none; width: min(44em, 100% - var(--rail-w) - 16px); }
+:root[data-layout="tablet"] body :is(#_, #rules-sheet, #catch-sheet, #today-sheet, #anchor-sheet, #spots-sheet) { top: calc(8px + env(safe-area-inset-top)); bottom: auto; max-height: calc(100% - var(--bottom-h) - 16px - env(safe-area-inset-top)); }
+:root[data-layout="tablet"] body.goto-on :is(#_#_, #rules-sheet, #catch-sheet, #today-sheet, #anchor-sheet, #spots-sheet) { top: calc(var(--goto-b) + 8px); max-height: calc(100% - var(--goto-b) - var(--bottom-h) - 16px); }
+/* the numbers you run by come first and are the biggest, as on the phone; the box keeps its width, so Stop and Settings stay put */
+:root[data-layout="tablet"] .readout:has(.ro-pos) { min-width: 13.5em; }
+:root[data-layout="tablet"] .readout .ro-nav { order: -1; font-size: 1.15rem; font-weight: 800; opacity: 1; }
+:root[data-layout="tablet"] .readout .ro-pos { font-size: .92rem; font-weight: 600; }
+
+/* ---- Every screen: the title row of a sheet stays put with its X, so the X never covers what you are reading ---- */
+.sheet > .close-btn + :is(h2, h3) { position: sticky; top: 0; z-index: 1; margin: 0 -16px 4px; padding-inline: 16px; background: var(--panel); font-size: 1.2rem; line-height: 1.35; padding-block: calc((var(--touch) - 1.35em) / 2); }
+#info-body > .sc-head { display: block; position: sticky; top: 0; z-index: 1; margin: 0 -16px; padding: 2px calc(var(--touch) + 20px) 4px 16px; background: var(--panel); }
+:root[data-layout="phone"] #info-body > .sc-head { top: 8px; }
+.sc-half { white-space: nowrap; }
+.tm-title h2 { font-size: 1.2rem; }
+
+/* ---- The spot card on a phone: which fish, how good, and may you keep it. Then the numbers ---- */
+.sc-now { display: none; }
+:root[data-layout^="phone"] .sc-now:not(:empty) { display: grid; gap: 6px; margin: 2px 0 8px; }
+.sc-now .hs-chips { margin: 0; }
+.sc-now h3 { margin: 0; font-size: 1.05rem; }
+:root[data-layout^="phone"] .sc-now .hs-closed { order: -1; flex-basis: 100%; width: fit-content; }
+:root[data-layout^="phone"] .sc-now:not(:empty) ~ .sc-fish .hs-chips > :not(h3) { display: none; }
+:root[data-layout^="phone"] .sc-now.is-one ~ .sc-fish .hs-chips { display: none; }
+:root[data-layout^="phone"] #info-sheet .sc-head p { font-size: .85rem; }
+.gd-sec > summary:has(.rg-n)::after { margin-left: 8px; }
+/* rows you can press reach the edge of their sheet; only text keeps its reading width */
+.sheet:not(#_) :is(li:has(> button), li:has(> label), .lv-now) { max-width: none; }
+@media (orientation: landscape) { :root[data-layout="phone"] body :is(#_#_, #info-sheet) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 88px); } } /* half a phone's screen: any closure still shows */
+@media (orientation: portrait) { :root[data-layout="tablet"] #top-card { max-height: 55%; } } /* the map keeps the larger half; the list scrolls */

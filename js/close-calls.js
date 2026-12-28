@@ -24,16 +24,19 @@ export function pickClose(spots) {
   return spots.reduce((a, b) => (cmp(b, a) < 0 ? b : a));
 }
 
+/** What whyFirst says when nothing sets them apart. */
+export const EVEN = 'about even, so take your pick';
+
 /** Why spot, ramp or fish a goes before b, in plain words. Each { score, run, pct?, wash?, q? }: pct = how often boats catch
  *  that fish, wash = has a washdown, q = ramp quality 0-100. Says when it is a toss-up instead of making up a reason. */
 export function whyFirst(a, b) {
-  const nm = Math.round(b.run - a.run), out = [], points = Math.round(a.score - b.score);
+  const nm = Math.round(b.run) - Math.round(a.run), out = [], points = Math.round(a.score - b.score);
   if (points > CLOSE) out.push(`better water today (${Math.round(a.score)} against ${Math.round(b.score)})`);
   else if (points) out.push(`about equal scores (${Math.round(a.score)} and ${Math.round(b.score)})`);
   if (a.pct != null && b.pct != null && a.pct > b.pct) out.push(`caught more often (${a.pct}% of trips against ${b.pct}%)`);
-  if (nm >= 1 && Number.isFinite(nm)) out.push(`${nm} nm shorter run, which saves time and fuel`);
+  if (nm >= 1 && Number.isFinite(nm)) out.push(`${nm} nm shorter run`);
   if (a.wash && !b.wash) out.push('has a washdown');
   if (!out.length && a.q > b.q) out.push('better ramp in the FWC inspection');
-  if (!out.length) return 'about even, so take your pick';
+  if (!out.length) return EVEN;
   return out.join(', ') + (nm <= -5 && Number.isFinite(nm) ? `, but a ${-nm} nm longer run` : '');
 }

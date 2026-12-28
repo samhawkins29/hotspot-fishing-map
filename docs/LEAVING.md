@@ -39,7 +39,8 @@ FWC gives no guarantee that its list is complete or accurate, and last checked m
 By water on the same ~100 m grid as Best ramp, rough on purpose: it knows no bridge heights and no shoals. Before this, Plan my trip put a ramp with
 the nearest inlet in a straight line; for 57 ramps that is not the nearest one by water (Bing's Landing got Matanzas, which is closed to boats).
 
-- **Matanzas Inlet** is never offered for a ramp or marina. **Nassau Sound** is offered last and shows its warning.
+- With nothing picked the button says **Nearest inlet**, because that is what the app uses.
+- **Matanzas Inlet** is never offered for a ramp or marina, never used as the nearest inlet, and Head in never suggests it. **Nassau Sound** is offered last and shows its warning.
 - A place with more than one way out has **Going out** buttons, to choose another inlet.
 - `open` in `data/ramp-barriers.json` holds four real channels the water outline leaves out (Canaveral Barge Canal, two at Key Largo and the end of
   the Port Largo canal), each with its source. Without them Titusville went around Merritt Island and Pennekamp went out Islamorada.
