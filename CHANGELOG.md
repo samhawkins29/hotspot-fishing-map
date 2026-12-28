@@ -13,6 +13,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-27
 
+### 10:50 PM — The map always comes up, also when NOAA's chart server is down ([#174](https://github.com/samhawkins29/hotspot-fishing-map/pull/174))
+
+- **What:** The app now opens on the **Sharp chart**, which comes from our own site. If you pick the NOAA chart and it isn't there after 5 seconds, the Sharp chart takes over by itself and says so. It works the
+  other way too: with no signal, a spot you only saved with the NOAA chart shows that one. Everybody is moved to the Sharp chart once; **Map > Maps > NOAA chart** switches back and stays that way.
+- **Why:** Samuel (Dec 27, phone): "Map taking forever to load on phone and never loading." NOAA's chart server was taking calls and answering none, and the app waited for it forever.
+- **Tested:** a simulated phone with a weak signal and NOAA's real server down: no chart in 60 seconds before, about 6 seconds now when you reopen the app, about 19 on a very first visit. Not tested on a real phone.
+- **Also fixed:** when the Sharp chart couldn't load, each new try set it up again and slowed the app.
+
 ### 10:39 PM — Leaving from: switch your ramp, marina or inlet from the map ([#173](https://github.com/samhawkins29/hotspot-fishing-map/pull/173))
 
 - **What:** a **Leaving from** button at the top left of the map. Tap it, then tap a boat ramp, marina or inlet; your last five are one tap. Search finds them by name or town. 836 marinas are new, from the state's list.

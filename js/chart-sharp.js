@@ -1,8 +1,9 @@
 // The sharp chart: turning it on and off, its looks, and what a tap says about it. Loaded only when somebody picks it.
 //
-// initSharpChart(map, maplibregl) -> { show('all' | 'marks' | 'none'), setOff(ids), tapHTML(point), ready(), files(bbox) }
+// initSharpChart(map, maplibregl) -> { show('all' | 'marks' | 'none'), setOff(ids), tapHTML(point), ready(), files(bbox), has(tiles), zoom(), hole() }
 //   'marks' = lines, dangers, buoys and words without the shading, for use over a satellite photo.
-import { chartSource, chartIndex, latestIndex, refreshIndex, filesFor, zoneDetails, tryTile } from './chart-tilefiles.js';
+import { chartSource, chartIndex, latestIndex, refreshIndex, filesFor, zoneDetails, tryTile, CHART_MAXZOOM } from './chart-tilefiles.js';
+export { chartIndex };
 import { SRC, UNDER, OVER, MARKS, chartLayers, chartLook, addChartSymbols } from './chart-draw.js';
 import { describe } from './chart-explain.js';
 import { getTheme } from './theme.js';
@@ -18,7 +19,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 function watchHoles(map, shown, overPhoto) {
   const missing = new Map(); // 'z/x/y' -> the map's tile
   const PAUSES_S = [5, 15, 30, 60];
-  let since = 0, tries = 0, next = 0, busy = false, grey = false;
+  let since = 0, holeSince = 0, tries = 0, next = 0, busy = false, grey = false;
   const holes = () => { for (const [k, t] of missing) if (t.state !== 'errored' || !t.uses) missing.delete(k); return [...missing.values()]; };
   map.on('error', (e) => {
     const c = e.sourceId === SRC && e.tile?.tileID?.canonical;
@@ -46,6 +47,7 @@ function watchHoles(map, shown, overPhoto) {
   }
   function look() {
     const on = shown(), gone = on ? holes() : [];
+    holeSince = gone.length ? holeSince || Date.now() : 0;
     paint(gone.length > 0 && !overPhoto());
     const late = on && !gone.length && !map.isSourceLoaded(SRC);
     since = late ? since || Date.now() : 0;
@@ -59,7 +61,7 @@ function watchHoles(map, shown, overPhoto) {
   map.on('moveend', look);
   document.addEventListener('themechange', () => { if (grey) { grey = false; look(); } });
   setInterval(look, 500);
-  return look;
+  return { look, hole: () => (holeSince && shown() && holes().length ? Date.now() - holeSince : 0) };
 }
 
 /** '2026-12-25' -> 'Dec 25, 2026' */
@@ -87,7 +89,7 @@ export function initSharpChart(map, maplibregl) {
     }
   }
   document.addEventListener('themechange', draw);
-  const lookForHoles = watchHoles(map, () => mode !== 'none' && !!map.getSource(SRC), () => mode === 'marks');
+  const holes = watchHoles(map, () => mode !== 'none' && !!map.getSource(SRC), () => mode === 'marks');
   const made = () => day(latestIndex()?.made);
 
   // ---- tap
@@ -142,13 +144,23 @@ export function initSharpChart(map, maplibregl) {
   }
 
   return {
-    show(m) { mode = m; draw(); lookForHoles(); },
+    show(m) { mode = m; draw(); holes.look(); },
+    /** Is it to be had for these pieces? Fails if not. What it reads stays in memory, so it draws at once after this. */
+    async has(tiles) { chartSource(maplibregl); await Promise.all(tiles.map(tryTile)); },
+    /** The zoom of the pieces on screen. */
+    zoom: () => Math.max(0, Math.min(CHART_MAXZOOM, Math.floor(map.getZoom()))),
+    /** ms a piece on screen has been missing, 0 when all is well. */
+    hole: holes.hole,
     /** The day this chart was put together from NOAA's data, in words. */
     made,
     setOff(ids) { off = [...ids]; draw(); },
     tapHTML,
     /** Ready once this is done; fails when the chart can't be had. */
-    async ready() { await chartIndex(); },
+    async ready() {
+      const was = await chartIndex();
+      // the list may be the saved one: look for this week's once the map is quiet, and draw again if there is one
+      setTimeout(async () => { await refreshIndex(); if (latestIndex() !== was && map.getSource(SRC)) map.refreshTiles(SRC); }, 8000);
+    },
     /** Ask if the chart was rebuilt since the app was opened. */
     refresh: refreshIndex,
     /** The chart's files for a box, to save for offline. */

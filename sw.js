@@ -47,7 +47,7 @@ const SHELL_FILES = [
   'js/dangers.js',
   'js/relief.js',
   'js/map-ready.js',
-  'js/chart-tiles.js',
+  'js/chart-tiles.js', 'js/chart-backup.js',
   'js/chart-sharp.js', 'js/chart-draw.js', 'js/chart-tilefiles.js', 'js/chart-explain.js',
   'js/calm.js',
   'js/raster.js',
@@ -306,6 +306,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(sharpFile(req, event));
     return;
   }
+  // cache: 'force-cache' = the sharp chart opening with its saved list of files (js/chart-tilefiles.js); it asks for a newer one itself
+  if (req.cache === 'force-cache' && url.pathname.endsWith('/data/chart/index.json')) { event.respondWith(savedFirst(req, DATA, event)); return; }
   if (url.pathname.includes('/data/')) {
     event.respondWith(ALWAYS_ASK.test(url.pathname) ? networkFirst(req, DATA, event) : dataFile(req, event));
     return;

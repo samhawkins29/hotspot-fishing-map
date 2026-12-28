@@ -82,9 +82,9 @@ const SHARP = '[data-map="chart"][data-sharp="1"]', CLASSIC = '[data-map="chart"
 const MAYPORT = { center: [-81.40, 30.395], zoom: 13 };
 
 async function picking() {
-  const { ctx, page, errors, noaa, asked } = await open();
+  const { ctx, page, errors, noaa, asked } = await open({ settings: { basemap: { mode: 'chart', sharp: false, sharpFirst: true } } });
   await page.evaluate((c) => window.hotspot.map.jumpTo(c), MAYPORT);
-  ok(await shown(page, 'chart') && !asked.length, 'NOAA chart is the default, and nothing of the sharp chart is downloaded');
+  ok(await shown(page, 'chart') && !asked.length, 'NOAA chart picked: it shows, and nothing of the sharp chart is downloaded');
   await pick(page, SHARP);
   await drawn(page);
   ok(!await shown(page, 'chart') && !await shown(page, 'chart-under') && await shown(page, 'encm-danger'), 'Maps > Sharp chart: it shows, the picture chart and its stand-in are gone');
