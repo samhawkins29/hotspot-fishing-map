@@ -92,10 +92,11 @@ const map = {
   on() {}, once() {}, isStyleLoaded: () => false,
 };
 
+let gps = null;
 function makeRoute(settings) {
   store.set('hotspot.route.v2', JSON.stringify({ on: true, sv: 2, ...settings }));
   sources.clear(); layers.clear();
-  return initRoute(map, { getHotspots: () => hotspots, breaks, depthAt, getMyPosition: () => null, getSST: async () => null });
+  return initRoute(map, { getHotspots: () => hotspots, breaks, depthAt, getMyPosition: () => gps, getSST: async () => null });
 }
 async function run(route, v, extra = []) {
   bounds = v;
@@ -276,6 +277,45 @@ for (const [id, v, mode] of [...Object.entries(dead).map(([k, b]) => [k, b, k]),
   if (!(reached || said) || tooShortMsg) fails.push(`dead-end ${named}: ${r.note || 'no message'}`);
   if (r.plan?.points?.length) judge(`dead-end / ${id}`, v, r, {});
 }
+// "Leaving from" (js/inlets.js): the run starts where you said, also with Mayport on screen, until GPS shows you out past the inlet
+{
+  console.log('== leaving from a place you picked');
+  const { pickPlace, pickInlet } = await import('../js/inlets.js');
+  const { asPlace } = await import('../js/leaving.js');
+  const ramps = JSON.parse(readFileSync(new URL('data/ramps.json', ROOT))).ramps, outs = JSON.parse(readFileSync(new URL('data/launches.json', ROOT))).rampOut;
+  const placeOf = (re) => { const r = ramps.find((x) => re.test(x.name) && outs[x.id]); return asPlace({ kind: 'ramp', ...r, out: outs[r.id] }); };
+  const say = (c, m) => { console.log(`  ${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) { fails.push(m); T.leave = (T.leave || 0) + 1; } };
+  const NE = WIDE['wide NE Florida'];
+  globalThis.document ||= new EventTarget();
+  for (const [re, id, v] of [[/^Vilano/, 'staug', NE], [/^Vilano/, 'staug', VIEWS['Atlantic Mayport']], [/Scanlon Mayport/, 'mayport', NE], [/^Kennedy Point/, 'canaveral', WIDE['wide NE Florida']], [/Pennekamp/, 'largo', VIEWS['Keys Key Largo']]]) {
+    const p = placeOf(re); pickPlace(p);
+    const want = INLETS.find((i) => i.id === id), r = await run(makeRoute({}), v), L1 = r.plan?.leave;
+    judge(`leaving from ${p.name}`, v, r, {});
+    if (!r.plan) { say(new RegExp(want.name.replace(/\s*\(.*/, '')).test(r.note), `${p.name}: no line, and it says from where (${r.note})`); continue; }
+    say(p.inlet === id && r.plan.startName === want.name && L1?.name === p.name, `${p.name} goes out ${r.plan.startName}`);
+    const sail = r.plan.runIn.nm - (want.exit ? distNm(want, want.exit) : 0);
+    say(Math.abs(L1.runNm - p.nm - sail) < 0.01 && L1.runNm >= distNm(want.exit || want, r.plan.points[0]), `  ${p.nm} nm to the inlet + ${sail.toFixed(1)} nm out = ${L1.runNm.toFixed(1)} nm`);
+  }
+  pickPlace(placeOf(/^Vilano/));
+  for (const [where, lat, lon, from] of [['at home in Jacksonville', 30.29, -81.41, 'St. Augustine Inlet'], ['on the river at Mayport', 30.396, -81.429, 'St. Augustine Inlet'], ['8 nm off St. Augustine', 29.91, -81.12, 'My position']]) {
+    gps = { lat, lon };
+    const r = await run(makeRoute({}), NE);
+    say(r.plan?.startName === from, `GPS on ${where}: from ${r.plan?.startName}`);
+  }
+  gps = null;
+  // a start set in the old Line settings gives way to the place you pick now
+  let r = await run(makeRoute({ start: 'mayport' }), NE);
+  say(r.plan?.startName === 'St. Augustine Inlet', `an old "Start near: Mayport" gives way: from ${r.plan?.startName}`);
+  const live = makeRoute({}); await run(live, NE);
+  const next = new Promise((res) => setTimeout(res, 1500));
+  pickPlace(placeOf(/Scanlon Mayport/));
+  say(live.plan === null, 'picking another place takes the old line off at once');
+  await next;
+  say(/^Mayport/.test(live.plan?.startName), `and draws the new one: from ${live.plan?.startName}`);
+  pickInlet('');
+  r = await run(makeRoute({}), NE);
+  say(/^Mayport/.test(r.plan?.startName) && !r.plan.leave, 'nothing picked: as before');
+}
 // Inlet points sit on charted water
 const dry = INLETS.filter((i) => depthAt(i.lon, i.lat) == null).map((i) => i.id);
 // exit points (reef gap, channel end): on 12 ft+ water and outside every closed area
@@ -297,7 +337,7 @@ console.log(`lines that double back (or S-turn patterns over the same water): ${
 console.log(`dead-end inlets handled: ${deadOk}/${deadN}; inlet points on land: ${dry.length ? dry.join(', ') : 'none'}`);
 console.log('notes:', JSON.stringify(T.msgs));
 console.log(`time ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-const hard = T.ptOff + T.legBad + T.noHs + T.excl + T.closed + T.oneStop + T.back + T.over + T.sMissing + T.turnOff + (deadN - deadOk) + dry.length;
+const hard = T.ptOff + T.legBad + T.noHs + T.excl + T.closed + T.oneStop + T.back + T.over + T.sMissing + T.turnOff + (T.leave || 0) + (deadN - deadOk) + dry.length;
 if (fails.length) console.log('\nproblems:\n  ' + fails.slice(0, 40).join('\n  '));
 console.log(hard ? `\nFAIL (${hard})` : '\nPASS');
 process.exit(hard ? 1 : 0);

@@ -110,6 +110,16 @@ async function flow() {
     ok(await page.locator(`#${sheet}`).isVisible(), `closing the list goes back to ${sheet}`);
     await page.click(`#${sheet} .close-btn`);
   }
+  // the trolling line: from the same place, also with Mayport on screen, and changing it there comes back to the card
+  await page.click('#btn-from'); await page.fill('.lv-search', 'vilano'); await page.click('.lv-row >> text=Vilano Public');
+  await page.evaluate(() => document.getElementById('btn-route').click());
+  const line = (name) => page.waitForFunction((n) => new RegExp(`${n}[\\s\\S]*nm run`).test(document.querySelector('#route-card .rt-title')?.innerText), name, { timeout: 60000 }).then(() => true, () => false);
+  ok(await line('Vilano') && /Run out from St. Augustine Inlet/.test(await page.textContent('#route-card .rt-legs')), 'the trolling line runs out of St. Augustine for Vilano');
+  await page.evaluate(() => document.querySelector('#route-card .rt-gear').click());
+  await page.evaluate(() => document.querySelector('#route-card [data-leaving]').click());
+  await page.fill('.lv-search', 'amelia island yacht'); await page.click('.lv-row');
+  ok(await line('Amelia') && await page.locator('#route-card .rt-legs').isVisible(), 'changing it from the line comes back to the line');
+  await page.evaluate(() => document.getElementById('btn-route').click());
   await page.reload(); await ready(page, false);
   ok(/Amelia/.test(await btn(page)), 'it is remembered');
   ok(!errors.length, `no errors ${errors.join(' | ')}`);

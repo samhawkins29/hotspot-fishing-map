@@ -4,7 +4,10 @@ Code: `js/breaks.js`, `js/route.js` (layers, card, GPX), `js/route-plan.js` (pla
 Checks: `node dev/route-check.mjs` (planner) and `node dev/route-app-check.mjs` (the whole route as the app runs it).
 Fishing aid only, not for navigation.
 
-**Auto start.** With Mayport on screen the line starts there. If all the good water is more than 60 nm from Mayport, it starts from the
+**Your ramp first.** The line starts from the inlet your **Leaving from** place goes out of ([LEAVING.md](LEAVING.md)), whatever is on screen. The card gives the
+run (dock to inlet plus the run out) and the length of the line as two numbers. Until 2026-12-28 it ignored the place: Vilano got a run from Mayport.
+
+**Auto start, with nothing picked.** With Mayport on screen the line starts there. If all the good water is more than 60 nm from Mayport, it starts from the
 inlet nearest the best of it (2026-12-25: yellowfin off Ponce Inlet drew a 93 nm run from Mayport).
 
 ## Trolling breaks
@@ -46,11 +49,11 @@ route's line settings (gear on the route card) are kept. What to put back is sav
 | Solid deep water | A stop counts only if most samples 0.5 and 1 nm around it (10 of 16) are at the leg floor or deeper | No lone deep pixels inside shallow water. |
 | What's in the GPX | The trolling line only, first stop to last stop, starting at the end nearest the inlet. The run out from the inlet is drawn dashed with distance and bearing, and is **not** in the GPX points. Positions in decimal degrees. The file, route and point names carry the local day and time (`hotspot-route-2026-12-21-0930.gpx`, route `HOTSPOT 12-21 0930`, points `HS10930`, `TURN20930`, 10 characters at most because older Garmin units cut names at 10) | The owner runs out, then trolls the line. Garmin units merge waypoints that share a name, so a second route the same day used to clash with the first. |
 | Waypoint list | On the route card, **📍 Waypoints (degrees and minutes)** opens a list of the same points as `30° 24.000' N  080° 30.000' W`; folded away by default | For typing into a plotter by hand. |
-| Close to port | Auto: within 60 nm of the nearest inlet, stretching to 100 nm only when nothing good is closer. Fixed 20–150 nm options. Inside that the best water wins, however long the run; only equal lines go by the run (2026-12-25, before that closer water ranked up to 35% higher). | Samuel: catching fish comes before a short run. |
+| Close to port | Auto: within 60 nm of the inlet you leave from (the nearest inlet when none is picked), stretching to 100 nm only when nothing good is closer. Fixed 20–150 nm options. Inside that the best water wins, however long the run; only equal lines go by the run (2026-12-25, before that closer water ranked up to 35% higher). | Samuel: catching fish comes before a short run. |
 | S-turns | About 20° each side, optional; narrowed or dropped where they would cross the floor. At least 2 zigs (3 points); when stops are close, the zigs get shorter and the swing narrower at the same angle so the pattern fits 80% of the gap (under ~0.1 nm swing it runs straight and says so). Length is set aside only at stops where the pattern fits. Two patterns never overlap; when two don't fit, the line runs straight with 2+ stops and says so. Wahoo (and any fish with a top to its band) swing **along the depth contour**, so the pattern stays on the ledge; the temperature edge sets the direction only off the ledge (no band top, or flat bottom) | Until 2026-12-21 a 1-zig pattern was allowed but never drawn, so S-turns silently vanished unless stops were ~5 nm apart, and length was still reserved for them. Swinging along the SST edge pointed patterns across the ledge. |
-| Start from | Auto: Mayport when in view, else GPS position, else nearest inlet (changeable under Line settings). With Home port off, the line is the best water on screen with no run out (only which end it starts from looks at the port). | Home port first. |
+| Start from | The inlet of your **Leaving from** place, or you once GPS shows you out past it. Nothing picked: Mayport when in view, else GPS position, else nearest inlet. With Home port off, the line is the best water on screen with no run out (only which end it starts from looks at the port). | Home port first. |
 | Run out water | 12 ft, or 6 ft within 3 nm of an inlet point (the ~0.5 nm depth grid reads dredged channels shallower than they are). Inlet points sit on water the grid reads as 7 ft+ (`js/inlets.js`; Marco's was on land) | |
-| Dead-end inlets | When no stop can be reached from the start over that water (Key Largo, Crystal River, Cedar Key on the current grid): Auto tries the next 5 nearest inlets and says "<inlet> has no deep-water route out to this water, so the line starts from <other>"; a picked inlet or your position says "No deep-water route from <inlet> …" | The card used to say "Line length is too short for any stop", which sent people to the wrong slider. |
+| Dead-end inlets | When no stop can be reached from the start over that water (Key Largo, Crystal River, Cedar Key on the current grid): Auto with nothing picked tries the next 5 nearest inlets and says "<inlet> has no deep-water route out to this water, so the line starts from <other>"; a picked inlet or your position says "No deep-water route from <inlet> …" | The card used to say "Line length is too short for any stop", which sent people to the wrong slider. |
 | Export | GPX `<rte>` for Garmin chartplotters; Terms link next to Save/Share | |
 
 ### Three wahoo depth numbers, and why they differ
@@ -75,8 +78,8 @@ Settings are saved on the device.
 |---|---|---|
 | Pattern | Straight / S-turns | as saved (S-turns optional) |
 | S-turn size | Tight 15°, 0.25 nm; Standard 20°, 0.5 nm; Wide 25°, 1 nm | Standard |
-| Home port | On: plan from the inlet (Start near), dashed run out shown. Off: just the line, the best water on screen within Max from port, no run out and no Start near | On |
-| Start near | Auto, My position, any inlet | Auto |
+| Home port | On: plan from the inlet (Start near), dashed run out shown. Off: just the line, the best water on screen within Max from port, no run out | On |
+| Count the run from | Port (the **Leaving from** button under it changes the ramp, marina or inlet for the whole app) or GPS (always from the boat) | Port |
 | Waypoint depth | Auto (each fish's own band, wahoo 120–300 ft) or one fixed band for the whole line (60–120 up to 600–1500 ft); legs keep a safety margin like wahoo's 120 → 110 ft | Auto |
 | Max from port | Auto (60 nm, stretch to 100) or 20–150 nm | Auto |
 | Line length | auto (about a fifth of the view, 12–30 nm), or 5–100 nm (short lengths pull stops closer so there are still 2+) | auto |

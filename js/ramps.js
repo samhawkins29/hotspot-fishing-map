@@ -184,7 +184,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
       return `<p class="rp-none">${esc(sp.name)}: ${scope === 'near' ? `slow near ${esc(shortInlet(from))}` : 'nothing scores anywhere in Florida'} this month with today's water.${scope === 'near' ? ' Tap All of Florida to see where they are good.' : ''}</p>${insteadHTML()}`;
     }
     const picks = pickDistinct(list, 3);
-    const areas = (result.areas?.length ? result.areas : [top]).map((a) => `${a.score}/100 ${placeName(a)}`);
+    const areas = (result.areas?.length ? result.areas : [top]).map((a) => `${a.score}/100 ${placeName(a, scope === 'near' ? from : null)}`);
     const where = areas.length > 1 ? `${areas.slice(0, -1).join('; ')} and ${areas.at(-1)}` : areas[0];
     let h = `<div class="rp-top"><b>Best ${esc(sp.name)} water ${scope === 'near' ? `near ${esc(shortInlet(from))}` : 'in Florida'} right now:</b> ${esc(where)}.`;
     if (minSpot < 55) h += ` <span class="rp-muted">Nothing scores high today, so fair water (${minSpot}+) is shown.</span>`;

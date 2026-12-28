@@ -127,6 +127,17 @@ export function wayIn(at, picked) {
   if (nm > FAR_INLET) return null;
   return { id: picked.id, name: `${shortInlet(picked)}${picked.exit ? ' (start of the way in)' : ''}`, lat: to.lat, lon: to.lon, nm, brg: at ? bearingDeg(at, to) : null };
 }
+/**
+ * True once GPS shows the boat outside the inlets, on open water. Until then (home, the trailer, the dock, a river) a trip still starts
+ * from the place you picked, also with GPS on. `depth` = ft of water under the position, null on land.
+ */
+export function outAtSea(me, depth) {
+  if (!me || depth == null) return false;
+  const i = nearestInlet(me.lat, me.lon), kx = 60 * Math.cos(i.lat * Math.PI / 180);
+  // which way the open water is: the same three coasts as waterOff()
+  const out = i.lon < -84 || i.lat < 25.2 ? (i.lat - me.lat) * 60 : i.lon < -81.6 ? (i.lon - me.lon) * kx : (me.lon - i.lon) * kx;
+  return out > 1;
+}
 /** The closest inlets to a position, as wayIn() gives them. */
 export const nearInlets = (at, n = 3) => (at ? INLETS.map((it) => wayIn(at, it)).filter(Boolean).sort((a, b) => a.nm - b.nm).slice(0, n) : []);
 /** "Mayport" for "Mayport (St. Johns River)". */

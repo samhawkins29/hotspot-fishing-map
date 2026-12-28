@@ -2,8 +2,8 @@
 // top few on screen so you don't have to tap around to find them.
 //
 // Best score first; spots within 3 points are about equal, so among those the shorter run goes first (js/close-calls.js).
-// The highest score is always in the list too. The run is by water from your position when GPS is on, else from the
-// inlet picked in Fish to target now, else from the inlet nearest the middle of the list's view: always one place to leave
+// The highest score is always in the list too. The run is by water from your position when GPS shows you out on the water
+// (or GPS is on and no place is picked), else from the inlet picked under Leaving from, else from the inlet nearest the middle of the list's view: always one place to leave
 // from, so the runs compare. (The nearest inlet to each spot is used only when that reaches nothing, or for half of Florida.)
 //
 // const top = initTopSpots(map, { hotspots, cardEl, onPick(lon, lat, name), beforeLayerId, startFrom() });
@@ -81,7 +81,7 @@ export function initTopSpots(map, opts) {
   // Runs by water: { starts: [{ name, lat, lon, start }], D: nm per cell, from: which start }. The whole-coast one is
   // worked out once; yours is redone when the list is made again after you have moved.
   const EVERY = INLETS.map(atInlet);
-  let coast = null, mine = [], runSeq = 0; // mine: from GPS, then the picked inlet, then the inlet nearest the middle of the view
+  let coast = null, mine = [], runSeq = 0; // mine: from GPS (out on the water, or with nothing picked), then the picked inlet, then the inlet nearest the middle of the view
   const WIDE = 4; // degrees north to south: a list for more than this has no one inlet to leave from
   const PAST_NM = 20; // how far past the edge of the list's view to look for clearly better water
   let wrong = null;   // all of the list is the wrong water for this fish: { text, more, kind }

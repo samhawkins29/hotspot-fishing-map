@@ -12,13 +12,17 @@ Check: `node dev/leaving-check.mjs`.
 
 | What | How it uses it |
 |---|---|
-| Top spots, Fish to target now, Best ramp | Runs count from the inlet the place goes out of (Top spots counts from you while GPS is on) |
+| Top spots, Fish to target now, Best ramp | Runs count from the inlet the place goes out of (Top spots counts from you once GPS shows you out past the inlet) |
+| Trolling route | Starts at the inlet the place goes out of, also when Mayport is on screen. The card's run is dock to inlet plus the run out, and Max from port counts from your inlet. From you once GPS shows you out past the inlet |
 | Plan my trip, boat range check, float plan | Leaves from the ramp or marina by name, and its run to the inlet is added to the day |
 | Weather, tides, piers, Head in, where the map opens | The inlet |
 | Long trip | The inlet, when that trip can start there |
 
 A change fires `inletchange`. If the new inlet is off the screen the map moves to it, so the map, the list and the weather are about the
 same water. Nothing picked = the inlet nearest the middle of the map, as before.
+
+**GPS on at home or at the dock** does not change where the trip starts (Dec 28, 2026). `outAtSea()` in `js/inlets.js` says when you are out: over 1 nm
+seaward of the nearest inlet, on water. Rivers and bays don't count as out.
 
 ## The places
 

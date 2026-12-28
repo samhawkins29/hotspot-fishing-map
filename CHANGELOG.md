@@ -11,6 +11,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### The trolling line leaves from the ramp you picked
+
+- **What:** the wahoo (trolling) line now runs out of the inlet closest by water to your **Leaving from** ramp or marina. Vilano goes out St. Augustine Inlet. The card gives the run and the line as two numbers,
+  such as "54.8 nm run · 26.5 nm line", and the run includes the miles from the dock to the inlet. **Start near** in Line settings is gone: the same Leaving from button is there instead. Turning GPS on at home
+  or at the dock no longer moves the start of the line or of Top spots; they count from the boat once you are out past the inlet. The float plan and Best ramp name your place too.
+- **Why:** Samuel (Dec 28, voice): "When I say that I want to leave out of Vilano boat ramp, my planning should be out of that boat ramp." The line never read that choice. It started at Mayport whenever Mayport was on screen.
+- **Tested:** `dev/route-app-check.mjs` (five ramps, GPS at home, on the river and offshore) and the app at phone and tablet size with real water temperatures. Not tested on a real phone or tablet, or on the water.
+
 ## 2026-12-27
 
 ### 10:50 PM — The map always comes up, also when NOAA's chart server is down ([#174](https://github.com/samhawkins29/hotspot-fishing-map/pull/174))
