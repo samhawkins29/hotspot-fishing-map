@@ -64,21 +64,45 @@ export const INLETS = [
 
 export const DEFAULT_INLET = 'mayport';
 
-// "Leaving from": one choice shared by Plan my trip, Fish to target now, Best ramp, Long trip and Top spots, saved on this
-// device. A change fires 'inletchange' on document (detail: the inlet id, '' = nearest), and they all follow.
-const FROM_KEY = 'hotspot.fishrank.from.v1';
-/** The inlet picked in "Leaving from", or null for the one nearest the middle of the map. */
+// "Leaving from": one choice for the whole app, saved on this device: an inlet, or a boat ramp or marina and the inlet it goes
+// out of. js/leaving.js is the one place to change it; Plan my trip, Fish to target now, Best ramp, Long trip, Top spots, weather,
+// tides and piers all follow. Any change fires 'inletchange' on document (detail: the inlet id, '' = nearest to the map).
+const FROM_KEY = 'hotspot.fishrank.from.v1', PLACE_KEY = 'hotspot.from.place.v1';
+/** The inlet you go out of, or null for the one nearest the middle of the map. */
 export function pickedInlet() {
   try { return INLETS.find((i) => i.id === localStorage.getItem(FROM_KEY)) || null; } catch { return null; }
 }
-export function pickInlet(id) {
-  try { localStorage.setItem(FROM_KEY, id); } catch { /* storage blocked */ }
+/** The ramp or marina you leave from: { kind: 'ramp' | 'marina', id, name, lat, lon, inlet, nm (by water to the inlet) }, or null. */
+export function pickedPlace() {
+  try { const p = JSON.parse(localStorage.getItem(PLACE_KEY)); return p?.name && p.inlet === localStorage.getItem(FROM_KEY) ? p : null; } catch { return null; }
+}
+/** Leave from an inlet itself ('' = nearest to the map). */
+export function pickInlet(id) { save(id, null); }
+/** Leave from a ramp or marina (as pickedPlace() gives it). */
+export function pickPlace(p) { save(p.inlet, p); }
+function save(id, place) {
+  try {
+    localStorage.setItem(FROM_KEY, id);
+    if (place) localStorage.setItem(PLACE_KEY, JSON.stringify(place)); else localStorage.removeItem(PLACE_KEY);
+  } catch { /* storage blocked */ }
   document.dispatchEvent(new CustomEvent('inletchange', { detail: id }));
 }
+/** What to call where you leave from: the ramp, the marina or the inlet; '' when nothing is picked. */
+export const fromLabel = () => pickedPlace()?.name || (pickedInlet() ? shortInlet(pickedInlet()) : '');
+/** The "Leaving from" button every screen uses; a tap opens js/leaving.js, which comes back to `sheet` after. */
+export function fromButtonHTML(sheet, name = '') {
+  const v = name || fromLabel();
+  return `<button type="button" class="vw-name from-pick" data-leaving="${sheet}" aria-label="Leaving from ${esc(v || 'the nearest inlet')}. Change"><span>${esc(v || 'Nearest inlet')}</span><small aria-hidden="true">Change</small></button>`;
+}
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** Where the map opens: the water off the inlet you picked, the same size as the usual start box around Mayport; null = the usual start. */
-export function startBox([[w, s], [e, n]]) {
-  const i = pickedInlet(), m = INLETS.find((x) => x.id === DEFAULT_INLET);
-  if (!i || i.id === m.id) return null;
+export function startBox(usual) {
+  const i = pickedInlet();
+  return !i || i.id === DEFAULT_INLET ? null : waterOff(i, usual);
+}
+/** The water off an inlet, in a box the size of the usual start box around Mayport. */
+export function waterOff(i, [[w, s], [e, n]]) {
+  const m = INLETS.find((x) => x.id === DEFAULT_INLET);
   const W = e - w, H = n - s;
   // Panhandle and Keys: the water is to the south; Gulf side: to the west; Atlantic side: the same as Mayport
   if (i.lon < -84 || i.lat < 25.2) return [[i.lon - W / 2, i.lat - H * 0.75], [i.lon + W / 2, i.lat + H * 0.25]];

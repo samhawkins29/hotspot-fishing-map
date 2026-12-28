@@ -11,7 +11,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 
 | Card | Where | What it is |
 |---|---|---|
-| Side sheets | beside the rail | Layers, Search, Views, Plan my trip, Long trip, Fishing piers, Rigs, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
+| Side sheets | beside the rail | Layers, Search, Views, Plan my trip, Long trip, Fishing piers, Rigs, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app, Leaving from |
 | Rules sheet | middle | Fishing rules: pick a fish, see if you can keep it, official pages |
 | Fish on! | bottom | Catch log sheet |
 | Today, Anchor alarm | bottom middle | Marine forecast card; anchor alarm settings. Same rules as the rules sheet |
@@ -103,6 +103,8 @@ the app remembers that on the device (`hotspot.layers.satfold.v1`). `js/panel.js
 element kept under its row through every redraw.
 
 ## Water temp label
+
+On a phone and an upright tablet it sits under **Leaving from**; sideways, between that button and the position box.
 
 The label at the top of the map (`#sat-badge`, js/satellite.js) shows its full line on opening, slides in to a small
 button after 6 seconds on screen, opens into a box when tapped, and folds with X. The button always keeps the picture's

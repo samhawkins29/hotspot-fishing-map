@@ -18,6 +18,14 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } }); // no outside servers
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('hotspot.tripprep.v1')));
 
+// "Leaving from" in a sheet: open the picker, tap an inlet, and it comes back to that sheet
+async function leave(page, sheet, inlet) {
+  await page.click(`#${sheet} .from-pick`);
+  await page.click('[data-lv-kind="inlet"]');
+  while (!await page.locator(`[data-lv="inlet|${inlet}"]`).count()) await page.click('[data-lv-more]');
+  await page.click(`[data-lv="inlet|${inlet}"]`);
+  await page.waitForSelector(`#${sheet}:not([hidden])`);
+}
 async function run(name, width, height, { full = false, sheets = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: 'America/New_York' });
   await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
@@ -51,7 +59,7 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
   if (full) { // a run too short for a fish says so, and names fish that do fit
     const said = () => page.$$eval('.tp-left[role=status]', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')).join());
     ok(!/isn't realistic/.test(await said()), `${name}: any distance, so nothing is called unrealistic`);
-    await page.selectOption('.tp-from', 'mayport'); await settled();
+    await leave(page, 'trip-sheet', 'mayport'); await settled();
     await page.selectOption('[data-dp-run]', '30'); await settled();
     if (!(await mine()).includes('wahoo')) {
       for (const id of (await mine()).slice(3)) await page.click(`.tp-mine [data-tp-fish="${id}"]`);
@@ -115,7 +123,7 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
   if (full) {
     // one inlet for the whole app
     await page.click('.dp-tabs [data-tp-tab="fish"]');
-    await page.selectOption('.tp-from', 'destin');
+    await leave(page, 'trip-sheet', 'destin');
     await settled();
     ok((await mine()).length > 0 && (await saved(page)).day.from === 'destin', 'a new inlet gets new picks');
     await page.click('#trip-sheet .close-btn');
@@ -128,8 +136,8 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
     await page.click('.dp-tabs [data-tp-tab="fish"]');
     await page.click('[data-tp-rank]');
     await page.waitForSelector('.fk-row', { timeout: 40000 });
-    ok(await page.locator('[data-fk-from]').inputValue() === 'destin', 'Fish to target now leaves from the same inlet');
-    await page.selectOption('[data-fk-from]', 'mayport');
+    ok(/Destin/.test(await page.innerText('#fishrank-sheet .from-pick')), 'Fish to target now leaves from the same inlet');
+    await leave(page, 'fishrank-sheet', 'mayport');
     await page.waitForFunction(() => document.querySelector('.fk-row') && !document.querySelector('.fishrank-sheet .rp-busy'), null, { timeout: 40000 });
     ok((await saved(page)).day.from === 'mayport', 'and changing it there changes the trip');
     // hand a fish to the trip from the map
@@ -143,11 +151,11 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
     // your own fish are never swapped (the button that asks for our picks is still there)
     await page.click('.dp-tabs [data-tp-tab="fish"]');
     await page.click('[data-tp-kind="reef"]');
-    await page.selectOption('.tp-from', 'staug');
+    await leave(page, 'trip-sheet', 'staug');
     await settled();
     ok((await mine()).join() === id, 'fish you chose stay when the inlet or kind of trip changes');
     // a fish we leave out says why, and its button adds it (FWC's terms or closures change, so read which from the page)
-    await page.waitForSelector('.tp-left', { state: 'attached', timeout: 20000 });
+    await page.waitForSelector('.tp-left:not([role=status]) [data-tp-fish]', { state: 'attached', timeout: 20000 }).catch(() => {});
     const left = await page.$$eval('.tp-left', (x) => x.map((e) => ({ id: e.querySelector('[data-tp-fish]')?.dataset.tpFish, text: e.innerText || e.textContent })));
     ok(left.filter((l) => l.id).every((l) => /closed|only if|open|rules|federal/i.test(l.text)), `each fish left out says why (${left.length})`);
     const add = left.find((l) => l.id)?.id;

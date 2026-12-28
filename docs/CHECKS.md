@@ -86,6 +86,7 @@ Run when: Plan menu, day planner, ramps, piers, long trips, float plan.
 | `dev/dayplan-check.mjs` | Day planner: order, hours, miles, range, forecast, closures, slow-bite sources. |
 | `dev/longtrip-check.mjs` | Long trip page: fuel math, every line sourced, sheet and day plan card. **Browser.** |
 | `dev/piers-check.mjs` | Fishing piers: every line sourced, catch numbers, sheet, dots, search. **Browser.** |
+| `dev/leaving-check.mjs` | Leaving from: every ramp and marina goes out of an open inlet, picking, search and switching back work, and the button touches nothing at any size. **Browser.** |
 | `dev/ramps-check.mjs` | Best ramp picks for 15 fish, statewide and near Mayport. |
 | `dev/trip-check.mjs` | Float plan message and boat checklist. |
 

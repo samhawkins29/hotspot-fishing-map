@@ -24,6 +24,7 @@ split in two, and every row now has one home. The question each button answers:
 - **One home each.** Don't list the same thing in two menus. Search finds a row wherever it is and says which menu it is in.
 - **The one exception is the blue position box.** With GPS on, a tap opens **Where you are**: Save this spot, Follow me, Head in. Its Follow me presses the
   Tools row, so there is still one switch. Samuel picked it (Dec 25, 2026, card tap) because these are wanted while the boat moves. Keep it to three rows.
+- **Leaving from is on the map itself** (top left), not in a menu: it decides what every plan and list is about, and Samuel asked for it to be easy to switch (Dec 27, 2026). See [LEAVING.md](LEAVING.md).
 - **A map layer goes in Layers**, never in Plan or Tools. That is why Temperature breaks left Tools (it was in both).
 - **Man overboard is the first row of Tools**, in sight without scrolling on every screen held upright and on the tablet.
 - **Plan and Tools fit the tablet without scrolling**, sideways (1280 x 800) and upright. If a new row breaks that, regroup.

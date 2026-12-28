@@ -124,6 +124,7 @@ Read the one for what you are changing.
 | [TRIP-PREP.md](docs/TRIP-PREP.md) | Plan my trip: the three steps, tackle knowledge base, rigs, premium rigs, saved trip |
 | [DAY-PLAN.md](docs/DAY-PLAN.md) | Day planner (Plan my trip, steps 1 and 2): spots, order, best hours, what to do when it's slow, range check, saved days |
 | [BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Plan > Get ready) |
+| [LEAVING.md](docs/LEAVING.md) | Leaving from (top left of the map): one place to pick the ramp, marina or inlet, what follows it, where the marinas come from |
 | [LONG-TRIPS.md](docs/LONG-TRIPS.md) | Long trip page (Dry Tortugas, Bahamas): how the fuel figure is worked out, sources, what to re-read and when |
 | [ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
 | [RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
