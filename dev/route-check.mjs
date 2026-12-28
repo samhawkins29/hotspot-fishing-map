@@ -47,6 +47,13 @@ check('run out starts at Mayport', r.runIn.path[0].lon === mayport.lon && r.runI
 check(`every waypoint in 120-300 ft, TURN points too (${r.points.filter((p) => !ptOk(p)).length} off)`, r.points.every((p) => ptOk(p)));
 check(`runs never under 110 ft (${segBad(r.points, isDeepLeg)} samples)`, segBad(r.points, isDeepLeg) === 0);
 check('line starts at the end nearest the inlet', distNm(mayport, r.points[0]) <= distNm(mayport, r.points.at(-1)));
+{
+  const stopsOf = (q) => q.points.filter((p) => p.kind !== 'turn').map((p) => `${p.lon.toFixed(4)},${p.lat.toFixed(4)}`), f = planRoute({ ...base, farFirst: true });
+  check('farthest first: the same stops the other way around, numbered 1 up from the far end', stopsOf(f).reverse().join() === stopsOf(r).join() && f.points.filter((p) => p.stop).every((p, k) => p.stop === k + 1));
+  check('and the run out goes to the far end', f.runIn.path.at(-1).lon === f.points[0].lon && f.runIn.nm > r.runIn.nm && Math.abs(f.totalNm - r.totalNm) < 0.05);
+  const out = { ...base, farFirst: true, home: mayport, origin: { lon: f.points[0].lon, lat: f.points[0].lat, name: 'My position' } };
+  check('from the boat at the far end, home at the inlet: the far end is still first', stopsOf(planRoute(out))[0] === stopsOf(f)[0]);
+}
 r = planRoute({ ...base, maxStops: 10, maxNm: 20 });
 check(`line budget 20 nm respected (${r.totalNm.toFixed(1)})`, r.totalNm <= 20.01);
 r = planRoute({ ...base, maxStops: 3, sTurns: { lengthNm: 5.5, swingNm: 0.5, zigs: 2 } });

@@ -182,7 +182,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     if (!p.from) {
       const me = getMyPosition?.();
       const r = getRoute?.();
-      p.from = inletNear(me || r?.points?.[0] || null);
+      p.from = !me && r?.leave?.inlet || inletNear(me || r?.runIn?.path?.[0] || r?.points?.[0] || null); // the route's own inlet: its first stop can be nearer another one
     }
   }
 
