@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Troll back toward the inlet: the far end of the line first (PRNUM)
+### Troll back toward the inlet: the far end of the line first ([#178](https://github.com/samhawkins29/hotspot-fishing-map/pull/178))
 
 - **What:** the trolling line now starts at its far end. You run out to stop 1, the end farthest from your inlet, then troll back through the closer stops. **Go first to: Far end / Near end** at the top of the
   route card turns it around, and the app remembers it. The numbers, dashed run, miles, GPX, shared links and float plan follow. The stops themselves are the same as before. With GPS on, the line keeps its direction
