@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Leaving from: switch your ramp, marina or inlet from the map
+## 2026-12-27
+
+### 10:39 PM — Leaving from: switch your ramp, marina or inlet from the map ([#173](https://github.com/samhawkins29/hotspot-fishing-map/pull/173))
 
 - **What:** a **Leaving from** button at the top left of the map. Tap it, then tap a boat ramp, marina or inlet; your last five are one tap. Search finds them by name or town. 836 marinas are new, from the state's list.
   Plan my trip, Fish to target now, Best ramp, Top spots, weather and tides all follow it, and the map moves to the new inlet. Plan my trip adds the run from your dock to the inlet. The three long drop-downs of inlets,
