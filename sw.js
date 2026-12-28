@@ -36,6 +36,7 @@ const SHELL_FILES = [
   'js/back.js',
   'js/resume.js',
   'js/rules-sheet.js',
+  'js/phone-screen.js',
   'css/screens.css',
   'css/layouts.css',
   'js/layout-boot.js',

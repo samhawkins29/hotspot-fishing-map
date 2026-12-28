@@ -712,6 +712,8 @@ ${pts}
         <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths. Stops stay out of closed areas for your fish, but the runs between them can cross one, and it does not know about shoals, buoys or traffic. Check it on the chart before using autopilot.</p>
       </div>`;
     cardEl.scrollTop = top;
+    cardEl.classList.toggle('is-folded', !s.open);
+    document.dispatchEvent(new CustomEvent('cardline')); // the phone's line on the bottom bar
   }
   function setAndReplan(k, v) { s[k] = v; save(); replanHere(); renderCard(null, true); replan(); }
   function onCardClick(e) {
@@ -785,6 +787,8 @@ ${pts}
     unfold() { if (!s.open) { s.open = true; renderCard(null, true); } },
     refreshSST() { sst = null; if (s.sturns) schedule(); },
     get plan() { return plan; },
+    /** The folded card in one line, for the phone (js/phone-screen.js). */
+    get line() { return cardEl && !cardEl.hidden ? { text: plan?.stops > 1 ? `${plan.totalNm.toFixed(1)} nm` : 'None here' } : null; },
     get info() { return lastInfo; },
     get note() { return note; },
     gpxText: () => (plan ? gpxText() : null),

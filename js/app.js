@@ -41,6 +41,7 @@ import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML, windHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
+import { initPhoneScreen } from './phone-screen.js';
 import { initLeaving } from './leaving.js';
 import { INLETS, nearInlets, pickedInlet, pickInlet, startBox, wayIn } from './inlets.js';
 import { initResume } from './resume.js';
@@ -1612,6 +1613,8 @@ rail = initRail({
 $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
 document.addEventListener('railpins', () => views.render());
 
+// Phone held upright: one line for the fish and the route, one button that finds you (js/phone-screen.js)
+initPhoneScreen({ topSpots: () => topSpots, route: () => route, follow: () => $('#btn-follow').click() });
 // Card rules (js/cards.js, docs/CARDS.md): only cards that are useful together share the screen.
 initCards({
   map,
@@ -1737,6 +1740,11 @@ wakeBtn.addEventListener('click', () => {
   saveSettings(); applyWakeLock();
 });
 
+// Zoom buttons: a phone has them off, because two fingers do it and they cover the map (css/layouts.css)
+function setZoomButtons(on) { document.body.classList.toggle('zoom-on', on); $('#btn-zoom').setAttribute('aria-pressed', String(on)); }
+setZoomButtons(!!settings.zoomButtons);
+$('#btn-zoom').addEventListener('click', () => { settings.zoomButtons = !settings.zoomButtons; saveSettings(); setZoomButtons(settings.zoomButtons); });
+$('#me-settings').addEventListener('click', () => toggleMenu('settings-menu'));
 mountNotesSwitch($('#btn-notes')); // Settings > Helpful notes
 
 // Settings > Safety note: the start screen again (safety list, "Not for navigation", Terms link)
@@ -1873,8 +1881,9 @@ map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAt
 
 let startFix = false; // GPS was just turned on: the next fix is the first
 function startGPS() {
-  if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; return; }
+  if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; $('#gps-readout').classList.remove('is-off'); return; }
   $('#gps-readout').textContent = 'Finding GPS…';
+  $('#gps-readout').classList.remove('is-off');
   startFix = true;
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
@@ -1888,6 +1897,7 @@ function stopGPS() {
   topSpots?.startChanged(); // runs from your inlet again
   $('#btn-gps').setAttribute('aria-pressed', 'false');
   $('#gps-readout').textContent = 'GPS off · tap to start';
+  $('#gps-readout').classList.add('is-off');
   map.getSource('me')?.setData(emptyFC);
   map.getSource('meAcc')?.setData(emptyFC);
   settings.gps = false; saveSettings();
@@ -1897,8 +1907,9 @@ function stopGPS() {
 }
 function onGpsError(err) {
   const msg = err.code === 1 ? 'GPS permission denied. Allow location for this site.' : err.code === 3 ? 'Waiting for GPS…' : 'GPS unavailable';
-  $('#gps-readout').textContent = msg;
   if (err.code === 1) stopGPS();
+  $('#gps-readout').textContent = msg; // after stopGPS, which writes its own line
+  $('#gps-readout').classList.remove('is-off');
 }
 function onFix(pos) {
   const { longitude: lon, latitude: lat, accuracy, speed, heading } = pos.coords;

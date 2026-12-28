@@ -69,6 +69,8 @@ export function initCards(opts) {
 
   // Top spots and the route card both open: fold the other one if they overlap on this screen.
   function separate(keep) {
+    // phone: they open in the same place on the bottom bar
+    if (oneColumn()) { if (topSpots()?.isOpen && route()?.isOpen) { if (keep === 'route-card') topSpots().setOpen(false); else route().fold(); } return; }
     const a = el('top-card'), b = el('route-card');
     if (!a || !b || a.hidden || b.hidden || !topSpots()?.isOpen || !route()?.isOpen) return;
     const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
@@ -91,9 +93,22 @@ export function initCards(opts) {
     const room = floor - 8 - topH - 8; // on a phone the list leaves at least half the screen for the map
     card.style.maxHeight = `${Math.max(60, Math.round(window.innerWidth < 700 ? Math.min(room, window.innerHeight * 0.42) : room))}px`;
   }
+  // Phone: an open list stands on the bottom bar (css/layouts.css) and takes at most half the screen. It ends under the red button.
+  function stackPhone(...cards) {
+    const q = el('mob-quick')?.getBoundingClientRect(), under = q?.width ? q.bottom : underTop();
+    for (const [c, most, least] of [...cards.map((c) => [c, window.innerHeight * 0.48, 100]), [el(TAP), Infinity, 180]]) {
+      if (!c) continue;
+      c.style.maxHeight = '';
+      const r = c.getBoundingClientRect();
+      if (!r.height) continue;
+      const room = Math.min(most, r.bottom - under - 8);
+      if (r.height > room) c.style.maxHeight = `${Math.max(least, Math.round(room))}px`;
+    }
+  }
   function stack() {
     const a = el('top-card'); let b = el('route-card');
     for (const c of [a, b]) if (c) { c.style.bottom = ''; c.style.maxHeight = ''; c.style.visibility = ''; }
+    if (oneColumn()) { stackPhone(a, b); return; }
     if (b && desk() && getComputedStyle(b).visibility === 'hidden') b = null; // it waits for the spot card: Top spots takes its place
     const bars = [...document.querySelectorAll('.vw-toast')].filter((t) => !t.hidden && t.isConnected).map((t) => t.getBoundingClientRect());
     if (b && !b.hidden) liftAbove(b, bars);
