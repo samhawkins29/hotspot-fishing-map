@@ -83,7 +83,7 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 }
 :root[data-layout="phone"] .from-btn small { flex: none; }
 :root[data-layout="phone"] .from-btn b { min-width: 0; }
-:root[data-layout="phone"] body:has(#gps-readout:not(.is-off)) .from-btn:not(#_) { width: calc(100% - 14.6em); flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; }
+:root[data-layout="phone"] body:has(#gps-readout:not(.is-off)) .from-btn:not(#_) { width: calc(100% - 14.6em); padding-right: 0; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; }
 :root[data-layout="phone"] .readout { padding: 3px 12px; min-height: 48px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text); max-width: 100%; }
 :root[data-layout="phone"] .readout.is-off { display: none; }
 /* speed, heading and depth first: the numbers you read while running. The position goes under them, on one line */
@@ -92,13 +92,25 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 :root[data-layout="phone"] .readout .ro-pos { font-size: .8rem; font-weight: 600; color: var(--text-2); }
 :root[data-layout="phone"] .readout .ro-danger { grid-column: 1 / -1; white-space: normal; }
 
+/* a phone with its text turned up: Leaving from gets a line of its own over the numbers */
+@media (max-width: 21.25em) and (orientation: portrait) {
+  :root[data-layout="phone"] body:has(#gps-readout:not(.is-off)):not(.goto-on, .mob-on) #top-right { padding-top: calc(48px + env(safe-area-inset-top)); }
+  :root[data-layout="phone"] body:has(#gps-readout:not(.is-off)) .from-btn:not(#_) { width: 100%; flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; }
+  :root[data-layout="phone"] .sat-badge:not(.is-open) { top: calc(var(--top-h) + 6px) !important; }
+}
 /* the map's own corners: no zoom buttons unless you want them (Settings), a scale without a box, a quiet (i) */
 :root[data-layout="phone"] body:not(.zoom-on) .maplibregl-ctrl-top-right { display: none; }
 :root[data-layout="phone"] .maplibregl-ctrl-top-right { top: auto; bottom: calc(var(--bottom-h) + var(--dock-h, 0px) + 68px); }
 :root[data-layout="phone"] :is(.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right) { bottom: calc(var(--bottom-h) + var(--dock-h, 0px)); }
-:root[data-layout="phone"] .maplibregl-ctrl-scale { background: none; border-width: 0 2px 2px; font-size: 12px; font-weight: 700; line-height: 1.2; text-shadow: 0 0 3px #fff, 0 0 3px #fff; margin: 0 0 8px 10px; }
+:root[data-layout="phone"] .maplibregl-ctrl-scale { background: none; border-width: 0 2px 2px; font-size: 12px; font-weight: 700; line-height: 1.2; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); margin: 0 0 8px 10px; }
 :root[data-layout="phone"] .maplibregl-ctrl-bottom-right { right: auto; left: 0; bottom: calc(var(--bottom-h) + var(--dock-h, 0px) + 22px); }
 :root[data-layout="phone"] .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { background: none; opacity: .6; }
+
+/* the chart on its way: a thin line under the top bar (its words stay for screen readers). Every other note about the chart keeps its words */
+:root[data-layout="phone"] body .chart-wait.is-loading:not(#_) { left: 0 !important; right: 0; top: max(var(--top-h), var(--goto-b, 0px)) !important; width: auto; max-width: none !important; transform: none; height: 4px; padding: 0; overflow: hidden; border: 0; border-radius: 0; box-shadow: none; background: var(--accent-soft); color: transparent; font-size: 1px; }
+.chart-wait.is-loading::after { content: ''; position: absolute; inset: 0 60% 0 0; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .chart-wait.is-loading::after { animation: chart-line 1.4s ease-in-out infinite alternate; } }
+@keyframes chart-line { to { transform: translateX(150%); } }
 
 /* find me and follow */
 :root[data-layout="phone"] #find-me {
@@ -126,6 +138,8 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 .dock-half[aria-expanded="true"]::after { content: '\25BE'; }
 .dock-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
 .dock-txt b { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 1rem; white-space: nowrap; }
+@media (max-width: 21.25em) { #dock.is-two .dock-txt .hs-season, #dock.is-two .dock-half::after { display: none; } }
+@media (max-height: 640px) { :root[data-layout="phone"] body.goto-on #find-me { right: calc(5.4rem + 20px); } } /* clear of the red button on a short screen */
 .dock-txt small { font-size: .85rem; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dock-closed { padding: 0 8px; border-radius: 99px; background: var(--danger); color: var(--danger-fg); font-style: normal; font-size: .8rem; }
 
@@ -142,10 +156,11 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 :root[data-layout="phone"] body .onw-bar:not(#_) { top: var(--top-h); left: 0; right: 0; border-width: 0 0 3px; border-radius: 0; padding: 4px 12px; }
 :root[data-layout="phone"] #mob-quick { right: 10px; top: calc(max(var(--top-h), var(--goto-b, 0px)) + 10px); }
 :root[data-layout="phone"] body:has(#mob-quick:not([hidden])) .sat-badge:not(.is-open) { max-width: calc(100% - 5rem - 30px); }
+:root[data-layout="phone"] .sat-short { white-space: nowrap; }
 :root[data-layout="phone"] .sat-badge.is-open { top: calc(var(--top-h) + 6px); }
 
 /* the spot card opens low, and grows when you read on or tap its handle */
-:root[data-layout="phone"] #info-sheet .grip { display: block; position: sticky; top: -14px; z-index: 2; width: 100%; height: 26px; margin: -14px 0 -6px; border: 0; background: var(--panel); cursor: pointer; }
+:root[data-layout="phone"] #info-sheet .grip { display: block; position: sticky; top: -14px; z-index: 2; width: 100%; height: 22px; margin: -14px 0 0; border: 0; background: var(--panel); cursor: pointer; }
 .grip::before { content: ''; display: block; width: 40px; height: 5px; margin: auto; border-radius: 99px; background: var(--border-strong); }
 
 /* ---- Phone on its side: panels down the left from top to bottom, the spot card down the right, the map between ---- */

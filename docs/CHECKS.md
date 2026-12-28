@@ -113,6 +113,7 @@ Run when: anything people see.
 | Check | What it proves |
 |---|---|
 | `dev/ui-check.mjs` | Every sheet: focus, name, Escape, 44 px buttons, 200% text, two-finger zoom, man overboard. **Browser.** |
+| `dev/phone-screen-check.mjs` | Phone held upright: the map keeps most of the screen, nothing overlaps, and Settings, zoom, the lists and GPS are where they moved to; also small and with large text. **Browser.** |
 | `dev/layouts-check.mjs` | Phone, phone sideways, tablet, laptop and desktop each get their own arrangement; every sheet fits, no card touches Man overboard, also with large text. **Browser.** |
 | `dev/pickup-check.mjs` | Reopening brings back the fish and map, Back closes one card at a time, the position box saves, follows and heads in, Top spots clears the Go To bar. **Browser.** |
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |

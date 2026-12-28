@@ -1,5 +1,6 @@
 // The position box while the boat moves: depth, and a line for a charted wreck, rock or obstruction close by. Also: depth tiles that got a
 // new name in a weekly update never leave the bare average.   node dev/position-box-check.mjs [--shots dir]      Needs Playwright.
+import { startGps } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -28,7 +29,7 @@ async function open(at, size, big, before) {
   await page.goto(URL0);
   await page.waitForFunction(() => window.hotspot?.map?.getLayer('structures-circle'), null, { timeout: 40000 });
   await page.evaluate((b) => { [...document.querySelectorAll('button')].find((x) => /agree/i.test(x.textContent) && x.offsetParent)?.click(); if (b) document.documentElement.style.fontSize = b; }, big);
-  await page.locator('#gps-readout').click();
+  await startGps(page);
   const go = async ([lon, lat], accuracy = 5) => { // a boat reports every second or so: send the same place a few times
     for (let n = 0; n < 6; n++) { await c.setGeolocation({ longitude: lon + n * 1e-7, latitude: lat, accuracy }); await page.waitForTimeout(400); }
     await page.waitForSelector('.ro-nav', { timeout: 20000 }); // the first fix can take a while on a busy machine

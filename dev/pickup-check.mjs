@@ -1,6 +1,7 @@
 // Pick up where you left off, Back closes the card, and the position box (Playwright): the fish, map and Follow me come back
 // after the app is closed; a new day opens calm; one Back closes one card (Escape stands in for Android's Back, both are
 // close requests); Save this spot, Follow me and Head in; Top spots clear of the Go To bar.   node dev/pickup-check.mjs
+import { startGps, openTop } from './map-button.mjs';
 import http from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -61,11 +62,12 @@ async function run(name, size, extra = {}) {
   await page.reload(); await ready();
   let s = await state();
   say(Math.abs(s.c.lng + 80.6) < 0.01 && Math.abs(s.c.lat - 30.1) < 0.01 && Math.abs(s.z - 10.3) < 0.05 && s.fish.join() === 'red_snapper', `the fish and the map come back (${s.fish}, zoom ${s.z.toFixed(1)})`);
+  await openTop(page);
   await page.waitForFunction(() => document.querySelectorAll('.ts-list li').length > 0, null, { timeout: 30000 }).then(() => say(true, 'and Top spots lists that fish'), () => say(false, 'Top spots stays empty'));
   await shot('1-reopened');
 
   // the position box
-  await page.click('#gps-readout');
+  await startGps(page);
   await page.waitForFunction(() => document.querySelector('#gps-readout .ro-pos'), null, { timeout: 15000 });
   await page.click('#gps-readout'); await page.waitForTimeout(400);
   say((await open()).join() === 'here-menu', 'a tap on the position box opens Where you are');
@@ -107,6 +109,7 @@ async function run(name, size, extra = {}) {
   say(s.follow && Math.abs(s.c.lng - off.lon) < 0.02, 'and is still on after the app was closed');
 
   // Head in, and Top spots out of its way
+  await openTop(page);
   await page.waitForFunction(() => document.querySelectorAll('.ts-list li').length > 0, null, { timeout: 30000 }).catch(() => {});
   await page.waitForFunction(() => document.querySelector('#gps-readout .ro-pos'), null, { timeout: 15000 });
   await page.click('#gps-readout'); await page.click('#here-in'); await page.waitForTimeout(300);
@@ -118,9 +121,9 @@ async function run(name, size, extra = {}) {
   const go = await page.evaluate(() => ({ t: document.querySelector('#goto-bar:not([hidden]) .onw-to')?.textContent || '', bar: document.querySelector('#goto-bar').getBoundingClientRect().bottom, top: document.querySelector('#top-card').getBoundingClientRect(), list: !!document.querySelector('.ts-list') }));
   say(/Mayport/.test(go.t), `Head in steers to the inlet ("${go.t}")`);
   say(/steer around land and shoals/.test(await page.locator('.onw-toast:not([hidden])').innerText()), 'and says it is a straight line');
-  say(!go.list && go.top.top >= go.bar, 'Top spots folds clear of the Go To bar');
+  say(!go.list && (!go.top.height || go.top.top >= go.bar), 'Top spots folds clear of the Go To bar');
   await shot('4-head-in');
-  await page.locator('#top-card .ts-head button, #top-card .ts-head').first().click(); await page.waitForTimeout(800);
+  if (await page.evaluate(() => document.documentElement.dataset.layout) === 'phone') await openTop(page); else await page.locator('#top-card .ts-head button, #top-card .ts-head').first().click(); await page.waitForTimeout(800);
   const again = await page.evaluate(() => ({ list: !!document.querySelector('.ts-list'), top: document.querySelector('#top-card').getBoundingClientRect().top, bar: document.querySelector('#goto-bar').getBoundingClientRect().bottom }));
   say(again.list && again.top >= again.bar, `opened again, it stays under the bar (${Math.round(again.top)} under ${Math.round(again.bar)})`);
   await shot('5-list-under-bar');

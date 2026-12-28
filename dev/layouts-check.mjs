@@ -1,6 +1,6 @@
 // One arrangement per kind of screen (docs/UI-CHECK.md): node dev/layouts-check.mjs   Needs Playwright.
 // Phone, phone on its side, tablet both ways, a Galaxy tablet with a mouse, laptop and desktop. Also with large text.
-import { pressMap } from './map-button.mjs';
+import { pressMap, openTop } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -72,6 +72,7 @@ async function run(browser, name, want, width, height, { touch = true, text = ''
 
   // GPS on, a fish on, then a spot card: Man overboard is never under or over a card
   await page.evaluate(() => { window.hotspot.applyViewState({ basemap: 'chart', layers: {}, species: ['wahoo'] }); document.getElementById('btn-gps').click(); });
+  await openTop(page);
   await page.waitForFunction(() => document.querySelectorAll('.ts-list button').length > 1, null, { timeout: 60000 });
   await page.waitForTimeout(1500);
   const clash = () => page.evaluate((ids) => {

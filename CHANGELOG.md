@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### The phone screen: the map first
+
+- **What:** on a phone held upright, the boxes are off the map. One slim bar across the top has **Leaving from** and, with GPS on, your speed, heading, depth and position. The fish and the trolling route are one line on
+  the bottom bar: tap to open the list, tap again to get the map back. A spot's card opens lower and grows when you pull it up. One round button finds you and follows the boat. **Settings** is in **Me**, and the zoom buttons
+  are off, with a switch in Settings. Man overboard keeps its size. Tablets, computers and a phone on its side look the same as before.
+- **Why:** Samuel (Dec 27): "The mobile phone UI is horrible ... We cant have boxes just sitting around on such a small screen."
+- **Also fixed:** when the phone refuses GPS, the app now says so. It used to show "GPS off" as if nothing had happened.
+- **Not tested:** a real phone, an iPhone, or a moving boat.
+
 ## 2026-12-27
 
 ### 10:50 PM — The map always comes up, also when NOAA's chart server is down ([#174](https://github.com/samhawkins29/hotspot-fishing-map/pull/174))

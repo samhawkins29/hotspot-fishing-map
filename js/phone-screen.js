@@ -5,13 +5,13 @@
 //   - the spot card opens low; pull it up, or tap its handle, for the rest
 // Only the phone layout shows these parts. Every other screen keeps its cards as they were.
 //
-// initPhoneScreen({ topSpots(), route(), follow() }) -> { draw }
+// initPhoneScreen({ topSpots(), route(), findMe() }) -> { draw }
 //   topSpots().line -> { title, text, badge, closed } or null, route().line -> { text } or null
 import { iconSVG } from './icons.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function initPhoneScreen({ topSpots, route, follow }) {
+export function initPhoneScreen({ topSpots, route, findMe }) {
   const $ = (id) => document.getElementById(id);
   const dock = document.createElement('div');
   dock.id = 'dock';
@@ -48,9 +48,12 @@ export function initPhoneScreen({ topSpots, route, follow }) {
   });
   document.addEventListener('cardline', draw);
   // everything that stands on the bottom edge of the map starts above the line
-  new ResizeObserver(() => document.documentElement.style.setProperty('--dock-h', `${dock.offsetHeight}px`)).observe(dock);
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--dock-h', `${dock.offsetHeight}px`);
+    document.dispatchEvent(new CustomEvent('mobquick')); // js/cards.js: an open list moves with it, and stays under the red button
+  }).observe(dock);
 
-  me.addEventListener('click', follow);
+  me.addEventListener('click', findMe);
   const fb = $('btn-follow');
   const syncMe = () => {
     const on = fb.getAttribute('aria-pressed') === 'true';

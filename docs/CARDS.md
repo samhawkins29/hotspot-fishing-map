@@ -28,6 +28,8 @@ rows stay in reach. Check: `node dev/cards-rigs-check.mjs`.
 Menus (Maps, Tools, Me, Pin, Settings) already close when anything else is tapped. The measure box sits at the top and
 isn't part of these rules.
 
+**On a phone held upright** Top spots and the route card are folded into one line on the bottom bar and open from there, one at a time ([UI-CHECK.md](UI-CHECK.md#the-phone-screen)).
+
 ## Which pairs may be open together
 
 | | Side sheet | Rules / Fish on! | Tap card | Top spots | Route card |
@@ -48,7 +50,7 @@ Why these pairs:
 - **Layers or Search + tap card:** you switch a layer on and tap again to read it. On a tablet held sideways there is
   room, so both stay. Upright or on a phone there isn't, so the panel closes.
 - **Top spots + route card:** you pick a spot and see the line through it. On the tablet held sideways they sit in
-  opposite corners. In one column (phone, upright tablet), Top spots sits right above the route card so both title
+  opposite corners. In one column (upright tablet), Top spots sits right above the route card so both title
   lines stay reachable, and only one is open at a time.
 - **Everything else** covers the map or the same corner, so it's one at a time.
 
@@ -59,7 +61,7 @@ card that covered it closes. A card you folded or closed yourself stays that way
 
 ## Tap card size
 
-The tap card is never taller than 60% of the screen; the rest scrolls inside it. If it would cover the spot you tapped
+The tap card is never taller than 60% of the screen; the rest scrolls inside it. On a phone it opens at 42% and grows to 76% with its handle or when you scroll. If it would cover the spot you tapped
 (or the top spot you jumped to), the map slides up so the spot sits above the card (sideways on a desktop or a phone on its side, where the card is on the right). This is checked again when the card grows as the fish text loads in, and after rotating.
 
 ## Essentials first, "See more" for the rest

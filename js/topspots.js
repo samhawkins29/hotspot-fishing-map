@@ -325,7 +325,7 @@ export function initTopSpots(map, opts) {
     const sub = same && pills[0] ? pills[0] : shown.length && !busy ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
     const c1 = map.getCenter(), first = shown[0];
     line = { title, badge: same ? pills[0] : '', closed: !!opts.closedNote?.(hotspots.selected, c1.lng, c1.lat),
-      text: busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1 scores ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
+      text: busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1: ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
     let rest = '', h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}" aria-label="Top spots: ${esc(title)}"><b>${esc(title)}</b>${sub.startsWith('<') ? sub : `<small>${sub}</small>`}</button>
       ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
       <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>`;

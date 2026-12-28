@@ -40,6 +40,12 @@ async function run(name, width, height, { tablet, full, pins, phone }) {
   ok(!cut.length, `${name}: all ${BAR.length} bar buttons whole and at least 44 px ${cut.join(' ')}`);
 
   for (const [btn, menu] of Object.entries(MENUS)) {
+    if (btn === 'btn-settings' && phone && await page.evaluate(() => document.documentElement.dataset.layout) === 'phone') { // on a phone the gear is a row in Me (js/phone-screen.js)
+      await page.click('#btn-me'); await page.click('#me-settings');
+      ok(await page.locator('#settings-menu').isVisible() && await page.locator('#me-menu').isHidden(), `${name}: Me > Settings opens Settings alone`);
+      await page.click('#settings-menu [data-close-menu]');
+      continue;
+    }
     if (!(btn === 'btn-maps' && phone) && !(await page.locator(`#${btn}`).isVisible())) { ok(btn === 'btn-pin-add' && !tablet, `${name}: ${btn} hidden only for + Pin off the tablet`); continue; }
     await pressMap(page, btn);
     const m = await page.evaluate((id) => {

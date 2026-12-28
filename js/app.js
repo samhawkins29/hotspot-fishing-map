@@ -1572,7 +1572,7 @@ const TOOL_MENUS = { 'plan-menu': 'Plan', 'tools-menu': 'Tools', 'me-menu': 'Me'
 const NO_PIN = new Set(['btn-tips', 'btn-safety', 'btn-gpx-import', 'me-install']);
 function railTools() {
   return Object.entries(TOOL_MENUS).flatMap(([menu, where]) => [...document.querySelectorAll(`#${menu} .tm-item[id]`)]
-    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins' && !(b.id === 'me-install' && install?.installed()))
+    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins' && b.id !== 'me-settings' && !(b.id === 'btn-zoom' && document.documentElement.dataset.layout !== 'phone') && !(b.id === 'me-install' && install?.installed()))
     .map((b) => {
       const icoEl = b.querySelector('.tm-ico');
       const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
@@ -1629,7 +1629,7 @@ $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPi
 document.addEventListener('railpins', () => views.render());
 
 // Phone held upright: one line for the fish and the route, one button that finds you (js/phone-screen.js)
-initPhoneScreen({ topSpots: () => topSpots, route: () => route, follow: () => $('#btn-follow').click() });
+initPhoneScreen({ topSpots: () => topSpots, route: () => route, findMe });
 // Card rules (js/cards.js, docs/CARDS.md): only cards that are useful together share the screen.
 initCards({
   map,
@@ -1894,6 +1894,12 @@ $('#btn-follow').addEventListener('click', () => {
 });
 map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); resume.save(); } });
 
+// The round button on a phone: GPS on and the boat in the middle. A second tap lets go of the map and leaves GPS on.
+function findMe() {
+  if (watchId === null) { if (!('geolocation' in navigator)) { startGPS(); return; } startGPS(); }
+  followStartedGPS = false;
+  $('#btn-follow').click();
+}
 let startFix = false; // GPS was just turned on: the next fix is the first
 function startGPS() {
   if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; $('#gps-readout').classList.remove('is-off'); return; }
