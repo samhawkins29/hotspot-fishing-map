@@ -140,7 +140,8 @@ While it runs, Top spots folds to its title line, because the bar used to cover 
 
 ## The blue position box
 
-With GPS off, a tap starts GPS. With GPS on, it opens **Where you are** (Samuel's pick, Dec 25, 2026):
+On a phone the box is the right half of the top bar and shows only with GPS on; the round **Find me** button starts GPS.
+Elsewhere, with GPS off, a tap starts GPS. With GPS on, it opens **Where you are** (Samuel's pick, Dec 25, 2026):
 
 - **Save this spot** saves the boat's position at once under the next free name; **Name it** on the message opens the form. It took five taps through
   Me > My spots. When GPS is worse than about 150 ft, the message says so.

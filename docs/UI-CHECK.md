@@ -35,13 +35,31 @@ sizes of screen "should probably use some different forms of organization". Same
 | Layout | When | What is different from the tablet |
 |---|---|---|
 | `tablet` | everything else | The standard. A Galaxy tablet stays here with a mouse or pen, because Chrome on it says Linux with a touch screen |
-| `phone` | upright, up to 640 px wide | Five buttons on the bar. Sheets sit on the bar, edge to edge, near the thumb. Rows of choices slide sideways. Top spots and the route line up as one stack, and wait while a sheet is open |
+| `phone` | upright, up to 640 px wide | Five buttons on the bar. Sheets sit on the bar, edge to edge, near the thumb. Rows of choices slide sideways. The map comes first: see [The phone screen](#the-phone-screen) |
 | `phone-side` | up to 500 px high | Panels down the left, spot card down the right, the Go To bar beside the position box |
 | `desktop` | a mouse, 1000 px wide or more, over 500 px high | Panels down the left, spot card down the right, both open at once, Top spots stays open. Buttons 46 px and text a step smaller, because a mouse on a desk is steady |
 
 - Change how the tablet looks in the other style files, and only the differences in `css/layouts.css`. Keep that file flat: iOS 16.4 has no nested CSS.
 - A Playwright page 1000 px wide or more with no `hasTouch` is a desktop. For the tablet, add `hasTouch: true`.
 - Check: `node dev/layouts-check.mjs`.
+
+## The phone screen
+
+Samuel (Dec 27, 2026): "The mobile phone UI is horrible ... We cant have boxes just sitting around on such a small screen." So on a phone held
+upright nothing floats on the map unless you asked for it. `js/phone-screen.js` and the "Phone held upright" part of `css/layouts.css`.
+
+| Part | What it is |
+|---|---|
+| Top bar | Leaving from. With GPS on: speed, heading and depth, the position under them, and any charted danger. The Go To bar joins it underneath |
+| Line on the bottom bar | One half for the fish (season or **Closed**, score and run of spot 1), one for the trolling route. Not there with no fish and no route. A tap opens that list, one at a time, up to half the screen; a tap again or its X folds it |
+| Find me | Round button: GPS on and the boat in the middle. A second tap lets go of the map, GPS stays on. GPS off is in Settings |
+| Man overboard | Same size as before, top right while GPS is on. Lists get shorter rather than touch it |
+| Spot card | Opens at 42% of the screen, so the water around the spot shows. Its handle, or reading on, makes it 76% |
+| Chart loading | A thin moving line under the top bar. Every other note about the chart keeps its words |
+
+Moved, not deleted: Settings is a row in **Me**; the zoom buttons are off (pinch, or double tap) with a switch in Settings that only a phone has.
+Something new for the map goes in one of these parts, never in a box of its own. A closure is never folded away. Check: `node dev/phone-screen-check.mjs`.
+Not changed: a phone on its side, tablets and computers.
 
 ## What each part does
 
@@ -54,7 +72,7 @@ sizes of screen "should probably use some different forms of organization". Same
 - `css/screens.css`: Tools and Settings switches say OFF as well as ON.
 - `js/rules-sheet.js`: "Can I keep it?" first. The words are in `data/regulations.json` (`short`, `where`, `more`); limits come
   only from `data/fish-rules.json`. The line that says to confirm with FWC or NOAA is never folded.
-- `js/mob.js`: a red Man overboard button sits on the map while GPS is on. On phones it is beside the zoom buttons, and cards get
+- `js/mob.js`: a red Man overboard button sits on the map while GPS is on. On phones it is at the top right under the bar, and cards get
   shorter rather than slide under it (`js/cards.js`). While it runs, everything else leaves the screen.
 
 ## Open

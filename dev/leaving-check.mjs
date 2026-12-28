@@ -1,6 +1,7 @@
 // Leaving from (docs/LEAVING.md): node dev/leaving-check.mjs   Needs Playwright.
 // The data: every ramp and marina goes out of an inlet we know, never a closed one. Then the app: pick, search, switch back, one
 // choice for every screen, the map follows, the choice survives a reload, and the button touches nothing at any size.
+import { startGps } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -164,7 +165,7 @@ async function fits(name, width, height, opt = {}) {
   });
   ok(!pill, `${name}: "Chart loading" stays off the button`);
   let c = await clash(); ok(!c, `${name}: the button touches nothing ${c}`);
-  await page.click('#gps-readout');
+  await startGps(page);
   await page.waitForFunction(() => /°/.test(document.querySelector('#gps-readout').innerText)).catch(() => {});
   await page.waitForTimeout(400);
   c = await clash(); ok(!c, `${name}, GPS on: the button touches nothing ${c}`);

@@ -7,3 +7,13 @@ export async function pressMap(page, btn) {
   if (isOpen || !(await page.locator('#map-tabs').isVisible())) await page.click('#btn-map');
   if (!isOpen && !(await page.locator(`#${panel}`).isVisible())) await page.click(`#map-tabs [data-map-tab="${panel}"]`);
 }
+
+/** GPS on, on any screen: the position box shows on a phone only once GPS is on (js/phone-screen.js). */
+export const startGps = (page) => page.evaluate(() => { const b = document.getElementById('btn-gps'); if (b.getAttribute('aria-pressed') !== 'true') b.click(); });
+
+/** Open the Top spots list where a phone shows it as one line on the bottom bar. Elsewhere it is open already. */
+export async function openTop(page) {
+  if (await page.evaluate(() => document.documentElement.dataset.layout) !== 'phone') return;
+  await page.waitForSelector('[data-dock="top-card"]', { timeout: 40000 });
+  await page.evaluate(() => document.querySelector('[data-dock="top-card"][aria-expanded="false"]')?.click());
+}

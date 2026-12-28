@@ -34,7 +34,8 @@ const atInlet = (it) => ({ name: shortName(it), lat: it.lat, lon: it.lon, start:
 export function initTopSpots(map, opts) {
   const { hotspots, cardEl, onPick } = opts;
   let shown = [];
-  let open = true, moreOpen = false;
+  const phone = () => document.documentElement.dataset.layout === 'phone'; // folded, it is a line on the bottom bar (js/phone-screen.js)
+  let open = !phone(), moreOpen = false;
   // X hides the card down to a small "Top spots" chip; tap the chip to bring it back.
   // Remembered on this device so it stays out of the way until you want it.
   const HIDE_KEY = 'hotspot.topspots.hidden.v1';
@@ -298,15 +299,22 @@ export function initTopSpots(map, opts) {
 
   const wrongHTML = () => `<p class="ts-note ts-wrong">${esc(wrong.text)}</p>`;
 
+  let line = null; // the folded card in one line, for the phone
   function renderCard() {
+    drawCard();
+    document.dispatchEvent(new CustomEvent('cardline'));
+  }
+  function drawCard() {
+    line = null;
     if (!cardEl) return;
     const active = hotspots.selected.length && hotspots.item.on;
     cardEl.hidden = !active;
     if (!active) return;
     const fishNames = hotspots.selected.map((id) => hotspots.species.find((s) => s.id === id)?.common_name).filter(Boolean);
     const title = fishNames.length === 1 ? fishNames[0] : `${fishNames.length} fish`;
-    cardEl.classList.toggle('is-hidden', hidden);
-    if (hidden) {
+    cardEl.classList.toggle('is-folded', !open);
+    cardEl.classList.toggle('is-hidden', hidden && !phone());
+    if (hidden && !phone()) {
       cardEl.innerHTML = `<button type="button" class="ts-show" aria-label="Show top spots for ${esc(title)}">★ Top spots</button>`;
       return;
     }
@@ -315,6 +323,9 @@ export function initTopSpots(map, opts) {
     // the same season badge on every spot is said once, in the title
     const pills = busy ? [] : shown.map(season), same = pills.length && pills.every((p) => p === pills[0]);
     const sub = same && pills[0] ? pills[0] : shown.length && !busy ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
+    const c1 = map.getCenter(), first = shown[0];
+    line = { title, badge: same ? pills[0] : '', closed: !!opts.closedNote?.(hotspots.selected, c1.lng, c1.lat),
+      text: busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1: ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
     let rest = '', h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}" aria-label="Top spots: ${esc(title)}"><b>${esc(title)}</b>${sub.startsWith('<') ? sub : `<small>${sub}</small>`}</button>
       ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
       <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>`;
@@ -373,7 +384,7 @@ export function initTopSpots(map, opts) {
 
   cardEl?.addEventListener('toggle', (e) => { if (e.target.matches('.ts-more')) moreOpen = e.target.open; }, true); // stays open through a redraw
   cardEl?.addEventListener('click', (e) => {
-    if (e.target.closest('.ts-close')) { setHidden(true); return; }
+    if (e.target.closest('.ts-close')) { if (phone()) { open = false; renderCard(); } else setHidden(true); return; }
     if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
     if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
     if (e.target.closest('.ts-again')) { refreshNow(); return; }
@@ -422,7 +433,8 @@ export function initTopSpots(map, opts) {
   return {
     update, startChanged: loadRuns, listThisView: () => pickVisible(true), show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; },
     // fold to the title line or open the list again, without closing the card (used by js/cards.js)
-    get isOpen() { return !!cardEl && !cardEl.hidden && open && !hidden; },
+    get isOpen() { return !!cardEl && !cardEl.hidden && open && (!hidden || phone()); },
+    get line() { return line; },
     setOpen(v) { if (open !== !!v) { open = !!v; renderCard(); } },
   };
 }
