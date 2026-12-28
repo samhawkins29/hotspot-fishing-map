@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-28
 
-### pending merge — Every screen checked, and what was in the way fixed ([#177](https://github.com/samhawkins29/hotspot-fishing-map/pull/177))
+### 12:45 PM — Every screen checked, and what was in the way fixed ([#177](https://github.com/samhawkins29/hotspot-fishing-map/pull/177))
 
 - **What, on the boat:** **Man overboard** stays in reach while any menu or sheet is open with GPS on, and tapping it clears the screen. **Go to** now shows you and the spot together. A spot you picked
   stays in sight when you turn the phone or tablet, also with Follow me on. The app says so when the phone won't keep its screen on.
