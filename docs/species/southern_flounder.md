@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lies flat on the bottom of bays, creeks and even fresh water, matching its color, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
+- Soft bottom: mud, clay or silt. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B; [Craig 2015](https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/) A; [Steffen 2023](https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and artificial reef modules, so nearby structure adds a little. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
 
 ### Depth
@@ -44,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small fish, such as anchovies, mullet, menhaden and croaker, then shrimp. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B)
 - Mostly small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
 
 ### Stays put or follows
@@ -254,6 +256,7 @@ NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 mont
 - 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): December season cut (NE/PAN 1.0 -> 0.6, Big Bend 0.9 -> 0.6, ECF/SW 0.8 -> 0.5); December uses the inshore pattern; offshore spawning depths in January only. Why: offshore water off Jax and Destin scored 100 in December, but adults are spawning offshore then and December catches are inshore and at jetties.
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 1 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

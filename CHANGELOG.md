@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### What each fish eats, and the bait to match: 101 of 105 fish ([#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0))
+
+- **What:** the **What it eats** part of a fish's card now has stomach studies behind it for 101 fish, up from 33. Redfish, trout, flounder and the other bay fish get it too. It lists what they eat, which of that food is
+  around this area this month, and the bait that copies it. Where no study says whether a fish follows its food, the card says so. Mullet, scaled sardines (pilchards), thread herring, blue runners and ballyhoo have months
+  from survey nets, landings and angler catches in 12 fish-and-area pairs. Cero, jolthead porgy, blackfin snapper and yellowedge grouper stay blank: no study found.
+- **No score changes.** Bait was tested as a way to pick better spots and months, on catches kept out of the test. It did not help for any fish.
+- **Why:** Samuel (Dec 28, voice): "You need to use that same information for our bait fish" and "Do we have a food web? For each fish?"
+- **Tested:** a second reader checked every diet entry and corrected many. `dev/food-web-check.mjs` and the other checks; the app in Chrome at phone and sideways tablet size. Bait tests, sources and limits: `tools/bait_2026_12/README.md`.
+  Not tested on an upright tablet, with large text or on a real device. Few of the stomachs came from Northeast Florida, and many papers could only be read as summaries.
+
 ## 2026-12-28
 
 ### 3:08 PM — Troll back toward the inlet: the far end of the line first ([#178](https://github.com/samhawkins29/hotspot-fishing-map/pull/178))

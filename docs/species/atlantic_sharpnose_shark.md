@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It comes inshore in spring to mate and moves to deeper water as winter comes. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/) B)
 - ECF: Off Cape Canaveral, sharpnose were about three times as common in 20-66 ft troughs as on shoals under 20 ft, most of all in summer and fall. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
+- Off Cape Canaveral they liked deeper water than the other small sharks tagged there, and did not stay long at any one spot. ([Reyier](https://consensus.app/papers/details/w:e84bc8d5-f5e4-4416-b157-f0a2d7c0fdaa/) A)
 
 ### Depth
 
@@ -38,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly fish: 7 of 10 stomachs held some, and herrings were the most common kind that could be named. Crabs, shrimp and squid come next. In the Panhandle, grown ones ate mostly croaker-type fish. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0164343) A; [Bethea](https://www.fisheries.noaa.gov/inport/item/46082) A)
 - Small fish such as menhaden, eels, silversides and jacks, plus shrimp, crabs and worms. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/) B)
 
 ### Stays put or follows
@@ -205,6 +207,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Ju
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

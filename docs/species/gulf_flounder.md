@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lies on sand or mud inshore, often in tidal creeks, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
+- Hard or sandy bottom. Offshore they gather on natural and artificial reefs to spawn in late fall (Panhandle). ([Gulf](https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - The app: Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 
 ### Depth
@@ -43,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small fish, with some shrimp. ([ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A; [Gulf](https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf) B)
 - Crustaceans and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
 
 ### Stays put or follows
@@ -229,6 +231,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore NE: salty-water reach up the St Johns 10 -> 18 km (with PR 32). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

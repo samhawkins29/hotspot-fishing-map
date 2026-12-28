@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It moves in and out with the tide along sandy beaches, oyster bars and grass, and its longer trips follow water temperature. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
+- Sandy beaches, oyster bars and seagrass, often in cloudy water. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -44,12 +45,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small clams above all in the Indian River. Tiny young ones in the surf ate sand fleas and coquinas, and FWC says the fish eats sand fleas especially. ([Armitage 1980](https://repository.fit.edu/cgi/viewcontent.cgi?article=1104&context=oems_faculty) A; [Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A; [Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 - Sand fleas above all, plus other crustaceans and shellfish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
 - ECF: Grown pompano in the Indian River ate mostly small clams. Sand fleas and coquina clams were the main food of young ones in the surf. ([Alevizon 1980](https://repository.fit.edu/oems_faculty/112) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- It seems to eat whatever shellfish is easiest to get, not the richest food. ([Armitage 1980](https://repository.fit.edu/cgi/viewcontent.cgi?article=1104&context=oems_faculty) A)
 
 ## What to look for
 
@@ -234,6 +236,7 @@ NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, No
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning contradicted: Apr-Jun,Sep-Oct -> Feb-Sep (peak Mar-Jun), near beaches and passes (fwc_pomp_res).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Jun 0.6, Sep 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: ECF 5 of about 3,190 boats, against 16 of about 1,170 closer in; KEYS 2 of about 3,440 boats, against 21 of about 4,250 closer in; SW 3 of about 3,270 boats, against 37 of about 4,020 closer in; PAN 0 of about 2,150 boats, against 16 of about 3,000 closer in; BIGBEND 2 of about 980 boats, against 62 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

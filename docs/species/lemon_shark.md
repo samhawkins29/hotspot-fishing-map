@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes into shallow water in spring and summer to mate and have pups. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/) B)
+- Reefs, mangroves, bays and river mouths, out to about 300 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -41,6 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly fish of many kinds, with jacks, grunts and snappers among those named. Octopus was the single most common prey. Small sharks and skates too. ([Fleischer 2026](https://link.springer.com/10.1007/s10641-026-01838-4) A)
 - Catfish, mullet, jacks, croakers and rays, plus crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/) B)
 
 ### Stays put or follows
@@ -208,6 +210,7 @@ NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 month
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: SE summer season 0.4 -> 0.15 (Jun-Sep); pupping May-Jun. Why: adults at Jupiter Dec-May only (Reuder 2022, Kessel 2014).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

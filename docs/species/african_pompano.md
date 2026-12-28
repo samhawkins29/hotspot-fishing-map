@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: Off Georgia and South Carolina, anglers caught them 30-60 miles out around tall structure such as wrecks, May to October. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
+- Tall structure offshore: wrecks, big drop-offs, reefs and towers. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -37,6 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Squid most often, but octopus made up over half the weight. A few fish. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
 - NE: Squid is by far the top food in fish caught off Georgia and South Carolina. ([Moran 2025](https://doi.org/10.1002/aff2.70145) A)
 
 ### Stays put or follows
@@ -197,6 +199,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ap
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

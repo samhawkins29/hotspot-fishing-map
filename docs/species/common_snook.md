@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - It holds near shore by mangroves, seagrass, beaches and structure. It can't handle water colder than about 60°F. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snook/snook/) A)
 - SE: Off southeast Florida some live offshore all year on artificial reefs, as deep as 120 ft and up to 13 miles from an inlet. ([Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - SE: On southeast Florida dives, snook were on artificial reefs 79% of the time but on natural reefs only 18%. ([Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
+- Mangrove and seagrass shorelines. In southeast Florida some live offshore, far more often on artificial reefs than natural ones. ([Relative](https://consensus.app/papers/details/w:8574ba81-2c21-47fe-869f-7dc0373536ac/) A; [Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
 ### Depth
@@ -48,12 +49,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly fish, with pinfish first, plus pink shrimp. Pinfish matter most in summer and shrimp in winter. ([Blewett 2006](https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/) A)
 - Fish, shrimp and crabs, from the time it is about 2 in long. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/common-snook/) B)
 - SW: In Charlotte Harbor, fish were 90% of its food by weight. Pinfish, anchovies and pink shrimp made up almost half by count. ([Blewett 2006](https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- In the Everglades, falling water in the dry season packs them together where food is easy to catch. Adults also travel to inlets to spawn and often return to the same one. ([Untangling](https://consensus.app/papers/details/w:2d664cc1-1659-45a4-a521-78197fcf430f/) A)
 
 ## What to look for
 
@@ -268,6 +270,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, D
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jan 0.4, Feb 0.4, Mar 0.4, Apr 0.6, Nov 0.5, Dec 0.4; ECF Jan 0.7, Feb 0.6, Oct 1, Nov 1, Dec 0.85; SW Jan 0.65, Feb 0.7, Mar 0.85, Apr 0.95, Oct 1, Nov 0.9, Dec 0.75. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SW season: Jul 1 -> 0.9, Aug 1 -> 0.9. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: NE 0 of 3,516 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

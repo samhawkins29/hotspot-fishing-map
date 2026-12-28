@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It follows warm water and schooling bait along the outer reefs, mostly in 75-112 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/king-mackerel/) B)
-- Not a home-reef fish. Look for bait over reefs, wrecks and off inlets. (Saloman 1983 A)
+- Not a home-reef fish. Look for bait. Off west-central Florida, middling-clear water was also best. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -73,11 +73,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Schooling bait. Sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle, menhaden farther north. (Saloman 1983 A)
+- Schooling bait, and it differs by coast. Spanish sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle. Newer southeast Florida fish held mostly small jacks and scads. (Saloman 1983 A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Schooling bait 4-6 in long. The top fish changes by coast: sardines off the east-central coast, ballyhoo in south Florida, cigar minnows in northwest Florida. (Saloman 1983 A)
 
 ### Stays put or follows
 
+- Travels along the coast, and some may stay off east Florida all year. In 19 west-central Florida tournaments, anglers caught clearly better where they saw bait than where they saw none. (Saloman 1983 A; [Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 - ECF, SE: Most move with the seasons, but tagging suggests some kings stay off east Florida all year. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - SW: Find the bait first: off west-central Florida, tournament boats caught clearly more kings where they saw baitfish. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 
@@ -301,6 +302,7 @@ NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak Jan, May, Jun, Ju
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Mar 0.9, May 0.6; ECF Jan 0.8, Apr 0.65, Dec 0.8; NE Sep 0.6, Oct 0.5, Nov 0.5; SE May 0.95, Jun 0.8, Jul 0.75, Aug 0.75, Sep 0.8, Oct 0.9. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 3 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

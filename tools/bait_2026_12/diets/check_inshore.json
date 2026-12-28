@@ -1,0 +1,3129 @@
+{
+ "red_drum": {
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.menhaden": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Facendola: 27.5% by weight at age 0, 15.4% at age 1. Overstreet found it uncommon in Mississippi, so some is right.",
+   "corrected_value": null
+  },
+  "eats.pinfish": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.anchovies": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.hard_growth": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Echinoderms were in only 3.8% of Mississippi fish. The Georgia fish held sea cucumbers and sand dollars, which are not barnacles, clams or urchins growing on reef. Use the new food sand_dollars.",
+   "corrected_value": null
+  },
+  "eats.mantis_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "8.7% of 104 stomachs.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Florida fish. Right for the lagoon only. Beach and ocean fish travel.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "fix",
+   "source_opened": "Bacheler et al. 2008: saved abstract, exact text",
+   "note": "The lagoon sentence is right. The 1978 line is only a suggestion by its authors. Bacheler 2008 measured it: tagged age-2 fish responded positively to total prey.",
+   "corrected_value": "In a North Carolina creek, tagged two-year-old fish were found more where there was more food. In the Indian River Lagoon, tagged adults kept to home areas from winter to early summer and moved more in the fall spawning months."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Texas tracking. Bacheler 2008 (North Carolina) also has them in shallow water near shore, and on seagrass in some regions.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Right for juvenile and subadult fish. A 1984 profile also says most feeding is early morning or evening.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "\"Mostly\" is too strong and the family is wrong. The paper says many of them held echinoderms: sea cucumber in about 37.5%, sand dollar in about 18.8% of 16 fish.",
+   "corrected_value": "Mostly crabs and shrimp, plus small fish like menhaden and pinfish. Many big ones caught off Georgia beaches had also eaten sea cucumbers and sand dollars."
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1978 and Facendola 2010: page, through the page reader. Others: saved abstract, exact text",
+   "note": "I could confirm the 104, the sizes and the 16. I could not find \"up to 29 inches\" for the North Carolina fish, only that they were in their first and second year groups (age 0 and age 1).",
+   "corrected_value": "104 fish with food from Mississippi Sound (7.5 to 31 inches without the tail), 16 big ones from Georgia beaches, and young fish (age 0 and 1) from a North Carolina river. No Florida stomachs opened."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Swap hard_growth for sand_dollars. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1978",
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1978",
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "some",
+     "src": [
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1978"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1978"
+     ]
+    },
+    {
+     "prey": "sand_dollars",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1978",
+      "reddrum_profile1984"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1978"
+     ]
+    }
+   ]
+  }
+ },
+ "spotted_seatrout": {
+  "eats.anchovies": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.menhaden": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "11.8% read off a garbled table. Order is safe, decimals are not.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.grass_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.small_drums": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mullet": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "About 1.5%, same garbled table.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": "Boucek et al. 2017: saved abstract, exact text",
+   "note": "Text is right, but a Florida source was in the saved searches: 29 trout tracked in Tampa Bay used seagrass as much as, or more than, the spawning spot.",
+   "corrected_value": "Seagrass (Tampa Bay and Texas tracking). In Louisiana, trout over about 16 inches kept close to reefs."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Null is right. Moulton 2016 shows trout leave seagrass for bare bottom and move more at night, but that is movement, not feeding.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Leaves out the only Florida evidence for bigger fish.",
+   "corrected_value": "Small fish and shrimp. At Cedar Key, Florida, bigger trout ate mostly fish, above all pinfish, and smaller trout ate mostly shrimp. In Mississippi, anchovies and menhaden were the fish named most."
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader (garbled table). Others: saved abstract, exact text",
+   "note": "Moody 1950 is Florida and covers larger fish, though I read it only as reported by Overstreet & Heard.",
+   "corrected_value": "340 fish with food from Mississippi Sound (3 to 21 inches without the tail), and adults from Louisiana. A 1950 Cedar Key, Florida study is known only through the Mississippi paper, with no percentages."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Pinfish was missing. The paper already cited reports Moody 1950 at Cedar Key, Florida: \"fish, especially Lagodon rhomboides, predominating in larger fish\". Second-hand and with no percentage. Worms were in 7.4% of Mississippi stomachs. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982",
+      "macrae2024"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "grass_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    }
+   ]
+  }
+ },
+ "southern_flounder": {
+  "eats.anchovies": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mysids": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "5.2% overall, all of it from winter, when the fish were smallest (average 7 inches).",
+   "corrected_value": {
+    "prey": "mysids",
+    "amount": "little",
+    "src": [
+     "overstreet_heard1982"
+    ]
+   }
+  },
+  "eats.grass_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mantis_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.squid": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": "ADA181588 and the GSMFC flounder report: page, through the page reader",
+   "note": "A source exists.",
+   "corrected_value": "Soft bottom: mud, clay or silt."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Null is right. The profile gives a daytime habit for summer flounder and only presumes it for this fish.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Mullet, menhaden and croaker were left out.",
+   "corrected_value": "Mostly small fish, such as anchovies, mullet, menhaden and croaker, then shrimp."
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1982 and the 1986 Gulf flounder profile (ADA181588): page, through the page reader. Tagging: saved abstract, exact text",
+   "note": "Counts are right. Sizes ran 125 to 410 mm; the 7 to 10 inches are season averages.",
+   "corrected_value": "97 fish with food (of 212) from Mississippi Sound, 5 to 16 inches without the tail and mostly small. Texas and Louisiana studies of fish over 6 inches are known only through reviews. No Florida stomachs opened."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Foods of flounder over 6 inches were missing. Stokes 1977 (Texas), reported in both papers: mullet, menhaden, croaker, anchovies and pinfish, over 70% fish. Fox & White 1969 (Louisiana), reported in the Mississippi paper: striped mullet a major food. No percentages by kind. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mysids",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "grass_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982",
+      "flounder_profile1986"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982",
+      "flounder_profile1986"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982",
+      "flounder_profile1986"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "little",
+     "src": [
+      "flounder_profile1986"
+     ]
+    }
+   ]
+  }
+ },
+ "sheepshead": {
+  "eats.hard_growth": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.sea_squirts": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.amphipods": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "61.79 and 30.19 %IRI in Texas. Sedberry: half of all items by number but 0.4% of volume.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "30.4% of Mississippi stomachs, 51.6% in Sedberry (tiny by volume).",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Texas crabs and shrimp together about 7 to 8 %IRI. Sedberry has decapods in 45.2% of stomachs. Better sourced than the entry says: add sedberry1987.",
+   "corrected_value": null
+  },
+  "eats.mantis_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "fix",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "The abstract says the Texas differences are \"potentially attributable\" to the food on hand. The entry states it as fact.",
+   "corrected_value": "Half of tagged adults in Mississippi stayed in their home bay all year. The other half left in the spawning months. Diets differed between two Texas ports, perhaps because the food on hand differed."
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": "FWC sheepshead page: page text, read directly",
+   "note": "Right, but offshore only. The FWC page already cited covers Florida inshore: \"Coastal waters near structure such as oyster bars, seawalls and in tidal creeks.\"",
+   "corrected_value": "Oyster bars, seawalls and tidal creeks inshore. Live bottom, rigs and other hard things covered in growth offshore."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Exact text supports it. Gulf rigs only, not Florida piers or jetties.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Sedberry 1987, Gutierrez 2023, Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Plants were missing: 18.07 %IRI at Galveston, in 9.6% of Mississippi stomachs. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "hard_growth",
+     "amount": "main",
+     "src": [
+      "sedberry1987",
+      "overstreet_heard1982",
+      "reeves2019"
+     ]
+    },
+    {
+     "prey": "sea_squirts",
+     "amount": "main",
+     "src": [
+      "sedberry1987"
+     ]
+    },
+    {
+     "prey": "amphipods",
+     "amount": "main",
+     "src": [
+      "gutierrez2023",
+      "gutierrez2023_abs"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "gutierrez2023"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "reeves2019"
+     ]
+    },
+    {
+     "prey": "seagrass_algae",
+     "amount": "some",
+     "src": [
+      "gutierrez2023",
+      "overstreet_heard1982"
+     ]
+    }
+   ]
+  }
+ },
+ "black_drum": {
+  "eats.small_clams": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Named by FWC. The Mississippi paper only says 14 kinds of crustacean. The level is a judgement, not a measurement.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Same as crabs: a judgement, not a measurement.",
+   "corrected_value": null
+  },
+  "eats.hard_growth": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Supported, but the evidence line is the wrong one for the first sentence. Use rubio2018: \"P. cromis relied on these benthic food resources produced in the Baffin Bay estuary year-round\".",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Rubio thesis page, Overstreet & Heard 1982: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "common_snook": {
+  "eats.pinfish": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.anchovies": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "15.7% by number, 1.5% by weight.",
+   "corrected_value": null
+  },
+  "eats.small_drums": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mullet": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "By weight only: two kinds of mullet from about three meals.",
+   "corrected_value": null
+  },
+  "eats.tomtate": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.bottom_fish": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mojarras": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.scaled_sardine": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.menhaden": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.killifish": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.grass_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Blewett 2006: page, through the page reader (every number matched) and saved abstract, exact text. Others: saved abstract, exact text",
+   "note": "Counts and sizes match word for word. Best sourced entry of the set: Florida, adults, large sample.",
+   "corrected_value": null
+  }
+ },
+ "weakfish": {
+  "eats.anchovies": {
+   "verdict": "ok",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mysids": {
+   "verdict": "ok",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.small_drums": {
+   "verdict": "ok",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "fix",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Bait-size shrimp add up to about 9% by weight (roughneck 4.4, seabob 2.7, mud shrimp 1.9), before the tiny aviu shrimp. FWC says it feeds mainly on shrimp and fish.",
+   "corrected_value": {
+    "prey": "shrimp",
+    "amount": "some",
+    "src": [
+     "scdnr_weakfish_diet",
+     "fwc_weakfish"
+    ]
+   }
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": "FWC weakfish page: page text, read directly",
+   "note": "River channels come from one New Jersey river. The FWC page covers Florida.",
+   "corrected_value": "The surf, inlets, bays and channels in warm months. Offshore and south in cold months."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Shrimp of bait size deserve a mention.",
+   "corrected_value": "Anchovies first, then other small fish, shrimp and tiny shrimp. It even eats young weakfish."
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "SC DNR table and ChesMMAP report: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Chesapeake survey count available: 8,161 fish, over two-thirds fish by weight.",
+   "corrected_value": "8,161 fish from Chesapeake Bay, East Coast shelf survey fish from 2007 to 2019 (abstract only, mixed sizes), and a South Carolina agency table with no count, size or place. No Florida stomachs opened."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Raise shrimp. Add the Chesapeake survey, which names bay anchovy as the main prey. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "reyesdelgado2024",
+      "scdnr_weakfish_diet",
+      "chesmmap2025"
+     ]
+    },
+    {
+     "prey": "mysids",
+     "amount": "main",
+     "src": [
+      "reyesdelgado2024",
+      "scdnr_weakfish_diet"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "some",
+     "src": [
+      "scdnr_weakfish_diet",
+      "reyesdelgado2024"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "scdnr_weakfish_diet",
+      "fwc_weakfish"
+     ]
+    }
+   ]
+  }
+ },
+ "sand_seatrout": {
+  "eats.anchovies": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.menhaden": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "No percentage. The paper also reports 8 of 15 Texas fish over 4 inches full of menhaden.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Adds the Florida result.",
+   "corrected_value": "Small fish, mostly anchovies, and shrimp. Smaller ones in Apalachicola Bay also ate tiny shrimp called mysids."
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "Overstreet & Heard 1982: page, through the page reader. Others: saved abstract, exact text",
+   "note": "A Florida study is reported in the paper already cited.",
+   "corrected_value": "74 fish with food (of 108) from Mississippi Sound, 2 to 13 inches without the tail. A large Apalachicola Bay, Florida study (1,545 fish, 79% used) is known only through the Mississippi paper."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Mysids were missing. The paper reports Sheridan & Livingston 1979, Apalachicola Bay, Florida: 62% of fish ate fishes, mainly bay anchovy, and 26% ate mysids. Mostly small fish. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mysids",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    }
+   ]
+  }
+ },
+ "silver_perch": {
+  "eats.grass_shrimp": {
+   "verdict": "ok",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.amphipods": {
+   "verdict": "ok",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "Fits both studies.",
+   "corrected_value": "Shrimp, above all grass shrimp, with small crabs, tiny side-swimmers and a few small fish."
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "SC DNR supplement and Livingston 1982: page, through the page reader",
+   "note": "No longer second-hand only.",
+   "corrected_value": "Grass bed fish from Apalachee Bay, Florida (760 in the largest size group), and a South Carolina tidal creek study as summed up by SC DNR."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "A Florida stomach study was already cited in inshore_b: Livingston 1982. Mature fish \"specialize on crustaceans such as shrimp, crabs, and amphipods\". No percentages in its text. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "grass_shrimp",
+     "amount": "main",
+     "src": [
+      "scdnr_silverperch"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "scdnr_silverperch",
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "amphipods",
+     "amount": "some",
+     "src": [
+      "scdnr_silverperch",
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "little",
+     "src": [
+      "scdnr_silverperch"
+     ]
+    }
+   ]
+  }
+ },
+ "florida_pompano": {
+  "eats.small_clams": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.hard_growth": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.sand_fleas": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "fix",
+   "source_opened": "FWC pompano page: page text, read directly",
+   "note": "The FWC page already cited says it: \"Local movements are influenced by the tide, and seasonal movements are influenced by temperature.\"",
+   "corrected_value": "moves"
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "fix",
+   "source_opened": "Modde & Ross 1983: saved abstract, exact text",
+   "note": "Modde & Ross 1983, already cited in inshore_b: \"T. carolinus and A. hepsetus were primarily diurnal predators\". Young fish in the Mississippi surf in spring.",
+   "corrected_value": "Mostly by day (young fish in the Mississippi surf)."
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "The surf fish were 0.4 to 2.6 inches long. The entry reads as if it were adults.",
+   "corrected_value": "Small clams above all in the Indian River. Tiny young ones in the surf ate sand fleas and coquinas, and FWC says the fish eats sand fleas especially."
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Armitage 1980, Gilbert 1986: page, through the page reader. FWC: page text, read directly. Abstracts: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Worms are named in both. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "small_clams",
+     "amount": "main",
+     "src": [
+      "armitage1980",
+      "armitage1980_abs"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "some",
+     "src": [
+      "gilbert1986"
+     ]
+    },
+    {
+     "prey": "sand_fleas",
+     "amount": "some",
+     "src": [
+      "armitage1980",
+      "fwc_pompano"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "gilbert1986"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "armitage1980",
+      "gilbert1986"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "little",
+     "src": [
+      "armitage1980",
+      "modde1983"
+     ]
+    }
+   ]
+  }
+ },
+ "southern_kingfish": {
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.coquina": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.sand_fleas": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "From larger young fish (over about 3 inches) in the Mississippi surf. Adults not measured.",
+   "corrected_value": null
+  },
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "gulf_kingfish": {
+  "eats.coquina": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.sand_fleas": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "fix",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Both studies are of young fish, and dusk and dawn is about numbers present, not feeding.",
+   "corrected_value": "Young ones feed partly at night. In the Mississippi surf there were more of them around dusk and dawn."
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "northern_kingfish": {
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.coquina": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "atlantic_croaker": {
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "fix",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Hansen says only \"arthropods\", never shrimp. Drop hansen1970 here.",
+   "corrected_value": {
+    "prey": "shrimp",
+    "amount": "some",
+    "src": [
+     "akin2015"
+    ]
+   }
+  },
+  "eats.crabs": {
+   "verdict": "fix",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Same. Drop hansen1970 here.",
+   "corrected_value": {
+    "prey": "crabs",
+    "amount": "some",
+    "src": [
+     "akin2015"
+    ]
+   }
+  },
+  "eats.hard_growth": {
+   "verdict": "not_checked",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "The report text says other invertebrates are about 20%. I could not confirm clams.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP: page, through the page reader. FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Sources only; amounts unchanged. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "hansen1970",
+      "chesmmap2025"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "some",
+     "src": [
+      "hansen1970"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "some",
+     "src": [
+      "chesmmap2025",
+      "akin2015"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "akin2015"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "akin2015"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "little",
+     "src": [
+      "chesmmap2025"
+     ]
+    }
+   ]
+  }
+ },
+ "spot": {
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.hard_growth": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mud_algae": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "ChesMMAP, SC DNR, Livingston: page, through the page reader. Akin: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "striped_mullet": {
+  "eats.mud_algae": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.seagrass_algae": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.plankton": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "The Florida Museum page says \"mainly zooplankton, dead plant matter, and detritus\". Setting it to little is a judgement from the Nigerian counts.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "pinfish": {
+  "eats.seagrass_algae": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "pigfish": {
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.soft_growth": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.squid": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "gafftopsail_catfish": {
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.menhaden": {
+   "verdict": "fix",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "12.38%, against 7.84% for croaker and 7.50% for brown shrimp, both set to some. Herring-type fish lead only in December to February in the Florida study.",
+   "corrected_value": {
+    "prey": "menhaden",
+    "amount": "some",
+    "src": [
+     "osowski2023",
+     "rudershausen2001"
+    ]
+   }
+  },
+  "eats.croaker_spot": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "fix",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "In the Florida study amphipods were the top food for fish of 8 to 12 inches, and for all fish in March to May.",
+   "corrected_value": {
+    "prey": "tiny_crustaceans",
+    "amount": "some",
+    "src": [
+     "rudershausen2001"
+    ]
+   }
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "unsupported",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "True as a sentence, but it names no place, which is what this field is for.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Others: saved abstract, exact text",
+   "note": "507 is fish caught. 187 were empty and 86 held only food that could not be named.",
+   "corrected_value": "655 fish from the northern Gulf (279 with food) and 507 from Pine Island Sound, Florida (234 with food that could be named). Crabs come mainly from 430 fish in Mexico."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Two amounts changed. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "small_fish",
+     "amount": "main",
+     "src": [
+      "osowski2023",
+      "rudershausen2001"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "osowski2023",
+      "rudershausen2001"
+     ]
+    },
+    {
+     "prey": "croaker_spot",
+     "amount": "some",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "osowski2023",
+      "rudershausen2001"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "mendoza2003",
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "some",
+     "src": [
+      "rudershausen2001"
+     ]
+    }
+   ]
+  }
+ },
+ "hardhead_catfish": {
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Weak: mud crabs 7.25% plus decapods that could not be named, 19.23%.",
+   "corrected_value": null
+  },
+  "eats.ghost_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "unsupported",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "No bait-shrimp figure for this fish in the text I read. The only one, 7.50% brown shrimp, is for gafftopsail.",
+   "corrected_value": null
+  },
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mantis_shrimp": {
+   "verdict": "unsupported",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Named only as tied to one offshore area, with no share.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "unsupported",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Names no place, which is what this field is for.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Follows from the list.",
+   "corrected_value": "Crabs and burrowing ghost shrimp off the bottom, with some fish."
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Osowski 2023: page, through the page reader (last sixth not read). Walton: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "Drop the two with no figure. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "ghost_shrimp",
+     "amount": "main",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "some",
+     "src": [
+      "osowski2023"
+     ]
+    }
+   ]
+  }
+ },
+ "bonnethead": {
+  "eats.blue_crab": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.seagrass_algae": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.mantis_shrimp": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "3.1 %IRI in Florida. It was 20.34% in a North Carolina study of only 17 sharks.",
+   "corrected_value": null
+  },
+  "eats.croaker_spot": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": "Branham 2022: page, through the page reader. NOAA record: page text, read directly. Others: saved abstract, exact text",
+   "note": "Leaves out the biggest Florida sample, which is in a source already cited (68+82+39+79+88+72+82 stomachs).",
+   "corrected_value": "423 stomachs from Texas to South Carolina, 144 of them from Florida, plus 510 from the Panhandle, Anclote Key and Florida Bay (NOAA)."
+  },
+  "eats": {
+   "verdict": "fix",
+   "source_opened": "see each food",
+   "note": "The NOAA record has large amounts of plant matter in sharks from all three Florida Gulf areas, and more cephalopods in Florida Bay. corrected_value is the whole list.",
+   "corrected_value": [
+    {
+     "prey": "blue_crab",
+     "amount": "main",
+     "src": [
+      "branham2022",
+      "ryburn2026"
+     ]
+    },
+    {
+     "prey": "seagrass_algae",
+     "amount": "some",
+     "src": [
+      "branham2022",
+      "bethea_inport"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "branham2022",
+      "ryburn2026"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "branham2022"
+     ]
+    },
+    {
+     "prey": "croaker_spot",
+     "amount": "little",
+     "src": [
+      "ryburn2026"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "bethea_inport"
+     ]
+    }
+   ]
+  }
+ },
+ "spottail_pinfish": {
+  "eats.seagrass_algae": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.soft_growth": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Livingston: page, through the page reader. FWC: page text, read directly",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "sand_perch": {
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.crabs": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tiny_crustaceans": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Florida Museum: page, through the page reader. Gibran: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "atlantic_spadefish": {
+  "eats.soft_growth": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.worms": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.jellyfish": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.seagrass_algae": {
+   "verdict": "not_checked",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "I did not get the algae sentence back from the page.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "SC DNR: page, through the page reader. Hayse: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "blue_runner": {
+  "eats.plankton": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.squid": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "fix",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "The abstract never says the platforms were lit.",
+   "corrected_value": "Day and night around Gulf platforms in summer. Bigger food such as fish at night, tiny crustaceans by day."
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Keenan, Brown: saved abstract, exact text. FWC: page text, read directly",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "bar_jack": {
+  "eats.small_reef_fish": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.tomtate": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Listed without a percentage, so little is a judgement.",
+   "corrected_value": null
+  },
+  "eats.bottom_fish": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Listed without a percentage, so little is a judgement.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "Hernandez 2008, Cuban tables, Florida Museum: page, through the page reader",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "horse_eye_jack": {
+  "eats.small_fish": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "The fish and shrimp ranges are for two jack species together, young fish only.",
+   "corrected_value": null
+  },
+  "eats.anchovies": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "eats.shrimp": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Food and amount fit the source.",
+   "corrected_value": null
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Seven adults at St. Croix. The authors stress how widely they ranged, so stays is weak.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Left empty, and I found no source either. I did not search every empty field.",
+   "corrected_value": null
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": "FWC: page text, read directly. Others: saved abstract, exact text",
+   "note": "Matches the source.",
+   "corrected_value": null
+  }
+ },
+ "_prey_new": {
+  "merge": {
+   "verdict": "fix",
+   "source_opened": "both files",
+   "note": "The two files make overlapping foods: small_clams and coquina; amphipods, mysids and tiny_crustaceans; blue_crab and the existing crabs. sand_fleas is defined in both with different groups. Pick one of each before merging.",
+   "corrected_value": null
+  },
+  "josfc_surf bait line": {
+   "verdict": "not_checked",
+   "source_opened": "not opened",
+   "note": "Video not watched.",
+   "corrected_value": null
+  }
+ },
+ "new_fish": {
+  "bonefish": {
+   "eats": [
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "crabtree1998_abs"
+     ]
+    },
+    {
+     "prey": "toadfish",
+     "amount": "main",
+     "src": [
+      "crabtree1998_abs"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "crabtree1998_abs"
+     ]
+    },
+    {
+     "prey": "snails",
+     "amount": "little",
+     "src": [
+      "crabtree1998_abs"
+     ]
+    },
+    {
+     "prey": "small_clams",
+     "amount": "little",
+     "src": [
+      "crabtree1998_abs"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "little",
+     "src": [
+      "crabtree1998_abs"
+     ]
+    }
+   ],
+   "diet_basis": "385 bonefish from the Florida Keys and Florida Bay, 9 to 28 inches to the fork of the tail. Abstract only.",
+   "diet": "Small crabs first, then toadfish and shrimp. Bigger fish eat more crabs and toadfish, smaller ones more shrimp.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Shallow flats of sand, grass or rock, plus mangrove edges and river mouths.",
+   "feeds": "On the flats, coming up shallow with the rising tide.",
+   "src": [
+    "crabtree1998_abs",
+    "bnp_bonefish",
+    "flmnh_bonefish"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "crabtree1998_abs",
+      "table": "By weight: mud crabs (Xanthidae) 29.9%, gulf toadfish 17.2%, swimming crabs 10.9%, snapping shrimp 9.2%, penaeid shrimp 7.7%, snails 2.7%, clams 2.5%, worms 1.4% (37.1% by number)",
+      "checked": "as given by the page reader"
+     }
+    ],
+    "moves": {
+     "src": "bnp_bonefish",
+     "quote": "high site fidelity among bonefish across three regions, with limited inter-regional movement outside of spawning migrations",
+     "checked": "word for word"
+    },
+    "finds_its_rock": {
+     "src": "flmnh_bonefish",
+     "table": "intertidal flats, mangrove areas, river mouths and deeper water nearby; sand, grass or rock",
+     "checked": "as given by the page reader"
+    },
+    "feeds": {
+     "src": "flmnh_bonefish",
+     "table": "forage primarily on the flats, entering shallow water on rising tides",
+     "checked": "as given by the page reader"
+    }
+   },
+   "notes": "Shrimp add up to 16.9% by weight, close to main. An older Keys study (Humston 2005) found only 2 tagged fish came back daily."
+  },
+  "gulf_flounder": {
+   "eats": [
+    {
+     "prey": "small_fish",
+     "amount": "main",
+     "src": [
+      "flounder_profile1986",
+      "fwc_gulf_flounder"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "gsmfc_flounder"
+     ]
+    }
+   ],
+   "diet_basis": "Weak. A 1954 Florida study (Reid) as reported in a 1986 review, with no count or percentages. The kinds of fish eaten are not known.",
+   "diet": "Mostly small fish, with some shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Hard or sandy bottom. Offshore they gather on natural and artificial reefs to spawn in late fall (Panhandle).",
+   "feeds": "Lies in wait on the bottom and lunges.",
+   "src": [
+    "flounder_profile1986",
+    "fwc_gulf_flounder",
+    "gsmfc_flounder",
+    "fitzhugh2008"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "flounder_profile1986",
+      "table": "Reid 1954, Florida: under 45 mm amphipods and other small crustaceans; above that size fish become the main food",
+      "checked": "as given by the page reader"
+     },
+     {
+      "src": "fwc_gulf_flounder",
+      "quote": "Feeds on crustaceans and small fishes.",
+      "checked": "word for word"
+     },
+     {
+      "src": "gsmfc_flounder",
+      "table": "Both flounders: shrimp and smaller fish",
+      "checked": "as given by the page reader"
+     }
+    ],
+    "moves": {
+     "src": "fitzhugh2008",
+     "table": "Moved from the bay to offshore waters in the fall; spawning peaked November to December; older fish may stay offshore all year",
+     "checked": "as given by the page reader"
+    },
+    "finds_its_rock": [
+     {
+      "src": "gsmfc_flounder",
+      "table": "Prefers hard or sandy bottom habitat",
+      "checked": "as given by the page reader"
+     },
+     {
+      "src": "fitzhugh2008",
+      "table": "we also speared flounders offshore by targeting their aggregations on natural and artificial reef habitat",
+      "checked": "as given by the page reader"
+     }
+    ],
+    "feeds": {
+     "src": "gsmfc_flounder",
+     "table": "ambush predators, lying in wait on the bottom and lunging forth while creating suction",
+     "checked": "as given by the page reader"
+    }
+   }
+  },
+  "ladyfish": {
+   "eats": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "santos1993"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "santos1993"
+     ]
+    }
+   ],
+   "diet_basis": "1,535 fish from the Caribbean coast of Colombia, 96% of those sexed not yet grown. The abstract gives no stomach count or percentages. No Florida stomachs opened.",
+   "diet": "Small fish, mostly anchovies, and shrimp.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Brackish lagoons and bays, now and then several miles offshore.",
+   "feeds": null,
+   "src": [
+    "santos1993",
+    "flmnh_ladyfish"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "santos1993",
+      "quote": "Stomach contents analysis suggest that the main component of the diet are engraulidids fish and penaeids shrimp.",
+      "checked": "word for word"
+     },
+     {
+      "src": "flmnh_ladyfish",
+      "table": "Adults: small bony fish such as menhaden and silversides, and crustaceans",
+      "checked": "as given by the page reader"
+     }
+    ],
+    "finds_its_rock": {
+     "src": "flmnh_ladyfish",
+     "table": "This species is typically found in brackish water lagoons and bays",
+     "checked": "as given by the page reader"
+    }
+   }
+  }
+ },
+ "new_fish_agency_only": {
+  "tarpon": {
+   "eats": [
+    {
+     "prey": "mullet",
+     "amount": "some",
+     "src": [
+      "flmnh_tarpon"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "some",
+     "src": [
+      "flmnh_tarpon"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "flmnh_tarpon"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "flmnh_tarpon"
+     ]
+    }
+   ],
+   "diet_basis": "No adult stomach study opened. Foods are from a Florida Museum summary, with no amounts measured.",
+   "diet": "Mullet, pinfish, catfish, sardines and other fish in midwater, plus shrimp and crabs. It swallows food whole.",
+   "moves": "moves",
+   "follows_food": "It feeds in different places along its route: South Florida, the northern Gulf and the Mid-Atlantic.",
+   "finds_its_rock": "Coastal water, bays, river mouths and rivers. Off South Florida, tagged fish slowed and wandered, as if feeding, in shallow places with a lot of structure.",
+   "feeds": "Day and night.",
+   "src": [
+    "flmnh_tarpon",
+    "griffin2021",
+    "griffin2026",
+    "hammerschlag2012"
+   ],
+   "evidence": {
+    "moves": {
+     "src": "griffin2021",
+     "quote": "with the majority of adultM. atlanticusarriving in April once SST reached 26°C, and then departing in June",
+     "checked": "word for word"
+    },
+    "follows_food": {
+     "src": "griffin2026",
+     "quote": "Distinct foraging regions emerged across the southeastern United States, including South Florida, the northern Gulf of Mexico, and the Mid-Atlantic Bight.",
+     "checked": "word for word"
+    },
+    "finds_its_rock": {
+     "src": "hammerschlag2012",
+     "quote": "tarpon exhibited slow tortuous movements over relatively long time periods indicative of foraging",
+     "checked": "word for word"
+    },
+    "feeds": {
+     "src": "flmnh_tarpon",
+     "table": "Tarpon feed during both day and night.",
+     "checked": "as given by the page reader"
+    }
+   }
+  },
+  "permit": {
+   "eats": [
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "fwc_permit_status"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "some",
+     "src": [
+      "fwc_permit_status"
+     ]
+    },
+    {
+     "prey": "snails",
+     "amount": "some",
+     "src": [
+      "fwc_permit_status"
+     ]
+    }
+   ],
+   "diet_basis": "No stomach study opened. Foods are from FWC, citing a 1967 Caribbean study, with no amounts.",
+   "diet": "Hard-shelled food it can crush: crabs, clams, urchins and snails.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Seagrass flats to feed. Reefs and wrecks to spawn, mostly March to September in the lower Keys.",
+   "feeds": "On the flats, coming up shallow with the incoming tide.",
+   "src": [
+    "fwc_permit_status",
+    "fwc_permit",
+    "flmnh_permit",
+    "brownscombe2020",
+    "brownscombe2022"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "fwc_permit_status",
+      "quote": "Larger juveniles and adults prey on gastropods, sea urchin, bivalves, and crabs (Randall 1967).",
+      "checked": "word for word"
+     }
+    ],
+    "moves": {
+     "src": "brownscombe2020",
+     "quote": "75% of individuals detected in both habitats",
+     "checked": "word for word"
+    },
+    "finds_its_rock": {
+     "src": "brownscombe2020",
+     "quote": "These locations probably function primarily as foraging and spawning habitats, respectively.",
+     "checked": "word for word"
+    },
+    "feeds": {
+     "src": "flmnh_permit",
+     "table": "Permit primarily forage on flats and intertidal areas, entering shallow water on incoming tides",
+     "checked": "as given by the page reader"
+    }
+   }
+  }
+ },
+ "new_sources": {
+  "crabtree1998_abs": {
+   "title": "Feeding habits of bonefish, Albula vulpes, from the waters of the Florida Keys (Crabtree et al. 1998)",
+   "url": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/59741315",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida Keys and Florida Bay",
+   "how": "Abstract on a library index page, through the page reader. The journal PDF has no readable text."
+  },
+  "flmnh_bonefish": {
+   "title": "Florida Museum: bonefish",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/",
+   "read": "part",
+   "kind": "university",
+   "where": "South Florida and Bahamas"
+  },
+  "flmnh_tarpon": {
+   "title": "Florida Museum: tarpon",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon",
+   "read": "part",
+   "kind": "university",
+   "where": "Not stated"
+  },
+  "flmnh_permit": {
+   "title": "Florida Museum: permit",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit",
+   "read": "part",
+   "kind": "university",
+   "where": "Not stated"
+  },
+  "flmnh_ladyfish": {
+   "title": "Florida Museum: ladyfish",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish",
+   "read": "part",
+   "kind": "university",
+   "where": "Not stated"
+  },
+  "santos1993": {
+   "title": "Biological and ecological aspects of ladyfish, Elops saurus, in the Cienaga Grande de Santa Marta (Santos-Martinez et al. 1993, in Spanish)",
+   "url": "https://consensus.app/papers/details/w:8fbf2f80-05bc-41b1-b310-411426d96fea/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Caribbean coast of Colombia"
+  },
+  "flounder_profile1986": {
+   "title": "Species profile: southern, gulf and summer flounders (ADA181588)",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA181588.pdf",
+   "read": "part",
+   "kind": "report",
+   "where": "Gulf of Mexico, review of older studies"
+  },
+  "gsmfc_flounder": {
+   "title": "Gulf States flounder management plan (GSMFC 247)",
+   "url": "https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf",
+   "read": "part",
+   "kind": "report",
+   "where": "Gulf of Mexico",
+   "how": "Its feeding tables were past the end of the text I could read."
+  },
+  "fitzhugh2008": {
+   "title": "Life history parameters of gulf flounder from northwest Florida (Fitzhugh et al. 2008)",
+   "url": "https://core.ac.uk/download/301291542.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "St. Andrew Bay and offshore reefs, Florida Panhandle"
+  },
+  "reddrum_profile1984": {
+   "title": "Red drum profile, 1984 (Gulf States)",
+   "url": "https://www.govinfo.gov/content/pkg/CZIC-ql638-s34m38-1984/html/CZIC-ql638-s34m38-1984.htm",
+   "read": "part",
+   "kind": "report",
+   "where": "Review"
+  },
+  "bacheler2008": {
+   "title": "Abiotic and biotic factors influence the habitat use of an estuarine fish (Bacheler et al. 2008)",
+   "url": "https://consensus.app/papers/details/w:97264bb9-d7d9-4b46-9859-bdb6e0639b6a/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "North Carolina"
+  },
+  "boucek2017": {
+   "title": "More Than Just a Spawning Location (Boucek et al. 2017)",
+   "url": "https://consensus.app/papers/details/w:e223786d-7fb2-402d-8fa7-b75ff2a0e6c8/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Tampa Bay, Florida"
+  },
+  "griffin2026": {
+   "title": "Discrete foraging landscapes support large scale migrations of a marine fish (Griffin et al. 2026)",
+   "url": "https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Southeast US, tarpon"
+  },
+  "hammerschlag2012": {
+   "title": "Bull sharks and Atlantic tarpon movement (Hammerschlag et al. 2012)",
+   "url": "https://consensus.app/papers/details/w:39c6db39-6071-406c-a858-2d5fc84e429b/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "South Florida"
+  },
+  "fwc_gulf_flounder": {
+   "title": "FWC species page: gulf flounder",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_permit": {
+   "title": "FWC species page: permit",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/permit/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "modde1983": {
+   "title": "Modde and Ross 1983, trophic relationships of surf zone fishes",
+   "url": "https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Horn Island surf, Mississippi, spring"
+  },
+  "livingston1982": {
+   "title": "Livingston 1982, trophic organization of fishes in a coastal seagrass system",
+   "url": "https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Apalachee Bay, Florida, 1971-77"
+  },
+  "chesmmap2025": {
+   "title": "ChesMMAP trawl survey report 2002-2024, May 2025",
+   "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf",
+   "read": "part",
+   "kind": "survey",
+   "where": "Chesapeake Bay"
+  },
+  "fwc_permit_status": {
+   "title": "FWC permit status and trends report",
+   "url": "https://myfwc.com/media/26235/status-trends-permit.pdf",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida (its adult diet line cites Randall 1967)"
+  },
+  "bnp_bonefish": {
+   "title": "High Site Fidelity and Elevated δ¹⁵N in Bonefish (Albula vulpes) Suggest Localized Wastewater Stress in a Marine National Park",
+   "url": "https://consensus.app/papers/details/w:cd238494-334d-4c74-b701-4eb5bbc686ba/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Biscayne National Park and upper Keys"
+  },
+  "brownscombe2022": {
+   "title": "Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA",
+   "url": "https://consensus.app/papers/details/w:4ea08b6c-9521-4e4a-b450-3d7a8e5fa32c/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida Keys"
+  },
+  "brownscombe2020": {
+   "title": "Seasonal occupancy and connectivity amongst nearshore flats and reef habitats by permit Trachinotus falcatus: considerations for fisheries management",
+   "url": "https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Lower Florida Keys"
+  },
+  "griffin2021": {
+   "title": "Seasonal variation in the phenology of Atlantic tarpon in the Florida Keys: migration, occupancy, repeatability, and management implications",
+   "url": "https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida Keys"
+  },
+  "fwc_bonefish": {
+   "title": "FWC species page: bonefish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/bonefish/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  }
+ },
+ "new_prey": {
+  "sand_dollars": {
+   "name": "sand dollars and sea cucumbers",
+   "group": "sand and mud bottom",
+   "bait": null,
+   "where": "Sandy bottom off Georgia beaches (Sapelo Island).",
+   "src": [
+    "overstreet_heard1978",
+    "reddrum_profile1984"
+   ],
+   "evidence": [
+    {
+     "src": "overstreet_heard1978",
+     "table": "16 big red drum: sea cucumber Sclerodactyla briareus in about 37.5%, sand dollar Mellita quinquiesperforata in about 18.8%",
+     "checked": "as given by the page reader"
+    }
+   ],
+   "months": null
+  },
+  "toadfish": {
+   "name": "gulf toadfish",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Bonefish stomachs from the Florida Keys and Florida Bay.",
+   "src": [
+    "crabtree1998_abs"
+   ],
+   "evidence": [
+    {
+     "src": "crabtree1998_abs",
+     "table": "17.2% of bonefish diet by weight"
+    }
+   ],
+   "months": null
+  },
+  "snails": {
+   "name": "snails",
+   "group": "sand and mud bottom",
+   "bait": null,
+   "where": null,
+   "src": [
+    "crabtree1998_abs",
+    "fwc_permit_status"
+   ],
+   "evidence": [
+    {
+     "src": "crabtree1998_abs",
+     "table": "24 species, 2.7% of bonefish diet by weight"
+    }
+   ],
+   "months": null
+  }
+ },
+ "gaps": {
+  "tarpon": "No adult stomach study that I could open. Two Caribbean fish (Randall 1967) and small juveniles in Brazil only. The 1989 profile would not load.",
+  "permit": "Randall 1967 percentages: the copy online stops before the jacks.",
+  "ladyfish": "Florida and adult stomachs, moves, follows_food, feeds.",
+  "bonefish": "follows_food. Full tables: the journal PDF has no readable text.",
+  "gulf_flounder": "Counts, percentages and kinds of fish eaten. follows_food.",
+  "red_drum": "Florida adult stomachs. Yokel 1966 (South Florida) reported second-hand: shrimp lead July to September, crabs the rest of the year. Not opened.",
+  "spotted_seatrout": "Measured Florida adult diet. Hall-Scharf 2016 (Tampa Bay, 1,669 stomachs) is juveniles under 5 inches only. Moody 1950 not opened."
+ },
+ "_about": "Second reader, 2026-12-28. verdict: ok, fix, unsupported, not_checked. new_fish_agency_only holds tarpon and permit: habits are sourced, but the foods come from agency summaries with no amounts, so WEB.md says leave them out unless the owner of the merge accepts that. \"page reader\" means a tool that answers questions about a page, so quotes from it are not proof of exact wording."
+}

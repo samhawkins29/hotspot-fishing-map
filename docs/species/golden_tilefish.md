@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Burrows it digs in mud or clay bottom on the outer shelf. Crabs live in the same burrows. ([Able 1982](https://consensus.app/papers/details/w:4ba2b812-ba7d-488d-9384-476aac9ede44/) B)
 - The app: Lives in burrows in soft mud, not on reefs; the map scores depth only. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 
 ### Depth
@@ -43,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Crabs most, especially squat lobsters and spider crabs. Smaller ones also eat shellfish and urchin-type animals; bigger ones catch more fish. ([NOAA](https://repository.library.noaa.gov/view/noaa/47626/noaa_47626_DS1.pdf) C)
 - Shrimp, crabs, clams, snails and worms. They feed by day. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
 
 ### Stays put or follows
@@ -215,6 +217,7 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 36/36 after).
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

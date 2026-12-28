@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Fish of 2 to 3 years spend winter in deep water offshore and come into bays from spring to fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
+- Estuaries when young. Fish of 2 to 3 years use bays and estuaries spring to fall and deep offshore water in winter. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -40,6 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Worms first, then small fish, shrimp and crabs picked off the bottom. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A; [ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [Akin 2015](https://consensus.app/papers/details/w:467a9f92-4936-4051-afa3-f08387c0ffff/) A)
 - Small fish and invertebrates. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
 - PAN: Croaker near Pensacola ate worms, small animals such as shrimp and crabs, and fish. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A)
 
@@ -205,6 +207,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 8/12 months; ECF: peak May, Ju
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.45, Apr 0.45, May 0.65, Dec 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

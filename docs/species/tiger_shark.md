@@ -38,6 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Fish most of all. Small ones also eat sea snails; big ones add turtles. Birds, squid and sharks turn up too. ([Aines 2017](https://dukespace.lib.duke.edu/server/api/core/bitstreams/9035a5da-24bb-4e32-b0b6-c9ee392fac91/content) A)
 - Almost anything: turtles, rays, other sharks, fish, birds and squid. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/) B)
 
 ### Stays put or follows
@@ -209,6 +210,7 @@ NE: peak Jun, Jul, Aug; shown 6/12 months; ECF: peak none; shown 7/12 months; SE
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -13,6 +13,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Deep oil rigs hold them. Off the Mississippi delta tagged fish stayed longer at rigs in deeper water and hopped between rigs. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
 - SW, BIGBEND, PAN: In the northwest Gulf, 6,000 longline sets showed no more yellowfin near surface temperature breaks than elsewhere. ([Power 1991](https://consensus.app/papers/details/w:bc5b9035-6a74-4c64-9534-c39b555b3f3e/) A)
 - NE: North of about Jacksonville, U.S. longline catches were highest in cool-core eddies, not warm ones. ([Hsu 2015](https://consensus.app/papers/details/w:940615d5-5e7e-462a-b4e4-7e672a3f3c59/) A)
+- Not a home-reef fish. Tagged Gulf fish gathered at deepwater oil platforms and moved between them. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
 
 ### Depth
 
@@ -44,11 +45,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- It changes with the season. In the Gulf: squid in spring, young jacks and small tunas in summer, mullet and jacks in fall, small mahi, flyingfish and tiny drifting animals in winter. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A; Poland 2014 B; [Rudershausen 2010](https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf) A)
 - Whatever is there: flyingfish, sardines, anchovies, small tunas, squid and crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
 - PAN: In the northern Gulf: squid and flyingfish in spring, young jacks such as blue runner in summer, and mullet in fall for the bigger ones. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A)
 
 ### Stays put or follows
 
+- Travels between rigs and other stopping points, and eats whatever is common that season. Whether bait alone moves it has not been tested. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A)
 - SW, BIGBEND, PAN: Many stay in one part of the Gulf for weeks: most tagged fish moved under about 60 miles, though three went about 255 to 700. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 
 ## What to look for
@@ -222,6 +225,7 @@ NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak non
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.25, 'front': 0.3, 'chl': 0.1, 'depth': 0.25, 'slope': 0.1, 'struct': 0}; depth {'min': 600, 'opt_min': 1000, 'opt_max': 20000, 'max': 25000} -> {'min': 300, 'opt_min': 600, 'opt_max': 6000, 'max': 25000}; slope set; front floor 0.35
 - 2026-12-25 [#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136) **(PR open, not live yet)**: ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

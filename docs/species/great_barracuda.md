@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Grown ones live by offshore reefs and structure. ([Hansen 2015](https://nsuworks.nova.edu/cgi/viewcontent.cgi?article=1361&context=occ_stuetd) B)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and wrecks; spots near mapped structure score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
 
 ### Depth
@@ -40,6 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Almost all fish: puffers and their kin, ballyhoo-type fish and jacks most often. A newer, small sample also turned up herrings and flyingfish. ([Williams 1966](https://consensus.app/papers/details/w:96c4af57-3203-4904-93a5-5c74ea1e73da/) A; [Hansen 2015](https://nsuworks.nova.edu/cgi/viewcontent.cgi?article=1361&context=occ_stuetd) B; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - Jacks, grunts, snappers, small tunas, mullet and herrings. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
 - SE, KEYS: Off south Florida grown ones ate puffers and their kin, ballyhoo-type fish and jacks most often. ([Williams 1966](https://consensus.app/papers/details/w:96c4af57-3203-4904-93a5-5c74ea1e73da/) A)
 
@@ -208,6 +210,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ma
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.55, Feb 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

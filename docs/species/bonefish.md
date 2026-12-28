@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes onto the flats to dig food out of the bottom, then drops back to deeper water as the tide falls. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
+- Shallow flats of sand, grass or rock, plus mangrove edges and river mouths. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Depth
 
@@ -38,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small crabs first, then toadfish and shrimp. Bigger fish eat more crabs and toadfish, smaller ones more shrimp. ([Crabtree 1998](https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/59741315) A)
 - Crabs, shrimp, clams, snails, worms and small fish such as toadfish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Stays put or follows
@@ -224,6 +226,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning.where filled with offshore deep-dive spawning (Bahamas; lombardo2020); months left empty because the Nov-Apr timing rests on unverified danylchuk2011.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: KEYS 6 of 8,886 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SE 2 of about 4,790 boats, against 21 of about 5,560 closer in; KEYS 4 of about 3,440 boats, against 149 of about 4,250 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

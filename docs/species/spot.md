@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Muddy or sand-mud bottom in estuaries, tidal creeks and shallow coastal water. Grown fish also use oyster reefs and beaches. ([SC DNR](https://www.dnr.sc.gov/marine/species/spot.html) B)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -36,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- It gulps mud and sand and sorts out worms and tiny animals. ([ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [SC DNR](https://www.dnr.sc.gov/marine/species/spot.html) B; [Akin 2015](https://consensus.app/papers/details/w:467a9f92-4936-4051-afa3-f08387c0ffff/) A; [Livingston 1982](https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf) A)
 - Invertebrates on the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spot/) A)
 
 ### Stays put or follows
@@ -193,6 +195,7 @@ NE: peak Sep, Oct, Nov; shown 12/12 months; ECF: peak none; shown 7/12 months; S
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 2 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

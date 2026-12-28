@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: Around the St. Johns River, weakfish and sand seatrout live side by side and cross-breed, so some fish are a mix. ([Tringali 2011](https://consensus.app/papers/details/w:02ff783e-df2e-418d-85a8-256b1bd2ee4e/) A)
+- The surf, inlets, bays and channels in warm months. Offshore and south in cold months. ([Use](https://consensus.app/papers/details/w:ec865864-c71c-422b-af21-243e63b9056d/) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -39,11 +40,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Anchovies first, then other small fish, shrimp and tiny shrimp. It even eats young weakfish. ([Diet](https://consensus.app/papers/details/w:48213211-58f2-489d-b02e-b8ac75d62106/) B; [SC DNR](https://dnr.sc.gov/marine/NERR/pdf/Weakfishdiet.pdf) B; [ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
 - Shrimp and fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- They come into bays to feed and spawn, and leave for the ocean in fall. ([Seasonal](https://consensus.app/papers/details/w:1e5c1908-e32c-476d-9b42-fb92d1df9d7f/) B)
 
 ## What to look for
 
@@ -212,6 +214,7 @@ NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Apr-Oct, nearshore/estuarine (fwc_weakfish).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 5 of about 1,310 boats, against 16 of about 540 closer in; ECF 9 of about 3,190 boats, against 15 of about 1,170 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

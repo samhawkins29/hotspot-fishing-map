@@ -302,6 +302,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/fish_waters_2026_12/`: builds `data/fish-waters.json` from dock interviews and trawl nets, and `data/fish-best-water.json` (`best_water.py`)
 - `tools/catch_records_2026_12/`: catches by month, longliners and lagoon nets
 - `tools/food_web_2026_12/`: builds the survey catches
+- `tools/bait_2026_12/`: food web for every fish, bait months from angler interviews, and the tests of whether bait helps find fish
 - `tools/gulf_reef_2026_12/`: Gulf cameras and reef fish depths
 - `tools/old_grounds_1963/`: builds the 1963 grounds
 - `tools/reef_fill_2026_12/`: builds the reef points

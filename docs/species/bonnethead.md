@@ -39,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Blue crabs above all. In grass beds it also swallows a lot of seagrass. Off the Carolinas it adds shrimp. ([Branham 2022](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Branham et al. 2022_ABC.pdf) A; [Ryburn 2026](https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/) A; [NOAA](https://www.fisheries.noaa.gov/inport/item/24912) A)
 - Blue crab above all, plus shrimp, mantis shrimp and small fish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
 
 ### Stays put or follows
@@ -205,6 +206,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.3, Feb 0.3, Mar 0.5, Dec 0.3; SW Jan 0.7, Feb 0.7, Nov 0.9, Dec 0.85. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

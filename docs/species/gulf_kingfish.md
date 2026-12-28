@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It likes rough surf, such as sandbars, where breaking waves stir food out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/) A)
+- The open surf. Waves over sandbars are thought to dig up small crabs for it. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/) A)
 
 ### Depth
 
@@ -35,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Coquina clams, sand fleas and worms dug out of the surf sand. Bigger ones add crabs and some fish. ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A; [McMichael 1987](https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/) A; [Prestrelo 2010](https://consensus.app/papers/details/w:9530e8f7-0d15-45ff-b0db-b31d624d51ad/) B)
 - Small crabs and other crustaceans that the surf digs up, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/) A)
 - PAN: Gulf kingfish in the surf eat bottom prey: coquina clams, sand fleas and worms (Mississippi). ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 
@@ -196,6 +198,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, Ma
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: BIGBEND 0 of 2,776 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SW 1 of about 3,270 boats, against 21 of about 4,020 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

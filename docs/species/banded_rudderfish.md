@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE, ECF: Medium height bottom, not the biggest reef. Counts peaked at middle relief and fell as hard bottom spread. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- The most inshore of the amberjacks: in the trawl surveys, mostly inside about 90 ft. An old report from Massachusetts has it common around piers, stakes, boats and floating weed. ([Galbraith 2022](https://repository.library.noaa.gov/view/noaa/60640/noaa_60640_DS1.pdf) C)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -36,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small fish such as anchovies and sardines, plus a little squid and shrimp. ([Galbraith 2022](https://repository.library.noaa.gov/view/noaa/60640/noaa_60640_DS1.pdf) C)
 - Small fish and shrimp. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/banded-rudderfish) A)
 
 ### Stays put or follows
@@ -196,6 +198,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun; shown 9
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

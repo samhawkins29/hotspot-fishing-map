@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Shallow coastal water over sand or near hard bottom, mostly surf and estuaries. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -37,6 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Worms, tiny crustaceans, shrimp and small crabs off the bottom, with a little fish. ([ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish) A; [McMichael 1987](https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/) A)
 - Small shrimp, crabs, worms and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish) A)
 
 ### Stays put or follows
@@ -196,6 +198,7 @@ NE: peak Apr, May, Oct, Nov; shown 12/12 months; ECF: peak none; shown 5/12 mont
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

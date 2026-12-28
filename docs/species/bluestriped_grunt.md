@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Reef with grass beds close by. ([Burke 1995](https://consensus.app/papers/details/w:49400413-a6ab-4ef7-8018-8f3fe6c5ea69/) B)
 - The app: Holds in small groups on patch reefs, rocky bottom and reef drop-offs next to grass; spots near mapped reef score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
 
 ### Depth
@@ -36,11 +37,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Young ones in Biscayne Bay eat mainly tiny shrimp. No study of grown ones was found. ([Hammerschlag 2010](https://consensus.app/papers/details/w:2d08902c-ccc4-4402-a329-5e19eb842670/) A)
 - Crabs, shrimp, small clams and small fish, taken in grass and mangroves. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- No. It rests on the reef by day and goes out to feed at night (Belize). ([Burke 1995](https://consensus.app/papers/details/w:49400413-a6ab-4ef7-8018-8f3fe6c5ea69/) B)
 
 ## What to look for
 
@@ -200,6 +202,7 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not s
 ## Changes made to this fish
 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.46 -> 0.52; Keys 0.55 -> 0.58. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

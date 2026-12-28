@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Not only on rock: older studies also found them over mud bottom, grown fish most of all. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
+- Near the edge of the shelf, mostly in about 300 to 460 ft, with grown fish mainly over mud bottom. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -36,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- About half fish. The rest was small bottom animals. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
 - Fish and crustaceans. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/silk-snapper/) A)
 
 ### Stays put or follows
@@ -198,6 +200,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It moves offshore to spawn from January to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+- Structure. In August, about half the tagged fish kept to one Gulf platform for a week or more. ([Brown 2010](https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -40,6 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- In summer it eats a lot of drifting crab and shrimp larvae and baby fish. FWC also lists fish, shrimp and squid. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
 - Small fish, shrimp and squid. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
 - PAN: In summer they eat a lot of tiny drifting food: crab and shrimp larvae and baby fish. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A)
 
@@ -200,6 +202,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.65; SW Jul 0.7. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

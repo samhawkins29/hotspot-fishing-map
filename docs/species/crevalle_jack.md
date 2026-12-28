@@ -43,6 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Fish first, and it changes by area. East coast: pogies made up the most by volume, but pilchards and anchovies were in far more stomachs. South Florida: pinfish, ballyhoo-type fish and Spanish sardines. Panhandle: pogies, small jacks and pinfish. Some shrimp and crabs. ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
 - Fish and shrimp. They hunt by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 
 ### Stays put or follows
@@ -218,6 +219,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oc
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 65/65 before, 70/70 after).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.5, May 0.75, Jun 0.8, Jul 0.9, Aug 1, Nov 0.3; BIGBEND Apr 0.45, Nov 0.55; ECF Mar 0.75, Dec 0.85. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 21 of about 1,310 boats, against 48 of about 540 closer in; ECF 78 of about 3,190 boats, against 194 of about 1,170 closer in; KEYS 65 of about 3,440 boats, against 429 of about 4,250 closer in; BIGBEND 10 of about 980 boats, against 472 of about 7,010 closer in; SE 51 of about 4,790 boats, against 177 of about 5,560 closer in; SW 94 of about 3,270 boats, against 372 of about 4,020 closer in; PAN 7 of about 2,150 boats, against 27 of about 3,000 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

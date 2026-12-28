@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It follows warm coastal water: north in summer, back to Florida in fall and winter. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
+- Close to the beach and in the outer parts of bays, usually nearer shore than kingfish. ([Godcharles 1986](https://consensus.app/papers/details/w:a3d0d28f-c2aa-47c3-b2a4-2facefe1f070/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -48,11 +49,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small schooling fish: sardines and anchovies most, then scads. Small ones eat mainly anchovies. ([Saloman 1983](https://repository.library.noaa.gov/view/noaa/5552/noaa_5552_DS1.pdf) A)
 - Herrings, sardines and small jacks, with some shrimp and squid. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- They winter on feeding grounds off south Florida and spend summer farther north, where they spawn and feed. ([Godcharles 1986](https://consensus.app/papers/details/w:a3d0d28f-c2aa-47c3-b2a4-2facefe1f070/) A)
 
 ## What to look for
 
@@ -222,6 +224,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Ja
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Coldest workable water 68 -> 64.4F; Atlantic spawning Jul-Sep off Florida. Why: ASMFC habitat sheet (rarely below 18C).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Feb 0.6, Mar 0.5, Apr 0.1, May 0.1, Jun 0.1, Jul 0.1, Aug 0.1, Sep 0.1, Nov 0.9; BIGBEND Jun 0.5, Jul 0.5, Aug 0.5, Nov 0.8, Dec 0.5; ECF Jan 0.95, Feb 1, Apr 0.7, Jun 0.4; PAN Mar 0.6; SE Mar 0.6, Apr 0.4, Oct 0.65; SW May 0.75, Sep 0.95. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

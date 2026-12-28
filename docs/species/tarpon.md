@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It moves with warm water and goes offshore to spawn from May to July. The main Keys run is April through June. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
+- Coastal water, bays, river mouths and rivers. Off South Florida, tagged fish slowed and wandered, as if feeding, in shallow places with a lot of structure. ([Hammerschlag 2012](https://doi.org/10.1371/journal.pone.0045958) A)
 - The app: Often feeds around concrete rubble and bridge spans and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
 ### Depth
@@ -55,11 +56,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mullet, pinfish, catfish, sardines and other fish in midwater, plus shrimp and crabs. It swallows food whole. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
 - In passes they school thick: small fish near the top, big fish near the bottom. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- It feeds in different places along its route: South Florida, the northern Gulf and the Mid-Atlantic. ([Griffin 2026](https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/) A)
 
 ## What to look for
 
@@ -268,6 +270,7 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, depth, why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 41/42 before, 50/50 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_min 75.2->71.6F, max 93.2->95.0F (Nov-Apr 20-26C, max 35C); spawning May-Sep -> Apr-Jul, slope 100-200 m S of Keys and W of Boca Grande (luo2019, replacing press release um_tarpon2020).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Mar 0.6; SW Mar 0.4, Nov 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

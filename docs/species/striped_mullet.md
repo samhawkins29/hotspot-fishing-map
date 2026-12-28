@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Coastal water, estuaries and rivers. It feeds inshore, then leaves in fall to spawn in the ocean. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/) B; [Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -39,6 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- It sucks up the top layer of mud for tiny algae and rotting plant bits. It is bait, not a fish to chase with bait. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/) B; [Ekpem 2026](https://consensus.app/papers/details/w:86b20fb6-5771-4030-bcd0-17b0469579b3/) B; [Collins 1981](https://consensus.app/papers/details/w:7343f550-23d2-441c-95ae-7fc2def7bd8a/) A)
 - Algae and tiny bits off the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
 
 ### Stays put or follows
@@ -205,6 +207,7 @@ NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; s
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS (info card): fixed caveats, release tip, info note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: info only before, info only after).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN Feb 0.4, Mar 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

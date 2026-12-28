@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Caves and rock crevices in shallow water, or sandy bottom, where it rests by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
 - The app: Rests in caves, under ledges and on sand next to reefs by day, often at the same spot; spots near mapped reef and rock score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
 
 ### Depth
@@ -36,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small fish, mostly grunts, plus some octopus or squid. It sucks them in. ([Castro 2000](https://doi.org/10.1023%2FA%3A1007698017645) A; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - Fish, stingrays, octopus, squid, clams, crabs and lobsters. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
 
 ### Stays put or follows
@@ -200,7 +202,7 @@ NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

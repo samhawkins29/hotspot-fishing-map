@@ -1,0 +1,2026 @@
+{
+ "sources": {
+  "mcmichael1987": {
+   "title": "McMichael and Ross 1987, abundance and feeding of juvenile kingfish in a Gulf surf zone",
+   "url": "https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Horn Island surf, Mississippi"
+  },
+  "modde1983": {
+   "title": "Modde and Ross 1983, trophic relationships of surf zone fishes",
+   "url": "https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Horn Island surf, Mississippi, spring"
+  },
+  "prestrelo2010": {
+   "title": "Prestrelo 2010, food habits of pompano and gulf kingfish",
+   "url": "https://consensus.app/papers/details/w:9530e8f7-0d15-45ff-b0db-b31d624d51ad/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "surf, Rio de Janeiro, Brazil"
+  },
+  "rondineli2007": {
+   "title": "Rondineli 2007, diet of southern kingfish",
+   "url": "https://consensus.app/papers/details/w:6b4392dc-b62e-46a3-bf8e-daea794b2b1c/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Sao Paulo coast, Brazil"
+  },
+  "hansen1970": {
+   "title": "Hansen 1970, food, growth and migration of pinfish and Atlantic croaker",
+   "url": "https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "near Pensacola, Florida, 1963-65"
+  },
+  "akin2015": {
+   "title": "Akin and Winemiller 2015, diets of juvenile spot and croaker",
+   "url": "https://consensus.app/papers/details/w:467a9f92-4936-4051-afa3-f08387c0ffff/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Mad Island Marsh, Texas"
+  },
+  "collins1981": {
+   "title": "Collins 1981, feeding periodicity of striped mullet",
+   "url": "https://consensus.app/papers/details/w:7343f550-23d2-441c-95ae-7fc2def7bd8a/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "one freshwater and one estuary site, Florida, 1979"
+  },
+  "myers2020": {
+   "title": "Myers 2020, striped mullet migration in the Indian River Lagoon",
+   "url": "https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Indian River Lagoon, Florida"
+  },
+  "bacheler2005": {
+   "title": "Bacheler 2005, movements of striped mullet",
+   "url": "https://consensus.app/papers/details/w:e7a80d36-a00e-4653-b69e-f646ea4d29d5/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "North Carolina"
+  },
+  "ekpem2026": {
+   "title": "Ekpem 2026, seasonal diet of grey mullet",
+   "url": "https://consensus.app/papers/details/w:86b20fb6-5771-4030-bcd0-17b0469579b3/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Iko River Estuary, Nigeria"
+  },
+  "nelson2002": {
+   "title": "Nelson 2002, age, growth and distribution of pinfish",
+   "url": "https://consensus.app/papers/details/w:c682b79b-5a93-44ac-b573-2b22f117d0ba/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Tampa Bay and nearby Gulf"
+  },
+  "howe2001": {
+   "title": "Howe 2001, diet of juvenile pigfish",
+   "url": "https://consensus.app/papers/details/w:98d342f3-6f9b-433b-b9cc-84426e621f14/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "artificial reefs south of Mobile Bay, Alabama"
+  },
+  "sutter1987": {
+   "title": "Sutter 1987, species profile: pigfish",
+   "url": "https://consensus.app/papers/details/w:980a1180-4b72-4e0e-9534-69c897f1a8c1/",
+   "read": "abstract",
+   "kind": "report",
+   "where": "Gulf of Mexico (literature summary)"
+  },
+  "rudershausen2001": {
+   "title": "Rudershausen 2001, diet of gafftopsail catfish",
+   "url": "https://consensus.app/papers/details/w:7bc8d021-d2cb-4b82-a686-808085fde1a5/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Tarpon Bay and Pine Island Sound, Florida"
+  },
+  "mendoza2003": {
+   "title": "Mendoza-Carranza 2003, feeding habits of gafftopsail catfish",
+   "url": "https://consensus.app/papers/details/w:a96ee6d4-ab9b-4b72-bd75-ecaad647e576/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Tabasco coast, Mexico"
+  },
+  "walton2022": {
+   "title": "Walton 2022, sea catfish patterns",
+   "url": "https://consensus.app/papers/details/w:cdfdf57d-ffee-41dc-9fc2-db66c623e018/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Apalachicola Bay, Florida"
+  },
+  "ryburn2026": {
+   "title": "Ryburn 2026, shark diets from DNA swabs",
+   "url": "https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "off North Carolina"
+  },
+  "keller2024": {
+   "title": "Keller 2024, bonnethead seasonal migrations",
+   "url": "https://consensus.app/papers/details/w:a1c3cd0c-b75e-4d51-b47b-bf54b9fa4b66/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "South Carolina to central Florida"
+  },
+  "hayse1990": {
+   "title": "Hayse 1990, feeding, age and growth of Atlantic spadefish",
+   "url": "https://consensus.app/papers/details/w:c90b1474-ee83-49d0-9e23-640ac14dd46d/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "South Carolina"
+  },
+  "keenan2002": {
+   "title": "Keenan 2002, zooplankton in blue runner diets",
+   "url": "https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/",
+   "read": "abstract",
+   "kind": "thesis",
+   "where": "oil platforms, northern Gulf of Mexico"
+  },
+  "brown2010": {
+   "title": "Brown 2010, blue runner home ranges",
+   "url": "https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "oil platforms, Gulf of Mexico"
+  },
+  "gibran2007": {
+   "title": "Gibran 2007, feeding of four sea basses",
+   "url": "https://consensus.app/papers/details/w:95877d0a-ad1d-4cde-98cc-83557abae516/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Sao Sebastiao Channel, Brazil"
+  },
+  "novak2020": {
+   "title": "Novak 2020, horse-eye jack residency",
+   "url": "https://consensus.app/papers/details/w:42b3c41a-a043-42c5-85c5-6fc9d8ebf73e/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "St. Croix, US Virgin Islands"
+  },
+  "gonzalez2021": {
+   "title": "Gonzalez 2021, diet of juvenile horse-eye and crevalle jacks",
+   "url": "https://consensus.app/papers/details/w:d051cc2f-89cf-4b50-9d1d-2508d085e439/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "three estuaries, northeast Brazil"
+  },
+  "santarosa2024": {
+   "title": "Santa Rosa 2024, DNA diets of seven jacks",
+   "url": "https://consensus.app/papers/details/w:4aac8a06-f798-4154-8f65-0a4b90804468/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "sardine fishery bycatch, southwest Atlantic off Brazil"
+  },
+  "fwc_southern_kingfish": {
+   "title": "FWC species page: southern kingfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_gulf_kingfish": {
+   "title": "FWC species page: gulf kingfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_northern_kingfish": {
+   "title": "FWC species page: northern kingfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_croaker": {
+   "title": "FWC species page: Atlantic croaker",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_spottail": {
+   "title": "FWC species page: spottail pinfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_blue_runner": {
+   "title": "FWC species page: blue runner",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_horseeye": {
+   "title": "FWC species page: horse-eye jack",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "chesmmap2025": {
+   "title": "ChesMMAP trawl survey report 2002-2024, May 2025",
+   "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf",
+   "read": "part",
+   "kind": "survey",
+   "where": "Chesapeake Bay"
+  },
+  "livingston1982": {
+   "title": "Livingston 1982, trophic organization of fishes in a coastal seagrass system",
+   "url": "https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Apalachee Bay, Florida, 1971-77"
+  },
+  "scdnr_spot": {
+   "title": "SC DNR species page: spot",
+   "url": "https://www.dnr.sc.gov/marine/species/spot.html",
+   "read": "part",
+   "kind": "agency",
+   "where": "South Carolina"
+  },
+  "scdnr_spade": {
+   "title": "SC DNR species page: Atlantic spadefish",
+   "url": "https://dnr.sc.gov/marine/species/atlanticspadefish.html",
+   "read": "part",
+   "kind": "agency",
+   "where": "South Carolina"
+  },
+  "flmnh_mullet": {
+   "title": "Florida Museum: striped mullet",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/",
+   "read": "part",
+   "kind": "university",
+   "where": "Florida (summary)"
+  },
+  "flmnh_sandperch": {
+   "title": "Florida Museum: sand perch",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/",
+   "read": "part",
+   "kind": "university",
+   "where": "Florida (summary)"
+  },
+  "flmnh_barjack": {
+   "title": "Florida Museum: bar jack",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack",
+   "read": "part",
+   "kind": "university",
+   "where": "Florida and Caribbean (summary)"
+  },
+  "osowski2023": {
+   "title": "Osowski 2023, hardhead and gafftopsail diets by DNA barcoding",
+   "url": "https://www.mdpi.com/2410-3888/8/11/539",
+   "read": "part",
+   "kind": "paper",
+   "where": "northern Gulf of Mexico, 2015-19"
+  },
+  "branham2022": {
+   "title": "Branham 2022, diet of the bonnethead",
+   "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/Branham et al. 2022_ABC.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Texas to South Carolina, including Florida"
+  },
+  "bethea_inport": {
+   "title": "NOAA dataset record: diet of bonnethead in the eastern Gulf",
+   "url": "https://www.fisheries.noaa.gov/inport/item/24912",
+   "read": "abstract",
+   "kind": "survey",
+   "where": "northwest Florida, Anclote Key, Florida Bay, 1998-2000"
+  },
+  "hernandez2008": {
+   "title": "Hernandez 2008, reef fish food webs off northwest Cuba: stomach contents",
+   "url": "https://www.redalyc.org/pdf/449/44918833012.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "reefs off Havana, Cuba, 2004-06"
+  },
+  "fao_cuba": {
+   "title": "Food habits tables for Cuban fishes (REBYC Cuba)",
+   "url": "https://www.fao.org/fi/static-media/FI/DOCUMENT/rebyc/cuba/Habitos_alimentarios.pdf",
+   "read": "part",
+   "kind": "report",
+   "where": "Gulf of Batabano, Cuba"
+  },
+  "josfc_surf": {
+   "title": "Jacksonville club surf fishing video (already used in data/fish-guide.json)",
+   "url": "https://www.youtube.com/watch?v=3dqhOgU1imw",
+   "read": "not opened by me; bait line copied from data/fish-guide.json",
+   "kind": "club",
+   "where": "Jacksonville"
+  }
+ },
+ "prey_new": {
+  "sand_fleas": {
+   "name": "sand fleas (mole crabs)",
+   "group": "crustaceans",
+   "bait": "small sand fleas",
+   "where": "In the surf zone.",
+   "src": [
+    "mcmichael1987",
+    "josfc_surf"
+   ],
+   "evidence": [
+    {
+     "src": "mcmichael1987",
+     "quote": "dividuals of all three species fed more on whole Donax, polychaetes, Emerita talpoida, brachyurans, and fishes.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    {
+     "src": "josfc_surf",
+     "quote": "Small sand fleas or fresh ghost shrimp in the sloughs and run-outs close to the beach.",
+     "quote_type": "copied from data/fish-guide.json"
+    }
+   ],
+   "months": null
+  },
+  "coquina": {
+   "name": "coquina clams",
+   "group": "shellfish",
+   "bait": null,
+   "where": "In the surf zone.",
+   "src": [
+    "modde1983"
+   ],
+   "evidence": [
+    {
+     "src": "modde1983",
+     "quote": "utilized benthic prey including Donax, Emerita and polychaetes",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   ],
+   "months": null
+  },
+  "tiny_crustaceans": {
+   "name": "tiny bottom crustaceans (amphipods, mysids, copepods)",
+   "group": "crustaceans",
+   "bait": null,
+   "where": "On the bottom and in seagrass beds. Too small to hook.",
+   "src": [
+    "rudershausen2001",
+    "livingston1982"
+   ],
+   "evidence": [
+    {
+     "src": "rudershausen2001",
+     "quote": "amphipods the most important food for specimens 201-300 mm FL",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   ],
+   "months": null
+  },
+  "blue_crab": {
+   "name": "blue crabs and other swimming crabs",
+   "group": "crustaceans",
+   "bait": null,
+   "where": "Bays, sounds and grass flats.",
+   "src": [
+    "branham2022"
+   ],
+   "evidence": [
+    {
+     "src": "branham2022",
+     "quote": "The diet was dominated by crabs, primarily portunids (Callinectes spp.)",
+     "quote_type": "exact",
+     "note": "No source here says what blue crab is best rigged as, so bait is null.",
+     "checked": "quoted by the web reader, page text not held here"
+    }
+   ],
+   "months": null
+  },
+  "ghost_shrimp": {
+   "name": "ghost shrimp (burrowing shrimp)",
+   "group": "crustaceans",
+   "bait": "fresh ghost shrimp",
+   "where": "In burrows on the bottom.",
+   "src": [
+    "osowski2023",
+    "josfc_surf"
+   ],
+   "evidence": [
+    {
+     "src": "osowski2023",
+     "quote": "estuarine ghost shrimp (Lepidophthalmus louisianensis) 16.3 %PSIRI in hardhead catfish",
+     "quote_type": "reader_summary"
+    },
+    {
+     "src": "josfc_surf",
+     "quote": "Small sand fleas or fresh ghost shrimp in the sloughs and run-outs close to the beach.",
+     "quote_type": "copied from data/fish-guide.json"
+    }
+   ],
+   "months": null
+  },
+  "croaker_spot": {
+   "name": "small croaker and spot",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Estuaries and nearshore bottom.",
+   "src": [
+    "osowski2023",
+    "ryburn2026"
+   ],
+   "evidence": [
+    {
+     "src": "osowski2023",
+     "quote": "Atlantic croaker 7.84 %PSIRI in gafftopsail catfish",
+     "quote_type": "reader_summary"
+    },
+    {
+     "src": "ryburn2026",
+     "quote": "and spot (Leiostomus xanthurus; 4.75%)",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   ],
+   "months": null
+  },
+  "small_fish": {
+   "name": "small fish (kind not named in the study)",
+   "group": "small fish",
+   "bait": null,
+   "where": "Not known. The study did not identify them.",
+   "src": [
+    "hansen1970"
+   ],
+   "evidence": [
+    {
+     "src": "hansen1970",
+     "quote": "annelids, fish, and arthropods for croakers",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   ],
+   "months": null
+  },
+  "seagrass_algae": {
+   "name": "seagrass and algae",
+   "group": "plants",
+   "bait": null,
+   "where": "Shallow seagrass beds.",
+   "src": [
+    "livingston1982"
+   ],
+   "evidence": [
+    {
+     "src": "livingston1982",
+     "quote": "Pinfish that exceed 120 mm SL are largely herbivorous, feeding mainly on seagrass such as Syringodium filiforme and Thalassia testudinum.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    }
+   ],
+   "months": null
+  },
+  "mud_algae": {
+   "name": "bottom film (tiny algae and rotting plant bits)",
+   "group": "plants",
+   "bait": null,
+   "where": "The top layer of mud and sand.",
+   "src": [
+    "flmnh_mullet"
+   ],
+   "evidence": [
+    {
+     "src": "flmnh_mullet",
+     "quote": "Feeding by sucking up the top layer of sediments, striped mullet remove detritus and microalgae.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    }
+   ],
+   "months": null
+  },
+  "soft_growth": {
+   "name": "soft reef growth (hydroids, anemones, sponges)",
+   "group": "reef growth",
+   "bait": null,
+   "where": "On artificial reefs, wrecks, piers and hard bottom.",
+   "src": [
+    "hayse1990",
+    "scdnr_spade"
+   ],
+   "evidence": [
+    {
+     "src": "hayse1990",
+     "quote": "fish from estuarine areas and offshore artificial reefs ate mainly hydroids. while Anthozoa were dominant food items for fish from nearshore marine areas.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   ],
+   "months": null
+  },
+  "jellyfish": {
+   "name": "jellyfish (cannonball)",
+   "group": "drifting food",
+   "bait": "cannonball jellyfish",
+   "where": "Drifting in the water.",
+   "src": [
+    "hayse1990"
+   ],
+   "evidence": [
+    {
+     "src": "hayse1990",
+     "quote": "Stomach contents from fish obtained by hook-and-Iine near offshore artificial reefs. using Stomolophus rneleag1'is as bait, indicated that scyphozoan jellyfish were the dominant prey",
+     "quote_type": "exact",
+     "note": "The study used it as bait. \"Pieces\" is not stated in the abstract.",
+     "checked": "matched word for word in the saved text"
+    }
+   ],
+   "months": null
+  }
+ },
+ "fish": {
+  "southern_kingfish": {
+   "eats": [
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "chesmmap2025",
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "main",
+     "src": [
+      "chesmmap2025"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "chesmmap2025"
+     ]
+    },
+    {
+     "prey": "coquina",
+     "amount": "some",
+     "src": [
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "sand_fleas",
+     "amount": "some",
+     "src": [
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "little",
+     "src": [
+      "chesmmap2025"
+     ]
+    }
+   ],
+   "diet_basis": "No Florida stomachs found. Chesapeake Bay stomachs (2,860 kingfish of all three kinds pooled), young fish in the Mississippi surf, and 233 fish from Brazil.",
+   "diet": "Bottom food: worms, tiny crustaceans, shrimp, small clams and crabs. Only a little fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Rough, sandy surf. Waves over sandbars are thought to dig up small crabs for it. Also muddy sand in shallow coastal water and salty bays.",
+   "feeds": null,
+   "src": [
+    "chesmmap2025",
+    "mcmichael1987",
+    "rondineli2007",
+    "fwc_southern_kingfish"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "chesmmap2025",
+      "quote": "2,860 fish, 1,324 clusters, three kingfish pooled: about 40% by weight small crustaceans such as amphipods and shrimp; worms and molluscs about 45%; small amount of fishes",
+      "quote_type": "reader_summary",
+      "note": "All three kingfish are pooled in this survey; the split between worms and molluscs is only in a figure I could not read."
+     },
+     {
+      "src": "mcmichael1987",
+      "quote": "dividuals of all three species fed more on whole Donax, polychaetes, Emerita talpoida, brachyurans, and fishes.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "rondineli2007",
+      "quote": "the food preference of M. americanus for crustaceans",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "moves": {
+     "src": "mcmichael1987",
+     "quote": "southern kingfish from the South Atlantic Bight moved south during the winter, rather than simply moving into deeper water at the same latitude",
+     "quote_type": "exact",
+     "note": "McMichael reporting Smith and Wenner 1985, not opened.",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "fwc_southern_kingfish",
+     "quote": "Thought to prefer high wave action areas such as sand bars where the crashing waves dislodge and suspend small crabs and other small crustaceans.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "gulf_kingfish": {
+   "eats": [
+    {
+     "prey": "coquina",
+     "amount": "main",
+     "src": [
+      "modde1983",
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "sand_fleas",
+     "amount": "main",
+     "src": [
+      "modde1983",
+      "prestrelo2010"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "modde1983",
+      "prestrelo2010"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "little",
+     "src": [
+      "mcmichael1987"
+     ]
+    }
+   ],
+   "diet_basis": "No Florida stomachs found. Fish in the Mississippi surf (spring) and 88 young fish (under about 4.5 inches) from Rio de Janeiro. No study of adult fish opened.",
+   "diet": "Coquina clams, sand fleas and worms dug out of the surf sand. Bigger ones add crabs and some fish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "The open surf. Waves over sandbars are thought to dig up small crabs for it.",
+   "feeds": "Partly at night. In the Mississippi surf there were more of them around dusk and dawn.",
+   "src": [
+    "modde1983",
+    "mcmichael1987",
+    "prestrelo2010",
+    "fwc_gulf_kingfish"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "modde1983",
+      "quote": "utilized benthic prey including Donax, Emerita and polychaetes",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "prestrelo2010",
+      "quote": "Emerita spp. dominated the food items of Menticirrhus littoralis regardless of the size class. Polychaetes, the second most important item",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "mcmichael1987",
+      "quote": "dividuals of all three species fed more on whole Donax, polychaetes, Emerita talpoida, brachyurans, and fishes.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "finds_its_rock": {
+     "src": "fwc_gulf_kingfish",
+     "quote": "Thought to prefer high wave action areas such as sand bars where the crashing waves dislodge and suspend small crabs and other small crustaceans.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    "feeds": [
+     {
+      "src": "modde1983",
+      "quote": "jaguana and M. littoralis fed at least partially at night",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "mcmichael1987",
+      "quote": "abundance increasing during dusk and dawn forM. littoralis",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ]
+   }
+  },
+  "northern_kingfish": {
+   "eats": [
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "main",
+     "src": [
+      "chesmmap2025"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "chesmmap2025",
+      "fwc_northern_kingfish",
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "chesmmap2025",
+      "fwc_northern_kingfish"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "fwc_northern_kingfish",
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "coquina",
+     "amount": "some",
+     "src": [
+      "mcmichael1987"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "little",
+     "src": [
+      "chesmmap2025",
+      "fwc_northern_kingfish"
+     ]
+    }
+   ],
+   "diet_basis": "No Florida stomachs found. Chesapeake Bay stomachs (2,860 kingfish of all three kinds pooled) and young fish in the Mississippi surf. FWC lists the same foods.",
+   "diet": "Worms, tiny crustaceans, shrimp and small crabs off the bottom, with a little fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Shallow coastal water over sand or near hard bottom, mostly surf and estuaries.",
+   "feeds": null,
+   "src": [
+    "chesmmap2025",
+    "fwc_northern_kingfish",
+    "mcmichael1987"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "chesmmap2025",
+      "quote": "2,860 fish, 1,324 clusters, three kingfish pooled: about 40% by weight small crustaceans such as amphipods and shrimp; worms and molluscs about 45%; small amount of fishes",
+      "quote_type": "reader_summary",
+      "note": "All three kingfish are pooled in this survey; the split between worms and molluscs is only in a figure I could not read."
+     },
+     {
+      "src": "fwc_northern_kingfish",
+      "quote": "Bottom dwelling fish that feeds on small shrimps, crabs, marine worms and small fish.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "mcmichael1987",
+      "quote": "dividuals of all three species fed more on whole Donax, polychaetes, Emerita talpoida, brachyurans, and fishes.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "moves": {
+     "src": "fwc_northern_kingfish",
+     "quote": "May migrate offshore in deeper water during winter.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "fwc_northern_kingfish",
+     "quote": "Shallow coastal waters near hard or sandy bottom; common in surf zones and estuaries.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "atlantic_croaker": {
+   "eats": [
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "hansen1970",
+      "chesmmap2025"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "some",
+     "src": [
+      "hansen1970"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "some",
+     "src": [
+      "chesmmap2025",
+      "akin2015"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "akin2015",
+      "hansen1970"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "akin2015",
+      "hansen1970"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "little",
+     "src": [
+      "chesmmap2025"
+     ]
+    }
+   ],
+   "diet_basis": "2,520 stomachs near Pensacola, 5,629 fish in Chesapeake Bay, and young fish in Texas.",
+   "diet": "Worms first, then small fish, shrimp and crabs picked off the bottom.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Estuaries when young. Fish of 2 to 3 years use bays and estuaries spring to fall and deep offshore water in winter.",
+   "feeds": null,
+   "src": [
+    "hansen1970",
+    "chesmmap2025",
+    "akin2015",
+    "fwc_croaker"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "hansen1970",
+      "quote": "annelids, fish, and arthropods for croakers",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "chesmmap2025",
+      "quote": "Atlantic croakers consumed a variety of benthic polychaetes, which represent nearly 40% of their diet by weight",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "akin2015",
+      "quote": "larger juveniles having diets dominated by amphipods, polychaete worms, shrimp, crabs, and fish",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "moves": {
+     "src": "hansen1970",
+     "quote": "Both species migrate offshore in the fall to spawn.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "fwc_croaker",
+     "quote": "Young found in estuaries and older fish (2 to 3 years) inhabit deep offshore waters during the winter months and move into bays and estuaries during the spring, summer and fall.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "spot": {
+   "eats": [
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "chesmmap2025",
+      "scdnr_spot"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "main",
+     "src": [
+      "akin2015",
+      "scdnr_spot"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "little",
+     "src": [
+      "scdnr_spot"
+     ]
+    },
+    {
+     "prey": "mud_algae",
+     "amount": "some",
+     "src": [
+      "scdnr_spot",
+      "livingston1982"
+     ]
+    }
+   ],
+   "diet_basis": "4,559 fish in Chesapeake Bay, plus young fish in Texas and in Apalachee Bay, Florida. Much of the food in the Chesapeake fish could not be identified.",
+   "diet": "It gulps mud and sand and sorts out worms and tiny animals.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Muddy or sand-mud bottom in estuaries, tidal creeks and shallow coastal water. Grown fish also use oyster reefs and beaches.",
+   "feeds": "Grown fish gulp the bottom and sort out the food.",
+   "src": [
+    "chesmmap2025",
+    "scdnr_spot",
+    "akin2015",
+    "livingston1982"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "chesmmap2025",
+      "quote": "The majority of the diet of this bottom-feeding species comprised unidentified material (animal or otherwise)",
+      "quote_type": "exact",
+      "note": "The reader adds \"and unidentified polychaetes\". No percentages in the text.",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "akin2015",
+      "quote": "Regardless of season and body size, the spot diet was dominated by copepods and nematodes.",
+      "quote_type": "exact",
+      "note": "Juveniles, up to 130 mm.",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "scdnr_spot",
+      "quote": "Feed on locally available invertebrates including polychaete worms, amphiods, copepods, small mollusks and detritus",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "livingston1982",
+      "quote": "With development through the spring, the spot become benthic omnivores.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ],
+    "moves": {
+     "src": "scdnr_spot",
+     "quote": "Adults congregate near inlets and beaches during fall prior to offshore and southerly spawning migrations.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    },
+    "finds_its_rock": {
+     "src": "scdnr_spot",
+     "quote": "Inhabit estuaries, tidal creeks, and shallow coastal waters; generally over muddy or sand-mud bottoms",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    },
+    "feeds": {
+     "src": "scdnr_spot",
+     "quote": "adults gulp sediments and sort out invertebrate prey",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    }
+   }
+  },
+  "striped_mullet": {
+   "eats": [
+    {
+     "prey": "mud_algae",
+     "amount": "main",
+     "src": [
+      "flmnh_mullet",
+      "ekpem2026"
+     ]
+    },
+    {
+     "prey": "seagrass_algae",
+     "amount": "some",
+     "src": [
+      "collins1981",
+      "ekpem2026"
+     ]
+    },
+    {
+     "prey": "plankton",
+     "amount": "little",
+     "src": [
+      "flmnh_mullet"
+     ]
+    }
+   ],
+   "diet_basis": "Florida study of when they feed (one river site, one estuary site) and a Florida Museum summary. The only counted stomachs opened are 1,086 fish from Nigeria.",
+   "diet": "It sucks up the top layer of mud for tiny algae and rotting plant bits. It is bait, not a fish to chase with bait.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Coastal water, estuaries and rivers. It feeds inshore, then leaves in fall to spawn in the ocean.",
+   "feeds": "By day, most around 11 am. Little or nothing at night.",
+   "src": [
+    "flmnh_mullet",
+    "ekpem2026",
+    "collins1981",
+    "myers2020",
+    "bacheler2005"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "flmnh_mullet",
+      "quote": "Feeding by sucking up the top layer of sediments, striped mullet remove detritus and microalgae.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "ekpem2026",
+      "quote": "detritus was the largest category, with 888 occurrences (22.90%), followed by green algae with 643 (16.58%) and diatoms with 500 (12.89%)",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "collins1981",
+      "quote": "include more plant material in their diet than do mullet from the estuarine site",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "flmnh_mullet",
+      "quote": "Mullet are diurnal feeders, consuming mainly zooplankton, dead plant matter, and detritus.",
+      "quote_type": "exact",
+      "note": "This page names zooplankton as a main food. The counted study does not support that for grown fish, so plankton is set to little.",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ],
+    "moves": [
+     {
+      "src": "myers2020",
+      "quote": "undergo an annual migration from inshore foraging habitats to oceanic spawning sites",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "bacheler2005",
+      "quote": "Striped mullet moved southward of their tagging locations and had the highest daily movement rate between the months of August and November.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "flmnh_mullet",
+      "quote": "This is a coastal species that often enters estuaries and freshwater environments.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "myers2020",
+      "quote": "undergo an annual migration from inshore foraging habitats to oceanic spawning sites",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "feeds": {
+     "src": "collins1981",
+     "quote": "Mullet at both sites feed diurnally, with maximum intensity occurring at about 11.00 hours and little or no feeding occurring at night.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "pinfish": {
+   "eats": [
+    {
+     "prey": "seagrass_algae",
+     "amount": "main",
+     "src": [
+      "hansen1970",
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "some",
+     "src": [
+      "hansen1970"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "some",
+     "src": [
+      "hansen1970"
+     ]
+    }
+   ],
+   "diet_basis": "Florida stomachs: 3,577 near Pensacola and thousands more from grass beds in Apalachee Bay.",
+   "diet": "Plants, tiny crustaceans and worms. Once past about 5 inches it eats mostly seagrass.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Shallow water. Off Tampa Bay most were in less than about 56 ft, with fewer the deeper you go.",
+   "feeds": null,
+   "src": [
+    "hansen1970",
+    "livingston1982",
+    "nelson2002"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "hansen1970",
+      "quote": "Principal foods were vegeta tion, crustaceans, and polychaetes for pinfish",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "livingston1982",
+      "quote": "Pinfish that exceed 120 mm SL are largely herbivorous, feeding mainly on seagrass such as Syringodium filiforme and Thalassia testudinum.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ],
+    "moves": {
+     "src": "hansen1970",
+     "quote": "Both species migrate offshore in the fall to spawn. The fry and some adults return to the estuary in the winter and spring.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "nelson2002",
+     "quote": "pinfish catch rates declined with increasing depth, and most pinfish were caught in <17 m of water",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "pigfish": {
+   "eats": [
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "howe2001",
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "howe2001"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "some",
+     "src": [
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "little",
+     "src": [
+      "howe2001"
+     ]
+    },
+    {
+     "prey": "soft_growth",
+     "amount": "little",
+     "src": [
+      "howe2001"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "howe2001"
+     ]
+    }
+   ],
+   "diet_basis": "137 young fish with food on Alabama artificial reefs, and grass bed fish from Apalachee Bay, Florida (only 15 in the largest size group).",
+   "diet": "Shrimp and worms, plus crabs and other small crustaceans picked off the bottom.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Sand with plants, mud, or hard places such as reefs, jetties and platforms. Grown fish keep to saltier water.",
+   "feeds": null,
+   "src": [
+    "howe2001",
+    "livingston1982",
+    "sutter1987"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "howe2001",
+      "quote": "Diets were dominated by shrimps and polychaetes and, to a much lesser extent, sea anemones, fishes, crustaceans, cephalopods, and gammarids.",
+      "quote_type": "exact",
+      "note": "\"Cephalopods\" is mapped to squid; the kind is not stated.",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "livingston1982",
+      "quote": "Mature fishes of the third group tend to specialize on crustaceans such as shrimp, crabs, and amphipods.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ],
+    "finds_its_rock": {
+     "src": "sutter1987",
+     "quote": "Pigfish are found over vegetated sandy substrates, muddy bottoms, or hard substrates, such as reefs, jetties, and offshore platforms.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "gafftopsail_catfish": {
+   "eats": [
+    {
+     "prey": "small_fish",
+     "amount": "main",
+     "src": [
+      "osowski2023",
+      "rudershausen2001"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "main",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "croaker_spot",
+     "amount": "some",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "osowski2023",
+      "rudershausen2001"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "mendoza2003",
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "little",
+     "src": [
+      "rudershausen2001"
+     ]
+    }
+   ],
+   "diet_basis": "655 fish from the northern Gulf (279 with food) and 507 from Pine Island Sound, Florida. Crabs come mainly from 430 fish in Mexico.",
+   "diet": "Mostly fish such as menhaden and small croaker once it is over a foot long, plus shrimp and crabs.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "In Apalachicola Bay, water clarity and temperature explained where it was best.",
+   "feeds": null,
+   "src": [
+    "osowski2023",
+    "rudershausen2001",
+    "mendoza2003",
+    "walton2022"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "osowski2023",
+      "quote": "Bony fishes 67.26, Gulf menhaden 12.38, Atlantic croaker 7.84, brown shrimp 7.50, decapods and allies 27.9 (%PSIRI)",
+      "quote_type": "reader_summary"
+     },
+     {
+      "src": "rudershausen2001",
+      "quote": "unidentifiable fish the most important food for specimens ≥301 mm FL",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "rudershausen2001",
+      "quote": "Clupeid fishes were the most important food for December through February.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "mendoza2003",
+      "quote": "Brachyurans were the more important preys inside the annual diet of species",
+      "quote_type": "exact",
+      "note": "Tabasco, Mexico. Differs from Florida and the northern Gulf, where fish lead.",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "moves": {
+     "src": "walton2022",
+     "quote": "A migration event was observed for both gafftopsail catfish and hardhead catfish, likely in response to temperature changes.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "walton2022",
+     "quote": "gafftopsail catfish which were mostly affected by water clarity and temperature",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "hardhead_catfish": {
+   "eats": [
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "ghost_shrimp",
+     "amount": "main",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "some",
+     "src": [
+      "osowski2023"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "osowski2023"
+     ]
+    }
+   ],
+   "diet_basis": "693 fish from the northern Gulf, 194 with food.",
+   "diet": "Crabs and shrimp of many kinds off the bottom, with some fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "In Apalachicola Bay, saltiness and water clarity explained where it was best, with temperature also counting for much of the year.",
+   "feeds": null,
+   "src": [
+    "osowski2023",
+    "walton2022"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "osowski2023",
+      "quote": "Invertebrates combined 80.63, unidentified decapods 19.23, estuarine ghost shrimp 16.3, mud crabs 7.25, bony fishes 15.52 (%PSIRI)",
+      "quote_type": "reader_summary",
+      "note": "crabs set to main from mud crabs plus unidentified crabs and decapods; the exact crab share is in a table I could not read. Penaeid and mantis shrimp are named by area only."
+     }
+    ],
+    "moves": {
+     "src": "walton2022",
+     "quote": "A migration event was observed for both gafftopsail catfish and hardhead catfish, likely in response to temperature changes.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "walton2022",
+     "quote": "salinity and water clarity were mainly influencing hardhead catfish distributions",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "bonnethead": {
+   "eats": [
+    {
+     "prey": "blue_crab",
+     "amount": "main",
+     "src": [
+      "branham2022",
+      "ryburn2026"
+     ]
+    },
+    {
+     "prey": "seagrass_algae",
+     "amount": "some",
+     "src": [
+      "branham2022"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "branham2022",
+      "ryburn2026"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "branham2022"
+     ]
+    },
+    {
+     "prey": "croaker_spot",
+     "amount": "little",
+     "src": [
+      "ryburn2026"
+     ]
+    }
+   ],
+   "diet_basis": "423 stomachs from Texas to South Carolina, 144 of them from Florida (96 northwest, 30 west-central, 18 east).",
+   "diet": "Blue crabs above all. In grass beds it also swallows a lot of seagrass. Off the Carolinas it adds shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": null,
+   "src": [
+    "branham2022",
+    "ryburn2026",
+    "bethea_inport",
+    "keller2024"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "branham2022",
+      "quote": "The diet was dominated by crabs, primarily portunids (Callinectes spp.)",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "branham2022",
+      "quote": "Crabs in mature sharks: northwest Florida 89.5, east Florida 97.3, South Carolina 88.2 %IRI. Shrimp 9.8 to 11.7 %IRI, South Carolina only. Seagrass 28.3 %IRI in mature west-central Florida sharks. Mantis shrimp 3.1 %IRI there",
+      "quote_type": "reader_summary",
+      "note": "East Florida is only 18 stomachs."
+     },
+     {
+      "src": "ryburn2026",
+      "quote": "penaeid shrimp (Penaeus spp.; 24.41%), mantis shrimp (Squilla empusa; 20.34%), and spot (Leiostomus xanthurus; 4.75%)",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "bethea_inport",
+      "quote": "Florida Bay sharks ate more cephalopods and lobsters",
+      "quote_type": "reader_summary",
+      "note": "Not entered in eats: no share given."
+     }
+    ],
+    "moves": {
+     "src": "keller2024",
+     "quote": "residing in the estuary from April to November. Climatic migrations occurred annually and overwintering habitats were located in nearshore Atlantic waters from Georgia to central Florida.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "spottail_pinfish": {
+   "eats": [
+    {
+     "prey": "seagrass_algae",
+     "amount": "main",
+     "src": [
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "soft_growth",
+     "amount": "main",
+     "src": [
+      "livingston1982"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "some",
+     "src": [
+      "livingston1982"
+     ]
+    }
+   ],
+   "diet_basis": "About 1,300 fish from grass beds in Apalachee Bay, Florida, mostly small ones. 95 were in the largest size group.",
+   "diet": "Plants and soft growth such as hydroids, more so as it gets bigger. Small ones eat tiny crustaceans.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Coastal water with plants on the bottom.",
+   "feeds": null,
+   "src": [
+    "livingston1982",
+    "fwc_spottail"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "livingston1982",
+      "quote": "There is an increasing dependence on plant remains and hydroids in the more mature fishes.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "livingston1982",
+      "quote": "It feeds on plant remains, harpacticoid copepods, invertebrate eggs, and benthic crustaceans during early stages.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ],
+    "finds_its_rock": {
+     "src": "fwc_spottail",
+     "quote": "Coastal waters with vegetated bottoms.",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "sand_perch": {
+   "eats": [
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "flmnh_sandperch"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "flmnh_sandperch"
+     ]
+    },
+    {
+     "prey": "tiny_crustaceans",
+     "amount": "some",
+     "src": [
+      "flmnh_sandperch"
+     ]
+    }
+   ],
+   "diet_basis": "Weak. A Florida Museum summary, backed by a Brazil diet study that says mostly crustaceans. No Florida stomach counts opened.",
+   "diet": "Shrimp, crabs and other small crustaceans on the bottom.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "A home hole or crevice that it digs or finds, and keeps coming back to.",
+   "feeds": "By day and at dusk and dawn. It lies still at night (Brazil).",
+   "src": [
+    "flmnh_sandperch",
+    "gibran2007"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "flmnh_sandperch",
+      "quote": "the sand perch feeds primarily on benthic crustaceans, including shrimps, crabs, and amphipods",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "gibran2007",
+      "quote": "feed mostly on crustaceans during the day and twilight, and keep stationary and quiescent at night",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "moves": {
+     "src": "flmnh_sandperch",
+     "quote": "These small in-shore fish are territorial and loyal to the home hole or crevice that they have made or found.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    },
+    "finds_its_rock": {
+     "src": "flmnh_sandperch",
+     "quote": "These small in-shore fish are territorial and loyal to the home hole or crevice that they have made or found.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    },
+    "feeds": {
+     "src": "gibran2007",
+     "quote": "feed mostly on crustaceans during the day and twilight, and keep stationary and quiescent at night",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  },
+  "atlantic_spadefish": {
+   "eats": [
+    {
+     "prey": "soft_growth",
+     "amount": "main",
+     "src": [
+      "hayse1990",
+      "scdnr_spade"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "some",
+     "src": [
+      "hayse1990",
+      "scdnr_spade"
+     ]
+    },
+    {
+     "prey": "jellyfish",
+     "amount": "some",
+     "src": [
+      "hayse1990"
+     ]
+    },
+    {
+     "prey": "seagrass_algae",
+     "amount": "little",
+     "src": [
+      "scdnr_spade"
+     ]
+    }
+   ],
+   "diet_basis": "South Carolina stomachs, 1985 to 1987. The abstract does not give the count.",
+   "diet": "Soft growth picked off reefs and wrecks, such as hydroids and anemones, plus worms. It takes jellyfish readily.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Rocky or live bottom, wrecks, artificial reefs and piers.",
+   "feeds": "By day, at any depth from the bottom up, and right on the structure.",
+   "src": [
+    "hayse1990",
+    "scdnr_spade"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "hayse1990",
+      "quote": "fish collected by spear or net had stomach contents dominated by hydroids. anthozoans, and polychaetes",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "hayse1990",
+      "quote": "indicated that scyphozoan jellyfish were the dominant prey",
+      "quote_type": "exact",
+      "note": "Those fish were caught using jellyfish as bait, so the bait inflates this. Set to some, not main.",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "scdnr_spade",
+      "quote": "followed by other invertebrates and algae",
+      "quote_type": "reader_summary"
+     }
+    ],
+    "moves": {
+     "src": "scdnr_spade",
+     "quote": "Older fish probably overwinter in deep water offshore; some may also move southward as nearshore waters cool during fall.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    },
+    "finds_its_rock": {
+     "src": "scdnr_spade",
+     "quote": "Inhabit nearshore and offshore waters, typically over rocky or live bottom habitat.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    },
+    "feeds": [
+     {
+      "src": "scdnr_spade",
+      "quote": "Generalist feeders during daylight on a wide variety of invertebrate prey.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "scdnr_spade",
+      "quote": "Foraging occurs throughout the water column, along bottom, and on, around, or within manmade structure.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ]
+   }
+  },
+  "blue_runner": {
+   "eats": [
+    {
+     "prey": "plankton",
+     "amount": "main",
+     "src": [
+      "keenan2002"
+     ]
+    },
+    {
+     "prey": "small_fish",
+     "amount": "some",
+     "src": [
+      "keenan2002",
+      "fwc_blue_runner"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "fwc_blue_runner"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "fwc_blue_runner"
+     ]
+    }
+   ],
+   "diet_basis": "Fish around oil platforms in the northern Gulf, summer only. No Atlantic or Florida reef stomachs found.",
+   "diet": "In summer it eats a lot of drifting crab and shrimp larvae and baby fish. FWC also lists fish, shrimp and squid.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Structure. In August, about half the tagged fish kept to one Gulf platform for a week or more.",
+   "feeds": "Day and night around lit platforms. Bigger food such as fish at night, tiny crustaceans by day.",
+   "src": [
+    "keenan2002",
+    "fwc_blue_runner",
+    "brown2010"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "keenan2002",
+      "quote": "Larval decapods and stomatopods, hyperiid amphipods, pteropods, and larval and juvenile fishes were common components of their diet.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "fwc_blue_runner",
+      "quote": "Adults feed on fish, shrimp and squid.",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "moves": {
+     "src": "brown2010",
+     "quote": "Our results suggest that this schooling pelagic species establishes a home range in the vicinity of structure.",
+     "quote_type": "exact",
+     "note": "Only 23 days in August. It says nothing on seasonal movement; FWC says they spawn offshore January through August.",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "brown2010",
+     "quote": "11 fish had a range centroid near one platform for at least 7 d",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    },
+    "feeds": [
+     {
+      "src": "keenan2002",
+      "quote": "blue runner around platforms were capable of feeding throughout the night at the same intensity as the day",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "keenan2002",
+      "quote": "larger prey, such as fish were consumed during the night and smaller decapod crustaceans were consumed during the day",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ]
+   }
+  },
+  "bar_jack": {
+   "eats": [
+    {
+     "prey": "small_reef_fish",
+     "amount": "main",
+     "src": [
+      "hernandez2008",
+      "fao_cuba"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "flmnh_barjack"
+     ]
+    },
+    {
+     "prey": "tomtate",
+     "amount": "little",
+     "src": [
+      "fao_cuba"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "src": [
+      "fao_cuba"
+     ]
+    }
+   ],
+   "diet_basis": "Cuban stomachs: 985 fish of 4 to 18 inches in the Gulf of Batabano, and a second study off Havana. No Florida stomachs found.",
+   "diet": "Mostly small reef fish such as young parrotfish, wrasses and damselfish. The Florida Museum adds shrimp.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Clear, shallow water over coral reefs, usually in schools.",
+   "feeds": "By sight, by day. It is quiet at night.",
+   "src": [
+    "hernandez2008",
+    "fao_cuba",
+    "flmnh_barjack"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "hernandez2008",
+      "quote": "Las especies más ictiófagas son Caranx ruber, Lutjanus apodus, Bothus lunatus y Cephalopholis fulva.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "fao_cuba",
+      "quote": "N = 985, 11-45 cm: Scarus, Sparisoma, Halichoeres, Eucinostomus, Jenkinsia, Haemulon aurolineatum, Synodus and others, marked present without percentages",
+      "quote_type": "reader_summary"
+     },
+     {
+      "src": "flmnh_barjack",
+      "quote": "Although its diet mainly consists of fish, shrimp, and other invertebrates, the bar jack can also be a bottom feeder.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ],
+    "finds_its_rock": {
+     "src": "flmnh_barjack",
+     "quote": "The bar jack usually lives in clear, shallow waters over coral reefs.",
+     "quote_type": "exact",
+     "checked": "quoted by the web reader, page text not held here"
+    },
+    "feeds": [
+     {
+      "src": "flmnh_barjack",
+      "quote": "The bar jack is a sight hunter, eating only what it can see.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     },
+     {
+      "src": "flmnh_barjack",
+      "quote": "For this reason, this jack is inactive during the nighttime hours.",
+      "quote_type": "exact",
+      "checked": "quoted by the web reader, page text not held here"
+     }
+    ]
+   }
+  },
+  "horse_eye_jack": {
+   "eats": [
+    {
+     "prey": "small_fish",
+     "amount": "main",
+     "src": [
+      "gonzalez2021",
+      "santarosa2024",
+      "fwc_horseeye"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "santarosa2024"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "gonzalez2021",
+      "fwc_horseeye"
+     ]
+    }
+   ],
+   "diet_basis": "Brazil only: young fish in three estuaries, and fish taken with sardines offshore (sizes not stated). No Florida or Caribbean adult stomachs opened.",
+   "diet": "Mostly small fish such as anchovies and herring types, plus shrimp.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Schools near offshore reefs.",
+   "feeds": null,
+   "src": [
+    "gonzalez2021",
+    "santarosa2024",
+    "fwc_horseeye",
+    "novak2020"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "gonzalez2021",
+      "quote": "both species mostly ate fish (Ni = 20.1–46.2%, Wi = 60.1–75.1%, essentially Gobiidae and Clupeidae) and crustaceans (Ni = 26.0–65.9%, Wi = 23.3–38.2%, mainly Penaeidae shrimps)",
+      "quote_type": "exact",
+      "note": "Juveniles.",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "santarosa2024",
+      "quote": "preferentially consuming Engraulis anchoita",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     },
+     {
+      "src": "fwc_horseeye",
+      "quote": "Diet includes fishes, shrimp and other invertebrates",
+      "quote_type": "exact",
+      "checked": "matched word for word in the saved text"
+     }
+    ],
+    "moves": {
+     "src": "novak2020",
+     "quote": "High residency index values were observed for individual C. latus within the BIRNM array (mean ± SE: 0.913 ± 0.04, range 0.75–1.0) across the 17 months monitored.",
+     "quote_type": "exact",
+     "note": "Only seven adults, St. Croix. They stayed around the reserve but ranged widely in it.",
+     "checked": "matched word for word in the saved text"
+    },
+    "finds_its_rock": {
+     "src": "fwc_horseeye",
+     "quote": "Often found in schools near offshore reefs",
+     "quote_type": "exact",
+     "checked": "matched word for word in the saved text"
+    }
+   }
+  }
+ },
+ "gaps": {
+  "southern_kingfish": "No Florida stomach study and no adult-only study opened. No source for follows_food or feeding time. The survey pools three kingfish species, so shares are not for this fish alone.",
+  "gulf_kingfish": "No source opened for movement or for following food. Amounts are ranked from the order foods are named; the abstracts give no percentages. All fish studied were young.",
+  "northern_kingfish": "No stomach study of this fish alone at adult size. A NOAA habitat report on it came up empty. No source for follows_food or feeding time.",
+  "atlantic_croaker": "No source for follows_food or feeding time. The Pensacola abstract does not say which fish or crustaceans were eaten.",
+  "spot": "No adult Florida stomachs found. No source for follows_food, or for feeding by light or tide.",
+  "striped_mullet": "No counted Florida stomachs by food type opened. No source for follows_food: the fall run is for spawning.",
+  "pinfish": "No source for follows_food or feeding time. \"Crustaceans\" are not split into kinds in the Pensacola abstract, so shrimp is left out.",
+  "pigfish": "No tagging or movement study opened. No source for follows_food or feeding time. No adult-only stomach study opened.",
+  "gafftopsail_catfish": "No source for feeding time. follows_food is null: diet shifts to herring-type fish in December to February, but nothing shows the catfish travel with them. No Atlantic coast stomachs found.",
+  "hardhead_catfish": "No Florida stomach counts opened. No source for follows_food or feeding time. Detailed diet tables did not load.",
+  "bonnethead": "No source for feeding time: a southwest Florida study (Cortes 1996) found its two methods disagreed. follows_food null: winter grounds are linked to temperature, not food. finds_its_rock null here, but data/fish-guide.json has Mullins 2021 (Tarpon Springs, summer), which I did not reopen.",
+  "spottail_pinfish": "No study of grown fish on reefs or jetties opened. FWC says \"Feed mainly on invertebrates\", which does not match the Florida stomachs for bigger fish. No source for moves, follows_food or feeding time.",
+  "sand_perch": "No percentages opened, so the order of foods is not firm. Bortone 1971 (the Florida study) was not reachable. A Cuban table (52 fish) lists gobies but its numbers were unreadable, so fish is left out. No source for follows_food.",
+  "atlantic_spadefish": "No Florida stomachs found. Percentages are in the full paper, which I could not open. No source for follows_food.",
+  "blue_runner": "Shares outside summer and away from Gulf platforms are unknown. Seasonal movement is unknown. follows_food null: net tows did not show more plankton at platforms.",
+  "bar_jack": "Percentages not readable in either Cuban source. The Havana paper calls it transient on reefs, but no tracking study was opened, so moves is null. No source for follows_food.",
+  "horse_eye_jack": "No adult diet from Florida or the Caribbean. No source for follows_food or feeding time."
+ }
+}

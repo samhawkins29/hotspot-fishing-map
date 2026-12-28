@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - A warm-water coastal shark, mostly inside about 260 ft. Some move toward cooler water in summer. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/) B)
+- Of those that stay in the Keys all year: inshore channels in spring and summer, then artificial reefs and the reef line from summer through winter. ([Casselberry 2025](https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/) A)
 
 ### Depth
 
@@ -36,11 +37,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Young ones in Biscayne Bay eat mostly rays. Bigger ones switch mainly to fish along the coast, and some also eat sharks. ([Hlavin 2025](https://consensus.app/papers/details/w:157bc840-89ee-4740-9270-5c60e00387ac/) A; [Doan 2020](https://consensus.app/papers/details/w:73310d39-0ded-4bed-b9b8-09665b87724a/) A)
 - Stingrays first, then fish and other sharks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- In the Keys their main areas often match places where reef fish gather to spawn. During tarpon season at Bahia Honda they shift to where the tarpon are. ([Casselberry 2025](https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/) A; [Depredation](https://consensus.app/papers/details/w:a2df4e1f-4390-4a07-a8b5-df81e5cb64f7/) A)
 
 ## What to look for
 
@@ -204,6 +206,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Pupping Jun-Jul off Crystal River. Why: Guttridge 2025 satellite tracks.
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

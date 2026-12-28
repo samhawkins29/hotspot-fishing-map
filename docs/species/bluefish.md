@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It follows schools of baitfish. Grown ones are offshore in fall and winter, and fish from the northeast come down to Florida's east coast. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/) A)
+- Fish over about 18 inches spend winter offshore. In a Virginia river, more were at an oyster reef than away from it. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A; [Harding 2001](https://consensus.app/papers/details/w:5af0c084-415a-4535-b440-8267ef9c5b04/) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -42,6 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Croaker-type fish and herrings, then jacks and mullet. In southeast Florida in spring, mullet was over half of the food. Young ones wintering off northern Florida eat mainly striped anchovy. ([Naughton 1984](https://repository.library.noaa.gov/view/noaa/5610/noaa_5610_DS1.pdf) A; [Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Off northern Florida in winter, young ones eat mainly striped anchovy. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Menhaden and other schooling fish. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
 
@@ -210,6 +212,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): NE season reshaped to Jan peak, tapering by Apr, low summer (juvenile survey abundance, stormer2018); striped anchovy added as Nov-Mar forage; spawning note on possible local winter spawning (stormer2018, inferred).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN May 0.6, Jun 0.6, Jul 0.6, Aug 0.6, Sep 0.6, Oct 0.5; ECF May 0.35; NE May 0.55, Jun 0.4, Jul 0.3. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

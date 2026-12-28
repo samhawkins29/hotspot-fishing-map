@@ -76,6 +76,21 @@ MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR,
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
 MANUAL_CHANGES["yellowfin_tuna"].append(("2026-12-25", 136, "open", "ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick."))
 CONSENSUS_PR = 171
+BAIT_PR = 0
+
+
+def _food_web_new():
+    """Fish whose food web entry came with the Dec 28 bait work: everything the readers' files hold."""
+    import glob
+    ids = set()
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bait_2026_12", "diets", "*.json")):
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        for part in ("fish", "new_fish", "new_fish_agency_only"):
+            ids |= set(d.get(part) or {})
+    return sorted(ids)
+
+
 GAPS_PR = "gaps-2026-12-21"
 MANUAL_CHANGES.setdefault("yellowtail_snapper", []).append(("2026-12-21", GAPS_PR, "open", "Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate."))
 MANUAL_CHANGES.setdefault("black_sea_bass", []).append(("2026-12-21", GAPS_PR, "open", "Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates."))
@@ -129,6 +144,9 @@ for _sid, _n in {"southern_flounder": ["SW"], "atlantic_croaker": ["SW"], "black
                  "sand_seatrout": ["SW", "PAN"], "spot": ["SW"], "southern_kingfish": ["SW", "BIGBEND", "PAN"], "gulf_kingfish": ["BIGBEND"], "common_snook": ["NE"], "bonefish": ["KEYS"]}.items():
     _t = "; ".join(f"{g} {_FAR[_sid][g]['caught']} of {_FAR[_sid][g]['trips']:,} boats" for g in _n)
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", FAR_PR, "merged", f"No score past state waters where boats out there don't catch it: {_t} (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore)."))
+# Food web for every fish, 2026-12-28: tools/bait_2026_12/ (words only, no score reads it).
+for _sid in _food_web_new():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-28", BAIT_PR, "open", "What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md."))
 # Papers found with Consensus, 2026-12-25: tools/consensus_2026_12/ (every fact checked against its paper by a second reader).
 for _sid in ["cobia", "great_barracuda", "black_drum", "king_mackerel", "african_pompano", "tripletail", "gulf_flounder", "red_hind", "striped_mullet", "weakfish", "southern_kingfish", "spot"]:
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", CONSENSUS_PR, "merged", "Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md."))
