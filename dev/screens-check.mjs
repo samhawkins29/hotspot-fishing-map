@@ -1,0 +1,83 @@
+// What every screen size must keep (docs/UI-CHECK.md, "Man overboard stays in reach"): node dev/screens-check.mjs   Needs Playwright.
+// A real finger press, not a scripted click: opening or closing a menu can move the button between finger down and finger up.
+// Also: the picked spot stays in sight when the screen turns, Go to shows you and the spot, and a map you dragged stays put.
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname } from 'node:path';
+import { createRequire } from 'node:module';
+
+let fails = 0;
+const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const server = http.createServer(async (req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
+  try { const b = await readFile(p); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(b); } catch { res.writeHead(404).end(); }
+});
+await new Promise((r) => server.listen(0, r));
+const { chromium } = createRequire(import.meta.url)('playwright');
+const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } }); // no outside servers
+const OPEN = ['btn-search', 'btn-layers', 'btn-views', 'btn-maps', 'btn-plan', 'btn-tools', 'btn-me', 'btn-settings', 'gps-readout', 'tm-today', 'tm-anchor', 'btn-rules', 'btn-catch', 'tm-trip', 'tm-rigs', 'tm-tides', 'tm-spots', 'tm-guides', 'btn-from'];
+
+async function run(name, width, height, isMobile) {
+  const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile, serviceWorkers: 'block', reducedMotion: 'reduce', geolocation: { latitude: 30.38, longitude: -81.2 }, permissions: ['geolocation'] });
+  await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
+  const page = await ctx.newPage(), errors = [], cdp = await ctx.newCDPSession(page);
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('dialog', (d) => d.accept()); // "Stop steering back?"
+  await page.goto(`http://localhost:${server.address().port}/`);
+  await page.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import'), null, { timeout: 60000 });
+  await page.click('.safety-ok');
+  await page.evaluate(() => document.getElementById('btn-gps').click());
+  await page.waitForSelector('#mob-quick:not([hidden])', { timeout: 15000 });
+  const press = async (x, y) => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await page.waitForTimeout(120); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
+  let n = 0; const sail = setInterval(() => ctx.setGeolocation({ latitude: 30.38 + (n++ % 2) * 1e-5, longitude: -81.2 }).catch(() => {}), 400); // a boat's GPS never stands still
+  const missed = [], left = [], tried = [];
+  for (const id of OPEN) {
+    if (!(await page.evaluate((i) => { const b = document.getElementById(i); b?.click(); return !!b; }, id))) continue;
+    await page.waitForTimeout(350);
+    tried.push(id);
+    const at = await page.evaluate(() => { const r = document.getElementById('mob-quick').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    await press(...at);
+    const on = await page.waitForFunction(() => document.body.classList.contains('mob-on'), null, { timeout: 2500 }).then(() => true, () => false);
+    if (!on) missed.push(id);
+    await page.waitForTimeout(150);
+    const open = await page.evaluate(() => [...document.querySelectorAll('.sheet, .panel, .tools-menu')].filter((e) => !e.hidden && e.getClientRects().length).map((e) => e.id));
+    if (on && open.length) left.push(`${id}: ${open}`);
+    if (on) { // it steers back once it has a fix; then stop, for the next one
+      await page.waitForSelector('#goto-bar:not([hidden]) .onw-stop', { timeout: 14000 });
+      await page.waitForTimeout(100);
+      const late = await page.evaluate(() => [...document.querySelectorAll('.sheet, .panel, .tools-menu')].filter((e) => !e.hidden && e.getClientRects().length).map((e) => e.id));
+      if (late.length) left.push(`${id}, later: ${late}`);
+      await page.evaluate(() => document.querySelector('#goto-bar .onw-stop').click());
+    }
+    await page.evaluate(() => document.querySelectorAll('.sheet:not([hidden]) .close-btn, .panel:not([hidden]) .close-btn, .tools-menu:not([hidden]) [data-close-menu]').forEach((b) => b.click()));
+    await page.waitForSelector('#mob-quick:not([hidden])', { timeout: 5000 });
+  }
+  ok(!missed.length && tried.length >= 17, `${name}: a finger on Man overboard starts it over each of ${tried.length} sheets and menus ${missed}`);
+  ok(!left.length, `${name}: and nothing stays open over the map ${left.join('; ')}`);
+  await page.waitForTimeout(700);
+
+  // a spot, the screen turned, Go to
+  const spot = [-81.12, 30.31];
+  const seen = (c) => page.evaluate((k) => { const q = window.hotspot.map.project(k), e = document.elementFromPoint(q.x, q.y); return { ok: !!e?.closest('#map'), at: `${Math.round(q.x)},${Math.round(q.y)} ${e?.id || e?.className || ''}` }; }, c);
+  await page.evaluate((k) => { const m = window.hotspot.map; m.jumpTo({ center: k, zoom: 10 }); const p = m.project(k); m.fire('click', { point: p, lngLat: m.unproject(p), originalEvent: new MouseEvent('click') }); }, spot);
+  await page.waitForSelector('#info-sheet:not([hidden])'); await page.waitForTimeout(1500);
+  let s = await seen(spot);
+  ok(s.ok, `${name}: the tapped spot is in sight beside its card (${s.at})`);
+  await page.setViewportSize({ width: height, height: width }); await page.waitForTimeout(1500);
+  s = await seen(spot);
+  ok(s.ok, `${name}: and still is after the screen turns (${s.at})`);
+  await page.setViewportSize({ width, height }); await page.waitForTimeout(1500);
+  await page.evaluate(() => document.querySelector('#info-sheet [data-onw="goto"]').click()); await page.waitForTimeout(1800);
+  s = await seen(spot); const me = await seen([-81.2, 30.38]);
+  ok(s.ok && me.ok, `${name}: Go to shows you and the spot (${me.at} and ${s.at})`);
+  ok(!errors.length, `${name}: no errors ${errors.join('; ')}`);
+  clearInterval(sail); await ctx.close();
+}
+
+const only = process.argv[2];
+const SIZES = [['phone', 393, 760, true], ['small phone', 375, 553, true], ['phone on its side', 780, 360, true], ['tablet upright', 800, 1280, false], ['tablet sideways', 1280, 800, false]].filter(([n]) => !only || n === only);
+for (let i = 0; i < SIZES.length; i += 3) await Promise.all(SIZES.slice(i, i + 3).map((a) => run(...a).catch((e) => ok(false, `${a[0]}: ${e.message.split('\n')[0]}`))));
+await browser.close(); server.close();
+console.log(fails ? `${fails} failed` : 'All good');
+process.exit(fails ? 1 : 0);

@@ -131,6 +131,8 @@ A big bar across the top (under the position box on upright screens): **distance
 line from where you started to the spot. Within 0.1 nm it beeps and turns green ("Arrived"); the alarm arms only
 after you've been more than 0.2 nm away, and re-arms if you leave again. Big red **Stop**.
 
+When it starts, the map shows both you and the spot, clear of the bars. With Follow me on, the map stays with the boat.
+
 While it runs it keeps the screen on and turns GPS on if it was off; Stop puts both back the way they were (GPS
 goes back off only if Go To turned it on). If no new position comes for 20 seconds it beeps, fades the numbers and says
 how long GPS has been gone and not to steer by them; it clears itself on the next position. A Go To in progress survives a reload. Math: great-circle distance and

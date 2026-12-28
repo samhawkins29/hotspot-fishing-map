@@ -135,7 +135,7 @@ export function initMOB(ctx, goTo) {
   // saved right away, because the boat keeps moving while you answer.
   let second = null;
   function mobAgain() {
-    ctx.closeAll?.();
+    clearMap();
     if (second) return; // already asking
     const t = Date.now();
     const mine = second = { mark: ctx.getFreshPosition(10000, { gpsWasOn: true }).then((p) => (p ? { lon: p.lon, lat: p.lat, t, acc: p.acc ?? null } : null)).catch(() => null) };
@@ -157,21 +157,27 @@ export function initMOB(ctx, goTo) {
     startMob(m);
   }
 
+  // Every sheet and menu off the map, also Weather, Rules, Log catch and Anchor alarm. A sheet that fails to close never stops the rest.
+  function clearMap() {
+    try { ctx.closeAll?.(); } catch (e) { console.error(e); }
+    for (const x of document.querySelectorAll('.sheet:not([hidden]) > .close-btn, #info-sheet:not([hidden]) .close-btn')) { try { x.click(); } catch (e) { console.error(e); } }
+  }
+
   async function mob() {
     if (marking) return;
     if (goTo.active && goTo.kind === 'mob' && mobMarks.length) { mobAgain(); return; }
     marking = true;
-    ctx.closeAll?.();
+    const gpsWasOn = !!ctx.gpsOn?.();
+    ctx.holdGPS('mob'); // before the sheets close: Anchor alarm lets go of GPS when it does
+    clearMap();
     document.body.classList.add('mob-on'); // Top spots, route and the rest step aside (css/screens.css)
     syncQuick();
     hushAnchor();
     beep({ n: 2, hz: 1320 });
-    const gpsWasOn = !!ctx.gpsOn?.();
-    ctx.holdGPS('mob');
     toast(`<b>🆘 Man overboard</b><span class="mob-do">${DO}</span><span>Getting your position…</span>`, 'is-mob');
     const p = await ctx.getFreshPosition(10000, { gpsWasOn }).catch(() => null);
     marking = false;
-    ctx.closeAll?.(); // a card that was still loading may have opened meanwhile
+    clearMap(); // a card that was still loading may have opened meanwhile
     if (!p) {
       ctx.releaseGPS('mob');
       toast(`<b>🆘 No GPS fix</b><span class="mob-do">${DO} Call MAYDAY on VHF 16 if needed.</span><span>Could not get your position, so note the time: ${esc(timeStr(Date.now()))}.</span><button type="button" data-act="hide">OK</button>`, 'is-mob');

@@ -13,6 +13,17 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-28
 
+### pending merge — Every screen checked, and what was in the way fixed ([#177](https://github.com/samhawkins29/hotspot-fishing-map/pull/177))
+
+- **What, on the boat:** **Man overboard** stays in reach while any menu or sheet is open with GPS on, and tapping it clears the screen. **Go to** now shows you and the spot together. A spot you picked
+  stays in sight when you turn the phone or tablet, also with Follow me on. The app says so when the phone won't keep its screen on.
+- **What, on a phone:** a spot's card starts with the fish, its score and whether it is closed. Its handle can be pulled up and down. Half a phone's screen works.
+- **What, on a tablet:** every sheet opens in the same place at the same width, and speed, heading and depth are the biggest numbers in the position box.
+- **What, everywhere:** titles stay at the top with their X, folds have an arrow, picked choices look alike, and drawn icons replace emoji. Leaving from says **Nearest inlet** instead of "Choose". Top spots
+  explains why a lower score can come first, flags fish with special rules, and has a way to take the fish off the map. Matanzas Inlet, closed to boats, is no longer used as the nearest inlet. Install steps for a Mac.
+- **Why:** Samuel (Dec 28, voice): "nail down how our app looks on Windows machines, on Mac machines ... laptops, tablets, mobile", easy for a younger crowd, and not "overload people with information".
+- **Tested:** 37 screen sizes in Chromium, and some in Safari's engine, by separate checkers; `dev/screens-check.mjs` (new). Not tested on a real phone, iPhone, Mac or Windows PC, on a moving boat, or with a real screen reader.
+
 ### 8:36 AM — The trolling line leaves from the ramp you picked ([#176](https://github.com/samhawkins29/hotspot-fishing-map/pull/176))
 
 - **What:** the wahoo (trolling) line now runs out of the inlet closest by water to your **Leaving from** ramp or marina. Vilano goes out St. Augustine Inlet. The card gives the run and the line as two numbers,

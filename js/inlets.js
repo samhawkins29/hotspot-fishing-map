@@ -139,7 +139,7 @@ export function outAtSea(me, depth) {
   const out = i.lon < -84 || i.lat < 25.2 ? (i.lat - me.lat) * 60 : i.lon < -81.6 ? (i.lon - me.lon) * kx : (me.lon - i.lon) * kx;
   return out > 1;
 }
-/** The closest inlets to a position, as wayIn() gives them. */
-export const nearInlets = (at, n = 3) => (at ? INLETS.map((it) => wayIn(at, it)).filter(Boolean).sort((a, b) => a.nm - b.nm).slice(0, n) : []);
+/** The closest inlets to a position, as wayIn() gives them. Never Matanzas: it is closed to boats. */
+export const nearInlets = (at, n = 3) => (at ? INLETS.filter((it) => it.id !== 'matanzas').map((it) => wayIn(at, it)).filter(Boolean).sort((a, b) => a.nm - b.nm).slice(0, n) : []);
 /** "Mayport" for "Mayport (St. Johns River)". */
 export const shortInlet = (it) => it.name.replace(/\s*\(.*\)$/, '');

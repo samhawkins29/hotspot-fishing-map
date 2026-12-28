@@ -43,7 +43,7 @@ isn't part of these rules.
 when 320 px of map is left between them, and Top spots stays open beside it. The route card waits when there isn't room for all three.
 When there is no room, the one you just opened stays. On a phone, Top spots and the route card are hidden while a sheet is open.
 
-**No card touches the red Man overboard button**, on any screen: cards get shorter instead (`stack()`).
+**No card touches the red Man overboard button**, on any screen: cards get shorter instead (`stack()`). Under an open sheet or menu the button moves clear of it: [UI-CHECK](UI-CHECK.md#one-arrangement-per-screen).
 
 Why these pairs:
 
@@ -90,12 +90,16 @@ Built by `showInfo` in js/app.js; the fish part by `js/fishcard.js`, the same fo
    part sits right on the card.
 6. Buttons that stay at the bottom while the card scrolls: **Go to**, **Save spot**, **Log catch**, **Share**.
 
+On a phone the fish, its score and any closure (3) come before the depth and temperatures (1), so they show without scrolling (`.sc-now`).
+When the screen turns, or the map jumps to a spot, the map moves so the spot stays in sight. Drag the map yourself and it stays where you put it.
+
 With several lines to choose from, one written for this area comes first, then one that names the month.
 
 ## Top spots contents
 
 Name, run and score per spot; why number 1 beats the next one. Five spots, three on a phone. The other reasons, the color
-scale and what the stripes mean are under See more.
+scale and what the stripes mean are under See more. When a higher score sits lower in the list, one line says why (up to 3 points apart is a tie).
+A fish with special rules says so above the list. **Take (fish) off the map** is the last line.
 
 ## Water temp legend
 

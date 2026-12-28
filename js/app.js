@@ -1540,7 +1540,7 @@ for (const [id, btn] of Object.entries(MENUS)) if (id !== 'here-menu') $(btn).ad
 document.addEventListener('click', (e) => { if (e.target.closest('[data-close-menu]')) closeMenus(); });
 // tapping the map or another button outside a menu closes it
 document.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.tools-menu, [aria-haspopup]')) return;
+  if (e.target.closest('.tools-menu, [aria-haspopup], #mob-quick')) return; // Man overboard stands elsewhere while a menu is open: closing it here would move the button from under the finger
   closeMenus();
 });
 // Escape, focus and screen reader names for every sheet and menu: js/a11y.js
@@ -1769,7 +1769,7 @@ function releaseWake(tag) { if (wakeHolds.delete(tag)) applyWakeLock(); }
 // tapping it while it is on (by you or by GPS) turns it off for now; tapping it while off turns it on for good.
 // Go To and the anchor alarm keep their holds: a dark screen there would hide a steer-back or a dragging anchor.
 wakeBtn.addEventListener('click', () => {
-  if (wakeWanted() && !document.body.classList.contains('wake-failed')) { settings.wake = false; wakeHolds.delete('gps'); wakeHolds.delete('follow'); } else settings.wake = true;
+  if (wakeWanted() && (settings.wake || !document.body.classList.contains('wake-failed'))) { settings.wake = false; wakeHolds.delete('gps'); wakeHolds.delete('follow'); } else settings.wake = true;
   saveSettings(); applyWakeLock();
 });
 

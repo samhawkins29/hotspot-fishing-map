@@ -257,8 +257,12 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 }
 :root[data-layout="phone"] body:has(#mob-quick:not([hidden])):has(:is(.sheet, .panel, .tools-menu):not(#info-sheet, [hidden])) .from-btn:not(#_) { visibility: hidden; }
 :root[data-layout="phone"] body:has(#mob-quick:not([hidden])):not(.goto-on) :is(#_#_, .sheet, .panel, .tools-menu):not(#info-sheet) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 4px); }
-:root[data-layout="phone"] body:has(#mob-quick:not([hidden])):not(.goto-on) :is(#_#_, #layers-panel, #views-sheet, #maps-menu) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 65px); }
+:root[data-layout="phone"] body:has(#mob-quick:not([hidden])):not(.goto-on) :is(#_#_#_, #layers-panel, #views-sheet, #maps-menu) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 65px); }
 :root[data-layout="phone"] body:has(#mob-quick:not([hidden])):not(.goto-on) :is(#_#_, #search-panel, #layers-panel) { top: calc(var(--top-h) + 4px); }
+@media (max-width: 380px) { /* a narrow phone: the words alone, so the position beside it stays whole */
+  :root[data-layout="phone"] body:has(#mob-quick:not([hidden])):has(:is(.sheet, .panel, .tools-menu):not(#info-sheet, [hidden])) #mob-quick { min-width: 5.4rem; }
+  :root[data-layout="phone"] body:has(:is(.sheet, .panel, .tools-menu):not(#info-sheet, [hidden])) #mob-quick .ico { display: none; }
+}
 /* tablet: a wide sheet would cover it, so it moves to the bar, above Me (js/cards.js adds mob-dock) */
 :root[data-layout="tablet"] body.mob-dock #mob-quick { z-index: 11; left: 3px; right: auto; top: auto; bottom: calc(var(--rail-btn) + 22px + env(safe-area-inset-bottom)); width: calc(var(--rail-w) - 6px); min-height: 5.1rem; padding: 4px 2px; border-width: 0; font-size: min(.8rem, 15px); }
 :root[data-layout="tablet"] body.mob-dock .rail-top { margin-bottom: 5.8rem; }
@@ -292,3 +296,4 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 /* rows you can press reach the edge of their sheet; only text keeps its reading width */
 .sheet:not(#_) :is(li:has(> button), li:has(> label), .lv-now) { max-width: none; }
 @media (orientation: landscape) { :root[data-layout="phone"] body :is(#_#_, #info-sheet) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 88px); } } /* half a phone's screen: any closure still shows */
+@media (orientation: portrait) { :root[data-layout="tablet"] #top-card { max-height: 55%; } } /* the map keeps the larger half; the list scrolls */

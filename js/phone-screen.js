@@ -72,6 +72,7 @@ export function initPhoneScreen({ topSpots, route, findMe }) {
     grip.setAttribute('aria-expanded', String(v));
     grip.setAttribute('aria-label', v ? 'Make this card smaller' : 'Show more of this card');
     if (!v) card.scrollTop = 0;
+    card.style.maxHeight = ''; document.dispatchEvent(new CustomEvent('mobquick')); // js/cards.js measures it again
   };
   card.prepend(grip);
   // pull it up to read on, down to make it low again, down once more to close it; a plain tap switches between the two

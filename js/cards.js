@@ -91,7 +91,8 @@ export function initCards(opts) {
     if (floor === Infinity) return;
     const topH = underTop();
     card.style.bottom = `${Math.round(window.innerHeight - floor + 8)}px`;
-    const room = floor - 8 - topH - 8; // on a phone the list leaves at least half the screen for the map
+    const tall = window.innerHeight > window.innerWidth ? window.innerHeight * 0.55 : Infinity; // a tablet held upright: as in css/layouts.css
+    const room = Math.min(tall, floor - 8 - topH - 8); // on a phone the list leaves at least half the screen for the map
     card.style.maxHeight = `${Math.max(60, Math.round(window.innerWidth < 700 ? Math.min(room, window.innerHeight * 0.42) : room))}px`;
   }
   // Phone: an open list stands on the bottom bar (css/layouts.css) and takes at most half the screen. It ends under the red button.
@@ -149,7 +150,7 @@ export function initCards(opts) {
     const a = q.getBoundingClientRect();
     const over = [...document.querySelectorAll('.sheet:not([hidden]), .panel:not([hidden]), .tools-menu:not([hidden])')].some((s) => {
       const b = s.getBoundingClientRect();
-      return s.id !== TAP && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      return s.id !== TAP && b.width && a.left < b.right && b.left < a.right; // the width alone: a sheet grows as its text loads, and the button must not move under a finger
     });
     body.classList.toggle('mob-dock', over);
   }
@@ -228,6 +229,7 @@ export function initCards(opts) {
 
   // A jump to a spot can end after the card opened
   let tapAt = 0;
+  map.on('dragstart', () => { tapAt = 0; }); // you moved the map yourself: leave it there
   map.on('moveend', () => {
     if (visible(TAP) && performance.now() - tapAt < 2500) keepTapInView(true);
   });
