@@ -11,15 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Troll back toward the inlet: the far end of the line first ([#178](https://github.com/samhawkins29/hotspot-fishing-map/pull/178))
+## 2026-12-28
+
+### 3:08 PM — Troll back toward the inlet: the far end of the line first ([#178](https://github.com/samhawkins29/hotspot-fishing-map/pull/178))
 
 - **What:** the trolling line now starts at its far end. You run out to stop 1, the end farthest from your inlet, then troll back through the closer stops. **Go first to: Far end / Near end** at the top of the
   route card turns it around, and the app remembers it. The numbers, dashed run, miles, GPX, shared links and float plan follow. The stops themselves are the same as before. With GPS on, the line keeps its direction
   while you troll back. The phone's bottom bar says "18.8 nm line", so it doesn't read as the whole trip. S-turns at the first stop now end toward the next one. The float plan names the inlet the line leaves from.
 - **Why:** Samuel (Dec 28, voice): "they would shoot out to the far spots and then troll to the closer spots. And one of the toggles in there should be able to be reverse that."
 - **Tested:** `dev/route-check.mjs` and `dev/route-app-check.mjs` (five ramps, GPS along the line, S-turns), and the app in Chrome at phone and tablet size, also with large text: GPX file, float plan and day plan in both directions. Not tested on a real phone or tablet, or on the water.
-
-## 2026-12-28
 
 ### 12:45 PM — Every screen checked, and what was in the way fixed ([#177](https://github.com/samhawkins29/hotspot-fishing-map/pull/177))
 
