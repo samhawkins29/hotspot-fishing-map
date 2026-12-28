@@ -193,6 +193,42 @@ def keep(p):
     return True
 
 
+def snap_to_water(water, lat, lon):
+    """(row, col, gap in nm) of the water a ramp or dock sits on, or None. Nearest water that is part of real open
+    water, not a pond by the parking lot: its patch must touch the edge of a ~0.1 deg box around the point or be big.
+    gap = a creek or canal the charts don't draw as water, x1.4 for bends; add it to every distance."""
+    snap, snap_far = (int(math.ceil(m / (111000.0 / R))) for m in (SNAP_M, SNAP_FAR_M))
+    r, c = int((NORTH - lat) * R), int((lon - WEST) * R)
+    if not water[max(0, r - snap):r + snap + 1, max(0, c - snap):c + snap + 1].any(): return None
+    L = int(0.1 * R)
+    lr0, lc0 = max(0, r - L), max(0, c - L)
+    loc = water[lr0:r + L + 1, lc0:c + L + 1]
+    llab, _ = ndimage.label(loc, structure=np.ones((3, 3)))
+    sizes = np.bincount(llab.ravel())
+    edge = set(np.unique(np.r_[llab[0], llab[-1], llab[:, 0], llab[:, -1]])) - {0}
+    good = np.isin(llab, [i for i in range(1, len(sizes)) if i in edge or sizes[i] > 4000])
+    for sn in (snap, snap_far):
+        yy, xx = np.nonzero(good[max(0, r - lr0 - sn):r - lr0 + sn + 1, max(0, c - lc0 - sn):c - lc0 + sn + 1])
+        if len(yy): break
+    if not len(yy): return None
+    oy, ox = max(0, r - lr0 - sn) + lr0, max(0, c - lc0 - sn) + lc0
+    k = np.argmin((yy + oy - r) ** 2 + (xx + ox - c) ** 2)
+    sr, sc = yy[k] + oy, xx[k] + ox
+    gap = 0.0 if sn == snap else 1.4 * math.hypot((sr - r) / R * NM_PER_DEG, (sc - c) / R * NM_PER_DEG * math.cos(math.radians(lat)))
+    return sr, sc, gap
+
+
+def apply_barriers(water, barriers):
+    """data/ramp-barriers.json: places a boat must not be routed through become land, real channels the outline leaves out become water."""
+    for bline, is_water in [(b, True) for b in barriers.get('open', [])] + [(b, False) for b in barriers.get('blocked', [])]:
+        for (x0, y0), (x1, y1) in zip(bline['line'], bline['line'][1:]):
+            n = int(max(abs(x1 - x0), abs(y1 - y0)) * R * 2) + 2
+            for t in np.linspace(0, 1, n):
+                rr_, cc_ = int(round((NORTH - (y0 + (y1 - y0) * t)) * R)), int(round((x0 + (x1 - x0) * t - WEST) * R))
+                water[rr_ - 1:rr_ + 2, cc_ - 1:cc_ + 2] = is_water   # 3 px thick so diagonal steps can't slip through
+        print('opened:' if is_water else 'blocked:', bline['name'])
+
+
 def main():
     repo = sys.argv[1]
     raw = sys.argv[2:]
@@ -209,13 +245,7 @@ def main():
     water = load_water(repo)
     H, W = water.shape
     barriers = json.load(open(os.path.join(repo, 'data', 'ramp-barriers.json')))
-    for bline in barriers.get('blocked', []):
-        for (x0, y0), (x1, y1) in zip(bline['line'], bline['line'][1:]):
-            n = int(max(abs(x1 - x0), abs(y1 - y0)) * R * 2) + 2
-            for t in np.linspace(0, 1, n):
-                rr_, cc_ = int(round((NORTH - (y0 + (y1 - y0) * t)) * R)), int(round((x0 + (x1 - x0) * t - WEST) * R))
-                water[rr_ - 1:rr_ + 2, cc_ - 1:cc_ + 2] = False   # 3 px thick so diagonal steps can't slip through
-        print('blocked:', bline['name'])
+    apply_barriers(water, barriers)
     print('routing grid', W, H, 'water %.2f' % water.mean(), '%.0fs' % (time.time() - t0))
     lab = open_areas(water)
     # hot spot cells the engine can score (depth grid > 0, same lookup as js/hotspot-worker.js)
@@ -228,8 +258,6 @@ def main():
     print('open-water areas:', len(np.unique(lab)) - 1)
 
     ramps, dropped = [], {'filter': 0, 'no_water': 0}
-    snap = int(math.ceil(SNAP_M / (111000.0 / R)))
-    snap_far = int(math.ceil(SNAP_FAR_M / (111000.0 / R)))
     seen_ids = set()   # FWC lists a few ramps twice (same id, two water body names, e.g. Philippe Park)
     for f in feats:
         p = f['properties']
@@ -240,30 +268,9 @@ def main():
         if f.get('geometry') and f['geometry'].get('coordinates'):
             lon, lat = f['geometry']['coordinates'][:2]
         if not (SOUTH < lat < NORTH and WEST < lon < EAST): dropped['filter'] += 1; continue
-        r, c = int((NORTH - lat) * R), int((lon - WEST) * R)
-        sub = water[max(0, r - snap):r + snap + 1, max(0, c - snap):c + snap + 1]
-        if not sub.any(): dropped['no_water'] += 1; continue
-        # snap to the nearest water that is part of real open water, not a pond by the parking lot:
-        # its patch must touch the edge of a ~0.1 deg box around the ramp or be big
-        L = int(0.1 * R)
-        lr0, lc0 = max(0, r - L), max(0, c - L)
-        loc = water[lr0:r + L + 1, lc0:c + L + 1]
-        llab, _ = ndimage.label(loc, structure=np.ones((3, 3)))
-        sizes = np.bincount(llab.ravel())
-        edge = set(np.unique(np.r_[llab[0], llab[-1], llab[:, 0], llab[:, -1]])) - {0}
-        good = np.isin(llab, [i for i in range(1, len(sizes)) if i in edge or sizes[i] > 4000])
-        gap = 0.0
-        for sn in (snap, snap_far):
-            yy, xx = np.nonzero(good[max(0, r - lr0 - sn):r - lr0 + sn + 1, max(0, c - lc0 - sn):c - lc0 + sn + 1])
-            if len(yy): break
-        if not len(yy): dropped['no_water'] += 1; continue
-        oy, ox = max(0, r - lr0 - sn) + lr0, max(0, c - lc0 - sn) + lc0
-        k = np.argmin((yy + oy - r) ** 2 + (xx + ox - c) ** 2)
-        sr, sc = yy[k] + oy, xx[k] + ox
-        if sn == snap_far:
-            # a creek or canal the charts don't draw as water: add the gap (x1.4 for bends) to every
-            # distance and say so on the card
-            gap = 1.4 * math.hypot((sr - r) / R * NM_PER_DEG, (sc - c) / R * NM_PER_DEG * math.cos(math.radians(lat)))
+        at = snap_to_water(water, lat, lon)
+        if at is None: dropped['no_water'] += 1; continue
+        sr, sc, gap = at
         # routing window
         r0, r1 = max(0, sr - int(WIN_LAT * R)), min(H, sr + int(WIN_LAT * R) + 1)
         c0, c1 = max(0, sc - int(WIN_LON * R)), min(W, sc + int(WIN_LON * R) + 1)

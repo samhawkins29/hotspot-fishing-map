@@ -80,6 +80,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/rig-premium.js`: Everyday / Premium switch
 - `js/floatplan.js`: Float plan
 - `js/checklist.js`: Boat checklist
+- `js/leaving.js`: Leaving from, the button and the list of ramps, marinas and inlets
 - `js/inlets.js`: Florida inlets, and the one you picked
 - `js/tidetable.js`: Tides and solunar
 - `js/solunar.js`: sun, moon and solunar math
@@ -208,6 +209,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/rig-knots.json`: how-to-tie drawings from the Rig Book
 - `data/guides/`: one file per how-to guide, and the list
 - `data/ramps.json`: built, boat ramps
+- `data/launches.json`: built, marinas, and the run from each ramp and marina to its inlets
 - `data/ramps-sea.bin`: built, distances by water
 - `data/ramp-extras.json`: washdowns, closures and fixes by hand
 - `data/ramp-barriers.json`: water a ramp route must not use
@@ -279,6 +281,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/inshore_fetch/`: downloads for them
 - `tools/inshore_patches/`: fixes to chart coding
 - `tools/build_ramps.py`: boat ramps
+- `tools/build_launches.py`: marinas and runs to the inlets
 - `tools/build_cobia_run.py`: cobia band
 - `tools/piers/`: piers. `notes.json` there is kept by hand
 - `tools/florida_waters.py`: our water temperatures

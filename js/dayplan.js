@@ -3,7 +3,7 @@
 //
 // initDayPlan({ map, hotspots, getTrip, change(), redraw(), data(), route, keepOn, limits, openGear, showOnMap })
 //   getTrip() -> the trip record in js/tripprep.js; this file owns trip.day:
-//     { from, ramp, leave, back, order, mins: {fish: minutes}, spots: {fish: spot}, text, leaveAt, backAt, fromName }
+//     { from, place (the ramp or marina, js/inlets.js pickedPlace), leave, back, order, mins: {fish: minutes}, spots: {fish: spot}, text, leaveAt, backAt, fromName }
 //     spot = { lat, lon, name, score, run, auto: true (ours) | false (yours), key, why..., line?: { nm, outLat, outLon } }
 //   change() saves the trip, redraw() draws the sheet again, data() -> { kb, rules, rundown }
 //   keepOn(id, spot, date) -> { state: 'open' | 'closed' | 'check' | null, text }
@@ -34,7 +34,6 @@ const nm = (v) => `${v < 10 ? Math.round(v * 10) / 10 : Math.round(v)} nm`;
 const STEP_MIN = 15;
 const TAP_PX = 30; // a finger this close to a numbered stop means that stop
 const DEFAULT_BACK = 15 * 60; // 3 PM, the float plan's default too
-const RAMP_NEAR_NM = 15;
 const MOVED_NM = 3;           // a newer pick this far off is worth a word
 const RUNS = [5, 10, 20, 30, 50, 75]; // "How far will you run?", nautical miles one way from the inlet
 const BETTER = 10;            // points: a spot past your limit has to beat the one inside it by this much to be worth a word
@@ -58,7 +57,7 @@ const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localIso(d); };
 
 export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, hide, show }) {
-  let bite = null, ramps = null, forecast = null, outlook = null, tides = null, wind = null;
+  let bite = null, forecast = null, outlook = null, tides = null, wind = null;
   let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null;
 
   const day = () => { const t = getTrip(); t.day ||= {}; t.day.mins ||= {}; t.day.spots ||= {}; return t.day; };
@@ -72,30 +71,18 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   const regionOf = (s) => s?.region || getTrip().region;
 
   // ---- where the boat leaves from ----
-  const nearRamps = () => {
-    const i = inlet();
-    return (ramps?.ramps || []).filter((r) => !r.closed && distNM(i.lat, i.lon, r.lat, r.lon) <= RAMP_NEAR_NM)
-      .map((r) => ({ ...r, d: distNM(i.lat, i.lon, r.lat, r.lon) })).sort((a, b) => a.d - b.d);
-  };
-  const ramp = () => (day().ramp && ramps?.ramps.find((r) => r.id === day().ramp)) || null;
-  const fromName = () => ramp()?.name || plain(inlet().name);
-  /** Dock to the open water point: ramp to inlet by water where the ramp file has it, plus a long channel or reef gap. */
+  const place = () => (day().place?.inlet === inlet().id ? day().place : null);
+  const fromName = () => place()?.name || plain(inlet().name);
+  /** Dock to where the trip starts: by water from the ramp or marina (js/leaving.js), else only a long channel or reef gap. */
   function dockNm() {
-    const i = inlet(), r = ramp(), B = ramps?.blocks;
-    const mouth = i.exit ? distNM(i.lat, i.lon, i.exit.lat, i.exit.lon) : 0;
-    if (!r) return { nm: mouth, known: true };
-    let best = Infinity;
-    for (const [b, t] of r.exits || []) {
-      const lat = B.north - (Math.floor(b / B.width) + 0.5) * B.step, lon = B.west + ((b % B.width) + 0.5) * B.step;
-      best = Math.min(best, t / 10 + distNM(lat, lon, i.lat, i.lon));
-    }
-    return Number.isFinite(best) ? { nm: best + mouth, known: true } : { nm: mouth, known: false };
+    const i = inlet();
+    return place()?.nm ?? (i.exit ? distNM(i.lat, i.lon, i.exit.lat, i.exit.lon) : 0);
   }
 
   // ---- working it out ----
   /** How far you said you'll run, one way from the inlet, or null for any distance. */
   const runPick = () => (RUNS.includes(day().run) ? day().run : null);
-  const boatLimit = () => { const u = usableNm(); return u == null ? null : Math.max(0, u / 2 - dockNm().nm); };
+  const boatLimit = () => { const u = usableNm(); return u == null ? null : Math.max(0, u / 2 - dockNm()); };
   /** The farthest a spot may be from the inlet: your boat's range or the run you picked, whichever is shorter. */
   const limitNm = () => { const all = [boatLimit(), runPick()].filter((v) => v != null); return all.length ? Math.min(...all) : null; };
   const pickLimits = () => runPick() != null && limitNm() === runPick();
@@ -109,7 +96,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (plan && planFor !== what) { plan = null; busy = true; redraw(); }
     planFor = what;
     let best, waters;
-    [bite, ramps, forecast, outlook, tides, wind, best, waters] = await Promise.all([loadBite(), load('data/ramps.json', Infinity),
+    [bite, forecast, outlook, tides, wind, best, waters] = await Promise.all([loadBite(),
       load('data/sat/forecast_latest.json'), load('data/sat/outlook_latest.json'), load('data/sat/tides_latest.json'), load('data/sat/wind_latest.json'),
       load('data/fish-best-water.json', Infinity), load('data/fish-waters.json', Infinity)]);
     water ||= best && data().rules ? initFishWater({ facts: best, rules: data().rules, waters }) : null;
@@ -171,7 +158,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       const nowMin = (Date.now() - sun.start) / 60e3, early = nowMin > sun.rise && nowMin < 1440 ? Math.min(1425, Math.ceil(nowMin / STEP_MIN) * STEP_MIN) : roundTo(sun.rise);
       const spec = {
         stops: list.map(({ id, s }) => ({ id, mins: d.mins[id] ?? null, hours: hoursFor(bite, id, regionOf(s), month(), sun), troll: trolled(id), speed: trollSpeed(data().kb, id, regionOf(s), month()), lineNm: s.line?.nm ?? null })),
-        dist: legs.nm, dockNm: dockNm().nm, cruiseKn: boat.cruiseKn, leave: toMin(d.leave) ?? early, back: toMin(d.back) ?? DEFAULT_BACK,
+        dist: legs.nm, dockNm: dockNm(), cruiseKn: boat.cruiseKn, leave: toMin(d.leave) ?? early, back: toMin(d.back) ?? DEFAULT_BACK,
         order: d.order ? d.order.map((id) => list.findIndex((x) => x.id === id)).filter((k) => k >= 0) : null,
       };
       plan = { ...planDay(spec), spec, sun, list, boat };
@@ -337,7 +324,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     const b = plan.boat, slot = '<div id="tp-longtrip"></div>';
     const miles = `<p><b>${nm(plan.dayNm)}</b> for the day: ${nm(plan.runNm)} running${plan.trollNm ? ` and up to ${nm(plan.trollNm)} trolling` : ''}. Farthest out: ${nm(plan.farthestNm)}.</p>`;
     const gaps = [plan.uncounted.length ? `Trolling miles for ${plan.uncounted.map((id) => name(id).toLowerCase()).join(' and ')} are not counted: ${b.cruiseKn ? 'we have no sourced trolling speed for it here this month' : 'they need your boat\'s cruising speed'}.` : '',
-      dockNm().known ? '' : 'The run from your ramp to the inlet is not counted: we have no distance for that ramp.', legs?.guess ? 'Part of a run is a straight line, because our depth map shows no water route there.' : ''].filter(Boolean).map((x) => `<p class="tp-muted">${esc(x)}</p>`).join('');
+      legs?.guess ? 'Part of a run is a straight line, because our depth map shows no water route there.' : ''].filter(Boolean).map((x) => `<p class="tp-muted">${esc(x)}</p>`).join('');
     const c = check(plan.dayNm, extra || {}, b);
     if (!c) return miles + gaps + slot;
     const cut = c.fits ? [] : cuts(plan.spec, plan, extra || {}, b);
@@ -543,7 +530,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   /** The fish we pick must fit one trip (docs/DAY-PLAN.md, "Fish that fit one trip"). ids: best first. keepFirst: the first one stays. */
   async function fitFish(ids, keepFirst = false) {
     const hs = hotspots();
-    [bite, ramps] = await Promise.all([loadBite(), load('data/ramps.json', Infinity)]);
+    bite = await loadBite();
     const got = new Map((await hs.daySpots(start(), ids, month(), limitNm())).map((r) => [r.id, r.spots[0]]));
     const list = ids.filter((id) => got.get(id)).map((id) => ({ id, s: got.get(id) }));
     if (list.length < 2) return list.map((x) => x.id);
@@ -551,7 +538,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     const i = inlet(), sun = sunTimes(getTrip().date, i.lat, i.lon), d = day();
     return fitStops({ stops: list.map(({ id, s }) => ({ id, mins: null, hours: hoursFor(bite, id, s.region, month(), sun) })),
       dist: (a, b) => m[a + 1][b + 1] ?? distNM(at[a + 1].lat, at[a + 1].lon, at[b + 1].lat, at[b + 1].lon),
-      dockNm: dockNm().nm, cruiseKn: loadBoat().cruiseKn, leave: toMin(d.leave) ?? roundTo(sun.rise), back: toMin(d.back) ?? DEFAULT_BACK }, { keepFirst }).map((k) => list[k].id);
+      dockNm: dockNm(), cruiseKn: loadBoat().cruiseKn, leave: toMin(d.leave) ?? roundTo(sun.rise), back: toMin(d.back) ?? DEFAULT_BACK }, { keepFirst }).map((k) => list[k].id);
   }
   // numbered stops on the map until the day is cleared or the pins are closed
   function showStops() {
@@ -590,12 +577,10 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
 
   return {
-    compute, fitFish, tapStop, dayHTML, boatHTML, click, change: changeEv, runHTML, shortRunHTML, wrongFor, inlet, nearRamps, fromName, limitNm,
+    compute, fitFish, tapStop, dayHTML, boatHTML, click, change: changeEv, runHTML, shortRunHTML, wrongFor, inlet, fromName, limitNm,
     setNote(s) { note = s; },
     /** Trip prep was opened: put the map bar away. */
     opened() { bar.hidden = true; clearStops(); },
-    /** A ramp by its id, loading the ramp file if it has to. */
-    async rampById(id) { ramps ||= await load('data/ramps.json', Infinity); return ramps?.ramps.find((r) => r.id === id) || null; },
     reset() { seq++; rows = plan = legs = null; legKey = computed = note = err = ''; busy = false; clearStops(); },
     get ready() { return computed === `${spotKey()}|${getTrip().fish.join(',')}`; },
     get plan() { return plan; },

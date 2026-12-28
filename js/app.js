@@ -41,6 +41,7 @@ import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML, windHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
+import { initLeaving } from './leaving.js';
 import { INLETS, nearInlets, pickedInlet, pickInlet, startBox, wayIn } from './inlets.js';
 import { initResume } from './resume.js';
 import { brg3 } from './goto.js';
@@ -1308,7 +1309,6 @@ const tripPrep = initTripPrep({
   openFloatPlan: () => fromTrip(() => openTrip(floatPlan)),
   openChecklist: () => fromTrip(() => openTrip(checklist)),
   openOffline: () => fromTrip(() => offline.open()),
-  openRamps: () => $('#tm-ramps').click(),
   goTo: (spot) => { closeTrip(); onWater.goTo.start(spot); },
   onStops: () => { if (window.innerWidth < 1000) topSpots?.setOpen(false); }, // it would cover the numbered stops
   openFishRank: () => openTrip(fishRank),
@@ -1354,8 +1354,14 @@ const piers = initPiers({
     map.flyTo({ center: [p.lon, p.lat], zoom: 14, duration: 1200 });
   },
 });
+// Leaving from (top left of the map): the ramp, marina or inlet the whole app plans from (js/leaving.js)
+const leaving = initLeaving({
+  map, getMe: () => (watchId !== null ? myPosition : null), openSheet: openTrip, toast: (t) => onWater.toast(t), onBestRamp: () => $('#tm-ramps').click(),
+  box: () => (window.innerHeight > window.innerWidth ? START_BOUNDS_UPRIGHT : START_BOUNDS),
+  backTo: { 'trip-sheet': () => openTrip({ open: () => tripPrep.open({ tab: 'fish' }) }), 'fishrank-sheet': () => openTrip(fishRank), 'ramps-sheet': () => $('#tm-ramps').click() },
+});
 function openPier(id) { openTrip({ open: () => piers.open(id) }); }
-tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, offline, install];
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, offline, install, leaving];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
   backToTrip = false;
@@ -1432,12 +1438,13 @@ function syncChromeSize() {
   const tr = $('#top-right').getBoundingClientRect();
   root.setProperty('--top-h', `${Math.round(tr.bottom)}px`);
   root.setProperty('--ro-w', `${Math.round(W - tr.left)}px`);
+  root.setProperty('--from-r', `${Math.round($('#btn-from').getBoundingClientRect().right || (atBottom ? 0 : r.right))}px`); // the bar's edge while it is hidden (Go To)
   document.dispatchEvent(new CustomEvent('mobquick')); // the red button hangs under this box: the cards move clear of it
 }
 syncChromeSize();
 if ('ResizeObserver' in window) {
   const ob = new ResizeObserver(syncChromeSize);
-  ['#rail', '#top-right'].forEach((sel) => ob.observe($(sel)));
+  ['#rail', '#top-right', '#btn-from'].forEach((sel) => ob.observe($(sel)));
 }
 window.addEventListener('resize', syncChromeSize);
 window.addEventListener('orientationchange', () => setTimeout(syncChromeSize, 300));

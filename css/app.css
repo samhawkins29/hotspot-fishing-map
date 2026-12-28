@@ -14,6 +14,7 @@
   --rail-h: 0px;       /* height of the bottom bar on phones (0 when the rail is on the left) */
   --bottom-h: 0px;     /* everything along the bottom: the phone bar (set by js/app.js) */
   --top-h: 80px;       /* bottom edge of the position box */
+  --from-r: 200px;     /* right edge of the Leaving from button */
   --ro-w: 280px;       /* width of the gear + position box from the right edge */
 }
 
@@ -109,6 +110,7 @@ body.tap-beside #info-sheet {
   border: var(--border-w) solid var(--border); box-shadow: var(--shadow-1); padding: 4px 12px; border-radius: 99px; background: var(--surface-glass); color: var(--text); font-size: .9rem; font-weight: 600;
 } /* js/chart-tiles.js: over the fish cards (z 5), under sheets */
 .chart-wait[hidden], body.any-sheet .chart-wait { display: none; }
+@media (max-width: 999px) and (orientation: portrait) { body:has(#sat-badge:not([hidden])) .chart-wait { top: calc(var(--top-h) + 58px); } } /* under the water temp label */
 
 
 /* Rail menus (Maps, Tools, Me, Pin, Settings) open beside their button; js/app.js places them.
@@ -292,8 +294,29 @@ body.tap-beside #info-sheet {
 .rp-banner { flex-wrap: wrap; }
 .rp-banner span { flex: 1 1 14em; }
 /* Fish to target now (js/fishrank.js) */
-.fk-from { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; font-weight: var(--weight-strong); }
-.fk-from span { flex: none; }
+/* Leaving from: the button in a sheet, and the sheet it opens (js/leaving.js) */
+.from-pick { flex: 1 1 9em; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; }
+.from-pick span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-field .from-pick { flex: none; }
+.from-pick small { flex: none; font-size: .9rem; color: var(--accent); font-weight: var(--weight-strong); }
+.lv-now { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); color: var(--accent-soft-fg); }
+.lv-now > b, .lv-now > span { display: block; }
+.lv-now .rp-fishes { align-items: center; margin: 6px 0 0; }
+.lv-search { width: 100%; box-sizing: border-box; margin: 4px 0 8px; }
+.lv-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.lv-row {
+  width: 100%; min-height: var(--touch); padding: 8px 10px; display: block; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  border: 0; border-bottom: var(--border-w) solid var(--border); background: none;
+}
+.lv-row b, .lv-row small { display: block; }
+.lv-row small { margin-top: 2px; font-size: .9rem; color: var(--text-2); }
+.lv-row.on { background: var(--accent-soft); color: var(--accent-soft-fg); }
+.lv-row.on small { color: inherit; }
+.leaving-sheet > .dp-link { display: block; }
+.leaving-sheet .rp-fish { max-width: 100%; min-height: var(--touch); padding-block: 6px; white-space: normal; text-align: left; }
+.lv-kinds button { min-width: 0; padding: 0 4px; }
+.fk-from { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 10px; font-weight: var(--weight-strong); }
+.fk-from > span { flex: none; }
 .fk-from select { flex: 1; min-width: 0; min-height: var(--touch); padding: 0 10px; border-radius: var(--radius); font: inherit; }
 .fk-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .fk-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--touch); padding: 8px 12px; text-align: left; font: inherit; cursor: pointer;
