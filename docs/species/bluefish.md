@@ -18,7 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- The app: surface water best at 60.8-71.6 °F, found at 57.2-80.6 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
+- The app: surface water best at 60.8-71.6 °F, found at 57.2-92 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Breaks, color and drop-offs
 
@@ -149,7 +149,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Nearshore (coastal pelagic) (zones: nearshore, inshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 0-40 / 100; confidence low |
-| Water temp °F (min / best / max) | 57.2 / 60.8-71.6 / 80.6; cold kill -; confidence low |
+| Water temp °F (min / best / max) | 57.2 / 60.8-71.6 / 92; cold kill -; confidence low |
 | Weights | sst 0.35, front 0.15, depth 0.2, struct 0.05 |
 | Structure | prefers concrete, rock; reach 1 nm |
 | Temperature breaks | weight 0.15, any side |
@@ -179,7 +179,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: peak none; shown 5/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 12/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 
@@ -210,6 +210,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): NE season reshaped to Jan peak, tapering by Apr, low summer (juvenile survey abundance, stormer2018); striped anchovy added as Nov-Mar forage; spawning note on possible local winter spawning (stormer2018, inferred).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN May 0.6, Jun 0.6, Jul 0.6, Aug 0.6, Sep 0.6, Oct 0.5; ECF May 0.35; NE May 0.55, Jun 0.4, Jul 0.3. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: upper water temperature 80.6 to 92 F; upper water temperature 27 to 33.3 F. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

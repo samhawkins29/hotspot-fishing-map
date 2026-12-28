@@ -548,7 +548,9 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   // Reef fish that live on ledges and walls get a looser margin, or the wall itself is cut off.
   if (D.min >= 60 && Number.isFinite(env.depthMin)) {
     const wallFish = sp.group === 'reef_bottom' && (sp.slope || sp.struct.preferred.has('ledge'));
-    if (wallFish ? env.depthMin < 0.85 * D.min : env.depthMin < D.min + 10) return null; // +10 ft: grid vs chart error near drop-offs
+    // Sailfish: only the spot itself needs the margin (near_shallow_ok). With the water beside it counted too, the steep reef edge of the
+    // Keys and southeast Florida was blank, where anglers tagged most of their sailfish. Not proven for wahoo, so wahoo keeps both.
+    if (D.near_shallow_ok ? depth < D.min + 10 : wallFish ? env.depthMin < 0.85 * D.min : env.depthMin < D.min + 10) return null; // +10 ft: grid vs chart error near drop-offs
   }
   let conf = sp.conf;
   let dropped = false;
@@ -793,7 +795,7 @@ export const SURVEY_CARD_NM = 1.5;      // the card counts survey visits this cl
 const SURVEY_MIN_VISITS = 3;     // fewer than this says nothing
 const SURVEY_MIN_EFFECT = 0.03;  // and the catches must move the score 3%+
 
-/** "Survey traps within 1.5 nm caught them on 8 of 11 sets (2016-2022). The usual here is 27%." and whether that helped. */
+/** "Survey traps and their cameras within 1.5 nm caught or saw them on 8 of 11 sets (2010-2023), against a usual 27%." and whether that helped. */
 function surveyText(sp, r) {
   const v = r.survey;
   if (!v || Math.abs(v.effect) < SURVEY_MIN_EFFECT) return null;
@@ -803,8 +805,8 @@ function surveyText(sp, r) {
   const hits = v.fish[sp.id] || 0, usual = v.usual[sp.id], good = v.effect > 0;
   // the score fades catches with distance; don't quote a count that points the other way
   if (good !== hits / v.visits > usual) return wider;
-  const [who, unit] = { trap: ['survey traps', 'sets'], camera: ['NOAA reef cameras', 'drops'] }[v.area.kind] || ['survey divers', 'dives'];
-  const verb = v.area.kind === 'trap' ? 'caught' : 'saw';
+  const [who, unit] = { trapcam: ['survey traps and their cameras', 'sets'], camera: ['NOAA reef cameras', 'drops'] }[v.area.kind] || ['survey divers', 'dives'];
+  const verb = v.area.kind === 'trapcam' ? 'caught or saw' : 'saw';
   const share = usual >= 0.01 ? `${Math.round(usual * 100)}%` : 'under 1%';
   return { good, text: `${who} within ${SURVEY_CARD_NM} nm ${verb} ${sizedFish(v.area.kind, sp.id)} on ${hits} of ${v.visits} ${unit} (${v.area.years.join('-')}), against a usual ${share}` };
 }

@@ -26,7 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Jun-Jul. KEYS: Mating in shallow channels at the Dry Tortugas. Give them room. ([National Park Service](https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm) A)
-- **Still missing:** NE all year; ECF all year; SE all year; KEYS Aug-May.
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS Aug-May; SW all year; BIGBEND all year.
 
 ### Spawning
 
@@ -140,7 +140,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: inshore, nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 3 / 10-70 / 250; confidence medium |
 | Water temp °F (min / best / max) | 66 / 74-88 / 92; cold kill -; confidence low |
 | Weights | sst 0.2, front 0.05, depth 0.35, struct 0.4 |
@@ -156,7 +156,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| occasional | common | common | common | hidden (rare) | hidden (rare) | hidden (rare) |
+| occasional | common | common | common | occasional | occasional | hidden (rare) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -166,11 +166,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.5 |
 | SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 |
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 |
-| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 |
-| BIGBEND | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0 |
 | PAN | 0 | 0 | 0 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0 | 0 |
 
-NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 4/12 months; BIGBEND: peak none; shown 4/12 months; PAN: not shown.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.85, structure 0.75, front 0, chlorophyll 0, slope 0.
 
@@ -181,7 +181,7 @@ NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Adults rest by day at about 10-250 ft and move into water shallower than about 65 ft at night.
 - **structure:** Rests in caves, under ledges and on sand next to reefs by day, often at the same spot; spots near mapped reef and rock score higher.
-- **season:** Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in NE Florida in summer; rare in the Gulf regions here.
+- **season:** Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in summer off NE Florida, southwest Florida and the Big Bend; rare in the Panhandle.
 
 **Forage:**
 - all year: small fish, stingrays, octopus and squid, clams and conchs, crabs and lobsters
@@ -200,7 +200,7 @@ NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SW months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.2 to 0.6; SW: shown now, was hidden as rare; BIGBEND months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.15 to 0.6; BIGBEND: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

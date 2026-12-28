@@ -16,7 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+- The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft; SE best in 20-120 ft, found in 12-230 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
 
 ### Water temperature
@@ -169,6 +169,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 33 / 40-150 / 230; confidence high |
 | Depth in KEYS | 12 / 20-120 / 230 |
+| Depth in SE | 12 / 20-120 / 230 |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, front 0.05, depth 0.4, struct 0.4 |
 | Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, survey_hardbottom_station; reach 1 nm; relief none |
@@ -232,6 +233,7 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not s
 - 2026-12-21 [#gaps-2026-12-21](https://github.com/samhawkins29/hotspot-fishing-map/pull/gaps-2026-12-21) **(PR open, not live yet)**: Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.45 -> 0.63. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.45 -> 0.54.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SE best depth now 20-120 ft, limits 12-230 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

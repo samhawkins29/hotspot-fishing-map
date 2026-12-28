@@ -173,13 +173,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
+| SE | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.9 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.6 | 0.9 | 0.9 |
-| SW | 0.6 | 0.6 | 0.7 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 |
+| SW | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
 
-NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
+NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 
@@ -190,7 +190,7 @@ NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak a
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 25-120 ft of water.
 - **structure:** Holds tight to ledges, live bottom, rock and patch reefs by day; spots near mapped structure score higher.
-- **season:** Year-round in SE Florida and the Keys, spring and summer on the Gulf side. Uncommon from the Georgia line to Fort Pierce: few reef boats there catch one.
+- **season:** Year-round in SE Florida, the Keys and off southwest Florida, spring and summer farther up the Gulf side. Uncommon from the Georgia line to Fort Pierce: few reef boats there catch one.
 
 **Forage:**
 - all year: crabs, shrimp, worms, small molluscs, sea urchins and brittle stars
@@ -215,6 +215,7 @@ NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak a
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.47 -> 0.43 (worse).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.5, Jun 0.5, Jul 0.6, Aug 0.55, Sep 0.45, Oct 0.55. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE and ECF now "Uncommon here": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SE months: May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9; SW months: Jan 0.6 to 0.8, Feb 0.6 to 0.8, Mar 0.7 to 0.85, Apr 1 to 0.9, May 1 to 0.85, Jun 0.9 to 0.8, Nov 0.7 to 0.8, Dec 0.6 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

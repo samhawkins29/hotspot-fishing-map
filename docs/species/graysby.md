@@ -15,7 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 20-100 ft, found in 5-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
+- The app: best in 20-100 ft, found in 5-300 ft; KEYS best in 60-110 ft, found in 5-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
 
 ### Water temperature
 
@@ -154,6 +154,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 5 / 20-100 / 300; confidence medium |
+| Depth in KEYS | 5 / 60-110 / 300 |
 | Water temp °F (min / best / max) | 64 / 74-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck, unverified_reef_site; reach 0.6 nm |
@@ -211,6 +212,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ## Changes made to this fish
 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.59 -> 0.63; Keys 0.58 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: KEYS best depth now 60-110 ft, limits 5-300 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

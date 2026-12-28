@@ -251,14 +251,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.5 | 0.5 | 0.1 |
-| ECF | 0.8 | 0.5 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| ECF | 0.7 | 0.5 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.7 | 0.8 |
 | SE | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 |
-| KEYS | 1 | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 1 | 1 |
+| KEYS | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.8 | 1 |
 | SW | 0.6 | 0.6 | 0.9 | 1 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 1 | 1 | 0.6 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.4 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.4 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.5 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.5 | 0.1 |
 
-NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak Jan, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, Oct, Nov; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
+NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Dec; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Nov, Dec; shown 7/12 months; SW: peak Mar, Apr, Oct, Nov; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.75, structure 0, front 0.9, chlorophyll 0, slope 0.
 
@@ -301,6 +301,7 @@ NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak Jan, May, Jun, Ju
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Mar 0.9, May 0.6; ECF Jan 0.8, Apr 0.65, Dec 0.8; NE Sep 0.6, Oct 0.5, Nov 0.5; SE May 0.95, Jun 0.8, Jul 0.75, Aug 0.75, Sep 0.8, Oct 0.9. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 3 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: ECF months: Jan 0.8 to 0.7, Sep 0.8 to 0.7, Oct 0.8 to 0.6, Nov 0.8 to 0.65; KEYS months: Mar 1 to 0.9, Oct 0.4 to 0.5, Nov 1 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

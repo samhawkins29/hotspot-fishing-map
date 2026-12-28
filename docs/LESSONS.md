@@ -13,6 +13,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 | Top spots said 91 for sheepshead at a reef and its own card said 49, because two scorings covered the same water (Dec 24) | One spot, one score, wherever it shows | `dev/one-score-check.mjs` |
 | Best months set from dockside interviews showed a summer dip for sea bass and triggerfish that NOAA's traps don't show. One busy dock or a short legal season can also fake a season | Look at a second kind of record before changing a season. Judge on years the change was not made from | Part: `dev/reef-survey-check.mjs` for sea bass off northeast Florida. Other fish, triggerfish too, by hand with the [catch checks](CHECKS.md#scores-against-real-catches) |
 | Counting angler interviews instead of boats made Panhandle red snapper in July 57% instead of 70%, because NOAA books a group's kept fish on one person | Learn how a data set was counted before using it | By hand |
+| The rule that keeps wahoo out of shallow water also hid the steep Keys reef edge from sailfish: 45% of the sailfish tagged there sat on blank map (Dec 28) | Check what a safety margin hides, fish by fish, against real catches | `dev/engine-check.mjs` |
 | Captains' advice sounds sure. Tested on catches, 40 claims held, 21 didn't and 104 couldn't be judged ([results](../tools/captain_tests_2026_12/README.md)) | Advice is shown as what a captain says. It changes a score only after a test on catches from that captain's own water | By hand |
 
 ## Facts and sources
