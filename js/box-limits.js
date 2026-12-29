@@ -72,6 +72,7 @@ export function readLine(line) {
  */
 export function boxRules(bag, inState, month) {
   if (!bag) return { unread: 'no rule on this device' };
+  if (bag.unread) return { unread: bag.unread };
   if (bag.stale) return { unread: 'the rule has not been re-checked for a few days' };
   if (bag.season) return { unread: 'we could not read its season' };
   const rules = [];

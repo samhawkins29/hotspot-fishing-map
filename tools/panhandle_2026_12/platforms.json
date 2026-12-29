@@ -15,7 +15,7 @@
     "name": "Petronius rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run. Chart label: Texaco-VK-786A-A.",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far. Chart label: Texaco-VK-786A-A.",
     "depth_ft": 1843,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 1843,
@@ -24,7 +24,8 @@
     "chart_source_date": "200210",
     "sources": [
      "NOAA ENC (nautical chart)",
-     "Name: BSEE deepwater report, Aug 2025: Petronius, Viosca Knoll 786"
+     "Name: BSEE deepwater report, Aug 2025: Petronius, Viosca Knoll 786",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3AL1AA.000"
@@ -46,7 +47,7 @@
     "name": "Marlin rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2015 entry). Rigs get taken out, so check that it is still there before you run. Chart label: Amoco-VK-915-1.",
+    "description": "Deep oil or gas platform on NOAA's chart (2015 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far. Chart label: Amoco-VK-915-1.",
     "depth_ft": 3468,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 3468,
@@ -55,7 +56,8 @@
     "chart_source_date": "20150428",
     "sources": [
      "NOAA ENC (nautical chart)",
-     "Name: MarineLink rig list: Marlin (VK915); BSEE inspection file VK 915, May 2025"
+     "Name: MarineLink rig list: Marlin (VK915); BSEE inspection file VK 915, May 2025",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3AL1AA.000"
@@ -77,7 +79,7 @@
     "name": "Ram Powell rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run.",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far.",
     "depth_ft": 3305,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 3305,
@@ -86,7 +88,8 @@
     "chart_source_date": "200210",
     "sources": [
      "NOAA ENC (nautical chart)",
-     "Name: Offshore Technology: Ram Powell, Viosca Knoll 956, 3,214 ft"
+     "Name: Offshore Technology: Ram Powell, Viosca Knoll 956, 3,214 ft",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3AL1AA.000"
@@ -108,7 +111,7 @@
     "name": "Horn Mountain rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run.",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far.",
     "depth_ft": 5408,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 5408,
@@ -117,7 +120,8 @@
     "chart_source_date": "200210",
     "sources": [
      "NOAA ENC (nautical chart)",
-     "Name: BSEE deepwater report, Aug 2025: Horn Mountain, Mississippi Canyon 127"
+     "Name: BSEE deepwater report, Aug 2025: Horn Mountain, Mississippi Canyon 127",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3AL1AA.000"
@@ -139,7 +143,7 @@
     "name": "Appomattox rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2018 entry). Rigs get taken out, so check that it is still there before you run.",
+    "description": "Deep oil or gas platform on NOAA's chart (2018 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far.",
     "depth_ft": 7413,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 7413,
@@ -148,7 +152,8 @@
     "chart_source_date": "20180424",
     "sources": [
      "NOAA ENC (nautical chart)",
-     "Name: BSEE deepwater report, Dec 2022: Appomattox, Mississippi Canyon 392"
+     "Name: BSEE deepwater report, Dec 2022: Appomattox, Mississippi Canyon 392",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3LA1BE.000"
@@ -170,7 +175,7 @@
     "name": "Na Kika rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2023 entry). Rigs get taken out, so check that it is still there before you run. Chart label: BP NAKIKA MC-474-A.",
+    "description": "Deep oil or gas platform on NOAA's chart (2023 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far. Chart label: BP NAKIKA MC-474-A.",
     "depth_ft": 6648,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 6648,
@@ -178,7 +183,8 @@
     "lon_dm": "88° 17.327' W",
     "chart_source_date": "20230802",
     "sources": [
-     "NOAA ENC (nautical chart)"
+     "NOAA ENC (nautical chart)",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3LA1BE.000"
@@ -197,10 +203,10 @@
    },
    "properties": {
     "id": "PAN-RIG-07",
-    "name": "Rig (chart label LLOG 113-1)",
+    "name": "Delta House rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2014 entry). Rigs get taken out, so check that it is still there before you run. Chart label: Llog-113-1.",
+    "description": "Deep oil or gas platform on NOAA's chart (2014 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far. Chart label: Llog-113-1.",
     "depth_ft": 4565,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 4565,
@@ -208,7 +214,8 @@
     "lon_dm": "88° 16.035' W",
     "chart_source_date": "20140617",
     "sources": [
-     "NOAA ENC (nautical chart)"
+     "NOAA ENC (nautical chart)",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3LA1BE.000"
@@ -227,10 +234,10 @@
    },
    "properties": {
     "id": "PAN-RIG-08",
-    "name": "Rig (chart label Chevron 116-2)",
+    "name": "Blind Faith rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2023 entry). Rigs get taken out, so check that it is still there before you run. Chart label: CHEVRON-116-2.",
+    "description": "Deep oil or gas platform on NOAA's chart (2023 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far. Chart label: CHEVRON-116-2.",
     "depth_ft": 6465,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 6465,
@@ -238,7 +245,8 @@
     "lon_dm": "88° 15.935' W",
     "chart_source_date": "20230802",
     "sources": [
-     "NOAA ENC (nautical chart)"
+     "NOAA ENC (nautical chart)",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3LA1BE.000"
@@ -257,10 +265,10 @@
    },
    "properties": {
     "id": "PAN-RIG-09",
-    "name": "Rig (no name on the chart)",
+    "name": "Virgo rig",
     "category": "platform",
     "structure_type": "oil_platform",
-    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run.",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Still standing on the government's list of Dec 1, 2026. Rigs get taken out, so check that it is there before you run far.",
     "depth_ft": 1075,
     "depth_source": "estimated from NOAA depth surveys (~200 yd)",
     "depth_est_ft": 1075,
@@ -268,7 +276,8 @@
     "lon_dm": "88° 10.052' W",
     "chart_source_date": "200210",
     "sources": [
-     "NOAA ENC (nautical chart)"
+     "NOAA ENC (nautical chart)",
+     "BOEM platform list, Dec 1, 2026"
     ],
     "source_ids": [
      "ENC:US3AL1AA.000"

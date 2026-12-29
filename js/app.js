@@ -8,7 +8,8 @@ import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { dangerHTML, dangerNow } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
-import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
+import { fishRulesReady, closedNow, keepAt, rulesStale, askWho, rulesFold, disclaimerHTML } from './fishrules.js';
+import { setLanding, STATES, regionFor } from './staterules.js';
 import { initRulesSheet } from './rules-sheet.js';
 import { initA11y } from './a11y.js';
 import { closureFor, cardDate, keepOnDate, isoDate, opensAfter } from './closed-seasons.js';
@@ -48,7 +49,7 @@ import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { initPhoneScreen } from './phone-screen.js';
 import { initLeaving } from './leaving.js';
-import { INLETS, nearInlets, pickedInlet, outAtSea, pickInlet, startBox, wayIn } from './inlets.js';
+import { INLETS, nearInlets, fromLabel, pickedInlet, outAtSea, pickInlet, startBox, wayIn } from './inlets.js';
 import { initResume } from './resume.js';
 import { brg3 } from './goto.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
@@ -617,8 +618,8 @@ map.on('load', async () => {
       extraHint: () => inshore?.hint() || '',
       closedNote: (ids, lon, lat) => {
         const sa = hotspots.seasonAt(lon, lat);
-        const names = ids.filter((id) => closedToKeep(id, sa.region, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
-        return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
+        const names = ids.filter((id) => closedToKeep(id, { region: sa.region, lon, lat }, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
+        return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check ${askWho({ region: sa.region, lon, lat })}.` : '';
       },
       // open, but only with something done first (red snapper: declare the trip)
       specialNote: (ids, lon, lat) => {
@@ -725,12 +726,28 @@ async function showStructures() {
   if (!structuresData) { structuresData = d; map.getSource('structures').setData(structureDots(d)); }
   return d;
 }
+<<<<<<< HEAD
 /** Florida's depth lines and those west of it in one layer. */
 async function westLines(d) {
   const w = await fetchJSON('data/west/contours.json').catch((e) => { console.warn('western depth lines', e); });
   if (w) map.getSource('contours').setData({ type: 'FeatureCollection', features: [...d.features, ...w.features] });
+=======
+// Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas (data/gulf-places.json): read once the map shows water that far west, or on the first search.
+// Dots, taps and search only: the hot spot math never gets them, because scores there are not tested yet.
+const GULF_WEST = -87.3;
+let gulfJob = null;
+function showGulfPlaces(e, asked = map.getBounds().getWest() <= GULF_WEST) {
+  if (gulfJob || !asked) return;
+  gulfJob = Promise.all([loadStructures(), fetchJSON('data/gulf-places.json')]).then(([d, g]) => {
+    structuresData = { ...d, features: [...d.features, ...g.features] }; // a new list: d is the one the hot spots read
+    reefIndex = null;
+    map.getSource('structures').setData(structureDots(structuresData));
+  }).catch((e) => { gulfJob = null; console.warn('gulf places', e); }); // tried again the next time the map moves
+>>>>>>> origin/main
 }
 async function loadData() {
+  map.on('moveend', showGulfPlaces);
+  showGulfPlaces();
   const info = [];
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); onWest(() => westLines(d)); if (d.source) info.push(`Contours: ${d.source}`); }),
@@ -1040,6 +1057,7 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // month), then the closed-season calendar (data/closed-seasons.json).
 function closedToKeep(id, region, month) {
   const c = closedNow(id, region, isoDate(cardDate(month)));
+  if (STATES[regionFor(region)]) return c === true;
   return c != null && month === new Date().getMonth() + 1 ? c : c || !!closureFor(id, region, cardDate(month));
 }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1152,7 +1170,7 @@ function buildPanel() {
       .filter((it) => seas.local?.[it.id] !== 0 || it.on)
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
       .sort((a, b) => ((rank[a.status] ?? 4) - (rank[b.status] ?? 4)) || nameOf(a.it).localeCompare(nameOf(b.it)))
-      .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
+      .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, { region: seas.region, lon: c.lng, lat: c.lat }, seas.month) }))
       .map(({ it, status, closed }) => ({
         alert: closed ? closedHint(seas.region, seas.month) : undefined,
         id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : nameOf(it), status, keywords: it.keywords + (seas.names?.[it.id] ? ' ' + seas.names[it.id].toLowerCase() : '') + (status === 'peak' ? ' in season peak now hot month' : status === 'fair' ? ' in season' : status === 'slow' ? ' in season slow month' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
@@ -1310,10 +1328,12 @@ $('#tm-ramps')?.addEventListener('click', () => {
 });
 
 // Fish to target now (Plan): every fish in reach of one inlet, best trip first (js/fishrank.js)
+document.addEventListener('staterules', () => topSpots?.update()); // those states' rules just came: closed notes again
+setLanding(pickedInlet); // west of Florida, the state you go home to counts too (js/staterules.js)
 const fishRank = initFishRank({
   map, hotspots: () => hotspots, ready: fishRulesReady,
   // today's rules for the water the spot is in; when they are too old, the closed-season notes
-  keep: (id, water, inState) => keepAt(id, water, inState) ?? (closureFor(id, water.region, new Date()) ? 'closed' : 'open'),
+  keep: (id, water, inState) => keepAt(id, water, inState) ?? (closureFor(id, water, new Date()) ? 'closed' : 'open'),
   stale: rulesStale,
   imageLine() {
     const p = sat?.manifest?.products, day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
@@ -1354,11 +1374,11 @@ document.addEventListener('plantrip', (e) => openTrip({ open: () => tripPrep.ope
 const tripPrep = initTripPrep({
   map, hotspots: () => hotspots, route: () => route, limits: userLimits, buoyAt: buoyNow,
   keepOn(id, spot, date) {
-    const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
+    const w = watersOf({ id, region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
     return keepOnDate(id, { region: w.region, lon: spot.lon, lat: spot.lat }, w.inState, date, STATE_WATERS_ONLY.has(id));
   },
   opensAfter(id, spot, date) {
-    const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
+    const w = watersOf({ id, region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
     return opensAfter(id, { region: w.region, lon: spot.lon, lat: spot.lat }, w.inState, date);
   },
   openFloatPlan: () => fromTrip(() => openTrip(floatPlan)),
@@ -1654,7 +1674,7 @@ rail = initRail({
   piers: () => piers.search(),
   // Search with nothing typed: the fish that are around here this month, best season first
   inSeason: () => { const c = map.getCenter(); return hotspots?.suggestedSpecies(c.lng, c.lat).map((s) => s.id) || []; },
-  reefs: reefList,
+  reefs: () => { showGulfPlaces(null, true); return reefList(); }, // a search looks at every state, wherever the map is
   waypoints: () => gpx?.getWaypoints() || [],
   coords: (text) => { const p = parseLatLon(text); return p && { ...p, label: formatLatLon(p.lat, p.lon) }; },
   goTo: goToPlace,
@@ -1739,7 +1759,13 @@ const rulesSheet = initRulesSheet({
   fetchJSON,
   species: () => (hotspots?.species || []).filter((x) => !x.infoOnly).map((x) => ({ id: x.id, name: x.common_name })).sort((x, y) => x.name.localeCompare(y.name)),
   // the point too, not just the area: redfish, snook and trout rules change along the coast
-  water: () => { const c = map.getCenter(), id = hotspots?.species?.[0]?.id, region = id && hotspots.fishSeasonAt(id, c.lng, c.lat)?.region; return region ? { region, lon: c.lng, lat: c.lat } : null; },
+  waters: () => {
+    const id = hotspots?.species?.[0]?.id, c = map.getCenter(), port = pickedInlet();
+    const at = (how, p, name = '') => { const st = p && regionFor({ lon: p.lon, lat: p.lat }), region = STATES[st] ? st : id && p && hotspots.fishSeasonAt(id, p.lon, p.lat)?.region; return region ? { how, region, lon: p.lon, lat: p.lat, name } : null; };
+    const list = [at('gps', watchId !== null ? myPosition : null), at('port', port, fromLabel()), at('map', { lon: c.lng, lat: c.lat })].filter(Boolean);
+    // looking at another state's water: that state first, wherever the boat is
+    return STATES[list.at(-1)?.region] && list.at(-1).how === 'map' ? [list.at(-1), ...list.slice(0, -1)] : list;
+  },
   onMap: () => (hotspots?.item.on ? hotspots.selected : []),
 });
 $('#btn-rules').addEventListener('click', () => {
@@ -2164,10 +2190,10 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const btm = bottomTemp?.at(at.lon, at.lat), bottom = bottomHTML(btm);
   // In view: what is here, depth and temps, position, then the picked fish. The rest is under "See more" (docs/CARDS.md)
   const p0 = structure?.properties, title = p0 ? p0.name || structureTypes[p0.structure_type]?.label || 'Structure' : wpt ? wpt.properties.name || 'Waypoint' : at.name || ''; // at.name: the spot tapped in Top spots
-  const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
+  const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : p0?.depth_ft != null ? `~${Math.round(p0.depth_ft).toLocaleString()} ft` : 'No data'; // a listed reef knows its own depth where we have no depth map
   // the depth shown is never more than NOAA's chart; the average is what the bottom around it is like
   const avgTxt = fineDepth && depth && avgDepth - depth > 3 ? `~${avgDepth.toLocaleString()} ft` : '';
-  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
+  const depthSub = useChart ? 'chart, low tide' : !depth ? (p0?.depth_ft != null ? 'from the reef list' : '') : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
@@ -2190,6 +2216,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
   }
   if (p0) html += structureWarn(p0);
+  if (p0?.state) html += `<p class="small gulf-new">New water for this app: which fish hold here, and when, is not tested yet.</p>${gulfRulesHTML({ region: null, lon: at.lon, lat: at.lat })}`;
   html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
   html += '<div class="sc-bay"></div>'; // what is on the bottom of this bay (js/baybottom.js), filled in after the card shows
   html += '<div class="sc-fish"></div>'; // the picked fish, filled in after the card shows
@@ -2249,7 +2276,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       .catch(() => {});
   }
   windHTML(at.lon, at.lat).then((h) => { const el = $('#info-body .sc-wind'); if (h && el && tap === infoTap) el.innerHTML = h; }).catch(() => {});
-  if (hotspots) {
+  if (hotspots && !p0?.state) { // off another state: no fish card, its scores and seasons are Florida's
     const slot = $('#info-body .sc-fish'); // gone from the page when another tap replaces the card
     const add = (h) => { if (h && slot?.isConnected) slot.insertAdjacentHTML('beforeend', h); };
     try {
@@ -2263,6 +2290,14 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       if (reef && slot?.isConnected) (slot.childElementCount ? $('#info-body .sc-more > .more-body') : slot)?.insertAdjacentHTML('afterbegin', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }
   }
+}
+
+/** A reef off Alabama to Texas has no fish card yet, but the picked fish's rules there are known: that state's, never Florida's. */
+function gulfRulesHTML(water) {
+  const picked = hotspots?.item.on ? hotspots.species.filter((x) => !x.infoOnly && hotspots.selected.includes(x.id)) : [];
+  const rows = picked.map((x) => `<h3>${esc(x.common_name)}</h3>${rulesFold(x.id, water)}`);
+  return (rows.length ? rows.slice(0, 3).join('') + (rows.length > 3 ? moreHTML(`Rules for ${rows.length - 3} more picked fish`, rows.slice(3).join('')) : '')
+    : `<p class="small">This is off ${STATES[regionFor(water)]?.name || 'another state'}, so Florida's rules are not the ones to go by. For size, bag and season here, open Tools &gt; Fishing rules.</p>`) + disclaimerHTML(water);
 }
 
 /** 1963 fishing grounds under the tap. MapLibre hands list properties back as JSON text. */

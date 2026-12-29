@@ -96,18 +96,19 @@ async function tile(r, c) {
   return t.p;
 }
 
-/** Depth from one loaded tile, between cells: feet, 0 on land, null where there is no fine depth. */
-function sample(d, r, c, lon, lat) {
+/** Depth from one loaded tile, between cells: feet, 0 on land, null where there is no fine depth. some: true = the cells that have one are enough
+ * (held to the chart, so better than the half-mile grid, which on a river bank can be 90 ft over). */
+function sample(d, r, c, lon, lat, some = false) {
   const n = index.cells, w = n + 2;
   const fx = (lon - index.west - c) * n + 0.5, fy = (index.north - lat - r) * n + 0.5; // the spare edge cell is column 0
   const x = Math.min(n, Math.floor(fx)), y = Math.min(n, Math.floor(fy)), tx = fx - x, ty = fy - y;
   const q = [d[y * w + x], d[y * w + x + 1], d[(y + 1) * w + x], d[(y + 1) * w + x + 1]];
-  if (q.includes(index.deep)) return null;
+  if (some ? q.every((v) => v === index.deep) : q.includes(index.deep)) return null;
   const near = q[(ty >= 0.5 ? 2 : 0) + (tx >= 0.5 ? 1 : 0)];
   if (!near) return 0;
   const k = [(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty];
   let s = 0, t = 0;
-  for (let i = 0; i < 4; i++) if (q[i]) { s += q[i] * k[i]; t += k[i]; }
+  for (let i = 0; i < 4; i++) if (q[i] && q[i] !== index.deep) { s += q[i] * k[i]; t += k[i]; }
   return Math.max(1, Math.round(s / t));
 }
 
@@ -126,7 +127,7 @@ function isSteep(d, r, c, lon, lat, ft) {
 
 /** { ft, avg, held, steep } from a loaded tile, or null where it has no fine depth. */
 function read({ avg, safe }, r, c, lon, lat) {
-  const mean = sample(avg, r, c, lon, lat), ft = safe ? sample(safe, r, c, lon, lat) : mean;
+  const mean = sample(avg, r, c, lon, lat), ft = safe ? sample(safe, r, c, lon, lat, true) : mean;
   if (ft == null) return null;
   return { ft: ft || null, avg: (mean ?? ft) || null, held: !!safe, steep: isSteep(avg, r, c, lon, lat, ft) };
 }

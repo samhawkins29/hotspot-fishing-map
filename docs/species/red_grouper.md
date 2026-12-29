@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - The app: best in 70-300 ft, found in 20-450 ft; NE best in 90-220 ft, found in 40-400 ft; ECF best in 90-220 ft, found in 40-400 ft; SW best in 65-150 ft, found in 20-450 ft; BIGBEND best in 65-230 ft, found in 20-450 ft; PAN best in 65-230 ft, found in 20-450 ft. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A; [Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [NOAA](https://www.fisheries.noaa.gov/inport/item/29562) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A)
 - Tip, Jun. ECF: 420 g jig in 250 ft for more bottom time. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
 - Tip, SW: Red grouper off Fort Myers: from 95-110 ft. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
+- Tip, Aug. AL: Red grouper south and southeast of Orange Beach, 70 to 165 ft. ([Capt. Kendall Annan](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/) C)
 - Tip, May. PAN: Scamp from about 170 ft out; red grouper around 100 ft or less. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
 - Tip, Mar-Apr. PAN: Spring grouper: keep the bait 5 to 6 ft or less off the bottom. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 
@@ -65,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Low hard bottom, about 50-305 ft on the West Florida shelf. It does not need to be tall. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 - Tagged fish mostly stayed in one area, so return to a good one. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
 - May. PAN: Natural bottom in about 100 ft or less, a Pensacola captain says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
+- Aug. AL: South and southeast of Orange Beach in about 70-165 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/) C)
 
 ## How to catch it
 

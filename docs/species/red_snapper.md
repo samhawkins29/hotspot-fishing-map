@@ -86,9 +86,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Bait: Live grunts, pinfish or sardines, Cut bait (squid, sardine, bonito). Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 - Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+- Tip, PAN: Hang a chum block and use big live baits for big snapper. ([Capt. Brent Romiti](https://www.floridasportsman.com/editorial/appetite-for-red-snapper/396451) B)
 - Tip, Jun. PAN: 31 lb snapper: whole Boston mackerel fished up off the bottom. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C)
 - Tip, Jul. PAN: Frozen cigar minnows on the near reefs: triggers and small snapper. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
-- Tip, PAN: Hang a chum block and use big live baits for big snapper. ([Capt. Brent Romiti](https://www.floridasportsman.com/editorial/appetite-for-red-snapper/396451) C)
 - Tip, PAN: Whole frozen cigar minnow threaded through the eye. ([Southern Salt](https://www.youtube.com/watch?v=m0F9xHzvXf8) C)
 
 ### How to fish it
@@ -101,11 +101,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul. NE: They can ride above the bottom in July: a captain also drifts a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
 - SW: A captain uses a bonito strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
 - Jun-Jul. PAN: Busy public spots: 40-50 lb fluorocarbon. Toss sardine chunks until they eat, then hide the hook in one and let it drift back. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
+- May-Jun. LA: Chum with sardines or pogies and let the bait go with the current, no tension, until you see the fish eat. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/snapper/try-something-different-to-catch-red-snapper/) C)
 - If it's slow: PAN: A Panhandle captain leaves the dock with a plan A, B and C, and tries nearby bottom that is a little deeper or shallower. ([Yamaha](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) B)
 - Tip, Dec. PAN: December snapper on a 1 oz jig: swim it up 20 ft, then let it fall. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) B)
 - Tip, SW: Hammerhead around: reel as fast as possible. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) B)
-- Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
-- Tip, BIGBEND: Get snapper up quickly before sharks. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
+- Tip, May-Jun. LA: Free-line for snapper with a slack line. ([Capt. Joey Maciasz](https://www.louisianasportsman.com/fishing/offshore-fishing/snapper/try-something-different-to-catch-red-snapper/) B)
+- Tip, Jun. MS: Frozen chum block, raised 25 ft at a time. ([Capt. Mike Moore](https://mississippisportsman.com/fishing/offshore-fishing/catch-big-snapper-cobia-on-gulf-coast/) B)
+- Tip, Jul. AL: Chunk snapper up with pogies on a slack line. ([Capt. Patric Garmeson](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
+- Tip, Jul. PAN: Chunk for snapper: get them eating free pieces, then hide the hook in one. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
 - Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs. Lightest sinker that keeps you near bottom; big fish often suspend. Season is short and set by FWC/NOAA: check the rules block below. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon
@@ -123,6 +126,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Use live grunts or pinfish: a big one's belly was full of them. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - PAN: Fish above the pack: the bigger ones ride higher, a captain says. Another got a 31-pounder on a whole mackerel fished up off the bottom. ([Florida Sportsman](https://www.floridasportsman.com/editorial/big-florida-panhandle-red-snapper/396072) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C)
 - PAN: The biggest bait you can: a hand-size hardtail or a very big pinfish, a Destin captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/big-florida-panhandle-red-snapper/396072) C)
+- May-Jun. LA: A Fourchon captain gets his bigger ones in 80-90 ft or in 350-450 ft. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/snapper/try-something-different-to-catch-red-snapper/) C)
+- Jun-Jul. AL: A bigger bait on good structure: live ruby lips (grunts) or large hardtails. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
+- Dec-Feb. TX: Heavier fish move onto the close rigs, wrecks and reefs in winter, two captains say. ([Salt Water Sportsman](https://www.saltwatersportsman.com/red-snapper-winter-season-texas/) C)
 
 ### Letting it go
 

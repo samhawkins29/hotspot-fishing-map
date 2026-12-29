@@ -25,6 +25,7 @@ export function parseBottom(j) {
 }
 /** Florida's estimate with the western one in front of it. The cold flags (one bit a cell) are only set off northeast Florida. */
 export function joinBottom(f, w) {
+  if (w && Date.now() - w.time > HIDE_H * 3600000 && w.time < f.time) return f; // too old to show: it must not hide Florida's
   const g = w ? joinWest(f, w) : f, skip = g.width - f.width;
   if (!skip) return f;
   g.time = Math.min(f.time, w.time);

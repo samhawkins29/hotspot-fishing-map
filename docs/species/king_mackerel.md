@@ -98,6 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr, Oct-Nov. SW: Tampa Bay: find schools of Spanish mackerel and bait. No bait, no kings, and none in muddy water off the beach. ([Capt. Randy Keys](https://www.youtube.com/watch?v=aWVyUbPWDNc) B)
 - SW: Off west-central Florida, kings were caught best in middling-clear water, with baitfish around, on the cleaner side of a color change. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 - Sep. PAN: Live bottom in 100-120 ft off Pensacola in mid September, before the run near the beach. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Jun-Aug. TX: Try both sides of the rig. It can be up-current today and down-current tomorrow. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish) C)
 
 ## How to catch it
 
@@ -134,10 +135,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Sep. SE: Once the sun is up, go deep. Live baits on two downriggers at 2-3 knots, or ballyhoo behind two planers, one shallow and one deep. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) C)
 - Jun-Aug. NE: Live pogy with one small strong treble through the nose only, so it can open and close its mouth, and a second in the back. ([Capt. Don Dingman](https://www.youtube.com/watch?v=I3p4Axgwesk) B)
 - PAN: Off the pier: a fresh cigar minnow or threadfin, 27-30 lb bare steel wire, a No. 1 or 2 hook, and 300 yards of 15-20 lb line. ([Florida Sportsman](https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939) C)
+- Jun-Aug. TX: Drift sardines or ribbonfish. Not eating? Change speed or add weight first. Deep plugs come last. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish) C)
 - If it's slow: BIGBEND: No bites at anchor? Troll two plugs at 6-7 mph, one shallow and one deep, until you find them. ([Sport Fishing](https://www.sportfishingmag.com/?p=45285) C)
 - If it's slow: NE, SE: Marking bait and know big fish are there? Stay. A tournament captain sat from 7 AM to 1 PM with nothing, then caught his big ones in the last three hours. ([904](https://www.youtube.com/watch?v=HXhlMbtXLPY) C)
 - If it's slow: SE: Move to a different water depth, not just another spot in the same depth. ([Sport Fishing](https://www.sportfishingmag.com/?p=47156) C)
 - If it's slow: SE: Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B)
+- If it's slow: TX: Not eating? Slow down, speed up or add weight. Deep plugs and fast lures come last. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish) C)
 - Tip, Jun-Aug. NE, ECF, SE: Summer: slow-troll two flat lines and two rigger baits; go deep with planers. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
 - Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - Tip, PAN: Big kings off Panama City: live runners hung from a kite. ([Capt. Matt Parramore](https://www.sportfishingmag.com/gulf-mexico-fishing-excitement-at-panama-city/) C)

@@ -67,17 +67,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - SE: Marks above the wreck, close to bait. In a strong current they may sit behind it or ahead of it. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - They circle wide: about 100 acres on average on North Carolina reefs. Drift the whole reef before you give up on it. ([Tharp 2025](https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/) A)
+- MS: At least 50 miles south of Biloxi, in 200 ft or more, where the rigs start. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/amberjack-fishing-is-not-for-the-faint-of-heart/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
 - Rigs: Vertical (metal) jig, Sliding-sinker grouper rig, Topwater plug. Rods: Heavy bottom conventional, Heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
+- Tip, LA: Amberjack rig for strong current. ([Capt. Gray Long](https://www.louisianasportsman.com/fishing/offshore-fishing/amberjack-fishing-is-not-for-the-faint-of-heart/) C)
 
 ### Bait and lures
 
 - Bait: Jumbo pinfish, blue runners, grunts, mullet. Lures: Butterfly and slow-pitch jigs, 4 oz jigs with big paddletails, Big poppers. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
-- Tip, Sep. PAN: Bigger amberjack: use a large live hardtail, not a small bait. ([Capt. King Marchand](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Tip, Sep. PAN: Bigger amberjack: use a large live hardtail, not a small bait. ([Capt. King Marchand](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) B)
+- Tip, AL: Ruby lips, big pinfish or hardtails for amberjack. ([Capt. Chip Day](https://greatdaysoutdoors.com/amberjack-fish/) C)
 
 ### How to fish it
 
@@ -87,11 +90,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - SE: Live blue runner, big pinfish or small bonito on 20-30 ft of leader, held at the depth where you mark them. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C; [Florida Insider Fishing Report](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - Sep. PAN: Fish a lively bait up high on 8-10 ft of leader. If they show halfway down, start well above them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- LA: 20-24 oz of lead, a 12/0 or 13/0 circle hook and a live hardtail. Pull the fish away with the motors. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/amberjack-fishing-is-not-for-the-faint-of-heart/) C)
+- AL: Live ruby lips (grunts), big pinfish or hardtails. Or work a diamond jig up from the wreck. ([Great Days Outdoors](https://greatdaysoutdoors.com/amberjack-fish/) C)
 - If it's slow: SE: If they are there they bite right away. No bite after two or three drifts over a wreck? Go to the next one. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - If it's slow: PAN: Fish marked but not eating? Bring the bait up well above them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) B)
-- Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Tip, SE: Lock drag and hold on for the first 30 seconds. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Best light, tide and moon

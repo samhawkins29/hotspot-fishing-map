@@ -4,6 +4,7 @@
 // Every fish is already scored on every cell of the hot spot grid. Here each fish gets the best trip from
 // one inlet: the shortest run by water to a spot about equal to the best in reach (js/close-calls.js). The
 // longest run is the Best ramp one (js/ramps-engine.js), so the two tools agree.
+import { STATES, reachOf, regionFor } from './staterules.js';
 import { byCloseCall, callGroup } from './close-calls.js';
 import { GRID } from './hotspot-engine.js';
 import { GROUP_PARAMS } from './ramps-engine.js';
@@ -93,7 +94,9 @@ const GULF = new Set(['SW', 'BIGBEND', 'PAN']);
  * Gulf side. The land edge here is good to about half a mile, so inState is only true a mile or more inside the line.
  * Gulf-side federal water off the Keys goes by Gulf rules ('SW'); Keys state waters keep the Keys' own.
  */
-export function watersOf({ region, lon, lat, shore }) {
+export function watersOf({ region, lon, lat, shore, id }) {
+  const own = regionFor({ region, lon, lat }); // Alabama, Mississippi, Louisiana, Texas: how far out depends on the fish (id)
+  if (STATES[own]) return { region: own, inState: shore < reachOf(own, id) - 1 };
   const gulf = GULF.has(region) || (region === 'KEYS' && keysGulfSide(lon, lat));
   const inState = shore < (gulf ? 9 : 3) - 1;
   // too near the Gulf line to tell: stay on the Keys rules, because Monroe County's state waters close groupers that Gulf federal water doesn't
