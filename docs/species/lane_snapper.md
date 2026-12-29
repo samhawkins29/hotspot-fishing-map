@@ -14,7 +14,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft; PAN best in 40-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 - Tip, Mar. PAN: For mangrove snapper, try bigger wrecks and structure, often in about 65 to 90 ft. Put a live shrimp on the bottom hook of a two-drop rig to pick off mangroves and lanes. Carry 6, 8, 12 and 16 oz sinkers so you are ready when wind and current change. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 
 ### Water temperature
@@ -56,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- PAN: Try 85 to 130 ft. From Panama City to the Big Bend, survey cameras saw lane snapper more often from about 85 ft out, and none past 135 ft on 40 deeper sites. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-06-lane-snapper-lutjanus-synagris-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
 
 ## How to catch it
 
@@ -164,6 +165,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 20-130 / 400; confidence low |
 | Depth in KEYS | 0 / 60-130 / 400 |
+| Depth in PAN | 0 / 40-130 / 400 |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, depth 0.5, struct 0.35 |
 | Structure | prefers hardbottom_polygon, ledge, rock, reef_modules, coral_reef, patch_reef, survey_hardbottom_station; reach 1 nm; relief none |
@@ -230,6 +232,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 7/12 months; SE: peak n
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: May 0.5 to 0.4, Jun 0.5 to 0.4, Jul 0.5 to 0.4, Aug 0.5 to 0.4, Sep 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle depth band changed. Lane snapper: start at about 40 ft; closer in than that is thin. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips.
 
 ## Where the data lives

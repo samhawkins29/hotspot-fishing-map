@@ -57,6 +57,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May, Dec-Feb. ECF, SE: Kings tagged off southeast Florida were caught most from Cape Canaveral to Fort Pierce in winter, and one year from Jupiter to Palm Beach in May. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - Jun-Aug. NE: By summer, about half the tag returns from kings tagged off southeast Florida came from north of the Flagler-Volusia line. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - Apr-May. PAN: First ones at the piers in April, a pier regular says. A Destin captain counts on boat kings by mid to late May. ([Florida Sportsman](https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- Apr, Jun-Nov. PAN: Off Panama City, kings show up in April, are thick from June to November and peak about September. (charter trolling logs, 1970s). ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
+- May-Oct. PAN: Destin charters: 42% of ocean trips caught one from May to October, best in July. From December to March almost none did. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
@@ -67,7 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Jun-Aug. ECF: Cool 74F summer water scatters the bait. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
 - Tip, Feb-Apr, Jun-Aug. ECF: Numbers late Feb-spring; giants in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
 - Tip, May-Jun, Dec-Jan. ECF: Peak early summer and winter; slower late July-August. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) C)
-- **Still missing:** NE Oct-Apr; ECF Apr, Sep-Nov; SE Apr, Sep, Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Feb; BIGBEND Sep, Nov-Mar; PAN Nov-Mar.
+- **Still missing:** NE Oct-Apr; ECF Apr, Sep-Nov; SE Apr, Sep, Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Feb; BIGBEND Sep, Nov-Mar; PAN Dec-Mar.
 
 ### Spawning
 
@@ -163,6 +165,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr, Oct-Nov. SW: Live ladyfish or blue runner a foot long or more, trolled with the current as slowly as the boat goes. ([Capt. Randy Keys](https://www.youtube.com/watch?v=aWVyUbPWDNc) B)
 - SE: Big live baits in 80-180 ft of green water, best around 130. Put two of six lines on downriggers at 40 and 60 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=R85vxlWIm80) C)
 - PAN: Live runners hung from a kite are one Panama City captain's pick for big kings. ([Sport Fishing](https://www.sportfishingmag.com/gulf-mexico-fishing-excitement-at-panama-city/) C)
+- Apr-May, Sep-Nov. PAN: Bigger kings come in spring and fall. Off northwest Florida the average fish was smallest in July or August. (1970s). ([Trent 1983](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1983/814/trent.pdf) A)
 
 ### Letting it go
 

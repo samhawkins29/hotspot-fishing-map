@@ -42,7 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Mar-Jun. Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017). ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B; [USGS](https://pubs.usgs.gov/publication/70034342) B)
+- The app: Mar-Jun. Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017). Northern Gulf: January through June, most in April. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B; [USGS](https://pubs.usgs.gov/publication/70034342) B; [Lombardi-Carlson 2012](https://sedarweb.org/documents/s68rd10-a-description-of-age-growth-and-reproductive-life-history-traits-of-scamps-from-the-northern-gulf-of-mexico/) A)
 
 ## What it's looking for
 
@@ -51,6 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mostly fish, some squid and crabs. Seen hunting tomtates and scad under jacks. (Matheson 1986 A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - Mostly fish. (Matheson 1986 A)
 - Ledges where jacks drive bait down to them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- PAN: At the Panhandle shelf edge, scamp spawned on any tall, rough rock. They are less picky than gag, which want a drop-off with rock. ([USGS](https://pubs.usgs.gov/publication/70034342) B)
 
 ### Stays put or follows
 
@@ -63,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - May-Jul. PAN: Off Pensacola they start around 170 ft. In July, scattered limestone in 200-220 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
 - Dec-Feb. PAN: In winter some come in to 75-90 ft off Panama City. A small soft plastic on a 1/2-3/4 oz jig takes them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
+- PAN: Panama City survey cameras saw scamp on about 1 in 4 reef sites off the Panhandle and Big Bend, all in less than 200 ft. ([Thompson 2020](https://sedarweb.org/documents/sedar-68-dw-07-indices-of-abundance-for-scamp-mycteroperca-phenax-using-combined-data-from-three-independent-video-surveys/) A)
 
 ## How to catch it
 
