@@ -11,15 +11,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Grouper guide, and rules for six groupers the app left out
+### What each fish family shares, a new guide
 
-- **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
-  apart, how to let one go alive, and today's rules for 17 kinds. Every grouper card links to it. The daily rules job now also reads Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper from FWC's page.
-- **Why:** Samuel (Dec 29, voice): "I need you to do a huge deep drive on grouper [...] and I want specifics on each type of grouper." Then: look "across the globe" for "things that they share in common", to "build a better base for our fishermen". Before this, the app said nothing about
-  Nassau grouper, which may not be kept, or Warsaw and speckled hind, which may not be kept in federal water on the Atlantic side.
-- **On the boat:** no score, season or hot spot changed. The six added kinds have rules and advice only, no spots.
-- **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
-- **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
+- **What:** a short guide in Plan > Guides. It sorts fish into those with an address, where you go back to the spot, and those that follow the water, where you look for today's bait. Pick a family (snappers, jacks, mackerels and tunas, drums, bottom fish, billfish and mahi, snook and tarpon)
+  for what tagging and stomach studies found and what to do about it on the boat.
+- **Why:** Samuel (Dec 29, voice): find what fish "share in common" and "do that for every fish that we can catch in our area", to "help us build a better base for our fishermen". The grouper guide did it for groupers.
+- **On the boat:** no score, season or hot spot changed.
+- **Tested:** a second reader checked about 150 statements in [the longer write-up](https://claude.ai/artifact/KUoVUhrPka9m1TnAVSQ2Mg) this comes from; 44 were corrected first. Chrome at phone and tablet size.
+- **Not tested:** a real tablet, or any of it on the water. Most studies were read as summaries.
 
 ### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
@@ -34,6 +33,16 @@ Move each one into its date below, with the merge time, when it merges.
 - **Not tested:** on a real tablet at sea; the changed job on GitHub; Louisiana's numbers by a second reader.
 
 ## 2026-12-29
+
+### 6:13 PM — Grouper guide, and rules for six groupers the app left out ([#206](https://github.com/samhawkins29/hotspot-fishing-map/pull/206))
+
+- **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
+  apart, how to let one go alive, and today's rules for 17 kinds. Every grouper card links to it. The daily rules job now also reads Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper from FWC's page.
+- **Why:** Samuel (Dec 29, voice): "I need you to do a huge deep drive on grouper [...] and I want specifics on each type of grouper." Then: look "across the globe" for "things that they share in common", to "build a better base for our fishermen". Before this, the app said nothing about
+  Nassau grouper, which may not be kept, or Warsaw and speckled hind, which may not be kept in federal water on the Atlantic side.
+- **On the boat:** no score, season or hot spot changed. The six added kinds have rules and advice only, no spots.
+- **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
+- **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
 
 ### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 

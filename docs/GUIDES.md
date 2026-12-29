@@ -21,6 +21,7 @@ Check: `node dev/guides-check.mjs`.
 | Kite fishing | `data/guides/kite-fishing.json` | Rig Book thread (PR 62) |
 | Sailfish; Blue and white marlin | `data/guides/sailfish.json`, `data/guides/marlin.json` | sailfish and marlin library |
 | Grouper: every kind, where and how | `data/guides/grouper.json` | written by hand Dec 29, 2026; notes below |
+| What each fish family shares | `data/guides/fish-families.json` | written by `tools/fish_families_2026_12/build_guide.py`; notes below |
 | Swordfish: where, when, why and how | `data/guides/swordfish.json` | swordfish library ([SWORDFISH.md](SWORDFISH.md)) |
 
 Plan my trip links each fish to the guides that fit it (`guidesFor()` in `js/tripprep-engine.js`, see docs/TRIP-PREP.md).
@@ -67,6 +68,15 @@ Built 2026-12-29 for Samuel. One guide for the whole family, opened from every g
 - **Rules:** sizes, bags and seasons only from the `rules` block under each fish. Three warnings repeat FWC's words "Harvest prohibited" (Nassau everywhere; Warsaw and speckled hind in Atlantic federal water) or its goliath
   permit rule. If the daily job reports a change to one of those four, change its warning too.
 - **Checked by a second reader** (about 95 statements, 34 corrected before it shipped).
+
+## Fish families guide (`fish-families.json`)
+
+Built 2026-12-29 for Samuel, from the same method as the grouper guide. Edit the script, not the JSON.
+
+- **Address or traveler** is the one idea it teaches. Each family lists its exceptions: a habit measured in one kind is never told as true for all.
+- **Sources** are papers found through Consensus, read mostly as summaries, plus NOAA dock interviews for what is caught together (same area, distance from shore and kind of trip; months not matched, so those are rounded down).
+- **Spawning places** are left out on purpose: some are closed to fishing.
+- **Checked by a second reader** (about 150 statements in the longer write-up, 44 corrected first).
 
 ## Live bait guide (`live-bait.json`)
 
