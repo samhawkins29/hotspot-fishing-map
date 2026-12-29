@@ -45,8 +45,8 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 ## Known gaps
 
 - **Not tested at sea.** No real tablet or phone on a boat, no real GPS dropout, no summer satellite data.
-- **Scores against real catches:** done for reef fish on surveyed reefs, swordfish, yellowfin, and kingfish and billfish on tagged fish. Not done for picking one spot over another inshore, for wahoo,
-  mahi and tuna, or in winter ([SCORING.md](SCORING.md#open-questions)). The [catch log](CATCH-LOG.md) is there to collect that.
+- **Scores against real catches:** done for reef fish on surveyed reefs, swordfish, yellowfin, and kingfish and billfish on tagged fish. Ten inshore fish were tested on FWC nets (Dec 28), not on
+  hook and line. Not done for wahoo, mahi and tuna, or in winter ([SCORING.md](SCORING.md#open-questions)). The [catch log](CATCH-LOG.md) is there to collect that.
 - **Many season values are still estimates**, though 38 fish were corrected from NOAA's angler survey ([FISH-GUIDE.md](FISH-GUIDE.md#angler-survey)).
   Old settings with no source count at half weight until Samuel decides ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)).
 - Many sources behind card lines have not been re-read ([LESSONS.md](LESSONS.md#facts-and-sources)). Gaps per fish: [species/GAPS.md](species/GAPS.md).

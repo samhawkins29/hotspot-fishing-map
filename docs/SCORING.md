@@ -126,8 +126,8 @@ catches the scores had not seen: 57 reef fish and areas, survey catches before 2
 | 90 and up | x1.63 (30% of visits) | x1.81 (53% of visits) |
 
 **What this does not do:** it does not rank spots better. Rank match was 0.663 before and is 0.660 now. The number is more honest, the order is about
-the same. Eight in ten of the 90+ test visits are divers' counts in the Keys and southeast. **Not tested here:** trolled fish, inshore fish and
-sharks. Kingfish, sailfish and marlin were tested later on tagged fish ([catch tests](../tools/catch_tests_2026_12/README.md)); wahoo, mahi and tuna still can't be. About 25 fish, such as yellowfin, white marlin and scamp, can't reach "very good" in their best month
+the same. Eight in ten of the 90+ test visits are divers' counts in the Keys and southeast. **Not tested here:** trolled fish and
+sharks. Inshore fish got their own test later (Inshore catches, below). Kingfish, sailfish and marlin were tested later on tagged fish ([catch tests](../tools/catch_tests_2026_12/README.md)); wahoo, mahi and tuna still can't be. About 25 fish, such as yellowfin, white marlin and scamp, can't reach "very good" in their best month
 until better sources or catches back their values.
 
 ## Which spot goes first
@@ -159,7 +159,7 @@ Check: `node dev/close-calls-check.mjs`.
 Example: red snapper from Mayport in December goes to a reef 54 nm out scoring 91, not to the close reefs at 84. Survey traps caught them there on 16 of 26 sets, and on 8 of 31
 within 3 nm of the closest one. In the newest years alone it is 6 of 12 against 7 of 18, too few to be sure. From St. Augustine the same reef is a 28 nm run.
 
-**Limits:** traps, not hooks; not tested on trolled or inshore fish or in the Gulf. Many reefs share a score.
+**Limits:** traps, not hooks; not tested on trolled fish, inshore fish (they have their own test, Inshore catches) or in the Gulf. Many reefs share a score.
 
 - **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the inlet nearest the middle of the map.
 - **A slow day says so:** when the best in view is under 75, the list says nothing is very good; under 60, that it is only fair water.
@@ -205,7 +205,7 @@ reef is open to the fish and its own card is no more than 3 points worse (`onRee
 Until Dec 24, 2026 the worker scored that water a second time from depth, temperature and distance to a reef alone, so it missed how far up a river a spot
 is and what habitat is mapped there. George Holt Reef, 16 nm from the Mayport inlet, came out 91 for sheepshead in the list and 49 on its card. With December
 water the two were 10 or more points apart on 77-97% of inshore cells, depending on the fish. The inshore score was kept because it uses more of
-what the sources say; neither has been tested against inshore catches. If the inshore files can't be read, the half-mile grid scores that water
+what the sources say. If the inshore files can't be read, the half-mile grid scores that water
 on both. Check: `node dev/one-score-check.mjs`.
 
 `js/inshore-model.js` scores ~200 m cells (`data/inshore/` tiles, about 805,000 cells) on mapped habitat (seagrass, oysters,
@@ -218,6 +218,18 @@ e.g. flounder mostly offshore in Jan-Feb while the offshore layer still shows th
 `floor` far up the river) and `replace_why` (drop the statewide wording that month). `restricted_areas` (GeoJSON, e.g. Naval Station
 Mayport, 33 CFR 334.500/505) are never scored. Tile patches that fix chart coding (Mayport and Fernandina jetties coded as piers)
 live in `tools/inshore_patches/` and are applied on a full rebuild too. Check NE output with `node dev/jax-inshore.mjs --month 12 --sst 58`.
+
+### Inshore catches
+
+Tested Dec 28, 2026 on 13,950 FWC survey nets from 2015 to 2023. Habitat and depth alone picked water inside a bay no better than a coin flip. Where FWC nets caught a fish
+in earlier years does find it again, so `data/inshore-survey.json` now takes up to half of the habitat share for ten fish: seatrout, red drum, black drum, snook, southern and
+gulf flounder, permit, pompano, mangrove snapper and ladyfish. The best-scored fifth of a bay caught 1.2 to 1.9 times the usual, against about 1.0 to 1.3 before.
+
+- **Not used** within 200 m of a bridge or past 12 ft: nets hardly work there, and photographed catches by bridges fit habitat better.
+- **No nets nearby, or a fish not on the map:** 84 at best, as for a reef nobody surveyed. Squeezed from 74 up, so the order stays.
+- **Limits:** nets, not hooks, in about 10 ft or less; one map for all months. Sheepshead, tarpon, tripletail, bonefish, jack crevalle and weakfish still rest on habitat alone.
+
+Method, what was left out and why: [tools/inshore_catch_2026_12](../tools/inshore_catch_2026_12/README.md). Check: `node dev/inshore-catch-check.mjs`.
 
 ## Fresh and salt water
 
@@ -374,7 +386,7 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Validation against real catch data: done for reef fish off NE and east-central Florida (April-September) and in the Keys.
   Gulf side only coarsely, against camera counts per 10-minute square. Swordfish and yellowfin off Canaveral are checked against longline sets, sailfish and marlin against observer sets ([SWORDFISH.md](SWORDFISH.md),
   [yellowfin](../dev/yellowfin-catch-check.mjs), [billfish](../tools/billfish_2026_12/README.md)). Kingfish and billfish are checked against tagged fish by exact spot,
-  and every offshore fish has a line on what is tested in [FISH.md](../tools/catch_tests_2026_12/FISH.md). Where in an area to go is not tested for winter, wahoo, mahi, tuna or any inshore fish. Red snapper spots off east Florida
+  and every offshore fish has a line on what is tested in [FISH.md](../tools/catch_tests_2026_12/FISH.md). Where in an area to go is not tested for winter, wahoo, mahi, tuna or six inshore fish (Inshore catches, above). Red snapper spots off east Florida
   rank little better than a coin flip by depth; the survey catches separate them.
 
 ### Dec 21 follow-up (independent back-check of PR 75)

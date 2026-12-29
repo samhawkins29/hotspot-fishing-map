@@ -43,66 +43,66 @@ Project files are the project's shared folder, outside this repo.
 | Offshore blue water | [Blue marlin](blue_marlin.md) | medium | moderate |  | yes |  |
 | Offshore blue water | [Dolphinfish (mahi-mahi)](dolphinfish.md) | medium | strong |  | yes |  |
 | Offshore blue water | [Rainbow runner](rainbow_runner.md) | low | weak |  | yes |  |
-| Offshore blue water | [Sailfish](sailfish.md) | medium | strong |  | yes | #180 |
+| Offshore blue water | [Sailfish](sailfish.md) | medium | strong |  | yes |  |
 | Offshore blue water | [Shortfin mako](shortfin_mako.md) | low | weak |  |  |  |
-| Offshore blue water | [Skipjack tuna](skipjack_tuna.md) | low | weak |  | yes | #180 |
+| Offshore blue water | [Skipjack tuna](skipjack_tuna.md) | low | weak |  | yes |  |
 | Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  |  |
 | Offshore blue water | [Wahoo](wahoo.md) | low | moderate |  | yes | #21 |
 | Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes |  |
 | Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes | #136 |
-| Nearshore (coastal pelagic) | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | low | moderate |  |  | #180 |
+| Nearshore (coastal pelagic) | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Banded rudderfish](banded_rudderfish.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Bar jack](bar_jack.md) | low | limited |  |  |  |
-| Nearshore (coastal pelagic) | [Blacktip shark](blacktip_shark.md) | medium | strong |  |  | #180 |
-| Nearshore (coastal pelagic) | [Blue runner](blue_runner.md) | low | weak |  |  | #180 |
-| Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes | #180 |
+| Nearshore (coastal pelagic) | [Blacktip shark](blacktip_shark.md) | medium | strong |  |  |  |
+| Nearshore (coastal pelagic) | [Blue runner](blue_runner.md) | low | weak |  |  |  |
+| Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes |  |
 | Nearshore (coastal pelagic) | [Bull shark](bull_shark.md) | low | moderate |  |  |  |
-| Nearshore (coastal pelagic) | [Cero](cero.md) | low | weak |  | yes | #180 |
-| Nearshore (coastal pelagic) | [Cobia](cobia.md) | medium | strong |  |  | #180 |
-| Nearshore (coastal pelagic) | [Crevalle jack](crevalle_jack.md) | medium | weak | yes |  | #180 |
-| Nearshore (coastal pelagic) | [Great barracuda](great_barracuda.md) | low | weak |  | yes | #180 |
+| Nearshore (coastal pelagic) | [Cero](cero.md) | low | weak |  | yes |  |
+| Nearshore (coastal pelagic) | [Cobia](cobia.md) | medium | strong |  |  |  |
+| Nearshore (coastal pelagic) | [Crevalle jack](crevalle_jack.md) | medium | weak | yes |  |  |
+| Nearshore (coastal pelagic) | [Great barracuda](great_barracuda.md) | low | weak |  | yes |  |
 | Nearshore (coastal pelagic) | [Great hammerhead](great_hammerhead.md) | low | moderate |  |  | #33 |
 | Nearshore (coastal pelagic) | [Horse-eye jack](horse_eye_jack.md) | low | limited |  |  |  |
-| Nearshore (coastal pelagic) | [King mackerel (kingfish)](king_mackerel.md) | medium | strong |  | yes | #180 |
+| Nearshore (coastal pelagic) | [King mackerel (kingfish)](king_mackerel.md) | medium | strong |  | yes |  |
 | Nearshore (coastal pelagic) | [Lemon shark](lemon_shark.md) | medium | moderate |  |  | #33 |
-| Nearshore (coastal pelagic) | [Little tunny (false albacore, 'bonito')](little_tunny.md) | medium | weak |  | yes | #180 |
-| Nearshore (coastal pelagic) | [Nurse shark](nurse_shark.md) | low | moderate |  |  | #180 |
-| Nearshore (coastal pelagic) | [Spanish mackerel](spanish_mackerel.md) | medium | moderate |  | yes | #180, #33 |
+| Nearshore (coastal pelagic) | [Little tunny (false albacore, 'bonito')](little_tunny.md) | medium | weak |  | yes |  |
+| Nearshore (coastal pelagic) | [Nurse shark](nurse_shark.md) | low | moderate |  |  |  |
+| Nearshore (coastal pelagic) | [Spanish mackerel](spanish_mackerel.md) | medium | moderate |  | yes | #33 |
 | Nearshore (coastal pelagic) | [Spinner shark](spinner_shark.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Tiger shark](tiger_shark.md) | low | moderate |  |  |  |
-| Nearshore (coastal pelagic) | [Tripletail](tripletail.md) | low | weak | yes |  | #180, #33 |
+| Nearshore (coastal pelagic) | [Tripletail](tripletail.md) | low | weak | yes |  | #33 |
 | Reef / bottom | [African pompano](african_pompano.md) | low | weak |  |  |  |
-| Reef / bottom | [Almaco jack](almaco_jack.md) | low | weak |  |  | #180 |
+| Reef / bottom | [Almaco jack](almaco_jack.md) | low | weak |  |  |  |
 | Reef / bottom | [Atlantic spadefish](atlantic_spadefish.md) | low | weak |  |  |  |
 | Reef / bottom | [Bank sea bass](bank_sea_bass.md) | low | limited |  |  |  |
 | Reef / bottom | [Black grouper](black_grouper.md) | medium | weak |  |  | #33 |
-| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  | #180, #gaps-2026-12-21 |
+| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  | #gaps-2026-12-21 |
 | Reef / bottom | [Blackfin snapper](blackfin_snapper.md) | low | weak |  |  |  |
-| Reef / bottom | [Blueline tilefish](blueline_tilefish.md) | medium | weak |  |  | #180 |
+| Reef / bottom | [Blueline tilefish](blueline_tilefish.md) | medium | weak |  |  |  |
 | Reef / bottom | [Bluestriped grunt](bluestriped_grunt.md) | low | moderate |  |  |  |
 | Reef / bottom | [Cubera snapper](cubera_snapper.md) | low | weak |  |  | #33 |
 | Reef / bottom | [French grunt](french_grunt.md) | low | weak |  |  |  |
 | Reef / bottom | [Gag grouper](gag.md) | medium | strong |  |  | #33, #75 |
 | Reef / bottom | [Golden tilefish](golden_tilefish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Goliath grouper](goliath_grouper.md) | low | strong |  |  |  |
-| Reef / bottom | [Gray (mangrove) snapper](gray_snapper.md) | low | moderate | yes |  | #180 |
-| Reef / bottom | [Gray triggerfish](gray_triggerfish.md) | low | moderate |  |  | #180, #33 |
-| Reef / bottom | [Graysby](graysby.md) | low | weak |  |  | #180 |
+| Reef / bottom | [Gray (mangrove) snapper](gray_snapper.md) | low | moderate | yes |  |  |
+| Reef / bottom | [Gray triggerfish](gray_triggerfish.md) | low | moderate |  |  | #33 |
+| Reef / bottom | [Graysby](graysby.md) | low | weak |  |  |  |
 | Reef / bottom | [Greater amberjack](greater_amberjack.md) | medium | moderate |  |  | #33 |
 | Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  |  |
-| Reef / bottom | [Jolthead porgy](jolthead_porgy.md) | low | limited |  |  | #180 |
+| Reef / bottom | [Jolthead porgy](jolthead_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Knobbed porgy](knobbed_porgy.md) | low | limited |  |  |  |
-| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #180, #75 |
+| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #75 |
 | Reef / bottom | [Lionfish (invasive)](lionfish.md) | medium | moderate |  |  |  |
-| Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #180, #33 |
+| Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Queen snapper](queen_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Queen triggerfish](queen_triggerfish.md) | low | weak |  |  |  |
-| Reef / bottom | [Red grouper](red_grouper.md) | medium | moderate |  |  | #180 |
+| Reef / bottom | [Red grouper](red_grouper.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Red hind](red_hind.md) | low | weak |  |  |  |
-| Reef / bottom | [Red porgy](red_porgy.md) | low | moderate |  |  | #180 |
+| Reef / bottom | [Red porgy](red_porgy.md) | low | moderate |  |  |  |
 | Reef / bottom | [Red snapper](red_snapper.md) | medium | strong |  |  | #22, #33 |
 | Reef / bottom | [Rock hind](rock_hind.md) | low | weak |  |  |  |
-| Reef / bottom | [Sand perch](sand_perch.md) | low | limited |  |  | #180 |
+| Reef / bottom | [Sand perch](sand_perch.md) | low | limited |  |  |  |
 | Reef / bottom | [Scamp](scamp.md) | low | moderate |  |  | #22, #33 |
 | Reef / bottom | [Schoolmaster](schoolmaster.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Silk snapper](silk_snapper.md) | low | weak |  |  |  |
@@ -110,12 +110,12 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Spottail pinfish](spottail_pinfish.md) | low | limited |  |  |  |
 | Reef / bottom | [Tomtate](tomtate.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Vermilion snapper (beeliner)](vermilion_snapper.md) | medium | moderate |  |  | #33 |
-| Reef / bottom | [White grunt](white_grunt.md) | low | moderate |  |  | #180, #33 |
-| Reef / bottom | [White margate](margate.md) | low | weak |  |  | #180 |
-| Reef / bottom | [Whitebone porgy](whitebone_porgy.md) | low | limited |  |  | #180 |
-| Reef / bottom | [Yellowedge grouper](yellowedge_grouper.md) | low | weak |  |  | #180 |
+| Reef / bottom | [White grunt](white_grunt.md) | low | moderate |  |  | #33 |
+| Reef / bottom | [White margate](margate.md) | low | weak |  |  |  |
+| Reef / bottom | [Whitebone porgy](whitebone_porgy.md) | low | limited |  |  |  |
+| Reef / bottom | [Yellowedge grouper](yellowedge_grouper.md) | low | weak |  |  |  |
 | Reef / bottom | [Yellowfin grouper](yellowfin_grouper.md) | low | weak |  |  |  |
-| Reef / bottom | [Yellowtail snapper](yellowtail_snapper.md) | medium | weak |  |  | #180, #gaps-2026-12-21 |
+| Reef / bottom | [Yellowtail snapper](yellowtail_snapper.md) | medium | weak |  |  | #gaps-2026-12-21 |
 | Inshore and flats | [Atlantic croaker](atlantic_croaker.md) | low | weak |  |  |  |
 | Inshore and flats | [Black drum](black_drum.md) | medium | moderate | yes |  |  |
 | Inshore and flats | [Bonefish](bonefish.md) | low | weak | yes |  |  |
