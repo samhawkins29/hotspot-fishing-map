@@ -6368,6 +6368,70 @@
    "read": "yes",
    "area": "florida"
   },
+  "swbb_crystal_river": {
+   "title": "Sport Fishing: Crystal River saltwater fishing (Capts. Clay Shidler, Zack Hoffman, Don Chancey, G.T. Cox, Dan Clymer)",
+   "url": "https://www.sportfishingmag.com/?p=45285",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page summary Dec 29, 2026, the lines used read as quotes."
+  },
+  "swbb_cedar_key": {
+   "title": "Sport Fishing: Cedar Key inshore fishing (Chris Woodward)",
+   "url": "https://www.sportfishingmag.com/?p=47632",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page summary Dec 29, 2026, the lines used read as quotes."
+  },
+  "swbb_st_marks": {
+   "title": "Sport Fishing: Florida's Forgotten Coast (Leif Lundquist, St. Marks)",
+   "url": "https://www.sportfishingmag.com/?p=61960",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page summary Dec 29, 2026, the lines used read as quotes."
+  },
+  "swbb_snappers": {
+   "title": "Florida Sportsman: snapper species offshore (Capts. Dylan Hubbard and Clay Shidler)",
+   "url": "https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page summary Dec 29, 2026, the lines used read as quotes."
+  },
+  "swbb_black_drum": {
+   "title": "Florida Sportsman: black drum at the Tampa Bay bridges (Capt. Eli Rico, Brent Schirmer)",
+   "url": "https://www.floridasportsman.com/editorial/fishing-black-drum/470821",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page summary Dec 29, 2026, the lines used read as quotes."
+  },
+  "swbb_steps": {
+   "title": "Marlin: billfishing along Florida's west coast (Sam White)",
+   "url": "https://www.marlinmag.com/?p=41628",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page summary Dec 29, 2026, the lines used read as quotes."
+  },
+  "swbb_hubbards": {
+   "title": "Hubbard's Marina fishing report, April 19, 2026 (Capt. Dylan Hubbard)",
+   "url": "https://hubbardsmarina.com/?p=21371",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page summary Dec 29, 2026, the lines used read as quotes."
+  },
+  "swbb_branch": {
+   "title": "Flats Class: shallow gag off Crystal River with Capt. Brandon Branch (video)",
+   "url": "https://www.youtube.com/watch?v=j86RF_EfbvY",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Captions read in full Dec 29, 2026."
+  },
   "pan_gdo_slow_wahoo": {
    "title": "Great Days Outdoors: Northwest Florida Fishing Report Special: Slow Trolling Wahoo For Any Boat",
    "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-special-slow-trolling-wahoo-for-any-boat/",

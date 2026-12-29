@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 178 (every Florida city has at least four) |
-| Sources | 329, each with a link (132 YouTube videos) |
-| Tips | 1477 (620 pass the zero-trust grade) |
+| Experts | 198 (every Florida city has at least four) |
+| Sources | 353, each with a link (145 YouTube videos) |
+| Tips | 1527 (657 pass the zero-trust grade) |
 
 Main groups:
 
@@ -58,6 +58,8 @@ Art Sapp, Ray Rosher and Nathan Stuart, Frank Vining, Clayton Kirby and others. 
 [expert-tips-research/2026-12-24-podcast-winners.md](expert-tips-research/2026-12-24-podcast-winners.md).
 On Dec 29 `tools/destin_tips_2026_12/` added Destin and the rest of the Panhandle: 148 captain tips here and 16 writer and shop tips in `data/community-tips.json`, 69 card lines and 12 slow-bite lines, every tip checked on its page a second time
 by another reader ([notes](expert-tips-research/2026-12-29-destin.md)).
+On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips (37 pass) from 20 captains new to the library, 52 card lines and 4 slow-bite lines
+([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.

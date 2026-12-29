@@ -29,6 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Nov-Feb. SW: Best in Nov-Feb: anglers caught them on 1.1% of trips in bays and rivers, against 0.6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Feb-Mar: Peak spawning, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 - Jan, Nov: Spawning season, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 - Dec. NE: A club column fishes fresh shrimp, clams or crab on the bottom. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
@@ -41,7 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Dec. NE: Best in Nov-Dec: anglers caught them on 9% of trips in bays and rivers, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Jan. PAN: January surf drum: deep pockets between the first and second bars, at midday. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
-- **Still missing:** NE Apr, Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep, Dec; BIGBEND Apr-Sep, Dec; PAN Apr-Oct.
+- **Still missing:** NE Apr, Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep; BIGBEND Apr-Sep, Dec; PAN Apr-Oct.
 
 ### Spawning
 
@@ -85,6 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Tampa Bay bridges: the down-current side of the pilings, with half a live blue crab or a dark 3-4 in shad tail. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
 - May. NE: Half a large blue crab on a 6/0 to 8/0 circle hook, with 12 oz of lead or more if the current needs it. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) A)
 - Dec. NE: Fresh shrimp, cut clam or blue crab on the bottom in December. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
 - Oct. SW: A third of a blue crab, or a large shrimp on a 1/2 oz jig. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)

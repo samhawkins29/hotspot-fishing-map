@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jun-Jul. BIGBEND: Best in Jun-Jul: anglers caught them on 3% of boat trips in the open Gulf, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug. SW, BIGBEND, PAN: Most Gulf lane snapper are landed now. ([Gulf Council](https://gulfcouncil.org/wp-content/uploads/B-6a-Catch-Limit-Modifications-for-GOM-Lane-Snapper.pdf) A)
 - Apr, Sep. NE, ECF: Reefs of 60-90 ft: survey traps caught few deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. KEYS: Survey divers saw one of 8 in or more on 8-9% of dives past 60 ft and 2-3% shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
@@ -67,6 +68,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- BIGBEND: Trout tackle: a 2 oz sinker sliding down to a circle hook, on light braid. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- SW: From about 60 ft: a live shrimp or a small piece of threadfin. When they get picky, use a smaller bait and a lighter leader. ([Capt. Dylan Hubbard](https://hubbardsmarina.com/?p=21371) C; [Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C; [Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - ECF: Small 20-60 g jigs on light spinning tackle in 70-100 ft. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
 - Small hooks over patch reefs and hard bottom, often in the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
@@ -77,6 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
+- SW: Farther out, in 120-200 ft. ([Capt. Dylan Hubbard](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SE: Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - KEYS: Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - ECF: Fish past 3 miles: kept ones averaged 11.1 inches to the fork there, against 8.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)

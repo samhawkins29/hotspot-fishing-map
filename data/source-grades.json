@@ -3653,6 +3653,38 @@
    "grade": "A",
    "score": 80
   },
+  "swbb_crystal_river": {
+   "grade": "C",
+   "score": 55
+  },
+  "swbb_cedar_key": {
+   "grade": "C",
+   "score": 55
+  },
+  "swbb_st_marks": {
+   "grade": "C",
+   "score": 55
+  },
+  "swbb_snappers": {
+   "grade": "C",
+   "score": 55
+  },
+  "swbb_black_drum": {
+   "grade": "C",
+   "score": 55
+  },
+  "swbb_steps": {
+   "grade": "C",
+   "score": 55
+  },
+  "swbb_hubbards": {
+   "grade": "C",
+   "score": 55
+  },
+  "swbb_branch": {
+   "grade": "C",
+   "score": 55
+  },
   "pan_gdo_slow_wahoo": {
    "grade": "C",
    "score": 55
@@ -3982,7 +4014,7 @@
   },
   "yellowfin_tuna": {
    "sst": 0,
-   "depth": 0.9,
+   "depth": 1.0,
    "structure": 0,
    "front": 0.95,
    "chlorophyll": 0,

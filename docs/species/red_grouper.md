@@ -18,6 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 70-300 ft, found in 20-450 ft; NE best in 90-220 ft, found in 40-400 ft; ECF best in 90-220 ft, found in 40-400 ft; SW best in 65-150 ft, found in 20-450 ft; BIGBEND best in 65-230 ft, found in 20-450 ft; PAN best in 65-230 ft, found in 20-450 ft. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A; [Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [NOAA](https://www.fisheries.noaa.gov/inport/item/29562) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A)
 - Tip, Jun. ECF: 420 g jig in 250 ft for more bottom time. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
+- Tip, SW: Red grouper off Fort Myers: from 95-110 ft. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
 - Tip, May. PAN: Scamp from about 170 ft out; red grouper around 100 ft or less. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
 - Tip, Mar-Apr. PAN: Spring grouper: keep the bait 5 to 6 ft or less off the bottom. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 
@@ -76,13 +77,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Cut ladyfish chunks (3 in), Squid, Live pinfish. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, SW: Cut threadfin herring with tail removed. ([Alex Applefield](https://www.youtube.com/watch?v=ErqDBcOZalE) B)
 - Tip, Jan. PAN: January red grouper: dead bait is fine, often better than lively bait. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
-- Tip, SW: Cut threadfin herring with tail removed. ([Alex Applefield](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
 
 ### How to fish it
 
+- BIGBEND: Limestone in 50-60 ft, about 34 miles off Crystal River, with a heavy bucktail and a big soft plastic. ([Sport Fishing](https://www.sportfishingmag.com/?p=45285) C)
 - SW: A knocker rig (sinker sliding down to the hook) with 60 lb leader, 3-4 oz and a 7/0 circle hook, two crews say. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) B; [Alex Applefield](https://www.youtube.com/watch?v=ErqDBcOZalE) B)
-- SW: In 90 ft and deeper, 6-8 oz keeps the line straight down. Leave slack for a live bait, then reel on the thump. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [George (Reel Time Florida Sportsman)](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
+- SW: In 90 ft and deeper, 6-8 oz keeps the line straight down. Leave slack for a live bait, then reel on the thump. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A; [George (Reel Time Florida Sportsman)](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
 - BIGBEND: Frozen squid on a circle hook with a sliding sinker. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
 - ECF: Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) B)
 - KEYS: Around patch reefs, troll two big deep-diving plugs at 5 knots in 26-35 ft, along the edges and not over the top. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)

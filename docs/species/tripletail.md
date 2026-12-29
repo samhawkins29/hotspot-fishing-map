@@ -29,14 +29,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- May-Oct. BIGBEND: Late spring to the middle of fall, for as long as the water stays warm. ([Sport Fishing](https://www.sportfishingmag.com/?p=47632) C; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Oct-Dec. SW: Best in Oct-Dec: anglers caught them on 2% of boat trips in the open Gulf, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - May-Sep. PAN: Nearly all are caught now. Bay anglers got them on 7 of 1,000 trips in these months and almost none in the others. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, SW: Switch to markers for tripletail. ([Randall Shaw](https://www.youtube.com/watch?v=EmtPHCmeaQU) C)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Tip, Dec-Feb. ECF: Canaveral tripletail in winter, on white shrimp. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Tip, Dec-Feb. ECF: Bight tripletail Dec-Feb at 68-70 F; hits at 6-12 ft. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
-- **Still missing:** NE Dec-Feb; ECF Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Dec-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
+- Tip, Mar-Jun, Oct, Dec. SW: Sarasota tripletail: March to June, October and December. ([Capt. Rick Grassett](https://www.visitsarasota.com/article/monthly-fishing-reports-sarasota-area) C)
+- **Still missing:** NE Dec-Feb; ECF Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Jan-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
 
 ### Spawning
 
@@ -58,6 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct-Dec. SW: Idle along the crab trap buoys, from a quarter mile to a mile off the beach. Calm days suit small boats. ([Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) B)
 - Anything floating: buoys, channel markers and debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - A captain picks the buoys with the most growth and bait. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Apr-Oct. PAN: Around Apalachicola Bay: buoys, bridge pilings and crab trap floats. Come in quietly from upwind. ([Sport Fishing](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
@@ -75,11 +80,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- BIGBEND: Cast a shrimp under a cork just past the marker or buoy, then reel it back slowly with a small pop. ([Sport Fishing](https://www.sportfishingmag.com/?p=47632) C)
+- SW: See one? Don't stop. Go past, circle back and coast up. Then float a live shrimp past it with no weight, starting with long casts. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=XwSnV40HsgQ) B; [Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) C)
 - Sep-Oct. NE: Shrimp, or a mud minnow when they won't take shrimp, at the buoys off Mayport and in the St. Johns River. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: Live shrimp or a plastic shrimp under a cork, by crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - ECF: Drop live shrimp by buoys that hold bait. The dirtier the buoy, the better. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - SE: Drop a small bait right in front of one by floating debris and set the hook hard. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- If it's slow: SW: Buoys near the beach get fished hard. Try the ones farther out. ([Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) B)
 - If it's slow: ECF: It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
+- Tip, ECF: Put the bait right in a tripletail's face. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Tip, Dec-Feb. ECF: Two laps per buoy; reel 3 ft, pause, tap. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 - Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
@@ -185,11 +194,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.7 | 0.6 | 0.7 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.7 | 0.8 | 0.8 |
 | SE | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 |
 | KEYS | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 |
-| SW | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 |
-| BIGBEND | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.1 | 0.1 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.1 | 0.1 |
 
-NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 5/12 months; SW: peak none; shown 5/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 5/12 months; SW: peak none; shown 6/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.8, front 0, chlorophyll 0, slope 0.
 
@@ -232,6 +241,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 1
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 105 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Dec 0.3 -> 0.5; BIGBEND Nov 0.1 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

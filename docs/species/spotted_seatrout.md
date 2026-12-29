@@ -45,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. PAN: Best in May-Jun: anglers caught them on 18% of trips in bays and rivers, against 12% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
 - Tip: Midday trout: potholes and the deeper edges of the grass. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
-- Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
 - Tip, Dec-Feb. PAN: Winter trout around Panama City: best in January and February. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - **Still missing:** NE Jan-May, Jul-Oct; ECF Mar-Jun, Dec; SE all year; KEYS Nov-Feb; SW Jan-Feb; BIGBEND May-Nov; PAN Jul-Apr.
@@ -99,7 +99,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun. NE: Topwater at first light around docks. An hour after sunrise, go lower with a jerkbait or soft plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) B; [Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
 - Jan-Feb. ECF: In cold water, work a plastic shrimp or small jig slowly along the bottom. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
 - Nov-Dec. SW: Live shrimp under a popping cork over grass in 2-4 ft as the water cools. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-- Sep-Nov. BIGBEND: A jig and soft plastic 18-24 in under a popping cork, over broken bottom in 3-5 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Sep-Nov. BIGBEND: A jig and soft plastic 18-24 in under a popping cork, over broken bottom in 3-5 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) A)
 - SW: Over grass 5-10 ft deep, put 4 or 5 ft of leader under a popping cork. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=bx6TUSxftuA) C)
 - Jun-Jul. NE: From the beach on calm west-wind mornings: live shrimp under a slip float, just behind the breakers. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - Dec-Feb. PAN: A light drop shot: 1/4 oz weight on an 18 in tag, 1/0 hook, live shrimp. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
@@ -121,6 +121,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
+- Feb-Apr. BIGBEND: February to April, in 2-6 ft. Pop the cork, then wait 3 to 5 seconds before the next pop. ([Capt. Don Chancey](https://www.sportfishingmag.com/?p=45285) C; [Sport Fishing](https://www.sportfishingmag.com/?p=45285) C)
 - ECF: First light, sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) C)
 - Oct-Nov. SW: Deeper channels, to 10 ft, held fish near the top of the slot. Reel a hooked one slowly: others follow it. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Right after first light, in inches of water along the shoreline. Stay quiet and cast far. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) C)

@@ -81,6 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Wrecks from about 90 ft off Fort Myers: a live blue runner or a big tomtate. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
 - Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Sep-Oct. ECF: Big bucktails or live bait in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
 - May-Jun. SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
@@ -95,7 +96,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- Mar-May. SE: March to May, a captain says, when they gather on deep wrecks to spawn. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) B)
+- Mar-May. SE: March to May, a captain says, when they gather on deep wrecks to spawn. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) A)
 
 ### Bigger fish
 

@@ -17,7 +17,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 600-6000 ft, found in 300-25000 ft; ECF best in 2000-6000 ft, found in 1000-25000 ft; PAN best in 2000-9000 ft, found in 1000-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+- The app: best in 600-6000 ft, found in 300-25000 ft; ECF best in 2000-6000 ft, found in 1000-25000 ft; PAN best in 2000-9000 ft, found in 1000-25000 ft; SW best in 2500-11000 ft, found in 1500-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A; [Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 ### Water temperature
 
@@ -35,7 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Nov. SW: Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - all year. PAN: Here all year past 2,000 ft. Longline boats had one on 9 of 10 sets there in January and February, and on 1 or 2 of 10 inside 1,500 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Nov. PAN: Some years they also come within sight of the beach. In November 2026 a boat near Pensacola got one of about 117 lb in under 50 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
-- **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year.
+- **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year; SW Dec-Jul.
 
 ### Spawning
 
@@ -58,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- SW: The Steps, about 120 miles southwest of Tampa Bay, where the bottom falls from 850 ft to more than 10,000 in 8 miles. ([Marlin](https://www.marlinmag.com/?p=41628) C)
 - Deep water off the shelf. In the Gulf they are widely spread and hard to predict from the surface. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
 - Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
 - PAN: The deep rigs: Petronius, Marlin, Ram Powell and Horn Mountain are the closest. They are 70 to 95 nautical miles from Pensacola Pass, farther from Destin. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A; [NOAA](https://encdirect.noaa.gov/) A)
@@ -168,6 +169,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Depth ft (min / core / max) | 300 / 600-6000 / 25000; confidence low |
 | Depth in ECF | 1000 / 2000-6000 / 25000 |
 | Depth in PAN | 1000 / 2000-9000 / 25000 |
+| Depth in SW | 1500 / 2500-11000 / 25000 |
 | Water temp °F (min / best / max) | 68 / 75.2-84.2 / 87.8; cold kill -; confidence low |
 | Water temp in PAN °F | 63 / 68-84.2 / 87.8 |
 | Deep oil and gas rigs | up to +10% within 3 nm (PAN) |
@@ -184,7 +186,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| occasional | occasional | occasional | occasional | hidden (rare) | hidden (rare) | occasional |
+| occasional | occasional | occasional | occasional | occasional | hidden (rare) | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -194,13 +196,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 
-NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
+NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak none; shown 12/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0, front 0.95, chlorophyll 0, slope 0.9.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0, front 0.95, chlorophyll 0, slope 0.9.
 
 ### What the card says (why)
 
@@ -235,6 +237,7 @@ NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak non
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.25, 'front': 0.3, 'chl': 0.1, 'depth': 0.25, 'slope': 0.1, 'struct': 0}; depth {'min': 600, 'opt_min': 1000, 'opt_max': 20000, 'max': 25000} -> {'min': 300, 'opt_min': 600, 'opt_max': 6000, 'max': 25000}; slope set; front floor 0.35
 - 2026-12-25 [#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136) **(PR open, not live yet)**: ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW now shown as Uncommon here, Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Apr 0.3 -> 0.4, May 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.5, Sep 0.3 -> 0.5, Oct 0.3 -> 0.5, Nov 0.3 -> 0.5, Dec 0.3 -> 0.5, depth 1500-25000 ft, best 2500-11000. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle: season 0.3-0.6 -> 0.65 in every month, depth best from 2,000 ft (from 1,000), surface water best from 68°F, up to +10% beside deep rigs, and the area now reaches west to the rigs (more_boxes). Why: longline sets 1999-2005, held back: a yellowfin on 74% of sets in colored water in December to February against 7% in blank water. Turns back the December 18 cut (0.6 -> 0.3), which was made because the color covered so much deep Gulf.
 
 ## Where the data lives
