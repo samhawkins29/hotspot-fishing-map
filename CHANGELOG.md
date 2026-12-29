@@ -48,6 +48,12 @@ Move each one into its date below, with the merge time, when it merges.
   a second reader who found ten faults, all fixed (the worst: "No storm warnings" during a gale or hurricane warning),
   phone, upright and sideways tablet, large text. `dev/radar-check.mjs`, `dev/warnings-check.mjs`, `dev/depthband-check.mjs`. Not tested: a real phone or tablet, or on the water.
 
+### 6:22 PM — Man overboard: nothing covers the instructions ([#205](https://github.com/samhawkins29/hotspot-fishing-map/pull/205))
+
+- **What:** small messages, like the East Pass caution after you pick Destin or "Link copied", stay hidden while the Man overboard or anchor alarm banner is up.
+- **Why:** they were drawn on top of the banner for 4 seconds or more, right when you need to read what to do. Found by a second reader on Dec 29.
+- **Tested:** `dev/safety-check.mjs` on five screen sizes. It failed on all five before the fix. Not tested: a real tablet.
+
 ### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 
 - **What:** three faults fixed. **Can I keep it?** now goes by where you are, or the place you leave from, before the middle of the map. It says which water it used and has a button for the other one.
