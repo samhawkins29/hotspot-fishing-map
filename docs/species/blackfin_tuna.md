@@ -44,7 +44,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- Tip, Dec-Feb. LA: Blackfin behind the shrimp boats. ([Capt. Trampus Wagoner](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Tip, Nov-Dec. PAN: November blackfin close to the beach: 35-60 ft, Pensacola to Navarre. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Tip, Dec. PAN: December tuna: flying fish and bonita matter more than perfect blue water. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
 - **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Aug, Nov-May; BIGBEND all year; PAN Dec-Jun.
 
@@ -72,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
 - Nov-Dec. PAN: A fall run close to the beach: 35-60 ft from Pensacola to Navarre, many of 20 to 30 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Dec-Feb. LA: Around shrimp boats off Grand Isle, 10 to 20 lb fish. A bigger yellowfin shows up now and then. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 
 ## How to catch it
 

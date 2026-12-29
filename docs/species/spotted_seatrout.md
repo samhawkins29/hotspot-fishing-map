@@ -47,6 +47,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
 - Tip: Midday trout: potholes and the deeper edges of the grass. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
+- Tip, TX: Fish drop off with the tide and come back with it. ([Capt. Joey Farah](https://www.sportfishingmag.com/travel/texas-a-wide-variety-of-target-fish/) C)
+- Tip, Dec. LA: North wind pulls the water out: go deeper. ([Capt. Nick Rando](https://www.louisianasportsman.com/fishing/inshore-fishing/fish-in-a-barrel-top-cold-water-tactics-for-delacroix-trout-and-redfish/) C)
+- Tip, Jan. TX: Drift muddy streaks in 5 to 6 ft. ([James Plaag](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
 - Tip, Dec-Feb. PAN: Winter trout around Panama City: best in January and February. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - **Still missing:** NE Jan-May, Jul-Oct; ECF Mar-Jun, Dec; SE all year; KEYS Nov-Feb; SW Jan-Feb; BIGBEND May-Nov; PAN Jul-Apr.
@@ -79,6 +82,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. PAN: Deep bayous over sand and mud. In February, 4-6 ft over dark, soft mud out of the wind. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) C)
 - Mar. PAN: Deeper bayous around Destin, 5-8 ft. Free-line a tail-hooked live shrimp on 12 lb leader. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 - Jun-Aug. PAN: Grass flats in 4-6 ft in early summer. In August 2-5 ft of grass, points and creek mouths, and about 12 ft down for some big ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C; [Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
+- Dec. AL: 6-15 ft around the Causeway and up in the Delta. Use a 3/8 oz jighead on the deeper ledges. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
+- Sep. MS: Gulf side of Cat Island in 5-6 ft, just off the beach. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/inshore-fishing/mississippis-gulf-coast/) C)
+- Jan. TX: Upper Laguna Madre below 55°F: channel edges over mud. Lower Laguna Madre: grass with sandy potholes. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
 
 ## How to catch it
 
@@ -110,11 +116,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Jul. NE: From the beach on calm west-wind mornings: live shrimp under a slip float, just behind the breakers. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - Dec-Feb. PAN: A light drop shot: 1/4 oz weight on an 18 in tag, 1/0 hook, live shrimp. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - PAN: Drift Choctawhatchee Bay grass with the motor off and let 2 in live menhaden swim free. Aim for holes and points in the grass. ([Night Hawk Publications](https://www.nighthawkpublications.com/journal/journal140-1.htm) C)
+- Dec-Feb. LA: A shrimp left on the bottom, moved about an inch every 5 to 10 seconds. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
+- Jul. AL: Light current: free-line a live croaker. Stronger current: a live shrimp under a slip cork. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
+- Jun. MS: Ship Island rock piles and wrecks: a live croaker on a Carolina rig with 3 ft of leader. ([Mississippi Sportsman](https://mississippisportsman.com/fishing/offshore-fishing/snapper/how-to-catch-big-red-snapper/) C)
 - If it's slow: Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
 - If it's slow: ECF: Leave the flat for a sharp drop by a creek mouth, best with oysters, on the falling tide. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C)
 - If it's slow: PAN: Clear, shallow water and spooky fish? Go to 12 lb leader and a 2 in shrimp lure. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- If it's slow: AL: Good spot slowed down? Rest it 15 minutes or more, then go back. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/) C)
+- If it's slow: TX: No fish on this reef? Hop to the next shell with mullet on it. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/non-current/bink-grimes/five-locales-fish-when-winter-turns-cold) C)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
+- Tip, Dec-Feb. LA: Cold trout: move the bait an inch, then wait. ([Capt. Trampus Wagoner](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Tip, Jun. PAN: June trout: falling tide near sunset, topwater past the mullet and back through. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C)
 - Winter: deep creek bends, holes and creek mouths (4-7 ft, deeper in hard cold); slow down. Spring: big trout on spartina edges and oyster bars at a sunrise high tide. Summer: lighted docks at night, shrimp under a float. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
@@ -124,6 +136,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Often on an incoming tide, when it feeds in the shallows. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
 - SW: At a Tampa Bay spawning site, tagged trout came to spawn more often near the full moon. ([Lowerre 2013](https://consensus.app/papers/details/w:f43fb33e-1585-4f4e-90ac-24e2f6090f4a/) A)
 - May-Jun. PAN: First and last light in 0-3 ft, then 3-5 ft as it warms up. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-22-28-2026/) C)
+- Dec-Feb. LA: They won't bite much until the water moves. The bite may last a steady hour, then stop. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
+- Jan. TX: Midday on. The afternoon sun warms the shallows, a Port O'Connor guide says. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
 - Tip, Jun. PAN: June trout: falling tide near sunset, topwater past the mullet and back through. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C)
 
 ### Bigger fish
