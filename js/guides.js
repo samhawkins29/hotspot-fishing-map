@@ -12,7 +12,7 @@ import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
 import { loadPremium, buildView } from './rig-premium.js';
 import { bookRigSized } from './tripprep-engine.js';
-import { pickedInlet } from './inlets.js';
+import { INLETS, pickedInlet } from './inlets.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **bold** is the only markup allowed in guide text (escaped first, so data can't inject HTML)
@@ -135,10 +135,12 @@ function blockHTML(b, ctx) {
 }
 function pickHTML(pk, ctx) {
   const key = pk.key || 'pick';
-  const cur = ctx.picks?.[key] ?? defaultPick(key, pk.options);
-  const opt = pk.options.find((o) => o.id === cur) || pk.options[0];
+  // a port shows up once one of its inlets is on our map (Alabama to Texas are written and waiting)
+  const options = key === 'port' ? pk.options.filter((o) => !o.near || o.near.some((n) => INLETS.some((i) => i.id === n))) : pk.options;
+  const cur = ctx.picks?.[key] ?? defaultPick(key, options);
+  const opt = options.find((o) => o.id === cur) || options[0];
   return `<div class="gd-pick"><label class="gd-pick-lbl">${txt(pk.label)}
-      <select class="gd-select" data-gd-pick="${esc(key)}">${pk.options.map((o) => `<option value="${esc(o.id)}"${o.id === opt?.id ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>
+      <select class="gd-select" data-gd-pick="${esc(key)}">${options.map((o) => `<option value="${esc(o.id)}"${o.id === opt?.id ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>
     <div class="gd-pick-body">${opt ? blocksHTML(opt.blocks, ctx) : ''}</div></div>`;
 }
 

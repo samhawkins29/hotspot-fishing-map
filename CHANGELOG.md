@@ -13,13 +13,33 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 3:45 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
+### 3:53 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
 
 - **What, Plan my trip:** step 1 shows where, when, what kind of trip and your fish. Everything else is one line that says what is inside: Add other fish, Focus on, Your box, Fish we left out, My boat. My day keeps the go / no-go call, who issued the forecast and when, and your stops in view; Miles and Save this trip are now one line each, and "See the stops on the map" sits right under the stops. Get ready folds the pack list. A fish you picked has an ✕ to take it off.
 - **What, elsewhere:** Focus on is one line above the list in Fish to target now, so the ranking shows sooner. Guides has two to start with, then By fish, By area and Ways to fish. Fishing rules moved up in Tools, next to Fish on!. Fishing piers no longer shows two arrows on top of each other.
 - **Not changed:** nothing was taken out. Warnings, closures, a Stay in or Think twice call, and a day too long for your boat's range stay in view.
 - **Why:** Samuel (Dec 29, voice): check the menus after everything added that day, make them user friendly, make sure things open, close and can be hidden, "not overload people".
 - **Tested:** the new `dev/folds-check.mjs` opened and shut every menu, sheet and fold at phone, upright tablet and laptop size. On a phone, step 1 went from 3.4 screens to 1.8, My day from 4.1 to 3.3, Get ready from 2.6 to 1.6, Guides from 2.5 to 1. Not tested: a real phone or tablet, a moving boat.
+
+### 3:38 PM — Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
+
+- **What:** 6,528 new places west of Pensacola on the reef and wreck dots: public reefs, wrecks, 1,092 standing oil and gas rigs, old rigs left as reefs, and natural reef where NOAA cameras saw reef fish. Tap one for what it is, how deep, and who
+  says so. Search finds them from anywhere, and they are saved for offline. Places in the Flower Garden Banks sanctuary and the no-anchor coral areas say so on the card. The nine deep rigs off the Panhandle now say they were still standing on
+  the government's list of Dec 1, 2026.
+- **Why:** Samuel (Dec 29, voice): "We need to look for offshore reefs in Mississippi and Alabama now. And Louisiana. We need to add those three states to our app." Texas was added a minute later.
+- **Good to know:** no fish scores use these places yet, and the card says so: which fish hold there, and when, still has to be tested on real catches. The card shows nothing of Florida's there, no score, season or limit, and says to check that state's rules and NOAA's. No Florida score changed. Dots thin out down to zoom 11 there, because Alabama has 1,700 reefs
+  side by side.
+- **Not on it:** rigs in state waters (the federal list leaves them out), Louisiana reefs newer than 2022, charted snags and obstructions. The cameras stopped in 2017 and cover six fish.
+- **Tested:** `dev/gulf-places-check.mjs` in Chrome at phone and tablet size, listed depths against a separate depth map (SRTM15+), rigs against the chart. Not tested: a real tablet, or any spot on the water.
+
+### 3:34 PM — Captain advice for Alabama, Mississippi, Louisiana and Texas, ready for when the map gets there ([#202](https://github.com/samhawkins29/hotspot-fishing-map/pull/202))
+
+- **What, on the boat today:** ten more Florida captain tips show in Plan my trip, such as Capt. Adam Peeples' bonito strip and Corky Decker's cobia advice. They were in the library but only one person said so. Now a captain in another state says the same.
+- **What, waiting:** 168 tips from 69 captains and anglers from Orange Beach to South Padre, 60 fish card lines, 9 slow-bite lines, why docks, jetties and reefs hold fish in those bays, and live bait at 10 ports. None of it shows until the map covers that water. 52 of the tips pass the trust grade now.
+- **What, sharing:** each new tip records what it depends on (depth, water temperature, months, bait, structure), so it can be used in another area where those match, with credit. Tips about one place only are marked and stay there.
+- **Why:** Samuel (Dec 29, voice): add captain information for those four states, salt and brackish water only, and share how-to between areas where the conditions are the same.
+- **Good to know:** no score, season or limit changed. A limit a captain states is never recorded. Mississippi is thin and mostly from 2011 to 2017.
+- **Tested:** every page read a second time, about 60 tips corrected. A new check goes through every fish, region and month and fails if a line from those states shows in Florida; it caught one, now fixed. Not tested: a real tablet, a second reader who didn't write the tips, and how the lines look on the new states' cards.
 
 ### 3:16 PM — Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192))
 

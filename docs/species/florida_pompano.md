@@ -67,6 +67,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sandy beaches, oyster bars and grass beds, often in cloudy water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - NE: Walk the beach at low tide. Find the sloughs and run-outs, then fish those when the water comes back. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - PAN: At low tide, find a beach that drops off fast past the bar. A cut with moving water is worth an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
+- Dec. AL: Current seams in Perdido Pass on an incoming tide, when clean Gulf water comes in. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/) C)
+- Oct. MS: The surf on the Gulf side of Horn and Ship islands. ([Mississippi Sportsman](https://mississippisportsman.com/fishing/pompano-cobia-tuna-show-up/) C)
 
 ## How to catch it
 

@@ -103,6 +103,10 @@ rounded. `tools/exact_reefs_2026_12/add_exact_reefs.py` matched it to the catche
 found), the SS United States (Okaloosa County release, Nov 12, 2026) and 521 `survey_reef_camera` points, one per natural reef where a SEAMAP camera saw one of six reef fish (Gulf of Mexico Data Atlas,
 `Occurrence_of_*` layers). Madison-Swanson is left out. FWC's reef list was compared with ours the same day: nothing missing off the Panhandle.
 
+**Alabama, Mississippi, Louisiana and Texas (2026-12-29).** `data/gulf-places.json`: 6,528 places from the Alabama, Mississippi and Texas reef lists, NOAA's national reef list (Louisiana, last edited 2022),
+the BOEM platform list of Dec 1, 2026, NOAA chart wrecks and SEAMAP reef cameras. Its own file, read when the map shows that water or on a search. **Not scored**: the hot spot math never gets it.
+Method, traps and gaps: `tools/gulf_places_2026_12/README.md`.
+
 **1963 fishing grounds (2026-12-23).** `data/old-grounds.json`: 187 grounds from Moe 1963, a Florida State Board of Conservation report (sedarweb.org, SEDAR28-RD05), typed by hand
 in `tools/old_grounds_1963/`. Map layer only, not scored. **Reef fill:** `data/reef-fill.json`, points spread over the FWC reef and hard bottom map for scoring. Both: [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md).
 
@@ -122,6 +126,9 @@ and captions are blocked from the build environment (captcha). Rules for credit,
 
 **Destin (2026-12-29).** 59 pages, mostly Great Days Outdoors, Florida Sportsman and captains' own reports. Which ones, and what was left out:
 [2026-12-29-destin.md](expert-tips-research/2026-12-29-destin.md).
+
+**Alabama to Texas (2026-12-29).** 53 pages: Great Days Outdoors, Louisiana Sportsman, Mississippi Sportsman, Texas Saltwater Fishing Magazine, Salt Water Sportsman, Sport Fishing, InTheBite. The list:
+[2026-12-29-gulf-states.md](expert-tips-research/2026-12-29-gulf-states.md).
 
 ## Forum, club and store tips
 
