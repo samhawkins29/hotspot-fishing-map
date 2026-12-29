@@ -17,10 +17,11 @@ Move each one into its date below, with the merge time, when it merges.
   Just look there. It is saved for no signal once you have looked, or with a downloaded area.
 - **Fixed on the way:** the water colors had holes shaped like land in open water off Alabama (87.5 to 88.5 W), near the rigs people run to from Destin. Gone.
 - **Also fixed off Alabama:** 264 charted wrecks, obstructions and rocks between 88.1 and 88.5 W were missing from the tap card, and depths there could read too deep. Tide times on the weather card are now in the station's own time (Central in the Panhandle), not the tablet's.
-- **Not there yet:** fish scores, seasons, other states' rules, ports and ramps, and our own roads and towns. Those stay blank until they are checked.
+- **Not there yet:** fish scores, seasons, ports and ramps, and our own roads and towns. Those stay blank until they are checked.
 - **Why:** Samuel (Dec 29, voice): get "all the most up-to-date" Gulf charts and add Alabama, Mississippi and Louisiana, then Texas. NOAA's charts in the app were already current (rebuilt Dec 27); they just stopped at Florida's edge.
 - **Tested:** 1,678 NOAA chart depths left out of the build (typically half a foot off in under 100 ft), every buoy, danger and depth number against NOAA's data, `dev/west-check.mjs` at phone and tablet size and with the server off. Opening in Florida takes the same time and reads one more small file.
   A second Claude that didn't build it found five faults (a warning that could drop out, river depths too deep, the missing dangers, tide times, old dates); all are fixed and now have a check. Not tested: a real phone or tablet, real western tide and buoy files, and the new hourly and weekly jobs on GitHub, which first run after the merge. Details: [WEST](docs/WEST.md).
+
 ### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
 - **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from
