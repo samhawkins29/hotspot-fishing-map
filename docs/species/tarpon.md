@@ -75,9 +75,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Tarpon live-bait rig, Bucktail jig. Rods: Heavy spinning, Fly rod (optional). ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Tip, KEYS: Tarpon spinning outfit: 8 ft rod, 40 lb braid, 6500-8000 reel. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
 - Tip, SW: 8000 spinner, 40 lb braid, 7 ft MH. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) B)
 - Tip, Feb. KEYS: Big tarpon on 10-in soft plastics, 20-30 braid, 40-50 fluoro. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- Tip, KEYS: Tarpon spinning outfit: 8 ft rod, 40 lb braid, 6500-8000 reel. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) C)
 - Tip, KEYS: 40 lb braid casts better than 50. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
 
 ### Bait and lures
@@ -88,6 +88,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- May-Jun. BIGBEND: Cast several feet ahead of the string, let the first two swim by, and show it to the third or fourth. A 10 in soft plastic on 80 lb leader. ([Capt. Dan Clymer](https://www.sportfishingmag.com/?p=45285) C)
 - Jul-Aug. NE: Drift behind a shrimp boat while it culls its catch, with a pogy out in the scraps. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B)
 - May. KEYS: Pinfish around Key West, blue crab at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Sep. SW: Threadfin herring, live mullet or ladyfish along the beach from Boca Grande to Sanibel. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
