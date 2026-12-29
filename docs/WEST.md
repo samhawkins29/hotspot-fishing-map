@@ -8,12 +8,13 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 | West of 88.5 W now | Not yet |
 |---|---|
 | Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked |
-| Depths, depth lines, charted dangers on the tap card, shaded relief | Rules and limits of the other states |
+| Depths, depth lines, charted dangers on the tap card, shaded relief | Weather windows for ports there, since there are none to pick yet |
 | Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Ports, ramps and passes to leave from (Alabama's too) |
 | Marine forecast areas, storm outlook, buoys, tide stations | Roads and towns on land, except what NOAA's chart shows |
 | Offline: saved once you have looked there, or when a downloaded area reaches it | Red tide: our source is Florida's own, so it stops at Florida |
 
-Ports wait on purpose. Picking one starts Florida's rules and seasons, which would be wrong in Alabama or Texas water.
+The rules of each state are in the app ([FISH-RULES](FISH-RULES.md)), and so are its reefs, wrecks and rigs (`data/gulf-places.json`).
+Ports wait for season tables: picking one runs Florida's fish seasons, which nobody has checked for Alabama or Texas water.
 
 ## How it is built
 

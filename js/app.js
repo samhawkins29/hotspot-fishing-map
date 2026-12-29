@@ -716,12 +716,11 @@ async function showStructures() {
   if (!structuresData) { structuresData = d; map.getSource('structures').setData(structureDots(d)); }
   return d;
 }
-<<<<<<< HEAD
 /** Florida's depth lines and those west of it in one layer. */
 async function westLines(d) {
   const w = await fetchJSON('data/west/contours.json').catch((e) => { console.warn('western depth lines', e); });
   if (w) map.getSource('contours').setData({ type: 'FeatureCollection', features: [...d.features, ...w.features] });
-=======
+}
 // Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas (data/gulf-places.json): read once the map shows water that far west, or on the first search.
 // Dots, taps and search only: the hot spot math never gets them, because scores there are not tested yet.
 const GULF_WEST = -87.3;
@@ -733,7 +732,6 @@ function showGulfPlaces(e, asked = map.getBounds().getWest() <= GULF_WEST) {
     reefIndex = null;
     map.getSource('structures').setData(structureDots(structuresData));
   }).catch((e) => { gulfJob = null; console.warn('gulf places', e); }); // tried again the next time the map moves
->>>>>>> origin/main
 }
 async function loadData() {
   map.on('moveend', showGulfPlaces);
