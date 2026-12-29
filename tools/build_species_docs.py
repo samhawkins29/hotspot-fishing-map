@@ -100,6 +100,10 @@ def _food_web_new():
 
 
 GAPS_PR = "gaps-2026-12-21"
+ATLANTIC_PR = 183
+for _fish in ("red_drum spotted_seatrout black_drum common_snook tarpon florida_pompano spanish_mackerel bonefish permit cobia yellowtail_snapper mutton_snapper "
+              "lane_snapper crevalle_jack blackfin_tuna").split():
+    MANUAL_CHANGES.setdefault(_fish, []).append(("2026-12-29", ATLANTIC_PR, "merged", "Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change."))
 MANUAL_CHANGES.setdefault("yellowtail_snapper", []).append(("2026-12-21", GAPS_PR, "open", "Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate."))
 MANUAL_CHANGES.setdefault("black_sea_bass", []).append(("2026-12-21", GAPS_PR, "open", "Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates."))
 MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))
@@ -326,6 +330,23 @@ _NETS = {
 }
 for _sid, _txt in _NETS.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-28", 179, "merged", _txt))
+# Southwest and Big Bend round (tools/sw_bigbend_2026_12): one note per fish, from its own list of settings
+SWBB_PR = 184
+
+
+def _swbb():
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sw_bigbend_2026_12", "changes.json"), encoding="utf-8") as f:
+        changes = json.load(f)["changes"]
+    out = {}
+    for c in changes:
+        kind, area, *month = c["set"].split(".")
+        out.setdefault(c["fish"], {}).setdefault(area, []).append(
+            f"{MONTH_NAMES[int(month[0])]} {c['old']:g} -> {c['new']:g}" if kind == "season" else "now shown as Uncommon here" if kind == "tier" else f"depth {c['new']['min']}-{c['new']['max']} ft, best {c['new']['opt_min']}-{c['new']['opt_max']}")
+    return {f: "; ".join(f"{a} " + ", ".join(v) for a, v in areas.items()) for f, areas in out.items()}
+
+
+for _sid, _txt in _swbb().items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", SWBB_PR, "merged", _txt + ". Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md)."))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

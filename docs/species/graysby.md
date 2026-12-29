@@ -29,7 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Nov. KEYS: Deeper reef: survey divers saw them on 78% of dives past 60 ft and 21% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Reefs of 20-80 ft: survey divers saw them on 35-44% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Still missing:** SE Dec-Apr; KEYS Dec-Apr.
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW all year.
 
 ### Spawning
 
@@ -169,7 +169,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| hidden (rare) | hidden (rare) | occasional | common | hidden (rare) | hidden (rare) | hidden (rare) |
+| hidden (rare) | hidden (rare) | occasional | common | occasional | hidden (rare) | hidden (rare) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -179,7 +179,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0 | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 |
 | SE | 0.5 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.5 |
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 |
-| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -213,6 +213,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.59 -> 0.63; Keys 0.58 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS best depth now 60-110 ft, limits 5-300 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW now shown as Uncommon here, Jan 0.05 -> 0.4, Feb 0.05 -> 0.4, Mar 0.05 -> 0.4, Apr 0.1 -> 0.4, May 0.15 -> 0.4, Jun 0.15 -> 0.4, Jul 0.15 -> 0.4, Aug 0.15 -> 0.4, Sep 0.15 -> 0.4, Oct 0.1 -> 0.4, Nov 0.05 -> 0.4, Dec 0.05 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

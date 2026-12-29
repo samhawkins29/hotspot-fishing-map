@@ -32,6 +32,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- May-Jul. BIGBEND: Best in May-Jul: anglers caught them on 2% of boat trips in the open Gulf, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 4% of boat trips in the open Gulf, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug: Nesting. They lay eggs in the sand right beside a reef head, so fish the sand edge too. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B)
 - Jun-Jul. NE, ECF: Nesting peak off the Southeast, on flat sand and hard bottom near the shelf edge, about 160-255 ft. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 - Sep-Oct. NE: A captain rates these good trigger months. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
@@ -39,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Nov. SE: Deeper reef is better: survey divers saw one of 11 in or more on 16-20% of dives past 60 ft and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - Tip, Jun-Oct. NE: Big mangroves June-July; muttons, grouper, triggers Aug-Oct. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
-- **Still missing:** NE Nov-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS Sep-Apr; SW Sep-Apr; BIGBEND Sep-Apr; PAN Sep-Apr.
+- **Still missing:** NE Nov-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS Sep-Apr; SW Apr, Sep-Nov; BIGBEND Sep-Apr; PAN Sep-Apr.
 
 ### Spawning
 
@@ -81,6 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: A small circle hook and a neat, chewy strip of bait they can't steal. ([Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - NE: Small baits and small hooks: squid, and rigs with 2/0 to 4/0 hooks. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A; [Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - PAN: Frozen cigar minnows on the near reefs, from a forum report. Shrimp also works. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C; [Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)

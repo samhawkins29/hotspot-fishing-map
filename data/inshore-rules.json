@@ -8,7 +8,7 @@
   "seasonal": "seasonal entries apply when month (and region, if listed) match; apply in listed order, later entries override earlier ones key by key. Overrides replace only the keys given.",
   "temperature": "water temperature and regional presence come from hotspot-rules.json (sst_f and season arrays). These habitat rules add where in the estuary a fish is likely, not whether it is in the region. Coarse satellite SST is used only to decide whether the 'cold' entries should be used early or late: if local SST is below the species' cold trigger listed in cold_trigger_f, treat the month as a winter month.",
   "app_implementation": "js/inshore.js: per feature kernel = exp(-max(0, d - 150 m) / distance_scale_m) (d is between ~200 m cell centers, so the next cell counts as touching), 0 beyond max_effect_m; inside a mapped seagrass bed uses seagrass_inside. H = 0.55*best + 0.30*second + 0.15*third affinity*kernel, divided by the best possible H for that fish and month so a perfect mix scores 1. habitat = H * (0.25 + 0.75*depth trapezoid) (0.5 when chart depth unknown). score = 100 * season(region, month from hotspot-rules.json) * habitat * temperature, where temperature = 0.35 + 0.65*SST trapezoid from the nearest satellite reading within ~15 km (1 when none; 0.3 at or below the cold-kill level). Seasonal entries apply only in their listed regions; if SST is below cold_trigger_f the January entries are used.",
-  "jax_inshore_2026_12": "2026-12-19 NE Florida tune-up. New keys: species season_by_region (inshore-only season, overrides hotspot-rules season), why_by_region (card text per feature), seasonal inlet_pull {near_m, far_m, floor, why} (habitat x 1 within near_m of an inlet, fading to floor at far_m), seasonal replace_why (drop the statewide wording for that month), species sst_f_by_region {min, opt_min, opt_max, max} in \u00b0F (inshore temperature band for that region).",
+  "jax_inshore_2026_12": "2026-12-19 NE Florida tune-up. New keys: species season_by_region (inshore-only season, overrides hotspot-rules season), why_by_region (card text per feature), seasonal inlet_pull {near_m, far_m, floor, why} (habitat x 1 within near_m of an inlet, fading to floor at far_m), seasonal replace_why (drop the statewide wording for that month), species sst_f_by_region {min, opt_min, opt_max, max} in °F (inshore temperature band for that region).",
   "inshore_catch_2026_12": "2026-12-28: season_by_region for gray snapper SW, sheepshead BIGBEND and spotted seatrout NE: months where NOAA dockside interviews (2005-2025) and FWC survey nets (1996-2023) both disagree with the statewide season, the same way in every block of years. Built by tools/inshore_catch_2026_12/months.py; method in its README.md."
  },
  "features": {
@@ -320,7 +320,7 @@
      "opt_min": 55,
      "opt_max": 82.4,
      "max": 91.4,
-     "note": "Winter trout on their deep creek holes keep feeding in mid-50s water; below 50\u00b0F they go deep and slow, below about 45\u00b0F cold-stun risk (ASMFC 2025, Ellis et al. 2017, SC DNR)."
+     "note": "Winter trout on their deep creek holes keep feeding in mid-50s water; below 50°F they go deep and slow, below about 45°F cold-stun risk (ASMFC 2025, Ellis et al. 2017, SC DNR)."
     }
    },
    "why_by_region": {
@@ -657,7 +657,7 @@
      "opt_min": 55,
      "opt_max": 78.8,
      "max": 89.6,
-     "note": "Jax jetty fish are reported biting in 56-60\u00b0F January water; the bite slows in the low 50s (Florida Sportsman, one source)."
+     "note": "Jax jetty fish are reported biting in 56-60°F January water; the bite slows in the low 50s (Florida Sportsman, one source)."
     }
    },
    "why_by_region": {
@@ -1982,6 +1982,20 @@
      0.8,
      0.8,
      0.8,
+     0.3
+    ],
+    "SW": [
+     0.3,
+     0.3,
+     0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
      0.3
     ]
    },

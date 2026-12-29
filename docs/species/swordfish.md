@@ -66,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- SW: The Steps, about 120 miles southwest of Tampa Bay. One captain fishes 1,200-3,000 ft there. ([Marlin](https://www.marlinmag.com/?p=41628) C)
 - PAN: The upper slope. Off the Panhandle, longline boats did best over 900-1,500 ft and poorly past 1,800 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - SW: The upper slope at the Gulf edge, 900-1,800 ft, more than 100 miles from most ports. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - NE: Water from 1,000 to 2,600 ft, which starts about 70 nm off Mayport. Longline catch was much the same across that whole band. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)

@@ -96,6 +96,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Off Sarasota in 160-200 ft: a sardine hooked through the nose. On the bite, wind hard for 10 seconds to get it off the bottom. ([Capt. Chris Seager](https://www.youtube.com/watch?v=DmAkLSRvF6g) C)
 - PAN: A captain picks live pinfish first, and a crew uses live grunts and pinfish for the big ones. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) C; [Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - Oct-Nov. PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Dec. NE: Live bait on the bottom got a crew big snapper right away in December. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
@@ -134,8 +135,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
 - About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - Tip, Jun. ECF: Use a descending tool for out-of-season snapper. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) A)
-- Tip, ECF: Vent red snapper and send them back down. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) A)
 - Tip, SW: Vent behind the pectoral fin before release. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) A)
+- Tip, ECF: Vent red snapper and send them back down. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) A)
 - Tip, ECF: Vent big red snapper before release. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=m-mo91AcFMM) B)
 - Tip, SW: Release fast; venting needs vary by spot. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) C)
 

@@ -26,13 +26,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- May-Oct. SW: Best in May-Oct: anglers caught them on 3% of boat trips in the open Gulf, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul. ECF: A crew trolls tube lures around wrecks. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jun-Jul, Sep. ECF: Best in Jun-Jul and Sep: anglers caught them on 11% of boat trips past 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 11% of boat trips inside 3 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. SW: Best in Aug: anglers caught them on 9% of boat trips past 10 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Dec. PAN: Best now: anglers got them on 1% of offshore trips, against 0.2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS all year; SW Sep-Jul; BIGBEND all year; PAN Jan-Jul.
+- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS all year; SW Nov-Apr; BIGBEND all year; PAN Jan-Jul.
 
 ### Spawning
 
@@ -176,7 +177,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
 | SE | 0.6 | 0.6 | 0.8 | 0.8 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.7 |
 | KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 |
+| SW | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 |
 
@@ -214,6 +215,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ma
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: May 0.8 to 0.7, Nov 0.8 to 0.65, Dec 0.8 to 0.65. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Nov 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle May 0.03 -> 0.4, October 0.03 -> 0.45. Why: angler interviews, both halves of the years agree.
 
 ## Where the data lives

@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jun-Jul. BIGBEND: Best in Jun-Jul: anglers caught them on 3% of boat trips in the open Gulf, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug. SW, BIGBEND, PAN: Most Gulf lane snapper are landed now. ([Gulf Council](https://gulfcouncil.org/wp-content/uploads/B-6a-Catch-Limit-Modifications-for-GOM-Lane-Snapper.pdf) A)
 - Apr, Sep. NE, ECF: Reefs of 60-90 ft: survey traps caught few deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. KEYS: Survey divers saw one of 8 in or more on 8-9% of dives past 60 ft and 2-3% shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
@@ -52,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 - PAN: Try 85 to 130 ft. From Panama City to the Big Bend, survey cameras saw lane snapper more often from about 85 ft out, and none past 135 ft on 40 deeper sites. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-06-lane-snapper-lutjanus-synagris-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
 
@@ -67,6 +69,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- BIGBEND: Trout tackle: a 2 oz sinker sliding down to a circle hook, on light braid. ([Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- SW: From about 60 ft: a live shrimp or a small piece of threadfin. When they get picky, use a smaller bait and a lighter leader. ([Capt. Dylan Hubbard](https://hubbardsmarina.com/?p=21371) C; [Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C; [Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - ECF: Small 20-60 g jigs on light spinning tackle in 70-100 ft. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
 - Small hooks over patch reefs and hard bottom, often in the chum. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
@@ -77,6 +81,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
+- ECF: Go past the 70-90 ft reefs. A Canaveral captain gets two-pounders on deeper ones. ([Capt. Joey Spoerle](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) B; [Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- SW: Farther out, in 120-200 ft. ([Capt. Dylan Hubbard](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SE: Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - KEYS: Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - ECF: Fish past 3 miles: kept ones averaged 11.1 inches to the fork there, against 8.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -222,6 +228,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 7/12 months; SE: peak n
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.46 -> 0.51; southeast 0.49 -> 0.44, 0.70 with survey catches as before.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.55, Sep 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: May 0.5 to 0.4, Jun 0.5 to 0.4, Jul 0.5 to 0.4, Aug 0.5 to 0.4, Sep 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.
 
 ## Where the data lives

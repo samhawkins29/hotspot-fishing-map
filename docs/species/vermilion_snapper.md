@@ -33,12 +33,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Feb-Apr, Jun-Jul. SW: Best in Feb-Apr and Jun-Jul: anglers caught them on 5% of boat trips in the open Gulf, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug: Main spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B)
 - Sep. NE, ECF: The best survey month: 34% of trap sets caught them. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Apr-May. NE, ECF: From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Sep. NE: Best in Sep: anglers caught them on 35% of boat trips past 3 miles, against 19% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Jun-Aug. BIGBEND: Middle Grounds in summer: mangroves, yellowtail, vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW Sep-May; BIGBEND Sep-May; PAN Sep-May.
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW May, Sep-Jan; BIGBEND Sep-May; PAN Sep-May.
 
 ### Spawning
 
@@ -79,6 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: From about 100 ft: a small piece of squid or threadfin. ([Capt. Dylan Hubbard](https://hubbardsmarina.com/?p=21371) C)
 - NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) B)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
@@ -92,6 +95,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
+- BIGBEND: The hour before daylight, a Crystal River captain says. ([Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - PAN, BIGBEND, SW: Night was best and evening next on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
 - Evening and night: 43% of fish with food in them were caught from 6 p.m. to midnight, off South Carolina and Georgia. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
 

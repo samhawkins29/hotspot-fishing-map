@@ -9,7 +9,8 @@
    "season": [
     "safmc_dw_hapc",
     "safmc2017_dolphin",
-    "mrip"
+    "mrip",
+    "noaa_longline_log"
    ],
    "structure": [
     "farrell2014"
@@ -195,7 +196,8 @@
   },
   "yellowfin_tuna": {
    "depth": [
-    "teo_block2010"
+    "teo_block2010",
+    "noaa_longline_log"
    ],
    "front": [
     "teo_block2010",
@@ -474,7 +476,8 @@
    "season": [
     "kajiura_sicb",
     "kajiura2026",
-    "kajiura2016"
+    "kajiura2016",
+    "mrip"
    ],
    "front": [
     "kajiura2026"
@@ -625,7 +628,8 @@
   "yellowtail_snapper": {
    "depth": [
     "ncrmp",
-    "noaa_yellowtail"
+    "noaa_yellowtail",
+    "swbb_snappers"
    ],
    "structure": [
     "noaa_yellowtail"
@@ -635,6 +639,9 @@
    ],
    "forage": [
     "noaa_yellowtail"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "lane_snapper": {
@@ -1444,7 +1451,8 @@
   },
   "gulf_kingfish": {
    "season": [
-    "pan_mrip"
+    "pan_mrip",
+    "mrip"
    ]
   },
   "northern_kingfish": {
@@ -1565,7 +1573,8 @@
    ],
    "season": [
     "burton2019_graysby",
-    "bnp_creel"
+    "bnp_creel",
+    "mrip"
    ],
    "structure": [
     "fishbase_graysby",
@@ -1778,6 +1787,9 @@
    "forage": [
     "fwc_silverperch",
     "scdnr_silverperch"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "spottail_pinfish": {

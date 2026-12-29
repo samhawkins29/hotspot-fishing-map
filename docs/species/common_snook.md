@@ -32,13 +32,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Sep-Nov. SW: A captain says big ones work the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-- Dec-Feb. SW: A captain says they move farther back into the backcountry. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Dec-Feb. SW: A captain says they move farther back into the backcountry. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
 - Aug. SW: A captain fishes them at night under lights. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Aug. SE: One Stuart Inlet trip caught 35-40 on live sardines in strong tides. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Sep-Oct. BIGBEND: A captain finds them at creek mouths south of Homosassa. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Jun-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, SE: Snook stack up in Stuart estuary in summer closure. ([Capt. Mike Holliday](https://www.youtube.com/watch?v=je5d9_Lej0s) C)
+- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - **Still missing:** NE all year; ECF Nov-May; SE Sep-Jul; KEYS all year; SW Mar-Jul.
 
@@ -62,6 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- ECF: Creek mouths and culverts with water running out. Around spoil islands, the deeper water and sandy holes. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
 - Passes and mangrove edges at high tide. In cool months, canals, creeks and deep warm water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - A captain fishes creek mouths at first light and on the outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - May-Sep. SE: Along the beach they cruise the trough a few feet from the sand. Walk and look before you cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) B)
@@ -80,6 +81,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- May. ECF: Live mojarra or croaker. That is what they eat most in May, a lagoon captain says. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
+- MIAMI: Miami: live shrimp on a yellow 1/4 oz jig at Haulover Inlet while the tide moves. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
 - Aug. SE: Live sardines at the inlet on strong moving tides, in or out, a forum report says. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Jun. SW: A live threadfin on a 4/0 circle hook around nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Aug. SW: At night under lights, a 3 in soft plastic on a 3/8 oz jig. Count it down to find their depth. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
@@ -90,10 +93,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
 - If it's slow: SE: Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide. ([Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - If it's slow: SE: On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand. ([Florida](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
+- If it's slow: ECF: No current, no snook. Go to a creek mouth or culvert where water is running out. ([Game](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C)
 - Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 
 ### Best light, tide and moon
 
+- Jun-Sep. MIAMI: Miami: at night by dock lights and bridge shadow lines, best on the outgoing tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Aug. SE: Strong moving tides, in or out. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Sep-Oct. BIGBEND: First light, and the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - SE: Bridges: about 2 to 5 a.m., when boats are few. Spillways: only while the gates are open, a captain says. ([Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
@@ -273,6 +278,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, D
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: NE 0 of 3,516 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

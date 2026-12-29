@@ -61,7 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Sand, mud and silt, in salt, brackish and even river water. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
-- A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) B)
+- A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - PAN: For southern flounder go to muddy, river-fed water such as Apalachicola Bay, where survey nets had them 432 times. In the bays from Pensacola to Panama City it was 4. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 
@@ -78,7 +78,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Aug. NE: Finger mullet, mud minnows or a soft plastic at docks and creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) B)
+- BIGBEND: A live bull minnow or mud minnow on the bottom at a creek mouth, on a high tide or as it turns. Bait comes out with the water. ([Leif Lundquist](https://www.sportfishingmag.com/?p=61960) C)
+- Aug. NE: Finger mullet, mud minnows or a soft plastic at docks and creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Oct-Nov. ECF: Finger mullet on nearshore wrecks in 55-60 ft. Let it run, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B; [Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C; [Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Aug-Sep. NE: A 1/4 oz painted jighead with a small finger mullet or mud minnow. Lift it straight up and down, and set the hook once. ([Capt. Roger Bump](https://www.youtube.com/watch?v=cHhyWSyqpA4) B)
@@ -91,7 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- Aug. NE: The falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) B)
+- Aug. NE: The falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Sep-Dec. NE: After the first cold front of fall they leave the river for the inlet. Big ones go offshore in November and early December. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) A)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Sep-Nov. NE, ECF: Fall flounder wait for bait washing out on big tides. ([Dave Ferrell](https://www.youtube.com/watch?v=b-iSNsAAcNM) B)

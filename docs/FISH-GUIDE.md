@@ -19,7 +19,7 @@ Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every 
 | `why` | Why it's there: what puts it on that spot or in that area | optional `regions` |
 | `wants` | Food and shelter. Left off the card when the food web ([FOOD-WEB.md](FOOD-WEB.md)) already covers the fish | |
 | `temp` | Water temperature it is found in | |
-| `look` | What an angler should look for | optional `regions` |
+| `look` | What an angler should look for | optional `months`, `regions` |
 | `catch` | How to catch it: bait, method, depth to fish. Replaces the older unrated line on the card | optional `months`, `regions` |
 | `when` | Best time: light, tide, moon | optional `regions` |
 | `bigger` | How to find bigger ones | optional `regions` |
@@ -29,6 +29,9 @@ Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every 
 
 `src` is an id from `data/source-reviews.json`, or `tip:` plus a captain or forum tip id. Only sources and tips graded C or
 better are allowed. A tip is always worded as what a captain, club or crew says, not as fact. No size, bag or season limits.
+
+**Miami and Biscayne Bay** lie across the map's Keys and Southeast areas. A line with the region `MIAMI` shows only there, on top of the lines for the area the map puts that spot in
+(`guideRegion` in `js/fishguide.js`), so nobody in Key West or Stuart gets Biscayne Bay advice. Seasons and scores don't use it.
 
 After a change: `python3 -I tools/build_fish_guide.py` (fills in names, links and grades), then `node dev/fish-guide-check.mjs`.
 
@@ -80,4 +83,6 @@ In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` h
 - **Left alone:** fish marked "Uncommon here", fish with a closed season there (it changes who goes fishing; snook is only ever raised), swordfish and billfish (set from longline and observer records), and areas with under 150 catches in the survey, except those checked by hand.
 - **Dropped after checking:** lower summers for tomtate and vermilion snapper off east-central Florida (NOAA trap crews caught them as usual, and `dev/reef-survey-check.mjs` got worse), winter bonnethead in the Big Bend (one county, one year) and winter red drum in the Keys (one dock).
 - **Dec 25, 2026:** seven fish were then changed again in one area each, from 2005-2025 interviews, where captains' months beat the app's ([method and test](../tools/captain_tests_2026_12/README.md#the-months-changed-samuels-pick-2026-12-25)). `apply_seasons.py` applies those last.
+- **Dec 29, 2026:** months that were hidden (under 0.4) in the Southwest and Big Bend, where anglers do catch the fish, now show as slow or better: 20 fish. Yellowtail snapper, graysby and yellowfin
+  went from "not here" to "Uncommon here" in the Southwest ([list, method and what stayed hidden](../tools/sw_bigbend_2026_12/README.md)).
 - **Limit:** it shows what anglers caught, not how many fish were there. Weather, bait and what people were after all play a part.
