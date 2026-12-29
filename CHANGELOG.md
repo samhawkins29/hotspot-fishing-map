@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Fishing rules for Alabama, Mississippi, Louisiana and Texas (#PR)
+### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
 - **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from
   federal water for that fish, and counts the state you land in, from Leaving from. Off Alabama with red snapper it warns that you can't bring one through Alabama's water while its season is closed. In Florida nothing from the other states shows.
