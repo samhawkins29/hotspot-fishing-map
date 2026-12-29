@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 3:26 PM — Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
+### 3:38 PM — Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
 
 - **What:** 6,528 new places west of Pensacola on the reef and wreck dots: public reefs, wrecks, 1,092 standing oil and gas rigs, old rigs left as reefs, and natural reef where NOAA cameras saw reef fish. Tap one for what it is, how deep, and who
   says so. Search finds them from anywhere, and they are saved for offline. Places in the Flower Garden Banks sanctuary and the no-anchor coral areas say so on the card. The nine deep rigs off the Panhandle now say they were still standing on
@@ -23,6 +23,15 @@ Move each one into its date below, with the merge time, when it merges.
   side by side.
 - **Not on it:** rigs in state waters (the federal list leaves them out), Louisiana reefs newer than 2022, charted snags and obstructions. The cameras stopped in 2017 and cover six fish.
 - **Tested:** `dev/gulf-places-check.mjs` in Chrome at phone and tablet size, listed depths against a separate depth map (SRTM15+), rigs against the chart. Not tested: a real tablet, or any spot on the water.
+
+### 3:16 PM — Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192))
+
+- **What:** a new row under Man overboard, **Tools > Boat trouble**. Pick what is wrong (fire, taking on water, won't crank, quits, too hot, oil alarm, no steering, screens dead and more) and it shows one check at a time. The red bar on top says when to
+  call first and what to say on VHF 16, with your position filled in. Pick your boat and engine and the steps say where things are on it: Cobia 320 CC in detail, notes for four more boat brands and five engine brands. Also a **kit to keep aboard**
+  you can tick off, and **upkeep**. Works with no signal.
+- **Why:** Samuel (Dec 29, voice): "give people a step-by-step easy list, so they don't panic, and if they're out there they have a chance of repairing the engine themselves and getting home by themselves", with a suggested kit, help fitted to the boat and engine, and the Cobia 320 CC included.
+- **Tested:** `dev/boathelp-check.mjs`; every screen in Chrome at phone, large text, upright and sideways tablet, day, night and Sunlight; opened with the server off. A separate checker read the steps against the manuals and found 18 things to fix
+  (such as a Honda oil light that is on when the oil is good); all were fixed. Not tested: on a real boat, phone or tablet, or by a mechanic. Gaps are listed in [BOAT-HELP](docs/BOAT-HELP.md).
 
 ### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
 
