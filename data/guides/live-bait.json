@@ -3,7 +3,7 @@
  "title": "Live bait: catch it, keep it, use it",
  "icon": "🐟",
  "summary": "Where to find bait in your area this time of year, how to catch it with a sabiki or cast net, how to keep it alive, which bait for which fish, and an honest look at when live bait is worth the trouble.",
- "updated": "2026-12-20",
+ "updated": "2026-12-29",
  "basis": "Facts from the sources listed, in our own words. Items marked typical are common Florida practice not yet tied to a source.",
  "sources": {
   "weltersbach2019": {
@@ -240,6 +240,296 @@
    "title": "NOAA Coast Pilot 5 (East Pass)",
    "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C06_WEB.pdf",
    "type": "agency"
+  },
+  "gf_kings": {
+   "title": "Game & Fish: Kings of the beach (2008)",
+   "url": "https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_fl_0808_02/243855",
+   "type": "magazine"
+  },
+  "fs_stmarys": {
+   "title": "Florida Sportsman: St. Marys jetties (2024)",
+   "url": "https://www.floridasportsman.com/editorial/florida-hidden-gems-st-marys-fishing-jetties/506988",
+   "type": "magazine"
+  },
+  "fs_nassau": {
+   "title": "Florida Sportsman: Nassau Sound (2015)",
+   "url": "https://floridasportsman.com/editorial/regions_ne_050446/396594",
+   "type": "magazine"
+  },
+  "fs_ne_forum": {
+   "title": "Florida Sportsman forum members, Northeast reports (2017)",
+   "url": "https://www.floridasportsman.com/editorial/northeast-fishing-reports/400780",
+   "type": "forum"
+  },
+  "cam_kings": {
+   "title": "Coastal Angler: First Coast kings (2014)",
+   "url": "https://coastalanglermag.com/first-coast-kings/",
+   "type": "magazine"
+  },
+  "fs_backup": {
+   "title": "Florida Sportsman: Always back up your bait (2017)",
+   "url": "https://www.floridasportsman.com/editorial/always-backup-bait/400613",
+   "type": "magazine"
+  },
+  "yt_reelhaz": {
+   "title": "Reel Hazardous video: bait at the cans off Jacksonville (2024)",
+   "url": "https://www.youtube.com/watch?v=nNbJehGhfus",
+   "type": "video"
+  },
+  "josfc_aug": {
+   "title": "Jacksonville Offshore Sport Fishing Club newsletter (August 2022)",
+   "url": "https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf",
+   "type": "guide"
+  },
+  "fs_ponce": {
+   "title": "Florida Sportsman: Beach tarpon at Ponce Inlet (2011)",
+   "url": "https://www.floridasportsman.com/editorial/beach-fishing/396427",
+   "type": "magazine"
+  },
+  "yt_daytona": {
+   "title": "Hardcore Fishing of Daytona video (2026)",
+   "url": "https://www.youtube.com/watch?v=Eg4sA3FfJoU",
+   "type": "video"
+  },
+  "cam_port": {
+   "title": "Coastal Angler: Capt. Chris Cameron, Port Canaveral (April 2014)",
+   "url": "https://coastalanglermag.com/port-canaveral-offshore-fishing-report-april-2014/",
+   "type": "magazine"
+  },
+  "sf_port": {
+   "title": "SpaceFish: Capt. Chris Cameron, Port Canaveral reports (2026)",
+   "url": "https://spacefish.com/canaveral/",
+   "type": "guide"
+  },
+  "sfm_kings": {
+   "title": "Sport Fishing: Kings on the Space Coast (2013)",
+   "url": "https://www.sportfishingmag.com/?p=47014",
+   "type": "magazine"
+  },
+  "sf_croaker": {
+   "title": "SpaceFish: weekly forecast, Port Canaveral croakers (December 2026)",
+   "url": "https://spacefish.com/fishing-forecast-07-07-2026/",
+   "type": "guide"
+  },
+  "vero_ws": {
+   "title": "Vero Tackle & Watersports reports (summer 2023)",
+   "url": "https://verowatersports.com/fishing-report/",
+   "type": "guide"
+  },
+  "sfm_seb": {
+   "title": "Sport Fishing: Sebastian Inlet (2017)",
+   "url": "https://www.sportfishingmag.com/?p=45507",
+   "type": "magazine"
+  },
+  "fs_pair": {
+   "title": "Florida Sportsman: Fort Pierce and Sebastian inlets (1999)",
+   "url": "https://www.floridasportsman.com/editorial/regions_se_r_9905_pair/396583",
+   "type": "magazine"
+  },
+  "fs_se4": {
+   "title": "Florida Sportsman: Southeast forecast, Capt. Jonathan Earhart, Stuart",
+   "url": "https://www.floridasportsman.com/editorial/southeast-weekend-fishing-4cast/402042",
+   "type": "magazine"
+  },
+  "nook_may": {
+   "title": "Snook Nook, Stuart (May 2026)",
+   "url": "https://snooknookfl.com/fishing-reports/may-2026-fishing-report-stuart-fl/",
+   "type": "guide"
+  },
+  "nook_jul": {
+   "title": "Snook Nook, Stuart (July 2026)",
+   "url": "https://snooknookfl.com/fishing-reports/july-2026-fishing-report-stuart-fl/",
+   "type": "guide"
+  },
+  "juno_pier": {
+   "title": "Juno Bait: surf and pier reports (2014 to 2019)",
+   "url": "https://www.junobait.com/fishing-report/category/surfpier",
+   "type": "guide"
+  },
+  "juno_now": {
+   "title": "Juno Bait: Northern Palm Beach report (fall 2026)",
+   "url": "https://www.junobait.com/fishing-report",
+   "type": "guide"
+  },
+  "fs_sailday": {
+   "title": "Florida Sportsman: Sailfish success in one day (2010)",
+   "url": "https://www.floridasportsman.com/editorial/sailfish-success-in-one-day/396057",
+   "type": "magazine"
+  },
+  "fs_boca": {
+   "title": "Florida Sportsman: Boca Inlet (2011)",
+   "url": "https://www.floridasportsman.com/editorial/regions_se_060382/396030",
+   "type": "magazine"
+  },
+  "topshot": {
+   "title": "Top Shot Sportfishing, Fort Lauderdale: Live baiting",
+   "url": "https://www.topshotfishing.com/live-baiting/",
+   "type": "guide"
+  },
+  "fs_miami": {
+   "title": "Florida Sportsman: Miami fishing basics (2012)",
+   "url": "https://www.floridasportsman.com/editorial/features_0802_miami_fishing/401471",
+   "type": "magazine"
+  },
+  "mia_gog": {
+   "title": "Fish Miami Charters: Goggle eye guide",
+   "url": "https://www.fishmiamicharters.com/fish-species/goggle-eye/",
+   "type": "guide"
+  },
+  "nps_bisc": {
+   "title": "National Park Service: Fishing in Biscayne",
+   "url": "https://www.nps.gov/bisc/planyourvisit/fishing.htm",
+   "type": "agency"
+  },
+  "cfr_ever": {
+   "title": "Federal rule 36 CFR 7.45: Everglades National Park",
+   "url": "https://www.ecfr.gov/current/title-36/chapter-I/part-7/section-7.45",
+   "type": "agency"
+  },
+  "mm_bally": {
+   "title": "Marlin: Live ballyhoo in the Keys (2017)",
+   "url": "https://www.marlinmag.com/live-ballyhoo-sailfish-fishing-in-florida-keys/",
+   "type": "magazine"
+  },
+  "sws_isla": {
+   "title": "Salt Water Sportsman: Islamorada sailfish (2025)",
+   "url": "https://www.saltwatersportsman.com/?p=70253",
+   "type": "magazine"
+  },
+  "cam_keys": {
+   "title": "Coastal Angler: Capt. Bruce Andersen, Keys pilchards (2023)",
+   "url": "https://coastalanglermag.com/?p=229084",
+   "type": "magazine"
+  },
+  "sfm_baits": {
+   "title": "Sport Fishing: Guide to live baits (2024)",
+   "url": "https://www.sportfishingmag.com/guide-to-saltwater-live-baits/",
+   "type": "magazine"
+  },
+  "fs_flbay": {
+   "title": "Florida Sportsman: Florida Bay (2015)",
+   "url": "https://www.floridasportsman.com/editorial/fishing-florida-bay/399489",
+   "type": "magazine"
+  },
+  "sfm_kw": {
+   "title": "Sport Fishing: Key West winter pilchards (2026)",
+   "url": "https://www.sportfishingmag.com/howto/key-west-winter-pilchard-bite/",
+   "type": "magazine"
+  },
+  "sws_kw": {
+   "title": "Salt Water Sportsman: Key West pilchards (2020)",
+   "url": "https://www.saltwatersportsman.com/?p=53435",
+   "type": "magazine"
+  },
+  "oh_kw": {
+   "title": "OutdoorHub: Capt. Tony Murphy, Key West (2015)",
+   "url": "https://www.outdoorhub.com/?p=405563",
+   "type": "magazine"
+  },
+  "nap_may": {
+   "title": "Naples Fishing Charters report (May 2026)",
+   "url": "https://naplesfishingcharters.org/naples-marco-island-fishing-report-may-9-2026/",
+   "type": "guide"
+  },
+  "nap_geroy": {
+   "title": "Capt. Todd Geroy, Naples reports (2015 to 2018)",
+   "url": "https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/",
+   "type": "guide"
+  },
+  "fs_sw4": {
+   "title": "Florida Sportsman: Southwest forecast, Capt. Greg Stamper, Bonita Springs (2026)",
+   "url": "https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-4cast/402036",
+   "type": "magazine"
+  },
+  "gf_sw": {
+   "title": "Game & Fish: Southwest Florida pilchards (2010)",
+   "url": "https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_fl_0910_01/243816",
+   "type": "magazine"
+  },
+  "reel_jul": {
+   "title": "ReelFishing Charters, Boca Grande report (July 2026)",
+   "url": "https://reelfishing.com/july-2026-punta-gorda-boca-grande-fishing-report/",
+   "type": "guide"
+  },
+  "pi_eagle": {
+   "title": "Pine Island Eagle: Capt. Bill Russell (May 2025)",
+   "url": "https://www.pineisland-eagle.com/sports/local-sports-recreation/2025/05/on-the-water-it-was-a-good-week-of-fishing-2/",
+   "type": "magazine"
+  },
+  "fs_venice": {
+   "title": "Florida Sportsman: Beach tarpon at Venice (2010)",
+   "url": "https://www.floridasportsman.com/editorial/tarpon-fishing/397219",
+   "type": "magazine"
+  },
+  "srq_net": {
+   "title": "Sarasota.Fish, Capt. Steve Schadt: Netting whitebait (2026)",
+   "url": "https://sarasota.fish/resources/guides/cast-netting-whitebait/",
+   "type": "guide"
+  },
+  "miller_live": {
+   "title": "Capt. Bill Miller, Tampa Bay: Live bait",
+   "url": "https://probass.net/protips/Articles/CaptBillMiller/live-bait.php.html",
+   "type": "guide"
+  },
+  "miller_four": {
+   "title": "Capt. Bill Miller, Tampa Bay: Four great baits",
+   "url": "https://probass.net/protips/Articles/CaptBillMiller/four-great-baits.php.html",
+   "type": "guide"
+  },
+  "tampa_mag": {
+   "title": "Tampa Magazine: Capt. Oliver O'Riordan (2021)",
+   "url": "https://tampamagazines.com/?p=15940",
+   "type": "magazine"
+  },
+  "salt_strong": {
+   "title": "Salt Strong: Three best live baits (2017)",
+   "url": "https://www.saltstrong.com/?p=22361",
+   "type": "guide"
+  },
+  "cam_homo": {
+   "title": "Coastal Angler: Homosassa gags (2020)",
+   "url": "https://coastalanglermag.com/?p=162694",
+   "type": "magazine"
+  },
+  "fs_citrus": {
+   "title": "Florida Sportsman: Hernando and Citrus grouper (2012)",
+   "url": "https://floridasportsman.com/editorial/gulf_coat_grouper_hernando_citrus/401718",
+   "type": "magazine"
+  },
+  "fs_bb4": {
+   "title": "Florida Sportsman: Big Bend forecast, Capt. William Toney (2026)",
+   "url": "https://www.floridasportsman.com/editorial/big-bend-weekend-fishing-forecast/402038",
+   "type": "magazine"
+  },
+  "seahag": {
+   "title": "Sea Hag Marina, Steinhatchee (November 2011)",
+   "url": "https://seahag.com/report1111.htm",
+   "type": "guide"
+  },
+  "sfm_pc": {
+   "title": "Sport Fishing: Panama City (2024)",
+   "url": "https://www.sportfishingmag.com/?p=45683",
+   "type": "magazine"
+  },
+  "ol_baker": {
+   "title": "Outdoor Life: Paul Baker, Pensacola bait catcher (2015)",
+   "url": "https://www.outdoorlife.com/articles/fishing/2015/04/bait-bosses-cigar-aficionado",
+   "type": "magazine"
+  },
+  "td_pier": {
+   "title": "TigerDroppings: Pensacola Beach pier (2024)",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/anyone-here-fish-the-pensacola-beach-gulf-pier/113823595/",
+   "type": "forum"
+  },
+  "td_kayak": {
+   "title": "TigerDroppings: Kayaking off Navarre (2021)",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/",
+   "type": "forum"
+  },
+  "keys_fc": {
+   "title": "Florida Sportsman: Keys forecast, Capt. Jamie Connell",
+   "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041",
+   "type": "magazine"
   }
  },
  "sections": [
@@ -1077,6 +1367,877 @@
    ]
   },
   {
+   "id": "ports",
+   "title": "Catching bait, port by port",
+   "short": "Port by port",
+   "blocks": [
+    {
+     "p": "Where local anglers and captains say they catch bait, and how. Starts on the port you leave from, if you picked one."
+    },
+    {
+     "pick": {
+      "key": "port",
+      "label": "Your port or inlet",
+      "options": [
+       {
+        "id": "fernandina",
+        "label": "Fernandina and Nassau Sound",
+        "near": [
+         "stmarys",
+         "nassau"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pogies, cast net:** St. Marys Inlet and the beaches. In a dry spell, the deep water of the Amelia River. Many boats round the south jetties and start looking.",
+           "**Pogies up north:** boats also net them along Cumberland Island. That is Georgia, so you need a Georgia license.",
+           "**Mullet, cast net:** along the edges of the Intracoastal. One writer netted a dozen finger mullet beside the George Crady Bridge at Nassau Sound."
+          ],
+          "src": [
+           "fs_bunker",
+           "gf_kings",
+           "fs_stmarys",
+           "fs_nassau"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Pogies start in early March. June to August is best.",
+          "src": [
+           "fs_bunker"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "mayport",
+        "label": "Mayport and Jacksonville",
+        "near": [
+         "mayport"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pogies, cast net:** clear the jetties at first light and run the beach. In June 2017 anglers found plenty in 25 ft off the Hanna Park lifeguard station.",
+           "**Greenies (threadfins), sabiki:** at the jetty rocks and on the rips north and south of the river.",
+           "**Cigar minnows and sardines, size 6 or 8 sabiki:** nearshore wrecks and reefs. One crew found none on the beach, ran about 7 miles to the cans and caught cigar minnows fast.",
+           "**Shrimp, cast net:** the St. Johns River. In June 2017 one angler got two to four dozen a throw in 25 ft at Mandarin Point."
+          ],
+          "src": [
+           "fs_ne_forum",
+           "cam_kings",
+           "yt_reelhaz",
+           "josfc_aug"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Pogies from early March, best June to August. Some days they vanish from the beach. Plan a couple of hours for bait and carry frozen as a backup.",
+          "src": [
+           "fs_bunker",
+           "fs_backup"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "staug",
+        "label": "St. Augustine and Matanzas",
+        "near": [
+         "staug",
+         "matanzas"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pogies, cast net:** run the beach past the breakers, in about 10 to 15 ft. Watch for pelicans and for tails flipping on top.",
+           "**Get close quietly:** slow to an idle, or shut off and drift into the school. A 7 to 12 ft net with 3/8 to 1/2 in mesh is plenty.",
+           "**Ask:** skippers trade bait spots on VHF 68 and 69."
+          ],
+          "src": [
+           "gf_kings"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Pogies from early March, best June to August.",
+          "src": [
+           "fs_bunker"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "A named bait spot inside St. Augustine or Matanzas Inlet. This advice was written in 2008 for the beaches from here to Mayport."
+         }
+        ]
+       },
+       {
+        "id": "ponce",
+        "label": "Ponce Inlet and Daytona",
+        "near": [
+         "ponce"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Mullet, cast net:** along the shoreline inside, at sunrise, on the way to the inlet.",
+           "**Pogies, cast net:** pods just off the beach. The crew we read about netted fresh ones about every hour, because pogies wear out.",
+           "**Hardtails (blue runners), sabiki:** beside the chain of an offshore buoy."
+          ],
+          "src": [
+           "fs_ponce",
+           "yt_daytona"
+          ]
+         },
+         {
+          "warn": "Plan bait and fishing around the tide. That captain is back inside before the last half of the outgoing tide, when he says Ponce Inlet turns dangerous.",
+          "src": [
+           "fs_ponce"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "canaveral",
+        "label": "Port Canaveral and Cocoa Beach",
+        "near": [
+         "canaveral"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pogies, cast net:** they show up in the Port first, flipping on top. As the water warms they are on the beach. In summer one captain nets them in 12 ft.",
+           "**Find them by:** diving birds, a pack of boats throwing nets, and mud patches where a school is balled up on the bottom. Wait for a big red ball on the sounder, then throw.",
+           "**No pogies or threadfins?** Sabiki the cans for blue runners, sardines and bluefish.",
+           "**Croakers:** in late December 2026 they were in the Port. Bounce a small bottom rig to stir up the mud."
+          ],
+          "src": [
+           "cam_port",
+           "sfm_kings",
+           "sf_croaker"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "In September 2026 pogies were in the bight early in the day, up toward the tip of the Cape, and hard to get. By late November live bait was scarce and frozen minnows caught the kings.",
+          "src": [
+           "sf_port"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sebastian",
+        "label": "Sebastian Inlet and Vero Beach",
+        "near": [
+         "sebastian"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Mullet and pilchards, cast net:** the flats around the inlet and the river at Vero. A Vero shop told people to bring a net every week in June and July 2023.",
+           "**Croakers, hook and line:** a small two-hook rig with bits of Fishbites, by the inlet, before snook fishing the north jetty."
+          ],
+          "src": [
+           "vero_ws",
+           "sfm_seb"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "June and July are the months we have reports for. By early August 2023 there was less around the inlet.",
+          "src": [
+           "vero_ws"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "Which markers or reefs hold bait outside the inlet."
+         }
+        ]
+       },
+       {
+        "id": "ftpierce",
+        "label": "Fort Pierce",
+        "near": [
+         "ftpierce"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Finger mullet, cast net:** the spoil bars along the Intracoastal between Fort Pierce and Sebastian gather them in spring.",
+           "**Mixed bait, cast net:** in July 2023 a local shop said there was plenty and not to come without a net."
+          ],
+          "src": [
+           "fs_pair",
+           "vero_ws"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "A checked bait spot outside the inlet. The spoil bar advice is from 1999."
+         }
+        ]
+       },
+       {
+        "id": "stuart",
+        "label": "Stuart (St. Lucie Inlet)",
+        "near": [
+         "stlucie"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Mullet and whitebait, cast net:** a local captain carries a 7 to 10 ft net with 3/8 in mesh and says bait is easy to find along most shorelines.",
+           "**Sardines, with some pilchards and threadfins:** just outside the inlet in July 2026.",
+           "**From the beach, sabiki:** when threadfins or pilchards come close, catch one and send it back out for snook."
+          ],
+          "src": [
+           "fs_se4",
+           "nook_jul"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "A bait boat works Manatee Pocket in the morning, by the Sandsprit Park ramp, with threadfins, pilchards and goggle-eyes. The local shop says to reserve the day before.",
+          "src": [
+           "nook_may",
+           "nook_jul"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Bait gathers outside the inlet once the weather settles in May. Mullet are on the beaches from August.",
+          "src": [
+           "nook_may",
+           "fs_se4"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "jupiter",
+        "label": "Jupiter and Juno Beach",
+        "near": [
+         "jupiter"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Sardines, sabiki:** north of Jupiter Inlet, good numbers in May 2014. The sabikis got chewed up, so bring spares.",
+           "**Finger mullet:** the fall run was thick from Stuart to Palm Beach Inlet in late September 2014. In 2026 a late push came through in mid-October."
+          ],
+          "src": [
+           "juno_pier",
+           "juno_now"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "Where Jupiter boats catch their own goggle-eyes. Shops and bait boats sell them, and they are costly in sailfish season."
+         }
+        ]
+       },
+       {
+        "id": "palmbeach",
+        "label": "Palm Beach and Boynton",
+        "near": [
+         "palmbeach",
+         "boynton"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pilchards and mullet, cast net:** along the shore and in the mangrove channels at Peanut Island. They thin out in winter.",
+           "**Small blue runners:** troll little jigs along the ocean beaches.",
+           "**Ballyhoo:** chum them up on the shallow reefs, then throw the net.",
+           "**Sardines:** south of Palm Beach Inlet in early May 2014."
+          ],
+          "src": [
+           "fs_sailday",
+           "juno_pier"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "Bait boats sell goggle-eyes. Expect to pay a lot before a tournament.",
+          "src": [
+           "fs_sailday"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "lauderdale",
+        "label": "Boca Raton to Fort Lauderdale",
+        "near": [
+         "boca",
+         "hillsboro",
+         "evergl"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Blue runners and speedos:** at the main sea buoy off Port Everglades.",
+           "**Ballyhoo:** hang a chum bag, then use a light rod or a cast net. Best on a calm day with light wind and no weed.",
+           "**Pilchards, cast net:** at Boca Inlet they were jumping 30 ft from the dock. Two throws filled the well.",
+           "**Blue runners, small jigs:** just outside Boca Inlet.",
+           "**Bullet bonito:** in 75 to 100 ft off Fort Lauderdale."
+          ],
+          "src": [
+           "topshot",
+           "fs_boca"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "A checked spot for Hillsboro Inlet itself. The Boca trip was one calm weekday, written up in 2011."
+         }
+        ]
+       },
+       {
+        "id": "miami",
+        "label": "Miami (Haulover and Government Cut)",
+        "near": [
+         "haulover",
+         "govcut"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Government Cut, sabiki:** herring and pinfish at the tilted range marker on the south side. Herring near green marker 19, at the east end of Dodge Island. Look for pilchards near the bottom on the sounder along the Cut.",
+           "**Haulover, sabiki:** a size 6 with a green head and 2 oz of lead gets threadfins along the beach south of the inlet.",
+           "**Haulover, cast net:** mullet or pilchards around the spoil islands near the Intracoastal. Watch for pelicans and terns.",
+           "**Goggle-eyes, offshore at night:** drift 80 to 200 ft in moving water, not green water with a heavy quill rig, once it is fully dark. Darker moons are best."
+          ],
+          "src": [
+           "fs_sailday",
+           "fs_miami",
+           "mia_gog"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "A local captain said you can get bait all year. Schools of pinfish gather at the range marker in November and December.",
+          "src": [
+           "fs_miami"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "Bait boats sell pilchards near Haulover Inlet.",
+          "src": [
+           "fs_sailday"
+          ]
+         },
+         {
+          "warn": "Biscayne National Park: no cast nets at the Convoy Point jetty or its foot bridge. The marker advice is from 2010, and markers get moved.",
+          "src": [
+           "nps_bisc",
+           "fs_sailday"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "upperkeys",
+        "label": "Key Largo to Marathon",
+        "near": [
+         "largo",
+         "islamorada",
+         "marathon"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Ballyhoo, by hand:** anchor up-current of a patch reef and hang a chum bag. They look like raindrops on top. Use a light rod, a small float, a tiny hair hook (size 10 or 12) and a speck of shrimp.",
+           "**Ballyhoo, cast net:** once you have enough good ones by hand, throw the net for chum. In winter off Islamorada, a captain finds them by watching frigatebirds swoop over shallow sand.",
+           "**Pilchards, cast net:** from the inshore channels out to the edge of the reef, where sand meets grass.",
+           "**Cigar minnows, sabiki:** the edge of the reef, by day. They don't bite at night.",
+           "**Pinfish in Florida Bay:** a chum block over a small wreck brought them close enough for a dip net."
+          ],
+          "src": [
+           "mm_bally",
+           "sws_isla",
+           "cam_keys",
+           "sfm_baits",
+           "fs_flbay"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "In early fall ballyhoo move from Hawk Channel to the reefs just inside the reef edge.",
+          "src": [
+           "mm_bally"
+          ]
+         },
+         {
+          "warn": "No-take zones on the reef: no hook-and-line bait catching, and netting ballyhoo or herring needs a free Sanctuary permit. In Everglades National Park (much of Florida Bay) a cast net or a dip net up to 3 ft wide is fine for bait, but never drag it or leave it hanging in the water.",
+          "src": [
+           "fknms_bait",
+           "cfr_ever"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "keywest",
+        "label": "Key West and the Lower Keys",
+        "near": [
+         "keywest"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pilchards, cast net:** in the morning, in the shallows around Smathers Beach, Boca Grande Key and the backcountry keys. Guides want a few hundred at least.",
+           "**Bigger pilchards, sabiki:** deeper water around rock piles. The ones in the shallows run smaller.",
+           "**Read the birds:** pelicans that dive and lift their heads are eating pilchards. White terns that dive and stay mark bait too. Gulls mean little.",
+           "**Come in from upwind.** It makes the throw much easier.",
+           "**Threadfins and goggle-eyes, sabiki:** around the channel markers and rock piles, says a Lower Keys captain in March 2026."
+          ],
+          "src": [
+           "sws_kw",
+           "sfm_kw",
+           "oh_kw",
+           "keys_fc"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Pilchards run thick from fall through winter.",
+          "src": [
+           "sfm_kw"
+          ]
+         },
+         {
+          "warn": "No bait fishing at all in the Western Sambo reserve. Other no-take zones need a free Sanctuary permit to net ballyhoo or herring.",
+          "src": [
+           "fknms_bait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "naples",
+        "label": "Naples and Marco Island",
+        "near": [
+         "marco",
+         "naples"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pilchards, cast net:** off the beaches. A Naples captain was doing it in May 2026.",
+           "**Whitebait, cast net:** early morning in March 2016.",
+           "**Pilchards and Spanish sardines:** easy to net in August 2017."
+          ],
+          "src": [
+           "nap_may",
+           "nap_geroy"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "A named pass, marker or reef where Naples and Marco boats catch bait."
+         },
+         {
+          "warn": "South of here is Everglades National Park. A cast net is fine there for bait, but never drag it or leave it hanging in the water.",
+          "src": [
+           "cfr_ever"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ftmyers",
+        "label": "Fort Myers Beach, Bonita and Sanibel",
+        "near": [
+         "fmb"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Summer, cast net:** pilchards along the beaches. In July 2026 one or two throws was usually enough, and snook were often right there.",
+           "**Winter, cast net:** around the bridges. A Bonita Springs captain found plenty there in January 2026.",
+           "**Threadfins, sabiki:** around the spot you mean to fish.",
+           "**Bigger net:** a guide near Sanibel heads out hours early with a 12 ft net. It sinks faster, so fewer baits get away."
+          ],
+          "src": [
+           "fs_sw4",
+           "gf_sw"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "bocagrande",
+        "label": "Boca Grande and Charlotte Harbor",
+        "near": [
+         "bocagrande"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Sardines, cast net:** they ran very small in July 2026, so a local captain used 1/4 in mesh.",
+           "**Threadfins:** on calm days in May, schools show on top in open water."
+          ],
+          "src": [
+           "reel_jul",
+           "pi_eagle"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "A named flat or marker for bait here."
+         },
+         {
+          "warn": "Parts of Charlotte County close to mullet netting at night in some seasons. Check FWC first.",
+          "src": [
+           "fwc_mullet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "venice",
+        "label": "Venice",
+        "near": [
+         "venice"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Threadfins, sabiki:** early morning, just offshore of the passes and along the beach. Leave the sabiki ready to top up.",
+           "**Crabs, long-handled dip net:** scoop them in a pass on a strong outgoing tide."
+          ],
+          "src": [
+           "fs_venice"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Crabs drift out from the end of May through June.",
+          "src": [
+           "fs_venice"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sarasota",
+        "label": "Sarasota and Longboat Key",
+        "near": [
+         "sarasota",
+         "longboat"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Whitebait, early spring:** bridges, channel markers and buoys. You can sometimes throw there without chum.",
+           "**Whitebait, warm water:** grass flats 2 to 4 ft deep. A local captain names the flats north of the New Pass sandbar, the Lido side of New Pass, the Big Pass edges at the north tip of Siesta Key, and the flat south of Marker 5.",
+           "**Beach:** look for flicking schools in the trough by the sand.",
+           "**Chum:** tropical fish food wetted with saltwater and menhaden oil. Two handfuls, then a golf-ball clump every 15 to 20 seconds.",
+           "**Net:** 8 to 10 ft. Use 3/8 in mesh for whitebait, 1/4 in for small stuff or if unsure."
+          ],
+          "src": [
+           "srq_net"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tampa",
+        "label": "Tampa Bay, St. Pete and Clearwater",
+        "near": [
+         "tampa",
+         "johns",
+         "clearwater",
+         "anclote"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Whitebait, cast net:** the surf line on the Gulf beaches, and the shorelines of Pass-a-Grille, John's Pass, Clearwater Pass and Longboat Pass. Also the Skyway, the Fort De Soto piers and the grass flats.",
+           "**On the flats:** anchor quietly in about 3 to 5 ft, chum with canned jack mackerel and wheat bread mashed in saltwater, and wait for them to gather.",
+           "**At markers and bridges:** idle around and throw, or drop a sabiki, when bait shows on the sounder. Whitebait sit near the bottom. Threadfins hang 5 to 10 ft down.",
+           "**Threadfins don't come to chum.** If it looks like rain on the water, that is threadfins.",
+           "**Mesh:** 1/4 in on the flats, 3/8 in at deep bridges, 1/2 in for big bait in deep or fast water."
+          ],
+          "src": [
+           "miller_four",
+           "miller_live",
+           "fs_whitebait",
+           "salt_strong",
+           "tampa_mag"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "In early spring bait is at the Skyway and the markers before it shows on the flats.",
+          "src": [
+           "fs_whitebait",
+           "srq_net"
+          ]
+         },
+         {
+          "warn": "Don't drive around throwing where others are anchored and chumming. It scatters their bait. Parts of Pinellas County have their own mullet limits by season, so check FWC.",
+          "src": [
+           "miller_live",
+           "fwc_mullet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "crystal",
+        "label": "Homosassa, Crystal River and Cedar Key",
+        "near": [
+         "crystal",
+         "cedarkey"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pinfish, trap:** a Homosassa captain keeps bait traps at the river mouth and picks them up on the way out.",
+           "**Pinfish are the bait here:** a local guide fishes them live or cut for redfish, and keeps a full well to chum with.",
+           "**Sardines:** bait schools move in when the water warms, and sardines are thick in August."
+          ],
+          "src": [
+           "cam_homo",
+           "fs_bb4",
+           "fs_citrus"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "Any report on where Cedar Key boats catch bait."
+         }
+        ]
+       },
+       {
+        "id": "steinhatchee",
+        "label": "Steinhatchee to Carrabelle",
+        "near": [
+         "steinhatchee",
+         "stmarks",
+         "carrabelle",
+         "apalach"
+        ],
+        "blocks": [
+         {
+          "h": "What we know",
+          "p": "Pinfish leave for their winter spots by late November, and live shrimp take over. Call the marina in Steinhatchee: it has had live pinfish for sale.",
+          "src": [
+           "seahag"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "A source we may use on where people here catch bait. A local forum has good threads, but we could not confirm it allows reading by computer, so nothing here comes from it. If you fish here, ask at the dock."
+         }
+        ]
+       },
+       {
+        "id": "stjoe",
+        "label": "Port St. Joe and Mexico Beach",
+        "near": [
+         "stjoe"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Cigar minnows and threadfins:** around the buoys in spring. That is from a Mexico Beach captain's April and May reports.",
+           "**Pinfish:** on the grass flats."
+          ],
+          "src": [
+           "fs_nwf"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Cigar minnows get hard to find by mid-October. He says not to waste time on it then: frozen works.",
+          "src": [
+           "fs_nwf"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "panamacity",
+        "label": "Panama City",
+        "near": [
+         "panamacity"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pogies, cast net:** in the bays, first thing on early summer mornings.",
+           "**Cigar minnows, sardines and pilchards in winter:** in December 2026 they were on reefs in about 70 to 90 ft."
+          ],
+          "src": [
+           "sfm_pc",
+           "gdo_dec11"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "One offshore captain bought live cigar minnows from a bait seller on the water after leaving the marina.",
+          "src": [
+           "sfm_pc"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "destin",
+        "label": "Destin",
+        "near": [
+         "destin"
+        ],
+        "blocks": [
+         {
+          "p": "Destin has its own part of this guide, just below: **Live bait out of Destin**. Short version: cigar minnows near East Pass right after sunup on a size 6 or 8 sabiki, pinfish in the harbor, greenies and pogies early at the edges of the bay flats.",
+          "src": [
+           "destin_bait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "pensacola",
+        "label": "Pensacola and Navarre",
+        "near": [
+         "pensacola"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Cigar minnows, cast net:** a man who catches bait for a living anchors just outside the pass at about 2 AM, near slack tide, with two underwater lights and a frozen chum block. He throws once it is light enough to see them circle.",
+           "**When they get shy and drop:** he tosses floating chum to bring them up again. If they ball up deep, he switches to sabikis.",
+           "**Net color:** he uses clear in winter, teal in spring and red in fall.",
+           "**Off Navarre by kayak:** one angler sabikis bait in 15 to 20 ft before going out to the reefs.",
+           "**From the Pensacola Beach pier:** people sabiki piles of hardtails. Drop beside a piling."
+          ],
+          "src": [
+           "ol_baker",
+           "td_kayak",
+           "td_pier"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "He works outside the pass all year: most days spring through fall, Thursday to Sunday in winter.",
+          "src": [
+           "ol_baker"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "How each bait is usually caught",
+     "table": {
+      "head": [
+       "Bait",
+       "Usual way",
+       "What to look for"
+      ],
+      "rows": [
+       [
+        "Pogies (menhaden)",
+        "Cast net, 8 to 10 ft, 3/8 in mesh",
+        "Tails flipping on top, diving pelicans, boats throwing nets"
+       ],
+       [
+        "Whitebait (pilchards)",
+        "Chum, then cast net. Sabiki around markers",
+        "Small dimples on top over grass, single fish rolling"
+       ],
+       [
+        "Threadfins (greenies)",
+        "Sabiki or cast net. Chum doesn't draw them",
+        "Looks like rain on the water. Passes, beaches, markers"
+       ],
+       [
+        "Cigar minnows, sardines",
+        "Sabiki, size 6 or 8",
+        "A cloud on the sounder near a buoy, wreck or reef edge, by day"
+       ],
+       [
+        "Blue runners (hardtails)",
+        "Sabiki or tiny jigs",
+        "Buoys and their chains"
+       ],
+       [
+        "Goggle-eyes",
+        "Sabiki or quill rig at night",
+        "Marks on the sounder after full dark"
+       ],
+       [
+        "Ballyhoo",
+        "Chum, then hair hooks or cast net",
+        "Sprinkles on top in the slick, by a patch reef"
+       ],
+       [
+        "Pinfish",
+        "Trap, or a small hook with squid or shrimp",
+        "Edge of a grass flat"
+       ],
+       [
+        "Finger mullet",
+        "Cast net",
+        "Shorelines, spoil bars, bridges. Fall run"
+       ]
+      ]
+     },
+     "src": [
+      "fs_bunker",
+      "fs_whitebait",
+      "cam_kings",
+      "sfm_baits",
+      "yt_daytona",
+      "mia_gog",
+      "mm_bally",
+      "miller_live",
+      "miller_four",
+      "fs_mullet"
+     ]
+    },
+    {
+     "warn": "These are reports, not promises. Bait moves week to week, and some of this is ten or more years old. The year is on each source. Look on the way out and ask at the bait shop."
+    },
+    {
+     "fwc": "Catching bait has rules too: license, net size, and limits on some baits. See Rules for bait below."
+    }
+   ]
+  },
+  {
    "id": "sabiki",
    "title": "How to fish a sabiki",
    "short": "Sabiki",
@@ -1174,7 +2335,7 @@
      "h": "On the water",
      "list": [
       "Pogies: come in with the wind at your back and shut the engine off just outside throwing range; pogies tend to swim into a wind-driven current.",
-      "Threadfins, pilchards and ballyhoo: chum first (ground chum, fish oil, or a bread and menhaden-oil paste in shallow water) and throw when they ball up behind the boat.",
+      "Pilchards and ballyhoo: chum first (ground chum, fish oil, or a bread and menhaden-oil paste in shallow water) and throw when they ball up behind the boat. Threadfins: guides disagree on chum. A Tampa Bay captain says it draws them only when whitebait are mixed in.",
       "Let the net sink fully before you pull: in deeper water that means a long rope.",
       "Florida's legal limit is a net of 14 ft or less stretched length (see Rules for bait)."
      ],
@@ -1182,7 +2343,8 @@
       "fs_bunker",
       "sws_enc",
       "fs_sabiki",
-      "fwc_nets"
+      "fwc_nets",
+      "miller_four"
      ]
     },
     {

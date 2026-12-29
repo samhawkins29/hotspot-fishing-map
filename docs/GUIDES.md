@@ -46,7 +46,7 @@ Block types (any mix of keys in one block, rendered in this order):
 | `fwc` | `true` or a lead-in sentence; shows the daily-rules disclaimer ("confirm in the FWC Fish Rules app or at MyFWC.com") |
 | `rules` | Fish ids from `data/fish-rules.json`; shows today's size/bag/season block under each fish's name, for the area picked (or the trip prep area). Add `region` (such as `PAN`) in a guide about one place, so it never shows the other coast's rules |
 | `rigs` | Rig ids from `data/tackle.json` or Samuel's Rig Book (`data/rigbook.json`, drawn as tappable diagrams by `js/rig-art.js`; trip prep rigs with sizes get the Size drop-down) |
-| `pick` | `{ key, label, options: [{ id, label, blocks }] }` dropdown. Key `region` (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) defaults to the trip prep area |
+| `pick` | `{ key, label, options: [{ id, label, blocks }] }` dropdown. Key `region` (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) defaults to the trip prep area. Key `port` opens on the inlet picked in Leaving from: each option lists its inlet ids in `near`, and every inlet must be in exactly one |
 | `guide` | `{ id, label }` button to another guide (hidden if that guide isn't in the index) |
 | `src` | Source ids cited by this block, shown as small links |
 
@@ -78,6 +78,9 @@ update the verdict if better studies turn up.
 
 **Destin (2026-12-29):** section `destin`, written by `tools/destin_live_bait_2026_12/add_section.py`: bait by month, where to catch it by East Pass and in the bay,
 keeping it alive, 14 fish, when to skip it. Edit the script, not the JSON, for that section.
+
+**Port by port (2026-12-29):** section `ports`, written by `tools/port_bait_2026_12/add_section.py`: 26 ports, how and where people catch bait at each, and what we could not find.
+It opens on the port you leave from. Edit the script, not the JSON. Gaps and what was left out: [README](../tools/port_bait_2026_12/README.md).
 
 **Gaps:** Big Bend bait notes are typical practice only (no source found yet); ECF and Keys seasons partly typical;
 no bait-catching spots on the map (the guide points to the Structures layer); Bonita Bullets (Samuel and Ben's bait

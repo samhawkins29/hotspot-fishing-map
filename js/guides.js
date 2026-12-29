@@ -12,6 +12,7 @@ import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
 import { loadPremium, buildView } from './rig-premium.js';
 import { bookRigSized } from './tripprep-engine.js';
+import { pickedInlet } from './inlets.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **bold** is the only markup allowed in guide text (escaped first, so data can't inject HTML)
@@ -74,8 +75,13 @@ function bookRigHTML(r0) {
 
 function savedPicks() { try { return JSON.parse(localStorage.getItem(PICK_KEY)) || {}; } catch { return {}; } }
 function savePick(key, val) { try { const p = savedPicks(); p[key] = val; localStorage.setItem(PICK_KEY, JSON.stringify(p)); } catch { /* storage blocked */ } }
-/** Default pick: what the person chose last, else the trip prep area, else the first option. */
+/** Default pick: for a port, where the trip leaves from. Else what the person chose last, the trip prep area, or the first option. */
 function defaultPick(key, options) {
+  if (key === 'port') {
+    const from = pickedInlet()?.id;
+    const o = from && options.find((x) => x.near?.includes(from));
+    if (o) return o.id;
+  }
   const p = savedPicks()[key];
   if (p && options.some((o) => o.id === p)) return p;
   if (key === 'region') {
