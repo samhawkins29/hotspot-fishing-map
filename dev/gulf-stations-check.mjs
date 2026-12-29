@@ -5,27 +5,33 @@
 // test: every camera in the station's own 0.1 degree block (about 6 nm) hidden; the blocks beside it still count. Areas closed to fishing are left out (they score 0).
 // The NMFS bottom longline is a separate survey that is not in the score: it must not get clearly worse.
 //
-// Run: node dev/gulf-stations-check.mjs [--all]     --all also lists fish the app doesn't use the cameras for
+// Run: node dev/gulf-stations-check.mjs [--all] [--no-spots]     --no-spots: without the camera spots on the map. --all also lists fish the app doesn't use the cameras for
 import { packVisits } from '../js/survey.js';
 import { AREAS, USE, readGulf } from '../tools/food_web_2026_12/visits.mjs';
-import { json, start, scorer, rank, topFifth } from './reef-survey/score.mjs';
+import { json, start, scorer, rank, topFifth, onlyPlaces } from './reef-survey/score.mjs';
 
 const REGIONS = ['PAN', 'BIGBEND', 'SW'], MONTH = 6, MIN_HITS = 15, all = process.argv.includes('--all');
 const rules = json('data/hotspot-rules.json');
 rules.trust = json('data/source-grades.json').trust; // as the app loads them
 const { visits, fish } = readGulf('camera'), use = Object.fromEntries(REGIONS.map((r) => [r, all ? fish : USE[r]]));
 const surveyFrom = (rows) => ({ fish, use, areas: AREAS.map((a) => ({ ...a, years: [0, 0] })), cells: packVisits(rows, fish) });
+// The camera spots off the Panhandle are on the map because of these stations (tools/destin_places_2026_12), so the spots at a hidden station are hidden too.
+const isSpot = (f) => f.properties.id.startsWith('DES-CAM'), deg = Math.PI / 180, SPOTS = !process.argv.includes('--no-spots');
+const nm = (v, [lon, lat]) => Math.hypot((v.lat - lat) * 60, (v.lon - lon) * 60 * Math.cos(lat * deg));
+const hideSpots = (rows) => onlyPlaces((f) => !isSpot(f) || (SPOTS && rows && !rows.some((v) => Math.abs(v.lat - f.geometry.coordinates[1]) < 0.003 && nm(v, f.geometry.coordinates) <= 0.1)));
 const score = (survey, rows) => { start(rules, survey); const f = scorer(fish); return rows.map((v) => f(v.lon, v.lat, MONTH)); };
 const hideFolds = (fold, n) => {
   const out = [];
   for (let k = 0; k < n; k++) {
     const at = visits.map((v, i) => i).filter((i) => fold(visits[i]) === k);
+    hideSpots(at.map((i) => visits[i]));
     score(surveyFrom(visits.filter((v) => fold(v) !== k)), at.map((i) => visits[i])).forEach((e, j) => { out[at[j]] = e; });
   }
   return out;
 };
 const position = (v) => (Math.round(v.lat * 1e4) * 7919 + Math.round(-v.lon * 1e4) * 104729) % 5;
 const block = (v) => (Math.floor(v.lat * 10) & 1) * 2 + (Math.floor(v.lon * 10) & 1);
+hideSpots(null);
 const before = score(null, visits), after = hideFolds(position, 5), apart = hideFolds(block, 4);
 
 const pct = (x) => `${Math.round(100 * x)}%`.padStart(4);
@@ -43,7 +49,11 @@ for (const region of REGIONS) for (const id of use[region]) {
 }
 console.log(`Mean rank gain ${(sum / n).toFixed(3)}; ${(sumApart / n).toFixed(3)} with the cameras in each station's own 6 nm block hidden (neighbouring blocks still count)`);
 
-const line = readGulf('longline').visits, l0 = score(null, line), l1 = score(surveyFrom(visits), line);
+const line = readGulf('longline').visits;
+hideSpots(null);
+const l0 = score(null, line);
+hideSpots([]);
+const l1 = score(surveyFrom(visits), line);
 console.log('\nSeparate longline survey, habitat > with cameras');
 for (const region of REGIONS) for (const id of USE[region]) {
   const rows = line.map((v, i) => ({ i, hit: v.fish.includes(id) })).filter(({ i }) => l0[i].region === region && !l0[i].closed.has(id));
