@@ -57,17 +57,29 @@ export const topTip = (guide, id, region, month) => { const e = catchLines(guide
 /** The first thing to look for here (in view on the tap card). A line for other months stays under "See more". */
 export const lookFor = (guide, id, region, month) => here(guide?.fish[id]?.look, region).find((e) => !e.months || !month || e.months.includes(month))?.text || '';
 
+const SAYS_WHEN = new RegExp(`${MONTHS.map((m) => `\\b${m}`).join('|')}|[Ww]inter|[Ss]pring|[Ss]ummer|\\b[Ff]all\\b|[Cc]old`);
+/** "October: " in front of a line for other months than this one, unless its own words say when. */
+const otherMonths = (e, month) => {
+  if (!e.months || e.months.includes(month) || SAYS_WHEN.test(e.text)) return '';
+  const m = e.months, ends = (step) => m.filter((x) => !m.includes((x + step + 11) % 12 + 1)); // where each run of months starts and stops
+  const stops = ends(1), next = (x) => { while (!stops.includes(x)) x = x % 12 + 1; return x; };
+  return `${ends(-1).map((a) => (next(a) === a ? MONTHS[a - 1] : `${MONTHS[a - 1]} to ${MONTHS[next(a) - 1]}`)).join(' and ')}: `;
+};
+
+/** The water temperatures it likes here. */
+export const tempLines = (guide, id, region) => here(guide?.fish[id]?.temp, region);
+
 /** Every line, sorted by question, each part with its sources and their grades: { how, where } (HTML, '' when empty).
  *  `skipWants`: the food block already says what it eats. */
 export function guideParts(guide, id, region, month, { skipWants = false } = {}) {
   const f = guide?.fish[id];
   if (!f) return { how: '', where: '' };
-  const now = nowLines(guide, id, region, month), look = here(f.look, region), missing = [];
+  const now = nowLines(guide, id, region, month), look = here(f.look, region), temp = here(f.temp, region), missing = [];
   const part = (rows) => {
     const used = [], h = rows.map(([label, list]) => {
       if (!list?.length) return '';
       used.push(...list.flatMap((e) => e.src));
-      return `<p><strong>${label}:</strong> ${esc(list.map((e) => e.text).join(' '))}</p>`;
+      return `<p><strong>${label}:</strong> ${esc(list.map((e) => otherMonths(e, month) + e.text).join(' '))}</p>`;
     }).join('');
     const src = [...new Set(used)].map((s) => guide.sources[s]).filter(Boolean)
       .map((s) => `${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)} (${esc(s.grade)})`);
@@ -78,9 +90,9 @@ export function guideParts(guide, id, region, month, { skipWants = false } = {})
   const how = part([['How to catch it', catchLines(guide, id, region, month)], ['If it\'s slow', slow], ['Best time', here(f.when, region)],
     ['Bigger ones', here(f.bigger, region)], ['Letting it go', here(f.release, region)]]);
   const where = part([[`${MONTHS[month - 1]} here`, now], ['Look for', look], ['Why it\'s there', here(f.why, region)], ['Does it stay or move', here(f.follows, region)],
-    ['What it wants', skipWants ? null : f.wants], ['Water temperature', f.temp]]);
+    ['What it wants', skipWants ? null : here(f.wants, region)], ['Water temperature', temp]]);
   if (!now.length) missing.push(`where it is here in ${MONTHS[month - 1]}`);
   if (!look.length) missing.push('what to look for');
-  if (!f.temp) missing.push('the water temperature it likes');
+  if (!temp.length) missing.push('the water temperature it likes');
   return { how: how.h + gap(slow.length ? [] : ['what to do when the bite is slow']) + how.src, where: where.h + gap(missing) + where.src };
 }
