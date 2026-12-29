@@ -202,7 +202,7 @@ class Cards:
         f = self.food["fish"].get(sid)
         if not f or not f.get(key) or GUESS.search(f[key]):
             return []
-        src = self.usable(f["src"])
+        src = self.usable((f.get("src_for") or {}).get(key) or f["src"])
         return [sentence(text or f[key]) + self.cite(src)] if src else []
 
     def range_text(self, d):

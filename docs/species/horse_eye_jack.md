@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Schools near offshore reefs. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -35,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small fish such as anchovies and herring types, plus shrimp. ([Gonzalez 2021](https://consensus.app/papers/details/w:d051cc2f-89cf-4b50-9d1d-2508d085e439/) B; [Santa 2024](https://consensus.app/papers/details/w:4aac8a06-f798-4154-8f65-0a4b90804468/) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A)
 - Fish, shrimp and other small animals. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A; [FishBase](https://fishbase.net.br/summary/1935) C)
 
 ### Stays put or follows
@@ -195,7 +197,7 @@ NE: not shown; ECF: peak none; shown 6/12 months; SE: peak all year; KEYS: peak 
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

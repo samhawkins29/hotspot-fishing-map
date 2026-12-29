@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Reef with sand flats close by. ([Burke 1995](https://consensus.app/papers/details/w:49400413-a6ab-4ef7-8018-8f3fe6c5ea69/) B)
 - The app: Schools tight to coral heads, ledges and rocky reef by day; spots near mapped reef score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
 
 ### Depth
@@ -37,11 +38,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly worms, then small crabs. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - Small crabs, shrimp, worms and clams, taken at night on sand and grass. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- No. It rests on the reef by day and goes out to nearby sand flats to feed at night. Some used the same sand patch again and again. ([Burke 1995](https://consensus.app/papers/details/w:49400413-a6ab-4ef7-8018-8f3fe6c5ea69/) B)
 
 ## What to look for
 
@@ -199,6 +201,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ## Changes made to this fish
 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.45 -> 0.53; Keys 0.60 -> 0.65. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

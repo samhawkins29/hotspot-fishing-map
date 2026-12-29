@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - It stays in the top 100 ft near bays and river mouths, and follows trawlers for scraps. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/) B)
 - ECF: Off Cape Canaveral, about twice as many blacktips were caught in under 20 ft as in the 20-66 ft troughs beside the shoals. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
 - SW: In summer near Tarpon Springs, blacktips (many young) favored grass beds in under about 13 ft, in water above 88°F. ([Mullins 2021](https://doi.org/10.1002/ece3.8277) A)
+- Very close to the beach off southeast Florida in winter, in big numbers only when the water is under 77°F. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 
 ### Depth
 
@@ -42,12 +43,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Nearly all fish: croakers most, then mullet and herrings such as pogies. Grown ones also take catfish. ([Alewijnse 2020](https://consensus.app/papers/details/w:7fc94646-ffdd-4052-a7fa-3e2b60d9ab35/) A; [Bethea 2004](https://int-res.com/abstracts/meps/v268/p245-264) A; [Matich 2020](https://consensus.app/papers/details/w:096d2a20-5413-436e-b041-b583a814288b/) A)
 - Small schooling fish: sardines, menhaden, mullet, herring and anchovies. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/) B)
 - NE: In summer off North Carolina, DNA from just 6 blacktips turned up menhaden most, then shrimp. ([Ryburn 2026](https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Their trip along the East Coast lines up in time and place with bait schools that gather to spawn. That is a match, not proof. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 
 ## What to look for
 
@@ -213,6 +215,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Ja
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 6/9 before, 33/33 after).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): best depth now 0-15 ft, limits 0-200 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It feeds on the bottom by oyster beds, docks and bridge pilings, and spawns near shore in winter and early spring. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
+- Oyster beds, docks and bridge pilings. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - The app: Not tied to bottom structure in this map. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 
 ### Depth
@@ -47,10 +48,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small clams and worms dug from the bottom, plus crabs and shrimp. ([Diet](https://tamucc-ir.tdl.org/handle/1969.6/660) B; [Dietary](https://consensus.app/papers/details/w:520ca39f-7643-40b3-a1b9-969dfe2d032f/) A; [Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - Oysters, mussels, crabs and shrimp. It crushes the shells with strong throat teeth. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 
 ### Stays put or follows
 
+- They depend on clam beds. In a Texas bay, very salty water cut how far they roamed and could keep them from good feeding bottom. ([Moving](https://consensus.app/papers/details/w:979bd74d-959c-43e3-9433-02ecef35a56c/) A)
 - ECF: Tagged fish near Cape Canaveral stay in the same waters for months, but roam more when it is time to spawn. ([Reyier 2020](https://consensus.app/papers/details/w:7425619b-44e2-4452-9b1e-79f928149cca/) A)
 
 ## What to look for
@@ -113,9 +116,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/black_drum.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Black drum are bottom feeders on oyster bars and shell or soft bottom with clams, in bays, lagoons and creeks. In Florida the big fish spawn in late winter (peak Feb-Mar) in deep inshore water such as inlet mouths and passes. They handle a very wide salinity range.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.59 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Adults prefer oyster reefs (Louisiana data) and use sand and soft bottom with oysters and clams; juveniles use tidal creeks and channels; Essential Fish Habitat runs out to 164 ft (50 m) [asmfc_bd].
@@ -238,6 +238,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats; KEYS 3 of 8,886 boats; PAN 1 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.59 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

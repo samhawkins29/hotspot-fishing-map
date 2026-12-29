@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Coastal water with plants on the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -35,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Plants and soft growth such as hydroids, more so as it gets bigger. Small ones eat tiny crustaceans. ([Livingston 1982](https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf) A)
 - Mainly small animals without backbones. ([FishBase](https://nrm-fishbaselinux01.nrm.se/summary/1231) C; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
 
 ### Stays put or follows
@@ -198,6 +200,7 @@ NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; E
 ## Changes made to this fish
 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW May 0.5, Sep 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

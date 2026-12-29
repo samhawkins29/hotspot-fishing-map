@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Not a home-reef fish. In the eastern Pacific, tagged ones gathered around moored buoys and a drifting boat. No Florida study found. ([Schaefer 2004](https://consensus.app/papers/details/w:35052423-53cf-4196-852b-2370ed126edc/) B)
 - The app: Not tied to bottom structure in this map. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
 
 ### Depth
@@ -39,6 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly sardines and herrings, then small shrimp and a little squid. One fish held flyingfish. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Fish, squid and shrimp-like animals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
 - SE, KEYS: Off southeast Florida they eat mostly herrings and sardines; shrimp turned up in about one in five. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 
@@ -209,6 +211,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak no
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.25, 'chl': 0.25, 'depth': 0.1, 'slope': 0.05, 'struct': 0.0}; depth {'min': 200, 'opt_min': 400, 'opt_max': 20000, 'max': 25000} -> {'min': 150, 'opt_min': 300, 'opt_max': 20000, 'max': 25000}; slope set; front floor 0.3
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.4, Nov 0.3 to 0.5; KEYS months: Jan 0.6 to 0.4, Feb 0.6 to 0.45, Mar 0.6 to 0.5, Jun 0.6 to 0.5, Jul 0.6 to 0.5, Nov 0.6 to 0.45, Dec 0.6 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

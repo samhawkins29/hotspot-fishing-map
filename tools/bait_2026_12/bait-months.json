@@ -1,0 +1,907 @@
+{
+ "use": {
+  "mullet": {
+   "BIGBEND": {
+    "water": "inland",
+    "caught": 411,
+    "rank_match": 0.62,
+    "levels": "222222222222",
+    "share_pct": [
+     5.36,
+     3.62,
+     1.81,
+     1.17,
+     1.16,
+     1.77,
+     2.09,
+     2.22,
+     2.37,
+     2.56,
+     3.77,
+     4.19
+    ],
+    "seine_share_pct": [
+     61,
+     61,
+     68,
+     71,
+     73,
+     71,
+     66,
+     67,
+     67,
+     71,
+     70,
+     70
+    ]
+   },
+   "ECF": {
+    "water": "inland",
+    "caught": 1976,
+    "rank_match": 0.94,
+    "levels": "222222223322",
+    "share_pct": [
+     1.59,
+     1.29,
+     1.91,
+     2.44,
+     2.88,
+     3.53,
+     3.42,
+     3.73,
+     7.14,
+     7.16,
+     4.49,
+     2.96
+    ],
+    "seine_share_pct": [
+     74,
+     73,
+     75,
+     82,
+     80,
+     73,
+     71,
+     71,
+     72,
+     73,
+     81,
+     81
+    ]
+   },
+   "NE": {
+    "water": "inland",
+    "caught": 1086,
+    "rank_match": 0.92,
+    "levels": "222222233222",
+    "share_pct": [
+     1.12,
+     0.55,
+     0.87,
+     2.1,
+     3.7,
+     3.92,
+     5.14,
+     6.87,
+     8.11,
+     5.58,
+     3.82,
+     0.84
+    ],
+    "seine_share_pct": [
+     73,
+     67,
+     71,
+     76,
+     70,
+     71,
+     74,
+     70,
+     64,
+     64,
+     74,
+     76
+    ]
+   },
+   "PAN": {
+    "water": "inland",
+    "caught": 824,
+    "rank_match": 0.75,
+    "levels": "111222233222",
+    "share_pct": [
+     1.07,
+     0.64,
+     1.07,
+     2.11,
+     2.25,
+     3.73,
+     4.41,
+     4.68,
+     6.01,
+     4.19,
+     3.05,
+     3.02
+    ],
+    "seine_share_pct": [
+     null,
+     null,
+     null,
+     null,
+     29,
+     55,
+     44,
+     47,
+     42,
+     61,
+     48,
+     41
+    ]
+   },
+   "SE": {
+    "water": "inland",
+    "caught": 712,
+    "rank_match": 0.92,
+    "levels": "222222222322",
+    "share_pct": [
+     0.82,
+     0.98,
+     1.24,
+     1.62,
+     2.1,
+     1.46,
+     0.47,
+     1.98,
+     8.02,
+     11.41,
+     3.84,
+     1.81
+    ],
+    "seine_share_pct": [
+     70,
+     63,
+     66,
+     64,
+     45,
+     42,
+     42,
+     36,
+     47,
+     60,
+     60,
+     64
+    ]
+   },
+   "SW": {
+    "water": "inland",
+    "caught": 1068,
+    "rank_match": 0.92,
+    "levels": "222222223332",
+    "share_pct": [
+     0.7,
+     0.38,
+     0.33,
+     0.64,
+     0.59,
+     0.62,
+     0.93,
+     0.94,
+     1.28,
+     0.97,
+     1.03,
+     0.84
+    ],
+    "seine_share_pct": [
+     47,
+     48,
+     50,
+     44,
+     34,
+     30,
+     30,
+     31,
+     32,
+     36,
+     37,
+     39
+    ]
+   }
+  },
+  "scaled_sardine": {
+   "SE": {
+    "water": "inland",
+    "caught": 238,
+    "rank_match": 0.79,
+    "levels": "111122223322",
+    "share_pct": [
+     0.0,
+     0.34,
+     0.18,
+     0.32,
+     0.85,
+     1.08,
+     0.94,
+     1.47,
+     2.13,
+     1.9,
+     1.49,
+     1.19
+    ]
+   },
+   "SW": {
+    "water": "inland",
+    "caught": 5698,
+    "rank_match": 0.86,
+    "levels": "111233333332",
+    "share_pct": [
+     0.83,
+     0.96,
+     2.03,
+     3.13,
+     5.13,
+     4.88,
+     6.05,
+     5.45,
+     6.14,
+     6.13,
+     4.59,
+     2.22
+    ]
+   }
+  },
+  "thread_herring": {
+   "SW": {
+    "water": "near",
+    "caught": 305,
+    "rank_match": 0.71,
+    "levels": "111232222211",
+    "share_pct": [
+     0.32,
+     0.2,
+     1.09,
+     2.13,
+     3.34,
+     2.38,
+     1.29,
+     1.41,
+     1.16,
+     1.55,
+     1.14,
+     0.15
+    ]
+   }
+  },
+  "blue_runner": {
+   "BIGBEND": {
+    "water": "near",
+    "caught": 217,
+    "rank_match": 0.8,
+    "levels": "111231111111",
+    "share_pct": [
+     0.06,
+     0.05,
+     0.29,
+     1.1,
+     1.88,
+     0.62,
+     0.28,
+     0.46,
+     0.45,
+     0.57,
+     0.24,
+     0.14
+    ]
+   },
+   "SW": {
+    "water": "near",
+    "caught": 1032,
+    "rank_match": 0.8,
+    "levels": "112321112211",
+    "share_pct": [
+     1.16,
+     1.22,
+     5.41,
+     13.26,
+     8.38,
+     3.83,
+     1.17,
+     4.45,
+     6.67,
+     7.28,
+     4.43,
+     1.46
+    ]
+   }
+  },
+  "ballyhoo": {
+   "KEYS": {
+    "water": "off",
+    "caught": 1257,
+    "rank_match": 0.76,
+    "levels": "322111112233",
+    "share_pct": [
+     17.45,
+     12.62,
+     8.12,
+     4.96,
+     1.78,
+     1.17,
+     0.67,
+     1.93,
+     6.69,
+     7.6,
+     13.18,
+     16.79
+    ]
+   }
+  }
+ },
+ "tried": [
+  [
+   "mullet",
+   "BIGBEND",
+   "inland",
+   411,
+   944,
+   "0.62",
+   "used"
+  ],
+  [
+   "mullet",
+   "ECF",
+   "inland",
+   1976,
+   4201,
+   "0.94",
+   "used"
+  ],
+  [
+   "mullet",
+   "KEYS",
+   "near",
+   48,
+   428,
+   "",
+   "not used"
+  ],
+  [
+   "mullet",
+   "NE",
+   "inland",
+   1086,
+   1788,
+   "0.92",
+   "used"
+  ],
+  [
+   "mullet",
+   "PAN",
+   "inland",
+   824,
+   750,
+   "0.75",
+   "used"
+  ],
+  [
+   "mullet",
+   "SE",
+   "inland",
+   712,
+   1734,
+   "0.92",
+   "used"
+  ],
+  [
+   "mullet",
+   "SW",
+   "inland",
+   1068,
+   9178,
+   "0.92",
+   "used"
+  ],
+  [
+   "menhaden",
+   "BIGBEND",
+   "near",
+   5,
+   1723,
+   "",
+   "not used"
+  ],
+  [
+   "menhaden",
+   "ECF",
+   "near",
+   120,
+   300,
+   "0.53",
+   "not used"
+  ],
+  [
+   "menhaden",
+   "KEYS",
+   "off",
+   6,
+   553,
+   "",
+   "not used"
+  ],
+  [
+   "menhaden",
+   "NE",
+   "near",
+   132,
+   42,
+   "",
+   "not used"
+  ],
+  [
+   "menhaden",
+   "PAN",
+   "inland",
+   158,
+   750,
+   "0.64",
+   "not used"
+  ],
+  [
+   "menhaden",
+   "SE",
+   "inland",
+   20,
+   1734,
+   "",
+   "not used"
+  ],
+  [
+   "menhaden",
+   "SW",
+   "inland",
+   30,
+   9178,
+   "",
+   "not used"
+  ],
+  [
+   "scaled_sardine",
+   "BIGBEND",
+   "near",
+   80,
+   1723,
+   "0.55",
+   "not used"
+  ],
+  [
+   "scaled_sardine",
+   "ECF",
+   "off",
+   51,
+   430,
+   "",
+   "not used"
+  ],
+  [
+   "scaled_sardine",
+   "KEYS",
+   "off",
+   223,
+   553,
+   "",
+   "not used"
+  ],
+  [
+   "scaled_sardine",
+   "NE",
+   "off",
+   4,
+   116,
+   "",
+   "not used"
+  ],
+  [
+   "scaled_sardine",
+   "PAN",
+   "inland",
+   68,
+   750,
+   "",
+   "not used"
+  ],
+  [
+   "scaled_sardine",
+   "SE",
+   "inland",
+   238,
+   1734,
+   "0.79",
+   "used"
+  ],
+  [
+   "scaled_sardine",
+   "SW",
+   "inland",
+   5698,
+   9178,
+   "0.86",
+   "used"
+  ],
+  [
+   "spanish_sardine",
+   "BIGBEND",
+   "near",
+   1,
+   1723,
+   "",
+   "not used"
+  ],
+  [
+   "spanish_sardine",
+   "ECF",
+   "off",
+   67,
+   430,
+   "",
+   "not used"
+  ],
+  [
+   "spanish_sardine",
+   "KEYS",
+   "off",
+   1,
+   553,
+   "",
+   "not used"
+  ],
+  [
+   "spanish_sardine",
+   "NE",
+   "off",
+   3,
+   116,
+   "",
+   "not used"
+  ],
+  [
+   "spanish_sardine",
+   "PAN",
+   "near",
+   36,
+   98,
+   "",
+   "not used"
+  ],
+  [
+   "spanish_sardine",
+   "SE",
+   "off",
+   122,
+   1022,
+   "",
+   "not used"
+  ],
+  [
+   "spanish_sardine",
+   "SW",
+   "off",
+   34,
+   555,
+   "",
+   "not used"
+  ],
+  [
+   "thread_herring",
+   "BIGBEND",
+   "near",
+   13,
+   1723,
+   "",
+   "not used"
+  ],
+  [
+   "thread_herring",
+   "ECF",
+   "off",
+   127,
+   430,
+   "",
+   "not used"
+  ],
+  [
+   "thread_herring",
+   "KEYS",
+   "off",
+   230,
+   553,
+   "",
+   "not used"
+  ],
+  [
+   "thread_herring",
+   "NE",
+   "off",
+   3,
+   116,
+   "",
+   "not used"
+  ],
+  [
+   "thread_herring",
+   "PAN",
+   "off",
+   353,
+   51,
+   "0.69",
+   "not used"
+  ],
+  [
+   "thread_herring",
+   "SE",
+   "off",
+   376,
+   1022,
+   "0.35",
+   "not used"
+  ],
+  [
+   "thread_herring",
+   "SW",
+   "near",
+   305,
+   947,
+   "0.71",
+   "used"
+  ],
+  [
+   "round_scad",
+   "BIGBEND",
+   "near",
+   3,
+   1723,
+   "",
+   "not used"
+  ],
+  [
+   "round_scad",
+   "ECF",
+   "off",
+   47,
+   430,
+   "",
+   "not used"
+  ],
+  [
+   "round_scad",
+   "KEYS",
+   "off",
+   390,
+   553,
+   "",
+   "not used"
+  ],
+  [
+   "round_scad",
+   "NE",
+   "off",
+   26,
+   116,
+   "",
+   "not used"
+  ],
+  [
+   "round_scad",
+   "PAN",
+   "off",
+   900,
+   51,
+   "0.63",
+   "not used"
+  ],
+  [
+   "round_scad",
+   "SE",
+   "off",
+   81,
+   1022,
+   "0.33",
+   "not used"
+  ],
+  [
+   "round_scad",
+   "SW",
+   "off",
+   61,
+   555,
+   "",
+   "not used"
+  ],
+  [
+   "blue_runner",
+   "BIGBEND",
+   "near",
+   217,
+   1723,
+   "0.8",
+   "used"
+  ],
+  [
+   "blue_runner",
+   "ECF",
+   "off",
+   380,
+   430,
+   "0.03",
+   "not used"
+  ],
+  [
+   "blue_runner",
+   "KEYS",
+   "off",
+   1281,
+   553,
+   "0.46",
+   "not used"
+  ],
+  [
+   "blue_runner",
+   "NE",
+   "off",
+   46,
+   116,
+   "",
+   "not used"
+  ],
+  [
+   "blue_runner",
+   "PAN",
+   "near",
+   626,
+   98,
+   "",
+   "not used"
+  ],
+  [
+   "blue_runner",
+   "SE",
+   "near",
+   2753,
+   1643,
+   "0.54",
+   "not used"
+  ],
+  [
+   "blue_runner",
+   "SW",
+   "near",
+   1032,
+   947,
+   "0.8",
+   "used"
+  ],
+  [
+   "ballyhoo",
+   "BIGBEND",
+   "near",
+   7,
+   1723,
+   "",
+   "not used"
+  ],
+  [
+   "ballyhoo",
+   "ECF",
+   "off",
+   1,
+   430,
+   "",
+   "not used"
+  ],
+  [
+   "ballyhoo",
+   "KEYS",
+   "off",
+   1257,
+   553,
+   "0.76",
+   "used"
+  ],
+  [
+   "ballyhoo",
+   "NE",
+   "near",
+   0,
+   42,
+   "",
+   "not used"
+  ],
+  [
+   "ballyhoo",
+   "PAN",
+   "near",
+   0,
+   98,
+   "",
+   "not used"
+  ],
+  [
+   "ballyhoo",
+   "SE",
+   "near",
+   257,
+   1643,
+   "0.43",
+   "not used"
+  ],
+  [
+   "ballyhoo",
+   "SW",
+   "near",
+   10,
+   947,
+   "",
+   "not used"
+  ],
+  [
+   "flyingfish",
+   "BIGBEND",
+   "near",
+   0,
+   1723,
+   "",
+   "not used"
+  ],
+  [
+   "flyingfish",
+   "ECF",
+   "off",
+   3,
+   430,
+   "",
+   "not used"
+  ],
+  [
+   "flyingfish",
+   "KEYS",
+   "off",
+   2,
+   553,
+   "",
+   "not used"
+  ],
+  [
+   "flyingfish",
+   "NE",
+   "near",
+   0,
+   42,
+   "",
+   "not used"
+  ],
+  [
+   "flyingfish",
+   "PAN",
+   "near",
+   3,
+   98,
+   "",
+   "not used"
+  ],
+  [
+   "flyingfish",
+   "SE",
+   "near",
+   10,
+   1643,
+   "",
+   "not used"
+  ],
+  [
+   "flyingfish",
+   "SW",
+   "near",
+   6,
+   947,
+   "",
+   "not used"
+  ]
+ ]
+}

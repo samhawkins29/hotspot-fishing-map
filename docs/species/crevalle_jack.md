@@ -43,6 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Fish first, and it changes by area. East coast: pogies made up the most by volume, but pilchards and anchovies were in far more stomachs. South Florida: pinfish, ballyhoo-type fish and Spanish sardines. Panhandle: pogies, small jacks and pinfish. Some shrimp and crabs. ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
 - Fish and shrimp. They hunt by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 
 ### Stays put or follows
@@ -220,6 +221,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oc
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 21 of about 1,310 boats, against 48 of about 540 closer in; ECF 78 of about 3,190 boats, against 194 of about 1,170 closer in; KEYS 65 of about 3,440 boats, against 429 of about 4,250 closer in; BIGBEND 10 of about 980 boats, against 472 of about 7,010 closer in; SE 51 of about 4,790 boats, against 177 of about 5,560 closer in; SW 94 of about 3,270 boats, against 372 of about 4,020 closer in; PAN 7 of about 2,150 boats, against 27 of about 3,000 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: the map fits photographed catches a little worse. Inshore spots top out at 84.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Jan 0.7 to 0.85, Sep 0.9 to 0.75, Dec 0.7 to 0.85. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

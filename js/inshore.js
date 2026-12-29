@@ -264,7 +264,7 @@ export async function initInshore(map, opts) {
         + (seen ? `<p class="hs-small">${esc(seen)}</p>` : '')
         + `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
       h += fishCardHTML({ id, name: raw.common_name, score: r.score, cls, pill: seasonPillHTML(r.season), conf: spRule.confidence || 'medium', region: r.region, lon, lat, month: hotspots.month,
-        warn, why, limiting: lim.join('; '), spot, reg: raw.regulatory_note, ...cardParts(raw, r.region, hotspots.month, cold) }, { guide, kb, cold });
+        warn, why, limiting: lim.join('; '), spot, reg: raw.regulatory_note, ...cardParts(raw, r.region, hotspots.month, cold, cell.depth) }, { guide, kb, cold });
     }
     const links = (rules.regulations_reminder?.links || []).slice(0, 2);
     h += `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
@@ -273,15 +273,16 @@ export async function initInshore(map, opts) {
   }
 
   // the same folded parts as the offshore card: how to catch it, season and where to look, what it eats
-  function cardParts(raw, region, month, cold = false) {
-    const g = guideParts(guide, raw.id, region, month);
+  function cardParts(raw, region, month, cold = false, depth = null) {
+    const web = hotspots.foodHTML?.(raw.id, region, month, depth); // the food web, from the same place as the offshore card
+    const g = guideParts(guide, raw.id, region, month, { skipWants: !!web });
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)) && !catchLines(guide, raw.id, region, month).length);
     let how = '';
     if (tech.length && !cold) how += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip && !guide?.fish[raw.id]?.release) how += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     how += g.how + '<p class="hs-small">Moving water around inlets, passes and creek mouths usually fishes best. Tide times are predictions; wind can change them.</p>';
-    return { how, where: g.where, food: forage.length ? `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>` : '' };
+    return { how, where: g.where, food: web || (forage.length ? `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>` : '') };
   }
 
   function emit() { listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); }

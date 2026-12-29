@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lies flat on the bottom of bays, creeks and even fresh water, matching its color, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
+- Soft bottom: mud, clay or silt. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B; [Craig 2015](https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/) A; [Steffen 2023](https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and artificial reef modules, so nearby structure adds a little. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
 
 ### Depth
@@ -44,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small fish, such as anchovies, mullet, menhaden and croaker, then shrimp. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B)
 - Mostly small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
 
 ### Stays put or follows
@@ -112,9 +114,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/southern_flounder.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Southern flounder lie on soft sand and mud in bays, often near grass flats, from spring through summer. In fall, after cold fronts, they run out through passes and inlets to spawn offshore, so mid-Oct to Dec is the time to fish passes, inlets and jetties. By January most adults are offshore.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.54 to 0.64 (0.5 = coin flip); the best-scored fifth of a bay caught 1.9 times the usual (was 1.3). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Sand, mud and silty bottom in marine, brackish and sometimes river water [gcoos_sf].
@@ -258,6 +257,7 @@ NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 mont
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 1 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.54 to 0.64 (0.5 = coin flip); the best-scored fifth of a bay caught 1.9 times the usual (was 1.3).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

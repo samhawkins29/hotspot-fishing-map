@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - It holds near shore by mangroves, seagrass, beaches and structure. It can't handle water colder than about 60°F. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snook/snook/) A)
 - SE: Off southeast Florida some live offshore all year on artificial reefs, as deep as 120 ft and up to 13 miles from an inlet. ([Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - SE: On southeast Florida dives, snook were on artificial reefs 79% of the time but on natural reefs only 18%. ([Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
+- Mangrove and seagrass shorelines. In southeast Florida some live offshore, far more often on artificial reefs than natural ones. ([Relative](https://consensus.app/papers/details/w:8574ba81-2c21-47fe-869f-7dc0373536ac/) A; [Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
 ### Depth
@@ -48,12 +49,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly fish, with pinfish first, plus pink shrimp. Pinfish matter most in summer and shrimp in winter. ([Blewett 2006](https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/) A)
 - Fish, shrimp and crabs, from the time it is about 2 in long. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/common-snook/) B)
 - SW: In Charlotte Harbor, fish were 90% of its food by weight. Pinfish, anchovies and pink shrimp made up almost half by count. ([Blewett 2006](https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- In the Everglades, falling water in the dry season packs them together where food is easy to catch. Adults also travel to inlets to spawn and often return to the same one. ([Untangling](https://consensus.app/papers/details/w:2d664cc1-1659-45a4-a521-78197fcf430f/) A)
 
 ## What to look for
 
@@ -123,9 +125,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/common_snook.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Snook are a warm-water fish whose range is set by winter cold. In warm months look at passes, inlets, beaches and mangrove shorelines. In cold snaps they pack into deep canals, rivers, creeks and deep, salty lower-estuary water, and fish left on open shallow flats are the ones that die.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Near tidal passes and the mangrove fringe at high tide; canals, tidal creeks and deep warm water in cool months [fwc_tampa].
@@ -272,6 +271,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, D
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SW season: Jul 1 -> 0.9, Aug 1 -> 0.9. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: NE 0 of 3,516 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

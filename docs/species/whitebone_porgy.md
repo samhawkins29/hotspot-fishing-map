@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Hard bottom with sand beside it. It feeds on the sand. ([Sedberry 1989](https://consensus.app/papers/details/w:69db170f-dac4-433c-a2d8-c994711b1909/) A)
 - The app: Holds on live bottom with sponges and corals and the sand around it; spots near mapped hard bottom score higher. ([Waltz 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf) A)
 
 ### Depth
@@ -37,6 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small hard-shelled snails, hermit crabs and worms. Bigger ones also eat fish. ([Sedberry 1989](https://consensus.app/papers/details/w:69db170f-dac4-433c-a2d8-c994711b1909/) A)
 - NE, ECF: Snails, hermit crabs and small worms, mostly rooted from the sand beside the reef. Bigger ones add fish and urchins. ([Sedberry 1989](https://consensus.app/papers/details/w:69db170f-dac4-433c-a2d8-c994711b1909/) A)
 
 ### Stays put or follows
@@ -197,6 +199,7 @@ NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: p
 ## Changes made to this fish
 
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN months: Feb 0.7 to 0.8, May 1 to 0.8, Jun 1 to 0.8, Jul 1 to 0.8, Sep 0.9 to 0.8, Oct 0.9 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

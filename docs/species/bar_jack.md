@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Clear, shallow water over coral reefs, usually in schools. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
 - The app: Schools over coral reefs in clear water; spots near mapped reef score higher. ([FishBase](https://www.fishbase.org/summary/1918) C; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
 
 ### Depth
@@ -36,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small reef fish such as young parrotfish, wrasses and damselfish. The Florida Museum adds shrimp. ([Hernandez 2008](https://www.redalyc.org/pdf/449/44918833012.pdf) B; [Food](https://www.fao.org/fi/static-media/FI/DOCUMENT/rebyc/cuba/Habitos_alimentarios.pdf) B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
 - Fish and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
 
 ### Stays put or follows
@@ -197,7 +199,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 8/12 months; KEYS: peak all 
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -28,6 +28,8 @@ import { TOP_SCORE } from './score-scale.js';
 
 const LAYER_ID = 'hotspots';
 const REEF_MIN_VISITS = 3, REEF_FISH = 5, REEF_BAIT = 'tomtate'; // "This reef" card: visits before counts mean much, fish listed
+// Small fish, or ones few people drop a line for: never one of the fish on that card, so they don't push snapper and grouper off it.
+const REEF_SIDE = [REEF_BAIT, 'sand_perch', 'spottail_pinfish', 'bluestriped_grunt', 'french_grunt', 'margate', 'knobbed_porgy', 'whitebone_porgy', 'queen_triggerfish', 'atlantic_spadefish', 'african_pompano', 'lionfish'];
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
 const GROUP_LABELS = {
   offshore_pelagic: 'Offshore (blue water)',
@@ -294,13 +296,15 @@ export async function initHotspots(map, opts = {}) {
     const f = web?.fish[id];
     if (!f) return '';
     const now = foodNow(web, id, region, month, depth), baits = baitsNow(web, id, region, month, depth, 3);
-    let h = `<p><strong>Eats:</strong> ${esc(f.diet)} <span class="hs-conf">(${esc(f.diet_basis)})</span></p>`;
-    if (now.length) h += `<p><strong>Food around here in ${MONTHS_LONG[month - 1]}:</strong> ${esc(now.slice(0, 5).map((x) => x.name).join(', '))}. <strong>Bait that copies it:</strong> ${esc(baits.join('; '))}.</p>`;
-    h += `<p><strong>Does it follow its food?</strong> ${esc(f.follows_food)}</p><p><strong>How it picks a spot:</strong> ${esc(f.finds_its_rock)}</p>`;
+    let h = `<p><strong>Eats:</strong> ${esc(f.diet)}</p>`;
+    if (now.length) h += `<p><strong>Food around here in ${MONTHS_LONG[month - 1]}:</strong> ${esc(now.slice(0, 5).map((x) => x.name).join(', '))}.${baits.length ? ` <strong>Bait that copies it:</strong> ${esc(baits.join('; '))}.` : ''}</p>`;
+    h += `<p><strong>Does it follow its food?</strong> ${esc(f.follows_food || 'Not known. We found no study that says.')}</p>`;
+    if (f.finds_its_rock) h += `<p><strong>How it picks a spot:</strong> ${esc(f.finds_its_rock)}</p>`;
     if (f.bottom_temp && !guide?.fish[id]?.temp) h += `<p><strong>Bottom temperature:</strong> ${esc(f.bottom_temp)}</p>`;
     if (f.feeds) h += `<p><strong>When and where it feeds:</strong> ${esc(f.feeds)}</p>`;
     const src = sourcesOf(web, id).map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.label)}</a>` : esc(s.label)));
-    return h + `<p class="hs-small">From: ${src.join('; ')}.</p>`;
+    // whose stomachs: said last, in small print, so the food and the bait stay in view
+    return h + `<p class="hs-small">Stomachs checked: ${esc(f.diet_basis.replace(/\.$/, ''))}.</p><p class="hs-small">From: ${src.join('; ')}.</p>`;
   }
 
   /**
@@ -312,7 +316,7 @@ export async function initHotspots(map, opts = {}) {
     if (!region || !web) return '';
     const month = state.month, near = surveyNear(V, region, lon, lat, depth, SURVEY_CARD_NM);
     if (!onReef && !near) return '';
-    const ids = Object.keys(web.fish).filter((id) => id !== REEF_BAIT && C.byId[id]?.group === 'reef_bottom' && !C.byId[id].infoOnly);
+    const ids = Object.keys(web.fish).filter((id) => !REEF_SIDE.includes(id) && C.byId[id]?.group === 'reef_bottom' && !C.byId[id].infoOnly);
     await inputsReady();
     const res = await call({ type: 'explain', lon, lat, ids, month });
     // caught here first (share of visits), then the fish whose habitat fits best
@@ -477,7 +481,7 @@ export async function initHotspots(map, opts = {}) {
 
   let debounce = null, quiet = null;
   const controller = {
-    species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, reefHTML, seasonAt, fishSeasonAt,
+    species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, reefHTML, foodHTML: foodWebHTML, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },

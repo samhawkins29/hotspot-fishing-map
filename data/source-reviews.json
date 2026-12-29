@@ -5430,6 +5430,755 @@
    "read": "part",
    "area": "southeast"
   },
+  "fwc_fim": {
+   "title": "FWC Fisheries-Independent Monitoring: 212,341 net sets in Florida bays and rivers, 1996-2023",
+   "url": "https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "able1982": {
+   "title": "Able et al. 1982, Environmental Biology of Fishes: tilefish burrows seen from a submersible",
+   "url": "https://consensus.app/papers/details/w:4ba2b812-ba7d-488d-9384-476aac9ede44/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "aines2017": {
+   "title": "Aines et al. 2017, Environmental Biology of Fishes: tiger shark food",
+   "url": "https://dukespace.lib.duke.edu/server/api/core/bitstreams/9035a5da-24bb-4e32-b0b6-c9ee392fac91/content",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ajemian2018": {
+   "title": "Moving Forward in a Reverse Estuary: Habitat Use and Movement Patterns of Black Drum (Pogonias cromis) Under Distinct Hydrological Regimes",
+   "url": "https://consensus.app/papers/details/w:979bd74d-959c-43e3-9433-02ecef35a56c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "akin2015": {
+   "title": "Akin and Winemiller 2015, diets of juvenile spot and croaker",
+   "url": "https://consensus.app/papers/details/w:467a9f92-4936-4051-afa3-f08387c0ffff/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "alewijnse2020": {
+   "title": "Alewijnse & Wells 2020, Gulf and Caribbean Research 31: blacktip shark diet",
+   "url": "https://consensus.app/papers/details/w:7fc94646-ffdd-4052-a7fa-3e2b60d9ab35/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "altobelli2020": {
+   "title": "Altobelli et al. 2020: tagged sharks on artificial reefs",
+   "url": "https://consensus.app/papers/details/w:e056c5eb-7790-40f4-961a-dde1a1e99f03/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "armitage1980": {
+   "title": "Armitage & Alevizon 1980. The Diet of the Florida Pompano along the East Coast of Central Florida",
+   "url": "https://repository.fit.edu/cgi/viewcontent.cgi?article=1104&context=oems_faculty",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bacheler2008": {
+   "title": "Bacheler et al. 2008. Abiotic and biotic factors influence the habitat use of an estuarine fish",
+   "url": "https://consensus.app/papers/details/w:97264bb9-d7d9-4b46-9859-bdb6e0639b6a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "benefield1969": {
+   "title": "Study of Sand Seatrout of the Galveston Bay Area",
+   "url": "https://consensus.app/papers/details/w:19b79c9b-69f7-4f19-9b12-1d4d1ea718ea/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bethea2004": {
+   "title": "Bethea et al. 2004, Marine Ecology Progress Series 268: food of young sharks",
+   "url": "https://int-res.com/abstracts/meps/v268/p245-264",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bethea2006": {
+   "title": "Bethea et al., NOAA InPort 46082: Atlantic sharpnose shark diet, Crooked Island Sound",
+   "url": "https://www.fisheries.noaa.gov/inport/item/46082",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bethea_inport": {
+   "title": "NOAA dataset record: diet of bonnethead in the eastern Gulf",
+   "url": "https://www.fisheries.noaa.gov/inport/item/24912",
+   "kind": "survey",
+   "read": "part",
+   "area": "florida"
+  },
+  "bnp_bonefish": {
+   "title": "High Site Fidelity and Elevated δ¹⁵N in Bonefish (Albula vulpes) Suggest Localized Wastewater Stress in a Marine National Park",
+   "url": "https://consensus.app/papers/details/w:cd238494-334d-4c74-b701-4eb5bbc686ba/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "boucek2017": {
+   "title": "Boucek et al. 2017. More Than Just a Spawning Location",
+   "url": "https://consensus.app/papers/details/w:e223786d-7fb2-402d-8fa7-b75ff2a0e6c8/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "branham2022": {
+   "title": "Branham 2022, diet of the bonnethead",
+   "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/Branham et al. 2022_ABC.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brownscombe2022": {
+   "title": "Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA",
+   "url": "https://consensus.app/papers/details/w:4ea08b6c-9521-4e4a-b450-3d7a8e5fa32c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "bryan2019": {
+   "title": "Bryan et al. 2019, Marine Ecology Progress Series: 55 tagged queen triggerfish",
+   "url": "https://consensus.app/papers/details/w:059f740a-73f4-4477-b473-4086ec99f3c7/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "burke1995": {
+   "title": "Burke 1995, Environmental Biology of Fishes: where French and bluestriped grunts feed at night",
+   "url": "https://consensus.app/papers/details/w:49400413-a6ab-4ef7-8018-8f3fe6c5ea69/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "butler2014": {
+   "title": "Butler et al. 2014, Journal of Fish Biology: bluefin tuna diet in the northern Gulf",
+   "url": "https://consensus.app/papers/details/w:502374c9-e3c4-4fcd-96d8-121816ac7f71/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "carlson2010": {
+   "title": "Carlson et al. 2010, Journal of Fish Biology: satellite-tagged bull sharks",
+   "url": "https://consensus.app/papers/details/w:17894f52-e789-4316-b272-df1d24a0b003/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "casselberry2024": {
+   "title": "Depredation rates and spatial overlap between Great Hammerheads and Tarpon in a recreational fishing hot spot",
+   "url": "https://consensus.app/papers/details/w:a2df4e1f-4390-4a07-a8b5-df81e5cb64f7/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "castro2000": {
+   "title": "Castro 2000, Environmental Biology of Fishes: nurse shark biology",
+   "url": "https://doi.org/10.1023%2FA%3A1007698017645",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "chesmmap2025": {
+   "title": "ChesMMAP trawl survey report 2002-2024, May 2025",
+   "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf",
+   "kind": "survey",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "crabtree1998_bonefish": {
+   "title": "Crabtree et al. 1998. Feeding habits of bonefish, Albula vulpes, from the waters of the Florida Keys",
+   "url": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/59741315",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "dasilva2019": {
+   "title": "da Silva et al. 2019, Journal of Applied Ichthyology: bigeye (195) and yellowfin (212) tuna diet",
+   "url": "https://consensus.app/papers/details/w:065390df-44fe-4bf1-84e0-181d9e7b596f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "doan2020": {
+   "title": "Doan & Kajiura 2020, Journal of Fish Biology: hammerheads chasing blacktips",
+   "url": "https://consensus.app/papers/details/w:73310d39-0ded-4bed-b9b8-09665b87724a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "ekpem2026": {
+   "title": "Ekpem 2026, seasonal diet of grey mullet",
+   "url": "https://consensus.app/papers/details/w:86b20fb6-5771-4030-bcd0-17b0469579b3/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "facendola2010": {
+   "title": "Facendola 2010. Red drum diet and daily ration, New River",
+   "url": "https://dl.uncw.edu/Etd/2010-1/facendolaj/josephfacendola.pdf",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "facendola2012": {
+   "title": "Seasonal and Ontogenetic Variation in the Diet and Daily Ration of Estuarine Red Drum as Derived from Field-Based Estimates of Gastric Evacuation and Consumption",
+   "url": "https://consensus.app/papers/details/w:cf445a01-26a4-4ee2-ade6-ec1c38e1c57c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "fao_cuba": {
+   "title": "Food habits tables for Cuban fishes (REBYC Cuba)",
+   "url": "https://www.fao.org/fi/static-media/FI/DOCUMENT/rebyc/cuba/Habitos_alimentarios.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "fleischer2026": {
+   "title": "Fleischer et al. 2026, Environmental Biology of Fishes: lemon shark diet",
+   "url": "https://link.springer.com/10.1007/s10641-026-01838-4",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "flmnh_mullet": {
+   "title": "Florida Museum: striped mullet",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/",
+   "kind": "university",
+   "read": "part",
+   "area": "florida"
+  },
+  "flounder_profile1986": {
+   "title": "ADA181588. Species profile: southern, gulf and summer flounders",
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA181588.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "forget2020": {
+   "title": "Forget et al. 2020, Marine Environmental Research: tagged rainbow runner at floating objects",
+   "url": "https://consensus.app/papers/details/w:011bbad7-6a9e-434f-9187-2cf3dea474f4/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "franks2003": {
+   "title": "Franks et al. 2003, Gulf and Caribbean Research 15: diet of tripletail",
+   "url": "https://core.ac.uk/download/301286439.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "freeman1977": {
+   "title": "NOAA technical report on tilefish biology and fishery (about 150 fish examined; probably Freeman & Turner 1977)",
+   "url": "https://repository.library.noaa.gov/view/noaa/47626/noaa_47626_DS1.pdf",
+   "kind": "agency",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "fwc_permit_status": {
+   "title": "FWC permit status and trends report",
+   "url": "https://myfwc.com/media/26235/status-trends-permit.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_permit": {
+   "title": "FWC species page: permit",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/permit/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "galbraith2022": {
+   "title": "Galbraith et al. 2022, NOAA Professional Paper NMFS 22: four amberjack species",
+   "url": "https://repository.library.noaa.gov/view/noaa/60640/noaa_60640_DS1.pdf",
+   "kind": "agency",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "garcia2014": {
+   "title": "Garcia et al. 2014, Acta Biologica Colombiana: rainbow runner diet",
+   "url": "https://consensus.app/papers/details/w:7bf69c29-fff0-4756-9481-d6ef69925e20/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "gervasi2025": {
+   "title": "Gervasi Bloom 2025, Florida International University dissertation: crevalle jack",
+   "url": "https://consensus.app/papers/details/w:bd53158c-8b78-435f-86ee-3e8acf301348/",
+   "kind": "university",
+   "read": "part",
+   "area": "florida"
+  },
+  "gibran2007": {
+   "title": "Gibran 2007, feeding of four sea basses",
+   "url": "https://consensus.app/papers/details/w:95877d0a-ad1d-4cde-98cc-83557abae516/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "godcharles1986": {
+   "title": "Godcharles & Murphy 1986, species profile (South Florida): king and Spanish mackerel",
+   "url": "https://consensus.app/papers/details/w:a3d0d28f-c2aa-47c3-b2a4-2facefe1f070/",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "gonzalez2021": {
+   "title": "Gonzalez 2021, diet of juvenile horse-eye and crevalle jacks",
+   "url": "https://consensus.app/papers/details/w:d051cc2f-89cf-4b50-9d1d-2508d085e439/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "griffin2026": {
+   "title": "Griffin et al. 2026. Discrete foraging landscapes support large scale migrations of a marine fish",
+   "url": "https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gsmfc_flounder": {
+   "title": "Gulf States flounder management plan (GSMFC 247)",
+   "url": "https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gutierrez2023": {
+   "title": "Gutierrez et al. 2023. Regional Variation in Feeding Patterns of Sheepshead in the Northwest Gulf of Mexico",
+   "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/Regional-Variation-in-Feeding-Patternsof-Sheepshead.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hammerschlag2010": {
+   "title": "Hammerschlag et al. 2010, Aquatic Biology: diet of young fishes",
+   "url": "https://consensus.app/papers/details/w:2d08902c-ccc4-4402-a329-5e19eb842670/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "hansen2015_thesis": {
+   "title": "Hansen 2015, Nova Southeastern University thesis: great barracuda feeding and tags",
+   "url": "https://nsuworks.nova.edu/cgi/viewcontent.cgi?article=1361&context=occ_stuetd",
+   "kind": "university",
+   "read": "part",
+   "area": "florida"
+  },
+  "harding2001": {
+   "title": "Harding & Mann 2001, Environmental Biology of Fishes: bluefish diet and habitat",
+   "url": "https://consensus.app/papers/details/w:5af0c084-415a-4535-b440-8267ef9c5b04/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "hernandez2008": {
+   "title": "Hernandez 2008, reef fish food webs off northwest Cuba: stomach contents",
+   "url": "https://www.redalyc.org/pdf/449/44918833012.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "hildebrand2022": {
+   "title": "Hildebrand 2022, Nova Southeastern University thesis: tuna, billfish, mahi and wahoo stomachs from longline boats",
+   "url": "https://nsuworks.nova.edu/hcas_etd_all/106",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hlavin2025": {
+   "title": "Hlavin et al. 2025, Ecology and Evolution: great hammerhead food from body chemistry",
+   "url": "https://consensus.app/papers/details/w:157bc840-89ee-4740-9270-5c60e00387ac/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "horvath1990": {
+   "title": "Horvath, Grimes & Huntsman 1990, Bulletin of Marine Science 46(3): knobbed porgy growth and feeding",
+   "url": "https://marineinfo.org/id/publication/144229",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "howe2001": {
+   "title": "Howe 2001, diet of juvenile pigfish",
+   "url": "https://consensus.app/papers/details/w:98d342f3-6f9b-433b-b9cc-84426e621f14/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "la_trout_habitat": {
+   "title": "Spatial ecology of adult spotted seatrout, Cynoscion nebulosus, in Louisiana coastal waters",
+   "url": "https://consensus.app/papers/details/w:7cdff773-065a-4d2d-a8f2-758d5baef464/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "livingston1982": {
+   "title": "Livingston 1982, trophic organization of fishes in a coastal seagrass system",
+   "url": "https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "macrae2024": {
+   "title": "Consistencies in the dietary and isotopic niche of spotted seatrout, Cynoscion nebulosus, across a salinity gradient within a coastal Louisiana estuary",
+   "url": "https://consensus.app/papers/details/w:fc79a30d-5275-4595-b06c-30481010021d/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "manooch1984": {
+   "title": "Manooch, Mason & Nelson, NOAA Tech Memo: food of dolphin (mahi), North Carolina to Texas (2,219 stomachs with food)",
+   "url": "https://repository.library.noaa.gov/view/noaa/5537/noaa_5537_DS1.pdf",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "matich2020": {
+   "title": "Matich et al. 2020, Journal of Fish Biology: blacktip shark food",
+   "url": "https://consensus.app/papers/details/w:096d2a20-5413-436e-b041-b583a814288b/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "mcmichael1987": {
+   "title": "McMichael and Ross 1987, abundance and feeding of juvenile kingfish in a Gulf surf zone",
+   "url": "https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "mendoza2003": {
+   "title": "Mendoza-Carranza 2003, feeding habits of gafftopsail catfish",
+   "url": "https://consensus.app/papers/details/w:a96ee6d4-ab9b-4b72-bd75-ecaad647e576/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "merten2014b": {
+   "title": "Merten et al. 2014, Bulletin of Marine Science: 1,188 mahi tagged around the Bahamas",
+   "url": "https://consensus.app/papers/details/w:cb9e0275-c0ac-48ab-9937-8ade64808a7f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "munoz2011": {
+   "title": "Munoz et al. 2011, Marine Ecology Progress Series: lionfish stomachs (183 fish)",
+   "url": "https://consensus.app/papers/details/w:35a61a6a-821e-4308-acc2-b21319835848/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "natanson_tiger": {
+   "title": "Natanson et al.: tiger shark tags, North Atlantic, 1963-2018",
+   "url": "https://consensus.app/papers/details/w:e4bb320f-5c70-45be-9c43-d45ab474d809/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "ncei0164343": {
+   "title": "NOAA stomach data, Atlantic sharpnose shark (NCEI 0164343), counted for this entry",
+   "url": "https://www.ncei.noaa.gov/archive/accession/0164343",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "novak2020": {
+   "title": "Novak 2020, horse-eye jack residency",
+   "url": "https://consensus.app/papers/details/w:42b3c41a-a043-42c5-85c5-6fc9d8ebf73e/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "otoole2011": {
+   "title": "O'Toole et al. 2011, Marine Biology: tagged adult great barracuda",
+   "url": "https://consensus.app/papers/details/w:d3ef341a-8c92-49bc-9ad0-d2767621fa64/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "overly2024": {
+   "title": "Overly et al. 2024, PLoS ONE: queen snapper habitat maps",
+   "url": "https://consensus.app/papers/details/w:0a25c222-6ac4-4158-9a21-54e850ba9591/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "overstreet1983": {
+   "title": "Aspects of the Biology of the Spotted Seatrout, Cynoscion nebulosus, in Mississippi",
+   "url": "https://consensus.app/papers/details/w:5101b473-7ea3-488b-afe5-e4dafb925a3f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "overstreet_heard1978": {
+   "title": "Overstreet & Heard 1978. Food of the Red Drum, Sciaenops ocellata, from Mississippi Sound",
+   "url": "https://aquila.usm.edu/cgi/viewcontent.cgi?article=1090&context=gcr",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "overstreet_heard1982": {
+   "title": "Overstreet & Heard 1982. Food contents of six commercial fishes from Mississippi Sound",
+   "url": "https://core.ac.uk/download/301286602.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "prestrelo2010": {
+   "title": "Prestrelo 2010, food habits of pompano and gulf kingfish",
+   "url": "https://consensus.app/papers/details/w:9530e8f7-0d15-45ff-b0db-b31d624d51ad/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "reddrum_profile1984": {
+   "title": "Red drum profile, 1984 (Gulf States)",
+   "url": "https://www.govinfo.gov/content/pkg/CZIC-ql638-s34m38-1984/html/CZIC-ql638-s34m38-1984.htm",
+   "kind": "report",
+   "read": "part",
+   "area": "range"
+  },
+  "reeves2019": {
+   "title": "Trophic Ecology of Sheepshead and Stone Crabs at Oil and Gas Platforms in the Northern Gulf of Mexico's Hypoxic Zone",
+   "url": "https://consensus.app/papers/details/w:f0fa294c-9470-43c7-af8d-6ae6ea0a50a7/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "rehage2022": {
+   "title": "Untangling Flow-Ecology Relationships: Effects of Seasonal Stage Variation on Common Snook Aggregation and Movement Rates in the Everglades",
+   "url": "https://consensus.app/papers/details/w:2d664cc1-1659-45a4-a521-78197fcf430f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "reyesdelgado2024": {
+   "title": "Diet variation and trophic impact of weakfish, Cynoscion regalis, within multiple marine habitats of the eastern United States",
+   "url": "https://consensus.app/papers/details/w:48213211-58f2-489d-b02e-b8ac75d62106/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "reyier_small": {
+   "title": "Reyier et al.: tagged blacknose, finetooth and sharpnose sharks",
+   "url": "https://consensus.app/papers/details/w:e84bc8d5-f5e4-4416-b157-f0a2d7c0fdaa/",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "rondineli2007": {
+   "title": "Rondineli 2007, diet of southern kingfish",
+   "url": "https://consensus.app/papers/details/w:6b4392dc-b62e-46a3-bf8e-daea794b2b1c/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "rubio2018": {
+   "title": "Dietary composition of black drum Pogonias cromis in a hypersaline estuary reflects water quality and prey availability",
+   "url": "https://consensus.app/papers/details/w:520ca39f-7643-40b3-a1b9-969dfe2d032f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "rubio_thesis": {
+   "title": "Diet of black drum based on stable isotope and stomach content analyses (thesis abstract, Texas A&M Corpus Christi)",
+   "url": "https://tamucc-ir.tdl.org/handle/1969.6/660",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "rudershausen2010": {
+   "title": "Rudershausen et al. 2010, Transactions of the American Fisheries Society: blue marlin, mahi, yellowfin and wahoo stomachs",
+   "url": "https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "sabine_drums": {
+   "title": "Movement Patterns of Red Drum (Sciaenops ocellatus) and Black Drum (Pogonias cromis) in a Subtropical Estuary",
+   "url": "https://consensus.app/papers/details/w:a368c51c-3289-4da1-973f-f252ad3f66e3/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "saloman1983spm": {
+   "title": "Saloman & Naughton 1983, NOAA Tech Memo NMFS-SEFC-128: food of Spanish mackerel",
+   "url": "https://repository.library.noaa.gov/view/noaa/5552/noaa_5552_DS1.pdf",
+   "kind": "survey",
+   "read": "part",
+   "area": "southeast"
+  },
+  "saloman1984blue": {
+   "title": "Naughton & Saloman 1984, NOAA Tech Memo: food of bluefish, US south Atlantic and Gulf",
+   "url": "https://repository.library.noaa.gov/view/noaa/5610/noaa_5610_DS1.pdf",
+   "kind": "survey",
+   "read": "part",
+   "area": "southeast"
+  },
+  "saloman1984crev": {
+   "title": "Saloman & Naughton 1984, NOAA Tech Memo: food of crevalle jack",
+   "url": "https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf",
+   "kind": "survey",
+   "read": "part",
+   "area": "southeast"
+  },
+  "santarosa2024": {
+   "title": "Santa Rosa 2024, DNA diets of seven jacks",
+   "url": "https://consensus.app/papers/details/w:4aac8a06-f798-4154-8f65-0a4b90804468/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "santos1993": {
+   "title": "Biological and ecological aspects of ladyfish, Elops saurus, in the Cienaga Grande de Santa Marta (Santos-Martinez et al. 1993, in Spanish)",
+   "url": "https://consensus.app/papers/details/w:8fbf2f80-05bc-41b1-b310-411426d96fea/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "scdnr_spot": {
+   "title": "SC DNR species page: spot",
+   "url": "https://www.dnr.sc.gov/marine/species/spot.html",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "scdnr_weakfish_diet": {
+   "title": "SC DNR weakfish diet table",
+   "url": "https://dnr.sc.gov/marine/NERR/pdf/Weakfishdiet.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "range"
+  },
+  "schaefer2004": {
+   "title": "Schaefer et al. 2004, Marine Biology: bigeye and skipjack at buoys",
+   "url": "https://consensus.app/papers/details/w:35052423-53cf-4196-852b-2370ed126edc/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "sheep_ms_tags": {
+   "title": "Spatial and temporal use of Sheepshead (Archosargus probatocephalus) in north-central Gulf of Mexico and surrounding estuarine sub-systems",
+   "url": "https://consensus.app/papers/details/w:69f53933-c445-4957-a611-e79d34aa70ba/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "snelson1984": {
+   "title": "Snelson et al. 1984: bull shark food in Florida coastal lagoons",
+   "url": "https://stars.library.ucf.edu/facultybib1980/349",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "snook_shorelines": {
+   "title": "Relative Abundance and Distribution of Common Snook along Shoreline Habitats of Florida Estuaries",
+   "url": "https://consensus.app/papers/details/w:8574ba81-2c21-47fe-869f-7dc0373536ac/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "stehlik2017": {
+   "title": "Use of gill nets and telemetry in tracking movements and feeding of striped bass (Morone saxatilis), bluefish (Pomatomus saltatrix), and weakfish (Cynoscion regalis) at a salinity front in a small estuary",
+   "url": "https://consensus.app/papers/details/w:ec865864-c71c-422b-af21-243e63b9056d/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "suca_llopiz": {
+   "title": "Suca & Llopiz: barrelfish food web off southeast Florida, with 46 mahi stomachs",
+   "url": "https://core.ac.uk/download/222887393.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "tinhan2021": {
+   "title": "TinHan & Wells 2021, Frontiers in Marine Science: young bull shark diet",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmars.2021.664316/full",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "turingan1993": {
+   "title": "Turingan & Wainwright 1993: how queen triggerfish crush hard prey (diet cited from older stomach studies)",
+   "url": "https://fishlab.ucdavis.edu/wp-content/uploads/sites/397/2020/06/Turnigan-Wainwright-1993.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "turnure2014": {
+   "title": "Seasonal residency of adult weakfish (Cynoscion regalis) in a small temperate estuary based on acoustic telemetry: a local perspective of a coast wide phenomenon",
+   "url": "https://consensus.app/papers/details/w:1e5c1908-e32c-476d-9b42-fb92d1df9d7f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "vaske2006": {
+   "title": "Vaske et al. 2006: rainbow runner stomachs (192 with food)",
+   "url": "https://consensus.app/papers/details/w:0033abd5-a45b-4da8-a39a-cd68b9bcb872/",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "vaske2012": {
+   "title": "Vaske et al. 2012: bigeye tuna stomachs (291 fish)",
+   "url": "https://consensus.app/papers/details/w:582ea8ea-3c51-41c5-91a1-a6ff258ea3f9/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "vaudo2017": {
+   "title": "Vaudo et al. 2017, Journal of Applied Ecology: 26 satellite-tagged shortfin makos",
+   "url": "https://consensus.app/papers/details/w:1c8f46ff-f28c-41b5-9a5c-d4ce07808d0a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "vecchio2020": {
+   "title": "Vecchio et al. 2020, Marine Ecology Progress Series: lifetime movement of tilefish and red grouper",
+   "url": "https://consensus.app/papers/details/w:f18647c9-8700-4849-a169-5575f07bcee5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "weng2009": {
+   "title": "Weng et al. 2009, Journal of Fish Biology: six tagged yellowfin tuna in the Gulf",
+   "url": "https://consensus.app/papers/details/w:6c37a3e3-47ca-4969-a65b-4b5898630890/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "wood2009": {
+   "title": "Wood et al. 2009, Fishery Bulletin 107: shortfin mako diet",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2009/1071/wood.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "young2016": {
+   "title": "Spawning Site Fidelity, Catchment, and Dispersal of Common Snook along the East Coast of Florida",
+   "url": "https://consensus.app/papers/details/w:56591b13-a62c-4e59-9ca5-7bdd8f751933/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
   "sefis2023": {
    "title": "NOAA SEFIS reef fish traps 2010-2023 and the camera on each trap 2011-2023 (NCEI Accession 0277676 v2.2)",
    "url": "https://www.ncei.noaa.gov/archive/accession/0277676",

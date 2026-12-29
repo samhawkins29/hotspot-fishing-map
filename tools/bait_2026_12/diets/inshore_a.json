@@ -1,0 +1,1586 @@
+{
+ "sources": {
+  "overstreet_heard1978": {
+   "title": "Food of the Red Drum, Sciaenops ocellata, from Mississippi Sound (Overstreet & Heard 1978)",
+   "url": "https://aquila.usm.edu/cgi/viewcontent.cgi?article=1090&context=gcr",
+   "read": "part",
+   "kind": "paper",
+   "where": "Mississippi Sound, plus Sapelo Island, Georgia",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card."
+  },
+  "facendola2010": {
+   "title": "Red drum diet and daily ration, New River (Facendola 2010 thesis, UNCW)",
+   "url": "https://dl.uncw.edu/Etd/2010-1/facendolaj/josephfacendola.pdf",
+   "read": "part",
+   "kind": "university",
+   "where": "New River estuary, North Carolina",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card. Its diet tables were not reached; percentages come from its text."
+  },
+  "overstreet_heard1982": {
+   "title": "Food contents of six commercial fishes from Mississippi Sound (Overstreet & Heard 1982)",
+   "url": "https://core.ac.uk/download/301286602.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Mississippi Sound",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card. The scan is garbled in Table 1."
+  },
+  "blewett2006": {
+   "title": "Feeding Habits of Common Snook in Charlotte Harbor, Florida (Blewett et al. 2006)",
+   "url": "https://aquila.usm.edu/cgi/viewcontent.cgi?article=1396&context=gcr",
+   "read": "part",
+   "kind": "paper",
+   "where": "Charlotte Harbor, Florida",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card. Abstract read directly."
+  },
+  "sedberry1987": {
+   "title": "Feeding Habits of Sheepshead in Offshore Reef Habitats of the Southeastern Continental Shelf (Sedberry 1987)",
+   "url": "https://core.ac.uk/download/301291016.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Live bottom off South Carolina, Georgia and Jacksonville, 52-121 ft",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card."
+  },
+  "gutierrez2023": {
+   "title": "Regional Variation in Feeding Patterns of Sheepshead in the Northwest Gulf of Mexico (Gutierrez et al. 2023)",
+   "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/Regional-Variation-in-Feeding-Patternsof-Sheepshead.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Galveston and Port Aransas, Texas",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card."
+  },
+  "armitage1980": {
+   "title": "The Diet of the Florida Pompano along the East Coast of Central Florida (Armitage & Alevizon 1980)",
+   "url": "https://repository.fit.edu/cgi/viewcontent.cgi?article=1104&context=oems_faculty",
+   "read": "part",
+   "kind": "paper",
+   "where": "Indian River (Vero Beach to Cocoa) and Brevard County surf",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card."
+  },
+  "gilbert1986": {
+   "title": "Species profile: Florida pompano (Gilbert 1986)",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf",
+   "read": "part",
+   "kind": "report",
+   "where": "Florida and Gulf, review of older studies",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card."
+  },
+  "rubio_thesis": {
+   "title": "Diet of black drum based on stable isotope and stomach content analyses (thesis abstract, Texas A&M Corpus Christi)",
+   "url": "https://tamucc-ir.tdl.org/handle/1969.6/660",
+   "read": "abstract",
+   "kind": "university",
+   "where": "Baffin Bay, Texas",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card."
+  },
+  "scdnr_silverperch": {
+   "title": "SC DNR species supplement: silver perch 2015",
+   "url": "https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf",
+   "read": "part",
+   "kind": "agency",
+   "where": "South Carolina tidal creeks (reports Kleypas & Dean 1983, not opened)",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card."
+  },
+  "scdnr_weakfish_diet": {
+   "title": "SC DNR weakfish diet table",
+   "url": "https://dnr.sc.gov/marine/NERR/pdf/Weakfishdiet.pdf",
+   "read": "full",
+   "kind": "agency",
+   "where": "Not stated on the page",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card. Gives no stomach count, fish size or place."
+  },
+  "randall1967": {
+   "title": "Food habits of reef fishes of the West Indies (Randall 1967)",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Puerto Rico and Virgin Islands",
+   "how": "Read through a web page reader that answers questions; I did not see the page image. Check the table before quoting a number on a card. The permit account was not reached."
+  },
+  "fwc_trout": {
+   "title": "FWC species page: spotted seatrout",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_blackdrum": {
+   "title": "FWC species page: black drum",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_weakfish": {
+   "title": "FWC species page: weakfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_sheepshead": {
+   "title": "FWC species page: sheepshead",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_pompano": {
+   "title": "FWC species page: Florida pompano",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_bonefish": {
+   "title": "FWC species page: bonefish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/bonefish/",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida"
+  },
+  "fwc_permit_status": {
+   "title": "FWC permit status and trends report",
+   "url": "https://myfwc.com/media/26235/status-trends-permit.pdf",
+   "read": "full",
+   "kind": "agency",
+   "where": "Florida (its adult diet line cites Randall 1967)"
+  },
+  "facendola2012": {
+   "title": "Seasonal and Ontogenetic Variation in the Diet and Daily Ration of Estuarine Red Drum as Derived from Field-Based Estimates of Gastric Evacuation and Consumption",
+   "url": "https://consensus.app/papers/details/w:cf445a01-26a4-4ee2-ade6-ec1c38e1c57c/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "North Carolina estuary"
+  },
+  "reyier2010": {
+   "title": "Movement patterns of adult red drum, Sciaenops ocellatus, in shallow Florida lagoons as inferred through autonomous acoustic telemetry",
+   "url": "https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Northern Indian River Lagoon, Florida"
+  },
+  "moulton2016": {
+   "title": "Habitat Partitioning and Seasonal Movement of Red Drum and Spotted Seatrout",
+   "url": "https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Texas bays"
+  },
+  "macrae2024": {
+   "title": "Consistencies in the dietary and isotopic niche of spotted seatrout, Cynoscion nebulosus, across a salinity gradient within a coastal Louisiana estuary",
+   "url": "https://consensus.app/papers/details/w:fc79a30d-5275-4595-b06c-30481010021d/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Barataria Bay, Louisiana"
+  },
+  "overstreet1983": {
+   "title": "Aspects of the Biology of the Spotted Seatrout, Cynoscion nebulosus, in Mississippi",
+   "url": "https://consensus.app/papers/details/w:5101b473-7ea3-488b-afe5-e4dafb925a3f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Mississippi Sound"
+  },
+  "la_trout_habitat": {
+   "title": "Spatial ecology of adult spotted seatrout, Cynoscion nebulosus, in Louisiana coastal waters",
+   "url": "https://consensus.app/papers/details/w:7cdff773-065a-4d2d-a8f2-758d5baef464/",
+   "read": "abstract",
+   "kind": "university",
+   "where": "Coastal Louisiana"
+  },
+  "craig2015": {
+   "title": "Estuarine Residency and Migration of Southern Flounder Inferred from Conventional Tag Returns at Multiple Spatial Scales",
+   "url": "https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "North Carolina"
+  },
+  "steffen2023": {
+   "title": "Estuarine-coastal connectivity and partial migration of southern flounder in the Gulf of Mexico",
+   "url": "https://consensus.app/papers/details/w:c706616c-ca69-4858-b305-453d3a1e9f40/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Galveston Bay, Texas"
+  },
+  "sheep_ms_tags": {
+   "title": "Spatial and temporal use of Sheepshead (Archosargus probatocephalus) in north-central Gulf of Mexico and surrounding estuarine sub-systems",
+   "url": "https://consensus.app/papers/details/w:69f53933-c445-4957-a611-e79d34aa70ba/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Mississippi Sound"
+  },
+  "reeves2018": {
+   "title": "Sheepshead Foraging Patterns at Oil and Gas Platforms in the Northern Gulf of Mexico",
+   "url": "https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Oil platforms, northern Gulf"
+  },
+  "reeves2019": {
+   "title": "Trophic Ecology of Sheepshead and Stone Crabs at Oil and Gas Platforms in the Northern Gulf of Mexico's Hypoxic Zone",
+   "url": "https://consensus.app/papers/details/w:f0fa294c-9470-43c7-af8d-6ae6ea0a50a7/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Oil platforms, northern Gulf"
+  },
+  "gutierrez2023_abs": {
+   "title": "Regional Variation in Feeding Patterns of Sheepshead (Archosargus probatocephalus) in the Northwest Gulf of Mexico",
+   "url": "https://consensus.app/papers/details/w:3964641d-fc0b-466d-9e40-0eb75dd21bac/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Texas"
+  },
+  "sabine_drums": {
+   "title": "Movement Patterns of Red Drum (Sciaenops ocellatus) and Black Drum (Pogonias cromis) in a Subtropical Estuary",
+   "url": "https://consensus.app/papers/details/w:a368c51c-3289-4da1-973f-f252ad3f66e3/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Sabine Lake, Texas and Louisiana"
+  },
+  "ajemian2018": {
+   "title": "Moving Forward in a Reverse Estuary: Habitat Use and Movement Patterns of Black Drum (Pogonias cromis) Under Distinct Hydrological Regimes",
+   "url": "https://consensus.app/papers/details/w:979bd74d-959c-43e3-9433-02ecef35a56c/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Baffin Bay, Texas"
+  },
+  "rubio2018": {
+   "title": "Dietary composition of black drum Pogonias cromis in a hypersaline estuary reflects water quality and prey availability",
+   "url": "https://consensus.app/papers/details/w:520ca39f-7643-40b3-a1b9-969dfe2d032f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Baffin Bay, Texas"
+  },
+  "blewett2006_abs": {
+   "title": "Feeding Habits of Common Snook, Centropomus undecimalis, in Charlotte Harbor, Florida",
+   "url": "https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Charlotte Harbor, Florida"
+  },
+  "young2016": {
+   "title": "Spawning Site Fidelity, Catchment, and Dispersal of Common Snook along the East Coast of Florida",
+   "url": "https://consensus.app/papers/details/w:56591b13-a62c-4e59-9ca5-7bdd8f751933/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "East coast of Florida"
+  },
+  "rehage2022": {
+   "title": "Untangling Flow-Ecology Relationships: Effects of Seasonal Stage Variation on Common Snook Aggregation and Movement Rates in the Everglades",
+   "url": "https://consensus.app/papers/details/w:2d664cc1-1659-45a4-a521-78197fcf430f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Shark River, Everglades"
+  },
+  "snook_shorelines": {
+   "title": "Relative Abundance and Distribution of Common Snook along Shoreline Habitats of Florida Estuaries",
+   "url": "https://consensus.app/papers/details/w:8574ba81-2c21-47fe-869f-7dc0373536ac/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida estuaries"
+  },
+  "ault2021": {
+   "title": "Offshore behavioral contingent of an estuarine fish population, common snook Centropomus undecimalis",
+   "url": "https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Southeast Florida"
+  },
+  "reyesdelgado2024": {
+   "title": "Diet variation and trophic impact of weakfish, Cynoscion regalis, within multiple marine habitats of the eastern United States",
+   "url": "https://consensus.app/papers/details/w:48213211-58f2-489d-b02e-b8ac75d62106/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Chesapeake Bay and US East Coast shelf"
+  },
+  "krause2020": {
+   "title": "Using Acoustic Telemetry to Estimate Weakfish Survival Rates along the U.S. East Coast",
+   "url": "https://consensus.app/papers/details/w:dc071904-dca2-4059-b120-6e96139fec4f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "US East Coast"
+  },
+  "turnure2014": {
+   "title": "Seasonal residency of adult weakfish (Cynoscion regalis) in a small temperate estuary based on acoustic telemetry: a local perspective of a coast wide phenomenon",
+   "url": "https://consensus.app/papers/details/w:1e5c1908-e32c-476d-9b42-fb92d1df9d7f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "New Jersey estuary"
+  },
+  "stehlik2017": {
+   "title": "Use of gill nets and telemetry in tracking movements and feeding of striped bass (Morone saxatilis), bluefish (Pomatomus saltatrix), and weakfish (Cynoscion regalis) at a salinity front in a small estuary",
+   "url": "https://consensus.app/papers/details/w:ec865864-c71c-422b-af21-243e63b9056d/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "New Jersey estuary"
+  },
+  "benefield1969": {
+   "title": "Study of Sand Seatrout of the Galveston Bay Area",
+   "url": "https://consensus.app/papers/details/w:19b79c9b-69f7-4f19-9b12-1d4d1ea718ea/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Galveston Bay, Texas"
+  },
+  "knapp2008": {
+   "title": "Relative Abundance and Distribution of Sand Seatrout (Cynoscion arenarius) in Relation to Environmental Conditions, Habitat, and River Discharge in Two Florida Estuaries",
+   "url": "https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Tampa Bay and Charlotte Harbor, Florida"
+  },
+  "armitage1980_abs": {
+   "title": "THE DIET OF THE FLORIDA POMPANO (TRACHINOTUS CAROLINUS) ALONG THE EAST COAST OF CENTRAL FLORIDA",
+   "url": "https://consensus.app/papers/details/w:9bdbe73b-c3ca-499f-830b-d58f3eb0d5a6/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Indian River and Brevard County surf, Florida"
+  },
+  "humston2005": {
+   "title": "Movements and site fidelity of the bonefish Albula vulpes in northern Florida Keys determined by acoustic telemetry",
+   "url": "https://consensus.app/papers/details/w:10b5ab80-581b-4779-bea0-c129c2639b55/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Northern Florida Keys"
+  },
+  "bnp_bonefish": {
+   "title": "High Site Fidelity and Elevated δ¹⁵N in Bonefish (Albula vulpes) Suggest Localized Wastewater Stress in a Marine National Park",
+   "url": "https://consensus.app/papers/details/w:cd238494-334d-4c74-b701-4eb5bbc686ba/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Biscayne National Park and upper Keys"
+  },
+  "brownscombe2022": {
+   "title": "Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA",
+   "url": "https://consensus.app/papers/details/w:4ea08b6c-9521-4e4a-b450-3d7a8e5fa32c/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida Keys"
+  },
+  "brownscombe2020": {
+   "title": "Seasonal occupancy and connectivity amongst nearshore flats and reef habitats by permit Trachinotus falcatus: considerations for fisheries management",
+   "url": "https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Lower Florida Keys"
+  },
+  "griffin2021": {
+   "title": "Seasonal variation in the phenology of Atlantic tarpon in the Florida Keys: migration, occupancy, repeatability, and management implications",
+   "url": "https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida Keys"
+  },
+  "casselberry2024": {
+   "title": "Depredation rates and spatial overlap between Great Hammerheads and Tarpon in a recreational fishing hot spot",
+   "url": "https://consensus.app/papers/details/w:a2df4e1f-4390-4a07-a8b5-df81e5cb64f7/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Bahia Honda, Florida Keys"
+  },
+  "tucker2011": {
+   "title": "Reproductive analysis of southern and Gulf flounders ( Paralichthys lethostigma and P. albigutta) in South Carolina based on scuba surveys",
+   "url": "https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/",
+   "read": "abstract",
+   "kind": "university",
+   "where": "South Carolina"
+  }
+ },
+ "prey_new": {
+  "small_clams": {
+   "name": "coquinas and small clams",
+   "group": "sand and mud bottom",
+   "bait": null,
+   "where": "In the sand of the surf and the lagoon bottom (Brevard County and Indian River stomachs).",
+   "src": [
+    "armitage1980",
+    "rubio2018"
+   ],
+   "evidence": [
+    {
+     "src": "armitage1980",
+     "table": "Adult pompano, Indian River, 54 with food: Tellina 32.0%, unidentified bivalves 37.1%, other bivalves 29.0% of diet by dry weight"
+    },
+    {
+     "src": "rubio2018",
+     "quote": "Gut-content analysis indicated P. cromis selectively consumed bivalves Mulinia lateralis and Anomalocardia auberiana.",
+     "checked": "word for word"
+    }
+   ],
+   "months": null
+  },
+  "sand_fleas": {
+   "name": "sand fleas (mole crabs)",
+   "group": "sand and mud bottom",
+   "bait": "live sand fleas",
+   "where": "In the surf zone (Brevard County pompano stomachs).",
+   "src": [
+    "armitage1980",
+    "fwc_sheepshead"
+   ],
+   "evidence": [
+    {
+     "src": "armitage1980",
+     "table": "Young pompano, Brevard surf: Emerita talpoida 38.8% of dry weight, in 38 stomachs"
+    },
+    {
+     "src": "fwc_sheepshead",
+     "quote": "Use live shrimp, sand fleas or fiddler crabs on a small hook fished on the bottom.",
+     "checked": "word for word"
+    }
+   ],
+   "months": null
+  },
+  "grass_shrimp": {
+   "name": "grass shrimp",
+   "group": "crustaceans",
+   "bait": null,
+   "where": "Tidal creeks (South Carolina).",
+   "src": [
+    "scdnr_silverperch",
+    "blewett2006"
+   ],
+   "evidence": [
+    {
+     "src": "scdnr_silverperch",
+     "table": "Reports Kleypas & Dean 1983: grass shrimp dominated the silver perch diet in a South Carolina tidal creek"
+    }
+   ],
+   "months": null
+  },
+  "mysids": {
+   "name": "mysids and other tiny shrimp",
+   "group": "drifting food",
+   "bait": null,
+   "where": null,
+   "src": [
+    "reyesdelgado2024",
+    "scdnr_weakfish_diet"
+   ],
+   "evidence": [
+    {
+     "src": "reyesdelgado2024",
+     "quote": "In general, diet composition was mostly dominated by Engraulidae, Osteichthyes (bony fishes), and Mysidacea",
+     "checked": "word for word"
+    }
+   ],
+   "months": null
+  },
+  "amphipods": {
+   "name": "side-swimmers (amphipods)",
+   "group": "reef growth",
+   "bait": null,
+   "where": null,
+   "src": [
+    "gutierrez2023_abs"
+   ],
+   "evidence": [
+    {
+     "src": "gutierrez2023_abs",
+     "quote": "Multiple species of amphipods made up the majority of the prey items in sheepshead from Galveston (%IRI = 61.79)",
+     "checked": "word for word"
+    }
+   ],
+   "months": null
+  },
+  "sea_squirts": {
+   "name": "sea squirts and moss animals (bryozoans)",
+   "group": "reef growth",
+   "bait": null,
+   "where": "Growing on live bottom, 52-121 ft, off South Carolina, Georgia and Jacksonville.",
+   "src": [
+    "sedberry1987"
+   ],
+   "evidence": [
+    {
+     "src": "sedberry1987",
+     "table": "31 sheepshead with food: bryozoans in 80.6%, 37.5% of volume; sea squirts in 61.3%, 30.2% of volume"
+    }
+   ],
+   "months": null
+  },
+  "small_drums": {
+   "name": "small drum-family fish (silver perch, croaker, whiting, young trout)",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Silver perch and seatrout: seagrass, for part of their lives (Charlotte Harbor).",
+   "src": [
+    "blewett2006",
+    "scdnr_weakfish_diet",
+    "overstreet_heard1982"
+   ],
+   "evidence": [
+    {
+     "src": "blewett2006",
+     "table": "Silver perch 2.8% N, 6.6% W, in 6.5%; spotted seatrout 0.2% N, 9.2% W, in 0.5% of snook stomachs"
+    }
+   ],
+   "months": null
+  },
+  "killifish": {
+   "name": "killifish (mud minnows)",
+   "group": "creek and marsh fish",
+   "bait": null,
+   "where": "Goldspotted killifish: mangrove shorelines (Charlotte Harbor).",
+   "src": [
+    "blewett2006"
+   ],
+   "evidence": [
+    {
+     "src": "blewett2006",
+     "table": "Goldspotted killifish 0.7% N, in 0.9%; sheepshead minnow 1.2% N, in 1.6% of snook stomachs"
+    }
+   ],
+   "months": null
+  },
+  "mojarras": {
+   "name": "mojarras (sand brim)",
+   "group": "sand fish",
+   "bait": null,
+   "where": null,
+   "src": [
+    "blewett2006"
+   ],
+   "evidence": [
+    {
+     "src": "blewett2006",
+     "table": "Eucinostomus 2.6% N, 0.9% W, in 4.6% of snook stomachs; small snook only"
+    }
+   ],
+   "months": null
+  }
+ },
+ "fish": {
+  "red_drum": {
+   "eats": [
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1978",
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1978",
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "some",
+     "src": [
+      "facendola2010"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1978"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1978"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1978"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1978"
+     ]
+    }
+   ],
+   "diet_basis": "104 fish with food from Mississippi Sound (7.5 to 31 inches without the tail), 16 large ones from Georgia beaches, and young fish up to 29 inches from a North Carolina river. No Florida stomachs opened.",
+   "diet": "Mostly crabs and shrimp, plus small fish like menhaden and pinfish. Sixteen big ones off Georgia beaches had eaten mostly echinoderms, the urchin and starfish family.",
+   "moves": "stays",
+   "follows_food": "In the Indian River Lagoon tagged adults kept to home areas from winter to early summer and moved more in the fall spawning months. A Mississippi study suggests where they travel may depend on where certain foods are thick.",
+   "finds_its_rock": "Seagrass, oyster reef and the edges where one bottom meets another (Texas tracking).",
+   "feeds": "Hardest just after dark (North Carolina).",
+   "src": [
+    "overstreet_heard1978",
+    "facendola2010",
+    "reyier2010",
+    "moulton2016",
+    "facendola2012"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "overstreet_heard1978",
+      "table": "Of 104 with food: Callinectes crabs 54.8%, penaeid shrimp 40.4%, all fishes 43.3%, polychaetes 15.4%, mantis shrimp 8.7%, echinoderms 3.8%. Menhaden and mullet not common; bay anchovy among the most often identified fish. 16 Georgia beach fish: mostly echinoderms"
+     },
+     {
+      "src": "facendola2010",
+      "table": "By weight, age-0: penaeid shrimp 30.6%, menhaden 27.5%, blue crab 9.6%. Age-1: blue crab 35.1%, menhaden 15.4%, pinfish 10.1%"
+     }
+    ],
+    "moves": {
+     "src": "reyier2010",
+     "quote": "Most red drum exhibited strong site fidelity from winter through early summer with movement rates increasing significantly during fall spawning months.",
+     "checked": "word for word"
+    },
+    "follows_food": {
+     "src": "overstreet_heard1978",
+     "quote": "We suggest that the red drum's migrations may be regulated by optimal abundance of specific types of dietary organisms.",
+     "checked": "as given by the page reader"
+    },
+    "finds_its_rock": {
+     "src": "moulton2016",
+     "quote": "Red drum also commonly associated with oyster reef and boundaries between habitat types.",
+     "checked": "word for word"
+    },
+    "feeds": {
+     "src": "facendola2012",
+     "quote": "with peak feeding occurring during the hours just after dark",
+     "checked": "word for word"
+    }
+   },
+   "notes": "The type of echinoderm in the Georgia fish was not read. \"Stays\" is from lagoon fish; big ocean fish travel farther."
+  },
+  "spotted_seatrout": {
+   "eats": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982",
+      "macrae2024"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "grass_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    }
+   ],
+   "diet_basis": "340 fish with food from Mississippi Sound (3 to 21 inches without the tail). Adults from Louisiana agree on fish and shrimp. No adult Florida stomach study opened.",
+   "diet": "Small fish, then shrimp. Anchovies and menhaden were the fish named most often.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Seagrass (Texas tracking). In Louisiana, trout over about 16 inches kept close to reefs.",
+   "feeds": null,
+   "src": [
+    "overstreet_heard1982",
+    "macrae2024",
+    "overstreet1983",
+    "moulton2016",
+    "la_trout_habitat"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "overstreet_heard1982",
+      "table": "Unnamed and other fishes about 61.5%, bay anchovy 14.7%, menhaden 11.8%, penaeid shrimp 20.0%, Callinectes crabs 10.3%, palaemonid shrimp 4.4%, croaker 2.9%, mullet 1.5% of stomachs"
+     },
+     {
+      "src": "macrae2024",
+      "quote": "Fish and penaeid shrimp were the most common and important prey taxa recovered from guts at all sites.",
+      "checked": "word for word"
+     }
+    ],
+    "moves": [
+     {
+      "src": "overstreet1983",
+      "quote": "Tagging studies indicated that neither C. nebulosus nor C. arenarius moved farther than 25 km from their location of release.",
+      "checked": "word for word"
+     },
+     {
+      "src": "moulton2016",
+      "quote": "Bay-scale (1–50+ km) tracking over a two-year period primarily showed limited movement within bays",
+      "checked": "word for word"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "moulton2016",
+      "quote": "seagrass was used extensively by both species",
+      "checked": "word for word"
+     },
+     {
+      "src": "la_trout_habitat",
+      "quote": "larger fish (> 400 mm TL) showed a high affinity for structured (reef) habitats",
+      "checked": "word for word"
+     }
+    ]
+   },
+   "notes": "The Mississippi percentages were read from a garbled scan. They seem to come from more than one column (different areas), so trust the order, not the decimals. Pinfish and pigfish are common trout baits (FWC), but I opened no Florida stomach study that measures them."
+  },
+  "southern_flounder": {
+   "eats": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mysids",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "grass_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    }
+   ],
+   "diet_basis": "97 fish with food (of 212) from Mississippi Sound. These were small, averaging 7 to 10 inches without the tail. No Florida stomachs opened.",
+   "diet": "Mostly small fish, with anchovies the one named most, then shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": null,
+   "src": [
+    "overstreet_heard1982",
+    "craig2015",
+    "steffen2023"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "overstreet_heard1982",
+      "table": "Other fishes about 60.9%, bay anchovy 19.6%, penaeid shrimp 32.0%, mysids 5.2% (mostly winter), palaemonid shrimp 2.1%, blue crab 2.1%, mantis shrimp 2.1%, squid 1.1% of stomachs"
+     },
+     {
+      "src": "overstreet_heard1982",
+      "quote": "Stomachs of Paralichthys lethostigma most frequently contained ingested fishes.",
+      "checked": "as given by the page reader"
+     }
+    ],
+    "moves": [
+     {
+      "src": "craig2015",
+      "quote": "Tag return data indicated large-scale (>50 km) movements of relatively large fish in the fall, which were presumably associated with offshore winter spawning migrations.",
+      "checked": "word for word"
+     },
+     {
+      "src": "steffen2023",
+      "quote": "In contrast, residents (MDD <5 km; mean 0.6 km) showed limited movements",
+      "checked": "word for word"
+     }
+    ]
+   },
+   "notes": "Percentages read from a garbled scan: trust the order, not the decimals. Most fish in the stomachs had no species name, so mullet and mud minnows may be undercounted. Some adults stay in the bay all winter."
+  },
+  "sheepshead": {
+   "eats": [
+    {
+     "prey": "hard_growth",
+     "amount": "main",
+     "src": [
+      "sedberry1987",
+      "overstreet_heard1982",
+      "reeves2019"
+     ]
+    },
+    {
+     "prey": "sea_squirts",
+     "amount": "main",
+     "src": [
+      "sedberry1987"
+     ]
+    },
+    {
+     "prey": "amphipods",
+     "amount": "main",
+     "src": [
+      "gutierrez2023",
+      "gutierrez2023_abs"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "gutierrez2023"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "reeves2019"
+     ]
+    }
+   ],
+   "diet_basis": "31 fish with food from live bottom off South Carolina, Georgia and Jacksonville (52-121 ft), 125 from Mississippi Sound, and 38 adults from Texas jetties, piers and rigs.",
+   "diet": "It grazes what grows on hard things: barnacles, mussels, clams and sea squirts, plus the small crabs and worms living there.",
+   "moves": "moves",
+   "follows_food": "Half of tagged adults in Mississippi stayed in their home bay all year. The other half left in the spawning months. Texas diets changed with what food was on hand.",
+   "finds_its_rock": "Live bottom, rigs and other hard things covered in growth.",
+   "feeds": "More as the tide gets moving, less near slack (cameras on Gulf rigs).",
+   "src": [
+    "sedberry1987",
+    "overstreet_heard1982",
+    "reeves2019",
+    "gutierrez2023",
+    "gutierrez2023_abs",
+    "sheep_ms_tags",
+    "reeves2018"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "sedberry1987",
+      "table": "31 with food: bryozoans in 80.6% (37.5% of volume), bivalves 74.2% (10.4%), barnacles 71.0% (3.0%), sea squirts 61.3% (30.2%), urchins 16.1% (12.7%)"
+     },
+     {
+      "src": "overstreet_heard1982",
+      "table": "125 with food: crustaceans 60.8%, molluscs 59.2%, polychaetes 30.4%, fishes 16.8%, plants 9.6%"
+     },
+     {
+      "src": "gutierrez2023",
+      "table": "%IRI: amphipods 61.79 Galveston, 30.19 Port Aransas; barnacles 3.17 and 39.53; decapods (crabs and shrimp) 7.29 and 8.03"
+     },
+     {
+      "src": "reeves2019",
+      "quote": "Barnacles (Balanidae) were the most common prey found in Sheepshead guts for all samples collected (64.1% of gut contents).",
+      "checked": "word for word"
+     }
+    ],
+    "moves": {
+     "src": "sheep_ms_tags",
+     "quote": "Residency analyses revealed that 50 percent of tagged adults remained within their capture sub-systems year-round, while the other half left during spawning months.",
+     "checked": "word for word"
+    },
+    "follows_food": {
+     "src": "gutierrez2023_abs",
+     "quote": "with the majority of the differences potentially attributable to differences in the prey field along the natural salinity gradient of the Texas coast",
+     "checked": "word for word"
+    },
+    "finds_its_rock": [
+     {
+      "src": "sedberry1987",
+      "quote": "It is apparent that sheepshead are heavy grazers on live bottom reefs.",
+      "checked": "as given by the page reader"
+     },
+     {
+      "src": "reeves2018",
+      "quote": "a camera array to characterize the frequency and duration of incidents in which Sheepshead Archosargus probatocephalus foraged on platform-dwelling benthic organisms",
+      "checked": "word for word"
+     }
+    ],
+    "feeds": {
+     "src": "reeves2018",
+     "quote": "foraging incidents increased by 4.5 incidents·m−2·h−1 (95% CI = 1.6–7.4) when time to slack tide increased by 1.0 h",
+     "checked": "word for word"
+    }
+   },
+   "notes": "Mantis shrimp were 35.2% of gut contents at some rigs, but only just after low-oxygen water formed. The crab level rests on Texas crabs and shrimp counted together."
+  },
+  "black_drum": {
+   "eats": [
+    {
+     "prey": "small_clams",
+     "amount": "main",
+     "src": [
+      "rubio_thesis",
+      "rubio2018",
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "rubio_thesis"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982",
+      "fwc_blackdrum"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982",
+      "fwc_blackdrum"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "some",
+     "src": [
+      "fwc_blackdrum"
+     ]
+    }
+   ],
+   "diet_basis": "264 stomachs from Baffin Bay, Texas, a very salty bay, and 15 from Mississippi Sound. No Florida adult stomachs opened.",
+   "diet": "Small clams and worms dug from the bottom, plus crabs and shrimp.",
+   "moves": "stays",
+   "follows_food": "They depend on clam beds. In a Texas bay, very salty water cut how far they roamed and could keep them from good feeding bottom.",
+   "finds_its_rock": "Oyster beds, docks and bridge pilings.",
+   "feeds": null,
+   "src": [
+    "rubio_thesis",
+    "rubio2018",
+    "overstreet_heard1982",
+    "fwc_blackdrum",
+    "sabine_drums",
+    "ajemian2018"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "rubio_thesis",
+      "quote": "bivalves and polychaetes were the two most frequently occurring prey items",
+      "checked": "as given by the page reader"
+     },
+     {
+      "src": "rubio2018",
+      "quote": "Gut-content analysis indicated P. cromis selectively consumed bivalves Mulinia lateralis and Anomalocardia auberiana.",
+      "checked": "word for word"
+     },
+     {
+      "src": "overstreet_heard1982",
+      "table": "15 of 15 had food; at least 30 kinds of food, 14 crustaceans and 8 bivalves; none predominated"
+     },
+     {
+      "src": "fwc_blackdrum",
+      "quote": "Feeds on fishes and invertebrates including oysters, mussels, crabs and shrimp.",
+      "checked": "word for word"
+     }
+    ],
+    "moves": [
+     {
+      "src": "sabine_drums",
+      "quote": "black drum demonstrated high estuarine residency with localized seasonal oscillations",
+      "checked": "word for word"
+     },
+     {
+      "src": "ajemian2018",
+      "quote": "individuals exhibited site fidelity to the system and were present for much of the year",
+      "checked": "word for word"
+     }
+    ],
+    "follows_food": {
+     "src": "ajemian2018",
+     "quote": "reduce black drum distribution patterns and can limit the species’ access to benthic habitats supporting abundant prey resources",
+     "checked": "word for word"
+    },
+    "finds_its_rock": {
+     "src": "fwc_blackdrum",
+     "quote": "Bottom dwellers, often found around oyster beds, docks and bridge pilings.",
+     "checked": "word for word"
+    }
+   },
+   "notes": "The crab, shrimp and oyster levels have no percentages behind them: they come from a food list and the FWC page. The studies also found snails were picked on purpose."
+  },
+  "common_snook": {
+   "eats": [
+    {
+     "prey": "pinfish",
+     "amount": "main",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "some",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "some",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "some",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "tomtate",
+     "amount": "some",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "some",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "mojarras",
+     "amount": "little",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "scaled_sardine",
+     "amount": "little",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "little",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "killifish",
+     "amount": "little",
+     "src": [
+      "blewett2006"
+     ]
+    },
+    {
+     "prey": "grass_shrimp",
+     "amount": "little",
+     "src": [
+      "blewett2006"
+     ]
+    }
+   ],
+   "diet_basis": "432 fish with food (of 694) from Charlotte Harbor, Florida, 12 to 35 inches without the tail.",
+   "diet": "Mostly fish, with pinfish first, plus pink shrimp. Pinfish matter most in summer and shrimp in winter.",
+   "moves": "moves",
+   "follows_food": "In the Everglades, falling water in the dry season packs them together where food is easy to catch. Adults also travel to inlets to spawn and often return to the same one.",
+   "finds_its_rock": "Mangrove and seagrass shorelines. In southeast Florida some live offshore, far more often on artificial reefs than natural ones.",
+   "feeds": null,
+   "src": [
+    "blewett2006",
+    "blewett2006_abs",
+    "young2016",
+    "rehage2022",
+    "snook_shorelines",
+    "ault2021"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "blewett2006",
+      "table": "%N, %W, % of stomachs: pinfish 19.6, 22.2, 31.5; anchovies 15.7, 1.5, 7.4; pink shrimp 12.6, 3.1, 20.1; silver perch 2.8, 6.6, 6.5; seatrout 0.2, 9.2, 0.5; whirligig mullet 0.2, 7.8, 0.5; striped mullet <0.1, 5.5, 0.2; pigfish 1.5, 5.8, 3.9; lizardfish 0.3, 6.1, 0.7; menhaden <0.1, 3.4, 0.2; scaled sardine 0.5, 2.8, 1.2; blue crab 0.9, 2.2, 2.1; mojarras 2.6, 0.9, 4.6"
+     },
+     {
+      "src": "blewett2006_abs",
+      "quote": "Fishes made up 71% of the prey by number and 90% by weight.",
+      "checked": "word for word"
+     },
+     {
+      "src": "blewett2006",
+      "quote": "Farfantepenaeus duorarum were important in the diet during all seasons but were most frequently consumed during winter.",
+      "checked": "as given by the page reader"
+     }
+    ],
+    "moves": {
+     "src": "young2016",
+     "quote": "Fish displayed interannual site fidelity, returning to the primary inlet for as many as five consecutive reproductive seasons.",
+     "checked": "word for word"
+    },
+    "follows_food": {
+     "src": "rehage2022",
+     "quote": "These findings show how seasonal drawdowns result in local aggregations of consumers, largely driven by improved foraging opportunities",
+     "checked": "word for word"
+    },
+    "finds_its_rock": [
+     {
+      "src": "snook_shorelines",
+      "quote": "Several common factors (e.g., mangrove and seagrass habitat, salinity, and water temperature) among the estuarine areas were linked with common snook relative abundance and distributions",
+      "checked": "word for word"
+     },
+     {
+      "src": "ault2021",
+      "quote": "Snook were present in 79.4% of dive surveys conducted on artificial reefs but only in 18.4% of surveys on natural reefs.",
+      "checked": "word for word"
+     }
+    ]
+   },
+   "notes": "Pigfish is a grunt, so it is under tomtates and grunts. Mullet and seatrout weights come from a few big meals. Sampling was only 9 am to 4 pm, so it says nothing about night feeding."
+  },
+  "weakfish": {
+   "eats": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "reyesdelgado2024",
+      "scdnr_weakfish_diet"
+     ]
+    },
+    {
+     "prey": "mysids",
+     "amount": "main",
+     "src": [
+      "reyesdelgado2024",
+      "scdnr_weakfish_diet"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "some",
+     "src": [
+      "scdnr_weakfish_diet",
+      "reyesdelgado2024"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "scdnr_weakfish_diet"
+     ]
+    }
+   ],
+   "diet_basis": "Chesapeake Bay and East Coast shelf survey fish, 2007-2019 (abstract only, mixed sizes), and a South Carolina agency table with no count, size or place given. No Florida stomachs opened.",
+   "diet": "Anchovies first, then tiny shrimp and other small fish, even young weakfish.",
+   "moves": "moves",
+   "follows_food": "They come into bays to feed and spawn, and leave for the ocean in fall.",
+   "finds_its_rock": "River channels (New Jersey tracking).",
+   "feeds": null,
+   "src": [
+    "reyesdelgado2024",
+    "scdnr_weakfish_diet",
+    "krause2020",
+    "turnure2014",
+    "stehlik2017"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "reyesdelgado2024",
+      "quote": "In general, diet composition was mostly dominated by Engraulidae, Osteichthyes (bony fishes), and Mysidacea",
+      "checked": "word for word"
+     },
+     {
+      "src": "reyesdelgado2024",
+      "quote": "weakfish cannibalism also played an essential part of their diet",
+      "checked": "word for word"
+     },
+     {
+      "src": "scdnr_weakfish_diet",
+      "table": "By weight: striped anchovy 20.9%, other anchovies 8.2%, aviu shrimp (a tiny shrimp) 7.3%, northern kingfish 6.5%, fish parts 5%"
+     }
+    ],
+    "moves": {
+     "src": "krause2020",
+     "quote": "At a minimum, 61% of telemetered Weakfish emigrated in the fall",
+     "checked": "word for word"
+    },
+    "follows_food": {
+     "src": "turnure2014",
+     "quote": "enter estuaries during migration along inner-continental shelf habitat for use as nursery, feeding, and spawning habitat",
+     "checked": "word for word"
+    },
+    "finds_its_rock": {
+     "src": "stehlik2017",
+     "quote": "Home ranges of weakfish were located in the midriver channels",
+     "checked": "word for word"
+    }
+   },
+   "notes": "FWC says weakfish feed mainly on shrimp and fish. The table I opened puts bait-size shrimp lower. How much was eaten may differ in Florida."
+  },
+  "sand_seatrout": {
+   "eats": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "overstreet_heard1982"
+     ]
+    }
+   ],
+   "diet_basis": "74 fish with food (of 108) from Mississippi Sound, 2 to 13 inches without the tail. No Florida stomachs opened.",
+   "diet": "Shrimp and small fish in about equal parts. Anchovies and menhaden were the fish seen most.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Deep mud bottom with no seagrass (Tampa Bay and Charlotte Harbor).",
+   "feeds": null,
+   "src": [
+    "overstreet_heard1982",
+    "benefield1969",
+    "knapp2008"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "overstreet_heard1982",
+      "table": "74 with food: crustaceans 58.1% (mostly penaeid shrimp), fishes 55.4%. Anchovy and menhaden were the most common identified fishes for the seatrouts as a group"
+     }
+    ],
+    "moves": {
+     "src": "benefield1969",
+     "quote": "Tag recovery data suggest a migration from the upper bay to the lower bay and Gulf waters in December and return in March.",
+     "checked": "word for word"
+    },
+    "finds_its_rock": {
+     "src": "knapp2008",
+     "quote": "Sand seatrout were most abundant over deep, muddy substrates devoid of seagrass.",
+     "checked": "word for word"
+    }
+   },
+   "notes": "The Texas move rests on 16 tag returns. No separate percentages were readable for anchovy, menhaden or shrimp."
+  },
+  "silver_perch": {
+   "eats": [
+    {
+     "prey": "grass_shrimp",
+     "amount": "main",
+     "src": [
+      "scdnr_silverperch"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "scdnr_silverperch"
+     ]
+    },
+    {
+     "prey": "amphipods",
+     "amount": "some",
+     "src": [
+      "scdnr_silverperch"
+     ]
+    }
+   ],
+   "diet_basis": "A South Carolina tidal creek study (Kleypas & Dean 1983), as summed up by SC DNR. I did not open the study itself, and its counts and fish sizes are unknown.",
+   "diet": "Mostly grass shrimp, with small mud crabs, tiny side-swimmers and small fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Narrow tidal creeks more than wide creeks or open bays (South Carolina trawls).",
+   "feeds": "Mainly at night, and it seemed linked to high tide (South Carolina creek).",
+   "src": [
+    "scdnr_silverperch"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "scdnr_silverperch",
+      "table": "Reports Kleypas & Dean 1983: grass shrimp dominated; mud crabs, isopods, amphipods and fish also present. No percentages given"
+     }
+    ],
+    "moves": {
+     "src": "scdnr_silverperch",
+     "table": "Reports Kleypas & Dean 1983: catches suggest they move in and out of the creek with the tide"
+    },
+    "finds_its_rock": {
+     "src": "scdnr_silverperch",
+     "table": "Reports Van Dolah et al. 2013: much higher summer trawl densities in creeks under 100 m wide than in larger creeks and open water"
+    },
+    "feeds": {
+     "src": "scdnr_silverperch",
+     "quote": "primarily occurred at night",
+     "checked": "as given by the page reader"
+    }
+   },
+   "notes": "Weakest entry here: second-hand, with no percentages. The \"some\" levels are only \"also present\"."
+  },
+  "florida_pompano": {
+   "eats": [
+    {
+     "prey": "small_clams",
+     "amount": "main",
+     "src": [
+      "armitage1980",
+      "armitage1980_abs"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "some",
+     "src": [
+      "gilbert1986"
+     ]
+    },
+    {
+     "prey": "sand_fleas",
+     "amount": "some",
+     "src": [
+      "armitage1980",
+      "fwc_pompano"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "gilbert1986"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "armitage1980",
+      "gilbert1986"
+     ]
+    }
+   ],
+   "diet_basis": "54 adults with food (of 176) from the Indian River, Florida, 8 to 11 inches without the tail. Also 51 tiny fish from the Brevard surf and 19 adults from Tampa Bay.",
+   "diet": "Small clams above all in the Indian River. In the surf, sand fleas and coquinas.",
+   "moves": null,
+   "follows_food": "It seems to eat whatever shellfish is easiest to get, not the richest food.",
+   "finds_its_rock": "Sandy beaches, oyster bars and seagrass, often in cloudy water.",
+   "feeds": null,
+   "src": [
+    "armitage1980",
+    "armitage1980_abs",
+    "gilbert1986",
+    "fwc_pompano"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "armitage1980",
+      "table": "54 adults with food: Tellina clams 32.0%, unidentified bivalves 37.1%, other bivalves 29.0% by dry weight; crabs, shrimp, worms minor. Young surf fish (0.4 to 2.6 inches): sand fleas 38.8%, coquinas 33.5% by dry weight"
+     },
+     {
+      "src": "gilbert1986",
+      "table": "19 Tampa Bay adults held only scorched mussels; adults near oil rigs ate penaeid shrimp (both from Finucane 1969); 2 Aransas Bay adults held 3 shrimp, 13 crabs, 2 fish (Miles 1949)"
+     },
+     {
+      "src": "fwc_pompano",
+      "quote": "Feeds on mollusks and crustaceans, especially sand fleas.",
+      "checked": "word for word"
+     }
+    ],
+    "follows_food": {
+     "src": "armitage1980_abs",
+     "quote": "Availability of prey appears to be more important than caloric content of prey in determining the diet of T. carolinus.",
+     "checked": "word for word"
+    },
+    "finds_its_rock": {
+     "src": "fwc_pompano",
+     "quote": "especially along sandy beaches, oyster bars and over seagrass beds, often in turbid water",
+     "checked": "word for word"
+    }
+   },
+   "notes": "Sand fleas: the percentage is from very young fish, and FWC names them for the species. No stomachs from legal-size surf pompano were opened."
+  }
+ },
+ "partial": {
+  "bonefish": {
+   "moves": "stays",
+   "evidence": [
+    {
+     "src": "humston2005",
+     "quote": "Tagged fish frequented the experimental area for periods ranging from 3 to 61 d.",
+     "checked": "word for word"
+    },
+    {
+     "src": "bnp_bonefish",
+     "quote": "Our study revealed high site fidelity among bonefish across three regions, with limited inter-regional movement outside of spawning migrations.",
+     "checked": "word for word"
+    },
+    {
+     "src": "fwc_bonefish",
+     "quote": "They travel in small schools prowling grass beds and sand flats for shrimp, crabs and other invertebrates.",
+     "checked": "word for word"
+    }
+   ]
+  },
+  "permit": {
+   "moves": "moves",
+   "finds_its_rock": "Artificial reefs and wrecks most of all, and seagrass flats to feed (Keys).",
+   "evidence": [
+    {
+     "src": "fwc_permit_status",
+     "quote": "adults prey on gastropods, sea urchin, bivalves, and crabs (Randall 1967)",
+     "checked": "word for word"
+    },
+    {
+     "src": "brownscombe2022",
+     "quote": "Residency was highest in artificial reefs",
+     "checked": "word for word"
+    },
+    {
+     "src": "brownscombe2020",
+     "quote": "with 75% of individuals detected in both habitats",
+     "checked": "word for word"
+    }
+   ]
+  },
+  "tarpon": {
+   "moves": "moves",
+   "evidence": [
+    {
+     "src": "randall1967",
+     "table": "4 fish, 395 to 1100 mm, 2 empty: fishes 100% of volume (silversides). Only 2 stomachs with food, so no levels are set"
+    },
+    {
+     "src": "griffin2021",
+     "quote": "with the majority of adultM. atlanticusarriving in April once SST reached 26°C, and then departing in June (27-29°C)",
+     "checked": "word for word"
+    },
+    {
+     "src": "casselberry2024",
+     "quote": "Bahia Honda has clear ecological importance for both Tarpon and Great Hammerheads as a prespawning aggregation and feeding ground.",
+     "checked": "word for word"
+    }
+   ]
+  },
+  "gulf_flounder": {
+   "finds_its_rock": "Artificial reefs in 59-95 ft in January to March (South Carolina).",
+   "evidence": [
+    {
+     "src": "tucker2011",
+     "quote": "Gulf flounder with hydrated oocytes were collected using scuba gear at five artificial reefs off SC during January–March at 18–29 m depth",
+     "checked": "word for word"
+    }
+   ]
+  }
+ },
+ "gaps": {
+  "gulf_flounder": "Left out: no diet study opened. Next to open: https://www.dnr.sc.gov/marine/species/assets/SpeciesProfileSouthernGulfSummerFlounder.pdf and https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf (Stokes 1977, Texas, is the study cited). The shared page-reading allowance ran out before I could open it.",
+  "tarpon": "Left out: the only stomachs opened are 2 Caribbean fish with food (Randall 1967). Next to open: https://apps.dtic.mil/sti/tr/pdf/ADA213081.pdf (1989 ladyfish and tarpon profile). The shared page-reading allowance ran out before I could open it.",
+  "ladyfish": "Left out: no adult diet study opened. A Brazil abstract covers juveniles only. Next to open: https://apps.dtic.mil/sti/tr/pdf/ADA213081.pdf. The shared page-reading allowance ran out before I could open it.",
+  "bonefish": "Left out: the Florida Keys study (Crabtree et al. 1998) was found but not opened: https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/crabtree2_0.pdf. The shared page-reading allowance ran out before I could open it.",
+  "permit": "Left out: FWC lists adult foods (snails, urchins, clams, crabs) from Randall 1967, but I did not reach his percentages, so no level can be set. The Randall file is in sources.",
+  "red_drum": "No Florida adult stomachs. The kind of echinoderm in the Georgia fish.",
+  "spotted_seatrout": "follows_food and feeds. Adult Florida stomachs, so no measured level for pinfish, pigfish or mojarra.",
+  "southern_flounder": "follows_food, finds_its_rock and feeds. Diet of larger, keeper-size fish.",
+  "sheepshead": "Separate levels for crabs and shrimp.",
+  "black_drum": "feeds. Percentages by food. Florida adults.",
+  "common_snook": "feeds (daytime samples only).",
+  "weakfish": "feeds. Southeast stomach counts and sizes.",
+  "sand_seatrout": "follows_food and feeds. Percentages for each fish prey.",
+  "silver_perch": "follows_food. Percentages; the original study was not opened.",
+  "florida_pompano": "moves (only young fish leaving beaches was sourced) and feeds."
+ }
+}

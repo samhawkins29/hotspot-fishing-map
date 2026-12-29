@@ -37,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Off the northeast coast in summer it was nearly all bluefish. Farther offshore they turn to squid and other fish. ([Wood 2009](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2009/1071/wood.pdf) B)
 - Bluefish, tunas, swordfish and squid. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
 
 ### Stays put or follows
@@ -200,6 +201,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak no
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 
