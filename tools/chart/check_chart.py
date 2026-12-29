@@ -248,7 +248,8 @@ def blinks(folder, raw, best):
             if best(c.x, c.y)[0] > band:
                 spots[kind].append(merc(c.x, c.y))
                 what[kind].append((cls, band, round(c.x, 4), round(c.y, 4)))
-    with mp.Pool() as pool:
+    # 'spawn': workers that start empty. A plain Pool copies all of NOAA's data into each one, 14 GB from Florida to Texas
+    with mp.get_context('spawn').Pool(min(3, mp.cpu_count()), maxtasksperchild=1) as pool:
         seen = pool.map(shown_near, [(folder, z, spots) for z in range(Z, 7, -1)], chunksize=1)
     bad = 0
     for kind, names in what.items():
