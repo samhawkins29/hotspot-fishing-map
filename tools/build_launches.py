@@ -5,7 +5,7 @@
   marinas  the FWC marina inventory: recreational marinas in use, public or private, that reach an inlet by water.
            Condo, restaurant and home docks, military, commercial, repair and sales yards are left out.
   out      [[inlet id, nm], ...] up to MAX_OUT, for marinas and (by ramp id) for the ramps in data/ramps.json. Nearest first, but
-           an inlet with a warning ("caution" in data/ramp-barriers.json) goes last, and one closed to boats ("blocked") is left out.
+           an inlet marked "go_last" in the warnings ("caution" in data/ramp-barriers.json) goes last, and one closed to boats ("blocked") is left out.
            nm is to where the trip starts: the inlet, or its `exit` in js/inlets.js where the way in is a long channel or a reef gap.
   caution  inlet id -> the warning
 
@@ -89,11 +89,13 @@ def main():
     print(len(marinas), 'marinas', len(ramps), 'ramps;', 'gap differs from ramps.json:', off, '%.0fs' % (time.time() - t0))
 
     out = [[] for _ in places]
-    caution = {}
+    caution, last = {}, set()   # last: an inlet offered after the others ("go_last")
     for iid, lat, lon, ilat, ilon in read_inlets(repo):
         if any(nm_between(ilat, ilon, y, x) < 1.5 for b in barriers.get('blocked', []) for x, y in b['line']): print('closed to boats:', iid); continue
-        warn = [c['text'] for c in barriers.get('caution', []) if nm_between(ilat, ilon, c['lat'], c['lon']) <= 1]
-        if warn: caution[iid] = warn[0]
+        for c in barriers.get('caution', []):
+            if nm_between(ilat, ilon, c['lat'], c['lon']) <= 1:
+                caution[iid] = c['text']
+                if c.get('go_last'): last.add(iid)
         at = snap_to_water(water, lat, lon)
         if at is None: print('no water at', iid); continue
         sr, sc, _ = at
@@ -109,7 +111,7 @@ def main():
     for k, o in enumerate(out):
         o.sort()
         near = [[i, round(d, 1)] for d, i in o[:MAX_OUT] if d <= o[0][0] + EXTRA_NM]
-        out[k] = sorted(near, key=lambda x: x[0] in caution)
+        out[k] = sorted(near, key=lambda x: x[0] in last)
 
     kept = [{**{k: v for k, v in m.items() if v or k == 'name'}, 'out': o} for (_, m), o in zip(places, out) if o and _ == 'm']
     kept.sort(key=lambda m: m['name'].lower())

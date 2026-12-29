@@ -61,6 +61,16 @@ const CATREA = {
   'minefield': ['Old minefield', 'Historic minefield area. Do not anchor or trawl.'],
 };
 
+// Air Force and Coast Guard waters around Destin, read in 33 CFR part 334 on Dec 29, 2026: what the rule lets a private boat do.
+const OPEN_BUT = 'Boats may enter. Air Force patrol boats can check who you are, and during a high security threat you need permission to enter, pass, anchor or drift.';
+const ZONE_RULES = {
+  '334.700': 'Air Force gunnery ranges in Choctawhatchee Bay. Open to boats except while firing is on; then stay out. Eglin announces it ahead of time.',
+  '334.710': 'Air Force test area in The Narrows and the Gulf. Nobody may enter while it is in use, which is now and then in daylight. The Eglin water patrol and local news announce it.',
+  '334.720': 'Air Force missile test area, most of the Gulf water off Destin. Open to boats except during firing, in daylight. If a patrol boat warns you off, leave the area.',
+  '334.730': 'Air Force waters around Santa Rosa Island. The danger zone, 1 nm around the test site, is closed to everyone during a test (usually under an hour, at most twice a week). In the wider restricted areas boats may enter, but patrol boats can check who you are, and a high security threat can close them.',
+  '334.740': OPEN_BUT, '334.742': OPEN_BUT, '334.744': OPEN_BUT,
+  '334.746': 'Coast Guard Station Destin. Closed to everyone at all times without permission from the station.',
+};
 const WHALE_NOTE = 'Right whales: it is illegal to come within 500 yards of a North Atlantic right whale anywhere (50 CFR 224.103). From Nov 15 to Apr 15, boats 65 ft and longer must keep to 10 knots or less in the Southeast slow zone (about Brunswick, GA to just south of St. Augustine). Smaller boats are asked to slow down too. Calving mothers rest near the surface and are hard to see.';
 
 /**
@@ -250,6 +260,10 @@ export function describe(cls, p = {}) {
     if (/Southeast SMA/i.test(p.OBJNAM || '')) { title = 'Right whale slow zone (Southeast SMA)'; what = 'Seasonal Management Area for North Atlantic right whales, the winter calving grounds.'; angler = 'Fishing is allowed. Slow down and watch for whales in winter, and stay 500 yards away from any right whale.'; warn = WHALE_NOTE; }
     if (/critical habitat/i.test(p.OBJNAM || '')) { title = 'Right whale critical habitat'; name = ''; what = 'Winter calving grounds of the North Atlantic right whale.'; angler = 'No limits on fishing or anchoring for recreational boats here. In winter (about Nov 15 to Apr 15), watch for whales, slow down, and stay 500 yards away.'; }
     if (/Ship Reporting/i.test(p.OBJNAM || '')) { title = 'Ship reporting area (right whales)'; name = ''; what = 'Ships 300 gross tons and up must report in by radio when entering, Nov 15 to Apr 15, so they can be told where whales are.'; angler = 'Does not apply to recreational boats.'; }
+  }
+  if (cls === 'resare' || cls === 'mipare' || cls === 'ctnare') {
+    const zone = ZONE_RULES[String(p.INFORM || '').match(/33 ?CFR ?(334\.\d+)/)?.[1]];
+    if (zone) { what = zone; angler = 'Read the full rule before you go.'; }
   }
   if (cls === 'prcare' || cls === 'twrtpt') { if (/whale/i.test(p.INFORM || '')) warn = WHALE_NOTE; }
   if (cls === 'dmpgrd' || cls === 'dmpgrd_p') { if (/explosive/i.test(p.CATDPG || '')) { title = 'Explosives dumping ground'; warn = 'Old munitions may be on the bottom. Do not anchor or trawl. If you bring something up that looks like ordnance, do not touch it: note the position and call the Coast Guard (VHF 16).'; } else if (p.CATDPG) title = 'Spoil area'; }

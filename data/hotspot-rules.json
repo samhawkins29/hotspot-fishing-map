@@ -474,13 +474,15 @@
     "foul_ground": 0.4,
     "unverified_reef_site": 0.4,
     "survey_hardbottom_station": 0.95,
-    "survey_reef_exact": 0.8
+    "survey_reef_exact": 0.8,
+    "survey_reef_camera": 0.8
    },
    "basis": "ESTIMATE. No Florida source gives a horizontal distance-decay value; red snapper show strong site fidelity (residency 0.79) and sit ~2 m off the bottom (Bacheler 2021). Calibrate with catch data.",
    "popup_text": "Use structures/structure_types.json 'about' text for the structure popup; use species why.structure for the reason.",
    "position_error_nm": {
     "survey_hardbottom_station": 0.3,
     "survey_reef_exact": 0.03,
+    "survey_reef_camera": 0.03,
     "charted_hard_bottom": 0.2,
     "charted_wreck": 0.05
    },
@@ -9060,7 +9062,9 @@
      "patch_reef",
      "survey_hardbottom_station"
     ],
-    "avoid_types": [],
+    "avoid_types": [
+     "survey_reef_camera"
+    ],
     "max_distance_nm": 0.75,
     "decay_nm": 0.3,
     "floor": 0.3,
