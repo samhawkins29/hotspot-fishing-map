@@ -340,6 +340,7 @@
     "don_dingman_yt_summer_kings_pogy_double_hook": {"king_mackerel": {"ECF": [6, 7, 8]}},
     "don_dingman_yt_kings_spoon_behind_planer": {"king_mackerel": {"ECF": [6, 7, 8]}},
     "steve_grant_yt_wahoo_keep_going_30_s": {"wahoo": {"ECF": [5], "SE": [1, 5, 12], "KEYS": [1, 5, 12], "PAN": [5]}},
+    "steve_grant_yt_wahoo_ballyhoo_8_knots": {"wahoo": {"SE": [1, 5, 12], "KEYS": [1, 12]}},
     "randy_keys_yt_tb_kings_slow_with_current": {"king_mackerel": {"NE": [4], "ECF": [3, 4, 10, 11]}},
     "randy_keys_yt_tb_kings_light_drag": {"king_mackerel": {"NE": [4, 5, 6, 7, 8], "ECF": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "BIGBEND": [4, 5, 6, 7, 8, 9, 10, 11], "PAN": [4, 5, 6, 7, 8, 9, 10, 11]}},
     "mike_genoun_yt_sem_blackfin_midday_350_500": {"blackfin_tuna": {"NE": [5], "ECF": [3, 4, 5, 6, 7, 9, 10, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SW": [4, 5, 7], "PAN": [4, 5, 6, 7, 8, 9, 10, 11]}},
