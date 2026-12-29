@@ -35,7 +35,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 2:10 PM — Southwest and Big Bend: hidden months, the deep Gulf, and local captains ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
+### 1:10 PM — Southwest and Big Bend: hidden months, the deep Gulf, and local captains ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
 
 - **What, on the map:** 20 fish now show in months when anglers here do catch them and the map showed nothing. In the Southwest: yellowtail snapper, graysby, tripletail January to March, bluefish May to September, barracuda, cobia in January, wahoo and mahi at the edges
   of their season. In the Big Bend: mangrove snapper February to April, pompano, Spanish mackerel in January and February, little tunny in summer and others. Most show as slow, at 0.4 to 0.5.
@@ -45,6 +45,13 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida" and "I want you to check every panhandle fish and every gulf fish".
 - **Tested:** every changed month against NOAA dock interviews 2015-2025, and the deep water against 5,209 longline sets. The scoring checks pass. Not tested: which exact spots are better for the newly shown fish (the interviews have no positions),
   the deep water against anything newer than 2005, a real phone or tablet, on the water. Method, limits and what stayed hidden: `tools/sw_bigbend_2026_12/README.md`.
+
+### 1:05 PM — Man overboard: a press is no longer lost when the button moves ([#186](https://github.com/samhawkins29/hotspot-fishing-map/pull/186))
+
+- **What:** the red Man overboard button now starts when your finger lifts near where it came down, even if a sheet opened and moved the button in between, or your hand slid a little on a rocking boat. Slide well away before lifting to call it off. A second tap right after the first does nothing, so it can't open a card or press Stop. **Fishing rules** now
+  opens the moment you tap it and shows "check FWC and NOAA" with "Loading…" until its text is there. It used to wait for the text, which on a weak signal opened it seconds later, over whatever you were doing.
+- **Why:** a check failed now and then on an upright tablet. It was not only the test: when Fishing rules opened late, in the middle of a press, the button jumped to the left bar and the press was lost with no sign of it.
+- **Tested:** real finger presses in Chrome on five screen sizes, over each of 19 sheets and menus, plus a sheet opening mid press, a 1.5 second hold, a 30 px slide, a slide away, a double tap, a palm resting on the button, and a mouse. The old version failed on the move, the slide and the slow Fishing rules. Someone who didn't build it checked it too and found the double tap, palm and mouse slide-away problems, now fixed. Not tested on a real tablet or phone, on an iPhone, or on the water.
 
 ### 8:20 AM — How was the trip?: users can choose to share their trips, built and switched off ([#182](https://github.com/samhawkins29/hotspot-fishing-map/pull/182))
 
