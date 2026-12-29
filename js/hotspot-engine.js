@@ -87,10 +87,12 @@ const bySource = (w, trust) => (trust
   ? Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v * (NO_SOURCE_WEIGHT + (1 - NO_SOURCE_WEIGHT) * (trust[TRUST_KEY[k]] || 0))]))
   : w);
 
+const bandC = (f) => (f ? Object.fromEntries(['min', 'opt_min', 'opt_max', 'max'].map((k) => [k, (f[k] - 32) * 5 / 9])) : null);
+
 /** Compile the rules file into fast per-species objects. rules.trust (from data/source-grades.json) is optional. */
 export function compileRules(rules) {
   const sc = rules.scoring;
-  const regions = rules.regions.map((r) => ({ id: r.id, name: r.name, bbox: r.bbox }));
+  const regions = rules.regions.map((r) => ({ id: r.id, name: r.name, bbox: r.bbox, more: r.more_boxes || [] }));
   const order = (rules.region_assignment?.priority_order || regions.map((r) => r.id)).map((id) => regions.findIndex((r) => r.id === id)).filter((i) => i >= 0);
   const structCfg = sc.structure_scoring;
   // weedlines: satellite Sargassum lifts S_front for open-water weed fish (rules optional_modifiers "sargassum")
@@ -121,6 +123,8 @@ export function compileRules(rules) {
       depth: sp.depth_ft,
       // optional per-region depth bands (Atlantic and Gulf shelves differ a lot)
       depthByRegion: regions.map((r) => sp.depth_ft_by_region?.[r.id] || null),
+      // same idea for surface temperature out here (sst_f_by_region is the inshore map's own)
+      sstByRegion: regions.map((r) => (usesSst ? bandC(sp.offshore_sst_f_by_region?.[r.id]) : null)),
       depthGateMax: sp.depth_ft?.gate_max !== false,
       seasonalDepth: sp.seasonal_depth || null,
       frontSide: sp.front?.side || 'any',
@@ -128,6 +132,8 @@ export function compileRules(rules) {
       slope: sp.slope?.target ? { target: sp.slope.target, decayNm: sp.slope.decay_nm || 2, maxNm: sp.slope.max_distance_nm || 8, floor: sp.slope.floor ?? 0.4 } : null,
       // boost where a temperature break crosses the shelf-edge ledge (js/ledge.js); env.dLB/sLB from the worker
       ledgeBreak: sp.ledge_break?.bonus > 0 ? { bonus: sp.ledge_break.bonus, maxNm: sp.ledge_break.max_distance_nm ?? 2, decayNm: sp.ledge_break.decay_nm ?? 1 } : null,
+      // fish that gather at deep oil and gas platforms (rules rig_bonus), only in the areas where that was shown
+      rigBonus: sp.rig_bonus?.bonus > 0 ? { bonus: sp.rig_bonus.bonus, maxNm: sp.rig_bonus.max_distance_nm, decayNm: sp.rig_bonus.decay_nm, regions: regions.map((r) => sp.rig_bonus.regions.includes(r.id)) } : null,
       weed: sargSet.has(sp.id),
       chlPref: sp.chlorophyll?.preferred_mg_m3 || null,
       chlEdgeW: sp.chlorophyll?.edge_weight || 0,
@@ -232,8 +238,8 @@ export function wrongWater(C, sp, region, lon, lat) {
 export function regionOf(C, lon, lat) {
   for (const [w, s, e, n] of C.exclude || []) if (lon >= w && lon <= e && lat >= s && lat <= n) return -1;
   for (const i of C.order) {
-    const [w, s, e, n] = C.regions[i].bbox;
-    if (lon >= w && lon <= e && lat >= s && lat <= n) return i;
+    // more_boxes: extra water of the same area that its main box leaves out (the deep rigs west of the Panhandle)
+    for (const [w, s, e, n] of [C.regions[i].bbox, ...(C.regions[i].more || [])]) if (lon >= w && lon <= e && lat >= s && lat <= n) return i;
   }
   let best = 0, bd = Infinity;
   C.regions.forEach((r, i) => {
@@ -518,6 +524,25 @@ export function chlBackAdd(acc, latest, raw, age, dayLagH) {
   return added;
 }
 
+/** The deep oil or gas platform closest to a point, within maxNm: { d, name } or null. There are only a handful. */
+export function nearestRig(S, lon, lat, maxNm) {
+  if (!S?.typeNames) return null;
+  if (!S.rigs) {
+    const t = S.typeNames.indexOf('oil_platform');
+    S.rigs = [];
+    if (t >= 0) for (let i = 0; i < S.n; i++) if (S.type[i] === t) S.rigs.push(i);
+  }
+  let best = null;
+  for (const i of S.rigs) {
+    const dy = (lat - S.lat[i]) * 60, dx = (lon - S.lon[i]) * 60 * Math.cos(lat * Math.PI / 180), d = Math.hypot(dx, dy);
+    if (d <= maxNm && !(best && best.d <= d)) best = { d, name: S.names?.[i] };
+  }
+  return best;
+}
+
+/** The surface temperature band this fish is scored with in this area. */
+export const sstBand = (sp, reg) => sp.sstByRegion?.[reg] || sp.sst;
+
 // a cloud gap in an image we do have: neutral, so it never beats measured, merely-fair water
 const GAP_NEUTRAL = 0.6;     // SST cloud gap with no older blend reading: neutral-poor
 const SURVEY_CONF_TRUST = 0.5; // survey trust (about 10 visits right here) that earns medium confidence
@@ -567,7 +592,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     const backC = Number.isFinite(env.sstBackF) ? (env.sstBackF - 32) * 5 / 9 : NaN;
     const tC = Number.isFinite(sstC) ? sstC : env.hasSst ? backC : NaN;
     if (Number.isFinite(tC)) {
-      let s = trap(tC, sp.sst, 0);
+      let s = trap(tC, sstBand(sp, env.region), 0);
       if (sp.coldRule && depth > C.coldRefugeFt) s = Math.max(s, 0.3);
       // bottom fish deeper than ~60 ft sit below the cold surface layer
       if (sp.group === 'reef_bottom' && depth > 60) s = Math.max(s, 0.4);
@@ -670,13 +695,18 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   let ledgeK = 0;
   const lb = sp.ledgeBreak;
   if (lb && env.dLB <= lb.maxNm && env.sLB > 0) ledgeK = env.sLB * Math.exp(-Math.max(0, env.dLB - 0.25) / lb.decayNm);
+  let rigK = 0, rig = null;
+  if (sp.rigBonus?.regions[env.region]) {
+    rig = nearestRig(S, env.lon, env.lat, sp.rigBonus.maxNm);
+    if (rig) rigK = Math.exp(-Math.max(0, rig.d - 0.5) / sp.rigBonus.decayNm);
+  }
   // written modifiers (tarpon arrival, upwelling, cold snap, red tide, mullet run): 1 when their inputs are missing
   const mo = detail ? { notes: [], cold: false } : null;
   const modK = modMult(C.mods, sp, env, month, sstC, depth, C.coldRefugeFt, mo);
   // cold-snap gate: open shallow flats in lasting cold-stress water (like the cold-kill gate)
   if (modK === 0 && !detail) return null;
-  // extras (written modifiers x ledge-break bonus) move the score at most 30% either way
-  const extras = capExtras((1 + (lb ? lb.bonus : 0) * ledgeK) * modK);
+  // extras (written modifiers x ledge-break and rig bonus) move the score at most 30% either way
+  const extras = capExtras((1 + (lb ? lb.bonus : 0) * ledgeK) * (1 + (rigK > 0 ? sp.rigBonus.bonus : 0) * rigK) * modK);
   const peak = sp.peak?.[env.region] ?? 1;
   // the lowest limit wins (js/score-scale.js); a boost or good neighbors can't lift a spot past it
   let cap = Math.floor(sp.sourceMax), capKind = 'source', capKey = '';
@@ -716,8 +746,8 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (caught && caught.trust >= SURVEY_CONF_TRUST) conf = Math.max(conf, 1); // real catches nearby: at least medium
   if (!detail) return { score, conf, fine };
-  return { score, fine, conf, cap, capBy: capKey ? `${capKind}:${capKey}` : capKind, take, how, rare: capKind === 'rare' ? rare : null, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
-    ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
+  return { score, fine, conf, cap, capBy: capKey ? `${capKind}:${capKey}` : capKind, take, how, rare: capKind === 'rare' ? rare : null, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, sstBand: sstBand(sp, env.region), depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+    rig, ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
     survey: caught ? { ...surveyNear(C.survey, rid, env.lon, env.lat, depth, SURVEY_CARD_NM), effect: habitat > 0 ? hsi / habitat - 1 : 0 } : null,
@@ -731,7 +761,7 @@ function limitingText(sp, k, r) {
   switch (k) {
     case 'sst':
       if (!Number.isFinite(r.sstC) || !sp.sst) return 'water temperature unknown';
-      return r.sstC < sp.sst.opt_min ? 'water a bit cool for them' : r.sstC > sp.sst.opt_max ? 'water a bit warm for them' : 'water temperature';
+      return r.sstC < r.sstBand.opt_min ? 'water a bit cool for them' : r.sstC > r.sstBand.opt_max ? 'water a bit warm for them' : 'water temperature';
     case 'depth':
       return r.depth < r.opt.opt_min ? 'shallower than they usually like' : r.depth > r.opt.opt_max ? 'deeper than they usually like' : 'depth';
     case 'struct':
@@ -748,6 +778,10 @@ function ledgeText(raw, r) {
   const dT = Number.isFinite(r.ledgeDT) && r.ledgeDT > 0 ? `${Math.round(r.ledgeDT)}°F ` : '';
   const where = r.ledgeDist <= 0.5 ? 'right here' : `about ${r.ledgeDist.toFixed(1)} nm from here`;
   return `A ${dT}temperature break crosses the ledge ${where} (magenta on the map). ${raw.ledge_break?.why || ''}`.trim();
+}
+
+function rigText(raw, r) {
+  return `${r.rig.d <= 0.5 ? 'Right at' : `${r.rig.d.toFixed(1)} nm from`} ${r.rig.name || 'an oil or gas platform'} (on NOAA's chart; check it's still there). ${raw.rig_bonus?.why || ''}`.trim();
 }
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -844,6 +878,7 @@ export function explainParts(C, sp, r) {
     why: [
       ...(survey?.good ? [sentence(survey.text)] : []),
       ...(onLedgeBreak ? [ledgeText(raw, r)] : []),
+      ...(r.rig ? [rigText(raw, r)] : []),
       ...(r.weedLift ? [weedText(r.weedDate)] : []),
       // a front score lifted by weed is not a temperature break: don't give the break reason
       ...top.filter((k) => !((onLedgeBreak || r.weedLift) && k === 'front')).map((k) => whyText(raw, r, k)),

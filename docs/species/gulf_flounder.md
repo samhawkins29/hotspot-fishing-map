@@ -34,6 +34,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Apr-May. ECF: In the Indian River Lagoon, FWC nets had them in 4 to 5% of hauls in these months, 1 to 2% in December to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jan-Mar. NE: Off South Carolina, divers found ready-to-spawn fish on artificial reefs in 59-95 ft, January to March. ([Tucker 2011](https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/) A)
+- Tip, Nov-Dec. PAN: Early winter flounder: reefs and wrecks in 65-70 ft. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) B)
+- Tip, Dec-Feb. PAN: Winter flounder on near reefs: late December through January. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C)
 - Tip, Oct-Nov. ECF: Fall mullet run means lots of bait options. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - **Still missing:** NE Apr-Dec; ECF Jun-Sep, Dec-Mar; SE all year; SW all year; BIGBEND Jun-Aug, Dec-Mar; PAN Mar-Oct.
 
@@ -57,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Reefs and hard bottom offshore (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+- Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 
 ## How to catch it
 
@@ -72,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Oct-Nov. ECF: Finger mullet on nearshore wrecks in 55-60 ft. Let it run, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B; [Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C; [Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- If it's slow: PAN: Give a reef 5 to 15 minutes, then try the next one. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Saltier, clearer water than southern flounder: jetties, nearshore reefs and inlets. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 
 ### Best light, tide and moon

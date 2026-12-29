@@ -238,7 +238,7 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: peak 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.45 -> 0.63. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.45 -> 0.54.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE best depth now 20-120 ft, limits 12-230 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
-- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: SW now shown as Uncommon here, Jan 0.2 -> 0.5, Feb 0.2 -> 0.45, Mar 0.2 -> 0.4, Apr 0.2 -> 0.4, May 0.2 -> 0.45, Jun 0.2 -> 0.4, Jul 0.2 -> 0.4, Aug 0.2 -> 0.4, Sep 0.2 -> 0.45, Oct 0.2 -> 0.5, Nov 0.2 -> 0.5, Dec 0.2 -> 0.5, depth 50-260 ft, best 65-200. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW now shown as Uncommon here, Jan 0.2 -> 0.5, Feb 0.2 -> 0.45, Mar 0.2 -> 0.4, Apr 0.2 -> 0.4, May 0.2 -> 0.45, Jun 0.2 -> 0.4, Jul 0.2 -> 0.4, Aug 0.2 -> 0.4, Sep 0.2 -> 0.45, Oct 0.2 -> 0.5, Nov 0.2 -> 0.5, Dec 0.2 -> 0.5, depth 50-260 ft, best 65-200. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

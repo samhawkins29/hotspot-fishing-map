@@ -34,6 +34,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+- May-Sep. PAN: Nearly all are caught now. Bay anglers got them on 7 of 1,000 trips in these months and almost none in the others. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, SW: Switch to markers for tripletail. ([Randall Shaw](https://www.youtube.com/watch?v=EmtPHCmeaQU) C)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Tip, Dec-Feb. ECF: Canaveral tripletail in winter, on white shrimp. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
@@ -239,7 +240,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 1
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 105 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: SW Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Dec 0.3 -> 0.5; BIGBEND Nov 0.1 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Dec 0.3 -> 0.5; BIGBEND Nov 0.1 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

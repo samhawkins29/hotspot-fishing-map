@@ -33,7 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr. ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - Jun-Aug. SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
 - Dec-Feb. NE, ECF: In winter, tagged male blacktips ranged from South Carolina to southeast Florida. In summer they were off North Carolina to New Jersey. ([Bowers 2025](https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/) A)
-- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Jun-Oct. PAN: Beach anglers got them on 6 of 1,000 trips in these months, 1 the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
 
@@ -216,7 +217,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Ja
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 6/9 before, 33/33 after).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): best depth now 0-15 ft, limits 0-200 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: SW Apr 0.2 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.2 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

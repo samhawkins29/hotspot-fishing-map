@@ -33,7 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr. KEYS: Best in Mar-Apr: anglers caught them on 20% of boat trips past 10 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jun. NE: Best in May-Jun: anglers caught them on 8% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug. SE: Best in Jun-Aug: anglers caught them on 28% of boat trips inside 3 miles, against 14% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Jan-Jul; BIGBEND all year; PAN all year.
+- Jun-Oct. PAN: Best now: anglers got them on 6% of offshore trips, against 3.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Jan-Jul; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
 
@@ -216,7 +217,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 9/12 months; SE: peak Ju
 - 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 1 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.6 to 0.45, Mar 0.6 to 0.5, Oct 0.6 to 0.4, Nov 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: BIGBEND Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

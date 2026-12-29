@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - The app: best in 60-250 ft, found in 10-400 ft; NE best in 80-220 ft, found in 30-400 ft; ECF best in 80-220 ft, found in 30-400 ft. ([Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
 - Tip, Sep. BIGBEND: Early fall gags as shallow as 8 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+- Tip, Sep. PAN: September gags off Pensacola: 250-290 ft on butterflied Boston mackerel. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 
 ### Water temperature
 
@@ -66,6 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jacks chasing bait over the reef. Gag come up to feed when bait is pushed down on them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
 - Fish close to the reef, not just on top: tagged Gulf gag spent most time about 33 ft off it, within 8 ft of the bottom (winter study). ([Biesinger 2013](https://consensus.app/papers/details/w:6949992f-7168-4769-acb0-d792c72b1a25/) A)
+- Sep. PAN: 250-290 ft off Pensacola, mostly 20 to 30 lb, a captain says. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 
 ## How to catch it
 

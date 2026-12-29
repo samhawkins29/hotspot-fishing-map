@@ -32,7 +32,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Jul, Sep. ECF: Best in Jun-Jul and Sep: anglers caught them on 11% of boat trips past 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 11% of boat trips inside 3 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. SW: Best in Aug: anglers caught them on 9% of boat trips past 10 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS all year; SW Nov-Apr; BIGBEND all year; PAN all year.
+- Aug-Dec. PAN: Best now: anglers got them on 1% of offshore trips, against 0.2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS all year; SW Nov-Apr; BIGBEND all year; PAN Jan-Jul.
 
 ### Spawning
 
@@ -177,7 +178,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 | 0 |
-| PAN | 0 | 0 | 0 | 0 | 0 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 |
 
 NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Mar, Apr, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 6/12 months; BIGBEND: peak none; shown 4/12 months; PAN: peak none; shown 4/12 months.
 
@@ -213,7 +214,8 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ma
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: May 0.8 to 0.7, Nov 0.8 to 0.65, Dec 0.8 to 0.65. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: SW Apr 0.3 -> 0.4, Nov 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Nov 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle May 0.03 -> 0.4, October 0.03 -> 0.45. Why: angler interviews, both halves of the years agree.
 
 ## Where the data lives
 

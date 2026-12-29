@@ -26,7 +26,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Nov-Feb. PAN: Best now: beach anglers got them on 7% of trips, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN Mar-Oct.
 
 ### Spawning
 
@@ -62,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- PAN: Fish close in, not past the bar. A single drop with a bare hook, or a half-ounce egg sinker when it is calm. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/) C)
 - Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
@@ -165,9 +167,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.4 |
 | BIGBEND | 0.2 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
-| PAN | 0.2 | 0.2 | 0.4 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
+| PAN | 0.9 | 0.9 | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 1 | 1 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak Jan, Feb, Nov, Dec; shown 5/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -199,7 +201,8 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, Ma
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: BIGBEND 0 of 2,776 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SW 1 of about 3,270 boats, against 21 of about 4,020 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: BIGBEND Feb 0.25 -> 0.4, Mar 0.25 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Feb 0.25 -> 0.4, Mar 0.25 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle months turned around: best November-February (was summer). Why: angler interviews, 2021-2025 held back: rank 0.31 to 0.72.
 
 ## Where the data lives
 

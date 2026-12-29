@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 170 (every Florida city has at least four) |
-| Sources | 293, each with a link (145 YouTube videos) |
-| Tips | 1353 (572 pass the zero-trust grade) |
+| Experts | 183 (every Florida city has at least four) |
+| Sources | 308, each with a link (145 YouTube videos) |
+| Tips | 1379 (585 pass the zero-trust grade) |
 
 Main groups:
 

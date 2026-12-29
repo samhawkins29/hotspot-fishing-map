@@ -3577,6 +3577,82 @@
    "grade": "A",
    "score": 100
   },
+  "pan_mrip": {
+   "grade": "A",
+   "score": 100
+  },
+  "pan_rodeo": {
+   "grade": "A",
+   "score": 90
+  },
+  "pan_oisst": {
+   "grade": "A",
+   "score": 100
+  },
+  "pan_gdo_nov27": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_nov6": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_nov13": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_nov20": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_dec4": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_dec11": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_oct16": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_sep18": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_aug28": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_aug14": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jul24": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_may22": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_feb20": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_dec19": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_sfm_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_enc": {
+   "grade": "A",
+   "score": 80
+  },
   "swbb_crystal_river": {
    "grade": "C",
    "score": 55

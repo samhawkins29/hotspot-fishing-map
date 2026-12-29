@@ -34,6 +34,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Nov-Feb. PAN: Offshore to spawn. A captain checks the sand beside wrecks 1-3 miles out. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
 - Oct-Nov. SW, BIGBEND: The run out to the Gulf, mostly mid-October to mid-November and often after cold fronts. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+- Tip, Nov-Dec. PAN: Early winter flounder: reefs and wrecks in 65-70 ft. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) B)
+- Tip, Dec-Feb. PAN: Winter flounder on near reefs: late December through January. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C)
 - Tip, Oct-Nov. ECF: Fall mullet run means lots of bait options. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - **Still missing:** NE Feb, Apr-Sep; ECF Dec-Sep; SW Dec-Sep; BIGBEND Dec-Sep; PAN Mar-Oct.
 
@@ -59,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Sand, mud and silt, in salt, brackish and even river water. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
 - A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
+- Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 
 ## How to catch it
 
@@ -80,6 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Sep. NE: A 1/4 oz painted jighead with a small finger mullet or mud minnow. Lift it straight up and down, and set the hook once. ([Capt. Roger Bump](https://www.youtube.com/watch?v=cHhyWSyqpA4) B)
 - ECF: In a fast inlet such as Sebastian, keep the leader to 12 inches or less so the bait stays near the bottom. ([Florida](https://www.youtube.com/watch?v=b-iSNsAAcNM) C)
 - Sep-Nov. NE: St. Johns pilings: a white 4 in soft bait on a 1/4 oz jighead, worked slowly so it never leaves the bottom. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
+- If it's slow: PAN: Give a reef 5 to 15 minutes, then try the next one. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
 - Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)

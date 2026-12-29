@@ -30,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. NE: Peak spawning at the surface offshore (South Carolina study). ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
 - Jul-Nov. SE: Survey divers saw them most at 40-60 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE Jul-Apr; ECF Oct-Jun; SE Dec-Jun; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Apr-Aug. PAN: Best now: anglers near the beach got them on 2% of trips, against 0.7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jul-Apr; ECF Oct-Jun; SE Dec-Jun; KEYS all year; SW all year; BIGBEND all year; PAN Sep-Mar.
 
 ### Spawning
 

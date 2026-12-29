@@ -126,12 +126,14 @@ const CATEGORY_COLORS = {
   wreck: '#d62828',
   obstruction: '#5c6770',
   natural_bottom: '#2b9348',
+  platform: '#0b7285',
 };
 const CATEGORY_LABELS = {
   artificial_reef: 'Artificial reef',
   wreck: 'Wreck',
   obstruction: 'Obstruction',
   natural_bottom: 'Natural bottom',
+  platform: 'Oil or gas rig',
 };
 
 // Rainbow depth shading (log depth scale, so the 30-600 ft fishing range gets most of the colors)
@@ -393,7 +395,8 @@ const map = new maplibregl.Map({
             'artificial_reef', CATEGORY_COLORS.artificial_reef,
             'wreck', CATEGORY_COLORS.wreck,
             'obstruction', CATEGORY_COLORS.obstruction,
-            'natural_bottom', CATEGORY_COLORS.natural_bottom, '#888'],
+            'natural_bottom', CATEGORY_COLORS.natural_bottom,
+            'platform', CATEGORY_COLORS.platform, '#888'],
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9], // js/map-theme.js sets it per look
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 11, 1.5],
