@@ -54,6 +54,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 |---|---|---|
 | Our own sharp chart passed its first checks, then a second, independent one found about 15 marks and dangers missing where two map squares meet (Dec 25, before it went live) | Anything big or safety-related is checked again by someone who didn't build it and hasn't seen the first answer | By hand |
 | Forecast outlines were cut to 60 points by keeping every k-th one. More than half the water off the Panhandle, and more off the northeast, fell in no zone and borrowed a neighbor's forecast (found Dec 29) | After thinning a shape, count how much water still falls inside one | `dev/outlook-check.py` |
+| A deep area off Canaveral was on our own list and still left out, because its point sat just past a box edge and nothing said so. Off Cay Sal the calm zone next door gave a Go in 5 to 7 ft seas (independent check, Dec 29) | A place on the list that drops out must say so. A borrowed forecast is never a Go | `dev/outlook-check.py`, `dev/onwater-check.mjs`, `dev/dayplan-check.mjs` |
 | Tests that switched animations off missed cards that never opened | Test the way people use it, at least once with nothing switched off | By hand |
 
 ## Checks worth building

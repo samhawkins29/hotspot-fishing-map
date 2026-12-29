@@ -23,7 +23,7 @@ import { initFishWater } from './fish-water.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
-import { dayLabel, sourceLine, pickZone } from './forecast.js';
+import { dayLabel, sourceLine, pickZone, BORROW_NM, OFFSHORE_NOTE } from './forecast.js';
 import { depthAt } from './depth.js';
 import { limits as callLimits, feet } from './forecast.js';
 import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, onTheWay, dayCall } from './dayplan-engine.js';
@@ -290,12 +290,21 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   function weather(date) {
     const i = inlet(), pts = [i, ...stops().map(({ s }) => s)];
     const at = (p) => weatherAt({ forecast, outlook, date, lat: p.lat, lon: p.lon, user: limits(), buoy: buoyAt(wind, p.lat, p.lon) });
-    const list = pts.map(at), seen = new Set(list.map((w) => w.zone?.id));
-    // and every forecast area the run crosses on the way
+    return [...pts, ...crossed(pts)].map(at);
+  }
+  // one point in every forecast area the run crosses without stopping there, and one where there is no forecast.
+  // Kept while the stops and the forecast stay the same: the day row asks for it once per day shown.
+  let crossing = { key: '', fc: null, list: [] };
+  function crossed(pts) {
+    const key = pts.map((p) => `${p.lat},${p.lon}`).join(' ');
+    if (crossing.key === key && crossing.fc === forecast) return crossing.list;
+    const idOf = (p) => { const hit = pickZone(forecast, p.lat, p.lon); return hit ? `${hit.zone.id}${hit.nm > BORROW_NM ? ' borrowed' : ''}` : 'none'; };
+    const seen = new Set(pts.map(idOf)), list = [];
     for (const p of onTheWay(pts, (q) => depthAt(q.lon, q.lat) != null)) {
-      const id = pickZone(forecast, p.lat, p.lon)?.zone.id;
-      if (id && !seen.has(id)) { seen.add(id); list.push(at(p)); }
+      const id = idOf(p);
+      if (!seen.has(id)) { seen.add(id); list.push(p); }
     }
+    crossing = { key, fc: forecast, list };
     return list;
   }
   function weatherHTML() {
@@ -317,6 +326,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     // who said so and when, under the call; stops can fall under two NWS offices, so the oldest one counts
     const issued = w.filter((x) => x.from === 'nws').map((x) => x.issued).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     if (issued) h += `<p class="small muted">${esc(sourceLine(issued))}</p>`;
+    if (w.some((x) => x.zone?.offshore)) h += `<p class="small muted">${esc(OFFSHORE_NOTE)}</p>`;
     const chips = Array.from({ length: AHEAD }, (_, n) => addDays(n)).map((date) => {
       const c = dayCall(weather(date)), on = date === t.date;
       return c || on ? `<button type="button" class="dp-daychip${on ? ' on' : ''}" data-dp-date="${date}" aria-pressed="${on}"><b>${esc(dayLabel(date).replace(/,.*,|,/, ''))}</b><span class="dp-lv dp-${c?.level || 'none'}">${esc(c?.label || 'No call yet')}</span></button>` : '';

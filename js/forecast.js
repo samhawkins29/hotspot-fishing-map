@@ -7,6 +7,7 @@
 
 const NM_PER_DEG = 60;
 export const ZONE_MAX_NM = 80;          // nearest zone point must be this close when the map center is in no zone
+export const BORROW_NM = 10;            // farther than this outside every forecast area: never a "Go" on a neighbor's forecast
 export const FORECAST_OLD_H = 12;       // older than this: say so loudly
 export const DEFAULT_LIMITS = { goSeas: 3, goWind: 15 }; // small-boat defaults (owner approved)
 export const STAY_SEAS = 6, STAY_WIND = 25;
@@ -16,6 +17,9 @@ export const STAY_SEAS = 6, STAY_WIND = 25;
 /** The Coast Guard's own number for a boat, in feet: length / 10 + lowest side above the water (33 CFR 165.1325). */
 export const boatLine = (lengthFt, sideIn) => lengthFt / 10 + sideIn / 12;
 const BOAT_GO = [{ under: 25, seas: 3, stayWind: 20 }, { under: 30, seas: 4, stayWind: 25 }, { under: Infinity, seas: 5, stayWind: 25 }];
+
+/** Said wherever an offshore zone's forecast is used: NWS alerts gave nothing for those zones when we looked (Dec 29 2026). */
+export const OFFSHORE_NOTE = 'Past 60 nm, NWS alerts may not reach this app. Gale and storm warnings there are in the forecast text.';
 
 // Alerts that mean "stay in" for a small boat; any other marine alert means "think twice".
 const STAY_EVENTS = /small craft advisory|gale|storm warning|hurricane|tropical storm|special marine warning|hazardous seas|high wind|waterspout/i;
@@ -36,7 +40,20 @@ function inRing(lon, lat, ring) {
   return c;
 }
 
-/** The zone at (lat, lon): the one whose outline holds the point, else the nearest zone point within ZONE_MAX_NM. */
+/** Distance from a point to a zone: to its outline when it has one, else to its point. */
+function zoneNM(z, lat, lon) {
+  const k = Math.cos(lat * Math.PI / 180);
+  let best = Infinity;
+  for (const r of z.rings || []) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const ax = (r[j][0] - lon) * k, ay = r[j][1] - lat, dx = (r[i][0] - r[j][0]) * k, dy = r[i][1] - r[j][1];
+    const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(ax + f * dx, ay + f * dy) * NM_PER_DEG);
+  }
+  if (best < Infinity) return best;
+  return Number.isFinite(z.lat) && Number.isFinite(z.lon) ? distNM(lat, lon, z.lat, z.lon) : Infinity;
+}
+
+/** The zone at (lat, lon): the one whose outline holds the point, else the nearest one within ZONE_MAX_NM. */
 export function pickZone(data, lat, lon) {
   const zones = data?.zones || [];
   const inside = zones.filter((z) => (z.rings || []).some((r) => inRing(lon, lat, r)));
@@ -48,8 +65,7 @@ export function pickZone(data, lat, lon) {
   }
   let best = null, bd = Infinity;
   for (const z of zones) {
-    if (!Number.isFinite(z.lat) || !Number.isFinite(z.lon)) continue;
-    const d = distNM(lat, lon, z.lat, z.lon);
+    const d = zoneNM(z, lat, lon);
     if (d < bd) { bd = d; best = z; }
   }
   return best && bd <= ZONE_MAX_NM ? { zone: best, nm: bd, inside: false } : null;
@@ -168,9 +184,10 @@ export function limits(user = {}) {
 
 /**
  * The rough call from the first `n` forecast periods (today and tonight by default), alerts and the buoy now.
+ * awayNm: how far this water is from the forecast area used, 0 when inside it.
  * buoy: { windKt, gustKt, seasFt } or null. -> { level: 'go'|'think'|'stay'|null, label, reason }
  */
-export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 2, ageH = 0, alertsKnown = true } = {}) {
+export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 2, ageH = 0, alertsKnown = true, awayNm = 0 } = {}) {
   const L = limits(user);
   const ps = periods.slice(0, n).map((x) => ({ name: x.name, ...parsePeriod(x.text) }));
   const stayAlert = alerts.find((a) => STAY_EVENTS.test(a.event || ''));
@@ -190,10 +207,10 @@ export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 
     if (buoy.gustKt != null && (gust == null || buoy.gustKt > gust)) gust = Math.round(buoy.gustKt);
     if (buoy.seasFt != null && (seas == null || buoy.seasFt > seas)) { seas = Math.round(buoy.seasFt * 10) / 10; seasFrom = 'at the buoy now'; seasOdd = false; }
   }
+  const gale = ps.find((p) => /gusts? (?:up )?to (?:near )?(?:gale|storm)\b/i.test(p.text)); // gusts given as a word
   if (L.line) {
     const own = boatSeas(ps, buoy, L);
     const stay = own.stay ? [own.stay] : [];
-    const gale = ps.find((p) => /gusts? (?:up )?to (?:near )?(?:gale|storm)\b/i.test(p.text)); // gusts given as a word
     if (wind != null && wind > L.stayWind) stay.push(`wind to ${wind} kt ${windFrom}`);
     else if (gale) stay.push(`gusts to gale force ${whenOf(gale.name)}`);
     else if (gust != null && gust >= L.stayWind + 5) stay.push(`gusts to ${gust} kt`);
@@ -207,6 +224,7 @@ export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 
   const why = [];
   if (!L.line && seas != null && seas >= L.staySeas) why.push(seasTo);
   if (L.line) { /* done above */ } else if (wind != null && wind >= L.stayWind) why.push(`wind to ${wind} kt ${windFrom}`);
+  else if (gale) why.push(`gusts to gale force ${whenOf(gale.name)}`);
   else if (gust != null && gust >= L.stayWind + 5) why.push(`gusts to ${gust} kt`);
   if (why.length) return { level: 'stay', label: 'Stay in', reason: cap(`${why.join(' and ')}.`) };
   const over = [];
@@ -223,6 +241,7 @@ export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 
   // the best the card says is "Think twice", with the reason.
   if (!ps.length) return { level: 'think', label: 'Think twice', reason: 'No NWS forecast here, only the buoy reading, and no advisory check. Check the marine forecast before you go.' };
   if (ps.some((p) => p.text && (p.windHi == null || p.seasHi == null))) return { level: 'think', label: 'Think twice', reason: 'Part of the forecast could not be read. Read the full NWS text.' };
+  if (awayNm > BORROW_NM) return { level: 'think', label: 'Think twice', reason: `This water has no forecast of its own here. The nearest one is for water ${Math.round(awayNm)} nm away.` };
   if (!alertsKnown) return { level: 'think', label: 'Think twice', reason: 'Could not check for marine warnings. Check NWS before you go.' };
   if (ageH > FORECAST_OLD_H) return { level: 'think', label: 'Think twice', reason: `The forecast is ${Math.round(ageH)} h old. Get a fresh one before you go.` };
   const watch = `${ps.some((p) => p.storms) ? ' Thunderstorms possible: watch the sky.' : ''}${ps.some((p) => p.fog) ? ' Some fog possible.' : ''}`;

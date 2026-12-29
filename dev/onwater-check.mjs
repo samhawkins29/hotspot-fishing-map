@@ -270,5 +270,14 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(limits({ lengthFt: 28, sideIn: 28, goSeas: 6, goWind: 25 }).goSeas === 4 && limits({ lengthFt: 28, sideIn: 28, goSeas: 6, goWind: 25 }).goWind === 15 && limits({ lengthFt: 28, sideIn: 28, goSeas: 2 }).goSeas === 2, 'numbers set by hand can only make the boat\'s call stricter');
 }
 
+{ // found by an independent check, Dec 29
+  const P = (text) => [{ name: 'Today', text }], calm = P('N winds 5 kt. Seas 1 ft.');
+  ok(goCall({ periods: P('Winds 10 to 15 kt with gusts to gale force. Seas 3 ft.') }).level === 'stay', 'gusts "to gale force" with no boat saved: Stay in');
+  ok(goCall({ periods: calm, awayNm: 9 }).level === 'go' && goCall({ periods: calm, awayNm: 30 }).level === 'think' && goCall({ periods: P('N winds 30 kt. Seas 9 ft.'), awayNm: 30 }).level === 'stay', "a forecast borrowed from 30 nm away is never a Go, and still a Stay in");
+  const z = { zones: [{ id: 'A', lat: 30, lon: -80, rings: [[[-81, 29.5], [-80, 29.5], [-80, 30.5], [-81, 30.5]]] }] };
+  const hit = pickZone(z, 30, -79.5);
+  ok(!hit.inside && Math.abs(hit.nm - 26) < 0.3, `distance to a zone is to its edge (${hit.nm.toFixed(1)} nm)`);
+}
+
 console.log(`\n${n - fails}/${n} passed`);
 if (fails) process.exit(1);

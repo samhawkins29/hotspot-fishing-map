@@ -16,10 +16,11 @@ Move each one into its date below, with the merge time, when it merges.
 - **What, right area:** most water past a few miles fell in no forecast area and borrowed a neighbor's. Now it gets its own: 99% of the water off the Panhandle (was 44%), and all of it off Northeast Florida, the Keys and the Southwest.
 - **What, new areas:** Walton County, west Choctawhatchee Bay, St. Andrew Bay, Perdido Bay and four in the Keys were missing. Past 60 nm the app now reads the National Hurricane Center's offshore forecast, so the deep rigs have their own.
 - **What, Plan my trip:** the Go or Stay in call also counts every area the run crosses, not only the ones you stop in.
+- **What, never a Go on someone else's forecast:** more than 10 nm outside every forecast area, the call is Think twice at best. Deep water off Canaveral, the northern Bahamas and Cay Sal now have their own forecasts. Gusts "to gale force" mean Stay in for every boat, and past 60 nm the app says NWS alerts may not reach it.
 - **What, Destin:** the Coast Guard's closed water at Destin is never a hot spot, the rock jetties at East Pass and St. Andrew Pass count as rock, and the float plan's example names the place you leave from instead of Mayport.
 - **What, Long trip:** each fold had two arrows, and the second ran out of its box in large text. Now it has one.
 - **Why:** Samuel (Dec 29, voice) asked to get the app ready for fishing out of Destin, with everything Jacksonville has. Laying the two side by side showed the forecast gaps, and they turned out to be statewide.
-- **Tested:** on today's real forecasts, water measured every 3 miles; every check in `dev/` this touches; phone, upright and sideways tablet in Chrome. Not tested: a real tablet, whether marine alerts are issued for the offshore areas.
+- **Tested:** on today's real forecasts, water measured every 3 miles; every check in `dev/` this touches; phone, upright and sideways tablet in Chrome. A second Claude that didn't build it compared it with NWS at 420 places and found the gaps above, now fixed. Not tested: a real tablet, a hurricane-season offshore text.
 
 ## 2026-12-29
 

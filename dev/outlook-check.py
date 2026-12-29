@@ -84,6 +84,22 @@ when, per = far["GMZ056"]
 ok(when == "2026-12-29T07:57:00-05:00" and [p["name"] for p in per] == ["Today", "Tonight", "Friday Night"], "offshore: issue time and days")
 ok(per[2]["text"] == "GALE WARNING FRI NIGHT. NW winds 30 to 35 kt. Seas 9 to 14 ft." and "GALE" not in per[0]["text"], "offshore: a warning goes with the day it names")
 ok(far["GMZ057"][0] == "2026-07-07T23:57:00-05:00" and far["GMZ057"][1][0]["text"].startswith("GALE WARNING. "), "offshore: a warning with no day counts now")
+W = lambda head: [d for i, d in enumerate(["TONIGHT", "WED", "WED NIGHT", "THU", "THU NIGHT", "FRI", "SAT"]) if ff.warned(head, d, i)]
+ok(W("GALE WARNING") == ["TONIGHT", "WED"], "a bare warning covers the first two periods")
+ok(W("GALE WARNING THU NIGHT") == ["THU", "THU NIGHT"], "a warning naming a day covers that day")
+ok(W("GALE WARNING TONIGHT AND FRI") == ["TONIGHT", "WED", "FRI"], "tonight and a named day covers both")
+ok(W("GALE WARNING WED THROUGH FRI") == ["TONIGHT", "WED", "WED NIGHT", "THU", "THU NIGHT", "FRI"], "through covers the days between")
+class _Src:  # every offshore zone must come out, wherever its point sits
+    def get(self, path):
+        if path.startswith("/products/types"):
+            return {"@graph": [{"id": "x"}]}
+        if path == "/products/x":
+            return {"productText": "\n$$\n".join(f"{z}-300000-\nName\n230 PM EST Tue Dec 29 2026\n\n.TONIGHT...N winds 5 kt. Seas 1 ft.\n" for z in ff.OFFSHORE)}
+        if path.startswith("/alerts"):
+            return {"features": []}
+        raise OSError("offline")
+_got = [z["id"] for z in ff.build(_Src(), None)["zones"]]
+ok(_got == list(ff.OFFSHORE), f"every offshore zone comes out ({_got})")
 ok(ff.offshore_text("no zones here") == {} and ff.offshore_text(None) == {}, "offshore: nothing to read gives nothing")
 # outlines: a long straight side with a packed coast must keep its far corners
 coast = [[-86 + i / 1000, 30 + (i % 2) / 5000] for i in range(1000)]

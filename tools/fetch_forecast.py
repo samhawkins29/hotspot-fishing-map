@@ -112,6 +112,7 @@ SEED = [
     ("GMZ577", "Pascagoula to Stake Island, 20 to 60 nm", 29.27, -88.28),
     ("GMZ575", "Stake Island to Southwest Pass, 20 to 60 nm", 28.70, -88.50),
 ]
+SEED_IDS = {s[0] for s in SEED}
 KEEP_ANYWAY = {"GMZ577", "GMZ575"}  # their middles are west of the Florida box
 
 # Past 60 nm there is no coastal zone. The National Hurricane Center writes those forecasts as one text for the
@@ -120,6 +121,7 @@ KEEP_ANYWAY = {"GMZ577", "GMZ575"}  # their middles are west of the Florida box
 OFFSHORE = {
     "GMZ056": (29.00, -87.70), "GMZ057": (28.60, -86.40), "GMZ047": (25.20, -84.00),
     "AMZ063": (30.00, -79.00), "AMZ069": (28.20, -78.90),
+    "AMZ075": (25.75, -78.95), "AMZ080": (23.90, -80.00),  # northern Bahamas and Cay Sal: often rougher than the Florida zone next door
 }
 OFFSHORE_PRODUCTS = ("NT4", "NT5", "NT3")
 
@@ -341,6 +343,19 @@ DAY_NAMES = {"SUN": "Sunday", "MON": "Monday", "TUE": "Tuesday", "WED": "Wednesd
 US_ZONES = {"EST": -5, "EDT": -4, "CST": -6, "CDT": -5}
 
 
+def warned(head, name, i):
+    """Does this warning line cover the period called name (the i-th)? "TONIGHT AND WED" is the first two and
+    Wednesday; "WED THROUGH FRI" is every day between; no day named is the first two."""
+    up, order = head.upper(), list(DAY_NAMES)
+    days = {d for d in order if re.search(rf"\b{d}\w*\b", up)}
+    for a, b in re.findall(r"\b(\w{3})\w*(?: NIGHT)? (?:THROUGH|THRU|TO|INTO) (\w{3})\w*\b", up):
+        if a in DAY_NAMES and b in DAY_NAMES:
+            n = order.index(a)
+            days |= {order[(n + k) % 7] for k in range((order.index(b) - n) % 7 + 1)}
+    soon = not days or re.search(r"\b(TODAY|TONIGHT|THIS (MORNING|AFTERNOON|EVENING)|NOW|THROUGH|THRU)\b", up)
+    return name.strip().upper()[:3] in days or bool(soon and i < 2)
+
+
 def offshore_text(text):
     """The Hurricane Center's offshore text -> {zone: (issued, periods)}, in the same shape as the coastal zones.
     Warnings stand on their own line above the days ("...GALE WARNING FRI NIGHT..."): they go in the days they name,
@@ -365,8 +380,7 @@ def offshore_text(text):
             name, words = c.split("...", 1)
             words = re.sub(r"\s+", " ", words).strip()
             for h_ in heads:
-                named = [d for d in DAY_NAMES if re.search(rf"\b{d}\w*\b", h_.upper())]
-                if (named and name.strip()[:3] in named) or (not named and len(periods) < 2):
+                if warned(h_, name, len(periods)):
                     words = f"{h_}. {words}"
             nice = " ".join(DAY_NAMES.get(w, w.capitalize()) for w in name.split())
             if words:
@@ -422,11 +436,11 @@ def alerts_for(src, ids):
 
 def build(src, previous):
     prev_zones = {z["id"]: z for z in (previous or {}).get("zones", [])}
-    zones = {zid: {"id": zid, "name": name, "lat": lat, "lon": lon} for zid, name, lat, lon in SEED}
+    # the offshore zones go first: their text is already here, so a slow day can't push them out
+    zones = {zid: {"id": zid, "name": zid, "lat": lat, "lon": lon, "offshore": True} for zid, (lat, lon) in OFFSHORE.items()}
+    zones.update({zid: {"id": zid, "name": name, "lat": lat, "lon": lon} for zid, name, lat, lon in SEED})
     for zid, name in discover(src).items():
         zones.setdefault(zid, {"id": zid, "name": name, "lat": None, "lon": None})
-    for zid, (lat, lon) in OFFSHORE.items():
-        zones[zid] = {"id": zid, "name": zid, "lat": lat, "lon": lon, "offshore": True}
     far = offshore_forecasts(src)
     got, failed, kept = [], [], []
     deadline = time.monotonic() + TIME_BUDGET_S
@@ -450,7 +464,9 @@ def build(src, previous):
                     z["lat"], z["lon"] = inside_point(rings)
                 if name:
                     z["name"] = name
-        if z["lat"] is None or not (in_box(z["lat"], z["lon"]) or zid in KEEP_ANYWAY):
+        if z["lat"] is None or not (in_box(z["lat"], z["lon"]) or zid in KEEP_ANYWAY or zid in OFFSHORE):
+            if zid in SEED_IDS:
+                log("WARNING:", zid, "is on our list but outside the Florida box: left out")
             continue
         try:
             if late:

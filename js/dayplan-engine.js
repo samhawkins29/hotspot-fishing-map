@@ -172,7 +172,7 @@ const callFor = (args) => ({ args, call: goCall(args) }); // dayCall() joins the
  * -> { from: 'nws' | 'model' | null, zone, lines, call | null, issued, ageH }. No call past the days NWS forecasts.
  */
 export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy = null, now = Date.now() }) {
-  const zone = pickZone(forecast, lat, lon)?.zone;
+  const hit = pickZone(forecast, lat, lon), zone = hit?.zone;
   if (!zone) return { from: null, zone: null, lines: [], call: null };
   const issued = zone.updated || forecast.generated || null, ageH = issued ? (now - Date.parse(issued)) / 36e5 : 0;
   const { start, end } = dayBounds(Date.parse(`${date}T12:00:00Z`), floridaZone(lat, lon));
@@ -184,20 +184,20 @@ export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy =
   const alerts = alertsFor(forecast, zone.id, Math.max(now, start)).filter((a) => a.ends || today);
   if (day.length) {
     return { from: 'nws', zone, issued, ageH, alerts, lines: day.map((p) => ({ name: p.name, text: periodLine(parsePeriod(p.text)) })),
-      ...callFor({ periods: day, n: day.length, alerts, buoy: today ? buoy : null, user, ageH, alertsKnown: forecast.alerts != null }) };
+      ...callFor({ periods: day, n: day.length, alerts, buoy: today ? buoy : null, user, ageH, alertsKnown: forecast.alerts != null, awayNm: hit.nm }) };
   }
   const x = outlookDays(outlook, zone.id, all.at(-1)?.date, now).find((q) => q.d === date);
   return x ? { from: 'model', zone, issued: outlook.cycle || null, alerts, lines: [{ name: '', text: outlookLine(x) }], call: null } : { from: null, zone, lines: [], call: null, alerts };
 }
 
 /**
- * Points every ~8 nm on the way from stop to stop and home again, for the forecast areas a run crosses without stopping in:
- * Destin to the deep rigs passes two of them. wet(p) = false leaves a point out (land).
+ * Points about every mile on the way from stop to stop and home again, for the forecast areas a run crosses without stopping in:
+ * Destin to the deep rigs passes two of them. Straight lines, so a run around land can count an area it doesn't enter. wet(p) = false leaves a point out (land).
  */
 export function onTheWay(stops, wet = () => true) {
   const out = [];
   stops.forEach((a, i) => {
-    const b = stops[(i + 1) % stops.length], n = Math.floor(distanceNM(a, b) / 8);
+    const b = stops[(i + 1) % stops.length], n = Math.floor(distanceNM(a, b));
     for (let k = 1; k <= n; k++) {
       const f = k / (n + 1), p = { lat: a.lat + (b.lat - a.lat) * f, lon: a.lon + (b.lon - a.lon) * f };
       if (wet(p)) out.push(p);
@@ -217,7 +217,7 @@ export function dayCall(list) {
   const buoy = all.some((a) => a.buoy) ? Object.fromEntries(['windKt', 'gustKt', 'seasFt'].map((k) => [k, Number.isFinite(max(k)) ? max(k) : null])) : null;
   const periods = all.flatMap((a) => a.periods);
   const day = goCall({ periods, n: periods.length, alerts: all.flatMap((a) => a.alerts), buoy, user: all[0].user,
-    ageH: Math.max(...all.map((a) => a.ageH)), alertsKnown: all.every((a) => a.alertsKnown) });
+    ageH: Math.max(...all.map((a) => a.ageH)), alertsKnown: all.every((a) => a.alertsKnown), awayNm: Math.max(...all.map((a) => a.awayNm || 0)) });
   if (called.length < list.length && day.level === 'go') return { level: 'think', label: 'Think twice', reason: 'There is no forecast for part of this day. Check it before you go.' };
   return day;
 }
