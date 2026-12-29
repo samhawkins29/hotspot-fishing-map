@@ -31,10 +31,11 @@ export function initRulesSheet({ fetchJSON, species, water, onMap }) {
     clearInterval(waiting);
     waiting = setInterval(() => {
       if (sheet.hidden) clearInterval(waiting);
-      else if (species().length) { clearInterval(waiting); open(); }
+      else if (species().length) { clearInterval(waiting); open(true); }
     }, 400);
   }
-  async function open() {
+  async function open(again = false) {
+    if (!again) body.innerHTML = '<p>Loading…</p>'; // the sheet is already open; never the last place's rules meanwhile
     let r = null;
     try { r = await fetchJSON('data/regulations.json'); await fishRulesReady; } catch { /* shown in plain words below */ }
     if (!r?.where) { body.innerHTML = `<p class="warn">${PLAIN}</p>${disclaimerHTML()}`; return; }
@@ -67,5 +68,5 @@ export function initRulesSheet({ fetchJSON, species, water, onMap }) {
     picked = e.target.value || null;
     fishBlock();
   });
-  return { open };
+  return { open: () => open() };
 }

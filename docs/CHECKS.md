@@ -117,7 +117,7 @@ Run when: anything people see.
 |---|---|
 | `dev/ui-check.mjs` | Every sheet: focus, name, Escape, 44 px buttons, 200% text, two-finger zoom, man overboard. **Browser.** |
 | `dev/phone-screen-check.mjs` | Phone held upright: the map keeps most of the screen, nothing overlaps, and Settings, zoom, the lists and GPS are where they moved to; also small and with large text. **Browser.** |
-| `dev/screens-check.mjs` | A real finger press on Man overboard starts it over every sheet and menu, on five screen sizes, and clears the map; a picked spot stays in sight when the screen turns; Go to shows you and the spot (about 2 minutes; name one size to run it alone). **Browser.** |
+| `dev/screens-check.mjs` | A real finger press on Man overboard starts it over every sheet and menu, on five screen sizes, and clears the map; it also starts when the button moves in the middle of a press, or the finger shakes or holds on; Fishing rules opens right away on a weak signal; a picked spot stays in sight when the screen turns; Go to shows you and the spot (about 2 minutes; name one size to run it alone). **Browser.** |
 | `dev/layouts-check.mjs` | Phone, phone sideways, tablet, laptop and desktop each get their own arrangement; every sheet fits, no card touches Man overboard, also with large text. **Browser.** |
 | `dev/pickup-check.mjs` | Reopening brings back the fish and map, Back closes one card at a time, the position box saves, follows and heads in, Top spots clears the Go To bar. **Browser.** |
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |

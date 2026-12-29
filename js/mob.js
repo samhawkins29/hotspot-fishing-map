@@ -95,7 +95,24 @@ export function initMOB(ctx, goTo) {
   quick.id = 'mob-quick';
   quick.hidden = true;
   quick.innerHTML = `${iconSVG('ring')}<span>Man overboard</span>`;
-  quick.addEventListener('click', () => mob());
+  quick.addEventListener('click', () => mob()); // mouse and keyboard
+  // A finger: a tap only counts for the browser when the button is still under it at the end, held briefly and still. A sheet that opens or
+  // the Go To bar can move the button in the middle of a press, and a hand on a boat shakes or holds on. So it starts when the finger
+  // lifts near where it came down. Slide well away before lifting to call it off.
+  let press = null; // { id, box }
+  quick.addEventListener('touchstart', (e) => { if (!press) press = { id: e.changedTouches[0].identifier, box: quick.getBoundingClientRect() }; }, { passive: true });
+  quick.addEventListener('touchend', (e) => {
+    const t = press && [...e.changedTouches].find((x) => x.identifier === press.id);
+    if (!t) return;
+    const b = press.box, near = 24;
+    press = null;
+    if (e.cancelable) e.preventDefault(); // no click as well: it would land on whatever is under the finger now
+    if (mobOn() || t.clientX < b.left - near || t.clientX > b.right + near || t.clientY < b.top - near || t.clientY > b.bottom + near) return;
+    mob();
+  });
+  quick.addEventListener('touchcancel', () => { press = null; });
+  quick.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') try { quick.setPointerCapture(e.pointerId); } catch { /* the click alone, then */ } });
+  quick.addEventListener('contextmenu', (e) => e.preventDefault()); // a long press is still a press
   document.body.appendChild(quick);
   const syncQuick = () => { quick.hidden = !ctx.gpsOn?.() || mobOn(); document.dispatchEvent(new CustomEvent('mobquick')); }; // js/cards.js keeps the cards clear of it
   const goBar = document.getElementById('goto-bar');
