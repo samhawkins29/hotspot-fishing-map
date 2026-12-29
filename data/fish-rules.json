@@ -2450,9 +2450,18 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "unknown",
-      "status_why": "see notes",
-      "ahead": []
+      "status": "open",
+      "status_why": "closure starts Jan 1, 2027",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
@@ -2558,9 +2567,18 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "unknown",
-      "status_why": "see notes",
-      "ahead": []
+      "status": "open",
+      "status_why": "closure starts Jan 1, 2027",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    },
@@ -2673,9 +2691,18 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "unknown",
-      "status_why": "see notes",
-      "ahead": []
+      "status": "open",
+      "status_why": "closure starts Jan 1, 2027",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
