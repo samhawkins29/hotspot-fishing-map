@@ -30,6 +30,7 @@ because NOAA moves and drops services without notice. Region covered: Florida pl
 | Food web | Published stomach studies, tagging papers and bait surveys, listed in `data/food-web.json` | docs/FOOD-WEB.md | n/a |
 | Bait by month | NOAA angler interviews (MRIP) and FWC Fisheries-Independent Monitoring nets, both public | tools/bait_2026_12/README.md | n/a |
 | Fish biology papers | Papers found with Consensus (Dec 25, 2026), mostly abstracts, each listed in `data/source-reviews.json` | tools/consensus_2026_12/README.md | n/a |
+| Grouper guide | 373 grouper papers found with Consensus, NOAA MRIP dock interviews 2005-2025, FWC grouper and goliath pages, magazine articles, each linked on its line in `data/guides/grouper.json` | docs/GUIDES.md | n/a |
 | Inshore habitat | FWC-FWRI Seagrass, Oyster Beds, Mangroves, Salt Marsh, Tidal Flats, Inlets and Passes; NOAA ENC Direct depth areas, dredged areas, shoreline construction, bridges | `gis.myfwc.com/hosting/rest/services/Open_Data/...`; `gis.charttools.noaa.gov/.../encdirect/enc_harbour|enc_approach|enc_coastal` | n/a | Prebuilt `data/inshore/` tiles by `tools/build_inshore.py` (credit FWC-FWRI) |
 | Fresh, mixed and salty water | NOAA estuarine salinity zones (NCEI 0127396) and NOAA ELMR fish tables (NCEI 0163992 Southeast, 0163993 Gulf), plus NOAA angler interviews (MRIP) | `www.ncei.noaa.gov/data/oceans/archive/arc0074/0127396/`, `.../arc0110/0163992/`, `.../arc0110/0163993/` | n/a | `tools/salinity_2026_12/build.py` → `data/salinity-zones.json` (34 KB). Applied once; the sources don't change |
 | Bay and beach fish far offshore, and the wrong water line (`data/fish-best-water.json`) | NOAA angler interviews (MRIP, 2015-2025), NOAA bottom trawl surveys (DisMAP), NOAA U.S. State Submerged Lands (state waters line), GSMFC No. 83 | `services2.arcgis.com/C8EMgrsFcRFL6LrL/.../{GMEX,SEUS_FAL,SEUS_SPR,SEUS_SUM}_Sample_Locations_CURRENT`, `coast.noaa.gov/arcgis/rest/services/Hosted/USStateSubmergedLands` | n/a | `tools/fish_waters_2026_12/` → `data/fish-waters.json` (12 KB) |
@@ -62,6 +63,9 @@ warns when the satellite map differs from it by 2 °F or more, but only in open 
 can be well off (Florida Bay read 7-12 °F warm in the Dec 21 2026 check). Weedline "% of the water seen" counts open water 66 ft+ only (land and shallows used to count as cloud), so it reads higher than before for the same sky; the 25% cut-off is unchanged.
 
 ## Satellite data job (why there is no proxy)
+
+**State fishing rules, Alabama to Texas** ([FISH-RULES](FISH-RULES.md#alabama-mississippi-louisiana-and-texas)): outdooralabama.com, dmr.ms.gov and tpwd.texas.gov, read once a day by the rules job with an honest name (their robots.txt allows it).
+www.wlf.louisiana.gov answers 403 to it, so it is not fetched. Water lines: Gulf Council boundary layers (`portal.gulfcouncil.org`), 50 CFR 622.2 and Census state outlines (npm `us-atlas`).
 
 CoastWatch ERDDAP at `coastwatch.noaa.gov` sends no CORS header (`coastwatch.pfeg` passes many datasets through to it), so the browser can't
 read it directly. Instead of a proxy server:
