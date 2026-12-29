@@ -82,6 +82,31 @@ await Promise.all(Object.entries(sizes).map(async ([size, viewport]) => {
   ok(!errors.length, `${size}: no errors ${errors.slice(0, 3).join(' | ')}`);
   await ctx.close();
 }));
+
+{ // no signal: look west once, let it save, switch the server off, open again
+  const ctx = await browser.newContext({ viewport: sizes.phone, reducedMotion: 'reduce' }), page = await ctx.newPage(), errors = [];
+  await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.calm.v1', '1'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  await ctx.route((u) => u.hostname !== 'localhost', (r) => r.abort());
+  const ready = () => page.waitForFunction(() => window.hotspot?.ocean && window.hotspot.getHotspots(), null, { timeout: 60000 });
+  await page.goto(base); await ready();
+  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /agree/i.test(b.textContent))?.click());
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload(); await ready();
+  await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-94.6, 29.1], zoom: 9 }));
+  const saved = () => page.evaluate(async () => { const n = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (/\/data\/(west|sat\/w)\//.test(r.url)) n.push(new URL(r.url).pathname); return [...new Set(n)]; });
+  let list = [];
+  for (let i = 0, last = -1; i < 25 && list.length !== last; i++) { last = list.length; await page.waitForTimeout(6000); list = await saved(); if (list.length < 100) last = -1; }
+  ok(['data/west/depth.bin', 'data/west/contours.json', 'data/west/charted-dangers.json', 'data/west/bathy/index.json', 'data/sat/w/manifest.json', 'data/sat/w/forecast_latest.json', 'data/sat/w/tides_latest.json', 'data/sat/w/sst_latest.bin'].filter((f) => existsSync(join(ROOT, f))).every((f) => list.includes(`/${f}`)), `offline: the west is saved after a look (${list.length} files)`);
+  server.close(); server.closeAllConnections();
+  await page.reload(); await ready();
+  await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-94.6, 29.1], zoom: 9 }));
+  await page.waitForTimeout(6000);
+  const d = await page.evaluate(() => [window.hotspot.depthAt(-94.4, 28.9), window.hotspot.map.querySourceFeatures('contours').length]);
+  ok(d[0] > 20 && d[1] > 5, `offline: depths and depth lines off Galveston with the server off (${d.join(' ft, ')} lines)`);
+  if (PICS) await page.screenshot({ path: join(PICS, 'offline-phone.png') });
+  ok(!errors.length, `offline: no errors ${errors.slice(0, 3).join(' | ')}`);
+}
 await browser.close(); server.close();
 console.log(fails ? `\n${fails} western map check(s) failed` : '\nAll western map checks passed');
 process.exit(fails ? 1 : 0);
