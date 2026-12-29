@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Nov-Feb. PAN: Best now: beach anglers got them on 7% of trips, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Jun-Jul. PAN: As the surf warms toward the mid 80s, pompano taper off. Whiting and redfish may show up after the first hour or two of dark. In dirty water use brighter colors and more scent. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
 - **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN Mar-Oct.
 
 ### Spawning
@@ -55,16 +56,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Bait and lures
 
-- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### How to fish it
 
-- PAN: Fish close in, not past the bar. A single drop with a bare hook, or a half-ounce egg sinker when it is calm. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/) C)
-- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- PAN: Fish close in, not past the bar. A single drop with a bare hook, or a half-ounce egg sinker when it is calm. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/) C)
+- Tip, Nov. PAN: Whiting in the surf: a bare hook close to the beach. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/) C)
+- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 

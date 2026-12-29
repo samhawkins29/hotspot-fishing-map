@@ -32,11 +32,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-May. ECF, SE, KEYS: Peak spawning off eastern Florida and in the Straits. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- Sep-Oct. PAN: The season off Destin: a writer reports 6 to 10 shots a day in September and October. An older article calls October the peak. ([Marlin](https://www.marlinmag.com/destin-offshore-fishing/) C; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- Sep-Oct. PAN: The season off Destin: a writer reports 6 to 10 shots a day in September and October. An older article calls October the peak. ([Marlin Magazine](https://www.marlinmag.com/destin-offshore-fishing/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Jun-Oct. PAN: The Gulf season runs June to October. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
 - Mar-May, Sep-Nov. ECF: Longline boats off the coast had them on 30% of sets in spring and 27% in fall. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Nov. SW: Longline boats far offshore had them on 22 to 28% of sets from June to November, against 6% in winter. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun. NE: A fish tagged in the Bahamas in March was caught in June about 230 miles out, east of St. Augustine. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
+- Sep-Oct. PAN: White marlin season off Destin. October is the peak for numbers, two writers say. ([Marlin](https://www.marlinmag.com/destin-offshore-fishing/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Jul-Oct. PAN: July to October, with the most in August. Of 3,683 white marlin tagged off Destin and Pensacola, 85% were in those four months and only 2% in May. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - **Still missing:** NE Jul-May; ECF Jun-Aug, Dec-Feb; SE Jun-Mar; KEYS Jun-Mar; SW Dec-May; PAN Nov-May.
 
@@ -62,25 +63,25 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Deep water past 330 ft, along fronts where bait gathers. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 - Canyons, humps and steep drop-offs. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- PAN: A temperature break near 80°F, weed lines, floating debris and frigatebirds. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
-- Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with sailfish. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
+- PAN: A temperature break near 80°F, weed lines, floating debris and frigatebirds. ([Florida Sportsman](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with sailfish. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 - Jul-Oct. PAN: Work the 500 to 1,900 ft water. The middle half of the white marlin tagged off the Panhandle from July to October were there, and the typical one was over about 820 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks). Rods: 30-50 lb trolling. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
+- Rigs: Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks). Rods: 30-50 lb trolling. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54124) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
 
 ### Bait and lures
 
-- Bait: Rigged ballyhoo. Lures: Small skirted lures. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
+- Bait: Rigged ballyhoo. Lures: Small skirted lures. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54124) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
 
 ### How to fish it
 
-- PAN: Lures with 7 to 9 inch skirts on the riggers, 120-140 ft back, get most of the bites. Add a plain ballyhoo at 80-100 ft. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
-- Extra small ballyhoo on 60 lb fluorocarbon and a circle hook. ([Salt](https://www.saltwatersportsman.com/?p=54124) C)
-- Troll current edges and color changes. Circle hooks on natural bait; quick release in the water. Billfish tournaments require non-offset circle hooks with natural bait. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
+- PAN: Lures with 7 to 9 inch skirts on the riggers, 120-140 ft back, get most of the bites. Add a plain ballyhoo at 80-100 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
+- Extra small ballyhoo on 60 lb fluorocarbon and a circle hook. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54124) C)
+- Troll current edges and color changes. Circle hooks on natural bait; quick release in the water. Billfish tournaments require non-offset circle hooks with natural bait. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54124) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
 
 ### Best light, tide and moon
 

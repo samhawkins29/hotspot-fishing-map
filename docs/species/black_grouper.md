@@ -63,11 +63,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
@@ -75,7 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Troll two big deep-diving plugs at 5 knots along the edges of patch reefs in 26-35 ft. They sit under the ledges, not on top. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
 - KEYS: While you chum yellowtail, soak a live pinfish on the bottom off the bow: 6-10 oz of lead and a 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
 - Tip, SE, KEYS: Drift for muttons, anchor for grouper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
-- Live bait along the reef drop-off; very strong first run. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- Live bait along the reef drop-off; very strong first run. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon
 

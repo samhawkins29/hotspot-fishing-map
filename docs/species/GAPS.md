@@ -9,7 +9,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | Question | Section | ✓ | part | not rated | gap | n/a |
 |---|---|---|---|---|---|---|
 | Why it's there | Bottom and structure | 75 | 26 | 0 | 4 | 0 |
-| Why it's there | Depth | 75 | 2 | 0 | 28 | 0 |
+| Why it's there | Depth | 75 | 3 | 0 | 27 | 0 |
 | Why it's there | Water temperature | 44 | 19 | 0 | 42 | 0 |
 | Why it's there | Breaks, color and drop-offs | 22 | 10 | 0 | 73 | 0 |
 | Why it's there | Where it is by month and area | 2 | 96 | 0 | 7 | 0 |
@@ -17,8 +17,8 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | What it's looking for | Food | 105 | 0 | 0 | 0 | 0 |
 | What it's looking for | Stays put or follows | 66 | 0 | 0 | 39 | 0 |
 | What to look for | Signs to look for | 99 | 0 | 0 | 6 | 0 |
-| How to catch it | Rigs and tackle | 86 | 0 | 0 | 14 | 5 |
-| How to catch it | Bait and lures | 76 | 0 | 1 | 23 | 5 |
+| How to catch it | Rigs and tackle | 87 | 0 | 0 | 13 | 5 |
+| How to catch it | Bait and lures | 77 | 0 | 1 | 22 | 5 |
 | How to catch it | How to fish it | 76 | 0 | 0 | 24 | 5 |
 | How to catch it | Best light, tide and moon | 45 | 0 | 0 | 55 | 5 |
 | How to catch it | Bigger fish | 50 | 0 | 0 | 50 | 5 |
@@ -39,13 +39,13 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Queen triggerfish](queen_triggerfish.md) | 9 | **gap** | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | **gap** | ✓ | 8 |
 | [Rock hind](rock_hind.md) | 9 | part | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 5 |
 | [Spottail pinfish](spottail_pinfish.md) | 9 | part | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
-| [Ladyfish](ladyfish.md) | 8 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 9 |
 | [Silk snapper](silk_snapper.md) | 8 | part | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Silver perch](silver_perch.md) | 8 | part | **gap** | **gap** | ✓ | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Spot](spot.md) | 8 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 10 |
 | [Bigeye tuna](bigeye_tuna.md) | 7 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Jolthead porgy](jolthead_porgy.md) | 7 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Knobbed porgy](knobbed_porgy.md) | 7 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
+| [Ladyfish](ladyfish.md) | 7 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 9 |
 | [Pigfish](pigfish.md) | 7 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Striped mullet](striped_mullet.md) | 7 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | 8 |
 | [Yellowfin grouper](yellowfin_grouper.md) | 7 | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
@@ -81,7 +81,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Cero](cero.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 3 |
 | [French grunt](french_grunt.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Great barracuda](great_barracuda.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 5 |
-| [Gulf flounder](gulf_flounder.md) | 4 | ✓ | **gap** | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 9 |
 | [Lemon shark](lemon_shark.md) | 4 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 4 |
 | [Shortfin mako](shortfin_mako.md) | 4 | ✓ | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 5 |
 | [Almaco jack](almaco_jack.md) | 3 | ✓ | ✓ | part | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 1 |
@@ -90,9 +89,9 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Blueline tilefish](blueline_tilefish.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
 | [Bull shark](bull_shark.md) | 3 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Great hammerhead](great_hammerhead.md) | 3 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 7 |
+| [Gulf flounder](gulf_flounder.md) | 3 | ✓ | part | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 9 |
 | [Lane snapper](lane_snapper.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | ✓ | 4 |
 | [Permit](permit.md) | 3 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 7 |
-| [Sheepshead](sheepshead.md) | 3 | ✓ | **gap** | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 10 |
 | [Skipjack tuna](skipjack_tuna.md) | 3 | ✓ | **gap** | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Tiger shark](tiger_shark.md) | 3 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 6 |
 | [Tomtate](tomtate.md) | 3 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
@@ -108,6 +107,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Little tunny (false albacore, 'bonito')](little_tunny.md) | 2 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 1 |
 | [Mutton snapper](mutton_snapper.md) | 2 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | 3 |
 | [Red porgy](red_porgy.md) | 2 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 4 |
+| [Sheepshead](sheepshead.md) | 2 | ✓ | **gap** | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 10 |
 | [Tripletail](tripletail.md) | 2 | ✓ | **gap** | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 | [White marlin](white_marlin.md) | 2 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Yellowedge grouper](yellowedge_grouper.md) | 2 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 4 |

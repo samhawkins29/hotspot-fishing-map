@@ -77,11 +77,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Sea bass dropper rig (Rick Ryals), Sea bass jig and strip, Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Rigs: Sea bass dropper rig (Rick Ryals), Sea bass jig and strip, Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Bait and lures
 
-- Bait: Squid strips, Scented Fishbites or Gulp! strips. ([Florida](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Squid strips, Scented Fishbites or Gulp! strips. ([Florida Sportsman](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, NE: Cut squid gets bit as soon as it hits bottom. ([Freedom Fishing](https://www.youtube.com/watch?v=DsGNTtnPfpg) C)
 
 ### How to fish it
@@ -90,9 +90,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. NE: A Jacksonville captain did well about 11 miles out on squid and frozen sardines. ([Capt 2017](https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm) C)
 - NE: Another uses pinfish, live or cut in chunks, and one bait can catch several. ([Capt 2016](https://fishingbooker.com/reports/view/6400) C)
 - Dec-Mar: In winter they are extra aggressive and may follow or hold the lead all the way up. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
-- If it's slow: NE: Move once you have caught the biggest ones on a spot. If they won't hit a jig, drop it back a foot or two. ([Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C)
+- If it's slow: NE: Move once you have caught the biggest ones on a spot. If they won't hit a jig, drop it back a foot or two. ([Florida Sportsman](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C)
 - Tip, ECF: Small jigs, 20-60 g, in 70-100 ft for mangrove and lane snapper and sea bass. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
-- Off Northeast Florida: December to mid April, mostly in 65-90 ft, when the water is about 60°F. Two-hook rig with cut squid over rock piles, reefs and hard bottom. Small fish crowd the bait: move if you only catch shorts. ([Florida](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Off Northeast Florida: December to mid April, mostly in 65-90 ft, when the water is about 60°F. Two-hook rig with cut squid over rock piles, reefs and hard bottom. Small fish crowd the bait: move if you only catch shorts. ([Florida Sportsman](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 

@@ -17,7 +17,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 130-280 ft, found in 40-620 ft; NE best in 160-330 ft, found in 50-620 ft; ECF best in 160-330 ft, found in 50-620 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Tip, Jul. PAN: July scamp off Pensacola: scattered limestone in 200 to 220 ft. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
+- Tip, Dec-Feb. PAN: Winter scamp come shallow: 75 to 90 ft on a small jig. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+- Tip, May. PAN: Scamp from about 170 ft out; red grouper around 100 ft or less. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
+- Tip, Mar-Apr. PAN: Spring grouper: keep the bait 5 to 6 ft or less off the bottom. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 
 ### Water temperature
 
@@ -58,25 +62,27 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- May-Jul. PAN: Off Pensacola they start around 170 ft. In July, scattered limestone in 200-220 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
+- Dec-Feb. PAN: In winter some come in to 75-90 ft off Panama City. A small soft plastic on a 1/2-3/4 oz jig takes them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
 - PAN: Panama City survey cameras saw scamp on about 1 in 4 reef sites off the Panhandle and Big Bend, all in less than 200 ft. ([Thompson 2020](https://sedarweb.org/documents/sedar-68-dw-07-indices-of-abundance-for-scamp-mycteroperca-phenax-using-combined-data-from-three-independent-video-surveys/) A)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait), Drift rig with a weak link to the lead (Capt. Mike Genoun), Slow-pitch jig rig (Capt. Mike Genoun). Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait), Drift rig with a weak link to the lead (Capt. Mike Genoun), Slow-pitch jig rig (Capt. Mike Genoun). Rods: Heavy bottom conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, KEYS, SW: Drift rig: sliding swivel with a 20-30 lb weak link to the lead. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Bait and lures
 
-- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
 - Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - KEYS: Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 - Tip, Jun-Jul. SW: 160-200 ft: wind hard for the first 10 seconds. ([Capt. Chris Seager](https://www.youtube.com/watch?v=DmAkLSRvF6g) C)
-- Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon
 

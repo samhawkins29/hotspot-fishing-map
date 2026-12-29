@@ -60,18 +60,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Bait and lures
 
-- Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### How to fish it
 
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - PAN: Small hooks and cut bait on deeper natural bottom. Charter crews from Destin to Orange Beach who switched to that went from 4% to 15% red porgy. ([Garner 2015](https://sedarweb.org/documents/sedar45-rd08-direct-observation-of-fishing-effort-catch-and-discard-rates-of-charter-boats-targeting-reef-fishes-in-the-northern-gulf-of-mexico/) A)
 - PAN: Use a small circle hook. In a northern Gulf test, red porgy were 18% of the catch on 9/0 hooks and only 2% on 15/0. ([Patterson 2012](https://sedarweb.org/documents/s31rd30-effect-of-circle-hook-size-on-reef-fish-catch-rates-species-composition-and-selectivity-in-the-northern-gulf-of-mexico-recreational-fishery/) A)
-- Anchor tight on the spot: being 20 ft off can mean no bites. Small strong hooks and small baits for small mouths. Use the lightest sinker that holds bottom so you feel the bite. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Anchor tight on the spot: being 20 ft off can mean no bites. Small strong hooks and small baits for small mouths. Use the lightest sinker that holds bottom so you feel the bite. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Best light, tide and moon
 

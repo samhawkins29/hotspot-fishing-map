@@ -62,16 +62,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Spoon on light wire (Spanish), Two-hook surf (pompano) rig. Rods: Surf rod, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Spoon on light wire (Spanish), Two-hook surf (pompano) rig. Rods: Surf rod, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 - Tip, Aug. PAN: In early August the poster caught Spanish mackerel and hardtails in the Navarre surf on a 1 1/8 oz Kastmaster thrown on a light worm rod; ladyfish and bluefish were also in the surf. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
 
 ### Bait and lures
 
-- Bait: Cut mullet or menhaden. Lures: Spoons, Topwater plugs. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Cut mullet or menhaden. Lures: Spoons, Topwater plugs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Tip, Jun-Jul. PAN: Late June grass flats: free-line a live greenie in 4 to 6 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
 
 ### How to fish it
 
-- Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 

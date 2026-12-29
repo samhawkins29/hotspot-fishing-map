@@ -116,6 +116,9 @@ copyrighted, so it was only compared with FWC's list. Headboat logbooks are conf
 and captions are blocked from the build environment (captcha). Rules for credit, permission and back-checks:
 [EXPERT-TIPS.md](EXPERT-TIPS.md).
 
+**Destin (2026-12-29).** 59 pages, mostly Great Days Outdoors, Florida Sportsman and captains' own reports. Which ones, and what was left out:
+[2026-12-29-destin.md](expert-tips-research/2026-12-29-destin.md).
+
 ## Forum, club and store tips
 
 `data/community-tips.json` holds paraphrased tips from fishing clubs (JOSFC newsletters, West Palm Beach Fishing Club),

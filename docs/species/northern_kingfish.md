@@ -55,15 +55,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Bait and lures
 
-- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### How to fish it
 
-- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 

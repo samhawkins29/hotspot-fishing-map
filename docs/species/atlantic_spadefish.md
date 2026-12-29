@@ -60,16 +60,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Spadefish jellyfish rig, Knocker rig (light). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+- Rigs: Spadefish jellyfish rig, Knocker rig (light). Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
 
 ### Bait and lures
 
-- Bait: Cannonball jellyfish strips, Small pieces of shrimp or cuttlefish. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+- Bait: Cannonball jellyfish strips, Small pieces of shrimp or cuttlefish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
 
 ### How to fish it
 
 - Aug. NE: A small hook with shrimp or squid on light spinning tackle. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) C)
-- Chum around wrecks and reefs; small hooks. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+- Chum around wrecks and reefs; small hooks. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
 
 ### Best light, tide and moon
 

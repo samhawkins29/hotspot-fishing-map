@@ -63,22 +63,22 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Knocker rig (light), Jig head and shrimp (reef). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Rigs: Knocker rig (light), Jig head and shrimp (reef). Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Tip, SW: Hogfish rig: 2 oz knocker with beads, and a shrimp. ([Capt. Dustin (FishNCrazy Charters)](https://www.youtube.com/watch?v=gZR9aGyUtFw) C)
 
 ### Bait and lures
 
-- Bait: Fresh shrimp tails, Live shrimp, Small crabs. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Bait: Fresh shrimp tails, Live shrimp, Small crabs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 
 ### How to fish it
 
 - Sep-Oct. BIGBEND: Live shrimp on the sand around rock, in 18-25 ft in fall. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
-- Dec-Mar. KEYS: Chum with shrimp over sea fans and sand in 25-35 ft, wait 15 minutes, then drop a fresh shrimp tail on a non-stainless circle hook. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Dec-Mar. KEYS: Chum with shrimp over sea fans and sand in 25-35 ft, wait 15 minutes, then drop a fresh shrimp tail on a non-stainless circle hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - KEYS: Most here are speared, a forum diver says, so expect few on a hook. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
 - If it's slow: SW: Move off the ledge onto the sand beside it, and reel on any soft tap. ([Capt. Dustin (FishNCrazy Charters)](https://www.youtube.com/watch?v=gZR9aGyUtFw) B)
 - Tip, SW: Troll deep plugs 5-6 mph in 50-60 ft. ([GROUPERMVP](https://www.youtube.com/watch?v=Bppww3AXaIA) C)
-- Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Circle hook with shrimp: required on the Gulf side and north of 28° N, and the safe choice everywhere. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Circle hook with shrimp: required on the Gulf side and north of 28° N, and the safe choice everywhere. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 
 ### Best light, tide and moon
 

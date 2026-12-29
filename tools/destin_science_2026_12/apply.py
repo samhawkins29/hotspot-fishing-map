@@ -7,7 +7,7 @@
 
 Stops if a setting is neither the old value nor the new one: somebody changed it since, so look before overwriting.
 No new source is put behind a depth or temperature value, because that would move scores outside the Panhandle.
-Then: grade_sources.py, build_fish_guide.py, build_species_docs.py --cards, check_fish_files.py.
+Then: grade_sources.py, grade_tips.py, build_fish_guide.py, build_slow_bite.py, build_species_docs.py --cards, check_fish_files.py.
 """
 import importlib.util
 import json

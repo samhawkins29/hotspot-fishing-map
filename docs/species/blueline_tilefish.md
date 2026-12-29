@@ -61,18 +61,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Rigs: Deep-drop dropper rig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### How to fish it
 
-- SE: A captain jigs them on the mud in 375-425 ft with a slow-pitch jig on 10 ft of 30 lb fluorocarbon. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
-- SE, KEYS: Squid on small circle hooks. Feed line so the rig sits still on the mud. ([Florida](https://www.youtube.com/watch?v=__COXZkLwuU) C)
-- If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. ([Florida](https://www.youtube.com/watch?v=__COXZkLwuU) C)
-- Ledges and rubble in about 250-700 ft. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- SE: A captain jigs them on the mud in 375-425 ft with a slow-pitch jig on 10 ft of 30 lb fluorocarbon. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- SE, KEYS: Squid on small circle hooks. Feed line so the rig sits still on the mud. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- Ledges and rubble in about 250-700 ft. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
 

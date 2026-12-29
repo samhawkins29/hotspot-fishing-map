@@ -63,7 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- May. MIAMI: Off Miami in May: hard bottom and wrecks in 100-200 ft. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
+- May. MIAMI: Off Miami in May: hard bottom and wrecks in 100-200 ft. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
 - SE, KEYS: The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
 - KEYS: In the upper Keys their gathering sites sit by drowned rock ridges just seaward of the reef, beside a steep slope. ([Gleason 2011](https://consensus.app/papers/details/w:92964a9c-fc9a-4af1-8d50-e500f8af3d1a/) A)
@@ -72,28 +72,28 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick, Long-leader mutton rig with a lead you unclip (Capt. Mike Genoun). Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick, Long-leader mutton rig with a lead you unclip (Capt. Mike Genoun). Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, KEYS, SW: Drift rig: sliding swivel with a 20-30 lb weak link to the lead. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Bait and lures
 
-- Bait: Live or cut ballyhoo, pilchards, Squid, Fresh goggle-eye cut on a slant, or a kingfish strip folded skin to skin. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Bait: Live or cut ballyhoo, pilchards, Squid, Fresh goggle-eye cut on a slant, or a kingfish strip folded skin to skin. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - Tip, SE, KEYS: Mutton baits: live pinfish in the Keys, goggle-eye up the coast, all fresh. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 
 ### How to fish it
 
-- Sep-Nov. MIAMI: Miami to north Key Largo: after a cold front, chum a patch reef in 10-30 ft and put out live ballyhoo on 30 lb leader. ([Capt. Abie Raymond](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C; [Sport](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C)
+- Sep-Nov. MIAMI: Miami to north Key Largo: after a cold front, chum a patch reef in 10-30 ft and put out live ballyhoo on 30 lb leader. ([Capt. Abie Raymond](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C)
 - KEYS: A long leader between the sinker and the hook. Some keep it to 20 ft of 40 lb or lighter, others use 50 ft or more. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
 - KEYS: Anchor up-current, about 50 ft off the reef. ([Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
-- SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - KEYS: Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
-- KEYS: Drifting slower than 1 mph, 6-8 oz is enough. Faster than that, back into the current to slow the boat, with only two baits out. ([Florida](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
-- If it's slow: SE, KEYS: Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once. ([Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
-- If it's slow: KEYS: Change depth, not just the spot. If 225 ft is empty, try 165. ([Florida](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
+- KEYS: Drifting slower than 1 mph, 6-8 oz is enough. Faster than that, back into the current to slow the boat, with only two baits out. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
+- If it's slow: SE, KEYS: Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- If it's slow: KEYS: Change depth, not just the spot. If 225 ft is empty, try 165. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
 - Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, SE, KEYS: Work a 250 g slow-pitch jig while the bait rod soaks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
-- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 
 ### Best light, tide and moon
 

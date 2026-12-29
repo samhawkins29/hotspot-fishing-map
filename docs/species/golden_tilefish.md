@@ -66,22 +66,22 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Rigs: Deep-drop dropper rig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip: Deeper water wants thinner line, not heavier. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### How to fish it
 
 - SE, KEYS, SW: Whole squid on flat mud in 700-1,000 ft or more, away from rocks. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - PAN: Bonito on 10/0 to 14/0 hooks. Science longlines south of Destin caught about 138 that way. The big 18/0 hooks, 1 in 10 on the line and often baited with shark, caught none. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
-- If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. If the bottom has dropped away, run back up and drift it again. ([Florida](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. If the bottom has dropped away, run back up and drift it again. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 - Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
-- Soft mud bottom at about 500-600 ft (400-700 ft). Squid or fish strips on two 9/0 hooks; feel the lead stick in mud. Deep fish come up with barotrauma: descending device ready. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Soft mud bottom at about 500-600 ft (400-700 ft). Squid or fish strips on two 9/0 hooks; feel the lead stick in mud. Deep fish come up with barotrauma: descending device ready. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
 
@@ -90,7 +90,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- SE, KEYS: Squid with a strip of fresh fish, and a big bait: small ones leave it alone, a captain says. ([Florida](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- SE, KEYS: Squid with a strip of fresh fish, and a big bait: small ones leave it alone, a captain says. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 - PAN, BIGBEND: Go deeper for older fish in the northeast Gulf. Four in five commercial samples came from about 655-1,310 ft. ([SEDAR 2010](https://sedarweb.org/documents/s22dw01-golden-tilefish-lopholatilus-chamaeleonticeps-age-growth-and-reproduction-from-the-northeastern-gulf-of-mexico-19851997-2009) B)
 - PAN: For a bigger one fish 950 to 1,165 ft. In science sets south of Destin about 1 in 6 there was 27.5 in. or longer, and none of 38 from 590 to 950 ft was. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 

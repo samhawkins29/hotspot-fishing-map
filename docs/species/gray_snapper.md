@@ -17,11 +17,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 5-120 ft, found in 0-300 ft; BIGBEND best in 80-150 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A; [SEDAR51-DW-05 2006](https://sedarweb.org/wp-content/uploads/document-blocks/2022/08/32ae44d3-b908-4b44-ab48-012847e5769d-S51_DW_05_PC_reef_fish_survey_findings.pdf) A)
+- Tip, Jun-Jul. PAN: Early summer in Choctawhatchee Bay: bridges and docks in 6 to 12 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
 - Tip, Jul. SE, KEYS: July snappers off Miami: 40 to 100 ft, day and night. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
 - Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
-- Tip, BIGBEND: Middle Grounds mangroves feeding up top in 80 ft. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-epic-offshore-fishing-adventure-in-the-middle-grounds/) C)
+- Tip, Mar. PAN: Mangrove snapper off Pensacola: bigger wrecks in 65 to 90 ft. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 
 ### Water temperature
 
@@ -49,7 +50,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Nov. PAN: East Pass jetties at Destin: most numerous from about August to November, on the deeper parts of the rocks. Mostly small fish of 7 to 11 in. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
 - May-Jul. PAN: Destin charters: 18% of ocean trips caught mangrove snapper from May to July, best in June, against 7% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
+- Tip, Oct. PAN: October mangrove snapper: Destin and Mid-Bay bridges, jetties, deep docks. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
+- Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Dec-Apr.
 
@@ -75,6 +78,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Hard bottom with cover. They are one of the shallower offshore snappers. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - KEYS: Patch reefs with sharp ledges in 32-38 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) B)
+- Sep-Nov. PAN: The Destin and Mid-Bay bridges, the jetties and the deeper docks. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Mar. PAN: Bigger wrecks in 65-90 ft off Pensacola. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 - PAN: Off Panama City, stay inside about 115 ft. Survey cameras saw gray snapper on about half the reef sites from 55 to 115 ft, and only about 1 in 5 from 115 to 150 ft. ([NMFS 2005](https://sedarweb.org/documents/sedar-51-dw-05-gray-snapper-lutjanus-griseus-findings-from-the-nmfs-panama-city-laboratory-camera-fishery-independent-survey-2005-2015/) A)
 - PAN: Old tanks and concrete modules. State cameras off the Panhandle counted about 7 per drop on tanks and 3 on modules, against about one every 3 drops on natural rock. Only 4 tank drops. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
 
@@ -82,13 +87,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida Sportsman](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Tip, Sep. PAN: Destin mangroves: small Carolina rig, small hook, 20 lb fluorocarbon. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Tip, ECF: Fish finder rig, shrimp, 20 lb for mangroves. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=m-mo91AcFMM) C)
 - Tip, ECF: Fish-finder rig, 6-10 ft fluoro: 20 lb clear water, up to 80 lb murky. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 
 ### Bait and lures
 
-- Bait: Cut fresh ballyhoo or pilchard halves, Live shrimp inshore, Small live pilchards. Lures: Small jigs. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Bait: Cut fresh ballyhoo or pilchard halves, Live shrimp inshore, Small live pilchards. Lures: Small jigs. ([Florida Sportsman](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 - Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
@@ -98,14 +104,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - BIGBEND: Live shrimp over rock piles with very little weight: a captain uses 1/8 oz. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
 - KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. From a boat on the Gulf side, use one with a circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
-- Jul-Aug. PAN: Deep docks and pilings with live menhaden or shrimp. If they only nip, drop to 12 lb leader and a No. 2 circle. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
-- If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
+- Jul-Aug. PAN: Deep docks and pilings with live menhaden or shrimp. If they only nip, drop to 12 lb leader and a No. 2 circle. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
+- PAN: Over wrecks in light current: chum, and let a small mackerel chunk drift back on 30-40 lb fluorocarbon. If they won't eat, go to 20 lb and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
+- If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
+- If it's slow: PAN: They see the line. Go to 20 lb fluorocarbon and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
+- Tip, Aug. PAN: August mangroves: drop-offs with current, free-lined pilchards. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) B)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
-- Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
+- Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
 - Tip, ECF: Small jigs, 20-60 g, in 70-100 ft for mangrove and lane snapper and sea bass. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
 - Tip, Sep-Nov. KEYS: Jig just heavy enough to hang mid-column; cast parallel to the bridge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
-- Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida Sportsman](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
@@ -127,7 +136,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Fish past 10 miles: kept ones averaged 17.8 inches to the fork there, against 10.9 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - SE: Fish past 3 miles: kept ones averaged 13.1 inches to the fork there, against 11.3 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - SW: Fish past 10 miles: kept ones averaged 14.8 inches to the fork there, against 11.2 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- KEYS: Let a whole small pinfish or ballyhoo sit still on the bottom at the back of the chum, behind the small ones. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
+- KEYS: Let a whole small pinfish or ballyhoo sit still on the bottom at the back of the chum, behind the small ones. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - They seem to move offshore at about 16 inches, around 3 years old, by a comparison of Texas catches. ([Anderson 2022](https://consensus.app/papers/details/w:2db0985d-7d41-444f-bf38-e436e949d9b9/) A)
 
 ### Letting it go

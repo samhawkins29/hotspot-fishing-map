@@ -62,7 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- ECF: Creek mouths and culverts with water running out. Around spoil islands, the deeper water and sandy holes. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
+- ECF: Creek mouths and culverts with water running out. Around spoil islands, the deeper water and sandy holes. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport Fishing](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
 - Passes and mangrove edges at high tide. In cool months, canals, creeks and deep warm water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - A captain fishes creek mouths at first light and on the outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - May-Sep. SE: Along the beach they cruise the trough a few feet from the sand. Walk and look before you cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) B)
@@ -71,37 +71,37 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Live bait under a small float, Knocker rig (light), Jupiter (current) rig, Jig head and soft plastic. Rods: Inshore spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
+- Rigs: Live bait under a small float, Knocker rig (light), Jupiter (current) rig, Jig head and soft plastic. Rods: Inshore spinning, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 
 ### Bait and lures
 
-- Bait: Live mullet, pilchards, pinfish, croakers, shrimp. Lures: Jigs and swimbaits, Topwater at dawn, 1-2 oz Flarehawk bucktail at bridges at night: white in clear water, chartreuse or red in dark. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
+- Bait: Live mullet, pilchards, pinfish, croakers, shrimp. Lures: Jigs and swimbaits, Topwater at dawn, 1-2 oz Flarehawk bucktail at bridges at night: white in clear water, chartreuse or red in dark. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - Tip, KEYS: Flarehawk jig: white or chartreuse/red. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
 - Tip, SW: Flarehawks at night for tarpon/snook. ([Badfish TV](https://www.youtube.com/watch?v=INmqUZ8Zw58) C)
 
 ### How to fish it
 
-- May. ECF: Live mojarra or croaker. That is what they eat most in May, a lagoon captain says. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
-- MIAMI: Miami: live shrimp on a yellow 1/4 oz jig at Haulover Inlet while the tide moves. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
+- May. ECF: Live mojarra or croaker. That is what they eat most in May, a lagoon captain says. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport Fishing](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
+- MIAMI: Miami: live shrimp on a yellow 1/4 oz jig at Haulover Inlet while the tide moves. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
 - Aug. SE: Live sardines at the inlet on strong moving tides, in or out, a forum report says. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Jun. SW: A live threadfin on a 4/0 circle hook around nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Aug. SW: At night under lights, a 3 in soft plastic on a 3/8 oz jig. Count it down to find their depth. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Sep-Oct. BIGBEND: Topwater at creek mouths, at first light and on the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- SE: Inlets in summer: live bait on the bottom while the water moves, on a sliding 2-4 oz sinker and a 5/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) B; [Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
+- SE: Inlets in summer: live bait on the bottom while the water moves, on a sliding 2-4 oz sinker and a 5/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) B; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - SE: Bridges at night: cast a 1-2 oz bucktail up-current and reel just faster than the water. White in clear water, chartreuse or red in dark. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - Sep-Oct. ECF: Under the mullet schools: a bucktail jig with a finger mullet on it, on the bottom. Set up south of the birds; the schools move south. ([Orlando 2026](https://www.youtube.com/watch?v=A-ecT76kMeM) C)
 - SE: Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
-- If it's slow: SE: Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide. ([Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
-- If it's slow: SE: On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand. ([Florida](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
-- If it's slow: ECF: No current, no snook. Go to a creek mouth or culvert where water is running out. ([Game](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C)
-- Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
+- If it's slow: SE: Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
+- If it's slow: SE: On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
+- If it's slow: ECF: No current, no snook. Go to a creek mouth or culvert where water is running out. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C)
+- Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 
 ### Best light, tide and moon
 
-- Jun-Sep. MIAMI: Miami: at night by dock lights and bridge shadow lines, best on the outgoing tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
+- Jun-Sep. MIAMI: Miami: at night by dock lights and bridge shadow lines, best on the outgoing tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Aug. SE: Strong moving tides, in or out. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Sep-Oct. BIGBEND: First light, and the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- SE: Bridges: about 2 to 5 a.m., when boats are few. Spillways: only while the gates are open, a captain says. ([Florida](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
+- SE: Bridges: about 2 to 5 a.m., when boats are few. Spillways: only while the gates are open, a captain says. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - Sep-Oct. ECF: The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - ECF, SE: They pack six inlets from Port Canaveral to Palm Beach once the water tops 73°F. July and August are the peak. ([Young 2014](https://consensus.app/papers/details/w:4d958b29-6267-4903-9406-e9fa2daea512/) A)
 - SW: At a Tampa Bay spawning inlet, more tagged fish showed up in June and July and around the new and full moons. ([Lowerre 2014](https://consensus.app/papers/details/w:2915a781-9098-4f86-825f-007367f114b8/) A)

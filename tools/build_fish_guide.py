@@ -30,7 +30,9 @@ ORGS = [("Angler survey 2015-2025", r"NOAA angler survey"), ("Longline logbooks 
         ("South Atlantic Council", r"SAFMC|South Atlantic Fishery"), ("SC DNR", r"SC DNR|South Carolina DNR"), ("Diver counts 2014-2024", r"NOAA / FWC / NPS diver"),
         ("NOAA", r"NOAA"), ("National Park Service", r"National Park"), ("USGS", r"USGS"), ("Trap survey 2016-2022", r"SERFS"), ("Texas Parks and Wildlife", r"Texas Parks"),
         ("Louisiana Sea Grant", r"Louisiana Sea"), ("Louisiana Wildlife and Fisheries", r"Louisiana Dep"), ("Bonefish & Tarpon Trust", r"Bonefish &"),
-        ("Dry Tortugas tagging", r"Tagged groupers"), ("Aquaculture center pinfish profile", r"Southern Regional"), ("MARMAP 2007", r"MARMAP")]
+        ("Dry Tortugas tagging", r"Tagged groupers"), ("Aquaculture center pinfish profile", r"Southern Regional"), ("MARMAP 2007", r"MARMAP"),
+        *((m, m) for m in ("Great Days Outdoors", "Florida Sportsman", "Florida Sport Fishing TV", "Florida Insider Fishing Report", "Sport Fishing", "Salt Water Sportsman", "Marlin Magazine", "Visit Panama City Beach",
+                          "Game & Fish", "Night Hawk Publications", "Destin Fishing Rodeo"))]
 
 
 def study_label(title, kind):

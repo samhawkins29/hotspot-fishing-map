@@ -71,12 +71,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Tip, May. PAN: May mingos: 3-hook chicken rig; go single hook and bigger bait for the big ones. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
 - Tip, NE: Use small rigs with 2/0 to 4/0 hooks for triggerfish and vermilion; not ideal if targeting bigger snapper and grouper. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 
 ### Bait and lures
 
-- Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 - Tip, PAN: Whole squid or whole ruby red on a 70 ft wreck. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
 
 ### How to fish it
@@ -86,16 +87,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - SE, KEYS: Thin 2/0 circle hooks and narrow strips of squid: they have small mouths. Touch bottom, then wind up about 10 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=mBxaKjYw_yc) C)
+- PAN: Three-hook rigs with bits of mackerel or squid. For bigger ones, a single hook and a larger bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
+- May-Aug. PAN: Stop the bait where you mark them, not always on the bottom. Tough bite? Drop from 40 lb leader to 25 or 30. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 - PAN: Go small. In a northern Gulf hook test, vermilion snapper were 9% of the catch on 9/0 circle hooks and only 1% on 15/0. Bigger hooks caught mostly red snapper. ([Patterson 2012](https://sedarweb.org/documents/s31rd30-effect-of-circle-hook-size-on-reef-fish-catch-rates-species-composition-and-selectivity-in-the-northern-gulf-of-mexico-recreational-fishery/) A)
 - PAN: Small hooks, cut bait, deeper natural bottom. Charter crews from Destin to Orange Beach who switched to that when red snapper was closed went from 12% to 34% vermilion snapper. ([Garner 2015](https://sedarweb.org/documents/sedar45-rd08-direct-observation-of-fishing-effort-catch-and-discard-rates-of-charter-boats-targeting-reef-fishes-in-the-northern-gulf-of-mexico/) A)
 - If it's slow: If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding. ([Florida](https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html) C)
-- If it's slow: SE: They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave. ([Florida](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
+- If it's slow: SE: They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
+- If it's slow: PAN: Bite died on a big patch of natural bottom? Move 50 to 100 yards before you leave it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
+- If it's slow: PAN: Nothing in 10 to 15 minutes? Next spot. After three or four dead ones, a Destin captain runs 5 to 10 miles. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
-- Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
-- BIGBEND: The hour before daylight, a Crystal River captain says. ([Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- BIGBEND: The hour before daylight, a Crystal River captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - PAN, BIGBEND, SW: Night was best and evening next on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
 - Evening and night: 43% of fish with food in them were caught from 6 p.m. to midnight, off South Carolina and Georgia. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
 
