@@ -7039,6 +7039,48 @@
    "read": "part",
    "area": "florida",
    "note": "Dec 29, 2026: read the part on which fish took the plugs only."
+  },
+  "pan_hotspots_dec17": {
+   "title": "Hot Spots Charters, Pensacola: fishing report, December 2017",
+   "url": "https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_hotspots_dec15": {
+   "title": "Hot Spots Charters, Pensacola: fishing report, December 2015",
+   "url": "https://hotspotscharters.com/2015/12/03/hot-spots-report-pensacola-fishing-charters-december-2015/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ol_lionfish_derby": {
+   "title": "Outdoor Life: lionfish divers at the Emerald Coast Open, Destin",
+   "url": "https://www.outdoorlife.com/conservation/photos-lionfish-divers/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_lionfish_rec": {
+   "title": "FWC: recreational lionfish harvest",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/lionfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ifas_mullet_escambia": {
+   "title": "UF/IFAS Extension Escambia County: The Magnificent Mullet (2019)",
+   "url": "https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_mullet_rod": {
+   "title": "Florida Sportsman: mullet fishing (2015)",
+   "url": "https://www.floridasportsman.com/editorial/mullet-fishing/401913",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
   }
  }
 }

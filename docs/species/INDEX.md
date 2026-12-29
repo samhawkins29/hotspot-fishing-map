@@ -54,7 +54,7 @@ Project files are the project's shared folder, outside this repo.
 | Nearshore (coastal pelagic) | [Banded rudderfish](banded_rudderfish.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Bar jack](bar_jack.md) | low | limited |  |  |  |
 | Nearshore (coastal pelagic) | [Blacktip shark](blacktip_shark.md) | medium | strong |  |  |  |
-| Nearshore (coastal pelagic) | [Blue runner](blue_runner.md) | low | weak |  |  |  |
+| Nearshore (coastal pelagic) | [Blue runner](blue_runner.md) | low | weak |  |  | #199 |
 | Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes |  |
 | Nearshore (coastal pelagic) | [Bull shark](bull_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Cero](cero.md) | low | weak |  | yes |  |
@@ -92,7 +92,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  | #197 |
 | Reef / bottom | [Jolthead porgy](jolthead_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Knobbed porgy](knobbed_porgy.md) | low | limited |  |  |  |
-| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #75 |
+| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #199, #75 |
 | Reef / bottom | [Lionfish (invasive)](lionfish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Queen snapper](queen_snapper.md) | low | weak |  |  |  |
@@ -129,7 +129,7 @@ Project files are the project's shared folder, outside this repo.
 | Inshore and flats | [Ladyfish](ladyfish.md) | low | weak | yes |  |  |
 | Inshore and flats | [Northern kingfish](northern_kingfish.md) | low | weak |  |  |  |
 | Inshore and flats | [Permit](permit.md) | medium | moderate | yes |  | #33 |
-| Inshore and flats | [Pigfish](pigfish.md) | low | moderate |  |  |  |
+| Inshore and flats | [Pigfish](pigfish.md) | low | moderate |  |  | #199 |
 | Inshore and flats | [Pinfish](pinfish.md) | medium | moderate |  |  |  |
 | Inshore and flats | [Red drum (redfish)](red_drum.md) | medium | moderate | yes |  | #33 |
 | Inshore and flats | [Sand seatrout (white trout)](sand_seatrout.md) | low | weak |  |  |  |

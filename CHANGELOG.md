@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Panhandle: white trout, lionfish and mullet advice, and pigfish in the right months ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
+
+- **What, months (Panhandle only):** pigfish, a bait fish the map has no color for, are best October to December on the card, not May and June. Lane snapper in December and blue runner in November now show faintly instead of not at all.
+- **What, fish cards:** 12 new lines. White trout at the Pensacola Bay and Garcon Point bridges in fall and winter, how divers find and spear lionfish and what to do about a sting, when mullet leave the bays and how to hook one,
+  and how often charters caught vermilion snapper and triggerfish outside summer. One new captain tip in Plan my trip, for white trout.
+- **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. These fish had no local advice, or were hidden in months people catch them.
+- **Tested:** months on 43,928 dock interviews, 2005-2025. For pigfish the old months did worse than luck; months picked from the first ten years alone did clearly better on the last eleven. Mangrove snapper in January and ladyfish in April were checked and stay hidden: too few are caught.
+  Every line's page was opened and the sentence found. [What was left out](tools/panhandle_gaps_2026_12/README.md). Not tested: a real tablet, or a day on the water.
+
 ## 2026-12-29
 
 ### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
