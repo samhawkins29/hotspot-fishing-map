@@ -17,6 +17,13 @@
    "summary": "Sabikis and cast nets, where bait hides by area and season, which bait for which fish, and when live bait is worth it"
   },
   {
+   "id": "destin-offshore",
+   "title": "Destin offshore: wahoo, tuna and the oil rigs",
+   "icon": "🛢️",
+   "kind": "area",
+   "summary": "Wahoo, blackfin and yellowfin off Destin, what lives at the oil rigs and how deep, and how to fish a rig safely"
+  },
+  {
    "id": "slow-pitch",
    "title": "Slow pitch jigging",
    "icon": "🎣",
@@ -57,6 +64,13 @@
    "icon": "🪁",
    "kind": "style",
    "summary": "A kite holds live baits splashing on the surface away from the boat. The go-to for sailfish off Southeast Florida and the Keys in winter, and good for kings, tuna and mahi"
+  },
+  {
+   "id": "grouper",
+   "title": "Grouper: every kind, where and how",
+   "icon": "🪨",
+   "kind": "fish",
+   "summary": "What all groupers share, which one to go for in your area, how to catch each kind, how to tell them apart, and which ones to let go"
   },
   {
    "id": "swordfish",

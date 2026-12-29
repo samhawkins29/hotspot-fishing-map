@@ -17,11 +17,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 1000-1900 ft, found in 600-4000 ft; NE best in 1000-2600 ft, found in 600-4500 ft; ECF best in 900-1800 ft, found in 600-3200 ft; SE best in 900-2100 ft, found in 600-3500 ft; KEYS best in 900-1900 ft, found in 600-4000 ft; SW best in 1000-1800 ft, found in 700-3500 ft; BIGBEND best in 1000-1800 ft, found in 700-3500 ft; PAN best in 1000-1800 ft, found in 700-3000 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Tip, SE: Expect ~2,100 ft of 65 lb braid to reach ~1,750 ft bottom. ([Capt. RJ Boyle](https://soundingsonline.com/features/going-deep/) A)
+- Tip, PAN: Destin: structure in 1,400-1,600 ft, 60-80 nm out. ([Capt. Adam Peeples](https://www.saltwatersportsman.com/?p=69333) A)
 - Tip: Daytime swords from about 1,500 ft; tilefish shallower. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-deep-water-fishing-for-swordfish-and-golden-tilefish/) A)
-- Tip, PAN: Destin: structure in 1,400-1,600 ft, 60-80 nm out. ([Capt. Adam Peeples](https://www.saltwatersportsman.com/?p=69333) B)
+- Tip, Jun-Aug. LA: Daytime swords on ledges in 1,100 to 1,600 ft. ([Andrew Bateman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) B)
 - Tip, SE: Night spread: baits at 100, 200 and 300+ ft. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) B)
-- Tip, SE: Fish 1,300-1,740 ft; bite came 40 ft off bottom. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) C)
-- Tip: Daytime swords: 1,000-1,700 ft of water, bait ~100 ft off bottom. ([Capt. Blake Rigby](https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters) C)
+- Tip: Daytime swords: 1,000-1,700 ft of water, bait ~100 ft off bottom. ([Capt. Blake Rigby](https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters) B)
 
 ### Water temperature
 
@@ -75,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: A captain fishes the sharpest contours at the Spur, the Elbow and the Steps. ([Capt. Jeremy Williams](https://www.floridasportsman.com/editorial/regions_ph_050258/401594) B)
 - NE, ECF, SE, KEYS: Temperature breaks help off the Keys: about 1.4 times the catch on the strongest ones. No difference from Canaveral north. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - SE: By day off Miami: 1,600-2,000 ft, on bumps and holes just east of the steep drop. Start south and drift north. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) A)
+- Jun-Aug. LA: Ledge drops in 1,100-1,600 ft, with the bait about 200 ft off the bottom. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
 - PAN: Bottom of 1,000 to 2,500 ft. About 6 in 10 of the 188 swordfish tagged off the Panhandle with a good position were there. The typical one was over 1,700 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## How to catch it
@@ -91,8 +92,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Bait: Bonito or dolphin belly strips, Large rigged squid, Tinker mackerel, mullet or horse ballyhoo, At night: live blue runner, goggle-eye or tinker mackerel. ([Florida Sportsman](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport Fishing](https://www.sportfishingmag.com/?p=45971) C; [Marlin Magazine](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 - Tip, Jan. PAN: Winter swords on fresh bonito or squid strips. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Tip, SE: Carry a variety: eel, bonito belly, squid. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) B)
 - Tip, Jul. PAN: July swords off Destin: fresh bonita, morning and afternoon. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-10-16-2026/) C)
-- Tip, SE: Carry a variety: eel, bonito belly, squid. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
+- Tip, May. LA: Fresh bonito strip for swordfish. ([Capt. Peace Marvel](https://www.louisianasportsman.com/?p=56288) C)
+- Tip, PAN: Swordfish bait: a fresh bonito strip. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/catching-swordfish/) C)
 - Tip, SE: Mahi belly over a deep crater. ([Capt. RJ Boyle](https://www.marlinmag.com/travel/capt-rj-boyle-interview/) C)
 
 ### How to fish it
@@ -103,13 +106,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tough baits hold up to the bill: bonito belly or mahi belly. Squid is popular too. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
 - PAN: The current is lighter than the Gulf Stream, so a captain gets down on 12 lb, breaks it off and fishes 2-3 lb. ([Capt. Adam Peeples](https://www.saltwatersportsman.com/?p=69333) C)
 - PAN: A Destin-area captain's first bait is a fresh bonito strip, with 18-20 lb of drag while he waits. ([Great Days Outdoors](https://greatdaysoutdoors.com/catching-swordfish/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-10-16-2026/) C)
+- LA: Dead squid or eel, with the weight 100-150 ft above it. After the bite, wind hard instead of lifting the rod. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/anglers-can-find-exciting-action-out-of-fourchon-marina/) C; [Louisiana Sportsman](https://www.louisianasportsman.com/?p=56288) C)
+- Dec. AL: Ignore the first taps. Wait until the line goes slack, with 18-22 lb of drag. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - If it's slow: SE: Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) C)
+- Tip, SE: Let a whacking sword load up before winding. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) B)
 - Tip, KEYS: Watch the rod tips. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) B)
-- Tip, SE: Let a whacking sword load up before winding. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) C)
 - Tip, SE: Three rods: tip rod plus two buoy rods. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
+- Tip, Dec-Feb. LA: Fish a sword bait just under the temperature break. ([Capt. Trey Wanko](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Tip, SE: Sword bite: a small change in the rod tip. Drop back 50 ft, wait, wind 100. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) C)
 - Tip: Sword bite is a small tap; rip the bait away to set. ([Capt. Blake Rigby](https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters) C)
-- Tip, SE: Drop heading north, turn into current near 1,600. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=ugFo1s5HPcM) C)
 - Daytime: baits near the bottom in about 1,200-1,800 ft. Night: drift baits at mid-depth with lights. By day most crews use a 9/0-11/0 J hook, not a circle. About 90% of bites come within a quarter mile of the bottom structure you picked. ([Florida Sportsman](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport Fishing](https://www.sportfishingmag.com/?p=45971) C; [Marlin Magazine](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 
 ### Best light, tide and moon
@@ -119,6 +124,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain drops night baits as deep as 900 ft on a full moon, not the usual 300 ft. ([Capt. RJ Boyle](https://www.sportfishingmag.com/swordfishings-most-innovative-tactics-from-around-world/) B)
 - Jul. PAN: Morning and afternoon beat midday on a Destin captain's July trips. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-10-16-2026/) C)
 - Tip, Sep. PAN: Night swordfishing on overnight Destin trips. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) B)
+- Tip, Dec-Feb. LA: In daylight, find the thermocline on the sounder and drop the bait just below it. Squid, eel or mahi belly, rigged with wax string. ([Capt. Trey Wanko](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 
 ### Bigger fish
 

@@ -25,8 +25,8 @@ const compass = (deg) => COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8]
 // one point per region to tell which fish are around this month somewhere in Florida
 const REGION_PTS = [[30.4, -81.2], [28.5, -80.4], [26.5, -80.0], [24.7, -81.0], [26.5, -82.2], [29.5, -83.5], [30.2, -86.5]];
 
-function loadMarks() { try { return new Set(JSON.parse(localStorage.getItem(WASH_KEY)) || []); } catch { return new Set(); } }
-function saveMarks(s) { try { localStorage.setItem(WASH_KEY, JSON.stringify([...s])); } catch { /* storage blocked */ } }
+export function loadMarks() { try { return new Set(JSON.parse(localStorage.getItem(WASH_KEY)) || []); } catch { return new Set(); } }
+export function saveMarks(s) { try { localStorage.setItem(WASH_KEY, JSON.stringify([...s])); } catch { /* storage blocked */ } }
 
 /** "about 52 nm east of Mayport" for a point. */
 /** "about 40 nm east of Mayport": from the nearest inlet, or from the one you name. */

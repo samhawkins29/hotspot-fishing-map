@@ -70,7 +70,7 @@ good spacing being Think twice and not Stay in. In 2009 [people told the Coast G
 **Not used:** engines, horsepower and hull type. We found no source that ties them to a safe wave height. (The federal horsepower formula, 33 CFR 183.53, only sets the biggest outboard for boats under
 20 ft.) One engine shows a "no backup" note. **Not in the app:** FishTrack's wave numbers, because it doesn't say where they come from.
 
-- **Marine forecast**: the NWS zone the map center is in (point-in-outline), or the nearest zone within 80 nm.
+- **Marine forecast**: the NWS zone the map center is in (point-in-outline), or the nearest zone within 80 nm, measured to its edge. More than 10 nm outside every zone the call is never a Go (`BORROW_NM`, our own number): the forecast is a neighbor's.
   Every period NWS writes (through about day 5) as one line each with its date (wind, gusts, seas, wave period), and
   the full NWS text word for word in a fold. Periods already over are dropped, so a forecast saved at the dock starts
   at the right day when it is opened offline later, and the call uses that day.
@@ -95,15 +95,18 @@ tide steps, `continue-on-error`, 5 minute limit). It asks api.weather.gov for:
   coastal and offshore zone: Jacksonville AMZ450-474, Melbourne AMZ550-575, Miami AMZ630-671 and GMZ656/657/676,
   Key West GMZ031-075, Tampa Bay GMZ830-876, Tallahassee GMZ730-775, Mobile GMZ634-675. The seed list is in the script (GMZ750 was dropped: NWS answers 404, GMZ765 covers that water);
   any AM/GM coastal zone whose NWS name says FL is added from `/zones?type=coastal&area=AM|GM`, so renamed or new
-  zones are picked up.
-- `GET /zones/coastal/{zoneId}` once for each zone's outline (simplified to 60 points, kept from the previous file),
+  zones are picked up. A zone a Florida office writes is taken too, whatever its name says: going by the name alone left out Walton County,
+  west Choctawhatchee Bay, St. Andrew Bay and four Keys zones until Dec 29 2026.
+- `GET /products/types/OFF/locations/NT4` (Gulf) and `NT5` (Atlantic): the National Hurricane Center's offshore text. Past 60 nm there is no
+  coastal zone, and this is the forecast for GMZ056, GMZ057, GMZ047, AMZ063, AMZ069, AMZ075 and AMZ080 (the deep rigs off Destin are in GMZ056). A warning line
+  is kept with the day it names. NWS lists no marine alerts we could confirm for these zones, so the call there rests on the text.
+- `GET /zones/coastal/{zoneId}` once for each zone's outline (thinned to stay within about 0.3 nm, at most 120 points; kept from the previous file),
   so the app can pick the zone offline.
 - `GET /alerts/active?zone=...` for active marine alerts (event, headline, zones, onset, ends).
 
 Generic User-Agent (no personal contact). Fail soft: zones that fail keep their previous forecast (marked `stale`,
 age shown from its own issue time); if NWS can't be reached at all the last good file is kept (from `data/sat`,
-the build cache, then the live site) and the step only warns. api.weather.gov can't be reached from the Claude
-cloud sandbox, so the parser was built against saved replies in the documented format in
+the build cache, then the live site) and the step only warns. The checks use saved replies in
 `dev/samples/forecast/` (`python3 -I tools/fetch_forecast.py --out /tmp/x --from-dir dev/samples/forecast`); the
 result is `dev/samples/forecast_latest.json`. **Check the first live Actions run** for zones that 404 (the log
 lists them) and fix the seed ids if any are wrong.
@@ -172,6 +175,8 @@ steps, remembered) and tap **Set anchor here**. Two GPS fixes in a row outside t
 fix doesn't): beeps every 2.5 s, vibration and a flashing red banner with **Silence** and **Stop alarm**. Back inside,
 it goes quiet and re-arms. The screen is kept on while it runs; the sheet says plainly that a web app loses GPS when
 the screen sleeps or you switch apps, so keep the app open and the tablet plugged in. The anchor spot survives a reload.
+The sound does not: a browser keeps a page silent until someone touches it. So when the app opens again with an anchor set, a banner says
+"no sound yet" and asks for one tap. It then beeps once, so you know it works.
 
 ## Share by link
 

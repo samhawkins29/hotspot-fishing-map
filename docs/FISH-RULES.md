@@ -36,6 +36,11 @@ python3 tools/fetch_fish_rules.py --out data/fish-rules.json --report /tmp/repor
 python3 tools/fetch_fish_rules.py --out data/fish-rules.json --report /tmp/report.md --cache /tmp/frcache --offline   # re-parse cached pages
 ```
 
+- **Shared federal limits** (`FEDERAL_BAG` in `tools/fishrules_map.py`, read by hand 2026-12-29) are the ones FWC's pages leave out: 20 other reef fish in Gulf federal water, 20 triggerfish, grunts, porgies and jacks (10 of any one) on the
+  Atlantic side, and **1 scamp or yellowmouth grouper** in Atlantic federal water since July 6, 2026 (NOAA bulletin FB26-031), where FWC's page still says 3. Shown on the fish card and counted in Your box ([DAY-PLAN.md](DAY-PLAN.md)). Read
+  them again when the job reports a change to 50 CFR part 622.
+- **Gulf red snapper** counts as open when FWC's private boat season is open. NOAA's table row is about charter boats.
+
 ## What it reads
 
 | Source | What we take | Allowed? |
@@ -77,6 +82,38 @@ links to it. No other paid or third-party rule sites (e.g. eRegulations) are rea
 10. **Season wording FWC hasn't used before** makes the reader return "unknown" (no badge) and the issue lists it. Fix by
     adding a test to `fishrules_season.py`, never by typing the season in.
 
+## Alabama, Mississippi, Louisiana and Texas
+
+Samuel (Dec 29, 2026): each state has its own agency, so show that state's rules in its own water, and nothing from there while you look at Florida.
+
+**Files.** `tools/staterules_map.py` holds each state's limits, written from its page, with the exact words that say so. `tools/fetch_state_rules.py` looks for those
+words every day and writes `data/state-rules.json`. `data/gulf-waters.json` has the water lines. `js/staterules.js` says whose water a spot is in and
+`js/fishrules.js` builds the card. Both data files load only when someone looks west of the Florida line, and are saved for offline use in the background.
+
+**When a page changes**, our copy comes down that day: the card shows the page's new words, says to read them, and never says open. The issue gets a comment.
+Read the page, then fix `staterules_map.py`. New season news on Alabama's and Mississippi's news pages is listed there too.
+
+**Whose rules count**
+
+| Spot | Rules |
+|---|---|
+| In a state's water | That state's, and the state you land in when that is another one |
+| In federal water | NOAA's, and the state you land in. Red snapper on a private boat goes by the season of the state where you land it (NOAA bulletin FB20-006) |
+| Within a mile of a line | Both sides |
+
+- "The state you land in" is the inlet picked in Leaving from, up to 200 nm away. Nothing picked: the state the spot is off.
+- State water reaches 9 nm for Gulf reef fish in every state, and 3 nm for all other fish off Alabama, Mississippi and Louisiana (9 off Texas). At sea the states are split where 50 CFR 622.2 splits them.
+- **Red snapper past Alabama.** While Alabama is closed, no boat may have one on board in its state water, not even passing through. The card says so for any spot west of the line, also on the way home to Destin.
+- Never "open": a fish the state doesn't list, a season the page doesn't settle (Texas state water: gag, amberjack, black grouper, triggerfish), Mississippi mako and great hammerhead (NOAA is stricter), and anything not re-checked for 3 days.
+
+**Louisiana is different.** Its site turns our daily reader away and we don't get around that. Its limits were copied by AI on Dec 29, 2026 from stored copies of its page and its
+2026 booklet, and nobody has re-checked them. The card says that, never says open, and still shows closed dates. Someone should read
+the [page](https://www.wlf.louisiana.gov/page/recreational-saltwater-finfish) and the job reminds us every 30 days. Its pages don't say whether red snapper caught under another state's season may cross its water.
+
+**Not done yet:** closed areas off these states, and adding up a crew's limit (Fill the box says it can't for them).
+
+**Lines rebuilt with** `tools/gulf_states_2026_12/build_waters.py`. In Perdido Bay the border is only known by whose shore is nearer, so both states show within a mile and a half of it.
+
 ## When FWC changes a page
 
 - "nothing found on ... (block ...)" in the issue: FWC renamed a block. Fix the `match` regex in `tools/fishrules_map.py`.
@@ -89,3 +126,8 @@ links to it. No other paid or third-party rule sites (e.g. eRegulations) are rea
 `places[]` (coasts, label, size, bag, season, notes, `status_state`/`status_federal` = open|closed|unknown),
 `federal` (NOAA closure rows), `hms`, `notices`, plus `closed_now` (every fish closed today and where), `notices`,
 `monitors` and `problems`.
+
+## Groupers with rules but no hot spots
+
+Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper are read every day like the rest, but have no entry in `data/hotspot-rules.json`. Only the grouper guide shows them. Nassau's block on
+FWC's page holds nothing but "Harvest Prohibited", so it is marked `prohibited` in `tools/fishrules_map.py`.

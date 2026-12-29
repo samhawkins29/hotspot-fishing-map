@@ -55,11 +55,15 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/score-scale.js`: how high a score can go, and the bands (fair, good, very good, prime)
 - `js/topspots.js`: Top spots list
 - `js/fishrank.js`: Fish to target now, the sheet
+- `js/alsocaught.js`: the "Focus on" card: what else a trip for one fish can bring
 - `js/fish-water.js`: the one line that says you're in the wrong water for a fish
 - `js/fishrank-engine.js`: Fish to target now, the ranking
+- `js/box-limits.js`: Your box, reads FWC's bag limit words and adds them up for a crew (no DOM)
+- `js/yourbox.js`: Your box in Plan my trip, what it shows and which fish it picks to fill the box
 - `js/fishcard.js`: the fish part of the tap card
 - `js/fishguide.js`: where, when and what to look for on the fish card
 - `js/foodweb.js`: what fish eat, bait now
+- `js/staterules.js`: whose water a spot is in west of Florida, and loads those states' rules
 - `js/fishrules.js`: size, bag and season block
 - `js/closed-seasons.js`: closed-season note on the card
 - `js/conditions.js`: buoy, tide and moon notes on the card
@@ -69,6 +73,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/tripprep.js`: Plan my trip, steps 1 and 3
 - `js/tripprep-engine.js`: builds the gear rundown
 - `js/dayplan.js`: Plan my trip, step 2, My day
+- `js/drive.js`: drive to the ramp, store search, wash down and drive home (My day)
+- `js/drive-engine.js`: road distances and which stops to name first
 - `js/dayplan-engine.js`: order, hours and miles of the day
 - `js/boat.js`: the boat: length, lowest side, engines, cruising speed and range check
 - `js/longtrip.js`: Long trip page
@@ -90,6 +96,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 ### On the water
 
+- `js/boathelp.js`: Boat trouble (fixes step by step, calling for help, kit, upkeep)
 - `js/onwater.js`: ties the on-the-water tools together
 - `js/today.js`: Weather and tides, your boat, and the daily line
 - `js/forecast.js`: reads the marine forecast and makes the go / no-go call
@@ -145,6 +152,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `css/route.css`: trolling route card
 - `css/satellite.css`: satellite label, legend and dates
 - `css/tripprep.css`: Plan my trip
+- `css/boathelp.css`: Boat trouble
 - `css/trip.css`: boat checklist and float plan
 - `css/longtrip.css`: Long trip
 - `css/piers.css`: Fishing piers
@@ -170,6 +178,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/closed-areas.json`: where fishing is closed
 - `data/closed-seasons.json`: closed-season notes
 - `data/regulations.json`: rules reminder words and links, no limits
+- `data/state-rules.json`: size, bag and season limits, licenses and reporting for Alabama, Mississippi, Louisiana and Texas, built by the daily job. Never edit
+- `data/gulf-waters.json`: where those states' water ends, for reef fish and for all other fish
 - `data/fish-rules.json`: size, bag and season limits, built by the daily job. Never edit
 - `data/source-reviews.json`: every source, what kind it is, how much we read
 - `data/value-sources.json`: which source backs which scored value
@@ -182,6 +192,10 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/fish-waters.json`: built, bay and beach fish not scored past state waters, by area, and why
 - `data/reef-fill.json`: built, points on mapped reef
 - `data/angler-odds.json`: built, how often boats after a fish caught one
+- `data/boat-help.json`: Boat trouble: every step, boat, engine, kit item and source
+- `data/also-caught.json`: built, what else those boats caught
+- `data/two-fish.json`: one way of fishing for more than one fish, every line sourced
+- `data/most-wanted.json`: built, which fish boats go for in each part of Florida and how many they keep
 - `data/expert-tips.json`: captain tips
 - `data/community-tips.json`: forum, club and store tips
 - `data/tip-grades.json`: built, a grade for every tip
@@ -192,6 +206,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/structure_types.json`: names for the structure types
 - `data/hardbottom.json`: mapped reef and hard bottom
 - `data/reef_zones.json`: fish havens
+- `data/gulf-places.json`: built, reefs, wrecks, rigs and natural bottom off Alabama, Mississippi, Louisiana and Texas (not scored)
 - `data/old-grounds.json`: built, the 1963 fishing grounds
 - `data/depth.bin`: built, half-mile depth grid
 - `data/depth.json`: built, its size and place
@@ -219,6 +234,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/launches.json`: built, marinas, and the run from each ramp and marina to its inlets
 - `data/ramps-sea.bin`: built, distances by water
 - `data/ramp-extras.json`: washdowns, closures and fixes by hand
+- `data/road-stops.json`: built, gas, ice, stores and washes, and the towns people drive from
+- `data/drive-net.json`, `data/drive-net.bin`: built, Florida's roads between towns and ramps (ODbL)
 - `data/ramp-barriers.json`: water a ramp route must not use
 - `data/piers.json`: built, fishing piers
 - `data/long-trip.json`: long trip page, every line sourced
@@ -247,7 +264,9 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/check_feeds.py`: feed alarm
 - `tools/data_files.py`: fingerprints of the data files, so the app downloads only what changed
 - `tools/chart/`: builds and checks the sharp chart from NOAA's data (`data/chart/`, not kept in the repo)
+- `tools/road_stops/`: builds the stops and roads for Drive to the ramp; `notes.json` is kept by hand
 - `tools/fetch_fish_rules.py`: daily rules job
+- `tools/fetch_state_rules.py`, `tools/staterules_map.py`: the same for Alabama to Texas, and the limits written from each state's page
 - `tools/fishrules_fwc.py`: reads FWC pages
 - `tools/fishrules_season.py`: open or closed from season text
 - `tools/fishrules_map.py`: which FWC block belongs to which fish
@@ -263,6 +282,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/grade_tips.py`: tip grades
 - `tools/build_fish_guide.py`: source names and grades in the fish guide
 - `tools/build_slow_bite.py`: the same for the slow-bite lines
+- `tools/build_two_fish.py`: the same for the two-fish lines
 - `tools/check_expert_tips.py`: checks captain tips
 - `tools/check_community_tips.py`: checks forum, club and store tips
 - `tools/import_rigbook.py`: copies rigs from the Rig Book
@@ -296,7 +316,10 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 ### Research rounds: tests and builds that can be run again
 
+- `tools/gulf_states_2026_12/`: builds the water lines off Alabama to Texas
 - `tools/angler_odds_2026_12/`: builds the angler odds
+- `tools/also_caught_2026_12/`: builds what else boats after a fish caught
+- `tools/most_wanted_2026_12/`: builds what boats go for and how many they keep
 - `tools/angler_survey_2026_12/`: best months, sizes and seasons from dockside interviews
 - `tools/assessment_papers_2026_12/`: spawning months
 - `tools/billfish_2026_12/`: sailfish and marlin, tested on observer sets
@@ -319,8 +342,12 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/university_2026_12/`: changes from university studies
 - `tools/panhandle_2026_12/`: Panhandle fish: months, yellowfin settings, deep rigs, captain tips, with the evidence and tests
 - `tools/destin_science_2026_12/`: Destin fish science: facts from papers and surveys with their quotes, Panhandle months and depths, what was tested
+- `tools/destin_offshore_2026_12/`: writes the Destin offshore guide (wahoo, tuna, oil rigs), with how it was checked
 - `tools/destin_live_bait_2026_12/`: writes the Destin section of the live bait guide, with how it was checked
+- `tools/port_bait_2026_12/`: writes the port by port section of the live bait guide, with sources left out and gaps
 - `tools/destin_tips_2026_12/`: Destin and Panhandle captains, writers and shops: tips, card lines, how each was checked
+- `tools/gulf_places_2026_12/`: builds the reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas, with the sources and what is left out
+- `tools/gulf_states_2026_12/`: Alabama, Mississippi, Louisiana and Texas captains: tips, card lines and bait ports, hidden until the map gets there
 - `tools/destin_places_2026_12/`: Destin fish buoys, SS United States and reef camera spots: builds and applies them
 - `tools/yellowfin_2026_12/`: yellowfin catches off Canaveral
 - `tools/content_fixes_2026_12_21.py`: Dec 21 fixes: hides four bad structures, drops a duplicate ramp
@@ -357,6 +384,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `.github/workflows/checks.yml`: checks on every pull request
 - `.github/workflows/feed-alarm.yml`: twice a day, opens an issue while a data feed is overdue
 - `.github/workflows/reports.yml`: run by hand, sets up or updates the trip report server
+- `.github/workflows/road-stops.yml`: twice a month, looks for a new map and rebuilds gas, ice and washdown stops
 - `.github/workflows/fish-rules.yml`: daily FWC and NOAA rules check, opens an issue on changes
 
 ## Test pages and samples: `dev/`
@@ -364,6 +392,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
 - `dev/d1-stand-in.mjs`: for the checks: plays the trip report database
 - `dev/map-button.mjs`: for the checks: opens Maps, Layers or Views on any screen size
+- `dev/safety-check.mjs`: leaving from Destin: right rules, float plan place and clock, anchor alarm sound
 - `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
 - `dev/reef-survey/`: survey catches packed for the checks
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses

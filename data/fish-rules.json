@@ -2450,9 +2450,18 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "unknown",
-      "status_why": "see notes",
-      "ahead": []
+      "status": "open",
+      "status_why": "closure starts Jan 1, 2027",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
@@ -2558,9 +2567,18 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "unknown",
-      "status_why": "see notes",
-      "ahead": []
+      "status": "open",
+      "status_why": "closure starts Jan 1, 2027",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    },
@@ -2673,9 +2691,18 @@
       "also": "",
       "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
       "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
-      "status": "unknown",
-      "status_why": "see notes",
-      "ahead": []
+      "status": "open",
+      "status_why": "closure starts Jan 1, 2027",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-07-01",
+        "status": "open"
+       }
+      ]
      }
     ]
    }
@@ -3026,6 +3053,447 @@
      }
     ]
    }
+  },
+  "warsaw_grouper": {
+   "id": "warsaw_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "1 of each per vessel within 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
+     "ahead": []
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "State: None",
+      "Federal: Harvest prohibited"
+     ],
+     "bag": [
+      "State: 1 per vessel per day of each species",
+      "Federal: Harvest prohibited"
+     ],
+     "season": [
+      "State: Open year-round",
+      "Federal: Harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
+    }
+   ],
+   "checked": "2026-12-29",
+   "changed": "2026-12-29",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Deep water grouper - Warsaw, Snowy , Speckled hind , Yellowedge",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
+     }
+    ]
+   }
+  },
+  "speckled_hind": {
+   "id": "speckled_hind",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "1 of each per vessel within 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
+     "ahead": []
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "State: None",
+      "Federal: Harvest prohibited"
+     ],
+     "bag": [
+      "State: 1 per vessel per day of each species",
+      "Federal: Harvest prohibited"
+     ],
+     "season": [
+      "State: Open year-round",
+      "Federal: Harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
+    }
+   ],
+   "checked": "2026-12-29",
+   "changed": "2026-12-29",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Deep water grouper - Warsaw, Snowy , Speckled hind , Yellowedge",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed",
+      "ahead": []
+     }
+    ]
+   }
+  },
+  "misty_grouper": {
+   "id": "misty_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 4 per person within 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
+     "ahead": []
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
+     "ahead": []
+    }
+   ],
+   "checked": "2026-12-29",
+   "changed": "2026-12-29"
+  },
+  "yellowmouth_grouper": {
+   "id": "yellowmouth_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "State: 20\" TL",
+      "Federal: None"
+     ],
+     "bag": [
+      "Up to 4 per person within 4 grouper aggregate"
+     ],
+     "season": [
+      "Closed Jan. 1 - June 30"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "outside closed dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-07-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "20\" TL"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
+    }
+   ],
+   "checked": "2026-12-29",
+   "changed": "2026-12-29",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Shallow Water Grouper",
+      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+      "also": "",
+      "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "unknown",
+      "status_why": "see notes",
+      "ahead": []
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-46",
+     "title": "Recreational Harvest Closure of Scamp & Yellowmouth Grouper in State Waters of the Gulf of America",
+     "url": "https://myfwc.com/media/xc0bdm0o/eo-26-46.pdf"
+    }
+   ]
+  },
+  "coney": {
+   "id": "coney",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 4 per person within the 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
+     "ahead": []
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [
+      "Special regulations apply for these species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates",
+     "ahead": [
+      {
+       "from": "2027-01-01",
+       "state": "closed",
+       "federal": "closed"
+      },
+      {
+       "from": "2027-05-01",
+       "state": "open",
+       "federal": "open"
+      }
+     ]
+    }
+   ],
+   "checked": "2026-12-29",
+   "changed": "2026-12-29",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Shallow Water Grouper",
+      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates",
+      "ahead": [
+       {
+        "from": "2027-01-01",
+        "status": "closed"
+       },
+       {
+        "from": "2027-05-01",
+        "status": "open"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "nassau_grouper": {
+   "id": "nassau_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [],
+     "season": [
+      "Harvest Prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [],
+     "season": [
+      "Harvest Prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed",
+     "ahead": []
+    }
+   ],
+   "checked": "2026-12-29",
+   "changed": "2026-12-29"
   },
   "goliath_grouper": {
    "id": "goliath_grouper",
@@ -6748,6 +7216,103 @@
   ]
  },
  "hms_checked": "2026-12-19",
+ "federal_bag": {
+  "_checked": "2026-12-29",
+  "atlantic": [
+   {
+    "id": "scamp",
+    "name": "scamp and yellowmouth grouper",
+    "per": 1,
+    "fish": [
+     "scamp"
+    ],
+    "label": "NOAA bulletin FB26-031",
+    "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-management-scamp-and-yellowmouth-grouper-south"
+   },
+   {
+    "id": "sg20",
+    "name": "triggerfish, grunts, porgies, spadefish and jacks",
+    "per": 20,
+    "each": 10,
+    "fish": [
+     "whitebone_porgy",
+     "jolthead_porgy",
+     "knobbed_porgy",
+     "gray_triggerfish",
+     "bar_jack",
+     "almaco_jack",
+     "banded_rudderfish",
+     "white_grunt",
+     "margate",
+     "atlantic_spadefish"
+    ],
+    "label": "NOAA bulletin FB20-015",
+    "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-recreational-regulations-snapper-grouper-species"
+   }
+  ],
+  "gulf": [
+   {
+    "id": "reef",
+    "name": "other reef fish",
+    "per": 20,
+    "fish": [
+     "vermilion_snapper",
+     "lane_snapper",
+     "gray_triggerfish",
+     "almaco_jack",
+     "golden_tilefish",
+     "blueline_tilefish"
+    ],
+    "label": "50 CFR 622.38(b)(5)",
+    "url": "https://www.law.cornell.edu/cfr/text/50/622.38"
+   }
+  ]
+ },
+ "state_bag": [
+  {
+   "id": "flounder",
+   "name": "flounder",
+   "fish": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "label": "Rule 68B-48.004",
+   "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68B-48-004"
+  },
+  {
+   "id": "shark",
+   "name": "sharks",
+   "fish": [
+    "blacktip_shark",
+    "spinner_shark",
+    "bull_shark",
+    "atlantic_sharpnose_shark",
+    "bonnethead",
+    "nurse_shark"
+   ],
+   "label": "FWC sharks page",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  }
+ ],
+ "reef_angler": {
+  "fish": [
+   "mutton_snapper",
+   "yellowtail_snapper",
+   "hogfish",
+   "red_snapper",
+   "vermilion_snapper",
+   "gag",
+   "red_grouper",
+   "black_grouper",
+   "greater_amberjack",
+   "banded_rudderfish",
+   "almaco_jack",
+   "gray_triggerfish"
+  ],
+  "text": "Each angler 16 or older on a private boat needs the free State Reef Fish Angler sign-up for these reef fish, with a few exceptions.",
+  "url": "https://myfwc.com/fishing/saltwater/recreational/state-reef-fish-survey/",
+  "checked": "2026-12-29"
+ },
  "closed_now": [
   {
    "species": "tiger_shark",
@@ -6842,6 +7407,46 @@
    "waters": "federal",
    "season_text": "January 1 - April 30 July 1 - December 31",
    "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "warsaw_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "federal",
+   "season_text": "State: Open year-round | Federal: Harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "speckled_hind",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "federal",
+   "season_text": "State: Open year-round | Federal: Harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "nassau_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Harvest Prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "nassau_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Harvest Prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
   },
   {
    "species": "goliath_grouper",

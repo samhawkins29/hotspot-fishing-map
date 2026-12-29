@@ -1,0 +1,18 @@
+{
+  "about": "One way of fishing that gives a shot at more than one fish on the same trip. Hand-kept; every line names its sources (data/source-reviews.json, or 'tip:' plus a tip id). fish: the fish the source names. regions missing = the source is about Florida as a whole. trade: what you give up. Run tools/build_two_fish.py after a change. Shown by js/alsocaught.js, see docs/SCORING.md. Captain tips that name both fish are added by the app.",
+  "ways": [
+    {"fish": ["wahoo", "dolphinfish", "blackfin_tuna", "yellowfin_tuna", "sailfish", "blue_marlin", "white_marlin"], "regions": ["PAN"], "text": "Troll a mixed spread at 6 to 8 knots. It still catches wahoo, and it can also catch mahi, tuna and billfish.", "src": ["gdo_slow_wahoo"]},
+    {"fish": ["wahoo", "blackfin_tuna", "dolphinfish"], "regions": ["NE"], "text": "Pull lipped diving plugs. Off Jacksonville Beach, 60 miles out, blackfin tuna, wahoo and mahi took them over natural baits.", "src": ["fs_hard_plastics"]},
+    {"fish": ["wahoo"], "text": "Troll rigged ballyhoo or mullet at 5 to 8 knots, the usual speed for a mixed bag. It still catches wahoo. Natural baits don't hold up much past 10 knots.", "src": ["fs_wahoo_seven"]}
+  ],
+  "trade": [
+    {"fish": ["wahoo"], "regions": ["SE"], "text": "Fast trolling is a wahoo-only plan: at about 18 knots one South Florida crew caught almost nothing else.", "src": ["tip:gotemongreg_yt_high_speed_troll_around_18_knots"]}
+  ],
+  "sources": {
+    "fs_hard_plastics": {"label": "Florida Sportsman", "url": "https://floridasportsman.com/editorial/trolling-hard-plastics-pelagics/399245", "grade": "C"},
+    "fs_wahoo_seven": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/wahoo-fishing-seven-tips/396241", "grade": "C"},
+    "gdo_slow_wahoo": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-special-slow-trolling-wahoo-for-any-boat/", "grade": "C"},
+    "mrip": {"label": "Angler survey 2015-2025", "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads", "grade": "A"},
+    "tip:gotemongreg_yt_high_speed_troll_around_18_knots": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"}
+  }
+}

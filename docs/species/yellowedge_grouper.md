@@ -16,6 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 525-1000 ft, found in 400-1200 ft; PAN best in 400-900 ft, found in 240-1150 ft; SW best in 550-900 ft, found in 350-1150 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- Tip, Dec. AL: Deep dropping in 570 to 620 ft, 45 seconds a drop. ([Capt. King Marchand](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 
 ### Water temperature
 
@@ -49,6 +50,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Burrows in firm mud, rocky pinnacles and sinkholes on the upper slope, about 525-985 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- Dec. AL: One captain's steadiest deep drops are in 570-620 ft. No bite in about 45 seconds and he often moves. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
+- Nov-Feb. TX: Rocks in 600-750 ft off Freeport. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
 - PAN: Science sets south and southeast of Destin caught a few in 650 to 880 ft, on 55 to 59°F bottom. The three biggest, 31 to 34 in., came from 810 to 880 ft. Only 6 fish. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 
 ## How to catch it
@@ -60,11 +63,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- Tip, PAN: Yellowedge grouper: mackerel fillet in 500 to 700 ft. ([Capt. Gary Jarvis](https://www.saltwatersportsman.com/?p=47313) C)
 
 ### How to fish it
 
 - KEYS, SW: The same drops and the same two-hook rig as snowy grouper, a captain says. They come up mixed together. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 - PAN: Mackerel fillet on a circle hook in 500-700 ft fed one Destin boat, at rigs about two hours out. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=47313) C)
+- If it's slow: AL: No bite in about 45 seconds on a deep drop? One captain picks up and moves. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - Ledges and rough bottom on the upper slope; electric reels. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon

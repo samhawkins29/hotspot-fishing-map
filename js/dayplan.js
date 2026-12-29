@@ -6,6 +6,7 @@
 //     { from, place (the ramp or marina, js/inlets.js pickedPlace), leave, back, order, mins: {fish: minutes}, spots: {fish: spot}, text, leaveAt, backAt, fromName }
 //     spot = { lat, lon, name, score, run, auto: true (ours) | false (yours), key, why..., line?: { nm, outLat, outLon } }
 //   change() saves the trip, redraw() draws the sheet again, data() -> { kb, rules, rundown }
+//   boxLine(id) -> how many of this fish the crew may keep, and how big, or '' (js/yourbox.js)
 //   keepOn(id, spot, date) -> { state: 'open' | 'closed' | 'check' | null, text }
 //
 // After the miles are worked out it fires 'dayplan' on document: { dayNm, farthestNm, points (where you leave from, then the
@@ -23,9 +24,10 @@ import { initFishWater } from './fish-water.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
-import { dayLabel, sourceLine } from './forecast.js';
+import { dayLabel, sourceLine, pickZone, BORROW_NM, OFFSHORE_NOTE } from './forecast.js';
+import { depthAt } from './depth.js';
 import { limits as callLimits, feet } from './forecast.js';
-import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, dayCall } from './dayplan-engine.js';
+import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, onTheWay, dayCall } from './dayplan-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plain = (n) => String(n).replace(/\s*\(.*\)$/, '');
@@ -56,7 +58,7 @@ async function load(url, keepMs = 20 * 60e3) {
 const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localIso(d); };
 
-export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, hide, show }) {
+export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, boxLine = () => '', hide, show }) {
   let bite = null, forecast = null, outlook = null, tides = null, wind = null;
   let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null;
 
@@ -288,7 +290,23 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   // ---- step 2: my day ----
   function weather(date) {
     const i = inlet(), pts = [i, ...stops().map(({ s }) => s)];
-    return pts.map((p) => weatherAt({ forecast, outlook, date, lat: p.lat, lon: p.lon, user: limits(), buoy: buoyAt(wind, p.lat, p.lon) }));
+    const at = (p) => weatherAt({ forecast, outlook, date, lat: p.lat, lon: p.lon, user: limits(), buoy: buoyAt(wind, p.lat, p.lon) });
+    return [...pts, ...crossed(pts)].map(at);
+  }
+  // one point in every forecast area the run crosses without stopping there, and one where there is no forecast.
+  // Kept while the stops and the forecast stay the same: the day row asks for it once per day shown.
+  let crossing = { key: '', fc: null, list: [] };
+  function crossed(pts) {
+    const key = pts.map((p) => `${p.lat},${p.lon}`).join(' ');
+    if (crossing.key === key && crossing.fc === forecast) return crossing.list;
+    const idOf = (p) => { const hit = pickZone(forecast, p.lat, p.lon); return hit ? `${hit.zone.id}${hit.nm > BORROW_NM ? ' borrowed' : ''}` : 'none'; };
+    const seen = new Set(pts.map(idOf)), list = [];
+    for (const p of onTheWay(pts, (q) => depthAt(q.lon, q.lat) != null)) {
+      const id = idOf(p);
+      if (!seen.has(id)) { seen.add(id); list.push(p); }
+    }
+    crossing = { key, fc: forecast, list };
+    return list;
   }
   function weatherHTML() {
     const t = getTrip(), w = weather(t.date), call = dayCall(w);
@@ -309,6 +327,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     // who said so and when, under the call; stops can fall under two NWS offices, so the oldest one counts
     const issued = w.filter((x) => x.from === 'nws').map((x) => x.issued).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     if (issued) h += `<p class="small muted">${esc(sourceLine(issued))}</p>`;
+    if (w.some((x) => x.zone?.offshore)) h += `<p class="small muted">${esc(OFFSHORE_NOTE)}</p>`;
     const chips = Array.from({ length: AHEAD }, (_, n) => addDays(n)).map((date) => {
       const c = dayCall(weather(date)), on = date === t.date;
       return c || on ? `<button type="button" class="dp-daychip${on ? ' on' : ''}" data-dp-date="${date}" aria-pressed="${on}"><b>${esc(dayLabel(date).replace(/,.*,|,/, ''))}</b><span class="dp-lv dp-${c?.level || 'none'}">${esc(c?.label || 'No call yet')}</span></button>` : '';
@@ -398,6 +417,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         <p class="dp-when">${esc(best)}</p>
         ${newer ? `<p class="tp-gear">Newer water data now points ${esc(placeOf(newer))}. <button type="button" class="tp-btn" data-dp-spot="${esc(id)}" data-n="0" data-auto="1">Use the new spot</button></p>` : ''}
         ${keepHTML(id, s)}
+        ${boxLine(id) ? `<p class="dp-box"><b>Box:</b> ${esc(boxLine(id))}</p>` : ''}
         <div class="tp-actions"><button type="button" class="tp-btn" data-dp-go="${esc(id)}">Go to</button></div>
         ${seeMore(`stop-${id}`, 'See more', `${howHTML(id)}${slow.html}${spotHTML(id, s, moves)}`)}
       </li>`;
@@ -413,6 +433,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (boat.rangeOn && boat.rangeNm) used.push(...allow);
     return `<p class="tp-sub dp-date">${esc(new Date(`${t.date}T12:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}, out of ${esc(fromName())}</p>
       ${noteHTML()}${weatherHTML()}
+      ${roadHTML()}
       <section class="tp-fish"><h3>Your hours</h3>
         ${boat.cruiseKn ? `<div class="tp-row">${time('Leave the dock', 'leave', spec.leave)}${time('Back by', 'back', spec.back)}</div>` : `<p><b>How fast does your boat cruise?</b> Enter it once and every stop gets a clock time.</p>${boatHTML()}`}
         <p class="tp-facts">Sunrise ${clock(sun.rise)}, sunset ${clock(sun.set)}.${esc(tideLine)}${zone}</p>
@@ -425,9 +446,10 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       </section>
       <section class="tp-fish"><h3>Miles${boat.rangeOn && boat.rangeNm ? ' and range' : ''}</h3>${rangeHTML()}
         ${boat.cruiseKn ? '<button type="button" class="dp-link" data-tp-tab="fish" data-fold="boat">Change my boat\'s speed or range</button>' : ''}</section>
+      ${homeHTML()}
+      ${saveHTML()}
       <div class="tp-actions">
         <button type="button" class="tp-btn" data-dp-show>See the stops on the map</button>
-        <button type="button" class="tp-btn" data-dp-save>Save this day</button>
         <button type="button" class="tp-btn" data-tp-clear>Start over</button>
       </div>
       ${used.length ? `<details class="more" data-tp-fold="src"${isOpen('src') ? ' open' : ''}><summary>Where this advice comes from</summary><div class="more-body"><p class="tp-src">${srcHTML(used)}</p><p class="small muted">Graded A to F by how far we trust each source. Nothing graded under C is used.</p></div></details>` : ''}
@@ -586,6 +608,9 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     reset() { seq++; rows = plan = legs = null; legKey = computed = note = err = ''; busy = false; clearStops(); },
     get ready() { return computed === `${spotKey()}|${getTrip().fish.join(',')}`; },
     get plan() { return plan; },
+    /** When and where the boat leaves the dock, for the drive there (js/drive.js). */
+    get dock() { const i = place() || inlet(); return plan && plan.boat.cruiseKn ? { leave: plan.spec.leave, lat: i.lat, lon: i.lon } : null; },
+    place,
     inletStart: start,
   };
 }

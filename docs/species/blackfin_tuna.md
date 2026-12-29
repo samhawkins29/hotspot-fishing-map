@@ -44,7 +44,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- Tip, Dec-Feb. LA: Blackfin behind the shrimp boats. ([Capt. Trampus Wagoner](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Tip, Nov-Dec. PAN: November blackfin close to the beach: 35-60 ft, Pensacola to Navarre. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Tip, Dec. PAN: December tuna: flying fish and bonita matter more than perfect blue water. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
 - **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Aug, Nov-May; BIGBEND all year; PAN Dec-Jun.
 
@@ -72,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
 - Nov-Dec. PAN: A fall run close to the beach: 35-60 ft from Pensacola to Navarre, many of 20 to 30 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Dec-Feb. LA: Around shrimp boats off Grand Isle, 10 to 20 lb fish. A bigger yellowfin shows up now and then. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 
 ## How to catch it
 
@@ -267,7 +270,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): KEYS season: Jan 0.9 -> 0.6, Feb 0.9 -> 0.6, Mar 0.9 -> 0.65, Apr 0.9 -> 0.7, May 1 -> 0.6, Aug 0.9 -> 1, Sep 0.9 -> 1, Nov 0.9 -> 0.65, Dec 0.9 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
-- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.
 
 ## Where the data lives
 

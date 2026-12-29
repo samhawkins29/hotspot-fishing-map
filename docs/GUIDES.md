@@ -12,6 +12,7 @@ Check: `node dev/guides-check.mjs`.
 |---|---|---|
 | Live bait: catch it, keep it, use it | `data/guides/live-bait.json` | live bait guide (PR adding Guides) |
 | Ways to fish (overview table of every style) | `data/guides/fishing-styles.json` | Rig Book thread (PR 62) |
+| Destin offshore: wahoo, tuna and the oil rigs | `data/guides/destin-offshore.json` | written by `tools/destin_offshore_2026_12/build_guide.py` |
 | Slow pitch jigging | `data/guides/slow-pitch.json` | Rig Book thread (PR 62) |
 | Jigging styles compared (speed, flutter, slow pitch, casting, bucktails) | `data/guides/jigging-styles.json` | Rig Book thread (PR 62) |
 | Bottom fishing: anchoring, drifting and rigs | `data/guides/bottom-fishing.json` | Rig Book thread (PR 62) |
@@ -19,6 +20,7 @@ Check: `node dev/guides-check.mjs`.
 | Trolling and slow trolling | `data/guides/trolling.json` | Rig Book thread (PR 62) |
 | Kite fishing | `data/guides/kite-fishing.json` | Rig Book thread (PR 62) |
 | Sailfish; Blue and white marlin | `data/guides/sailfish.json`, `data/guides/marlin.json` | sailfish and marlin library |
+| Grouper: every kind, where and how | `data/guides/grouper.json` | written by hand Dec 29, 2026; notes below |
 | Swordfish: where, when, why and how | `data/guides/swordfish.json` | swordfish library ([SWORDFISH.md](SWORDFISH.md)) |
 
 Plan my trip links each fish to the guides that fit it (`guidesFor()` in `js/tripprep-engine.js`, see docs/TRIP-PREP.md).
@@ -43,9 +45,9 @@ Block types (any mix of keys in one block, rendered in this order):
 | `tip`, `warn` | Blue tip box, amber warning box |
 | `verdict` | `{ title, text }` boxed bottom line |
 | `fwc` | `true` or a lead-in sentence; shows the daily-rules disclaimer ("confirm in the FWC Fish Rules app or at MyFWC.com") |
-| `rules` | Fish ids from `data/fish-rules.json`; shows today's size/bag/season block for the area picked (or the trip prep area) |
+| `rules` | Fish ids from `data/fish-rules.json`; shows today's size/bag/season block under each fish's name, for the area picked (or the trip prep area). Add `region` (such as `PAN`) in a guide about one place, so it never shows the other coast's rules |
 | `rigs` | Rig ids from `data/tackle.json` or Samuel's Rig Book (`data/rigbook.json`, drawn as tappable diagrams by `js/rig-art.js`; trip prep rigs with sizes get the Size drop-down) |
-| `pick` | `{ key, label, options: [{ id, label, blocks }] }` dropdown. Key `region` (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) defaults to the trip prep area |
+| `pick` | `{ key, label, options: [{ id, label, blocks }] }` dropdown. Key `region` (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) defaults to the trip prep area. Key `port` opens on the inlet picked in Leaving from: each option lists its inlet ids in `near`, and every inlet must be in exactly one |
 | `guide` | `{ id, label }` button to another guide (hidden if that guide isn't in the index) |
 | `src` | Source ids cited by this block, shown as small links |
 
@@ -54,6 +56,17 @@ block instead, with an `fwc` block in the same guide. Gear rules (net sizes, hoo
 "confirm with FWC". Every fact needs a source in the block's `src`, or the words "typical" / "Typical, not tied to a
 source yet" (common Florida practice). Facts only, in our own words; no paid or no-reuse sources (FishTrack,
 Navionics, divespots).
+
+## Grouper guide (`grouper.json`)
+
+Built 2026-12-29 for Samuel. One guide for the whole family, opened from every grouper card (`FISH_GUIDES`). What is behind it:
+
+- **What groupers share** comes from 373 grouper papers found through Consensus, read mostly as abstracts. The shared rules are only the ones that held in more than one place or species.
+- **How often each is caught** is the share of boat trips with at least one reef fish that caught it, kept or let go, in NOAA's dock interviews (2015 to 2025, with 2005 to 2014 beside it). Closures and survey changes move it, so it never goes in a score.
+- **Six kinds have no hot spots** (Warsaw, speckled hind, misty, yellowmouth, coney, Nassau): no entry in `data/hotspot-rules.json`, only rules (`tools/fishrules_map.py`) and this guide.
+- **Rules:** sizes, bags and seasons only from the `rules` block under each fish. Three warnings repeat FWC's words "Harvest prohibited" (Nassau everywhere; Warsaw and speckled hind in Atlantic federal water) or its goliath
+  permit rule. If the daily job reports a change to one of those four, change its warning too.
+- **Checked by a second reader** (about 95 statements, 34 corrected before it shipped).
 
 ## Live bait guide (`live-bait.json`)
 
@@ -77,6 +90,10 @@ update the verdict if better studies turn up.
 
 **Destin (2026-12-29):** section `destin`, written by `tools/destin_live_bait_2026_12/add_section.py`: bait by month, where to catch it by East Pass and in the bay,
 keeping it alive, 14 fish, when to skip it. Edit the script, not the JSON, for that section.
+
+**Port by port (2026-12-29):** section `ports`, written by `tools/port_bait_2026_12/add_section.py`: 26 ports, how and where people catch bait at each, and what we could not find.
+It opens on the port you leave from. Edit the script, not the JSON. Gaps and what was left out: [README](../tools/port_bait_2026_12/README.md).
+Ten more ports, Orange Beach to South Padre (`tools/gulf_states_2026_12/add_bait_ports.py`), are in the file and stay hidden until one of the inlets in their `near` list is in `js/inlets.js`.
 
 **Gaps:** Big Bend bait notes are typical practice only (no source found yet); ECF and Keys seasons partly typical;
 no bait-catching spots on the map (the guide points to the Structures layer); Bonita Bullets (Samuel and Ben's bait

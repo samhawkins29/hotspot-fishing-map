@@ -31,6 +31,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 | What went wrong | The rule | What catches it |
 |---|---|---|
 | The app said you may keep one redfish in the Indian River Lagoon area, where it is catch and release (Dec 25) | A rule is looked up for the exact spot, not the nearest big region | `dev/season-dates-check.mjs` |
+| FWC's page said 3 scamp a person while the federal limit off the Atlantic coast had been 1 since July (Dec 29) | FWC's page can lag behind a federal rule. Where both count, read both and show the smaller | Part: the daily job reports changes to the federal rules; the limit is typed in by hand |
 | A season that changes overnight stayed as it was until the daily job ran, which GitHub often starts hours late | Seasons turn over on their date, with no signal. Not sure means never "open" | `dev/season-dates-check.mjs` |
 | The go / no-go call used the forecast for one zone while the run crossed a rougher one, and didn't say who issued it or when | Name the source and issue time. The roughest zone on the run decides | Part: `dev/onwater-check.mjs`, `dev/dayplan-check.mjs` |
 | An app update cut off by weak signal could leave the app unable to open offline | Test updates and saved data with the signal cut half way | Part: `dev/update-check.mjs` for the app's own files. Saved map areas and data by hand |
@@ -48,12 +49,16 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 | A press on Man overboard was lost: Fishing rules waited for its text before it opened, then moved the button from under the finger. The check had failed only now and then, so it looked like a flaky test (Dec 29) | A sheet opens first and loads after. A safety button counts the press even when it moves. A check that fails now and then is a bug until shown otherwise | `dev/screens-check.mjs` |
 | The map's look changed and Samuel saw it only when it was live | Before and after pictures go to Samuel first | By hand |
 | The map never came up on Samuel's phone: NOAA's chart server took every call and answered none, and three fixes in a row had only asked it again, faster (Dec 27) | Nothing on the first screen may depend on one outside server. Have a second source and switch to it by itself | `dev/chart-backup-check.mjs` |
+| "Can I keep it?" used the middle of the map. Out of Destin with the map still on Mayport, it showed Atlantic rules: amberjack open, 10 triggerfish. The float plan said "leaving from Mayport" too (Dec 29) | Anything about where the boat is uses GPS, then the picked place, and the map last. It says which one it used | `dev/safety-check.mjs` |
+| The anchor alarm came back after the app was reopened, but without sound, and said nothing (known Dec 25, fixed Dec 29) | An alarm that can't be heard must say so | `dev/safety-check.mjs` |
 
 ## Checking
 
 | What went wrong | The rule | What catches it |
 |---|---|---|
 | Our own sharp chart passed its first checks, then a second, independent one found about 15 marks and dangers missing where two map squares meet (Dec 25, before it went live) | Anything big or safety-related is checked again by someone who didn't build it and hasn't seen the first answer | By hand |
+| Forecast outlines were cut to 60 points by keeping every k-th one. More than half the water off the Panhandle, and more off the northeast, fell in no zone and borrowed a neighbor's forecast (found Dec 29) | After thinning a shape, count how much water still falls inside one | `dev/outlook-check.py` |
+| A deep area off Canaveral was on our own list and still left out, because its point sat just past a box edge and nothing said so. Off Cay Sal the calm zone next door gave a Go in 5 to 7 ft seas (independent check, Dec 29) | A place on the list that drops out must say so. A borrowed forecast is never a Go | `dev/outlook-check.py`, `dev/onwater-check.mjs`, `dev/dayplan-check.mjs` |
 | Tests that switched animations off missed cards that never opened | Test the way people use it, at least once with nothing switched off | By hand |
 
 ## Checks worth building

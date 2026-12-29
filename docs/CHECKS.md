@@ -28,6 +28,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
+| `dev/alsocaught-check.mjs` | "Focus on" card: only fish in reach, in season and really caught are named, closed ones never, every way to fish is sourced (about 50 s; `--show destin --month 12 --fish wahoo` prints a card). |
 | `dev/close-calls-check.mjs` | Which spot goes first: the rule, and how big a score gap means more fish on held-back trap catches. |
 | `dev/score-scale-check.mjs` | Nothing scores over 95, missing data never lifts a score, the 90s stay rare for every fish, each band caught more than the one below it on held-back catches. |
 | `dev/bathy-check.mjs` | Depths against what divers and trap crews measured; no tapped depth near the inlets says more water than NOAA's chart; charted wrecks and rocks are found. |
@@ -64,7 +65,8 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | `dev/tackle-check.mjs` | Trip prep tackle knowledge base and rundowns. |
 | `dev/rig-art-check.mjs` | Rig drawings: every part explained, matched sizes, parts in order. |
 | `dev/rig-premium-check.mjs` | Premium version of every rig: brands make the size, matched ratings, titanium knots, wording. |
-| `dev/guides-check.mjs` | Plan > Guides (sources, rig ids, no typed limits). |
+| `dev/boathelp-check.mjs` | Tools > Boat trouble: every step has a source, gas and battery warnings in place, notes fit the boat picked, an old position says it is old. |
+| `dev/guides-check.mjs` | Plan > Guides (sources, rig ids, no typed limits, every inlet has a port in the bait list). |
 
 ## Rules and seasons
 
@@ -73,6 +75,7 @@ Run when: the rules job, closed seasons or anything that says open or closed.
 | Check | What it proves |
 |---|---|
 | `dev/closed-seasons-check.mjs` | The closed-season note on the fish card. |
+| `dev/state-rules-check.mjs` | Off Alabama to Texas: whose rules count at a spot (state, federal or on the line; where you land), red snapper past Alabama, changed pages, nothing from there in Florida. |
 | `dev/season-dates-check.mjs` | Open or closed on any date, and the right FWC region for a point. |
 | `dev/season-reader-check.py` | FWC season text is read right on any date (if `tools/fishrules_season.py` changed). |
 | `tools/test_fishrules_season.py` | Reads "open" or "closed" out of season text. |
@@ -85,10 +88,12 @@ Run when: Plan menu, day planner, ramps, piers, long trips, float plan.
 |---|---|
 | `dev/pick-check.mjs` | Top spots: one start, the list stays put, a tap opens the named card. Search finds fish by the names people use. **Browser.** |
 | `dev/plan-check.mjs` | Plan my trip start to finish, every Plan page fits its box, phone to tablet and 150% text. **Browser.** |
+| `dev/box-check.mjs` | Your box: every bag limit in the rules file is read right or left out, crew totals never go over a limit, old rules never add up. |
 | `dev/dayplan-check.mjs` | Day planner: order, hours, miles, range, forecast, closures, slow-bite sources. |
 | `dev/longtrip-check.mjs` | Long trip page: fuel math, every line sourced, sheet and day plan card. **Browser.** |
 | `dev/piers-check.mjs` | Fishing piers: every line sourced, catch numbers, sheet, dots, search. **Browser.** |
 | `dev/leaving-check.mjs` | Leaving from: every ramp and marina goes out of an open inlet, picking, search and switching back work, and the button touches nothing at any size. **Browser.** |
+| `dev/drive-check.mjs` | Drive to the ramp: known road lengths, gas, ice and wash picks, every stop has a road, then saving, changing and reusing a trip, phone to tablet and 150% text. **Browser.** |
 | `dev/ramps-check.mjs` | Best ramp picks for 15 fish, statewide and near Mayport. |
 | `dev/trip-check.mjs` | Float plan message and boat checklist. |
 
@@ -99,6 +104,7 @@ Run when: weather, Go To, man overboard, tides, spots, catch log, trolling route
 | Check | What it proves |
 |---|---|
 | `dev/onwater-check.mjs` | Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm. |
+| `dev/safety-check.mjs` | Leaving from Destin with the map still on Mayport: Can I keep it? uses Gulf rules, the float plan names Destin and Central time, and a reopened anchor alarm says it has no sound yet. **Browser.** |
 | `dev/boat-call-check.mjs` | Your boat on Weather and tides: typed in, bad numbers refused, kept, the call follows it, also in Plan my trip. **Browser.** |
 | `dev/notes-check.mjs` | Moon dates, buoy reading and tide stage on the tap cards. |
 | `dev/tides-check.mjs` | Tide table, solunar and moon times against an astronomy library. **Browser.** |
@@ -125,6 +131,7 @@ Run when: anything people see.
 | `dev/menus-check.mjs` | Left bar: every row in one home, menus fit the tablet, old pins still work. **Browser.** |
 | `dev/layers-check.mjs` | Every layer has its place, one picture at a time, map views, old saved views. **Browser.** |
 | `dev/dots-check.mjs` | Reef and wreck dots: some at every zoom, never crowded, all of them close in, your own spots are the only pins. |
+| `dev/gulf-places-check.mjs` | Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas: sourced, no-anchor notes in view, never crowded, loaded only when wanted, a failed download tried again, no fish advice made for Florida (name `phone`, `tablet` or `search` to run one part). **Browser.** |
 | `dev/toggle-check.mjs` | Turning a tool or map view off puts back what it turned on. |
 | `dev/help-notes-check.mjs` | Helpful notes switch and "!" buttons, no safety text can be hidden. **Browser.** |
 | `dev/theme-contrast.mjs` | Text contrast in Day, Night and Sunlight. |

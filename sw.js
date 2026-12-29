@@ -99,6 +99,7 @@ const SHELL_FILES = [
   'js/closed-seasons.js',
   'js/closed-areas.js',
   'js/fishrules.js',
+  'js/staterules.js',
   'js/views.js',
   'js/restore.js',
   'js/rail.js',
@@ -114,11 +115,12 @@ const SHELL_FILES = [
   'js/ramps-engine.js',
   'js/fishrank.js',
   'js/fish-water.js',
-  'js/fishrank-engine.js',
+  'js/fishrank-engine.js', 'js/box-limits.js', 'js/yourbox.js',
   'js/close-calls.js',
+  'js/alsocaught.js',
   'js/score-scale.js',
   'js/tripprep.js',
-  'js/dayplan.js',
+  'js/dayplan.js', 'js/drive.js', 'js/drive-engine.js',
   'js/dayplan-engine.js',
   'js/boat.js',
   'js/tripprep-engine.js',
@@ -134,6 +136,7 @@ const SHELL_FILES = [
   'js/guides.js',
   'js/cards.js',
   'css/guides.css',
+  'js/boathelp.js', 'css/boathelp.css',
   'css/rig-art.css',
   'js/watermask.js',
   'js/offline.js',
@@ -185,7 +188,8 @@ const CORE_DATA = [
   'data/source-grades.json',
   'data/inshore/index.json',
   'data/ramps.json', 'data/launches.json',
-  'data/angler-odds.json',
+  'data/angler-odds.json', 'data/most-wanted.json',
+  'data/also-caught.json', 'data/two-fish.json',
   'data/ramps-sea.bin',
   'data/tackle.json',
   'data/long-trip.json',
@@ -193,8 +197,10 @@ const CORE_DATA = [
   'data/rig-parts.json',
   'data/rig-premium.json',
   'data/rig-knots.json',
+  'data/boat-help.json',
   'data/guides/index.json',
   'data/guides/live-bait.json',
+  'data/guides/destin-offshore.json',
   'data/guides/fishing-styles.json',
   'data/guides/slow-pitch.json',
   'data/guides/jigging-styles.json',
@@ -204,6 +210,7 @@ const CORE_DATA = [
   'data/guides/kite-fishing.json',
   'data/guides/sailfish.json',
   'data/guides/marlin.json',
+  'data/guides/grouper.json',
   'data/guides/swordfish.json',
   'data/expert-tips.json',
   'data/community-tips.json',
@@ -331,7 +338,7 @@ async function savedFirst(req, cacheName, event) {
 //   - it doesn't, or there is no list: network first, as for everything else
 //   - the list itself is looked at once per open, behind the map; files that changed are saved for next time
 // Closed areas and size, bag and season rules never take the short way.
-const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|closed-areas|regulations|files|chart\/index)\.json$/;
+const ALWAYS_ASK = /\/data\/(fish-rules|state-rules|closed-seasons|closed-areas|regulations|files|chart\/index)\.json$/;
 // Relief pictures and depth tiles have a fingerprint in the name: a saved one is always right.
 const NAMED = /\/data\/(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
 const LIST = new URL('data/files.json', self.location.href).href;

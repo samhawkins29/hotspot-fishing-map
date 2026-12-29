@@ -20,7 +20,7 @@ const bite = json('slow-bite.json'), rules = json('hotspot-rules.json'), tipGrad
 const ok = (m) => console.log('ok  ', m);
 
 // ---- the data file ----
-const ids = new Set(rules.species.map((s) => s.id)), regions = new Set([...rules.regions.map((r) => r.id), 'MIAMI']);
+const ids = new Set(rules.species.map((s) => s.id)), regions = new Set([...rules.regions.map((r) => r.id), 'MIAMI', 'AL', 'MS', 'LA', 'TX']); // the last four wait for the map
 const lines = ['slow', 'general', 'hours', 'day'].flatMap((part) => Object.entries(bite[part]).flatMap(([id, l]) => l.map((e) => ({ part, id, ...e }))));
 for (const l of lines) {
   const at = `${l.part} ${l.id}`;
@@ -128,6 +128,17 @@ const spot = (id, lat, text) => ({ id, name: id, lat, lon: -81.2, rings: [], upd
 const two = { generated: fc.generated, alerts: [], zones: [spot('NEAR', 30.4, 'NW winds 25 to 30 kt. Seas 4 to 6 ft, occasionally to 8 ft.'), spot('FAR', 29.4, 'NW winds 20 to 25 kt. Seas 5 to 8 ft, occasionally to 10 ft.')] };
 const at = (lat) => E.weatherAt({ forecast: two, outlook: null, date: '2026-12-22', lat, lon: -81.2, now });
 for (const l of [[at(30.4), at(29.4)], [at(29.4), at(30.4)]]) assert.equal(E.dayCall(l).reason, 'Seas at times to 10 ft Tuesday, day and night and wind to 30 kt Tuesday, day and night.');
+// a run crosses water nobody stops in: a point every 8 nm or so, home again too, and none on land
+const run = E.onTheWay([{ lat: 30.38, lon: -86.515 }, { lat: 29.229, lon: -87.781 }]);
+assert.ok(run.length === 190 && run.every((p) => p.lat < 30.38 && p.lat > 29.22), `points on the way to the rigs: ${run.length}`);
+assert.equal(E.onTheWay([{ lat: 30.4, lon: -81.4 }]).length, 0);
+assert.equal(E.onTheWay([{ lat: 30.38, lon: -86.515 }, { lat: 29.229, lon: -87.781 }], () => false).length, 0);
+{ // a stop well outside every forecast area can't make the day a Go on a neighbor's calm forecast
+  const sq = { ...fc, zones: [{ ...fc.zones[0], rings: [[[-81.5, 30], [-81, 30], [-81, 30.8], [-81.5, 30.8]]], periods: fc.zones[0].periods.map((p) => ({ ...p, text: 'N winds 5 kt. Seas 1 ft.' })) }] };
+  const w = (lon) => E.weatherAt({ forecast: sq, outlook: null, date: '2026-12-22', lat: 30.4, lon, now });
+  assert.equal(E.dayCall([w(-81.2)]).level, 'go');
+  assert.equal(E.dayCall([w(-81.2), w(-80.3)]).level, 'think');
+}
 ok('the forecast and the call follow the date, with the highest seas and wind of every stop');
 
 // ---- closed fish ----

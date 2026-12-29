@@ -16,6 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Tip, Jan. KEYS: January mahi and wahoo in 250 ft and in. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Tip, SE: Work the edge from 75 to 300 ft until you find the day's depth. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) C)
+- Tip, Dec-Feb. LA: Winter wahoo: platforms in 175 to 500 ft. ([Hunter Caballero](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C)
 - **Still missing:** a source for the depth value the score uses.
 
 ### Water temperature
@@ -46,13 +47,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. NE, ECF: Longline boats far offshore had them on 11 to 17% of sets in these months, 2 to 9% the rest of the year. Those boats mostly set in 1,000 ft or deeper, well past the Ledge. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - May-Aug. SE, KEYS: Offshore longline boats had them on 8 to 10% of sets in these months, 1 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jun-Aug. SW, PAN: Longline boats far out in the Gulf had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Jan-Feb. TX: Water of 68-70°F off Port Aransas as the bite builds through February. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48568) C)
 - May-Oct. PAN: Destin charters past 10 miles: 5% of trips caught one from May to October, 7% in May and June. Only 2 of 490 did from November to April. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, Jan-Feb. TX: Bait on the up-current side of the rig. ([Capt. Tommy Gueldner](https://www.saltwatersportsman.com/?p=48568) B)
 - Tip, NE: Don't run past fish: start in about 120 ft and link spots out to the ledge. ([Steve Grant (C&H Lures)](https://www.youtube.com/watch?v=dR1un5tunBs) B)
 - Tip, PAN: Wahoo: shelf edge, the Knuckle and the Nipple, 200 to 450 ft. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/) C)
 - Tip, SE: Troll 100-350 ft, zigzag over ~200 ft wrecks. ([Bar Jacks](https://www.youtube.com/watch?v=6gG3cg62aFo) C)
-- Tip, PAN: Wahoo: work depth changes from 200 ft out to 450 or 500. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-special-slow-trolling-wahoo-for-any-boat/) C)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Nov-Jan. NE: Wahoo are the main offshore target November through January. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/what-you-missed) A)
 - Tip, Dec. NE: December: wahoo on the Ledge on good days. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
@@ -88,6 +90,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE, KEYS: A captain works one line along the edge, wreck to wreck: about 130-150 ft deep off Broward, 180-190 ft off the Keys. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3CJIeIJvSdc) B)
 - NE: Watch the temperature gauge. A Jacksonville captain stops to fish a change of even half a degree. ([Steve Grant (C&H Lures)](https://www.youtube.com/watch?v=dR1un5tunBs) B)
 - PAN: A Destin-area captain gets most of his in 200-450 ft: the shelf edge, the Knuckle and the Nipple, near structure that holds bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/) C)
+- Dec-Feb. LA: Platforms in 175-500 ft, a Venice captain says. Another wants water over 60°F and bait on the sounder. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C; [Sport Fishing](https://www.sportfishingmag.com/?p=44015) C)
+- Jan-Feb. TX: A big mark of bait on the up-current side of the rig. Troll three divers and a ballyhoo at 7 to 8 knots. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48568) C)
 
 ## How to catch it
 
@@ -95,20 +99,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rigs: High-speed wahoo rig, Live-bait wahoo rig, Rigged ballyhoo (trolling), Short wire drift rig, Deep-diving plug rig for wahoo (Capt. Mike Genoun). Rods: High-speed wahoo outfit, 30-50 lb trolling, 20 lb live bait conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=3CJIeIJvSdc) C)
 - Tip, NE: NE Florida high-speed spread: 3-lb weights on flats, 1.5-lb on riggers. ([Mark Lacovara](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) B)
+- Tip, Jan. LA: Bright, deep-diving plugs for wahoo. ([Capt. Damon McKnight](https://www.sportfishingmag.com/?p=44015) B)
 - Tip, SE: Farthest lure lightest; corners 48 oz, staggered. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) B)
 - Tip, SE: 20 lb line, fluoro leaders, wire; mark kite baits. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) B)
 - Tip, Dec-Jan. NE: Winter wahoo: big lures, heavy weights, tight drags at ~16 knots. ([Scott Stanley, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=138677) C)
 - Tip, SE: Kite rig: 50 lb fluoro, 50 lb titanium, 5/0. ([Josh Jorgensen](https://www.youtube.com/watch?v=tqTH8mNmRWU) C)
-- Tip: Use mono for jumping fish and trolling. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=PONHigOrArQ) C)
 
 ### Bait and lures
 
 - Bait: Rigged ballyhoo on a planer or downrigger, Live blue runners or bonito slow trolled. Lures: Chrome-head skirted wahoo lures (black/green, blue/white, pink/white, purple/black), Deep-diving plugs, 165-220 mm (Southeast and Keys). ([Florida Sportsman](https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=3CJIeIJvSdc) C)
 - Tip, Jul. NE: July: kings in full swing, net pogies; 87 lb wahoo 15 mi off St. Augustine. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=99072) B)
 - Tip, NE: Bullet bonito and blue runners; cut sabikis to three hooks. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html) B)
+- Tip, SE: Live bait schools; keep baits in tuna tubes. ([Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
 - Tip, NE: Catch bullet bonita over wrecks for live bait. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - Tip, SE: High-speed lures for 12-15 kt, no rigging. ([Bar Jacks](https://www.youtube.com/watch?v=6gG3cg62aFo) C)
-- Tip, SE: Live bait schools; keep baits in tuna tubes. ([Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
 
 ### How to fish it
 
@@ -123,6 +127,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: Zigzag across the depths where bottom structure meets a temperature or color edge, not north and south along one depth. ([Reel](https://www.youtube.com/watch?v=dR1un5tunBs) C)
 - PAN: Slow works too: 6 to 8 knots with four lines, a diving plug on one corner and skirted ballyhoo on the rest. Wire of 175-275 lb on the plug. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-special-slow-trolling-wahoo-for-any-boat/) C)
 - Mar. PAN: In March, check the FADs with plugs on the corners and lure-and-ballyhoo rigs. Keep the boat moving when one hits. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-20-26-2026/) C)
+- Dec-Feb. LA: Diving plugs around the rigs at 7 to 9 knots. High speed hasn't paid off here for one Venice captain. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C; [Sport Fishing](https://www.sportfishingmag.com/?p=44015) C)
+- Feb-Mar. LA: Keep the boat moving when one hits. If another is coming, it's usually within 10 to 15 seconds. ([Louisiana Sportsman](https://www.louisianasportsman.com/?p=44560) C)
 - If it's slow: NE: Marking fish that won't hit lures, with boats all around? Switch to live bait. It took a later Wahoo Shootout winner until mid afternoon, then he caught four or five. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) B)
 - If it's slow: NE: Go back late to where you got bit early. The 2026 Wahoo Shootout winner caught one of 70 lb that way about 4 PM. ([Capt. Kris Nowicki](https://www.youtube.com/watch?v=SSeTn3DDIrM) C)
 - If it's slow: NE: After an hour with no more strikes, a captain out of Mayport moved in to where the water changed by a couple of degrees. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
@@ -132,23 +138,27 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - If it's slow: SE, KEYS: Check for grass: one strand on a plug stops the bites. If it is everywhere, move, or slow-troll live blue runners. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=3CJIeIJvSdc) C)
 - If it's slow: NE: Fast lures not working? Slow to about 8 knots and pull ballyhoo. Be on your best spot for the hour before slack tide. ([Reel](https://www.youtube.com/watch?v=dR1un5tunBs) C)
 - If it's slow: PAN: Got one bite and then nothing for 30 minutes? A Destin-area captain moves on. ([Great Days Outdoors](https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/) C)
+- If it's slow: LA: Jacks on the lines? Leave that rig. ([Sport Fishing](https://www.sportfishingmag.com/?p=44015) C)
+- If it's slow: LA: Nobody home? Try more rigs. One Venice captain checks a bunch before he finds them. ([Louisiana Sportsman](https://www.louisianasportsman.com/?p=74931) C)
 - Tip, Nov. NE: Late fall: high-speed troll skirted lures just inside the ledge. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Jun-Sep. SE: Summer or midday: get baits deep once the sun is up. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B)
-- Tip, NE: 16.5 kn straight line, five lures at 50-250 ft. ([Corey Maire (team Florida Girl)](https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950) C)
-- Tip, NE: Wahoo run in packs: circle back after a hit. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
-- Tip, SE: High-speed troll around 18 knots. ([Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
-- Tip, SE: Label reels with distances; use line markers. ([Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
+- Tip, Jan. LA: Wahoo at the rigs: slow down, high speed has not paid off. ([Capt. Damon McKnight](https://www.sportfishingmag.com/?p=44015) B)
+- Tip, Jan-Feb. TX: Three lines, and never stop the boat. ([Capt. Bryan Cardwell](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/winter-wahoo-smackdown) B)
+- Tip, Dec-Feb. LA: Four diving plugs at 7 to 9 knots. ([Hunter Caballero](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) B)
+- Tip, Feb-Mar. LA: Don't stop for the first wahoo. ([Capt. Tommy Pellegrin](https://www.louisianasportsman.com/?p=44560) B)
 - Steep bottom: the ledge, humps, wrecks and live bottom; a 0.5-3 °F break over structure. First light to about 9 am and the evening; calm days just before a cold front. Wire or cable on high-speed lures and live baits: wahoo cut mono. On big deep-diving plugs Capt. Genoun uses 220 lb mono instead. ([Florida Sportsman](https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=3CJIeIJvSdc) C)
 
 ### Best light, tide and moon
 
 - NE: First light to about 9 a.m., late afternoon to sunset, and an afternoon tide change. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) B)
-- SE: About 6 to 9 a.m. Have lures out before the sun is up. Late afternoon is next best. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) C; [Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
+- SE: About 6 to 9 a.m. Have lures out before the sun is up. Late afternoon is next best. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) C; [Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) B)
 - Nov-Feb. KEYS: Early or late in the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) A)
-- KEYS: Be on the edge before 7 a.m. A captain finds the best of it is over by 9 or 10. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3CJIeIJvSdc) C)
+- KEYS: Be on the edge before 7 a.m. A captain finds the best of it is over by 9 or 10. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3CJIeIJvSdc) B)
 - SW, BIGBEND, PAN: Day or night made little difference on Gulf longlines. Catches were best when the moon was more than three-quarters lit. ([Orbesen 2017](https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf) A)
+- Jan-Feb. TX: The first two hours after sunrise, a Freeport captain says. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/winter-wahoo-smackdown) C)
 - Tip, Jun-Sep. SE: Summer or midday: get baits deep once the sun is up. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B)
 - Tip, Nov-Mar. NE: He likes the back side of a front: the day that starts rough at dawn and calms down later. He says one of his wins came that way. Water and bait matter more to him than the moon. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) C)
+- Tip, Jan-Feb. TX: Wahoo: the first two hours after sunrise. ([Capt. Bryan Cardwell](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/winter-wahoo-smackdown) C)
 - Tip, NE: Got bit? Turn round and go back through the same water. The first three passes through one patch of bait gave three fish, two of them over 70 lb. They also went back late in the day to where the early bites were and caught another big one about 4 PM. ([Capt. Kris Nowicki](https://www.youtube.com/watch?v=SSeTn3DDIrM) C)
 
 ### Bigger fish
@@ -327,7 +337,7 @@ Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-adv
 - 2026-12-18 [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) **(PR open, not live yet)**: Temperature breaks on the ledge boost wahoo there (PR open).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.35 -> 0.4, Jun 0.3 -> 0.5, Jul 0.3 -> 0.5, Aug 0.3 -> 0.5, Sep 0.35 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
-- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.
 
 ## Where the data lives
 

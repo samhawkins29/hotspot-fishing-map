@@ -199,6 +199,27 @@ areas as the map.
   temperature breaks), and the sheet says so.
 - Check: `node dev/fishrank-check.mjs [--sat DIR] [--show mayport --month 12]`.
 
+## Focus on: what else one trip can bring
+
+Samuel (Dec 29, 2026, voice): "We should suggest that to people so they know. Like, hey, I should focus on [this], because I have a chance of catching the
+blackfin and the wahoo." The card sits on top of **Fish to target now** (the first of the five best that is open to keep and has one) and in step 1 of **Plan my trip** (the
+first of your fish that has one, on the trip's date). Code: `js/alsocaught.js`. It changes no score and no order.
+
+- **The odds are counted, not worked out** (`data/also-caught.json`, `tools/also_caught_2026_12/build.py`): of the boats that said they were after this fish in
+  this part of Florida, the share that also caught the other one, kept or let go. Same NOAA dock interviews (MRIP, 2015 to 2025) and same rules as the angler
+  numbers above. A month is pooled with its neighbors; under 30 boats the whole year is used and the card says so; under 30 a year there is no card.
+- **Named:** at least 5% of those boats and at least 3, scoring in reach on that date, in season there (0.4 or more), and a fish people go for (100 boats or more in Florida said they were
+  after it, and 1 or more for every 20 that caught it, which leaves out bait, catfish, bonito and jacks). These cut-offs are our choice. A captain or club
+  tip graded A or B that names both fish for that area and month also puts a fish on the card, as "Captains name it", with the count beside it under See more.
+- **The same way / a stop:** trolled fish on a trolling trip come first; reef fish are under "If you also stop and drop a bait".
+- **Don't count on:** trolled fish that are around but that fewer than 1 in 20 of these boats had. Off Destin that is blackfin on a wahoo trip.
+- **Closed fish** and fish with special terms are never suggested. They are named under See more, as ones you may hook.
+- **How:** a cited line for that area (`data/two-fish.json`, hand-kept, then `python3 -I tools/build_two_fish.py`), else a graded captain tip that names both fish. None: it says no source was found.
+- **How steady:** of 464 pairs named from 2015-2019 at 5% or more, 83% were still 5% or more in 2020-2025. Typical change 4 points; rank match 0.77.
+- **Limits:** whole regions, not spots. It can't say if both fish came from the same water or the same lines. For wahoo everywhere but Southeast Florida and the Keys in winter, the
+  count is for the whole year. **Unknown:** whether blackfin eat at high speed (12 to 18 knots). No source found says so either way; one Southeast crew says 18 knots catches almost nothing but wahoo.
+- Check: `node dev/alsocaught-check.mjs [--show destin --month 12 --fish wahoo]`.
+
 ## Inshore species
 
 **One spot, one score.** For the 16 fish in `data/inshore-rules.json`, bays, rivers and beach water are scored by the inshore rules
@@ -218,9 +239,9 @@ shifted by season, region season and nearest satellite SST (a cold snap switches
 
 Regional inshore keys (`data/inshore-rules.json`, added 2026-12-19 for NE Florida): `season_by_region` (inshore-only season,
 e.g. flounder mostly offshore in Jan-Feb while the offshore layer still shows them), `sst_f_by_region` (inshore comfort band in °F),
-`why_by_region` (card text per habitat), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
+`why_by_region` (card text per habitat; Northeast and, since Dec 29, Panhandle from named captains), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
 `floor` far up the river) and `replace_why` (drop the statewide wording that month). `restricted_areas` (GeoJSON, e.g. Naval Station
-Mayport, 33 CFR 334.500/505) are never scored. Tile patches that fix chart coding (Mayport and Fernandina jetties coded as piers)
+Mayport, 33 CFR 334.500/505, and Coast Guard Station Destin, 334.746) are never scored. Tile patches that fix chart coding (Mayport, Fernandina, Destin and Panama City jetties coded as piers)
 live in `tools/inshore_patches/` and are applied on a full rebuild too. Check NE output with `node dev/jax-inshore.mjs --month 12 --sst 58`.
 
 ### Inshore catches

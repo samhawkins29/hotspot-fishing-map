@@ -12,6 +12,7 @@ import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
 import { loadPremium, buildView } from './rig-premium.js';
 import { bookRigSized } from './tripprep-engine.js';
+import { INLETS, pickedInlet } from './inlets.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **bold** is the only markup allowed in guide text (escaped first, so data can't inject HTML)
@@ -74,8 +75,13 @@ function bookRigHTML(r0) {
 
 function savedPicks() { try { return JSON.parse(localStorage.getItem(PICK_KEY)) || {}; } catch { return {}; } }
 function savePick(key, val) { try { const p = savedPicks(); p[key] = val; localStorage.setItem(PICK_KEY, JSON.stringify(p)); } catch { /* storage blocked */ } }
-/** Default pick: what the person chose last, else the trip prep area, else the first option. */
+/** Default pick: for a port, where the trip leaves from. Else what the person chose last, the trip prep area, or the first option. */
 function defaultPick(key, options) {
+  if (key === 'port') {
+    const from = pickedInlet()?.id;
+    const o = from && options.find((x) => x.near?.includes(from));
+    if (o) return o.id;
+  }
   const p = savedPicks()[key];
   if (p && options.some((o) => o.id === p)) return p;
   if (key === 'region') {
@@ -83,6 +89,9 @@ function defaultPick(key, options) {
   }
   return options[0]?.id;
 }
+
+/** A fish id as a name: 'greater_amberjack' to 'Greater amberjack'. */
+const ruleName = (id) => { const n = id.replace(/_/g, ' '); return n[0].toUpperCase() + n.slice(1); };
 
 /** Render guide blocks to HTML. ctx = { guide, tackle } */
 export function blocksHTML(blocks, ctx) {
@@ -118,7 +127,7 @@ function blockHTML(b, ctx) {
       return r ? bookRigHTML(r) : '';
     }).join('');
   }
-  if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => rulesBlock(id, ctx.picks?.region ?? defaultPick('region', REGIONS))).join('')}</div>`;
+  if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => `<h4>${esc(ruleName(id))}</h4>${rulesBlock(id, b.region ?? ctx.picks?.region ?? defaultPick('region', REGIONS))}`).join('')}</div>`;
   if (b.pick) h += pickHTML(b.pick, ctx);
   if (b.guide && (!ctx.index || ctx.index.has(b.guide.id))) h += `<p><button type="button" class="gd-link" data-gd-open="${esc(b.guide.id)}">${txt(b.guide.label || 'Open guide')} ›</button></p>`;
   h += srcHTML(b.src, ctx);
@@ -126,10 +135,12 @@ function blockHTML(b, ctx) {
 }
 function pickHTML(pk, ctx) {
   const key = pk.key || 'pick';
-  const cur = ctx.picks?.[key] ?? defaultPick(key, pk.options);
-  const opt = pk.options.find((o) => o.id === cur) || pk.options[0];
+  // a port shows up once one of its inlets is on our map (Alabama to Texas are written and waiting)
+  const options = key === 'port' ? pk.options.filter((o) => !o.near || o.near.some((n) => INLETS.some((i) => i.id === n))) : pk.options;
+  const cur = ctx.picks?.[key] ?? defaultPick(key, options);
+  const opt = options.find((o) => o.id === cur) || options[0];
   return `<div class="gd-pick"><label class="gd-pick-lbl">${txt(pk.label)}
-      <select class="gd-select" data-gd-pick="${esc(key)}">${pk.options.map((o) => `<option value="${esc(o.id)}"${o.id === opt?.id ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>
+      <select class="gd-select" data-gd-pick="${esc(key)}">${options.map((o) => `<option value="${esc(o.id)}"${o.id === opt?.id ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>
     <div class="gd-pick-body">${opt ? blocksHTML(opt.blocks, ctx) : ''}</div></div>`;
 }
 

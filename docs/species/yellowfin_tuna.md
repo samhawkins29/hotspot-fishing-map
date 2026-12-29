@@ -18,6 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 600-6000 ft, found in 300-25000 ft; ECF best in 2000-6000 ft, found in 1000-25000 ft; PAN best in 2000-9000 ft, found in 1000-25000 ft; SW best in 2500-11000 ft, found in 1500-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A; [Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Tip, Dec. AL: December yellowfin: big ones 250 to 300 ft down. ([Capt. King Marchand](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 
 ### Water temperature
 
@@ -35,6 +36,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Nov. SW: Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - all year. PAN: Here all year past 2,000 ft. Longline boats had one on 9 of 10 sets there in January and February, and on 1 or 2 of 10 inside 1,500 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Nov. PAN: Some years they also come within sight of the beach. In November 2026 a boat near Pensacola got one of about 117 lb in under 50 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Tip, Dec-Feb. LA: Winter yellowfin: 80 miles out, or behind a shrimp boat. ([Capt. Trey Wanko](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
+- Tip, Dec. PAN: December tuna: flying fish and bonita matter more than perfect blue water. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) C)
 - **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year; SW Dec-Jul.
 
 ### Spawning
@@ -63,6 +66,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Deep water off the shelf. In the Gulf they are widely spread and hard to predict from the surface. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
 - Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
 - PAN: The deep rigs: Petronius, Marlin, Ram Powell and Horn Mountain are the closest. They are 70 to 95 nautical miles from Pensacola Pass, farther from Destin. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A; [NOAA](https://encdirect.noaa.gov/) A)
+- Jan. LA: 15 to 30 miles south of South Pass in 200-400 ft, sometimes out to 1,000 ft. Look for bait balls. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C)
+- May-Jun. LA: A strong rip with a hard color change and no sargassum. One captain found big fish on one in 210 ft. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=50897) C)
+- LA: Up-current of a floating rig, from 100 yards to a mile off. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C)
+- Dec. AL: The 80-100 lb fish were 250-300 ft down under smaller ones, over 1,200-1,300 ft of water. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
+- Oct. MS: Behind shrimp boats in 200-400 ft. Bonito come up first, then blackfin, then yellowfin. ([Mississippi Sportsman](https://mississippisportsman.com/fishing/pompano-cobia-tuna-show-up/) C)
 - PAN: Go deep. Of about 110 yellowfin tagged off the Panhandle with a good position, only 5 were inside 1,000 ft. Half were past 3,600 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - PAN: Look for warm eddies past about 3,300 ft. That is where Mexican longline boats in the Gulf caught most yellowfin, and a computer model favors the same kind of water in the northern Gulf. ([Ramirez-Mendoza 2024](https://consensus.app/papers/details/w:1e7a85bb-1676-46ff-b954-0d0a487eca07/) A)
 
@@ -75,19 +83,32 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- Tip, May-Jun. LA: Big hardtails on the rips, hooked through the lips. ([Capt. Peace Marvel](https://www.saltwatersportsman.com/?p=50897) C)
+- Tip, Nov-Feb. TX: Dip flyingfish at the rig for bait. ([Capt. Ken Doxie](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
+- Tip, LA: Cut chunks a yellowfin can eat in one bite. ([Capt. Rimmer Covington](https://www.saltwatersportsman.com/?p=54521) C)
 - Tip, Nov-Dec. PAN: Late fall yellowfin at the rigs: live hardtail, poppers and soft plastics. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 
 ### How to fish it
 
 - PAN: Mark them first. At 180 ft or higher, throw live bait to bring them up, a captain says. At 250 to 300 ft they hardly move. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Nov-Feb. PAN: A live hardtail, a topwater popper or a soft plastic at the rigs. A Destin captain got four of 60 to 100 lb this way in late November. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- May-Jun. LA: On the rips: 10-14 inch hardtails hooked through the lips, bumped along in and out of gear. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=50897) C)
+- AL: Four or five live hardtails at different depths. If they feed but ignore heavy leader, drop to 40 or 50 lb or fly a kite. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/kite-fishing/) C)
+- Nov-Feb. TX: Flyingfish scooped at the boat's lights with a long dip net are the best bait. Bring blue runners too. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
 - If it's slow: PAN: Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- If it's slow: AL: Feeding behind the boat but not eating? Go to 40 or 50 lb leader or fly a kite. They may turn on later in the day. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
+- Tip, Oct. MS: Read the order behind a shrimp boat. ([Capt. Scott Sullivan](https://mississippisportsman.com/fishing/pompano-cobia-tuna-show-up/) B)
+- Tip, Jul. AL: Four or five live hardtails at different depths. ([Capt. King Marchand](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
+- Tip, May-Jun. LA: Bump-troll live baits: in and out of gear. ([Capt. Peace Marvel](https://www.saltwatersportsman.com/?p=50897) C)
+- Tip, Dec. AL: Move the boat ahead after the live baits go out. ([Capt. King Marchand](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
+- Tip, LA: Catch 50 hardtails before you fish. ([Capt. Wade Wells](https://www.sportfishingmag.com/?p=45826) C)
 - Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### Best light, tide and moon
 
 - Daylight. It hunts by sight near the surface. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
 - PAN: The last hour before dark: a captain went back then and the bite was on. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Nov-Feb. TX: At the deep rigs: dark to 10 pm, then better from 4 am to first light, under the platform's lights. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
 - PAN: After dark keep baits in the top 330 ft: tagged Gulf yellowfin spent nearly all night there. By day they were deeper about a tenth of the time. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 
 ### Bigger fish
@@ -243,7 +264,7 @@ NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak non
 - 2026-12-25 [#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136) **(PR open, not live yet)**: ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW now shown as Uncommon here, Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Apr 0.3 -> 0.4, May 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.5, Sep 0.3 -> 0.5, Oct 0.3 -> 0.5, Nov 0.3 -> 0.5, Dec 0.3 -> 0.5, depth 1500-25000 ft, best 2500-11000. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
-- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle: season 0.3-0.6 -> 0.65 in every month, depth best from 2,000 ft (from 1,000), surface water best from 68°F, up to +10% beside deep rigs, and the area now reaches west to the rigs (more_boxes). Why: longline sets 1999-2005, held back: a yellowfin on 74% of sets in colored water in December to February against 7% in blank water. Turns back the December 18 cut (0.6 -> 0.3), which was made because the color covered so much deep Gulf.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: season 0.3-0.6 -> 0.65 in every month, depth best from 2,000 ft (from 1,000), surface water best from 68°F, up to +10% beside deep rigs, and the area now reaches west to the rigs (more_boxes). Why: longline sets 1999-2005, held back: a yellowfin on 74% of sets in colored water in December to February against 7% in blank water. Turns back the December 18 cut (0.6 -> 0.3), which was made because the color covered so much deep Gulf.
 
 ## Where the data lives
 

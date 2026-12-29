@@ -88,6 +88,13 @@ SPECIES = {
     'rock_hind': {'page': 'groupers', 'match': r'rock hind', 'noaa': {'atlantic': ['Shallow Water Grouper']}},
     'snowy_grouper': {'page': 'groupers', 'match': r'\|\s*snowy\s*\|', 'noaa': {'atlantic': ['Snowy Grouper'], 'gulf': ['Deep water grouper']}},
     'yellowedge_grouper': {'page': 'groupers', 'match': r'yellowedge', 'noaa': {'gulf': ['Deep water grouper']}},
+    # groupers with rules but no hot spots of their own: the grouper guide shows them (data/guides/grouper.json)
+    'warsaw_grouper': {'page': 'groupers', 'match': r'warsaw', 'noaa': {'gulf': ['Deep water grouper']}},
+    'speckled_hind': {'page': 'groupers', 'match': r'speckled hind', 'noaa': {'gulf': ['Deep water grouper']}, 'words': ['kitty mitchell']},
+    'misty_grouper': {'page': 'groupers', 'match': r'misty'},
+    'yellowmouth_grouper': {'page': 'groupers', 'match': r'yellowmouth', 'noaa': {'atlantic': ['Shallow Water Grouper'], 'gulf': ['Shallow-water grouper']}},
+    'coney': {'page': 'groupers', 'match': r'coney', 'noaa': {'atlantic': ['Shallow Water Grouper']}},
+    'nassau_grouper': {'page': 'groupers', 'match': r'nassau', 'prohibited': True},
     'goliath_grouper': {'page': 'goliath', 'match': r'goliath harvest program', 'noaa': {'gulf': ['Goliath Grouper']}, 'federal_closed': True,
                         'terms': {'atlantic': ['Only with an FWC goliath permit and tag, won in a yearly lottery. Everyone else must release goliath right away.', FWC_BASE + 'goliath/'],
                                   'gulf': ['Only with an FWC goliath permit and tag, won in a yearly lottery. Everyone else must release goliath right away.', FWC_BASE + 'goliath/']},
@@ -177,6 +184,39 @@ HMS_CURATED = {
     'shark_bonnethead': {'size': 'None', 'bag': '1 per person per trip (federal)'},
     'shark_hammerhead': {'size': '78" fork length', 'bag': '1 per vessel per trip, and then no tunas, billfish or swordfish may be kept (federal). Florida state waters: harvest prohibited.'},
     'shark_mako': {'size': '', 'bag': 'Retention prohibited: shortfin mako must be released (federal)'},
+}
+
+# Shared federal bag limits that FWC's fish pages leave out or have not caught up with. They only matter for adding up what a crew
+# may keep ("Your box" in Plan my trip, js/box-limits.js), and only ever make a total smaller. Typed in by hand from the pages below,
+# like the HMS limits. The job already reports every change to 50 CFR part 622: read these again when it does.
+#   per: fish per person per day, all of `fish` together. each: the most of any one of them.
+FEDERAL_BAG = {
+    '_checked': '2026-12-29',
+    'atlantic': [
+        {'id': 'scamp', 'name': 'scamp and yellowmouth grouper', 'per': 1, 'fish': ['scamp'],
+         'label': 'NOAA bulletin FB26-031', 'url': 'https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-management-scamp-and-yellowmouth-grouper-south'},
+        {'id': 'sg20', 'name': 'triggerfish, grunts, porgies, spadefish and jacks', 'per': 20, 'each': 10,
+         'fish': ['whitebone_porgy', 'jolthead_porgy', 'knobbed_porgy', 'gray_triggerfish', 'bar_jack', 'almaco_jack', 'banded_rudderfish', 'white_grunt', 'margate', 'atlantic_spadefish'],
+         'label': 'NOAA bulletin FB20-015', 'url': 'https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-recreational-regulations-snapper-grouper-species'},
+    ],
+    'gulf': [
+        {'id': 'reef', 'name': 'other reef fish', 'per': 20, 'fish': ['vermilion_snapper', 'lane_snapper', 'gray_triggerfish', 'almaco_jack', 'golden_tilefish', 'blueline_tilefish'],
+         'label': '50 CFR 622.38(b)(5)', 'url': 'https://www.law.cornell.edu/cfr/text/50/622.38'},
+    ],
+}
+
+# One FWC limit shared by several fish; the number is the fish's own on FWC's page (read 2026-12-29)
+STATE_BAG = [
+    {'id': 'flounder', 'name': 'flounder', 'fish': ['southern_flounder', 'gulf_flounder'], 'label': 'Rule 68B-48.004', 'url': 'https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68B-48-004'},
+    {'id': 'shark', 'name': 'sharks', 'fish': ['blacktip_shark', 'spinner_shark', 'bull_shark', 'atlantic_sharpnose_shark', 'bonnethead', 'nurse_shark'], 'label': 'FWC sharks page', 'url': FWC_BASE + 'sharks/'},
+]
+
+# Fish that need the free State Reef Fish Angler sign-up on a private boat (FWC's page, read 2026-12-29)
+REEF_ANGLER = {
+    'fish': ['mutton_snapper', 'yellowtail_snapper', 'hogfish', 'red_snapper', 'vermilion_snapper', 'gag', 'red_grouper', 'black_grouper', 'greater_amberjack',
+             'banded_rudderfish', 'almaco_jack', 'gray_triggerfish'],
+    'text': 'Each angler 16 or older on a private boat needs the free State Reef Fish Angler sign-up for these reef fish, with a few exceptions.',
+    'url': FWC_BASE + 'state-reef-fish-survey/', 'checked': '2026-12-29',
 }
 
 # App region -> FWC coast and the FWC management region names to try first (redfish, snook, trout pages)

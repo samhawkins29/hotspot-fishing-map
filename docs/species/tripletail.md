@@ -35,8 +35,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - May-Sep. PAN: Nearly all are caught now. Bay anglers got them on 7 of 1,000 trips in these months and almost none in the others. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Tip, SW: Switch to markers for tripletail. ([Randall Shaw](https://www.youtube.com/watch?v=EmtPHCmeaQU) C)
+- Apr-Oct. MS: Inshore from April, once the water is 70°F, until the first strong cold front. One captain likes July best. ([Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C; [Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- Tip, Oct. AL: Calm water brings tripletail up. ([Capt. Richard Rutland](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
+- Tip, SW: Switch to markers for tripletail. ([Randall Shaw](https://www.youtube.com/watch?v=EmtPHCmeaQU) C)
+- Tip, Sep. MS: Check every channel buoy for tripletail. ([Capt. Kenny Bellais](https://www.ms-sportsman.com/fishing/inshore-fishing/mississippis-gulf-coast/) C)
 - Tip, Dec-Feb. ECF: Canaveral tripletail in winter, on white shrimp. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Tip, Dec-Feb. ECF: Bight tripletail Dec-Feb at 68-70 F; hits at 6-12 ft. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 - Tip, Mar-Jun, Oct, Dec. SW: Sarasota tripletail: March to June, October and December. ([Capt. Rick Grassett](https://www.visitsarasota.com/article/monthly-fishing-reports-sarasota-area) C)
@@ -66,6 +69,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Anything floating: buoys, channel markers and debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - A captain picks the buoys with the most growth and bait. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Apr-Oct. PAN: Around Apalachicola Bay: buoys, bridge pilings and crab trap floats. Come in quietly from upwind. ([Sport Fishing](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
+- Jul, Oct. AL: Tide lines with logs, sticks and grass, on calm water. Run with the sun behind you. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-3-9-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
+- May-Oct. MS: Buoys, channel markers and floating debris. In hard current, behind the piling. ([Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C)
 
 ## How to catch it
 
@@ -86,8 +91,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Oct. SW: Live shrimp or a plastic shrimp under a cork, by crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - ECF: Drop live shrimp by buoys that hold bait. The dirtier the buoy, the better. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - SE: Drop a small bait right in front of one by floating debris and set the hook hard. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- MS: Stop 20 to 25 yards down-current and flip a big shrimp under a cork past the fish. ([Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C)
 - If it's slow: SW: Buoys near the beach get fished hard. Try the ones farther out. ([Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) B)
 - If it's slow: ECF: It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
+- If it's slow: AL: Won't commit? Slide the cork so the bait swims a little deeper. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/) C)
+- Tip, Apr-Oct. PAN: Tripletail around Apalachicola Bay: check buoys and trap floats, April to October. ([John N. Felsher, Sport Fishing magazine](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
 - Tip, ECF: Put the bait right in a tripletail's face. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Tip, Dec-Feb. ECF: Two laps per buoy; reel 3 ft, pause, tap. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 - Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
@@ -95,6 +103,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - NE: They ride the tide: every tagged fish in a Georgia sound went up the river on the flood and back to the sound on the ebb. ([Streich 2013](https://doi.org/10.1080/19425120.2013.829144) C)
+- Tip, May-Oct. MS: Hot, flat calm and no tide: tripletail weather. ([Capt. Sonny Schindler](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) B)
 
 ### Bigger fish
 
