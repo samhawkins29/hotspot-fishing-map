@@ -70,6 +70,7 @@ import { loadBoat, check as checkRange } from './boat.js';
 import { setLongTrip } from './dayplan.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
+import { initBoatHelp } from './boathelp.js';
 import { initRigs } from './rigs.js';
 import { initCards } from './cards.js';
 import { initMapTabs } from './map-tabs.js';
@@ -1408,6 +1409,12 @@ const tripPrep = initTripPrep({
 // Guides (Plan > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
 // Download this area (Plan) + the offline pack saved in the background + the Offline badge (js/offline.js)
+// Boat trouble (Tools): engine and boat repair steps, calling for help, kit and upkeep (docs/BOAT-HELP.md)
+const boatHelp = initBoatHelp({
+  getMyPosition: () => myPosition, gpsOn: () => watchId !== null, gpsStart: () => { if (watchId === null) $('#btn-gps').click(); },
+  onFix: (fn) => { fixListeners.add(fn); return () => fixListeners.delete(fn); },
+});
+$('#tm-trouble')?.addEventListener('click', () => openTrip(boatHelp));
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, isOpening: () => opening, sharpRefresh: () => sharpChart?.refresh(), sharpFiles: (box) => (showsSharp() ? sharpChart.files(box) : null), beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
@@ -1437,7 +1444,7 @@ const leaving = initLeaving({
   backTo: { 'trip-sheet': () => openTrip({ open: () => tripPrep.open({ tab: tripPrep.tab }) }), 'fishrank-sheet': () => openTrip(fishRank), 'ramps-sheet': () => $('#tm-ramps').click(), 'route-card': () => route?.unfold() },
 });
 function openPier(id) { openTrip({ open: () => piers.open(id) }); }
-tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, offline, install, leaving];
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, boatHelp, offline, install, leaving];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
   backToTrip = false;
@@ -1712,6 +1719,7 @@ initCards({
     shut('piers-sheet', () => piers.close());
     shut('rigs-sheet', () => rigs.close());
     shut('guides-sheet', () => guides.close());
+    shut('boathelp-sheet', () => boatHelp.close());
     shut('today-sheet', () => onWater?.today?.close());
     shut('anchor-sheet', () => onWater?.mob?.close());
     shut('checklist-sheet', () => checklist.close());

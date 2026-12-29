@@ -102,6 +102,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 ### On the water
 
+- `js/boathelp.js`: Boat trouble (fixes step by step, calling for help, kit, upkeep)
 - `js/onwater.js`: ties the on-the-water tools together
 - `js/today.js`: Weather and tides, your boat, and the daily line
 - `js/forecast.js`: reads the marine forecast and makes the go / no-go call
@@ -157,6 +158,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `css/route.css`: trolling route card
 - `css/satellite.css`: satellite label, legend and dates
 - `css/tripprep.css`: Plan my trip
+- `css/boathelp.css`: Boat trouble
 - `css/trip.css`: boat checklist and float plan
 - `css/longtrip.css`: Long trip
 - `css/piers.css`: Fishing piers
@@ -194,6 +196,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/fish-waters.json`: built, bay and beach fish not scored past state waters, by area, and why
 - `data/reef-fill.json`: built, points on mapped reef
 - `data/angler-odds.json`: built, how often boats after a fish caught one
+- `data/boat-help.json`: Boat trouble: every step, boat, engine, kit item and source
 - `data/also-caught.json`: built, what else those boats caught
 - `data/two-fish.json`: one way of fishing for more than one fish, every line sourced
 - `data/most-wanted.json`: built, which fish boats go for in each part of Florida and how many they keep
