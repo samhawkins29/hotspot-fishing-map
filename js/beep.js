@@ -1,5 +1,6 @@
 // Loud short beeps (WebAudio) and a buzz (Vibration API) for the arrival, man overboard and anchor alarms.
-// Browsers only allow sound after a tap, so the first tap on the page unlocks it.
+// Browsers only allow sound after a tap, so any tap on the page unlocks it. Opened again, nothing sounds until then:
+// soundBlocked() lets an alarm say so.
 let ctx = null;
 function audio() {
   if (!ctx) {
@@ -7,10 +8,13 @@ function audio() {
     if (!AC) return null;
     try { ctx = new AC(); } catch { return null; }
   }
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  if (ctx.state !== 'running') ctx.resume().catch(() => {}); // also after a phone call took the sound away
   return ctx;
 }
-if (typeof document !== 'undefined') document.addEventListener('pointerdown', () => audio(), { once: true, capture: true });
+// a finger counts as a tap for the browser when it lifts, a mouse when it goes down
+if (typeof document !== 'undefined') for (const ev of ['pointerdown', 'pointerup', 'keydown']) document.addEventListener(ev, () => audio(), { capture: true, passive: true });
+/** Would a beep stay silent now, because nobody has touched the screen since the app opened? */
+export function soundBlocked() { const a = audio(); return !!a && a.state !== 'running'; }
 
 /** n beeps of `ms` at `hz`, and a matching buzz. */
 export function beep({ n = 3, hz = 1760, ms = 180, gap = 120 } = {}) {

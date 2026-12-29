@@ -75,6 +75,7 @@ Run when: the rules job, closed seasons or anything that says open or closed.
 | Check | What it proves |
 |---|---|
 | `dev/closed-seasons-check.mjs` | The closed-season note on the fish card. |
+| `dev/state-rules-check.mjs` | Off Alabama to Texas: whose rules count at a spot (state, federal or on the line; where you land), red snapper past Alabama, changed pages, nothing from there in Florida. |
 | `dev/season-dates-check.mjs` | Open or closed on any date, and the right FWC region for a point. |
 | `dev/season-reader-check.py` | FWC season text is read right on any date (if `tools/fishrules_season.py` changed). |
 | `tools/test_fishrules_season.py` | Reads "open" or "closed" out of season text. |
@@ -105,6 +106,7 @@ Run when: weather, Go To, man overboard, tides, spots, catch log, trolling route
 | Check | What it proves |
 |---|---|
 | `dev/onwater-check.mjs` | Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm. |
+| `dev/safety-check.mjs` | Leaving from Destin with the map still on Mayport: Can I keep it? uses Gulf rules, the float plan names Destin and Central time, and a reopened anchor alarm says it has no sound yet. **Browser.** |
 | `dev/boat-call-check.mjs` | Your boat on Weather and tides: typed in, bad numbers refused, kept, the call follows it, also in Plan my trip. **Browser.** |
 | `dev/notes-check.mjs` | Moon dates, buoy reading and tide stage on the tap cards. |
 | `dev/tides-check.mjs` | Tide table, solunar and moon times against an astronomy library. **Browser.** |
