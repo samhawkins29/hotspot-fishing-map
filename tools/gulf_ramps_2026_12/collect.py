@@ -6,8 +6,8 @@
 RAW_DIR: the downloads are kept there. WATER_REPO: a checkout that has data/water and data/west/water (docs/WEST.md).
 Needs numpy, pillow, scipy, scikit-image. About a minute. Fishing aid only, not for navigation: the map knows no bridge heights and no channel depths.
 
-Texas and Alabama ramps: the states' own lists. Names for Texas, and everything for Mississippi and Louisiana: NOAA's
-"US Recreational Facilities" service. Contact names and phone numbers in it are not kept.
+Texas and Alabama ramps: the states' own lists. Mississippi and Louisiana ramps: NOAA's
+site register (run register.py first). Marinas, and names for Texas ramps: NOAA's "US Recreational Facilities" service. Contact names and phone numbers in it are not kept.
 A ramp or marina is kept when it reaches a usable pass within MAX_NM by water, which also leaves the freshwater ones out.
 """
 import json, math, os, re, sys, urllib.parse, urllib.request
@@ -21,10 +21,10 @@ import build_ramps as B  # noqa: E402
 
 NOAA = 'https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/US_Recreational_Facilities/FeatureServer/{}'
 TPWD = 'https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer/0'
-LAYERS = {'AL_marinas': 1, 'LA_marinas': 5, 'LA_ramps': 6, 'MS_marinas': 7, 'MS_ramps': 8, 'TX_marinas': 9, 'TX_names': 10}
+LAYERS = {'AL_marinas': 1, 'LA_marinas': 5, 'MS_marinas': 7, 'TX_marinas': 9, 'TX_names': 10}
 MAX_NM, MAX_OUT, EXTRA_NM = 40.0, 3, 25.0   # as in tools/build_launches.py
 SAME_M = 150
-YEAR = {'AL': '2023', 'MS': 'about 2005', 'LA': None, 'TX': '2025'}
+YEAR = {'AL': '2023', 'TX': '2025'}
 
 
 def get(url, path):
@@ -56,11 +56,9 @@ def places(raw):
         out.append({'kind': kind, 'state': st, 'name': name, 'lat': round(f['geometry']['y'], 5), 'lon': round(f['geometry']['x'], 5), 'src': src, **{k: v for k, v in more.items() if v is not None}})
     for r in json.load(open(os.path.join(HERE, 'alabama.json')))['ramps']:
         if not r['kayak_only']: out.append({'kind': 'ramp', 'src': 'adcnr', 'year': YEAR['AL'], **{k: v for k, v in r.items() if v is not None and k not in ('kayak_only',)}})
-    for f in L['MS_ramps']: add('ramp', 'MS', tidy(f['attributes']['name']), f, 'noaa_rec', year=YEAR['MS'], city=tidy(f['attributes']['city']))
-    for f in L['LA_ramps']:
-        a = f['attributes']
-        add('ramp', 'LA', None, f, 'noaa_rec', year=str(a['date'])[:4], parish=tidy(a['parish']), water=tidy(a['waterway']), where=tidy(a['descriptio']), note=tidy(a['comment']),
-            lights={'Public Lighting': True, 'None Available': False}.get(a['lighting']), semi_private=a['usetype'] == 'Semi-Private' or None)
+    # Mississippi and Louisiana: NOAA's current site register (register.py), active sites only. About half the ramps on the older lists are not near one.
+    for r in json.load(open(os.path.join(HERE, 'ramps_register.json')))['places']:
+        if r['state'] in ('MS', 'LA'): out.append({'kind': 'ramp', 'src': 'noaa_register', 'year': '2026', **{k: v for k, v in r.items() if k != 'id' and v is not None}})
     names = [((f['geometry']['y'], f['geometry']['x']), tidy(f['attributes']['name'])) for f in L['TX_names']]
     for f in get(TPWD, os.path.join(raw, 'TX_ramps.json')):
         at = (f['geometry']['y'], f['geometry']['x'])
@@ -117,7 +115,8 @@ def main():
     json.dump({'built': '2026-12-29', 'sources': {
         'adcnr': 'Alabama Department of Conservation and Natural Resources, Coastal Alabama Boating Access (Feb 2023)',
         'tpwd': 'Texas Parks and Wildlife, public boat ramps (last edited July 2025); names from NOAA',
-        'noaa_rec': 'NOAA, US Recreational Facilities (loaded 2023; Louisiana ramps visited 1999 to 2002, Mississippi from an older state list)'}, 'places': done},
+        'noaa_rec': 'NOAA, US Recreational Facilities (loaded 2023, visited years earlier): marinas only',
+        'noaa_register': 'NOAA Fisheries, MRIP Public Fishing Access Site Register, read Dec 29, 2026'}, 'places': done},
         open(os.path.join(HERE, 'launches.json'), 'w'), indent=0, ensure_ascii=False)
     n = {}
     for x in done: n[x['kind'], x['state']] = n.get((x['kind'], x['state']), 0) + 1

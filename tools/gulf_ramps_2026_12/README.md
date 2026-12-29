@@ -6,11 +6,16 @@ Not in the app yet. West of 88.5 W they need the western shoreline map (`docs/WE
 |---|---|
 | `passes.json` | 27 passes: a point outside each mouth on water our depth map reads as deep enough, with NOAA Coast Pilot 5's own warning. `use: false` = not to be offered |
 | `alabama.py`, `alabama.json` | 35 Alabama ramps from the state's list (Feb 2023): lanes, parking, dock, lights, fee |
-| `collect.py`, `launches.json` | 470 ramps and marinas in the four states, with the run by water to up to three passes |
+| `register.py`, `shore.json`, `ramps_register.json` | NOAA's current register of public fishing sites (Alabama, Mississippi, Louisiana): places to fish from shore, and ramps with lanes, trailer spaces, fee, lights |
+| `collect.py`, `launches.json` | 412 ramps and marinas in the four states, with the run by water to up to three passes |
 
 ## What to know
 
-- **Louisiana's ramps were visited in 1999 to 2002**, before Katrina, Rita, Laura and Ida. Mississippi's list is older than Katrina in part. Say the year on the card and call before you go. Never call one open.
+- **Mississippi and Louisiana ramps** come from NOAA's register, active sites only. NOAA's older lists (Louisiana visited 1999 to 2002, before Katrina) are not used for ramps: only about half of theirs are near an active site.
+- The marinas do come from those older lists. Say so on the card, and call first.
+- "Active" means NOAA's interviewers still work there. It is not proof that it is open today. A storm can close one overnight.
+- Places marked `rough` have a position good to about half a mile only.
+- **Texas piers: gap.** The register leaves Texas out, and the state's guide (txcoasts.com) did not load from here on Dec 29, 2026. Mississippi's own map (gis.dmr.ms.gov) didn't either.
 - Texas is the state's list, last edited July 2025. It gives a place and the water, not lanes or parking.
 - NOAA's list has contact names and phone numbers. They are left out on purpose.
 - Fresh water drops out by itself: a place is kept when a pass is within 40 nm by water.
