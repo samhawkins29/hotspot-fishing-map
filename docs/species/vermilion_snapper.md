@@ -240,6 +240,7 @@ NE: peak Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 mont
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.53 -> 0.62; East-central 0.55 -> 0.66; Southeast 0.65 -> 0.79. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.55; SW Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187) **(PR open, not live yet)**: 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
 
 ## Where the data lives
 
