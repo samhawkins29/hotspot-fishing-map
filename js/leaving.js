@@ -21,12 +21,14 @@ let job = null, lists = null;
 export function loadPlaces() {
   const get = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
   return (job ||= Promise.all([get('data/ramps.json'), get('data/launches.json')]).then(([r, l]) => (lists = {
-    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small })),
+    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, shut: x.closedUntil > new Date().toLocaleDateString('en-CA') ? x.closedUntil : null, note: x.note2 })),
     marina: l.marinas.map((x) => ({ kind: 'marina', ...x })),
     inlet: INLETS.map((i) => ({ kind: 'inlet', id: i.id, name: i.name, lat: i.lat, lon: i.lon })),
     caution: l.caution,
   })).catch((e) => { job = null; throw e; }));
 }
+/** "Closed until about March 2027" for a ramp shut for work. */
+const shutText = (day) => `Closed until about ${new Date(`${day}T12:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`;
 /** A ramp or marina as the app keeps it, going out of its nearest inlet or the one named. */
 export function asPlace(x, inlet = null) {
   const [id, nm] = x.out.find((o) => o[0] === inlet) || x.out[0];
@@ -75,7 +77,7 @@ export function initLeaving({ map, getMe = () => null, openSheet, backTo = {}, o
   }
   function row(x) {
     const o = x.out?.[0], on = same(x, now());
-    const bits = [query && KIND_NAME[x.kind], x.city, o && `${nmText(o[1])} to ${inletOf(o[0]).exit ? 'open water, ' : ''}${shortInlet(inletOf(o[0]))}`, x.gas && 'gas', x.private && 'private', x.small && 'small boats'].filter(Boolean);
+    const bits = [x.shut && shutText(x.shut), query && KIND_NAME[x.kind], x.city, o && `${nmText(o[1])} to ${inletOf(o[0]).exit ? 'open water, ' : ''}${shortInlet(inletOf(o[0]))}`, x.gas && 'gas', x.private && 'private', x.small && 'small boats'].filter(Boolean);
     return `<li><button type="button" class="lv-row${on ? ' on' : ''}" data-lv="${esc(`${x.kind}|${x.id}`)}" aria-pressed="${on}"><b>${esc(x.name)}</b>${bits.length ? `<small>${esc(bits.join(' · '))}</small>` : ''}</button></li>`;
   }
   function nowHTML() {
@@ -85,6 +87,7 @@ export function initLeaving({ map, getMe = () => null, openSheet, backTo = {}, o
     const i = inletOf(p.inlet || p.id);
     return `<div class="lv-now"><b>${esc(p.name)}</b>${p.kind === 'inlet' ? '' : `<span>${esc(nmText(p.nm))} by water to ${i.exit ? 'open water off ' : ''}${esc(shortInlet(i))}</span>`}
       ${x?.out?.length > 1 ? `<div class="rp-fishes" role="group" aria-label="Which inlet do you go out of?"><span>Going out:</span>${x.out.map(([id, nm]) => `<button type="button" class="rp-fish${id === p.inlet ? ' on' : ''}" data-lv-out="${id}" aria-pressed="${id === p.inlet}">${esc(shortInlet(inletOf(id)))}, ${esc(nmText(nm))}</button>`).join('')}</div>` : ''}
+      ${x?.shut ? `<p class="warn">${esc(`${shutText(x.shut)}. ${x.note || 'Call before you go.'}`)}</p>` : ''}
       ${warn ? `<p class="warn">${esc(warn)}</p>` : ''}</div>`;
   }
   function listHTML() {
