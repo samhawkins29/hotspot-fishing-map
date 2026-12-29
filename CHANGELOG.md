@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Live bait, port by port: where people catch it and how (PRNUM)
+
+- **What:** Plan > Guides > Live bait has a new part, "Catching bait, port by port". Pick one of 26 ports from Fernandina to Pensacola and see which bait people catch there, with a cast net, sabiki or trap, where, and what
+  to look for. It opens on the port you leave from. A table below sums up how each bait is usually caught. Where we found nothing solid, it says so.
+- **Fixed:** the cast net part said to chum for threadfins. A Tampa Bay captain says chum draws them only when whitebait are mixed in, so it now says guides disagree.
+- **Why:** Samuel (Dec 29, voice) asked for a forum check of where people catch live bait at ports and inlets around Florida, how, and what they look for.
+- **Tested:** about 90 pages opened, and the key spots, depths and net sizes at 18 ports read a second time. The guide check, and the guide in Chrome at phone, large text, upright and sideways tablet size. No score changed.
+  Not tested: a real tablet, or whether bait is at these spots today. Some advice is ten or more years old. Steinhatchee to Carrabelle is nearly empty: the good local forum could not be used. Notes: `tools/port_bait_2026_12/README.md`.
+
 ### Destin captains, shops and tournament winners: 164 new tips for the Panhandle ([#189](https://github.com/samhawkins29/hotspot-fishing-map/pull/189))
 
 - **What:** in Plan my trip, fish picked at Destin now come with advice from people who fish there: sheepshead and trout in the bays, redfish on the docks and in the surf, pompano, Spanish mackerel, cobia, red snapper, kings, mahi, wahoo and billfish.

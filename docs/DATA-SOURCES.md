@@ -115,6 +115,8 @@ copyrighted, so it was only compared with FWC's list. Headboat logbooks are conf
 and captions are blocked from the build environment (captcha). Rules for credit, permission and back-checks:
 [EXPERT-TIPS.md](EXPERT-TIPS.md).
 
+**Live bait by port (2026-12-29).** About 90 pages opened: captains, shops, magazines, forums. Which ones, and what was left out: [README](../tools/port_bait_2026_12/README.md).
+
 **Destin (2026-12-29).** 59 pages, mostly Great Days Outdoors, Florida Sportsman and captains' own reports. Which ones, and what was left out:
 [2026-12-29-destin.md](expert-tips-research/2026-12-29-destin.md).
 
