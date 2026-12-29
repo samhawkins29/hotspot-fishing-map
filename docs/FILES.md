@@ -99,6 +99,9 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/route-plan.js`: trolling route, the planner
 - `js/measure.js`: Measure distance
 - `js/catchlog.js`: Fish on! and My catches
+- `js/tripshare.js`: How was the trip?, the report users can choose to share
+- `js/trip-format.js`: what a shared report may hold, used by the app and the server
+- `js/reports-url.js`: where reports go; empty = sharing off
 - `js/spots.js`: My spots
 - `js/gpx.js`: stored waypoints and GPX files
 - `js/dots.js`: which reef and wreck dots show at each zoom
@@ -328,6 +331,12 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/science_2026_12/`: the Dec 18 science round
 - `tools/tackle_2026_12/`: the first tackle file
 
+## Trip report server: `server/reports/`
+
+- `server/reports/worker.js`: receives, deletes and hands out trip reports (Cloudflare Worker), not part of the site
+- `server/reports/schema.sql`: its one table
+- `server/reports/wrangler.toml`: its settings, no keys
+
 ## Jobs: `.github/workflows/`
 
 - `.github/workflows/pages.yml`: builds the satellite data when NOAA has a new hour, and publishes the site
@@ -335,11 +344,13 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `.github/workflows/chart.yml`: weekly, rebuilds the sharp chart and keeps it on the chart-data release
 - `.github/workflows/checks.yml`: checks on every pull request
 - `.github/workflows/feed-alarm.yml`: twice a day, opens an issue while a data feed is overdue
+- `.github/workflows/reports.yml`: run by hand, sets up or updates the trip report server
 - `.github/workflows/fish-rules.yml`: daily FWC and NOAA rules check, opens an issue on changes
 
 ## Test pages and samples: `dev/`
 
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
+- `dev/d1-stand-in.mjs`: for the checks: plays the trip report database
 - `dev/map-button.mjs`: for the checks: opens Maps, Layers or Views on any screen size
 - `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
 - `dev/reef-survey/`: survey catches packed for the checks

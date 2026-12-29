@@ -283,6 +283,7 @@ export function initCatchLog(map, opts = {}) {
     const canShare = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.json', { type: 'application/json' })] }); } catch { return false; } })();
     show(`${head(`My catches (${n})`)}
       <button class="wide-btn" data-catch="new">Log a catch</button>
+      ${opts.tripButton?.() || ''}
       ${n ? `<div class="cl-export">
         <label class="cl-field">Your name on shared catches<input id="cl-angler" value="${esc(angler())}" placeholder="e.g. Samuel" autocomplete="name"></label>
         <button class="wide-btn" data-catch="share">${canShare ? 'Send to our catch log' : 'Save file for our catch log'}</button>
@@ -431,7 +432,7 @@ export function initCatchLog(map, opts = {}) {
     .catch((e) => { console.warn('catch log storage unavailable', e); draw(); });
 
   return {
-    open, openList: listView, close, describe, ready, tapLayer: LAYER,
+    sheet, open, openList: listView, close, describe, ready, tapLayer: LAYER,
     get records() { return live(); },
     get isOpen() { return !sheet.hidden; },
   };

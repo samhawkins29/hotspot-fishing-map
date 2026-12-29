@@ -92,6 +92,7 @@ Read the one for what you are changing.
 | [TIP-TRUST.md](docs/TIP-TRUST.md) | Forum, club and store tips (`data/community-tips.json`), zero-trust grading of every tip and poster (`data/tip-grades.json`), blocked sites |
 | [EXPERT-TIPS.md](docs/EXPERT-TIPS.md) | Captain and expert tips library (`data/expert-tips.json`): schema, credit rules, captain roster by city, ongoing back-check |
 | [CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
+| [TRIP-REPORTS.md](docs/TRIP-REPORTS.md) | How was the trip?: what users can choose to share, what we promise them, the report format, the server, how to turn it on |
 
 **Map and data**
 

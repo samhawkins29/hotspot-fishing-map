@@ -1,0 +1,16 @@
+# Setup steps: docs/TRIP-REPORTS.md. No secrets in this file: the read key is set with "wrangler secret put READ_KEY".
+name = "hotspot-reports"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = false # keep no request logs: they would hold IP addresses
+
+[vars]
+# Web addresses allowed to send reports, separated by spaces. Change this when the app moves.
+ALLOWED_ORIGINS = "https://samhawkins29.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hotspot-reports"
+database_id = "00000000-0000-0000-0000-000000000000" # replaced at setup

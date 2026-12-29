@@ -69,19 +69,6 @@ How to read the report: a handful of catches proves little. Treat a pattern (the
 the map scores low) as a lead for a back-check, as in [SCORING.md](SCORING.md), not as a reason to change a rule on its own.
 Catches also only happen where someone fished, so high-scoring water with no catches may just be water nobody tried.
 
-## Open item: catches from other users (before a public launch)
+## Catches from other users
 
-Not built. Today the log only leaves a device when its owner sends a file. Collecting catches from the public would
-need decisions on:
-
-- **Consent.** Opt-in only, off by default, with a plain explanation before the first send, and a way to stop.
-- **Spot privacy.** Anglers guard their spots. Options: round positions (for example to 1 nm), delay uploads (days or
-  weeks), never show other people's catches as points, use them only for scoring checks.
-- **Personal data.** A position plus a time can identify a person and their boat. Decide what is kept (no names, a
-  random device id only?), for how long, and how someone deletes their data. Update the privacy section of `terms.html`.
-- **Where it lives and who pays.** GitHub Pages has no backend. Options: a free form or sheet endpoint, a small
-  serverless function, or a free-tier database. Each needs an owner, abuse protection and a privacy policy that matches.
-- **Data quality.** Wrong species, fake entries, duplicates and the "people fish where the map says" bias all need
-  handling before the data can tune scores.
-- **Rules.** Never encourage logging or keeping protected fish (goliath, closed seasons); the existing "check FWC" line stays.
-- **Who decides.** Samuel and Ben, before any public launch.
+The catch log stays on the device. Users share trips, fish or no fish, through a separate short report they agree to first: [TRIP-REPORTS.md](TRIP-REPORTS.md). Today's logged catches fill it in.

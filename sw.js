@@ -75,7 +75,7 @@ const SHELL_FILES = [
   'css/panel.css',
   'css/topspots.css',
   'js/topspots.js',
-  'js/catchlog.js',
+  'js/catchlog.js', 'js/tripshare.js', 'js/trip-format.js', 'js/reports-url.js',
   'js/floatplan.js',
   'js/checklist.js',
   'css/trip.css',

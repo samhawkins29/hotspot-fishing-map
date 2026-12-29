@@ -39,6 +39,8 @@ import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 import { refreshBtnHTML, clockText, initStamps } from './refresh.js';
 import { initCatchLog } from './catchlog.js';
+import { initTripShare } from './tripshare.js';
+import { REPORTS_URL } from './reports-url.js';
 import { conditionsFor, distNM, buoyTempHTML, windHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
@@ -1585,7 +1587,7 @@ function railToggleItem(id) {
 const TOOL_MENUS = { 'plan-menu': 'Plan', 'tools-menu': 'Tools', 'me-menu': 'Me', 'settings-menu': 'Settings' };
 const NO_PIN = new Set(['btn-tips', 'btn-safety', 'btn-gpx-import', 'me-install']);
 function railTools() {
-  return Object.entries(TOOL_MENUS).flatMap(([menu, where]) => [...document.querySelectorAll(`#${menu} .tm-item[id]`)]
+  return Object.entries(TOOL_MENUS).flatMap(([menu, where]) => [...document.querySelectorAll(`#${menu} .tm-item[id]:not([hidden])`)]
     .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins' && b.id !== 'me-settings' && !(b.id === 'btn-zoom' && document.documentElement.dataset.layout !== 'phone') && !(b.id === 'me-install' && install?.installed()))
     .map((b) => {
       const icoEl = b.querySelector('.tm-ico');
@@ -1801,12 +1803,17 @@ function nearestStructure(lon, lat, maxNM = 1) {
   return { name: p.name || structureTypes[p.structure_type]?.label || 'Unnamed structure', type: p.structure_type || p.category || null, dist_nm: Math.round(bd * 100) / 100 };
 }
 
-async function catchContext(lon, lat, speciesId) {
+async function depthAndSource(lon, lat) {
   const c = {};
   const { avg: grid, fine } = await depthFine(lon, lat); // the average: the better guess for where fish were
   const chartFt = inshore?.chartDepthAt(lon, lat) ?? null;
   if (grid && (fine || !(grid < 40 && chartFt != null))) { c.depth_ft = grid; c.depth_source = fine ? 'NOAA depth surveys (~200 yd grid)' : 'depth grid (~0.5 nm)'; }
   else if (chartFt != null) { c.depth_ft = Math.max(1, Math.round(chartFt)); c.depth_source = 'chart (low tide)'; }
+  return c;
+}
+
+async function catchContext(lon, lat, speciesId) {
+  const c = await depthAndSource(lon, lat);
   const v = sat ? sat.valueAt(lon, lat) : {};
   if (v?.sstF != null) { c.sst_f = v.sstF; c.sst_source = v.sstProduct || 'satellite'; c.sst_age_h = v.sstAgeH; }
   if (v?.chl != null) c.chl_mg_m3 = Math.round(v.chl * 1000) / 1000;
@@ -1830,6 +1837,7 @@ function initCatchLogUI() {
   const log = initCatchLog(map, {
     getMyPosition: () => myPosition,
     getContext: catchContext,
+    tripButton: () => (REPORTS_URL ? '<button class="wide-btn" data-trip="open">How was the trip? Tell us</button>' : ''),
     getSpecies: () => (hotspots?.species || []).filter((s) => !s.infoOnly).map((s) => ({ id: s.id, name: s.common_name })).sort((a, b) => a.name.localeCompare(b.name)),
     getSuggested: (lon, lat) => [
       ...(hotspots?.item.on ? hotspots.selected : []),
@@ -1837,6 +1845,28 @@ function initCatchLogUI() {
     ],
   });
   $('#btn-catch').addEventListener('click', () => { closeMenus(); togglePanel('layers-panel', false); log.open(); });
+  const trips = initTripShare(map, {
+    sheet: log.sheet, url: REPORTS_URL,
+    getMyPosition: () => myPosition,
+    getCatches: () => log.records,
+    getSpecies: () => (hotspots?.species || []).filter((s) => !s.infoOnly).map((s) => ({ id: s.id, name: s.common_name })).sort((a, b) => a.name.localeCompare(b.name)),
+    getPicked: () => (hotspots?.item.on ? [...hotspots.selected] : []),
+    getSuggested: (lon, lat) => (hotspots?.suggestedSpecies(lon, lat) || []).map((s) => s.id),
+    satLoaded: () => !!sat,
+    placeInfo: async (lon, lat) => {
+      const inside = await inshore?.isInshore(lon, lat).catch(() => false);
+      return { inshore: !!inside, depth_ft: (await depthAndSource(lon, lat)).depth_ft ?? null };
+    },
+    scorePlace: async (lon, lat, ids, month) => {
+      if (!ids.length || !hotspots) return {};
+      const r = await hotspots.scoreAt(lon, lat, ids, month);
+      return Object.fromEntries(ids.map((id) => [id, r.closed?.ids?.includes(id) ? 'closed' : r.scores.find((x) => x.id === id)?.score ?? null]));
+    },
+  });
+  if (trips) {
+    $('#btn-trip').hidden = false;
+    $('#btn-trip').addEventListener('click', () => { closeMenus(); togglePanel('layers-panel', false); trips.open(); });
+  }
   return log;
 }
 
