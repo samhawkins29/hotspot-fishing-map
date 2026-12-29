@@ -181,6 +181,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.3, warm side, floor 0.35 |
 | Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.5 |
 | Drop-off term | shelf_break weight 0.1 |
+| Spawning | May, Jun, Jul, Aug |
 | Trolling route | yes: listed for the trolling route |
 | Trip prep tackle | Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 

@@ -81,7 +81,7 @@ MANUAL_CHANGES.setdefault("red_grouper", []).append(("2026-12-29", 187, "open", 
 for _f in ("red_snapper", "vermilion_snapper", "gag", "scamp", "gray_triggerfish"):
     MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", 187, "open", "521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else."))
 BAIT_PR = 181
-DESTIN_PR = 0
+DESTIN_PR = 190
 _destin = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "destin_science_2026_12", "changes.json"), encoding="utf-8"))
 for _c in _destin["changes"]:
     MANUAL_CHANGES.setdefault(_c["fish"], []).append(("2026-12-29", DESTIN_PR, "open", f"Panhandle {'months' if _c['set'].startswith('season') else 'depth band'} changed. {_c['plain']} Why: tools/destin_science_2026_12/README.md."))

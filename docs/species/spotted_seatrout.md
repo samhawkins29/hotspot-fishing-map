@@ -243,9 +243,9 @@ Sub-areas: Martin and Palm Beach (SE): common; Broward and Miami-Dade (SE): hidd
 | KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | SW | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | BIGBEND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| PAN | 0.8 | 0.7 | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 
-NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
+NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak all year; BIGBEND: peak all year; PAN: peak Jan, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.85, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -302,6 +302,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.57 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0). Northeast Florida bays, June to September: slower than the rest of the year (season 0.9 to 0.62-0.69), in both NOAA interviews and FWC nets.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Trout are caught all year around Destin, a little less from January to April. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

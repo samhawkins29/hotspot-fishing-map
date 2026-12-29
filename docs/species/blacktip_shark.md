@@ -163,6 +163,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water temp °F (min / best / max) | 62.6 / 66.2-86.9 / 93.2; cold kill -; confidence medium |
 | Weights | sst 0.35, front 0.05, depth 0.2 |
 | Temperature breaks | weight 0.05, any side |
+| Spawning | Mar, Apr, May |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Shark cut-bait rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 

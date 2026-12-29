@@ -251,7 +251,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.9 | 0.9 |
 | SW | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 |
-| PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.1 | 0.1 |
 
 NE: peak none; shown 9/12 months; ECF: peak Jan, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: peak none; shown 7/12 months.
 
@@ -297,6 +297,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Nov, Dec; shown 12/12 months; S
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only). weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'struct': 0.05} -> {'sst': 0.3, 'front': 0.25, 'chl': 0.2, 'depth': 0.1, 'slope': 0.1, 'struct': 0.05}; depth {'min': 60, 'opt_min': 90, 'opt_max': 300, 'max': 3000} -> {'min': 60, 'opt_min': 90, 'opt_max': 400, 'max': 1500, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.9 to 0.7, Mar 0.9 to 0.7, Apr 0.9 to 0.7; KEYS months: Jul 0.6 to 0.4, Aug 0.6 to 0.4, Oct 0.4 to 0.5; KEYS: steep reef edge no longer hidden; SE: steep reef edge no longer hidden. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Sailfish off Destin are a summer and early fall fish, July to October; April and May are slow. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

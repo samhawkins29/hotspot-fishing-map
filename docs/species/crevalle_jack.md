@@ -180,9 +180,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 0.3 | 0.3 | 0.4 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.3 |
-| PAN | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.5 | 0.3 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Jan, Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Jan, Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 3/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0.75, chlorophyll 0, slope 0.
 
@@ -228,6 +228,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oc
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Mar 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Jacks show best in September and October; from April to July they are still there but slow. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

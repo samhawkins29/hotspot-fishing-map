@@ -46,6 +46,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Jun. BIGBEND: Best in Apr-Jun: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov. ECF: Best in Nov: anglers caught them on 11% of boat trips past 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Feb-Mar, Nov. NE: Tagged Virginia cobia were all 9 miles or more offshore after mid-November, 38 on average. One went as far south as Daytona Beach. (Jensen 2020 A)
+- Dec-Mar. PAN: In winter most are gone: 7 of 8 cobia tagged off the Panhandle and caught again in December to March were on Florida's east coast. (2007-2009). ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- Dec-Feb. PAN: A few may stay the winter in the northern Gulf, down in about 330 to 410 ft. (one 1992 study). ([Franks 1999](https://sedarweb.org/documents/s28rd15-age-and-growth-of-cobia-rachycentron-canadum-from-the-northeastern-gulf-of-mexico) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
@@ -56,11 +58,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec. NE: Jig cobia on deeper wrecks from early December. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) B)
 - Tip, Sep-Nov. SW: In fall big snook and redfish work the offshore mullet run; permit show up, then cobia nearshore, and sharks are good in the 10,000 Islands at the same time. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
-- **Still missing:** NE Jun-Oct; ECF Sep-Oct, Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar; BIGBEND Oct-Mar; PAN Oct-Mar.
+- **Still missing:** NE Jun-Oct; ECF Sep-Oct, Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar; BIGBEND Oct-Mar; PAN Oct-Nov.
 
 ### Spawning
 
-- The app: Apr-Sep. Coastal waters from the Carolinas to Cape Canaveral and in the Gulf, most from May to July. ([Brown-Peterson 2000](https://consensus.app/papers/details/w:1620e8e0-1d62-4f41-914b-e8964d78d8bd/) A)
+- The app: Apr-Sep. Coastal waters from the Carolinas to Cape Canaveral and in the Gulf, most from May to July. Destin to the Chandeleur Islands: April to August, most in May. ([Brown-Peterson 2000](https://consensus.app/papers/details/w:1620e8e0-1d62-4f41-914b-e8964d78d8bd/) A)
 
 ## What it's looking for
 
@@ -72,6 +74,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Off North Carolina they travel close to shore in spring and spread offshore in fall. ([Gottesman 2021](https://consensus.app/papers/details/w:9cca3345-9fd2-4c91-82eb-59ee31518185/) B)
+- Apr-May. PAN: The spring run moves fast. One cobia tagged off Destin on April 30, 2007 was caught off Pensacola two days later, about 45 miles west. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- Jun-Aug. PAN: By summer most have moved west. Of 21 cobia tagged off the Panhandle and caught again in June to August, at least 10 were off Louisiana and only one was still here. (2007-2009). ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- Apr-May. PAN: Some come back each spring. At least four cobia tagged off the Panhandle in April or May were caught there again in April or May of a later year, one of them at East Pass. (2005-2009). ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
 
 ## What to look for
 

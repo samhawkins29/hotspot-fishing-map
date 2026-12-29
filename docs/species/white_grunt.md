@@ -179,9 +179,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.6 | 0.9 | 0.9 |
 | SW | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 |
-| PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.3 |
 
-NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
+NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 
@@ -218,6 +218,7 @@ NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak a
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.5, Jun 0.5, Jul 0.6, Aug 0.55, Sep 0.45, Oct 0.55. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE and ECF now "Uncommon here": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9; SW months: Jan 0.6 to 0.8, Feb 0.6 to 0.8, Mar 0.7 to 0.85, Apr 1 to 0.9, May 1 to 0.85, Jun 0.9 to 0.8, Nov 0.7 to 0.8, Dec 0.6 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. White grunt are uncommon off Destin; most are caught from Panama City east. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 
