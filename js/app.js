@@ -712,7 +712,21 @@ async function showStructures() {
   if (!structuresData) { structuresData = d; map.getSource('structures').setData(structureDots(d)); }
   return d;
 }
+// Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas (data/gulf-places.json): read once the map shows water that far west, or on the first search.
+// Dots, taps and search only: the hot spot math never gets them, because scores there are not tested yet.
+const GULF_WEST = -87.3;
+let gulfJob = null;
+function showGulfPlaces(e, asked = map.getBounds().getWest() <= GULF_WEST) {
+  if (gulfJob || !asked) return;
+  gulfJob = Promise.all([loadStructures(), fetchJSON('data/gulf-places.json')]).then(([d, g]) => {
+    structuresData = { ...d, features: [...d.features, ...g.features] }; // a new list: d is the one the hot spots read
+    reefIndex = null;
+    map.getSource('structures').setData(structureDots(structuresData));
+  }).catch((e) => { gulfJob = null; console.warn('gulf places', e); }); // tried again the next time the map moves
+}
 async function loadData() {
+  map.on('moveend', showGulfPlaces);
+  showGulfPlaces();
   const info = [];
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
@@ -1628,7 +1642,7 @@ rail = initRail({
   piers: () => piers.search(),
   // Search with nothing typed: the fish that are around here this month, best season first
   inSeason: () => { const c = map.getCenter(); return hotspots?.suggestedSpecies(c.lng, c.lat).map((s) => s.id) || []; },
-  reefs: reefList,
+  reefs: () => { showGulfPlaces(null, true); return reefList(); }, // a search looks at every state, wherever the map is
   waypoints: () => gpx?.getWaypoints() || [],
   coords: (text) => { const p = parseLatLon(text); return p && { ...p, label: formatLatLon(p.lat, p.lon) }; },
   goTo: goToPlace,
@@ -2137,10 +2151,10 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const btm = bottomTemp?.at(at.lon, at.lat), bottom = bottomHTML(btm);
   // In view: what is here, depth and temps, position, then the picked fish. The rest is under "See more" (docs/CARDS.md)
   const p0 = structure?.properties, title = p0 ? p0.name || structureTypes[p0.structure_type]?.label || 'Structure' : wpt ? wpt.properties.name || 'Waypoint' : at.name || ''; // at.name: the spot tapped in Top spots
-  const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : 'No data';
+  const ftTxt = depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft` : p0?.depth_ft != null ? `~${Math.round(p0.depth_ft).toLocaleString()} ft` : 'No data'; // a listed reef knows its own depth where we have no depth map
   // the depth shown is never more than NOAA's chart; the average is what the bottom around it is like
   const avgTxt = fineDepth && depth && avgDepth - depth > 3 ? `~${avgDepth.toLocaleString()} ft` : '';
-  const depthSub = useChart ? 'chart, low tide' : !depth ? '' : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
+  const depthSub = useChart ? 'chart, low tide' : !depth ? (p0?.depth_ft != null ? 'from the reef list' : '') : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
   const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
@@ -2163,6 +2177,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
   }
   if (p0) html += structureWarn(p0);
+  if (p0?.state) html += `<p class="small gulf-new">New water for this app: which fish hold here, and when, is not tested yet. This is outside Florida, so check that state's rules and NOAA's before you keep a fish.</p>`;
   html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
   html += '<div class="sc-fish"></div>'; // the picked fish, filled in after the card shows
   if (caught && catchLog) html += catchLog.describe(caught.properties);
@@ -2228,7 +2243,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       add(await hotspots.explainAt(at.lon, at.lat, ins?.ids || null));
       const now = $('#info-body .sc-now'), chips = slot?.isConnected ? [...slot.querySelectorAll('.hs-card > .hs-chips')] : [];
       if (now && chips.length) { now.classList.toggle('is-one', chips.length === 1); now.replaceChildren(...chips.map((c) => c.cloneNode(true))); }
-      const reef = structure?.properties?.category === 'fish_buoy' ? '' : await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
+      const reef = structure?.properties?.category === 'fish_buoy' || structure?.properties?.state ? '' : await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
       // no fish picked: what lives on this reef is the answer, so it gets its own row in view
       if (reef && slot?.isConnected) (slot.childElementCount ? $('#info-body .sc-more > .more-body') : slot)?.insertAdjacentHTML('afterbegin', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }
