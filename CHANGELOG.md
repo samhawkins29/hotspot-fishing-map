@@ -11,6 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Fishing rules for Alabama, Mississippi, Louisiana and Texas (#PR)
+
+- **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from
+  federal water for that fish, and counts the state you land in, from Leaving from. Off Alabama with red snapper it warns that you can't bring one through Alabama's water while its season is closed. In Florida nothing from the other states shows.
+- **Before:** a spot off Alabama showed Florida's rules. Red snapper said "Open now" there while Alabama had been closed since November 16.
+- **Why:** Samuel (Dec 29, voice): "Florida has the FWC. Each state has their own... when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
+- **Kept current:** the daily job looks for the same words on Alabama's, Mississippi's and Texas's pages. If they change, our copy comes down and the new words show. **Louisiana's site turns the job away**, so its limits are a dated copy and never say open.
+- **Also:** NOAA's black grouper, scamp and yellowfin grouper closure (January 1 to June 30 from 2027) is now read from its table.
+- **Tested:** `dev/state-rules-check.mjs` (66 checks); a separate reader worked out Alabama's, Mississippi's and Texas's limits from their pages and found every size and bag right, and 5 faults in which state's rules applied, all fixed; Chrome at phone, large text and tablet both ways.
+- **Not tested:** on a real tablet at sea; the changed job on GitHub; Louisiana's numbers by a second reader.
+
 ## 2026-12-29
 
 ### 3:16 PM — Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192))

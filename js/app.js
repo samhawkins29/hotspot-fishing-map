@@ -1294,6 +1294,7 @@ $('#tm-ramps')?.addEventListener('click', () => {
 });
 
 // Fish to target now (Plan): every fish in reach of one inlet, best trip first (js/fishrank.js)
+document.addEventListener('staterules', () => topSpots?.update()); // those states' rules just came: closed notes again
 setLanding(pickedInlet); // west of Florida, the state you go home to counts too (js/staterules.js)
 const fishRank = initFishRank({
   map, hotspots: () => hotspots, ready: fishRulesReady,

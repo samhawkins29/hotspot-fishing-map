@@ -75,6 +75,7 @@ Run when: the rules job, closed seasons or anything that says open or closed.
 | Check | What it proves |
 |---|---|
 | `dev/closed-seasons-check.mjs` | The closed-season note on the fish card. |
+| `dev/state-rules-check.mjs` | Off Alabama to Texas: whose rules count at a spot (state, federal or on the line; where you land), red snapper past Alabama, changed pages, nothing from there in Florida. |
 | `dev/season-dates-check.mjs` | Open or closed on any date, and the right FWC region for a point. |
 | `dev/season-reader-check.py` | FWC season text is read right on any date (if `tools/fishrules_season.py` changed). |
 | `tools/test_fishrules_season.py` | Reads "open" or "closed" out of season text. |

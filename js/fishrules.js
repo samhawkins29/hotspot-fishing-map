@@ -422,14 +422,15 @@ function keepOff(id, g, inState, iso) {
   return worst(a);
 }
 /** The states on the way home that limit having this fish on board: [{ st, t, u }]. Only while that state isn't simply open. */
-const carryOf = (id, g, iso = today()) => g.pass.filter((s) => book(s)?.carry?.fish.includes(id) && (s === 'TX' || stateSays(s, id, iso, false).is !== 'open')).map((s) => ({ st: s, ...book(s).carry }));
+const carryOf = (id, g, iso = today()) => g.pass.filter((s) => s === 'TX' || stateSays(s, id, iso, false).is !== 'open')
+  .flatMap((s) => (book(s)?.carry || []).filter((c) => c.fish.includes(id)).map((c) => ({ st: s, ...c })));
 
 /** Why it says "check", in a few words. */
 export function checkLabel(id, water) {
   const g = gulf(id, water);
   if (!g) return CHECK_LABEL;
   const by = g.land ? carryOf(id, g).filter((c) => c.st !== g.land) : [];
-  if (by.length) return `Read the rule for passing ${by.map((c) => STATES[c.st].name).join(' and ')} first`;
+  if (by.length) return `Read ${by.map((c) => `${STATES[c.st].name}'s`).join(' and ')} rule first`;
   const st = counts(g, false).filter((s) => s !== 'FL').find((s) => stateSays(s, id, today(), false).is === 'check');
   if (!st) return CHECK_LABEL;
   const why = stateSays(st, id, today(), false).why, name = STATES[st].name;
@@ -509,7 +510,7 @@ function stateBlock(id, water, g, first = true) {
   const part = (st) => {
     if (st === 'FL') {
       const rec = data?.species?.[id], p = rec ? placesFor(rec, g.st === 'FL' ? g.at : FL_HOME).main[0] : null;
-      return `<div class="fr-place">Florida${land === 'FL' && g.st !== 'FL' ? ', where you land' : ''}</div>${p ? placeHTML(p, false) : '<p class="hs-small">No Florida rule on this device.</p>'}<p class="hs-small">You need a Florida saltwater license to land fish in Florida, wherever you caught them, and fish must be landed whole. ${link('https://myfwc.com/license/recreational/saltwater-fishing/', 'FWC licenses')}${rec ? ` · ${link(rec.url, 'FWC rules page')}` : ''}</p>`;
+      return `<div class="fr-place">Florida${land === 'FL' && g.st !== 'FL' ? ', where you land' : ''}</div>${p ? placeHTML(p, false) + (nextChange(p) ? `<p class="hs-small"><strong>${esc(nextChange(p))}</strong></p>` : '') : '<p class="hs-small">No Florida rule on this device.</p>'}<p class="hs-small">You need a Florida saltwater license to land fish in Florida, wherever you caught them, and fish must be landed whole. ${link('https://myfwc.com/license/recreational/saltwater-fishing/', 'FWC licenses')}${rec ? ` · ${link(rec.url, 'FWC rules page')}` : ''}</p>`;
     }
     const r = book(st).species[id];
     return `<div class="fr-place">${esc(STATES[st].name)}${st === land && st !== g.st ? ', where you land' : ' state water'}</div>${stateRow(st, id, r)}<p class="hs-small">${link(r?.url || STATES[st].link, `${STATES[st].name} rules page`)}</p>`;
@@ -517,6 +518,7 @@ function stateBlock(id, water, g, first = true) {
   h += who.map(part).join('');
   const fed = `<div class="fr-place">Federal water</div>${noaaRow(id, land)}`;
   if (g.water !== 'state' || hms) h += `${fed}${stateFiles().rules.reef.includes(id) ? gearLine() : ''}<p class="hs-small">A fish from federal water has to meet the federal rule and the rule where you land it. When they differ, the stricter one is the safe one.</p>`;
+  else if (who.length > 1) h += '<p class="hs-small">Where the two states differ, the stricter rule is the safe one.</p>';
   if (!g.land && !g.near) h += '<p class="hs-small">Going home to another state? Pick where you leave from at the top of the map, and that state\'s rules show here too.</p>';
   const rest = [...new Set([g.st, land, g.near])].filter((s) => s && s !== 'FL'), out = who.includes(g.st) ? '' : part(g.st);
   h += `<details class="more more-sub"><summary>${esc(rest.map((s) => STATES[s].name).join(' and '))}: licenses and more</summary>${out}${g.water === 'state' && !hms ? fed : ''}`

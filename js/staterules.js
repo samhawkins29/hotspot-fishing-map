@@ -47,10 +47,10 @@ function inRing(ring, x, y) {
 const inside = (polys, x, y) => polys.some((p) => inRing(p[0], x, y) && !p.slice(1).some((h) => inRing(h, x, y)));
 
 // Perdido Bay and the river above it: the border runs up the middle, not along the line used at sea
-const inPerdido = (lon, lat) => lon > -87.65 && lon < -87.38 && lat > 30.265 && lat < 31.01;
+const inPerdido = (lon, lat) => lon > -87.65 && lon < -87.35 && lat > 30.265 && lat < 31.01;
 /** 'AL' | 'MS' | 'LA' | 'TX' for a point in or off that state, else null (Florida, the Atlantic, or no point). id: the fish, because state water reaches farther for reef fish. */
 export function stateAt(lon, lat, id = null) {
-  if (!Number.isFinite(lon) || !Number.isFinite(lat) || lon >= -87.38) return null;
+  if (!Number.isFinite(lon) || !Number.isFinite(lat) || lon >= -87.35) return null;
   if (inPerdido(lon, lat)) {
     if (waters) return inside(waters.states.AL.all, lon, lat) ? 'AL' : null;
     loadStates(); // which side of the bay takes the lines
@@ -83,7 +83,8 @@ function nextDoor(st, lon, lat) {
   if (!Number.isFinite(lon) || (st && st !== 'AL')) return null;
   if (!inPerdido(lon, lat)) return st && (AL_FL - lon) * 60 * Math.cos(lat * Math.PI / 180) < NEAR_NM ? 'FL' : null;
   if (!waters) return st ? 'FL' : 'AL';
-  const dy = NEAR_NM / 60, dx = dy / Math.cos(lat * Math.PI / 180);
+  const dy = 1.5 / 60, // the middle of the bay is only known by whose shore is nearer
+    dx = dy / Math.cos(lat * Math.PI / 180);
   for (let k = 0; k < 16; k++) if (inside(waters.states.AL.all, lon + dx * Math.cos(k * Math.PI / 8), lat + dy * Math.sin(k * Math.PI / 8)) !== (st === 'AL')) return st ? 'FL' : 'AL';
   return null;
 }

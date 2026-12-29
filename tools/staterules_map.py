@@ -257,7 +257,10 @@ STATES = {
         'todo': [
             {'fish': ['red_snapper', 'gray_triggerfish', 'greater_amberjack'], 't': 'Landing it in Alabama? Report it in Snapper Check before the fish leave the boat, one report per boat trip.', 'u': ALB + 'mrd-fisheries-section/red-snapper-faqs'},
         ],
-        'carry': {'fish': ['red_snapper', 'greater_amberjack', 'gray_triggerfish'], 't': 'You may not have red snapper, amberjack or triggerfish on board in Alabama state water while Alabama\'s season for it is closed. With red snapper you may not even pass through. That water reaches 9 nautical miles out for reef fish. Stay outside it on the way home, and land in the state whose season you are fishing under.', 'u': ALB + 'mrd-fisheries-section/red-snapper-faqs'},
+        'carry': [
+            {'fish': ['red_snapper'], 't': 'Alabama\'s red snapper season is closed, so you may not have one on board in its state water, not even passing through. That water reaches 9 nautical miles out. Stay outside it on the way home.', 'u': ALB + 'mrd-fisheries-section/red-snapper-faqs'},
+            {'fish': ['greater_amberjack', 'gray_triggerfish'], 't': 'You may not have one on board in Alabama state water while Alabama\'s season for it is closed. That water reaches 9 nautical miles out.', 'u': ALB + 'mrd-fisheries-section/red-snapper-faqs'},
+        ],
     },
     'MS': {
         'name': 'Mississippi', 'agency': 'Mississippi Marine Resources', 'phone': '228-325-1585', 'by_hand': False, 'fish': MS,
@@ -272,7 +275,7 @@ STATES = {
             {'fish': ['red_snapper'], 't': 'Landing it in Mississippi? Every red snapper trip must be reported in Tails n\' Scales, and you need the free offshore landing permit.', 'u': MSB + 'snapper/'},
             {'fish': [f for f in REEF if f not in ('red_snapper', 'hogfish', 'golden_tilefish', 'blueline_tilefish')] + HINDS + ['cobia'], 't': 'You need Mississippi\'s free offshore landing permit to have one on board in Mississippi water.', 'u': MSB + 'rolp/'},
         ],
-        'carry': {'fish': ['red_snapper'], 't': 'Red snapper may not be on a boat in Mississippi state water, or landed there, while Mississippi\'s season is closed. That water reaches 9 nautical miles out for reef fish.', 'u': MSB + 'mississippi-recreational-red-snapper-season-closing/'},
+        'carry': [{'fish': ['red_snapper'], 't': 'Red snapper may not be on a boat in Mississippi state water, or landed there, while Mississippi\'s season is closed. That water reaches 9 nautical miles out for reef fish.', 'u': MSB + 'mississippi-recreational-red-snapper-season-closing/'}],
     },
     'LA': {
         'name': 'Louisiana', 'agency': 'Louisiana Wildlife and Fisheries', 'phone': '', 'by_hand': True, 'fish': LA,
@@ -285,7 +288,7 @@ STATES = {
         'todo': [
             {'fish': [f for f in REEF if f not in ('hogfish', 'golden_tilefish', 'blueline_tilefish', 'goliath_grouper')] + HINDS + TUNA_BILL, 't': 'You need Louisiana\'s free offshore landing permit to have one on board.', 'u': LAB + 'page/recreational-saltwater-finfish'},
         ],
-        'carry': {'fish': ['red_snapper'], 't': 'Louisiana\'s pages don\'t say if you may carry red snapper through its water, or land it there, when it was caught legally under another state\'s season. Ask Louisiana Wildlife and Fisheries before you do.', 'u': LAB + 'page/recreational-saltwater-finfish'},
+        'carry': [{'fish': ['red_snapper'], 't': 'Louisiana\'s pages don\'t say if you may carry red snapper through its water, or land it there, when it was caught legally under another state\'s season. Ask Louisiana Wildlife and Fisheries before you do.', 'u': LAB + 'page/recreational-saltwater-finfish'}],
     },
     'TX': {
         'name': 'Texas', 'agency': 'Texas Parks and Wildlife', 'phone': '800-792-1112', 'by_hand': False, 'fish': TX,
@@ -297,7 +300,7 @@ STATES = {
             {'k': 'Landing', 't': 'Every fish landed in Texas must meet Texas limits, wherever it was caught. In Texas water you may possess twice the daily bag unless a fish says otherwise. Federal limits are per day.', 'u': TXL + 'requirements-for-federal-state-border-waters'},
             {'k': 'Release gear', 't': 'Reef fish that come up bloated must be vented or sent down with a rigged descending device, in state and federal water.', 'u': TXB + 'snapper-bag-length-limits'},
         ],
-        'todo': [], 'carry': {'fish': ['red_snapper'], 't': 'You may not have more than 4 red snapper while you fish in Texas state water.', 'u': 'https://tpwd.texas.gov/regulations/outdoor-annual/fishing/saltwater-fishing/red-snapper'},
+        'todo': [], 'carry': [{'fish': ['red_snapper'], 't': 'You may not have more than 4 red snapper while you fish in Texas state water.', 'u': 'https://tpwd.texas.gov/regulations/outdoor-annual/fishing/saltwater-fishing/red-snapper'}],
         'unlisted': 'Texas says there is no bag, possession or length limit on a fish its guide doesn\'t list.',
     },
 }
@@ -318,6 +321,6 @@ FEDERAL = {
     'king_mackerel': (mn(24, FL), '3 per person'), 'spanish_mackerel': (mn(12, FL), '15 per person'), 'cobia': (mn(36, FL), '1 per person, no more than 2 per boat per trip'),
     'red_drum': ('', 'None may be kept from federal water'),
 }
-GEAR = {'t': 'For reef fish in federal water: have a venting tool or descending device rigged and ready, and use circle hooks that are not stainless steel with natural bait.', 'u': MSB + 'snapper/'}
+GEAR = {'t': 'For reef fish in federal water: use circle hooks that are not stainless steel with natural bait, and have a venting tool or descending device rigged and ready. The Gulf states\' pages still list that device as required.', 'u': MSB + 'snapper/'}
 FEDERAL_SRC = {'size': RULE_622 + '37', 'bag': RULE_622 + '38'}
 FEDERAL_SRC_MACK = {'size': RULE_622 + '380', 'bag': RULE_622 + '382'}
