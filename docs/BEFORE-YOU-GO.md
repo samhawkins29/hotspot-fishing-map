@@ -34,7 +34,10 @@ Check: `node dev/trip-check.mjs`.
 - **A day planned in Trip prep** ([DAY-PLAN.md](DAY-PLAN.md)) fills in the times, where you leave from, the fish and the hour by hour plan. Later changes come through
   until you type over the plan or send it; after that the sheet says the day changed. The message is shown in full, because it holds your spots.
 - "Where" with no day planned: the trolling route (every stop with lat/long in degrees and decimal minutes) when the route is on, otherwise the
-  middle of the map with the nearest inlet. "Leaving from": the inlet nearest your GPS fix (or the route start, or Mayport).
+  middle of the map with the nearest inlet. If the map is more than 120 nm from where you leave from, "Where" stays empty for you to fill in.
+- "Leaving from": the place picked in [Leaving from](LEAVING.md), else the inlet nearest your GPS fix, the route start or the middle of the map.
+- **Times name their clock** ("Central time" out of Destin, "Eastern time" out of Mayport), taken from where you leave from, not from the tablet.
+- What the app filled in follows when you pick another place. What you typed, or already sent, stays.
 - **Send**: there is no server. **Email it** opens `mailto:` with subject and body, **Text it** opens `sms:`; "Share another
   way" uses the Android share list; "Copy the text" and "Preview" are there too. You press Send in your own app.
 - The message follows the USCG float plan form: when and where, people aboard with the captain's cell, boat description,

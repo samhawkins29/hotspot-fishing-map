@@ -13,6 +13,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
+
+- **What:** three faults fixed. **Can I keep it?** now goes by where you are, or the place you leave from, before the middle of the map. It says which water it used and has a button for the other one.
+  The **float plan** names the place you picked and says Central or Eastern time. The **anchor alarm** says so when it has no sound yet after the app was reopened, and one tap turns it on.
+- **Why:** leaving from Destin with the map still on Mayport, the rules box showed Atlantic rules: greater amberjack open and 10 gray triggerfish, when the Gulf has amberjack closed and 1 triggerfish. The float plan told
+  the person ashore "Mayport", with times that could be read an hour wrong. A reopened anchor alarm stayed silent until someone touched the screen.
+- **Tested:** `dev/safety-check.mjs` (new), and every bag limit, size and season for the Panhandle read against the FWC and NOAA pages for today, New Year's Eve, January 1, 4 and 5, and February. Not tested: a real tablet, a real boat, or how loud the alarm is on deck.
+
 ### 3:38 PM — Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
 
 - **What:** 6,528 new places west of Pensacola on the reef and wreck dots: public reefs, wrecks, 1,092 standing oil and gas rigs, old rigs left as reefs, and natural reef where NOAA cameras saw reef fish. Tap one for what it is, how deep, and who
