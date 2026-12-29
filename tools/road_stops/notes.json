@@ -1,0 +1,253 @@
+{
+ "about": "Hand-kept facts for tools/road_stops/build.py: what each chain says about room for a trailer, where each fact comes from, the Turnpike plazas, and places in the list we know are wrong. Checked is the day someone last read the sources. Rules: docs/ROAD-STOPS.md",
+ "checked": "2026-12-29",
+ "sources": {
+  "loves": {
+   "title": "Love's: RV questions and answers",
+   "url": "https://www.loves.com/RVFAQs",
+   "grade": "B"
+  },
+  "lovestire": {
+   "title": "Love's: trailer tires at some truck care shops (April 2026)",
+   "url": "https://www.loves.com/news/2026/april/loves-makes-rv-travel-easier-by-now-offering-tires-and-batteries",
+   "grade": "B"
+  },
+  "pilot": {
+   "title": "Pilot and Flying J: RV services",
+   "url": "https://pilotcompany.com/rv-services",
+   "grade": "B"
+  },
+  "bucees": {
+   "title": "Florida RV Trade Association: Buc-ee's (2023)",
+   "url": "https://www.frva.com/2023/04/01/buc-ees-a-cultural-phenomenon/",
+   "grade": "C"
+  },
+  "buclist": {
+   "title": "Buc-ee's: locations",
+   "url": "https://buc-ees.com/locations/",
+   "grade": "B"
+  },
+  "tpk": {
+   "title": "Florida's Turnpike: service plazas",
+   "url": "https://floridasturnpike.com/?p=20294",
+   "grade": "A"
+  },
+  "yeti": {
+   "title": "YETI: how to keep ice longer",
+   "url": "https://www.yeti.com/ice-retention.html",
+   "grade": "B"
+  },
+  "publix": {
+   "title": "Publix: Publix Ice",
+   "url": "https://www.publix.com/pd/publix-ice/RIO-ICE-595899",
+   "grade": "B"
+  },
+  "walmart": {
+   "title": "Walmart: ice",
+   "url": "https://www.walmart.com/cp/ice/3681207",
+   "grade": "C"
+  },
+  "twice": {
+   "title": "The Catoctin Banner: Twice the Ice machines",
+   "url": "https://www.thecatoctinbanner.com/twice-the-ice/",
+   "grade": "C"
+  },
+  "boatus": {
+   "title": "BoatUS: what breaks on boat trailers (2018)",
+   "url": "https://www.boatus.com/magazine/2018/june/causes-for-on-the-road-boat-trailer-breakdowns.asp",
+   "grade": "B"
+  },
+  "ranger": {
+   "title": "FDOT: Road Rangers",
+   "url": "https://www.fdot.gov/traffic/RoadRangers/FAQ.htm",
+   "grade": "A"
+  },
+  "yamaha": {
+   "title": "Yamaha: after a day on the boat",
+   "url": "https://yamahaoutboards.com/blog/maintenance/the-post-boat-day-process",
+   "grade": "B"
+  },
+  "sws": {
+   "title": "Salt Water Sportsman: saltproof your trailer",
+   "url": "https://www.saltwatersportsman.com/boats/boat-maintenance/saltproof-your-trailer/",
+   "grade": "B"
+  },
+  "wm": {
+   "title": "West Marine: boat trailering",
+   "url": "https://www.westmarine.com/boat-trailering/",
+   "grade": "B"
+  }
+ },
+ "chains": {
+  "Love's": {
+   "room": "Wide turn lanes and room for RVs, the chain says. Some shops carry trailer tires.",
+   "src": [
+    "loves",
+    "lovestire"
+   ]
+  },
+  "Pilot": {
+   "room": "Lanes made for RVs of all sizes, the chain says.",
+   "src": [
+    "pilot"
+   ]
+  },
+  "Flying J": {
+   "room": "Lanes made for RVs of all sizes, the chain says.",
+   "src": [
+    "pilot"
+   ]
+  },
+  "TA Petro": {
+   "room": "A truck stop. We found nothing in writing about its gas lanes.",
+   "src": []
+  },
+  "Buc-ee's": {
+   "room": "Wide lanes at the pumps, easy in and out. No big rigs.",
+   "src": [
+    "bucees"
+   ]
+  },
+  "Turnpike plaza": {
+   "room": "On the Turnpike itself, so no exit. Open day and night. Gas and diesel.",
+   "src": [
+    "tpk"
+   ]
+  },
+  "": {
+   "room": "Calls itself a truck stop or travel center. Trailer room not checked.",
+   "src": []
+  },
+  "big": {
+   "room": "A big chain station. Trailer room not checked.",
+   "src": []
+  },
+  "Publix": {
+   "room": "Sells ice.",
+   "src": [
+    "publix"
+   ]
+  },
+  "Walmart": {
+   "room": "Lists bagged ice. Not every store may have it.",
+   "src": [
+    "walmart"
+   ]
+  },
+  "ice": {
+   "room": "Ice machine or ice house.",
+   "src": [
+    "twice"
+   ]
+  },
+  "self": {
+   "room": "Self-serve car wash. Ask if your boat fits.",
+   "src": []
+  },
+  "truck": {
+   "room": "Washes trucks or RVs. Call and ask if they take a boat.",
+   "src": []
+  },
+  "West Marine": {
+   "room": "Boat parts, and trailer lights and winches.",
+   "src": [
+    "wm"
+   ]
+  }
+ },
+ "plazas": [
+  [
+   "Snapper Creek",
+   19,
+   25.6619,
+   -80.3871
+  ],
+  [
+   "Pompano Beach",
+   65,
+   26.2264,
+   -80.1828
+  ],
+  [
+   "West Palm Beach",
+   94,
+   26.6344,
+   -80.175
+  ],
+  [
+   "Port St. Lucie / Fort Pierce",
+   144,
+   27.3019,
+   -80.3728
+  ],
+  [
+   "Fort Drum",
+   184,
+   27.6023,
+   -80.8231
+  ],
+  [
+   "Canoe Creek",
+   229,
+   28.0941,
+   -81.2737
+  ],
+  [
+   "Turkey Lake",
+   263,
+   28.5148,
+   -81.4995
+  ],
+  [
+   "Okahumpka",
+   299,
+   28.7829,
+   -81.9755
+  ]
+ ],
+ "leave_out": {
+  "2aedcbc4-0c9a-4587-9118-4671ef5b9ebe": "TA at County Road 210 again, on the wrong side of the highway map: the chain's own list has it at I-95",
+  "a19eacb1-a53d-4484-8d85-164dee4ef339": "Love's in Lee a second time, 3 miles off I-10",
+  "888dac50-824c-4ff7-8668-d6c05672620a": "Buc-ee's in Robertsdale a second time, 4 miles from the real one",
+  "2f3c1051-82d0-4003-b09d-6c92fccc6fb3": "Emerald Coast RV Wash, Mary Esther: no trace of it anywhere, and the street is houses (Dec 29, 2026)"
+ },
+ "gateways": [
+  [
+   "Mobile, AL",
+   -88.043,
+   30.694
+  ],
+  [
+   "Dothan, AL",
+   -85.39,
+   31.223
+  ],
+  [
+   "Valdosta, GA",
+   -83.279,
+   30.833
+  ],
+  [
+   "Thomasville, GA",
+   -83.978,
+   30.837
+  ],
+  [
+   "Brunswick, GA",
+   -81.49,
+   31.15
+  ],
+  [
+   "Waycross, GA",
+   -82.354,
+   31.213
+  ]
+ ],
+ "correct": {
+  "1c94ce80-8742-420d-aade-92f3a7ff2cfe": {
+   "name": "ONE9 Travel Center",
+   "chain": "",
+   "why": "Pilot's own site calls this one ONE9 and lists nothing for RVs (Dec 29, 2026)"
+  }
+ }
+}
