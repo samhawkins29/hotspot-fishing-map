@@ -50,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Banks on the shelf edge (Gulf tags). ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- Jul-Sep. AL, MS, LA, TX: Late summer: 60-180 ft. Tigers were on 10% of longline sets there and 4% in 30-60 ft or 180-300 ft. Off Alabama 100-180 ft did best, 18%. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 

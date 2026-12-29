@@ -29,6 +29,10 @@ export function loadGuide(base = 'data/') {
 const near = (e) => (e.regions ? 2 : 0) + (e.regions?.includes('MIAMI') ? 2 : 0) + (e.months ? 1 : 0);
 const here = (list, region) => (list || []).filter((e) => !e.regions || String(region).split('+').some((r) => e.regions.includes(r))).sort((a, b) => near(b) - near(a));
 
+// Food and temperature lines show all over Florida, wherever in Florida they come from. One from Alabama, Mississippi, Louisiana or Texas shows only there.
+const WEST = new Set(['AL', 'MS', 'LA', 'TX']);
+const local = (list, region) => (WEST.has(region) ? here(list, region) : (list || []).filter((e) => !e.regions || e.regions.some((r) => !WEST.has(r))));
+
 /**
  * The region the guide lines are picked for. Miami and Biscayne Bay lie across the map's Keys and Southeast areas, so that water also gets the lines
  * written for MIAMI, and nobody in Key West or Stuart sees them. Seasons and scores keep the map's own region.
@@ -52,11 +56,11 @@ export const topTip = (guide, id, region, month) => { const e = catchLines(guide
 export const lookFor = (guide, id, region, month) => here(guide?.fish[id]?.look, region).find((e) => !e.months || !month || e.months.includes(month))?.text || '';
 
 /** Every line, sorted by question, each part with its sources and their grades: { how, where } (HTML, '' when empty).
- *  `skipWants`: the food block already says what it eats. */
+ *  `skipWants`: the food block already says what it eats in general, so only what is true of this area is added. */
 export function guideParts(guide, id, region, month, { skipWants = false } = {}) {
   const f = guide?.fish[id];
   if (!f) return { how: '', where: '' };
-  const now = nowLines(guide, id, region, month), look = here(f.look, region), missing = [];
+  const now = nowLines(guide, id, region, month), look = here(f.look, region), temp = local(f.temp, region), missing = [];
   const part = (rows) => {
     const used = [], h = rows.map(([label, list]) => {
       if (!list?.length) return '';
@@ -72,9 +76,9 @@ export function guideParts(guide, id, region, month, { skipWants = false } = {})
   const how = part([['How to catch it', catchLines(guide, id, region, month)], ['If it\'s slow', slow], ['Best time', here(f.when, region)],
     ['Bigger ones', here(f.bigger, region)], ['Letting it go', here(f.release, region)]]);
   const where = part([[`${MONTHS[month - 1]} here`, now], ['Look for', look], ['Why it\'s there', here(f.why, region)], ['Does it stay or move', here(f.follows, region)],
-    ['What it wants', skipWants ? null : f.wants], ['Water temperature', f.temp]]);
+    ['What it wants', skipWants && !WEST.has(region) ? null : local(f.wants, region).filter((e) => !skipWants || e.regions)], ['Water temperature', temp]]);
   if (!now.length) missing.push(`where it is here in ${MONTHS[month - 1]}`);
   if (!look.length) missing.push('what to look for');
-  if (!f.temp) missing.push('the water temperature it likes');
+  if (!temp.length) missing.push('the water temperature it likes');
   return { how: how.h + gap(slow.length ? [] : ['what to do when the bite is slow']) + how.src, where: where.h + gap(missing) + where.src };
 }

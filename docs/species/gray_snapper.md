@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Grown fish live by structure: reefs, mangroves and seagrass. They spawn from June to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 - NE, ECF: Grown fish offshore are mostly on tall hard bottom south of St. Augustine, in warm water under about 165 ft. ([Bacheler 2020](https://consensus.app/papers/details/w:adb85add-fd58-4259-b448-891b5a09799c/) A)
+- TX: Every one of 15 Texas rigs and reefs checked by camera, in 110-275 ft, held mangrove (gray) snapper. ([Ajemian 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4425496/) A)
 - Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
@@ -46,6 +47,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Oct. NE: Best in Jul-Oct: anglers caught them on 13% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul-Sep. SW: Best in Jul-Sep: anglers caught them on 26% of trips in bays and rivers, against 15% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. AL, MS: Off Alabama and Mississippi most spawning is in July and August. The season runs from about May to August or September. ([Kim 2022](https://sedarweb.org/documents/sedar-75-rd01-characterizing-gray-snapper-lutjanus-griseus-life-history-in-the-northcentral-gulf-of-mexico-age-and-growth-mortality-and-reproduction) B)
+- Jul-Oct. MS: Mississippi anglers have caught them best from July to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. LA: Louisiana anglers have caught them best from June to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
 - Tip, Oct. PAN: October mangrove snapper: Destin and Mid-Bay bridges, jetties, deep docks. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
@@ -77,6 +81,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Patch reefs with sharp ledges in 32-38 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) B)
 - Sep-Nov. PAN: The Destin and Mid-Bay bridges, the jetties and the deeper docks. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Mar. PAN: Bigger wrecks in 65-90 ft off Pensacola. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
+- PAN, AL, MS, LA, TX: Pick artificial reef, and stay inside 115 ft. From the Alabama line to Cape San Blas cameras counted 7 times more on artificial reef and 4 times more inside 115 ft. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico) A)
+- Jun-Aug. AL, MS, LA, TX: In summer, water near the bottom can run out of oxygen. Then fish higher: at one 72 ft Louisiana rig there were no fish at all below 50 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it
 

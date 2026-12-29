@@ -301,7 +301,7 @@ export async function initHotspots(map, opts = {}) {
     if (now.length) h += `<p><strong>Food around here in ${MONTHS_LONG[month - 1]}:</strong> ${esc(now.slice(0, 5).map((x) => x.name).join(', '))}.${baits.length ? ` <strong>Bait that copies it:</strong> ${esc(baits.join('; '))}.` : ''}</p>`;
     h += `<p><strong>Does it follow its food?</strong> ${esc(f.follows_food || 'Not known. We found no study that says.')}</p>`;
     if (f.finds_its_rock) h += `<p><strong>How it picks a spot:</strong> ${esc(f.finds_its_rock)}</p>`;
-    if (f.bottom_temp && !guide?.fish[id]?.temp) h += `<p><strong>Bottom temperature:</strong> ${esc(f.bottom_temp)}</p>`;
+    if (f.bottom_temp && !guide?.fish[id]?.temp?.some((e) => !e.regions || e.regions.some((r) => !['AL', 'MS', 'LA', 'TX'].includes(r)))) h += `<p><strong>Bottom temperature:</strong> ${esc(f.bottom_temp)}</p>`;
     if (f.feeds) h += `<p><strong>When and where it feeds:</strong> ${esc(f.feeds)}</p>`;
     const src = sourcesOf(web, id).map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.label)}</a>` : esc(s.label)));
     // whose stomachs: said last, in small print, so the food and the bait stay in view

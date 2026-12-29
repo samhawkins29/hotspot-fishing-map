@@ -48,6 +48,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Aug. SE, KEYS: Offshore longline boats had them on 8 to 10% of sets in these months, 1 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jun-Aug. SW, PAN: Longline boats far out in the Gulf had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jan-Feb. TX: Water of 68-70°F off Port Aransas as the bite builds through February. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48568) C)
+- Jan-Apr. LA: Winter into spring: of 68 Louisiana boats that came in with a wahoo, 52 did so from January to April (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, Jan-Feb. TX: Bait on the up-current side of the rig. ([Capt. Tommy Gueldner](https://www.saltwatersportsman.com/?p=48568) B)
@@ -73,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nearly all fish. Small tunas lead off the Carolinas. In the northern Gulf it was blue runners, then small tunas and mahi. Off southeast Florida there were only 20 stomachs and most of the fish could not be named; squid was the most common food that could. (Poland 2014 B; [Rudershausen 2010](https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf) A; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Fish first: blue runners, small mahi, small tunas and flyingfish, then squid, by studies off North Carolina and in the northern Gulf. (Poland 2014 B; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
 - SE, KEYS: Off southeast Florida they ate mostly fish, with ballyhoo and its kin the top kind by weight, plus squid (17%). Only 20 stomachs. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
+- May-Nov. AL, MS, LA, TX: Hardtails first: blue runner was the top food by weight (31%) of wahoo brought to northern Gulf tournaments from May to November. ([GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
 
 ### Stays put or follows
 
@@ -91,6 +93,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: A Destin-area captain gets most of his in 200-450 ft: the shelf edge, the Knuckle and the Nipple, near structure that holds bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/) C)
 - Dec-Feb. LA: Platforms in 175-500 ft, a Venice captain says. Another wants water over 60°F and bait on the sounder. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C; [Sport Fishing](https://www.sportfishingmag.com/?p=44015) C)
 - Jan-Feb. TX: A big mark of bait on the up-current side of the rig. Troll three divers and a ballyhoo at 7 to 8 knots. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48568) C)
+- May-Nov. AL, MS, LA, TX: Rig or current edge, both feed wahoo: 21 caught at deep rigs and 24 caught on current edges had eaten much the same food. ([GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
+- AL, MS, LA, TX: Look near lumps, drop-offs and weed lines, in blue water. ([GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A; [Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/wahoo.htm) B)
 
 ## How to catch it
 

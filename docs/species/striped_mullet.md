@@ -30,6 +30,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Jan-Mar. ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Sep-Dec. ECF: Mullet leave the Indian River Lagoon for the ocean from September to December to spawn. ([Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
+- Oct-Mar. LA: Northern Gulf mullet spawn from October to February or March. Grown fish leave the bays for the Gulf in fall and winter. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/assets/Resources/Publications/Marine_Fishery_Management_Plans/1998_striped_mullet_biological_and_fisheries_profile.pdf) B)
+- Nov. TX: The fall run shows in November: mullet were in 87% of Sabine Lake nets, up from about 32% in spring, and in 84 to 92% in Matagorda and Aransas bays. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- May-Nov. MS: Mississippi anglers have caught them best from May to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN all year.
 
 ### Spawning

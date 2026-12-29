@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lies on sand or mud inshore, often in tidal creeks, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
+- MS: Gulf flounder are very rare in Mississippi: 25 years of lab sampling, up to 2000, found none. The usual one there is the southern flounder. ([Gulf](https://www.gsmfc.org/publications/GSMFC%20Number%20083.pdf) A)
 - Hard or sandy bottom. Offshore they gather on natural and artificial reefs to spawn in late fall (Panhandle). ([Gulf](https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - The app: Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 
@@ -61,6 +62,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Reefs and hard bottom offshore (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- AL: In Alabama, look for gulf flounder in lower Perdido Bay, where they outnumber southern flounder. They are rare in Mobile Bay. (2000 review). ([Gulf](https://www.gsmfc.org/publications/GSMFC%20Number%20083.pdf) A)
+- TX: Gulf flounder want salty water, mostly above 20 parts per thousand. In Texas they are most common on the middle and lower coast. ([Gulf](https://www.gsmfc.org/publications/GSMFC%20Number%20083.pdf) A)
 
 ## How to catch it
 

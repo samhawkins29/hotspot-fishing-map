@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Feb-Apr. ECF: In the Indian River Lagoon, FWC nets had them in 28 to 34% of hauls in these months, 5 to 9% in November to December. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Oct. TX: October is best in Texas bays: in 50% of nets, against about 23% in spring. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
 - **Still missing:** NE all year; ECF May-Jan; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
@@ -48,7 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- Oct-Nov. AL, MS, LA, TX: In fall, 60-180 ft offshore: spot were on 60 to 74% of trawls there and 43% inside 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ## How to catch it
 

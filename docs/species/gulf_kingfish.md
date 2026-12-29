@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Nov-Feb. PAN: Best now: beach anglers got them on 7% of trips, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov-Mar. AL: Alabama anglers have caught them best from November to March (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Jun-Jul. PAN: As the surf warms toward the mid 80s, pompano taper off. Whiting and redfish may show up after the first hour or two of dark. In dirty water use brighter colors and more scent. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
 - **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN Mar-Oct.
 
@@ -70,7 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Mar-May. AL, MS, LA, TX: Gulf kingfish in the Horn Island surf fed at least partly at night in spring. ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 
 ### Bigger fish
 

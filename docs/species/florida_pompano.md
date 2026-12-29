@@ -37,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. SE: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-May. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
 - Dec-Feb. PAN: Fewer, but some stay: beach anglers got them on 2% of trips, against 6% in April. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun, Sep-Oct. TX: In the Upper Laguna Madre pompano were most often in the nets in September, 9%, and almost never in April. Sabine Lake had almost none. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
 - Tip, Mar. PAN: March pompano: spread baits from the wash to past the bar; use live fleas. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 - Tip, Apr. PAN: Spring pompano: where the jetty rocks meet the beach. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 - Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
@@ -69,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: At low tide, find a beach that drops off fast past the bar. A cut with moving water is worth an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 - Dec. AL: Current seams in Perdido Pass on an incoming tide, when clean Gulf water comes in. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/) C)
 - Oct. MS: The surf on the Gulf side of Horn and Ship islands. ([Mississippi Sportsman](https://mississippisportsman.com/fishing/pompano-cobia-tuna-show-up/) C)
+- Mar-May. AL, MS: From Horn Island to Pensacola, survey nets in the surf caught the most pompano on Alabama beaches. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
 
 ## How to catch it
 
@@ -99,6 +101,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: The incoming tide, after about 10 a.m., with bright sun and little wind. ([Salt Water Sportsman](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 - Sep. PAN: 7:00 to 8:30 am, mostly outside the bar in darker blue water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - May. PAN: South or southeast wind brings them close to the beach. After a front they go deeper. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- Mar-May. AL, MS, LA, TX: Fish for them by day. In the Horn Island surf they fed mainly in daylight. ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 - Tip, Sep. PAN: September pompano: 7:00 to 8:30 am, past the bar in the dark blue water. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - Tip, Apr. PAN: In April, 15 to 20 minutes is often enough to tell if pompano are moving through a spot, because they travel in waves. An east to southeast wind can help while the surf is still fishable. Around a neap tide, fish already there may stay. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) C)
 - Tip, Mar-Apr. PAN: The beach bite needs water in the more dependable 68°F range. In late March and early April, fish farther east where the first fish arrive, then work west as April goes on. At low tide, early and late, fish can be very close in, sometimes right on top of the bar. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)

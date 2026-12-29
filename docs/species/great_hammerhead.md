@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - all year. KEYS: Grown ones that stay in the Keys all year use inshore channels in spring and summer, then reefs from summer through winter. Others migrate. ([Casselberry 2025](https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/) A)
+- May-Sep. AL, MS, LA, TX: May to September inside 50 ft: survey longlines caught about 1 shark for every 11 sets. In April and October it was about 1 for every 80. ([SEDAR77-DW25 2006](https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202/) A)
 - **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
@@ -50,6 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Northern Gulf surveys caught them inside 98 ft and none deeper. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 - SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) A)
+- Jul-Sep. AL, MS, LA, TX: Mostly shallow, but not only: late summer longlines caught them on 4% of sets in 60-100 ft and 2% in 100-180 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 

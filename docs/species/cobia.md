@@ -47,6 +47,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Jun. BIGBEND: Best in Apr-Jun: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov. ECF: Best in Nov: anglers caught them on 11% of boat trips past 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Feb-Mar, Nov. NE: Tagged Virginia cobia were all 9 miles or more offshore after mid-November, 38 on average. One went as far south as Daytona Beach. (Jensen 2020 A)
+- Jun-Aug. LA: Louisiana tag returns peak in June to August. Part of that may be that more people fish then. ([Dippold 2017](https://sedarweb.org/documents/s58rd09-growth-mortality-and-movement-of-cobia-rachycentron-canadum/) A)
+- May-Oct. AL, MS, LA: Alabama to east Louisiana: most tagged cobia were caught again May to August, with September and October also strong and December to April low. The counts also follow how many people fish. ([Dippold 2017](https://sedarweb.org/documents/s58rd09-growth-mortality-and-movement-of-cobia-rachycentron-canadum/) A)
+- Dec-Feb. AL, MS, LA: Not all leave. A fair number of cobia seem to spend winter in the north-central Gulf, in about 330 to 410 ft. ([Lotz 1996](https://sedarweb.org/documents/s28rd27-gonadal-maturation-in-the-cobia-rachycentron-canadum-from-the-northcentral-gulf-of-mexico/) A)
+- May-Jul. LA: Louisiana cobia spawn mostly May to July, with a June peak. ([Thompson 1992](https://sedarweb.org/documents/s28rd26-age-growth-and-reproductive-biology-of-greater-amberjack-and-cobia-from-louisiana-waters/) B)
+- Jun-Aug. LA: At a Louisiana rig in 72 ft of water, cobia and tarpon showed up in summer and were seen from top to bottom. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- Apr. AL: The spring run past the Alabama beaches is a trickle of what it was, the state says. Have a second plan if you go for cobia in April. ([Rainer 2026](https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf) B)
+- May-Aug, Oct. LA: Louisiana anglers have caught them best from May to August and again in October (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
@@ -74,6 +81,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Off North Carolina they travel close to shore in spring and spread offshore in fall. ([Gottesman 2021](https://consensus.app/papers/details/w:9cca3345-9fd2-4c91-82eb-59ee31518185/) B)
+- AL, MS, LA, TX: Cobia tagged off the Florida Panhandle spread west: of 365 caught again, 21% were from Alabama to east Louisiana, 19% off west Louisiana and 5% off Texas. 31% were still off the Panhandle. ([Perkinson 2018](https://sedarweb.org/documents/s58-sid05-evaluation-of-cobia-movements-using-tag-recapture-data-from-the-gulf-of-mexico-and-south-atlantic-coast-of-the-united-states/) A)
+- AL, MS, LA: About half of tagged cobia (51%) were caught again within 100 miles and 65% within 200. Those were 106 fish from 2007 to 2009, most tagged off northwest Florida. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/) B)
 
 ## What to look for
 
@@ -87,6 +96,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr. PAN: From just off the sandbar in 8 ft to half a mile out in 50-60 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - Apr. AL: 200-250 yards off the beach, running east from Perdido Pass. Get up high on a bright day and look for dark fish on white sand. ([Great Days Outdoors](https://greatdaysoutdoors.com/big-cobia-fishing-close-coast/) C)
 - Jun. MS: Medium fish at the rigs. One Biloxi captain anchors and chums on the bars for 60-80 lb ones. ([Mississippi Sportsman](https://mississippisportsman.com/fishing/offshore-fishing/catch-big-snapper-cobia-on-gulf-coast/) C)
+- AL, MS, LA, TX: A spot that held cobia is worth another try. From 1988 to 2009, 97 cobia tagged in the northern Gulf were caught more than 6 months later at or very near the same place. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/) B)
+- Dec-Feb. AL, MS, LA, TX: In winter try deeper than 100 ft. Most of 21 cobia caught again in the northern Gulf in winter came from there. ([Louisiana Sea Grant](https://www.lsu.edu/departments/seagrantfish/biological/dolphins/cobia.htm) B)
+- AL, MS, LA, TX: Anglers from southeast Louisiana to northwest Florida caught study cobia by beaches and islands, in ship channels, over shallow wrecks, and at oil rigs within 25 miles of shore. ([Lotz 1996](https://sedarweb.org/documents/s28rd27-gonadal-maturation-in-the-cobia-rachycentron-canadum-from-the-northcentral-gulf-of-mexico/) A)
+- TX: Texas dock surveys (1983 to 2010): 75% of the 798 Gulf trips that landed a cobia were fishing past 10 miles. ([Cummings 2012](https://sedarweb.org/documents/s28dw10-texas-parks-and-wildlife-catch-per-unit-of-effort-abundance-information-for-cobia/) A)
 
 ## How to catch it
 
@@ -140,6 +153,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar. ECF: Sunny days, so you can see into the water, from as high up as you can get. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
 - Nov-Feb. KEYS: Around slack tide in the middle of the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Mar-Apr. PAN: The beach run: about March 15 to April 15, half a mile to three miles out, moving west. (2013 article). ([Sport Fishing](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Mar-Apr. AL, MS, LA: Cobia start to show off Pensacola and Alabama in March and April, then work west through summer. The state says far fewer make the run now. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/) B; [Rainer 2026](https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf) B)
 
 ### Bigger fish
 

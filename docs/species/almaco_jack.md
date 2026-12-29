@@ -34,6 +34,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Nov. SE: Survey divers saw them most at 60-80 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Aug-Oct. SE: Best in Aug-Oct: anglers caught them on 7% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - all year. NE, ECF: Not rare: almaco showed on 26% of reef videos from North Carolina to Florida, against 18% for greater amberjack, and rose from 2011 to 2019. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- Jan, Aug-Nov. AL: Alabama anglers have caught them best in January and again from August to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** SE Dec-Apr; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
@@ -56,6 +57,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Hard bottom on the outer shelf. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- AL, MS, LA, TX: At a rig in 720 ft, about 9 in 10 almaco were 130-330 ft down. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- LA: At one Louisiana rig in 200 ft, almaco, barracuda and triggerfish could be anywhere from top to bottom. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- AL, MS, LA, TX: At one Louisiana rig in 720 ft, nearly 9 in 10 fish were in the top 200 ft. Below about 380 ft there was almost nothing. ([Stanley 1998](https://platformresearch.msi.ucsb.edu/node/368) A)
 
 ## How to catch it
 

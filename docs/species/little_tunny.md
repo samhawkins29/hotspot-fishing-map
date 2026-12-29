@@ -34,6 +34,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. NE: Best in May-Jun: anglers caught them on 8% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug. SE: Best in Jun-Aug: anglers caught them on 28% of boat trips inside 3 miles, against 14% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Oct. PAN: Best now: anglers got them on 6% of offshore trips, against 3.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Nov. AL: Alabama anglers have caught them best from June to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul, Sep-Oct. MS: Mississippi anglers have caught them best in July and again in September and October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Jan-Jul; BIGBEND all year; PAN Nov-May.
 
 ### Spawning

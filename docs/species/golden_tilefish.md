@@ -23,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 - NE, ECF: Off Georgia and South Carolina the best catches came from 55-58°F bottom water at about 635-665 ft. ([Barans 1993](https://consensus.app/papers/details/w:0863dfc4-4ff0-475d-8326-990c15d04868/) A)
 - NE, ECF: Twelve catches of spawning tilefish came from about 615-785 ft, in 50-61°F bottom water. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
+- AL, MS, LA, TX: NOAA longlines caught them where the bottom water was about 48-64°F, from about 400 ft to the 1,200 ft limit of the survey. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
 
 ### Breaks, color and drop-offs
 
@@ -58,6 +59,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - SE, KEYS: On the chart, look where the depth lines are far apart: that is flat mud. Off southeast Florida a captain likes 825-860 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) B)
+- AL, MS, LA, TX: Depth and clay on the bottom both mattered in a Gulf-wide NOAA test of where tilefish are caught. By word of mouth, they like firm mud. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
+- Jul-Sep. AL, MS, LA, TX: Go past 600 ft, and 800 is better: on 55% of longline sets in 600-800 ft and 79% in 800-1,230 ft, against 5% in 300-600 ft. The bottom was about 55°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 

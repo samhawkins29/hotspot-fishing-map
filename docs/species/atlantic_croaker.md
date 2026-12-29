@@ -31,6 +31,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jul, Oct-Nov. NE: Best in Jul and Oct-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Oct-Nov. TX: Grown croaker left Texas bays for the Gulf in October and November in both years studied (2002 and 2003). ([Anderson 2018](https://consensus.app/papers/details/w:026c3c2b-780e-48d6-bd36-93abd40ea527/) A)
+- Sep. TX: September is the top month in Texas bays: in 65% of nets, against 20% in April and 23% in November. Sabine Lake had the most. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- Nov-Feb. AL, MS, LA, TX: As bays cool in late fall and winter, croaker move out. The most are then in about 65-200 ft. ([NOAA](https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/AtlanticCroakerLayerGuidance.htm) B)
+- May-Oct. MS: Mississippi anglers have caught them best from May to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. LA: Louisiana anglers have caught them best from May to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Aug-Sep, Dec-Jun; ECF Mar-Nov; SW all year; BIGBEND all year; PAN Nov-Jul.
 
 ### Spawning
@@ -44,6 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Worms first, then small fish, shrimp and crabs picked off the bottom. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A; [ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [Akin 2015](https://consensus.app/papers/details/w:467a9f92-4936-4051-afa3-f08387c0ffff/) A)
 - Small fish and invertebrates. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
 - PAN: Croaker near Pensacola ate worms, small animals such as shrimp and crabs, and fish. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A)
+- Oct-Nov. AL, MS, LA, TX: Shrimp in fall: white shrimp on 75% of trawls inside 60 ft, 39% in 60-120 ft and few deeper. Brown shrimp on 82 to 94% everywhere past 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -54,6 +60,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Bays and estuaries from spring to fall, mostly north of Tampa Bay and north of Cape Canaveral. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
+- Oct-Nov. AL, MS, LA, TX: In fall they are thickest in 60-120 ft offshore, in over 90% of trawls out to 180 ft. Most are small, about a tenth of a pound. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
+- Jun-Aug. LA, TX: Fish the edge of the dead zone. Fish and shrimp pushed out of it bunch up on both the beach side and the deep side, often within about a mile. ([Northern 2012](https://www.ngi.msstate.edu/gulf-hypoxia/workshops/2012/products/HypoxiaWorkshopReassessmentofAction5.pdf) B)
 
 ## How to catch it
 
@@ -71,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Jun-Jul, Oct-Nov. AL, MS, LA, TX: Brown shrimp come out at night: on 87% of night trawls and 72% of day trawls. A reason to try shrimp after dark. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Bigger fish
 

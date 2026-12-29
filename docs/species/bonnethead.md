@@ -51,6 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Close to shore. Surveys farther out in the northern Gulf hardly caught any. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- TX: In Texas try the middle of the coast, mostly around Matagorda Bay, near the passes to the Gulf. ([Dominguez 2026](https://www.tamug.edu/wellsfisherieslab/pdf/publications/dominguez-lein-roring-et-al-2026.pdf) A)
 
 ## How to catch it
 

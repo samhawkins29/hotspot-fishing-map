@@ -33,6 +33,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May, Jul-Sep. NE: Best in Apr-May and Jul-Sep: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 10% of trips in bays and rivers, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Sep. AL: Alabama anglers have caught them best in August and September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul-Sep. LA: Louisiana anglers have caught them best from July to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Jul. PAN: Summer jacks in the Destin bayous, and at East Pass late in the incoming tide. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 - **Still missing:** NE Oct-Feb; ECF Sep, Dec-Feb; SE Sep-Feb; KEYS all year; BIGBEND Aug, Nov-Jun; PAN Nov-Aug.
 
@@ -58,6 +61,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Feb. MIAMI: Biscayne Bay channels in fall and winter, for jacks of 15-30 lb. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
 - From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - Jul. PAN: Rocky, Boggy and Joe's bayous, and East Pass late in the incoming tide. Fish of 15 to 25 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
+- AL, MS, LA, TX: Around Louisiana rigs in 72 and 200 ft of water, jack crevalle were seen from top to bottom. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- AL, MS, LA, TX: Look near the passes. In Texas bay net surveys, grown jacks turned up along the whole coast but generally near passes. ([Getz 2024](https://www.globalseafood.org/advocate/seasonality-distribution-and-harvest-trends-of-crevalle-jack-in-the-gulf-of-mexico/) B)
 
 ## How to catch it
 

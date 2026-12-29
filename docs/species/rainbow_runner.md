@@ -46,7 +46,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- AL, MS, LA, TX: Near the top. At a Louisiana rig in about 200 ft of water they stayed close to the surface, but they were not common there. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- AL, MS, LA, TX: At a deep Louisiana rig (720 ft of water) they were common 65 to 200 ft down, with blackfin tuna. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it
 

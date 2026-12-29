@@ -85,6 +85,9 @@ MANUAL_CHANGES.setdefault("scamp", []).append(("2026-12-29", 197, "open", "The c
 MANUAL_CHANGES.setdefault("red_snapper", []).append(("2026-12-29", 197, "open", "Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules."))
 MANUAL_CHANGES.setdefault("hogfish", []).append(("2026-12-29", 197, "open", "Gulf side south of 25 09 N goes by the Atlantic season and limit (FWC hogfish page, NOAA 2017 final rule). It had shown as open in winter."))
 BAIT_PR = 181
+GULF_UNI_PR = 213
+for _f in ("almaco_jack", "atlantic_croaker", "atlantic_sharpnose_shark", "atlantic_spadefish", "black_drum", "blackfin_tuna", "blacktip_shark", "blue_marlin", "blue_runner", "bluefish", "bonnethead", "bull_shark", "cobia", "common_snook", "crevalle_jack", "dolphinfish", "florida_pompano", "gafftopsail_catfish", "golden_tilefish", "gray_snapper", "gray_triggerfish", "great_barracuda", "great_hammerhead", "greater_amberjack", "gulf_flounder", "gulf_kingfish", "hardhead_catfish", "king_mackerel", "ladyfish", "lane_snapper", "lionfish", "little_tunny", "nurse_shark", "permit", "pinfish", "rainbow_runner", "red_drum", "red_porgy", "red_snapper", "sand_seatrout", "scamp", "sheepshead", "southern_flounder", "southern_kingfish", "spanish_mackerel", "spinner_shark", "spot", "spotted_seatrout", "striped_mullet", "tarpon", "tiger_shark", "tomtate", "tripletail", "vermilion_snapper", "wahoo", "whitebone_porgy", "yellowedge_grouper", "yellowfin_tuna"):
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", GULF_UNI_PR, "open", "Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change."))
 
 
 def _food_web_new():

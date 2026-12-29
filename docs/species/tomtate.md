@@ -30,6 +30,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. NE, ECF: Main spawning months. Survey traps caught them on 3 sets in 4 inside 70 ft. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Jun-Sep. NE, ECF: Shallow reefs: 78% of trap sets inside 70 ft and 20% past 130 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Dec-Feb. NE, ECF: In winter look farther offshore, where they were most common off the Southeast. None were caught in water below 50°F. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+- Jun-Nov. AL: Summer and fall are thickest on Alabama's tanks and small reefs, in 60-110 ft. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico) A)
 - **Still missing:** NE Mar, Oct-Nov; ECF Mar, Oct-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
@@ -52,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Live bottom with sponge and coral. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+- PAN, AL, MS, LA, TX: For live bait, try reefs inside 115 ft: cameras from the Alabama line to Cape San Blas counted 7 times more tomtate there than deeper. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico) A)
 
 ## How to catch it
 

@@ -52,6 +52,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Artificial reefs. In the northern Gulf they held about 30 times more lionfish than natural reef. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
+- AL, PAN: On artificial reefs, try the low ones. In 2017 cameras from the Alabama line to Cape San Blas counted about 4 times more lionfish on low reefs than on tall ones. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico) A)
 
 ## How to catch it
 

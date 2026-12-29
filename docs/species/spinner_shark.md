@@ -26,6 +26,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Jun-Sep. ECF: Off Cape Canaveral, survey lines caught spinner sharks mostly in the warm season, and about 3 in 4 were newborns. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
+- Sep-Nov. AL, MS: Fall is best off Alabama and Mississippi, when survey catches of spinners peaked. ([Drymon 2010](https://www.bioone.org/journals/marine-and-coastal-fisheries/volume-2010/issue-2010/C09-061.1/) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE all year; ECF Oct-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
@@ -48,6 +50,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Saltier water, inshore and offshore. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
+- Jul-Sep. LA, TX: Late summer: stay fairly shallow. Survey longlines caught spinners on 34% of sets in about 30-60 ft, 20% in 60-100 ft and 5% in 180-300 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- Jul-Sep. LA, TX: Louisiana beats Texas for spinners in late summer: 46% of longline sets inside 60 ft had one, against 25% off Texas. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 

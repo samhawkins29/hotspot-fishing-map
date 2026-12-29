@@ -43,6 +43,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. SE: The best window for a light-tackle try, one writer says, in 200-800 ft. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 - Aug-Sep. SW: Longline boats far offshore had them on 37% of sets in August and 48% in September. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jul-Oct. SW: Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current. ([Marlin Magazine](https://www.marlinmag.com/florida-west-coast-marlin-fishing/) C)
+- Dec-Feb. AL, MS, LA, TX: Most seem to leave in winter: the blue marlin tracked longest from the Gulf spent it in the Bay of Campeche, Mexico. ([Kraus 2011](https://consensus.app/papers/details/w:7b7d8916-d1ce-46da-892e-b8a71762a35f/) A)
+- May-Sep. AL, MS, LA: Tournament boats from Alabama to Louisiana land blue marlin from mid May through early September, which is also when the tournaments run. ([Brown-Peterson 2008](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-56.pdf) A)
 - **Still missing:** NE May, Sep-Feb; SE Oct-Apr; KEYS Oct-Apr; SW Nov-Jun; PAN Nov-Apr.
 
 ### Spawning
@@ -59,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Travels far, and spends most of its time along breaks and eddy edges. Whether bait alone moves it has not been tested here. ([ICCAT manual](https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf) B)
+- May-Aug. AL, MS, LA: Look for weed on current edges: a northern Gulf study found sargassum often lined up along them. ([Brown-Peterson 2008](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-56.pdf) A)
 
 ## What to look for
 
