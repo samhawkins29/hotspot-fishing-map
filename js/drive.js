@@ -104,7 +104,7 @@ export function initDrive({ getTrip, change, redraw, isOpen, place, day, getMe =
       ${d.way ? `<div class="rp-scope" role="group" aria-label="Where to look">${[['ramp', 'Near the ramp'], ['way', 'On the drive']].map(([id, t]) => `<button type="button" data-dv-where="${id}" aria-pressed="${where === id}">${t}</button>`).join('')}</div>` : ''}
       <div class="dv-results" aria-live="polite">${resultsHTML()}</div>`;
   }
-  const breakHTML = () => `<p><b>Stuck on a highway?</b> Road Rangers help for free on most Florida expressways: dial *347. In danger, call 911.</p>
+  const breakHTML = () => `<p><b>Stuck on a highway?</b> Dial *347 for the Highway Patrol. They can send a Road Ranger, who helps for free where they patrol. In danger, call 911.</p>
       <p><b>What breaks most:</b> tires, then wheel bearings, then axles. Carry a spare trailer tire, spare bearings and grease.</p>
       <p><button type="button" class="dp-link" data-dv-jump="trailer">Find a trailer shop</button> <button type="button" class="dp-link" data-dv-jump="tire">Find tires</button></p>
       <p class="tp-src">${src(['ranger', 'boatus'])}</p>`;
@@ -130,9 +130,9 @@ export function initDrive({ getTrip, change, redraw, isOpen, place, day, getMe =
       else {
         const p = picks(d);
         body = `${townField()}
-          ${d.way ? `<p>${esc(d.way.roads.join(', then '))}</p><p>${esc(leaveBy(h, d))}</p>` : h ? '<p class="warn">We found no road between the two.</p>' : ''}
+          ${d.way ? `${d.way.roads.length ? `<p>${esc(d.way.roads.join(', then '))}</p>` : ''}<p>${esc(leaveBy(h, d))}</p>` : h ? '<p class="warn">We found no road between the two.</p>' : ''}
           ${mineHTML()}
-          <h4>Gas before the ramp</h4>${p.fuel || p.closer ? `<ul class="dv-list">${p.fuel ? row(p.fuel, 'out', 'Last truck stop or travel center') : ''}${p.closer ? row(p.closer, 'out', p.fuel ? 'Closer to the ramp' : 'Last big station') : ''}</ul>` : '<p>No big station in our list within 45 minutes of the ramp.</p>'}
+          <h4>Gas before the ramp</h4>${p.fuel || p.closer ? `<ul class="dv-list">${p.fuel ? row(p.fuel, 'out', 'Last truck stop or travel center') : ''}${p.closer ? row(p.closer, 'out', p.fuel ? 'Closer to the ramp' : 'Last big station') : ''}</ul>` : '<p>No big station on your way in the last 45 minutes. Search under Find a store or shop.</p>'}
           ${p.onWay.length > (p.fuel ? 1 : 0) ? fold('dv-way', `Every truck stop on the way (${p.onWay.length})`, rows(p.onWay)) : ''}
           <h4>Ice, last thing</h4>${p.ice.length ? rows(p.ice.slice(0, 1)) : '<p>No ice in our list close to this ramp.</p>'}
           ${p.ice.length > 1 ? fold('dv-ice', `More ice near the ramp (${p.ice.length - 1})`, rows(p.ice.slice(1))) : ''}
@@ -221,13 +221,15 @@ export function initDrive({ getTrip, change, redraw, isOpen, place, day, getMe =
     drive().stops.sort((a, b) => rank(a) - rank(b));
   }
   return {
+    /** Before a trip is saved: the town goes with it, also when it was only remembered. */
+    pin() { drive().home = homeName(); },
     outHTML, homeHTML, click,
     change(e) { if (!('dvHome' in (e.target.dataset || {}))) return false; setHome(e.target.value); return true; },
     input(e) { if (!('dvWords' in (e.target.dataset || {}))) return false; words = e.target.value; more = false; drawResults(); return true; },
     /** For the printed plan: the drive and your stops, one line each. */
     lines() {
       const d = F && result(), h = home(), out = [];
-      if (d?.way) out.push(`Drive from ${h.name}: ${Math.round(d.way.mi)} miles, about ${min(d.way.min)} without stops or traffic (${d.way.roads.join(', ')})`);
+      if (d?.way) out.push(`Drive from ${h.name}: ${Math.round(d.way.mi)} miles, about ${min(d.way.min)} without stops or traffic${d.way.roads.length ? ` (${d.way.roads.join(', ')})` : ''}`);
       for (const s of getTrip().drive?.stops || []) out.push(`${s.what}: ${s.name}, ${s.addr}${s.tel ? `, ${s.tel}` : ''}`);
       return out;
     },

@@ -31,7 +31,7 @@ import { initDrive } from './drive.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
 // rig sizes the person picked ({ 'fish:rig': sizeId }); kept across trips
-const DAYS_KEY = 'hotspot.days.v1', MAX_DAYS = 20;
+const DAYS_KEY = 'hotspot.days.v1', MAX_DAYS = 40;
 const TABS = [['fish', 'Fish'], ['day', 'My day'], ['ready', 'Get ready']];
 const SIZES_KEY = 'hotspot.tripprep.sizes.v1';
 export const loadSizes = () => { try { return JSON.parse(localStorage.getItem(SIZES_KEY)) || {}; } catch { return {}; } };
@@ -65,11 +65,12 @@ export function loadData() {
 const loadDays = () => { try { return JSON.parse(localStorage.getItem(DAYS_KEY)) || []; } catch { return []; } };
 const storeDays = (list) => { try { localStorage.setItem(DAYS_KEY, JSON.stringify(list.slice(0, MAX_DAYS))); return true; } catch { return false; } };
 const ownName = (t) => `${(t.day.fish || t.fishNames || []).join(', ')} out of ${t.day.fromName}`;
-/** Save a trip: over the one named by key, else as a new one on top. -> the saved entry, or null when this device would not save it. */
+/** Save a trip: over the one named by key, else as a new one on top. -> the saved entry, or null when the list is full or this device would not save it. */
 function keepTrip(t, { key = null, name = '' } = {}) {
   const days = loadDays(), n = days.findIndex((d) => d.key === key);
   const e = { key: n >= 0 ? key : `t${Date.now().toString(36)}`, name: name || days[n]?.name || ownName(t), saved: new Date().toISOString(), trip: JSON.parse(JSON.stringify(t)) };
   e.trip.plan = { key: e.key, name: e.name };
+  if (n < 0 && days.length >= MAX_DAYS) return null; // never push out a trip you saved
   if (n >= 0) days[n] = e; else days.unshift(e);
   return storeDays(days) ? e : null;
 }
@@ -553,9 +554,10 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       const said = sheet.querySelector('.tp-savename')?.value.trim().slice(0, 60) || '', old = sv.dataset.tpSave === 'over' ? trip.plan?.key : null;
       // a copy under the old name would leave two you can't tell apart
       const name = !old && trip.plan && said === trip.plan.name ? `${said} (copy)` : said;
+      road.pin();
       const got = keepTrip(savedTrip(), { key: old, name });
       if (got) { typed = {}; trip.plan = { key: got.key, name: got.name }; save(); }
-      saveNote = got ? `Saved on this device as "${got.name}". It's at the top of step 1.` : 'This device would not save it: its storage is full or blocked.';
+      saveNote = got ? `Saved on this device as "${got.name}". It's at the top of step 1.` : loadDays().length >= MAX_DAYS ? `You have ${MAX_DAYS} saved trips, which is all this can hold. Delete one at the top of step 1, then save again.` : 'This device would not save it: its storage is full or blocked.';
       render();
       return;
     }
@@ -576,7 +578,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       planner.reset(); save(); go('day');
       return;
     }
-    if (dr) { naming = ''; storeDays(loadDays().filter((_, n) => n !== Number(dr.dataset.tpDrop))); render(); return; }
+    if (dr) { naming = ''; if (loadDays()[Number(dr.dataset.tpDrop)]?.key === trip.plan?.key) { delete trip.plan; save(); } storeDays(loadDays().filter((_, n) => n !== Number(dr.dataset.tpDrop))); render(); return; }
     const k = e.target.closest('[data-tp-kind]');
     if (k) { trip.kind = k.dataset.tpKind; pickNote = ''; if (trip.auto) refresh(); else { save(); render(); } return; }
     const f = e.target.closest('[data-tp-fish]');

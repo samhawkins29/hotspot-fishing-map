@@ -121,7 +121,8 @@ export function tidesBetween(baseMin, events, t0, t1) {
 // ---- clock ----
 /** Florida west of the Apalachicola River is on Central time, except the south end of Gulf County (Port St. Joe). */
 export function floridaZone(lat, lon) {
-  return lon < -85.45 || (lon < -85.02 && lat > 29.95) ? 'America/Chicago' : 'America/New_York';
+  // Mexico Beach and Sneads are Central; Port St. Joe and Chattahoochee, just east of them, are Eastern
+  return lon < -85.45 || (lon < -85.4 && lat > 29.93) || (lon < -85.02 && lat > 29.95) || (lon < -84.88 && lat > 30.6 && lat < 30.76) ? 'America/Chicago' : 'America/New_York';
 }
 
 function clockOffset(ms, tz) { // ms the clock in tz is ahead of UTC

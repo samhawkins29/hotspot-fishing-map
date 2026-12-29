@@ -19,7 +19,8 @@ Move each one into its date below, with the merge time, when it merges.
 - **What, saved trips:** give a trip a name, use it again from the top of step 1, change it, then save over it or as a new one. Before, a reused day made a second copy.
 - **What, up to date:** the list rebuilds itself from the free Overture map, about once a month, and keeps the old one when the new one looks wrong. Works with no signal.
 - **Why:** Samuel (Dec 29, voice): big gas stops where a large boat gets in and out, fuel and ice on the way from Jacksonville to Destin without wasting ice, washdown within 10 to 15 miles or on the way home, marine and trailer stores you can search inside the plan, and plans people can save and reuse.
-- **Tested:** `dev/drive-check.mjs`: five known drives within 1%, every stop on a road, all 1,332 ramps and marinas reachable, saving and reusing, at phone, upright, sideways and large text. Not tested: pulling a real boat into any stop, a real tablet, whether each store is still open. Room for a trailer is what the chain says; big stations say "not checked".
+- **Tested:** `dev/drive-check.mjs`: five known drives within 1%, every stop on a road, all 1,332 ramps and marinas reachable, saving and reusing, at phone, upright, sideways and large text. A second Claude that didn't build it found six faults, all fixed: a saved trip could lose its town, a full list dropped the oldest trip, and ice was sometimes picked hours from the ramp. It looked up about 20 stops: one had the wrong name and one wash was taken out.
+  Mexico Beach and Sneads now show Central time everywhere in the app. Not tested: pulling a real boat into any stop, a real tablet, whether each store is still open. Room for a trailer is what the chain says; big stations say "not checked".
 
 ## 2026-12-29
 

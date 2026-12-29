@@ -123,7 +123,7 @@
    "src": []
   },
   "Publix": {
-   "room": "Sells bagged ice.",
+   "room": "Sells ice.",
    "src": [
     "publix"
    ]
@@ -149,7 +149,7 @@
    "src": []
   },
   "West Marine": {
-   "room": "Boat parts. The chain sells trailer tires, lights and winches.",
+   "room": "Boat parts, and trailer lights and winches.",
    "src": [
     "wm"
    ]
@@ -208,7 +208,8 @@
  "leave_out": {
   "2aedcbc4-0c9a-4587-9118-4671ef5b9ebe": "TA at County Road 210 again, on the wrong side of the highway map: the chain's own list has it at I-95",
   "a19eacb1-a53d-4484-8d85-164dee4ef339": "Love's in Lee a second time, 3 miles off I-10",
-  "888dac50-824c-4ff7-8668-d6c05672620a": "Buc-ee's in Robertsdale a second time, 4 miles from the real one"
+  "888dac50-824c-4ff7-8668-d6c05672620a": "Buc-ee's in Robertsdale a second time, 4 miles from the real one",
+  "2f3c1051-82d0-4003-b09d-6c92fccc6fb3": "Emerald Coast RV Wash, Mary Esther: no trace of it anywhere, and the street is houses (Dec 29, 2026)"
  },
  "gateways": [
   [
@@ -241,5 +242,12 @@
    -82.354,
    31.213
   ]
- ]
+ ],
+ "correct": {
+  "1c94ce80-8742-420d-aade-92f3a7ff2cfe": {
+   "name": "ONE9 Travel Center",
+   "chain": "",
+   "why": "Pilot's own site calls this one ONE9 and lists nothing for RVs (Dec 29, 2026)"
+  }
+ }
 }

@@ -6,7 +6,7 @@
 const FUEL = ['truck', 'big'];
 export const NEAR_MI = 15;          // washing close to the ramp (Samuel: 10 to 15 miles)
 const LAST_FUEL_MIN = 45;           // closer to the ramp than this counts as near it
-const EXTRA = { truck: 8, big: 5, ice: 8, wash: 10 }; // minutes off the way we still call "on the way"
+const EXTRA = { truck: 8, big: 5, ice: 15, wash: 10 }; // minutes off the way we still call "on the way"
 
 /** The road file -> arrays and, for each point, the roads that leave it (out) and reach it (back). */
 export function readNet(head, buf) {
@@ -131,7 +131,9 @@ export function picks(d) {
   const truck = of('truck').filter((r) => isOn(r, EXTRA.truck)).sort(by(cost)), big = of('big').filter((r) => isOn(r, EXTRA.big)).sort(by(cost));
   const last = truck[0] && (d.way || truck[0].toEndMin <= LAST_FUEL_MIN) ? truck[0] : null; // driving in: the last one, however far back
   const closer = big[0] && big[0].toEndMin <= LAST_FUEL_MIN && (!last || big[0].toEndMin < last.toEndMin - 5) ? big[0] : null;
-  const ice = of('ice', 'icestore').filter((r) => isOn(r, EXTRA.ice)).sort(by(cost));
+  // ice has to be near the ramp: on your way when there is some, else the nearest to the ramp, else (nothing within 45 minutes) the last on the way
+  const all = of('ice', 'icestore').sort(by(cost)), close = all.filter((r) => r.toEndMin <= LAST_FUEL_MIN), near = close.filter((r) => isOn(r, EXTRA.ice));
+  const ice = near.length ? near : close.length ? close : all.filter((r) => isOn(r, EXTRA.ice)).slice(0, 1);
   const onWay = d.way ? of('truck').filter((r) => r.extra <= EXTRA.truck).sort(by((r) => r.mile)) : [];
   // one ice machine among the three when there is one close: stores can be shut before dawn, and we don't have their hours
   const top = ice.slice(0, 3), machine = ice.find((r) => r.s.kind === 'ice' && r.toEndMin <= LAST_FUEL_MIN);

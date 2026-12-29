@@ -25,9 +25,9 @@ Winn-Dixie is out of the ice list because we found no page that says it sells ba
 
 ## How a stop is picked
 
-- **Time off the road** is real: the way from your road to the stop and back to it. A stop counts as on the way under 8 minutes (big stations 5, washes going home 10). Our choice.
+- **Time off the road** is real: the way from your road to the stop and back to it. A stop counts as on the way under 8 minutes (big stations 5, washes going home 10, ice 15). Our choice.
 - **Last truck stop:** fewest minutes from leaving your road to reaching the ramp. **Closer to the ramp:** a big station at least 5 minutes nearer.
-- **Ice:** the same sum, so the ice spends the least time on the road. One of the three is an ice machine when there is one within 45 minutes, because stores can be shut before dawn and we don't have hours.
+- **Ice:** the same sum, within 45 minutes of the ramp, so the ice spends the least time on the road. If none is on your way, the nearest to the ramp. One of the three is an ice machine when there is one within 45 minutes, because stores can be shut before dawn and we don't have hours.
 - **Washes:** within 15 miles of the ramp first (Samuel asked for 10 to 15), then on the way home.
 - **Leave home by:** the time you leave the dock less the driving, in your town's own time zone. Stops, traffic and launching are not in it, and the app says so.
 - Minutes use the posted limit, 65 mph at most, 87% of it on roads with lights. Those two numbers are our choice.
@@ -53,6 +53,7 @@ By hand: `python3 -I tools/road_stops/build.py` (about 15 minutes, 1 GB read).
 
 - No opening hours, prices, diesel or ethanol-free flags: no free source has them for every stop.
 - Not turn-by-turn. No low bridges, closed roads, tolls or traffic.
+- Checked by a second reader on Dec 29, 2026: about 20 stops looked up, one wrong name fixed, one wash taken out, and two truck washes on I-10 (Monticello, Midway) that no other page mentions. The rest of the list was not looked up one by one.
 - Nobody has pulled a boat through these. Room is what the chain says.
 - 33 ramps and marinas (islands, river camps, ramps down long unmapped tracks) are more than a mile from a road we have, so they show no drive.
 - Drives from outside Florida start at Mobile, Dothan, Thomasville, Valdosta, Waycross or Brunswick.

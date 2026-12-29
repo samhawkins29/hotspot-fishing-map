@@ -89,7 +89,7 @@ def main():
     towns += [tuple(x) for x in notes['gateways']]
     print('release', release, len(towns), 'towns', len(ends), 'ramps and marinas', flush=True)
     found = cached(a.cache, 'stops.pkl', lambda: stoplist.read(release, notes))
-    found = [s for s in found if s['id'] not in notes['leave_out']]
+    found = [{**s, **{k: v for k, v in notes['correct'].get(s['id'], {}).items() if k != 'why'}} for s in found if s['id'] not in notes['leave_out']]
     g = cached(a.cache, 'graph.pkl', lambda: roadnet.graph(roadnet.read_roads(release, [(x, y) for _, x, y in ends])))
     ts, _ = roadnet.snap(g, [t[1:] for t in towns])
     es, ed = roadnet.snap(g, [e[1:] for e in ends])

@@ -5,6 +5,7 @@ import http from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { extname } from 'node:path';
 import { createRequire } from 'node:module';
+import { floridaZone } from '../js/solunar.js';
 import { readNet, readStops, planDrive, picks, washes, findStops } from '../js/drive-engine.js';
 
 let fails = 0;
@@ -32,6 +33,9 @@ ok(findStops(D, { kinds: ['trailer'], where: 'way' }).length > 3, 'trailer shops
 ok(washes(D).near.every((r) => r.fromEndMi <= 15), 'washes near the ramp are within 15 miles');
 const near = go(null, 'OL00008CW');
 ok(!near.way && picks(near).ice.length && picks(near).fuel == null | picks(near).fuel?.toEndMin <= 45, 'no town given: only what is near the ramp');
+// ice that is hours away is no use, and nearer ice must not be hidden behind it
+for (const [a, r] of [['Valdosta, GA', 'BY00208ZY'], ['Gainesville', 'CI00006HV'], ['Jacksonville', 'OL00008CW']]) { const i = picks(go(a, r)).ice; ok(i.length && i.every((x) => x.toEndMin <= 45), `${a} to ${r}: ice ${i.map((x) => Math.round(x.toEndMin)).join(', ')} minutes from the ramp`); }
+for (const [n, z] of [['Mexico Beach', 'Chicago'], ['Sneads', 'Chicago'], ['Port St. Joe', 'New_York'], ['Chattahoochee', 'New_York'], ['Bristol', 'New_York'], ['Blountstown', 'Chicago']]) { const t = d.towns.find((x) => x[0] === n); ok(t && floridaZone(t[1], t[2]).endsWith(z), `${n} keeps ${z} time`); }
 // every ramp and marina has a road to it from Orlando and back
 const all = Object.entries(d.ends), F = planDrive(net, [], town('Orlando'), all[0][1]);
 ok(all.length > 1250 && all.every(([, [n]]) => Number.isFinite(F.fromEnd(n).min)), `${all.length} ramps and marinas can be driven to`);
@@ -127,6 +131,15 @@ async function run(name, width, height, { full = false, zoom = 1 } = {}) {
     const T = await trip();
     ok(T.date > new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) && T.day.place.id === PLACE.id && T.plan.name === 'Destin weekend' && T.drive.home === 'Jacksonville', `${name}: used again on ${T.date} with the same place, fish and town`);
     ok((await days())[1].trip.date === '2026-01-05', `${name}: the saved one is untouched until you save changes`);
+    // start over keeps only the remembered town: saving puts it in the trip. A full list says so and drops nothing
+    await page.evaluate(() => { const l = JSON.parse(localStorage.getItem('hotspot.days.v1')); while (l.length < 39) l.push({ ...l[0], key: `x${l.length}` }); localStorage.setItem('hotspot.days.v1', JSON.stringify(l)); });
+    await page.click(`${S} [data-tp-clear]`); await ready();
+    await page.click(`${S} .dp-tabs [data-tp-tab="day"]`); await page.waitForSelector(`${S} [data-tp-save="new"]`, { timeout: 40000 });
+    await page.click(`${S} [data-tp-save="new"]`);
+    list = await days();
+    ok(list.length === 40 && list[0].trip.drive.home === 'Jacksonville', `${name}: a remembered town is saved with the trip`);
+    await page.click(`${S} [data-tp-save="new"]`);
+    ok((await days()).length === 40 && (await days())[39].key === list[39].key && /Delete one/.test(await text()), `${name}: a full list says so and drops nothing`);
     // the same with no signal: files the app keeps are listed for saving
     const off = await readFile('js/offline.js', 'utf8'), sw = await readFile('sw.js', 'utf8');
     ok(['data/road-stops.json', 'data/drive-net.json', 'data/drive-net.bin'].every((f) => off.includes(`'${f}'`)) && ['js/drive.js', 'js/drive-engine.js'].every((f) => sw.includes(`'${f}'`)), 'the drive is saved for no signal');
