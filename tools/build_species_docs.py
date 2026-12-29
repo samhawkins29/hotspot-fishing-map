@@ -83,7 +83,7 @@ for _f in ("red_snapper", "vermilion_snapper", "gag", "scamp", "gray_triggerfish
 MANUAL_CHANGES.setdefault("scamp", []).append(("2026-12-29", 197, "open", "The card shows the Atlantic federal limit of 1 a person (with yellowmouth grouper) since July 6, 2026, NOAA bulletin FB26-031. FWC's page still said 3."))
 MANUAL_CHANGES.setdefault("red_snapper", []).append(("2026-12-29", 197, "open", "Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules."))
 MANUAL_CHANGES.setdefault("hogfish", []).append(("2026-12-29", 197, "open", "Gulf side south of 25 09 N goes by the Atlantic season and limit (FWC hogfish page, NOAA 2017 final rule). It had shown as open in winter."))
-GAPS_PR = 199
+GAPS_PR = 201
 MANUAL_CHANGES.setdefault("pigfish", []).append(("2026-12-29", GAPS_PR, "open", "Panhandle months turned around: best October to December, no longer May to June. Why: on 2015-2025 dock interviews the old months did worse than luck (0.46); months picked from 2005-2014 alone scored 0.63."))
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-29", GAPS_PR, "open", "Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips."))
 MANUAL_CHANGES.setdefault("blue_runner", []).append(("2026-12-29", GAPS_PR, "open", "Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years."))
