@@ -45,7 +45,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 - **Release tips** for every species, including descending devices for deep reef fish as best practice.
 - **Weather lines say who issued them and when**, and the go / no-go call uses the roughest forecast zone on the whole run (Dec 25).
 - Prohibited species (for example sandbar shark) are not targets.
-- Privacy: GPS never leaves the device. No accounts, no tracking, no backend. GPX files stay on the device.
+- Privacy: exact GPS never leaves the device. No accounts, no tracking. The only thing sent to us is a trip report the angler agreed to and tapped Send on, with rounded spots ([TRIP-REPORTS.md](TRIP-REPORTS.md)). GPX files stay on the device.
 
 ## Data
 

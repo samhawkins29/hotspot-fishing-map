@@ -11,6 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+## 2026-12-29
+
+### 8:20 AM — How was the trip?: users can choose to share their trips, built and switched off ([#182](https://github.com/samhawkins29/hotspot-fishing-map/pull/182))
+
+- **What:** a new row under Fish on!, **Tools > How was the trip?** After a trip you tap the fish you were after, how you fished, where, how long, and how many you caught, also none. It asks for a yes first and says in plain words that we
+  use the reports, with help from AI, to improve the hot spots. Spots are rounded on the phone, nothing goes until you tap Send, it waits when there is no signal, and you can see exactly what is sent, delete it, or stop. Today's
+  logged catches fill it in. The terms and privacy pages say the same, and everyone sees the launch note once more because the terms changed.
+- **Switched off for now:** the row and the note stay hidden until the private report server exists ([TRIP-REPORTS](docs/TRIP-REPORTS.md)).
+- **Why:** Samuel (Dec 28): "so it would be better to launch the app now to collect that data" and "let our users know that we are going to improve using their reports and AI". Catches alone can't test a score: the trips with no fish count too.
+- **Tested:** `dev/trip-server-check.mjs`, `dev/tripshare-check.mjs` on four screen sizes against the real server code, and that code in Cloudflare's own local test tool. A separate checker found 11 problems before this shipped (a delete overtaking a slow send, trips sent twice, zeros for fish nobody was after); all are fixed or written down. Not tested on Cloudflare itself, a real phone or tablet, an iPhone, or on the water.
+
 ## 2026-12-28
 
 ### 9:00 PM — What each fish eats, and the bait to match: 101 of 105 fish ([#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181))

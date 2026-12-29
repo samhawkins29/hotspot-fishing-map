@@ -52,7 +52,7 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 - Many sources behind card lines have not been re-read ([LESSONS.md](LESSONS.md#facts-and-sources)). Gaps per fish: [species/GAPS.md](species/GAPS.md).
 - No free map of northeast Florida's natural ledges exists, so the Jacksonville Ledge is only in the depths.
 - The half-mile depth grid is too coarse for creeks and narrow channels. Inshore scoring uses chart depths there. Creeks NOAA doesn't chart are missing, and Big Bend chart depths are coarse.
-- **Collecting catches from other users** is not built. Open questions: [CATCH-LOG.md](CATCH-LOG.md#open-item-catches-from-other-users-before-a-public-launch).
+- **Collecting catches from other users**: built, switched off until its server exists: [TRIP-REPORTS.md](TRIP-REPORTS.md).
 - Single-pass water temperature (ACSPO) has been gone since the S-NPP satellite retired. Latest and Cloud-free still work.
 - Wreck names and history from AWOIS were not obtained.
 - Roads and towns: state roads and up only. Rebuild `data/land.json` once or twice a year.

@@ -159,6 +159,7 @@ body.tap-beside #info-sheet {
   border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
   font: inherit; font-size: 1.08rem; font-weight: 600; text-align: left; cursor: pointer;
 }
+.tm-item[hidden] { display: none; }
 .tm-item:disabled { opacity: .45; cursor: default; }
 .tm-ico { width: 1.6em; flex: none; text-align: center; font-size: 1.25rem; }
 .tm-txt { display: flex; flex-direction: column; }

@@ -331,6 +331,11 @@ export async function initInshore(map, opts) {
     },
     speciesIds: [...inshoreIds],
     explainAt,
+    /** Is this spot in a mapped bay, river or creek cell? (Trip reports round those spots more finely.) */
+    async isInshore(lon, lat) {
+      await Promise.all(tilesIn(lon - 1e-6, lat - 1e-6, lon + 1e-6, lat + 1e-6).map(loadTile));
+      return !!cellAt(lon, lat);
+    },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     async refresh() { await refreshSST(); schedule(); },
     update: schedule,

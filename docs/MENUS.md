@@ -13,7 +13,7 @@ split in two, and every row now has one home. The question each button answers:
 | Layers | What is drawn on top? | Color the map; edges and currents; depth, reefs and waypoints; fish hot spots ([LAYERS.md](LAYERS.md)) |
 | Views | Set it all up for me | One-tap setups per kind of fishing, my saved views |
 | **Plan** | What do I do **before I go**? | **Plan my trip** on top (it says what is planned); Weather and tides, Fish to target now, Boat checklist, Float plan, Rigs, Fishing piers; under **More**: Tides and solunar, Best ramp, Long trip, Download this area, Guides |
-| **Tools** | What do I use **on the water**? | Man overboard (always first), Fish on!, Trolling route, Measure distance, Follow me, Anchor alarm, Fishing rules |
+| **Tools** | What do I use **on the water**? | Man overboard (always first), Fish on!, How was the trip? (once it is switched on), Trolling route, Measure distance, Follow me, Anchor alarm, Fishing rules |
 | **Map** (phones only) | The three above behind one button | Layers, Views and Maps as three tabs over the bar; it opens the one used last |
 | Pins and + | My own shortcuts | Up to 8 fish, layers, views or rows |
 | Me | What have I saved? | My spots, My catches, My map views, Load waypoints, pins, Install the app |

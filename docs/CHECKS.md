@@ -103,6 +103,8 @@ Run when: weather, Go To, man overboard, tides, spots, catch log, trolling route
 | `dev/tides-check.mjs` | Tide table, solunar and moon times against an astronomy library. **Browser.** |
 | `dev/spots-check.mjs` | My spots: typed coordinates, save, edit, delete, GPX, search. **Browser.** |
 | `dev/catchlog-check.mjs` | Catch log exports and merge tool. |
+| `dev/trip-server-check.mjs` | Trip reports: names and exact spots are dropped, zeros kept, only the sender can delete, nobody reads without the key, terms and privacy explain it. |
+| `dev/tripshare-check.mjs` | How was the trip?: hidden while off, nothing sent before a yes and a Send, no signal, delete, stop, fits four screens (`--shots` for pictures). **Browser.** |
 | `dev/route-check.mjs` | Route planner rules (wahoo band, floors, length). |
 | `dev/route-app-check.mjs` | The trolling route as the app runs it: depths, closed areas, dead-end inlets. |
 | `dev/breaks-check.mjs` | Trolling breaks carry their age, and the soft rule for cloudy days (needs scipy). |

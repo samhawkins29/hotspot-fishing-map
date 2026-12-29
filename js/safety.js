@@ -1,7 +1,8 @@
+import { REPORTS_URL } from './reports-url.js';
 // Safety and rules note: shown until you agree, then again only when the terms change (Samuel, Dec 25).
 // Raise TERMS_VERSION when terms.html changes in a way people must agree to again. Settings > Safety note opens it any time.
 const TERMS_KEY = 'hotspot.terms.accepted';
-const TERMS_VERSION = '1';
+const TERMS_VERSION = REPORTS_URL ? '2' : '1'; // 2: trip reports, once they are on (docs/TRIP-REPORTS.md)
 const LINKS = [
   ['Marine weather (NWS)', 'https://www.weather.gov/marine/'],
   ['Float plan (US Coast Guard)', 'https://uscgboating.org/recreational-boaters/floating-plan.php'],
@@ -27,6 +28,7 @@ export function showSafetyNote({ force = false } = {}) {
       <li>Know your boat's fuel range. Keep a third in reserve.</li>
       <li>Check current FWC rules (state waters) and NOAA Fisheries rules (federal waters). They change often.</li>
     </ul>
+    ${REPORTS_URL ? '<p class="safety-new"><b>New:</b> you can tell us how your trip went, fish or no fish. We use the reports, with help from AI, to improve the hot spots. It is off unless you say yes: <b>Tools &gt; How was the trip?</b></p>' : ''}
     <details class="more safety-more"><summary>Forecast, float plan and rules pages</summary><div class="more-body safety-links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></details>
     <div class="safety-end"><p class="safety-foot">Fishing aid only. Not for navigation.</p>
     <p class="safety-terms">By tapping "I agree" you accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
