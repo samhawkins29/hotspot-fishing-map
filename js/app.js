@@ -1370,7 +1370,7 @@ const tripPrep = initTripPrep({
   onStops: () => { if (window.innerWidth < 1000) topSpots?.setOpen(false); }, // it would cover the numbered stops
   openFishRank: () => openTrip(fishRank),
   waterStamp: () => sat?.manifest?.generated || '', waterAge: () => sat?.inputAge() || '',
-  onNews: (news) => onWater.opened.then(() => { if (!onWater.goTo.active) tripBar.show(news); }),
+  onNews: (news) => onWater.opened.then(() => tripBar.show(news)), heading: () => !!onWater?.goTo.active,
   readyState: () => ({ checklist: checklist.progress, floatSent: floatPlan.sent }),
   // pick the fish on the map, go to its spot and let the route planner draw: true once a line is there
   async drawLine(id, spot) {

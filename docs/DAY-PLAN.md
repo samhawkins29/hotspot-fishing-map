@@ -46,12 +46,13 @@ Samuel (Dec 29, 2026, voice): "if they plan it 4 days in advance, the weather ch
 
 - **When it looks:** when the app opens, when it comes back on the screen or gets signal after an hour or more, and each time you open the trip. The trip being planned gets a full look (weather, rules, spots, fish) from 7 days
   out. Other saved trips in the coming week get their weather, and the rest when you open them.
-- **What it does with news:** one line on the map (`js/tripbar.js`) opens the trip, and My day starts with **Changed since** the last look. It stays there until you tap **Got it**, so nothing is missed by a glance.
+- **What it does with news:** one line on the map (`js/tripbar.js`) opens the trip, and My day starts with **Changed since** the last look. It stays there until you tap **Got it**, so nothing is missed by a glance. With two trips, closing one line brings up the next.
+  The first look at a trip only takes the picture and moves nothing; if that first call is Stay in, the map says so.
 - **What counts as a change** (`js/tripwatch.js`): a different call, seas by 2 ft, wind by 5 knots, water by 3 °F, a score by 10 points, a fish that closed or opened. Our choices, no source gives them. Model numbers are never held
   against forecaster numbers.
 - **Our own spots move** to better water when it beats the old spot by more than 3 points and is 3 nm or more away. **Our own fish change** when one closes, has nothing good in reach any more, or another scores 10 points more. Both say so, with the old one a tap away.
-- **Never moved:** a spot or fish you picked, a trolling line, and anything on the day itself once the leaving time has passed. If your float plan was already opened to send, it says to send it again.
-- **Waves and wind for the day** are in view: height, seconds between waves and wind, lowest to highest over the whole run. From NWS up to about 5 days out, then NOAA's model (marked, no call), then "no forecast for this day yet" with the day to look again.
+- **Never moved:** a spot or fish you picked, a trolling line, the fish of a day where you picked a spot, and anything on the day itself, while a Go To runs, or with no satellite water loaded (then My day only offers the new spot). If your float plan was already opened to send, it says to send it again.
+- **Waves and wind for the day** are in view: height, seconds between waves and wind, lowest to highest over the run, with a second line for any part that only the model covers. From NWS up to about 5 days out, then NOAA's model (marked, no call), then "no forecast for this day yet" with the day to look again.
 - **Water temperature is a reading, never a forecast.** The page says how old it is and how many days off the trip is. NOAA's RTOFS ocean model does forecast it to 8 days, but nobody has tested here whether that beats the newest reading, so it isn't used.
 - You change the day, inlet, fish or a spot: the comparison starts over from there (`lookKey()` in `js/dayplan.js`; the last look is `look` in the saved trip).
 - Gap: it can only look while the app is open. There is no alert to a closed phone.

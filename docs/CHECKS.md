@@ -89,7 +89,7 @@ Run when: Plan menu, day planner, ramps, piers, long trips, float plan.
 | `dev/pick-check.mjs` | Top spots: one start, the list stays put, a tap opens the named card. Search finds fish by the names people use. **Browser.** |
 | `dev/plan-check.mjs` | Plan my trip start to finish, every Plan page fits its box, phone to tablet and 150% text. **Browser.** |
 | `dev/box-check.mjs` | Your box: every bag limit in the rules file is read right or left out, crew totals never go over a limit, old rules never add up. |
-| `dev/tripwatch-check.mjs` | A planned trip as the day gets closer: what counts as a change, waves and wind in words, no spot moves once the boat has left. |
+| `dev/tripwatch-check.mjs` | A planned trip as the day gets closer: what counts as a change, waves and wind in words, no spot moves on the day itself. |
 | `dev/tripwatch-app-check.mjs` | The same in the app: the line on the map, what changed, one tap back, a saved trip, no signal (about 2 min; `"saved\|signal"` runs only those parts). **Browser.** |
 | `dev/dayplan-check.mjs` | Day planner: order, hours, miles, range, forecast, closures, slow-bite sources. |
 | `dev/longtrip-check.mjs` | Long trip page: fuel math, every line sourced, sheet and day plan card. **Browser.** |

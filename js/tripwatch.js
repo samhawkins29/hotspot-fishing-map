@@ -10,11 +10,8 @@ export const SEAS_FT = 2, WIND_KT = 5, WATER_F = 3, SCORE_PTS = 10;
 const localIso = (ms) => new Date(ms).toLocaleDateString('en-CA');
 /** Whole days from today to a date ("2027-01-02"); under 0 when it has passed. */
 export const daysTo = (date, now = Date.now()) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${localIso(now)}T00:00:00Z`)) / 864e5);
-/** Close enough to follow the newest water, and the boat hasn't left yet: a spot never moves under a boat on its way. */
-export function follows(date, leaveMs, now = Date.now()) {
-  const n = daysTo(date, now);
-  return n > 0 ? n <= WATCH_DAYS : n === 0 && Number.isFinite(leaveMs) && now < leaveMs;
-}
+/** Close enough to follow the newest water. Never on the day itself: a spot must not move under a boat on its way, and we can't know when it left. */
+export const follows = (date, now = Date.now()) => { const n = daysTo(date, now); return n > 0 && n <= WATCH_DAYS; };
 
 const range = (lo, hi) => (lo === hi ? `${hi}` : `${lo} to ${hi}`);
 /**
@@ -42,7 +39,7 @@ export function numbersLine(d, from) {
 const LABEL = { go: 'Go', think: 'Think twice', stay: 'Stay in' }, RANK = { go: 0, think: 1, stay: 2 };
 /**
  * was and now: { at, from, level, seas, wind, spots: { fish: { sst, score } }, keep: { fish: 'open' | 'closed' | ... } }, both about the same trip.
- * now.spots is read at the place was.spots was, so a stop that moved doesn't look like water that changed.
+ * now.spots and now.keep are read at the place was.spots was, so a stop that moved doesn't look like water that changed.
  * -> [{ kind, tone: 'bad' | 'good' | 'info', text, short, id and reads (its temperature line) for water }] with the most serious first
  */
 export function compareTrip(was, now, { name = (id) => id } = {}) {
@@ -60,7 +57,7 @@ export function compareTrip(was, now, { name = (id) => id } = {}) {
   }
   for (const [id, k] of Object.entries(now.keep || {})) {
     const b = was.keep?.[id];
-    if (k === 'closed' && b && b !== 'closed') add('rule', 'bad', `${name(id)} is now closed to keeping on your day.`, `${name(id)} closed`);
+    if (k === 'closed' && b !== undefined && b !== 'closed') add('rule', 'bad', `${name(id)} is now closed to keeping on your day.`, `${name(id)} closed`);
     else if (k === 'check' && b === 'open') add('rule', 'bad', `${name(id)} no longer looks plainly open on your day. Read its line below.`, `${name(id)}: check the rules`);
     else if (['closed', 'check'].includes(b) && k === 'open') add('rule', 'good', `${name(id)} is now open to keep on your day, as far as we know.`, `${name(id)} open`);
   }

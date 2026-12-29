@@ -8,10 +8,10 @@ const now = new Date(2026, 11, 29, 15).getTime(), H = 3600e3;
 
 assert.equal(daysTo('2026-12-29', now), 0); assert.equal(daysTo('2027-01-02', now), 4); assert.equal(daysTo('2026-12-28', now), -1);
 assert.equal(daysTo('2026-12-30', new Date(2026, 11, 29, 23, 50).getTime()), 1, 'late in the evening tomorrow is still tomorrow');
-assert.ok(follows('2027-01-02', 0, now) && follows('2027-01-05', 0, now), 'within a week the spots follow the water');
-assert.ok(!follows('2027-01-06', 0, now) && !follows('2026-12-28', 0, now), 'not further out, not once it has passed');
-assert.ok(follows('2026-12-29', now + H, now) && !follows('2026-12-29', now - H, now) && !follows('2026-12-29', NaN, now), 'on the day only until the boat leaves');
-ok('days to go, and no spot moves once the boat has left');
+assert.ok(follows('2027-01-02', now) && follows('2027-01-05', now), 'within a week the spots follow the water');
+assert.ok(!follows('2027-01-06', now) && !follows('2026-12-28', now), 'not further out, not once it has passed');
+assert.ok(!follows('2026-12-29', now), 'never on the day itself');
+ok('days to go, and no spot moves on the day itself');
 
 assert.deepEqual(waveSeconds('Wave Detail: North 3 feet at 9 seconds and east 1 foot at 5 seconds.'), [9, 5]);
 assert.deepEqual(waveSeconds('Dominant period 7 to 8 seconds.'), [7, 8]); assert.deepEqual(waveSeconds('Seas 2 feet.'), []);
@@ -45,5 +45,6 @@ assert.match(T({ spots: { wahoo: { sst: 74, score: 60 } } })[0].text, /reads 74 
 assert.match(T({ spots: { wahoo: { sst: 78, score: 0 } } })[0].text, /Nothing points to wahoo there now/);
 assert.equal(T({ spots: { wahoo: { sst: null, score: null } } }).length, 0, 'no reading, nothing to say');
 assert.deepEqual(T({ level: 'stay', spots: { wahoo: { sst: 78, score: 95 } }, keep: { wahoo: 'closed' } }).map((c) => c.kind), ['call', 'rule', 'water'], 'the most serious first');
+assert.equal(T({ keep: { wahoo: 'closed' } }, { keep: { wahoo: null } })[0].tone, 'bad', 'closed is said when we did not know before');
 ok('what counts as a change');
 console.log('\nAll planned trip checks passed');

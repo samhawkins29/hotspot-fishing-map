@@ -21,6 +21,7 @@ import { loadBite, guideRegion } from './fishguide.js';
 import { placeName } from './ramps.js';
 import { distNM } from './ramps-engine.js';
 import { formatLatLon } from './geo.js';
+import { clockText } from './refresh.js';
 import { initFishWater } from './fish-water.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
@@ -46,6 +47,8 @@ const NEAR_NM = 10;           // a run this short stays about where the near-sho
 const INLET_FT = 30;          // about how deep it is just outside an inlet
 const AHEAD = 7;              // days offered in the forecast row
 
+const STAY = { kind: 'call', tone: 'bad', short: 'Stay in' }; // the first look at a trip already says so
+
 let longTrip = null;
 export function setLongTrip(fn) { longTrip = fn; }
 
@@ -60,9 +63,9 @@ async function load(url, keepMs = 20 * 60e3) {
 const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localIso(d); };
 
-export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, boxLine = () => '', waterAge = () => '', floatSent = () => false, hide, show }) {
+export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, boxLine = () => '', waterAge = () => '', heading = () => false, floatSent = () => false, hide, show }) {
   let bite = null, forecast = null, outlook = null, tides = null, wind = null;
-  let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null, spotsNow = {}, changes = [], sameTrip = false;
+  let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null, spotsNow = {}, changes = [], sameTrip = false, firstStay = false;
 
   const day = () => { const t = getTrip(); t.day ||= {}; t.day.mins ||= {}; t.day.spots ||= {}; return t.day; };
   const month = () => Number(getTrip().date.split('-')[1]);
@@ -124,7 +127,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         if (!s || (s.auto && s.key !== key)) {
           if (s) delete t.look; // another month, inlet or range: nothing to compare with
           if (r?.spots.length) d.spots[id] = fromRow(id, 0, true); else delete d.spots[id];
-        } else await freshen(id, s, r);
+        } else await freshen(my, d, id, s, r);
         if (my !== seq) return;
       }
       spotsNow = {};
@@ -141,26 +144,26 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     busy = false;
     settle();
   }
-  /** The newest water at one place: { lat, lon, sst, score }. score 0: nothing points to this fish there now. */
-  async function reading(id, { lat, lon }) {
+  /** The newest water at one place: { lat, lon, region, shore, sst, score }. score 0: nothing points to this fish there now. */
+  async function reading(id, { lat, lon, region, shore }) {
     const got = await hotspots().scoreAt(lon, lat, [id], month());
-    return { lat, lon, sst: got.env?.sstF ?? null, score: got.scores.find((x) => x.id === id)?.score ?? 0 };
+    return { lat, lon, region: region || got.region, shore: shore ?? null, sst: got.env?.sstF ?? null, score: got.scores.find((x) => x.id === id)?.score ?? 0 };
   }
-  /** The boat hasn't left and the day is close: our own spots follow the newest water. */
-  function following() {
-    const date = getTrip().date, i = inlet(), sun = sunTimes(date, i.lat, i.lon);
-    return follows(date, sun.start + (toMin(day().leave) ?? sun.rise) * 60e3);
-  }
+  /** Our own spots follow the newest water: in the last days before the trip, not while a Go To runs, and only with water readings on hand. */
+  const following = () => follows(getTrip().date) && !heading() && !!waterAge();
   /** A spot already in the day, scored again. Ours moves when somewhere else now beats it by more than "about equal"; yours never does. */
-  async function freshen(id, s, r) {
+  async function freshen(my, d, id, s, r) {
     if (s.line) return;
-    const here = r?.spots.find((o) => distNM(o.lat, o.lon, s.lat, s.lon) < 0.5), score = here?.score ?? (await reading(id, s)).score, best = r?.spots[0];
+    const here = r?.spots.find((o) => distNM(o.lat, o.lon, s.lat, s.lon) < 0.5), at = here ? null : await reading(id, s), score = here?.score ?? at.score, best = r?.spots[0];
+    if (my !== seq) return; // you changed something meanwhile
+    // the first look at a trip only takes the picture: a move has to be told
+    const told = getTrip().look?.key === lookKey() && (here || at.sst != null);
     const next = { ...s, score: score || null, top: r?.top || s.top };
-    if (s.auto && best && best.score - score > CLOSE && distNM(best.lat, best.lon, s.lat, s.lon) >= MOVED_NM && following()) {
+    if (told && s.auto && best && best.score - score > CLOSE && distNM(best.lat, best.lon, s.lat, s.lon) >= MOVED_NM && following()) {
       const { was, ...old } = next;
       // from where it stood when you last looked, not from a stop on the way
-      day().spots[id] = { ...fromRow(id, 0, true), was: was && distNM(was.lat, was.lon, best.lat, best.lon) < MOVED_NM ? undefined : was || old };
-    } else day().spots[id] = next;
+      d.spots[id] = { ...fromRow(id, 0, true), was: was && distNM(was.lat, was.lon, best.lat, best.lon) < MOVED_NM ? undefined : was || old };
+    } else d.spots[id] = next;
   }
   /** What makes it the same trip to compare: change any of it yourself and there is nothing to compare with. What the app changes doesn't count (keepLook). */
   function lookKey(t = getTrip()) {
@@ -183,11 +186,15 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   /** Compare with the last look; the first look at a trip, or one you changed yourself, starts a new one. */
   function lookAgain() {
     const t = getTrip();
-    const now = { ...picture(t), spots: spotsNow, keep: Object.fromEntries(stops().map(({ id, s }) => [id, keepOn(id, s, t.date).state])) };
+    const now = { ...picture(t), spots: spotsNow };
+    const rules = () => { now.keep = Object.fromEntries(stops().map(({ id, s }) => [id, keepOn(id, { ...s, ...now.spots[id], shore: now.spots[id]?.shore ?? s.shore }, t.date).state])); };
     sameTrip = t.look?.key === now.key;
+    firstStay = !sameTrip && now.level === 'stay';
+    rules();
     if (sameTrip) { changes = compareTrip(t.look, now, { name }); return; }
     // a stop picked a moment ago has not been read yet
-    now.spots = Object.fromEntries(stops().map(({ id, s }) => [id, spotsNow[id]?.lat === s.lat && spotsNow[id].lon === s.lon ? spotsNow[id] : { lat: s.lat, lon: s.lon, sst: null, score: s.score || null }]));
+    now.spots = Object.fromEntries(stops().map(({ id, s }) => [id, spotsNow[id]?.lat === s.lat && spotsNow[id].lon === s.lon ? spotsNow[id] : { lat: s.lat, lon: s.lon, region: s.region, shore: s.shore ?? null, sst: null, score: s.score || null }]));
+    rules();
     t.look = now; changes = []; sameTrip = true;
     for (const s of Object.values(day().spots)) delete s.was;
     delete t.swapped;
@@ -387,7 +394,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       rows.push({ tone: 'info', text: `${changes.find((c) => c.id === id)?.reads || ''} ${name(id)} moved to ${where(s)}. With the newest water it scores ${s.score} there${w.score ? ` and ${w.score} at the old spot` : ', and the old spot no longer looks good for it'}.`, btn: `<button type="button" class="tp-btn" data-dp-back="${esc(id)}">Go back to the old spot</button>` });
     }
     const since = dayLabel(localIso(new Date(t.look.at)));
-    if (!rows.length) return daysTo(localIso(new Date(t.look.at))) < 0 ? `<p class="small muted dp-same" role="status">${navigator.onLine === false ? `No signal, so this is what was saved on this device. No big change in it since ${esc(since)}.` : `Checked again just now. No big change since ${esc(since)}.`}</p>` : '';
+    if (!rows.length) return daysTo(localIso(new Date(t.look.at))) < 0 ? `<p class="small muted dp-same" role="status">${navigator.onLine === false ? 'No signal. ' : ''}No big change since ${esc(since)}${forecast?.generated ? `, by the forecast this device got ${esc(clockText(Date.parse(forecast.generated)))}` : ''}.</p>` : '';
     return `<section class="dp-changes" role="status"><h3>Changed since ${esc(since)}</h3><ul>${rows.map((r) => `<li class="dp-${r.tone}">${esc(r.text)}${r.btn ? ` ${r.btn}` : ''}</li>`).join('')}</ul>
       ${(t.swapped || moved.length) && floatSent() ? '<p><b>Your float plan was already opened to send. Send it again with the new stops.</b></p>' : ''}
       <button type="button" class="tp-btn tp-print" data-dp-seen>Got it</button></section>`;
@@ -404,6 +411,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (call) h += `<div class="td-call td-${call.level}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;
     const src = ['nws', 'model'].find((k) => w.some((x) => x.from === k));
     if (src) h += `<p class="dp-nums"><b>${esc(numbersLine(dayNumbers(w.filter((x) => x.from === src).flatMap((x) => x.nums)), src))}</b>${src === 'model' ? ' From NOAA\'s computer model. No forecaster has checked it.' : ''}</p>`;
+    const rest = src === 'nws' ? w.filter((x) => x.from === 'model').flatMap((x) => x.nums) : [];
+    if (rest.length) h += `<p class="dp-nums"><b>Part of your run has only NOAA's computer model for this day:</b> ${esc(numbersLine(dayNumbers(rest), 'model'))}</p>`;
     // an alert the call already names is not said twice
     for (const a of new Set(w.flatMap((x) => (x.alerts || []).map((q) => q.event)))) if (!call?.reason.includes(a)) h += `<p class="td-alert">⚠ <b>${esc(a)}</b></p>`;
     const seen = new Set(), zones = [];
@@ -707,11 +716,16 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
 
   return {
-    compute, fitFish, following, keepLook,
+    compute, fitFish, following, keepLook, lookKey,
     /** What changed since the last look, for the bar on the map: [{ kind, tone, short }]. */
-    get news() { return sameTrip ? [...changes.filter((c) => !day().spots[c.id]?.was), ...getTrip().fish.filter((id) => day().spots[id]?.was).map((id) => ({ kind: 'spot', tone: 'info', short: `${name(id)} spot moved` }))] : []; },
+    get news() { return firstStay ? [STAY] : sameTrip ? [...changes.filter((c) => !day().spots[c.id]?.was), ...getTrip().fish.filter((id) => day().spots[id]?.was).map((id) => ({ kind: 'spot', tone: 'info', short: `${name(id)} spot moved` }))] : []; },
     /** A saved trip's weather against the last look at it: [{ tone, text, short }]. Spots and fish are looked at when it is opened. */
-    async checkSaved(t) { await loadWeather(); const now = picture(t); return t.look?.key === now.key ? compareTrip(t.look, now, { name }) : []; },
+    async checkSaved(t) {
+      await loadWeather();
+      const now = picture(t);
+      if (t.look?.key === now.key) return { items: compareTrip(t.look, now, { name }) };
+      return { items: now.level === 'stay' ? [STAY] : [], look: { ...now, spots: {}, keep: {} } }; // never looked at, or your boat changed: start here
+    },
  tapStop, dayHTML, boatHTML, click, change: changeEv, runHTML, shortRunHTML, wrongFor, inlet, fromName, limitNm,
     setNote(s) { note = s; },
     /** Trip prep was opened: put the map bar away. */

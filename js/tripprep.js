@@ -328,7 +328,8 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   /** The saved copy of this trip shares its last look, so the same news isn't told twice. */
   function keepLookSaved() {
     const days = trip.plan && trip.look ? loadDays() : [], d = days.find((x) => x.key === trip.plan.key);
-    if (d && d.trip.date === trip.date && d.trip.look?.at !== trip.look.at) { d.trip.look = trip.look; storeDays(days); }
+    // only while they are the same trip: with other fish or spots the saved one could never be compared again
+    if (d && d.trip.date === trip.date && d.trip.look?.at !== trip.look.at && planner.lookKey(d.trip) === trip.look.key) { d.trip.look = trip.look; storeDays(days); }
   }
   function month() { return Number(trip.date.split('-')[1]) || new Date().getMonth() + 1; }
 
@@ -526,6 +527,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   async function refreshFish() {
     const hs = hotspots?.();
     if (!hs || !trip.auto || !trip.fish.length || picking || !planner.following()) return false;
+    if (trip.fish.some((id) => { const s = trip.day?.spots?.[id]; return s && (s.auto === false || s.line); })) return false; // you picked a spot for one: this day is yours
     const my = ++pickSeq, mine = trip, cur = [...trip.fish], got = await bestFish(hs, my);
     if (!got?.fits.length || trip !== mine || !trip.auto) return false;
     const { fits } = got, row = (id) => near.rows.find((r) => r.id === id), names = (ids) => ids.map(fishName).join(' and ');
@@ -536,10 +538,10 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (!shut.length && !gone.length && gain < SCORE_PTS) return false;
     const why = [shut.length ? `${names(shut)}: closed to keeping on your day.` : '', gone.length ? `The newest water has nothing good in reach for ${names(gone).toLowerCase()}.` : '',
       !shut.length && !gone.length ? `With the newest water ${fishName(best).toLowerCase()} scores ${Math.round(row(best).score)} and ${fishName(worst).toLowerCase()} ${Math.round(row(worst).score)}.` : ''].filter(Boolean).join(' ');
-    const first = trip.swapped?.fish || cur;
+    const first = trip.swapped || { fish: cur, order: trip.day?.order, mins: trip.day?.mins };
     planner.keepLook(() => {
       trip.fish = fits;
-      trip.swapped = [...first].sort().join() === [...fits].sort().join() ? undefined : { fish: first, why };
+      trip.swapped = [...first.fish].sort().join() === [...fits].sort().join() ? undefined : { ...first, why };
       if (trip.day) { trip.day.order = null; trip.day.mins = {}; }
     });
     save(); render();
@@ -643,7 +645,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     const todo = e.target.closest('[data-tp-act]')?.dataset.tpAct;
     if (todo) { ({ float: openFloatPlan, checklist: openChecklist, offline: openOffline })[todo]?.(); return; }
     if (e.target.closest('[data-tp-unswap]')) {
-      planner.keepLook(() => { trip.fish = trip.swapped.fish; trip.auto = false; delete trip.swapped; if (trip.day) trip.day.order = null; });
+      planner.keepLook(() => { trip.fish = trip.swapped.fish; trip.auto = false; if (trip.day) { trip.day.order = trip.swapped.order || null; trip.day.mins = trip.swapped.mins || {}; } delete trip.swapped; });
       changedFish();
       return;
     }
@@ -671,6 +673,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       const from = loadDays()[Number(ld.dataset.tpLoad)], t = JSON.parse(JSON.stringify(from.trip));
       t.plan = { key: from.key, name: from.name };
       saveNote = ''; typed = {};
+      pickSeq++; picking = false; // fish still being picked for the trip on the screen must not land in this one
       // a day that has passed opens on tomorrow, with fresh weather, tides and times
       trip = { ...t, date: t.date >= iso(new Date()) ? t.date : tomorrow(), sizes: { ...loadSizes(), ...(t.sizes || {}) }, auto: false };
       if (t.crew) saveCrew(t.crew); // the same people as last time
@@ -786,15 +789,19 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       if (kb) await start(); else await ensure();
       const items = planner.news;
       if (trip.swapped) items.push({ kind: 'fish', tone: 'info', short: `New fish: ${trip.fish.map(fishName).join(', ').toLowerCase()}` });
-      if (items.length) found.push({ date: trip.date, name: '', items });
+      if (items.length) found.push({ id: 'now', date: trip.date, name: '', items });
     }
-    for (const d of loadDays()) {
+    const days = loadDays(), looks = {};
+    for (const d of days) {
       if (!due(d.trip) || (d.key === trip.plan?.key && d.trip.date === trip.date)) continue;
-      const items = await planner.checkSaved(d.trip);
-      if (items.length) found.push({ date: d.trip.date, name: d.name, items });
+      const { items, look } = await planner.checkSaved(d.trip);
+      if (look) looks[d.key] = look;
+      if (items.length) found.push({ id: d.key, date: d.trip.date, name: d.name, items });
     }
     found.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-    onNews(sheet.hidden ? found[0] || null : null);
+    // read again: you may have saved or deleted one meanwhile
+    if (Object.keys(looks).length) storeDays(loadDays().map((d) => (looks[d.key] && planner.lookKey(d.trip) === looks[d.key].key ? { ...d, trip: { ...d.trip, look: looks[d.key] } } : d)));
+    onNews(found);
   }
   /** From the map's bar: the day, or the list of saved trips when it is one of those. */
   function openNews(news) { if (news.name) folds.add('saved'); open({ tab: news.name ? 'fish' : 'day' }); }
