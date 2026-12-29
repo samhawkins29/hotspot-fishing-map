@@ -40,6 +40,13 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. Northeast Florida had notes like these and the Panhandle had none.
 - **Tested:** each captain's page opened again and the sentence found; `dev/inshore-check.mjs`; cards on a phone and a sideways tablet in Chrome. Still missing: bay water temperatures for Destin fish, because no source measured them with catches.
 
+### 3:05 PM — Destin offshore guide: wahoo, tuna and the oil rigs ([#194](https://github.com/samhawkins29/hotspot-fishing-map/pull/194))
+
+- **What:** a new guide, **Plan > Guides > Destin offshore**. Winter odds first, then where, how fast and with what for wahoo, blackfin and yellowfin. What lives beside a rig and how deep, a flat line and chum step by step, miles to the four nearest named rigs, the Coast Guard zone, and tying up. Rules boxes in every guide now name the fish, and this guide always shows Gulf rules.
+- **Why:** Samuel (Dec 29): more on Destin than for Jacksonville. The call notes that day asked for wahoo, tuna and what you catch at the rigs.
+- **Tested:** a second reader opened every source: about 24 of 59 lines were corrected. Guide and docs checks; Chrome at phone, upright and sideways tablet size. No score changed. Not tested: a real tablet, on the water. Not found: whether blackfin eat at 14 to 17 knots,
+  a rule on tying to these rigs, or a fish count at the rigs nearest Destin. Notes: `tools/destin_offshore_2026_12/README.md`.
+
 ### 1:47 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
 
 - **What, right area:** most water past a few miles fell in no forecast area and borrowed a neighbor's. Now it gets its own: 99% of the water off the Panhandle (was 44%), and all of it off Northeast Florida, the Keys and the Southwest.
