@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### How was the trip?: users can choose to share their trips (built, switched off)
+### How was the trip?: users can choose to share their trips, built and switched off ([#182](https://github.com/samhawkins29/hotspot-fishing-map/pull/182))
 
 - **What:** a new row under Fish on!, **Tools > How was the trip?** After a trip you tap the fish you were after, how you fished, where, how long, and how many you caught, also none. It asks for a yes first and says in plain words that we
   use the reports, with help from AI, to improve the hot spots. Spots are rounded on the phone, nothing goes until you tap Send, it waits when there is no signal, and you can see exactly what is sent, delete it, or stop. Today's
