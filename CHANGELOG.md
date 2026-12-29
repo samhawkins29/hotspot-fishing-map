@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Boat trouble: step-by-step help when the engine or boat quits (pending merge)
+
+- **What:** a new row under Man overboard, **Tools > Boat trouble**. Pick what is wrong (fire, taking on water, won't crank, quits, too hot, oil alarm, no steering, screens dead and more) and it shows one check at a time. The red bar on top says when to
+  call first and what to say on VHF 16, with your position filled in. Pick your boat and engine and the steps say where things are on it: Cobia 320 CC in detail, notes for four more boat brands and five engine brands. Also a **kit to keep aboard**
+  you can tick off, and **upkeep**. Works with no signal.
+- **Why:** Samuel (Dec 29, voice): "give people a step-by-step easy list, so they don't panic, and if they're out there they have a chance of repairing the engine themselves and getting home by themselves", with a suggested kit, help fitted to the boat and engine, and the Cobia 320 CC included.
+- **Tested:** `dev/boathelp-check.mjs`; every screen in Chrome at phone, large text, upright and sideways tablet, day, night and Sunlight; opened with the server off. A separate checker read the steps against the manuals and found 18 things to fix
+  (such as a Honda oil light that is on when the oil is good); all were fixed. Not tested: on a real boat, phone or tablet, or by a mechanic. Gaps are listed in [BOAT-HELP](docs/BOAT-HELP.md).
+
 ### Destin on the map: fish buoys, the SS United States, 521 reef camera spots, East Pass ([#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187))
 
 - **What, new spots:** the 16 fish buoys (FADs) Okaloosa County anchored, the SS United States (sunk November 11, 2026), and 521 natural reefs where a NOAA camera filmed reef fish between 1995 and 2017.

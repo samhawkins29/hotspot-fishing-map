@@ -1,0 +1,81 @@
+/* Boat trouble (js/boathelp.js). Colors only from css/theme.css tokens, sizes from the --touch variables. Big and plain: it is
+   read in the sun, on a moving boat, by someone who is worried. */
+#boathelp-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(44em, calc(100% - var(--rail-w) - 16px)); z-index: 8;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #boathelp-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+#boathelp-sheet button { font: inherit; cursor: pointer; }
+#boathelp-sheet .ico { flex: none; width: 1.6em; height: 1.6em; }
+.bh-call {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--touch-lg); padding: 8px 14px; margin: 4px 0 10px; text-align: left;
+  background: var(--danger); color: var(--danger-fg); border: 2px solid var(--danger); border-radius: var(--radius);
+}
+.bh-call > span { display: flex; flex-direction: column; gap: 2px; }
+.bh-call u { font-weight: 700; }
+.bh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: 8px; margin: 6px 0; }
+.bh-grid.is-now { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); }
+.bh-card, .bh-boat {
+  display: flex; align-items: center; gap: 12px; min-height: var(--touch-lg); padding: 8px 12px; text-align: left; width: 100%;
+  background: var(--surface); color: var(--text); border: 2px solid var(--border-strong); border-radius: var(--radius);
+}
+:is(.bh-card, .bh-boat) > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.bh-card b { font-size: 1.05rem; }
+:is(.bh-card, .bh-boat) small { color: var(--text-2); font-size: .88rem; }
+.bh-card.is-now { border-color: var(--danger); }
+.bh-card.is-now .ico { color: var(--danger); }
+.bh-boat { margin: 12px 0; background: var(--accent-soft); color: var(--accent-soft-fg); border-color: var(--accent); }
+.bh-boat small { color: inherit; }
+.bh-back { min-height: var(--touch-sm); padding: 0 12px; margin: 0 0 8px; background: var(--surface); color: var(--link); border: 2px solid var(--border-strong); border-radius: var(--radius); font-weight: 700 !important; }
+
+.bh-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bh-step > button {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--touch-sm); padding: 6px 10px; text-align: left;
+  background: var(--surface); color: var(--text); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius);
+}
+.bh-step.is-done > button { color: var(--text-2); }
+.bh-n { flex: none; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; border: 2px solid currentColor; font-weight: 700; font-size: .95rem; }
+.bh-step.is-on, .bh-end { scroll-margin: calc(var(--touch) + 6px) 0 10px; padding: 10px 14px 14px; border: 3px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.bh-step.is-on h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1.3rem; line-height: 1.25; }
+.bh-step.is-on .bh-n { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+:is(.bh-step.is-on, .bh-end) p { margin: 6px 0; font-size: 1.1rem; line-height: 1.4; }
+.bh-warn { display: flex; gap: 10px; padding: 8px 12px; background: var(--warn-bg); color: var(--warn-fg); border-left: 5px solid var(--warn-line); border-radius: var(--radius); }
+.bh-mine { padding: 6px 12px; background: var(--info-bg); border-left: 5px solid var(--info-line); border-radius: var(--radius); }
+.bh-go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.bh-go button, .bh-main, .bh-see {
+  flex: 1 1 9em; min-height: var(--touch-lg); padding: 6px 12px; font-weight: 700 !important; border-radius: var(--radius);
+  background: var(--surface); color: var(--text); border: 2px solid var(--border-strong);
+}
+.bh-go .is-main, .bh-main { background: var(--accent) !important; color: var(--accent-fg) !important; border-color: var(--accent) !important; }
+.bh-see { min-height: var(--touch); color: var(--link); border-color: var(--accent); margin: 4px 0; }
+.bh-main { width: 100%; margin-top: 12px; }
+.bh-end { margin-top: 8px; }
+.bh-end h3 { margin: 0; font-size: 1.25rem; }
+.bh-end.is-ok { border-color: var(--success); }
+#boathelp-sheet h3:focus, #boathelp-sheet h2:focus { outline: none; }
+
+.bh-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.bh-kinds button { flex: 1 1 6em; min-height: var(--touch); padding: 4px 8px; font-weight: 700 !important; background: var(--surface); color: var(--text); border: 2px solid var(--border-strong); border-radius: var(--radius); }
+.bh-kinds button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-soft-fg); border-color: var(--accent); }
+.bh-pos { display: flex; flex-direction: column; margin: 8px 0; padding: 8px 14px; background: var(--readout-bg); color: var(--readout-fg); border-radius: var(--radius); }
+.bh-pos span { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.bh-pos i { font-style: normal; white-space: nowrap; }
+.bh-pos .is-old { font-weight: 700; text-decoration: underline; }
+.bh-say { padding: 6px 14px; border: 3px solid var(--danger); border-radius: var(--radius); }
+.bh-say p { margin: 8px 0; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+.bh-list { margin: 8px 0; padding-left: 1.2em; }
+.bh-list li { margin: 7px 0; }
+.bh-field { display: block; margin: 12px 0 2px; font-weight: 700; }
+.bh-field select { display: block; width: 100%; min-height: var(--touch); margin-top: 4px; padding: 0 10px; font: inherit; font-weight: 400; background: var(--surface); color: var(--text); border: 2px solid var(--border-strong); border-radius: var(--radius); }
+.bh-field .bh-kinds { margin-top: 4px; }
+.bh-kitnote { display: block; color: var(--text-2); font-size: .88rem; }
+.bh-sched { margin: 6px 0; }
+.bh-sched div { padding: 8px 0; border-bottom: var(--border-w) solid var(--border); }
+.bh-sched dt { font-weight: 700; }
+.bh-sched dd { margin: 2px 0 0; }
+.bh-src { list-style: none; margin: 0; padding: 0; }
+.bh-src li { margin: 0; padding: 7px 0; }
+.bh-src a { color: var(--link); }
+.bh-grade { display: inline-block; min-width: 1.6em; text-align: center; border: 1px solid var(--border-strong); border-radius: 4px; }
