@@ -326,7 +326,7 @@ Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-adv
 - 2026-12-18 [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) **(PR open, not live yet)**: Temperature breaks on the ledge boost wahoo there (PR open).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.35 -> 0.4, Jun 0.3 -> 0.5, Jul 0.3 -> 0.5, Aug 0.3 -> 0.5, Sep 0.35 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
-- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.
 
 ## Where the data lives
 

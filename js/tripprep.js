@@ -27,6 +27,7 @@ import { loadOdds } from './fishrank.js';
 import { orderFish, anglerOdds, SIDE_FISH, SPECIAL_TRIP } from './fishrank-engine.js';
 import { initDayPlan } from './dayplan.js';
 import { loadAlso, suggest, worthSaying, alsoHTML } from './alsocaught.js';
+import { loadWanted, loadCrew, saveCrew, pickBox, yourBox, boxHTML, boxLine, boxText } from './yourbox.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
 // rig sizes the person picked ({ 'fish:rig': sizeId }); kept across trips
@@ -58,7 +59,7 @@ export function loadData() {
   // source grades (docs/SOURCE-RATINGS.md) are optional: without them the links show with no letter
   if (!gradesP) gradesP = opt('data/source-grades.json');
   const graded = Promise.all([kbP, gradesP]).then(([kb, g]) => { if (g) kb.source_grades = g.sources; return kb; });
-  return Promise.all([graded, rulesP, tipsP, bookP, fishRulesReady, loadPremium()]);
+  return Promise.all([graded, rulesP, tipsP, bookP, fishRulesReady, loadPremium(), loadWanted()]);
 }
 
 const loadDays = () => { try { return JSON.parse(localStorage.getItem(DAYS_KEY)) || []; } catch { return []; } };
@@ -282,7 +283,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
 
   // the walkthrough's middle steps; they read the trip here and keep their part in trip.day
   const isOpen = (id) => folds.has(id);
-  const planner = initDayPlan({ map, hotspots, keepOn, isOpen, ...hooks, getTrip: () => trip, change: save, redraw: () => { if (!sheet.hidden) render(); }, data: () => ({ kb, rules, rundown }),
+  const planner = initDayPlan({ map, hotspots, keepOn, isOpen, ...hooks, getTrip: () => trip, change: save, redraw: () => { if (!sheet.hidden) render(); }, data: () => ({ kb, rules, rundown }), boxLine: (id) => { const b = box(); return b ? boxLine(b.rows.find((x) => x.id === id), b.crew) : ''; },
     hide: () => { sheet.hidden = true; }, show: () => { sheet.hidden = false; render(); } });
 
   /** Seasons, gear and rules follow the water off the inlet you leave from. */
@@ -301,7 +302,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   function save() {
     const names = trip.fish.map((id) => (rules?.species.find((s) => s.id === id)?.common_name || id).replace(/\s*\(.*\)$/, ''));
     const reg = rules?.regions.find((r) => r.id === trip.region);
-    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, auto: trip.auto, picked: trip.picked, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, day: trip.day, saved: new Date().toISOString() };
+    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, auto: trip.auto, goal: trip.goal, crew: loadCrew(), picked: trip.picked, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, day: trip.day, saved: new Date().toISOString() };
     try { localStorage.setItem(TRIP_KEY, JSON.stringify(rec)); localStorage.setItem(SIZES_KEY, JSON.stringify(trip.sizes || {})); } catch { /* storage blocked */ }
     document.dispatchEvent(new CustomEvent('tripprep', { detail: rec }));
   }
@@ -338,12 +339,13 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       </div>
       <div class="rp-scope tp-kinds" role="group" aria-label="Kind of trip">${kinds.map(([id, k]) => `<button type="button" data-tp-kind="${esc(id)}" aria-pressed="${trip.kind === id}">${esc(k.label)}</button>`).join('')}</div>
       <h3 class="tp-h">Your fish</h3>
+      <div class="rp-scope tp-goal" role="group" aria-label="Pick fish for me by">${[['score', 'Best scores'], ['box', 'Fill the box']].map(([id, l]) => `<button type="button" data-tp-pick="${id}" aria-pressed="${trip.auto && (trip.goal || 'score') === id}">${l}</button>`).join('')}</div>
       ${picking ? '<p class="rp-busy">Checking the water for the best fish…</p>' : mine ? `<div class="rp-fishes tp-mine">${mine}</div>` : ''}
       ${pickNote && !picking ? `<p class="small tp-picknote" role="status">${esc(pickNote)}</p>` : ''}
       ${picking ? '' : focusHTML()}
       ${picking ? '' : planner.shortRunHTML(fitsRun())}
       ${picking ? '' : leftOutHTML()}
-      ${trip.auto ? '' : '<button type="button" class="dp-link" data-tp-pick>Pick good fish for me</button>'}
+      ${picking ? '' : yourBoxHTML()}
       <p class="small muted tp-hint">Tap to add or take off, up to ${MAX_FISH}. <span class="tp-dot tp-dot-peak"></span> peak <span class="tp-dot tp-dot-fair"></span> fair <span class="tp-dot tp-dot-slow"></span> slow this month here.</p>
       <div class="rp-fishes">${now.map(chip).join('') || '<span class="small muted">No other fish of this kind are around here this month. Look under "More fish".</span>'}</div>
       ${rest.length ? `<details class="more" data-tp-fold="more"${isOpen('more') ? ' open' : ''}><summary>More fish (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
@@ -424,9 +426,19 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       + todo.map((r) => `<div class="tp-left"><p><b>${esc(fishName(r.id))}: not picked for you.</b> ${esc(r.text)}</p><p>${termsLinks(r.terms, { only: true })}</p>${add(r, `Add ${esc(fishName(r.id).toLowerCase())}`)}</div>`).join('')
       + (rest.length ? `<details class="more" data-tp-fold="left"${isOpen('left') ? ' open' : ''}><summary>Also not picked (${rest.length})</summary><div class="more-body">${rest.map((r) => `<div class="tp-left tp-left-row"><p><b>${esc(fishName(r.id))}:</b> ${esc(why(r))}</p>${add(r, 'Add')}</div>`).join('')}<p class="small">A closed fish is catch and release only. Dates are the ones published so far: check the FWC Fish Rules app.</p></div></details>` : '');
   }
+  /** Where this fish would be caught on this trip: its stop, else its best spot in reach. */
+  const spotOf = (id) => trip.day?.spots?.[id] || (near.key === nearKey() && near.rows.find((r) => r.id === id)) || null;
+  /** How many of your fish the crew may keep, in the order you fish them (js/yourbox.js). null until the spots are known. */
+  function box() {
+    const plan = planner.plan, ids = plan ? [...plan.order.map((k) => plan.list[k].id), ...trip.fish].filter((id, n, a) => trip.fish.includes(id) && a.indexOf(id) === n) : trip.fish;
+    if (!ids.length || !ids.some(spotOf)) return null;
+    const at = (id) => { const s = spotOf(id); return s && { ...s, region: s.region || trip.region }; };
+    return yourBox(ids.map((id) => ({ id, spot: at(id), keep: at(id) ? keepOn(id, at(id), trip.date) : null })), loadCrew(), trip.date);
+  }
+  const yourBoxHTML = () => { const b = box(); return b ? boxHTML(b, { name: fishName, open: isOpen('box'), planned: !!planner.plan }) : ''; };
   /** What you must do before you may keep a fish on this trip, at its best spot near your inlet. */
   function keepOnTrip(id) {
-    const spot = trip.day?.spots?.[id] || (near.key === nearKey() && near.rows.find((r) => r.id === id));
+    const spot = spotOf(id);
     return spot ? keepOn(id, { region: trip.region, ...spot }, trip.date) : { state: null };
   }
 
@@ -448,18 +460,27 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
         && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id] && !planner.wrongFor(r.id, r) && !['closed', 'check'].includes(keepOn(r.id, r, trip.date).state))).open;
       const of = (test, n) => rows.filter(test).slice(0, n).map((r) => r.id);
       const group = (g) => (r) => r.group === g;
-      const big = trip.kind === 'offshore' ? of((r) => hs.isTrolled(r.id) && r.group === 'offshore_pelagic', 1) : [];
-      const from = MAIN_GROUP[trip.kind];
-      const fits = await planner.fitFish([...big, ...of(from ? group(from) : () => true, 5)], big.length > 0);
+      const from = MAIN_GROUP[trip.kind], trolled = (r) => hs.isTrolled(r.id) && r.group === 'offshore_pelagic';
+      // fill the box: the fish boats here go for and bring home the most of, instead of the best scores
+      const fill = trip.goal === 'box' ? (test, n) => pickBox(rows.filter(test), loadCrew(), trip.date).slice(0, n) : null;
+      const big = trip.kind === 'offshore' ? (fill || of)(trolled, 1) : [];
+      const rest = (fill || of)(from ? group(from) : () => true, 5).filter((id) => !big.includes(id));
+      let fits = await planner.fitFish([...big, ...rest], big.length > 0), far = '';
+      // a box of one far-off trolling fish is a poor box: take the fish that do fit together, and say so
+      if (fill && big.length && fits.length < 2) {
+        const near = await planner.fitFish(rest);
+        if (near.length > 1) { far = ` ${fishName(big[0])} is too far out to fit with them${loadBoat().cruiseKn ? '' : ' at the slow speed we assume. Set your speed under My boat and it may fit'}.`; fits = near; }
+      }
       if (my !== pickSeq) return;
       trip.fish = fits;
       trip.auto = true; trip.picked = key;
       if (trip.day) { trip.day.order = null; trip.day.mins = {}; }
-      pickNote = trip.fish.length ? 'We picked the best scores in reach this month that look open to keep on that day and fit in one trip.' : 'Nothing of this kind scores in reach and looks open to keep. Try another kind of trip.';
+      pickNote = trip.fish.length && fill ? 'Of the fish boats here go for most, these fill a box best. The water looks good for them, they look open to keep on that day and they fit in one trip.' + far
+        : fill ? 'None of the fish boats here bring home most have good water in reach and look open to keep. Try Best scores or another kind of trip.' : trip.fish.length ? 'We picked the best scores in reach this month that look open to keep on that day and fit in one trip.' : 'Nothing of this kind scores in reach and looks open to keep. Try another kind of trip.';
     } catch (e) { if (my !== pickSeq) return; console.warn('trip prep picks', e); pickNote = 'Could not check the fish just now. Tap a fish below, or try again in a moment.'; trip.auto = false; }
     picking = false; changedFish();
   }
-  const pickKey = () => [planner.inlet().id, month(), trip.kind, Math.round(planner.limitNm() ?? -1)].join('|');
+  const pickKey = () => [planner.inlet().id, month(), trip.kind, Math.round(planner.limitNm() ?? -1), ...(trip.goal === 'box' ? ['box', trip.date, loadBoat().cruiseKn || 0] : [])].join('|');
   /** The place, month or kind changed: new picks if the fish are ours, else keep yours. */
   function refresh() {
     if (kb && trip.auto && trip.picked !== pickKey()) pickForMe(); else { changedFish(); findLeftOut(); }
@@ -510,11 +531,12 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   }
 
   function print() {
-    const r = buildRundown(kb, rules, trip, tips, book);
-    let box = document.getElementById('trip-print');
-    if (!box) { box = document.createElement('div'); box.id = 'trip-print'; document.body.appendChild(box); }
+    const r = buildRundown(kb, rules, trip, tips, book), b = box();
+    let page = document.getElementById('trip-print');
+    if (!page) { page = document.createElement('div'); page.id = 'trip-print'; document.body.appendChild(page); }
     // the day plan goes on top of the sheet you print
-    box.innerHTML = (trip.day?.text ? `<section class="tp-night dp-print"><h3>My day</h3>${trip.day.text.split('\n').map((l) => `<p class="tp-inline">${esc(l)}</p>`).join('')}</section>` : '') + rundownHTML(r, { printing: true });
+    page.innerHTML = (trip.day?.text ? `<section class="tp-night dp-print"><h3>My day</h3>${trip.day.text.split('\n').map((l) => `<p class="tp-inline">${esc(l)}</p>`).join('')}</section>` : '')
+      + (b ? `<section class="tp-night"><h3>Your box</h3>${boxText(b, fishName).map((l) => `<p class="tp-inline">${esc(l)}</p>`).join('')}</section>` : '') + rundownHTML(r, { printing: true });
     document.documentElement.classList.add('tp-printing');
     const done = () => { document.documentElement.classList.remove('tp-printing'); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
@@ -530,7 +552,14 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       if (tb.dataset.fold) folds.add(tb.dataset.fold);
       go(tb.dataset.tpTab); if (tb.dataset.fold) sheet.querySelector(`[data-tp-fold="${tb.dataset.fold}"]`)?.scrollIntoView({ block: 'nearest' }); return;
     }
-    if (e.target.closest('[data-tp-pick]')) { pickForMe(); return; }
+    const goal = e.target.closest('[data-tp-pick]')?.dataset.tpPick;
+    if (goal) { trip.goal = goal === 'box' ? 'box' : undefined; trip.auto = true; if (goal === 'box') folds.add('box'); pickForMe(); return; }
+    const crew = e.target.closest('[data-bx-crew]')?.dataset.bxCrew;
+    if (crew) {
+      saveCrew(loadCrew() + Number(crew)); save(); render();
+      const b = sheet.querySelector(`[data-bx-crew="${crew}"]`); (b?.disabled ? sheet.querySelector(`[data-bx-crew="${-crew}"]`) : b)?.focus({ preventScroll: true });
+      return;
+    }
     const todo = e.target.closest('[data-tp-act]')?.dataset.tpAct;
     if (todo) { ({ float: openFloatPlan, checklist: openChecklist, offline: openOffline })[todo]?.(); return; }
     if (e.target.closest('[data-tp-rank]')) { openFishRank?.(); return; }
@@ -563,7 +592,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (gd) { openGuide(gd.dataset.tpGuide); return; }
     if (e.target.closest('[data-tp-clear]')) {
       const from = trip.day?.from;
-      trip = { date: tomorrow(), region: trip.region, fish: [], kind: trip.kind, sizes: trip.sizes, auto: true };
+      trip = { date: tomorrow(), region: trip.region, fish: [], kind: trip.kind, goal: trip.goal, sizes: trip.sizes, auto: true };
       if (from) setFrom(from);
       planner.reset(); pickNote = ''; folds.clear(); save(); go('fish'); pickForMe();
       return;

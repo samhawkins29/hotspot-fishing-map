@@ -16,7 +16,7 @@
 // where and when, what to do if overdue). Privacy: nothing leaves the device unless you send it.
 import { formatLatLon } from './geo.js';
 import { placeName } from './ramps.js';
-import { INLETS, DEFAULT_INLET, pickedInlet } from './inlets.js';
+import { INLETS, DEFAULT_INLET, fromLabel, pickedInlet } from './inlets.js';
 import { distNM } from './ramps-engine.js';
 
 const STORE = 'hotspot.floatplan.v1';
@@ -231,14 +231,14 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
 
       <details class="fp-more"${p.fromDay && !changed ? '' : ' open'}><summary><strong>This trip</strong><small>${p.fromDay ? `From your trip plan: ${esc(niceTime(fromLocalInput(p.leave)))}, back ${esc(niceTime(fromLocalInput(p.back)))}` : summary(['from', 'target'])}</small></summary>
       <div class="fp-two">${field(['leave', 'Leaving', '', 'datetime-local'])}${field(['back', 'Back by', '', 'datetime-local'])}</div>
-      ${field(['from', 'Leaving from (ramp, marina or inlet)', 'e.g. Mayport boat ramp'])}
+      ${field(['from', 'Leaving from (ramp, marina or inlet)', fromLabel() ? `e.g. ${fromLabel()}` : 'Name of the ramp or marina'])}
       ${field(['where', p.fromDay ? 'Your plan for the day' : 'Where you\'re going', 'Area, spots, how far out'])}
       <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from ${readTrip(getTrip)?.day?.text ? 'my trip plan' : `the map${getRoute?.() ? ' and trolling route' : ''}`}</button>
       ${field(['target', 'Fishing for (optional)', 'e.g. wahoo, blackfin tuna'])}
       </details>
 
       <details class="fp-more"${p.boatName ? '' : ' open'}><summary><strong>Boat</strong><small>${summary(['boatName', 'boatDesc', 'boatReg'])}</small></summary>
-        ${FIELDS.boat.map(field).join('')}${field(['vehicle', 'Truck and trailer (where parked)', 'e.g. Silver F-150, Mayport ramp lot'])}
+        ${FIELDS.boat.map(field).join('')}${field(['vehicle', 'Truck and trailer (where parked)', 'e.g. Silver F-150, ramp parking lot'])}
       </details>
       <details class="fp-more"${p.skipper ? '' : ' open'}><summary><strong>People aboard</strong><small>${summary(['skipper', 'crew'])}</small></summary>
         ${FIELDS.crew.map(field).join('')}

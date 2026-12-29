@@ -11,7 +11,21 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Focus on: what else one trip can bring, and one way to try for both ([#191](https://github.com/samhawkins29/hotspot-fishing-map/pull/191))
+### Plan my trip: fill the box ([#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197))
+
+- **What:** step 1 has two ways to pick your fish, **Best scores** or **Fill the box**. Fill the box picks the fish most boats in that area go for, then the ones that bring home the most, that are open on your day and fit in one trip.
+  Under your fish, one line says the most your crew may keep. Open it for each fish: how many, what size, limits that are shared, what boats here really bring home, and the sign-ups you need. Each stop in step 2 shows its number too.
+- **Fixed on the way:** out of Destin and the rest of the Gulf, red snapper was skipped as "special rules" on days it is open to private boats. It now counts as open, also in Fish to target now. Scamp on the Atlantic side: the card now shows
+  the federal limit of 1, which FWC's page (3) doesn't have yet. Hogfish on the Gulf side of the Keys (south of 25°09' N) showed as open all winter: they go by the Atlantic season, closed until May 1.
+- **Why:** Samuel (Dec 29, voice): "maximize the amount of fish in your box and how to do that ... the fish that people desire most ... within the limits of the FWC. Make sure we tell them to go check that stuff".
+- **Good to know:** the number is the legal ceiling for a private boat, not what to expect. Limits come from the daily FWC and NOAA copy. A limit the app can't read, that is in pounds or that is over three days old is left out, and the
+  daily job reports new wordings.
+- **Tested:** `dev/box-check.mjs` (every limit line in today's rules, and 300 made-up crews against every legal split), a second reader worked the limits out from FWC and NOAA and found five faults, all fixed (Keys hogfish, flounder counted twice, limits in pounds, Monroe County groupers near the Gulf line, trips in both state and federal water), four Florida inlets with every kind of trip, phone and tablet sizes, large text, and with no signal.
+  Not tested: a real tablet, or whether these picks fill a box faster. The averages are whole-year and include years with other rules.
+
+## 2026-12-29
+
+### 2:58 PM — Focus on: what else one trip can bring, and one way to try for both ([#191](https://github.com/samhawkins29/hotspot-fishing-map/pull/191))
 
 - **What:** Fish to target now and step 1 of Plan my trip have a new card. It names the fish to focus on, how many of the boats after it caught one, what else those same boats caught, and one way of fishing that suits both when a source gives one.
   It also says what not to count on: off Destin, blackfin on a wahoo trip. Tap a fish to add it to the trip, or to see its spot. Closed fish are never suggested. The counts, captain tips and sources are under See more. No score or order changed.
@@ -20,7 +34,18 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/alsocaught-check.mjs` from all 43 inlets in February, July and December, and the app in Chrome at phone, upright and sideways tablet size and with large text. Not tested: a real tablet or on the water.
   Not known: whether blackfin eat at high speed, and whether both fish came from the same spot.
 
-### Destin captains, shops and tournament winners: 164 new tips for the Panhandle ([#189](https://github.com/samhawkins29/hotspot-fishing-map/pull/189))
+### 1:40 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
+
+- **What, right area:** most water past a few miles fell in no forecast area and borrowed a neighbor's. Now it gets its own: 99% of the water off the Panhandle (was 44%), and all of it off Northeast Florida, the Keys and the Southwest.
+- **What, new areas:** Walton County, west Choctawhatchee Bay, St. Andrew Bay, Perdido Bay and four in the Keys were missing. Past 60 nm the app now reads the National Hurricane Center's offshore forecast, so the deep rigs have their own.
+- **What, Plan my trip:** the Go or Stay in call also counts every area the run crosses, not only the ones you stop in.
+- **What, never a Go on someone else's forecast:** more than 10 nm outside every forecast area, the call is Think twice at best. Deep water off Canaveral, the northern Bahamas and Cay Sal now have their own forecasts. Gusts "to gale force" mean Stay in for every boat, and past 60 nm the app says NWS alerts may not reach it.
+- **What, Destin:** the Coast Guard's closed water at Destin is never a hot spot, the rock jetties at East Pass and St. Andrew Pass count as rock, and the float plan's example names the place you leave from instead of Mayport.
+- **What, Long trip:** each fold had two arrows, and the second ran out of its box in large text. Now it has one.
+- **Why:** Samuel (Dec 29, voice) asked to get the app ready for fishing out of Destin, with everything Jacksonville has. Laying the two side by side showed the forecast gaps, and they turned out to be statewide.
+- **Tested:** on today's real forecasts, water measured every 3 miles; every check in `dev/` this touches; phone, upright and sideways tablet in Chrome. A second Claude that didn't build it compared it with NWS at 420 places and found the gaps above, now fixed. Not tested: a real tablet, a hurricane-season offshore text.
+
+### 1:30 PM — Destin captains, shops and tournament winners: 164 new tips for the Panhandle ([#189](https://github.com/samhawkins29/hotspot-fishing-map/pull/189))
 
 - **What:** in Plan my trip, fish picked at Destin now come with advice from people who fish there: sheepshead and trout in the bays, redfish on the docks and in the surf, pompano, Spanish mackerel, cobia, red snapper, kings, mahi, wahoo and billfish.
   The Panhandle goes from 63 usable tips to 136. Northeast Florida has 145. The new tips also put 69 sourced lines on fish cards and 12 in the "when it's slow" part of the day plan.
@@ -30,8 +55,6 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** other readers opened the source of 172 tips: 82 were right, 90 were corrected and nine were dropped. Data checks, the day planner check, and the trip plan in Chrome at phone and tablet size. No score, season or depth setting changed.
   A second reader checked every live bait line: 14 were corrected. Seen on phone, upright and sideways tablet size.
   Not tested: a real tablet, or whether the tips catch fish. Still missing: how the winning tournament fish were caught, wahoo by month, and how Destin captains fish the fish buoys. Notes: `docs/expert-tips-research/2026-12-29-destin.md`.
-
-## 2026-12-29
 
 ### 1:25 PM — Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
 
@@ -406,7 +429,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ### 8:55 PM — Best months fixed for seven fish, after testing captains' advice on real catches ([#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131))
 
-- **What:** 165 checks from 110 captain tips, each compared with government catch records from the water it is about. 40 hold, 21 don't, 104 can't be judged. Captains know their seasons about twice as well as chance, but the app already matches them on most. Where they beat the app: tripletail off Canaveral in winter, sea bass, triggerfish, blackfin, gag, bonito, snook and redfish months. Round 2 checked the 91 seminar tips of #130 (17 could be tested, 29 checks: 10 hold, 4 don't, 15 can't be judged) and adds Keys mangrove snapper in winter to that list. 
+- **What:** 165 checks from 110 captain tips, each compared with government catch records from the water it is about. 40 hold, 21 don't, 104 can't be judged. Captains know their seasons about twice as well as chance, but the app already matches them on most. Where they beat the app: tripletail off Canaveral in winter, sea bass, triggerfish, blackfin, gag, bonito, snook and redfish months. Round 2 checked the 91 seminar tips of #130 (17 could be tested, 29 checks: 10 hold, 4 don't, 15 can't be judged) and adds Keys mangrove snapper in winter to that list.
 - **Months changed (Samuel's pick):** tripletail off Canaveral (now best November to January in the ocean, good in March, slow May to September; lagoon unchanged), black sea bass off Jacksonville (November to March), triggerfish off Jacksonville (September and October), blackfin in the Keys (August to October), gag off southwest Florida (November to March), bonito off southeast Florida (June to August) and southwest snook (July and August a little lower). Redfish were already right. Set on one half of the years and tested on the other, the new months beat the old ones for all seven. On 1990-2004, five held up; triggerfish is thin, and tripletail did best in spring back then, so winter being best is a pattern since 2005 and March and April were raised. Keys mangrove snapper is not changed. Round 3 tested five tournament captains' tips from #139 (10 checks: 1 holds, 3 don't, 6 can't be judged) and changed nothing. Method, tables and limits: [tools/captain_tests_2026_12/README.md](tools/captain_tests_2026_12/README.md).
 - **Why:** Samuel (Dec 24) asked whether captains' advice improves the numbers, using only the area each captain fishes. SW v111-captain-months-1.
 
@@ -763,7 +786,7 @@ Captain tips cross-checked ([#61](https://github.com/samhawkins29/hotspot-fishin
 
 ### 4:30 PM — Water temperature fills the whole map again ([#65](https://github.com/samhawkins29/hotspot-fishing-map/pull/65))
 
-On Dec 20 NOAA's main CoastWatch data server (coastwatch.noaa.gov ERDDAP) stopped serving every dataset, so the 2-hour job could only use the last 12 hours of GOES satellite readings. Under the clouds there was nothing to fill the holes with, and the map showed only patches off Georgia and north Florida with bare water off Jacksonville and south. Now the job (1) tries each NOAA dataset on the West Coast CoastWatch server too, (2) fills cloud gaps from NASA JPL's MUR cloud-free water temperature (1 km, about a day old, free public data on NOAA CoastWatch ERDDAP) when the NOAA Blended product can't be reached, and (3) as a last resort keeps the previous run's clear readings (up to 7 days old) with their real age. Tap still shows each spot's age, and the top label now says how old the filled gaps are ("SST: Latest hourly · 2 h old · gaps 34 h old"). The straight line near Sapelo Island is the north edge of the app's data box (31.5 N), not a bug. Terms credits and docs/DATA-SOURCES.md updated. SW v43-sstfill-1. 
+On Dec 20 NOAA's main CoastWatch data server (coastwatch.noaa.gov ERDDAP) stopped serving every dataset, so the 2-hour job could only use the last 12 hours of GOES satellite readings. Under the clouds there was nothing to fill the holes with, and the map showed only patches off Georgia and north Florida with bare water off Jacksonville and south. Now the job (1) tries each NOAA dataset on the West Coast CoastWatch server too, (2) fills cloud gaps from NASA JPL's MUR cloud-free water temperature (1 km, about a day old, free public data on NOAA CoastWatch ERDDAP) when the NOAA Blended product can't be reached, and (3) as a last resort keeps the previous run's clear readings (up to 7 days old) with their real age. Tap still shows each spot's age, and the top label now says how old the filled gaps are ("SST: Latest hourly · 2 h old · gaps 34 h old"). The straight line near Sapelo Island is the north edge of the app's data box (31.5 N), not a bug. Terms credits and docs/DATA-SOURCES.md updated. SW v43-sstfill-1.
 
 Why: Samuel's tablet showed the water temp layer covering only part of the area on Dec 20.
 

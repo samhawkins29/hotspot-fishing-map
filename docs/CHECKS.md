@@ -86,6 +86,7 @@ Run when: Plan menu, day planner, ramps, piers, long trips, float plan.
 |---|---|
 | `dev/pick-check.mjs` | Top spots: one start, the list stays put, a tap opens the named card. Search finds fish by the names people use. **Browser.** |
 | `dev/plan-check.mjs` | Plan my trip start to finish, every Plan page fits its box, phone to tablet and 150% text. **Browser.** |
+| `dev/box-check.mjs` | Your box: every bag limit in the rules file is read right or left out, crew totals never go over a limit, old rules never add up. |
 | `dev/dayplan-check.mjs` | Day planner: order, hours, miles, range, forecast, closures, slow-bite sources. |
 | `dev/longtrip-check.mjs` | Long trip page: fuel math, every line sourced, sheet and day plan card. **Browser.** |
 | `dev/piers-check.mjs` | Fishing piers: every line sourced, catch numbers, sheet, dots, search. **Browser.** |

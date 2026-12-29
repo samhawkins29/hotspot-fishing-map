@@ -31,6 +31,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 | What went wrong | The rule | What catches it |
 |---|---|---|
 | The app said you may keep one redfish in the Indian River Lagoon area, where it is catch and release (Dec 25) | A rule is looked up for the exact spot, not the nearest big region | `dev/season-dates-check.mjs` |
+| FWC's page said 3 scamp a person while the federal limit off the Atlantic coast had been 1 since July (Dec 29) | FWC's page can lag behind a federal rule. Where both count, read both and show the smaller | Part: the daily job reports changes to the federal rules; the limit is typed in by hand |
 | A season that changes overnight stayed as it was until the daily job ran, which GitHub often starts hours late | Seasons turn over on their date, with no signal. Not sure means never "open" | `dev/season-dates-check.mjs` |
 | The go / no-go call used the forecast for one zone while the run crossed a rougher one, and didn't say who issued it or when | Name the source and issue time. The roughest zone on the run decides | Part: `dev/onwater-check.mjs`, `dev/dayplan-check.mjs` |
 | An app update cut off by weak signal could leave the app unable to open offline | Test updates and saved data with the signal cut half way | Part: `dev/update-check.mjs` for the app's own files. Saved map areas and data by hand |
@@ -54,6 +55,8 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 | What went wrong | The rule | What catches it |
 |---|---|---|
 | Our own sharp chart passed its first checks, then a second, independent one found about 15 marks and dangers missing where two map squares meet (Dec 25, before it went live) | Anything big or safety-related is checked again by someone who didn't build it and hasn't seen the first answer | By hand |
+| Forecast outlines were cut to 60 points by keeping every k-th one. More than half the water off the Panhandle, and more off the northeast, fell in no zone and borrowed a neighbor's forecast (found Dec 29) | After thinning a shape, count how much water still falls inside one | `dev/outlook-check.py` |
+| A deep area off Canaveral was on our own list and still left out, because its point sat just past a box edge and nothing said so. Off Cay Sal the calm zone next door gave a Go in 5 to 7 ft seas (independent check, Dec 29) | A place on the list that drops out must say so. A borrowed forecast is never a Go | `dev/outlook-check.py`, `dev/onwater-check.mjs`, `dev/dayplan-check.mjs` |
 | Tests that switched animations off missed cards that never opened | Test the way people use it, at least once with nothing switched off | By hand |
 
 ## Checks worth building
