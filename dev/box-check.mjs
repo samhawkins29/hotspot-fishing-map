@@ -14,7 +14,9 @@ const { SIDE_FISH, watersOf } = await import('../js/fishrank-engine.js');
 globalThis.fetch = realFetch;
 const data = JSON.parse(readFileSync(new URL('../data/fish-rules.json', import.meta.url)));
 // sharks, bait, billfish and catch-and-release fish are never in a box; bluefin limits change in season; the last two have rules by zone
-const LEFT_OUT = new Set([...SIDE_FISH, 'sailfish', 'blue_marlin', 'white_marlin', 'shortfin_mako', 'bluefin_tuna', 'goliath_grouper', 'tarpon', 'bonefish', 'permit']);
+const LEFT_OUT = new Set([...SIDE_FISH, 'sailfish', 'blue_marlin', 'white_marlin', 'shortfin_mako', 'bluefin_tuna', 'goliath_grouper', 'tarpon', 'bonefish', 'permit',
+  // rules and guide only, no hot spots, so Your box never offers them
+  'warsaw_grouper', 'speckled_hind']);
 const unread = (d) => Object.values(d.species).filter((s) => !LEFT_OUT.has(s.id)).flatMap((s) => [...s.places.flatMap((p) => p.bag || []), s.hms?.bag].filter((x) => x && !L.readLine(x)).map((x) => `${s.id}: "${x}"`));
 
 if (process.argv[2] === '--unread') {
