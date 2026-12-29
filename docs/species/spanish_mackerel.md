@@ -227,7 +227,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Ja
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Feb 0.6, Mar 0.5, Apr 0.1, May 0.1, Jun 0.1, Jul 0.1, Aug 0.1, Sep 0.1, Nov 0.9; BIGBEND Jun 0.5, Jul 0.5, Aug 0.5, Nov 0.8, Dec 0.5; ECF Jan 0.95, Feb 1, Apr 0.7, Jun 0.4; PAN Mar 0.6; SE Mar 0.6, Apr 0.4, Oct 0.65; SW May 0.75, Sep 0.95. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND months: Mar 0.4 to 0.6, Jul 0.5 to 0.4, Sep 0.8 to 0.65. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle November 0.3 -> 0.5. Why: angler interviews, 53 days.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle November 0.3 -> 0.5. Why: angler interviews, 53 days.
 
 ## Where the data lives
 

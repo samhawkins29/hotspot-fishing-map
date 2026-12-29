@@ -261,7 +261,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.6, Jul 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): KEYS season: Jan 0.9 -> 0.6, Feb 0.9 -> 0.6, Mar 0.9 -> 0.65, Apr 0.9 -> 0.7, May 1 -> 0.6, Aug 0.9 -> 1, Sep 0.9 -> 1, Nov 0.9 -> 0.65, Dec 0.9 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.
 
 ## Where the data lives
 

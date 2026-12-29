@@ -3,7 +3,7 @@
 // Pure functions only (no DOM), so dev/onwater-check.mjs can test them in Node.
 //
 // Data: data/sat/forecast_latest.json, written every 2 h by tools/fetch_forecast.py from api.weather.gov
-// (zone forecasts + active marine alerts). The service worker keeps the last copy for offline use.
+// (zone forecasts + active marine alerts; past 60 nm the National Hurricane Center's offshore text). The service worker keeps the last copy for offline use.
 
 const NM_PER_DEG = 60;
 export const ZONE_MAX_NM = 80;          // nearest zone point must be this close when the map center is in no zone
@@ -66,7 +66,7 @@ const SPEED = new RegExp(`(\\d+)\\s*(?:to\\s*(\\d+)\\s*)?${KT}|less than\\s*(\\d
  * Highs are the most the text says in the period (an "increasing to 20 to 25 kt" counts).
  */
 export function parsePeriod(text) {
-  const t = String(text || '').replace(/\s+/g, ' ');
+  const t = String(text || '').replace(/\s+/g, ' ').replace(/\btstms?\b/gi, 'thunderstorms'); // offshore forecasts shorten it
   const out = { dir: null, windLo: null, windHi: null, gust: null, seasLo: null, seasHi: null, seasOcc: null, periodS: null, steep: null, bay: null, sca: false, caution: false, storms: null, fog: null, text: t };
   out.sca = /small craft advisory/i.test(t);
   out.gale = /gale warning|storm warning|hurricane (force wind )?warning|tropical storm warning/i.test(t);

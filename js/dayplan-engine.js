@@ -8,6 +8,7 @@ import { sunElevation } from './sun.js';
 import { floridaZone, dayBounds } from './solunar.js';
 import { pickZone, datePeriods, parsePeriod, periodLine, alertsFor, goCall, outlookDays, outlookLine } from './forecast.js';
 import { check, usableNm } from './boat.js';
+import { distanceNM } from './geo.js';
 
 const MIN = 60e3, STEP = 15;
 const inList = (list, v) => !list || list.includes(v);
@@ -187,6 +188,22 @@ export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy =
   }
   const x = outlookDays(outlook, zone.id, all.at(-1)?.date, now).find((q) => q.d === date);
   return x ? { from: 'model', zone, issued: outlook.cycle || null, alerts, lines: [{ name: '', text: outlookLine(x) }], call: null } : { from: null, zone, lines: [], call: null, alerts };
+}
+
+/**
+ * Points every ~8 nm on the way from stop to stop and home again, for the forecast areas a run crosses without stopping in:
+ * Destin to the deep rigs passes two of them. wet(p) = false leaves a point out (land).
+ */
+export function onTheWay(stops, wet = () => true) {
+  const out = [];
+  stops.forEach((a, i) => {
+    const b = stops[(i + 1) % stops.length], n = Math.floor(distanceNM(a, b) / 8);
+    for (let k = 1; k <= n; k++) {
+      const f = k / (n + 1), p = { lat: a.lat + (b.lat - a.lat) * f, lon: a.lon + (b.lon - a.lon) * f };
+      if (wet(p)) out.push(p);
+    }
+  });
+  return out;
 }
 
 /**

@@ -23,9 +23,10 @@ import { initFishWater } from './fish-water.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
-import { dayLabel, sourceLine } from './forecast.js';
+import { dayLabel, sourceLine, pickZone } from './forecast.js';
+import { depthAt } from './depth.js';
 import { limits as callLimits, feet } from './forecast.js';
-import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, dayCall } from './dayplan-engine.js';
+import { sunTimes, clock, span, roundTo, toMin, toHHMM, hoursFor, slowLines, moveAfter, trollSpeed, planDay, fitStops, cuts, weatherAt, onTheWay, dayCall } from './dayplan-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plain = (n) => String(n).replace(/\s*\(.*\)$/, '');
@@ -288,7 +289,14 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   // ---- step 2: my day ----
   function weather(date) {
     const i = inlet(), pts = [i, ...stops().map(({ s }) => s)];
-    return pts.map((p) => weatherAt({ forecast, outlook, date, lat: p.lat, lon: p.lon, user: limits(), buoy: buoyAt(wind, p.lat, p.lon) }));
+    const at = (p) => weatherAt({ forecast, outlook, date, lat: p.lat, lon: p.lon, user: limits(), buoy: buoyAt(wind, p.lat, p.lon) });
+    const list = pts.map(at), seen = new Set(list.map((w) => w.zone?.id));
+    // and every forecast area the run crosses on the way
+    for (const p of onTheWay(pts, (q) => depthAt(q.lon, q.lat) != null)) {
+      const id = pickZone(forecast, p.lat, p.lon)?.zone.id;
+      if (id && !seen.has(id)) { seen.add(id); list.push(at(p)); }
+    }
+    return list;
   }
   function weatherHTML() {
     const t = getTrip(), w = weather(t.date), call = dayCall(w);

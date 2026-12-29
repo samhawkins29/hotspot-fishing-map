@@ -52,5 +52,45 @@ ok(ff.issue_time("2026-12-24T12:20:00-05:00", now) == "2026-12-24T00:20:00-05:00
 ok(ff.issue_time("2026-12-24T12:20:00-05:00", now + dt.timedelta(hours=12)) == "2026-12-24T12:20:00-05:00", "a real 12:20 pm stays")
 ok(ff.issue_time("2026-12-23T21:28:00-05:00", now) == "2026-12-23T21:28:00-05:00", "a normal time stays")
 ok(ff.issue_time(None, now) is None, "no time stays empty")
+
+# offshore text (past 60 nm), wording from the National Hurricane Center
+OFF = """
+000
+GMZ056-300100-
+N Central Gulf of America Offshore Waters-
+757 AM EST Tue Dec 29 2026
+
+...GALE WARNING FRI NIGHT...
+
+.TODAY...NW to N winds 10 to 15 kt. Seas 3 ft or less.
+.TONIGHT...NE winds 10 kt. Seas 3 ft or less. Scattered tstms.
+.FRI NIGHT...NW winds 30 to 35 kt. Seas 9 to
+14 ft.
+
+$$
+
+GMZ057-300100-
+NE Gulf of America N of 26N E of 87W-
+1157 PM CDT Tue Jul 7 2026
+
+...GALE WARNING...
+
+.OVERNIGHT...N winds 35 kt. Seas 12 ft.
+
+$$
+"""
+far = ff.offshore_text(OFF)
+when, per = far["GMZ056"]
+ok(when == "2026-12-29T07:57:00-05:00" and [p["name"] for p in per] == ["Today", "Tonight", "Friday Night"], "offshore: issue time and days")
+ok(per[2]["text"] == "GALE WARNING FRI NIGHT. NW winds 30 to 35 kt. Seas 9 to 14 ft." and "GALE" not in per[0]["text"], "offshore: a warning goes with the day it names")
+ok(far["GMZ057"][0] == "2026-07-07T23:57:00-05:00" and far["GMZ057"][1][0]["text"].startswith("GALE WARNING. "), "offshore: a warning with no day counts now")
+ok(ff.offshore_text("no zones here") == {} and ff.offshore_text(None) == {}, "offshore: nothing to read gives nothing")
+# outlines: a long straight side with a packed coast must keep its far corners
+coast = [[-86 + i / 1000, 30 + (i % 2) / 5000] for i in range(1000)]
+ring = coast + [[-85.0, 29.0], [-86.0, 29.0], coast[0]]
+thin = ff.simplify(ring)
+ok(len(thin) <= ff.MAX_RING_PTS and all(ff.point_in_ring(x, y, thin) for x, y in [(-85.02, 29.02), (-85.98, 29.02), (-85.5, 29.97)]), f"outline keeps its corners ({len(thin)} points)")
+for z in ("GMZ751", "GMZ635", "GMZ735", "GMZ633", "GMZ032", "GMZ034"):
+    ok(any(s[0] == z for s in ff.SEED), f"{z} is asked for")
 print("all passed" if not fails else f"{fails} failed")
 sys.exit(bool(fails))

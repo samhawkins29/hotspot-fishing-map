@@ -128,6 +128,11 @@ const spot = (id, lat, text) => ({ id, name: id, lat, lon: -81.2, rings: [], upd
 const two = { generated: fc.generated, alerts: [], zones: [spot('NEAR', 30.4, 'NW winds 25 to 30 kt. Seas 4 to 6 ft, occasionally to 8 ft.'), spot('FAR', 29.4, 'NW winds 20 to 25 kt. Seas 5 to 8 ft, occasionally to 10 ft.')] };
 const at = (lat) => E.weatherAt({ forecast: two, outlook: null, date: '2026-12-22', lat, lon: -81.2, now });
 for (const l of [[at(30.4), at(29.4)], [at(29.4), at(30.4)]]) assert.equal(E.dayCall(l).reason, 'Seas at times to 10 ft Tuesday, day and night and wind to 30 kt Tuesday, day and night.');
+// a run crosses water nobody stops in: a point every 8 nm or so, home again too, and none on land
+const run = E.onTheWay([{ lat: 30.38, lon: -86.515 }, { lat: 29.229, lon: -87.781 }]);
+assert.ok(run.length === 22 && run.every((p) => p.lat < 30.38 && p.lat > 29.22), `points on the way to the rigs: ${run.length}`);
+assert.equal(E.onTheWay([{ lat: 30.4, lon: -81.4 }]).length, 0);
+assert.equal(E.onTheWay([{ lat: 30.38, lon: -86.515 }, { lat: 29.229, lon: -87.781 }], () => false).length, 0);
 ok('the forecast and the call follow the date, with the highest seas and wind of every stop');
 
 // ---- closed fish ----
