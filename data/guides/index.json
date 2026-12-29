@@ -97,7 +97,8 @@
    "title": "Grouper: every kind, where and how",
    "icon": "🪨",
    "kind": "fish",
-   "summary": "What all groupers share, which one to go for in your area, how to catch each kind, how to tell them apart, and which ones to let go"
+   "summary": "What all groupers share, which one to go for in your area, how to catch each kind, how to tell them apart, and which ones to let go",
+   "group": "fish"
   },
   {
    "id": "swordfish",
