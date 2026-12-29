@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Man overboard: a press is no longer lost when the button moves
+### Man overboard: a press is no longer lost when the button moves ([#186](https://github.com/samhawkins29/hotspot-fishing-map/pull/186))
 
 - **What:** the red Man overboard button now starts when your finger lifts near where it came down, even if a sheet opened and moved the button in between, or your hand slid a little on a rocking boat. Slide well away before lifting to call it off. A second tap right after the first does nothing, so it can't open a card or press Stop. **Fishing rules** now
   opens the moment you tap it and shows "check FWC and NOAA" with "Loading…" until its text is there. It used to wait for the text, which on a weak signal opened it seconds later, over whatever you were doing.
