@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 4:05 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
+### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
 
 - **What, the drive:** Plan my trip, My day, has a new fold, **Drive to the ramp**. Type your town once. It shows when to leave home, the last truck stop, travel center or Buc-ee's, a closer big station, and where to buy ice last so it doesn't melt on the road. Jacksonville to Destin: 323 miles, last truck stop at Ponce de Leon, ice 8 minutes from the ramp.
 - **What, stores:** search for trailer shops, marine stores, tires, bait and tackle, gas, ice or a wash, near the ramp or along the drive. Tap Add to put one in your trip.
@@ -36,6 +36,15 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/box-check.mjs` (every limit line in today's rules, and 300 made-up crews against every legal split), a second reader worked the limits out from FWC and NOAA and found five faults, all fixed (Keys hogfish, flounder counted twice, limits in pounds, Monroe County groupers near the Gulf line, trips in both state and federal water), four Florida inlets with every kind of trip, phone and tablet sizes, large text, and with no signal.
   Not tested: a real tablet, or whether these picks fill a box faster. The averages are whole-year and include years with other rules.
 
+### 3:05 PM — Focus on: what else one trip can bring, and one way to try for both ([#191](https://github.com/samhawkins29/hotspot-fishing-map/pull/191))
+
+- **What:** Fish to target now and step 1 of Plan my trip have a new card. It names the fish to focus on, how many of the boats after it caught one, what else those same boats caught, and one way of fishing that suits both when a source gives one.
+  It also says what not to count on: off Destin, blackfin on a wahoo trip. Tap a fish to add it to the trip, or to see its spot. Closed fish are never suggested. The counts, captain tips and sources are under See more. No score or order changed.
+- **Why:** Samuel (Dec 29, voice): "We should suggest that to people so they know. Like, hey, I should focus on [this], because I have a chance of catching the blackfin and the wahoo."
+- **Data:** NOAA dock interviews, 2015 to 2025, all of Florida, one count per boat. Of the pairs named from 2015-2019, 83% were still caught together that often in 2020-2025.
+- **Tested:** `dev/alsocaught-check.mjs` from all 43 inlets in February, July and December, and the app in Chrome at phone, upright and sideways tablet size and with large text. Not tested: a real tablet or on the water.
+  Not known: whether blackfin eat at high speed, and whether both fish came from the same spot.
+
 ### 2:54 PM — Live bait, port by port: where people catch it and how ([#193](https://github.com/samhawkins29/hotspot-fishing-map/pull/193))
 
 - **What:** Plan > Guides > Live bait has a new part, "Catching bait, port by port". Pick one of 26 ports from Fernandina to Pensacola and see which bait people catch there, with a cast net, sabiki or trap, where, and what
@@ -50,6 +59,13 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** under **See more > Why this spot** on a bay spot from Pensacola to Panama City, ten notes from local captains, for example fishing the calm, down-current side of the Destin Bridge pilings for sheepshead, or bridges on a falling tide for big reds. Each names the captain, the place and the month. No score changes.
 - **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. Northeast Florida had notes like these and the Panhandle had none.
 - **Tested:** each captain's page opened again and the sentence found; `dev/inshore-check.mjs`; cards on a phone and a sideways tablet in Chrome. Still missing: bay water temperatures for Destin fish, because no source measured them with catches.
+
+### 3:05 PM — Destin offshore guide: wahoo, tuna and the oil rigs ([#194](https://github.com/samhawkins29/hotspot-fishing-map/pull/194))
+
+- **What:** a new guide, **Plan > Guides > Destin offshore**. Winter odds first, then where, how fast and with what for wahoo, blackfin and yellowfin. What lives beside a rig and how deep, a flat line and chum step by step, miles to the four nearest named rigs, the Coast Guard zone, and tying up. Rules boxes in every guide now name the fish, and this guide always shows Gulf rules.
+- **Why:** Samuel (Dec 29): more on Destin than for Jacksonville. The call notes that day asked for wahoo, tuna and what you catch at the rigs.
+- **Tested:** a second reader opened every source: about 24 of 59 lines were corrected. Guide and docs checks; Chrome at phone, upright and sideways tablet size. No score changed. Not tested: a real tablet, on the water. Not found: whether blackfin eat at 14 to 17 knots,
+  a rule on tying to these rigs, or a fish count at the rigs nearest Destin. Notes: `tools/destin_offshore_2026_12/README.md`.
 
 ### 1:47 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
 

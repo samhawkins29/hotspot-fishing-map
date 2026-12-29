@@ -7015,6 +7015,30 @@
    "kind": "report",
    "read": "yes",
    "area": "florida"
+  },
+  "fs_wahoo_seven": {
+   "title": "Florida Sportsman: Wahoo fishing, seven tips (Miami, St. Augustine and Pensacola captains; trolling speeds)",
+   "url": "https://www.floridasportsman.com/editorial/wahoo-fishing-seven-tips/396241",
+   "kind": "magazine",
+   "read": "part",
+   "area": "florida",
+   "note": "Dec 29, 2026: read the speed and tuna parts only."
+  },
+  "gdo_slow_wahoo": {
+   "title": "Great Days Outdoors: Northwest Florida report special, slow trolling wahoo (Chris Vecsey, J&M Tackle)",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-special-slow-trolling-wahoo-for-any-boat/",
+   "kind": "magazine",
+   "read": "part",
+   "area": "florida",
+   "note": "Dec 29, 2026: read the speed and mixed spread parts only. Published April 2026. J&M Tackle sells lures it names."
+  },
+  "fs_hard_plastics": {
+   "title": "Florida Sportsman: Trolling hard plastics for pelagics (Rick Ryals, 60 miles off Jacksonville Beach)",
+   "url": "https://floridasportsman.com/editorial/trolling-hard-plastics-pelagics/399245",
+   "kind": "magazine",
+   "read": "part",
+   "area": "florida",
+   "note": "Dec 29, 2026: read the part on which fish took the plugs only."
   }
  }
 }
