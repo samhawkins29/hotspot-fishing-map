@@ -3544,6 +3544,38 @@
   "young2016": {
    "grade": "A",
    "score": 85
+  },
+  "sefis2023": {
+   "grade": "A",
+   "score": 100
+  },
+  "iccat_tags": {
+   "grade": "A",
+   "score": 100
+  },
+  "uf_rov": {
+   "grade": "A",
+   "score": 100
+  },
+  "disl_reef": {
+   "grade": "A",
+   "score": 100
+  },
+  "sedar51_cams": {
+   "grade": "A",
+   "score": 90
+  },
+  "gulfspan": {
+   "grade": "A",
+   "score": 100
+  },
+  "sedar28_dw22": {
+   "grade": "A",
+   "score": 90
+  },
+  "cobia_acoustic": {
+   "grade": "A",
+   "score": 100
   }
  },
  "matches": {
@@ -3698,7 +3730,7 @@
   },
   "cero": {
    "sst": 0,
-   "depth": 0.75,
+   "depth": 1.0,
    "structure": 0.75,
    "front": 0,
    "chlorophyll": 0,
@@ -3713,7 +3745,7 @@
    "slope": 0
   },
   "bluefish": {
-   "sst": 0.75,
+   "sst": 1.0,
    "depth": 0,
    "structure": 0,
    "front": 0,
@@ -4186,7 +4218,7 @@
   },
   "atlantic_sharpnose_shark": {
    "sst": 0.9,
-   "depth": 0.9,
+   "depth": 1.0,
    "structure": 0,
    "front": 0,
    "chlorophyll": 0,

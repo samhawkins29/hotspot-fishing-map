@@ -16,7 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 0-15 ft, found in 0-60 ft. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+- The app: best in 0-15 ft, found in 0-200 ft. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A; [NOAA](https://www.fisheries.noaa.gov/inport/item/29562) A)
 
 ### Water temperature
 
@@ -155,7 +155,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore, inshore) |
 | Overall confidence | medium; season basis: mixed |
-| Depth ft (min / core / max) | 0 / 0-15 / 60; confidence low |
+| Depth ft (min / core / max) | 0 / 0-15 / 200; confidence low |
 | Water temp °F (min / best / max) | 62.6 / 66.2-86.9 / 93.2; cold kill -; confidence medium |
 | Weights | sst 0.35, front 0.05, depth 0.2 |
 | Temperature breaks | weight 0.05, any side |
@@ -191,7 +191,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Ja
 - **sst:** Comfortable in about 66-84°F water. The big SE Florida winter schools form when the surf cools below about 77-79°F and move on as it warms.
 - **front:** Temperature breaks matter little for this fish.
 - **chlorophyll:** Water color is not used for this fish.
-- **depth:** Usually in the surf and shallow water, mostly under about 15 ft.
+- **depth:** Thickest in the surf and shallow water, mostly under about 15 ft; NOAA longlines also catch them out to about 200 ft.
 - **structure:** Not tied to bottom structure in this map.
 - **season:** Huge winter schools off Palm Beach to Jupiter Jan-Mar, peaking around mid-February; they pass Daytona heading north in Mar-Apr. In summer they are common off NE Florida beaches and along the Gulf coast.
 
@@ -214,7 +214,8 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Ja
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 6/9 before, 33/33 after).
-- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): best depth now 0-15 ft, limits 0-200 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

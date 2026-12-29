@@ -200,7 +200,7 @@ NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; E
 ## Changes made to this fish
 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW May 0.5, Sep 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

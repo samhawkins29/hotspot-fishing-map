@@ -15,7 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 10-100 ft, found in 0-330 ft. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- The app: best in 10-100 ft, found in 0-330 ft; PAN best in 66-230 ft, found in 0-330 ft; BIGBEND best in 66-230 ft, found in 0-330 ft; SW best in 66-230 ft, found in 0-330 ft; KEYS best in 66-230 ft, found in 0-330 ft. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A; [NOAA](https://www.fisheries.noaa.gov/inport/item/29562) A)
 
 ### Water temperature
 
@@ -147,8 +147,12 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore, inshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 10-100 / 330; confidence medium |
+| Depth in PAN | 0 / 66-230 / 330 |
+| Depth in BIGBEND | 0 / 66-230 / 330 |
+| Depth in SW | 0 / 66-230 / 330 |
+| Depth in KEYS | 0 / 66-230 / 330 |
 | Water temp °F (min / best / max) | 59 / 70-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.45, front 0.05, depth 0.5 |
 | Temperature breaks | weight 0.05, any side |
@@ -170,15 +174,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
 | ECF | 0.3 | 0.3 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
-| SE | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.6 |
 | BIGBEND | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.7 | 1 | 1 | 0.9 | 0.9 | 1 | 1 | 0.7 | 0.4 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak none; shown 9/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak none; shown 3/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.9, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 
@@ -207,7 +211,8 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Ju
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
-- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 66-230 ft, limits 0-330 ft; BIGBEND best depth now 66-230 ft, limits 0-330 ft; SW best depth now 66-230 ft, limits 0-330 ft; KEYS best depth now 66-230 ft, limits 0-330 ft; SE months: Mar 0.5 to 0.4, Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

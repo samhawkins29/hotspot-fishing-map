@@ -23,6 +23,7 @@ import { fishCardHTML, loadTackle } from './fishcard.js';
 import { renderMercator, showCanvas, makeLUT, readTwice } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { TOP_SCORE, PRIME } from './score-scale.js';
+import { catchLine } from './inshore-survey.js';
 import { loadGuide, guideParts, catchLines } from './fishguide.js';
 
 export { habitatScore, tieBreak, unknownIsFlat, stationStage, tidePosition, tideMult, restrictedLookup, seasonalParams } from './inshore-model.js';
@@ -44,7 +45,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export async function initInshore(map, opts) {
   const { hotspots } = opts;
   const base = opts.base || 'data/';
-  const [index, R, rules, guide, salt, waters, best, grades] = await Promise.all([
+  const [index, R, rules, guide, salt, waters, best, grades, survey] = await Promise.all([
     fetch(base + 'inshore/index.json').then((r) => r.json()),
     fetch(base + 'inshore-rules.json').then((r) => r.json()),
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
@@ -53,7 +54,9 @@ export async function initInshore(map, opts) {
     readTwice(base + 'fish-waters.json', (r) => r.json()).catch(() => null), // bay and beach fish far offshore
     readTwice(base + 'fish-best-water.json', (r) => r.json()).catch(() => null), // which side of the state line boats catch each fish on
     readTwice(base + 'source-grades.json', (r) => r.json()).catch(() => null), // how good each source is: a limit on the score
+    readTwice(base + 'inshore-survey.json', (r) => r.json()).catch(() => null), // where FWC nets caught each fish
   ]);
+  if (survey) R.survey = survey;
   if (salt) rules.salt = salt;
   if (waters) rules.waters = waters;
   if (best) rules.bestWater = best;
@@ -248,6 +251,7 @@ export async function initInshore(map, opts) {
       const top = r.terms.slice(0, 2), whyF = (f) => spRule.why_by_region?.[r.region]?.[f] ?? spRule.why?.[f];
       const why = top.length ? `${top.map((t) => featureText(t)).join(', ')}. ${top.map((t) => whyF(t.f)).filter(Boolean).join(' ')}`
         : 'no mapped grass, oysters, marsh edge, docks, bridges, rocks or drop-offs close by.';
+      const seen = catchLine(raw.common_name.replace(/\s*\(.*\)$/, '').toLowerCase(), r.catches, r.catchYears);
       const lim = [];
       if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart depth band about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart depth band about ${Math.round(cell.depth)} ft)`);
       if (r.season < SEASON_GATE) lim.push('not their season in this area');
@@ -257,6 +261,7 @@ export async function initInshore(map, opts) {
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       // tiles keep one depth per cell, mostly the middle of the chart's depth band (e.g. 12-18 ft -> ~15 ft)
       const spot = (r.params.why.length ? `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>` : '')
+        + (seen ? `<p class="hs-small">${esc(seen)}</p>` : '')
         + `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
       h += fishCardHTML({ id, name: raw.common_name, score: r.score, cls, pill: seasonPillHTML(r.season), conf: spRule.confidence || 'medium', region: r.region, lon, lat, month: hotspots.month,
         warn, why, limiting: lim.join('; '), spot, reg: raw.regulatory_note, ...cardParts(raw, r.region, hotspots.month, cold, cell.depth) }, { guide, kb, cold });

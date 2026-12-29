@@ -1,0 +1,848 @@
+[
+ {
+  "species": "black_drum",
+  "region": "BIGBEND",
+  "month": 3,
+  "app": 0.9,
+  "interviews": 0.57,
+  "nets": [
+   0.57,
+   0.54,
+   0.56
+  ],
+  "net_hauls_with_fish": [
+   403,
+   705
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "common_snook",
+  "region": "ECF",
+  "month": 5,
+  "app": 1.0,
+  "interviews": 0.66,
+  "nets": [
+   0.86,
+   0.9,
+   0.88
+  ],
+  "net_hauls_with_fish": [
+   877,
+   618
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "common_snook",
+  "region": "ECF",
+  "month": 6,
+  "app": 1.0,
+  "interviews": 0.68,
+  "nets": [
+   0.96,
+   0.92,
+   0.95
+  ],
+  "net_hauls_with_fish": [
+   877,
+   618
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "common_snook",
+  "region": "ECF",
+  "month": 7,
+  "app": 1.0,
+  "interviews": 0.71,
+  "nets": [
+   1.0,
+   0.99,
+   0.99
+  ],
+  "net_hauls_with_fish": [
+   877,
+   618
+  ],
+  "support": "contested",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "BIGBEND",
+  "month": 5,
+  "app": 0.7,
+  "interviews": 0.47,
+  "nets": [
+   0.56,
+   0.58,
+   0.58
+  ],
+  "net_hauls_with_fish": [
+   69,
+   64
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "NE",
+  "month": 10,
+  "app": 1.0,
+  "interviews": 0.76,
+  "nets": [
+   0.56,
+   0.39,
+   0.5
+  ],
+  "net_hauls_with_fish": [
+   66,
+   38
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "PAN",
+  "month": 4,
+  "app": 0.7,
+  "interviews": 0.21,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "thin",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "PAN",
+  "month": 5,
+  "app": 0.7,
+  "interviews": 0.25,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "thin",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "PAN",
+  "month": 6,
+  "app": 0.7,
+  "interviews": 0.32,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "thin",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "PAN",
+  "month": 7,
+  "app": 0.7,
+  "interviews": 0.37,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "thin",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "PAN",
+  "month": 11,
+  "app": 0.3,
+  "interviews": 0.55,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "thin",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "SW",
+  "month": 1,
+  "app": 0.8,
+  "interviews": 0.46,
+  "nets": [
+   0.34,
+   0.58,
+   0.44
+  ],
+  "net_hauls_with_fish": [
+   376,
+   334
+  ],
+  "support": "contested",
+  "new": null
+ },
+ {
+  "species": "crevalle_jack",
+  "region": "SW",
+  "month": 2,
+  "app": 0.8,
+  "interviews": 0.46,
+  "nets": [
+   0.38,
+   0.71,
+   0.52
+  ],
+  "net_hauls_with_fish": [
+   376,
+   334
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "florida_pompano",
+  "region": "ECF",
+  "month": 1,
+  "app": 0.6,
+  "interviews": 1.0,
+  "nets": [
+   0.94,
+   0.75,
+   0.86
+  ],
+  "net_hauls_with_fish": [
+   65,
+   71
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "BIGBEND",
+  "month": 2,
+  "app": 0.3,
+  "interviews": 0.69,
+  "nets": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "net_hauls_with_fish": [
+   1,
+   1
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "BIGBEND",
+  "month": 3,
+  "app": 0.3,
+  "interviews": 0.59,
+  "nets": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "net_hauls_with_fish": [
+   1,
+   1
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "BIGBEND",
+  "month": 5,
+  "app": 0.7,
+  "interviews": 0.37,
+  "nets": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "net_hauls_with_fish": [
+   1,
+   1
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "BIGBEND",
+  "month": 6,
+  "app": 0.7,
+  "interviews": 0.35,
+  "nets": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "net_hauls_with_fish": [
+   1,
+   1
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "BIGBEND",
+  "month": 7,
+  "app": 0.7,
+  "interviews": 0.35,
+  "nets": [
+   0.56,
+   0.07,
+   0.42
+  ],
+  "net_hauls_with_fish": [
+   1,
+   1
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "BIGBEND",
+  "month": 8,
+  "app": 0.7,
+  "interviews": 0.38,
+  "nets": [
+   0.7,
+   0.07,
+   0.7
+  ],
+  "net_hauls_with_fish": [
+   1,
+   1
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "ECF",
+  "month": 5,
+  "app": 0.8,
+  "interviews": 0.55,
+  "nets": [
+   0.38,
+   0.28,
+   0.36
+  ],
+  "net_hauls_with_fish": [
+   84,
+   24
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "PAN",
+  "month": 5,
+  "app": 0.6,
+  "interviews": 0.32,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "contested",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "SW",
+  "month": 1,
+  "app": 0.9,
+  "interviews": 0.54,
+  "nets": [
+   0.13,
+   0.11,
+   0.12
+  ],
+  "net_hauls_with_fish": [
+   66,
+   116
+  ],
+  "support": "strong",
+  "new": 0.77
+ },
+ {
+  "species": "gray_snapper",
+  "region": "SW",
+  "month": 2,
+  "app": 0.9,
+  "interviews": 0.52,
+  "nets": [
+   0.09,
+   0.09,
+   0.09
+  ],
+  "net_hauls_with_fish": [
+   66,
+   116
+  ],
+  "support": "strong",
+  "new": 0.72
+ },
+ {
+  "species": "gray_snapper",
+  "region": "SW",
+  "month": 3,
+  "app": 0.9,
+  "interviews": 0.51,
+  "nets": [
+   0.11,
+   0.12,
+   0.12
+  ],
+  "net_hauls_with_fish": [
+   66,
+   116
+  ],
+  "support": "strong",
+  "new": 0.74
+ },
+ {
+  "species": "gray_snapper",
+  "region": "SW",
+  "month": 4,
+  "app": 0.9,
+  "interviews": 0.52,
+  "nets": [
+   0.2,
+   0.23,
+   0.22
+  ],
+  "net_hauls_with_fish": [
+   66,
+   116
+  ],
+  "support": "strong",
+  "new": 0.78
+ },
+ {
+  "species": "gray_snapper",
+  "region": "SW",
+  "month": 5,
+  "app": 0.9,
+  "interviews": 0.59,
+  "nets": [
+   0.35,
+   0.5,
+   0.46
+  ],
+  "net_hauls_with_fish": [
+   66,
+   116
+  ],
+  "support": "contested",
+  "new": null
+ },
+ {
+  "species": "gray_snapper",
+  "region": "SW",
+  "month": 11,
+  "app": 0.9,
+  "interviews": 0.63,
+  "nets": [
+   0.54,
+   0.47,
+   0.52
+  ],
+  "net_hauls_with_fish": [
+   66,
+   116
+  ],
+  "support": "strong",
+  "new": 0.78
+ },
+ {
+  "species": "gray_snapper",
+  "region": "SW",
+  "month": 12,
+  "app": 0.9,
+  "interviews": 0.59,
+  "nets": [
+   0.22,
+   0.23,
+   0.23
+  ],
+  "net_hauls_with_fish": [
+   66,
+   116
+  ],
+  "support": "strong",
+  "new": 0.79
+ },
+ {
+  "species": "ladyfish",
+  "region": "NE",
+  "month": 4,
+  "app": 0.05,
+  "interviews": 0.35,
+  "nets": [
+   0.2,
+   0.27,
+   0.24
+  ],
+  "net_hauls_with_fish": [
+   319,
+   339
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "ladyfish",
+  "region": "SW",
+  "month": 7,
+  "app": 0.8,
+  "interviews": 0.55,
+  "nets": [
+   0.74,
+   0.8,
+   0.78
+  ],
+  "net_hauls_with_fish": [
+   1630,
+   1598
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "sheepshead",
+  "region": "BIGBEND",
+  "month": 3,
+  "app": 1.0,
+  "interviews": 0.67,
+  "nets": [
+   0.71,
+   0.68,
+   0.69
+  ],
+  "net_hauls_with_fish": [
+   1010,
+   1087
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "sheepshead",
+  "region": "BIGBEND",
+  "month": 11,
+  "app": 0.6,
+  "interviews": 1.0,
+  "nets": [
+   0.99,
+   0.92,
+   0.95
+  ],
+  "net_hauls_with_fish": [
+   1010,
+   1087
+  ],
+  "support": "strong",
+  "new": 0.95
+ },
+ {
+  "species": "sheepshead",
+  "region": "PAN",
+  "month": 4,
+  "app": 1.0,
+  "interviews": 0.75,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "contested",
+  "new": null
+ },
+ {
+  "species": "sheepshead",
+  "region": "SE",
+  "month": 7,
+  "app": 0.5,
+  "interviews": 0.23,
+  "nets": [
+   0.69,
+   0.63,
+   0.67
+  ],
+  "net_hauls_with_fish": [
+   1381,
+   1084
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "sheepshead",
+  "region": "SE",
+  "month": 8,
+  "app": 0.5,
+  "interviews": 0.2,
+  "nets": [
+   0.68,
+   0.63,
+   0.67
+  ],
+  "net_hauls_with_fish": [
+   1381,
+   1084
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "sheepshead",
+  "region": "SE",
+  "month": 9,
+  "app": 0.5,
+  "interviews": 0.23,
+  "nets": [
+   0.65,
+   0.65,
+   0.66
+  ],
+  "net_hauls_with_fish": [
+   1381,
+   1084
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "southern_flounder",
+  "region": "NE",
+  "month": 8,
+  "app": 0.7,
+  "interviews": 1.0,
+  "nets": [
+   0.99,
+   0.94,
+   0.98
+  ],
+  "net_hauls_with_fish": [
+   162,
+   171
+  ],
+  "support": "aimed too few",
+  "new": null
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "NE",
+  "month": 4,
+  "app": 0.9,
+  "interviews": 0.58,
+  "nets": [
+   0.86,
+   0.78,
+   0.82
+  ],
+  "net_hauls_with_fish": [
+   289,
+   286
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "NE",
+  "month": 5,
+  "app": 0.9,
+  "interviews": 0.56,
+  "nets": [
+   0.84,
+   0.69,
+   0.77
+  ],
+  "net_hauls_with_fish": [
+   289,
+   286
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "NE",
+  "month": 6,
+  "app": 0.9,
+  "interviews": 0.52,
+  "nets": [
+   0.73,
+   0.6,
+   0.67
+  ],
+  "net_hauls_with_fish": [
+   289,
+   286
+  ],
+  "support": "strong",
+  "new": 0.62
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "NE",
+  "month": 7,
+  "app": 0.9,
+  "interviews": 0.52,
+  "nets": [
+   0.66,
+   0.61,
+   0.64
+  ],
+  "net_hauls_with_fish": [
+   289,
+   286
+  ],
+  "support": "strong",
+  "new": 0.62
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "NE",
+  "month": 8,
+  "app": 0.9,
+  "interviews": 0.54,
+  "nets": [
+   0.68,
+   0.58,
+   0.63
+  ],
+  "net_hauls_with_fish": [
+   289,
+   286
+  ],
+  "support": "strong",
+  "new": 0.65
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "NE",
+  "month": 9,
+  "app": 0.9,
+  "interviews": 0.6,
+  "nets": [
+   0.72,
+   0.59,
+   0.66
+  ],
+  "net_hauls_with_fish": [
+   289,
+   286
+  ],
+  "support": "strong",
+  "new": 0.69
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "PAN",
+  "month": 2,
+  "app": 0.9,
+  "interviews": 0.54,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "spotted_seatrout",
+  "region": "PAN",
+  "month": 3,
+  "app": 0.9,
+  "interviews": 0.49,
+  "nets": [
+   null,
+   null,
+   null
+  ],
+  "net_hauls_with_fish": [
+   0,
+   0
+  ],
+  "support": "strong",
+  "new": null
+ },
+ {
+  "species": "tarpon",
+  "region": "ECF",
+  "month": 10,
+  "app": 0.9,
+  "interviews": 0.64,
+  "nets": [
+   0.65,
+   0.85,
+   0.79
+  ],
+  "net_hauls_with_fish": [
+   37,
+   71
+  ],
+  "support": "thin",
+  "new": null
+ }
+]

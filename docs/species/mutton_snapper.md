@@ -15,7 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 30-120 ft, found in 0-300 ft; KEYS best in 60-120 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
+- The app: best in 30-120 ft, found in 0-300 ft; KEYS best in 60-120 ft, found in 0-300 ft; NE best in 120-200 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0277676) A)
 - Tip, Dec. KEYS: In December yellowtail school on reefs and wrecks from 20 to 100 ft in good numbers and size, and mutton and black grouper show up on the reef around slack or slack-ish tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
@@ -189,6 +189,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 30-120 / 300; confidence low |
 | Depth in KEYS | 0 / 60-120 / 300 |
+| Depth in NE | 0 / 120-200 / 300 |
 | Seasonal depth (May, Jun, Jul, SE/KEYS/SW) | core 50-110 ft: Spawning aggregations on shelf-edge reefs (e.g., Riley's Hump), mostly 60-100 ft; protected areas apply, check current rules. |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, depth 0.45, struct 0.4 |
@@ -215,7 +216,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | NE | 0.1 | 0.1 | 0.1 | 0.2 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.2 | 0.1 |
 | ECF | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.7 | 1 | 1 | 1 | 1 |
+| KEYS | 1 | 1 | 0.9 | 0.9 | 1 | 0.8 | 0.8 | 0.7 | 0.8 | 1 | 1 | 1 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
@@ -254,6 +255,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak al
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.50 -> 0.71. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.50 -> 0.57; southeast 0.61 -> 0.58.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Aug 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): NE best depth now 120-200 ft, limits 0-300 ft; KEYS months: Mar 1 to 0.9, Apr 1 to 0.9, Jun 1 to 0.8, Jul 1 to 0.8, Sep 1 to 0.8; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

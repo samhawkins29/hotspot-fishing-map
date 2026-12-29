@@ -169,11 +169,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
-| SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
-| BIGBEND | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 0.5 | 0.5 | 1 | 1 | 0.9 | 0.8 | 0.7 |
+| SW | 0.9 | 1 | 0.9 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.8 |
+| BIGBEND | 0.7 | 0.7 | 0.8 | 0.8 | 0.8 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 0.6 | 0.6 | 0.7 | 1 | 0.9 | 0.7 | 0.6 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak Mar, Apr, May, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Sep, Oct; shown 12/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Dec; shown 12/12 months; BIGBEND: peak Mar, Apr, May, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; PAN: peak Apr, May, Sep, Oct; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 
@@ -205,7 +205,8 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.91; East-central 0.48 -> 0.82. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 3-7 -> 3-9. Why: Sedberry 2006.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jun 0.5, Jul 0.5; PAN Jun 0.55, Jul 0.6, Aug 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181) **(PR open, not live yet)**: What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW months: Jan 0.8 to 0.9, Feb 0.8 to 1, Jun 1 to 0.85, Jul 1 to 0.8, Aug 1 to 0.85, Sep 1 to 0.85, Oct 1 to 0.8, Nov 0.9 to 0.7; BIGBEND months: Apr 0.9 to 0.75, May 1 to 0.8, Aug 1 to 0.9, Sep 1 to 0.9, Nov 0.8 to 0.95, Dec 0.7 to 0.9. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

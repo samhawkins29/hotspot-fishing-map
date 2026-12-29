@@ -32,7 +32,7 @@ Mostly no. A good reef keeps producing, and fish eat what is there.
 
 ## Survey catches in the score
 
-`data/reef-survey.json` holds 11,971 trap sets (2016-2022) and dives (2014-2024), and 3,717 Gulf camera stations (1995-2017), in 0.01 degree cells. `js/survey.js` turns them into a score part:
+`data/reef-survey.json` holds 15,522 trap sets (2010-2023, with what the camera on each trap saw) and dives (2014-2024), and 3,717 Gulf camera stations (1995-2017), in 0.01 degree cells. `js/survey.js` turns them into a score part:
 
 1. Visits near the spot count by distance (bell curve, 1 nm wide, nothing past 3 nm), plus 5 "average" visits, so one lucky
    set can't make a spot. Visits at half the spot's depth or less, or twice or more, don't count, and spots under 10 ft get none.
@@ -73,6 +73,9 @@ Best fifth = catch rate in the app's best fifth of sites.
 
 **Update, 2026-12-23:** mapped reefs now fill in the habitat score (docs/ASSESSMENT-PAPERS.md), so the southeast and Keys numbers moved. Now 42 fish and areas use survey catches,
 all get better, by 0.14 on average (0.05 with the block hidden, 7 of 42 worse). Red hind, rock hind and queen triggerfish in the southeast and jolthead porgy in the Keys came out: habitat alone does as well or better. The table above and the text below are from the first test.
+
+**Update, 2026-12-28:** NOAA's own trap file replaced the rounded one, with two more years of traps past 2021 and the cameras on them ([catch tests](../tools/catch_tests_2026_12/README.md)). Now 46 fish and areas
+use survey catches, all get better, by 0.15 on average (0.05 with the block hidden). Gray snapper, mutton snapper and almaco jack joined off NE and east-central Florida; red porgy (NE) and margate (Keys) came out.
 
 All 46 fish and areas that use it got better, by 0.13 in rank on average. The settings (1 nm, 5 visits, 0.75) were picked on
 earlier years.
