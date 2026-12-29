@@ -44,7 +44,7 @@ Every source is a state or federal agency's own map: grade B on the [scale](SOUR
 - **Alabama's oysters:** 62% of the 1996 reefs are within 400 m of the state's maps, 82% the other way. Both are drawn, so some may be gone.
 - **Known places** (Cedar Point Reef, Hannas Reef, Horn Island, the Chandeleurs, Laguna Madre, Barataria Bay) are there. Baton Rouge, Toledo Bend, Lake Livingston and downtown Houston are empty.
 - **Scores that move:** the Panhandle's scoring box starts at 87.65 W, inside Alabama, so about 4,100 squares from there to Perdido Bay were already scored and now see Alabama's grass and marsh.
-  Average scores rise 1 to 8 points and the top score by 2 at most; squares at 60 or more go from 131 to 237 for seatrout in October, 223 to 379 for red drum. Not tested on catches: Florida's nets stop at the line.
+  Average scores rise by up to 8 points and the top score by 2 at most; squares at 60 or more go from 131 to 237 for seatrout in October, 223 to 379 for red drum. Not tested on catches: Florida's nets stop at the line.
 
 ## Gaps
 

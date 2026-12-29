@@ -16,7 +16,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** a new layer, **Grass, oysters and marsh** (Layers > More about the bottom), colors grass beds, oyster reefs, marsh edges and drop-offs in squares of about 200 yards, Florida included. Off until you want it.
   Tap a bay in Alabama, Mississippi, Louisiana or Texas and the card says what is near and how far, and how old the maps are.
 - **No scores there.** Bay fish west of 87.65 W stay blank until they are tested on real catches.
-- **What moves:** from 87.65 W to Perdido Bay, Alabama's water was already scored with the Panhandle and now uses Alabama's own grass and marsh maps. Average scores there rise 1 to 8 points, the top score by 2 at most, and more squares reach 60 (seatrout in October: 131 to 237). Not tested on catches. No square in Florida changes.
+- **What moves:** from 87.65 W to Perdido Bay, Alabama's water was already scored with the Panhandle and now uses Alabama's own grass and marsh maps. Average scores there rise by up to 8 points, the top score by 2 at most, and more squares reach 60 (seatrout in October: 131 to 237). Not tested on catches. No square in Florida changes.
 - **Why:** Samuel (Dec 29, voice) asked for "the same stuff we have for Jacksonville" along the whole Gulf coast.
 - **Tested:** Florida's squares compared one by one; grass against a second survey in Alabama and Texas; `dev/baybottom-check.mjs` on four screens, large text, and with no signal. Not tested: a real tablet, a boat, or a look at any of these reefs. Mississippi's newer oyster map could not be reached. [docs/GULF-BAYS.md](docs/GULF-BAYS.md)
 
