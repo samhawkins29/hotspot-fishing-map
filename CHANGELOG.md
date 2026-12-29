@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Grouper guide, and rules for six groupers the app left out
+
+- **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
+  apart, how to let one go alive, and today's rules for 17 kinds. Every grouper card links to it. The daily rules job now also reads Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper from FWC's page.
+- **Why:** Samuel (Dec 29, voice): "I need you to do a huge deep drive on grouper [...] and I want specifics on each type of grouper." Then: look "across the globe" for "things that they share in common", to "build a better base for our fishermen". Before this, the app said nothing about
+  Nassau grouper, which may not be kept, or Warsaw and speckled hind, which may not be kept in federal water on the Atlantic side.
+- **On the boat:** no score, season or hot spot changed. The six added kinds have rules and advice only, no spots.
+- **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
+- **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
+
 ### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
 - **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from

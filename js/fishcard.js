@@ -44,7 +44,7 @@ export function fishCardHTML(f, { guide, kb, cold = false }) {
   const area = guideRegion(f.region, f.lon, f.lat);
   const look = cold ? '' : firstLine(lookFor(guide, f.id, area, f.month)), why = cold ? '' : firstLine(f.why), tip = cold ? '' : firstLine(topTip(guide, f.id, area, f.month));
   const spot = (f.why && !cold ? `<p>${esc(cap(f.why))}</p>` : '') + (f.limiting ? `<p><strong>Holding it back:</strong> ${esc(f.limiting)}.</p>` : '') + (f.spot || '');
-  const guideBtn = FISH_GUIDES[f.id] ? `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[f.id]}">Full ${esc(f.name.toLowerCase())} guide ›</button></p>` : '';
+  const guideBtn = FISH_GUIDES[f.id] ? `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[f.id]}">Full ${FISH_GUIDES[f.id] === 'grouper' ? 'grouper' : esc(f.name.toLowerCase())} guide ›</button></p>` : '';
   return `<div class="hs-card hs-${esc(f.cls.replace(' ', '-'))}">
     <div class="hs-chips"><h3>${esc(f.name)}: ${f.score}/100</h3> <span class="hs-badge">${esc(cap(f.cls))}</span> ${f.pill} ${rulesChip(f.id, f, { onlyStop: true })} <span class="hs-conf">${esc(f.conf)} confidence</span></div>
     ${f.warn || ''}

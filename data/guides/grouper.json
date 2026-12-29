@@ -1,0 +1,1057 @@
+{
+ "id": "grouper",
+ "title": "Grouper: every kind, where and how",
+ "icon": "🪨",
+ "kind": "fish",
+ "summary": "What all groupers share, which one to go for in your area, how to catch each kind, how to tell them apart, and which ones to let go",
+ "updated": "2026-12-29",
+ "sources": {
+  "dock": {
+   "title": "NOAA dock interviews (MRIP), Florida reef trips 2005 to 2025, worked out for this app",
+   "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/about-marine-recreational-information-program",
+   "type": "agency"
+  },
+  "fwc": {
+   "title": "FWC: grouper rules, read Dec 29, 2026",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "type": "agency"
+  },
+  "goliath": {
+   "title": "FWC: goliath grouper, read Dec 29, 2026",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/goliath/",
+   "type": "agency"
+  },
+  "idguide": {
+   "title": "South Atlantic Fishery Management Council: shallow-water grouper guide",
+   "url": "https://safmc.net/documents/safmc-release-shallow-water-grouper-id-guide",
+   "type": "agency"
+  },
+  "count": {
+   "title": "Sadovy de Mitcheson 2012: groupers of the world and their risk",
+   "url": "https://consensus.app/papers/details/w:d91d4575-01ca-4ba7-adf1-65fbfb014182/",
+   "type": "academic"
+  },
+  "graysbyhome": {
+   "title": "Graysby home areas, St. Lucia",
+   "url": "https://consensus.app/papers/details/w:667eb964-ee8b-45f5-a24e-a4ea1ef34f36/",
+   "type": "academic"
+  },
+  "graysbyrock": {
+   "title": "Graysby and the height of the rock, Florida Keys",
+   "url": "https://consensus.app/papers/details/w:549fad03-69e3-470e-be01-e92a14b6b045/",
+   "type": "academic"
+  },
+  "tortugas": {
+   "title": "Red and black grouper home areas, Dry Tortugas",
+   "url": "https://consensus.app/papers/details/w:e36c252a-6e65-4baa-ba5b-74f770436374/",
+   "type": "academic"
+  },
+  "dusky": {
+   "title": "Dusky grouper home areas, Mediterranean",
+   "url": "https://consensus.app/papers/details/w:28722998-4a93-4dbb-8f24-7f96bc62249f/",
+   "type": "academic"
+  },
+  "gagreef": {
+   "title": "Biesinger 2013: how close tagged gag stay to a reef, Gulf",
+   "url": "https://consensus.app/papers/details/w:6949992f-7168-4769-acb0-d792c72b1a25/",
+   "type": "academic"
+  },
+  "gagsize": {
+   "title": "Lindberg 2006: gag on bigger and smaller reefs, Big Bend",
+   "url": "https://consensus.app/papers/details/w:3c4e1615-21b9-4ee3-89b5-f87c324bf015/",
+   "type": "academic"
+  },
+  "lone": {
+   "title": "Paxton 2021: deep grouper on lone wrecks and boulders",
+   "url": "https://consensus.app/papers/details/w:b2c89626-3055-4575-b3f3-edc7e539049b/",
+   "type": "academic"
+  },
+  "diet": {
+   "title": "Harmelin-Vivien 2022: what groupers eat, worldwide review",
+   "url": "https://consensus.app/papers/details/w:04dc29cd-3e25-4269-b98a-bd6c5fd598f7/",
+   "type": "academic"
+  },
+  "trout": {
+   "title": "Coral trout movement by hour, Great Barrier Reef",
+   "url": "https://consensus.app/papers/details/w:421ba252-4051-4fd1-837b-8c20eba689e7/",
+   "type": "academic"
+  },
+  "calls": {
+   "title": "Wall 2014: red grouper calls, west Florida shelf",
+   "url": "https://consensus.app/papers/details/w:1dbc0c81-a038-49c0-b033-785aadef6ed2/",
+   "type": "academic"
+  },
+  "conch": {
+   "title": "Koch 2011: black grouper at Conch Reef, Keys",
+   "url": "https://consensus.app/papers/details/w:b69bf2f5-a7ab-47df-bdd3-057c899cff15/",
+   "type": "academic"
+  },
+  "depthmap": {
+   "title": "Gruss 2017: where red grouper and gag live by age, Gulf",
+   "url": "https://consensus.app/papers/details/w:620151d8-9bb3-4e28-b7e7-b558f1ff467b/",
+   "type": "academic"
+  },
+  "scampdeep": {
+   "title": "Longer scamp in deeper water, Gulf",
+   "url": "https://consensus.app/papers/details/w:1ffe9166-98f7-490a-af24-3a6569a89b37/",
+   "type": "academic"
+  },
+  "moon": {
+   "title": "Pulver 2017: moon and Gulf reef fish catches",
+   "url": "https://consensus.app/papers/details/w:1f46601e-ffc1-472e-8849-961715267248/",
+   "type": "academic"
+  },
+  "warsawage": {
+   "title": "Sanchez 2021: Warsaw grouper age, Gulf",
+   "url": "https://consensus.app/papers/details/w:a1a5d0c9-0955-4a2c-98b7-24e0c5ca1dd2/",
+   "type": "academic"
+  },
+  "snowyage": {
+   "title": "Snowy grouper age, Gulf",
+   "url": "https://consensus.app/papers/details/w:ac5f07ee-11ab-4a8b-af46-7ff1528f2286/",
+   "type": "academic"
+  },
+  "graysbyage": {
+   "title": "Graysby age, southeast US",
+   "url": "https://consensus.app/papers/details/w:5318d18c-bd4a-455b-894f-da60a6c4b103/",
+   "type": "academic"
+  },
+  "gather": {
+   "title": "Coleman 1996: which Gulf groupers gather to spawn",
+   "url": "https://consensus.app/papers/details/w:dcb837df-4efb-4707-843b-05460f224de8/",
+   "type": "academic"
+  },
+  "release": {
+   "title": "Hyman 2026: gag alive after release, by depth",
+   "url": "https://consensus.app/papers/details/w:6ba2e1ad-7fef-46f8-bba8-05c3e10d6c2a/",
+   "type": "academic"
+  },
+  "descend": {
+   "title": "University of South Florida: descending or venting red snapper and red grouper",
+   "url": "https://usf.edu/marine-science/news/2023/which-barotrauma-mitigation-method-is-best-for-red-snapper-and-red-grouper-caught-in-deep-water.aspx",
+   "type": "academic"
+  },
+  "holes": {
+   "title": "Red grouper dig holes other fish use",
+   "url": "https://consensus.app/papers/details/w:58575c2c-74d3-4841-b558-6d1330c4e8b0/",
+   "type": "academic"
+  },
+  "hooks": {
+   "title": "Brule 2015: hook size and red grouper, Yucatan",
+   "url": "https://consensus.app/papers/details/w:13a71a14-1591-4d0d-8b80-45b56deedcbd/",
+   "type": "academic"
+  },
+  "snowydiet": {
+   "title": "Bielsa 1987: snowy grouper food, lower Keys",
+   "url": "https://consensus.app/papers/details/w:0fd1c8f2-3962-4724-b4b0-56e7f93963f9/",
+   "type": "academic"
+  },
+  "goliathmoon": {
+   "title": "Goliath grouper spawning and the moon, Florida",
+   "url": "https://consensus.app/papers/details/w:ac280f1b-14a3-44bd-993e-c7f47373b089/",
+   "type": "academic"
+  },
+  "farmer": {
+   "title": "Farmer and Karnauskas 2013: Warsaw grouper and speckled hind depths",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3834121/",
+   "type": "academic"
+  },
+  "fr": {
+   "title": "NOAA in the Federal Register, 2010: Warsaw grouper",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2010-09-28/pdf/2010-24334.pdf",
+   "type": "agency"
+  },
+  "ymouth": {
+   "title": "Bullock and Murphy 1994: yellowmouth grouper, eastern Gulf",
+   "url": "https://sedarweb.org/documents/s68rd06-aspects-of-the-life-history-of-the-yellowmouth-grouper-mycteroperca-interstitialis-in-the-eastern-gulf-of-mexico",
+   "type": "academic"
+  },
+  "nassau": {
+   "title": "Florida Museum: Nassau grouper",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nassau-grouper/",
+   "type": "academic"
+  },
+  "johnson": {
+   "title": "Florida Sportsman: grouper rig tips, Capt. Robert Johnson, St. Augustine",
+   "url": "https://floridasportsman.com/editorial/grouper-rig-tips/401215",
+   "type": "magazine"
+  },
+  "staug": {
+   "title": "Florida Sportsman: grouper off St. Augustine",
+   "url": "https://www.floridasportsman.com/editorial/features_grouper_st_augustine/396587",
+   "type": "magazine"
+  },
+  "rincones": {
+   "title": "Florida Sportsman: grouper, with Capt. Ron Rincones, Sebastian",
+   "url": "https://www.floridasportsman.com/editorial/sportfish_grouper_sr_9908_grouper/400116",
+   "type": "magazine"
+  },
+  "bigbend": {
+   "title": "Florida Sportsman: grouper around the state",
+   "url": "https://www.floridasportsman.com/editorial/sportfish_grouper_s_0011/400120",
+   "type": "magazine"
+  },
+  "mustad": {
+   "title": "Mustad: inshore grouper",
+   "url": "https://mustad-fishing.com/us/article/inshore-grouper",
+   "type": "magazine"
+  },
+  "boca": {
+   "title": "Florida Sportsman: red grouper off Boca Grande",
+   "url": "https://www.floridasportsman.com/editorial/red-grouper-fishing/514278",
+   "type": "magazine"
+  },
+  "blackkeys": {
+   "title": "Salt Water Sportsman: black grouper in the Keys",
+   "url": "https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/",
+   "type": "magazine"
+  },
+  "sigler": {
+   "title": "Great Days Outdoors: scamp, Delynn Sigler, Pensacola",
+   "url": "https://greatdaysoutdoors.com/scamp-fishing/",
+   "type": "magazine"
+  },
+  "keysdeep": {
+   "title": "Florida Sportsman: deep-drop grouper in the Keys",
+   "url": "https://www.floridasportsman.com/editorial/deep-drop-grouper-keys/396799",
+   "type": "magazine"
+  },
+  "broward": {
+   "title": "Florida Sportsman: deep grouper off Fort Lauderdale",
+   "url": "https://www.floridasportsman.com/editorial/features_0706_florida_grouper_fishing/401507",
+   "type": "magazine"
+  },
+  "lasport": {
+   "title": "Louisiana Sportsman: yellowedge grouper",
+   "url": "https://www.louisianasportsman.com/?p=62174",
+   "type": "magazine"
+  },
+  "bahamas": {
+   "title": "Salt Water Sportsman: deep dropping off Grand Bahama",
+   "url": "https://www.saltwatersportsman.com/?p=50160",
+   "type": "magazine"
+  }
+ },
+ "sections": [
+  {
+   "id": "short",
+   "title": "The short version",
+   "short": "Start here",
+   "blocks": [
+    {
+     "verdict": {
+      "title": "What to do",
+      "text": "Put a bait right at the edge of a hole or ledge, close to the bottom, and reel hard the moment it bites. If nothing bites, move to the next edge. A grouper does not travel far to find you."
+     }
+    },
+    {
+     "p": "Gag, black and scamp mostly eat fish, so use live bait. Red grouper also takes frozen sardine.",
+     "src": [
+      "diet",
+      "boca"
+     ]
+    },
+    {
+     "warn": "Some groupers may not be kept at all, and others only in some waters or months. Know which one you have before it goes in the box.",
+     "src": [
+      "fwc"
+     ]
+    },
+    {
+     "fwc": "Grouper rules change often. The rules on each fish in this guide come from FWC and NOAA."
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "title": "Which grouper in your area",
+   "short": "Your area",
+   "blocks": [
+    {
+     "warn": "This is what boats caught most, not what is open today. Many groupers are closed for part of the year. Pick the fish under Each kind to see its rules now."
+    },
+    {
+     "pick": {
+      "key": "region",
+      "label": "Your area",
+      "options": [
+       {
+        "id": "NE",
+        "label": "Northeast Florida",
+        "blocks": [
+         {
+          "p": "**Look for gag and scamp** on ledges deeper than 120 ft. Any small ledge or pair of rocks can hold one.",
+          "src": [
+           "johnson"
+          ]
+         },
+         {
+          "p": "Grouper are a bonus here, not a sure thing. In 2015 to 2025 about 3 reef trips in 100 caught a gag, down from 14 before that, and about 1 in 100 a scamp. The gag run big: half of the 73 measured since 2005 were over 28 in.",
+          "src": [
+           "dock"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ECF",
+        "label": "Space Coast",
+        "blocks": [
+         {
+          "p": "**The biggest gag in the state.** Half of the 215 measured since 2005 were over 33 in, against 24 in off Southwest Florida. They are not common: about 4 reef trips in 100 caught one in 2015 to 2025.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "p": "Farther out, deep-water grouper crowd onto lone wrecks and boulders with open bottom around them.",
+          "src": [
+           "lone"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SE",
+        "label": "Southeast Florida",
+        "blocks": [
+         {
+          "p": "**Start with red grouper**, caught most from October to December. About 7 reef trips in 100 caught one. Graysby share the reef with yellowtail and mangrove snapper.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "p": "Deep droppers take snowy at 380 to 800 ft off Fort Lauderdale.",
+          "src": [
+           "broward"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "KEYS",
+        "label": "Florida Keys",
+        "blocks": [
+         {
+          "p": "**Red grouper is the likelier catch**, about 7 reef trips in 100. **Black grouper is what the Keys are known for:** about 4 in 100 in 2015 to 2025, down from 12 before that, and rare everywhere else.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "p": "Black grouper hold in 60 to 90 ft on the reef edge and on ledges in 130 to 250 ft.",
+          "src": [
+           "blackkeys"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SW",
+        "label": "Southwest Florida",
+        "blocks": [
+         {
+          "p": "**The best red grouper water in the state.** More than half of reef trips caught one, and no month fell below about 4 in 10.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "p": "Gag are caught most from October to January. Over the year about 1 trip in 4 caught one.",
+          "src": [
+           "dock"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "BIGBEND",
+        "label": "Big Bend",
+        "blocks": [
+         {
+          "p": "**Start with gag.** About 3 reef trips in 10 caught one, the most in the state. Red grouper is next.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "p": "Ledges only 1 to 3 ft high can hold big fish.",
+          "src": [
+           "bigbend"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "PAN",
+        "label": "Panhandle",
+        "blocks": [
+         {
+          "p": "**The best scamp water in the state**, about 7 reef trips in 100. Nearly 9 in 10 of those caught red snapper too, so watch for one while you fish snapper.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "p": "Gag and red grouper are caught far less than they were: gag fell from 35 reef trips in 100 to 9, red grouper from 21 to 7. Shorter seasons are likely part of that.",
+          "src": [
+           "dock"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "p": "Counted from NOAA dock interviews of boats that caught at least one reef fish. Closed seasons and survey changes move these numbers, so read them as a guide.",
+     "src": [
+      "dock"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "title": "What every grouper has in common",
+   "short": "All groupers",
+   "blocks": [
+    {
+     "p": "There are 163 kinds in the world. What follows held for more than one kind, in more than one place, unless it says otherwise.",
+     "src": [
+      "count"
+     ]
+    },
+    {
+     "h": "They live at one address"
+    },
+    {
+     "p": "On average a graysby uses less than half a football field, and tagged red and black grouper at the Dry Tortugas used under 1 square mile. Dusky grouper in the Mediterranean do the same. **Save every spot that gives you one, and go back.**",
+     "src": [
+      "graysbyhome",
+      "tortugas",
+      "dusky"
+     ]
+    },
+    {
+     "h": "Cover comes first"
+    },
+    {
+     "p": "Tagged gag spent half their time within about 55 ft of the reef, and 86% of it in the bottom 8 ft. Bigger reefs held more of them. Deep down, a lone wreck or boulder on open bottom can hold far more than the ground around it.",
+     "src": [
+      "gagreef",
+      "gagsize",
+      "lone"
+     ]
+    },
+    {
+     "h": "The mouth tells you the bait"
+    },
+    {
+     "p": "Gag, black, scamp and their close relatives mostly eat fish all their lives. Most others start on crabs and shrimp and move to fish as they grow.",
+     "src": [
+      "diet"
+     ]
+    },
+    {
+     "h": "Dawn and dusk may be best"
+    },
+    {
+     "p": "Coral trout in Australia move most in the morning, red grouper call at sunrise and sunset, and black grouper in the Keys move with sunrise and sunset. No study we found counted bites by the hour.",
+     "src": [
+      "trout",
+      "calls",
+      "conch"
+     ]
+    },
+    {
+     "h": "Big ones are deeper"
+    },
+    {
+     "p": "Groupers start as females and some turn male when they are old and large. Off west Florida the male gag are on the shelf edge. Longer scamp are deeper too.",
+     "src": [
+      "depthmap",
+      "scampdeep"
+     ]
+    },
+    {
+     "h": "They grow old"
+    },
+    {
+     "p": "Warsaw to 91 years, snowy to 44, even the little graysby to 21. Take what you need and rotate your spots.",
+     "src": [
+      "warsawage",
+      "snowyage",
+      "graysbyage"
+     ]
+    },
+    {
+     "h": "The moon is no reason to stay home"
+    },
+    {
+     "p": "Longliners caught more red grouper near the new moon, but hook-and-line boats did better between moons. Yellowedge showed no change.",
+     "src": [
+      "moon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How to catch one, step by step",
+   "short": "Step by step",
+   "blocks": [
+    {
+     "steps": [
+      "**Find the edge.** Idle over the spot and mark where rock meets sand. Small rises count.",
+      "**Anchor well up-current** so the bait lands at the edge. Drifting can scatter the fish. Keep the anchor off live coral.",
+      "**Drop to the bottom, then hold the bait just above it.**",
+      "**Set the drag tight.** At the bite, crank and do not yank. The fish turns for its hole in the first seconds.",
+      "**No bite? Move** to the next edge before you wait it out.",
+      "**Have a descending device rigged** before the first drop."
+     ],
+     "src": [
+      "staug",
+      "blackkeys",
+      "rincones",
+      "gagreef",
+      "descend"
+     ]
+    },
+    {
+     "p": "**Lead:** 8 to 16 oz on a sliding rig, or 16 to 20 oz on a three-way rig when the current is strong. Captains differ, so start with what holds bottom.",
+     "src": [
+      "johnson"
+     ]
+    },
+    {
+     "p": "**Deep drops:** for snowy and yellowedge, a rule of thumb is a pound of lead for every 100 ft.",
+     "src": [
+      "broward"
+     ]
+    },
+    {
+     "rigs": [
+      "grouper_slider",
+      "knocker_heavy",
+      "deep_drop_tandem"
+     ]
+    },
+    {
+     "guide": {
+      "id": "bottom-fishing",
+      "label": "Bottom fishing: anchoring, drifting and rigs"
+     }
+    },
+    {
+     "guide": {
+      "id": "deep-dropping",
+      "label": "Deep dropping"
+     }
+    }
+   ]
+  },
+  {
+   "id": "each",
+   "title": "Each grouper",
+   "short": "Each kind",
+   "blocks": [
+    {
+     "pick": {
+      "key": "grouper",
+      "label": "Pick a grouper",
+      "options": [
+       {
+        "id": "gag",
+        "label": "Gag",
+        "blocks": [
+         {
+          "p": "**Where:** ledges, wrecks and rock. Females line up near 65 ft from Apalachicola to north of Tampa. Males hold the shelf edge.",
+          "src": [
+           "depthmap"
+          ]
+         },
+         {
+          "p": "**When:** off Southwest Florida trips catch the most from October to January. In fall some feed on Gulf rock in under 20 ft, best on a strong tide.",
+          "src": [
+           "dock",
+           "mustad"
+          ]
+         },
+         {
+          "p": "**How:** live pinfish, grunt or spot on a 7/0 to 8/0 circle hook, sliding sinker, 6 ft of 100 lb leader. Over winter shallows, troll a plug.",
+          "src": [
+           "johnson",
+           "bigbend"
+          ]
+         },
+         {
+          "rigs": [
+           "grouper_slider"
+          ]
+         },
+         {
+          "rules": [
+           "gag"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "red",
+        "label": "Red grouper",
+        "blocks": [
+         {
+          "p": "**Where:** flat limestone with holes, mostly 65 to 200 ft off west Florida, not tall reef. They dig pits that other fish move into.",
+          "src": [
+           "depthmap",
+           "holes"
+          ]
+         },
+         {
+          "p": "**How:** frozen sardine or a live sand perch on a knocker rig. One crew used 3 oz in 90 ft; go heavier when the current lifts it. In a Yucatan test a 13/0 circle hook caught as many as smaller hooks, and longer fish.",
+          "src": [
+           "boca",
+           "hooks"
+          ]
+         },
+         {
+          "rigs": [
+           "knocker_heavy"
+          ]
+         },
+         {
+          "rules": [
+           "red_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "black",
+        "label": "Black grouper",
+        "blocks": [
+         {
+          "p": "**Where:** Keys reef edge in 60 to 90 ft and ledges in 130 to 250 ft. On a wreck they sit on the up-current side.",
+          "src": [
+           "blackkeys"
+          ]
+         },
+         {
+          "p": "**When:** since 2015, trips caught the most in May and from October to December. August is slowest.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "p": "**How:** big live bait: speedo, jack or grunt. Anchor well up-current and let the bait settle back to them.",
+          "src": [
+           "blackkeys"
+          ]
+         },
+         {
+          "rigs": [
+           "grouper_slider"
+          ]
+         },
+         {
+          "rules": [
+           "black_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "scamp",
+        "label": "Scamp",
+        "blocks": [
+         {
+          "p": "**Where:** natural hard bottom and ledges, 60 to 300 ft and deeper. Longer ones are deeper.",
+          "src": [
+           "sigler",
+           "scampdeep"
+          ]
+         },
+         {
+          "p": "**How:** small live hardtail or a two-hook squid rig. Stay within 30 to 40 ft of the spot. A jig works too, in the bottom 20 ft.",
+          "src": [
+           "sigler"
+          ]
+         },
+         {
+          "rigs": [
+           "chicken",
+           "vertical_jig"
+          ]
+         },
+         {
+          "rules": [
+           "scamp"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "snowy",
+        "label": "Snowy grouper",
+        "blocks": [
+         {
+          "p": "**Where:** about 380 to 840 ft. Look for a lone wreck, boulder or reef with open bottom around it.",
+          "src": [
+           "broward",
+           "snowydiet",
+           "lone"
+          ]
+         },
+         {
+          "p": "**How:** whole squid or cut fish. They eat about half fish, then crabs and squid. In the Keys, ledges near 700 ft southwest of the Islamorada Hump hold them.",
+          "src": [
+           "snowydiet",
+           "keysdeep"
+          ]
+         },
+         {
+          "rigs": [
+           "deep_drop_tandem",
+           "snowy_two_hook"
+          ]
+         },
+         {
+          "rules": [
+           "snowy_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "yellowedge",
+        "label": "Yellowedge grouper",
+        "blocks": [
+         {
+          "p": "**Where:** 400 to 900 ft, best on live bottom, and also on clay, sand and mud.",
+          "src": [
+           "lasport"
+          ]
+         },
+         {
+          "p": "**How:** the same drop as snowy. Off Fort Lauderdale one writer counted about one for every 20 to 30 snowies. The moon made no difference to Gulf catches.",
+          "src": [
+           "broward",
+           "moon"
+          ]
+         },
+         {
+          "rigs": [
+           "deep_drop_tandem"
+          ]
+         },
+         {
+          "rules": [
+           "yellowedge_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "warsaw",
+        "label": "Warsaw grouper",
+        "blocks": [
+         {
+          "warn": "In federal water on the Atlantic side you may not keep one. Anywhere else, read the rules below first.",
+          "src": [
+           "fwc"
+          ]
+         },
+         {
+          "p": "**Where:** cliffs, rocky ledges and wrecks, 180 to 1,700 ft. They reach 7.7 ft and 440 lb.",
+          "src": [
+           "fr",
+           "farmer"
+          ]
+         },
+         {
+          "p": "The oldest one aged in the Gulf was 91.",
+          "src": [
+           "warsawage"
+          ]
+         },
+         {
+          "p": "Most came from the Panhandle. Only 10 of the 72 trips that had one were since 2015, so we do not suggest going after them.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "rules": [
+           "warsaw_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "speckled",
+        "label": "Speckled hind (Kitty Mitchell)",
+        "blocks": [
+         {
+          "warn": "In federal water on the Atlantic side you may not keep one. Anywhere else, read the rules below first.",
+          "src": [
+           "fwc"
+          ]
+         },
+         {
+          "p": "**Where:** shelf-edge hard bottom, 150 to 600 ft, with clusters in places at 180 to 270 ft.",
+          "src": [
+           "farmer"
+          ]
+         },
+         {
+          "p": "Rare in the dock interviews: 71 trips in 21 years, 8 of them since 2015.",
+          "src": [
+           "dock"
+          ]
+         },
+         {
+          "rules": [
+           "speckled_hind"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "goliath",
+        "label": "Goliath grouper",
+        "blocks": [
+         {
+          "warn": "Let it go. Only someone with an FWC permit and tag may keep one, and only in the season, size and waters it allows. Leave a big one in the water.",
+          "src": [
+           "goliath"
+          ]
+         },
+         {
+          "p": "**Where:** caught most often off Southwest Florida and in the Keys. They gather to spawn from August to October around the new moon.",
+          "src": [
+           "dock",
+           "goliathmoon"
+          ]
+         },
+         {
+          "rules": [
+           "goliath_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "nassau",
+        "label": "Nassau grouper",
+        "blocks": [
+         {
+          "warn": "Never keep one. Let it go right away.",
+          "src": [
+           "fwc"
+          ]
+         },
+         {
+          "p": "**Looks:** five dark bars and a black saddle at the tail. Coral reef in the Keys and Tortugas.",
+          "src": [
+           "nassau"
+          ]
+         },
+         {
+          "rules": [
+           "nassau_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "rare",
+        "label": "Yellowfin, yellowmouth and misty",
+        "blocks": [
+         {
+          "p": "**Yellowfin:** a rare trophy. 10 trips in 21 years of dock interviews, 6 of them in the Keys. The side fin has a yellow edge.",
+          "src": [
+           "dock",
+           "idguide"
+          ]
+         },
+         {
+          "p": "**Yellowmouth:** much like a scamp, with yellow inside the mouth. Eats only fish and needs tall rock, such as the Florida Middle Grounds, deeper than about 100 ft.",
+          "src": [
+           "ymouth",
+           "idguide"
+          ]
+         },
+         {
+          "p": "**Misty:** a deep-drop surprise, called mystic grouper in the Bahamas and caught there in 500 to 800 ft. Little is known about it in Florida.",
+          "src": [
+           "bahamas"
+          ]
+         },
+         {
+          "rules": [
+           "yellowfin_grouper",
+           "yellowmouth_grouper",
+           "misty_grouper"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "small",
+        "label": "Graysby, coney, red hind and rock hind",
+        "blocks": [
+         {
+          "p": "**Where:** holes in coral and ledges, mostly Southeast Florida and the Keys, and graysby off Southwest Florida too. A graysby spends more time where the rock stands taller.",
+          "src": [
+           "dock",
+           "graysbyrock"
+          ]
+         },
+         {
+          "p": "**How:** a small hook and a strip of squid, tight to the coral. Typical, not tied to a source yet."
+         },
+         {
+          "rigs": [
+           "knocker_light"
+          ]
+         },
+         {
+          "rules": [
+           "graysby",
+           "coney",
+           "red_hind",
+           "rock_hind"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "title": "Which one is it?",
+   "short": "Tell them apart",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "If you see",
+       "It is"
+      ],
+      "rows": [
+       [
+        "Rectangular blotches, brassy spots, no yellow edge on the side fin",
+        "Black"
+       ],
+       [
+        "Marks like kisses",
+        "Gag"
+       ],
+       [
+        "Square tail, second back spine the longest",
+        "Red"
+       ],
+       [
+        "Broom tail, yellow at the corner of the mouth but not inside",
+        "Scamp"
+       ],
+       [
+        "Yellow at the corner and inside the mouth",
+        "Yellowmouth"
+       ],
+       [
+        "Rectangular blotches and a yellow edge on the side fin",
+        "Yellowfin"
+       ],
+       [
+        "Even red spots, dark fin edges",
+        "Red hind"
+       ],
+       [
+        "Dark saddles on the back",
+        "Rock hind"
+       ],
+       [
+        "Two black spots on the lower lip, two at the tail",
+        "Coney"
+       ],
+       [
+        "Four spots along the base of the back fin",
+        "Graysby"
+       ]
+      ]
+     },
+     "src": [
+      "idguide"
+     ]
+    },
+    {
+     "p": "**Five dark bars and a black saddle at the tail** is a Nassau grouper. Let it go.",
+     "src": [
+      "nassau",
+      "fwc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "title": "Letting one go alive",
+   "short": "Release",
+   "blocks": [
+    {
+     "p": "Nearly all gag let go in shallow water lived, about 96%. Deeper, fewer do.",
+     "src": [
+      "release"
+     ]
+    },
+    {
+     "p": "In a Florida study of red snapper and red grouper, fish sent back down with a descending device at least 60 ft were about twice as likely to live as vented fish. Shallower than that it made little difference.",
+     "src": [
+      "descend"
+     ]
+    },
+    {
+     "tip": "Grouper that gather to spawn are hit harder by fishing. By the mid-1990s, male gag in the Gulf had fallen from 17% of the fish to 1% in 20 years. If you find a big group, take a picture and leave.",
+     "src": [
+      "gather"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sure",
+   "title": "What nobody knows yet",
+   "short": "How sure",
+   "blocks": [
+    {
+     "list": [
+      "No study we found counted hook-and-line bites by the hour.",
+      "Graysby were busier at night in St. Lucia. Whether that holds in Florida is not known.",
+      "A slow month may only be a closed month: seasons change who goes fishing.",
+      "Almost nothing is published about catching misty grouper in Florida.",
+      "We read most of the studies as summaries, not in full."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules",
+   "short": "Rules",
+   "blocks": [
+    {
+     "p": "Every kind shows its own rules under **Each kind**, for the area you picked. Not sure which grouper it is? Let it go."
+    },
+    {
+     "fwc": true
+    }
+   ]
+  }
+ ]
+}

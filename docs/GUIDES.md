@@ -20,6 +20,7 @@ Check: `node dev/guides-check.mjs`.
 | Trolling and slow trolling | `data/guides/trolling.json` | Rig Book thread (PR 62) |
 | Kite fishing | `data/guides/kite-fishing.json` | Rig Book thread (PR 62) |
 | Sailfish; Blue and white marlin | `data/guides/sailfish.json`, `data/guides/marlin.json` | sailfish and marlin library |
+| Grouper: every kind, where and how | `data/guides/grouper.json` | written by hand Dec 29, 2026; notes below |
 | Swordfish: where, when, why and how | `data/guides/swordfish.json` | swordfish library ([SWORDFISH.md](SWORDFISH.md)) |
 
 Plan my trip links each fish to the guides that fit it (`guidesFor()` in `js/tripprep-engine.js`, see docs/TRIP-PREP.md).
@@ -55,6 +56,17 @@ block instead, with an `fwc` block in the same guide. Gear rules (net sizes, hoo
 "confirm with FWC". Every fact needs a source in the block's `src`, or the words "typical" / "Typical, not tied to a
 source yet" (common Florida practice). Facts only, in our own words; no paid or no-reuse sources (FishTrack,
 Navionics, divespots).
+
+## Grouper guide (`grouper.json`)
+
+Built 2026-12-29 for Samuel. One guide for the whole family, opened from every grouper card (`FISH_GUIDES`). What is behind it:
+
+- **What groupers share** comes from 373 grouper papers found through Consensus, read mostly as abstracts. The shared rules are only the ones that held in more than one place or species.
+- **How often each is caught** is the share of boat trips with at least one reef fish that caught it, kept or let go, in NOAA's dock interviews (2015 to 2025, with 2005 to 2014 beside it). Closures and survey changes move it, so it never goes in a score.
+- **Six kinds have no hot spots** (Warsaw, speckled hind, misty, yellowmouth, coney, Nassau): no entry in `data/hotspot-rules.json`, only rules (`tools/fishrules_map.py`) and this guide.
+- **Rules:** sizes, bags and seasons only from the `rules` block under each fish. Three warnings repeat FWC's words "Harvest prohibited" (Nassau everywhere; Warsaw and speckled hind in Atlantic federal water) or its goliath
+  permit rule. If the daily job reports a change to one of those four, change its warning too.
+- **Checked by a second reader** (about 95 statements, 34 corrected before it shipped).
 
 ## Live bait guide (`live-bait.json`)
 
