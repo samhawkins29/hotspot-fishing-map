@@ -128,6 +128,7 @@ Run when: anything people see.
 | `dev/layouts-check.mjs` | Phone, phone sideways, tablet, laptop and desktop each get their own arrangement; every sheet fits, no card touches Man overboard, also with large text. **Browser.** |
 | `dev/pickup-check.mjs` | Reopening brings back the fish and map, Back closes one card at a time, the position box saves, follows and heads in, Top spots clears the Go To bar. **Browser.** |
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |
+| `dev/folds-check.mjs` | Everything that opens also shuts: every menu, sheet and fold, on phone, upright tablet and laptop (about 80 s a size; `phone`, `tablet` or `laptop` runs one). **Browser.** |
 | `dev/menus-check.mjs` | Left bar: every row in one home, menus fit the tablet, old pins still work. **Browser.** |
 | `dev/layers-check.mjs` | Every layer has its place, one picture at a time, map views, old saved views. **Browser.** |
 | `dev/dots-check.mjs` | Reef and wreck dots: some at every zoom, never crowded, all of them close in, your own spots are the only pins. |
