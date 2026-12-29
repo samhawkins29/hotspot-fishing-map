@@ -13,6 +13,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-28
 
+### 8:30 PM — Offshore scores tested on government catch data, fish by fish ([#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180))
+
+- **What, on the boat:** sailfish now show along the steep reef edge of the Keys and southeast Florida, which used to be blank. Off northeast and east-central Florida, reef fish spots use NOAA's traps through 2023 and what the
+  camera on each trap saw; gray snapper, mutton snapper and almaco jack use them for the first time. Best depths changed for 11 fish and months for 23, such as red grouper off southwest Florida (65-150 ft),
+  triggerfish in the Gulf (70-150 ft) and kingfish off east-central Florida (slower in fall). Yellowedge grouper, blueline tilefish and nurse sharks show off southwest Florida, nurse sharks also in the Big Bend. Wahoo scores are the same as before.
+- **Why:** Samuel (Dec 28, voice): "We need to get all of that information and use that. We need that in our data. For all species."
+- **Tested:** each change on catches it was not set from, or by two sources that agree, then checked again by someone who didn't build it. On the same crew visits since 2021 spots rank 0.650, up from 0.631 (0.50 is a coin flip).
+  Kingfish, sailfish and marlin were tested by exact spot for the first time, with tagged fish. **Still can't be tested by spot:** wahoo, mahi, tuna, and nearly everything in winter. Fish by fish: `tools/catch_tests_2026_12/FISH.md`.
+
 ### 3:08 PM — Troll back toward the inlet: the far end of the line first ([#178](https://github.com/samhawkins29/hotspot-fishing-map/pull/178))
 
 - **What:** the trolling line now starts at its far end. You run out to stop 1, the end farthest from your inlet, then troll back through the closer stops. **Go first to: Far end / Near end** at the top of the

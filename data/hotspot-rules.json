@@ -1456,9 +1456,9 @@
     ],
     "ECF": [
      0.9,
-     0.9,
-     0.9,
-     0.9,
+     0.7,
+     0.7,
+     0.7,
      0.6,
      0.6,
      0.6,
@@ -1489,10 +1489,10 @@
      0.9,
      0.4,
      0.4,
-     0.6,
-     0.6,
      0.4,
      0.4,
+     0.4,
+     0.5,
      0.9,
      0.9
     ],
@@ -1639,7 +1639,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Best along the edge in about 90-600 ft. Captains fish 90-250 ft; past 300 ft, observed longline sets had them more often in the shallower water.",
     "structure": "Often bites along the outer reef edge, so a nearby reef or ledge adds a little.",
-    "season": "Best along the reef edge off southeast and east-central Florida and the Keys in winter and early spring. Off northeast Florida, June to December. In the Panhandle, spring to fall.",
+    "season": "Best along the reef edge off southeast Florida and the Keys in winter and early spring, and off east-central Florida November to January. Off northeast Florida, June to December. In the Panhandle, spring to fall.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "medium",
@@ -1666,6 +1666,24 @@
     "floor": 0.6,
     "notes": "SE narrow-shelf drop-off where the Florida Current meets the reef edge (break 90-120 ft); NE/ECF break 150-300 ft.",
     "weight": 0.1
+   },
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 60,
+     "opt_min": 90,
+     "opt_max": 600,
+     "max": 1500,
+     "gate_max": false,
+     "near_shallow_ok": true
+    },
+    "SE": {
+     "min": 60,
+     "opt_min": 90,
+     "opt_max": 600,
+     "max": 1500,
+     "gate_max": false,
+     "near_shallow_ok": true
+    }
    }
   },
   {
@@ -3159,29 +3177,29 @@
      0.3,
      0.3,
      0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.3,
+     0.5,
      0.3
     ],
     "KEYS": [
+     0.4,
+     0.45,
+     0.5,
+     0.6,
+     0.6,
+     0.5,
+     0.5,
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6
+     0.45,
+     0.4
     ],
     "SW": [
      0.1,
@@ -3227,7 +3245,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -3289,7 +3307,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Needs open water: best over bottom deeper than about 400 ft, rarely over less than 200 ft.",
     "structure": "Not tied to bottom structure in this map.",
-    "season": "Year-round in the Keys; mostly warm months farther north.",
+    "season": "Year-round in the Keys, slower November to March; off SE Florida best September to November; mostly warm months farther north.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "low",
@@ -3619,7 +3637,7 @@
      0.1
     ],
     "ECF": [
-     0.8,
+     0.7,
      0.5,
      0.55,
      0.65,
@@ -3627,9 +3645,9 @@
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8,
+     0.7,
+     0.6,
+     0.65,
      0.8
     ],
     "SE": [
@@ -3649,15 +3667,15 @@
     "KEYS": [
      1.0,
      1.0,
-     1.0,
+     0.9,
      0.7,
      0.4,
      0.4,
      0.4,
      0.4,
      0.4,
-     0.4,
-     1.0,
+     0.5,
+     0.8,
      1.0
     ],
     "SW": [
@@ -3967,13 +3985,13 @@
     "BIGBEND": [
      0.05,
      0.05,
+     0.6,
+     0.8,
+     0.8,
+     0.5,
      0.4,
-     0.8,
-     0.8,
      0.5,
-     0.5,
-     0.5,
-     0.8,
+     0.65,
      0.8,
      0.8,
      0.5
@@ -4107,8 +4125,8 @@
    "uses_sst_for_scoring": true,
    "depth_ft": {
     "min": 0,
-    "opt_min": 10,
-    "opt_max": 66,
+    "opt_min": 33,
+    "opt_max": 85,
     "max": 150
    },
    "depth_confidence": "medium",
@@ -4177,14 +4195,14 @@
     ],
     "SE": [
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5
@@ -4319,7 +4337,7 @@
     "sst": "Best in about 75-84°F water; below about 70°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
-    "depth": "Most often found in about 10-66 ft of water.",
+    "depth": "Keys divers see them most in about 33-85 ft of water.",
     "structure": "Sticks close to bottom structure such as coral reef, patch reefs, ledges and sunken ships; spots near mapped structure score higher.",
     "season": "A tropical reef mackerel found year-round in the Keys, slow June to September, and less often in SE Florida."
    },
@@ -4439,7 +4457,7 @@
      0.5,
      0.5,
      0.5,
-     0.3,
+     0.5,
      0.2,
      0.2,
      0.4,
@@ -4463,7 +4481,7 @@
     ],
     "SW": [
      0.35,
-     0.35,
+     0.4,
      0.4,
      0.8,
      0.75,
@@ -4497,10 +4515,10 @@
      0.8,
      0.7,
      0.6,
-     0.55,
-     0.45,
-     0.5,
-     0.15,
+     0.65,
+     0.65,
+     0.6,
+     0.4,
      0.1
     ]
    },
@@ -4675,14 +4693,14 @@
     "min": 57.2,
     "opt_min": 60.8,
     "opt_max": 71.6,
-    "max": 80.6
+    "max": 92.0
    },
    "sst_c": {
     "lethal_min": null,
     "min": 14.0,
     "opt_min": 16.0,
     "opt_max": 22.0,
-    "max": 27.0
+    "max": 33.3
    },
    "sst_confidence": "low",
    "sst_source_ids": [
@@ -5013,6 +5031,7 @@
      0.85
     ],
     "SE": [
+     0.85,
      0.7,
      0.7,
      0.7,
@@ -5020,11 +5039,10 @@
      0.7,
      0.7,
      0.7,
-     0.7,
+     0.75,
      0.9,
      0.9,
-     0.9,
-     0.7
+     0.85
     ],
     "KEYS": [
      0.7,
@@ -5296,18 +5314,18 @@
      0.4
     ],
     "KEYS": [
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.4,
+     0.4,
+     0.4
     ],
     "SW": [
      0.3,
@@ -5534,14 +5552,14 @@
      0.6,
      0.8,
      0.8,
+     0.7,
      0.8,
      0.8,
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8
+     0.65,
+     0.65
     ],
     "KEYS": [
      1.0,
@@ -5775,16 +5793,16 @@
     ],
     "ECF": [
      0.6,
+     0.45,
+     0.5,
      0.6,
      0.6,
      0.6,
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.4,
+     0.45,
      0.6
     ],
     "SE": [
@@ -5975,7 +5993,7 @@
     "min": 0,
     "opt_min": 0,
     "opt_max": 15,
-    "max": 60
+    "max": 200
    },
    "depth_confidence": "low",
    "structure": {
@@ -6182,7 +6200,7 @@
     "sst": "Comfortable in about 66-84°F water. The big SE Florida winter schools form when the surf cools below about 77-79°F and move on as it warms.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
-    "depth": "Usually in the surf and shallow water, mostly under about 15 ft.",
+    "depth": "Thickest in the surf and shallow water, mostly under about 15 ft; NOAA longlines also catch them out to about 200 ft.",
     "structure": "Not tied to bottom structure in this map.",
     "season": "Huge winter schools off Palm Beach to Jupiter Jan-Mar, peaking around mid-February; they pass Daytona heading north in Mar-Apr. In summer they are common off NE Florida beaches and along the Gulf coast."
    },
@@ -7426,10 +7444,10 @@
     ],
     "KEYS": [
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
+     0.9,
+     0.85,
+     0.85,
+     0.85,
      1.0,
      1.0,
      1.0,
@@ -7468,9 +7486,9 @@
     ],
     "PAN": [
      0.2,
-     0.2,
-     0.2,
-     0.2,
+     0.4,
+     0.4,
+     0.4,
      0.6,
      0.6,
      0.6,
@@ -7550,7 +7568,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 5-120 ft of water.",
     "structure": "Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher.",
-    "season": "Year-round in south Florida; mostly warm months up north."
+    "season": "Year-round in south Florida and February to October off the Panhandle; mostly warm months elsewhere up north."
    },
    "overall_confidence": "low",
    "caveats": "No good source for depth; inshore mangrove and dock habitat is not on the map. Water temperature counts only a little: only a growth threshold (about 63°F) is published, adults rode out the 2010 cold event with few deaths, and surface temperature says little about the bottom. Seasons are best guesses.",
@@ -7572,9 +7590,30 @@
      ],
      "opt_min": 40,
      "opt_max": 150,
-     "note": "Adults spawn on offshore reefs and wrecks in summer."
+     "note": "Adults spawn on offshore reefs and wrecks in summer.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "PAN"
+     ]
     }
-   ]
+   ],
+   "depth_ft_by_region": {
+    "BIGBEND": {
+     "min": 0,
+     "opt_min": 80,
+     "opt_max": 150,
+     "max": 300
+    }
+   },
+   "why_by_region": {
+    "BIGBEND": {
+     "depth": "On open-water reefs off the Big Bend, survey cameras and trawls find them most in about 75-150 ft."
+    }
+   }
   },
   {
    "id": "mutton_snapper",
@@ -7694,13 +7733,13 @@
     "KEYS": [
      1.0,
      1.0,
+     0.9,
+     0.9,
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
+     0.8,
+     0.8,
      0.65,
-     1.0,
+     0.8,
      1.0,
      1.0,
      1.0
@@ -7831,11 +7870,20 @@
      "opt_min": 60,
      "opt_max": 120,
      "max": 300
+    },
+    "NE": {
+     "min": 0,
+     "opt_min": 120,
+     "opt_max": 200,
+     "max": 300
     }
    },
    "why_by_region": {
     "KEYS": {
      "depth": "In the Keys good-sized muttons are most common past about 35-60 ft."
+    },
+    "NE": {
+     "depth": "Off NE Florida survey cameras saw them mostly on reefs in about 120-200 ft."
     }
    }
   },
@@ -7875,6 +7923,12 @@
    },
    "depth_ft_by_region": {
     "KEYS": {
+     "min": 12,
+     "opt_min": 20,
+     "opt_max": 120,
+     "max": 230
+    },
+    "SE": {
      "min": 12,
      "opt_min": 20,
      "opt_max": 120,
@@ -8100,7 +8154,12 @@
     "noaa_yellowtail",
     "keysweekly_brandenburg_yellowtail",
     "fs_keys_forecast_hawk_channel"
-   ]
+   ],
+   "why_by_region": {
+    "SE": {
+     "depth": "Off SE Florida divers count them on reefs from about 20 ft out."
+    }
+   }
   },
   {
    "id": "lane_snapper",
@@ -8194,11 +8253,11 @@
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5
@@ -9199,7 +9258,7 @@
     "SW": {
      "min": 20,
      "opt_min": 65,
-     "opt_max": 230,
+     "opt_max": 150,
      "max": 450
     },
     "BIGBEND": {
@@ -9217,7 +9276,7 @@
    },
    "why_by_region": {
     "SW": {
-     "depth": "Gulf surveys find adults most often in about 65-200 ft, fewer past about 260 ft."
+     "depth": "Off southwest Florida NOAA longlines and trawls caught them most in about 65-150 ft, far fewer past 200 ft. The surveys ran mostly in summer and fall; February to June is an estimate."
     },
     "BIGBEND": {
      "depth": "Gulf surveys find adults most often in about 65-200 ft, fewer past about 260 ft."
@@ -10439,18 +10498,18 @@
      0.5
     ],
     "KEYS": [
+     0.4,
+     0.5,
+     0.5,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.4,
+     0.4,
+     0.4
     ],
     "SW": [
      0.5,
@@ -10482,11 +10541,11 @@
     ],
     "PAN": [
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.45,
+     0.45,
+     0.4,
+     0.45,
+     0.5,
      0.6,
      0.6,
      0.6,
@@ -10829,6 +10888,24 @@
      "opt_min": 30,
      "opt_max": 220,
      "max": 400
+    },
+    "PAN": {
+     "min": 40,
+     "opt_min": 70,
+     "opt_max": 150,
+     "max": 400
+    },
+    "BIGBEND": {
+     "min": 40,
+     "opt_min": 70,
+     "opt_max": 150,
+     "max": 400
+    },
+    "SW": {
+     "min": 40,
+     "opt_min": 70,
+     "opt_max": 150,
+     "max": 400
     }
    },
    "why_by_region": {
@@ -10837,6 +10914,15 @@
     },
     "KEYS": {
      "depth": "In the Keys divers see them from shallow patch reefs out to the deep reef."
+    },
+    "PAN": {
+     "depth": "NOAA trawls catch far fewer past about 150 ft here."
+    },
+    "BIGBEND": {
+     "depth": "NOAA trawls catch far fewer past about 150 ft here."
+    },
+    "SW": {
+     "depth": "NOAA trawls catch far fewer past about 150 ft here."
     }
    }
   },
@@ -11306,13 +11392,13 @@
     ],
     "BIGBEND": [
      0.6,
+     0.5,
      0.6,
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.5,
+     0.5,
      0.6,
      0.6,
      0.6,
@@ -12055,18 +12141,18 @@
      0.55
     ],
     "SW": [
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "BIGBEND": [
      0.2,
@@ -12098,7 +12184,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -16667,9 +16753,9 @@
      0.8,
      0.8,
      0.9,
-     1.0,
-     1.0,
-     1.0,
+     0.8,
+     0.85,
+     0.9,
      1.0,
      0.9,
      0.9,
@@ -16691,18 +16777,18 @@
      0.9
     ],
     "SW": [
-     0.6,
-     0.6,
-     0.7,
-     1.0,
-     1.0,
+     0.8,
+     0.8,
+     0.85,
      0.9,
+     0.85,
+     0.8,
      0.9,
      0.8,
      0.8,
      0.8,
-     0.7,
-     0.6
+     0.8,
+     0.8
     ],
     "BIGBEND": [
      0.4,
@@ -16799,7 +16885,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 25-120 ft of water.",
     "structure": "Holds tight to ledges, live bottom, rock and patch reefs by day; spots near mapped structure score higher.",
-    "season": "Year-round in SE Florida and the Keys, spring and summer on the Gulf side. Uncommon from the Georgia line to Fort Pierce: few reef boats there catch one."
+    "season": "Year-round in SE Florida, the Keys and off southwest Florida, spring and summer farther up the Gulf side. Uncommon from the Georgia line to Fort Pierce: few reef boats there catch one."
    },
    "overall_confidence": "low",
    "caveats": "Spawning depth and timing come from one eastern Gulf (Tampa Bay) study; general depth and habitat come from an older synopsis not re-checked. No temperature study exists; the range is a best guess. The proposed winter shift to deeper bottom in NE, BIGBEND and PAN (about 60-150 ft, Dec-Mar) is NOT encoded as seasonal_depth because seasonal_depth has no per-region option and would wrongly move Keys fish deeper. Seasons are estimates.",
@@ -20071,12 +20157,12 @@
     "SE": [
      0.4,
      0.4,
-     0.5,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.45,
      0.6,
      0.6,
      0.5,
@@ -20140,7 +20226,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -20209,7 +20295,47 @@
     "fwc_sharks",
     "backcheck2026"
    ],
-   "regulatory_note": "Not a prohibited species, but the prohibited Caribbean sharpnose looks very similar: if you cannot tell them apart, release it in the water. Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules."
+   "regulatory_note": "Not a prohibited species, but the prohibited Caribbean sharpnose looks very similar: if you cannot tell them apart, release it in the water. Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.",
+   "depth_ft_by_region": {
+    "PAN": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    },
+    "BIGBEND": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    },
+    "SW": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    },
+    "KEYS": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    }
+   },
+   "why_by_region": {
+    "PAN": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    },
+    "BIGBEND": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    },
+    "SW": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    },
+    "KEYS": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    }
+   }
   },
   {
    "id": "bonnethead",
@@ -21435,18 +21561,18 @@
      0.4
     ],
     "SE": [
-     0.7,
+     0.8,
      0.7,
      0.8,
+     0.75,
+     0.8,
+     0.85,
      0.9,
-     1.0,
-     1.0,
-     1.0,
      1.0,
      0.9,
      0.9,
      0.8,
-     0.7
+     0.85
     ],
     "KEYS": [
      0.8,
@@ -21479,13 +21605,13 @@
     "BIGBEND": [
      0.2,
      0.2,
-     0.3,
-     0.6,
-     0.9,
+     0.45,
+     0.8,
      1.0,
      1.0,
-     1.0,
-     0.9,
+     0.8,
+     0.8,
+     0.75,
      0.7,
      0.3,
      0.2
@@ -24237,7 +24363,20 @@
     "sefcri_tm550",
     "noaa_fknms_reeffish",
     "bnp_creel"
-   ]
+   ],
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 5,
+     "opt_min": 60,
+     "opt_max": 110,
+     "max": 300
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "depth": "In the Keys divers count the most in about 60-110 ft."
+    }
+   }
   },
   {
    "id": "hardhead_catfish",
@@ -24847,17 +24986,17 @@
      0.9
     ],
     "KEYS": [
-     0.9,
-     0.9,
      1.0,
      1.0,
      0.9,
+     0.8,
+     0.7,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.9,
+     0.75,
      0.9
     ],
     "SW": [
@@ -25487,7 +25626,20 @@
    "sources": [
     "fishbase_margate",
     "bnp_creel"
-   ]
+   ],
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 5,
+     "opt_min": 40,
+     "opt_max": 90,
+     "max": 200
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "depth": "In the Keys divers count the most in about 40-90 ft."
+    }
+   }
   },
   {
    "id": "nurse_shark",
@@ -25624,10 +25776,10 @@
      0.1,
      0.1,
      0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
      0.1,
      0.1,
      0.05
@@ -25638,10 +25790,10 @@
      0.05,
      0.1,
      0.15,
-     0.2,
-     0.2,
-     0.2,
-     0.15,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
      0.1,
      0.05,
      0.0
@@ -25662,7 +25814,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -25728,7 +25880,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Adults rest by day at about 10-250 ft and move into water shallower than about 65 ft at night.",
     "structure": "Rests in caves, under ledges and on sand next to reefs by day, often at the same spot; spots near mapped reef and rock score higher.",
-    "season": "Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in NE Florida in summer; rare in the Gulf regions here."
+    "season": "Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in summer off NE Florida, southwest Florida and the Big Bend; rare in the Panhandle."
    },
    "overall_confidence": "low",
    "caveats": "Depth, habits and diet are from the Florida Museum; mating timing from the NPS Dry Tortugas study. Temperature and seasons are estimates. The rare Gulf tiers come from the regional list; the Florida Museum calls it common in south Florida and the Keys. Not on Florida's prohibited shark list (fwc_sharks, cached copy of 2026-12-18 read this round).",
@@ -26353,32 +26505,32 @@
      0.2
     ],
     "SW": [
-     0.8,
-     0.8,
+     0.9,
+     1.0,
      0.9,
      1.0,
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     0.9,
+     0.85,
+     0.8,
+     0.85,
+     0.85,
+     0.8,
+     0.7,
      0.8
     ],
     "BIGBEND": [
      0.7,
      0.7,
      0.8,
-     0.9,
-     1.0,
-     0.5,
-     0.5,
-     1.0,
-     1.0,
-     0.9,
+     0.75,
      0.8,
-     0.7
+     0.5,
+     0.5,
+     0.9,
+     0.9,
+     0.9,
+     0.95,
+     0.9
     ],
     "PAN": [
      0.6,
@@ -27693,21 +27845,21 @@
     ],
     "PAN": [
      0.7,
-     0.7,
+     0.8,
      0.8,
      0.9,
-     1.0,
-     1.0,
-     1.0,
+     0.8,
+     0.8,
+     0.8,
      0.9,
-     0.9,
-     0.9,
+     0.8,
+     0.8,
      0.8,
      0.7
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -28382,7 +28534,10 @@
      "pigfish",
      "silver_perch",
      "spottail_pinfish",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "nurse_shark",
+     "yellowedge_grouper",
+     "blueline_tilefish"
     ],
     "rare": [
      "yellowfin_tuna",
@@ -28392,9 +28547,7 @@
      "yellowtail_snapper",
      "cubera_snapper",
      "golden_tilefish",
-     "blueline_tilefish",
      "snowy_grouper",
-     "yellowedge_grouper",
      "bonefish",
      "weakfish",
      "red_hind",
@@ -28412,7 +28565,6 @@
      "graysby",
      "horse_eye_jack",
      "margate",
-     "nurse_shark",
      "schoolmaster"
     ]
    },
@@ -28483,7 +28635,8 @@
      "jolthead_porgy",
      "knobbed_porgy",
      "spottail_pinfish",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "nurse_shark"
     ],
     "rare": [
      "wahoo",
@@ -28525,7 +28678,6 @@
      "graysby",
      "horse_eye_jack",
      "margate",
-     "nurse_shark",
      "schoolmaster"
     ]
    },

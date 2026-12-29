@@ -1,0 +1,10 @@
+{
+"sefis2023": {"title": "NOAA SEFIS reef fish traps 2010-2023 and the camera on each trap 2011-2023 (NCEI Accession 0277676 v2.2)", "url": "https://www.ncei.noaa.gov/archive/accession/0277676", "kind": "survey", "read": "yes", "area": "florida"},
+"iccat_tags": {"title": "ICCAT tag files: where tagged sailfish, marlin, kingfish and tuna were let go and caught again, 1950s to 2020s", "url": "https://www.iccat.int/en/accesingdb.html", "kind": "survey", "read": "yes", "area": "florida"},
+"uf_rov": {"title": "University of Florida underwater robot fish counts on deep Panhandle reefs, 2018-2020 (NCEI Accession 0276878)", "url": "https://www.ncei.noaa.gov/archive/accession/0276878", "kind": "survey", "read": "yes", "area": "florida"},
+"disl_reef": {"title": "Dauphin Island Sea Lab reef fish cameras, northern Gulf, 2011-2012 (NCEI Accession 0130920)", "url": "https://www.ncei.noaa.gov/archive/accession/0130920", "kind": "survey", "read": "yes", "area": "florida"},
+"sedar51_cams": {"title": "SEDAR51-DW-05: NOAA Panama City reef cameras and gray snapper, 2006-2015", "url": "https://sedarweb.org/wp-content/uploads/document-blocks/2022/08/32ae44d3-b908-4b44-ab48-012847e5769d-S51_DW_05_PC_reef_fish_survey_findings.pdf", "kind": "report", "read": "yes", "area": "florida"},
+"gulfspan": {"title": "NOAA GULFSPAN shark nets, northwest Florida, 1994-2016 (NCEI Accession 0162100)", "url": "https://www.ncei.noaa.gov/archive/accession/0162100", "kind": "survey", "read": "yes", "area": "florida"},
+"sedar28_dw22": {"title": "SEDAR28-DW22: headboat trips that caught cobia, by month and area, 1986-2010 (Bryan and Saul 2012)", "url": "https://sedarweb.org/document-blocks/2022/08/6a424f85-da5e-465c-9caf-cc836200ce8c-SEDAR28-DW22-Bryan-and-Saul-2012.pdf", "kind": "report", "read": "yes", "area": "florida"},
+"cobia_acoustic": {"title": "Tagged cobia heard on Florida receivers, 2022-2025 (GBIF)", "url": "https://www.gbif.org/dataset/7bf51458-33f0-4c88-9991-5ab259ab7197", "kind": "survey", "read": "yes", "area": "florida"}
+}

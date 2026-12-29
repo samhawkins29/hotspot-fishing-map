@@ -297,6 +297,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/billfish_2026_12/`: sailfish and marlin, tested on observer sets
 - `tools/bottom_temp_2026_12/`: how good the bottom temperature is
 - `tools/advice_check_2026_12/`: Dec 25 re-read of the sourced fish advice, what was wrong and why (applied once)
+- `tools/catch_tests_2026_12/`: offshore scores tested on government catch data: every change with its evidence, results fish by fish
 - `tools/captain_tests_2026_12/`: captains' claims tested on real catches
 - `tools/salinity_2026_12/`: builds `data/salinity-zones.json`
 - `tools/fish_waters_2026_12/`: builds `data/fish-waters.json` from dock interviews and trawl nets, and `data/fish-best-water.json` (`best_water.py`)

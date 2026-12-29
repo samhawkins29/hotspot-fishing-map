@@ -32,7 +32,7 @@ const rules = json('data/hotspot-rules.json'), { visits, fish } = readVisits(), 
 rules.trust = json('data/source-grades.json').trust; // as the app loads them
 start(rules, { fish, use: USE, areas: AREAS.map((a) => ({ ...a, years: [0, 0] })), cells: packVisits(visits.filter((v) => v.year < TEST_FROM), fish) });
 const scoreAt = scorer(FISH);
-const test = visits.filter((v) => AREAS[v.area].kind === 'trap' && v.year >= TEST_FROM).map((v) => ({ ...v, ...scoreAt(v.lon, v.lat, v.month) })).filter((v) => v.region);
+const test = visits.filter((v) => AREAS[v.area].kind === 'trapcam' && v.year >= TEST_FROM).map((v) => ({ ...v, ...scoreAt(v.lon, v.lat, v.month) })).filter((v) => v.region);
 const W = GRID.width, H = GRID.height, hdr = json('data/depth.json');
 const depth = Float32Array.from({ length: W * H }, (_, i) => {
   const lon = GRID.west + (i % W) * GRID.step, lat = GRID.north - Math.floor(i / W) * GRID.step;

@@ -27,6 +27,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 
 MONTHS = "J F M A M J J A S O N D".split()
 MONTH_NAMES = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -162,6 +163,28 @@ _REEF = {
 }
 for _sid, _txt in _REEF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "merged", _txt))
+CATCH_PR = 180
+# Offshore catch tests, 2026-12-28: tools/catch_tests_2026_12/ (every change with its evidence is in changes.json there)
+def _catch_tests():
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catch_tests_2026_12")
+    sys.path.insert(0, here)
+    from fish_table import change_text
+    with open(os.path.join(here, "changes.json"), encoding="utf-8") as h:
+        rows = json.load(h)["changes"]
+    with open(os.path.join(here, "tests.json"), encoding="utf-8") as h:
+        tests = json.load(h)
+    lines = {}
+    for c in rows:
+        lines.setdefault(c["fish"], []).append(change_text(c))
+    for key, say in (("survey_added", "survey catches now count in the score"), ("survey_dropped", "survey catches no longer count, the score does as well without")):
+        for fish, areas in tests[key].items():
+            lines.setdefault(fish, []).append(f"{', '.join(areas)}: {say}")
+    for fish, what in lines.items():
+        MANUAL_CHANGES.setdefault(fish, []).append(("2026-12-28", CATCH_PR, "merged", "; ".join(what) + ". Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there."))
+
+
+
+_catch_tests()
 # Gulf reef fish round, 2026-12-23: tools/gulf_reef_2026_12/ and docs/FOOD-WEB.md ("Gulf cameras").
 _SWORD = "Depth 1,200-3,000 ft everywhere -> by region (Gulf 1,000-1,800, Keys 900-1,900, SE 900-2,100, ECF 900-1,800, NE 1,000-2,600 ft). Flat months -> August to December best off NE, less so in the Keys and SE. Southwest Florida shown. Breaks 0.26 -> 0.10, drop-offs 0.16 -> 0.10, water color out. Why: catch per hook on 35,000 NOAA longline sets; on held-back years the match went -0.08 -> 0.45, mostly in the Gulf. See docs/SWORDFISH.md."
 MANUAL_CHANGES.setdefault("swordfish", []).append(("2026-12-24", 107, "merged", _SWORD))
