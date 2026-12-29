@@ -111,6 +111,27 @@ for (const odd of ['5 per person except Sundays', '5 per person, counted in 9 my
   from(null); let h = show('gray_triggerfish', gs, 5); ok(/up to 3 fish/.test(h) && !/FWC|State Reef Fish Angler/.test(h) && /Alabama Marine Resources/.test(h), 'Your box in Alabama water: its number, who to ask, and no Florida sign-up');
   h = show('sheepshead', p(-90, 29.2), 1); ok(/Not counted/.test(h) && /Louisiana/.test(h), 'and Louisiana fish are not counted');
   from(DESTIN); ok(/State Reef Fish Angler/.test(show('vermilion_snapper', deep, 40)), 'home to Destin: Florida\'s sign-up shows'); }
+// ---- more than one stop: a fish on board has to be legal at every stop (found by a second reader, Dec 29) ----
+{ const Y = await import('../js/yourbox.js'), PCOLA = { lon: -87.21, lat: 30.33 }, GALV = { lon: -94.72, lat: 29.34 };
+  const trip = (land, date, ...stops) => { from(land); const f = stops.map(([id, lon, lat, shore]) => { const spot = { ...p(lon, lat), shore }, w = E.watersOf({ id, ...spot });
+    return { id, spot, keep: C.keepOnDate(id, { ...spot, region: w.region }, w.inState, date, E.STATE_WATERS_ONLY.has(id)) }; }); return Y.yourBox(f, 3, date); };
+  const D = '2026-12-29', J = '2027-01-10';
+  for (const [name, want, ...t] of [
+    ['red snapper off Pensacola, then trout in Mobile Bay', 9, PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['spotted_seatrout', -88.0, 30.45, 0.5]],
+    ['red snapper, then triggerfish in Alabama water', 3, PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['gray_triggerfish', -87.7, 30.15, 5]],
+    ['red snapper, then gray snapper in Mobile Bay', 15, PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['gray_snapper', -88.0, 30.45, 0.5]],
+    ['red snapper, then kingfish where Alabama\'s water still counts for snapper', 9, DESTIN, D, ['red_snapper', -87.3, 30.0, 22], ['king_mackerel', -87.7, 30.15, 5]],
+    ['black grouper in January, then kingfish in federal water', 9, PCOLA, J, ['black_grouper', -87.2, 30.28, 3], ['king_mackerel', -87.3, 30.0, 22]],
+    ['yellowfin grouper in January, then vermilion in federal water', 30, DESTIN, J, ['yellowfin_grouper', -86.6, 30.3, 5], ['vermilion_snapper', -86.6, 30.0, 24]],
+    ['Texas red snapper, then kingfish in federal water', 9, GALV, D, ['red_snapper', -94.7, 29.2, 6], ['king_mackerel', -94.6, 29.0, 18]],
+    ['redfish in Pensacola Bay, then kingfish in federal water', 9, PCOLA, D, ['red_drum', -87.27, 30.38, 0.5], ['king_mackerel', -87.3, 30.0, 22]],
+    ['trout in Mississippi, sheepshead in Mobile Bay', 42, null, D, ['spotted_seatrout', -88.9, 30.33, 0.5], ['sheepshead', -88.0, 30.45, 0.5]],
+    ['cobia in Mississippi, sheepshead in Mobile Bay', 26, null, D, ['cobia', -88.9, 30.33, 0.5], ['sheepshead', -88.0, 30.45, 0.5]],
+    ['pompano off Pensacola, trout in Mobile Bay', 18, PCOLA, D, ['florida_pompano', -87.2, 30.28, 3], ['spotted_seatrout', -88.0, 30.45, 0.5]],
+    ['gray snapper in Mobile Bay, mutton and yellowtail in Pensacola Bay', 30, null, D, ['gray_snapper', -88.0, 30.45, 0.5], ['mutton_snapper', -87.27, 30.38, 0.5], ['yellowtail_snapper', -87.27, 30.38, 0.5]],
+  ]) { const b = trip(...t); ok(b.total <= want, `${name}: ${b.total}, the law allows ${want}`); ok(b.total > 0 || /snapper|cobia/.test(name), `${name}: and something is counted`); }
+  const b = trip(PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['spotted_seatrout', -88.0, 30.45, 0.5]); ok(/You may not have one on board in Alabama state water/.test(Y.boxLine(b.rows[0], 3)), 'and the stop card says why');
+  eq(trip(DESTIN, D, ['red_snapper', -86.6, 30.0, 24], ['vermilion_snapper', -86.7, 30.0, 24]).total, 36, 'two stops off Destin still add up as before'); from(ORANGE); }
 from(DESTIN); ok(one('red_snapper', deep, false).max > 0, 'home to Destin from federal water: Florida\'s and NOAA\'s limits');
 from(ORANGE); eq(one('red_snapper', deep, false, 2).max, 2 * num(AL.red_snapper.bag), 'and home to Alabama, Alabama\'s');
 eq(E.watersOf({ ...gs, shore: 5, id: 'red_drum' }).inState, false, '5 miles off Alabama is not state water for red drum'); eq(E.watersOf({ ...gs, shore: 5, id: 'gag' }).inState, true, 'and is for gag');
