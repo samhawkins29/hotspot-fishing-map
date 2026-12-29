@@ -17,22 +17,28 @@
 import { formatLatLon } from './geo.js';
 import { placeName } from './ramps.js';
 import { INLETS, DEFAULT_INLET, fromLabel, pickedInlet } from './inlets.js';
+import { floridaZone } from './solunar.js';
 import { distNM } from './ramps-engine.js';
 
 const STORE = 'hotspot.floatplan.v1';
 const TRIP_KEY = 'hotspot.tripprep.v1';
 const OVERDUE_GRACE_H = 1;
 const POSITION_OLD_MS = 10 * 60e3;
+const MAP_NEAR_NM = 120; // the middle of the map counts as where you're going only this close to where you leave from
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
 
 // <input type="datetime-local"> value for a Date (local time)
 export const toLocalInput = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 export function fromLocalInput(v) { const d = v ? new Date(v) : null; return d && !Number.isNaN(d.getTime()) ? d : null; }
-export function niceTime(d) {
+export function niceTime(d, timeZone = undefined) {
   if (!d) return '';
-  return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone });
 }
+// Destin is an hour behind Jacksonville, so every time in the message names its clock: the one where you leave from.
+export const zoneName = (tz) => (tz === 'America/Chicago' ? 'Central time' : tz ? 'Eastern time' : '');
+/** The clock on the wall in that zone now, as a Date in this device's own time (like the typed times). */
+export const wallNow = (tz, now = new Date()) => (tz ? new Date(now.toLocaleString('en-US', { timeZone: tz })) : new Date(now));
 
 /** Trip defaults for today: leave at the next quarter hour, back 9 hours later. */
 export function tripDefaults(now = new Date()) {
@@ -54,11 +60,11 @@ export const FIELDS = {
 /** The message text. Pure: give it the saved plan and a few extras (tested in dev/trip-check.mjs). */
 export function buildMessage(p, { now = new Date(), position = null, back = false } = {}) {
   const leave = fromLocalInput(p.leave), ret = fromLocalInput(p.back);
-  const who = p.boatName ? `the ${p.boatName}` : 'our boat';
+  const who = p.boatName ? `the ${p.boatName}` : 'our boat', z = p.tz ? ` ${zoneName(p.tz)}` : '';
   if (back) {
     return {
-      subject: `Back safe: ${p.boatName || 'boat'} ${niceTime(now)}`,
-      body: `We're back safe${p.from ? ` at ${p.from}` : ''} as of ${niceTime(now)}. You can stand down on our float plan.\n\n${p.skipper || ''}`.trim(),
+      subject: `Back safe: ${p.boatName || 'boat'} ${niceTime(now, p.tz)}${z}`,
+      body: `We're back safe${p.from ? ` at ${p.from}` : ''} as of ${niceTime(now, p.tz)}${z}. You can stand down on our float plan.\n\n${p.skipper || ''}`.trim(),
     };
   }
   const crew = String(p.crew || '').split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
@@ -67,8 +73,8 @@ export function buildMessage(p, { now = new Date(), position = null, back = fals
   const L = [];
   L.push(`${p.toName ? `${p.toName}, here` : 'Here'} is our float plan for ${who}${leave ? ` on ${leave.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}` : ''}.`);
   L.push('');
-  L.push(`LEAVING: ${leave ? niceTime(leave) : '(time not set)'}${p.from ? ` from ${p.from}` : ''}`);
-  L.push(`BACK BY: ${ret ? niceTime(ret) : '(time not set)'}${p.from ? ` at ${p.from}` : ''}`);
+  L.push(`LEAVING: ${leave ? niceTime(leave) + z : '(time not set)'}${p.from ? ` from ${p.from}` : ''}`);
+  L.push(`BACK BY: ${ret ? niceTime(ret) + z : '(time not set)'}${p.from ? ` at ${p.from}` : ''}`);
   if (p.where) { L.push(''); L.push(p.fromDay ? 'OUR PLAN FOR THE DAY:' : 'WHERE WE ARE GOING:'); L.push(p.where.trim()); }
   if (p.target) L.push(`Fishing for: ${p.target}`);
   L.push('');
@@ -83,13 +89,13 @@ export function buildMessage(p, { now = new Date(), position = null, back = fals
   if (position) {
     // an old fix (GPS off since the dock) says its time, so nobody searches there thinking it is new
     const at = position.t ? new Date(position.t) : now;
-    L.push(''); L.push(`Our position ${now - at > POSITION_OLD_MS ? `at ${niceTime(at)}` : 'when I sent this'}: ${formatLatLon(position.lat, position.lon)}`);
+    L.push(''); L.push(`Our position ${now - at > POSITION_OLD_MS ? `at ${niceTime(at, p.tz)}${z}` : 'when I sent this'}: ${formatLatLon(position.lat, position.lon)}`);
   }
   L.push('');
-  L.push(`IF WE'RE LATE: if you haven't heard from us by ${lateBy ? niceTime(lateBy) : `${OVERDUE_GRACE_H} hour after our back-by time`}, ${p.skipperPhone ? `try the captain's cell (${p.skipperPhone}) first. If you can't reach us, call` : 'call'} the Coast Guard (or 911 and ask for the Coast Guard) and read them this message.`);
+  L.push(`IF WE'RE LATE: if you haven't heard from us by ${lateBy ? niceTime(lateBy) + z : `${OVERDUE_GRACE_H} hour after our back-by time`}, ${p.skipperPhone ? `try the captain's cell (${p.skipperPhone}) first. If you can't reach us, call` : 'call'} the Coast Guard (or 911 and ask for the Coast Guard) and read them this message.`);
   L.push('');
   L.push('I\'ll send "back safe" when we\'re in.');
-  return { subject: `Float plan: ${p.boatName || 'our boat'}, back by ${ret ? niceTime(ret) : '?'}`, body: L.join('\n') };
+  return { subject: `Float plan: ${p.boatName || 'our boat'}, back by ${ret ? niceTime(ret) + z : '?'}`, body: L.join('\n') };
 }
 
 export const mailtoURL = (to, m) => `mailto:${encodeURIComponent(to || '').replace(/%40/g, '@').replace(/%2C/g, ',')}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
@@ -120,9 +126,9 @@ function loadPlan() {
   let p = {};
   try { p = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { /* first time */ }
   // the trip part (times, where) is kept until its day has passed, so you can fill it in the night before
-  const today = toLocalInput(new Date()).slice(0, 10);
+  const today = toLocalInput(wallNow(p.tz)).slice(0, 10);
   const back = String(p.back || p.leave || '').slice(0, 10);
-  if (!back || back < today) Object.assign(p, tripDefaults(), { sentAt: null, backAt: null, target: '', dayStamp: '', fromDay: false });
+  if (!back || back < today) Object.assign(p, tripDefaults(), { leave: '', back: '', auto: null, tz: '', sentAt: null, backAt: null, target: '', dayStamp: '', fromDay: false });
   return p;
 }
 function readTrip(getTrip) {
@@ -153,9 +159,27 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     const s = keys.map((k) => p[k]).filter(Boolean).join(' · ');
     return s ? esc(s.length > 70 ? `${s.slice(0, 69)}…` : s) : '<span class="fp-todo">Fill in once, the app remembers</span>';
   }
+  // Where you leave from, and its clock. What the app filled in itself (p.auto) follows when you pick another place; what you typed or sent stays.
+  function whereFrom(day) {
+    if (p.sentAt) return;
+    const c = map?.getCenter(), at = INLETS.find((i) => i.id === day?.from) || pickedInlet() || getMyPosition?.() || (c && { lat: c.lat, lon: c.lng });
+    const tz = at ? floridaZone(at.lat, at.lon) : '', picked = fromLabel(), a = p.auto || {};
+    if ((!p.leave && !p.back) || (a.tz !== tz && a.leave && p.leave === a.leave && p.back === a.back)) {
+      const t = tripDefaults(wallNow(tz));
+      p.leave = a.leave = t.leave; p.back = a.back = t.back;
+    }
+    // a plan from before this was noted down said "Mayport" whatever you had picked
+    if ('picked' in a ? a.picked !== picked : picked && p.from === inletNear(null)) {
+      if (!('picked' in a) || p.from === a.from) p.from = '';
+      if (a.where && p.where === a.where) p.where = '';
+    }
+    p.tz = tz;
+    p.auto = { ...a, picked, tz };
+  }
   let changed = false; // the day plan moved on from what this message says
   function fillTrip() {
     const trip = readTrip(getTrip);
+    whereFrom(trip?.day);
     // A day planned in Trip prep fills this in, and later changes to it come through. Not once you typed over the plan or
     // sent it: then the sheet says the day changed and you choose.
     const day = trip?.day?.text && trip.date >= toLocalInput(new Date()).slice(0, 10) ? trip.day : null;
@@ -175,14 +199,16 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
       p.tripDay = trip.date;
     }
     if (!p.where) {
-      const c = map ? map.getCenter() : null;
-      const d = describeWhere({ route: getRoute?.(), center: c ? { lon: c.lng, lat: c.lat } : null });
-      p.where = d.where;
+      const c = map ? map.getCenter() : null, i = pickedInlet();
+      // a map still on other water (Mayport, leaving from Destin) would send the search there: leave it empty instead
+      const near = c && !(i && distNM(c.lat, c.lng, i.lat, i.lon) > MAP_NEAR_NM);
+      const d = describeWhere({ route: getRoute?.(), center: near ? { lon: c.lng, lat: c.lat } : null });
+      p.where = p.auto.where = d.where;
     }
     if (!p.from) {
       const me = getMyPosition?.();
-      const r = getRoute?.();
-      p.from = !me && r?.leave?.inlet || inletNear(me || r?.runIn?.path?.[0] || r?.points?.[0] || null); // the route's own inlet: its first stop can be nearer another one
+      const r = getRoute?.(), c = map?.getCenter();
+      p.from = p.auto.from = fromLabel() || !me && r?.leave?.inlet || inletNear(me || r?.runIn?.path?.[0] || r?.points?.[0] || (c && { lon: c.lng, lat: c.lat })); // the route's own inlet: its first stop can be nearer another one
     }
   }
 
@@ -191,7 +217,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     const leave = fromLocalInput(p.leave), ret = fromLocalInput(p.back);
     if (!ret) return 'Set a Back by time. It tells them when to call the Coast Guard.';
     if (leave && ret <= leave) return 'Back by is before Leaving. Check both times.';
-    if (!p.sentAt && ret < new Date()) return 'Back by has already passed. Check the time.';
+    if (!p.sentAt && ret < wallNow(p.tz)) return 'Back by has already passed. Check the time.';
     return '';
   }
 
@@ -230,7 +256,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
       </details>
 
       <details class="fp-more"${p.fromDay && !changed ? '' : ' open'}><summary><strong>This trip</strong><small>${p.fromDay ? `From your trip plan: ${esc(niceTime(fromLocalInput(p.leave)))}, back ${esc(niceTime(fromLocalInput(p.back)))}` : summary(['from', 'target'])}</small></summary>
-      <div class="fp-two">${field(['leave', 'Leaving', '', 'datetime-local'])}${field(['back', 'Back by', '', 'datetime-local'])}</div>
+      <div class="fp-two">${field(['leave', `Leaving${p.tz ? ` (${zoneName(p.tz)})` : ''}`, '', 'datetime-local'])}${field(['back', `Back by${p.tz ? ` (${zoneName(p.tz)})` : ''}`, '', 'datetime-local'])}</div>
       ${field(['from', 'Leaving from (ramp, marina or inlet)', fromLabel() ? `e.g. ${fromLabel()}` : 'Name of the ramp or marina'])}
       ${field(['where', p.fromDay ? 'Your plan for the day' : 'Where you\'re going', 'Area, spots, how far out'])}
       <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from ${readTrip(getTrip)?.day?.text ? 'my trip plan' : `the map${getRoute?.() ? ' and trolling route' : ''}`}</button>

@@ -15,6 +15,8 @@ import { seasonPillHTML } from './hotspots.js';
 import { placeName } from './ramps.js';
 import { whyFirst } from './close-calls.js';
 import { usableNm } from './boat.js';
+import { checkLabel } from './fishrules.js';
+import { STATES, regionFor } from './staterules.js';
 import { loadAlso, suggest, worthSaying, alsoHTML } from './alsocaught.js';
 
 const FIRST = 5; // fish shown before "Show more"
@@ -47,7 +49,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     const runTxt = r.run < 1 ? 'right by the inlet' : `${Math.round(r.run)} nm run`;
     return `<li><button type="button" class="fk-row" data-fish="${esc(r.id)}"><b class="rp-rank">${n}</b>
       <span class="fk-main"><b>${esc(hs.speciesName(r.id).replace(/\s*\(.*\)$/, ''))}</b> ${seasonPillHTML(r.season, hs.peakOf(r.id, r.lon, r.lat))}
-      ${result.keep.get(r.id) === 'check' ? '<span class="fk-check">⚠ Special rules: check FWC and NOAA before you keep one</span>' : ''}<small>${esc(runTxt)}${r.run < 1 ? '' : `, ${esc(placeName(r))}`}</small>${r.odds ? `<small class="fk-odds">Boats after them caught one on <b>${r.odds.pct}%</b> of trips</small>` : ''}${why && details ? `<small class="ts-why">Ahead of the next one: ${esc(why)}</small>` : ''}</span>
+      ${result.keep.get(r.id) === 'check' ? `<span class="fk-check">⚠ ${STATES[regionFor(r)] ? esc(checkLabel(r.id, r)) : 'Special rules: check FWC and NOAA before you keep one'}</span>` : ''}<small>${esc(runTxt)}${r.run < 1 ? '' : `, ${esc(placeName(r))}`}</small>${r.odds ? `<small class="fk-odds">Boats after them caught one on <b>${r.odds.pct}%</b> of trips</small>` : ''}${why && details ? `<small class="ts-why">Ahead of the next one: ${esc(why)}</small>` : ''}</span>
       <span class="fk-score">${r.score}<small>/100</small></span></button></li>`;
   }
   const list = (rows, start = 1) => `<ol class="fk-list" start="${start}">${rows.map((r, i) => row(r, start + i, rows[i + 1])).join('')}</ol>`;
@@ -103,7 +105,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     if (!hs) throw new Error('hot spots not loaded');
     const [rows, odds, alsoData] = await Promise.all([hs.rankFish(start.exit || start, month, reach()), loadOdds(), loadAlso(), ready]);
     for (const r of rows) r.odds = anglerOdds(odds, r.region, r.id, month);
-    return { from: start, rows, month, also: alsoData, keep: new Map(rows.map((r) => { const w = watersOf(r); return [r.id, keep(r.id, { region: w.region, lon: r.lon, lat: r.lat }, w.inState)]; })) };
+    return { from: start, rows, month, also: alsoData, keep: new Map(rows.map((r) => { const w = watersOf({ ...r, id: r.id }); return [r.id, keep(r.id, { region: w.region, lon: r.lon, lat: r.lat }, w.inState)]; })) };
   }
   /** The best open fish from an inlet with good water (60 or more), for Best ramp when the picked fish is slow there. */
   async function goodFrom(start, month, n = 5) {
