@@ -139,6 +139,9 @@ Run when: anything people see.
 | `dev/relief-check.mjs` | Shaded relief: files, layer switch, tapped card. **Browser.** |
 | `dev/bottomtemp-check.mjs` | Bottom temperature: file, layer switch, tap and reef card. **Browser.** |
 | `dev/ocean-check.mjs` | Currents and Sea surface height: math, separate switches, day buttons, old data. **Browser.** |
+| `dev/depthband-check.mjs` | Highlight a depth range: right water lit, follows the fish, own range. **Browser.** |
+| `dev/radar-check.mjs` | Rain radar and lightning: file reader, right place, old pictures, no signal. **Browser.** |
+| `dev/warnings-check.mjs` | Storm warnings: what is drawn where, GPS banner, no signal, past 60 nm. **Browser.** |
 
 ## Loading, offline and updates
 
@@ -183,3 +186,4 @@ Run when: checking northeast Florida or the Currents layer. They print numbers a
 | `dev/jax-inshore.mjs` | Prints northeast Florida inshore scores to read by eye (`--month 12 --sst 58`). |
 | `dev/jax-offshore.mjs` | Prints where each offshore fish scores off Mayport, to read by eye. |
 | `dev/ocean-radar-check.py` | How far the Currents layer is from shore radar on a day (needs internet). |
+| `dev/mrms-reference.py` | Radar and lightning reader against a second reader in Python (needs a NOAA MRMS file). |
