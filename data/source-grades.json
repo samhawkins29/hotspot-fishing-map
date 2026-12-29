@@ -4004,6 +4004,18 @@
   "pan_rodeo_2022": {
    "grade": "A",
    "score": 90
+  },
+  "fs_wahoo_seven": {
+   "grade": "C",
+   "score": 45
+  },
+  "gdo_slow_wahoo": {
+   "grade": "C",
+   "score": 45
+  },
+  "fs_hard_plastics": {
+   "grade": "C",
+   "score": 45
   }
  },
  "matches": {

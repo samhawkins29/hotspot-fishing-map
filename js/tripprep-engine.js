@@ -111,6 +111,7 @@ export function tipsFor(tips, id, region, month, max = 4, grades = tips?.grades)
       who: experts.get(t.expert_id).name, won: wonOn(experts.get(t.expert_id), id), summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
       category: t.category, source: (t.source_ids || []).map((x) => sources.get(x)).find((x) => x?.url) || null,
       grade: graded ? graded[t.id].grade : null, label: graded ? graded[t.id].label : null,
+      id: t.id, species: t.species, regions: t.regions || [], months: t.months || [],
     }));
 }
 
@@ -159,7 +160,7 @@ export function anglerTipsFor(com, grades, id, region, month, max = 2) {
       return {
         who: p.name || p.handle || 'An angler', where: comms.get(src?.community_id)?.name || '',
         grade: g.grade, label: g.label, summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
-        category: t.category, source: src,
+        category: t.category, source: src, id: t.id, species: t.species, regions: t.regions || [], months: t.months || [],
       };
     });
 }

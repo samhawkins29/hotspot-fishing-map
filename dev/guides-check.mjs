@@ -3,6 +3,7 @@
 // - every guide in the index has a file whose id matches, with title, summary and sections
 // - every block uses a known type; picks have options with blocks
 // - every source a block cites is in the guide's sources map, with a title, type and link
+// - a port list covers every inlet once, so it can follow "Leaving from"
 // - rig ids exist in data/tackle.json or Samuel's Rig Book (data/rigbook.json)
 // - rules ids exist in data/fish-rules.json; links to other guides point at guides in the index (warning if not)
 // - no size/bag/season limits typed into guide text (they come only from data/fish-rules.json)
@@ -10,6 +11,7 @@
 // - every guide renders to HTML with no "undefined"
 import { readFileSync, existsSync } from 'node:fs';
 import { guideHTML } from '../js/guides.js';
+import { INLETS } from '../js/inlets.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const index = read('data/guides/index.json');
@@ -22,7 +24,7 @@ let fails = 0, warns = 0;
 const fail = (m) => { fails++; console.log('FAIL', m); };
 const warn = (m) => { warns++; console.log('warn', m); };
 
-const BLOCK_KEYS = new Set(['h', 'p', 'list', 'steps', 'table', 'tip', 'warn', 'verdict', 'fwc', 'rigs', 'rules', 'pick', 'guide', 'src']);
+const BLOCK_KEYS = new Set(['h', 'p', 'list', 'steps', 'table', 'tip', 'warn', 'verdict', 'fwc', 'rigs', 'rules', 'region', 'pick', 'guide', 'src']);
 const SRC_TYPES = new Set(['agency', 'academic', 'magazine', 'guide', 'project', 'forum', 'video']);
 const LIMIT = /\b\d+\s*(?:-|to)?\s*\d*\s*(?:inch|inches|in\.)\s*(?:fork|total|minimum)|\bbag limit\b|\bper person\b|\bper vessel\b|\bper boat\b/i;
 
@@ -40,6 +42,7 @@ function checkBlocks(blocks, where, g, seen) {
     }
     for (const r of b.rigs || []) if (!tackle.rigs[r] && !bookIds.has(r)) fail(`${at}: unknown rig ${r} (not in tackle.json or rigbook.json)`);
     for (const r of b.rules || []) if (!fishRules.species[r]) fail(`${at}: no fish rules for ${r}`);
+    if (b.region && (!b.rules || !['NE', 'ECF', 'SE', 'KEYS', 'SW', 'BIGBEND', 'PAN'].includes(b.region))) fail(`${at}: region needs rules and a region id`);
     if (b.guide && !ids.has(b.guide.id)) warn(`${at}: links to guide "${b.guide.id}" that isn't in index.json (link is hidden until it is)`);
     if (b.pick) {
       if (!b.pick.key || !b.pick.label || !b.pick.options?.length) fail(`${at}: pick needs key, label, options`);
@@ -49,6 +52,12 @@ function checkBlocks(blocks, where, g, seen) {
         if (optIds.has(o.id)) fail(`${at}: duplicate pick option ${o.id}`);
         optIds.add(o.id);
         checkBlocks(o.blocks, `${at}.pick.${o.id}`, g, seen);
+      }
+      // a port list follows "Leaving from", so every inlet must lead to exactly one port
+      if (b.pick.key === 'port') {
+        const near = b.pick.options.flatMap((o) => o.near || []);
+        for (const i of INLETS) if (near.filter((n) => n === i.id).length !== 1) fail(`${at}: inlet ${i.id} is in ${near.filter((n) => n === i.id).length} ports, needs 1`);
+        for (const n of near) if (!INLETS.some((i) => i.id === n)) fail(`${at}: no inlet ${n}`);
       }
     }
   });

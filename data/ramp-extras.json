@@ -11,6 +11,13 @@
    "note": "Canaveral Port Authority: 'eight slips, two pavilions, fish-cleaning tables, restrooms, a boat rinse station'. Page says it is next to Jetty Park; FWC record at 300 Christopher Columbus Dr is the ramp next to Jetty Park."
   },
   {
+   "fwc_id": "PI30003RG",
+   "name": "Sutherland Bayou Public Boat Ramp",
+   "washdown": true,
+   "source": "https://pinellas.gov/sutherland-bayou-boat-ramp/",
+   "note": "Pinellas County lists 'a designated boat and motor rinse area' (read 2026-12-29)."
+  },
+  {
    "fwc_id": "BV00709HY",
    "name": "Rodney S. Ketcham Park",
    "washdown": null,
