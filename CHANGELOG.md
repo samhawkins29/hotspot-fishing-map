@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Safety check for a trip out of Destin (PR_LINK)
+### Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 
 - **What:** three faults fixed. **Can I keep it?** now goes by where you are, or the place you leave from, before the middle of the map. It says which water it used and has a button for the other one.
   The **float plan** names the place you picked and says Central or Eastern time. The **anchor alarm** says so when it has no sound yet after the app was reopened, and one tap turns it on.
