@@ -211,6 +211,7 @@ const CORE_DATA = [
   'data/guides/kite-fishing.json',
   'data/guides/sailfish.json',
   'data/guides/marlin.json',
+  'data/guides/grouper.json',
   'data/guides/swordfish.json',
   'data/expert-tips.json',
   'data/community-tips.json',
