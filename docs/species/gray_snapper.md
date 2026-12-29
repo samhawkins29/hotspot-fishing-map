@@ -17,8 +17,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 5-120 ft, found in 0-300 ft; BIGBEND best in 80-150 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A; [SEDAR51-DW-05 2006](https://sedarweb.org/wp-content/uploads/document-blocks/2022/08/32ae44d3-b908-4b44-ab48-012847e5769d-S51_DW_05_PC_reef_fish_survey_findings.pdf) A)
+- Tip, Jul. SE, KEYS: July snappers off Miami: 40 to 100 ft, day and night. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
-- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
 - Tip, BIGBEND: Middle Grounds mangroves feeding up top in 80 ft. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-epic-offshore-fishing-adventure-in-the-middle-grounds/) C)
 
@@ -33,10 +34,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jun-Aug. BIGBEND: Summer trips to the Middle Grounds bring mangrove snapper with yellowtail and vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
 - Jun-Aug. NE, ECF: Spawning. Captains find the bite best on the days around the July and August full moons. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 - Jun-Aug: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 - Dec-Jan. KEYS: A captain finds many in the shallow backcountry. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
-- Sep. BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Sep. BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - May, Sep-Nov. KEYS: On reefs at every depth: survey divers saw one of 11 in or more on 15-23% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Aug-Sep. ECF: Best in Aug-Sep: anglers caught them on 27% of trips in bays and rivers, against 16% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -86,8 +88,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Mar-Sep. SW: At night in 95-120 ft: a chunk of threadfin on 30 lb leader, with the head, tail and belly cut off so the scent gets out. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=9ryC8qR8qGs) A)
 - NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
-- BIGBEND: Live shrimp over rock piles with very little weight: a captain uses 1/8 oz. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- BIGBEND: Live shrimp over rock piles with very little weight: a captain uses 1/8 oz. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
 - KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. From a boat on the Gulf side, use one with a circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Jul-Aug. PAN: Deep docks and pilings with live menhaden or shrimp. If they only nip, drop to 12 lb leader and a No. 2 circle. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
@@ -230,10 +233,10 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | SE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | KEYS | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
-| BIGBEND | 0.7 | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 |
+| BIGBEND | 0.7 | 0.6 | 0.5 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 |
 | PAN | 0.2 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
 
-NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 9/12 months; PAN: peak none; shown 6/12 months.
+NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 11/12 months; PAN: peak none; shown 6/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 
@@ -276,6 +279,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.55 (0.5 = coin flip); the best-scored fifth of a bay caught 1.5 times the usual (was 1.1). Southwest bays, November to April: a little slower (season 0.9 to 0.72-0.79), in both NOAA interviews and FWC nets.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND best depth now 80-150 ft, limits 0-300 ft; summer depth no longer applies in BIGBEND; PAN months: Feb 0.2 to 0.4, Mar 0.2 to 0.4, Apr 0.2 to 0.4; KEYS months: Feb 1 to 0.9, Mar 1 to 0.85, Apr 1 to 0.85, May 1 to 0.85; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Feb 0.3 -> 0.55, Mar 0.3 -> 0.45, Apr 0.3 -> 0.5. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle December 0.2 -> 0.4 (slow month). Why: angler interviews, 37 days.
 
 ## Where the data lives

@@ -95,7 +95,44 @@ export function initMOB(ctx, goTo) {
   quick.id = 'mob-quick';
   quick.hidden = true;
   quick.innerHTML = `${iconSVG('ring')}<span>Man overboard</span>`;
-  quick.addEventListener('click', () => mob());
+  // For the browser a tap only counts when the button is still under the finger at the end and the finger held still. A sheet that opens or
+  // the Go To bar can move the button in the middle of a press, and a hand on a boat shakes. So it starts when the finger (or mouse, or
+  // pen) lifts near where it came down, or near where the button is now. Slide well away before lifting to call it off.
+  const NEAR = 24;
+  const presses = new Map();   // finger -> where the button was. More than one: a palm may rest on it while a finger taps
+  let clickBox = null;         // the same for a mouse or pen
+  const within = (x, y, b) => !!b?.width && x >= b.left - NEAR && x <= b.right + NEAR && y >= b.top - NEAR && y <= b.bottom + NEAR;
+  const onIt = (x, y, was) => within(x, y, was) || within(x, y, quick.getBoundingClientRect());
+  /** A frightened hand taps twice: for a moment the second tap hits nothing, not the map or Stop under it. */
+  function shield() {
+    const d = document.createElement('div');
+    d.id = 'mob-shield';
+    d.style.cssText = 'position:fixed;inset:0;z-index:99999;touch-action:none';
+    d.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); });
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 700);
+  }
+  const start = () => { shield(); mob(); };
+  quick.addEventListener('touchstart', (e) => { for (const t of e.changedTouches) presses.set(t.identifier, quick.getBoundingClientRect()); }, { passive: true });
+  quick.addEventListener('touchend', (e) => {
+    if (e.cancelable) e.preventDefault(); // no click as well: it would land on whatever is under the finger now
+    for (const t of e.changedTouches) {
+      const was = presses.get(t.identifier);
+      presses.delete(t.identifier);
+      if (was && !mobOn() && onIt(t.clientX, t.clientY, was)) start();
+    }
+  });
+  quick.addEventListener('touchcancel', (e) => { for (const t of e.changedTouches) presses.delete(t.identifier); });
+  quick.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;
+    clickBox = quick.getBoundingClientRect();
+    try { quick.setPointerCapture(e.pointerId); } catch { /* the click alone, then */ }
+  });
+  quick.addEventListener('click', (e) => { // mouse and pen; keyboard and screen readers (detail 0) always count
+    if (e.detail && clickBox && !onIt(e.clientX, e.clientY, clickBox)) return;
+    start();
+  });
+  quick.addEventListener('contextmenu', (e) => e.preventDefault()); // a long press is still a press
   document.body.appendChild(quick);
   const syncQuick = () => { quick.hidden = !ctx.gpsOn?.() || mobOn(); document.dispatchEvent(new CustomEvent('mobquick')); }; // js/cards.js keeps the cards clear of it
   const goBar = document.getElementById('goto-bar');

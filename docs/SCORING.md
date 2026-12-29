@@ -15,7 +15,8 @@ Hot spots show **relative habitat suitability**, not guaranteed fish. Every scor
 - The schema is described in the project-files `hotspots/hotspot-rules-README.md` and in the `conventions` block of the JSON.
 
 Regions: NE, ECF, SE, KEYS, SW, BIGBEND, PAN (`regions[]`, priority in `region_assignment`; Bahamas banks, Cay Sal and
-Georgia water are excluded by `exclude_boxes`).
+Georgia water are excluded by `exclude_boxes`). Since Dec 29, 2026 the Southwest reaches 86.6 W and 25.0 N, so the swordfish and tuna water west of
+Tampa Bay and Naples gets scores. A box south of 25.7 N and west of 85.0 W stays out: the Cuba and Mexico lines there were not checked ([why](../tools/sw_bigbend_2026_12/README.md)).
 
 **Region fish lists** (`regional_species`, written by `tools/regional_lists_2026_12_21/apply.py`): every fish is
 `common`, `occasional` or `rare` in each region, from FWC guides, Biscayne NP creel data, SEFIS/headboat summaries,

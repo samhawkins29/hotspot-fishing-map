@@ -56,6 +56,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 5.4rem; min-height: 5.1rem; padding: 6px 4px;
   border: 3px solid var(--surface); border-radius: 16px; background: var(--danger); color: var(--danger-fg); box-shadow: var(--shadow-2);
   font-size: .85rem; font-weight: 800; line-height: 1.1; text-align: center; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; /* a shaky or long press stays a press (js/mob.js) */
 }
 #mob-quick[hidden] { display: none; }
 #mob-quick .ico { width: 2rem; height: 2rem; }

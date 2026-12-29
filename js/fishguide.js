@@ -26,8 +26,14 @@ export function loadGuide(base = 'data/') {
 }
 
 // lines for this region; one written for this region comes before one for all of Florida, then one that names its months
-const near = (e) => (e.regions ? 2 : 0) + (e.months ? 1 : 0);
-const here = (list, region) => (list || []).filter((e) => !e.regions || e.regions.includes(region)).sort((a, b) => near(b) - near(a));
+const near = (e) => (e.regions ? 2 : 0) + (e.regions?.includes('MIAMI') ? 2 : 0) + (e.months ? 1 : 0);
+const here = (list, region) => (list || []).filter((e) => !e.regions || String(region).split('+').some((r) => e.regions.includes(r))).sort((a, b) => near(b) - near(a));
+
+/**
+ * The region the guide lines are picked for. Miami and Biscayne Bay lie across the map's Keys and Southeast areas, so that water also gets the lines
+ * written for MIAMI, and nobody in Key West or Stuart sees them. Seasons and scores keep the map's own region.
+ */
+export const guideRegion = (region, lon, lat) => ((region === 'KEYS' || region === 'SE') && lat > 25.2 && lat < 26 && lon > -80.45 ? `${region}+MIAMI` : region);
 
 /** Where the fish is in this region and month. */
 export function nowLines(guide, id, region, month) {
@@ -42,8 +48,8 @@ export function catchLines(guide, id, region, month) {
 /** The how-to line in view on the tap card: only one written for this region or month ('' when there is none). */
 export const topTip = (guide, id, region, month) => { const e = catchLines(guide, id, region, month)[0]; return e && near(e) ? e.text : ''; };
 
-/** The first thing to look for here (in view on the tap card). */
-export const lookFor = (guide, id, region) => here(guide?.fish[id]?.look, region)[0]?.text || '';
+/** The first thing to look for here (in view on the tap card). A line for other months stays under "See more". */
+export const lookFor = (guide, id, region, month) => here(guide?.fish[id]?.look, region).find((e) => !e.months || !month || e.months.includes(month))?.text || '';
 
 /** Every line, sorted by question, each part with its sources and their grades: { how, where } (HTML, '' when empty).
  *  `skipWants`: the food block already says what it eats. */

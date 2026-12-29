@@ -1723,11 +1723,11 @@ const rulesSheet = initRulesSheet({
   water: () => { const c = map.getCenter(), id = hotspots?.species?.[0]?.id, region = id && hotspots.fishSeasonAt(id, c.lng, c.lat)?.region; return region ? { region, lon: c.lng, lat: c.lat } : null; },
   onMap: () => (hotspots?.item.on ? hotspots.selected : []),
 });
-$('#btn-rules').addEventListener('click', async () => {
-  await rulesSheet.open();
+$('#btn-rules').addEventListener('click', () => {
   togglePanel('layers-panel', false);
   closeMenus();
-  togglePanel('rules-sheet', true);
+  togglePanel('rules-sheet', true); // first, then its text: opening late moved the Man overboard button in the middle of a press
+  rulesSheet.open();
 });
 
 // Day / Night / Sunlight look (js/theme.js, css/theme.css). The switch sits in Settings (#theme-slot);

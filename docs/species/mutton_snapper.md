@@ -18,8 +18,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - The app: best in 30-120 ft, found in 0-300 ft; KEYS best in 60-120 ft, found in 0-300 ft; NE best in 120-200 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0277676) A)
 - Tip, Dec. KEYS: In December yellowtail school on reefs and wrecks from 20 to 100 ft in good numbers and size, and mutton and black grouper show up on the reef around slack or slack-ish tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Tip, Jul. SE, KEYS: July snappers off Miami: 40 to 100 ft, day and night. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
-- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Tip, May-Sep. KEYS: Warm months: mutton mostly past 150 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
 
 ### Water temperature
@@ -62,8 +63,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- May. MIAMI: Off Miami in May: hard bottom and wrecks in 100-200 ft. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
-- SE, KEYS: The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- SE, KEYS: The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
 - KEYS: In the upper Keys their gathering sites sit by drowned rock ridges just seaward of the reef, beside a steep slope. ([Gleason 2011](https://consensus.app/papers/details/w:92964a9c-fc9a-4af1-8d50-e500f8af3d1a/) A)
 
 ## How to catch it
@@ -81,9 +83,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Sep-Nov. MIAMI: Miami to north Key Largo: after a cold front, chum a patch reef in 10-30 ft and put out live ballyhoo on 30 lb leader. ([Capt. Abie Raymond](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C; [Sport](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C)
 - KEYS: A long leader between the sinker and the hook. Some keep it to 20 ft of 40 lb or lighter, others use 50 ft or more. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
 - KEYS: Anchor up-current, about 50 ft off the reef. ([Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
-- SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - KEYS: Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
 - KEYS: Drifting slower than 1 mph, 6-8 oz is enough. Faster than that, back into the current to slow the boat, with only two baits out. ([Florida](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
 - If it's slow: SE, KEYS: Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once. ([Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
@@ -256,6 +259,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak al
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.50 -> 0.57; southeast 0.61 -> 0.58.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Aug 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): NE best depth now 120-200 ft, limits 0-300 ft; KEYS months: Mar 1 to 0.9, Apr 1 to 0.9, Jun 1 to 0.8, Jul 1 to 0.8, Sep 1 to 0.8; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 
