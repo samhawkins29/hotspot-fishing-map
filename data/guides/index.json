@@ -66,6 +66,13 @@
    "summary": "A kite holds live baits splashing on the surface away from the boat. The go-to for sailfish off Southeast Florida and the Keys in winter, and good for kings, tuna and mahi"
   },
   {
+   "id": "grouper",
+   "title": "Grouper: every kind, where and how",
+   "icon": "🪨",
+   "kind": "fish",
+   "summary": "What all groupers share, which one to go for in your area, how to catch each kind, how to tell them apart, and which ones to let go"
+  },
+  {
    "id": "swordfish",
    "title": "Swordfish: where, when, why and how",
    "icon": "🗡️",
