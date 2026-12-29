@@ -55,6 +55,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- Jul. PAN: Rocky, Boggy and Joe's bayous, and East Pass late in the incoming tide. Fish of 15 to 25 lb. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 
 ## How to catch it
 

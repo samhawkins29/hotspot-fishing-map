@@ -78,6 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Oct. SW: Troll a small spoon, about 3 in, on 40 lb line or a short light wire. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Mar-Apr. PAN: Cast small spoons with a 1/4 to 1/2 oz weight ahead of them. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
 - Tip: With a charter captain he fished flatlines and three live baits behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
 
@@ -190,9 +191,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.9 | 0.6 | 0.5 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.9 | 0.9 |
 | SW | 0.5 | 0.5 | 1 | 1 | 0.8 | 0.6 | 0.6 | 0.6 | 0.9 | 1 | 1 | 0.5 |
 | BIGBEND | 0.1 | 0.1 | 0.6 | 0.8 | 0.8 | 0.5 | 0.4 | 0.5 | 0.7 | 0.8 | 0.8 | 0.5 |
-| PAN | 0.1 | 0.1 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.3 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.5 | 0.1 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 11/12 months; SE: peak Jan, Feb, Dec; shown 6/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Oct, Nov; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 11/12 months; SE: peak Jan, Feb, Dec; shown 6/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Oct, Nov; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -226,6 +227,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Ja
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Feb 0.6, Mar 0.5, Apr 0.1, May 0.1, Jun 0.1, Jul 0.1, Aug 0.1, Sep 0.1, Nov 0.9; BIGBEND Jun 0.5, Jul 0.5, Aug 0.5, Nov 0.8, Dec 0.5; ECF Jan 0.95, Feb 1, Apr 0.7, Jun 0.4; PAN Mar 0.6; SE Mar 0.6, Apr 0.4, Oct 0.65; SW May 0.75, Sep 0.95. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND months: Mar 0.4 to 0.6, Jul 0.5 to 0.4, Sep 0.8 to 0.65. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: Panhandle November 0.3 -> 0.5. Why: angler interviews, 53 days.
 
 ## Where the data lives
 

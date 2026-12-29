@@ -256,7 +256,8 @@ class Cards:
             t = sp["sst_f"]
             lines = self.guide_lines(sid, "temp")
             if sp.get("uses_sst_for_scoring") is not False and t.get("opt_min") is not None:
-                lines += self.value_line(sid, "sst", f"surface water best at {t['opt_min']:g}-{t['opt_max']:g} °F, found at {t['min']:g}-{t['max']:g} °F")
+                lines += self.value_line(sid, "sst", f"surface water best at {t['opt_min']:g}-{t['opt_max']:g} °F, found at {t['min']:g}-{t['max']:g} °F"
+                                         + "".join(f"; {r} best at {b['opt_min']:g}-{b['opt_max']:g} °F" for r, b in (sp.get("offshore_sst_f_by_region") or {}).items()))
         elif part == "water":
             for key in ("front", "chlorophyll", "slope"):
                 lines += self.value_line(sid, key, why.get(key))

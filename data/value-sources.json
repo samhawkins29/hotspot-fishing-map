@@ -35,7 +35,8 @@
     "theisen2012"
    ],
    "season": [
-    "safmc_dw_hapc"
+    "safmc_dw_hapc",
+    "noaa_longline_log"
    ],
    "structure": [
     "iccatwah2021",
@@ -200,6 +201,10 @@
    ],
    "slope": [
     "teo_block2010"
+   ],
+   "season": [
+    "noaa_longline_log",
+    "pan_mrip"
    ]
   },
   "blackfin_tuna": {
@@ -208,7 +213,8 @@
    ],
    "season": [
     "iccat_blf",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "front": [
     "iccat_blf",
@@ -298,7 +304,8 @@
    ],
    "season": [
     "sutherland1980",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "spawning": [
     "gsmfc_spm"
@@ -408,7 +415,8 @@
    ],
    "season": [
     "hansen2015",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "structure": [
     "flmnh_barracuda"
@@ -566,7 +574,8 @@
     "morley2021",
     "mrip",
     "disl_reef",
-    "uf_rov"
+    "uf_rov",
+    "pan_mrip"
    ],
    "structure": [
     "bacheler2016",
@@ -630,7 +639,8 @@
     "trejo2021"
    ],
    "season": [
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ]
   },
   "cubera_snapper": {
@@ -1083,7 +1093,8 @@
    ],
    "season": [
     "gilbert1986",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "front": [
     "fwc_tampa_guide",
@@ -1319,6 +1330,10 @@
   "bigeye_tuna": {
    "sst": [
     "musyl2003"
+   ],
+   "season": [
+    "noaa_longline_log",
+    "pan_rodeo"
    ]
   },
   "rainbow_runner": {},
@@ -1396,7 +1411,11 @@
     "ditty1991"
    ]
   },
-  "gulf_kingfish": {},
+  "gulf_kingfish": {
+   "season": [
+    "pan_mrip"
+   ]
+  },
   "northern_kingfish": {
    "depth": [
     "fwc_nkingfish"

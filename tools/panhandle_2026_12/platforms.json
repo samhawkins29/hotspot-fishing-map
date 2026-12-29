@@ -1,0 +1,280 @@
+{
+ "about": "Deep platforms (1,000 ft of water and more) west of the Panhandle on NOAA's chart, read Dec 29, 2026 from NOAA ENC Direct, layers enc_general/37 and enc_coastal/43. Left out: the ruined platform at the 2010 Deepwater Horizon site, and about 45 shelf platforms whose chart entries are mostly from 2002. A rig is named only where a source ties the name to the charted block. Chart position only.",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -87.781064,
+     29.228595
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-01",
+    "name": "Petronius rig",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run. Chart label: Texaco-VK-786A-A.",
+    "depth_ft": 1843,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 1843,
+    "lat_dm": "29° 13.716' N",
+    "lon_dm": "87° 46.864' W",
+    "chart_source_date": "200210",
+    "sources": [
+     "NOAA ENC (nautical chart)",
+     "Name: BSEE deepwater report, Aug 2025: Petronius, Viosca Knoll 786"
+    ],
+    "source_ids": [
+     "ENC:US3AL1AA.000"
+    ],
+    "confidence": "medium"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -87.94365,
+     29.107628
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-02",
+    "name": "Marlin rig",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2015 entry). Rigs get taken out, so check that it is still there before you run. Chart label: Amoco-VK-915-1.",
+    "depth_ft": 3468,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 3468,
+    "lat_dm": "29° 06.458' N",
+    "lon_dm": "87° 56.619' W",
+    "chart_source_date": "20150428",
+    "sources": [
+     "NOAA ENC (nautical chart)",
+     "Name: MarineLink rig list: Marlin (VK915); BSEE inspection file VK 915, May 2025"
+    ],
+    "source_ids": [
+     "ENC:US3AL1AA.000"
+    ],
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.091813,
+     29.060188
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-03",
+    "name": "Ram Powell rig",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run.",
+    "depth_ft": 3305,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 3305,
+    "lat_dm": "29° 03.611' N",
+    "lon_dm": "88° 05.509' W",
+    "chart_source_date": "200210",
+    "sources": [
+     "NOAA ENC (nautical chart)",
+     "Name: Offshore Technology: Ram Powell, Viosca Knoll 956, 3,214 ft"
+    ],
+    "source_ids": [
+     "ENC:US3AL1AA.000"
+    ],
+    "confidence": "medium"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.056299,
+     28.866038
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-04",
+    "name": "Horn Mountain rig",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run.",
+    "depth_ft": 5408,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 5408,
+    "lat_dm": "28° 51.962' N",
+    "lon_dm": "88° 03.378' W",
+    "chart_source_date": "200210",
+    "sources": [
+     "NOAA ENC (nautical chart)",
+     "Name: BSEE deepwater report, Aug 2025: Horn Mountain, Mississippi Canyon 127"
+    ],
+    "source_ids": [
+     "ENC:US3AL1AA.000"
+    ],
+    "confidence": "medium"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -87.934197,
+     28.573742
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-05",
+    "name": "Appomattox rig",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2018 entry). Rigs get taken out, so check that it is still there before you run.",
+    "depth_ft": 7413,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 7413,
+    "lat_dm": "28° 34.425' N",
+    "lon_dm": "87° 56.052' W",
+    "chart_source_date": "20180424",
+    "sources": [
+     "NOAA ENC (nautical chart)",
+     "Name: BSEE deepwater report, Dec 2022: Appomattox, Mississippi Canyon 392"
+    ],
+    "source_ids": [
+     "ENC:US3LA1BE.000"
+    ],
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.288787,
+     28.521093
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-06",
+    "name": "Na Kika rig",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2023 entry). Rigs get taken out, so check that it is still there before you run. Chart label: BP NAKIKA MC-474-A.",
+    "depth_ft": 6648,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 6648,
+    "lat_dm": "28° 31.266' N",
+    "lon_dm": "88° 17.327' W",
+    "chart_source_date": "20230802",
+    "sources": [
+     "NOAA ENC (nautical chart)"
+    ],
+    "source_ids": [
+     "ENC:US3LA1BE.000"
+    ],
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.267256,
+     28.754472
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-07",
+    "name": "Rig (chart label LLOG 113-1)",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2014 entry). Rigs get taken out, so check that it is still there before you run. Chart label: Llog-113-1.",
+    "depth_ft": 4565,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 4565,
+    "lat_dm": "28° 45.268' N",
+    "lon_dm": "88° 16.035' W",
+    "chart_source_date": "20140617",
+    "sources": [
+     "NOAA ENC (nautical chart)"
+    ],
+    "source_ids": [
+     "ENC:US3LA1BE.000"
+    ],
+    "confidence": "medium"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.265583,
+     28.341944
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-08",
+    "name": "Rig (chart label Chevron 116-2)",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2023 entry). Rigs get taken out, so check that it is still there before you run. Chart label: CHEVRON-116-2.",
+    "depth_ft": 6465,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 6465,
+    "lat_dm": "28° 20.517' N",
+    "lon_dm": "88° 15.935' W",
+    "chart_source_date": "20230802",
+    "sources": [
+     "NOAA ENC (nautical chart)"
+    ],
+    "source_ids": [
+     "ENC:US3LA1BE.000"
+    ],
+    "confidence": "high"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -88.16753,
+     29.181654
+    ]
+   },
+   "properties": {
+    "id": "PAN-RIG-09",
+    "name": "Rig (no name on the chart)",
+    "category": "platform",
+    "structure_type": "oil_platform",
+    "description": "Deep oil or gas platform on NOAA's chart (2002 entry). Rigs get taken out, so check that it is still there before you run.",
+    "depth_ft": 1075,
+    "depth_source": "estimated from NOAA depth surveys (~200 yd)",
+    "depth_est_ft": 1075,
+    "lat_dm": "29° 10.899' N",
+    "lon_dm": "88° 10.052' W",
+    "chart_source_date": "200210",
+    "sources": [
+     "NOAA ENC (nautical chart)"
+    ],
+    "source_ids": [
+     "ENC:US3AL1AA.000"
+    ],
+    "confidence": "medium"
+   }
+  }
+ ]
+}
