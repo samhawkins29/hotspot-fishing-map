@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Grouper guide, and rules for six groupers the app left out
+
+- **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
+  apart, how to let one go alive, and today's rules for 17 kinds. Every grouper card links to it. The daily rules job now also reads Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper from FWC's page.
+- **Why:** Samuel (Dec 29, voice): "I need you to do a huge deep drive on grouper [...] and I want specifics on each type of grouper." Then: look "across the globe" for "things that they share in common", to "build a better base for our fishermen". Before this, the app said nothing about
+  Nassau grouper, which may not be kept, or Warsaw and speckled hind, which may not be kept in federal water on the Atlantic side.
+- **On the boat:** no score, season or hot spot changed. The six added kinds have rules and advice only, no spots.
+- **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
+- **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
+
 ### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
 - **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from
@@ -25,13 +35,19 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 6:25 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
+### 6:32 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
 
 - **What, Plan my trip:** step 1 shows where, when, what kind of trip and your fish. Everything else is one line that says what is inside: Add other fish, Focus on, Your box, Fish we left out, My boat. My day keeps the go / no-go call, who issued the forecast and when, and your stops in view; Miles and Save this trip are now one line each, and "See the stops on the map" sits right under the stops. Get ready folds the pack list. A fish you picked has an ✕ to take it off.
 - **What, elsewhere:** Focus on is one line above the list in Fish to target now, so the ranking shows sooner. Guides has two to start with, then By fish, By area and Ways to fish. Fishing rules moved up in Tools, next to Fish on!. Fishing piers no longer shows two arrows on top of each other.
 - **Not changed:** nothing was taken out. Warnings, closures, a Stay in or Think twice call, and a day too long for your boat's range stay in view.
 - **Why:** Samuel (Dec 29, voice): check the menus after everything added that day, make them user friendly, make sure things open, close and can be hidden, "not overload people".
 - **Tested:** the new `dev/folds-check.mjs` opened and shut every menu, sheet and fold at phone, upright tablet and laptop size. On a phone, step 1 went from 3.4 screens to 1.8, My day from 4.1 to 3.3, Get ready from 2.6 to 1.6, Guides from 2.5 to 1. Not tested: a real phone or tablet, a moving boat.
+
+### 6:22 PM — Man overboard: nothing covers the instructions ([#205](https://github.com/samhawkins29/hotspot-fishing-map/pull/205))
+
+- **What:** small messages, like the East Pass caution after you pick Destin or "Link copied", stay hidden while the Man overboard or anchor alarm banner is up.
+- **Why:** they were drawn on top of the banner for 4 seconds or more, right when you need to read what to do. Found by a second reader on Dec 29.
+- **Tested:** `dev/safety-check.mjs` on five screen sizes. It failed on all five before the fix. Not tested: a real tablet.
 
 ### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 
