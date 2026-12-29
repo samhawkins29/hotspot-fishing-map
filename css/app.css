@@ -181,6 +181,9 @@ body.tap-beside #info-sheet {
 .tm-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }
 .tm-chip[aria-pressed="true"]::before { content: '✓ '; }
 .sc-here h4 { margin: 10px 0 2px; font-size: .95rem; }
+.sc-bay h3 { margin: 8px 0 2px; font-size: 1rem; }
+.sc-bay ul { margin: 0 0 4px; padding: 0; list-style: none; }
+.sc-bay p { margin: 0 0 6px; }
 .sc-item { border-top: 1px solid var(--border); }
 .sc-item > summary { display: flex; align-items: center; min-height: var(--touch); font-weight: 600; cursor: pointer; }
 .sc-item > summary::after { content: '▾'; margin-left: auto; padding: 0 6px; color: var(--text-3); }

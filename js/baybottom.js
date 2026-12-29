@@ -4,7 +4,7 @@
 //
 // const bay = initBayBottom(map, { beforeLayerId, getLayer })   getLayer() -> { on, opacity }
 //   bay.update()           draw again (the switch moved)
-//   bay.tapHTML(lon, lat)  '' where there is no mapped bay water
+//   bay.tapHTML(lon, lat)  { near, maps } for the card, null where there is no mapped bay water
 import { renderMercator, showCanvas } from './raster.js';
 import { WEST_LINE, onWest } from './west.js';
 
@@ -13,6 +13,7 @@ export const BAY_KEY = [{ label: 'Grass bed', color: BAY_COLORS.grass }, { label
   { label: 'Marsh edge', color: BAY_COLORS.marsh }, { label: 'Drop-off', color: BAY_COLORS.edge }];
 export const BAY_MIN_ZOOM = 8.5;
 const LAYER_ID = 'bay-bottom';
+const SCORED_EAST_OF = -87.65; // the Panhandle's box in data/hotspot-rules.json starts here, inside Alabama
 const MAX_TILES = 16;   // in view, as in js/inshore.js: more than that and the map asks for a closer look
 const KEEP = 20;        // tiles held in memory
 const NEAR_M = 800;     // how far a tap looks around
@@ -109,22 +110,26 @@ export function initBayBottom(map, { beforeLayerId, getLayer }) {
   function schedule() { clearTimeout(timer); timer = setTimeout(() => update().catch((e) => console.warn('bay bottom', e)), 120); }
   map.on('moveend', schedule);
 
-  /** The lines on the card. Shown while the layer is on, and always in the four states, where no bay fish has a score yet. */
+  /** { near, maps }: the lines in view, and who made the maps for under More about this spot. null: nothing to say. Shown while the layer is on, and always in the four states, where no bay fish has a score yet. */
   async function tapHTML(lon, lat) {
-    if (!getLayer().on && lon > -87.4) return ''; // Florida's cards already name the grass and docks of a picked fish
+    if (!getLayer().on && lon > -87.4) return null; // Florida's cards already name the grass and docks of a picked fish
     await ready(lon);
     const [hit] = inView(lon - 1e-7, lat - 1e-7, lon + 1e-7, lat + 1e-7);
-    if (!hit) return '';
+    if (!hit) return null;
     const G = hit.set.index.grid, d = await tile(hit.set, hit.t);
     const i = d.find(Math.floor((lon - G.west) / G.step) - hit.t.tx * G.tile, Math.floor((G.north - lat) / G.step) - hit.t.ty * G.tile);
-    if (i < 0) return '';
+    if (i < 0) return null;
     const place = (hit.set.index.places || []).find(({ bbox: [w, s, e, n] }) => lon >= w && lon < e && lat >= s && lat < n);
     const near = whatIsNear(d.planes, i, hit.set.index.dist_unit_m);
-    if (!near.length && !place) return '';
-    return `<div class="bay-near"><h3>In this bay</h3>${near.length ? `<ul>${near.map(([a, how]) => `<li><strong>${a}</strong> ${how}</li>`).join('')}</ul>` : '<p class="small">No mapped grass, oysters, marsh edge, docks or drop-off within half a mile.</p>'}`
-      + (place?.old ? `<p class="small hs-small">${esc(place.old)}</p>` : '')
-      + (place ? '<p class="small muted">No hot spot scores for bay fish here yet. They come once they are tested on real catches.</p>' : '')
-      + `<p class="small muted">Maps: ${esc(place?.maps || 'FWC-FWRI and NOAA charts')}.</p></div>`;
+    if (!near.length && !place) return null;
+    // how old the maps are stays in view: a reef from 1995 may be gone
+    const age = place?.old || (place?.years ? `Grass and oyster maps are from ${place.years}.` : '');
+    const scored = !place || lon >= SCORED_EAST_OF;
+    return {
+      near: `<h3>In this bay</h3>${near.length ? `<ul>${near.map(([a, how]) => `<li><strong>${a}</strong> ${how}</li>`).join('')}</ul>` : '<p class="small">No mapped grass, oysters, marsh edge, docks or drop-off within half a mile.</p>'}`
+        + (age || !scored ? `<p class="small muted">${esc(age)}${scored ? '' : ' No scores for bay fish here yet.'}</p>` : ''),
+      maps: `<p class="small muted">Bay maps: ${esc(place?.maps || 'FWC-FWRI and NOAA charts')}.${scored ? '' : ' Scores come once they are tested on real catches there.'}</p>`,
+    };
   }
   return { update: schedule, tapHTML, tiles: () => tiles.size };
 }

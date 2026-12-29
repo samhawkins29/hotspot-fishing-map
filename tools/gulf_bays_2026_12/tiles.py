@@ -22,12 +22,12 @@ SOURCES = [
 # What the card says about the maps of each area, first match wins. Rough boxes, never whose rules apply.
 PLACES = [
     {'id': 'AL', 'bbox': [-88.4, 30.1, -87.4, 31.5], 'maps': 'grass 2019, oysters 1995 to 2015 (Alabama), marsh 2021, docks and depths (NOAA)',
-     'old': 'The big oyster reefs were mapped in 1995, so part of one may be gone.'},
+     'old': 'The big oyster reefs were mapped in 1995, so some may be gone.'},
     {'id': 'MS', 'bbox': [-89.45, 30.17, -88.4, 30.7], 'maps': 'grass 2007 (University of Southern Mississippi), oysters 2004 (Mississippi), marsh 2021, docks and depths (NOAA)',
-     'old': 'The oyster map is from 2004, before Hurricane Katrina, so a reef here may be gone.'},
+     'old': 'The oyster map is from 2004, before Hurricane Katrina, so a reef may be gone.'},
     {'id': 'LA', 'bbox': [-93.82, 28.5, -88.4, 31.5], 'maps': 'grass 2005 (USGS), oysters 2013 (Louisiana), marsh and ponds 2021, docks and depths (NOAA)',
-     'old': 'Oysters are only mapped on state grounds, and grass only at the Chandeleur Islands. Marsh here washes away, so a pond on the map can be open bay today.'},
-    {'id': 'TX', 'bbox': [-98.5, 25.8, -93.82, 30.5], 'maps': 'grass 1987 to 2023, oysters 2004 to 2023 (Texas Parks and Wildlife, NOAA), marsh 2021, docks and depths (NOAA)'},
+     'old': 'Oysters are only mapped on state grounds, grass only at the Chandeleur Islands. Marsh here washes away, so it can be open bay today.'},
+    {'id': 'TX', 'bbox': [-98.5, 25.8, -93.82, 30.5], 'maps': 'grass 1987 to 2023, oysters 2004 to 2023 (Texas Parks and Wildlife, NOAA), marsh 2021, docks and depths (NOAA)', 'years': '1987 to 2023'},
 ]
 
 
