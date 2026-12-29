@@ -1,0 +1,104 @@
+{
+ "about": "Lines read by hand. in: the only areas a line may be shared to ([] = it stays home), with the reason. tips: captain tips that stay home.",
+ "lines": {
+  "A live pinfish on the bottom off the bow while the crew chums yellowtail from the stern.": {
+   "in": [
+    "SE"
+   ],
+   "why": "needs yellowtail"
+  },
+  "While you chum yellowtail, soak a live pinfish on the bottom off the bow: 6-10 oz of lead and a 9/0 circle hook.": {
+   "in": [
+    "SE"
+   ],
+   "why": "needs yellowtail"
+  },
+  "Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig.": {
+   "in": [
+    "NE",
+    "SE"
+   ],
+   "why": "Gulf Stream current"
+  },
+  "Far west, near 220 ft: a 250 g leaf-shaped glow jig in the bottom 20 ft, on 30 lb braid and 50 lb leader.": {
+   "in": [],
+   "why": "written for the water west of the Keys"
+  },
+  "Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig.": {
+   "in": [],
+   "why": "one place"
+  },
+  "Live bait on the bottom got a crew big snapper right away in December.": {
+   "in": [],
+   "why": "one trip, no method"
+  },
+  "A crew got bites right away on a butterfly jig.": {
+   "in": [],
+   "why": "one trip, no method"
+  },
+  "Big live bait on the bottom, a captain says.": {
+   "in": [
+    "NE",
+    "SE"
+   ],
+   "why": "too thin to send across the state"
+  },
+  "Keep a jig or a live bait rigged and ready from November: they show up nearshore.": {
+   "in": [],
+   "why": "when they arrive is local"
+  },
+  "Miami: live shrimp on a yellow 1/4 oz jig at Haulover Inlet while the tide moves.": {
+   "in": [],
+   "why": "one place"
+  },
+  "Pinfish around Key West, blue crab at Bahia Honda.": {
+   "in": [],
+   "why": "places"
+  },
+  "Live crab, a captain says.": {
+   "in": [],
+   "why": "no method"
+  },
+  "Big ones at Sebastian Inlet: live mullet or pinfish on the outgoing tide. Stay out if the wind is north or east. It can be too dangerous on that tide.": {
+   "in": [],
+   "why": "one place and its hazard"
+  },
+  "A 1/4 oz weedless spoon cast past a grass point, just fast enough to stay off the bottom.": {
+   "in": [
+    "ECF"
+   ],
+   "why": "marsh points"
+  },
+  "In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook.": {
+   "in": [
+    "ECF",
+    "KEYS"
+   ],
+   "why": "spring run on Atlantic wrecks"
+  },
+  "Fly live baits from a kite so they splash on top, on the edge in 100-200 ft of clean blue water, a captain says.": {
+   "in": [
+    "ECF"
+   ],
+   "why": "the reef edge close to shore"
+  },
+  "Troll circles around wrecks and reefs, not random stretches of beach.": {
+   "in": [
+    "ECF"
+   ],
+   "why": "same coast"
+  }
+ },
+ "tips": {
+  "jamie_connell_tarpon_baits_keywest_bahia": "places",
+  "greg_stamper_cobia_ready_rod": "local arrival",
+  "eggers_grass_point_spoon": "marsh points",
+  "bump_reds_weedless_grass": "marsh grass",
+  "jason_diver_yt_hammerhead_around_reel_as_fast_as_possib": "one spot",
+  "greg_stamper_red_grouper_heavy_weight": "where",
+  "sea_squatch_fishing_yt_live_bait_on_bottom_instant_big_snapper": "one trip",
+  "mike_genoun_yt_grouper_big_bait_black": "reef fish as bait: rules differ",
+  "tyler_massey_dst_31_lb_snapper_whole_boston_mackerel": "reef fish as bait: rules differ",
+  "jason_diver_yt_release_fast_venting_needs_vary_by_spot": "release rules differ"
+ }
+}

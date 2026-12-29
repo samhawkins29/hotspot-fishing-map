@@ -56,6 +56,7 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | Check | What it proves |
 |---|---|
 | `dev/fish-guide-check.mjs` | Fish guide lines and source grades: every line has a usable source. |
+| `dev/shared-howto-check.mjs` | How-to shared between areas: the fish is there that month, own-area lines come first, the port is named, no rules travel. |
 | `dev/food-web-check.mjs` | Food web: sources, months, depths. |
 | `tools/check_fish_files.py` | Every fish file has the same sections and says what the data says. |
 | `tools/grade_tips.py` | Grades every tip again. Run it before the two tip checks. |
