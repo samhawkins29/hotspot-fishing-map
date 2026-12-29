@@ -8,7 +8,8 @@ import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { dangerHTML, dangerNow } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
-import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
+import { fishRulesReady, closedNow, keepAt, rulesStale, askWho } from './fishrules.js';
+import { setLanding, STATES, regionFor } from './staterules.js';
 import { initRulesSheet } from './rules-sheet.js';
 import { initA11y } from './a11y.js';
 import { closureFor, cardDate, keepOnDate, isoDate, opensAfter } from './closed-seasons.js';
@@ -604,8 +605,8 @@ map.on('load', async () => {
       extraHint: () => inshore?.hint() || '',
       closedNote: (ids, lon, lat) => {
         const sa = hotspots.seasonAt(lon, lat);
-        const names = ids.filter((id) => closedToKeep(id, sa.region, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
-        return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
+        const names = ids.filter((id) => closedToKeep(id, { region: sa.region, lon, lat }, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
+        return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check ${askWho({ region: sa.region, lon, lat })}.` : '';
       },
       // open, but only with something done first (red snapper: declare the trip)
       specialNote: (ids, lon, lat) => {
@@ -1022,6 +1023,7 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // month), then the closed-season calendar (data/closed-seasons.json).
 function closedToKeep(id, region, month) {
   const c = closedNow(id, region, isoDate(cardDate(month)));
+  if (STATES[regionFor(region)]) return c === true;
   return c != null && month === new Date().getMonth() + 1 ? c : c || !!closureFor(id, region, cardDate(month));
 }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1133,7 +1135,7 @@ function buildPanel() {
       .filter((it) => seas.local?.[it.id] !== 0 || it.on)
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
       .sort((a, b) => ((rank[a.status] ?? 4) - (rank[b.status] ?? 4)) || nameOf(a.it).localeCompare(nameOf(b.it)))
-      .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
+      .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, { region: seas.region, lon: c.lng, lat: c.lat }, seas.month) }))
       .map(({ it, status, closed }) => ({
         alert: closed ? closedHint(seas.region, seas.month) : undefined,
         id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : nameOf(it), status, keywords: it.keywords + (seas.names?.[it.id] ? ' ' + seas.names[it.id].toLowerCase() : '') + (status === 'peak' ? ' in season peak now hot month' : status === 'fair' ? ' in season' : status === 'slow' ? ' in season slow month' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
@@ -1291,10 +1293,11 @@ $('#tm-ramps')?.addEventListener('click', () => {
 });
 
 // Fish to target now (Plan): every fish in reach of one inlet, best trip first (js/fishrank.js)
+setLanding(pickedInlet); // west of Florida, the state you go home to counts too (js/staterules.js)
 const fishRank = initFishRank({
   map, hotspots: () => hotspots, ready: fishRulesReady,
   // today's rules for the water the spot is in; when they are too old, the closed-season notes
-  keep: (id, water, inState) => keepAt(id, water, inState) ?? (closureFor(id, water.region, new Date()) ? 'closed' : 'open'),
+  keep: (id, water, inState) => keepAt(id, water, inState) ?? (closureFor(id, water, new Date()) ? 'closed' : 'open'),
   stale: rulesStale,
   imageLine() {
     const p = sat?.manifest?.products, day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
@@ -1335,11 +1338,11 @@ document.addEventListener('plantrip', (e) => openTrip({ open: () => tripPrep.ope
 const tripPrep = initTripPrep({
   map, hotspots: () => hotspots, route: () => route, limits: userLimits, buoyAt: buoyNow,
   keepOn(id, spot, date) {
-    const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
+    const w = watersOf({ id, region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
     return keepOnDate(id, { region: w.region, lon: spot.lon, lat: spot.lat }, w.inState, date, STATE_WATERS_ONLY.has(id));
   },
   opensAfter(id, spot, date) {
-    const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
+    const w = watersOf({ id, region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
     return opensAfter(id, { region: w.region, lon: spot.lon, lat: spot.lat }, w.inState, date);
   },
   openFloatPlan: () => fromTrip(() => openTrip(floatPlan)),
