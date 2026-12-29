@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Southwest and Big Bend: winter tripletail, the Middle Grounds, and gaps filled from St. Marks to Naples ([#207](https://github.com/samhawkins29/hotspot-fishing-map/pull/207))
+### Southwest and Big Bend: winter tripletail, the Middle Grounds, and gaps filled from St. Marks to Naples ([#210](https://github.com/samhawkins29/hotspot-fishing-map/pull/210))
 
 - **What, on the map:** winter tripletail now show in the Gulf off Boca Grande to Naples, in the lowest colors. Today the map shows none on that coast. It is the only score that changes.
 - **What, on the fish cards:** where to look and how to fish it, from 21 more captains, tackle shops and studies. In winter, what water temperature each fish wants, worked out from 173,941 real trips next to NOAA satellite temperature.

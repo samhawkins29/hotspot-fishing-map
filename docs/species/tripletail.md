@@ -257,7 +257,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 1
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Dec 0.3 -> 0.5; BIGBEND Nov 0.1 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
-- 2026-12-29 [#207](https://github.com/samhawkins29/hotspot-fishing-map/pull/207) **(PR open, not live yet)**: Southwest Gulf: shows down to 62 F surface water, best from 72 (offshore_sst_f_by_region.SW), was 68 and 75.2. Why: 68 was a guess. In NOAA dock interviews matched to satellite temperature, boats had one on 1.1% of winter trips at 64-68 F and 1.9% above 70, in both decades; under 64 almost none.
+- 2026-12-29 [#210](https://github.com/samhawkins29/hotspot-fishing-map/pull/210) **(PR open, not live yet)**: Southwest Gulf: shows down to 62 F surface water, best from 72 (offshore_sst_f_by_region.SW), was 68 and 75.2. Why: 68 was a guess. In NOAA dock interviews matched to satellite temperature, boats had one on 1.1% of winter trips at 64-68 F and 1.9% above 70, in both decades; under 64 almost none.
 
 ## Where the data lives
 

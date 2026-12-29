@@ -85,7 +85,7 @@ MANUAL_CHANGES.setdefault("scamp", []).append(("2026-12-29", 197, "open", "The c
 MANUAL_CHANGES.setdefault("red_snapper", []).append(("2026-12-29", 197, "open", "Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules."))
 MANUAL_CHANGES.setdefault("hogfish", []).append(("2026-12-29", 197, "open", "Gulf side south of 25 09 N goes by the Atlantic season and limit (FWC hogfish page, NOAA 2017 final rule). It had shown as open in winter."))
 BAIT_PR = 181
-SWBB_GAPS_PR = 207
+SWBB_GAPS_PR = 210
 
 
 def _food_web_new():
