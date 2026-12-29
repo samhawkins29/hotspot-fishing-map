@@ -66,6 +66,9 @@ your inlet is under 60, the sheet says the fish is slow there and lists what is 
   The blocked line also closes the Summer Haven breach the charts still draw as water. Without it, Bing's Landing,
   Devils Elbow and Faver-Dykes were the top wahoo/sailfish/cobia picks near Jacksonville.
 - **Nassau Sound** warning on the card (shifting unmarked bar, 15 ft bridges; FWC says get local knowledge).
+- **East Pass (Destin)** warning, from NOAA Coast Pilot 5, chapter 6 (Dec 27, 2026): not in rough weather, the channel shifts and fills in south of the bridge, buoys get moved.
+- **Liza Jackson Park** (Fort Walton Beach) is closed for work. The end date, March 2027, is our own count from the announced length, and we could not confirm the start. Read it again before then.
+- **Destin washdowns:** no official page names one at a ramp (looked Dec 29, 2026). Left unknown.
 - **Keys bay-side ramps** warning for non-inshore fish: the run passes under an Overseas Highway bridge (Toms Harbor
   Channel is 9 ft). Bridges are not modeled yet; a list of US-1 bridge clearances from the NOAA Coast Pilot would let
   the router block the low ones.

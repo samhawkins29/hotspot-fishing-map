@@ -40,7 +40,8 @@ By water on the same ~100 m grid as Best ramp, rough on purpose: it knows no bri
 the nearest inlet in a straight line; for 57 ramps that is not the nearest one by water (Bing's Landing got Matanzas, which is closed to boats).
 
 - With nothing picked the button says **Nearest inlet**, because that is what the app uses.
-- **Matanzas Inlet** is never offered for a ramp or marina, never used as the nearest inlet, and Head in never suggests it. **Nassau Sound** is offered last and shows its warning.
+- **Matanzas Inlet** is never offered for a ramp or marina, never used as the nearest inlet, and Head in never suggests it. **Nassau Sound** is offered last and shows its warning (`go_last` in `data/ramp-barriers.json`). **East Pass (Destin)** shows its warning but keeps its place: most Destin docks have no other way out.
+- A ramp closed for work (`closedUntil` in `data/ramps.json`) stays in the list and says until about when.
 - A place with more than one way out has **Going out** buttons, to choose another inlet.
 - `open` in `data/ramp-barriers.json` holds four real channels the water outline leaves out (Canaveral Barge Canal, two at Key Largo and the end of
   the Port Largo canal), each with its source. Without them Titusville went around Merritt Island and Pennekamp went out Islamorada.

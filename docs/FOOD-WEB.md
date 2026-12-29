@@ -123,6 +123,12 @@ stations still have a camera in the next block, so that is not a test of new wat
 early years of this survey, so it likely understates them. Southwest red and vermilion snapper got worse with the cameras and
 do not use them. New depth ranges for the Gulf and their evidence: `tools/gulf_reef_2026_12/README.md`.
 
+**Camera reefs as map points (2026-12-29).** 521 of these reefs off the Panhandle are now also points on the map (`survey_reef_camera`). The check takes every point within reach of a hidden station
+off the map first (`--no-spots` leaves them all out). Panhandle rank without and with them: red snapper 0.68, 0.69; vermilion 0.64, 0.65; gag 0.64, 0.66; gray triggerfish 0.66, 0.68 (a one-time test).
+With the station's own block of cameras hidden it is about the same or slightly lower (gag 0.51, 0.50). Red grouper fell in the square-by-square check (0.34 to 0.29 in May), because cameras off the
+Panhandle saw few of them on these reefs, so `survey_reef_camera` is in its `avoid_types`. In that check gray triggerfish also fell, 0.41 to 0.35. The other fish rose there, but that is
+no proof: the squares and the points come from the same cameras.
+
 ## The food web: `data/food-web.json`
 
 Source of truth, edited by hand.
