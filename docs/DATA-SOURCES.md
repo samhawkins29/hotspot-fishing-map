@@ -63,6 +63,9 @@ can be well off (Florida Bay read 7-12 °F warm in the Dec 21 2026 check). Weedl
 
 ## Satellite data job (why there is no proxy)
 
+**State fishing rules, Alabama to Texas** ([FISH-RULES](FISH-RULES.md#alabama-mississippi-louisiana-and-texas)): outdooralabama.com, dmr.ms.gov and tpwd.texas.gov, read once a day by the rules job with an honest name (their robots.txt allows it).
+www.wlf.louisiana.gov answers 403 to it, so it is not fetched. Water lines: Gulf Council boundary layers (`portal.gulfcouncil.org`), 50 CFR 622.2 and Census state outlines (npm `us-atlas`).
+
 CoastWatch ERDDAP at `coastwatch.noaa.gov` sends no CORS header (`coastwatch.pfeg` passes many datasets through to it), so the browser can't
 read it directly. Instead of a proxy server:
 
