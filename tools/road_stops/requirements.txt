@@ -1,0 +1,4 @@
+# Exact versions, so a new release cannot break the monthly job. These ran on Dec 29 2026.
+numpy==2.5.3
+scipy==1.18.1
+pyarrow==27.0.0

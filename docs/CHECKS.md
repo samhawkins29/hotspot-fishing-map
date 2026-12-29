@@ -28,6 +28,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
+| `dev/alsocaught-check.mjs` | "Focus on" card: only fish in reach, in season and really caught are named, closed ones never, every way to fish is sourced (about 50 s; `--show destin --month 12 --fish wahoo` prints a card). |
 | `dev/close-calls-check.mjs` | Which spot goes first: the rule, and how big a score gap means more fish on held-back trap catches. |
 | `dev/score-scale-check.mjs` | Nothing scores over 95, missing data never lifts a score, the 90s stay rare for every fish, each band caught more than the one below it on held-back catches. |
 | `dev/bathy-check.mjs` | Depths against what divers and trap crews measured; no tapped depth near the inlets says more water than NOAA's chart; charted wrecks and rocks are found. |
@@ -64,7 +65,7 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | `dev/tackle-check.mjs` | Trip prep tackle knowledge base and rundowns. |
 | `dev/rig-art-check.mjs` | Rig drawings: every part explained, matched sizes, parts in order. |
 | `dev/rig-premium-check.mjs` | Premium version of every rig: brands make the size, matched ratings, titanium knots, wording. |
-| `dev/guides-check.mjs` | Plan > Guides (sources, rig ids, no typed limits). |
+| `dev/guides-check.mjs` | Plan > Guides (sources, rig ids, no typed limits, every inlet has a port in the bait list). |
 
 ## Rules and seasons
 
@@ -90,6 +91,7 @@ Run when: Plan menu, day planner, ramps, piers, long trips, float plan.
 | `dev/longtrip-check.mjs` | Long trip page: fuel math, every line sourced, sheet and day plan card. **Browser.** |
 | `dev/piers-check.mjs` | Fishing piers: every line sourced, catch numbers, sheet, dots, search. **Browser.** |
 | `dev/leaving-check.mjs` | Leaving from: every ramp and marina goes out of an open inlet, picking, search and switching back work, and the button touches nothing at any size. **Browser.** |
+| `dev/drive-check.mjs` | Drive to the ramp: known road lengths, gas, ice and wash picks, every stop has a road, then saving, changing and reusing a trip, phone to tablet and 150% text. **Browser.** |
 | `dev/ramps-check.mjs` | Best ramp picks for 15 fish, statewide and near Mayport. |
 | `dev/trip-check.mjs` | Float plan message and boat checklist. |
 
