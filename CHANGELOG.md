@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Panhandle: what winter water temperature each fish is caught in ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+### Panhandle: what winter water temperature each fish is caught in ([#215](https://github.com/samhawkins29/hotspot-fishing-map/pull/215))
 
 - **What:** 11 Panhandle fish cards now say what water temperature to look for from November to April. Kings: 9% of Gulf trips had one at 70°F and up, 2% at 66-70, and none on 635 trips below 66. In the bays, sheepshead like it colder
   and redfish like it warmer. Vermilion snapper and triggerfish bite just as well over cold surface water. No score changes.
