@@ -20,7 +20,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice) asked for "the same stuff we have for Jacksonville" along the whole Gulf coast.
 - **Tested:** Florida's squares compared one by one; grass against a second survey in Alabama and Texas; `dev/baybottom-check.mjs` on four screens, large text, and with no signal. Not tested: a real tablet, a boat, or a look at any of these reefs. Mississippi's newer oyster map could not be reached. [docs/GULF-BAYS.md](docs/GULF-BAYS.md)
 
-### Pending merge — The map now reaches from Florida to the Mexican border
+### Pending merge — The map now reaches from Florida to the Mexican border ([#207](https://github.com/samhawkins29/hotspot-fishing-map/pull/207))
 
 - **What:** the sharp chart, depths, depth lines, charted dangers on the tap card, shaded relief, water temperature and color, breaks, currents, bottom temperature, marine forecast areas, buoys and tides now go on past Alabama through Mississippi, Louisiana and Texas.
   Just look there. It is saved for no signal once you have looked, or with a downloaded area.
