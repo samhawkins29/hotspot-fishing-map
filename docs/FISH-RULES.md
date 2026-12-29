@@ -126,3 +126,8 @@ the [page](https://www.wlf.louisiana.gov/page/recreational-saltwater-finfish) an
 `places[]` (coasts, label, size, bag, season, notes, `status_state`/`status_federal` = open|closed|unknown),
 `federal` (NOAA closure rows), `hms`, `notices`, plus `closed_now` (every fish closed today and where), `notices`,
 `monitors` and `problems`.
+
+## Groupers with rules but no hot spots
+
+Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper are read every day like the rest, but have no entry in `data/hotspot-rules.json`. Only the grouper guide shows them. Nassau's block on
+FWC's page holds nothing but "Harvest Prohibited", so it is marked `prohibited` in `tools/fishrules_map.py`.

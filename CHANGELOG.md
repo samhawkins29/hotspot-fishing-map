@@ -14,13 +14,23 @@ Move each one into its date below, with the merge time, when it merges.
 ### Pending merge — The map now reaches from Florida to the Mexican border ([#207](https://github.com/samhawkins29/hotspot-fishing-map/pull/207))
 
 - **What:** the sharp chart, depths, depth lines, charted dangers on the tap card, shaded relief, water temperature and color, breaks, currents, bottom temperature, marine forecast areas, buoys and tides now go on past Alabama through Mississippi, Louisiana and Texas.
-  Just look there. It is saved for no signal once you have looked, or with a downloaded area.
+  Storm warnings are drawn there too. Just look there. It is saved for no signal once you have looked, or with a downloaded area.
 - **Fixed on the way:** the water colors had holes shaped like land in open water off Alabama (87.5 to 88.5 W), near the rigs people run to from Destin. Gone.
 - **Also fixed off Alabama:** 264 charted wrecks, obstructions and rocks between 88.1 and 88.5 W were missing from the tap card, and depths there could read too deep. Tide times on the weather card are now in the station's own time (Central in the Panhandle), not the tablet's.
 - **Not there yet:** fish scores, seasons, ports and ramps, and our own roads and towns. Those stay blank until they are checked.
 - **Why:** Samuel (Dec 29, voice): get "all the most up-to-date" Gulf charts and add Alabama, Mississippi and Louisiana, then Texas. NOAA's charts in the app were already current (rebuilt Dec 27); they just stopped at Florida's edge.
 - **Tested:** 1,678 NOAA chart depths left out of the build (typically half a foot off in under 100 ft), every buoy, danger and depth number against NOAA's data, `dev/west-check.mjs` at phone and tablet size and with the server off. Opening in Florida takes the same time and reads one more small file.
   A second Claude that didn't build it found five faults (a warning that could drop out, river depths too deep, the missing dangers, tide times, old dates); all are fixed and now have a check. Not tested: a real phone or tablet, real western tide and buoy files, and the new hourly and weekly jobs on GitHub, which first run after the merge. Details: [WEST](docs/WEST.md).
+
+### Grouper guide, and rules for six groupers the app left out
+
+- **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
+  apart, how to let one go alive, and today's rules for 17 kinds. Every grouper card links to it. The daily rules job now also reads Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper from FWC's page.
+- **Why:** Samuel (Dec 29, voice): "I need you to do a huge deep drive on grouper [...] and I want specifics on each type of grouper." Then: look "across the globe" for "things that they share in common", to "build a better base for our fishermen". Before this, the app said nothing about
+  Nassau grouper, which may not be kept, or Warsaw and speckled hind, which may not be kept in federal water on the Atlantic side.
+- **On the boat:** no score, season or hot spot changed. The six added kinds have rules and advice only, no spots.
+- **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
+- **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
 
 ### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
@@ -35,6 +45,25 @@ Move each one into its date below, with the merge time, when it merges.
 - **Not tested:** on a real tablet at sea; the changed job on GitHub; Louisiana's numbers by a second reader.
 
 ## 2026-12-29
+
+### 6:30 PM — Live rain radar, lightning and storm warnings, and highlight a depth range ([#121](https://github.com/samhawkins29/hotspot-fishing-map/pull/121))
+
+- **What, radar:** **Layers > Weather now > Rain radar and lightning**, off until you turn it on. NOAA's radar about every 5 minutes, a bolt where lightning hit in the last 30, and a button to play the last 30 minutes. Tap the map for the
+  rain at a spot and the nearest strike. The picture's age is always at the top left of the map. It turns red after 15 minutes and comes off after an hour.
+- **What, warnings:** **Storm warnings**, on by default. National Weather Service storm warnings in red, gale or stronger in orange, also ones that start later, with the time. The line under the switch names every one that is out. A tap lists what covers that spot, small craft advisories and watches too. With GPS on, a red line shows when you are
+  inside a storm or gale warning, or when there is no signal to check. Past 60 nm wind warnings may not reach it, and it says so.
+- **What, depths:** **Layers > More about the bottom > Highlight a depth range** lights up only the water between two depths. It starts with the best depth for the fish on your map; + and - or typing set your own. Works offline.
+- **Why:** the biggest safety gap, and two of the three things Samuel picked (Dec 24), in the check of about 20 paid apps.
+- **Good to know:** radar and warnings need signal, and radar uses up to 4 MB every 5 minutes. Far offshore, radar looks over low showers. Bolts are ground strikes only.
+- **Tested:** every cell the same as a second reader's on six NOAA files, radar range off Destin out to the farthest rig, a real storm line off Destin (Dec 23), no signal, old pictures, a day with no lightning (it read as a failure at first, now fixed), a wrong clock on the tablet,
+  a second reader who found ten faults, all fixed (the worst: "No storm warnings" during a gale or hurricane warning),
+  phone, upright and sideways tablet, large text. `dev/radar-check.mjs`, `dev/warnings-check.mjs`, `dev/depthband-check.mjs`. Not tested: a real phone or tablet, or on the water.
+
+### 6:22 PM — Man overboard: nothing covers the instructions ([#205](https://github.com/samhawkins29/hotspot-fishing-map/pull/205))
+
+- **What:** small messages, like the East Pass caution after you pick Destin or "Link copied", stay hidden while the Man overboard or anchor alarm banner is up.
+- **Why:** they were drawn on top of the banner for 4 seconds or more, right when you need to read what to do. Found by a second reader on Dec 29.
+- **Tested:** `dev/safety-check.mjs` on five screen sizes. It failed on all five before the fix. Not tested: a real tablet.
 
 ### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 

@@ -105,7 +105,7 @@ Run when: weather, Go To, man overboard, tides, spots, catch log, trolling route
 | Check | What it proves |
 |---|---|
 | `dev/onwater-check.mjs` | Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm. |
-| `dev/safety-check.mjs` | Leaving from Destin with the map still on Mayport: Can I keep it? uses Gulf rules, the float plan names Destin and Central time, and a reopened anchor alarm says it has no sound yet. **Browser.** |
+| `dev/safety-check.mjs` | Leaving from Destin with the map still on Mayport: Can I keep it? uses Gulf rules, the float plan names Destin and Central time, a reopened anchor alarm says it has no sound yet, and no small message covers the Man overboard instructions on five screen sizes. **Browser.** |
 | `dev/boat-call-check.mjs` | Your boat on Weather and tides: typed in, bad numbers refused, kept, the call follows it, also in Plan my trip. **Browser.** |
 | `dev/notes-check.mjs` | Moon dates, buoy reading and tide stage on the tap cards. |
 | `dev/tides-check.mjs` | Tide table, solunar and moon times against an astronomy library. **Browser.** |
@@ -141,6 +141,9 @@ Run when: anything people see.
 | `dev/west-check.mjs` | The Gulf west of Florida: opening in Florida reads none of it, it all comes once you look there, the two halves meet. Needs `data/sat/` and `data/sat/w/` for the full picture. **Browser.** |
 | `dev/bottomtemp-check.mjs` | Bottom temperature: file, layer switch, tap and reef card. **Browser.** |
 | `dev/ocean-check.mjs` | Currents and Sea surface height: math, separate switches, day buttons, old data. **Browser.** |
+| `dev/depthband-check.mjs` | Highlight a depth range: right water lit, follows the fish, own range. **Browser.** |
+| `dev/radar-check.mjs` | Rain radar and lightning: file reader, right place, old pictures, no signal. **Browser.** |
+| `dev/warnings-check.mjs` | Storm warnings: what is drawn where, GPS banner, no signal, past 60 nm. **Browser.** |
 
 ## Loading, offline and updates
 
@@ -185,3 +188,4 @@ Run when: checking northeast Florida or the Currents layer. They print numbers a
 | `dev/jax-inshore.mjs` | Prints northeast Florida inshore scores to read by eye (`--month 12 --sst 58`). |
 | `dev/jax-offshore.mjs` | Prints where each offshore fish scores off Mayport, to read by eye. |
 | `dev/ocean-radar-check.py` | How far the Currents layer is from shore radar on a day (needs internet). |
+| `dev/mrms-reference.py` | Radar and lightning reader against a second reader in Python (needs a NOAA MRMS file). |

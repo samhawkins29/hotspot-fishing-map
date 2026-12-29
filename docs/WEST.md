@@ -29,6 +29,8 @@ The map runs from 98.5 W to 78.5 W, 23.5 N to 31.5 N, in two halves of the same 
 
 To add a layer: put the western file in `data/west/`, load it inside `onWest(fn)`, and add its name to `PACK_WEST` in `js/offline.js`.
 
+**Storm warnings** (`js/warnings.js`) come from one live list for all states. The outlines of the western areas join it once the map goes there, so a gale off Texas is drawn and shows on a tap.
+
 ## Area limits the threads agreed on
 
 Alabama 87.52 to 88.4 W; Mississippi 88.4 to 89.6 W north of 29.9 N; Louisiana 88.4 to 93.84 W south of that, with its bays; Texas west of 93.84 W down to 25.95 N.
