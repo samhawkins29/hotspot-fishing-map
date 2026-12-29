@@ -24,7 +24,7 @@ St. Lucie (ECF in the app), Southeast means Martin to Miami-Dade (SE). It follow
 2015-2025 apart. A month was only opened when anglers caught the fish in **both** decades. It goes to 0.4, the lowest value that shows, so its spots top out as "fair", or low "good" where survey catches or bait back them.
 
 **Lane snapper, Space Coast** (`lane_snapper.py`). It was held at "Uncommon here", best 59. Leaving out red snapper trips, 12% of boats with reef fish had one in 2005-2014 and 24% in 2015-2025. In the Southeast, where the app
-gave it 0.7, it is 10% and 12%. Winter is best in both decades, July and August worst. It now goes from 0.7 in the best months to 0.4 in summer. Its best spots go from 59 to 72. On survey traps off this coast the score puts lane
+gave it 0.7, it is 10% and 12%. Winter is best in both decades, July and August worst. It now goes from 0.7 in the best months to 0.4 in summer. Its best spot on that coast goes from 59 to 72 in a test with 76°F water; in the app, off Sebastian in March, the top spots go from 56 to 63. On survey traps off this coast the score puts lane
 snapper spots in the right order 66% of the time (50% is a coin flip), on 135 catches.
 
 **Checked after:** `dev/score-scale-check.mjs` is unchanged at 0.650, and each score band still caught more than the one below.
