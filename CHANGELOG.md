@@ -11,17 +11,6 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Destin captains, shops and tournament winners: 164 new tips for the Panhandle ([#189](https://github.com/samhawkins29/hotspot-fishing-map/pull/189))
-
-- **What:** in Plan my trip, fish picked at Destin now come with advice from people who fish there: sheepshead and trout in the bays, redfish on the docks and in the surf, pompano, Spanish mackerel, cobia, red snapper, kings, mahi, wahoo and billfish.
-  The Panhandle goes from 63 usable tips to 136. Northeast Florida has 145. The new tips also put 69 sourced lines on fish cards and 12 in the "when it's slow" part of the day plan.
-- **Live bait out of Destin:** a new part of Plan > Guides > Live bait. Which bait each month, where to catch it by East Pass and in the bay, keeping it alive, how to fish it for 14 fish, and when dead bait does better.
-- **Names:** cards now say "Florida Sportsman" and "Great Days Outdoors" in full, where some said only "Florida" or "Great".
-- **Why:** Samuel (Dec 29, voice): "have the exact same stuff for Destin", and asked for more on fishing Destin with live bait.
-- **Tested:** other readers opened the source of 172 tips: 82 were right, 90 were corrected and nine were dropped. Data checks, the day planner check, and the trip plan in Chrome at phone and tablet size. No score, season or depth setting changed.
-  A second reader checked every live bait line: 14 were corrected. Seen on phone, upright and sideways tablet size.
-  Not tested: a real tablet, or whether the tips catch fish. Still missing: how the winning tournament fish were caught, wahoo by month, and how Destin captains fish the fish buoys. Notes: `docs/expert-tips-research/2026-12-29-destin.md`.
-
 ## 2026-12-29
 
 ### 1:40 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
@@ -34,6 +23,17 @@ Move each one into its date below, with the merge time, when it merges.
 - **What, Long trip:** each fold had two arrows, and the second ran out of its box in large text. Now it has one.
 - **Why:** Samuel (Dec 29, voice) asked to get the app ready for fishing out of Destin, with everything Jacksonville has. Laying the two side by side showed the forecast gaps, and they turned out to be statewide.
 - **Tested:** on today's real forecasts, water measured every 3 miles; every check in `dev/` this touches; phone, upright and sideways tablet in Chrome. A second Claude that didn't build it compared it with NWS at 420 places and found the gaps above, now fixed. Not tested: a real tablet, a hurricane-season offshore text.
+
+### 1:30 PM — Destin captains, shops and tournament winners: 164 new tips for the Panhandle ([#189](https://github.com/samhawkins29/hotspot-fishing-map/pull/189))
+
+- **What:** in Plan my trip, fish picked at Destin now come with advice from people who fish there: sheepshead and trout in the bays, redfish on the docks and in the surf, pompano, Spanish mackerel, cobia, red snapper, kings, mahi, wahoo and billfish.
+  The Panhandle goes from 63 usable tips to 136. Northeast Florida has 145. The new tips also put 69 sourced lines on fish cards and 12 in the "when it's slow" part of the day plan.
+- **Live bait out of Destin:** a new part of Plan > Guides > Live bait. Which bait each month, where to catch it by East Pass and in the bay, keeping it alive, how to fish it for 14 fish, and when dead bait does better.
+- **Names:** cards now say "Florida Sportsman" and "Great Days Outdoors" in full, where some said only "Florida" or "Great".
+- **Why:** Samuel (Dec 29, voice): "have the exact same stuff for Destin", and asked for more on fishing Destin with live bait.
+- **Tested:** other readers opened the source of 172 tips: 82 were right, 90 were corrected and nine were dropped. Data checks, the day planner check, and the trip plan in Chrome at phone and tablet size. No score, season or depth setting changed.
+  A second reader checked every live bait line: 14 were corrected. Seen on phone, upright and sideways tablet size.
+  Not tested: a real tablet, or whether the tips catch fish. Still missing: how the winning tournament fish were caught, wahoo by month, and how Destin captains fish the fish buoys. Notes: `docs/expert-tips-research/2026-12-29-destin.md`.
 
 ### 1:25 PM — Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
 
