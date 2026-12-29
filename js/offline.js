@@ -19,6 +19,7 @@
 import { placeName } from './ramps.js';
 import { isInstalled } from './install.js';
 import { isSharp } from './chart-tiles.js';
+import { WEST_LINE, onWest, westManifest, westOn } from './west.js';
 
 const AREAS_KEY = 'hotspot.areas.v1';
 const WARM_KEY = 'hotspot.offlinePack.v1';
@@ -34,6 +35,9 @@ const tileKB = () => (isSharp() ? 31 : 13);
 const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
 const PACK_STATIC = ['data/road-stops.json', 'data/drive-net.json', 'data/drive-net.bin', 'data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json', 'data/charted-dangers.json', 'data/relief/index.json'];
+// West of Florida (js/west.js): saved once somebody looked there, or when a downloaded area reaches it
+const PACK_WEST = ['depth.json', 'depth.bin', 'contours.json', 'charted-dangers.json', 'bathy/index.json', 'relief/index.json', 'water/index.json'].map((f) => `data/west/${f}`);
+const PACK_WEST_FIXED = ['wind_latest.json', 'tides_latest.json', 'bottom_latest.json', 'forecast_latest.json', 'outlook_latest.json', 'manifest.json'];
 // Satellite files with fixed names that are not in the manifest
 const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json', 'bottom_latest.json'];
 const SAT_BASE = 'data/sat/';
@@ -154,15 +158,25 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
   const fetchOK = async (u) => { try { const r = await fetch(u); if (r.ok) await r.arrayBuffer(); return r.ok; } catch { return false; } };
   // Newest satellite files: again only when the data job has made new ones. They change every few hours and the rest
   // of the pack hardly ever does, so they go first: someone may open the app at the dock and lose signal a minute later.
+  const westArea = () => loadAreas().some((a) => a.bbox[0] < WEST_LINE);
+  const wantWest = () => westOn() || westArea();
+  /** Files of the west to save: the newest pictures, or every day's. [] when nobody goes there. */
+  async function westSatFiles(manifest, opt) {
+    if (!wantWest()) return [];
+    const m = westOn() ? await westManifest(manifest.generated) : await fetch(`${SAT_BASE}w/manifest.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    return m ? [...satFiles(m, opt), ...PACK_WEST_FIXED].map((f) => `w/${f}`) : [];
+  }
+  onWest(() => setTimeout(() => warm(), 4000));
   let satSaving = Promise.resolve({ tried: 0, ok: 0 });
   function saveSat(force) {
     satSaving = satSaving.then(async () => {
       const manifest = getManifest();
-      if (!manifest || (!force && loadWarm().generated === manifest.generated)) return { tried: 0, ok: 0 };
-      const files = [...satFiles(manifest, { latestOnly: true }), ...PACK_SAT_FIXED];
+      const west = wantWest(), was = loadWarm();
+      if (!manifest || (!force && was.generated === manifest.generated && (was.west || !west))) return { tried: 0, ok: 0 };
+      const files = [...satFiles(manifest, { latestOnly: true }), ...PACK_SAT_FIXED, ...await westSatFiles(manifest, { latestOnly: true })];
       let ok = 0;
       await poolRun(files, async (f) => { if (await fetchOK(SAT_BASE + f)) ok++; }, { parallel: 3 });
-      saveWarm({ ...loadWarm(), ...(ok === files.length && { generated: manifest.generated }), at: Date.now() });
+      saveWarm({ ...loadWarm(), ...(ok === files.length && { generated: manifest.generated, west }), at: Date.now() });
       return { tried: files.length, ok };
     });
     return satSaving;
@@ -189,18 +203,26 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
       const missing = (u) => !saved.has(abs(u));
       // index files tell us which guides and inshore tiles exist
       const list = [...PACK_STATIC];
-      let depths = [];
+      const west = wantWest();
+      if (west) list.push(...PACK_WEST);
+      let depths = [], westDepths = [];
       const idx = async (u, f) => { try { const r = await fetch(u); if (r.ok) list.push(...f(await r.json())); } catch { /* next time */ } };
       await idx('data/guides/index.json', (j) => (j.guides || []).map((g) => `data/guides/${g.file || g.id + '.json'}`));
       await idx('data/inshore/index.json', (j) => (j.tiles || []).map((t) => `data/inshore/${t.f}`));
       await idx('data/bathy/index.json', (j) => (depths = [...(j.tiles || []), ...(j.safe || [])].map((t) => `data/bathy/${t.f}`)));
       await idx('data/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/relief/${f}`));
+      if (west) {
+        await idx('data/west/bathy/index.json', (j) => (westDepths = [...(j.tiles || []), ...(j.safe || [])].map((t) => `data/west/bathy/${t.f}`)));
+        await idx('data/west/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/west/relief/${f}`));
+        await idx('data/west/water/index.json', (j) => [j.coarse.f, ...j.tiles.map((t) => t.f)].filter(Boolean).map((f) => `data/west/water/${f}`));
+      }
       const todo = [];
       for (const u of new Set(list)) if (force || missing(u)) todo.push(u);
       let ok = 0;
       await poolRun(todo, async (u) => { await satSaving; if (!force) await calm(); if (await fetchOK(u)) ok++; }, { parallel: 3 });
       await satSaving;
-      if (depths.length && ok === todo.length) await pruneDepths(depths);
+      if (depths.length && ok === todo.length) await pruneDepths(depths, 'data/bathy/');
+      if (westDepths.length && ok === todo.length) await pruneDepths(westDepths, 'data/west/bathy/');
       // the sharp chart's list of files: on a first visit it was read before sw.js was there to save it
       if (missing('data/chart/index.json')) await fetchOK('data/chart/index.json');
       await updateAreas();
@@ -241,21 +263,22 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
     }
   }
   // depth tiles get a new name when NOAA's chart changes: once all the new ones are saved, drop the old
-  async function pruneDepths(files) {
+  async function pruneDepths(files, dir) {
     try {
-      const c = await caches.open('data-v1'), keep = new Set([...files, 'data/bathy/index.json'].map(abs));
-      for (const q of await c.keys()) { const u = q.url.split('?')[0]; if (u.startsWith(abs('data/bathy/')) && !keep.has(u)) await c.delete(q); }
+      const c = await caches.open('data-v1'), keep = new Set([...files, `${dir}index.json`].map(abs));
+      for (const q of await c.keys()) { const u = q.url.split('?')[0]; if (u.startsWith(abs(dir)) && !keep.has(u)) await c.delete(q); }
     } catch { /* tried again next time */ }
   }
   // drop satellite days the data job no longer lists (older than about a week)
   async function pruneSat(manifest) {
     if (!manifest || !hasCaches()) return;
-    const keep = new Set([...satFiles(manifest), ...PACK_SAT_FIXED, 'manifest.json']);
+    const base = abs(SAT_BASE), west = await westSatFiles(manifest, {});
+    const keep = new Set([...satFiles(manifest), ...PACK_SAT_FIXED, 'manifest.json', ...west]);
     try {
       const c = await caches.open('sat-v1');
       for (const req of await c.keys()) {
-        const name = new URL(req.url).pathname.split('/').pop();
-        if (!keep.has(name)) await c.delete(req);
+        const name = decodeURIComponent(req.url.split('?')[0].slice(base.length));
+        if (!keep.has(name) && (west.length || !name.startsWith('w/'))) await c.delete(req);
       }
     } catch { /* nothing saved yet */ }
   }
@@ -332,7 +355,7 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
     const m = getManifest(), sharp = sharpFiles(box);
     const tiles = sharp ? sharp.length : countTiles(box, AREA_ZMIN, tileZ(detail));
     const chartBytes = sharp ? sharp.reduce((s, f) => s + f.bytes, 0) : tiles * tileKB() * 1e3;
-    const sat = m ? satFiles(m).reduce((s, f) => s + satBytes(m, f), 0) : 0;
+    const sat = m ? satFiles(m).reduce((s, f) => s + satBytes(m, f), 0) * (box[0] < WEST_LINE ? 2 : 1) : 0; // the western pictures are as big as Florida's
     return { tiles, sharp, chartBytes, satBytes: sat, bytes: chartBytes + sat, satDays: m?.products?.sst_blend?.items?.length || 0, tooBig: !sharp && tiles > MAX_TILES };
   }
 
@@ -541,7 +564,7 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
       }
     } catch { /* no estimate: go ahead */ }
     const m = getManifest();
-    const extra = (m ? satFiles(m) : []).map((f) => SAT_BASE + f);
+    const extra = (m ? satFiles(m) : []).map((f) => SAT_BASE + f), west = jobBox[0] < WEST_LINE;
     const ctrl = new AbortController();
     job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, saved: 0, failed: 0, inARow: 0, stop: false, weak: false, full: false, ctrl };
     lastResult = '';
@@ -588,7 +611,10 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
     }, { stop: () => job.stop });
     const tileBytes = job.bytes, missing = tiles.length - job.saved; // also the ones on their way when it stopped
     // all days of water temp and water color, and close-in relief (go through sw.js, which keeps them)
-    if (!job.stop) try { extra.push(...reliefFiles((await (await fetch('data/relief/index.json', { signal: signal() })).json()).files, jobBox).map((f) => `data/relief/${f}`)); } catch { /* relief stays at pack detail */ }
+    if (!job.stop && west) try { const wm = await (await fetch(`${SAT_BASE}w/manifest.json`, { signal: signal() })).json(); extra.push(...[...satFiles(wm), ...PACK_WEST_FIXED].map((f) => `${SAT_BASE}w/${f}`)); } catch { /* Florida's part is saved */ }
+    for (const dir of west ? ['data/relief/', 'data/west/relief/'] : ['data/relief/']) {
+      if (!job.stop) try { extra.push(...reliefFiles((await (await fetch(`${dir}index.json`, { signal: signal() })).json()).files, jobBox).map((f) => dir + f)); } catch { /* relief stays at pack detail */ }
+    }
     if (!job.stop && extra.length) {
       Object.assign(job, { stage: 'Satellite and relief:', done: 0, total: extra.length, failed: 0, inARow: 0 });
       render();

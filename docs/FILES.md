@@ -26,6 +26,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/panel.js`: the searchable list of layers and fish
 - `js/raster.js`: draws data grids so they line up with the chart
 - `js/watermask.js`: clips color layers to the water
+- `js/west.js`: the Gulf west of Florida: loads it when the map gets there, joins the two halves
 - `js/geo.js`: coordinates and nautical math
 - `js/satellite.js`: water temperature, water color, weed
 - `js/gapmap.js`: cloud gaps and their age
@@ -212,6 +213,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/charted-dangers.json`: built, charted wrecks, rocks, obstructions and fish havens with the least depth over them
 - `data/land.json`: built, roads and towns
 - `data/water/`: built, water outline
+- `data/west/`: built, depths, depth lines, dangers, relief and water outline from Mississippi to Texas
 - `data/inshore/`: built, inshore habitat tiles
 - `data/cobia-run.json`: cobia band by area and month
 - `data/cobia-run.png`: built, the band
@@ -241,6 +243,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 ### Run by GitHub
 
 - `tools/fetch_satellite.py`: water temperature and color
+- `tools/west_sat.sh`: the same satellite and forecast tools, run for the Gulf west of Florida
+- `tools/area.py`: which half of the map a tool builds (`AREA=west`)
 - `tools/sst_breaks.py`: temperature breaks
 - `tools/gulf_stream.py`: Gulf Stream band
 - `tools/gulf_stream_gap.py`: Gulf Stream from the ocean model when the satellite currents lose it
@@ -387,4 +391,6 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/reef-survey/`: survey catches packed for the checks
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses
 - `dev/contours-soundings.json`: NOAA chart depths left out of the depth lines, to test them
+- `dev/contours-soundings-west.json`: the same from Mississippi to Texas
+- `dev/west-check.mjs`: the Gulf west of Florida: nothing extra in Florida, everything there, no seam
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19

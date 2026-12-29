@@ -76,6 +76,12 @@ del cap
 
 # ---- cap 2: the chart's depth numbers, each for its square and the eight around it ----
 inlets = [(float(b), float(a)) for a, b in re.findall(r"lat: ([\d.]+), lon: (-[\d.]+)", open(os.path.join(ROOT, 'js/inlets.js')).read().split('];')[0])]
+if IS_WEST:  # places to check at, roughly: Pascagoula, Gulfport, Southwest Pass, Grand Isle, Port Fourchon, Cocodrie, Freshwater Bayou, Calcasieu,
+    # Sabine, Galveston, Freeport, Port O'Connor, Port Aransas, Port Mansfield, Port Isabel
+    inlets = [(-88.51, 30.21), (-88.98, 30.20), (-89.43, 28.90), (-89.96, 29.25), (-90.20, 29.08), (-90.62, 29.05), (-92.31, 29.52), (-93.34, 29.74),
+              (-93.83, 29.64), (-94.68, 29.33), (-95.29, 28.93), (-96.32, 28.41), (-97.03, 27.83), (-97.26, 26.56), (-97.14, 26.06),
+              # and further out, where the 60 ft line runs: off Grand Isle, Timbalier, Marsh Island, Galveston, Matagorda, Aransas, Padre Island
+              (-89.85, 29.12), (-90.45, 28.93), (-91.60, 28.75), (-94.55, 28.95), (-95.90, 28.35), (-96.90, 27.65), (-97.18, 26.80)]
 near = np.zeros(len(q), bool)
 for a, b in inlets:
     near |= np.hypot((q[:, 0] - a) * np.cos(np.radians(b)), q[:, 1] - b) * 60 < 6

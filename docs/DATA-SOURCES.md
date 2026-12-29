@@ -1,7 +1,8 @@
 # Data sources
 
 Every source is free and public. Endpoints were verified on 2026-12-17 and 2026-12-18; check them again before relying on them,
-because NOAA moves and drops services without notice. Region covered: Florida plus about 80 nm, roughly 23.5–31.5 N, 88.5–78.5 W.
+because NOAA moves and drops services without notice. Region covered: Florida plus about 80 nm, roughly 23.5–31.5 N, 88.5–78.5 W, and the Gulf
+west of it to Texas (98.5 W) from the same NOAA sources ([WEST.md](WEST.md)).
 
 ## What the app uses
 
