@@ -32,7 +32,7 @@ const rules = { ...json('data/hotspot-rules.json'), trust: json('data/source-gra
 const init = { type: 'init', rules, depth: { hdr: dh, data: Uint16Array.from({ length: dh.width * dh.height }, (_, i) => db.readUInt16LE(i * 2)) },
   structures: packStructures(json('data/structures.json'), json('data/reef-fill.json')), closedAreas: json('data/closed-areas.json'), survey: null };
 const inputs = () => ({ type: 'inputs', chlAgeDays: 0, sst: sstGrid(66), front: null, chl: null, edge: null, tides });
-await send({ ...init, inshore: { index: json('data/inshore/index.json'), R: json('data/inshore-rules.json'), base: 'data/' } });
+await send({ ...init, inshore: { index: json('data/inshore/index.json'), R: { ...json('data/inshore-rules.json'), survey: json('data/inshore-survey.json') }, base: 'data/' } });
 await send(inputs());
 
 const where = (k) => ({ lon: GRID.west + (k % GRID.width) * GRID.step, lat: GRID.north - ((k / GRID.width) | 0) * GRID.step });

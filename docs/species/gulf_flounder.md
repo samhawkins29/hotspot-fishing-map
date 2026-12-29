@@ -100,6 +100,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Gulf flounder favor firmer sand and shell bottom in saltier water near estuary mouths, and adults also live offshore on reefs and hard bottom. In NW Florida they migrate offshore to spawn, peaking in late October-November, so fall is a time to look at nearshore structure as well as passes.
 
+### Checked on survey nets (Dec 28, 2026)
+- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.51 to 0.62 (0.5 = coin flip); the best-scored fifth of a bay caught 1.4 times the usual (was 1.0). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Offshore adults in NW Florida were sampled by divers spearing them (pointing to reef and hard-bottom use); inshore fish by trammel nets [fitzhugh2008].
 - Ripe fish at 66-131 ft (20-40 m), Nov-Feb, eastern Gulf [topp1972, not verified this round].
@@ -229,6 +232,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore NE: salty-water reach up the St Johns 10 -> 18 km (with PR 32). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.51 to 0.62 (0.5 = coin flip); the best-scored fifth of a bay caught 1.4 times the usual (was 1.0).
 
 ## Where the data lives
 

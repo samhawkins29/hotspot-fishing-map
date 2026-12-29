@@ -516,9 +516,9 @@
    "black_sea_bass": "occasional",
    "red_porgy": "occasional",
    "golden_tilefish": "rare",
-   "blueline_tilefish": "rare",
+   "blueline_tilefish": "occasional",
    "snowy_grouper": "rare",
-   "yellowedge_grouper": "rare",
+   "yellowedge_grouper": "occasional",
    "common_snook": "common",
    "red_drum": "common",
    "spotted_seatrout": "common",
@@ -583,7 +583,7 @@
    "graysby": "rare",
    "horse_eye_jack": "rare",
    "margate": "rare",
-   "nurse_shark": "rare",
+   "nurse_shark": "occasional",
    "schoolmaster": "rare"
   },
   "BIGBEND": {
@@ -695,7 +695,7 @@
    "graysby": "rare",
    "horse_eye_jack": "rare",
    "margate": "rare",
-   "nurse_shark": "rare",
+   "nurse_shark": "occasional",
    "schoolmaster": "rare"
   },
   "PAN": {

@@ -47,6 +47,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/hotspot-worker.js`: runs the scoring over Florida in the background
 - `js/hotspots.js`: draws the hot spots and their reasons
 - `js/inshore-model.js`: inshore scoring, shared by the card and the worker
+- `js/inshore-survey.js`: where FWC nets caught each inshore fish, in the score and on the card
 - `js/inshore.js`: inshore layer and card
 - `js/modifiers.js`: cold snap, red tide, upwelling and other written extras
 - `js/survey.js`: survey catches in the reef fish score
@@ -162,6 +163,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 - `data/hotspot-rules.json`: **source of truth** for scoring 105 fish
 - `data/inshore-rules.json`: inshore scoring, 16 fish
+- `data/inshore-survey.json`: built, where FWC survey nets caught ten inshore fish
 - `data/fish-guide.json`: the lines on the fish cards, every one sourced
 - `data/food-web.json`: who eats what, where and when
 - `data/slow-bite.json`: when to move and best hours, every line sourced
@@ -300,6 +302,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/billfish_2026_12/`: sailfish and marlin, tested on observer sets
 - `tools/bottom_temp_2026_12/`: how good the bottom temperature is
 - `tools/advice_check_2026_12/`: Dec 25 re-read of the sourced fish advice, what was wrong and why (applied once)
+- `tools/catch_tests_2026_12/`: offshore scores tested on government catch data: every change with its evidence, results fish by fish
 - `tools/captain_tests_2026_12/`: captains' claims tested on real catches
 - `tools/salinity_2026_12/`: builds `data/salinity-zones.json`
 - `tools/fish_waters_2026_12/`: builds `data/fish-waters.json` from dock interviews and trawl nets, and `data/fish-best-water.json` (`best_water.py`)
@@ -323,6 +326,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/captain_videos_2026_12/`: tips from 18 captain videos
 - `tools/exact_reefs_2026_12/`: exact reef survey spots off east Florida
 - `tools/genoun_seminars_2026_12/`: tips and rigs from nine Capt. Mike Genoun videos
+- `tools/inshore_catch_2026_12/`: inshore scores tested on FWC net catches, the catch map and the month changes
 - `tools/jax_inshore_2026_12/`: northeast Florida inshore tune-up
 - `tools/consensus_2026_12/`: facts from research papers found with Consensus, the quote behind each, what was left out, score questions tested on real catches
 - `tools/podcast_winners_2026_12/`: tips from tournament winners

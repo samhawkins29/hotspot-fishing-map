@@ -22,6 +22,24 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-28
 
+### 8:30 PM — Inshore spots now follow where FWC's nets found the fish ([#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179))
+
+- **What, in the bays:** for seatrout, redfish, black drum, snook, both flounders, permit, pompano, mangrove snapper and ladyfish, the score now also counts where FWC survey nets caught fish of 10 inches or
+  more, 1996 to 2023. The card says how that water did. Places no net worked near, and the other six inshore fish, top out at 84.
+- **What, by month:** seatrout in northeast bays are slower June to September, mangrove snapper in southwest bays a little slower November to April, sheepshead in Big Bend bays better in November.
+- **Why:** Samuel (Dec 28, voice): "We need to get all of that information and use that ... For all species." The first test on real inshore catches showed the old score picked water inside a bay no better than a coin flip.
+- **Tested:** on 13,950 nets from 2015 to 2023 with a map made only from earlier nets, the best-scored fifth of a bay caught 1.2 to 1.9 times the usual (was 1.0 to 1.3). A second reader repeated it from the raw data.
+  Not tested: hook and line by exact spot, bridges, channels and inlets, a real phone or tablet, on the water.
+
+### 8:30 PM — Offshore scores tested on government catch data, fish by fish ([#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180))
+
+- **What, on the boat:** sailfish now show along the steep reef edge of the Keys and southeast Florida, which used to be blank. Off northeast and east-central Florida, reef fish spots use NOAA's traps through 2023 and what the
+  camera on each trap saw; gray snapper, mutton snapper and almaco jack use them for the first time. Best depths changed for 11 fish and months for 23, such as red grouper off southwest Florida (65-150 ft),
+  triggerfish in the Gulf (70-150 ft) and kingfish off east-central Florida (slower in fall). Yellowedge grouper, blueline tilefish and nurse sharks show off southwest Florida, nurse sharks also in the Big Bend. Wahoo scores are the same as before.
+- **Why:** Samuel (Dec 28, voice): "We need to get all of that information and use that. We need that in our data. For all species."
+- **Tested:** each change on catches it was not set from, or by two sources that agree, then checked again by someone who didn't build it. On the same crew visits since 2021 spots rank 0.650, up from 0.631 (0.50 is a coin flip).
+  Kingfish, sailfish and marlin were tested by exact spot for the first time, with tagged fish. **Still can't be tested by spot:** wahoo, mahi, tuna, and nearly everything in winter. Fish by fish: `tools/catch_tests_2026_12/FISH.md`.
+
 ### 3:08 PM — Troll back toward the inlet: the far end of the line first ([#178](https://github.com/samhawkins29/hotspot-fishing-map/pull/178))
 
 - **What:** the trolling line now starts at its far end. You run out to stop 1, the end farthest from your inlet, then troll back through the closer stops. **Go first to: Far end / Near end** at the top of the

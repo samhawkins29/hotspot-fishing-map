@@ -3,12 +3,13 @@
 // worker (js/hotspot-worker.js) use the same numbers: one spot, one score. How it works: docs/SCORING.md, "Inshore species".
 //
 // const m = createInshoreModel({ index, R, C, CA, base, now, maxTiles });
-//   index, R: data/inshore/index.json and data/inshore-rules.json; C, CA: compiled rules and closed areas
+//   index, R: data/inshore/index.json and data/inshore-rules.json (R.survey: data/inshore-survey.json, optional); C, CA: compiled rules and closed areas
 //   base: where data/ is; now: () => ms (checks only); maxTiles: decoded tiles to keep
 // m.setInputs({ sst, modInputs, tides }) before scoring; m.refreshTideNow(month) when the clock or month moves.
 import { GRID, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX, wrongWater, rareOut } from './hotspot-engine.js';
 import { TOP_SCORE, UNSEEN_MAX, OLD_MAX, RARE_MAX, isOld, weakestMax, sourceMax, holdScore } from './score-scale.js';
 import { areaIndexAt, areaCloses } from './closed-areas.js';
+import { compileInshoreSurvey, netWater, withCatches, unprovenScore } from './inshore-survey.js';
 import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 
 export const FEATURES = ['seagrass', 'oyster', 'marsh_edge', 'docks', 'bridges', 'hard_structure', 'inlet', 'channel_edge'];
@@ -187,6 +188,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
   const ids = new Set(Object.keys(R.species).filter((id) => C.byId[id]));
   const tiles = new Map(); // key -> Promise<tile>
   const restrictedAt = restrictedLookup(R.restricted_areas || []);
+  const survey = compileInshoreSurvey(R.survey); // where FWC nets caught each fish
   let sstGrid = null, sstOld = false;
   let prevGrid = null, rtMask = null; // written modifiers: yesterday's SST, red tide bloom footprint
   const prevCache = new Map();
@@ -389,6 +391,10 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
       if (!(h.hab > 0)) return 0;
       if (sp.mod || (tideNow && R.tide?.species?.[sp.id]?.amp > 0)) cell = cellOf(pre.tile, pre.i, pre.cell);
     }
+    // where FWC nets caught this fish (js/inshore-survey.js) counts next to the habitat
+    const netted = survey && (pre ? netWater(unit.bridges * pre.tile.planes[CH.bridges][pre.i], pre.tile.planes[CH.depth][pre.i] === 255 ? NaN : pre.tile.planes[CH.depth][pre.i] / 4) : netWater(cell.d.bridges, cell.depth));
+    const sv = netted ? survey.read(sp.id, pre ? pre.sv : survey.at(lon, lat), C.regions[reg].id) : null;
+    const { hab, max: habMax, proven } = withCatches(h.hab, h.max, sv);
     // written modifiers (js/modifiers.js): tarpon arrival, 2-day cold stress, red tide, fall mullet run
     const ctx = { region: reg, sstF, sstPrevF: pre ? pre.sstPrevF : sstNear(lon, lat, prevGrid, prevCache),
       redTide: pre ? pre.rt : maskAt(rtMask, GRID, lon, lat), mullet: !!cell && cell.d.inlet <= MULLET_INLET_M,
@@ -407,18 +413,18 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     // past state waters, a fish boats catch closer in is fair at best, as offshore
     const held = rareOut(C, sp, reg, month, Infinity, lon, lat);
     const rare = held && (held.fair <= 1 || (cell || cellOf(pre.tile, pre.i, pre.cell)).depth >= held.fair) ? held : null;
-    const max = Math.floor(Math.min(rare ? RARE_MAX : TOP_SCORE, h.max, sp.sourceMax, sp.sst ? (Number.isFinite(sstC) ? Math.min(weakestMax(tempFit), sstOld ? OLD_MAX : TOP_SCORE) : UNSEEN_MAX) : TOP_SCORE) + 1e-9);
+    const max = Math.floor(Math.min(rare ? RARE_MAX : TOP_SCORE, habMax, sp.sourceMax, sp.sst ? (Number.isFinite(sstC) ? Math.min(weakestMax(tempFit), sstOld ? OLD_MAX : TOP_SCORE) : UNSEEN_MAX) : TOP_SCORE) + 1e-9);
     // slow month (0.4 to under 0.6) tops out at 74 like offshore, never "very good"
     // the season and any penalty take their share after the limit, as offshore
-    const raw = 100 * h.hab * temp * Math.max(1, modK);
-    const score = holdScore(Math.min(raw, max) * seasonK * Math.min(1, modK),
+    const raw = 100 * hab * temp * Math.max(1, modK);
+    const fit = Math.min(raw, max), score = holdScore((proven ? fit : unprovenScore(fit)) * seasonK * Math.min(1, modK),
       season >= SEASON_GATE && season < 0.6 ? SLOW_MONTH_MAX : TOP_SCORE);
     if (!detail) return score;
     const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
     const tide = tideK !== 1 ? { k: tideK, falling: tst.falling, next: tst.next, nextKind: tst.nextKind, station: tideData.stations[si] } : null;
     return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal, modK, coldStress: mo.cold, tide,
       rare: raw > max && max === RARE_MAX ? rare : null, // only when it decided the score
-      notes: mo.notes.filter((n) => !(lethal && n.id === 'cold')), ...h };
+      notes: mo.notes.filter((n) => !(lethal && n.id === 'cold')), ...h, catches: sv, catchYears: survey?.years };
   }
 
   function scoreTile(tile, id, month) {
@@ -465,11 +471,16 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
       }
       tile.tideFor = tideData;
     }
-    const pre = { reg: 0, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0, area: -1, ts: -1, tile, i: 0, cell: { depth: NaN, grass: 0, d: {} } };
+    if (survey && !tile.sv) {
+      tile.sv = new Int32Array(tile.N);
+      for (let i = 0; i < tile.N; i++) tile.sv[i] = survey.at(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
+    }
+    const pre = { reg: 0, sv: -1, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0, area: -1, ts: -1, tile, i: 0, cell: { depth: NaN, grass: 0, d: {} } };
     const byReg = []; // habitat tables by region, warm and cold
     pre.habitat = (reg, cold) => (byReg[reg * 2 + (cold ? 1 : 0)] ??= habitatOf(spRule, month, cold, C.regions[reg].id));
     for (let i = 0; i < tile.N; i++) {
       pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i]; pre.area = tile.area[i];
+      if (survey) pre.sv = tile.sv[i];
       pre.ts = tideNow ? tile.ts[i] : -1; pre.i = i;
       const s = evalCell(sp, spRule, month, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]), null, false, pre);
       out[i] = s == null ? 0 : Math.min(100, s);

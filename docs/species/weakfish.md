@@ -94,6 +94,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** In Florida, weakfish are an Atlantic-coast fish of the northeast, rare south of about Cape Canaveral and typically absent from the Gulf. They come inshore to the surf, inlets, bays and channels in warm months and move offshore and south when it turns cold.
 
+### Checked on survey nets (Dec 28, 2026)
+- Tested on FWC survey nets, not put on the inshore catch map: FWC records them only as a mix with sand seatrout. Inshore spots top out at 84. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
+
 ### Habitat and depth
 - Warm months: surf, inlets, bays, channels and estuaries; estuaries are juvenile nurseries [fwc_weak; fwc_duval].
 - Cold months: offshore and south [fwc_weak].
@@ -212,6 +215,7 @@ NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Apr-Oct, nearshore/estuarine (fwc_weakfish).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 5 of about 1,310 boats, against 16 of about 540 closer in; ECF 9 of about 3,190 boats, against 15 of about 1,170 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: FWC records them only as a mix with sand seatrout. Inshore spots top out at 84.
 
 ## Where the data lives
 
