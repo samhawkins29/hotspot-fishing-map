@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
+## 2026-12-29
+
+### 3:26 PM — Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
 
 - **What:** 6,528 new places west of Pensacola on the reef and wreck dots: public reefs, wrecks, 1,092 standing oil and gas rigs, old rigs left as reefs, and natural reef where NOAA cameras saw reef fish. Tap one for what it is, how deep, and who
   says so. Search finds them from anywhere, and they are saved for offline. Places in the Flower Garden Banks sanctuary and the no-anchor coral areas say so on the card. The nine deep rigs off the Panhandle now say they were still standing on
@@ -21,8 +23,6 @@ Move each one into its date below, with the merge time, when it merges.
   side by side.
 - **Not on it:** rigs in state waters (the federal list leaves them out), Louisiana reefs newer than 2022, charted snags and obstructions. The cameras stopped in 2017 and cover six fish.
 - **Tested:** `dev/gulf-places-check.mjs` in Chrome at phone and tablet size, listed depths against a separate depth map (SRTM15+), rigs against the chart. Not tested: a real tablet, or any spot on the water.
-
-## 2026-12-29
 
 ### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
 
