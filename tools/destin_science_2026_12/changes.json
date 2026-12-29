@@ -1,0 +1,688 @@
+{
+ "about": "Panhandle settings that held up. old and new are what apply.py swaps.",
+ "changes": [
+  {
+   "fish": "crevalle_jack",
+   "set": "season.PAN",
+   "old": [
+    0.3,
+    0.3,
+    0.3,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.3,
+    0.3
+   ],
+   "new": [
+    0.3,
+    0.3,
+    0.3,
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0.6,
+    0.7,
+    0.7,
+    0.45,
+    0.3
+   ],
+   "evidence": "Rates per 1,000 shore parties: 2-6 from April to July, 16 in August, 63 in September, 36 in October, 9 in November. The earlier helper's list was also tested: this one, with August 0.6 and November 0.45, does better on late years by +0.052 (+0.029 to +0.077). November is hidden today though 32 parties caught one.",
+   "held_back": {
+    "late": "0.574 to 0.740, gain +0.166 (+0.1370 to +0.1900), 305 parties with the fish",
+    "late, no closed-season trips": "0.578 to 0.748, gain +0.169 (+0.1410 to +0.1950), 297 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.563 to 0.698, gain +0.135 (+0.0830 to +0.1780), 107 parties with the fish",
+    "late, rest of Panhandle": "0.581 to 0.763, gain +0.182 (+0.1450 to +0.2130), 198 parties with the fish",
+    "late, whole years resampled": "0.574 to 0.740, gain +0.166 (+0.1400 to +0.1810), 305 parties with the fish",
+    "Alabama docks, all years": "0.613 to 0.689, gain +0.077 (+0.0530 to +0.0990), 603 parties with the fish"
+   },
+   "two_sources": null,
+   "risk": "Most fall fish are small (earlier helper: about 11 inches kept). Few people go for jacks, so this shows how often one is met. Spring jacks drop to slow month but stay on the map.",
+   "plain": "Jacks show best in September and October; from April to July they are still there but slow.",
+   "sources": [
+    "mrip"
+   ],
+   "confidence": "high"
+  },
+  {
+   "fish": "spotted_seatrout",
+   "set": "season.PAN",
+   "old": [
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "new": [
+    0.8,
+    0.7,
+    0.75,
+    0.8,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "evidence": "Same dip in both halves. On trips that went for trout: 37% in January, 27% in February, 46-47% in March and April, 57% in May and 60% in June. Survey nets do not run January to April in these bays, so nets can't confirm it.",
+   "held_back": {
+    "late": "0.500 to 0.549, gain +0.049 (+0.0340 to +0.0630), 1335 parties with the fish",
+    "late, no closed-season trips": "0.500 to 0.551, gain +0.051 (+0.0350 to +0.0660), 1331 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.500 to 0.547, gain +0.047 (+0.0210 to +0.0710), 376 parties with the fish",
+    "late, rest of Panhandle": "0.500 to 0.550, gain +0.050 (+0.0320 to +0.0660), 959 parties with the fish",
+    "late, whole years resampled": "0.500 to 0.549, gain +0.049 (+0.0270 to +0.0650), 1335 parties with the fish",
+    "Alabama docks, all years": "0.500 to 0.542, gain +0.042 (+0.0310 to +0.0520), 3571 parties with the fish"
+   },
+   "two_sources": null,
+   "risk": "Statewide value was flat, so any true dip helps. Trout stay well above the hidden line and above slow month.",
+   "plain": "Trout are caught all year around Destin, a little less from January to April.",
+   "sources": [
+    "mrip"
+   ],
+   "confidence": "high"
+  },
+  {
+   "fish": "sheepshead",
+   "set": "season.PAN",
+   "old": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.8
+   ],
+   "new": [
+    0.8,
+    1,
+    1,
+    0.85,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.5,
+    0.7
+   ],
+   "evidence": "The live list already works well (0.765); this trims it. Trips aimed at sheepshead: 23% in January, 24% in February, 46% in March, 40% in April, 31% in November, 26% in December.",
+   "held_back": {
+    "late": "0.765 to 0.791, gain +0.026 (+0.0140 to +0.0380), 298 parties with the fish",
+    "late, no closed-season trips": "0.765 to 0.793, gain +0.028 (+0.0160 to +0.0400), 290 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.786 to 0.806, gain +0.021 (-0.0060 to +0.0450), 63 parties with the fish",
+    "late, rest of Panhandle": "0.760 to 0.787, gain +0.028 (+0.0140 to +0.0430), 235 parties with the fish",
+    "late, whole years resampled": "0.765 to 0.791, gain +0.026 (+0.0110 to +0.0380), 298 parties with the fish",
+    "Alabama docks, all years": "0.740 to 0.773, gain +0.032 (+0.0260 to +0.0380), 1957 parties with the fish"
+   },
+   "two_sources": null,
+   "risk": "Destin docks alone (63 parties) point the same way but do not prove it. December goes 0.8 to 0.7, still not a slow month.",
+   "plain": "Sheepshead peak in February and March; November is a bit better, December and January a bit slower, than the map said.",
+   "sources": [
+    "mrip"
+   ],
+   "confidence": "high"
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.PAN",
+   "old": [
+    0.4,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.9,
+    0.9,
+    0.9,
+    0.5
+   ],
+   "new": [
+    0.4,
+    0.5,
+    0.8,
+    1,
+    0.9,
+    0.5,
+    0.4,
+    0.5,
+    0.9,
+    0.9,
+    0.9,
+    0.5
+   ],
+   "evidence": "April is far the best month. Trips aimed at pompano: 7% in March, 27% in April, 20% in May, 8% in July, 29% in September. A surf net survey from Mississippi to Pensacola also found fewer in hot summer.",
+   "held_back": {
+    "late": "0.624 to 0.670, gain +0.046 (+0.0220 to +0.0680), 358 parties with the fish",
+    "late, no closed-season trips": "0.625 to 0.671, gain +0.046 (+0.0230 to +0.0680), 357 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.559 to 0.614, gain +0.055 (+0.0130 to +0.0990), 81 parties with the fish",
+    "late, rest of Panhandle": "0.643 to 0.686, gain +0.043 (+0.0160 to +0.0690), 277 parties with the fish",
+    "late, whole years resampled": "0.624 to 0.670, gain +0.046 (+0.0280 to +0.0710), 358 parties with the fish",
+    "Alabama docks, all years": "0.574 to 0.581, gain +0.006 (-0.0120 to +0.0230), 522 parties with the fish"
+   },
+   "two_sources": null,
+   "risk": "Alabama docks: no clear gain. March stays a hot month.",
+   "plain": "Pompano peak in April in the surf; March and May are good, July is the slowest summer month.",
+   "sources": [
+    "mrip"
+   ],
+   "confidence": "high"
+  },
+  {
+   "fish": "spanish_mackerel",
+   "set": "season.PAN",
+   "old": [
+    0.05,
+    0.05,
+    0.6,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.5,
+    0.05
+   ],
+   "new": [
+    0.05,
+    0.05,
+    0.75,
+    0.95,
+    0.9,
+    0.8,
+    0.75,
+    0.8,
+    0.95,
+    0.9,
+    0.6,
+    0.05
+   ],
+   "evidence": "Trips aimed at them: 48% in March, 47% in April, 33% in May and June, 31% in July, 44% in September. The surf net survey also found the best catches in spring and fewer in hot summer; one boat off Panama City in the 1970s had March as best month.",
+   "held_back": {
+    "late": "0.578 to 0.626, gain +0.048 (+0.0310 to +0.0640), 1643 parties with the fish",
+    "late, no closed-season trips": "0.585 to 0.622, gain +0.038 (+0.0200 to +0.0550), 1537 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.553 to 0.614, gain +0.061 (+0.0320 to +0.0910), 462 parties with the fish",
+    "late, rest of Panhandle": "0.587 to 0.630, gain +0.043 (+0.0230 to +0.0630), 1181 parties with the fish",
+    "late, whole years resampled": "0.578 to 0.626, gain +0.048 (+0.0290 to +0.0650), 1643 parties with the fish",
+    "Alabama docks, all years": "0.594 to 0.596, gain +0.002 (-0.0110 to +0.0150), 4169 parties with the fish"
+   },
+   "two_sources": null,
+   "risk": "Not on the conflict list for summer, so it was found by looking. Alabama docks show no gain, and shark-survey nets in the bays show no summer dip. December to February left hidden.",
+   "plain": "Spanish mackerel are best in April and September, with a dip in midsummer; March is better than the map said.",
+   "sources": [
+    "mrip"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "fish": "gulf_flounder",
+   "set": "season.PAN",
+   "old": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "new": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.85,
+    0.85,
+    0.85,
+    0.7
+   ],
+   "evidence": "How common: survey nets in Choctawhatchee, Pensacola and St. Andrew bays caught a Gulf flounder of 8 inches or more on 343 hauls and a southern on 4 (my recount: 343 and 3-4). Dock interviews: 747 Gulf against 149 southern parties; Okaloosa boats in the bay 44 against 8. Months: nets on grass had them on 32% of hauls in September-October against 21%; docks peak in October and November, and boats within 10 miles had one on 17% of trips in November and 15% in December.",
+   "held_back": {
+    "late": "0.500 to 0.547, gain +0.047 (+0.0130 to +0.0780), 256 parties with the fish",
+    "late, no closed-season trips": "0.500 to 0.557, gain +0.057 (+0.0220 to +0.0890), 232 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.500 to 0.534, gain +0.034 (-0.0470 to +0.1180), 57 parties with the fish",
+    "late, rest of Panhandle": "0.500 to 0.551, gain +0.051 (+0.0140 to +0.0840), 199 parties with the fish",
+    "late, whole years resampled": "0.500 to 0.547, gain +0.047 (+0.0130 to +0.0770), 256 parties with the fish",
+    "Alabama docks, all years": "0.500 to 0.615, gain +0.115 (+0.0880 to +0.1430), 445 parties with the fish"
+   },
+   "two_sources": "FWC random survey nets (1996-2023) and NOAA dock interviews (2005-2025) agree on which flounder and that fall is best",
+   "risk": "This is the third month list tried for this fish, after seeing all years. A blind list from 2005-2014 gave +0.016 (-0.022 to +0.052), not proof, so the change rests on nets plus docks. Season closed mid-October to November since 2021: fewer interviews then. Destin docks alone: too few.",
+   "plain": "Around Destin the flounder is nearly always a Gulf flounder: good all year, best September to November.",
+   "sources": [
+    "mrip",
+    "fwc_fim"
+   ],
+   "confidence": "medium-high"
+  },
+  {
+   "fish": "southern_flounder",
+   "set": "season.PAN",
+   "old": [
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.0,
+    0.6
+   ],
+   "new": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.65,
+    0.65,
+    0.45
+   ],
+   "evidence": "Same counts as Gulf flounder. Shape of the year kept (best in October and November), whole list lowered.",
+   "held_back": null,
+   "two_sources": "FWC survey nets and NOAA dock interviews",
+   "risk": "Since 2021 docks are nearer: 64 Gulf against 30 southern parties, from memory-based naming by anglers and interviewers. Southern flounder still show, as slow outside October and November. They are the main flounder at Apalachicola, which is outside this area.",
+   "plain": "Southern flounder are the rare one in Destin's clear, salty bays: expect one now and then, best in October and November.",
+   "sources": [
+    "mrip",
+    "fwc_fim"
+   ],
+   "confidence": "high for lower, medium for how much"
+  },
+  {
+   "fish": "sailfish",
+   "set": "season.PAN",
+   "old": [
+    0.1,
+    0.1,
+    0.1,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.1,
+    0.1
+   ],
+   "new": [
+    0.1,
+    0.1,
+    0.1,
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.1,
+    0.1
+   ],
+   "evidence": "My own count of the tag files, January to December: 3, 0, 1, 10, 14, 55, 152, 109, 306, 210, 7, 1; since 1990: 1, 0, 1, 9, 13, 42, 63, 38, 62, 47, 5, 1. Dock interviews, 23 boats in 21 years: none in April, 1 in May, 3 in June, 2 in July, 8 in August, 5 in September, 2 in October offshore. NOAA observers had none on 16 spring sets (earlier work).",
+   "held_back": {
+    "late": "0.487 to 0.622, gain +0.135 (-0.2330 to +0.4260), 7 parties with the fish",
+    "late, no closed-season trips": "0.575 to 0.577, gain +0.001 (-0.5000 to +0.3790), 5 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.510 to 0.600, gain +0.090 (-0.3470 to +0.4210), 6 parties with the fish",
+    "late, whole years resampled": "0.487 to 0.622, gain +0.135 (+0.0090 to +0.3930), 7 parties with the fish",
+    "Alabama docks, all years": "0.491 to 0.651, gain +0.160 (-0.4490 to +0.4560), 4 parties with the fish"
+   },
+   "two_sources": "Tag releases and dock interviews (observers agree)",
+   "risk": "The April to June values came from satellite tags (lam2016), so they stay on the map as slow (0.5), fair in June. Tagging follows marlin tournaments and the marlin season, but sailfish are only 4-6% of billfish tagged in May and June against 22-23% in September and October. Since 1990 that share is flatter (9-11%). Too few dock fish in late years to prove it (7).",
+   "plain": "Sailfish off Destin are a summer and early fall fish, July to October; April and May are slow.",
+   "sources": [
+    "iccat_tags",
+    "mrip"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "fish": "white_grunt",
+   "set": "season.PAN",
+   "old": [
+    0.3,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.7,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "new": [
+    0.3,
+    0.3,
+    0.4,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.4,
+    0.3
+   ],
+   "evidence": "Today it scores up to 0.8, as if common. State cameras: 1 white grunt in 348 drops off the Panhandle. Docks: 40 of 44,877 parties in 21 years, 28 of them from Bay County and 9 from Gulf County; Okaloosa 1. The map can only move the whole Panhandle, so it is lowered, not hidden, because Panama City anglers do catch them.",
+   "held_back": {
+    "late": "0.616 to 0.574, gain -0.042 (-0.1150 to +0.0660), 15 parties with the fish",
+    "early (picked here)": "0.489 to 0.569, gain +0.080 (-0.0220 to +0.1870), 25 parties with the fish"
+   },
+   "two_sources": "FWC cameras and NOAA dock interviews",
+   "risk": "Month shape is not proven either way (15 late parties). Off Panama City it may be a bit low.",
+   "plain": "White grunt are uncommon off Destin; most are caught from Panama City east.",
+   "sources": [
+    "mrip",
+    "keenan2018"
+   ],
+   "confidence": "high for uncommon"
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.PAN",
+   "old": [
+    0.3,
+    0.3,
+    0.3,
+    0.6,
+    0.9,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.6,
+    0.3
+   ],
+   "new": [
+    0.3,
+    0.3,
+    0.45,
+    0.6,
+    0.9,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.6,
+    0.3
+   ],
+   "evidence": "March is hidden today. March catches run at 34% of the best months in 2005-14 and 38% in 2015-25 (10 and 19 parties), over the quarter that means \"around\". October and November already fit: docks 90% and 65% of the best, both halves.",
+   "held_back": {
+    "late": "0.569 to 0.572, gain +0.002 (+0.0002 to +0.0044), 447 parties with the fish",
+    "late, no closed-season trips": "0.577 to 0.579, gain +0.002 (+0.0004 to +0.0048), 438 parties with the fish",
+    "late, Destin side (Okaloosa+Walton)": "0.542 to 0.545, gain +0.002 (-0.0005 to +0.0066), 128 parties with the fish",
+    "late, rest of Panhandle": "0.580 to 0.582, gain +0.002 (-0.0003 to +0.0052), 319 parties with the fish",
+    "late, whole years resampled": "0.569 to 0.572, gain +0.002 (+0.0004 to +0.0048), 447 parties with the fish",
+    "Alabama docks, all years": "0.600 to 0.602, gain +0.002 (+0.0011 to +0.0042), 1293 parties with the fish"
+   },
+   "two_sources": null,
+   "risk": "Very small. 18 of 29 March parties were in Escambia County.",
+   "plain": "Gafftopsail catfish start showing in March, slowly.",
+   "sources": [
+    "mrip"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "fish": "yellowedge_grouper",
+   "set": "depth_ft_by_region.PAN",
+   "old": {
+    "min": 350,
+    "opt_min": 550,
+    "opt_max": 900,
+    "max": 1150
+   },
+   "new": {
+    "min": 240,
+    "opt_min": 400,
+    "opt_max": 900,
+    "max": 1150
+   },
+   "evidence": "The conflict list compared the statewide 400/525 ft; the Panhandle already has its own band, 350/550. Longline sets by depth: 200-300 ft 2 of 75, 300-400 ft 10 of 42, 400-500 ft 14 of 35, 500-700 ft 17 of 64, 800-950 ft 17 of 34. Water of 240-350 ft is blank today. Band picked from Cook 2007 (most adults 330-655 ft).",
+   "held_back": {
+    "NMFS Bottom Longline Survey to 2017": "0.855 to 0.878 (gain +0.001 to +0.047), 68 of 570 sites"
+   },
+   "two_sources": "NMFS longline sets and SEAMAP reef cameras both find them in 240-400 ft",
+   "risk": "Cook used the same longline survey, so the longline test is not independent of him; the reef cameras are (6 sightings, 5 of them in 240-400 ft, but on under 1% of drops). Fish at 240-330 ft may be younger. Opens a strip of new color on the shelf edge at low scores. Not tested on hooks: 23 dock parties, no depths.",
+   "plain": "Yellowedge grouper start a bit shallower than the map said: worth a look from about 300 ft, best from 400.",
+   "sources": [
+    "cook2007"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "depth_ft_by_region.PAN",
+   "old": null,
+   "new": {
+    "min": 0,
+    "opt_min": 40,
+    "opt_max": 130,
+    "max": 400
+   },
+   "evidence": "Panama City lab cameras never saw one under 43 ft and only on 6 of 238 sites under 59 ft. Trawls: 1 of 26 hauls under 40 ft in 2010-25, 18% in 40-60 ft.",
+   "held_back": {
+    "SEAMAP Fall Groundfish Survey to 2017": "0.549 to 0.583 (gain +0.011 to +0.063), 256 of 912 sites",
+    "SEAMAP Reef Fish Survey to 2017": "0.792 to 0.792 (gain +0.000 to +0.000), 15 of 1574 sites",
+    "SEAMAP Summer Groundfish Survey to 2017": "0.560 to 0.609 (gain +0.025 to +0.076), 127 of 1046 sites",
+    "trawls 2010-25": "0.595 to 0.616 (gain +0.005 to +0.036), 79 of 577 sites",
+    "UF robot 2018-22": "0.775 to 0.775 (gain +0.000 to +0.000), 23 of 253 sites"
+   },
+   "two_sources": "NMFS Panama City cameras and SEAMAP trawls (three trawl sets, all better)",
+   "risk": "Trawls catch small fish on open bottom. 40 ft is kinder than the 60 ft the cameras suggest. The Panhandle entry is new (it used the statewide band). Shallow water only fades, nothing is hidden.",
+   "plain": "Lane snapper: start at about 40 ft; closer in than that is thin.",
+   "sources": [
+    "pclab2016ln"
+   ],
+   "confidence": "high"
+  }
+ ],
+ "card_text": {
+  "sailfish": "Off the Panhandle: a summer and early fall fish, July to October. April and May are slow.",
+  "southern_flounder": "Around Destin nearly every flounder is a Gulf flounder. A southern is a now-and-then fish, best in October and November.",
+  "gulf_flounder": "The usual flounder around Destin: here all year, best September to November.",
+  "white_grunt": "Uncommon off Destin. Most are caught from Panama City east.",
+  "crevalle_jack": "Off the Panhandle: best in September and October, slow from April to July. Most fall fish are small.",
+  "spanish_mackerel": "Off the Panhandle: best in April and September, with a dip in midsummer. Gone in winter."
+ },
+ "rejected": [
+  {
+   "fish": "golden_tilefish",
+   "idea": "Best depth end 950 to 1,150 ft",
+   "why_not": "Already done: the Panhandle has its own band, 680-1,250 ft, ends 1,600. The conflict read the statewide one. Canyon sets rank 0.918 with it; three other bands gained nothing."
+  },
+  {
+   "fish": "black_sea_bass",
+   "idea": "Lower or hide",
+   "why_not": "Docks met it on 193 Panhandle trips in every month and in the bays, 36 in Okaloosa. Cameras seeing none only means few on those reefs. Already uncommon (0.5) with a shallow Panhandle band (20-120 ft)."
+  },
+  {
+   "fish": "hogfish",
+   "idea": "Lower or hide",
+   "why_not": "2 of 44,877 dock parties, and none on cameras. But most are speared, which docks hardly cover. Already uncommon at 0.5; lower would hide it."
+  },
+  {
+   "fish": "blueline_tilefish",
+   "idea": "Lower season, best depth 395-525 ft",
+   "why_not": "8 dock parties caught one, 7 at Okaloosa. Only one source gives a depth peak and it is inside today's band. No local survey reached 250-590 ft enough."
+  },
+  {
+   "fish": "goliath_grouper",
+   "idea": "Lower season",
+   "why_not": "7 released fish, scattered over the year, in 21 years. Already uncommon. \"Fringe of the range\" is a 2006 opinion."
+  },
+  {
+   "fish": "vermilion_snapper",
+   "idea": "Start at 60 ft instead of 50",
+   "why_not": "Trawls caught 2 of 112 and 2 of 40 in 40-60 ft. Moving it changed ranks by 0.001 or less in four data sets."
+  },
+  {
+   "fish": "red_snapper",
+   "idea": "Start at 50 ft or best from 70",
+   "why_not": "Worse on fall trawls (-0.036 to -0.005 for 70 ft; -0.011 to -0.001 for 50 ft): 49 of 87 hauls in 40-60 ft had one. Young fish mostly, but nothing supports raising it."
+  },
+  {
+   "fish": "atlantic_sharpnose_shark",
+   "idea": "April down, depth deeper",
+   "why_not": "Depth already set to 66-230 ft here, and it beats the statewide band. April: bay nets say 14% against 60%, docks say April is about 0.6-0.7 of the best. They disagree.",
+   "later": "The April net counts used here were too low: a spreadsheet had renamed about 145 April sets. Counted right, sharpnose are on 42% of April sets, bonnethead 32%, spinner 5%. Still no change."
+  },
+  {
+   "fish": "bonnethead",
+   "idea": "April down",
+   "why_not": "34 dock parties, best in January by luck. Nets alone, in bays only: one source.",
+   "later": "The April net counts used here were too low: a spreadsheet had renamed about 145 April sets. Counted right, sharpnose are on 42% of April sets, bonnethead 32%, spinner 5%. Still no change."
+  },
+  {
+   "fish": "spinner_shark",
+   "idea": "April down; depth to 300 ft",
+   "why_not": "18 dock parties. 17 of 19 longline sets were deeper than the 80 ft limit and 7 of the dock boats fished past 10 miles, so the limit may be too tight, but a deeper band ranked no better than luck (0.50) and would color most of the shelf. Look-alikes are common. Worth a second look.",
+   "later": "The April net counts used here were too low: a spreadsheet had renamed about 145 April sets. Counted right, sharpnose are on 42% of April sets, bonnethead 32%, spinner 5%. Still no change."
+  },
+  {
+   "fish": "spot",
+   "idea": "November down",
+   "why_not": "48 dock parties: can't tell (gain +0.02, -0.17 to +0.20). Bay nets empty in November; they do not work the pass or beach."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "idea": "October 0.9, November 0.6",
+   "why_not": "Made held-back docks worse: -0.014 (-0.023 to -0.004), Destin -0.027. Bay nets alone say otherwise. November is about half of the best month at docks, so watch it."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "idea": "October and November down",
+   "why_not": "Docks have October at 0.9 and November at 0.65 of the best. Today's 0.7 and 0.6 stand."
+  },
+  {
+   "fish": "red_drum",
+   "idea": "New months",
+   "why_not": "Gain +0.004 (-0.011 to +0.019). Today's months hold."
+  },
+  {
+   "fish": "black_drum",
+   "idea": "New months",
+   "why_not": "Gain +0.003 (-0.026 to +0.031); blind list -0.005."
+  },
+  {
+   "fish": "gray_snapper",
+   "idea": "More in summer, less in spring; January shown",
+   "why_not": "Late gain +0.022 vanishes without trips after closed fish (+0.004, -0.008 to +0.017), and Alabama leans the other way. It follows who goes fishing. January is hidden and 10 parties caught one in 21 years: under a tenth of July's rate."
+  },
+  {
+   "fish": "gulf_kingfish and southern_kingfish",
+   "idea": "New whiting months",
+   "why_not": "Gulf kingfish -0.014 (-0.049 to +0.020), today's months already score 0.70. Southern kingfish: too few (43 late)."
+  },
+  {
+   "fish": "ladyfish",
+   "idea": "Show April and November",
+   "why_not": "Passes on paper (+0.003, +0.001 to +0.005) but the catch rate is about a tenth of the best month, under the quarter that counts as around."
+  },
+  {
+   "fish": "lane_snapper",
+   "idea": "Show December and January",
+   "why_not": "14 parties in 21 years. No measurable gain."
+  },
+  {
+   "fish": "banded_rudderfish",
+   "idea": "Show December",
+   "why_not": "10 Okaloosa parties; gain not above zero."
+  },
+  {
+   "fish": "wahoo",
+   "idea": "March down",
+   "why_not": "Docks 0 of 286, longlines 36%: they disagree."
+  },
+  {
+   "fish": "sailfish",
+   "idea": "April and May hidden",
+   "why_not": "Tags do find a few and satellite tags were there. Kept as slow."
+  },
+  {
+   "fish": "red_grouper, blacktip, cobia, little_tunny, bluefish, king_mackerel, swordfish, yellowfin, bluefin",
+   "idea": "Other items in the conflict lists",
+   "why_not": "Rated weak by the helpers who wrote them, or already tested in earlier work. Not re-tested here, except months of bluefish, little tunny and king mackerel: no proven gain."
+  },
+  {
+   "fish": "inshore temperature bands for PAN",
+   "idea": "Bands for seatrout, sheepshead, flounder as in northeast Florida",
+   "why_not": "No source measured temperature with catches in these bays. FWC trawls with a thermometer cover Apalachicola, not our bays, and had 0 trout, 4 sheepshead and 8 flounder of 10 inches or more on 386 hauls. Gap stays."
+  },
+  {
+   "fish": "inshore months by bay",
+   "idea": "Separate months for Choctawhatchee, Pensacola, St. Andrew",
+   "why_not": "Nets: 407 long hauls in all, none January to April, 14 to 27 with trout per bay. Not enough to split. Bays share the new Panhandle months: they reach the inshore map because the Panhandle has no inshore list of its own."
+  },
+  {
+   "fish": "inshore-survey.json, seatrout in PAN",
+   "idea": "Add to the catch map",
+   "why_not": "Needs 60 long-net hauls with the fish; there are 56. Tested anyway: to 2018 -> 2019-23: too few; 2019-23 -> to 2018: 0.589 (0.342 to 0.76), 16 nets; odd -> even years: 0.555 (0.38 to 0.745), 21 nets; even -> odd years: 0.457 (0.322 to 0.624), 28 nets. A coin flip."
+  },
+  {
+   "fish": "inshore-survey.json, gulf_flounder in PAN",
+   "idea": "Add to the catch map",
+   "why_not": "23 long hauls with a 10-inch fish; the grass trawl catches more. 10 in: to 2018 -> 2019-23: 0.48 (0.366 to 0.599), 31 nets; 2019-23 -> to 2018: 0.527 (0.441 to 0.605), 84 nets; odd -> even years: 0.598 (0.49 to 0.674), 62 nets; even -> odd years: 0.632 (0.538 to 0.71), 69 nets. 8 in: to 2018 -> 2019-23: 0.52 (0.464 to 0.573), 132 nets; 2019-23 -> to 2018: 0.52 (0.459 to 0.594), 183 nets; odd -> even years: 0.588 (0.508 to 0.652), 148 nets; even -> odd years: 0.542 (0.488 to 0.598), 186 nets. Looks good only when neighboring years are mixed, fails from one period to the next."
+  },
+  {
+   "fish": "inshore-survey.json, sheepshead, black drum, pompano, gray snapper in PAN",
+   "idea": "Add to the catch map",
+   "why_not": "43, 10, 7 and 3 long hauls. Sheepshead: to 2018 -> 2019-23: too few; 2019-23 -> to 2018: too few; odd -> even years: 0.545 (0.398 to 0.69), 22 nets; even -> odd years: 0.666 (0.384 to 0.809), 24 nets. The rest far too few. The redfish map already there does hold: to 2018 -> 2019-23: too few; 2019-23 -> to 2018: too few; odd -> even years: 0.756 (0.588 to 0.886), 33 nets; even -> odd years: 0.691 (0.535 to 0.777), 40 nets."
+  },
+  {
+   "fish": "wahoo",
+   "idea": "June to August 0.6, November 0.5",
+   "why_not": "Longlines and Panhandle docks lean that way, but held-back docks just miss (+0.062, -0.002 to +0.117) and Alabama docks lean the other way (-0.057). Left as it is."
+  }
+ ]
+}

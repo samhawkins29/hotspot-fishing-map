@@ -70,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Mar-May. PAN: They feed at least partly at night in the spring surf (Horn Island, Mississippi). ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 
 ### Bigger fish
 

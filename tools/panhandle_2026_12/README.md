@@ -72,5 +72,8 @@ In November 2026 yellowfin and blackfin were caught within sight of Pensacola Be
 
 ## Files
 
+The pompano and Spanish mackerel months set here were set again the same day by `tools/destin_science_2026_12`, so `apply.py` here now stops on purpose.
+
+
 `changes.json` every setting with its evidence, `apply.py` puts them in (`--check`, `--undo`), `add_tips.py`, `season_test.py`, `build_cells.py` and
 `catch-cells.json` for the check.

@@ -29,7 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Sep. NE, ECF: Spawning, about 55-155 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
 - Apr. NE, ECF: Survey traps caught them most at 70-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Mar. PAN: Best in Mar: anglers caught them on 19% of boat trips inside 10 miles, against 11% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SW all year; BIGBEND all year; PAN Apr-Feb.
+- Jun-Nov. PAN: Common around the East Pass jetties in Destin through summer and fall, though most were small. At the St. Andrew jetties they showed from April to December. (1968-1971 dive study). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SW all year; BIGBEND all year; PAN Apr-May, Dec-Feb.
 
 ### Spawning
 
