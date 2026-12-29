@@ -15,7 +15,7 @@
 import { CLOSE } from './close-calls.js';
 import { termsLinks } from './fishrules.js';
 import { INLETS, pickedInlet, nearestInlet } from './inlets.js';
-import { loadBite } from './fishguide.js';
+import { loadBite, guideRegion } from './fishguide.js';
 import { placeName } from './ramps.js';
 import { distNM } from './ramps-engine.js';
 import { formatLatLon } from './geo.js';
@@ -364,7 +364,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       <label class="dp-check"><input type="checkbox" data-dp-boat="rangeOn"${b.rangeOn ? ' checked' : ''}> Check my days against my boat's range</label>`;
   }
   function slowHTML(id, s, from, to) {
-    const slow = slowLines(bite, id, regionOf(s), month(), methodOf(id));
+    const slow = slowLines(bite, id, guideRegion(regionOf(s), s?.lon, s?.lat), month(), methodOf(id));
     if (!slow.lines.length) return { html: '<p class="tp-muted"><b>If it\'s slow:</b> no good source found yet for this fish here.</p>', src: [] };
     const mv = moveAfter(slow);
     const mark = mv && from != null && from + mv < to ? ` <b>No bite by ${clock(from + mv)}? Time to move.</b>` : '';

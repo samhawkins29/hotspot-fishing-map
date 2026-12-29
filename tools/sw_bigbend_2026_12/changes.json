@@ -1,0 +1,1077 @@
+{
+ "about": "Every score setting changed for Southwest Florida and the Big Bend, Dec 29, 2026: what it was, what it is and the catches behind it. Made by build_changes.py, put in by apply.py.",
+ "area": {
+  "SW": {
+   "old": [
+    -85.0,
+    25.8,
+    -80.8,
+    28.18
+   ],
+   "new": [
+    -86.6,
+    25.0,
+    -80.8,
+    28.18
+   ]
+  },
+  "exclude": {
+   "name": "Far southeast Gulf, near the Cuba and Mexico lines (never scored; the lines were not checked)",
+   "bbox": [
+    -88.5,
+    23.5,
+    -85.0,
+    25.7
+   ]
+  },
+  "why": "The Southwest box stopped at 85.0 W and 25.8 N, so 4,162 of the 5,209 longline sets west of southwest Florida were in water with no score."
+ },
+ "card_text": {
+  "yellowtail_snapper": {
+   "SW.season": "All year off southwest Florida, though not on most trips. About 1 in 25 offshore trips NOAA interviewed had one, and nearly 1 in 5 of those back in Collier County."
+  },
+  "tripletail": {
+   "SW.season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too."
+  },
+  "bluefish": {
+   "SW.season": "Caught all year here, most in November and December."
+  },
+  "great_barracuda": {
+   "SW.season": "April to December, best in summer and early fall."
+  },
+  "nurse_shark": {
+   "SW.season": "May to November here, best in summer."
+  },
+  "graysby": {
+   "SW.season": "A small grouper boats catch now and then here, all year."
+  },
+  "gray_snapper": {
+   "BIGBEND.season": "All year. Slowest February to April, when boats still catch them on offshore reefs and in the rivers."
+  },
+  "florida_pompano": {
+   "BIGBEND.season": "Now and then all year; spring and fall are best."
+  },
+  "wahoo": {
+   "SW.season": "Far offshore. Longline boats had the most here June to August, and some every month."
+  },
+  "yellowfin_tuna": {
+   "SW.season": "Longline boats had them all year here, most August to December.",
+   "SW.depth": "A very long run: from 1992 to 2005, longline boats had them on about half their sets or more past 2,500 ft, and far fewer closer in."
+  }
+ },
+ "changes": [
+  {
+   "fish": "cobia",
+   "set": "season.SW.0",
+   "old": 0.35,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 7 of 5,022 interviewed trips in 4 years; 37% of the best months' rate."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SW.4",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 74 of 8,889 interviewed trips in 11 years; 84% of the best months' rate."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SW.5",
+   "old": 0.25,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 41 of 9,477 interviewed trips in 10 years; 59% of the best months' rate."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SW.6",
+   "old": 0.25,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 30 of 8,985 interviewed trips in 7 years; 48% of the best months' rate."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SW.7",
+   "old": 0.25,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 43 of 7,409 interviewed trips in 9 years; 58% of the best months' rate."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SW.8",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Sep: 43 of 6,111 interviewed trips in 11 years; 65% of the best months' rate."
+  },
+  {
+   "fish": "tripletail",
+   "set": "season.SW.0",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 7 of 5,022 interviewed trips in 3 years; 51% of the best months' rate."
+  },
+  {
+   "fish": "tripletail",
+   "set": "season.SW.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 28 of 6,683 interviewed trips in 9 years; 37% of the best months' rate."
+  },
+  {
+   "fish": "tripletail",
+   "set": "season.SW.2",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 11 of 8,848 interviewed trips in 5 years; 25% of the best months' rate. Fills the gap between months that show."
+  },
+  {
+   "fish": "tripletail",
+   "set": "season.SW.11",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 56 of 6,705 interviewed trips in 10 years; 82% of the best months' rate."
+  },
+  {
+   "fish": "great_barracuda",
+   "set": "season.SW.3",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 37 of 8,200 interviewed trips in 9 years; 50% of the best months' rate."
+  },
+  {
+   "fish": "great_barracuda",
+   "set": "season.SW.10",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 31 of 7,142 interviewed trips in 8 years; 59% of the best months' rate."
+  },
+  {
+   "fish": "great_barracuda",
+   "set": "season.SW.11",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 25 of 6,705 interviewed trips in 10 years; 36% of the best months' rate."
+  },
+  {
+   "fish": "blacktip_shark",
+   "set": "season.SW.3",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 10 of 8,200 interviewed trips in 6 years; 36% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "tier.SW",
+   "old": "rare",
+   "new": "occasional",
+   "factor": null,
+   "sources": [
+    "mrip"
+   ],
+   "why": "Marked rare, but 651 interviewed trips caught it, 2015-2025."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.0",
+   "old": 0.2,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 35 of 5,022 interviewed trips in 5 years; 98% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.1",
+   "old": 0.2,
+   "new": 0.45,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 57 of 6,683 interviewed trips in 9 years; 82% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.2",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 36 of 8,848 interviewed trips in 6 years; 63% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.3",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 57 of 8,200 interviewed trips in 10 years; 77% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.4",
+   "old": 0.2,
+   "new": 0.45,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 87 of 8,889 interviewed trips in 10 years; 86% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.5",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 82 of 9,477 interviewed trips in 11 years; 67% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.6",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 77 of 8,985 interviewed trips in 10 years; 61% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.7",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 50 of 7,409 interviewed trips in 10 years; 76% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.8",
+   "old": 0.2,
+   "new": 0.45,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Sep: 46 of 6,111 interviewed trips in 11 years; 90% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.9",
+   "old": 0.2,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 21 of 5,627 interviewed trips in 7 years; 95% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.10",
+   "old": 0.2,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 51 of 7,142 interviewed trips in 11 years; 100% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "season.SW.11",
+   "old": 0.2,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 52 of 6,705 interviewed trips in 8 years; 102% of the best months' rate."
+  },
+  {
+   "fish": "yellowtail_snapper",
+   "set": "depth_ft_by_region.SW",
+   "old": null,
+   "new": {
+    "min": 50,
+    "opt_min": 65,
+    "opt_max": 200,
+    "max": 260
+   },
+   "factor": "depth",
+   "sources": [
+    "swbb_snappers"
+   ],
+   "why": "A Tampa Bay captain has them mostly at 120 ft or deeper, and lately as shallow as 60 or 70 ft. The general 33-230 ft put the best spots too close in. Interviews have no depths, so the edges are our estimate."
+  },
+  {
+   "fish": "graysby",
+   "set": "tier.SW",
+   "old": "rare",
+   "new": "occasional",
+   "factor": null,
+   "sources": [
+    "mrip"
+   ],
+   "why": "Marked rare, but 82 interviewed trips caught it, 2015-2025."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.0",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 3 of 5,022 interviewed trips in 3 years; 63% of the best months' rate. Fills the gap between months that show."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.1",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 6 of 6,683 interviewed trips in 5 years; 94% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.2",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 14 of 8,848 interviewed trips in 5 years; 115% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.3",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 9 of 8,200 interviewed trips in 5 years; 91% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.4",
+   "old": 0.15,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 7 of 8,889 interviewed trips in 5 years; 64% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.5",
+   "old": 0.15,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 8 of 9,477 interviewed trips in 5 years; 51% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.6",
+   "old": 0.15,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 10 of 8,985 interviewed trips in 8 years; 46% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.7",
+   "old": 0.15,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 4 of 7,409 interviewed trips in 3 years; 50% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.8",
+   "old": 0.15,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Sep: 5 of 6,111 interviewed trips in 4 years; 59% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.9",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 2 of 5,627 interviewed trips in 1 years; 63% of the best months' rate. Fills the gap between months that show."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.10",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 8 of 7,142 interviewed trips in 3 years; 63% of the best months' rate."
+  },
+  {
+   "fish": "graysby",
+   "set": "season.SW.11",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 6 of 6,705 interviewed trips in 3 years; 60% of the best months' rate."
+  },
+  {
+   "fish": "nurse_shark",
+   "set": "season.SW.4",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 14 of 8,889 interviewed trips in 7 years; 76% of the best months' rate."
+  },
+  {
+   "fish": "nurse_shark",
+   "set": "season.SW.9",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 10 of 5,627 interviewed trips in 4 years; 74% of the best months' rate."
+  },
+  {
+   "fish": "nurse_shark",
+   "set": "season.SW.10",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 5 of 7,142 interviewed trips in 4 years; 47% of the best months' rate."
+  },
+  {
+   "fish": "spanish_mackerel",
+   "set": "season.BIGBEND.0",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 7 of 1,299 interviewed trips in 4 years; 28% of the best months' rate."
+  },
+  {
+   "fish": "spanish_mackerel",
+   "set": "season.BIGBEND.1",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 18 of 1,718 interviewed trips in 8 years; 36% of the best months' rate."
+  },
+  {
+   "fish": "cobia",
+   "set": "season.BIGBEND.2",
+   "old": 0.25,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 5 of 2,129 interviewed trips in 4 years; 31% of the best months' rate."
+  },
+  {
+   "fish": "cobia",
+   "set": "season.BIGBEND.10",
+   "old": 0.25,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 6 of 2,361 interviewed trips in 5 years; 28% of the best months' rate."
+  },
+  {
+   "fish": "crevalle_jack",
+   "set": "season.BIGBEND.2",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 23 of 2,129 interviewed trips in 8 years; 32% of the best months' rate."
+  },
+  {
+   "fish": "tripletail",
+   "set": "season.BIGBEND.10",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 7 of 2,361 interviewed trips in 3 years; 36% of the best months' rate."
+  },
+  {
+   "fish": "little_tunny",
+   "set": "season.BIGBEND.5",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 12 of 4,296 interviewed trips in 7 years; 70% of the best months' rate."
+  },
+  {
+   "fish": "little_tunny",
+   "set": "season.BIGBEND.6",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 5 of 2,151 interviewed trips in 4 years; 83% of the best months' rate."
+  },
+  {
+   "fish": "little_tunny",
+   "set": "season.BIGBEND.7",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 2 of 1,638 interviewed trips in 2 years; 92% of the best months' rate. Fills the gap between months that show."
+  },
+  {
+   "fish": "little_tunny",
+   "set": "season.BIGBEND.8",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Sep: 5 of 1,706 interviewed trips in 3 years; 104% of the best months' rate."
+  },
+  {
+   "fish": "gray_snapper",
+   "set": "season.BIGBEND.1",
+   "old": 0.3,
+   "new": 0.55,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 117 of 1,718 interviewed trips in 11 years; 71% of the best months' rate."
+  },
+  {
+   "fish": "gray_snapper",
+   "set": "season.BIGBEND.2",
+   "old": 0.3,
+   "new": 0.45,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 95 of 2,129 interviewed trips in 11 years; 57% of the best months' rate."
+  },
+  {
+   "fish": "gray_snapper",
+   "set": "season.BIGBEND.3",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 111 of 2,038 interviewed trips in 10 years; 60% of the best months' rate."
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.BIGBEND.0",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 8 of 1,299 interviewed trips in 4 years; 79% of the best months' rate."
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.BIGBEND.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 11 of 1,718 interviewed trips in 6 years; 73% of the best months' rate."
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.BIGBEND.5",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 5 of 4,296 interviewed trips in 5 years; 33% of the best months' rate."
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.BIGBEND.6",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 4 of 2,151 interviewed trips in 4 years; 33% of the best months' rate."
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.BIGBEND.7",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 5 of 1,638 interviewed trips in 4 years; 41% of the best months' rate."
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.BIGBEND.11",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 13 of 1,815 interviewed trips in 5 years; 106% of the best months' rate."
+  },
+  {
+   "fish": "gulf_kingfish",
+   "set": "season.BIGBEND.1",
+   "old": 0.25,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 5 of 1,718 interviewed trips in 4 years; 82% of the best months' rate."
+  },
+  {
+   "fish": "gulf_kingfish",
+   "set": "season.BIGBEND.2",
+   "old": 0.25,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 23 of 2,129 interviewed trips in 3 years; 132% of the best months' rate."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.BIGBEND.2",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 62 of 2,129 interviewed trips in 9 years; 26% of the best months' rate."
+  },
+  {
+   "fish": "pigfish",
+   "set": "season.BIGBEND.11",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 17 of 1,815 interviewed trips in 5 years; 61% of the best months' rate."
+  },
+  {
+   "fish": "silver_perch",
+   "set": "season.BIGBEND.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 14 of 1,718 interviewed trips in 3 years; 111% of the best months' rate."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "tier.SW",
+   "old": "rare",
+   "new": "occasional",
+   "factor": null,
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Marked rare, but on more than half the longline sets past 2,500 ft here. None in the dock interviews: it is a very long run."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.0",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Jan: on 44% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Feb: on 38% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.2",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Mar: on 24% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.3",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Apr: on 39% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.4",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "May: on 45% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.5",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Jun: on 53% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.6",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Jul: on 43% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.7",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Aug: on 73% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.8",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Sep: on 78% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.9",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Oct: on 78% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.10",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Nov: on 82% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.SW.11",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Dec: on 65% of longline sets."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "depth_ft_by_region.SW",
+   "old": null,
+   "new": {
+    "min": 1500,
+    "opt_min": 2500,
+    "opt_max": 11000,
+    "max": 25000
+   },
+   "factor": "depth",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "On 11-29% of sets inside 1,500 ft, 22% in 1,500-2,500, 54% in 2,500-4,000, 50% in 4,000-8,000 and 78% past 8,000 ft."
+  },
+  {
+   "fish": "wahoo",
+   "set": "season.SW.4",
+   "old": 0.35,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "May: on 15% of longline sets, against 7-14% December to April."
+  },
+  {
+   "fish": "wahoo",
+   "set": "season.SW.5",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Jun: on 29% of longline sets, against 7-14% December to April."
+  },
+  {
+   "fish": "wahoo",
+   "set": "season.SW.6",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Jul: on 33% of longline sets, against 7-14% December to April."
+  },
+  {
+   "fish": "wahoo",
+   "set": "season.SW.7",
+   "old": 0.3,
+   "new": 0.5,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Aug: on 33% of longline sets, against 7-14% December to April."
+  },
+  {
+   "fish": "wahoo",
+   "set": "season.SW.8",
+   "old": 0.35,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "why": "Sep: on 23% of longline sets, against 7-14% December to April."
+  },
+  {
+   "fish": "dolphinfish",
+   "set": "season.SW.3",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log",
+    "mrip"
+   ],
+   "why": "Apr: on 19% of longline sets; 74-76% in June and July."
+  },
+  {
+   "fish": "dolphinfish",
+   "set": "season.SW.8",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log",
+    "mrip"
+   ],
+   "why": "Sep: on 25% of longline sets; 74-76% in June and July."
+  }
+ ],
+ "inshore": [
+  {
+   "fish": "tripletail",
+   "region": "SW",
+   "old": null,
+   "new": [
+    0.3,
+    0.3,
+    0.3,
+    0.4,
+    0.4,
+    0.4,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.3
+   ],
+   "why": "Winter fish are off the beach, not up the rivers: December to March on 65 of 3,099 interviewed trips inside 3 miles, against 32 of 20,878 in bays and rivers. Bays keep the winter value they had, so the new months show in the Gulf only."
+  }
+ ]
+}

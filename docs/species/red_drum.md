@@ -29,6 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Sep. BIGBEND: Big schools. A Crystal River captain has seen 150 to 200 together, and throws a weedless gold spoon. ([Sport](https://www.sportfishingmag.com/?p=45285) C)
 - Aug-Sep. NE, ECF: Peak spawning near inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 - Oct-Nov. NE: A captain starts at the inlet and works up the river, following shrimp and mullet. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
 - Aug-Nov. SW: Big schools in the nearshore Gulf between Tampa Bay and Charlotte Harbor. ([FWC](https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/) A)
@@ -43,13 +44,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Jun. ECF: In the northern Indian River Lagoon most big reds stay all year and hold one area from winter to early summer. ([Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
 - Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
-- Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Nov-Dec. PAN: Choctawhatchee Bay in late fall: docks in 7-10 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Sep-Oct. ECF: The mullet run starts around September 1, on a front or storm. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, Sep-Nov. SW: Fall: big snook and reds around the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-- **Still missing:** NE Dec-Jul; ECF Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Sep; PAN Feb-Jul.
+- **Still missing:** NE Dec-Jul; ECF Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Aug; PAN Feb-Jul.
 
 ### Spawning
 
@@ -65,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - In a North Carolina creek, tagged two-year-old fish were found more where there was more food. In the Indian River Lagoon, tagged adults kept to home areas from winter to early summer and moved more in the fall spawning months. ([Bacheler 2008](https://consensus.app/papers/details/w:97264bb9-d7d9-4b46-9859-bdb6e0639b6a/) A; [Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
+- ECF: Most tagged adults stayed in the northern Indian River Lagoon all year. They held to one area from winter to early summer and moved most in fall, when they spawn. ([Reyier 2011](https://link.springer.com/doi/10.1007/s10641-010-9745-3) A)
 - NE: Young reds (10-15 in) in a Georgia marsh came back to the same spot at low tide and spread out on the rising tide by day. ([Dresser 2007](https://consensus.app/papers/details/w:a59c1c59-1628-4507-9a53-ebead46774b5/) A)
 - North Carolina's big reds winter in the ocean, come in through the inlets in spring and summer, and leave in fall. ([Bacheler 2009](https://consensus.app/papers/details/w:c8200ec2-3b86-4d06-87e6-53b81bda808a/) A)
 
@@ -72,6 +74,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- ECF: Mosquito Lagoon: start on the edges of creeks and channels, then move onto the flats as they warm. No bait on a flat, probably no fish. ([Florida](https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726) C)
+- BIGBEND: Around St. Marks: where a small creek runs into deeper water, and points. ([Sport](https://www.sportfishingmag.com/?p=61960) C)
 - Grass edges, oyster bars and dock pilings. Deeper channels in the hottest and coldest months. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - A captain looks for cleaner water over oyster shell, near mullet schools, on the incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Nov-Dec. PAN: Docks in 7-10 ft around the Choctawhatchee bayous. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
@@ -82,7 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rigs: Jig head and soft plastic, Weedless gold spoon, Popping cork rig, Cut bait on the bottom (drum). Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
-- Tip, Oct. SW: Dull a weedless spoon with flat black paint or steel wool. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- Tip, Oct. SW: Dull a weedless spoon with flat black paint or steel wool. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - Tip, Aug-Oct. NE: Three-way rig, 50-lb mono, 6/0 circle, 10-16 oz bank sinker. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
@@ -95,6 +99,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Dec-Feb. ECF: Mosquito Lagoon: when the sun is high, look in 6-12 in of water. After cold nights, fish the edges of deeper water. A 3 in soft shrimp on a 1/16-1/8 oz jighead. ([Capt. Michael Bales](https://www.saltwatersportsman.com/?p=50061) C; [Salt](https://www.saltwatersportsman.com/?p=50061) C)
+- Jan-Feb. ECF: Big ones at Sebastian Inlet: live mullet or pinfish on the outgoing tide. Stay out if the wind is north or east. It can be too dangerous on that tide. ([Capt. Andy Novak](https://www.saltwatersportsman.com/species/fish-species/rip-roaring-reds/) C; [Salt](https://www.saltwatersportsman.com/species/fish-species/rip-roaring-reds/) C)
+- ECF: See fish on the flat? Cast across in front of them, side-to-side or at an angle. A captain uses a 1/4 oz soft shrimp. ([Salt](https://www.saltwatersportsman.com/stalking-redfish-mosquito-lagoon/) C)
+- May-Jun. BIGBEND: Rising water: a soft plastic crab on a 1/4 oz jig, low over grass beside sandy potholes. Topwater for the biggest. ([Capt. Ryan Accursio](https://www.youtube.com/watch?v=ToBJ7y-if8E) C)
 - Oct-May. NE: Live shrimp under a float, drifted with the tide along structure. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
 - Aug. NE: Cut mullet or crab on the incoming tide in August. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - NE: A 1/4 oz weedless spoon cast past a grass point, just fast enough to stay off the bottom. ([Capt. John Eggers](https://www.floridasportsman.com/editorial/redfish-in-jacksonville/401787) C)
@@ -103,6 +111,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr. PAN: 1/2 oz silver or gold spoons in the shallows in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Sep-Nov. NE: Bull reds: three-way rig with a 7/0 circle hook on 60 lb leader, cut mullet or half a blue crab, on heavy tackle. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B)
 - Sep-Oct. PAN: Bull reds: anchor up-current of a bridge on the outgoing tide, with a live croaker on 40-60 lb leader and about 6 oz. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- If it's slow: ECF: Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel. ([Florida](https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726) C)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
 - Tip, Feb-Mar. BIGBEND: Winter: 1/8-oz jig worked in short 5-10 in hops. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
@@ -279,6 +288,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jul 0.8, Aug 0.8; NE Dec 1; PAN Mar 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

@@ -19,7 +19,7 @@ import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate, isoDate }
 import { rulesBlock, rulesFold, keepAt, CHECK_LABEL } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
-import { loadGuide, guideParts, catchLines } from './fishguide.js';
+import { loadGuide, guideParts, guideRegion, catchLines } from './fishguide.js';
 import { fishCardHTML, loadTackle } from './fishcard.js';
 import { moreHTML } from './more.js';
 import { bottomBite } from './bottomtemp.js';
@@ -275,14 +275,14 @@ export async function initHotspots(map, opts = {}) {
   const TAG_RE = /\s*\((?=[^)]*\b(?:verified|sourced|general|lead only|estimate)\b)[^)]*\)/gi;
   const clean = (t) => String(t || '').replace(TAG_RE, '').trim();
   // The fish card's folded parts, by question: how to catch it, season and where to look, what it eats (HTML)
-  function speciesParts(sp, region, month, { cold = false, depth = null } = {}) {
+  function speciesParts(sp, region, month, { cold = false, depth = null, area = region } = {}) {
     const raw = sp.raw, web1 = foodWebHTML(sp.id, region, month, depth);
-    const g = guideParts(guide, sp.id, region, month, { skipWants: !!web1 });
+    const g = guideParts(guide, sp.id, area, month, { skipWants: !!web1 });
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
       .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
     // the graded guide line replaces the older unrated one
-    const old = tech.length && !cold && !catchLines(guide, sp.id, region, month).length
+    const old = tech.length && !cold && !catchLines(guide, sp.id, area, month).length
       ? `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>` : '';
     const rel = raw.release_tip && !guide?.fish[sp.id]?.release ? `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>` : '';
     return {
@@ -385,7 +385,7 @@ export async function initHotspots(map, opts = {}) {
       warn += modNotesHTML(p.notes);
       // the FWC rules box shows open/closed for TODAY; planning another month needs the closed-season calendar
       if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) warn += closedSeasonHTML(r.id, res.region, state.month);
-      const parts = speciesParts(sp, res.region, state.month, { cold, depth: r.depth });
+      const parts = speciesParts(sp, res.region, state.month, { cold, depth: r.depth, area: guideRegion(res.region, lon, lat) });
       const spot = (!p.cold && r.structName && r.structDist < 1 ? `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>` : '')
         + `<p class="hs-small">${esc(CONF_TEXT[String(p.confidence || '').toLowerCase()] || '')}</p>`;
       h += fishCardHTML({ id: r.id, name: p.name, score: p.score, cls: p.cls || 'low', pill: seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1), conf: p.confidence, region: res.region, lon, lat, month: state.month,

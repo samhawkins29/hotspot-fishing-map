@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
+## 2026-12-29
+
+### 1:40 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
 
 - **What, right area:** most water past a few miles fell in no forecast area and borrowed a neighbor's. Now it gets its own: 99% of the water off the Panhandle (was 44%), and all of it off Northeast Florida, the Keys and the Southwest.
 - **What, new areas:** Walton County, west Choctawhatchee Bay, St. Andrew Bay, Perdido Bay and four in the Keys were missing. Past 60 nm the app now reads the National Hurricane Center's offshore forecast, so the deep rigs have their own.
@@ -22,7 +24,26 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice) asked to get the app ready for fishing out of Destin, with everything Jacksonville has. Laying the two side by side showed the forecast gaps, and they turned out to be statewide.
 - **Tested:** on today's real forecasts, water measured every 3 miles; every check in `dev/` this touches; phone, upright and sideways tablet in Chrome. A second Claude that didn't build it compared it with NWS at 420 places and found the gaps above, now fixed. Not tested: a real tablet, a hurricane-season offshore text.
 
-## 2026-12-29
+### 1:25 PM — Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
+
+- **What:** fish cards from New Smyrna to Miami now say how and where to catch bay, beach and reef fish that had little or nothing local: redfish, seatrout, black drum, snook, tarpon, pompano, Spanish mackerel, bonefish, permit, cobia,
+  yellowtail, mutton, lane snapper, jacks and blackfin. 43 lines, plus 5 for when the bite is slow. 61 captain tips from 23 captains were added; 32 pass the trust grade.
+- **No score, season or map color changes.** Miami and Biscayne Bay count as Keys water on the map. We tested whether they should count as Southeast: Miami's catches follow the Keys' months for 16 of 25 fish, so that stays. Miami's card
+  lines show only around Miami, not in Key West or Stuart. The "Look for" line in view now skips lines written for other months.
+- **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida."
+- **Tested:** the fish guide, tips, day planner, food web, rigs, guides, engine and card checks; cards opened in Chrome at phone and sideways tablet size in Biscayne Bay, off Miami, in Mosquito Lagoon and at Key West.
+  Articles were read through a page reader that quotes them, and many are 10 to 20 years old. Not tested on an upright tablet, with large text, on a real device or on the water. Still missing: sheepshead for both areas, and hogfish, flounder and bluefish for the Southeast.
+
+### 1:10 PM — Southwest and Big Bend: hidden months, the deep Gulf, and local captains ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
+
+- **What, on the map:** 20 fish now show in months when anglers here do catch them and the map showed nothing. In the Southwest: yellowtail snapper, graysby, tripletail January to March, bluefish May to September, barracuda, cobia in January, wahoo and mahi at the edges
+  of their season. In the Big Bend: mangrove snapper February to April, pompano, Spanish mackerel in January and February, little tunny in summer and others. Most show as slow, at 0.4 to 0.5.
+  Southwest yellowtail spots sit in 65-200 ft, and winter tripletail shows in the Gulf, not up the rivers.
+- **What, far offshore:** the Southwest area now reaches 86.6 W and 25.0 N, so swordfish, yellowfin tuna, wahoo and marlin water west of Tampa Bay and Naples gets scores. South of 25.7 N and west of 85.0 W stays blank: the Cuba and Mexico lines were not checked.
+- **What, on the cards:** 52 lines and 4 slow-bite lines, from 50 tips by captains who fish these waters (20 new to the app) and from NOAA dock interviews.
+- **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida" and "I want you to check every panhandle fish and every gulf fish".
+- **Tested:** every changed month against NOAA dock interviews 2015-2025, and the deep water against 5,209 longline sets. The scoring checks pass. Not tested: which exact spots are better for the newly shown fish (the interviews have no positions),
+  the deep water against anything newer than 2005, a real phone or tablet, on the water. Method, limits and what stayed hidden: `tools/sw_bigbend_2026_12/README.md`.
 
 ### 1:05 PM — Man overboard: a press is no longer lost when the button moves ([#186](https://github.com/samhawkins29/hotspot-fishing-map/pull/186))
 

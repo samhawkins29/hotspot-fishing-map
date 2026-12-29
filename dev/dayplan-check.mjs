@@ -20,7 +20,7 @@ const bite = json('slow-bite.json'), rules = json('hotspot-rules.json'), tipGrad
 const ok = (m) => console.log('ok  ', m);
 
 // ---- the data file ----
-const ids = new Set(rules.species.map((s) => s.id)), regions = new Set(rules.regions.map((r) => r.id));
+const ids = new Set(rules.species.map((s) => s.id)), regions = new Set([...rules.regions.map((r) => r.id), 'MIAMI']);
 const lines = ['slow', 'general', 'hours', 'day'].flatMap((part) => Object.entries(bite[part]).flatMap(([id, l]) => l.map((e) => ({ part, id, ...e }))));
 for (const l of lines) {
   const at = `${l.part} ${l.id}`;

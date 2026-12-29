@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "generated": "2026-12-24",
+ "generated": "2026-12-29",
  "status": "research draft: paraphrased tips from public sources, not checked against catch data",
  "disclaimer": "Fishing aid only. Not for navigation. Tips are what named captains and anglers have said in public sources, paraphrased. They are expert opinions, not rules; size, bag and season limits come only from data/fish-rules.json.",
  "policy": {
@@ -4201,6 +4201,1164 @@
     "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
    },
    "owner_review": null
+  },
+  {
+   "id": "clay_shidler",
+   "name": "Capt. Clay Shidler",
+   "role": "charter captain",
+   "home_port": "Crystal River, FL",
+   "known_for": [
+    "king_mackerel",
+    "lane_snapper",
+    "yellowtail_snapper"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.sportfishingmag.com/?p=45285"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named by Sport Fishing (2014) and Florida Sportsman (2025).",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "zack_hoffman",
+   "name": "Capt. Zack Hoffman",
+   "role": "charter captain",
+   "home_port": "Crystal River, FL",
+   "known_for": [
+    "red_grouper"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.sportfishingmag.com/?p=45285"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "don_chancey",
+   "name": "Capt. Don Chancey",
+   "role": "inshore guide",
+   "home_port": "Crystal River, FL",
+   "known_for": [
+    "spotted_seatrout",
+    "cobia"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.sportfishingmag.com/?p=45285"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "gt_cox",
+   "name": "Capt. Gary \"G.T.\" Cox",
+   "role": "inshore guide",
+   "home_port": "Crystal River, FL",
+   "known_for": [
+    "red_drum"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.sportfishingmag.com/?p=45285"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "dan_clymer",
+   "name": "Capt. Dan Clymer",
+   "role": "inshore guide",
+   "home_port": "Homosassa / Crystal River, FL",
+   "known_for": [
+    "tarpon"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.sportfishingmag.com/?p=45285"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "brian_smith",
+   "name": "Capt. Brian Smith",
+   "role": "charter captain",
+   "home_port": "Steinhatchee, FL",
+   "known_for": [
+    "king_mackerel"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.gameandfishmag.com/editorial/aa070904a/243903"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Big Bend Charters. Named by Game & Fish (2010) and writes for Coastal Angler (2020).",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "leif_lundquist",
+   "name": "Leif Lundquist",
+   "role": "inshore guide",
+   "home_port": "St. Marks, FL",
+   "known_for": [
+    "southern_flounder",
+    "red_drum"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.sportfishingmag.com/?p=61960"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Viking Coastal Charters, named by Sport Fishing.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "eli_rico",
+   "name": "Capt. Eli Rico",
+   "role": "inshore guide",
+   "home_port": "Tampa, FL",
+   "known_for": [
+    "black_drum"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://floridasportsman.com/editorial/fishing-black-drum/470821"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "ed_walker",
+   "name": "Capt. Ed Walker",
+   "role": "charter captain",
+   "home_port": "Tarpon Springs, FL",
+   "known_for": [
+    "gag"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://floridasportsman.com/editorial/shallow-gag-grouper/511789"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "brandon_branch",
+   "name": "Capt. Brandon Branch",
+   "role": "charter captain",
+   "home_port": "Crystal River, FL",
+   "known_for": [
+    "gag"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=j86RF_EfbvY"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named by Flats Class (2020) and Florida Sportsman (2024).",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "rick_grassett",
+   "name": "Capt. Rick Grassett",
+   "role": "inshore guide",
+   "home_port": "Sarasota, FL",
+   "known_for": [
+    "little_tunny",
+    "tripletail",
+    "spotted_seatrout"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.visitsarasota.com/article/monthly-fishing-reports-sarasota-area"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "brian_turner",
+   "name": "Capt. Brian Turner",
+   "role": "offshore captain",
+   "home_port": "Tampa Bay area, FL",
+   "known_for": [
+    "swordfish"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.marlinmag.com/?p=41628"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "dan_medina",
+   "name": "Capt. Dan Medina",
+   "role": "charter captain",
+   "home_port": "Fort Myers, FL",
+   "known_for": [
+    "lane_snapper",
+    "red_grouper"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://floridasportsman.com/editorial/southwest-offshore-reports/397242"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Writes the southwest offshore report for Florida Sportsman.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "will_mcclure",
+   "name": "Capt. Will McClure",
+   "role": "party boat captain",
+   "home_port": "Madeira Beach, FL",
+   "known_for": [
+    "gray_snapper"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=ro-lf-l2uqQ"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named in Hubbard's Marina's own video.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "dustin_fishncrazy",
+   "name": "Capt. Dustin (FishNCrazy Charters)",
+   "role": "charter captain",
+   "home_port": "Tampa, FL",
+   "known_for": [
+    "hogfish"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=gZR9aGyUtFw"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "First name only in the video; last name not found.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "justin_napior",
+   "name": "Capt. Justin Napior",
+   "role": "inshore guide",
+   "home_port": "Naples, FL",
+   "known_for": [
+    "tripletail",
+    "common_snook"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=cRuliWWiHyU"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Coastal Angler (Feb 2020) names him as owner of Backcountry Culture Fishing in Naples.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "danny_allen",
+   "name": "Capt. Danny Allen",
+   "role": "inshore guide",
+   "home_port": "Cedar Key, FL",
+   "known_for": [
+    "common_snook",
+    "red_drum",
+    "tripletail"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=-M4O_dxpkeo"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "ryan_accursio",
+   "name": "Capt. Ryan Accursio",
+   "role": "inshore guide",
+   "home_port": "Steinhatchee, FL",
+   "known_for": [
+    "red_drum"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=ToBJ7y-if8E"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "chris_seager",
+   "name": "Capt. Chris Seager",
+   "role": "charter captain",
+   "home_port": "Longboat Key, FL",
+   "known_for": [
+    "red_snapper",
+    "scamp"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=DmAkLSRvF6g"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Tight Lines Charters.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "blake_shadley",
+   "name": "Capt. Blake Shadley",
+   "role": "charter captain",
+   "home_port": "Crystal River, FL",
+   "known_for": [
+    "gray_snapper",
+    "yellowtail_snapper"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=fjlfbvrweCU"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as a captain there by the source.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "nathaniel_lemmon",
+   "name": "Capt. Nathaniel Lemmon",
+   "role": "inshore and beach guide",
+   "home_port": "Ponce Inlet and Mosquito Lagoon area, FL",
+   "known_for": [
+    "red_drum",
+    "tarpon"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "daytona_ponce",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "scott_tripp",
+   "name": "Capt. Scott Tripp",
+   "role": "inshore guide",
+   "home_port": "New Smyrna Beach, FL",
+   "known_for": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman. The article ties him to New Smyrna Outfitters, a tackle shop.",
+   "city": "daytona_ponce",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "ed_zyak",
+   "name": "Capt. Ed Zyak",
+   "role": "inshore guide",
+   "home_port": "Jensen Beach, FL",
+   "known_for": [
+    "spotted_seatrout",
+    "florida_pompano"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman. Quoted by three magazines.",
+   "city": "stuart_treasure_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "andy_novak",
+   "name": "Capt. Andy Novak",
+   "role": "captain",
+   "home_port": "Fishes Sebastian Inlet; home port not given",
+   "known_for": [
+    "red_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Salt Water Sportsman article",
+     "url": "https://www.saltwatersportsman.com/species/fish-species/rip-roaring-reds/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Salt Water Sportsman.",
+   "city": "space_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "mark_benson",
+   "name": "Capt. Mark Benson",
+   "role": "flats guide",
+   "home_port": "Fishes Mosquito Lagoon; home port not given",
+   "known_for": [
+    "red_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Salt Water Sportsman article",
+     "url": "https://www.saltwatersportsman.com/stalking-redfish-mosquito-lagoon/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Salt Water Sportsman. Praises one lure brand by name.",
+   "city": "space_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "michael_bales",
+   "name": "Capt. Michael Bales",
+   "role": "inshore guide",
+   "home_port": "New Smyrna Beach and Edgewater area, FL",
+   "known_for": [
+    "red_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Salt Water Sportsman article",
+     "url": "https://www.saltwatersportsman.com/?p=50061"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Salt Water Sportsman.",
+   "city": "daytona_ponce",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "mark_mackenzie",
+   "name": "Capt. Mark MacKenzie",
+   "role": "captain",
+   "home_port": "Sebastian Inlet area, FL",
+   "known_for": [
+    "common_snook",
+    "red_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Sport Fishing article",
+     "url": "https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Sport Fishing.",
+   "city": "space_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "jamie_glasner",
+   "name": "Capt. Jamie Glasner",
+   "role": "inshore and nearshore guide",
+   "home_port": "Space Coast, FL",
+   "known_for": [
+    "black_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/fishing-black-drum/470821"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "space_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "kade_knuutila",
+   "name": "Capt. Kade Knuutila",
+   "role": "inshore guide",
+   "home_port": "Titusville area, FL",
+   "known_for": [
+    "black_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/fishing-black-drum/470821"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "space_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "eric_davis_irl",
+   "name": "Capt. Eric Davis (Indian River Lagoon)",
+   "role": "inshore guide",
+   "home_port": "Indian River Lagoon, FL",
+   "known_for": [
+    "common_snook"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Game & Fish article",
+     "url": "https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Game & Fish. May or may not be the Capt. Eric Davis of Stuart already in this library (eric_davis). Kept apart, and the two are never counted as two voices.",
+   "city": "space_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "jon_lulay",
+   "name": "Capt. Jon Lulay",
+   "role": "inshore guide",
+   "home_port": "Titusville, FL",
+   "known_for": [
+    "red_drum",
+    "spotted_seatrout",
+    "black_drum"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/forecasts-east-central/402092"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "space_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "jonathan_earhart",
+   "name": "Capt. Jonathan Earhart",
+   "role": "charter captain (Chaos Fishing Charters)",
+   "home_port": "Stuart, FL",
+   "known_for": [
+    "florida_pompano",
+    "spanish_mackerel",
+    "cobia"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/forecasts-southeast/402042"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "stuart_treasure_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "alan_sherman",
+   "name": "Capt. Alan Sherman",
+   "role": "charter captain and weekly columnist",
+   "home_port": "Miami, FL",
+   "known_for": [
+    "bonefish",
+    "tarpon",
+    "spotted_seatrout"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "dave_kostyo",
+   "name": "Capt. Dave Kostyo",
+   "role": "tarpon charter captain",
+   "home_port": "Miami, FL",
+   "known_for": [
+    "tarpon"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/night-beat/396061"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman. Quoted on tarpon by two magazines over 15 years.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "bob_lemay",
+   "name": "Capt. Bob LeMay",
+   "role": "inshore guide",
+   "home_port": "Fishes Miami at night; home port not given",
+   "known_for": [
+    "tarpon"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Sport Fishing article",
+     "url": "https://www.sportfishingmag.com/miami-night-tarpon/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Sport Fishing.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "russell_kleppinger",
+   "name": "Capt. Russell Kleppinger",
+   "role": "charter captain",
+   "home_port": "Fishes Miami at night; home port not given",
+   "known_for": [
+    "tarpon"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Sport Fishing article",
+     "url": "https://www.sportfishingmag.com/miami-night-tarpon/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Sport Fishing.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "joe_gonzalez",
+   "name": "Capt. Joe Gonzalez",
+   "role": "flats guide",
+   "home_port": "Miami (Biscayne Bay), FL",
+   "known_for": [
+    "bonefish"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Salt Water Sportsman article",
+     "url": "https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Salt Water Sportsman.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "bob_branham",
+   "name": "Capt. Bob Branham",
+   "role": "flats guide",
+   "home_port": "Miami (Biscayne Bay), FL",
+   "known_for": [
+    "bonefish"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Salt Water Sportsman article",
+     "url": "https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Salt Water Sportsman.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "abie_raymond",
+   "name": "Capt. Abie Raymond",
+   "role": "charter captain",
+   "home_port": "Miami, FL",
+   "known_for": [
+    "mutton_snapper",
+    "spotted_seatrout",
+    "common_snook"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Salt Water Sportsman article",
+     "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Salt Water Sportsman.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "dennis_forgione",
+   "name": "Capt. Dennis Forgione",
+   "role": "charter captain",
+   "home_port": "Miami, FL",
+   "known_for": [
+    "mutton_snapper"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/features_mutton_miami/401582"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "fort_lauderdale_miami",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "ed_kimmen",
+   "name": "Capt. Ed Kimmen",
+   "role": "captain",
+   "home_port": "Boca Raton area, FL",
+   "known_for": [
+    "yellowtail_snapper"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/features_yellowtail/396030"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "palm_beach",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "trent_shapiro",
+   "name": "Capt. Trent Shapiro",
+   "role": "charter captain (Catch of the Day Charters)",
+   "home_port": "Stuart, FL",
+   "known_for": [
+    "lane_snapper"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "Florida Sportsman article",
+     "url": "https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in Florida Sportsman.",
+   "city": "stuart_treasure_coast",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
   }
  ],
  "sources": [
@@ -7953,6 +9111,619 @@
    "date": "2013-04-05",
    "read": "full",
    "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "swbb_sf_crystal_river",
+   "expert_ids": [
+    "clay_shidler",
+    "zack_hoffman",
+    "don_chancey",
+    "gt_cox",
+    "dan_clymer",
+    "william_toney"
+   ],
+   "type": "article",
+   "title": "Florida's Crystal River Offers a Saltwater Fishing Bonanza",
+   "url": "https://www.sportfishingmag.com/?p=45285",
+   "publisher": "Sport Fishing",
+   "date": "2014-02-08",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026. The page spells Clay Shidler's name Shindler; Florida Sportsman spells it Shidler."
+  },
+  {
+   "id": "swbb_fs_snapper_species",
+   "expert_ids": [
+    "dylan_hubbard",
+    "clay_shidler"
+   ],
+   "type": "article",
+   "title": "How to Target Whipper Snappers for Great Offshore Fishing",
+   "url": "https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885",
+   "publisher": "Florida Sportsman",
+   "date": "2025-06-25",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026."
+  },
+  {
+   "id": "swbb_gf_kings_big_bend",
+   "expert_ids": [
+    "brian_smith"
+   ],
+   "type": "article",
+   "title": "Kings of the Big Bend",
+   "url": "https://www.gameandfishmag.com/editorial/aa070904a/243903",
+   "publisher": "Game & Fish",
+   "date": "2010-09-30",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026."
+  },
+  {
+   "id": "swbb_cam_steinhatchee",
+   "expert_ids": [
+    "brian_smith"
+   ],
+   "type": "article",
+   "title": "Steinhatchee Fishing Report (April 2020)",
+   "url": "https://coastalanglermag.com/?p=165191",
+   "publisher": "Coastal Angler",
+   "date": "2020-04-04",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026."
+  },
+  {
+   "id": "swbb_hub_species",
+   "expert_ids": [
+    "dylan_hubbard"
+   ],
+   "type": "article",
+   "title": "Hubbard's Marina Fishing Report 4-19-26",
+   "url": "https://hubbardsmarina.com/?p=21371",
+   "publisher": "Hubbard's Marina",
+   "date": "2026-04-19",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026. His own business site."
+  },
+  {
+   "id": "swbb_sf_st_marks",
+   "expert_ids": [
+    "leif_lundquist"
+   ],
+   "type": "article",
+   "title": "Fishing Guide to Florida's Forgotten Coast",
+   "url": "https://www.sportfishingmag.com/?p=61960",
+   "publisher": "Sport Fishing",
+   "date": "2026-04-27",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026. Only the St. Marks captain's parts are used here."
+  },
+  {
+   "id": "swbb_fs_black_drum",
+   "expert_ids": [
+    "eli_rico"
+   ],
+   "type": "article",
+   "title": "Everything You Need to Know About Fishing for Black Drum",
+   "url": "https://floridasportsman.com/editorial/fishing-black-drum/470821",
+   "publisher": "Florida Sportsman",
+   "date": "2023-03-23",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026."
+  },
+  {
+   "id": "swbb_fs_shallow_gag",
+   "expert_ids": [
+    "ed_walker",
+    "brandon_branch"
+   ],
+   "type": "article",
+   "title": "Bring Down the Thunder to Catch Shallow Gag Grouper",
+   "url": "https://floridasportsman.com/editorial/shallow-gag-grouper/511789",
+   "publisher": "Florida Sportsman",
+   "date": "2024-12-03",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026."
+  },
+  {
+   "id": "swbb_vs_grassett",
+   "expert_ids": [
+    "rick_grassett"
+   ],
+   "type": "article",
+   "title": "Monthly Fishing Reports from Sarasota Area",
+   "url": "https://www.visitsarasota.com/article/monthly-fishing-reports-sarasota-area",
+   "publisher": "Visit Sarasota County",
+   "date": "2026-12-28",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026. His month-by-month table."
+  },
+  {
+   "id": "swbb_mm_steps",
+   "expert_ids": [
+    "brian_turner"
+   ],
+   "type": "article",
+   "title": "Billfishing Along Florida's West Coast",
+   "url": "https://www.marlinmag.com/?p=41628",
+   "publisher": "Marlin",
+   "date": "2016-11-29",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026."
+  },
+  {
+   "id": "swbb_fs_medina",
+   "expert_ids": [
+    "dan_medina"
+   ],
+   "type": "article",
+   "title": "Wreck Fishing (southwest offshore reports)",
+   "url": "https://floridasportsman.com/editorial/southwest-offshore-reports/397242",
+   "publisher": "Florida Sportsman",
+   "date": "2020",
+   "read": "summary",
+   "note": "Read through a page summary, Dec 29, 2026. Reports from 2016 to 2020."
+  },
+  {
+   "id": "swbb_yt_mcclure",
+   "expert_ids": [
+    "will_mcclure"
+   ],
+   "type": "youtube",
+   "title": "How to Catch Big Mangrove Snapper",
+   "url": "https://www.youtube.com/watch?v=ro-lf-l2uqQ",
+   "publisher": "Hubbard's Marina",
+   "date": "2024-12-10",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "swbb_yt_night_snapper",
+   "expert_ids": [
+    "dylan_hubbard"
+   ],
+   "type": "youtube",
+   "title": "Master the 12 Hour Night Snapper Trip",
+   "url": "https://www.youtube.com/watch?v=9ryC8qR8qGs",
+   "publisher": "Hubbard's Marina",
+   "date": "2025-03-20",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute. It also sells the trip. He talks with one of his captains, James."
+  },
+  {
+   "id": "swbb_yt_hub_seminar",
+   "expert_ids": [
+    "dylan_hubbard"
+   ],
+   "type": "youtube",
+   "title": "Near Shore & Offshore Fishing Seminar",
+   "url": "https://www.youtube.com/watch?v=XwSnV40HsgQ",
+   "publisher": "Hubbard's Marina",
+   "date": "2021-10-14",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "swbb_yt_hub_spring",
+   "expert_ids": [
+    "dylan_hubbard"
+   ],
+   "type": "youtube",
+   "title": "Fishing Report 2-20-2026 | Spring Fishing Outlook with Capt. Dylan Hubbard",
+   "url": "https://www.youtube.com/watch?v=nliTGCAaln4",
+   "publisher": "Hubbard's Marina",
+   "date": "2026-02-28",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "swbb_yt_hogfish",
+   "expert_ids": [
+    "dustin_fishncrazy"
+   ],
+   "type": "youtube",
+   "title": "How to Rig for Hogfish | Best Hogfish Rigs & Hog Ball Setup",
+   "url": "https://www.youtube.com/watch?v=gZR9aGyUtFw",
+   "publisher": "FishNCrazy Charters",
+   "date": "2025-09-05",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "swbb_yt_branch",
+   "expert_ids": [
+    "brandon_branch"
+   ],
+   "type": "youtube",
+   "title": "Flats Class - Incredible Shallow Water Grouper Fishing",
+   "url": "https://www.youtube.com/watch?v=j86RF_EfbvY",
+   "publisher": "Flats Class",
+   "date": "2020-07-03",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute. The show has tackle sponsors."
+  },
+  {
+   "id": "swbb_yt_napior",
+   "expert_ids": [
+    "justin_napior"
+   ],
+   "type": "youtube",
+   "title": "Capt. Justin Napior Triple tail tips!!",
+   "url": "https://www.youtube.com/watch?v=cRuliWWiHyU",
+   "publisher": "Capt. Justin Napior",
+   "date": "2018-11-10",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "swbb_yt_allen",
+   "expert_ids": [
+    "mike_anderson",
+    "danny_allen"
+   ],
+   "type": "youtube",
+   "title": "Reel Animals S16:E13 \"Cedar Key\"",
+   "url": "https://www.youtube.com/watch?v=-M4O_dxpkeo",
+   "publisher": "Reel Animals",
+   "date": "2023-02-18",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute. The show has tackle sponsors."
+  },
+  {
+   "id": "swbb_yt_accursio",
+   "expert_ids": [
+    "ryan_accursio"
+   ],
+   "type": "youtube",
+   "title": "Flats Class S19:E7 \"Backwater Reds: Steinhatchee Delivers Big\"",
+   "url": "https://www.youtube.com/watch?v=ToBJ7y-if8E",
+   "publisher": "Flats Class",
+   "date": "2025-06-03",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute. The show has tackle sponsors."
+  },
+  {
+   "id": "swbb_yt_devault",
+   "expert_ids": [
+    "mike_anderson",
+    "greg_devault"
+   ],
+   "type": "youtube",
+   "title": "We Found Florida's MOST UNDERRATED Redfish Fishery!!",
+   "url": "https://www.youtube.com/watch?v=fBE00ZwOey8",
+   "publisher": "Reel Animals",
+   "date": "2026-05-27",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute. Filmed in October."
+  },
+  {
+   "id": "swbb_yt_seager",
+   "expert_ids": [
+    "chris_seager"
+   ],
+   "type": "youtube",
+   "title": "Sportsman's Adventures: \"Sarasota Snappers & Groupers\" Season 14 | Episode 9",
+   "url": "https://www.youtube.com/watch?v=DmAkLSRvF6g",
+   "publisher": "Rick Murphy Fishing",
+   "date": "2016-02-27",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute. A June trip."
+  },
+  {
+   "id": "swbb_yt_shadley",
+   "expert_ids": [
+    "blake_shadley"
+   ],
+   "type": "youtube",
+   "title": "Fishing The Florida Middle Grounds For Mangroves, And Red Snapper (BONUS KINGFISH) With Capt. Blake!",
+   "url": "https://www.youtube.com/watch?v=fjlfbvrweCU",
+   "publisher": "Hang'em High Charters",
+   "date": "2024-08-19",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "swbb_yt_hogsquad_sheep",
+   "expert_ids": [
+    "hog_squad_fishing"
+   ],
+   "type": "youtube",
+   "title": "You Have Been Lied To About Sheepshead Fishing!",
+   "url": "https://www.youtube.com/watch?v=cVUlq_DuSaA",
+   "publisher": "Hog Squad Fishing",
+   "date": "2026-02-27",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 29, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "atl_fs_lagoon",
+   "expert_ids": [
+    "nathaniel_lemmon"
+   ],
+   "type": "article",
+   "title": "Fishing Mosquito Lagoon",
+   "url": "https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726",
+   "publisher": "Florida Sportsman",
+   "date": "2012-08-12",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Larry Kinder. Some of the advice is the writer's telling of what Lemmon does."
+  },
+  {
+   "id": "atl_fs_bigtrout",
+   "expert_ids": [
+    "scott_tripp",
+    "ed_zyak"
+   ],
+   "type": "article",
+   "title": "Fishing for Big Seatrout",
+   "url": "https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289",
+   "publisher": "Florida Sportsman",
+   "date": "2013",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Chris Christian. Zyak's depth and lures are in the writer's words."
+  },
+  {
+   "id": "atl_sws_reds",
+   "expert_ids": [
+    "andy_novak"
+   ],
+   "type": "article",
+   "title": "Rip-Roaring Reds",
+   "url": "https://www.saltwatersportsman.com/species/fish-species/rip-roaring-reds/",
+   "publisher": "Salt Water Sportsman",
+   "date": "2007",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Steve Kantner. The months, depth and rig are the writer's telling of the trip."
+  },
+  {
+   "id": "atl_sws_lagoon",
+   "expert_ids": [
+    "mark_benson"
+   ],
+   "type": "article",
+   "title": "Stalking Mosquito Lagoon Redfish",
+   "url": "https://www.saltwatersportsman.com/stalking-redfish-mosquito-lagoon/",
+   "publisher": "Salt Water Sportsman",
+   "date": "2015",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Dave Lear. He names a lure brand; left out here."
+  },
+  {
+   "id": "atl_sws_bales",
+   "expert_ids": [
+    "michael_bales"
+   ],
+   "type": "article",
+   "title": "Winter fishing report quoting Capt. Michael Bales",
+   "url": "https://www.saltwatersportsman.com/?p=50061",
+   "publisher": "Salt Water Sportsman",
+   "date": null,
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Nick Honachefsky. The page shows no headline or date."
+  },
+  {
+   "id": "atl_sf_sebastian",
+   "expert_ids": [
+    "glyn_austin",
+    "mark_mackenzie"
+   ],
+   "type": "article",
+   "title": "Sebastian Inlet's Inshore Fishing Diversity",
+   "url": "https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/",
+   "publisher": "Sport Fishing",
+   "date": "2017",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Sam Hudson."
+  },
+  {
+   "id": "atl_fs_drum",
+   "expert_ids": [
+    "jamie_glasner",
+    "kade_knuutila"
+   ],
+   "type": "article",
+   "title": "Everything You Need to Know About Fishing for Black Drum",
+   "url": "https://www.floridasportsman.com/editorial/fishing-black-drum/470821",
+   "publisher": "Florida Sportsman",
+   "date": "2023",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Juan Levesque. Lures and places are in the writer's words."
+  },
+  {
+   "id": "atl_gf_snook",
+   "expert_ids": [
+    "eric_davis_irl"
+   ],
+   "type": "article",
+   "title": "Indian River Snook",
+   "url": "https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820",
+   "publisher": "Game & Fish",
+   "date": "2010-09-30",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By John Kumiski."
+  },
+  {
+   "id": "atl_fs_tarponbeach",
+   "expert_ids": [
+    "nathaniel_lemmon"
+   ],
+   "type": "article",
+   "title": "Beach Fishing for Tarpon from the Boat",
+   "url": "https://www.floridasportsman.com/editorial/beach-fishing-for-tarpon/396427",
+   "publisher": "Florida Sportsman",
+   "date": "2011",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Larry Kinder. The 75 F and cold-water lines are the writer's, not credited to Lemmon."
+  },
+  {
+   "id": "atl_fs_ec2026",
+   "expert_ids": [
+    "jon_lulay"
+   ],
+   "type": "article",
+   "title": "East Central Fishing Forecast",
+   "url": "https://www.floridasportsman.com/editorial/forecasts-east-central/402092",
+   "publisher": "Florida Sportsman",
+   "date": "2026-10-19",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. Weekly reports; the page changes. Reports used: Sept 24-28 and Oct 15-19, 2026."
+  },
+  {
+   "id": "atl_fs_se2026",
+   "expert_ids": [
+    "jonathan_earhart"
+   ],
+   "type": "article",
+   "title": "Southeast Fishing Forecast",
+   "url": "https://www.floridasportsman.com/editorial/forecasts-southeast/402042",
+   "publisher": "Florida Sportsman",
+   "date": "2026-10-19",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. Weekly reports; the page changes. Reports used: Jan 16, Feb 12-15, March 13-16, July 13-31, 2026."
+  },
+  {
+   "id": "atl_fs_s2026",
+   "expert_ids": [
+    "alan_sherman"
+   ],
+   "type": "article",
+   "title": "South Florida Fishing Forecast",
+   "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035",
+   "publisher": "Florida Sportsman",
+   "date": "2026-11-22",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. Weekly reports; the page changes. Reports used: May 1 to Aug 9 and Nov 6-22, 2026."
+  },
+  {
+   "id": "atl_sws_pompano",
+   "expert_ids": [
+    "ed_zyak"
+   ],
+   "type": "article",
+   "title": "Pompano Fishing Tips in Florida",
+   "url": "https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/",
+   "publisher": "Salt Water Sportsman",
+   "date": "2015",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Dave Lear."
+  },
+  {
+   "id": "atl_fs_nightbeat",
+   "expert_ids": [
+    "dave_kostyo"
+   ],
+   "type": "article",
+   "title": "Night Beat",
+   "url": "https://www.floridasportsman.com/editorial/night-beat/396061",
+   "publisher": "Florida Sportsman",
+   "date": "2010",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Jeff Weakley."
+  },
+  {
+   "id": "atl_sf_nighttarpon",
+   "expert_ids": [
+    "bob_lemay",
+    "russell_kleppinger"
+   ],
+   "type": "article",
+   "title": "Miami Night Tarpon",
+   "url": "https://www.sportfishingmag.com/miami-night-tarpon/",
+   "publisher": "Sport Fishing",
+   "date": "2013-02-07",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Mike Mazur. Kleppinger's tide and leader are in the writer's words."
+  },
+  {
+   "id": "atl_sws_bonefish",
+   "expert_ids": [
+    "joe_gonzalez",
+    "bob_branham"
+   ],
+   "type": "article",
+   "title": "Fishing for Bonefish in Biscayne Bay",
+   "url": "https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/",
+   "publisher": "Salt Water Sportsman",
+   "date": "2021",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By George Poveromo."
+  },
+  {
+   "id": "atl_sws_biscayne",
+   "expert_ids": [
+    "abie_raymond"
+   ],
+   "type": "article",
+   "title": "The Resurgence of Biscayne Bay",
+   "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/",
+   "publisher": "Salt Water Sportsman",
+   "date": "2023",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By George Poveromo."
+  },
+  {
+   "id": "atl_sf_patchmutton",
+   "expert_ids": [
+    "abie_raymond"
+   ],
+   "type": "article",
+   "title": "How to Catch South Florida Mutton Snapper on Shallow Patch Reefs",
+   "url": "https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/",
+   "publisher": "Sport Fishing",
+   "date": "2021-09-13",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Steve Waters. In one place Raymond says 20 to 60 ft, in another the writer says he looks in 10 to 30 ft."
+  },
+  {
+   "id": "atl_fs_muttonmoon",
+   "expert_ids": [
+    "dennis_forgione"
+   ],
+   "type": "article",
+   "title": "Mutton Moon Over Miami",
+   "url": "https://www.floridasportsman.com/editorial/features_mutton_miami/401582",
+   "publisher": "Florida Sportsman",
+   "date": "2012-07-25",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. The moon and months are the magazine's words, not Forgione's."
+  },
+  {
+   "id": "atl_fs_bocatail",
+   "expert_ids": [
+    "ed_kimmen"
+   ],
+   "type": "article",
+   "title": "Fishing Pressure Light off Boca",
+   "url": "https://www.floridasportsman.com/editorial/features_yellowtail/396030",
+   "publisher": "Florida Sportsman",
+   "date": "2011-05-16",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Steve Plamann. Leader and hook are in the writer's words."
+  },
+  {
+   "id": "atl_sws_cobia",
+   "expert_ids": [
+    "mike_holliday"
+   ],
+   "type": "article",
+   "title": "How to Catch Cobia Off South Florida",
+   "url": "https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/",
+   "publisher": "Salt Water Sportsman",
+   "date": "2014",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. Written by Mike Holliday."
+  },
+  {
+   "id": "atl_fs_whipper",
+   "expert_ids": [
+    "joey_spoerle",
+    "trent_shapiro"
+   ],
+   "type": "article",
+   "title": "How to Target Whipper Snappers for Great Offshore Fishing",
+   "url": "https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885",
+   "publisher": "Florida Sportsman",
+   "date": "2025-06-25",
+   "read": "summary",
+   "note": "Read through a page reader, Dec 29, 2026; the sentences used were found on the page. By Doug Olander."
   }
  ],
  "tips": [
@@ -10318,7 +12089,8 @@
     ],
     "supported_by": [
      "tim_altman_cobia_rays_height",
-     "glyn_austin_cobia_ray_cast"
+     "glyn_austin_cobia_ray_cast",
+     "mike_holliday_atl_cobia_beach_15_30"
     ],
     "contradicted_by": []
    }
@@ -48971,7 +50743,9 @@
    },
    "verification": {
     "science_support": [],
-    "supported_by": [],
+    "supported_by": [
+     "ed_kimmen_atl_yellowtail_20_lb_small_hook"
+    ],
     "contradicted_by": []
    }
   },
@@ -50279,7 +52053,8 @@
     "science_support": [],
     "supported_by": [
      "joel_brandenburg_mutton_fish_the_sand",
-     "td_awgustadawg_mutton_drift_hogfish"
+     "td_awgustadawg_mutton_drift_hogfish",
+     "dennis_forgione_atl_mutton_sand_around_wreck"
     ],
     "contradicted_by": []
    }
@@ -50439,7 +52214,8 @@
     "science_support": [],
     "supported_by": [
      "joel_brandenburg_mutton_long_leader",
-     "td_awgustadawg_mutton_drift_hogfish"
+     "td_awgustadawg_mutton_drift_hogfish",
+     "dennis_forgione_atl_mutton_long_leader"
     ],
     "contradicted_by": []
    }
@@ -51468,7 +53244,9 @@
     "science_support": [],
     "supported_by": [
      "td_boodreaux_stuart_inlet_sardines",
-     "mike_holliday_yt_snook_stack_up_in_stuart_estuary_in_summ"
+     "mike_holliday_yt_snook_stack_up_in_stuart_estuary_in_summ",
+     "abie_raymond_atl_snook_haulover_moving_tide",
+     "alan_sherman_atl_snook_tarpon_docklights"
     ],
     "contradicted_by": []
    }
@@ -52068,7 +53846,8 @@
     "science_support": [],
     "supported_by": [
      "tim_lewis_blackfin_jigs",
-     "johnnyjigstv_yt_slow_pitch_setup_with_30_lb_braid_300_g"
+     "johnnyjigstv_yt_slow_pitch_setup_with_30_lb_braid_300_g",
+     "alan_sherman_atl_blackfin_wreck_vertical_jig"
     ],
     "contradicted_by": []
    }
@@ -62417,6 +64196,4821 @@
    "verification": {
     "science_support": [],
     "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clay_shidler_swbb_kings_spring_fall_30_60_mi",
+   "expert_id": "clay_shidler",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    5,
+    10
+   ],
+   "category": "timing",
+   "summary": "Kings off Crystal River: mid April to May, and October",
+   "claim": "Off Crystal River, kings are best from mid April through May and again in October, when the water is 68-69°F, on ledges and wrecks 30 to 60 miles out.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The app has the same two runs.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clay_shidler_swbb_kings_two_plugs_6_7_mph",
+   "expert_id": "clay_shidler",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    5,
+    10
+   ],
+   "category": "technique",
+   "summary": "Troll two plugs at 6-7 mph, one shallow and one deep",
+   "claim": "To find kings off the Big Bend, troll two big lipped plugs at 6 to 7 mph over ledges and wrecks: one that runs shallow and one that runs deep.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "One floating plug, one deep diver",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clay_shidler_swbb_kings_drift_herring",
+   "expert_id": "clay_shidler",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    5,
+    10
+   ],
+   "category": "bait",
+   "summary": "Chum cut herring every minute, and drift a whole one back",
+   "claim": "Anchored over a ledge, drop a piece of cut herring every minute and drift a whole one back in it, on 8 in of number 5 to 6 wire.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "30 lb mono, 8 in of #5-6 wire",
+    "hook": "5/0 or a treble",
+    "weight": null,
+    "lure_or_bait": "Whole threadfin or herring",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "kevin_lanier_kings_flatline_wire",
+     "kyle_kosiba_kings_chum_heavy",
+     "brian_smith_swbb_kings_anchor_chum_freeline"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brian_smith_swbb_kings_middle_grounds_summer",
+   "expert_id": "brian_smith",
+   "source_ids": [
+    "swbb_gf_kings_big_bend"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Summer kings off Steinhatchee: the Middle Grounds",
+   "claim": "In the heat of summer, kings off Steinhatchee are far out at the Middle Grounds, about 80 miles southwest. They stay there all year.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The article is from 2010, so treat the pattern as sound and the details as dated.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "blake_shadley_swbb_middle_grounds_mix"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brian_smith_swbb_kings_anchor_chum_freeline",
+   "expert_id": "brian_smith",
+   "source_ids": [
+    "swbb_gf_kings_big_bend"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Anchor, hang a chum block, and freeline a bait on wire",
+   "claim": "For kings, anchor on structure, hang a chum block and let a bait drift back in it with no weight, or under a cork. The article shows 3 to 5 ft of number 5 wire and a number 2 treble.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "3-5 ft of #5 wire",
+    "hook": "#2 treble",
+    "weight": "None",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The article is from 2010, so treat the pattern as sound and the details as dated.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "kevin_lanier_kings_flatline_wire",
+     "kyle_kosiba_kings_chum_heavy",
+     "clay_shidler_swbb_kings_drift_herring"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brian_smith_swbb_macks_april_bait_pods",
+   "expert_id": "brian_smith",
+   "source_ids": [
+    "swbb_cam_steinhatchee"
+   ],
+   "species": [
+    "spanish_mackerel",
+    "king_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "location",
+   "summary": "April mackerel follow the bait pods",
+   "claim": "In April off the Big Bend, Spanish and king mackerel follow pods of bait. Find the bait first. Start with 30 lb mono, and add a foot of light wire only if you get cut off.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "30 lb mono, plus 1 ft of #1-2 wire if cut off",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Dock interviews show Spanish mackerel best in April here too.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "randy_keys_yt_tb_kings_find_mackerel"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_kings_trap_lines_fall",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_yt_hub_seminar"
+   ],
+   "species": [
+    "king_mackerel",
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "category": "location",
+   "summary": "From mid October, troll the stone crab trap lines",
+   "claim": "Stone crab traps go in from mid October, and they mark hard bottom and draw fish like chum. Troll along the lines of buoys for kings and Spanish mackerel.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_slow_troll_live"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_kings_72_78",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_yt_hub_seminar"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "category": "timing",
+   "summary": "Gulf kings run when the water is 72-78°F",
+   "claim": "Off Tampa Bay the king run comes when the water is 72 to 78°F, and is best at 73 to 76.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "In line with the app's king mackerel temperatures.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_napior_swbb_tripletail_beach_buoys_idle",
+   "expert_id": "justin_napior",
+   "source_ids": [
+    "swbb_yt_napior"
+   ],
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "category": "location",
+   "summary": "Idle along the crab trap buoys just off the beach",
+   "claim": "In November he idles along crab trap buoys from a quarter mile to a mile off the southwest beaches, looking for tripletail beside each float. Small boats can do it on a calm day.",
+   "quote": null,
+   "timestamp": "7:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "NOAA dock interviews: best October to December in the open Gulf here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_tripletail_crab_traps",
+     "dylan_hubbard_swbb_tripletail_pass_circle_back"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_napior_swbb_tripletail_shrimp_cast_long",
+   "expert_id": "justin_napior",
+   "source_ids": [
+    "swbb_yt_napior"
+   ],
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Shut off, get upwind, and start with long casts",
+   "claim": "See a tripletail? Shut the motor off, get upwind and drift back. Start with long casts, then work closer. Use a live shrimp with no weight on a 1/0 or 2/0 circle hook.",
+   "quote": null,
+   "timestamp": "6:01",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "15 lb",
+    "leader": "20-40 lb",
+    "hook": "1/0-2/0 circle",
+    "weight": null,
+    "lure_or_bait": "Free-lined live shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "travis_tanner_tripletail_tackle",
+     "dave_ferrell_yt_tripletail_put_it_in_its_face"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_tripletail_pass_circle_back",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_yt_hub_seminar"
+   ],
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "category": "boat_handling",
+   "summary": "Pass the buoy, circle back, and coast up",
+   "claim": "When you see a tripletail on a trap buoy, don't stop. Go past, circle back and coast up to it. Cast beyond the buoy and bring a shrimp to the fish under a popping cork with 18 to 24 in of leader.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "18-24 in under a popping cork",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_tripletail_crab_traps",
+     "justin_napior_swbb_tripletail_beach_buoys_idle"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "danny_allen_swbb_tripletail_marker_shrimp",
+   "expert_id": "danny_allen",
+   "source_ids": [
+    "swbb_yt_allen"
+   ],
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Tripletail on a channel marker: a small plastic shrimp",
+   "claim": "Near Cedar Key they took tripletail beside a channel marker on a small brown plastic shrimp with 40 lb leader. Check every marker you pass.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "40 lb",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Small plastic shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "randall_shaw_yt_switch_to_markers_for_tripletail"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "don_chancey_swbb_cobia_anchor_upcurrent_chum",
+   "expert_id": "don_chancey",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "category": "technique",
+   "summary": "Anchor 50-75 ft up-current of the reef, chum, and freeline a pinfish",
+   "claim": "For cobia off Crystal River, anchor 50 to 75 ft up-current of a reef, chum, and let a live pinfish swim with no weight.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "40-50 lb braid",
+    "leader": "3-4 ft of 80 lb",
+    "hook": null,
+    "weight": "None",
+    "lure_or_bait": "Live pinfish",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 3,
+    "max": 100,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "chris_cameron_cobia_tackle_lead"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_branch_swbb_gag_swimbaits_7_10_ft",
+   "expert_id": "brandon_branch",
+   "source_ids": [
+    "swbb_yt_branch"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "category": "depth",
+   "summary": "Gag in 7-10 ft: reel a big swimbait over the rocks",
+   "claim": "Off Crystal River, gag hold on small rock piles in 6 to 20 ft, most of them in 7 to 10. Cast a 6 to 10 in swimbait past the rock and swim it over the top. Bigger baits keep small fish off.",
+   "quote": null,
+   "timestamp": "17:00",
+   "gear": {
+    "rod": "8 ft heavy, 15-30 lb",
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "6-10 in swimbait on a 10/0, 1 oz head",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 6,
+    "max": 20,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dave_ferrell_yt_grouper_shallow_gulf_winter",
+     "william_toney_gag_shallow_september",
+     "ed_walker_swbb_gag_chum_pinfish"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_branch_swbb_gag_move_after_30_casts",
+   "expert_id": "brandon_branch",
+   "source_ids": [
+    "swbb_yt_branch"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "category": "technique",
+   "summary": "No bite in 30-40 casts? Go to the next rock",
+   "claim": "On shallow gag rocks, 30 to 40 casts with no bite means move. When one fish strikes, keep casting: the rest fire up, and they quit when you stop.",
+   "quote": null,
+   "timestamp": "12:05",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_branch_swbb_gag_oct_dec_best",
+   "expert_id": "brandon_branch",
+   "source_ids": [
+    "swbb_yt_branch"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "category": "timing",
+   "summary": "Shallow gag are best from October to December",
+   "claim": "He rates October through December the best time for big gag on the shallow rocks off Crystal River.",
+   "quote": null,
+   "timestamp": "7:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "NOAA dock interviews: November and December were the two best months in the open water here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ed_walker_swbb_gag_chum_pinfish",
+     "clay_shidler_swbb_gag_fall_troll"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ed_walker_swbb_gag_chum_pinfish",
+   "expert_id": "ed_walker",
+   "source_ids": [
+    "swbb_fs_shallow_gag"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "SW",
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "category": "technique",
+   "summary": "Fall and winter gag in 8-30 ft: toss out pinfish, then a live one on a hook",
+   "claim": "From Tarpon Springs to Chassahowitzka in fall and winter, gag are on limestone in 8 to 30 ft, about 15 on average. Stay off the rock. Toss out loose pinfish to bring them up, then cast one on a 9/0 circle hook.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "9/0 circle",
+    "weight": null,
+    "lure_or_bait": "Live pinfish or pigfish",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 8,
+    "max": 30,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dave_ferrell_yt_grouper_shallow_gulf_winter",
+     "brandon_branch_swbb_gag_swimbaits_7_10_ft"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clay_shidler_swbb_gag_fall_troll",
+   "expert_id": "clay_shidler",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11
+   ],
+   "category": "technique",
+   "summary": "Late October and November: troll deep plugs for gag",
+   "claim": "From late October through November off Crystal River, troll deep-diving plugs over the rocks for gag.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Deep-diving plug",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "groupermvp_yt_troll_deep_plugs_5_6_mph_in_50_60_ft",
+     "brandon_branch_swbb_gag_oct_dec_best"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "zack_hoffman_swbb_red_grouper_50_60_bucktail",
+   "expert_id": "zack_hoffman",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "red_grouper"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Crystal River red grouper: 50-60 ft limestone, a bucktail and a big plastic",
+   "claim": "He and Capt. Shidler ran about 34 miles from Crystal River to limestone in 50 to 60 ft for red grouper, and dropped a 3 oz bucktail with a 5.5 in plastic on it.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "50 lb braid",
+    "leader": "4 ft of 60 lb fluorocarbon",
+    "hook": null,
+    "weight": "3 oz bucktail",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 50,
+    "max": 60,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dan_medina_swbb_red_grouper_95_110",
+   "expert_id": "dan_medina",
+   "source_ids": [
+    "swbb_fs_medina"
+   ],
+   "species": [
+    "red_grouper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Red grouper off Fort Myers: from 95-110 ft",
+   "claim": "Out of Fort Myers, his reports have red grouper starting at 95 to 110 ft.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 95,
+    "max": 110,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Reports from 2016 to 2020.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "chris_seager_swbb_snapper_wind_first_ten_seconds",
+   "expert_id": "chris_seager",
+   "source_ids": [
+    "swbb_yt_seager"
+   ],
+   "species": [
+    "red_snapper",
+    "scamp",
+    "gag"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "fight",
+   "summary": "160-200 ft: wind hard for the first 10 seconds",
+   "claim": "Forty to 60 miles west of Sarasota, in 160 to 200 ft, he drops a sardine hooked through the nose on a small circle hook with 10 oz. On the bite, wind hard for the first 10 seconds to get the fish off the bottom.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "50 lb mono",
+    "hook": "Small circle",
+    "weight": "10 oz",
+    "lure_or_bait": "Sardine, through the nose",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 160,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_lanes_60_ft_small_bait",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_hub_species"
+   ],
+   "species": [
+    "lane_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Lane snapper: past 60 ft, small baits",
+   "claim": "Off Tampa Bay, lane snapper start at about 60 ft. Use a live shrimp or a small piece of cut threadfin.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live shrimp or cut threadfin",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dan_medina_swbb_lanes_60_65"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_lanes_big_120_200",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_fs_snapper_species"
+   ],
+   "species": [
+    "lane_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Bigger lane snapper in 120-200 ft",
+   "claim": "For the biggest lane snapper off Tampa Bay, fish 120 to 200 ft with a small chunk of threadfin or a live shrimp.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Small threadfin chunk or live shrimp",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 120,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dan_medina_swbb_lanes_60_65",
+   "expert_id": "dan_medina",
+   "source_ids": [
+    "swbb_fs_medina"
+   ],
+   "species": [
+    "lane_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Fort Myers lane snapper and porgies: 60-65 ft",
+   "claim": "Out of Fort Myers, his lane snapper and porgies came from about 60 to 65 ft, with vermilion mixed in from about 80 to 100.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 60,
+    "max": 100,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dylan_hubbard_swbb_lanes_60_ft_small_bait"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clay_shidler_swbb_lanes_knocker_2oz",
+   "expert_id": "clay_shidler",
+   "source_ids": [
+    "swbb_fs_snapper_species"
+   ],
+   "species": [
+    "lane_snapper"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Crystal River lanes: a 2 oz knocker rig on light braid",
+   "claim": "For lane snapper off Crystal River, use a knocker rig, a 2 oz egg sinker sliding right down to the hook, on 15 lb braid.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "15 lb braid",
+    "leader": null,
+    "hook": null,
+    "weight": "2 oz egg",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clay_shidler_swbb_vermilion_before_daylight",
+   "expert_id": "clay_shidler",
+   "source_ids": [
+    "swbb_fs_snapper_species"
+   ],
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Vermilion: the hour before daylight, two small hooks",
+   "claim": "Off Crystal River, the biggest vermilion snapper bite in the hour before daylight. Use a chicken rig, two small hooks above the sinker.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "Chicken rig, two hooks"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Commercial hook lines did best at night too (already on the card). Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_vermilion_100_ft",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_hub_species"
+   ],
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Vermilion snapper from about 100 ft",
+   "claim": "Off Tampa Bay, vermilion snapper start at about 100 ft. Use small pieces of squid or threadfin.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Cut squid or threadfin",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dan_medina_swbb_lanes_60_65"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_yellowtail_60_70_ft",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_fs_snapper_species"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Yellowtail off Tampa Bay, as shallow as 60-70 ft",
+   "claim": "His boats now often catch yellowtail snapper off Tampa Bay in as little as 60 or 70 ft, as well as farther out.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "New for this coast in the app: dock interviews back it (651 trips).",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "garrett_drogue_winter_offshore_mix"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clay_shidler_swbb_yellowtail_middle_grounds",
+   "expert_id": "clay_shidler",
+   "source_ids": [
+    "swbb_fs_snapper_species"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Yellowtail at the Middle Grounds, 80-100 ft, in summer",
+   "claim": "Yellowtail snapper live on the Middle Grounds, in 80 to 100 ft, and summer is best. Let a shrimp sink free on a light jig head. He skips the chum because of sharks.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "Light jig head",
+    "lure_or_bait": "Shrimp",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 80,
+    "max": 100,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "blake_shadley_swbb_middle_grounds_mix"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "blake_shadley_swbb_middle_grounds_mix",
+   "expert_id": "blake_shadley",
+   "source_ids": [
+    "swbb_yt_shadley"
+   ],
+   "species": [
+    "gray_snapper",
+    "yellowtail_snapper",
+    "vermilion_snapper",
+    "red_porgy"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Middle Grounds in summer: mangroves, yellowtail, vermilion",
+   "claim": "A summer overnight run of 106 miles from Crystal River to the Middle Grounds brought mangrove snapper, yellowtail, vermilion, porgies and a king of about 30 lb.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "clay_shidler_swbb_yellowtail_middle_grounds",
+     "brian_smith_swbb_kings_middle_grounds_summer"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "will_mcclure_swbb_mangrove_live_pinfish_tail",
+   "expert_id": "will_mcclure",
+   "source_ids": [
+    "swbb_yt_mcclure"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Big mangrove snapper: one hook and a small live pinfish",
+   "claim": "For big mangrove snapper, use a 3 to 5 in live pinfish on a single hook and 3.5 to 4 ft of leader. In under about 150 ft with little current, hook it near the tail so it swims down. In deep water or current, hook it through the chin and nose.",
+   "quote": null,
+   "timestamp": "7:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "3.5-4 ft",
+    "hook": "One, no double snell",
+    "weight": null,
+    "lure_or_bait": "3-5 in live pinfish",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_mangrove_night_95_120",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_yt_night_snapper"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "category": "depth",
+   "summary": "Night mangroves: 95-120 ft, light leader, threadfin chunks",
+   "claim": "Their night trips fish 95 to 120 ft, 25 to 35 miles out. Use 30 lb leader, 40 at most, and two 4/0 hooks in a chunk of threadfin with the head, tail and belly cut off. Trimming the belly lets the scent out.",
+   "quote": null,
+   "timestamp": "7:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "30-40 lb fluorocarbon",
+    "hook": "4/0, two snelled",
+    "weight": null,
+    "lure_or_bait": "Trimmed threadfin chunk",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 95,
+    "max": 120,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_stamper_mangrove_night_chum",
+     "alex_applefield_yt_cut_threadfin_herring_with_tail_removed"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dustin_fishncrazy_swbb_hogfish_sand_off_ledge",
+   "expert_id": "dustin_fishncrazy",
+   "source_ids": [
+    "swbb_yt_hogfish"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Hogfish: fish the sand beside the ledge, not the ledge",
+   "claim": "Off Tampa, put the bait on the sand just off the ledge, on the top or bottom side, in 30 to 80 ft. The bite is a soft tap.",
+   "quote": null,
+   "timestamp": "8:00",
+   "gear": null,
+   "depth_ft": {
+    "min": 30,
+    "max": 80,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "william_toney_hogfish_18_25"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dustin_fishncrazy_swbb_hogfish_knocker_beads_shrimp",
+   "expert_id": "dustin_fishncrazy",
+   "source_ids": [
+    "swbb_yt_hogfish"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Hogfish rig: 2 oz knocker with beads, and a shrimp",
+   "claim": "A 2 oz egg sinker and three beads sliding down to a 2/0 or 3/0 circle hook, on about 3 ft of 30 lb fluorocarbon. Frozen shrimp works as well as live.",
+   "quote": null,
+   "timestamp": "4:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "3 ft of 30 lb fluorocarbon",
+    "hook": "2/0-3/0 circle",
+    "weight": "2 oz egg",
+    "lure_or_bait": "Shrimp, live or frozen",
+    "other": "3 beads"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_hogfish_mangroves_deep",
+     "td_lanierspots_sarasota_hog_ball"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_hogfish_until_late_april",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_yt_hub_spring"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "category": "timing",
+   "summary": "Hogfish are bunched up in the cool months, to late April",
+   "claim": "Off Tampa Bay, hogfish are bunched together through the cool months until about late April, then spread out. After a front, try small 1 to 2 ft ledges in 30 to 90 ft.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 30,
+    "max": 90,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "NOAA dock interviews: November to February were the best months in the open Gulf here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "garrett_drogue_winter_offshore_mix"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dan_medina_swbb_aj_wrecks_live_runners",
+   "expert_id": "dan_medina",
+   "source_ids": [
+    "swbb_fs_medina"
+   ],
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Fort Myers amberjack: wrecks from 90 ft, live runners",
+   "claim": "Off Fort Myers, his amberjack came from wrecks in about 90 ft and deeper. Send down a live blue runner or a big tomtate.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live blue runner or tomtate",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mark_hotza_aj_live_hardtails",
+     "jimbo_thomas_yt_aj_big_live_bait"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_swbb_trigger_small_hook_chewy",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "swbb_hub_species"
+   ],
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Triggerfish: small hook, chewy bait",
+   "claim": "For triggerfish off Tampa Bay, drop to a smaller hook and use a chewy strip of bait they can't steal.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "Small circle",
+    "weight": null,
+    "lure_or_bait": "Chewy cut strip, such as squid",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Regulation: Gulf reef fish with natural bait need non-stainless circle hooks (FWC gear rules), so use circles whatever hook the tip names.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "don_chancey_swbb_trout_big_feb_apr",
+   "expert_id": "don_chancey",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    2,
+    3,
+    4
+   ],
+   "category": "depth",
+   "summary": "Big trout from February to April in 2-6 ft",
+   "claim": "Around Crystal River the bigger trout come from February to April in 2 to 6 ft. Fish a 1/4 oz jig 2.5 ft under a cork on 20 lb leader.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "2.5 ft of 20 lb",
+    "hook": null,
+    "weight": "1/4 oz jig head",
+    "lure_or_bait": null,
+    "other": "Cork"
+   },
+   "depth_ft": {
+    "min": 2,
+    "max": 6,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "william_toney_trout_popping_cork"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "gt_cox_swbb_reds_september_schools",
+   "expert_id": "gt_cox",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "timing",
+   "summary": "September redfish schools: weedless gold spoons",
+   "claim": "September is best for redfish around Crystal River, in schools of 150 to 200. Keep moving along the shore and throw a weedless gold spoon.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Weedless gold spoon",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_dull_weedless_spoon"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "leif_lundquist_swbb_reds_creeks_points_mullet",
+   "expert_id": "leif_lundquist",
+   "source_ids": [
+    "swbb_sf_st_marks"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "St. Marks reds: small creeks and points, with a chunk of mullet",
+   "claim": "Around St. Marks, look for redfish where a small creek runs into deeper water, or at a point. If lures aren't working, use a chunk of mullet.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Cut mullet",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "leif_lundquist_swbb_flounder_creek_mouth_minnow",
+   "expert_id": "leif_lundquist",
+   "source_ids": [
+    "swbb_sf_st_marks"
+   ],
+   "species": [
+    "southern_flounder"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Flounder: a live bull minnow on the bottom at creek mouths",
+   "claim": "Around St. Marks, fish a live bull minnow or mud minnow on the bottom at creek mouths, on a high tide or as it turns. Bait comes out with the water.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live bull or mud minnow",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "cockerham_flounder_falling_tide",
+     "gabrielle_barnes_flounder_carolina_rig"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "greg_devault_swbb_reds_off_edge_rock_piles",
+   "expert_id": "greg_devault",
+   "source_ids": [
+    "swbb_yt_devault"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "location",
+   "summary": "Keaton Beach reds: rock piles out from the marsh edge",
+   "claim": "Redfish off Keaton Beach often hold away from the marsh, over rock piles and hard bottom that keep bait. Miss a topwater strike? Cast a jig to the same place within about five seconds.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ryan_accursio_swbb_reds_crab_potholes_rising",
+   "expert_id": "ryan_accursio",
+   "source_ids": [
+    "swbb_yt_accursio"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "bait",
+   "summary": "Steinhatchee reds: a soft crab low over the grass on rising water",
+   "claim": "On rising water at Steinhatchee, a soft plastic crab on a 1/4 oz jig, worked low over grass beside sandy potholes, beat plugs. Topwater drew the biggest reds.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/4 oz jig head",
+    "lure_or_bait": "Soft plastic crab",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_dull_weedless_spoon"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dan_clymer_swbb_tarpon_lead_the_school",
+   "expert_id": "dan_clymer",
+   "source_ids": [
+    "swbb_sf_crystal_river"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "technique",
+   "summary": "May and June tarpon: lead the school, aim for the third fish",
+   "claim": "Homosassa tarpon run in May and June. Cast several feet ahead of a string of fish and aim for the third or fourth, so you don't spook the leaders. Shallower than about 6 ft, pole instead of using the trolling motor.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "30 lb braid",
+    "leader": "6 ft of 80 lb",
+    "hook": "7/0",
+    "weight": null,
+    "lure_or_bait": "10 in soft plastic",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_devault_big_bend_seasons",
+     "rick_murphy_yt_tarpon_8_ft_rod_40_braid"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "eli_rico_swbb_black_drum_bay_bridges",
+   "expert_id": "eli_rico",
+   "source_ids": [
+    "swbb_fs_black_drum"
+   ],
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6,
+    7
+   ],
+   "category": "location",
+   "summary": "Tampa Bay black drum: big bridges, May to July",
+   "claim": "Big black drum are at the Gandy and Howard Frankland bridges from May to July, best in June. Work the down-current side and the shadow line with a dark 3 to 4 in shad tail.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/4-3/8 oz jig head",
+    "lure_or_bait": "Dark 3-4 in shad tail",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The app rates other months as good or better: dock interviews here run highest in winter.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "hog_squad_fishing_swbb_sheepshead_free_fiddler",
+   "expert_id": "hog_squad_fishing",
+   "source_ids": [
+    "swbb_yt_hogsquad_sheep"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "category": "technique",
+   "summary": "Winter sheepshead: a fiddler crab with no weight between pilings",
+   "claim": "In 58°F water in Tampa Bay they let a fiddler crab sink with no weight between dock pilings with oysters on them, and watched the line for a jump.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20 lb braid",
+    "leader": "20-25 lb",
+    "hook": "#1 J hook",
+    "weight": "None",
+    "lure_or_bait": "Fiddler crab",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_fiddler_flip",
+     "dave_sipler_yt_sheepshead_big_fiddlers_big_fish"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "danny_allen_swbb_snook_trough_15_20",
+   "expert_id": "danny_allen",
+   "source_ids": [
+    "swbb_yt_allen"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Cedar Key snook in a 15-20 ft trough: a 1 oz jig on the bottom",
+   "claim": "Near Cedar Key big snook school in a trough 15 to 20 ft deep. Find them with side scan and keep the boat off them, then bounce a 1 oz jig with a 5 in plastic through the school.",
+   "quote": null,
+   "timestamp": "12:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "40 lb",
+    "hook": null,
+    "weight": "1 oz jig head",
+    "lure_or_bait": "5 in soft jerkbait",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 15,
+    "max": 20,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "A new northern fishery: he says mild winters let them stay.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "rick_grassett_swbb_bonito_mar_jun_oct_dec",
+   "expert_id": "rick_grassett",
+   "source_ids": [
+    "swbb_vs_grassett"
+   ],
+   "species": [
+    "little_tunny"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    10,
+    12
+   ],
+   "category": "timing",
+   "summary": "Sarasota bonito (false albacore): March to June, October and December",
+   "claim": "Off the Sarasota beaches, look for false albacore from March to June, in October and in December.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "NOAA dock interviews have them in every month, best August to December.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "rick_grassett_swbb_tripletail_sarasota_months",
+   "expert_id": "rick_grassett",
+   "source_ids": [
+    "swbb_vs_grassett"
+   ],
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    10,
+    12
+   ],
+   "category": "timing",
+   "summary": "Sarasota tripletail: March to June, October and December",
+   "claim": "Off Sarasota, he lists tripletail from March to June, in October and in December.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "NOAA dock interviews agree on fall and early winter; spring was slow there.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_tripletail_crab_traps"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brian_turner_swbb_steps_swords_1200_3000",
+   "expert_id": "brian_turner",
+   "source_ids": [
+    "swbb_mm_steps"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Swordfish at the Steps: 1,200-3,000 ft",
+   "claim": "For swordfish at the Steps, about 120 miles southwest of Tampa Bay, he fishes over bottom 1,200 to 3,000 ft deep.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 1200,
+    "max": 3000,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "The writer's words about how he fishes, not a quote. NOAA longline sets had swordfish over 900-1,800 ft too.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathaniel_lemmon_atl_lagoon_edges_first",
+   "expert_id": "nathaniel_lemmon",
+   "source_ids": [
+    "atl_fs_lagoon"
+   ],
+   "species": [
+    "red_drum",
+    "black_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Mosquito Lagoon",
+   "months": [],
+   "category": "location",
+   "summary": "Lagoon reds: start on the deep edges, then follow them onto the flat",
+   "claim": "He starts near deep water, on the edges of creeks, channels and canals. As the shallows warm, the fish move up onto the flats. When it cools they drop back to the nearest deeper creek, channel or slough.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "FWC also puts them in deeper channels in the coldest months.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "michael_bales_atl_lagoon_winter_sun"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathaniel_lemmon_atl_lagoon_bait_on_flat",
+   "expert_id": "nathaniel_lemmon",
+   "source_ids": [
+    "atl_fs_lagoon"
+   ],
+   "species": [
+    "red_drum",
+    "black_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Mosquito Lagoon",
+   "months": [],
+   "category": "location",
+   "summary": "No bait on the flat? Probably no fish feeding there",
+   "claim": "If he finds no bait on a flat, he doesn't expect fish to be feeding on it.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathaniel_lemmon_atl_lagoon_swimbait_weedless",
+   "expert_id": "nathaniel_lemmon",
+   "source_ids": [
+    "atl_fs_lagoon"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Mosquito Lagoon",
+   "months": [],
+   "category": "rig",
+   "summary": "Lagoon reds: weedless swimbait on a 4/0 or 5/0 hook",
+   "claim": "He rigs swimbaits weedless on a 4/0 or 5/0 hook, or on a 1/16 or 1/8 oz jighead.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "4/0-5/0 weedless",
+    "weight": "1/16-1/8 oz jighead",
+    "lure_or_bait": "Swimbait",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "michael_bales_atl_lagoon_shrimp_jighead"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "michael_bales_atl_lagoon_winter_sun",
+   "expert_id": "michael_bales",
+   "source_ids": [
+    "atl_sws_bales"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "North end of Mosquito Lagoon",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "location",
+   "summary": "Winter reds: very shallow when the sun is high, deeper edges when it's cold",
+   "claim": "In winter, with the sun high, reds tail and school in 6 inches to 1 foot of water. When nights drop into the 40s they hang along the edges of deeper water.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 0.5,
+    "max": 1,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "nathaniel_lemmon_atl_lagoon_edges_first"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "michael_bales_atl_lagoon_shrimp_jighead",
+   "expert_id": "michael_bales",
+   "source_ids": [
+    "atl_sws_bales"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "North end of Mosquito Lagoon",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "bait",
+   "summary": "Winter reds: 3 inch soft shrimp on a light jighead",
+   "claim": "A 3 inch soft plastic shrimp in white on a 1/16 to 1/8 oz jighead with a 3/0 hook.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "3/0",
+    "weight": "1/16-1/8 oz jighead",
+    "lure_or_bait": "3 in soft plastic shrimp, white",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "nathaniel_lemmon_atl_lagoon_swimbait_weedless"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mark_benson_atl_lagoon_cast_across",
+   "expert_id": "mark_benson",
+   "source_ids": [
+    "atl_sws_lagoon"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Mosquito Lagoon",
+   "months": [],
+   "category": "technique",
+   "summary": "Sight-casting reds: cast side-to-side or quartering, not over them",
+   "claim": "The best cast crosses in front of the fish from the side or at an angle. He uses a 1/4 oz soft shrimp in very shallow water.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/4 oz",
+    "lure_or_bait": "Soft plastic shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "andy_novak_atl_sebastian_winter_outgoing",
+   "expert_id": "andy_novak",
+   "source_ids": [
+    "atl_sws_reds"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Sebastian Inlet",
+   "months": [
+    1,
+    2
+   ],
+   "category": "timing",
+   "summary": "Sebastian Inlet's big reds: January and February, outgoing tide",
+   "claim": "January and February are the top months for big redfish at Sebastian Inlet, on an outgoing tide, with live mullet, pinfish or thread herring on a knocker rig. They anchored over rocks in 15 feet, beside the main channel.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live mullet, pinfish or thread herring",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 15,
+    "max": 15,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "andy_novak_atl_sebastian_wind_danger",
+   "expert_id": "andy_novak",
+   "source_ids": [
+    "atl_sws_reds"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Sebastian Inlet",
+   "months": [],
+   "category": "safety",
+   "summary": "Sebastian Inlet: stay out with a north or east wind on the outgoing",
+   "claim": "If the wind is from the north or east, Sebastian Inlet can be too dangerous to fish on an outgoing tide.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "A caution, never a clearance to go.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "glyn_austin_atl_sebastian_spoil_island_snook",
+   "expert_id": "glyn_austin",
+   "source_ids": [
+    "atl_sf_sebastian"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Indian River Lagoon near Sebastian",
+   "months": [],
+   "category": "location",
+   "summary": "Lagoon snook: the deeper water beside spoil islands",
+   "claim": "Around the spoil islands he looks for the deeper water. Big snook lie still in the sandy holes by day.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mark_mackenzie_atl_sebastian_croakers",
+   "expert_id": "mark_mackenzie",
+   "source_ids": [
+    "atl_sf_sebastian"
+   ],
+   "species": [
+    "common_snook",
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Sebastian Inlet",
+   "months": [],
+   "category": "bait",
+   "summary": "Sebastian snook and reds: live croakers",
+   "claim": "He rates croakers above mullet for snook and redfish because they are lively and loud.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live croaker",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Capt. Eric Davis says the same for May snook.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "eric_davis_irl_atl_may_mojarra_croaker"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "eric_davis_irl_atl_outgoing_creek_mouths",
+   "expert_id": "eric_davis_irl",
+   "source_ids": [
+    "atl_gf_snook"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Indian River Lagoon",
+   "months": [
+    4,
+    5
+   ],
+   "category": "location",
+   "summary": "Lagoon snook: creek mouths and culverts with the water running out",
+   "claim": "He looks for snook where there is current: creek and canal mouths and culvert pipes with water running out. He likes the start of the outgoing tide.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "william_toney_snook_creek_mouths",
+     "mike_genoun_yt_snook_inlets_moving_water"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "eric_davis_irl_atl_april_creeks",
+   "expert_id": "eric_davis_irl",
+   "source_ids": [
+    "atl_gf_snook"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Indian River Lagoon creeks",
+   "months": [
+    4
+   ],
+   "category": "timing",
+   "summary": "April is his best month for snook in the creeks",
+   "claim": "April is probably his best month for snook in the creeks off the lagoon, as the water warms.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "eric_davis_irl_atl_may_mojarra_croaker",
+   "expert_id": "eric_davis_irl",
+   "source_ids": [
+    "atl_gf_snook"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Indian River Lagoon",
+   "months": [
+    5
+   ],
+   "category": "bait",
+   "summary": "May snook: mojarras and croakers",
+   "claim": "Mojarras and croakers are what they eat most, above all in May.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live mojarra or croaker",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mark_mackenzie_atl_sebastian_croakers"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "scott_tripp_atl_lagoon_trout_seasons",
+   "expert_id": "scott_tripp",
+   "source_ids": [
+    "atl_fs_bigtrout"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Mosquito Lagoon",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Lagoon trout: grass flats in winter and early spring",
+   "claim": "During winter and early spring the grass flats in the Lagoon are the best bet.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "FWC puts trout in deeper water in the coldest months. The article has him on flats that lie beside deeper water.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "scott_tripp_atl_summer_turtle_mound",
+   "expert_id": "scott_tripp",
+   "source_ids": [
+    "atl_fs_bigtrout"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Turtle Mound north to the SR 44 causeway",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Summer trout: Turtle Mound north to New Smyrna",
+   "claim": "The water from Turtle Mound north to the State Road 44 causeway moves more with the tide and is deeper, so he fishes it in summer.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "FWC also puts trout in deeper water in the hottest months.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html",
+      "note": "FWC guide: seatrout use deeper water in the hottest and coldest months."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "scott_tripp_atl_creek_mouth_drops_oyster",
+   "expert_id": "scott_tripp",
+   "source_ids": [
+    "atl_fs_bigtrout"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "North Mosquito Lagoon",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Trout: sharp drops by a creek mouth, best with oysters",
+   "claim": "He looks for sharp drops in the main channel near a creek mouth, above all where there are oysters, on a falling tide.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jon_lulay_atl_trout_popping_cork",
+   "expert_id": "jon_lulay",
+   "source_ids": [
+    "atl_fs_ec2026"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Mosquito Lagoon and Indian River",
+   "months": [
+    9
+   ],
+   "category": "rig",
+   "summary": "Trout: a shrimp under a popping cork",
+   "claim": "Popping corks with a live shrimp or a soft plastic have been working well (late September 2026).",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live shrimp or soft plastic under a popping cork",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "abie_raymond_atl_trout_cork_shrimp"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jon_lulay_atl_reds_mullet_october",
+   "expert_id": "jon_lulay",
+   "source_ids": [
+    "atl_fs_ec2026"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Mosquito Lagoon and Indian River",
+   "months": [
+    10
+   ],
+   "category": "bait",
+   "summary": "October reds: mullet",
+   "claim": "In mid-October 2026 the reds in Mosquito Lagoon and the Indian River were biting very well, on mullet.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Mullet",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jon_lulay_atl_tarpon_channels_mullet_shrimp",
+   "expert_id": "jon_lulay",
+   "source_ids": [
+    "atl_fs_ec2026"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Lagoon channels near Titusville",
+   "months": [
+    9
+   ],
+   "category": "bait",
+   "summary": "September tarpon roll in the lagoon channels",
+   "claim": "In late September 2026 tarpon were rolling in the channels. Live finger mullet or a jumbo shrimp were the best baits.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live finger mullet or jumbo shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathaniel_lemmon_atl_tarpon_beach_bait_pods",
+   "expert_id": "nathaniel_lemmon",
+   "source_ids": [
+    "atl_fs_tarponbeach"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Beaches off Ponce Inlet",
+   "months": [
+    8,
+    9,
+    10
+   ],
+   "category": "technique",
+   "summary": "Beach tarpon: a soft lob to the edge of the bait pod",
+   "claim": "Off the beach he has anglers lob a live mullet or pogy softly to the edge of a bait pod, on 80 lb fluorocarbon. He prefers a Kahle hook to a big circle.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "2 ft of 80 lb fluorocarbon",
+    "hook": "Kahle",
+    "weight": null,
+    "lure_or_bait": "Live mullet or pogy",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "eggers_tarpon_pogy_float"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jamie_glasner_atl_beach_drum_jan_apr",
+   "expert_id": "jamie_glasner",
+   "source_ids": [
+    "atl_fs_drum"
+   ],
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Space Coast beaches",
+   "months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "category": "timing",
+   "summary": "Big black drum pass along the beach between January and April",
+   "claim": "Schools of big black drum can show up along the beach any time between January and April, so keep a rod ready.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jamie_glasner_atl_drum_bucktail_ahead",
+   "expert_id": "jamie_glasner",
+   "source_ids": [
+    "atl_fs_drum"
+   ],
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Space Coast beaches",
+   "months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "category": "technique",
+   "summary": "Drum school coming? Put a heavy bucktail in front of it",
+   "claim": "He has the angler cast a heavy yellow bucktail in front of the school as it comes. For bait: blue crab, clams or sand fleas.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Heavy yellow bucktail; blue crab, clam or sand fleas",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Crab and sand fleas match what other captains use for big drum.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_stamper_black_drum_crab_thirds",
+     "gabrielle_barnes_beach_drum_baits"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kade_knuutila_atl_titusville_drum_winter",
+   "expert_id": "kade_knuutila",
+   "source_ids": [
+    "atl_fs_drum"
+   ],
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Titusville and Haulover Canal",
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Titusville black drum: flats in January and February, then Haulover Canal",
+   "claim": "He finds black drum on the flats in January and February. In late winter and early spring they favor the Haulover Canal.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "joey_spoerle_atl_canaveral_lanes_deeper_bigger",
+   "expert_id": "joey_spoerle",
+   "source_ids": [
+    "atl_fs_whipper"
+   ],
+   "species": [
+    "lane_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Off Port Canaveral",
+   "months": [],
+   "category": "depth",
+   "summary": "Bigger lane snapper: go past the 70-90 ft reefs",
+   "claim": "Lanes on the 70 to 90 foot reefs run about 9 to 10 inches. On deeper reefs he gets two-pounders regularly.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 70,
+    "max": 90,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "NOAA interviews off this coast also have bigger ones farther out.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "survey",
+      "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+      "note": "NOAA angler interviews, this coast: kept lanes averaged 11.1 in past 3 miles and 8.7 in in bays and rivers."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "trent_shapiro_atl_stuart_lanes_80_ft",
+   "expert_id": "trent_shapiro",
+   "source_ids": [
+    "atl_fs_whipper"
+   ],
+   "species": [
+    "lane_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Stuart",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "depth",
+   "summary": "Stuart lane snapper: out to 80 ft, best in summer",
+   "claim": "Lanes are a big part of his catch out to 80 feet, above all in summer. He likes them for kids.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The article gives only the outer depth, 80 ft.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ed_zyak_atl_trout_big_mid_april_june",
+   "expert_id": "ed_zyak",
+   "source_ids": [
+    "atl_fs_bigtrout"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Indian River Lagoon near Jensen Beach",
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "category": "timing",
+   "summary": "Big trout: mid April to early June, 1 1/2 to 3 ft, topwater",
+   "claim": "His favorite time for big trout is mid April through early June. He looks in 1 1/2 to 3 feet over grass with sandy potholes and casts large topwater plugs.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Large topwater plug",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 1.5,
+    "max": 3,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dave_ferrell_yt_trout_big_ones_early_and_shallow",
+     "jonathan_earhart_atl_trout_2_4_ft"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jonathan_earhart_atl_trout_2_4_ft",
+   "expert_id": "jonathan_earhart",
+   "source_ids": [
+    "atl_fs_se2026"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "North Indian River near Stuart",
+   "months": [
+    7
+   ],
+   "category": "depth",
+   "summary": "July trout: 2 to 4 ft in the Indian River",
+   "claim": "In July 2026 trout fishing was strong along the Indian River north of Stuart in 2 to 4 feet.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 2,
+    "max": 4,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ed_zyak_atl_trout_big_mid_april_june"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ed_zyak_atl_pompano_incoming_clean",
+   "expert_id": "ed_zyak",
+   "source_ids": [
+    "atl_sws_pompano"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Flats near St. Lucie Inlet",
+   "months": [],
+   "category": "timing",
+   "summary": "Pompano on the flats: incoming tide, sun up, clean water",
+   "claim": "He always starts looking on the incoming tide, when the water is cleaner. Bright sun after 10 a.m. and little wind are best. The fish leave deeper water to feed on flats near the inlets.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ed_zyak_atl_pompano_small_shrimp_jig",
+   "expert_id": "ed_zyak",
+   "source_ids": [
+    "atl_sws_pompano"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Flats near St. Lucie Inlet",
+   "months": [],
+   "category": "bait",
+   "summary": "Pompano: a 2 inch soft shrimp that puffs sand",
+   "claim": "A 2 inch soft shrimp on a 1/16 oz jighead, in chartreuse. In knee-deep water it reaches the bottom and puffs up sand when you twitch it.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/16 oz jighead",
+    "lure_or_bait": "2 in soft plastic shrimp, chartreuse",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lighter than the jigs other captains use in deeper water.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jonathan_earhart_atl_pompano_jig_weight",
+   "expert_id": "jonathan_earhart",
+   "source_ids": [
+    "atl_fs_se2026"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Stuart",
+   "months": [
+    1
+   ],
+   "category": "tackle",
+   "summary": "January pompano: 3/8 oz jig shallow, 1/2 oz deeper, sand fleas at anchor",
+   "claim": "A 3/8 oz jig in shallow water and a 1/2 oz jig in deeper water. At anchor, sand fleas on a pompano rig.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "3/8 oz shallow, 1/2 oz deeper",
+    "lure_or_bait": "Pompano jig; sand fleas",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_pompano_jigs_teasers"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jonathan_earhart_atl_peck_lake_mackerel_fast",
+   "expert_id": "jonathan_earhart",
+   "source_ids": [
+    "atl_fs_se2026"
+   ],
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Peck Lake, south of St. Lucie Inlet",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "technique",
+   "summary": "Peck Lake Spanish mackerel: small shiny jig, wind fast",
+   "claim": "In January he casts 3/8 oz glass minnow jigs at Peck Lake and winds fast. In February he says the same of any small shiny lure, on a light 3000-size outfit.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": "3000 size",
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "3/8 oz",
+    "lure_or_bait": "Glass minnow jig or small shiny lure",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_spanish_cero_gulf_hardbottom"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jonathan_earhart_atl_cobia_march_beach",
+   "expert_id": "jonathan_earhart",
+   "source_ids": [
+    "atl_fs_se2026"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Stuart",
+   "months": [
+    3
+   ],
+   "category": "location",
+   "summary": "March cobia: along the beach and on nearshore reefs and wrecks",
+   "claim": "March is a great month to look for cobia along the beach and around nearshore reefs and wrecks.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A tagging study also had more Florida cobia off south Florida in spring.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_holliday_atl_cobia_beach_15_30"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_holliday_atl_cobia_beach_15_30",
+   "expert_id": "mike_holliday",
+   "source_ids": [
+    "atl_sws_cobia"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Southeast Florida beaches",
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Winter cobia: run the beach in 15 to 30 ft, looking for rays",
+   "claim": "On calm days from January to March, run the coast in 15 to 30 feet and look for rays with cobia behind them. They like 68 to 72 F. Keep track of the ray, not the hooked fish, so you can find the rest.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 15,
+    "max": 30,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jonathan_earhart_atl_cobia_march_beach",
+     "josh_jorgensen_cobia_cobia_manta"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ed_kimmen_atl_yellowtail_need_current",
+   "expert_id": "ed_kimmen",
+   "source_ids": [
+    "atl_fs_bocatail"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Boca Raton",
+   "months": [],
+   "category": "timing",
+   "summary": "Yellowtail need current",
+   "claim": "No current? Try something else. With current, chum, then give them 10 to 15 minutes to come up.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ed_kimmen_atl_yellowtail_big_below",
+   "expert_id": "ed_kimmen",
+   "source_ids": [
+    "atl_fs_bocatail"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Boca Raton",
+   "months": [],
+   "category": "depth",
+   "summary": "The bigger yellowtail are underneath",
+   "claim": "They stack by size: small ones on top, bigger ones deeper. Coarse chum brings bigger fish.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Coarse chum",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Divers off this coast also counted bigger yellowtail in deeper water.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "survey",
+      "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida",
+      "note": "NOAA reef divers, southeast Florida: yellowtail averaged 8.9 in at 60-100 ft and 5.1 in at 0-15 ft."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ed_kimmen_atl_yellowtail_20_lb_small_hook",
+   "expert_id": "ed_kimmen",
+   "source_ids": [
+    "atl_fs_bocatail"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Boca Raton",
+   "months": [],
+   "category": "tackle",
+   "summary": "Yellowtail: 20 lb fluorocarbon and a No. 4 hook",
+   "claim": "20 lb fluorocarbon leader tied to a No. 4 J hook.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "20 lb fluorocarbon",
+    "hook": "No. 4 J",
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_yellowtail_15_lb_braid_long_20_lb_fluoro"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_yellowtail_40_100_day_night",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "yellowtail_snapper",
+    "mutton_snapper",
+    "gray_snapper"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Off Miami",
+   "months": [
+    7
+   ],
+   "category": "depth",
+   "summary": "July snappers off Miami: 40 to 100 ft, day and night",
+   "claim": "In late July 2026 yellowtail, mutton and mangrove snappers were biting on the reefs in 40 to 100 feet, day and night.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 40,
+    "max": 100,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_mutton_100_200_may",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Off Miami",
+   "months": [
+    5
+   ],
+   "category": "depth",
+   "summary": "May muttons off Miami: hard bottom and wrecks in 100 to 200 ft",
+   "claim": "In early May 2026 muttons came from hard bottom and artificial reefs in 100 to 200 feet.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 100,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_blackfin_wreck_vertical_jig",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Off Miami",
+   "months": [
+    5
+   ],
+   "category": "technique",
+   "summary": "May blackfin over the deep wrecks: vertical jigs",
+   "claim": "In late May 2026 schools of blackfin held over the deeper artificial reefs. Vertical jigs were the key.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Vertical jig",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_jig_blackfin_whole_column",
+     "tim_lewis_blackfin_jigs"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dennis_forgione_atl_mutton_sand_around_wreck",
+   "expert_id": "dennis_forgione",
+   "source_ids": [
+    "atl_fs_muttonmoon"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Wrecks off Miami",
+   "months": [],
+   "category": "location",
+   "summary": "Muttons sit in the sand around the wreck, not on it",
+   "claim": "They may be up-current or down-current, but always in the sand around the wreck. With less current they scatter more. He dives wrecks to see how they lie.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_mutton_sand_away_from_wreck"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dennis_forgione_atl_mutton_long_leader",
+   "expert_id": "dennis_forgione",
+   "source_ids": [
+    "atl_fs_muttonmoon"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Wrecks off Miami",
+   "months": [],
+   "category": "rig",
+   "summary": "Muttons: leader up to 30 ft, 40-60 lb",
+   "claim": "A mono leader of up to 30 feet, 40 to 60 lb, with a live pilchard hooked so the point faces its tail.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "Up to 30 ft of 40-60 lb mono",
+    "hook": "Short-shank live-bait, about 6/0",
+    "weight": null,
+    "lure_or_bait": "Live pilchard",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_mutton_long_leader_removable_lead"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "abie_raymond_atl_mutton_patch_reefs_fall",
+   "expert_id": "abie_raymond",
+   "source_ids": [
+    "atl_sf_patchmutton"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Cape Florida to north Key Largo",
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "category": "location",
+   "summary": "Fall muttons on the patch reefs, after a cold front",
+   "claim": "From September to November, after a cold front, he checks patch reefs in 10 to 30 feet from Cape Florida to north Key Largo. Hang a chum bag and put out live ballyhoo on 20 lb spinning gear with 4 feet of 30 lb fluorocarbon.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20 lb mono",
+    "leader": "4 ft of 30 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live ballyhoo",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 10,
+    "max": 30,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Shallower than the app's best depth for muttons. Elsewhere in the article he says 20 to 60 ft.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "abie_raymond_atl_snook_haulover_moving_tide",
+   "expert_id": "abie_raymond",
+   "source_ids": [
+    "atl_sws_biscayne"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Haulover Inlet and north Biscayne Bay",
+   "months": [],
+   "category": "timing",
+   "summary": "Haulover snook: moving tide, live shrimp on a 1/4 oz jig",
+   "claim": "Moving tides start the bite at Haulover Inlet. He fishes a live shrimp on a yellow 1/4 oz jig.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/4 oz jig",
+    "lure_or_bait": "Live shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_snook_inlets_moving_water",
+     "alan_sherman_atl_snook_tarpon_docklights"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "abie_raymond_atl_bay_15_lb_leader",
+   "expert_id": "abie_raymond",
+   "source_ids": [
+    "atl_sws_biscayne"
+   ],
+   "species": [
+    "spotted_seatrout",
+    "common_snook"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [],
+   "category": "tackle",
+   "summary": "Clear bay water: 15 lb fluorocarbon",
+   "claim": "In the bay he uses 15 lb fluorocarbon leader, on 10 lb line for trout. Heavier gets fewer bites. Lighter can wear through on snook and tarpon.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "10 lb",
+    "leader": "15 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Much lighter than bridge and inlet snook leaders.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "abie_raymond_atl_trout_cork_shrimp",
+   "expert_id": "abie_raymond",
+   "source_ids": [
+    "atl_sws_biscayne"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "North Biscayne Bay",
+   "months": [],
+   "category": "rig",
+   "summary": "Bay trout: live shrimp 2 ft under a popping cork",
+   "claim": "A live shrimp on a 1/4 oz yellow jighead, 2 feet under a popping cork. Pop it every 5 to 10 seconds.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/4 oz jighead",
+    "lure_or_bait": "Live shrimp under a popping cork",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jon_lulay_atl_trout_popping_cork",
+     "alan_sherman_atl_trout_live_shrimp_fall"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "abie_raymond_atl_big_jacks_fall_winter",
+   "expert_id": "abie_raymond",
+   "source_ids": [
+    "atl_sws_biscayne"
+   ],
+   "species": [
+    "crevalle_jack"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "category": "timing",
+   "summary": "Big jacks in the bay channels, fall and winter",
+   "claim": "In fall and winter they get jacks of 15 to 30 pounds. Look in the channels.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Miami anglers told NOAA interviewers they caught jacks most often from November to January.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_trout_3_6_ft_early_late",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [
+    5
+   ],
+   "category": "depth",
+   "summary": "May bay trout: 3 to 6 ft over grass, early and late",
+   "claim": "In mid May 2026 seatrout bit very well early and late in the day, on soft plastics cast over grass in 3 to 6 feet.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Soft plastics",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 3,
+    "max": 6,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tom_van_horn_big_trout_lowlight"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_trout_live_shrimp_fall",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [
+    11
+   ],
+   "category": "bait",
+   "summary": "November bay trout: edges of the grass, live shrimp",
+   "claim": "In mid November 2026 trout were scattered along the edges of the grass flats, and on top of the deeper flats as it cooled. Large live shrimp and lures that look like shrimp got the bites.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Large live shrimp or a shrimp-like lure",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "abie_raymond_atl_trout_cork_shrimp"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_snook_tarpon_docklights",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "common_snook",
+    "tarpon"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Bay bridges and docks, Miami",
+   "months": [
+    8
+   ],
+   "category": "timing",
+   "summary": "Summer nights: snook and small tarpon at dock lights, outgoing tide",
+   "claim": "In early August 2026 snook and small tarpon bit well at night around dock lights and the shadow lines of the bay bridges, best on the outgoing tide.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_snook_inlets_moving_water",
+     "russell_kleppinger_atl_tarpon_outgoing"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_bonefish_morning_incoming",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "bonefish",
+    "permit"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [
+    6
+   ],
+   "category": "timing",
+   "summary": "Bay bonefish and permit: early morning with the tide coming in",
+   "claim": "An early morning incoming tide brings bonefish, and a few permit, up on the flats (early June 2026).",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The Florida Museum also says bonefish feed on a rising tide.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/",
+      "note": "Florida Museum: bonefish feed on the rising tide, often in water less than a foot deep."
+     }
+    ],
+    "supported_by": [
+     "bob_branham_atl_bonefish_morning_incoming"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_bonefish_shrimp_permit_crab",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "bonefish",
+    "permit"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [
+    5
+   ],
+   "category": "bait",
+   "summary": "Shrimp for bonefish, silver-dollar crabs for permit",
+   "claim": "Carry shrimp for bonefish, and crabs about the size of a silver dollar for permit and tarpon.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live shrimp; silver-dollar size crab",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bob_branham_atl_bonefish_chum",
+     "greg_stamper_permit_crabs_circle"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "alan_sherman_atl_bonefish_anchor_chum_edge",
+   "expert_id": "alan_sherman",
+   "source_ids": [
+    "atl_fs_s2026"
+   ],
+   "species": [
+    "bonefish",
+    "permit"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Ocean-side flats and south Biscayne Bay",
+   "months": [
+    11
+   ],
+   "category": "technique",
+   "summary": "Bonefish: anchor on the edge of the flat and chum with shrimp",
+   "claim": "Anchor on the edge of a flat with good tidal flow and chum with small pieces of shrimp. In November he looks on the ocean-side flats and the inside flats of South Bay.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Pieces of shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bob_branham_atl_bonefish_chum"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bob_branham_atl_bonefish_chum",
+   "expert_id": "bob_branham",
+   "source_ids": [
+    "atl_sws_bonefish"
+   ],
+   "species": [
+    "bonefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [],
+   "category": "technique",
+   "summary": "Bonefish: break up a few shrimp or crabs behind the boat",
+   "claim": "Break up several shrimp or crabs and toss them over one spot behind the boat, then wait for fish to find it.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Broken shrimp or crab",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "alan_sherman_atl_bonefish_anchor_chum_edge"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bob_branham_atl_bonefish_morning_incoming",
+   "expert_id": "bob_branham",
+   "source_ids": [
+    "atl_sws_bonefish"
+   ],
+   "species": [
+    "bonefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [],
+   "category": "timing",
+   "summary": "Pick a day with a morning incoming and an afternoon falling tide",
+   "claim": "He plans for a morning incoming tide and an afternoon falling tide.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/",
+      "note": "Florida Museum: bonefish feed on the rising tide, often in water less than a foot deep."
+     }
+    ],
+    "supported_by": [
+     "alan_sherman_atl_bonefish_morning_incoming"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "joe_gonzalez_atl_bonefish_summer_strip_banks",
+   "expert_id": "joe_gonzalez",
+   "source_ids": [
+    "atl_sws_bonefish"
+   ],
+   "species": [
+    "bonefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Biscayne Bay, Miami",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Summer bonefish: small flats and strip banks with good flow",
+   "claim": "In summer he looks on smaller flats and strip banks with good tidal flow, where the water is cooler.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dave_kostyo_atl_tarpon_full_dark",
+   "expert_id": "dave_kostyo",
+   "source_ids": [
+    "atl_fs_nightbeat"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Miami inlets and bridges",
+   "months": [],
+   "category": "timing",
+   "summary": "Miami tarpon: wait for full dark",
+   "claim": "In clear water it is hard to get a bite until full dark. Then they turn on.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The writer of another article also found them at night in bridge shadows with him.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bob_lemay_atl_tarpon_shrimp_lights"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dave_kostyo_atl_tarpon_15_20_minutes",
+   "expert_id": "dave_kostyo",
+   "source_ids": [
+    "atl_fs_nightbeat"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Miami inlets",
+   "months": [],
+   "category": "technique",
+   "summary": "Tarpon: 15 to 20 minutes, then move",
+   "claim": "At one spot, if it doesn't happen in the first 15 or 20 minutes, he says it won't. Move.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dave_kostyo_atl_tarpon_beach_drift",
+   "expert_id": "dave_kostyo",
+   "source_ids": [
+    "atl_fs_nightbeat"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Beach near Miami's inlets",
+   "months": [],
+   "category": "technique",
+   "summary": "Beach tarpon: drift 15 to 20 ft slowly",
+   "claim": "Drift in 15 to 20 feet and look for ledges the tarpon may follow. He adds a sea anchor to slow the drift to about 0.6 to 1.2 knots.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 15,
+    "max": 20,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's depth and season for this fish and area.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dave_kostyo_atl_tarpon_bridge_shrimp",
+   "expert_id": "dave_kostyo",
+   "source_ids": [
+    "atl_fs_nightbeat"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Miami bridges",
+   "months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "category": "bait",
+   "summary": "January to April: shrimp at the bridges",
+   "claim": "Shrimp are the top bait around the bridges, above all during the shrimp runs, mostly January through April.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A tagging study found south Florida catches lowest from November to February, so winter is a bridge and inlet fishery, not the main run.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bob_lemay_atl_tarpon_shrimp_lights"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bob_lemay_atl_tarpon_shrimp_lights",
+   "expert_id": "bob_lemay",
+   "source_ids": [
+    "atl_sf_nighttarpon"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Miami bridges",
+   "months": [],
+   "category": "technique",
+   "summary": "Shrimp ride high in the water by lit bridges at night",
+   "claim": "As shrimp near a bridge at night they rise toward the street lights.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dave_kostyo_atl_tarpon_bridge_shrimp"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "russell_kleppinger_atl_tarpon_outgoing",
+   "expert_id": "russell_kleppinger",
+   "source_ids": [
+    "atl_sf_nighttarpon"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": "Miami inlets",
+   "months": [],
+   "category": "timing",
+   "summary": "Big tarpon: outgoing tide, in the slower water beside the current",
+   "claim": "He prefers the outgoing tide. The big fish lie back in the lighter currents of open water. Leader: 10 to 12 feet of 60 lb fluorocarbon.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "10-12 ft of 60 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "alan_sherman_atl_snook_tarpon_docklights"
+    ],
     "contradicted_by": []
    }
   }
