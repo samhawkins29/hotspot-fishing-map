@@ -58,7 +58,7 @@ A Cloudflare Worker with a D1 database, chosen Dec 28 with the "prepare to sell"
 ### Turning it on
 
 1. Samuel: a [Cloudflare account](https://dash.cloudflare.com/sign-up) on the free plan, with an email the business can keep and two-step sign-in.
-2. Samuel: Cloudflare > My Profile > API Tokens > Create Token > **Edit Cloudflare Workers** template, and add **Account > D1 > Edit**.
+2. Samuel: Cloudflare > My Profile > API Tokens > Create Token > **Edit Cloudflare Workers** template, and add **Account > D1 > Edit**. Zone Resources: "All zones from an account", so the same token covers the app's own address later.
 3. Samuel: GitHub > this repo > Settings > Secrets and variables > Actions, three secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `REPORTS_READ_KEY` (a long random password, 24 characters or more, also kept somewhere safe).
 4. Merge the server, then run **Actions > Set up or update the trip report server**. The log ends with the address, `https://hotspot-reports.<name>.workers.dev`.
 5. A second pull request puts that address in `js/reports-url.js`. Test on a real phone with `dev/tripshare-check.mjs` passing, then merge.
