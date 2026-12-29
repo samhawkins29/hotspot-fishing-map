@@ -7411,6 +7411,48 @@
    "read": "yes",
    "area": "southeast"
   },
+  "pan_hotspots_dec17": {
+   "title": "Hot Spots Charters, Pensacola: fishing report, December 2017",
+   "url": "https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_hotspots_dec15": {
+   "title": "Hot Spots Charters, Pensacola: fishing report, December 2015",
+   "url": "https://hotspotscharters.com/2015/12/03/hot-spots-report-pensacola-fishing-charters-december-2015/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ol_lionfish_derby": {
+   "title": "Outdoor Life: lionfish divers at the Emerald Coast Open, Destin",
+   "url": "https://www.outdoorlife.com/conservation/photos-lionfish-divers/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_lionfish_rec": {
+   "title": "FWC: recreational lionfish harvest",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/lionfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ifas_mullet_escambia": {
+   "title": "UF/IFAS Extension Escambia County: The Magnificent Mullet (2019)",
+   "url": "https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_mullet_rod": {
+   "title": "Florida Sportsman: mullet fishing (2015)",
+   "url": "https://www.floridasportsman.com/editorial/mullet-fishing/401913",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
   "williamsgrove2017": {
    "title": "Williams-Grove & Szedlmayer 2017. Depth preferences and three-dimensional movements of red snapper on an artificial reef in the northern Gulf of Mexico. Fisheries Research (Auburn University)",
    "url": "https://sedarweb.org/documents/sedar-74-rd08-depth-preferences-and-three-dimensional-movements-of-red-snapper-lutjanus-campechanus-on-an-artificial-reef-in-the-northern-gulf-of-mexico",

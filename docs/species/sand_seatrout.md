@@ -29,12 +29,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Feb, Dec. NE: Best in Feb and Dec: anglers caught them on 4% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Dec. PAN: Best now: bay anglers got them on 12% of trips, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jan-Jul. PAN: Slower now: private boats in Panhandle bays got them on 2% of trips, against 7% in November and December. (2015-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Mar. TX: In Galveston Bay, white trout seem to leave the upper bay in December for the lower bay and Gulf, and come back in March. (Only 16 tag returns, 1968-70). ([Study](https://consensus.app/papers/details/w:19b79c9b-69f7-4f19-9b12-1d4d1ea718ea/) A)
 - Mar-Apr, Aug-Sep. AL, MS, LA, TX: Spawning peaks in March-April and again in August-September. It starts well offshore and moves in, mostly to 23 to 49 ft and the lower bays. ([Ditty 1991](https://consensus.app/papers/details/w:6a5cf3fe-7621-486e-89fa-7cda6de08392/) B)
 - May-Nov. AL: Alabama anglers have caught them best from May to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Nov. MS: Mississippi anglers have caught them best from June to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Nov. LA: Louisiana anglers have caught them best from June to November (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year; PAN Jan-Jul.
+- Tip, Nov. PAN: White trout at the Pensacola Bay Bridge when the Gulf is too rough. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year.
 
 ### Spawning
 
@@ -57,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Sandy bottom along the Gulf coast. It is uncommon on the Atlantic side. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/sand-seatrout/) A)
+- Nov-Feb. PAN: The Pensacola Bay Bridge and Garcon Point Bridge. Go along with the sounder until you mark a tight school. If they run small, move. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Hot Spots Charters](https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/) C)
 - TX: Texas trawl surveys caught the most white trout in bays with their own pass to the Gulf. Offshore, catches fell as the water got deeper. ([McDonald 2009](https://consensus.app/papers/details/w:e993e1bf-24fe-4124-a6ab-cea66f63ea37/) A)
 - Oct-Nov. LA, TX, MS: Louisiana has the most: 64% of fall trawls had them, against 40% off Texas. Depth hardly matters, 50 to 62% from close in out past 240 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 - Jun-Aug. LA, TX: Fish the edge of the dead zone. Fish and shrimp pushed out of it bunch up on both the beach side and the deep side, often within about a mile. ([Northern 2012](https://www.ngi.msstate.edu/gulf-hypoxia/workshops/2012/products/HypoxiaWorkshopReassessmentofAction5.pdf) B)
@@ -73,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Nov-Feb. PAN: Near the bottom, day or night: shrimp, small strips of cut bait, or a grub on a jighead. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Hot Spots Charters](https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/) C; [Hot Spots Charters](https://hotspotscharters.com/2015/12/03/hot-spots-report-pensacola-fishing-charters-december-2015/) C)
 
 ### Best light, tide and moon
 

@@ -25,6 +25,7 @@
         {"months": [9, 10], "regions": ["NE"], "text": "A captain rates these good trigger months.", "src": ["tip:brian_middleton_summer_snapper_fall_triggers"]},
         {"months": [4, 5, 8, 9], "regions": ["NE", "ECF"], "text": "Reefs of about 60-160 ft. Survey traps caught them on about 1 set in 5 there, half as often deeper.", "src": ["serfs"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef is better: survey divers saw one of 11 in or more on 16-20% of dives past 60 ft and 3% inside 20 ft.", "src": ["ncrmp"]},
+        {"months": [9, 10, 11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "Still here: charters past 10 miles caught them on 72% of trips September to April, against 51% in summer. Fish let go count too. Few boats were asked in midwinter. (2015-2025)", "src": ["mrip"]},
         {"months": [6, 7], "regions": ["AL"], "text": "Nesting: in June and July on northern Gulf artificial reefs, divers saw males guard nests with up to five females and chase other fish away.", "src": ["gu_simmons2012"]},
         {"months": [6, 7, 8], "regions": ["TX"], "text": "Off south Texas they spawn June to August, peaking in July.", "src": ["lee2019trigger"]}
       ],
@@ -434,6 +435,7 @@
         {"months": [9], "regions": ["NE", "ECF"], "text": "The best survey month: 34% of trap sets caught them.", "src": ["serfs"]},
         {"months": [4, 5], "regions": ["NE", "ECF"], "text": "From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper.", "src": ["serfs"]},
         {"months": [9], "regions": ["NE"], "text": "Best in Sep: anglers caught them on 35% of boat trips past 3 miles, against 19% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10, 11, 12, 1, 2, 3, 4, 5], "regions": ["PAN"], "text": "Still here: charters past 10 miles caught them on 77% of trips September to May, against 64% in summer. Fish let go count too. Few boats were asked in midwinter. (2015-2025)", "src": ["mrip"]},
         {"months": [9, 10, 11], "regions": ["AL"], "text": "On Alabama's artificial reefs, divers counted more vermilion in fall, and more in 85-135 ft than closer in.", "src": ["jaxionharm2018"]},
         {"months": [4, 5, 6, 7, 8, 9], "regions": ["AL", "MS"], "text": "They spawn from April through September in the north-central Gulf.", "src": ["moncrief2018"]}
       ],
@@ -1373,6 +1375,11 @@
       ],
       "why": [
         {"regions": ["NE"], "text": "Off North Carolina they were thickest at 125-150 ft, the deepest the divers went, and only where winter bottom water averaged about 60°F or more.", "src": ["whitfield2014"]}
+      ],
+      "catch": [
+        {"text": "Bring a spear, not a rod. FWC says they are rarely caught on hook and line, and that a spear or hand net works best.", "src": ["fwc_lionfish_rec"]},
+        {"regions": ["PAN"], "text": "Look under ledges and in holes with a bright light, then spear it, as divers at the Destin derby do. It lets the spear come within a couple of inches. Put it straight in a container.", "src": ["ol_lionfish_derby"]},
+        {"text": "The spines sting. FWC says to soak the wound in hot, not scalding, water for 30 to 90 minutes and see a doctor if you need one.", "src": ["fwc_lionfish_rec"]}
       ]
     },
     "wahoo": {
@@ -3439,13 +3446,15 @@
         {"text": "Algae and tiny bits off the bottom.", "src": ["fwc_mullet"]}
       ],
       "look": [
-        {"text": "Young ones run far up tidal creeks. Grown fish leave in big schools to spawn.", "src": ["fwc_mullet"]}
+        {"text": "Young ones run far up tidal creeks. Grown fish leave in big schools to spawn.", "src": ["fwc_mullet"]},
+        {"regions": ["PAN"], "text": "Swirls and gliding schools over grass beds, in bayous, marsh creeks and the Intracoastal around Pensacola.", "src": ["ifas_mullet_escambia"]}
       ],
       "year": [
         {"months": [9, 10, 11, 12, 1, 2], "regions": ["SW"], "text": "Spawning season. Most are landed in late fall and winter.", "src": ["fwc_mullet2005"]},
         {"months": [10, 11], "regions": ["ECF"], "text": "The fall mullet run is on, a captain says.", "src": ["tip:jim_ross_yt_fall_mullet_run_means_lots_of_bait_optio"]},
         {"months": [1, 2, 3], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
         {"months": [9, 10, 11, 12], "regions": ["ECF"], "text": "Mullet leave the Indian River Lagoon for the ocean from September to December to spawn.", "src": ["myers2020"]},
+        {"months": [10, 11, 12], "regions": ["PAN"], "text": "The main spawning months. They school up and leave the bays for the open Gulf.", "src": ["ifas_mullet_escambia"]},
         {"months": [10, 11, 12, 1, 2, 3], "regions": ["LA"], "text": "Northern Gulf mullet spawn from October to February or March. Grown fish leave the bays for the Gulf in fall and winter.", "src": ["ldwf_mullet1998"]},
         {"months": [11], "regions": ["TX"], "text": "The fall run shows in November: mullet were in 87% of Sabine Lake nets, up from about 32% in spring, and in 84 to 92% in Matagorda and Aransas bays.", "src": ["tpwd_gillnet"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["MS"], "text": "Mississippi anglers have caught them best from May to November (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]}
@@ -3458,6 +3467,9 @@
       ],
       "when": [
         {"text": "Mullet feed by day, most around 11 am, and little or not at all at night.", "src": ["collins1981"]}
+      ],
+      "catch": [
+        {"text": "On a rod: several tiny baited hooks (No. 2) under a very small cork, with pellet feed as chum. Keep the drag loose.", "src": ["fs_mullet_rod"]}
       ]
     },
     "bonnethead": {
@@ -3533,6 +3545,7 @@
       ],
       "look": [
         {"text": "Sandy bottom along the Gulf coast. It is uncommon on the Atlantic side.", "src": ["fwcp_sand_seatrout"]},
+        {"months": [11, 12, 1, 2], "regions": ["PAN"], "text": "The Pensacola Bay Bridge and Garcon Point Bridge. Go along with the sounder until you mark a tight school. If they run small, move.", "src": ["pan_gdo_nov13", "pan_hotspots_dec17"]},
         {"regions": ["TX"], "text": "Texas trawl surveys caught the most white trout in bays with their own pass to the Gulf. Offshore, catches fell as the water got deeper.", "src": ["mcdonald2009"]},
         {"months": [10, 11], "regions": ["LA", "TX", "MS"], "text": "Louisiana has the most: 64% of fall trawls had them, against 40% off Texas. Depth hardly matters, 50 to 62% from close in out past 240 ft.", "src": ["gu_seamap_trawl"]},
         {"months": [6, 7, 8], "regions": ["LA", "TX"], "text": "Fish the edge of the dead zone. Fish and shrimp pushed out of it bunch up on both the beach side and the deep side, often within about a mile.", "src": ["ngi_hypoxia2012"]}
@@ -3549,11 +3562,15 @@
       "year": [
         {"months": [2, 12], "regions": ["NE"], "text": "Best in Feb and Dec: anglers caught them on 4% of trips in bays and rivers, against 2% the rest of the year.", "src": ["mrip"]},
         {"months": [8, 9, 10, 11, 12], "regions": ["PAN"], "text": "Best now: bay anglers got them on 12% of trips, against 6% the rest of the year.", "src": ["pan_mrip"]},
+        {"months": [1, 2, 3, 4, 5, 6, 7], "regions": ["PAN"], "text": "Slower now: private boats in Panhandle bays got them on 2% of trips, against 7% in November and December. (2015-2025)", "src": ["mrip"]},
         {"months": [12, 1, 2, 3], "regions": ["TX"], "text": "In Galveston Bay, white trout seem to leave the upper bay in December for the lower bay and Gulf, and come back in March. (Only 16 tag returns, 1968-70)", "src": ["benefield1969"]},
         {"months": [3, 4, 8, 9], "regions": ["AL", "MS", "LA", "TX"], "text": "Spawning peaks in March-April and again in August-September. It starts well offshore and moves in, mostly to 23 to 49 ft and the lower bays.", "src": ["ditty1991"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["AL"], "text": "Alabama anglers have caught them best from May to November (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
         {"months": [6, 7, 8, 9, 10, 11], "regions": ["MS"], "text": "Mississippi anglers have caught them best from June to November (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
         {"months": [6, 7, 8, 9, 10, 11], "regions": ["LA"], "text": "Louisiana anglers have caught them best from June to November (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]}
+      ],
+      "catch": [
+        {"months": [11, 12, 1, 2], "regions": ["PAN"], "text": "Near the bottom, day or night: shrimp, small strips of cut bait, or a grub on a jighead.", "src": ["pan_gdo_nov13", "pan_hotspots_dec17", "pan_hotspots_dec15"]}
       ],
       "when": [
         {"months": [10, 11], "regions": ["AL", "MS", "LA", "TX"], "text": "In fall, night matters in deep water: past 120 ft trawls had sand trout on 73% of night tows and 44% of day tows. Inside 60 ft it made no difference.", "src": ["gu_seamap_trawl"]},
@@ -3677,7 +3694,8 @@
       "year": [
         {"months": [3, 4], "text": "Most spawning is now, at dusk.", "src": ["ifas_fa160"]},
         {"months": [5, 6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
-        {"months": [8, 9, 10], "regions": ["NE"], "text": "Best in Aug-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
+        {"months": [8, 9, 10], "regions": ["NE"], "text": "Best in Aug-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [10, 11, 12], "regions": ["PAN"], "text": "Best now in the bays: 2% of trips caught one, about twice the rate of March to August. (2015-2025)", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -3923,6 +3941,7 @@
     "fs_destin_slam": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/destin-billfish-slam/399941", "grade": "C"},
     "fs_gulf_marlin": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033", "grade": "C"},
     "fs_hogfish": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597", "grade": "C"},
+    "fs_mullet_rod": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/mullet-fishing/401913", "grade": "C"},
     "fs_out_panhandle": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121", "grade": "C"},
     "fs_right_blues": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520", "grade": "C"},
     "fs_sail_circle": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793", "grade": "C"},
@@ -3954,6 +3973,7 @@
     "fwc_irl_nets": {"label": "Lagoon net hauls 1997-2017", "url": "https://doi.org/10.17882/70325", "grade": "A"},
     "fwc_keys_guide": {"label": "FWC", "url": "https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html", "grade": "A"},
     "fwc_knobbedporgy": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/", "grade": "A"},
+    "fwc_lionfish_rec": {"label": "FWC", "url": "https://myfwc.com/fishing/saltwater/recreational/lionfish/", "grade": "A"},
     "fwc_mullet": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/", "grade": "A"},
     "fwc_mullet2005": {"label": "FWC", "url": "https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf", "grade": "A"},
     "fwc_nkingfish": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish", "grade": "A"},
@@ -4104,6 +4124,7 @@
     "iccatwah2021": {"label": "Travassos 2021", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf", "grade": "B"},
     "iccatwhm2013": {"label": "Hoolihan 2013", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf", "grade": "B"},
     "ifas_fa160": {"label": "Cassiano 2018", "url": "https://ask.ifas.ufl.edu/publication/FA160/pdf", "grade": "B"},
+    "ifas_mullet_escambia": {"label": "UF 2019", "url": "https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet", "grade": "B"},
     "itb_ne_wahoo": {"label": "InTheBite", "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/", "grade": "C"},
     "jackson2018": {"label": "Jackson 2018", "url": "https://coastal.msstate.edu/sites/coastal.msstate.edu/files/files/drymon/20.pdf", "grade": "A"},
     "jaxionharm2015": {"label": "Jaxion-Harm 2015", "url": "https://sedarweb.org/documents/sedar-74-rd04-depth-and-artificial-reef-type-effects-on-size-and-distribution-of-red-snapper-in-the-northern-gulf-of-mexico", "grade": "A"},
@@ -4222,6 +4243,7 @@
     "nps_drto_nurse": {"label": "National Park Service", "url": "https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm", "grade": "A"},
     "obs_ross_mullet": {"label": "Orlando 2026", "url": "https://www.youtube.com/watch?v=A-ecT76kMeM", "grade": "C"},
     "oe_pulley2014": {"label": "NOAA", "url": "https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html", "grade": "A"},
+    "ol_lionfish_derby": {"label": "Outdoor Life", "url": "https://www.outdoorlife.com/conservation/photos-lionfish-divers/", "grade": "C"},
     "orbesen2008": {"label": "Orbesen 2008", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf", "grade": "A"},
     "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
     "osowski2023": {"label": "Osowski 2023", "url": "https://consensus.app/papers/details/w:b43e61e3-0024-446a-90cb-af69000194ed/", "grade": "A"},
@@ -4281,6 +4303,8 @@
     "pan_gdo_trigger": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/triggerfish/", "grade": "C"},
     "pan_gdo_wahoo": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/", "grade": "C"},
     "pan_gf_cobia": {"label": "Game & Fish", "url": "https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038", "grade": "C"},
+    "pan_hotspots_dec15": {"label": "Hot Spots Charters", "url": "https://hotspotscharters.com/2015/12/03/hot-spots-report-pensacola-fishing-charters-december-2015/", "grade": "C"},
+    "pan_hotspots_dec17": {"label": "Hot Spots Charters", "url": "https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/", "grade": "C"},
     "pan_itb_tales": {"label": "InTheBite", "url": "https://inthebite.com/2025/07/tales-from-the-gulf-fishing-captains/", "grade": "C"},
     "pan_marlin_destin": {"label": "Marlin", "url": "https://www.marlinmag.com/destin-offshore-fishing/", "grade": "C"},
     "pan_mrip": {"label": "Angler survey 2015-2025", "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads", "grade": "A"},
