@@ -123,6 +123,9 @@ and captions are blocked from the build environment (captcha). Rules for credit,
 **Destin (2026-12-29).** 59 pages, mostly Great Days Outdoors, Florida Sportsman and captains' own reports. Which ones, and what was left out:
 [2026-12-29-destin.md](expert-tips-research/2026-12-29-destin.md).
 
+**Alabama to Texas (2026-12-29).** 53 pages: Great Days Outdoors, Louisiana Sportsman, Mississippi Sportsman, Texas Saltwater Fishing Magazine, Salt Water Sportsman, Sport Fishing, InTheBite. The list:
+[2026-12-29-gulf-states.md](expert-tips-research/2026-12-29-gulf-states.md).
+
 ## Forum, club and store tips
 
 `data/community-tips.json` holds paraphrased tips from fishing clubs (JOSFC newsletters, West Palm Beach Fishing Club),
