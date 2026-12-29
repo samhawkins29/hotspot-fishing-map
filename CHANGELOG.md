@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Planned trips keep up with the day ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+### pending merge — Planned trips keep up with the day ([#212](https://github.com/samhawkins29/hotspot-fishing-map/pull/212))
 
 - **What:** open the app and every trip you planned for the coming week is looked at again: the forecast and Go / Think twice / Stay in call, fishing rules, the newest water and your spots and fish. If something changed, one line on the map says so
   ("Your trip Sat, Jan 2: Think twice now, was Go"). My day lists what changed since you last looked, until you tap Got it.
