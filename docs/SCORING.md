@@ -52,7 +52,8 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
   use areas) close every fish all year; checked by `node dev/closed-areas-check.mjs`). Reefs and wrecks inside an area
   that closes a fish that month are not structure candidates for it, so they never lift nearby water or get a ring.
   Offshore fish with min depth ≥ 60 ft need the shallowest depth within ~0.5 nm to be at least min + 10 ft (wahoo
-  never scores shallower than 110 ft); reef fish that live on walls (`slope.target` set or `ledge` preferred) need
+  never scores shallower than 110 ft). Sailfish in the Keys and southeast need it only at the spot itself (`near_shallow_ok`, Dec 2026):
+  the steep reef edge was blank, and 45% of tagged Keys sailfish were there ([catch tests](../tools/catch_tests_2026_12/README.md)); reef fish that live on walls (`slope.target` set or `ledge` preferred) need
   only 0.85 × min, so the wall itself isn't cut off.
 - **Source ratings**: each term's weight is then multiplied by 0.5 to 1 by how good its source is
   ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)).
@@ -125,8 +126,8 @@ catches the scores had not seen: 57 reef fish and areas, survey catches before 2
 | 90 and up | x1.63 (30% of visits) | x1.81 (53% of visits) |
 
 **What this does not do:** it does not rank spots better. Rank match was 0.663 before and is 0.660 now. The number is more honest, the order is about
-the same. Eight in ten of the 90+ test visits are divers' counts in the Keys and southeast. **Not tested:** trolled fish
-and sharks, because no catches by exact spot exist for them. Inshore fish got their own test later (Inshore catches, below). About 25 fish, such as yellowfin, white marlin and scamp, can't reach "very good" in their best month
+the same. Eight in ten of the 90+ test visits are divers' counts in the Keys and southeast. **Not tested here:** trolled fish and
+sharks. Inshore fish got their own test later (Inshore catches, below). Kingfish, sailfish and marlin were tested later on tagged fish ([catch tests](../tools/catch_tests_2026_12/README.md)); wahoo, mahi and tuna still can't be. About 25 fish, such as yellowfin, white marlin and scamp, can't reach "very good" in their best month
 until better sources or catches back their values.
 
 ## Which spot goes first
@@ -384,8 +385,9 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Natural bottom off Panama City: no free map found, and scores there are a coin flip against headboat stops.
 - Validation against real catch data: done for reef fish off NE and east-central Florida (April-September) and in the Keys.
   Gulf side only coarsely, against camera counts per 10-minute square. Swordfish and yellowfin off Canaveral are checked against longline sets, sailfish and marlin against observer sets ([SWORDFISH.md](SWORDFISH.md),
-  [yellowfin](../dev/yellowfin-catch-check.mjs), [billfish](../tools/billfish_2026_12/README.md)). Where in an area to go is not tested for winter, gag, amberjack, the other trolled fish or six inshore fish (Inshore catches, above). Red snapper spots off east Florida
-  still rank no better than a coin flip by depth; something other than depth has to separate them.
+  [yellowfin](../dev/yellowfin-catch-check.mjs), [billfish](../tools/billfish_2026_12/README.md)). Kingfish and billfish are checked against tagged fish by exact spot,
+  and every offshore fish has a line on what is tested in [FISH.md](../tools/catch_tests_2026_12/FISH.md). Where in an area to go is not tested for winter, wahoo, mahi, tuna or six inshore fish (Inshore catches, above). Red snapper spots off east Florida
+  rank little better than a coin flip by depth; the survey catches separate them.
 
 ### Dec 21 follow-up (independent back-check of PR 75)
 

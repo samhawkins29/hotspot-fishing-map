@@ -69,7 +69,8 @@
     "sf_winter_sails",
     "mm_david_sails",
     "fs_fathom_sails",
-    "fs_sail_north"
+    "fs_sail_north",
+    "iccat_tags"
    ],
    "slope": [
     "sf_winter_sails",
@@ -88,7 +89,8 @@
     "richardson2009",
     "jolley1977",
     "fs_sail_north",
-    "fs_out_panhandle"
+    "fs_out_panhandle",
+    "mrip"
    ],
    "spawning": [
     "richardson2009",
@@ -234,6 +236,9 @@
    ],
    "forage": [
     "iccat_skj"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "bluefin_tuna": {
@@ -301,7 +306,8 @@
   },
   "cero": {
    "depth": [
-    "flmnh_cero"
+    "flmnh_cero",
+    "rvc_keys"
    ],
    "season": [
     "flmnh_cero",
@@ -332,7 +338,9 @@
     "perkinson2018",
     "perkinson2019",
     "friess2021",
-    "mrip"
+    "mrip",
+    "sedar28_dw22",
+    "cobia_acoustic"
    ],
    "structure": [
     "perkinson2018"
@@ -346,7 +354,9 @@
   },
   "bluefish": {
    "sst": [
-    "asmfc_bluefish"
+    "asmfc_bluefish",
+    "gulfspan",
+    "mrip"
    ],
    "season": [
     "stormer2018",
@@ -445,7 +455,8 @@
    ],
    "depth": [
     "kajiura_sicb",
-    "kajiura2016"
+    "kajiura2016",
+    "nrda_longline"
    ],
    "season": [
     "kajiura_sicb",
@@ -545,13 +556,17 @@
    ],
    "depth": [
     "ncrmp",
-    "bacheler2016"
+    "bacheler2016",
+    "noaa_dismap",
+    "sedar51_cams"
    ],
    "season": [
     "trotter2025",
     "hare2012",
     "morley2021",
-    "mrip"
+    "mrip",
+    "disl_reef",
+    "uf_rov"
    ],
    "structure": [
     "bacheler2016",
@@ -571,7 +586,8 @@
    "depth": [
     "ncrmp",
     "gcoos_mutton",
-    "heidmann2024"
+    "heidmann2024",
+    "sefis2023"
    ],
    "season": [
     "gcoos_mutton",
@@ -656,7 +672,9 @@
   "red_grouper": {
    "depth": [
     "wall2014",
-    "collins2017"
+    "collins2017",
+    "nrda_longline",
+    "noaa_dismap"
    ],
    "season": [
     "wall2014",
@@ -781,7 +799,10 @@
     "ncrmp",
     "serfs",
     "gsmfc_gtf",
-    "fwc_triggerfish"
+    "fwc_triggerfish",
+    "noaa_dismap",
+    "uf_rov",
+    "disl_reef"
    ],
    "structure": [
     "gsmfc_gtf",
@@ -894,6 +915,9 @@
    ],
    "forage": [
     "noaa_bluelinetile"
+   ],
+   "season": [
+    "nrda_longline"
    ]
   },
   "snowy_grouper": {
@@ -1303,7 +1327,11 @@
     "drymon2010"
    ],
    "depth": [
-    "drymon2010"
+    "drymon2010",
+    "nrda_longline"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "bonnethead": {
@@ -1593,7 +1621,9 @@
    ],
    "season": [
     "flmnh_nurse",
-    "nps_drto_nurse"
+    "nps_drto_nurse",
+    "nrda_longline",
+    "mrip"
    ],
    "structure": [
     "flmnh_nurse"
@@ -1746,6 +1776,9 @@
    ],
    "spawning": [
     "waltz1982"
+   ],
+   "season": [
+    "mrip"
    ]
   }
  }

@@ -17,7 +17,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 90-600 ft, found in 60-1500 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Marlin](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Florida](https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982) C; [Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- The app: best in 90-600 ft, found in 60-1500 ft; KEYS best in 90-600 ft, found in 60-1500 ft; SE best in 90-600 ft, found in 60-1500 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Marlin](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Florida](https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982) C; [Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ### Water temperature
 
@@ -216,6 +216,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Offshore blue water (zones: offshore, nearshore) |
 | Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 60 / 90-600 / 1500 (soft max: deep water tapers); confidence medium |
+| Depth in KEYS | 60 / 90-600 / 1500 |
+| Depth in SE | 60 / 90-600 / 1500 |
 | Water temp °F (min / best / max) | 69.8 / 76.1-84.2 / 89.6; cold kill -; confidence medium |
 | Weights | sst 0.3, front 0.35, chl 0.1, depth 0.1, slope 0.1, struct 0.05 |
 | Structure | prefers coral_reef, ledge; reach 3 nm |
@@ -239,14 +241,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 |
-| ECF | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 |
+| ECF | 0.9 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 |
 | SE | 1 | 1 | 1 | 1 | 0.8 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 1 | 1 |
-| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.6 | 0.6 | 0.4 | 0.4 | 0.9 | 0.9 |
+| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.9 | 0.9 |
 | SW | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
 
-NE: peak none; shown 9/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 8/12 months; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: peak none; shown 7/12 months.
+NE: peak none; shown 9/12 months; ECF: peak Jan, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 0, front 1.0, chlorophyll 0, slope 0.65.
 
@@ -257,7 +259,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Best along the edge in about 90-600 ft. Captains fish 90-250 ft; past 300 ft, observed longline sets had them more often in the shallower water.
 - **structure:** Often bites along the outer reef edge, so a nearby reef or ledge adds a little.
-- **season:** Best along the reef edge off southeast and east-central Florida and the Keys in winter and early spring. Off northeast Florida, June to December. In the Panhandle, spring to fall.
+- **season:** Best along the reef edge off southeast Florida and the Keys in winter and early spring, and off east-central Florida November to January. Off northeast Florida, June to December. In the Panhandle, spring to fall.
 - **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
 
 **Forage:**
@@ -289,6 +291,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only). weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'struct': 0.05} -> {'sst': 0.3, 'front': 0.25, 'chl': 0.2, 'depth': 0.1, 'slope': 0.1, 'struct': 0.05}; depth {'min': 60, 'opt_min': 90, 'opt_max': 300, 'max': 3000} -> {'min': 60, 'opt_min': 90, 'opt_max': 400, 'max': 1500, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.9 to 0.7, Mar 0.9 to 0.7, Apr 0.9 to 0.7; KEYS months: Jul 0.6 to 0.4, Aug 0.6 to 0.4, Oct 0.4 to 0.5; KEYS: steep reef edge no longer hidden; SE: steep reef edge no longer hidden. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

@@ -319,7 +319,7 @@ export async function initHotspots(map, opts = {}) {
     const seen = (id) => (near?.visits >= REEF_MIN_VISITS ? (near.fish[id] || 0) / near.visits : 0);
     const rows = res.results.filter((r) => r.score >= C.minScore).sort((a, b) => seen(b.id) - seen(a.id) || b.fine - a.fine).slice(0, REEF_FISH);
     if (!rows.length) return '';
-    const trap = near?.area.kind === 'trap', camera = near?.area.kind === 'camera', today = month === new Date().getMonth() + 1;
+    const trap = near?.area.kind === 'trapcam', camera = near?.area.kind === 'camera', today = month === new Date().getMonth() + 1;
     // the published season dates, plus the closed-season calendar
     const ruleTag = (id) => {
       const k = keepAt(id, { region, lon, lat }, false, isoDate(cardDate(month)));
@@ -328,16 +328,16 @@ export async function initHotspots(map, opts = {}) {
       return k === 'check' && today ? ` <span class="hs-closed">${CHECK_LABEL}</span>` : '';
     };
     let h = '<ul class="hs-reef-list">' + rows.map((r) => {
-      const count = seen(r.id) ? ` <span class="hs-conf">${trap ? 'caught on' : 'seen on'} ${near.fish[r.id]} of ${near.visits} survey ${trap ? 'trap sets' : camera ? 'camera drops' : 'dives'}</span>` : '';
+      const count = seen(r.id) ? ` <span class="hs-conf">${trap ? 'caught or seen on' : 'seen on'} ${near.fish[r.id]} of ${near.visits} survey ${trap ? 'trap sets' : camera ? 'camera drops' : 'dives'}</span>` : '';
       return `<li><strong>${esc(C.byId[r.id].common)}</strong>${ruleTag(r.id)}${count}<br>Bait: ${esc(baitsNow(web, r.id, region, month, depth || r.depth).join('; ') || 'no data for this depth')}</li>`;
     }).join('') + '</ul>';
-    if (seen(REEF_BAIT)) h += `<p><strong>Food living on this reef:</strong> tomtates, a small grunt that grouper and snapper eat, ${trap ? 'caught on' : 'seen on'} ${near.fish[REEF_BAIT]} of ${near.visits} ${trap ? 'trap sets' : 'dives'}.</p>`;
+    if (seen(REEF_BAIT)) h += `<p><strong>Food living on this reef:</strong> tomtates, a small grunt that grouper and snapper eat, ${trap ? 'caught or seen on' : 'seen on'} ${near.fish[REEF_BAIT]} of ${near.visits} ${trap ? 'trap sets' : 'dives'}.</p>`;
     // today's model estimate says nothing about another month
     if (bottom && today) h += `<p><strong>Bottom water${bottom.old ? '' : ' now'}:</strong> about ${Math.round(bottom.f)} °F (NOAA model${bottom.old ? `, ${Math.round(bottom.ageH / 24)} days old` : ''}). ${esc(bottomBite(rows.map((r) => r.id)))}</p>`;
     const schools = schoolsNow(web, region, month, depth || rows[0].depth);
     h += schools.length ? `<p><strong>Bait schools usually around:</strong> ${esc(schools.map((s) => s.name + (s.level === 3 ? ' (peak)' : '')).join(', '))}. If you mark or catch them here, a live one is worth a drop.</p>`
       : '<p>No bait school is known to be common at this depth this month.</p>';
-    h += `<p class="hs-small">${near ? `Survey counts are within ${SURVEY_CARD_NM} nm, ${near.area.years.join('-')}${trap ? ', spring to fall only' : camera ? '; only red, vermilion and lane snapper, gag and red grouper were listed' : '; for snappers, grouper, hogfish and triggerfish only good-sized fish count'}. ` : 'No survey crew has worked this spot; these fish are the best fit for its depth and bottom. '}Bait comes from stomach studies and where each food is by month; many months are estimates. With natural bait on a reef, use circle hooks.</p>`;
+    h += `<p class="hs-small">${near ? `Survey counts are within ${SURVEY_CARD_NM} nm, ${near.area.years.join('-')}${trap ? ', spring to fall only, fish of any size' : camera ? '; only red, vermilion and lane snapper, gag and red grouper were listed' : '; for snappers, grouper, hogfish and triggerfish only good-sized fish count'}. ` : 'No survey crew has worked this spot; these fish are the best fit for its depth and bottom. '}Bait comes from stomach studies and where each food is by month; many months are estimates. With natural bait on a reef, use circle hooks.</p>`;
     return moreHTML(`This reef in ${MONTHS_LONG[month - 1]}: fish and bait`, h + rulesLine(), { sub: true, cls: 'hs-reef' });
   }
   // see-and-release fish: the same folds as a scored fish, without a score

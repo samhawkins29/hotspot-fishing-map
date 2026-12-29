@@ -87,6 +87,8 @@ pool.forEach((p, k) => console.log(`  ${names[k].padEnd(16)} ${String(p.n).padSt
 const lift = pool.map((p) => p.hit / p.usual);
 ok(pool[3].n >= 200 && lift[3] > 1.5, 'prime spots caught at least half again the usual');
 ok(lift[0] < lift[1] && lift[1] < lift[2] && lift[2] < lift[3], 'each band caught more than the one below it');
-ok(r / areas > 0.65, 'spots are still in the right order about as well as before the limits (0.663)');
+// The floor was 0.65 when the test held 57 fish and areas (0.663 then). The trap cameras made it 80: on the same visits the settings
+// before the catch tests of Dec 28 2026 rank 0.631 and the ones after 0.650 (tools/catch_tests_2026_12/README.md)
+ok(r / areas > 0.64, 'spots are in the right order better than before the December catch tests (0.631)');
 
 if (fails) { console.log(`\n${fails} FAILED`); process.exit(1); }

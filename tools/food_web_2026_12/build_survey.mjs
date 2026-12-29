@@ -12,7 +12,7 @@ const areas = AREAS.map((a, i) => {
 });
 const out = {
   note: 'Built by tools/food_web_2026_12/build_survey.mjs. Method and sources: docs/FOOD-WEB.md.',
-  sources: 'SERFS chevron traps 2016-2022 (SCDNR MARMAP, NOAA SEFIS; served by FWC). NCRMP diver counts 2014-2024 (NOAA, FWC, NPS, University of Miami). SEAMAP Gulf reef fish cameras 1995-2017 (NOAA Gulf Data Atlas).',
+  sources: 'NOAA SEFIS chevron traps 2010-2023 and the camera on each trap 2011-2023 (NCEI 0277676 v2.2). NCRMP diver counts 2014-2024 (NOAA, FWC, NPS, University of Miami). SEAMAP Gulf reef fish cameras 1995-2017 (NOAA Gulf Data Atlas).',
   fish, use: USE, areas, cells: packVisits(visits, fish),
 };
 writeFileSync(new URL('../../data/reef-survey.json', import.meta.url), JSON.stringify(out) + '\n');
