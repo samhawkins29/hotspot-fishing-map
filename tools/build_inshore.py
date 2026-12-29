@@ -303,10 +303,10 @@ try:
     log('nearshore structures', len(near))
 except Exception as e:  # noqa: BLE001
     log('structures skipped', e)
-# NOAA codes the Mayport and Fernandina rock jetties as CATSLC "pier"; count them as rock too
-# (tools/inshore_patches/ne_jetties.geojson, from fetch_ne_jetties.py)
-_patch = os.path.join(REPO, 'tools/inshore_patches/ne_jetties.geojson')
-_patch_feats = json.load(open(_patch))['features'] if os.path.exists(_patch) else []
+# NOAA codes the rock jetties at Mayport, Fernandina, Destin and Panama City as CATSLC "pier"; count them as rock too
+# (tools/inshore_patches/*_jetties.geojson, from fetch_ne_jetties.py)
+_patch = [os.path.join(REPO, 'tools/inshore_patches', f) for f in ('ne_jetties.geojson', 'pan_jetties.geojson')]
+_patch_feats = [f for p in _patch if os.path.exists(p) for f in json.load(open(p))['features']]
 draw_any(hard_i, [f for f in _patch_feats if f['properties'].get('kind') == 'jetty'])
 docks, hard, bridges = arr(docks_i), arr(hard_i), arr(bridge_i)
 log('docks', int(docks.sum()), 'hard', int(hard.sum()), 'bridges', int(bridges.sum()))

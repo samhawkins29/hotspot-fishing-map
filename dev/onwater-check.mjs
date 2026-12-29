@@ -105,6 +105,7 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(lvl('S winds 5 kt. Seas 1 ft. Areas of dense fog with visibility 1 NM or less.') === 'think' && lvl('S winds 5 kt. Seas 1 ft. Patchy fog.') === 'go', 'dense fog: Think twice, patchy fog: Go with a word about it');
   ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. In the Gulf Stream, 5 to 8 feet.') === 'stay', 'feet in the sentence after the seas count too');
   ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. Fog. Visibility below 1 mile.') === 'think', 'visibility below 1 mile in its own sentence: Think twice');
+  ok(lvl('SE winds 5 to 10 kt. Seas 2 ft. Numerous tstms.') === 'think', 'offshore forecasts write tstms: still storms');
   ok(lvl('SE winds 5 to 10 knots. Seas 2 to 3 feet. No thunderstorms expected.') === 'go', '"No thunderstorms expected" is not a storm forecast');
   ok(goCall({ buoy: { windKt: 8, seasFt: 1.5 } }).level === 'think', 'buoy only makes a call, but never Go without a forecast');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alertsKnown: false }).level === 'think', 'alerts could not be checked: Think twice, not Go');
@@ -267,6 +268,15 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   const both = goCall({ n: 2, periods: [...P('N winds 10 kt. Seas 3 ft. Wave Detail: North 3 feet at 3 seconds.'), ...P(far)], user: { lengthFt: 28, sideIn: 28 } });
   ok(both.level === 'think', 'steep waves in one period do not make another period\'s odd waves count');
   ok(limits({ lengthFt: 28, sideIn: 28, goSeas: 6, goWind: 25 }).goSeas === 4 && limits({ lengthFt: 28, sideIn: 28, goSeas: 6, goWind: 25 }).goWind === 15 && limits({ lengthFt: 28, sideIn: 28, goSeas: 2 }).goSeas === 2, 'numbers set by hand can only make the boat\'s call stricter');
+}
+
+{ // found by an independent check, Dec 29
+  const P = (text) => [{ name: 'Today', text }], calm = P('N winds 5 kt. Seas 1 ft.');
+  ok(goCall({ periods: P('Winds 10 to 15 kt with gusts to gale force. Seas 3 ft.') }).level === 'stay', 'gusts "to gale force" with no boat saved: Stay in');
+  ok(goCall({ periods: calm, awayNm: 9 }).level === 'go' && goCall({ periods: calm, awayNm: 30 }).level === 'think' && goCall({ periods: P('N winds 30 kt. Seas 9 ft.'), awayNm: 30 }).level === 'stay', "a forecast borrowed from 30 nm away is never a Go, and still a Stay in");
+  const z = { zones: [{ id: 'A', lat: 30, lon: -80, rings: [[[-81, 29.5], [-80, 29.5], [-80, 30.5], [-81, 30.5]]] }] };
+  const hit = pickZone(z, 30, -79.5);
+  ok(!hit.inside && Math.abs(hit.nm - 26) < 0.3, `distance to a zone is to its edge (${hit.nm.toFixed(1)} nm)`);
 }
 
 console.log(`\n${n - fails}/${n} passed`);
