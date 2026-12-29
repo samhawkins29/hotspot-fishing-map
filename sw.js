@@ -119,7 +119,7 @@ const SHELL_FILES = [
   'js/alsocaught.js',
   'js/score-scale.js',
   'js/tripprep.js',
-  'js/dayplan.js',
+  'js/dayplan.js', 'js/drive.js', 'js/drive-engine.js',
   'js/dayplan-engine.js',
   'js/boat.js',
   'js/tripprep-engine.js',
