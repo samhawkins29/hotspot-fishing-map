@@ -35,7 +35,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 4:15 PM — Live rain radar, lightning and storm warnings, and highlight a depth range ([#121](https://github.com/samhawkins29/hotspot-fishing-map/pull/121))
+### 6:30 PM — Live rain radar, lightning and storm warnings, and highlight a depth range ([#121](https://github.com/samhawkins29/hotspot-fishing-map/pull/121))
 
 - **What, radar:** **Layers > Weather now > Rain radar and lightning**, off until you turn it on. NOAA's radar about every 5 minutes, a bolt where lightning hit in the last 30, and a button to play the last 30 minutes. Tap the map for the
   rain at a spot and the nearest strike. The picture's age is always at the top left of the map. It turns red after 15 minutes and comes off after an hour.
