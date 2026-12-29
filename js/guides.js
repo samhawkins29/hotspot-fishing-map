@@ -84,6 +84,9 @@ function defaultPick(key, options) {
   return options[0]?.id;
 }
 
+/** A fish id as a name: 'greater_amberjack' to 'Greater amberjack'. */
+const ruleName = (id) => { const n = id.replace(/_/g, ' '); return n[0].toUpperCase() + n.slice(1); };
+
 /** Render guide blocks to HTML. ctx = { guide, tackle } */
 export function blocksHTML(blocks, ctx) {
   return (blocks || []).map((b) => blockHTML(b, ctx)).join('');
@@ -118,7 +121,7 @@ function blockHTML(b, ctx) {
       return r ? bookRigHTML(r) : '';
     }).join('');
   }
-  if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => rulesBlock(id, ctx.picks?.region ?? defaultPick('region', REGIONS))).join('')}</div>`;
+  if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => `<h4>${esc(ruleName(id))}</h4>${rulesBlock(id, b.region ?? ctx.picks?.region ?? defaultPick('region', REGIONS))}`).join('')}</div>`;
   if (b.pick) h += pickHTML(b.pick, ctx);
   if (b.guide && (!ctx.index || ctx.index.has(b.guide.id))) h += `<p><button type="button" class="gd-link" data-gd-open="${esc(b.guide.id)}">${txt(b.guide.label || 'Open guide')} ›</button></p>`;
   h += srcHTML(b.src, ctx);

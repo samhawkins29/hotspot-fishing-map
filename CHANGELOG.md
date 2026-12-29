@@ -11,6 +11,13 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Destin offshore guide: wahoo, tuna and the oil rigs ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+
+- **What:** a new guide, **Plan > Guides > Destin offshore**. Winter odds first, then where, how fast and with what for wahoo, blackfin and yellowfin. What lives beside a rig and how deep, a flat line and chum step by step, miles to the four nearest named rigs, the Coast Guard zone, and tying up. Rules boxes in every guide now name the fish, and this guide always shows Gulf rules.
+- **Why:** Samuel (Dec 29): more on Destin than for Jacksonville. The call notes that day asked for wahoo, tuna and what you catch at the rigs.
+- **Tested:** a second reader opened every source: about 24 of 59 lines were corrected. Guide and docs checks; Chrome at phone, upright and sideways tablet size. No score changed. Not tested: a real tablet, on the water. Not found: whether blackfin eat at 14 to 17 knots,
+  a rule on tying to these rigs, or a fish count at the rigs nearest Destin. Notes: `tools/destin_offshore_2026_12/README.md`.
+
 ### Destin captains, shops and tournament winners: 164 new tips for the Panhandle ([#189](https://github.com/samhawkins29/hotspot-fishing-map/pull/189))
 
 - **What:** in Plan my trip, fish picked at Destin now come with advice from people who fish there: sheepshead and trout in the bays, redfish on the docks and in the surf, pompano, Spanish mackerel, cobia, red snapper, kings, mahi, wahoo and billfish.

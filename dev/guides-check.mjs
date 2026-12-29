@@ -22,7 +22,7 @@ let fails = 0, warns = 0;
 const fail = (m) => { fails++; console.log('FAIL', m); };
 const warn = (m) => { warns++; console.log('warn', m); };
 
-const BLOCK_KEYS = new Set(['h', 'p', 'list', 'steps', 'table', 'tip', 'warn', 'verdict', 'fwc', 'rigs', 'rules', 'pick', 'guide', 'src']);
+const BLOCK_KEYS = new Set(['h', 'p', 'list', 'steps', 'table', 'tip', 'warn', 'verdict', 'fwc', 'rigs', 'rules', 'region', 'pick', 'guide', 'src']);
 const SRC_TYPES = new Set(['agency', 'academic', 'magazine', 'guide', 'project', 'forum', 'video']);
 const LIMIT = /\b\d+\s*(?:-|to)?\s*\d*\s*(?:inch|inches|in\.)\s*(?:fork|total|minimum)|\bbag limit\b|\bper person\b|\bper vessel\b|\bper boat\b/i;
 
@@ -40,6 +40,7 @@ function checkBlocks(blocks, where, g, seen) {
     }
     for (const r of b.rigs || []) if (!tackle.rigs[r] && !bookIds.has(r)) fail(`${at}: unknown rig ${r} (not in tackle.json or rigbook.json)`);
     for (const r of b.rules || []) if (!fishRules.species[r]) fail(`${at}: no fish rules for ${r}`);
+    if (b.region && (!b.rules || !['NE', 'ECF', 'SE', 'KEYS', 'SW', 'BIGBEND', 'PAN'].includes(b.region))) fail(`${at}: region needs rules and a region id`);
     if (b.guide && !ids.has(b.guide.id)) warn(`${at}: links to guide "${b.guide.id}" that isn't in index.json (link is hidden until it is)`);
     if (b.pick) {
       if (!b.pick.key || !b.pick.label || !b.pick.options?.length) fail(`${at}: pick needs key, label, options`);
