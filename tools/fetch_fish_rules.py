@@ -249,7 +249,8 @@ def build_species(sid, cfg, page, today):
                     continue
                 # a management region where the page only says "Catch-and-Release only." (redfish, Indian River Lagoon)
                 shut = [ln for ln in e['other'] if NO_HARVEST.search(ln) and len(ln) < 60]
-                if not (cfg.get('regional') and shut):
+                # or a fish it lists with nothing but "Harvest Prohibited" (Nassau grouper)
+                if not ((cfg.get('regional') or cfg.get('prohibited')) and shut):
                     continue
                 e = {**e, 'season': shut[:1]}
             coasts = coast_of(block_text(e))
