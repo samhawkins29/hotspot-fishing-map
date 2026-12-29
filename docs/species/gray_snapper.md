@@ -18,11 +18,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 5-120 ft, found in 0-300 ft; BIGBEND best in 80-150 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A; [SEDAR51-DW-05 2006](https://sedarweb.org/wp-content/uploads/document-blocks/2022/08/32ae44d3-b908-4b44-ab48-012847e5769d-S51_DW_05_PC_reef_fish_survey_findings.pdf) A)
 - Tip, Jun-Jul. PAN: Early summer in Choctawhatchee Bay: bridges and docks in 6 to 12 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
+- Tip, Jul. SE, KEYS: July snappers off Miami: 40 to 100 ft, day and night. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
-- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
 - Tip, Mar. PAN: Mangrove snapper off Pensacola: bigger wrecks in 65 to 90 ft. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
-- Tip, BIGBEND: Middle Grounds mangroves feeding up top in 80 ft. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-epic-offshore-fishing-adventure-in-the-middle-grounds/) C)
 
 ### Water temperature
 

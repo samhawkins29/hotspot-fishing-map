@@ -50,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Jun-Aug. MIAMI: Biscayne Bay in summer: small flats and strip banks where the tide moves well and the water is cooler. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - In cold spells they shelter in the warmer water of canals. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 - Flats under about 6 ft deep (Bahamas study). (Lombardo 2020 B)
 
@@ -62,13 +63,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Tip, May. SE, KEYS: Shrimp for bonefish, silver-dollar crabs for permit. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 
 ### How to fish it
 
+- MIAMI: Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
+- MIAMI: Biscayne Bay: a morning incoming tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Capt. Bob Branham](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - The rising tide, often in water less than a foot deep. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Bigger fish
@@ -228,6 +232,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SE 2 of about 4,790 boats, against 21 of about 5,560 closer in; KEYS 4 of about 3,440 boats, against 149 of about 4,250 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 66 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

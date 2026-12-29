@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 198 (every Florida city has at least four) |
-| Sources | 353, each with a link (145 YouTube videos) |
-| Tips | 1527 (657 pass the zero-trust grade) |
+| Experts | 220 (every Florida city has at least four) |
+| Sources | 375, each with a link (145 YouTube videos) |
+| Tips | 1588 (692 pass the zero-trust grade) |
 
 Main groups:
 
@@ -37,6 +37,9 @@ Main groups:
   Joel Brandenburg and Jamie Connell (Keys), Shannon Attales (Islamorada blackfin), Stamper, Drogue, Sklorenko
   (Naples/Fort Myers), Ray Markham (Tampa Bay), William Toney and Greg DeVault (Big Bend), Lanier, Mitchell, Barnes,
   Hotza, Nguyen (Panhandle). Research notes per coast: [expert-tips-research/](expert-tips-research/).
+- **Southeast and Space Coast bays, beaches and reefs (added 2026-12-29)**: 23 captains from magazine articles, by `tools/atlantic_areas_2026_12/`: 61 tips and
+  48 card and slow-bite lines. Sebastian to New Smyrna reds, trout, black drum and snook; Stuart pompano and mackerel; Miami bonefish, tarpon and trout.
+  Sources, the Miami test and what is still missing: [expert-tips-research/2026-12-29-southeast-space-coast.md](expert-tips-research/2026-12-29-southeast-space-coast.md).
 - **Release**: Nick Haddad (Florida Sea Grant, Return 'Em Right) on descending devices.
 
 ### Video transcripts (added 2026-12-21)

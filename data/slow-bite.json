@@ -24,7 +24,8 @@
     ],
     "yellowtail_snapper": [
       {"regions": ["KEYS"], "text": "Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum.", "src": ["fs_yellowtail"]},
-      {"regions": ["KEYS"], "moveMin": 45, "text": "Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef.", "src": ["tip:mike_genoun_yt_sem_patch_reefs_move_after_45", "fsftv_yellowtail"]}
+      {"regions": ["KEYS"], "moveMin": 45, "text": "Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef.", "src": ["tip:mike_genoun_yt_sem_patch_reefs_move_after_45", "fsftv_yellowtail"]},
+      {"regions": ["SE"], "text": "Give the chum 10 to 15 minutes to bring them up. If there is no current, fish for something else.", "src": ["atl_fs_bocatail"]}
     ],
     "cobia": [
       {"regions": ["NE", "ECF", "SE"], "moveMin": 30, "text": "Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower.", "src": ["sws_fl_cobia"]},
@@ -70,7 +71,8 @@
     ],
     "common_snook": [
       {"regions": ["SE"], "text": "Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide.", "src": ["fsftv_snook"]},
-      {"regions": ["SE"], "text": "On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand.", "src": ["fsftv_shore"]}
+      {"regions": ["SE"], "text": "On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand.", "src": ["fsftv_shore"]},
+      {"regions": ["ECF"], "text": "No current, no snook. Go to a creek mouth or culvert where water is running out.", "src": ["atl_gf_snook"]}
     ],
     "greater_amberjack": [
       {"regions": ["SE"], "text": "If they are there they bite right away. No bite after two or three drifts over a wreck? Go to the next one.", "src": ["fifr_amberjack"]},
@@ -88,10 +90,12 @@
       {"regions": ["ECF"], "text": "It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat.", "src": ["fifr_tripletail"]}
     ],
     "tarpon": [
-      {"regions": ["KEYS"], "text": "Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly.", "src": ["fifr_tarpon"]}
+      {"regions": ["KEYS"], "text": "Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly.", "src": ["fifr_tarpon"]},
+      {"regions": ["MIAMI"], "text": "Miami inlets: nothing in 15 to 20 minutes? Move, a tarpon captain says. In clear water, wait for full dark.", "src": ["atl_fs_nightbeat"], "moveMin": 20}
     ],
     "spotted_seatrout": [
       {"text": "Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon.", "src": ["tip:dave_ferrell_yt_trout_midday_potholes"]},
+      {"regions": ["ECF"], "text": "Leave the flat for a sharp drop by a creek mouth, best with oysters, on the falling tide.", "src": ["atl_fs_bigtrout"]},
       {"regions": ["PAN"], "text": "Clear, shallow water and spooky fish? Go to 12 lb leader and a 2 in shrimp lure.", "src": ["pan_gdo_may1"]}
     ],
     "florida_pompano": [
@@ -126,11 +130,12 @@
     "hogfish": [
       {"regions": ["SW"], "text": "Move off the ledge onto the sand beside it, and reel on any soft tap.", "src": ["tip:dustin_fishncrazy_swbb_hogfish_sand_off_ledge"]}
     ],
+    "red_drum": [
+      {"regions": ["ECF"], "text": "Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel.", "src": ["atl_fs_lagoon"]},
+      {"regions": ["PAN"], "moveMin": 10, "text": "School moved off? Anchor and wait 5 to 10 minutes instead of chasing it.", "src": ["pan_gdo_sep4"]}
+    ],
     "spanish_mackerel": [
       {"regions": ["PAN"], "moveMin": 5, "text": "Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next.", "src": ["pan_gdo_sep4"]}
-    ],
-    "red_drum": [
-      {"regions": ["PAN"], "moveMin": 10, "text": "School moved off? Anchor and wait 5 to 10 minutes instead of chasing it.", "src": ["pan_gdo_sep4"]}
     ]
   },
   "general": {
@@ -207,6 +212,11 @@
     ]
   },
   "sources": {
+    "atl_fs_bigtrout": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289", "grade": "C"},
+    "atl_fs_bocatail": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/features_yellowtail/396030", "grade": "C"},
+    "atl_fs_lagoon": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726", "grade": "C"},
+    "atl_fs_nightbeat": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/night-beat/396061", "grade": "C"},
+    "atl_gf_snook": {"label": "Game & Fish", "url": "https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820", "grade": "C"},
     "bacheler2019_trigger": {"label": "Bacheler 2019", "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19677", "grade": "A"},
     "cam_winter_wahoo": {"label": "Coastal Angler Magazine", "url": "https://coastalanglermag.com/tips-for-winter-wahoo/", "grade": "C"},
     "davis2017": {"label": "Davis 2017", "url": "https://repository.library.noaa.gov/view/noaa/27171", "grade": "A"},

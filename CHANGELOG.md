@@ -22,29 +22,17 @@ Move each one into its date below, with the merge time, when it merges.
   A second reader checked every live bait line: 14 were corrected. Seen on phone, upright and sideways tablet size.
   Not tested: a real tablet, or whether the tips catch fish. Still missing: how the winning tournament fish were caught, wahoo by month, and how Destin captains fish the fish buoys. Notes: `docs/expert-tips-research/2026-12-29-destin.md`.
 
-### Destin on the map: fish buoys, the SS United States, 521 reef camera spots, East Pass ([#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187))
-
-- **What, new spots:** the 16 fish buoys (FADs) Okaloosa County anchored, the SS United States (sunk November 11, 2026), and 521 natural reefs where a NOAA camera filmed reef fish between 1995 and 2017.
-  Each says what the camera saw. Reefs in waters closed to fishing are left out, and 50 in the two no-bottom-anchoring reef areas say so.
-- **What, scores:** right at the new spots gag, scamp, red snapper, vermilion snapper and gray triggerfish go up by about 25 to 45 points on average, because the app now knows there is a reef there. Almost nothing changes elsewhere. Red grouper doesn't change. Fish buoys add no score.
-- **What, getting out:** picking a ramp or marina that leaves through East Pass shows NOAA's Coast Pilot warning about it. Liza Jackson Park says it is closed for work until about March 2027. Okaloosa Island Pier has its hours and says the pass includes the license.
-- **What, military waters:** tapping the Eglin and Coast Guard zones around Destin on the sharp chart says in plain words when a boat may enter.
-- **Why:** Samuel (Dec 29, voice): "We need all the information for Destin, Florida possible. Like we've been focusing on Jacksonville."
-- **Tested:** `dev/gulf-stations-check.mjs` with the new spots at each hidden station taken off the map: ranking about the same as before (red snapper 0.68 to 0.69, gag 0.64 to 0.66). So this is more exact places, not a better guess at which is best.
-  Red grouper got worse in `dev/reef-survey-check.mjs`, so those spots don't count for it. Gray triggerfish got worse there (0.41 to 0.35) and slightly better on hidden stations (0.66 to 0.68). App in Chrome at phone and sideways tablet size: Leaving from, weather, Plan my trip, Best ramp and the trolling route from Destin.
-  The map, cards and Leaving from also on an upright tablet and with large text. Not tested: a real phone or tablet, on the water, and whether a buoy is still there. No official page names a washdown at a Destin ramp, so that stays unknown.
-
-### Panhandle fish: yellowfin back off Destin, deep rigs on the map, better months ([#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185))
-
-- **What, yellowfin:** they now show off the Panhandle in every month, over water past about 2,000 ft. The scored area reaches west to the deep rigs, nine rigs are on the map, and water beside one scores up to 10% more.
-- **What, other fish:** whiting turned around (best November to February, not summer) and off the bays. Blackfin show all year, best in October. Bigeye show October to March as uncommon. Pompano, Spanish mackerel, barracuda, mangrove and
-  lane snapper and wahoo no longer vanish in months when they are caught.
-- **What, cards:** 43 Panhandle lines and 26 captain tips, for example live-chumming yellowfin, the cobia run, winter flounder and trout.
-- **Why:** Samuel (Dec 29, voice): "I don't see any, like, tuna fishing off of Destin right now" and "I want you to check every panhandle fish". The winter months had been cut on December 18 because the color covered so much water, not because of catches.
-- **Tested:** on catches held back from the choice. Winter longline sets had a yellowfin on 74% in colored water, 7% in blank water. Whiting months went from 0.31 to 0.72 and blackfin from 0.45 to 0.62 (0.5 is luck). `dev/panhandle-check.mjs` and the other checks; the app
-  in Chrome at phone, upright and sideways tablet size. Not tested: which deep spot is best, the size of the rig bonus, a real tablet, or on the water. Evidence and limits: `tools/panhandle_2026_12/README.md`.
-
 ## 2026-12-29
+
+### 1:25 PM — Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
+
+- **What:** fish cards from New Smyrna to Miami now say how and where to catch bay, beach and reef fish that had little or nothing local: redfish, seatrout, black drum, snook, tarpon, pompano, Spanish mackerel, bonefish, permit, cobia,
+  yellowtail, mutton, lane snapper, jacks and blackfin. 43 lines, plus 5 for when the bite is slow. 61 captain tips from 23 captains were added; 32 pass the trust grade.
+- **No score, season or map color changes.** Miami and Biscayne Bay count as Keys water on the map. We tested whether they should count as Southeast: Miami's catches follow the Keys' months for 16 of 25 fish, so that stays. Miami's card
+  lines show only around Miami, not in Key West or Stuart. The "Look for" line in view now skips lines written for other months.
+- **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida."
+- **Tested:** the fish guide, tips, day planner, food web, rigs, guides, engine and card checks; cards opened in Chrome at phone and sideways tablet size in Biscayne Bay, off Miami, in Mosquito Lagoon and at Key West.
+  Articles were read through a page reader that quotes them, and many are 10 to 20 years old. Not tested on an upright tablet, with large text, on a real device or on the water. Still missing: sheepshead for both areas, and hogfish, flounder and bluefish for the Southeast.
 
 ### 1:10 PM — Southwest and Big Bend: hidden months, the deep Gulf, and local captains ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
 
@@ -63,6 +51,28 @@ Move each one into its date below, with the merge time, when it merges.
   opens the moment you tap it and shows "check FWC and NOAA" with "Loading…" until its text is there. It used to wait for the text, which on a weak signal opened it seconds later, over whatever you were doing.
 - **Why:** a check failed now and then on an upright tablet. It was not only the test: when Fishing rules opened late, in the middle of a press, the button jumped to the left bar and the press was lost with no sign of it.
 - **Tested:** real finger presses in Chrome on five screen sizes, over each of 19 sheets and menus, plus a sheet opening mid press, a 1.5 second hold, a 30 px slide, a slide away, a double tap, a palm resting on the button, and a mouse. The old version failed on the move, the slide and the slow Fishing rules. Someone who didn't build it checked it too and found the double tap, palm and mouse slide-away problems, now fixed. Not tested on a real tablet or phone, on an iPhone, or on the water.
+
+### 12:53 PM — Destin on the map: fish buoys, the SS United States, 521 reef camera spots, East Pass ([#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187))
+
+- **What, new spots:** the 16 fish buoys (FADs) Okaloosa County anchored, the SS United States (sunk November 11, 2026), and 521 natural reefs where a NOAA camera filmed reef fish between 1995 and 2017.
+  Each says what the camera saw. Reefs in waters closed to fishing are left out, and 50 in the two no-bottom-anchoring reef areas say so.
+- **What, scores:** right at the new spots gag, scamp, red snapper, vermilion snapper and gray triggerfish go up by about 25 to 45 points on average, because the app now knows there is a reef there. Almost nothing changes elsewhere. Red grouper doesn't change. Fish buoys add no score.
+- **What, getting out:** picking a ramp or marina that leaves through East Pass shows NOAA's Coast Pilot warning about it. Liza Jackson Park says it is closed for work until about March 2027. Okaloosa Island Pier has its hours and says the pass includes the license.
+- **What, military waters:** tapping the Eglin and Coast Guard zones around Destin on the sharp chart says in plain words when a boat may enter.
+- **Why:** Samuel (Dec 29, voice): "We need all the information for Destin, Florida possible. Like we've been focusing on Jacksonville."
+- **Tested:** `dev/gulf-stations-check.mjs` with the new spots at each hidden station taken off the map: ranking about the same as before (red snapper 0.68 to 0.69, gag 0.64 to 0.66). So this is more exact places, not a better guess at which is best.
+  Red grouper got worse in `dev/reef-survey-check.mjs`, so those spots don't count for it. Gray triggerfish got worse there (0.41 to 0.35) and slightly better on hidden stations (0.66 to 0.68). App in Chrome at phone and sideways tablet size: Leaving from, weather, Plan my trip, Best ramp and the trolling route from Destin.
+  The map, cards and Leaving from also on an upright tablet and with large text. Not tested: a real phone or tablet, on the water, and whether a buoy is still there. No official page names a washdown at a Destin ramp, so that stays unknown.
+
+### 11:57 AM — Panhandle fish: yellowfin back off Destin, deep rigs on the map, better months ([#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185))
+
+- **What, yellowfin:** they now show off the Panhandle in every month, over water past about 2,000 ft. The scored area reaches west to the deep rigs, nine rigs are on the map, and water beside one scores up to 10% more.
+- **What, other fish:** whiting turned around (best November to February, not summer) and off the bays. Blackfin show all year, best in October. Bigeye show October to March as uncommon. Pompano, Spanish mackerel, barracuda, mangrove and
+  lane snapper and wahoo no longer vanish in months when they are caught.
+- **What, cards:** 43 Panhandle lines and 26 captain tips, for example live-chumming yellowfin, the cobia run, winter flounder and trout.
+- **Why:** Samuel (Dec 29, voice): "I don't see any, like, tuna fishing off of Destin right now" and "I want you to check every panhandle fish". The winter months had been cut on December 18 because the color covered so much water, not because of catches.
+- **Tested:** on catches held back from the choice. Winter longline sets had a yellowfin on 74% in colored water, 7% in blank water. Whiting months went from 0.31 to 0.72 and blackfin from 0.45 to 0.62 (0.5 is luck). `dev/panhandle-check.mjs` and the other checks; the app
+  in Chrome at phone, upright and sideways tablet size. Not tested: which deep spot is best, the size of the rig bonus, a real tablet, or on the water. Evidence and limits: `tools/panhandle_2026_12/README.md`.
 
 ### 8:20 AM — How was the trip?: users can choose to share their trips, built and switched off ([#182](https://github.com/samhawkins29/hotspot-fishing-map/pull/182))
 

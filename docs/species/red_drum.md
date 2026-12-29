@@ -70,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - In a North Carolina creek, tagged two-year-old fish were found more where there was more food. In the Indian River Lagoon, tagged adults kept to home areas from winter to early summer and moved more in the fall spawning months. ([Bacheler 2008](https://consensus.app/papers/details/w:97264bb9-d7d9-4b46-9859-bdb6e0639b6a/) A; [Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
+- ECF: Most tagged adults stayed in the northern Indian River Lagoon all year. They held to one area from winter to early summer and moved most in fall, when they spawn. ([Reyier 2011](https://link.springer.com/doi/10.1007/s10641-010-9745-3) A)
 - NE: Young reds (10-15 in) in a Georgia marsh came back to the same spot at low tide and spread out on the rising tide by day. ([Dresser 2007](https://consensus.app/papers/details/w:a59c1c59-1628-4507-9a53-ebead46774b5/) A)
 - North Carolina's big reds winter in the ocean, come in through the inlets in spring and summer, and leave in fall. ([Bacheler 2009](https://consensus.app/papers/details/w:c8200ec2-3b86-4d06-87e6-53b81bda808a/) A)
 
@@ -77,6 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- ECF: Mosquito Lagoon: start on the edges of creeks and channels, then move onto the flats as they warm. No bait on a flat, probably no fish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726) C)
 - BIGBEND: Around St. Marks: where a small creek runs into deeper water, and points. ([Sport Fishing](https://www.sportfishingmag.com/?p=61960) C)
 - Grass edges, oyster bars and dock pilings. Deeper channels in the hottest and coldest months. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - A captain looks for cleaner water over oyster shell, near mullet schools, on the incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
@@ -103,6 +105,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Dec-Feb. ECF: Mosquito Lagoon: when the sun is high, look in 6-12 in of water. After cold nights, fish the edges of deeper water. A 3 in soft shrimp on a 1/16-1/8 oz jighead. ([Capt. Michael Bales](https://www.saltwatersportsman.com/?p=50061) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=50061) C)
+- Jan-Feb. ECF: Big ones at Sebastian Inlet: live mullet or pinfish on the outgoing tide. Stay out if the wind is north or east. It can be too dangerous on that tide. ([Capt. Andy Novak](https://www.saltwatersportsman.com/species/fish-species/rip-roaring-reds/) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/species/fish-species/rip-roaring-reds/) C)
+- ECF: See fish on the flat? Cast across in front of them, side-to-side or at an angle. A captain uses a 1/4 oz soft shrimp. ([Salt Water Sportsman](https://www.saltwatersportsman.com/stalking-redfish-mosquito-lagoon/) C)
 - May-Jun. BIGBEND: Rising water: a soft plastic crab on a 1/4 oz jig, low over grass beside sandy potholes. Topwater for the biggest. ([Capt. Ryan Accursio](https://www.youtube.com/watch?v=ToBJ7y-if8E) C)
 - Oct-May. NE: Live shrimp under a float, drifted with the tide along structure. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
 - Aug. NE: Cut mullet or crab on the incoming tide in August. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
@@ -113,6 +118,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. NE: Bull reds: three-way rig with a 7/0 circle hook on 60 lb leader, cut mullet or half a blue crab, on heavy tackle. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B)
 - Sep-Oct. PAN: Bull reds: anchor up-current of a bridge on the outgoing tide, with a live croaker on 40-60 lb leader and about 6 oz. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - May-Oct. PAN: Thick grass: weedless paddle tail. Thinner grass: gold spoon. Mud: jig head. Spooky fish on a flat: topwater. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
+- If it's slow: ECF: Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726) C)
 - If it's slow: PAN: School moved off? Anchor and wait 5 to 10 minutes instead of chasing it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
@@ -295,6 +301,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jul 0.8, Aug 0.8; NE Dec 1; PAN Mar 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

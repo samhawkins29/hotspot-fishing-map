@@ -19,7 +19,7 @@ Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every 
 | `why` | Why it's there: what puts it on that spot or in that area | optional `regions` |
 | `wants` | Food and shelter. Left off the card when the food web ([FOOD-WEB.md](FOOD-WEB.md)) already covers the fish | |
 | `temp` | Water temperature it is found in | |
-| `look` | What an angler should look for | optional `regions` |
+| `look` | What an angler should look for | optional `months`, `regions` |
 | `catch` | How to catch it: bait, method, depth to fish. Replaces the older unrated line on the card | optional `months`, `regions` |
 | `when` | Best time: light, tide, moon | optional `regions` |
 | `bigger` | How to find bigger ones | optional `regions` |
@@ -29,6 +29,9 @@ Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every 
 
 `src` is an id from `data/source-reviews.json`, or `tip:` plus a captain or forum tip id. Only sources and tips graded C or
 better are allowed. A tip is always worded as what a captain, club or crew says, not as fact. No size, bag or season limits.
+
+**Miami and Biscayne Bay** lie across the map's Keys and Southeast areas. A line with the region `MIAMI` shows only there, on top of the lines for the area the map puts that spot in
+(`guideRegion` in `js/fishguide.js`), so nobody in Key West or Stuart gets Biscayne Bay advice. Seasons and scores don't use it.
 
 After a change: `python3 -I tools/build_fish_guide.py` (fills in names, links and grades), then `node dev/fish-guide-check.mjs`.
 

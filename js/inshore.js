@@ -24,7 +24,7 @@ import { renderMercator, showCanvas, makeLUT, readTwice } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { TOP_SCORE, PRIME } from './score-scale.js';
 import { catchLine } from './inshore-survey.js';
-import { loadGuide, guideParts, catchLines } from './fishguide.js';
+import { loadGuide, guideParts, guideRegion, catchLines } from './fishguide.js';
 
 export { habitatScore, tieBreak, unknownIsFlat, stationStage, tidePosition, tideMult, restrictedLookup, seasonalParams } from './inshore-model.js';
 
@@ -264,7 +264,7 @@ export async function initInshore(map, opts) {
         + (seen ? `<p class="hs-small">${esc(seen)}</p>` : '')
         + `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
       h += fishCardHTML({ id, name: raw.common_name, score: r.score, cls, pill: seasonPillHTML(r.season), conf: spRule.confidence || 'medium', region: r.region, lon, lat, month: hotspots.month,
-        warn, why, limiting: lim.join('; '), spot, reg: raw.regulatory_note, ...cardParts(raw, r.region, hotspots.month, cold, cell.depth) }, { guide, kb, cold });
+        warn, why, limiting: lim.join('; '), spot, reg: raw.regulatory_note, ...cardParts(raw, r.region, hotspots.month, cold, cell.depth, guideRegion(r.region, lon, lat)) }, { guide, kb, cold });
     }
     const links = (rules.regulations_reminder?.links || []).slice(0, 2);
     h += `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
@@ -273,11 +273,11 @@ export async function initInshore(map, opts) {
   }
 
   // the same folded parts as the offshore card: how to catch it, season and where to look, what it eats
-  function cardParts(raw, region, month, cold = false, depth = null) {
+  function cardParts(raw, region, month, cold = false, depth = null, area = region) {
     const web = hotspots.foodHTML?.(raw.id, region, month, depth); // the food web, from the same place as the offshore card
-    const g = guideParts(guide, raw.id, region, month, { skipWants: !!web });
+    const g = guideParts(guide, raw.id, area, month, { skipWants: !!web });
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
-    const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)) && !catchLines(guide, raw.id, region, month).length);
+    const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)) && !catchLines(guide, raw.id, area, month).length);
     let how = '';
     if (tech.length && !cold) how += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip && !guide?.fish[raw.id]?.release) how += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
