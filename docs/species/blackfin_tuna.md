@@ -85,18 +85,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- May. MIAMI: Off Miami in May: vertical jigs over the deeper wrecks. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Mar-Jun. ECF, SE: Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) B)
 - Sep. KEYS: Little squid baits in about 400 ft and deeper in September. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Jun. ECF: A 300 g slow-pitch jig on 30 lb braid hooked one 80-100 ft down. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
-- SE: At midday drop a slow-pitch jig to the bottom in 400-600 ft and work it up 100-200 ft. Expect bites as it falls. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A; [Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- SE: At midday drop a slow-pitch jig to the bottom in 400-600 ft and work it up 100-200 ft. Expect bites as it falls. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A; [Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) B)
 - KEYS: Hold just up-current of the hump, throw live pilchards and drift one back on a hook among them. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
 - If it's slow: SE: Gone from the edge at midday? A captain drops a jig to the bottom in 400-600 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A)
 - If it's slow: SE: From 10 to 4, look for a fuzzy layer of squid off the bottom in 350-500 ft and jig the lowest 50 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
 - Tip, SE: 10 to 4: jig the bottom 50 ft in 350-500 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
+- Tip, Jun-Jul. ECF, SE: 2-6 oz long metal jigs; small schoolies in 80-135 ft in summer. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 - Tip, KEYS: Trickle live pilchards, then toss a dozen to fire them up. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - Tip, KEYS: Heavy drag on the humps, or the sharks get the tuna. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
 - Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
-- Tip, Jun-Jul. ECF, SE: 2-6 oz long metal jigs; small schoolies in 80-135 ft in summer. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 - Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
@@ -257,6 +258,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.6, Jul 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): KEYS season: Jan 0.9 -> 0.6, Feb 0.9 -> 0.6, Mar 0.9 -> 0.65, Apr 0.9 -> 0.7, May 1 -> 0.6, Aug 0.9 -> 1, Sep 0.9 -> 1, Nov 0.9 -> 0.65, Dec 0.9 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#atlantic-areas-2026-12-29](https://github.com/samhawkins29/hotspot-fishing-map/pull/atlantic-areas-2026-12-29) **(PR open, not live yet)**: Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

@@ -60,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Dec-Feb. SE: Peck Lake, just south of St. Lucie Inlet, mostly in less than 15 ft. ([Florida](https://www.floridasportsman.com/editorial/peck-lake-mackerel/396985) C)
 - Schools near the surface off barrier islands and in the passes between them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
 
 ## How to catch it
@@ -75,6 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Dec-Feb. SE: Peck Lake: cast a 3/8 oz glass minnow jig and wind fast. Slow retrieves don't catch them. ([Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida](https://www.floridasportsman.com/editorial/peck-lake-mackerel/396985) C)
 - Aug-Oct. SW: Troll a small spoon, about 3 in, on 40 lb line or a short light wire. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Mar-Apr. PAN: Cast small spoons with a 1/4 to 1/2 oz weight ahead of them. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
@@ -226,6 +228,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Ja
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Feb 0.6, Mar 0.5, Apr 0.1, May 0.1, Jun 0.1, Jul 0.1, Aug 0.1, Sep 0.1, Nov 0.9; BIGBEND Jun 0.5, Jul 0.5, Aug 0.5, Nov 0.8, Dec 0.5; ECF Jan 0.95, Feb 1, Apr 0.7, Jun 0.4; PAN Mar 0.6; SE Mar 0.6, Apr 0.4, Oct 0.65; SW May 0.75, Sep 0.95. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND months: Mar 0.4 to 0.6, Jul 0.5 to 0.4, Sep 0.8 to 0.65. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#atlantic-areas-2026-12-29](https://github.com/samhawkins29/hotspot-fishing-map/pull/atlantic-areas-2026-12-29) **(PR open, not live yet)**: Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

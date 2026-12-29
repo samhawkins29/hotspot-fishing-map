@@ -28,7 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Mar-Apr: Peak spawning, late in the afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
-- Sep-Oct. BIGBEND: A captain finds them in 18-25 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Sep-Oct. BIGBEND: A captain finds them in 18-25 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Oct. SW: A captain finds them in 60-90 ft, with smaller fish shallower. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - May-Nov. KEYS: Past 40 ft: survey divers saw one of 14 in or more on 1 dive in 4 there and 9% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Survey divers saw one of 14 in or more on 6-8% of dives at any depth. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
@@ -69,7 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Sep-Oct. BIGBEND: Live shrimp on the sand around rock, in 18-25 ft in fall. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Sep-Oct. BIGBEND: Live shrimp on the sand around rock, in 18-25 ft in fall. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
 - Dec-Mar. KEYS: Chum with shrimp over sea fans and sand in 25-35 ft, wait 15 minutes, then drop a fresh shrimp tail on a non-stainless circle hook. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - KEYS: Most here are speared, a forum diver says, so expect few on a hook. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)

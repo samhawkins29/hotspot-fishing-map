@@ -3576,6 +3576,102 @@
   "cobia_acoustic": {
    "grade": "A",
    "score": 100
+  },
+  "atl_fs_lagoon": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_bigtrout": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sws_reds": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sws_lagoon": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sws_bales": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sf_sebastian": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_drum": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_gf_snook": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_tarponbeach": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_ec2026": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_se2026": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_s2026": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sws_pompano": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_nightbeat": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sf_nighttarpon": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sws_bonefish": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sws_biscayne": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sf_patchmutton": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_muttonmoon": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_bocatail": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_sws_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_fs_whipper": {
+   "grade": "C",
+   "score": 55
+  },
+  "atl_reyier2011": {
+   "grade": "A",
+   "score": 85
+  },
+  "atl_fs_pecklake": {
+   "grade": "C",
+   "score": 55
   }
  },
  "matches": {

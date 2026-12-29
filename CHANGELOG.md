@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Captain advice for Southeast Florida and the Space Coast ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+
+- **What:** fish cards from New Smyrna to Miami now say how and where to catch bay, beach and reef fish that had little or nothing local: redfish, seatrout, black drum, snook, tarpon, pompano, Spanish mackerel, bonefish, permit, cobia,
+  yellowtail, mutton, lane snapper, jacks and blackfin. 43 lines, plus 5 for when the bite is slow. 61 captain tips from 23 captains were added; 32 pass the trust grade.
+- **No score, season or map color changes.** Miami and Biscayne Bay count as Keys water on the map. We tested whether they should count as Southeast: Miami's catches follow the Keys' months for 16 of 25 fish, so that stays. Miami's card
+  lines show only around Miami, not in Key West or Stuart. The "Look for" line in view now skips lines written for other months.
+- **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida."
+- **Tested:** the fish guide, tips, day planner, food web, rigs, guides, engine and card checks; cards opened in Chrome at phone and sideways tablet size in Biscayne Bay, off Miami, in Mosquito Lagoon and at Key West.
+  Articles were read through a page reader that quotes them, and many are 10 to 20 years old. Not tested on an upright tablet, with large text, on a real device or on the water. Still missing: sheepshead for both areas, and hogfish, flounder and bluefish for the Southeast.
+
 ## 2026-12-29
 
 ### 8:20 AM — How was the trip?: users can choose to share their trips, built and switched off ([#182](https://github.com/samhawkins29/hotspot-fishing-map/pull/182))

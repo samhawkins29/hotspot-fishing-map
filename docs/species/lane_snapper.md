@@ -52,6 +52,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 
 ## How to catch it
@@ -76,6 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
+- ECF: Go past the 70-90 ft reefs. A Canaveral captain gets two-pounders on deeper ones. ([Capt. Joey Spoerle](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) B; [Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SE: Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - KEYS: Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - ECF: Fish past 3 miles: kept ones averaged 11.1 inches to the fork there, against 8.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -221,6 +223,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 7/12 months; SE: peak n
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.46 -> 0.51; southeast 0.49 -> 0.44, 0.70 with survey catches as before.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.55, Sep 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: May 0.5 to 0.4, Jun 0.5 to 0.4, Jul 0.5 to 0.4, Aug 0.5 to 0.4, Sep 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#atlantic-areas-2026-12-29](https://github.com/samhawkins29/hotspot-fishing-map/pull/atlantic-areas-2026-12-29) **(PR open, not live yet)**: Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

@@ -20,7 +20,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | How to catch it | Rigs and tackle | 86 | 0 | 0 | 14 | 5 |
 | How to catch it | Bait and lures | 76 | 0 | 1 | 23 | 5 |
 | How to catch it | How to fish it | 76 | 0 | 0 | 24 | 5 |
-| How to catch it | Best light, tide and moon | 42 | 0 | 0 | 58 | 5 |
+| How to catch it | Best light, tide and moon | 43 | 0 | 0 | 57 | 5 |
 | How to catch it | Bigger fish | 48 | 0 | 0 | 52 | 5 |
 | How to catch it | Letting it go | 104 | 0 | 0 | 1 | 0 |
 | Checks | Studies from elsewhere | 94 | 0 | 0 | 11 | 0 |
@@ -115,7 +115,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Yellowfin tuna](yellowfin_tuna.md) | 2 | ✓ | ✓ | part | part | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Black sea bass](black_sea_bass.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Bonefish](bonefish.md) | 1 | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
-| [Florida pompano](florida_pompano.md) | 1 | part | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Gray (mangrove) snapper](gray_snapper.md) | 1 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Gray triggerfish](gray_triggerfish.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Red grouper](red_grouper.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1 |
@@ -130,6 +129,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Blue marlin](blue_marlin.md) | 0 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Cobia](cobia.md) | 0 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Dolphinfish (mahi-mahi)](dolphinfish.md) | 0 | ✓ | part | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
+| [Florida pompano](florida_pompano.md) | 0 | part | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
 | [King mackerel (kingfish)](king_mackerel.md) | 0 | part | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Red drum (redfish)](red_drum.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 6 |
 | [Red snapper](red_snapper.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 |

@@ -57,6 +57,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- SE: Shallow flats near the inlets, where the water is clean. ([Salt](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 - Sandy beaches, oyster bars and grass beds, often in cloudy water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - NE: Walk the beach at low tide. Find the sloughs and run-outs, then fish those when the water comes back. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 
@@ -73,6 +74,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Nov-Mar. SE: Stuart: a 3/8 oz jig in shallow water, 1/2 oz deeper. At anchor, sand fleas on a pompano rig. ([Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C)
+- SE: On the flats: a 2 in soft shrimp on a 1/16 oz jighead, twitched so it puffs up sand. ([Salt](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 - Apr. PAN: Sand fleas and shrimp along the beaches in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - ECF: From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom. ([Florida](https://www.youtube.com/watch?v=yHvU99wax74) C)
 - If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
@@ -80,7 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- SE: The incoming tide, after about 10 a.m., with bright sun and little wind. ([Salt](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 
 ### Bigger fish
 
@@ -238,6 +241,7 @@ NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, No
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: ECF 5 of about 3,190 boats, against 16 of about 1,170 closer in; KEYS 2 of about 3,440 boats, against 21 of about 4,250 closer in; SW 3 of about 3,270 boats, against 37 of about 4,020 closer in; PAN 0 of about 2,150 boats, against 16 of about 3,000 closer in; BIGBEND 2 of about 980 boats, against 62 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.8 times the usual (was 1.3).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#atlantic-areas-2026-12-29](https://github.com/samhawkins29/hotspot-fishing-map/pull/atlantic-areas-2026-12-29) **(PR open, not live yet)**: Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 
