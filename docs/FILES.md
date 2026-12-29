@@ -33,9 +33,16 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/ledge.js`: finds the shelf-edge ledge
 - `js/gulfstream.js`: Gulf Stream layer
 - `js/ocean.js`: Currents and Sea surface height
+- `js/radar.js`: rain radar and lightning layer, its age and the replay
+- `js/radar-worker.js`: fetches and reads the radar files in the background
+- `js/radar-colors.js`: radar colors and the words for rain strength
+- `js/mrms.js`: reads NOAA's radar and lightning files (GRIB2)
+- `js/map-chips.js`: the lines that must stay in sight on the map: radar age, a storm warning where you are
+- `js/warnings.js`: storm warnings from the National Weather Service
 - `js/bottomtemp.js`: bottom temperature
 - `js/depth.js`: the half-mile depth grid
 - `js/bathy.js`: fine depths and the Bottom depth layer
+- `js/depthband.js`: Highlight a depth range
 - `js/dangers.js`: charted wrecks, rocks, obstructions and fish havens near a tapped spot
 - `js/relief.js`: shaded relief
 - `js/cobia-run.js`: cobia beach run band
@@ -342,6 +349,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/university_2026_12/`: changes from university studies
 - `tools/panhandle_2026_12/`: Panhandle fish: months, yellowfin settings, deep rigs, captain tips, with the evidence and tests
 - `tools/destin_science_2026_12/`: Destin fish science: facts from papers and surveys with their quotes, Panhandle months and depths, what was tested
+- `tools/panhandle_gaps_2026_12/`: what the Panhandle still lacked: pigfish, lane snapper and blue runner months with the test, white trout, lionfish and mullet advice
 - `tools/destin_offshore_2026_12/`: writes the Destin offshore guide (wahoo, tuna, oil rigs), with how it was checked
 - `tools/destin_live_bait_2026_12/`: writes the Destin section of the live bait guide, with how it was checked
 - `tools/port_bait_2026_12/`: writes the port by port section of the live bait guide, with sources left out and gaps

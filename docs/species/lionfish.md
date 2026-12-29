@@ -68,7 +68,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Bring a spear, not a rod. FWC says they are rarely caught on hook and line, and that a spear or hand net works best. ([FWC](https://myfwc.com/fishing/saltwater/recreational/lionfish/) A)
+- PAN: Look under ledges and in holes with a bright light, then spear it, as divers at the Destin derby do. It lets the spear come within a couple of inches. Put it straight in a container. ([Outdoor Life](https://www.outdoorlife.com/conservation/photos-lionfish-divers/) C)
+- The spines sting. FWC says to soak the wound in hot, not scalding, water for 30 to 90 minutes and see a doctor if you need one. ([FWC](https://myfwc.com/fishing/saltwater/recreational/lionfish/) A)
 
 ### Best light, tide and moon
 

@@ -28,8 +28,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Feb, Dec. NE: Best in Feb and Dec: anglers caught them on 4% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Dec. PAN: Best now: bay anglers got them on 12% of trips, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jan-Jul. PAN: Slower now: private boats in Panhandle bays got them on 2% of trips, against 7% in November and December. (2015-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Nov. PAN: Fall was the peak for sand trout in St. Andrew Bay's deeper water, 5 to 40 ft (night trawl survey, 1972-1973). ([Ogren 1977](https://core.ac.uk/download/301290795.pdf) A)
-- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year; PAN Jan-Jul.
+- Tip, Nov. PAN: White trout at the Pensacola Bay Bridge when the Gulf is too rough. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year.
 
 ### Spawning
 
@@ -51,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Sandy bottom along the Gulf coast. It is uncommon on the Atlantic side. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/sand-seatrout/) A)
+- Nov-Feb. PAN: The Pensacola Bay Bridge and Garcon Point Bridge. Go along with the sounder until you mark a tight school. If they run small, move. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Hot Spots Charters](https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/) C)
 
 ## How to catch it
 
@@ -64,7 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Nov-Feb. PAN: Near the bottom, day or night: shrimp, small strips of cut bait, or a grub on a jighead. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Hot Spots Charters](https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/) C; [Hot Spots Charters](https://hotspotscharters.com/2015/12/03/hot-spots-report-pensacola-fishing-charters-december-2015/) C)
 
 ### Best light, tide and moon
 
