@@ -1,0 +1,81 @@
+name: Update gas, ice and washdown stops
+
+# Overture Maps puts out a new map about once a month. This rebuilds data/road-stops.json and data/drive-net.* from it
+# (docs/ROAD-STOPS.md), checks them, and saves them to main. When the new list looks wrong the old one stays and an issue says why.
+on:
+  schedule:
+    - cron: "10 9 3,24 * *"   # the 3rd and 24th, early morning Eastern; does nothing when there is no new map
+  workflow_dispatch:
+  pull_request:              # builds and checks, saves nothing
+    paths:
+      - "tools/road_stops/**"
+      - ".github/workflows/road-stops.yml"
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: road-stops-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r tools/road_stops/requirements.txt
+
+      - name: Build and check
+        id: build
+        run: python -I tools/road_stops/build.py --report road-stops-report.md ${{ github.event_name == 'schedule' && '--if-new' || '' }}
+
+      - name: Check the drives and stops
+        run: node dev/drive-check.mjs --data
+
+      - name: Save to main
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- data/road-stops.json data/drive-net.json data/drive-net.bin; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "road-stops-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/road-stops.json data/drive-net.json data/drive-net.bin
+          git commit -m "Gas, ice and washdown stops $(date -u +%F)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep $((i * 10))
+          done
+          echo "::error::The new stops could not be saved to main."; exit 1
+
+      - name: Deploy the site with the new stops
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+
+      - name: Say so in an issue when the new list was not used
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -f road-stops-report.md ] || echo "The gas, ice and washdown update failed before it had a list. See the run in Actions." > road-stops-report.md
+          num=$(gh api "repos/$REPO/issues?state=open&labels=road-stops&per_page=1" --jq '.[0].number // empty')
+          if [ -z "$num" ]; then
+            gh api "repos/$REPO/labels" -f name=road-stops -f color=1d76db >/dev/null 2>&1 || true
+            gh api "repos/$REPO/issues" -f title="Gas, ice and washdown stops: the update was not used" -F body=@road-stops-report.md -f "labels[]=road-stops" >/dev/null
+          else
+            gh api "repos/$REPO/issues/$num/comments" -F body=@road-stops-report.md >/dev/null
+          fi

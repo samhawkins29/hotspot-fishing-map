@@ -12,7 +12,8 @@
 // initTripPrep({ map, hotspots, ...day planner hooks }) -> { open({ fish, ramp, tab }), close(), toggle() }
 //   open({ fish: ['wahoo'] }) puts that fish in the trip and shows the day (the 'plantrip' event in js/app.js)
 // The planned trip is saved in localStorage 'hotspot.tripprep.v1' (the day plan is its `day`) and announced with a
-// 'tripprep' event on document, so the float plan can show where the trip is going. Days you keep: 'hotspot.days.v1'.
+// 'tripprep' event on document, so the float plan can show where the trip is going. Trips you save: 'hotspot.days.v1', each
+// { key, name, saved, trip }; the trip being planned knows which one it came from (trip.plan = { key, name }), so you can save changes to it.
 import { buildRundown, fishForKind, seasonKey, MAX_FISH } from './tripprep-engine.js';
 import { rulesBlock, fishRulesReady, termsLinks } from './fishrules.js';
 import { moonPhase } from './moon.js';
@@ -26,6 +27,7 @@ import { loadBoat } from './boat.js';
 import { loadOdds } from './fishrank.js';
 import { orderFish, anglerOdds, SIDE_FISH, SPECIAL_TRIP } from './fishrank-engine.js';
 import { initDayPlan } from './dayplan.js';
+import { initDrive } from './drive.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
 // rig sizes the person picked ({ 'fish:rig': sizeId }); kept across trips
@@ -62,10 +64,19 @@ export function loadData() {
 
 const loadDays = () => { try { return JSON.parse(localStorage.getItem(DAYS_KEY)) || []; } catch { return []; } };
 const storeDays = (list) => { try { localStorage.setItem(DAYS_KEY, JSON.stringify(list.slice(0, MAX_DAYS))); return true; } catch { return false; } };
-/** Keep a planned day. The same fish from the same place on the same date replaces the one kept before. */
-function keepDay(t) {
-  const key = [t.date, t.day.from, ...[...t.fish].sort()].join('|');
-  return storeDays([{ key, name: `${(t.day.fish || t.fishNames || []).join(', ')} out of ${t.day.fromName}`, saved: new Date().toISOString(), trip: JSON.parse(JSON.stringify(t)) }, ...loadDays().filter((d) => d.key !== key)]);
+const ownName = (t) => `${(t.day.fish || t.fishNames || []).join(', ')} out of ${t.day.fromName}`;
+/** Save a trip: over the one named by key, else as a new one on top. -> the saved entry, or null when this device would not save it. */
+function keepTrip(t, { key = null, name = '' } = {}) {
+  const days = loadDays(), n = days.findIndex((d) => d.key === key);
+  const e = { key: n >= 0 ? key : `t${Date.now().toString(36)}`, name: name || days[n]?.name || ownName(t), saved: new Date().toISOString(), trip: JSON.parse(JSON.stringify(t)) };
+  e.trip.plan = { key: e.key, name: e.name };
+  if (n >= 0) days[n] = e; else days.unshift(e);
+  return storeDays(days) ? e : null;
+}
+/** A planned day has passed: keep it, unless it came from a saved trip or the same fish from the same place is there already. */
+function keepPassed(t) {
+  const same = (d) => d.key === t.plan?.key || (d.trip.day?.from === t.day.from && [...d.trip.fish].sort().join() === [...t.fish].sort().join());
+  if (!loadDays().some(same)) keepTrip(t);
 }
 
 function loadTrip() {
@@ -73,7 +84,7 @@ function loadTrip() {
     const t = JSON.parse(localStorage.getItem(TRIP_KEY));
     if (t && t.date && t.date >= iso(new Date())) return t;
     // the day has passed: a day you planned goes to your saved days, so you can use it again
-    if (t?.day?.text) { keepDay(t); localStorage.removeItem(TRIP_KEY); }
+    if (t?.day?.text) { keepPassed(t); localStorage.removeItem(TRIP_KEY); }
   } catch { /* storage blocked */ }
   return null;
 }
@@ -263,7 +274,7 @@ export function rundownHTML(r, { printing = false, isOpen = () => false } = {}) 
   </div>`;
 }
 
-export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, text: '' }), opensAfter = () => '', openFloatPlan, openChecklist, openOffline, openFishRank, readyState = () => ({}), ...hooks }) {
+export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, text: '' }), opensAfter = () => '', openFloatPlan, openChecklist, openOffline, openFishRank, readyState = () => ({}), getMe = () => null, ...hooks }) {
   let kb = null, rules = null, tips = null, book = null, err = '', C = null, tab = 'fish', rundown = null, picking = false, pickNote = '', pickSeq = 0;
   const folds = new Set(); // sections you opened (data-tp-fold); they stay open when the sheet is drawn again
   const saved = loadTrip();
@@ -281,7 +292,9 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
 
   // the walkthrough's middle steps; they read the trip here and keep their part in trip.day
   const isOpen = (id) => folds.has(id);
-  const planner = initDayPlan({ map, hotspots, keepOn, isOpen, ...hooks, getTrip: () => trip, change: save, redraw: () => { if (!sheet.hidden) render(); }, data: () => ({ kb, rules, rundown }),
+  const road = initDrive({ getTrip: () => trip, change: save, redraw: () => { if (!sheet.hidden) render(); }, isOpen, getMe,
+    place: () => planner.place() || (trip.day?.from ? null : pickedPlace()), day: () => planner.dock });
+  const planner = initDayPlan({ map, hotspots, keepOn, isOpen, roadHTML: road.outHTML, homeHTML: road.homeHTML, saveHTML: keepHTML, ...hooks, getTrip: () => trip, change: save, redraw: () => { if (!sheet.hidden) render(); }, data: () => ({ kb, rules, rundown }),
     hide: () => { sheet.hidden = true; }, show: () => { sheet.hidden = false; render(); } });
 
   /** Seasons, gear and rules follow the water off the inlet you leave from. */
@@ -300,7 +313,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   function save() {
     const names = trip.fish.map((id) => (rules?.species.find((s) => s.id === id)?.common_name || id).replace(/\s*\(.*\)$/, ''));
     const reg = rules?.regions.find((r) => r.id === trip.region);
-    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, auto: trip.auto, picked: trip.picked, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, day: trip.day, saved: new Date().toISOString() };
+    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, auto: trip.auto, picked: trip.picked, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, day: trip.day, drive: trip.drive, plan: trip.plan, saved: new Date().toISOString() };
     try { localStorage.setItem(TRIP_KEY, JSON.stringify(rec)); localStorage.setItem(SIZES_KEY, JSON.stringify(trip.sizes || {})); } catch { /* storage blocked */ }
     document.dispatchEvent(new CustomEvent('tripprep', { detail: rec }));
   }
@@ -452,10 +465,24 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   }
   function changedFish() { save(); render(); planner.compute(); }
 
+  let naming = '', saveNote = '', typed = {}; // the saved trip being renamed; the answer to a save; names being typed (the sheet can be drawn again meanwhile)
+  /** Top of step 1: the trips you saved, one tap to use again on a new day. */
   function savedHTML() {
     const days = loadDays();
     if (!days.length) return '';
-    return `<details class="more" data-tp-fold="saved"${isOpen('saved') ? ' open' : ''}><summary>Saved days (${days.length})</summary>${days.map((d, n) => `<div class="dp-saved"><button type="button" class="dp-alt" data-tp-load="${n}"><b>${esc(d.name)}</b><small>${esc(new Date(`${d.trip.date}T12:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}</small></button><button type="button" class="tp-btn" data-tp-drop="${n}" aria-label="Delete ${esc(d.name)}">Delete</button></div>`).join('')}</details>`;
+    const when = (d) => `Last planned for ${new Date(`${d.trip.date}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+    const one = (d, n) => `<li class="tp-savedrow"><button type="button" class="dp-alt" data-tp-load="${n}"><b>${esc(d.name)}</b><small>${esc([d.trip.day?.fromName, when(d)].filter(Boolean).join(' · '))}</small></button>
+      ${naming === d.key ? `<div class="tp-actions"><input type="text" class="vw-name tp-rename" maxlength="60" aria-label="New name" value="${esc(typed['tp-rename'] ?? d.name)}"><button type="button" class="tp-btn tp-print" data-tp-named>Save name</button><button type="button" class="tp-btn" data-tp-drop="${n}">Delete this trip</button></div>`
+    : `<button type="button" class="tp-btn" data-tp-name="${esc(d.key)}" aria-label="Rename or delete ${esc(d.name)}">Edit</button>`}</li>`;
+    return `<details class="more" data-tp-fold="saved"${isOpen('saved') ? ' open' : ''}><summary>Use a saved trip (${days.length})</summary><div class="more-body"><p class="small">Tap one to use it again. Your place, fish, spots and stops come with it. The weather, tides and rules are looked up new for the day you pick.</p><ul class="tp-savedlist">${days.map(one).join('')}</ul></div></details>`;
+  }
+  /** End of step 2: save the trip under a name, over the old one or as another. */
+  function keepHTML() {
+    const p = loadDays().some((d) => d.key === trip.plan?.key) ? trip.plan : null;
+    return `<section class="tp-fish"><h3>Save this trip</h3>
+      <label class="tp-field"><span>Name</span><input type="text" class="vw-name tp-savename" maxlength="60" value="${esc(typed['tp-savename'] ?? p?.name ?? '')}" placeholder="${esc(trip.day?.text ? ownName(savedTrip()) : 'My trip')}"></label>
+      <div class="tp-actions">${p ? '<button type="button" class="tp-btn tp-print" data-tp-save="over">Save changes</button><button type="button" class="tp-btn" data-tp-save="new">Save as a new trip</button>' : '<button type="button" class="tp-btn tp-print" data-tp-save="new">Save this trip</button>'}</div>
+      ${saveNote ? `<p class="dp-note" role="status">${esc(saveNote)}</p>` : '<p class="small">Use it again any day, change what you like, and keep the rest.</p>'}</section>`;
   }
 
   function render() {
@@ -468,7 +495,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       if (!trip.fish.length) tab = 'fish';
       const at = TABS.findIndex(([id]) => id === tab), next = TABS[at + 1];
       bar = `<div class="rp-scope dp-tabs" role="group" aria-label="Steps">${TABS.map(([id, l], n) => `<button type="button" data-tp-tab="${id}" aria-pressed="${id === tab}"${id === 'fish' || trip.fish.length ? '' : ' disabled'}><small>${n + 1}</small> ${l}</button>`).join('')}</div>`;
-      body = { fish: () => pickerHTML() + savedHTML(), day: () => planner.dayHTML(),
+      body = { fish: () => savedHTML() + pickerHTML(), day: () => planner.dayHTML(),
         ready: readyHTML }[tab]();
       if (next && trip.fish.length) body += `<div class="tp-actions dp-next"><button type="button" class="tp-btn tp-print" data-tp-tab="${next[0]}">Next: ${next[1]} ›</button></div>`;
     }
@@ -500,7 +527,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     let box = document.getElementById('trip-print');
     if (!box) { box = document.createElement('div'); box.id = 'trip-print'; document.body.appendChild(box); }
     // the day plan goes on top of the sheet you print
-    box.innerHTML = (trip.day?.text ? `<section class="tp-night dp-print"><h3>My day</h3>${trip.day.text.split('\n').map((l) => `<p class="tp-inline">${esc(l)}</p>`).join('')}</section>` : '') + rundownHTML(r, { printing: true });
+    box.innerHTML = (trip.day?.text ? `<section class="tp-night dp-print"><h3>My day</h3>${[...road.lines(), ...trip.day.text.split('\n')].map((l) => `<p class="tp-inline">${esc(l)}</p>`).join('')}</section>` : '') + rundownHTML(r, { printing: true });
     document.documentElement.classList.add('tp-printing');
     const done = () => { document.documentElement.classList.remove('tp-printing'); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
@@ -509,6 +536,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
 
   sheet.addEventListener('click', (e) => {
     if (e.target.closest('[data-tp-close]')) { close(); return; }
+    if (road.click(e)) return;
     if (planner.click(e)) { if (e.target.closest('[data-dp-date]') && trip.auto && trip.picked !== pickKey()) pickForMe(); return; }
     const tb = e.target.closest('[data-tp-tab]');
     if (tb) {
@@ -520,17 +548,35 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     const todo = e.target.closest('[data-tp-act]')?.dataset.tpAct;
     if (todo) { ({ float: openFloatPlan, checklist: openChecklist, offline: openOffline })[todo]?.(); return; }
     if (e.target.closest('[data-tp-rank]')) { openFishRank?.(); return; }
-    if (e.target.closest('[data-dp-save]')) { planner.setNote(keepDay(savedTrip()) ? 'Saved on this device. Find it at the bottom of step 1.' : 'This device would not save it: its storage is full or blocked.'); render(); return; }
-    const ld = e.target.closest('[data-tp-load]'), dr = e.target.closest('[data-tp-drop]');
+    const sv = e.target.closest('[data-tp-save]');
+    if (sv) {
+      const said = sheet.querySelector('.tp-savename')?.value.trim().slice(0, 60) || '', old = sv.dataset.tpSave === 'over' ? trip.plan?.key : null;
+      // a copy under the old name would leave two you can't tell apart
+      const name = !old && trip.plan && said === trip.plan.name ? `${said} (copy)` : said;
+      const got = keepTrip(savedTrip(), { key: old, name });
+      if (got) { typed = {}; trip.plan = { key: got.key, name: got.name }; save(); }
+      saveNote = got ? `Saved on this device as "${got.name}". It's at the top of step 1.` : 'This device would not save it: its storage is full or blocked.';
+      render();
+      return;
+    }
+    const ld = e.target.closest('[data-tp-load]'), dr = e.target.closest('[data-tp-drop]'), nm = e.target.closest('[data-tp-name]');
+    if (nm) { naming = naming === nm.dataset.tpName ? '' : nm.dataset.tpName; typed = {}; render(); sheet.querySelector('.tp-rename')?.focus(); return; }
+    if (e.target.closest('[data-tp-named]')) {
+      const days = loadDays(), d = days.find((x) => x.key === naming), v = sheet.querySelector('.tp-rename').value.trim().slice(0, 60);
+      if (d && v) { d.name = v; storeDays(days); if (trip.plan?.key === d.key) { trip.plan.name = v; save(); } }
+      naming = ''; typed = {}; render(); return;
+    }
     if (ld) {
-      const t = JSON.parse(JSON.stringify(loadDays()[Number(ld.dataset.tpLoad)].trip));
+      const from = loadDays()[Number(ld.dataset.tpLoad)], t = JSON.parse(JSON.stringify(from.trip));
+      t.plan = { key: from.key, name: from.name };
+      saveNote = ''; typed = {};
       // a day that has passed opens on tomorrow, with fresh weather, tides and times
       trip = { ...t, date: t.date >= iso(new Date()) ? t.date : tomorrow(), sizes: { ...loadSizes(), ...(t.sizes || {}) }, auto: false };
       if (trip.day?.from) sharing(() => (trip.day.place ? pickPlace(trip.day.place) : pickInlet(trip.day.from)));
       planner.reset(); save(); go('day');
       return;
     }
-    if (dr) { storeDays(loadDays().filter((_, n) => n !== Number(dr.dataset.tpDrop))); render(); return; }
+    if (dr) { naming = ''; storeDays(loadDays().filter((_, n) => n !== Number(dr.dataset.tpDrop))); render(); return; }
     const k = e.target.closest('[data-tp-kind]');
     if (k) { trip.kind = k.dataset.tpKind; pickNote = ''; if (trip.auto) refresh(); else { save(); render(); } return; }
     const f = e.target.closest('[data-tp-fish]');
@@ -550,6 +596,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (e.target.closest('[data-tp-clear]')) {
       const from = trip.day?.from;
       trip = { date: tomorrow(), region: trip.region, fish: [], kind: trip.kind, sizes: trip.sizes, auto: true };
+      saveNote = ''; typed = {};
       if (from) setFrom(from);
       planner.reset(); pickNote = ''; folds.clear(); save(); go('fish'); pickForMe();
       return;
@@ -564,7 +611,12 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       trip.sizes = { ...(trip.sizes || {}), [`${fishId}:${rigId}`]: sizeId }; save(); render();
     },
   });
+  sheet.addEventListener('input', (e) => {
+    if (road.input(e)) return;
+    for (const c of ['tp-savename', 'tp-rename']) if (e.target.classList.contains(c)) typed[c] = e.target.value;
+  });
   sheet.addEventListener('change', (e) => {
+    if (road.change(e)) return;
     if ('dpRun' in e.target.dataset && planner.change(e)) { refresh(); return; }
     if (planner.change(e)) { if (e.target.dataset.dpBoat && trip.auto && trip.picked !== pickKey()) pickForMe(); return; }
     if (e.target.classList.contains('tp-date')) { trip.date = e.target.value || tomorrow(); refresh(); }
@@ -575,7 +627,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     const id = e.target.dataset?.tpFold;
     if (!id || e.target.open === folds.has(id)) return;
     if (e.target.open) folds.add(id); else folds.delete(id);
-    if (e.target.open && id.startsWith('gear-')) render();
+    if (e.target.open && (id.startsWith('gear-') || id === 'drive' || id === 'wash')) render();
   }, true);
   // "Leaving from" is one answer for the whole app (js/inlets.js)
   let loadingDay = false;
@@ -620,5 +672,5 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (trip.auto && (trip.picked !== pickKey() || !trip.fish.length)) pickForMe(); else { planner.compute(); findLeftOut(); }
   }
   function close() { sheet.hidden = true; }
-  return { open, close, tapStop: (pt) => planner.tapStop(pt), toggle() { sheet.hidden ? open() : close(); }, get trip() { return { ...trip }; }, savedTrip: saved };
+  return { open, close, tapStop: (pt) => planner.tapStop(pt), toggle() { sheet.hidden ? open() : close(); }, get trip() { return { ...trip }; }, get tab() { return tab; }, savedTrip: saved };
 }

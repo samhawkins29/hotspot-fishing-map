@@ -179,3 +179,22 @@
 .tp-left-row { display: flex; align-items: center; gap: 8px; }
 .tp-left-row p { flex: 1; }
 a.tp-todo { text-decoration: none; }
+/* The drive (js/drive.js): stops on the way to the ramp and home; saved trips */
+.dv-fold > summary small { display: block; font-weight: var(--weight-body); color: var(--text-2); }
+.dv-fold h4 { margin: 14px 0 4px; font-size: 1rem; }
+.dv-list, .dv-mine, .tp-savedlist { list-style: none; margin: 4px 0; padding: 0; }
+.dv-stop { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; margin: 6px 0; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
+.dv-stop > small { color: var(--text-2); }
+.dv-stop > .dv-label { font-weight: var(--weight-strong); }
+.dv-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.dv-acts .tp-btn, .dv-mine .tp-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.dv-acts [aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-fg); }
+.dv-home { align-items: flex-end; }
+.dv-search { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+.dv-kinds { margin-bottom: 8px; }
+.dv-mine li, .tp-savedrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 0; border-bottom: var(--border-w) solid var(--border); max-width: none !important; }
+.dv-mine li > span { flex: 1 1 10em; min-width: 0; }
+.dv-mine small { color: var(--text-2); }
+.tp-savedrow > .dp-alt { flex: 1 1 10em; width: auto; min-width: 0; margin: 0; }
+.tp-savedrow > .tp-actions { flex: 1 1 100%; margin: 0; }
+.tp-rename { flex: 1 1 12em; min-width: 0; }

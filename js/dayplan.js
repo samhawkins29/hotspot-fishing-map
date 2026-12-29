@@ -57,7 +57,7 @@ async function load(url, keepMs = 20 * 60e3) {
 const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localIso(d); };
 
-export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, hide, show }) {
+export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, hide, show }) {
   let bite = null, forecast = null, outlook = null, tides = null, wind = null;
   let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null;
 
@@ -431,6 +431,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (boat.rangeOn && boat.rangeNm) used.push(...allow);
     return `<p class="tp-sub dp-date">${esc(new Date(`${t.date}T12:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}, out of ${esc(fromName())}</p>
       ${noteHTML()}${weatherHTML()}
+      ${roadHTML()}
       <section class="tp-fish"><h3>Your hours</h3>
         ${boat.cruiseKn ? `<div class="tp-row">${time('Leave the dock', 'leave', spec.leave)}${time('Back by', 'back', spec.back)}</div>` : `<p><b>How fast does your boat cruise?</b> Enter it once and every stop gets a clock time.</p>${boatHTML()}`}
         <p class="tp-facts">Sunrise ${clock(sun.rise)}, sunset ${clock(sun.set)}.${esc(tideLine)}${zone}</p>
@@ -443,9 +444,10 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       </section>
       <section class="tp-fish"><h3>Miles${boat.rangeOn && boat.rangeNm ? ' and range' : ''}</h3>${rangeHTML()}
         ${boat.cruiseKn ? '<button type="button" class="dp-link" data-tp-tab="fish" data-fold="boat">Change my boat\'s speed or range</button>' : ''}</section>
+      ${homeHTML()}
+      ${saveHTML()}
       <div class="tp-actions">
         <button type="button" class="tp-btn" data-dp-show>See the stops on the map</button>
-        <button type="button" class="tp-btn" data-dp-save>Save this day</button>
         <button type="button" class="tp-btn" data-tp-clear>Start over</button>
       </div>
       ${used.length ? `<details class="more" data-tp-fold="src"${isOpen('src') ? ' open' : ''}><summary>Where this advice comes from</summary><div class="more-body"><p class="tp-src">${srcHTML(used)}</p><p class="small muted">Graded A to F by how far we trust each source. Nothing graded under C is used.</p></div></details>` : ''}
@@ -604,6 +606,9 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     reset() { seq++; rows = plan = legs = null; legKey = computed = note = err = ''; busy = false; clearStops(); },
     get ready() { return computed === `${spotKey()}|${getTrip().fish.join(',')}`; },
     get plan() { return plan; },
+    /** When and where the boat leaves the dock, for the drive there (js/drive.js). */
+    get dock() { const i = place() || inlet(); return plan && plan.boat.cruiseKn ? { leave: plan.spec.leave, lat: i.lat, lon: i.lon } : null; },
+    place,
     inletStart: start,
   };
 }
