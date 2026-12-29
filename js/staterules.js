@@ -17,7 +17,7 @@ export const reachOf = (st, id) => (REEF.has(id) ? 9 : STATES[st].all);
 // Where 50 CFR 622.2 splits the water "off" each state
 const AL_FL = -(87 + 31.1 / 60), MS_AL = -(88 + 23.1 / 60), LA_MS = -(89 + 10 / 60);
 const TX_LA = [[-93.795, 29.535], [-92.8833, 26.19]];
-const NEAR_NM = 1, LAND_NM = 120;
+const NEAR_NM = 1, LAND_NM = 200;
 
 let rules = null, waters = null, job = null, failed = false, landing = () => null;
 const get = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });

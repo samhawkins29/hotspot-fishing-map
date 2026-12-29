@@ -65,6 +65,7 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | `dev/tackle-check.mjs` | Trip prep tackle knowledge base and rundowns. |
 | `dev/rig-art-check.mjs` | Rig drawings: every part explained, matched sizes, parts in order. |
 | `dev/rig-premium-check.mjs` | Premium version of every rig: brands make the size, matched ratings, titanium knots, wording. |
+| `dev/boathelp-check.mjs` | Tools > Boat trouble: every step has a source, gas and battery warnings in place, notes fit the boat picked, an old position says it is old. |
 | `dev/guides-check.mjs` | Plan > Guides (sources, rig ids, no typed limits, every inlet has a port in the bait list). |
 
 ## Rules and seasons
@@ -91,6 +92,7 @@ Run when: Plan menu, day planner, ramps, piers, long trips, float plan.
 | `dev/longtrip-check.mjs` | Long trip page: fuel math, every line sourced, sheet and day plan card. **Browser.** |
 | `dev/piers-check.mjs` | Fishing piers: every line sourced, catch numbers, sheet, dots, search. **Browser.** |
 | `dev/leaving-check.mjs` | Leaving from: every ramp and marina goes out of an open inlet, picking, search and switching back work, and the button touches nothing at any size. **Browser.** |
+| `dev/drive-check.mjs` | Drive to the ramp: known road lengths, gas, ice and wash picks, every stop has a road, then saving, changing and reusing a trip, phone to tablet and 150% text. **Browser.** |
 | `dev/ramps-check.mjs` | Best ramp picks for 15 fish, statewide and near Mayport. |
 | `dev/trip-check.mjs` | Float plan message and boat checklist. |
 

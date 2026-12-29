@@ -1,0 +1,1833 @@
+{
+ "version": 1,
+ "updated": "2026-12-29",
+ "about": "Boat trouble (Tools). Words are ours; facts come from the sources each step names. How to add or change one: docs/BOAT-HELP.md.",
+ "callFirst": [
+  "Fire",
+  "Taking on water",
+  "Someone hurt",
+  "Drifting into danger",
+  "Weather or dark coming"
+ ],
+ "callSrc": [
+  "nccall",
+  "boatus",
+  "auxcall",
+  "cacall",
+  "sarsat"
+ ],
+ "engines": [
+  {
+   "id": "yamaha",
+   "name": "Yamaha",
+   "read": "F350, F225 to F300, F200 to F250, XF375 and XF425 manuals"
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "read": "2020 V6 and V8 manual, and the Verado 200 to 275"
+  },
+  {
+   "id": "suzuki",
+   "name": "Suzuki",
+   "read": "DF250AP and DF300AP manual"
+  },
+  {
+   "id": "honda",
+   "name": "Honda",
+   "read": "BF135, BF150 and BF200 to BF250 manuals"
+  },
+  {
+   "id": "evinrude",
+   "name": "Evinrude",
+   "read": "2011 E-TEC 115 to 200 hp guide. We haven't read one for the newer G2"
+  }
+ ],
+ "boats": [
+  {
+   "id": "cobia320",
+   "name": "Cobia 320 CC",
+   "read": "320 CC manual, March 2020",
+   "notes": {
+    "battery": "Switches are in the port side of the leaning post. Each engine has its own battery, and the house battery runs the rest.",
+    "parallel": "Turn on the **emergency parallel** switch. It joins the two engine batteries. Turn it off again after the engine starts.",
+    "breaker": "The panel is in the leaning post: look on the port side, or behind the door on the front. A tripped breaker shows red under OFF. Push the ON side in flat. The bilge breakers are push buttons, top right.",
+    "bilge": "The pumps stay powered with the house switch off. Breakers: top right of the panel in the leaning post. **The float can start the pump even with the battery switch off.** If you can't be sure its power is cut, keep your fingers out. To clear it: press the tab, twist the motor left, lift it out, clear the junk, twist it back.",
+    "valves": "The valves are in the bilge behind the back seat. Handle in line with the hose is open, across it is closed. Open the hatch with the **Hatch** switch on the starboard side of the tackle station. No power? Lower the bench seat, pull the pin from the lift, and have someone hold the hatch up.",
+    "filter": "The fuel filter is behind the back seat. Open it with the **Hatch** switch on the starboard side of the tackle station. No power? Lower the bench seat, pull the pin from the lift, and have someone hold the hatch up.",
+    "steer": "Power steering has its own breaker on the panel in the leaning post.",
+    "fuel": "One 275 gallon tank, so there is no second tank to switch to."
+   },
+   "src": [
+    "cobbat",
+    "cobbrk",
+    "cobbilge",
+    "cobvalve",
+    "cobfuel",
+    "cobhatch"
+   ],
+   "defaults": {
+    "engine": "yamaha",
+    "engines": 2
+   }
+  },
+  {
+   "id": "cobia",
+   "name": "Cobia, another model",
+   "about": "We have only read the 320 CC manual. Yours may put things in other places.",
+   "src": []
+  },
+  {
+   "id": "whaler",
+   "name": "Boston Whaler",
+   "read": "280 Outrage manual, 2015",
+   "about": "We found no switch locations in the part we could read. Boston Whaler posts its manuals online by model.",
+   "src": [
+    "whaler"
+   ]
+  },
+  {
+   "id": "grady",
+   "name": "Grady-White",
+   "read": "Freedom 275 manual, 2016",
+   "notes": {
+    "battery": "Freedom 275: starboard switch on 1, port switch on 2. Never turn a switch to off with its engine running.",
+    "parallel": "Freedom 275: turn the switch to **1 + 2** to start, then set it back.",
+    "bilge": "Freedom 275: the float switches work even with the battery switches off. Their breakers are in the battery switch box."
+   },
+   "src": [
+    "grady"
+   ]
+  },
+  {
+   "id": "pursuit",
+   "name": "Pursuit",
+   "read": "S 328 manual, 2017",
+   "notes": {
+    "battery": "S 328: one switch for the house battery, one for the two engine batteries.",
+    "parallel": "S 328: the engine switch has a **combine** position. Don't leave it there while you run.",
+    "bilge": "S 328: the automatic pumps work with the switches off. Never turn off the main breaker under the helm hatch while afloat.",
+    "fuel": "S 328: four fuel valves under the hatch in the cockpit floor. If one tank gives trouble, run on the good one: both of its valves open.",
+    "steer": "S 328: with the power assist off, the wheel still steers by hand."
+   },
+   "src": [
+    "pursuit"
+   ]
+  },
+  {
+   "id": "sportsman",
+   "name": "Sportsman",
+   "read": "Open 242 manual, 2022",
+   "notes": {
+    "breaker": "Open 242: the fuse panel is under the console.",
+    "bilge": "Open 242: the pump has a 6 amp fuse in the panel under the console, and a switch at the helm."
+   },
+   "src": [
+    "sports"
+   ]
+  },
+  {
+   "id": "worldcat",
+   "name": "World Cat",
+   "read": "280DC-X manual, 2024 model year",
+   "notes": {
+    "battery": "280DC-X: three red switches, Port Start, STBD Start and House.",
+    "parallel": "280DC-X: turn on the two yellow **Emerg Parallel** switches, then off again once it starts. They don't use the house battery.",
+    "bilge": "280DC-X: the bilge pumps' push-to-reset breakers stay powered with the house switch off."
+   },
+   "src": [
+    "worldcat"
+   ]
+  },
+  {
+   "id": "contender",
+   "name": "Contender",
+   "about": "We haven't read a 2016 or newer manual for this brand yet, so the steps stay general.",
+   "src": []
+  },
+  {
+   "id": "everglades",
+   "name": "Everglades",
+   "about": "We haven't read a 2016 or newer manual for this brand yet, so the steps stay general.",
+   "src": []
+  },
+  {
+   "id": "keywest",
+   "name": "Key West",
+   "about": "We haven't read a 2016 or newer manual for this brand yet, so the steps stay general.",
+   "src": []
+  },
+  {
+   "id": "regulator",
+   "name": "Regulator",
+   "about": "We haven't read a 2016 or newer manual for this brand yet, so the steps stay general.",
+   "src": []
+  },
+  {
+   "id": "robalo",
+   "name": "Robalo",
+   "about": "We haven't read a 2016 or newer manual for this brand yet, so the steps stay general.",
+   "src": []
+  },
+  {
+   "id": "seahunt",
+   "name": "Sea Hunt",
+   "about": "We haven't read a 2016 or newer manual for this brand yet, so the steps stay general.",
+   "src": []
+  },
+  {
+   "id": "yellowfin",
+   "name": "Yellowfin",
+   "about": "We haven't read a 2016 or newer manual for this brand yet, so the steps stay general.",
+   "src": []
+  }
+ ],
+ "troubles": [
+  {
+   "id": "fire",
+   "title": "Fire",
+   "sub": "Smoke or flames",
+   "icon": "flame",
+   "group": "now",
+   "call": "Call MAYDAY now, before you fight it. You can cancel it later.",
+   "steps": [
+    {
+     "do": "Everyone in a life jacket, away from the fire",
+     "how": "Tell the crew where it is.",
+     "src": [
+      "auxfire"
+     ],
+     "act": true
+    },
+    {
+     "do": "Turn the boat so the wind blows fire and smoke away from people",
+     "src": [
+      "auxfire"
+     ],
+     "act": true
+    },
+    {
+     "do": "Call MAYDAY on VHF 16",
+     "how": "Don't wait to see if you can put it out. Fire spreads fast.",
+     "see": "call",
+     "src": [
+      "auxfire"
+     ],
+     "act": true
+    },
+    {
+     "do": "Engine off. Shut off fuel and power if you can reach them safely",
+     "src": [
+      "auxfire"
+     ],
+     "act": true
+    },
+    {
+     "do": "Fight it only if you have a way out behind you",
+     "how": "Pull the pin, aim at the base, squeeze, sweep side to side. Use the whole extinguisher.",
+     "warn": "Engine fire: don't open the cover. It lets air in.",
+     "src": [
+      "auxfire"
+     ],
+     "act": true
+    },
+    {
+     "do": "Not going out, or near the fuel? Get off",
+     "how": "Life jackets on, everyone off the boat, and get as far away as you can, upwind. Take the handheld VHF, the beacon and the flares. Stay together.",
+     "src": [
+      "auxfire"
+     ],
+     "act": true
+    }
+   ],
+   "end": "Out? Keep watching it and stay on the radio. Don't restart the engine.",
+   "kw": "smoke burning"
+  },
+  {
+   "id": "water",
+   "title": "Taking on water",
+   "sub": "Bilge filling, boat sitting low",
+   "icon": "drop",
+   "group": "now",
+   "call": "Call now if the water is gaining on the pump, or you can't find where it comes in.",
+   "steps": [
+    {
+     "do": "Everyone in a life jacket. Bilge pumps on by hand",
+     "how": "Don't count on the automatic switch.",
+     "boat": "bilge",
+     "src": [
+      "ncflood",
+      "whaler"
+     ],
+     "act": true
+    },
+    {
+     "do": "Call on VHF 16",
+     "how": "MAYDAY if the pump can't keep up. PAN-PAN if it can.",
+     "see": "call",
+     "src": [
+      "ncflood",
+      "boatus"
+     ],
+     "act": true
+    },
+    {
+     "do": "Pump not running?",
+     "how": "Try its switch, then its breaker or fuse. Then clear junk from under it.",
+     "warn": "The float can start it on your fingers. Cut the pump's own power first.",
+     "boat": "bilge",
+     "src": [
+      "cobbilge"
+     ],
+     "act": true
+    },
+    {
+     "do": "Find where it comes in",
+     "how": "Look at the drain plug, livewell and washdown hoses, the valves in the bilge, and anywhere you hit something.",
+     "boat": "valves",
+     "src": [
+      "ncflood",
+      "cobfuel",
+      "cobvalve"
+     ],
+     "act": true
+    },
+    {
+     "do": "Slow it down",
+     "how": "Close the valve on a broken hose. Stuff a hole with rags, a shirt or a wedge. Slowing it buys time. Keep pumping and stay on the radio.",
+     "warn": "Water near batteries or wiring can shock you. Cut power to what is wet, but keep the pumps running.",
+     "src": [
+      "bmsink",
+      "ncflood"
+     ],
+     "act": true
+    },
+    {
+     "do": "Move people and gear away from the leak",
+     "how": "That lifts the hole and slows the water. Only do it once you know where the leak is.",
+     "src": [
+      "ncflood",
+      "bmsink"
+     ],
+     "act": true
+    },
+    {
+     "do": "Head for the nearest shallow water",
+     "how": "Putting it on a sandbar beats sinking. Stay clear of rocks and surf.",
+     "src": [
+      "bmsink",
+      "ncflood"
+     ],
+     "act": true
+    }
+   ],
+   "end": "If it goes under or rolls over, stay with the boat. It is easier to see than a person.",
+   "kw": "sinking leak flooding bilge"
+  },
+  {
+   "id": "hit",
+   "title": "Hit something or ran aground",
+   "sub": "A thump, or hard shaking after",
+   "icon": "impact",
+   "group": "now",
+   "call": "Call now if anyone is hurt, or water is coming in.",
+   "steps": [
+    {
+     "do": "Engine off. Is anyone hurt?",
+     "src": [
+      "yam350em",
+      "aground"
+     ],
+     "act": true
+    },
+    {
+     "do": "Check for water coming in",
+     "how": "Look in the bilge, then look again in a few minutes.",
+     "see": "water",
+     "src": [
+      "aground"
+     ],
+     "act": true
+    },
+    {
+     "do": "Aground? Don't back off with the engine",
+     "how": "Lift the engine. Move weight away from the spot that is stuck. Push off with a pole or paddle.",
+     "warn": "Water coming in? Stay put and call. Don't push off: it could sink in deeper water.",
+     "src": [
+      "aground"
+     ],
+     "act": true
+    },
+    {
+     "do": "Look at the prop and lower unit",
+     "how": "Bent blades, missing pieces, fishing line or rope around the shaft. Clear what you can.",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "src": [
+      "yam350alarm"
+     ],
+     "act": true
+    },
+    {
+     "do": "Check that it steers and shifts",
+     "how": "Look at the engine bracket and the steering before you go.",
+     "src": [
+      "yam350em"
+     ],
+     "act": true
+    },
+    {
+     "do": "Go home slowly, even if it looks fine",
+     "how": "Have a dealer check it before the next trip.",
+     "src": [
+      "yam350em"
+     ],
+     "act": true
+    }
+   ],
+   "end": "Still shaking? Slow down until it stops. If it won't, shut that engine off.",
+   "kw": "grounding sandbar vibration shaking vibrates collision"
+  },
+  {
+   "id": "crank",
+   "title": "Won't crank",
+   "sub": "Turn the key: nothing, or a click",
+   "icon": "key",
+   "group": "engine",
+   "call": "",
+   "steps": [
+    {
+     "do": "Stop the drift first",
+     "how": "Everyone in a life jacket. Drop the anchor. Too deep? Put a sea anchor or drift sock off the bow.",
+     "src": [
+      "discover",
+      "bmdead"
+     ],
+     "act": true
+    },
+    {
+     "do": "Smell gas?",
+     "how": "Then stop. Don't touch the key or any switch. No flames, no sparks. Move people upwind, let it air out, and find the leak. No smell? Go on.",
+     "src": [
+      "pursuit",
+      "grady"
+     ],
+     "act": true
+    },
+    {
+     "do": "Is it in neutral?",
+     "how": "Move the lever forward and back, then set it right in the middle.",
+     "src": [
+      "yam350",
+      "suz",
+      "mercts"
+     ]
+    },
+    {
+     "do": "Is the kill switch clip in?",
+     "how": "Pull it off and push it back on hard.",
+     "eng": {
+      "yamaha": "If your boat has the Yamaha key fob lock, unlock it."
+     },
+     "src": [
+      "suz",
+      "mercts",
+      "hon"
+     ]
+    },
+    {
+     "do": "Is the battery switch on?",
+     "how": "Try turning it off and on again.",
+     "warn": "Never switch off or unhook a battery while its engine is running. Engines running? Skip this.",
+     "boat": "battery",
+     "src": [
+      "cobbat",
+      "grady"
+     ]
+    },
+    {
+     "do": "Use the other battery",
+     "how": "Use the parallel or combine switch if you have one, or a jump pack by its own instructions. Set it back after the engine starts.",
+     "warn": "Sparks and gas fumes explode. Smell gas? Don't turn the key. No flames, no sparks. Let it air out and find the leak first.",
+     "eng": {
+      "evinrude": "Evinrude says not to start it with a booster battery and jumper cables."
+     },
+     "boat": "parallel",
+     "src": [
+      "cobbat",
+      "grady",
+      "discover"
+     ]
+    },
+    {
+     "do": "Wiggle the battery cables",
+     "how": "Loose or crusty? Turn the switch off, clean them, tighten them.",
+     "warn": "Never switch off or unhook a battery while its engine is running. Engines running? Skip this. Take the black (negative) cable off first. Don't let a tool touch both posts.",
+     "src": [
+      "yam350",
+      "yamelec",
+      "suz",
+      "grady"
+     ]
+    },
+    {
+     "do": "Check the starter fuse",
+     "how": "Under the engine cover. Swap in the same size, never bigger, never foil or wire.",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "eng": {
+      "yamaha": "The F350 uses 10, 15, 20, 30 and 60 amp fuses. If a new one blows right away, stop.",
+      "mercury": "On the digital shift Verado 200 to 275, also check the 5 amp fuse in the control harness.",
+      "suzuki": "DF250AP and DF300AP: 30 amp starter relay fuse, and the 30 amp sub battery cable fuse. Spares and the puller are on the fuse box cover.",
+      "honda": "BF135 and BF150: a blown 10 amp fuse stops both starting and the tilt. Unhook the battery negative first.",
+      "evinrude": "E-TEC 115 to 200: a blown 10 amp fuse stops it from cranking."
+     },
+     "src": [
+      "yam350em",
+      "suz",
+      "hon"
+     ]
+    }
+   ],
+   "end": "What is left is the starter, its relay, or the wiring. Those need a mechanic.",
+   "kw": "dead battery click starter no start wont start"
+  },
+  {
+   "id": "start",
+   "title": "Cranks but won't start",
+   "sub": "It turns over and never catches",
+   "icon": "fuel",
+   "group": "engine",
+   "call": "",
+   "steps": [
+    {
+     "do": "Stop the drift first",
+     "how": "Everyone in a life jacket. Drop the anchor. Too deep? Put a sea anchor or drift sock off the bow.",
+     "src": [
+      "discover",
+      "bmdead"
+     ],
+     "act": true
+    },
+    {
+     "do": "Smell gas?",
+     "how": "Then stop. Don't touch the key or any switch. No flames, no sparks. Move people upwind, let it air out, and find the leak. No smell? Go on.",
+     "src": [
+      "pursuit",
+      "grady"
+     ],
+     "act": true
+    },
+    {
+     "do": "Is the kill switch clip in?",
+     "how": "Pull it off and push it back on hard. The starter can still turn with it out.",
+     "src": [
+      "yam350",
+      "yam225"
+     ]
+    },
+    {
+     "do": "Is there gas, and are you on the right tank?",
+     "how": "Gauges can be wrong.",
+     "boat": "fuel",
+     "src": [
+      "yam350",
+      "discover"
+     ]
+    },
+    {
+     "do": "Pump the primer bulb until it is hard",
+     "how": "Goes flat or stays soft? Look for a kink, a loose fitting or a closed tank vent.",
+     "warn": "Smell gas? Don't turn the key. No flames, no sparks. Let it air out and find the leak first.",
+     "src": [
+      "suz",
+      "hon",
+      "yam350"
+     ]
+    },
+    {
+     "do": "Start it the normal way, in short tries",
+     "how": "About 5 seconds, then rest 15. That saves the battery and the starter.",
+     "src": [
+      "yamjet",
+      "hon"
+     ]
+    },
+    {
+     "do": "Check the fuel filter for water",
+     "how": "Drain it into a container, or put on your spare filter.",
+     "warn": "Engine off and cool. No sparks. ",
+     "boat": "filter",
+     "src": [
+      "yam350alarm",
+      "merc",
+      "hon"
+     ]
+    },
+    {
+     "do": "Check the fuses",
+     "how": "Same size only.",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "src": [
+      "hon",
+      "evi"
+     ]
+    },
+    {
+     "do": "Pull the spark plugs, if you carry spares",
+     "how": "Wet or black? Dry them or put in new ones.",
+     "warn": "Key out, clip off, engine cool. Put every plug and lead back before you crank. A loose one can spark.",
+     "src": [
+      "yam350",
+      "hon",
+      "suz"
+     ]
+    }
+   ],
+   "end": "What is left is the fuel pump, the ignition or a sensor. Those need a mechanic.",
+   "kw": "no start fuel"
+  },
+  {
+   "id": "dies",
+   "title": "Quit, or keeps dying",
+   "sub": "Runs a while, then stops",
+   "icon": "pulse",
+   "group": "engine",
+   "call": "",
+   "steps": [
+    {
+     "do": "Stop the drift first",
+     "how": "Everyone in a life jacket. Drop the anchor. Too deep? Put a sea anchor or drift sock off the bow.",
+     "src": [
+      "discover",
+      "bmdead"
+     ],
+     "act": true
+    },
+    {
+     "do": "Smell gas?",
+     "how": "Then stop. Don't touch the key or any switch. No flames, no sparks. Move people upwind, let it air out, and find the leak. No smell? Go on.",
+     "src": [
+      "pursuit",
+      "grady"
+     ],
+     "act": true
+    },
+    {
+     "do": "Did an alarm sound or a light come on?",
+     "how": "If so, go to that one first.",
+     "eng": {
+      "evinrude": "Flashing CHECK ENGINE and it shut off: **fuel may be leaking. Stop here.** Don't squeeze the bulb or try the key. No sparks. Call for help."
+     },
+     "see": "hot",
+     "src": [
+      "yam350",
+      "mercts",
+      "evi"
+     ],
+     "act": true
+    },
+    {
+     "do": "Squeeze the primer bulb",
+     "how": "Sucked flat? The engine can't get gas. Open the tank vent. On a built-in tank, a clogged vent does the same.",
+     "src": [
+      "quick",
+      "yam350"
+     ]
+    },
+    {
+     "do": "Look along the fuel line",
+     "how": "Kinks, a cooler sitting on it, loose clamps, a fitting not clicked in.",
+     "warn": "Smell gas? Don't turn the key. No flames, no sparks. Let it air out and find the leak first.",
+     "boat": "fuel",
+     "src": [
+      "yam350",
+      "suz"
+     ]
+    },
+    {
+     "do": "Try the other tank",
+     "how": "If one tank has bad gas, a clean one gets you home.",
+     "boat": "fuel",
+     "src": [
+      "pursuit"
+     ]
+    },
+    {
+     "do": "Drain or change the fuel filter",
+     "how": "Look for water at the bottom.",
+     "warn": "Engine off and cool. No sparks.",
+     "boat": "filter",
+     "src": [
+      "yam350",
+      "suz",
+      "merc"
+     ]
+    },
+    {
+     "do": "Dies when you put it in gear?",
+     "how": "Something may be around the prop. Look for line or rope.",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "src": [
+      "yam350alarm"
+     ]
+    },
+    {
+     "do": "Runs now? Go slow and head in",
+     "how": "Squeeze the bulb if it starts to fade.",
+     "src": [
+      "quick"
+     ]
+    }
+   ],
+   "end": "If it dies again and again, stop trying before the battery goes flat. You need it for the radio.",
+   "kw": "stalls stall quits shuts off"
+  },
+  {
+   "id": "hot",
+   "title": "Overheating or no water stream",
+   "sub": "Hot alarm, or the pee stream stopped",
+   "icon": "thermo",
+   "group": "engine",
+   "call": "",
+   "steps": [
+    {
+     "do": "Throttle back to idle now",
+     "how": "Get clear of other boats and rocks, then shut it off.",
+     "eng": {
+      "yamaha": "It slows itself down. How far depends on the model.",
+      "suzuki": "It slows itself to about 2,000 rpm, and **shuts off 3 minutes after the alarm**. Use that time to get clear.",
+      "honda": "It slows to about 1,800 rpm and shuts off if it stays hot for about 20 seconds more.",
+      "mercury": "Six seconds of short beeps: check the water intakes. One long six second beep is serious: head in and call your dealer. **Verado 200 to 275:** a horn that won't stop means too hot or low oil pressure. Shut it off and check the oil too.",
+      "evinrude": "Steady HOT light: about 1,200 rpm to get home on. Flashing: it won't run. Let it cool 20 minutes."
+     },
+     "src": [
+      "yam200",
+      "suz",
+      "merc",
+      "mercoil"
+     ],
+     "act": true
+    },
+    {
+     "do": "Stop the drift",
+     "how": "Life jackets on. Anchor or sea anchor down.",
+     "src": [
+      "discover",
+      "bmdead"
+     ],
+     "act": true
+    },
+    {
+     "do": "Tilt it up and look at the water intakes",
+     "how": "The small grilles on the lower unit. Pull off weed, a plastic bag, mud.",
+     "warn": "Key out and clip off before you reach near the prop. The engine is hot.",
+     "src": [
+      "yam200",
+      "yam425",
+      "suz",
+      "hon"
+     ]
+    },
+    {
+     "do": "Put it down so the intakes are well under water",
+     "how": "Trimmed too high, it sucks air.",
+     "src": [
+      "yam200"
+     ]
+    },
+    {
+     "do": "Start it at idle and watch the stream",
+     "how": "A strong stream and the alarm stays off? Go home slowly and keep looking back at it.",
+     "eng": {
+      "honda": "Watch for 30 seconds in neutral. Alarm still on after that? Head in and have it looked at.",
+      "evinrude": "To clear it, shut the engine off and let it cool. Stream back? Idle in neutral for 2 minutes."
+     },
+     "src": [
+      "hon",
+      "evi"
+     ]
+    },
+    {
+     "do": "Still no stream, but not hot?",
+     "how": "The small outlet hole may be plugged. Push heavy fishing line up it and twist, a few times.",
+     "src": [
+      "quick",
+      "evi"
+     ]
+    },
+    {
+     "do": "Still hot? Leave it off",
+     "how": "More running can ruin it. The water pump or thermostat needs a shop.",
+     "multi": "Tilt it up and go home on the other engine. If the alarm holds the good engine back, turn the hot one's key off.",
+     "src": [
+      "yam350alarm",
+      "yam200"
+     ]
+    }
+   ],
+   "end": "One engine and still hot: this is a tow. Call while you have daylight and battery.",
+   "kw": "overheat temperature telltale tell-tale pee hole alarm beep"
+  },
+  {
+   "id": "oil",
+   "title": "Oil alarm",
+   "sub": "Low oil light or buzzer",
+   "icon": "oil",
+   "group": "engine",
+   "call": "",
+   "steps": [
+    {
+     "do": "Shut it off as soon as it is safe",
+     "how": "Don't keep running on this alarm.",
+     "eng": {
+      "mercury": "Verado 200 to 275: a horn that won't stop means low oil pressure or too hot. Stop the engine and check the dipstick.",
+      "honda": "BF135 and BF150: the oil light is **on when the oil is good**. Light out and a steady buzzer means low oil pressure.",
+      "suzuki": "It slows to about 1,000 rpm and **shuts off 3 minutes after the alarm**.",
+      "yamaha": "It slows itself down. On twins, one engine's oil alarm can slow both.",
+      "evinrude": "LOW OIL means about a quarter tank left: fill it soon. NO OIL means it isn't getting any. If the tank is empty and you have no oil, it can still run slow to get home, 5 hours at most."
+     },
+     "src": [
+      "yam425",
+      "suz",
+      "hon",
+      "mercoil",
+      "evi"
+     ],
+     "act": true
+    },
+    {
+     "do": "Stop the drift",
+     "how": "Life jackets on. Anchor or sea anchor down.",
+     "src": [
+      "discover",
+      "bmdead"
+     ],
+     "act": true
+    },
+    {
+     "do": "Check the dipstick",
+     "how": "Engine straight up and down. It reads true after the engine has sat a while, so wait if you can.",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "eng": {
+      "evinrude": "No dipstick. Look at the oil tank."
+     },
+     "src": [
+      "merc",
+      "suz"
+     ],
+     "act": true
+    },
+    {
+     "do": "Low? Add the right oil",
+     "how": "A little at a time. Don't overfill.",
+     "eng": {
+      "evinrude": "Fill the oil tank with the oil in your manual."
+     },
+     "src": [
+      "yam425",
+      "merc",
+      "hon"
+     ]
+    },
+    {
+     "do": "Milky, or smells strongly of gas?",
+     "how": "Don't run it. That is water or fuel in the oil.",
+     "src": [
+      "merc"
+     ]
+    },
+    {
+     "do": "Level is right? Try it once, at idle",
+     "how": "Alarm goes off and stays off: go home slowly. Alarm stays on: shut it off.",
+     "multi": "Leave it off, tilt it up, and go home on the other engine. Good engine held back too? Turn the bad one's key off.",
+     "src": [
+      "hon",
+      "yam425"
+     ]
+    }
+   ],
+   "end": "Alarm on with the oil full means the pump or a sensor. Leave it off.",
+   "kw": "oil pressure buzzer light"
+  },
+  {
+   "id": "slow",
+   "title": "Slow, no power",
+   "sub": "Won't get up to speed, or stuck in slow mode",
+   "icon": "gauge",
+   "group": "engine",
+   "call": "",
+   "steps": [
+    {
+     "do": "Read the screen or gauge",
+     "how": "A slow engine is often protecting itself. Hot or oil alarm? Go to that one.",
+     "see": "hot",
+     "src": [
+      "yam350alarm",
+      "merc"
+     ],
+     "act": true
+    },
+    {
+     "do": "Pull back to idle, then try again",
+     "how": "That clears slow mode on some engines if the cause is gone.",
+     "eng": {
+      "mercury": "Back to idle resets Engine Guardian. If the fault is still there, it stays slow.",
+      "suzuki": "\"Rev Limit\": close the throttle for about a second to reset.",
+      "evinrude": "Slow mode is about 1,200 rpm. Shut the engine off and let it cool to reset it.",
+      "honda": "The PGM-FI light with a beep every second is an engine fault. Head in and have it read."
+     },
+     "src": [
+      "merc",
+      "suz"
+     ]
+    },
+    {
+     "do": "\"Water in fuel\" on the screen?",
+     "how": "Shut it off and drain the filter. Don't keep running on water.",
+     "warn": "Engine off and cool. No sparks.",
+     "eng": {
+      "yamaha": "XF375 and XF425: buzzer stopped doesn't mean it is fixed. Head in and see a dealer."
+     },
+     "boat": "filter",
+     "src": [
+      "yam425",
+      "suz",
+      "merc"
+     ]
+    },
+    {
+     "do": "Look at the prop",
+     "how": "Weed, line, rope, a bent blade.",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "src": [
+      "yam350alarm",
+      "suz"
+     ]
+    },
+    {
+     "do": "Check for extra weight",
+     "how": "Water in the bilge, a full livewell, everyone in the back.",
+     "see": "water",
+     "src": [
+      "suz",
+      "bmone"
+     ]
+    },
+    {
+     "do": "Check the fuel line and filter",
+     "how": "A kink or a dirty filter shows up at speed first.",
+     "boat": "fuel",
+     "src": [
+      "yam350alarm",
+      "suz"
+     ]
+    },
+    {
+     "do": "Still slow? Go home at the speed it gives you",
+     "how": "Slow is fine. Work out if you have the fuel and the daylight.",
+     "src": [
+      "evi",
+      "merc"
+     ]
+    }
+   ],
+   "end": "If slow won't get you in before dark or weather, call now, not later.",
+   "kw": "limp mode guardian safe mode power loss rpm"
+  },
+  {
+   "id": "nogo",
+   "title": "Revs up, boat won't move",
+   "sub": "Engine races, prop does nothing",
+   "icon": "prop",
+   "group": "engine",
+   "call": "Call now if you are drifting toward rocks, surf or ship traffic.",
+   "steps": [
+    {
+     "do": "Back to idle. Stop the drift",
+     "how": "Life jackets on. Anchor down.",
+     "src": [
+      "discover",
+      "bmdead"
+     ],
+     "act": true
+    },
+    {
+     "do": "Try it in gear at idle",
+     "how": "The rubber hub in the prop may have slipped. It often still holds at slow speed.",
+     "eng": {
+      "suzuki": "Suzuki lists this as a worn prop bushing, or a broken shaft."
+     },
+     "src": [
+      "merchub"
+     ]
+    },
+    {
+     "do": "Moves at idle? Go home at idle",
+     "how": "Speed up and it slips again.",
+     "src": [
+      "merchub"
+     ]
+    },
+    {
+     "do": "Tilt it up and look",
+     "how": "Prop gone, blades broken, or rope and line wrapped around it?",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "src": [
+      "merchub",
+      "yam350alarm"
+     ]
+    },
+    {
+     "do": "Put on the spare prop",
+     "how": "Only in calm water with the engine off. Bend a new cotter pin in the nut. Keep a hand under the parts, they sink.",
+     "warn": "Prop edges are sharp. Wear gloves. Nobody in the water near a boat with a running engine.",
+     "src": [
+      "merchub",
+      "yamcare"
+     ]
+    },
+    {
+     "do": "Won't go into gear at all?",
+     "how": "That is the shifter, not the prop.",
+     "eng": {
+      "mercury": "\"Gear Shift Diff\" on the screen means the shift motor failed."
+     },
+     "src": [
+      "mercts",
+      "suz"
+     ]
+    }
+   ],
+   "end": "No spare prop, or the shaft is broken: this is a tow.",
+   "kw": "spun hub propeller no drive wont move"
+  },
+  {
+   "id": "twin",
+   "title": "One engine down, one good",
+   "sub": "Get a twin home on one",
+   "icon": "twin",
+   "group": "engine",
+   "call": "",
+   "steps": [
+    {
+     "do": "Head in now",
+     "how": "What stopped one can stop the other. Bad fuel is one of those.",
+     "src": [
+      "bmone"
+     ],
+     "act": true
+    },
+    {
+     "do": "Tilt the dead one all the way up",
+     "how": "Down in the water it drags, and water can get in through the exhaust.",
+     "src": [
+      "yam350em",
+      "bmone"
+     ],
+     "act": true
+    },
+    {
+     "do": "Start slow",
+     "how": "Yamaha says to run the good one at low speed. For another brand, check your manual.",
+     "src": [
+      "yam350em"
+     ],
+     "act": true
+    },
+    {
+     "do": "Watch the good engine's temperature and stream",
+     "how": "It is doing all the work.",
+     "src": [
+      "yam350alarm"
+     ],
+     "act": true
+    },
+    {
+     "do": "Empty the livewell, move weight forward",
+     "how": "A 30 gallon livewell weighs about 250 pounds.",
+     "src": [
+      "bmone"
+     ],
+     "act": true
+    },
+    {
+     "do": "No sharp turns",
+     "how": "With one tilted up, a hard turn can bend the bar that joins the engines.",
+     "src": [
+      "bmone"
+     ],
+     "act": true
+    },
+    {
+     "do": "At the dock, put the dead one back down, in neutral",
+     "how": "It helps the boat steer at slow speed.",
+     "src": [
+      "yam350em"
+     ],
+     "act": true
+    }
+   ],
+   "end": "Work out time and fuel at the slower speed. Tell someone ashore you will be late.",
+   "kw": "limp home single engine tie bar"
+  },
+  {
+   "id": "steer",
+   "title": "Lost steering",
+   "sub": "Wheel spins free, or won't turn",
+   "icon": "wheel",
+   "group": "boat",
+   "call": "Call now if you are drifting toward rocks, surf or ship traffic.",
+   "steps": [
+    {
+     "do": "Throttle back. Stop the drift",
+     "how": "Life jackets on. Anchor or sea anchor down.",
+     "src": [
+      "discover",
+      "bmdead"
+     ],
+     "act": true
+    },
+    {
+     "do": "Wheel stiff, but it works?",
+     "how": "The power assist may be off. Check its breaker. On many boats you can still steer by hand, it is just heavy.",
+     "boat": "steer",
+     "src": [
+      "pursuit",
+      "cobbrk"
+     ]
+    },
+    {
+     "do": "Wheel spins with no feel?",
+     "how": "Engine off first. Look for a leak at the helm, along the hoses and at the cylinder on the engine.",
+     "src": [
+      "steer",
+      "pursuit"
+     ]
+    },
+    {
+     "do": "Add steering fluid",
+     "how": "Top it up at the filler on the helm, just behind the wheel.",
+     "warn": "Engine off, hands clear of the steering arm. Slippery on deck: wipe it up.",
+     "src": [
+      "steerfluid"
+     ]
+    },
+    {
+     "do": "Digital steering?",
+     "how": "Write down the code on the screen. This isn't a deck repair.",
+     "src": [
+      "steer"
+     ]
+    },
+    {
+     "do": "Two engines? You can steer with them",
+     "how": "One a little ahead, the other in neutral or idle. Slow speed and open water only.",
+     "src": [
+      "steer55"
+     ],
+     "act": true
+    }
+   ],
+   "end": "Don't try an inlet or a bridge without steering. Call for a tow.",
+   "kw": "helm hydraulic wheel"
+  },
+  {
+   "id": "dead",
+   "title": "Screens or radio dead",
+   "sub": "No plotter, lights or pumps",
+   "icon": "bolt",
+   "group": "boat",
+   "call": "",
+   "steps": [
+    {
+     "do": "Get the handheld VHF and your phone out",
+     "how": "Now you can still call. The app keeps your position if the phone or tablet has GPS.",
+     "src": [
+      "boatus",
+      "nccall"
+     ],
+     "act": true
+    },
+    {
+     "do": "Is it one thing, or everything?",
+     "how": "One thing: its own fuse, plug or switch. Everything: the house battery or main breaker.",
+     "src": [
+      "yamelec"
+     ],
+     "act": true
+    },
+    {
+     "do": "House battery switch on?",
+     "how": "Engines off? Turn it off and on again.",
+     "warn": "Never switch off or unhook a battery while its engine is running. Engines running? Skip this.",
+     "boat": "battery",
+     "src": [
+      "cobbat",
+      "grady"
+     ]
+    },
+    {
+     "do": "Look for a tripped breaker or blown fuse",
+     "how": "Push it back in once. If it trips again, leave it off and find what caused it.",
+     "warn": "Never put in a bigger fuse. It can wreck the wiring.",
+     "boat": "breaker",
+     "src": [
+      "yamelec",
+      "cobbrk"
+     ]
+    },
+    {
+     "do": "Turn everything off, then on one at a time",
+     "how": "The one that trips it is the bad one. Leave it off.",
+     "src": [
+      "yamelec"
+     ]
+    },
+    {
+     "do": "Check the battery terminals",
+     "how": "Tight and clean. With the engine off, a meter should read 12 to 13 volts. Running, 13 to 15.",
+     "warn": "Never switch off or unhook a battery while its engine is running. Engines running? Skip this. Take the black (negative) cable off first. Don't let a tool touch both posts.",
+     "src": [
+      "yamelec",
+      "grady"
+     ]
+    },
+    {
+     "do": "Not charging while running?",
+     "how": "Turn off what you don't need. Save the battery for starting and the radio.",
+     "src": [
+      "suz",
+      "yamelec"
+     ]
+    }
+   ],
+   "end": "Engines still run? Go home on the phone or a compass, and don't shut them off until you are in, in case they won't restart.",
+   "kw": "electronics electrical power fuse breaker plotter vhf battery"
+  },
+  {
+   "id": "tilt",
+   "title": "Engine won't tilt",
+   "sub": "Stuck up or stuck down",
+   "icon": "tilt",
+   "group": "boat",
+   "call": "",
+   "steps": [
+    {
+     "do": "Check the battery",
+     "how": "A weak one can't lift an engine.",
+     "see": "crank",
+     "src": [
+      "yam350water"
+     ]
+    },
+    {
+     "do": "Check the tilt fuse",
+     "warn": "Key off and out, kill switch clip off, before you lift the cover or touch the prop. Parts under the cover are hot and can move. Never get in the water to reach it. Too rough to lean out? Don't.",
+     "eng": {
+      "suzuki": "DF250AP and DF300AP: 10 amp.",
+      "honda": "BF135 and BF150: the 10 amp fuse that also runs the key."
+     },
+     "src": [
+      "suz",
+      "hon"
+     ]
+    },
+    {
+     "do": "Move it by hand with the release screw",
+     "how": "A big screw on the engine bracket. Turn it left, move the engine, tighten it again.",
+     "warn": "The engine can drop hard and fast. Nobody under or beside it. Tighten the screw before you run, or it kicks up in reverse.",
+     "eng": {
+      "yamaha": "F200B: turn left until it stops. The F350 manual gives no hand release and says to see a dealer.",
+      "honda": "BF200 to BF250: 1 or 2 turns left, under the stern bracket.",
+      "evinrude": "About 3 and a half turns left, slowly.",
+      "suzuki": "DF250AP and DF300AP: 2 turns left.",
+      "mercury": "V6 and V8 (2020): 3 turns left."
+     },
+     "src": [
+      "yamtilt",
+      "hontilt",
+      "evi",
+      "suz",
+      "merc"
+     ]
+    }
+   ],
+   "end": "Stuck down is fine for getting home. Watch the depth.",
+   "kw": "trim tilt up down hydraulic"
+  }
+ ],
+ "care": [
+  {
+   "id": "each",
+   "title": "Before every trip",
+   "items": [
+    "Engine oil: level and color",
+    "Look and sniff for gas leaks. Primer bulb firm",
+    "Battery cables clean and tight",
+    "Prop: no dings, no fishing line on the shaft",
+    "Drain plug in. Bilge pump runs, by switch and by its float",
+    "Kill switch really stops the engine",
+    "Steering turns freely, no leaks at the helm or cylinder",
+    "Strong water stream after you start"
+   ],
+   "src": [
+    "yamcare",
+    "merccare",
+    "suz"
+   ]
+  },
+  {
+   "id": "after",
+   "title": "After every saltwater trip",
+   "items": [
+    "Flush with fresh water. Yamaha says 15 minutes",
+    "Rinse the outside, spray the metal parts",
+    "Look for water in the fuel filter bowl",
+    "Look at the zincs (anodes)"
+   ],
+   "src": [
+    "yamcare",
+    "merccare"
+   ]
+  }
+ ],
+ "schedule": {
+  "yamaha": {
+   "rows": [
+    [
+     "Every 50 hours",
+     "10-micron fuel filter"
+    ],
+    [
+     "Every 100 hours or yearly",
+     "Engine oil and filter, gear oil, engine fuel filters. Look at the water pump"
+    ],
+    [
+     "Every 200 hours",
+     "Pull and check the spark plugs"
+    ],
+    [
+     "1,000 hours or 5 years",
+     "Timing belt, if yours has one"
+    ]
+   ],
+   "src": [
+    "yamcare"
+   ]
+  },
+  "mercury": {
+   "rows": [
+    [
+     "Every 100 hours or yearly",
+     "Engine oil and filter, gear oil, water-separating fuel filter, zincs, battery, spark plugs in salt water"
+    ],
+    [
+     "Every 300 hours or 3 years",
+     "Water pump impeller. Sooner if it runs hot"
+    ]
+   ],
+   "src": [
+    "merccare"
+   ]
+  },
+  "suzuki": {
+   "rows": [
+    [
+     "First 20 hours or 1 month",
+     "First service, with the oil filter"
+    ],
+    [
+     "Every 100 hours or yearly",
+     "Engine oil, gear oil, plugs, zincs, battery. Look at the water pump"
+    ],
+    [
+     "Every 200 hours or yearly",
+     "Oil filter"
+    ],
+    [
+     "Every 400 hours or 2 years",
+     "Low pressure fuel filter (dealer)"
+    ]
+   ],
+   "src": [
+    "suz"
+   ]
+  },
+  "honda": {
+   "rows": [
+    [
+     "First 20 hours or 1 month",
+     "First service"
+    ],
+    [
+     "Every 100 hours or 6 months",
+     "See the chart in your manual"
+    ],
+    [
+     "Every 200 hours or yearly",
+     "See the chart in your manual"
+    ],
+    [
+     "Every 400 hours or 2 years",
+     "See the chart in your manual"
+    ]
+   ],
+   "src": [
+    "hon"
+   ],
+   "note": "We could read when Honda wants service, but not which job goes in which column. Use the chart in your own manual."
+  },
+  "evinrude": {
+   "rows": [
+    [
+     "Every 100 hours or yearly",
+     "Zincs, and clean the outside"
+    ],
+    [
+     "Every 300 hours or 3 years",
+     "Main service"
+    ]
+   ],
+   "src": [
+    "evi"
+   ],
+   "note": "From the 2011 E-TEC 115 to 200 hp guide."
+  }
+ },
+ "kit": [
+  {
+   "title": "Call for help",
+   "items": [
+    [
+     "k-vhf",
+     "Handheld VHF, waterproof and charged"
+    ],
+    [
+     "k-epirb",
+     "EPIRB or PLB. Offshore, VHF and phones often don't reach"
+    ],
+    [
+     "k-anchor",
+     "Anchor with plenty of line, and a sea anchor or drift sock"
+    ]
+   ],
+   "src": [
+    "boatus",
+    "bmdead",
+    "bmsink"
+   ]
+  },
+  {
+   "title": "Engine spares",
+   "items": [
+    [
+     "k-filter",
+     "Fuel filter that fits yours, and a jar to drain into"
+    ],
+    [
+     "k-prop",
+     "Spare prop, nut, cotter pin and a prop wrench"
+    ],
+    [
+     "k-fuse",
+     "Fuses, every size you have"
+    ],
+    [
+     "k-plugs",
+     "Spark plugs and the socket for them"
+    ],
+    [
+     "k-oil",
+     "Engine oil, the kind your manual says"
+    ],
+    [
+     "k-clip",
+     "Spare kill switch clip and lanyard"
+    ]
+   ],
+   "src": [
+    "yamcare",
+    "spares"
+   ]
+  },
+  {
+   "title": "Tools",
+   "items": [
+    [
+     "k-drivers",
+     "Screwdrivers, pliers, adjustable and combination wrenches, socket set"
+    ],
+    [
+     "k-cut",
+     "Wire cutters and strippers, connectors, electrical tape"
+    ],
+    [
+     "k-meter",
+     "Multimeter"
+    ],
+    [
+     "k-light",
+     "Headlamp, spare batteries"
+    ],
+    [
+     "k-knife",
+     "Knife, zip ties, gloves"
+    ],
+    [
+     "k-jump",
+     "Jump pack, charged"
+    ]
+   ],
+   "src": [
+    "spares",
+    "discover"
+   ]
+  },
+  {
+   "title": "Stop a leak",
+   "items": [
+    [
+     "k-clamps",
+     "Hose, and stainless hose clamps in your sizes"
+    ],
+    [
+     "k-plug",
+     "Soft wood plugs and wedges, rubber sheet, putty, rags"
+    ],
+    [
+     "k-drain",
+     "Spare drain plug"
+    ],
+    [
+     "k-bucket",
+     "Bucket or hand pump"
+    ]
+   ],
+   "src": [
+    "ncflood",
+    "spares",
+    "whaler"
+   ]
+  },
+  {
+   "title": "Steering",
+   "items": [
+    [
+     "k-steer",
+     "Hydraulic steering fluid and its filler tube"
+    ]
+   ],
+   "src": [
+    "steerfluid"
+   ]
+  }
+ ],
+ "kitEngine": {
+  "yamaha": {
+   "k-filter": "Yamaha: 10-micron",
+   "k-fuse": "F350: 10, 15, 20, 30 and 60 amp"
+  },
+  "suzuki": {
+   "k-fuse": "DF250AP and DF300AP: 10, 15, 30, 40 and 60 amp"
+  },
+  "honda": {
+   "k-fuse": "BF135 and BF150: 10, 15, 30 and 90 amp"
+  },
+  "mercury": {
+   "k-fuse": "Verado 200 to 275 also uses a 5 amp in the control harness"
+  },
+  "evinrude": {
+   "k-fuse": "E-TEC 115 to 200: 10 amp",
+   "k-oil": "Oil for the oil tank. Running dry stops the trip"
+  }
+ },
+ "sources": {
+  "yam350": {
+   "title": "Yamaha F350 owner's manual, troubleshooting",
+   "url": "https://www.manualslib.com/manual/1162992/Yamaha-F350.html?page=78",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yam350alarm": {
+   "title": "Yamaha F350 owner's manual, alarms and power loss",
+   "url": "https://www.manualslib.com/manual/1162992/Yamaha-F350.html?page=79",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yam350em": {
+   "title": "Yamaha F350 owner's manual, emergencies and fuses",
+   "url": "https://www.manualslib.com/manual/1162992/Yamaha-F350.html?page=80",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yam350water": {
+   "title": "Yamaha F350 owner's manual, water in fuel and tilt",
+   "url": "https://www.manualslib.com/manual/1162992/Yamaha-F350.html?page=81",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yam225": {
+   "title": "Yamaha F225 to F300 owner's manual, troubleshooting",
+   "url": "https://www.manualslib.com/manual/1161757/Yamaha-F225f.html?page=98",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yam200": {
+   "title": "Yamaha F200 to F250 owner's manual, alarms",
+   "url": "https://www.manualslib.com/manual/3097520/Yamaha-Lf200.html?page=49",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yam425": {
+   "title": "Yamaha XF375 and XF425 owner's manual, alarms",
+   "url": "https://www.manualslib.com/manual/2153263/Yamaha-Xf375.html?page=35",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yamtilt": {
+   "title": "Yamaha F200B owner's manual, tilt by hand",
+   "url": "https://www.manualslib.com/manual/654505/Yamaha-F200b.html?page=108",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yamcare": {
+   "title": "Yamaha Maintenance Matters, 2024",
+   "url": "https://yamahaoutboards.com/getmedia/6935ff51-4445-46d7-adf1-a41cc3d82b82/2024-Maintenance-Matters-Brochure-Full.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yamelec": {
+   "title": "Yamaha Outboards: electrical troubleshooting",
+   "url": "https://yamahaoutboards.com/blog/maintenance/troubleshooting-trifecta",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "yamjet": {
+   "title": "Yamaha AR230 manual, jump starting (a jet boat)",
+   "url": "https://www.manualslib.com/manual/659738/Yamaha-Ar230.html?page=112",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "merc": {
+   "title": "Mercury V6 and V8 owner's manual, 2020",
+   "url": "https://dmna.ny.gov/nynm/manuals/8M0175492.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "mercts": {
+   "title": "Mercury Verado 200 to 275 manual, troubleshooting",
+   "url": "https://www.manualslib.com/manual/919403/Mercury-200.html?page=84",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "mercoil": {
+   "title": "Mercury Verado 200 to 275 manual, warning horn",
+   "url": "https://www.manualslib.com/manual/919403/Mercury-200.html?page=38",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "sarsat": {
+   "title": "NOAA SARSAT: when to use a beacon",
+   "url": "https://www.sarsat.noaa.gov/faq%202.html",
+   "kind": "agency",
+   "grade": "B"
+  },
+  "cobhatch": {
+   "title": "Cobia 320 CC owner's manual (March 2020), opening the bilge hatch",
+   "url": "https://www.manualslib.com/manual/1836251/Cobia-320-Cc.html?page=11",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "merccare": {
+   "title": "Mercury Verado 200 to 275 manual, maintenance schedule",
+   "url": "https://www.manualslib.com/manual/919403/Mercury-200.html?page=61",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "merchub": {
+   "title": "Mercury Marine: spun hub",
+   "url": "https://www.mercurymarine.com/ch/fr/dockline/how-to-diagnose-and-deal-with-a-spun-hub",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "suz": {
+   "title": "Suzuki DF250AP and DF300AP owner's manual",
+   "url": "https://www.suzukimarine.com/wp-content/uploads/manuals/owner/WEBK24_DF250AP_300AP_99011-98JF0-03B_440001EN-1.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "hon": {
+   "title": "Honda BF135 and BF150 owner's manual",
+   "url": "https://cdn.powerequipment.honda.com/marine/pdf/manuals/31ZY6603.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "hontilt": {
+   "title": "Honda BF200 to BF250 owner's manual, tilt by hand",
+   "url": "https://www.manualslib.com/manual/1819806/Honda-Bf200d.html?page=98",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "evi": {
+   "title": "Evinrude E-TEC 115 to 200 hp operator's guide, 2011",
+   "url": "https://operatorsguides.brp.com/readguide/9985",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "cobbat": {
+   "title": "Cobia 320 CC owner's manual (March 2020), battery switches",
+   "url": "https://www.manualslib.com/manual/1836251/Cobia-320-Cc.html?page=14",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "cobbrk": {
+   "title": "Cobia 320 CC owner's manual (March 2020), breakers",
+   "url": "https://www.manualslib.com/manual/1836251/Cobia-320-Cc.html?page=15",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "cobbilge": {
+   "title": "Cobia 320 CC owner's manual (March 2020), bilge pump",
+   "url": "https://www.manualslib.com/manual/1836251/Cobia-320-Cc.html?page=12",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "cobvalve": {
+   "title": "Cobia 320 CC owner's manual (March 2020), valves",
+   "url": "https://www.manualslib.com/manual/1836251/Cobia-320-Cc.html?page=13",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "cobfuel": {
+   "title": "Cobia 320 CC owner's manual (March 2020), fuel filter and drain plug",
+   "url": "https://www.manualslib.com/manual/1836251/Cobia-320-Cc.html?page=10",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "grady": {
+   "title": "Grady-White Freedom 275 owner's manual, 2016",
+   "url": "https://gradywhite.blob.core.windows.net/media/20524/2016-275.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "pursuit": {
+   "title": "Pursuit S 328 owner's manual, 2017",
+   "url": "https://cdn.pursuitboats.com/Owners_Manuals/2017OwnersManuals/S328(S2).pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "sports": {
+   "title": "Sportsman Open 242 owner's manual, 2022",
+   "url": "https://www.sportsmanboatsmfg.com/s3/owners-manuals/2022/2022-sportsman-242-owners-manual.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "worldcat": {
+   "title": "World Cat 280DC-X owner's manual",
+   "url": "https://worldcat.com/wp-content/uploads/280DC-X-24MY-OWNERS-MANUAL-V1.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "whaler": {
+   "title": "Boston Whaler 280 Outrage owner's manual, 2015",
+   "url": "https://www.bostonwhaler.com/content/dam/boston-whaler/technical/resources/280-Outrage-Owners-Manual-2015.pdf",
+   "kind": "maker",
+   "grade": "B"
+  },
+  "auxfire": {
+   "title": "Coast Guard Auxiliary: handling fire on a boat",
+   "url": "https://wow.uscgaux.info/Uploads_wowII/114-06-08/HANDLING_FIRE_ON_A_BOAT.pdf",
+   "kind": "agency",
+   "grade": "B"
+  },
+  "auxcall": {
+   "title": "Coast Guard Auxiliary: non-distress call",
+   "url": "https://wow.uscgaux.info/Uploads_wowII/013-04-03/Non_Distress_Call.pdf",
+   "kind": "agency",
+   "grade": "B"
+  },
+  "nccall": {
+   "title": "North Carolina Marine Fisheries: emergency calls",
+   "url": "https://www.deq.nc.gov/marine-fisheries/inside-fisheries/other/marine-emergency-calls/open",
+   "kind": "agency",
+   "grade": "B"
+  },
+  "ncflood": {
+   "title": "North Carolina Marine Fisheries: flooding on small boats, 2024",
+   "url": "https://www.deq.nc.gov/marine-fisheries/inside-fisheries/other/small-vessel-flooding-control/open",
+   "kind": "agency",
+   "grade": "B"
+  },
+  "cacall": {
+   "title": "California Boating and Waterways: emergency procedures",
+   "url": "https://dbw.parks.ca.gov/pages/28702/files/ABC's_2016_EmergencyProcedures.pdf",
+   "kind": "agency",
+   "grade": "C"
+  },
+  "boatus": {
+   "title": "BoatUS Foundation: radio calls",
+   "url": "https://boatus.org/marine-communications/calls",
+   "kind": "group",
+   "grade": "C"
+  },
+  "aground": {
+   "title": "Florida boater course: if you run aground",
+   "url": "https://www.boat-ed.com/florida/studyGuide/If-Your-Boat-Runs-Aground/10101002_30332/",
+   "kind": "course",
+   "grade": "B"
+  },
+  "discover": {
+   "title": "Discover Boating: what to do in a breakdown",
+   "url": "https://www.discoverboating.com/resources/boat-breakdown",
+   "kind": "group",
+   "grade": "C"
+  },
+  "spares": {
+   "title": "Discover Boating: spare parts to carry",
+   "url": "https://www.discoverboating.com/resources/spare-boat-parts",
+   "kind": "group",
+   "grade": "C"
+  },
+  "bmdead": {
+   "title": "Boating magazine: if your engine dies",
+   "url": "https://boatingmag.com/how-to/what-to-do-if-your-boats-engine-dies/",
+   "kind": "magazine",
+   "grade": "D"
+  },
+  "bmsink": {
+   "title": "Boating magazine: if your boat is sinking",
+   "url": "https://boatingmag.com/how-to/what-to-do-when-your-boat-sinking/",
+   "kind": "magazine",
+   "grade": "D"
+  },
+  "bmone": {
+   "title": "Boating magazine: running twins on one engine",
+   "url": "https://boatingmag.com/operating-twin-engine-boat-on-one-engine/",
+   "kind": "magazine",
+   "grade": "D"
+  },
+  "quick": {
+   "title": "boats.com: five outboard quick fixes",
+   "url": "https://www.boats.com/how-to/five-outboard-engine-quick-fix-tips/",
+   "kind": "magazine",
+   "grade": "D"
+  },
+  "steer": {
+   "title": "boats.com with Sea Tow: steering failures",
+   "url": "https://www.boats.com/on-the-water/steering-system-failures-tips-from-sea-tow/",
+   "kind": "magazine",
+   "grade": "D"
+  },
+  "steer55": {
+   "title": "BoatTEST: lost steering 55 miles offshore",
+   "url": "https://boattest.com/article/lost-steering-solo-55-miles-offshore-56-center-console",
+   "kind": "magazine",
+   "grade": "D"
+  },
+  "steerfluid": {
+   "title": "Texas Saltwater Fishing: steering woes",
+   "url": "https://texassaltwaterfishingmagazine.com/gear/boats/steering-system-woes",
+   "kind": "magazine",
+   "grade": "D"
+  }
+ }
+}

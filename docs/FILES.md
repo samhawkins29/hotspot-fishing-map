@@ -72,6 +72,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/tripprep.js`: Plan my trip, steps 1 and 3
 - `js/tripprep-engine.js`: builds the gear rundown
 - `js/dayplan.js`: Plan my trip, step 2, My day
+- `js/drive.js`: drive to the ramp, store search, wash down and drive home (My day)
+- `js/drive-engine.js`: road distances and which stops to name first
 - `js/dayplan-engine.js`: order, hours and miles of the day
 - `js/boat.js`: the boat: length, lowest side, engines, cruising speed and range check
 - `js/longtrip.js`: Long trip page
@@ -93,6 +95,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 ### On the water
 
+- `js/boathelp.js`: Boat trouble (fixes step by step, calling for help, kit, upkeep)
 - `js/onwater.js`: ties the on-the-water tools together
 - `js/today.js`: Weather and tides, your boat, and the daily line
 - `js/forecast.js`: reads the marine forecast and makes the go / no-go call
@@ -148,6 +151,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `css/route.css`: trolling route card
 - `css/satellite.css`: satellite label, legend and dates
 - `css/tripprep.css`: Plan my trip
+- `css/boathelp.css`: Boat trouble
 - `css/trip.css`: boat checklist and float plan
 - `css/longtrip.css`: Long trip
 - `css/piers.css`: Fishing piers
@@ -185,6 +189,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/fish-waters.json`: built, bay and beach fish not scored past state waters, by area, and why
 - `data/reef-fill.json`: built, points on mapped reef
 - `data/angler-odds.json`: built, how often boats after a fish caught one
+- `data/boat-help.json`: Boat trouble: every step, boat, engine, kit item and source
 - `data/also-caught.json`: built, what else those boats caught
 - `data/two-fish.json`: one way of fishing for more than one fish, every line sourced
 - `data/most-wanted.json`: built, which fish boats go for in each part of Florida and how many they keep
@@ -225,6 +230,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/launches.json`: built, marinas, and the run from each ramp and marina to its inlets
 - `data/ramps-sea.bin`: built, distances by water
 - `data/ramp-extras.json`: washdowns, closures and fixes by hand
+- `data/road-stops.json`: built, gas, ice, stores and washes, and the towns people drive from
+- `data/drive-net.json`, `data/drive-net.bin`: built, Florida's roads between towns and ramps (ODbL)
 - `data/ramp-barriers.json`: water a ramp route must not use
 - `data/piers.json`: built, fishing piers
 - `data/long-trip.json`: long trip page, every line sourced
@@ -253,6 +260,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/check_feeds.py`: feed alarm
 - `tools/data_files.py`: fingerprints of the data files, so the app downloads only what changed
 - `tools/chart/`: builds and checks the sharp chart from NOAA's data (`data/chart/`, not kept in the repo)
+- `tools/road_stops/`: builds the stops and roads for Drive to the ramp; `notes.json` is kept by hand
 - `tools/fetch_fish_rules.py`: daily rules job
 - `tools/fishrules_fwc.py`: reads FWC pages
 - `tools/fishrules_season.py`: open or closed from season text
@@ -367,6 +375,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `.github/workflows/checks.yml`: checks on every pull request
 - `.github/workflows/feed-alarm.yml`: twice a day, opens an issue while a data feed is overdue
 - `.github/workflows/reports.yml`: run by hand, sets up or updates the trip report server
+- `.github/workflows/road-stops.yml`: twice a month, looks for a new map and rebuilds gas, ice and washdown stops
 - `.github/workflows/fish-rules.yml`: daily FWC and NOAA rules check, opens an issue on changes
 
 ## Test pages and samples: `dev/`

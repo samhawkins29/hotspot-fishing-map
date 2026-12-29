@@ -53,9 +53,9 @@ your inlet is under 60, the sheet says the fish is slow there and lists what is 
 - **Washdown is not in any free statewide data.** The FWC inventory has no washdown or fish-cleaning field, and no county
   GIS layer we could reach lists it (checked Dec 2026: FWC inventory and boating guides, Jacksonville, St. Johns,
   Manatee, Pinellas, Hillsborough, Palm Beach, Collier). `data/ramp-extras.json` lists only ramps whose official page
-  says so (so far Port Canaveral's Freddie Patrick Park rinse station). Everyone else shows "not in public records",
+  says so (so far Port Canaveral's Freddie Patrick Park and, since Dec 29, 2026, Sutherland Bayou in Palm Harbor). Everyone else shows "not in public records",
   and the user can tap **It has a washdown** to mark a ramp on their device (localStorage `hotspot.rampWash.v1`),
-  which gives it the washdown points from then on. ArcGIS Online search (www.arcgis.com, hub.arcgis.com) was blocked
+  which gives it the washdown points from then on. Truck and self-serve washes near the ramp and on the way home: [ROAD-STOPS](ROAD-STOPS.md). ArcGIS Online search (www.arcgis.com, hub.arcgis.com) was blocked
   from the build environment; it may find more county layers.
 - **Ratings: none used.** No free public source of ramp ratings allows reuse (Google, Yelp and ramp-review sites are
   off limits). Quality comes from FWC inspections instead, and the card says so.

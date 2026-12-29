@@ -21,7 +21,7 @@ let job = null, lists = null;
 export function loadPlaces() {
   const get = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
   return (job ||= Promise.all([get('data/ramps.json'), get('data/launches.json')]).then(([r, l]) => (lists = {
-    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, shut: x.closedUntil > new Date().toLocaleDateString('en-CA') ? x.closedUntil : null, note: x.note2 })),
+    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, wash: x.washdown === true ? x.extraSrc || true : null, shut: x.closedUntil > new Date().toLocaleDateString('en-CA') ? x.closedUntil : null, note: x.note2 })),
     marina: l.marinas.map((x) => ({ kind: 'marina', ...x })),
     inlet: INLETS.map((i) => ({ kind: 'inlet', id: i.id, name: i.name, lat: i.lat, lon: i.lon })),
     caution: l.caution,
