@@ -278,6 +278,12 @@
    "kind": "agency",
    "read": "yes"
   },
+  "island_pier": {
+   "title": "Okaloosa Island Pier",
+   "url": "https://theislandpier.com",
+   "kind": "magazine",
+   "read": "yes"
+  },
   "pcola": {
    "title": "Pensacola Beach Gulf Pier: Prices",
    "url": "https://www.fishpensacolabeachpier.com/prices.html",
@@ -1406,18 +1412,24 @@
   },
   "372": {
    "name": "Okaloosa",
-   "status": "call",
-   "text": "The county page gives no hours or prices. Call the pier before you go.",
+   "status": "open",
+   "text": "Open, by the pier's own page. Hours can change on holidays.",
    "src": [
-    "okaloosa"
+    "island_pier"
    ],
    "facts": [
     {
-     "text": "A private operator runs it and charges to fish.",
+     "text": "A private operator runs it and charges to fish. The daily fishing pass includes the license.",
      "src": [
-      "okaloosa"
+      "okaloosa",
+      "island_pier"
      ]
     }
+   ],
+   "hours": "5 AM to 9 PM",
+   "license": [
+    "yes",
+    "island_pier"
    ]
   },
   "396": {

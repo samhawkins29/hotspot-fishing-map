@@ -11,16 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Southwest and Big Bend: hidden months, the deep Gulf, and local captains ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
+### Destin on the map: fish buoys, the SS United States, 521 reef camera spots, East Pass ([#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187))
 
-- **What, on the map:** 20 fish now show in months when anglers here do catch them and the map showed nothing. In the Southwest: yellowtail snapper, graysby, tripletail January to March, bluefish May to September, barracuda, cobia in January, wahoo and mahi at the edges
-  of their season. In the Big Bend: mangrove snapper February to April, pompano, Spanish mackerel in January and February, little tunny in summer and others. Most show as slow, at 0.4 to 0.5.
-  Southwest yellowtail spots sit in 65-200 ft, and winter tripletail shows in the Gulf, not up the rivers.
-- **What, far offshore:** the Southwest area now reaches 86.6 W and 25.0 N, so swordfish, yellowfin tuna, wahoo and marlin water west of Tampa Bay and Naples gets scores. South of 25.7 N and west of 85.0 W stays blank: the Cuba and Mexico lines were not checked.
-- **What, on the cards:** 52 lines and 4 slow-bite lines, from 50 tips by captains who fish these waters (20 new to the app) and from NOAA dock interviews.
-- **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida" and "I want you to check every panhandle fish and every gulf fish".
-- **Tested:** every changed month against NOAA dock interviews 2015-2025, and the deep water against 5,209 longline sets. The scoring checks pass. Not tested: which exact spots are better for the newly shown fish (the interviews have no positions),
-  the deep water against anything newer than 2005, a real phone or tablet, on the water. Method, limits and what stayed hidden: `tools/sw_bigbend_2026_12/README.md`.
+- **What, new spots:** the 16 fish buoys (FADs) Okaloosa County anchored, the SS United States (sunk November 11, 2026), and 521 natural reefs where a NOAA camera filmed reef fish between 1995 and 2017.
+  Each says what the camera saw. Reefs in waters closed to fishing are left out, and 50 in the two no-bottom-anchoring reef areas say so.
+- **What, scores:** right at the new spots gag, scamp, red snapper, vermilion snapper and gray triggerfish go up by about 25 to 45 points on average, because the app now knows there is a reef there. Almost nothing changes elsewhere. Red grouper doesn't change. Fish buoys add no score.
+- **What, getting out:** picking a ramp or marina that leaves through East Pass shows NOAA's Coast Pilot warning about it. Liza Jackson Park says it is closed for work until about March 2027. Okaloosa Island Pier has its hours and says the pass includes the license.
+- **What, military waters:** tapping the Eglin and Coast Guard zones around Destin on the sharp chart says in plain words when a boat may enter.
+- **Why:** Samuel (Dec 29, voice): "We need all the information for Destin, Florida possible. Like we've been focusing on Jacksonville."
+- **Tested:** `dev/gulf-stations-check.mjs` with the new spots at each hidden station taken off the map: ranking about the same as before (red snapper 0.68 to 0.69, gag 0.64 to 0.66). So this is more exact places, not a better guess at which is best.
+  Red grouper got worse in `dev/reef-survey-check.mjs`, so those spots don't count for it. Gray triggerfish got worse there (0.41 to 0.35) and slightly better on hidden stations (0.66 to 0.68). App in Chrome at phone and sideways tablet size: Leaving from, weather, Plan my trip, Best ramp and the trolling route from Destin.
+  The map, cards and Leaving from also on an upright tablet and with large text. Not tested: a real phone or tablet, on the water, and whether a buoy is still there. No official page names a washdown at a Destin ramp, so that stays unknown.
 
 ### Panhandle fish: yellowfin back off Destin, deep rigs on the map, better months ([#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185))
 
@@ -33,6 +34,17 @@ Move each one into its date below, with the merge time, when it merges.
   in Chrome at phone, upright and sideways tablet size. Not tested: which deep spot is best, the size of the rig bonus, a real tablet, or on the water. Evidence and limits: `tools/panhandle_2026_12/README.md`.
 
 ## 2026-12-29
+
+### 2:10 PM — Southwest and Big Bend: hidden months, the deep Gulf, and local captains ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
+
+- **What, on the map:** 20 fish now show in months when anglers here do catch them and the map showed nothing. In the Southwest: yellowtail snapper, graysby, tripletail January to March, bluefish May to September, barracuda, cobia in January, wahoo and mahi at the edges
+  of their season. In the Big Bend: mangrove snapper February to April, pompano, Spanish mackerel in January and February, little tunny in summer and others. Most show as slow, at 0.4 to 0.5.
+  Southwest yellowtail spots sit in 65-200 ft, and winter tripletail shows in the Gulf, not up the rivers.
+- **What, far offshore:** the Southwest area now reaches 86.6 W and 25.0 N, so swordfish, yellowfin tuna, wahoo and marlin water west of Tampa Bay and Naples gets scores. South of 25.7 N and west of 85.0 W stays blank: the Cuba and Mexico lines were not checked.
+- **What, on the cards:** 52 lines and 4 slow-bite lines, from 50 tips by captains who fish these waters (20 new to the app) and from NOAA dock interviews.
+- **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida" and "I want you to check every panhandle fish and every gulf fish".
+- **Tested:** every changed month against NOAA dock interviews 2015-2025, and the deep water against 5,209 longline sets. The scoring checks pass. Not tested: which exact spots are better for the newly shown fish (the interviews have no positions),
+  the deep water against anything newer than 2005, a real phone or tablet, on the water. Method, limits and what stayed hidden: `tools/sw_bigbend_2026_12/README.md`.
 
 ### 8:20 AM — How was the trip?: users can choose to share their trips, built and switched off ([#182](https://github.com/samhawkins29/hotspot-fishing-map/pull/182))
 

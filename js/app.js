@@ -127,6 +127,7 @@ const CATEGORY_COLORS = {
   obstruction: '#5c6770',
   natural_bottom: '#2b9348',
   platform: '#0b7285',
+  fish_buoy: '#b8860b',
 };
 const CATEGORY_LABELS = {
   artificial_reef: 'Artificial reef',
@@ -134,6 +135,7 @@ const CATEGORY_LABELS = {
   obstruction: 'Obstruction',
   natural_bottom: 'Natural bottom',
   platform: 'Oil or gas rig',
+  fish_buoy: 'Fish buoy (FAD)',
 };
 
 // Rainbow depth shading (log depth scale, so the 30-600 ft fishing range gets most of the colors)
@@ -396,7 +398,8 @@ const map = new maplibregl.Map({
             'wreck', CATEGORY_COLORS.wreck,
             'obstruction', CATEGORY_COLORS.obstruction,
             'natural_bottom', CATEGORY_COLORS.natural_bottom,
-            'platform', CATEGORY_COLORS.platform, '#888'],
+            'platform', CATEGORY_COLORS.platform,
+            'fish_buoy', CATEGORY_COLORS.fish_buoy, '#888'],
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9], // js/map-theme.js sets it per look
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 11, 1.5],
@@ -2225,7 +2228,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       add(await hotspots.explainAt(at.lon, at.lat, ins?.ids || null));
       const now = $('#info-body .sc-now'), chips = slot?.isConnected ? [...slot.querySelectorAll('.hs-card > .hs-chips')] : [];
       if (now && chips.length) { now.classList.toggle('is-one', chips.length === 1); now.replaceChildren(...chips.map((c) => c.cloneNode(true))); }
-      const reef = await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
+      const reef = structure?.properties?.category === 'fish_buoy' ? '' : await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
       // no fish picked: what lives on this reef is the answer, so it gets its own row in view
       if (reef && slot?.isConnected) (slot.childElementCount ? $('#info-body .sc-more > .more-body') : slot)?.insertAdjacentHTML('afterbegin', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }

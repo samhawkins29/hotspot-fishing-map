@@ -305,7 +305,7 @@ export function classOf(C, score) {
 // v2 structure types score like their closest rated type (chart notes are also down-weighted by confidence)
 const TYPE_ALIAS = {
   mapped_hardbottom: 'hardbottom_polygon', mapped_coral_reef: 'coral_reef',
-  charted_coral_bottom: 'patch_reef', survey_reef_exact: 'survey_hardbottom_station',
+  charted_coral_bottom: 'patch_reef', survey_reef_exact: 'survey_hardbottom_station', survey_reef_camera: 'survey_hardbottom_station',
   charted_rock_bottom: 'rock', charted_hard_bottom: 'unverified_reef_site',
 };
 
@@ -362,7 +362,7 @@ export function buildStructIndex(C, sp, S, skip = null) {
   for (const b of sp.depthByRegion) if (b) { dMin = Math.min(dMin, b.min); dMax = Math.max(dMax, b.max); }
   for (let i = 0; i < S.n; i++) {
     const t = S.typeNames[S.type[i]];
-    if (!st.preferred.has(t) || st.avoid.has(t) || S.notake[i]) continue;
+    if (!st.preferred.has(t) || st.avoid.has(t) || st.avoid.has(S.origNames?.[S.origType[i]]) || S.notake[i]) continue; // avoid: by either name
     if (i >= (S.own ?? S.n) && sp.group !== 'reef_bottom') continue; // fill points are only tested on reef fish
     const d = S.depth[i];
     if (Number.isFinite(d) && (d < dMin || d > dMax)) continue;
@@ -398,7 +398,7 @@ export function buildStructIndex(C, sp, S, skip = null) {
     }
     k0[i] = Math.min(1, k);
     kRaw[i] = k;
-    trap[i] = to === 'survey_reef_exact' ? 1 : 0;
+    trap[i] = to === 'survey_reef_exact' || to === 'survey_reef_camera' ? 1 : 0;
     err[i] = C.posErr[to] ?? C.posErr[t] ?? 0;  // rounded survey positions: allow for their position error
   }
   return { bw, bh, start: counts, items, k0, kRaw, err, trap, keep: Int32Array.from(keep), maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3,

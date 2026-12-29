@@ -46,7 +46,19 @@
    "fwc_id": "OL00008CW",
    "name": "Joe's Bayou Boat Launch",
    "status_note": "Joe's Bayou park construction runs Sept 2025 to about Feb 2027. Check the City of Destin before you go.",
-   "source": "https://www.getthecoast.com/joes-bayou-project-timeline-unveiled-construction-expected-to-start-september/"
+   "source": "https://www.getthecoast.com/joes-bayou-project-timeline-unveiled-construction-expected-to-start-september/",
+   "note": "FWC lists 24 hours; the City page (read Oct 2026) says dawn to dusk and a $25 daily launch fee, free for city residents with a pass.",
+   "fix": {
+    "Hours": "Dawn to dusk"
+   }
+  },
+  {
+   "fwc_id": "OL00059AG",
+   "name": "Liza Jackson Park",
+   "closed_until": "2027-03-15",
+   "status_note": "The city said the boat launch would close in mid September 2026 for about six months. The end date here is our count, and we found no page that says work began on time. Call the City of Fort Walton Beach.",
+   "source": "https://redevelopment.net/2026/08/liza-jackson-park-renovation-project-pushed-back-to-mid-september/",
+   "note": "City of Fort Walton Beach news (fwb.org, July 2026): the west side, 'including the boat launch, will be closed', about six months. Florida Redevelopment Association, Aug 2026: start moved to the week of Sept 14. City project page, read Dec 29, 2026: 'scheduled to begin September 2026'."
   },
   {
    "fwc_id": "SJ30003RG",
