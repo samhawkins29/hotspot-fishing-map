@@ -8,6 +8,9 @@ Code: `js/guides.js` (sheet, rendering; `openGuide(id)` opens a guide from anywh
 `css/guides.css`. Data: `data/guides/index.json` (the list, in order) and `data/guides/<id>.json` (one guide each).
 Check: `node dev/guides-check.mjs`.
 
+**The list is grouped** (`groups` in `index.json`, in order; each guide names its `group`). The first group, Start here, is in view; the others are one line naming what is inside:
+By fish, By area, Ways to fish. A guide with no group lands in the last one. Keep Start here to two or three.
+
 | Guide | File | Thread |
 |---|---|---|
 | Live bait: catch it, keep it, use it | `data/guides/live-bait.json` | live bait guide (PR adding Guides) |

@@ -8,11 +8,13 @@
 }
 .tp-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .tp-field { flex: 1 1 12em; display: flex; flex-direction: column; gap: 4px; font-weight: var(--weight-strong); font-size: .9rem; }
+.tp-field > small { font-weight: var(--weight-body); color: var(--text-2); }
 .tp-field .vw-name { width: 100%; box-sizing: border-box; font-size: 1rem; }
 .tp-kinds { flex-wrap: wrap; }
 .tp-kinds button { flex: 1 1 9em; }
 .tp-hint { margin: 4px 0 6px; }
 .tp-fish-chip { display: inline-flex; align-items: center; gap: 6px; }
+.tp-off { margin-left: 4px; font-size: .9rem; }
 .tp-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; box-shadow: 0 0 0 1px var(--dot-ring); vertical-align: middle; flex: none; }
 .tp-dot-peak { background: var(--dot-peak); }
 .tp-dot-fair { background: var(--dot-fair); }
@@ -118,8 +120,7 @@
 .tp-when .tp-field { flex: 1 1 8.5em; min-width: 0; }
 .tp-when .tp-fromrow { flex: 1 1 100%; } /* the names are long */
 .tp-h { margin: 14px 0 6px; font-size: 1.08rem; }
-.tp-boat summary small { display: block; font-weight: var(--weight-body); color: var(--text-2); }
-.tp-todos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }
+.tp-todos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }
 .tp-todo { margin: 0; }
 .tp-todo.tp-done { border-color: var(--success); }
 .tp-gearfold > summary > span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -187,7 +188,6 @@
 .tp-left-row p { flex: 1; }
 a.tp-todo { text-decoration: none; }
 /* The drive (js/drive.js): stops on the way to the ramp and home; saved trips */
-.dv-fold > summary small { display: block; font-weight: var(--weight-body); color: var(--text-2); }
 .dv-fold h4 { margin: 14px 0 4px; font-size: 1rem; }
 .dv-list, .dv-mine, .tp-savedlist { list-style: none; margin: 4px 0; padding: 0; }
 .dv-stop { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; margin: 6px 0; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }

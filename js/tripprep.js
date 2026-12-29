@@ -251,14 +251,16 @@ export function rundownHTML(r, { printing = false, isOpen = () => false } = {}) 
   const rodLines = p.rods.map((s) => `<li><b>${esc(s.name)}:</b> ${esc(s.line)}, leader ${esc(s.leader)}</li>`).join('');
   const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b>${x.sizeLabel ? `, ${esc(x.sizeLabel)}` : ''} (${esc(x.for.join(', '))})</li>`).join('');
   const fish = r.fish.map((f, i) => fishHTML(f, r.region, printing, !r.fish.slice(0, i).some((x) => x.compare && x.compare.id === f.compare?.id), printing || isOpen(`gear-${f.id}`))).join('');
-  const pack = `<section class="tp-pack">
-      <h3>Pack list</h3>
+  const count = (n, one) => (n ? `${n} ${one}${n > 1 ? 's' : ''}` : ''), sum = [count(p.rods.length, 'rod'), count(p.rigs.length + (p.bookRigs || []).length, 'rig'), count(p.bait.length, 'bait')].filter(Boolean).join(', ');
+  const [packTop, packEnd] = printing ? ['<section class="tp-pack"><h3>Pack list</h3>', '</section>']
+    : [`<details class="more" data-tp-fold="pack"${isOpen('pack') ? ' open' : ''}><summary><span>Pack list <small>${esc(sum || 'What to bring')}</small></span></summary><div class="more-body">`, '</div></details>'];
+  const pack = `${packTop}
       ${packRods ? `<h4>Rods and reels</h4><ul class="tp-list">${packRods}</ul>` : ''}
       ${packRigs ? `<h4>Rigs to tie, two of each</h4><ul class="tp-list">${packRigs}</ul>` : ''}
       ${packList('Bait to get', p.bait, printing)}
       ${printing ? packList('Lures', p.lures, printing) + packList('Release gear', p.release, printing)
-    : `<details class="more" data-tp-fold="pack"${isOpen('pack') ? ' open' : ''}><summary>See more: line, leaders, lures, release gear</summary><div class="more-body">${rodLines ? `<h4>Line and leader</h4><ul class="tp-list">${rodLines}</ul>` : ''}${packList('Lures', p.lures)}${packList('Release gear', p.release)}</div></details>`}
-    </section>`;
+    : `${rodLines ? `<h4>Line and leader</h4><ul class="tp-list">${rodLines}</ul>` : ''}${packList('Lures', p.lures)}${packList('Release gear', p.release)}`}
+    ${packEnd}`;
   const before = printing ? `<section class="tp-night"><h3>The night before</h3>${list(r.nightBefore)}</section>`
     : `<details class="more" data-tp-fold="night"${isOpen('night') ? ' open' : ''}><summary>The night before</summary>${list(r.nightBefore)}</details>`;
   const foot = `<p class="tp-foot">Tackle advice is a starting point from FWC, Florida Sportsman and other public sources, not a guarantee. Limits are copied daily from FWC and NOAA and can be wrong or out of date: confirm in the FWC Fish Rules app before you keep a fish. <b>Fishing aid only. Not for navigation.</b></p>`;
@@ -333,7 +335,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   function chip(s) {
     const on = trip.fish.includes(s.id);
     const key = seasonKey(s.season);
-    return `<button type="button" class="rp-fish tp-fish-chip${on ? ' on' : ''}" data-tp-fish="${esc(s.id)}" aria-pressed="${on}"><span class="tp-dot ${DOT[key]}" aria-hidden="true"></span>${esc(s.name)}</button>`;
+    return `<button type="button" class="rp-fish tp-fish-chip${on ? ' on' : ''}" data-tp-fish="${esc(s.id)}" aria-pressed="${on}"><span class="tp-dot ${DOT[key]}" aria-hidden="true"></span>${esc(s.name)}${on ? '<span class="tp-off" aria-hidden="true">✕</span>' : ''}</button>`;
   }
 
   /** One line for what is asked once: speed and range. */
@@ -363,15 +365,19 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       <div class="rp-scope tp-goal" role="group" aria-label="Pick fish for me by">${[['score', 'Best scores'], ['box', 'Fill the box']].map(([id, l]) => `<button type="button" data-tp-pick="${id}" aria-pressed="${trip.auto && (trip.goal || 'score') === id}">${l}</button>`).join('')}</div>
       ${picking ? '<p class="rp-busy">Checking the water for the best fish…</p>' : mine ? `<div class="rp-fishes tp-mine">${mine}</div>` : ''}
       ${pickNote && !picking ? `<p class="small tp-picknote" role="status">${esc(pickNote)}</p>` : ''}
-      ${picking ? '' : focusHTML()}
-      ${picking ? '' : planner.shortRunHTML(fitsRun())}
-      ${picking ? '' : leftOutHTML()}
-      ${picking ? '' : yourBoxHTML()}
+      ${picking ? '' : planner.shortRunHTML(fitsRun()) + firstHTML()}
+      ${addHTML(now, rest)}
+      ${picking ? '' : focusHTML() + yourBoxHTML() + leftOutHTML()}
+      ${boatFold()}`;
+  }
+  /** Every other fish, one tap away; in view while the trip has none. */
+  function addHTML(now, rest) {
+    const some = [...now, ...rest], names = some.slice(0, 3).map((s) => s.name.toLowerCase()).join(', ');
+    return `<details class="more" data-tp-fold="add"${isOpen('add') || (!trip.fish.length && !picking) ? ' open' : ''}><summary><span>Add other fish <small>${esc(names)}${some.length > 3 ? ` and ${some.length - 3} more` : ''}</small></span></summary><div class="more-body">
       <p class="small muted tp-hint">Tap to add or take off, up to ${MAX_FISH}. <span class="tp-dot tp-dot-peak"></span> peak <span class="tp-dot tp-dot-fair"></span> fair <span class="tp-dot tp-dot-slow"></span> slow this month here.</p>
       <div class="rp-fishes">${now.map(chip).join('') || '<span class="small muted">No other fish of this kind are around here this month. Look under "More fish".</span>'}</div>
       ${rest.length ? `<details class="more" data-tp-fold="more"${isOpen('more') ? ' open' : ''}><summary>More fish (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
-      <button type="button" class="dp-link" data-tp-rank>See every fish ranked for today</button>
-      ${boatFold()}`;
+      <button type="button" class="dp-link" data-tp-rank>See every fish ranked for today</button></div></details>`;
   }
 
   /** Step 3: what is left to do before you leave, then the pack list and each fish's gear. */
@@ -422,7 +428,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     const trolled = (id) => hotspots().isTrolled(id);
     for (const id of trip.fish) {
       const s = suggest(also, { id, rows: near.rows, month: month(), trolled, keep: (r) => keepOn(r.id, r, trip.date).state });
-      if (worthSaying(s)) return alsoHTML(s, also, { trolls: trolled(id), month: month(), name: fishName, fold: 'data-tp-fold="also"', open: isOpen('also'), act: (f) => ({ attr: `data-tp-fish="${esc(f)}" aria-pressed="${trip.fish.includes(f)}"`, on: trip.fish.includes(f) }) });
+      if (worthSaying(s)) return alsoHTML(s, also, { trolls: trolled(id), month: month(), name: fishName, fold: ['data-tp-fold="also"', 'data-tp-fold="also-more"'], open: [isOpen('also'), isOpen('also-more')], act: (f) => ({ attr: `data-tp-fish="${esc(f)}" aria-pressed="${trip.fish.includes(f)}"`, on: trip.fish.includes(f) }) });
     }
     return '';
   }
@@ -433,7 +439,12 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     return near.rows.filter((r) => r.season >= 0.4 && groups.includes(r.group) && kb.species[r.id] && !trip.fish.includes(r.id) && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id])
       .map((r) => ({ id: r.id, spot: r, ...keepOn(r.id, r, trip.date) })).filter((r) => ['closed', 'check'].includes(r.state));
   }
-  /** A fish you can keep once you have done something (declare the trip) is said in view; the closed ones are folded. */
+  /** A fish in your trip that you may keep only after doing something first (declare the trip): always in view. */
+  function firstHTML() {
+    return near.key !== nearKey() ? '' : trip.fish.map((id) => ({ id, ...keepOnTrip(id) })).filter((r) => r.terms?.links)
+      .map((r) => `<div class="tp-left"><p><b>${esc(fishName(r.id))}:</b> ${esc(r.text)}</p><p>${termsLinks(r.terms)}</p></div>`).join('');
+  }
+  /** The fish we left out. The row itself says which one you can keep once you have done something (declare the trip); the reasons are inside. */
   function leftOutHTML() {
     const out = leftOut(), todo = out.filter((r) => r.terms?.links), rest = out.filter((r) => !r.terms?.links);
     const add = (r, label) => `<button type="button" class="tp-btn" data-tp-fish="${esc(r.id)}">${label}</button>`;
@@ -442,10 +453,10 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       const day = opensAfter(r.id, r.spot, trip.date);
       return `closed on your date. ${day ? `Opens ${day}.` : 'No opening date published yet.'}`;
     };
-    const mine = trip.fish.map((id) => ({ id, ...keepOnTrip(id) })).filter((r) => r.terms?.links);
-    return mine.map((r) => `<div class="tp-left"><p><b>${esc(fishName(r.id))}:</b> ${esc(r.text)}</p><p>${termsLinks(r.terms)}</p></div>`).join('')
-      + todo.map((r) => `<div class="tp-left"><p><b>${esc(fishName(r.id))}: not picked for you.</b> ${esc(r.text)}</p><p>${termsLinks(r.terms, { only: true })}</p>${add(r, `Add ${esc(fishName(r.id).toLowerCase())}`)}</div>`).join('')
-      + (rest.length ? `<details class="more" data-tp-fold="left"${isOpen('left') ? ' open' : ''}><summary>Also not picked (${rest.length})</summary><div class="more-body">${rest.map((r) => `<div class="tp-left tp-left-row"><p><b>${esc(fishName(r.id))}:</b> ${esc(why(r))}</p>${add(r, 'Add')}</div>`).join('')}<p class="small">A closed fish is catch and release only. Dates are the ones published so far: check the FWC Fish Rules app.</p></div></details>` : '');
+    if (!out.length) return '';
+    const sum = todo.length ? todo.map((r) => `${fishName(r.id)}: ${r.terms.links[0].label.toLowerCase()} first, then you may keep one`).join('. ')
+      : `${out.slice(0, 3).map((r) => fishName(r.id).toLowerCase()).join(', ')}${out.length > 3 ? ` and ${out.length - 3} more` : ''}`;
+    return `<details class="more" data-tp-fold="left"${isOpen('left') ? ' open' : ''}><summary><span>Fish we left out (${out.length}) <small>${esc(sum)}</small></span></summary><div class="more-body">${todo.map((r) => `<div class="tp-left"><p><b>${esc(fishName(r.id))}: not picked for you.</b> ${esc(r.text)}</p><p>${termsLinks(r.terms, { only: true })}</p>${add(r, `Add ${esc(fishName(r.id).toLowerCase())}`)}</div>`).join('')}${rest.map((r) => `<div class="tp-left tp-left-row"><p><b>${esc(fishName(r.id))}:</b> ${esc(why(r))}</p>${add(r, 'Add')}</div>`).join('')}<p class="small">A closed fish is catch and release only. Dates are the ones published so far: check the FWC Fish Rules app.</p></div></details>`;
   }
   /** Where this fish would be caught on this trip: its stop, else its best spot in reach. */
   const spotOf = (id) => trip.day?.spots?.[id] || (near.key === nearKey() && near.rows.find((r) => r.id === id)) || null;
@@ -482,7 +493,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       trip.auto = true; trip.picked = key;
       if (trip.day) { trip.day.order = null; trip.day.mins = {}; }
       pickNote = trip.fish.length && fill ? 'Of the fish boats here go for most, these fill a box best. The water looks good for them, they look open to keep on that day and they fit in one trip.' + far
-        : fill ? 'None of the fish boats here bring home most have good water in reach and look open to keep. Try Best scores or another kind of trip.' : trip.fish.length ? 'We picked the best scores in reach this month that look open to keep on that day and fit in one trip.' : 'Nothing of this kind scores in reach and looks open to keep. Try another kind of trip.';
+        : fill ? 'None of the fish boats here bring home most have good water in reach and look open to keep. Try Best scores or another kind of trip.' : trip.fish.length ? 'The best scores in reach that look open to keep on that day and fit in one trip.' : 'Nothing of this kind scores in reach and looks open to keep. Try another kind of trip.';
     } catch (e) { if (my !== pickSeq) return; console.warn('trip prep picks', e); pickNote = 'Could not check the fish just now. Tap a fish below, or try again in a moment.'; trip.auto = false; }
     picking = false; changedFish();
   }
@@ -555,10 +566,10 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   /** End of step 2: save the trip under a name, over the old one or as another. */
   function keepHTML() {
     const p = loadDays().some((d) => d.key === trip.plan?.key) ? trip.plan : null;
-    return `<section class="tp-fish"><h3>Save this trip</h3>
+    return `<details class="more" data-tp-fold="save"${isOpen('save') || saveNote ? ' open' : ''}><summary><span>${p ? `Saved trip: ${esc(p.name)} <small>Save your changes, or save it as a new trip</small>` : 'Save this trip <small>Use it again any day</small>'}</span></summary><div class="more-body">
       <label class="tp-field"><span>Name</span><input type="text" class="vw-name tp-savename" maxlength="60" value="${esc(typed['tp-savename'] ?? p?.name ?? '')}" placeholder="${esc(trip.day?.text ? ownName(savedTrip()) : 'My trip')}"></label>
       <div class="tp-actions">${p ? '<button type="button" class="tp-btn tp-print" data-tp-save="over">Save changes</button><button type="button" class="tp-btn" data-tp-save="new">Save as a new trip</button>' : '<button type="button" class="tp-btn tp-print" data-tp-save="new">Save this trip</button>'}</div>
-      ${saveNote ? `<p class="dp-note" role="status">${esc(saveNote)}</p>` : '<p class="small">Use it again any day, change what you like, and keep the rest.</p>'}</section>`;
+      ${saveNote ? `<p class="dp-note" role="status">${esc(saveNote)}</p>` : '<p class="small">Use it again any day, change what you like, and keep the rest.</p>'}</div></details>`;
   }
 
   function render() {
