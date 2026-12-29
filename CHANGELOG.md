@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Plan my trip: fill the box (PRLINK)
+### Plan my trip: fill the box ([#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197))
 
 - **What:** step 1 has two ways to pick your fish, **Best scores** or **Fill the box**. Fill the box picks the fish most boats in that area go for, then the ones that bring home the most, that are open on your day and fit in one trip.
   Under your fish, one line says the most your crew may keep. Open it for each fish: how many, what size, limits that are shared, what boats here really bring home, and the sign-ups you need. Each stop in step 2 shows its number too.

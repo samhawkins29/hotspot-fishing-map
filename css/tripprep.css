@@ -186,4 +186,6 @@ a.tp-todo { text-decoration: none; }
 .bx-list small { display: block; color: var(--text-2); font-size: .9rem; }
 .bx > summary small { font-weight: 400; }
 .bx .onw-step { flex-wrap: wrap; }
+.bx .onw-step > span { min-width: 0; }
+.bx .onw-step output { min-width: 1.6em; }
 .dp-box { margin: 4px 0; }
