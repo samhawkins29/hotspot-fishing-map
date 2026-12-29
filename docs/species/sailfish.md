@@ -86,6 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Frigate birds and showering bait along the reef line, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - NE: Cigar minnow schools on the sounder, and flyingfish. ([Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
 - Dec-Apr. SE: Clean blue water in 80-180 ft with the current running north. Free-jumping sails are a good sign. Dark green water: leave. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=uXxEjsIHKSI) A)
+- Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with white marlin. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 
 ## How to catch it
 

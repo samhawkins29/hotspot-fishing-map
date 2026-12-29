@@ -65,6 +65,9 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
     values count with no image at all (offline, first run), and the score can't pass 74 ([below](#how-high-a-score-can-go)).
   - Front: temperature break strength, warm/cold side; `front.floor` keeps a measured "no front" above a cloud gap.
   - Chlorophyll: preferred mg/m³ band plus color-edge bonus; coastal mask where satellite chl is unreliable.
+  - Temperature: `offshore_sst_f_by_region` replaces the fish's own band in one area (yellowfin, Panhandle). The inshore map has its own field, `sst_f_by_region`.
+  - Rigs: `rig_bonus` lifts a fish up to 10% beside a deep platform (`oil_platform` in the structure file), only in the areas it names. Counts inside the 30% cap on extras.
+  - Areas: `more_boxes` adds water to an area beyond its main `bbox` (the deep rigs west of Pensacola count as Panhandle). [Why](../tools/panhandle_2026_12/README.md)
   - Depth: core band `opt_min`–`opt_max`, `depth_ft_by_region`, `seasonal_depth` (with region limits).
   - Slope: steep bottom (80 ft/nm Atlantic/Keys, 40 ft/nm Gulf) and the shelf break, from the depth grid.
   - Structure: distance to reefs, wrecks, ledges, by `structure_type`, with `relief_pref` and `type_multiplier`

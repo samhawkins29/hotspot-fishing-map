@@ -1141,6 +1141,32 @@
    "owner_review": null
   },
   {
+   "id": "joey_spoerle",
+   "name": "Capt. Joey Spoerle",
+   "role": "charter captain (Cocoa Beach Sportfishing)",
+   "home_port": "Port Canaveral, FL",
+   "city": "space_coast",
+   "known_for": [
+    "king_mackerel"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "Sport Fishing magazine article",
+     "url": "https://www.sportfishingmag.com/?p=47014"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted in Sport Fishing magazine (2013) as captain of Cocoa Beach Sportfishing out of Port Canaveral.",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
    "id": "kyle_kosiba",
    "name": "Capt. Kyle Kosiba",
    "role": "kingfish guide",
@@ -3830,6 +3856,353 @@
    "owner_review": null
   },
   {
+   "id": "adam_schroeder",
+   "name": "Capt. Adam Schroeder",
+   "role": "charter captain (Ignite The Bite Charters)",
+   "home_port": "Destin, FL",
+   "known_for": [
+    "southern_flounder",
+    "sheepshead",
+    "red_drum"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "blake_nelson",
+   "name": "Capt. Blake Nelson",
+   "role": "charter captain (Last Cast Charters)",
+   "home_port": "Choctawhatchee Bay, FL",
+   "known_for": [
+    "red_drum",
+    "crevalle_jack"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "justin_leake",
+   "name": "Capt. Justin Leake",
+   "role": "charter captain (Panama City Inshore)",
+   "home_port": "Panama City, FL",
+   "known_for": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "tyler_massey",
+   "name": "Capt. Tyler Massey",
+   "role": "charter captain (Hot Spots Charters)",
+   "home_port": "Pensacola, FL",
+   "known_for": [
+    "red_drum",
+    "gag"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "king_marchand",
+   "name": "Capt. King Marchand",
+   "role": "charter captain (Capt. Mike's Deep Sea Fishing)",
+   "home_port": "Northern Gulf coast",
+   "known_for": [
+    "yellowfin_tuna"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026. The report does not name the port.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "harris_scruggs",
+   "name": "Capt. Harris Scruggs",
+   "role": "charter captain (Triple B Fishing Charters)",
+   "home_port": "Panama City, FL",
+   "known_for": [
+    "red_grouper",
+    "gray_triggerfish"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "myles_colley",
+   "name": "Capt. Myles Colley",
+   "role": "billfish captain (It Just Takes Time)",
+   "home_port": "Northern Gulf coast",
+   "known_for": [
+    "blue_marlin"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026. The report does not name the port.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "evan_wheeler",
+   "name": "Capt. Evan Wheeler",
+   "role": "inshore captain (Tall Pines Tight Lines)",
+   "home_port": "Pensacola, FL",
+   "known_for": [
+    "spotted_seatrout",
+    "gray_snapper"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "brandon_barton",
+   "name": "Brandon Barton",
+   "role": "kayak guide (Emerald Waters Kayak Charters)",
+   "home_port": "Pensacola area, FL",
+   "known_for": [
+    "spotted_seatrout",
+    "southern_flounder"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "justin_reed_surf",
+   "name": "Justin Reed",
+   "role": "surf guide (Justin Reed Surf Fishing Charters)",
+   "home_port": "Pensacola and Navarre beaches, FL",
+   "known_for": [
+    "florida_pompano",
+    "gulf_kingfish"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "chris_vecsey",
+   "name": "Chris Vecsey",
+   "role": "tackle shop angler (J&M Tackle)",
+   "home_port": "Pensacola Beach to Navarre, FL",
+   "known_for": [
+    "blackfin_tuna"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named with this business in Great Days Outdoors' weekly report, 2026. J&M sells tackle.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "rob_weiss",
+   "name": "Rob Weiss",
+   "role": "private boat angler",
+   "home_port": "Pensacola, FL",
+   "known_for": [
+    "yellowfin_tuna"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in the report with the weight and time of the catch.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "don_dineen",
+   "name": "Capt. Don Dineen",
+   "role": "charter captain (Sure Lure)",
+   "home_port": "Destin, FL",
+   "known_for": [
+    "cobia"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    {
+     "label": "report",
+     "url": "https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Sport Fishing magazine says a win in the World Cobia Championship came the year before (2012). Result not looked up.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
    "id": "nathaniel_lemmon",
    "name": "Capt. Nathaniel Lemmon",
    "role": "inshore and beach guide",
@@ -4401,33 +4774,6 @@
    "identity_confidence": "medium",
    "identity_note": "Named in Florida Sportsman.",
    "city": "palm_beach",
-   "wins": [],
-   "permission": {
-    "status": "not_asked",
-    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
-   },
-   "owner_review": null
-  },
-  {
-   "id": "joey_spoerle",
-   "name": "Capt. Joey Spoerle",
-   "role": "charter captain (Canaveral Kings Fishing)",
-   "home_port": "Port Canaveral, FL",
-   "known_for": [
-    "lane_snapper"
-   ],
-   "region_ids": [
-    "ECF"
-   ],
-   "links": [
-    {
-     "label": "Florida Sportsman article",
-     "url": "https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885"
-    }
-   ],
-   "identity_confidence": "medium",
-   "identity_note": "Named in Florida Sportsman.",
-   "city": "space_coast",
    "wins": [],
    "permission": {
     "status": "not_asked",
@@ -8005,6 +8351,214 @@
    "date": "2026-09-15",
    "read": "full",
    "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. His wins (mostly about 2006) are his own word and not checked. He was sponsored by the maker of the bait he praises."
+  },
+  {
+   "id": "pan_gdo_nov27",
+   "expert_ids": [
+    "adam_schroeder",
+    "blake_nelson"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Nov 27 to Dec 3, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-11-27",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_nov6",
+   "expert_ids": [
+    "rob_weiss",
+    "justin_leake"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Nov 6 to 12, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-11-06",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_nov13",
+   "expert_ids": [
+    "chris_vecsey",
+    "justin_reed_surf",
+    "tyler_massey"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Nov 13 to 19, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-11-13",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_nov20",
+   "expert_ids": [
+    "brandon_barton"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Nov 20 to 26, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-11-20",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_dec4",
+   "expert_ids": [
+    "justin_reed_surf"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Dec 4 to 10, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-12-04",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_dec11",
+   "expert_ids": [
+    "adam_schroeder",
+    "justin_leake"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Dec 11 to 17, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-12-11",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_oct16",
+   "expert_ids": [
+    "justin_reed_surf"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Oct 16 to 22, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-10-16",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_sep18",
+   "expert_ids": [
+    "tyler_massey",
+    "adam_schroeder",
+    "king_marchand"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Sep 18 to 24, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-09-18",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_aug28",
+   "expert_ids": [
+    "adam_peeples",
+    "evan_wheeler"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Aug 28 to Sep 3, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-08-28",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_aug14",
+   "expert_ids": [
+    "justin_leake",
+    "brandon_barton"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Aug 14 to 20, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-08-14",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_jul24",
+   "expert_ids": [
+    "myles_colley",
+    "harris_scruggs",
+    "blake_nelson"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Jul 24 to 30, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-07-24",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_may22",
+   "expert_ids": [
+    "brandon_barton",
+    "adam_peeples"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, May 22 to 28, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-22-28-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-05-22",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_feb20",
+   "expert_ids": [
+    "justin_reed_surf",
+    "justin_leake"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Feb 20 to 26, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-02-19",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_gdo_dec19",
+   "expert_ids": [
+    "adam_peeples"
+   ],
+   "type": "article",
+   "title": "Northwest Florida Fishing Report, Dec 19 to 24, 2025",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-19-24-2025/",
+   "publisher": "Great Days Outdoors",
+   "date": "2025-12-19",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
+  },
+  {
+   "id": "pan_sfm_cobia",
+   "expert_ids": [
+    "don_dineen"
+   ],
+   "type": "article",
+   "title": "Colossal Cobia Await off Florida's Panhandle",
+   "url": "https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle",
+   "publisher": "Sport Fishing",
+   "date": "2013-04-05",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026. Limits stated there were not copied."
   },
   {
    "id": "atl_fs_lagoon",
@@ -61586,6 +62140,1189 @@
      "greg_stamper_permit_crabs_circle",
      "ridge_murphy_yt_permit_hook_size_to_the_crab"
     ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "king_marchand_pan_yellowfin_live_chum",
+   "expert_id": "king_marchand",
+   "source_ids": [
+    "pan_gdo_sep18"
+   ],
+   "species": [
+    "yellowfin_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "technique",
+   "summary": "Yellowfin at the rigs: chum with live bait when they are marked at 180 ft or higher",
+   "claim": "Fish marked at about 180 ft or shallower come up for live chum. Fish at 250 to 300 ft hardly move. Small ones take after 4 or 5 baits, big ones may need 20 to 25. The bite came back about an hour before dark.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "65 lb braid",
+    "leader": "40-50 ft of 80 lb fluorocarbon, 40 lb when tough",
+    "hook": "2/0 circle",
+    "weight": null,
+    "lure_or_bait": "live baitfish",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "adam_schroeder_pan_yellowfin_rigs_hardtail_popper",
+   "expert_id": "adam_schroeder",
+   "source_ids": [
+    "pan_gdo_nov27"
+   ],
+   "species": [
+    "yellowfin_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12
+   ],
+   "category": "bait",
+   "summary": "Late fall yellowfin at the rigs: live hardtail, poppers and soft plastics",
+   "claim": "Four yellowfin of about 60 to 100 lb on one trip to the oil rigs, on a live hardtail, topwater poppers and soft plastics.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live hardtail, popper, soft plastic",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Longline boats had yellowfin in this water in every winter month.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "rob_weiss_pan_yellowfin_near_beach_nov",
+   "expert_id": "rob_weiss",
+   "source_ids": [
+    "pan_gdo_nov6"
+   ],
+   "species": [
+    "yellowfin_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "location",
+   "summary": "Some Novembers yellowfin come within sight of Pensacola Beach",
+   "claim": "A 116.8 lb yellowfin in less than 50 ft of water, 71.8°F, on a bridled live bait trolled slowly 150 to 200 ft back, around wrecks and reefs near the beach.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "60 lb braid with 60 lb mono",
+    "leader": null,
+    "hook": "7/0 ringed circle",
+    "weight": null,
+    "lure_or_bait": "live hardtail, cigar minnow or squirrelfish",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "differs",
+    "note": "Far shallower than the app scores yellowfin. Vecsey reports the same run. Not enough to move the score.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "chris_vecsey_pan_blackfin_beach_nov"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "chris_vecsey_pan_blackfin_beach_nov",
+   "expert_id": "chris_vecsey",
+   "source_ids": [
+    "pan_gdo_nov13"
+   ],
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12
+   ],
+   "category": "location",
+   "summary": "November blackfin close to the beach: 35-60 ft, Pensacola to Navarre",
+   "claim": "Many are 20 to 30 lb. Deep-diving plugs 50 to 70 ft behind the boat, each next line 20 ft farther back. Best around sunrise. It can last into December.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "deep-diving minnow plugs",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "differs",
+    "note": "Shallower than the app scores blackfin. A short fall run near the beach.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "rob_weiss_pan_yellowfin_near_beach_nov"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "adam_peeples_pan_bigeye_dusk_100_ft",
+   "expert_id": "adam_peeples",
+   "source_ids": [
+    "pan_gdo_dec19"
+   ],
+   "species": [
+    "bigeye_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "timing",
+   "summary": "Winter bigeye: right at dark, about 100 ft down",
+   "claim": "Three bigeye on one overnight trip out of Destin, the largest 225 lb. The bite came right at dark with baits about 100 ft down.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "130 lb",
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Tagged Pacific bigeye also come up at night.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "adam_peeples_pan_billfish_40_60_miles",
+   "expert_id": "adam_peeples",
+   "source_ids": [
+    "pan_gdo_aug28"
+   ],
+   "species": [
+    "sailfish",
+    "white_marlin"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8,
+    9
+   ],
+   "category": "location",
+   "summary": "Late summer sails and white marlin: 40 to 60 miles off Destin",
+   "claim": "Dredges and teasers with four small rigged ballyhoo on light tackle. Drag about 8 lb at the strike.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "30 lb",
+    "leader": "60 lb fluorocarbon",
+    "hook": "small circle",
+    "weight": null,
+    "lure_or_bait": "medium or small ballyhoo",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "myles_colley_pan_marlin_current_first",
+   "expert_id": "myles_colley",
+   "source_ids": [
+    "pan_gdo_jul24"
+   ],
+   "species": [
+    "blue_marlin"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "technique",
+   "summary": "Blue marlin: look for 1 to 1.5 knots of current",
+   "claim": "Above about 2.5 to 3 knots it gets much harder. In 86°F water a change of a quarter to half a degree is reason to move.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "don_dineen_pan_cobia_run_mar15_apr15",
+   "expert_id": "don_dineen",
+   "source_ids": [
+    "pan_sfm_cobia"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "timing",
+   "summary": "Destin cobia run: March 15 to April 15, half a mile to three miles off the beach",
+   "claim": "They swim west near the surface, often 5 to 8 together. A southeast wind and an east current keep them up where you can see them. The biggest come in this first month.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's cobia beach-run layer. The article is from 2013.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "don_dineen_pan_cobia_eel_or_jig",
+   "expert_id": "don_dineen",
+   "source_ids": [
+    "pan_sfm_cobia"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "category": "bait",
+   "summary": "Cobia: cast a live eel or a 2 to 3 oz jig in front of the fish",
+   "claim": "Sight fish from a tower or high seat. Two feet of 60 to 80 lb leader, down to 30 lb when they are fussy.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "30 lb class spinning",
+    "leader": "2 ft of 60-80 lb",
+    "hook": "9/0 circle",
+    "weight": null,
+    "lure_or_bait": "live eel, mullet or pinfish; 2-3 oz jig",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "adam_schroeder_pan_flounder_wrecks_winter",
+   "expert_id": "adam_schroeder",
+   "source_ids": [
+    "pan_gdo_nov27"
+   ],
+   "species": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12
+   ],
+   "category": "location",
+   "summary": "Early winter flounder: reefs and wrecks in 65-70 ft",
+   "claim": "Cast about 20 yards from the boat, lift a foot, let it settle. Give a spot 5 to 15 minutes.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "30 lb braid",
+    "leader": "12 in of 20-30 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live cigar minnow or 4-5 in herring",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 65,
+    "max": 70,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Barnes and Barton fish the same winter reefs.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "brandon_barton_pan_flounder_reefs_late_dec"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_barton_pan_flounder_reefs_late_dec",
+   "expert_id": "brandon_barton",
+   "source_ids": [
+    "pan_gdo_nov20"
+   ],
+   "species": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "timing",
+   "summary": "Winter flounder on near reefs: late December through January",
+   "claim": "Public reefs a mile to a mile and a half off the beach, in 60 to 65 ft. Cast up-current to the down-current side and drag a 3 oz jig tipped with cigar minnow or squid.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "about 3 oz jig",
+    "lure_or_bait": "jig tipped with cigar minnow or squid",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 60,
+    "max": 65,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the winter spawning move offshore.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "adam_schroeder_pan_flounder_wrecks_winter"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "adam_schroeder_pan_sheepshead_bridge_fog",
+   "expert_id": "adam_schroeder",
+   "source_ids": [
+    "pan_gdo_dec11"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Winter sheepshead: the down-current side of bridge pilings",
+   "claim": "Best on calm, foggy mornings with a moderate tide. Fiddler crab, oyster or ghost shrimp right beside the concrete. Raise the rod tip slowly and set the hook only if it stays loaded.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "1 ft of 15-20 lb fluorocarbon",
+    "hook": "small J",
+    "weight": null,
+    "lure_or_bait": "fiddler crab, oyster, ghost shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Angler interviews put the best months in winter.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_leake_pan_trout_winter_deep_bayous",
+   "expert_id": "justin_leake",
+   "source_ids": [
+    "pan_gdo_dec11"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "timing",
+   "summary": "Winter trout around Panama City: best in January and February",
+   "claim": "They stack up over sand and mud in the bayous. A light drop shot: 15 lb leader, 1/0 light hook, 1/4 oz weight on an 18 inch tag, live shrimp hooked through the head.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "10 ft of 15 lb fluorocarbon",
+    "hook": "1/0 light wire",
+    "weight": "1/8-1/2 oz",
+    "lure_or_bait": "live or soft plastic shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Trout move to deeper water in the cold.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_leake_pan_trout_feb_mud_4_6_ft",
+   "expert_id": "justin_leake",
+   "source_ids": [
+    "pan_gdo_feb20"
+   ],
+   "species": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    2
+   ],
+   "category": "location",
+   "summary": "February: 4 to 6 ft over dark, soft bottom in protected creeks",
+   "claim": "Dark mud, not hard sand, out of the wind. Suspending jerkbaits find them; live shrimp catches everything.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "suspending jerkbait, live shrimp",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 4,
+    "max": 6,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Inside the app's depth for trout.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_barton_pan_trout_depth_by_hour",
+   "expert_id": "brandon_barton",
+   "source_ids": [
+    "pan_gdo_may22"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "depth",
+   "summary": "May trout: 0 to 3 ft early and late, 3 to 5 ft once it warms up",
+   "claim": "Topwater and wake baits in the shallows at dawn, weedless plastics deeper later.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "topwater, wake bait, weedless soft plastic",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 0,
+    "max": 5,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Inside the app's depth for trout.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tyler_massey_pan_bull_reds_bay_nov",
+   "expert_id": "tyler_massey",
+   "source_ids": [
+    "pan_gdo_nov13"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11
+   ],
+   "category": "location",
+   "summary": "Fall bull reds in Pensacola Bay: under menhaden pushed to the surface",
+   "claim": "Steady since late October. 30 to 40 lb braid on a 5000 or 6000 spinning reel.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "30-40 lb braid",
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lanier also finds the menhaden first in November.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "adam_schroeder_pan_bull_reds_bridge_outgoing",
+   "expert_id": "adam_schroeder",
+   "source_ids": [
+    "pan_gdo_sep18"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "technique",
+   "summary": "Destin bull reds: bridges on the outgoing tide",
+   "claim": "Anchor up-current of the bridge. A live croaker or spot on 40 to 60 lb leader with about 6 oz.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "65-80 lb braid",
+    "leader": "40-60 lb",
+    "hook": "5/0-6/0",
+    "weight": "about 6 oz",
+    "lure_or_bait": "live croaker or spot",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Angler interviews put the best months in fall.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "blake_nelson_pan_docks_winter_reds",
+   "expert_id": "blake_nelson",
+   "source_ids": [
+    "pan_gdo_nov27"
+   ],
+   "species": [
+    "red_drum",
+    "black_drum",
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12
+   ],
+   "category": "location",
+   "summary": "Choctawhatchee Bay in late fall: docks in 7-10 ft",
+   "claim": "Live shrimp on a light rig around bayou docks. Stronger 3/0 or 4/0 circles and 20 lb leader where big reds sit on the pilings.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "15 lb fluorocarbon",
+    "hook": "2/0 circle",
+    "weight": "1/2 oz",
+    "lure_or_bait": "live shrimp",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 7,
+    "max": 10,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "blake_nelson_pan_jacks_east_pass_incoming",
+   "expert_id": "blake_nelson",
+   "source_ids": [
+    "pan_gdo_jul24"
+   ],
+   "species": [
+    "crevalle_jack"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "location",
+   "summary": "Summer jacks in the Destin bayous, and at East Pass late in the incoming tide",
+   "claim": "Fish of 15 to 25 lb in Rocky, Boggy and Joe's bayous, on a large topwater or swimbait.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20-30 lb braid",
+    "leader": "30-40 lb",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "large topwater or swimbait",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Summer is in the app's season.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tyler_massey_pan_gag_250_290_mackerel",
+   "expert_id": "tyler_massey",
+   "source_ids": [
+    "pan_gdo_sep18"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "depth",
+   "summary": "September gags off Pensacola: 250-290 ft on butterflied Boston mackerel",
+   "claim": "Mostly 20 to 30 lb.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "butterflied Boston mackerel",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 250,
+    "max": 290,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "At the deep end of the app's best depth.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tyler_massey_pan_triggers_pyramids",
+   "expert_id": "tyler_massey",
+   "source_ids": [
+    "pan_gdo_nov13"
+   ],
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "location",
+   "summary": "Triggerfish: small pyramids and reef balls beat big barges and tugs",
+   "claim": "If small fish take over, move to the next one.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "harris_scruggs_pan_red_grouper_knocker",
+   "expert_id": "harris_scruggs",
+   "source_ids": [
+    "pan_gdo_jul24"
+   ],
+   "species": [
+    "red_grouper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "rig",
+   "summary": "Panama City red grouper: knocker rig, and move after 3 to 5 minutes",
+   "claim": "30 to 40 lb fluorocarbon with 1 to 3 oz and a 3/0 or 4/0 circle. Dead cigar minnow, mackerel or bonito strips beat live bait then.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "30-40 lb fluorocarbon",
+    "hook": "3/0-4/0 circle",
+    "weight": "1-3 oz",
+    "lure_or_bait": "dead cigar minnow, mackerel, bonito strip",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "evan_wheeler_pan_mangrove_docks_light_line",
+   "expert_id": "evan_wheeler",
+   "source_ids": [
+    "pan_gdo_aug28"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7,
+    8
+   ],
+   "category": "tackle",
+   "summary": "Pensacola mangroves nip and won't commit? 12 lb leader and a No. 2 circle",
+   "claim": "Deeper docks, bridge pilings and jetties. Live menhaden first, then live shrimp. More of them around the July and August full moons.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "15 lb braid",
+    "leader": "12 lb fluorocarbon",
+    "hook": "No. 2 light circle",
+    "weight": null,
+    "lure_or_bait": "live menhaden or shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Late summer is best in the angler interviews too.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_leake_pan_pilchard_chum_points",
+   "expert_id": "justin_leake",
+   "source_ids": [
+    "pan_gdo_aug14"
+   ],
+   "species": [
+    "red_drum",
+    "gray_snapper",
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "technique",
+   "summary": "August points: live pilchards thrown up-current near the turn of the tide",
+   "claim": "Anchor in about 8 ft, 50 to 100 ft up-current of the point, last of the incoming or first of the outgoing. Start with 10 to 15 stunned baits, then 2 or 3 at a time. Give it 5 minutes.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live 3-4 in pilchards or pogies",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 8,
+    "max": 8,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_reed_surf_pan_pompano_near_60",
+   "expert_id": "justin_reed_surf",
+   "source_ids": [
+    "pan_gdo_dec4"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "timing",
+   "summary": "Winter pompano in the Pensacola surf: slow once the water nears 60°F",
+   "claim": "Big ones still come in early December: six over 3 lb on one trip. Ghost shrimp is the top bait; check it every 15 minutes.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "20 lb fluorocarbon",
+    "hook": null,
+    "weight": "3-4 oz pyramid",
+    "lure_or_bait": "ghost shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A 1986 review calls water under 59°F poor for pompano.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_reed_surf_pan_whiting_close_in",
+   "expert_id": "justin_reed_surf",
+   "source_ids": [
+    "pan_gdo_oct16",
+    "pan_gdo_nov13"
+   ],
+   "species": [
+    "gulf_kingfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "technique",
+   "summary": "Whiting in the surf: a bare hook close to the beach",
+   "claim": "A single drop with a bare hook or one bead and no float when there is surf or current. In calm water a half-ounce egg sinker. Fish them inside the bar, not past it.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/2 oz egg in calm water",
+    "lure_or_bait": "sand flea, ghost shrimp, shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Angler interviews put the best months in November to February.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
     "contradicted_by": []
    }
   },

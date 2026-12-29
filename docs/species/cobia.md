@@ -80,6 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Captains look for manta rays and check each one for cobia. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-sight-fishing-cobia-on-manta-rays-ft-chew-on-this/) A; [Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) A)
 - Wrecks too: a captain watches the surface over them at slack tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tagged fish off Texas stayed near the surface in summer and spent less and less time there toward winter. ([Streich 2026](https://consensus.app/papers/details/w:0dd8261f-6903-4c9d-997d-d8e4fcc4712c/) A)
+- Mar-Apr. PAN: Small groups near the surface. Sun, a southeast wind and an east current help you see them. ([Sport](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
 
 ## How to catch it
 
@@ -108,6 +109,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov. NE: Drop a jigging spoon on offshore wrecks in November. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Nov. KEYS: On Gulf wrecks, anchor up-current and chum back to the wreck. Live or dead bait both work. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Nov-Dec. SW: Keep a jig or a live bait rigged and ready from November: they show up nearshore. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
+- Mar-May. PAN: Cast a live eel or a 2-3 oz jig in front of the fish. Two feet of 60-80 lb leader. ([Sport](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
 - If it's slow: NE, ECF, SE: Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower. ([Salt](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
 - If it's slow: BIGBEND: A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down. ([Florida 2025](https://www.floridasportsman.com/editorial/cobia-fishing-tactics/521152) C)
 - Tip, Oct-Nov. ECF: Pitch baits to cobia riding on rays. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) A)
@@ -119,6 +121,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mar. ECF: Sunny days, so you can see into the water, from as high up as you can get. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
 - Nov-Feb. KEYS: Around slack tide in the middle of the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Mar-Apr. PAN: The beach run: about March 15 to April 15, half a mile to three miles out, moving west. (2013 article). ([Sport](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
 
 ### Bigger fish
 
@@ -282,7 +285,7 @@ NE: peak Jun; shown 9/12 months; ECF: peak Jan, Feb, Nov, Dec; shown 11/12 month
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Jun 0.3 to 0.5; SW months: Feb 0.35 to 0.4; PAN months: Aug 0.55 to 0.65, Sep 0.45 to 0.65, Oct 0.5 to 0.6, Nov 0.15 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#atlantic-areas-2026-12-29](https://github.com/samhawkins29/hotspot-fishing-map/pull/atlantic-areas-2026-12-29) **(PR open, not live yet)**: Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

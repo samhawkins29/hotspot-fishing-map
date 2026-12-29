@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - About 63-90°F in Tampa Bay. Below 59°F is poor, and small ones leave the beach below 66°F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+- Dec-Feb. PAN: A Pensacola surf guide sees the bite fall off as the water nears 60°F. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
 - The app: surface water best at 68-86 °F, found at 59-95 °F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
 
 ### Breaks, color and drop-offs
@@ -34,8 +35,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Jul. SW, BIGBEND, PAN: Spawning near beaches and passes. ([FWC](https://myfwc.com/research/saltwater/fish/pompano-permit/research/) A)
 - Dec. SE: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-May. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
+- Dec-Feb. PAN: Fewer, but some stay: beach anglers got them on 2% of trips, against 6% in April. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
-- **Still missing:** NE Jun-Feb; ECF Jun-Mar; SE Jan-Mar, Jun-Nov; KEYS Jun-Mar; SW Mar, Aug-Nov; BIGBEND Aug-Mar; PAN Aug-Feb.
+- **Still missing:** NE Jun-Feb; ECF Jun-Mar; SE Jan-Mar, Jun-Nov; KEYS Jun-Mar; SW Mar, Aug-Nov; BIGBEND Aug-Mar; PAN Aug-Nov.
 
 ### Spawning
 
@@ -78,6 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: On the flats: a 2 in soft shrimp on a 1/16 oz jighead, twitched so it puffs up sand. ([Salt](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 - Apr. PAN: Sand fleas and shrimp along the beaches in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - ECF: From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom. ([Florida](https://www.youtube.com/watch?v=yHvU99wax74) C)
+- PAN: Ghost shrimp on a single drop with 20 lb leader. Check it every 15 minutes. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
 - If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
@@ -195,9 +198,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 |
 | SW | 0.6 | 0.6 | 1 | 1 | 0.7 | 0.6 | 0.4 | 0.4 | 0.6 | 1 | 1 | 0.6 |
 | BIGBEND | 0.3 | 0.3 | 0.9 | 0.9 | 0.9 | 0.3 | 0.3 | 0.3 | 0.9 | 0.9 | 0.9 | 0.3 |
-| PAN | 0.1 | 0.1 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.1 |
+| PAN | 0.4 | 0.5 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.5 |
 
-NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak none; shown 5/12 months; SW: peak Mar, Apr, Oct, Nov; shown 10/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 9/12 months.
+NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak none; shown 5/12 months; SW: peak Mar, Apr, Oct, Nov; shown 10/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 11/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 0.85, structure 0, front 0.85, chlorophyll 0, slope 0.
 
@@ -241,7 +244,8 @@ NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, No
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: ECF 5 of about 3,190 boats, against 16 of about 1,170 closer in; KEYS 2 of about 3,440 boats, against 21 of about 4,250 closer in; SW 3 of about 3,270 boats, against 37 of about 4,020 closer in; PAN 0 of about 2,150 boats, against 16 of about 3,000 closer in; BIGBEND 2 of about 980 boats, against 62 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.8 times the usual (was 1.3).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#atlantic-areas-2026-12-29](https://github.com/samhawkins29/hotspot-fishing-map/pull/atlantic-areas-2026-12-29) **(PR open, not live yet)**: Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.
 
 ## Where the data lives
 

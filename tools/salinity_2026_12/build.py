@@ -53,6 +53,8 @@ OPEN_GULF = {"Suwannee River", "Apalachee Bay", "South Ten Thousand Islands", "N
 MIN_TRIPS, MIN_SHARE, MIN_SALT = 5000, 1 / 1000, 1 / 3000
 # the interviews can't speak for these: "shark" is often written without the kind, and lionfish are speared, not hooked
 UNHEARD = ("shark", "hammerhead", "mako", "bonnethead", "lionfish")
+# beach fish: Panhandle surf and pier anglers caught Gulf kingfish on 3.9% of trips, bay anglers on 0.3%, 2015-2025 (tools/panhandle_2026_12)
+BEACH_ONLY = {"gulf_kingfish": {"St. Andrew Bay", "Choctawhatchee Bay", "Pensacola Bay", "Perdido Bay"}}
 OLD_NAMES = {"RACHYCENTRUM CANADUM": "cobia", "ARIUS FELIS": "hardhead_catfish"}
 FLORIDA = {"ST JOHNS RIVER", "INDIAN RIVER", "BISCAYNE BAY", "FLORIDA BAY", "TEN THOUSAND ISLANDS", "CHARLOTTE HARBOR",
            "CALOOSAHATCHEE RIVER", "TAMPA BAY", "SUWANNEE RIVER", "APALACHEE BAY", "APALACHICOLA BAY", "ST ANDREW BAY",
@@ -216,6 +218,7 @@ def fish(src, ids, rules):
                 ok = z == 2 and "inshore" in (s.get("zones") or [])
             if not ok:
                 blocked.append(i)
+        blocked = sorted({*blocked, *(i for i, (est, _) in enumerate(ids, 1) if est in BEACH_ONLY.get(sid, ()))})
         if blocked:
             out[sid] = {"zones": blocked}
     return out

@@ -46,6 +46,7 @@ Run when: a score, season or depth changed. This is the "real catches" half of t
 | `dev/gulf-stations-check.mjs` | Gulf camera catches in the score, on stations it never saw. |
 | `dev/inshore-catch-check.mjs` | Inshore scores against FWC nets from 2015 to 2023, with a catch map made only from earlier nets. |
 | `dev/swordfish-catch-check.mjs` | Swordfish score against longline catches it never saw. |
+| `dev/panhandle-check.mjs` | Panhandle yellowfin color against longline catches it never saw, winter apart; the deep rigs, the water west of Pensacola, blackfin and whiting months. |
 | `dev/yellowfin-catch-check.mjs` | Yellowfin color off Canaveral against longline catches it never saw. |
 
 ## Fish facts, tips and rigs

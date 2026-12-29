@@ -93,10 +93,10 @@ def _food_web_new():
 
 
 GAPS_PR = "gaps-2026-12-21"
-ATLANTIC_PR = "atlantic-areas-2026-12-29"
+ATLANTIC_PR = 183
 for _fish in ("red_drum spotted_seatrout black_drum common_snook tarpon florida_pompano spanish_mackerel bonefish permit cobia yellowtail_snapper mutton_snapper "
               "lane_snapper crevalle_jack blackfin_tuna").split():
-    MANUAL_CHANGES.setdefault(_fish, []).append(("2026-12-29", ATLANTIC_PR, "open", "Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change."))
+    MANUAL_CHANGES.setdefault(_fish, []).append(("2026-12-29", ATLANTIC_PR, "merged", "Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change."))
 MANUAL_CHANGES.setdefault("yellowtail_snapper", []).append(("2026-12-21", GAPS_PR, "open", "Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate."))
 MANUAL_CHANGES.setdefault("black_sea_bass", []).append(("2026-12-21", GAPS_PR, "open", "Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates."))
 MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))
@@ -134,6 +134,19 @@ _ADV = {
 }
 for _sid, _txt in _ADV.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 144, "merged", _txt))
+for _sid, _txt in {
+    "yellowfin_tuna": "Panhandle: season 0.3-0.6 -> 0.65 in every month, depth best from 2,000 ft (from 1,000), surface water best from 68°F, up to +10% beside deep rigs, and the area now reaches west to the rigs (more_boxes). Why: longline sets 1999-2005, held back: a yellowfin on 74% of sets in colored water in December to February against 7% in blank water. Turns back the December 18 cut (0.6 -> 0.3), which was made because the color covered so much deep Gulf.",
+    "blackfin_tuna": "Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.",
+    "bigeye_tuna": "Panhandle: rare -> occasional, October-March 0.5, and deep rigs count as its structure. Why: 7-13% of deep longline sets in November-March; Destin Rodeo weigh-ins in four Octobers. Still uncommon, capped at 59.",
+    "gulf_kingfish": "Panhandle months turned around: best November-February (was summer). Why: angler interviews, 2021-2025 held back: rank 0.31 to 0.72.",
+    "florida_pompano": "Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.",
+    "spanish_mackerel": "Panhandle November 0.3 -> 0.5. Why: angler interviews, 53 days.",
+    "great_barracuda": "Panhandle May 0.03 -> 0.4, October 0.03 -> 0.45. Why: angler interviews, both halves of the years agree.",
+    "gray_snapper": "Panhandle December 0.2 -> 0.4 (slow month). Why: angler interviews, 37 days.",
+    "lane_snapper": "Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.",
+    "wahoo": "Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.",
+}.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", 185, "open", _txt))
 # River and bay fix, 2026-12-25: tools/salinity_2026_12/ (all 105 fish checked, reasons in its README).
 for _sid, _n in {"cobia": "none", "king_mackerel": "3", "little_tunny": "1"}.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 149, "merged", f"No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: {_n} caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water)."))
@@ -550,6 +563,11 @@ def live_block(sp, ctx):
     else:
         L.append(f"| Water temp °F (min / best / max) | {fmt(t.get('min'))} / {fmt(t.get('opt_min'))}-{fmt(t.get('opt_max'))} / {fmt(t.get('max'))}; "
                  f"cold kill {fmt(t.get('lethal_min'))}; confidence {sp.get('sst_confidence', '-')} |")
+        for rid, b in (sp.get("offshore_sst_f_by_region") or {}).items():
+            L.append(f"| Water temp in {rid} °F | {fmt(b['min'])} / {fmt(b['opt_min'])}-{fmt(b['opt_max'])} / {fmt(b['max'])} |")
+    rig = sp.get("rig_bonus")
+    if rig:
+        L.append(f"| Deep oil and gas rigs | up to +{round(100 * rig['bonus'])}% within {fmt(rig['max_distance_nm'])} nm ({', '.join(rig['regions'])}) |")
     L.append("| Weights | " + ", ".join(f"{k} {fmt(v)}" for k, v in w.items() if v) + " |")
     st = sp.get("structure") or {}
     if st.get("weight"):

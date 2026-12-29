@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
+## 2026-12-29
+
+### 1:00 PM — Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
 
 - **What:** fish cards from New Smyrna to Miami now say how and where to catch bay, beach and reef fish that had little or nothing local: redfish, seatrout, black drum, snook, tarpon, pompano, Spanish mackerel, bonefish, permit, cobia,
   yellowtail, mutton, lane snapper, jacks and blackfin. 43 lines, plus 5 for when the bite is slow. 61 captain tips from 23 captains were added; 32 pass the trust grade.
@@ -21,7 +23,15 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** the fish guide, tips, day planner, food web, rigs, guides, engine and card checks; cards opened in Chrome at phone and sideways tablet size in Biscayne Bay, off Miami, in Mosquito Lagoon and at Key West.
   Articles were read through a page reader that quotes them, and many are 10 to 20 years old. Not tested on an upright tablet, with large text, on a real device or on the water. Still missing: sheepshead for both areas, and hogfish, flounder and bluefish for the Southeast.
 
-## 2026-12-29
+### 11:57 AM — Panhandle fish: yellowfin back off Destin, deep rigs on the map, better months ([#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185))
+
+- **What, yellowfin:** they now show off the Panhandle in every month, over water past about 2,000 ft. The scored area reaches west to the deep rigs, nine rigs are on the map, and water beside one scores up to 10% more.
+- **What, other fish:** whiting turned around (best November to February, not summer) and off the bays. Blackfin show all year, best in October. Bigeye show October to March as uncommon. Pompano, Spanish mackerel, barracuda, mangrove and
+  lane snapper and wahoo no longer vanish in months when they are caught.
+- **What, cards:** 43 Panhandle lines and 26 captain tips, for example live-chumming yellowfin, the cobia run, winter flounder and trout.
+- **Why:** Samuel (Dec 29, voice): "I don't see any, like, tuna fishing off of Destin right now" and "I want you to check every panhandle fish". The winter months had been cut on December 18 because the color covered so much water, not because of catches.
+- **Tested:** on catches held back from the choice. Winter longline sets had a yellowfin on 74% in colored water, 7% in blank water. Whiting months went from 0.31 to 0.72 and blackfin from 0.45 to 0.62 (0.5 is luck). `dev/panhandle-check.mjs` and the other checks; the app
+  in Chrome at phone, upright and sideways tablet size. Not tested: which deep spot is best, the size of the rig bonus, a real tablet, or on the water. Evidence and limits: `tools/panhandle_2026_12/README.md`.
 
 ### 8:20 AM — How was the trip?: users can choose to share their trips, built and switched off ([#182](https://github.com/samhawkins29/hotspot-fishing-map/pull/182))
 

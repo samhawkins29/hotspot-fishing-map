@@ -229,7 +229,15 @@
     -85.25,
     31.0
    ],
-   "notes": "Gulf. Shelf edge and DeSoto Canyon come relatively close to shore (summer billfish, sailfish Apr-Jun hotspot per tagging). Cobia spring run late Mar-Apr. Inshore water cold in winter (Pensacola Jan ~57 F)."
+   "notes": "Gulf. Shelf edge and DeSoto Canyon come relatively close to shore (summer billfish, sailfish Apr-Jun hotspot per tagging). Cobia spring run late Mar-Apr. Inshore water cold in winter (Pensacola Jan ~57 F).",
+   "more_boxes": [
+    [
+     -88.5,
+     28.3,
+     -87.65,
+     29.35
+    ]
+   ]
   }
  ],
  "region_assignment": {
@@ -1211,8 +1219,8 @@
      0.15
     ],
     "PAN": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.6,
      0.6,
      0.6,
@@ -1222,7 +1230,7 @@
      0.6,
      0.6,
      0.6,
-     0.3
+     0.4
     ]
    },
    "season_confidence": "low",
@@ -1366,6 +1374,11 @@
     "decay_nm": 1,
     "why": "Where a break runs over the drop, bait gets pinned between the edge and the ledge, and wahoo patrol right along it. NE Florida captains fish exactly this: winter breaks (like 75 to 73°F) at the Ledge in 150-300 ft.",
     "notes": "Estimate (no study sizes the interaction). Requested by Samuel 2026-12-18."
+   },
+   "why_by_region": {
+    "PAN": {
+     "season": "Off the Panhandle: spring and fall are best on the edge. In winter they are still over the deep water, but anglers rarely connect."
+    }
    }
   },
   {
@@ -2570,6 +2583,12 @@
      "opt_min": 2000,
      "opt_max": 6000,
      "max": 25000
+    },
+    "PAN": {
+     "min": 1000,
+     "opt_min": 2000,
+     "opt_max": 9000,
+     "max": 25000
     }
    },
    "depth_confidence": "low",
@@ -2691,18 +2710,18 @@
      0.2
     ],
     "PAN": [
-     0.3,
-     0.3,
-     0.6,
-     0.6,
-     0.6,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.3
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65
     ]
    },
    "season_confidence": "low",
@@ -2771,6 +2790,11 @@
    "why_by_region": {
     "ECF": {
      "depth": "Far offshore: from 1992 to 2005, longline boats out here had them on about half their sets past 2,000 ft, and 1 in 6 inside 1,000 ft."
+    },
+    "PAN": {
+     "depth": "Off the Panhandle the line is about 2,000 ft: past it, longline boats had a yellowfin on 8 or 9 of 10 sets; inside 1,500 ft on 1 or 2 of 10.",
+     "sst": "Cool water does not send them away here. In winter longline boats had them just as often in 68-72°F water as in warmer water.",
+     "season": "Out here all year, winter included. It is a long run: the nearest deep rig is about 95 nautical miles from Destin Pass and 70 from Pensacola Pass. In dock interviews about 1 in 8 trips aimed at them brought one home."
     }
    },
    "overall_confidence": "low",
@@ -2790,6 +2814,24 @@
     "floor": 0.6,
     "notes": "Teo & Block 2010 (Gulf longline): bottom depth strongly kept (dAICc 49.3), slope weakly (2.8). Small weight.",
     "weight": 0.1
+   },
+   "offshore_sst_f_by_region": {
+    "PAN": {
+     "min": 63.0,
+     "opt_min": 68.0,
+     "opt_max": 84.2,
+     "max": 87.8
+    }
+   },
+   "rig_bonus": {
+    "bonus": 0.1,
+    "max_distance_nm": 3,
+    "decay_nm": 1.5,
+    "regions": [
+     "PAN"
+    ],
+    "why": "Tagged yellowfin off the Mississippi delta gathered at deep rigs like this one and moved between them.",
+    "notes": "Price et al. 2022 showed they gather at deep rigs, not by how much. The size (up to 10%) and the 3 nm reach are judgment calls. NOAA chart positions; a platform can be gone."
    }
   },
   {
@@ -2952,18 +2994,18 @@
      0.45
     ],
     "PAN": [
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
+     0.4,
+     0.4,
+     0.45,
+     0.45,
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.2,
-     0.2,
-     0.2
+     0.6,
+     0.6,
+     0.7,
+     0.65,
+     0.5
     ]
    },
    "season_confidence": "medium",
@@ -3076,6 +3118,11 @@
     "floor": 0.5,
     "notes": "Angler knowledge only (Keys humps, SE drop-off); the larval study cited earlier points the other way. Token weight.",
     "weight": 0.056
+   },
+   "why_by_region": {
+    "PAN": {
+     "season": "Caught in every month off the Panhandle, best August to November with October on top."
+    }
    }
   },
   {
@@ -4007,7 +4054,7 @@
      0.9,
      0.9,
      0.9,
-     0.3,
+     0.5,
      0.05
     ]
    },
@@ -5608,12 +5655,12 @@
      0.03,
      0.03,
      0.03,
-     0.03,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.03,
+     0.45,
      0.03,
      0.03
     ]
@@ -5702,7 +5749,12 @@
    "sources": [
     "flmnh_barracuda",
     "nsu_barracuda"
-   ]
+   ],
+   "why_by_region": {
+    "PAN": {
+     "season": "A warm-water visitor off the Panhandle, mostly June to October."
+    }
+   }
   },
   {
    "id": "little_tunny",
@@ -7496,7 +7548,7 @@
      0.6,
      0.6,
      0.45,
-     0.2
+     0.4
     ]
    },
    "season_confidence": "low",
@@ -8320,7 +8372,7 @@
     ],
     "PAN": [
      0.35,
-     0.35,
+     0.4,
      0.4,
      0.5,
      0.55,
@@ -14582,18 +14634,18 @@
      0.3
     ],
     "PAN": [
-     0.1,
-     0.1,
-     1.0,
-     1.0,
-     1.0,
+     0.4,
+     0.5,
+     1,
+     1,
+     1,
      0.5,
      0.5,
      0.5,
      0.9,
      0.9,
      0.9,
-     0.1
+     0.5
     ]
    },
    "season_confidence": "medium",
@@ -14663,6 +14715,11 @@
     "stress_c": 12.2,
     "lethal_c": 10.8,
     "rule": "Stress near 12.2 C; near-total lab mortality at ~10.8 C; juveniles leave beaches below 19 C."
+   },
+   "why_by_region": {
+    "PAN": {
+     "season": "Best in April and again in fall. Some stay on Panhandle beaches all winter; the bite falls off as the water nears 60°F."
+    }
    }
   },
   {
@@ -19635,7 +19692,8 @@
    "structure": {
     "weight": 0.05,
     "preferred_types": [
-     "wellhead"
+     "wellhead",
+     "oil_platform"
     ],
     "avoid_types": [],
     "max_distance_nm": 3.0,
@@ -19750,22 +19808,22 @@
      0.02
     ],
     "PAN": [
-     0.15,
-     0.15,
-     0.2,
-     0.25,
-     0.25,
-     0.2,
-     0.15,
-     0.15,
-     0.15,
+     0.5,
+     0.5,
+     0.5,
      0.2,
      0.2,
-     0.15
+     0.2,
+     0.2,
+     0.2,
+     0.2,
+     0.5,
+     0.5,
+     0.5
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -19830,7 +19888,12 @@
     "musyl2003",
     "hms_permit"
    ],
-   "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one. Small bigeye and yellowfin look alike."
+   "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one. Small bigeye and yellowfin look alike.",
+   "why_by_region": {
+    "PAN": {
+     "season": "Uncommon. Most turn up October to March over deep water."
+    }
+   }
   },
   {
    "id": "rainbow_runner",
@@ -22322,22 +22385,22 @@
      0.25
     ],
     "PAN": [
-     0.2,
-     0.2,
+     0.95,
+     0.95,
+     0.6,
+     0.45,
+     0.45,
      0.4,
-     0.7,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     0.8,
      0.4,
-     0.2
+     0.4,
+     0.4,
+     0.4,
+     1,
+     1
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -22408,7 +22471,12 @@
    "sources": [
     "fwc_nkingfish",
     "modde1980"
-   ]
+   ],
+   "why_by_region": {
+    "PAN": {
+     "season": "On Panhandle beaches this is a cool-weather fish: best November to February, slow in summer."
+    }
+   }
   },
   {
    "id": "northern_kingfish",
@@ -28761,7 +28829,8 @@
      "great_hammerhead",
      "bank_sea_bass",
      "knobbed_porgy",
-     "spottail_pinfish"
+     "spottail_pinfish",
+     "bigeye_tuna"
     ],
     "rare": [
      "bluefin_tuna",
@@ -28779,7 +28848,6 @@
      "queen_snapper",
      "blackfin_snapper",
      "queen_triggerfish",
-     "bigeye_tuna",
      "shortfin_mako",
      "lemon_shark",
      "northern_kingfish",

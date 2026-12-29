@@ -10,7 +10,8 @@
     ],
     "red_grouper": [
       {"regions": ["SW"], "moveMin": 30, "text": "A captain here rarely stays on one spot more than 30 minutes.", "src": ["tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle"]},
-      {"regions": ["KEYS", "SW"], "text": "On a busy boat, do what the others are not: a captain catches more on jigs when most people have bait down.", "src": ["fsftv_grouper"]}
+      {"regions": ["KEYS", "SW"], "text": "On a busy boat, do what the others are not: a captain catches more on jigs when most people have bait down.", "src": ["fsftv_grouper"]},
+      {"regions": ["PAN"], "moveMin": 5, "text": "No bite in 3 to 5 minutes? A Panama City captain moves.", "src": ["pan_gdo_jul24"]}
     ],
     "gag": [
       {"regions": ["BIGBEND", "SW"], "text": "When the bite stops, move, but not far. Swap a tired bait for a lively one.", "src": ["fs_fall_grouper"]}
@@ -100,6 +101,18 @@
     ],
     "swordfish": [
       {"regions": ["SE"], "text": "Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind.", "src": ["tip:mike_genoun_yt_sem_sword_bite_drop_back"]}
+    ],
+    "yellowfin_tuna": [
+      {"regions": ["PAN"], "text": "Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light.", "src": ["pan_gdo_sep18"]}
+    ],
+    "gray_triggerfish": [
+      {"regions": ["PAN"], "text": "Only small ones? Move to the next pyramid or reef ball.", "src": ["pan_gdo_nov13"]}
+    ],
+    "southern_flounder": [
+      {"regions": ["PAN"], "moveMin": 15, "text": "Give a reef 5 to 15 minutes, then try the next one.", "src": ["pan_gdo_nov27"]}
+    ],
+    "gulf_flounder": [
+      {"regions": ["PAN"], "moveMin": 15, "text": "Give a reef 5 to 15 minutes, then try the next one.", "src": ["pan_gdo_nov27"]}
     ],
     "red_drum": [
       {"regions": ["ECF"], "text": "Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel.", "src": ["atl_fs_lagoon"]}
@@ -220,6 +233,10 @@
     "jolley1977": {"label": "Jolley 1977", "url": "https://core.ac.uk/download/11016907.pdf", "grade": "A"},
     "josfc_surf": {"label": "Jacksonville", "url": "https://www.youtube.com/watch?v=3dqhOgU1imw", "grade": "C"},
     "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
+    "pan_gdo_jul24": {"label": "Great 2026", "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/", "grade": "C"},
+    "pan_gdo_nov13": {"label": "Great 2026", "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/", "grade": "C"},
+    "pan_gdo_nov27": {"label": "Great 2026", "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/", "grade": "C"},
+    "pan_gdo_sep18": {"label": "Great 2026", "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/", "grade": "C"},
     "pfbc_fueling": {"label": "Pennsylvania Fish and Boat Commission, on the Coast Guard Auxiliary rule", "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/safefueling.pdf", "grade": "B"},
     "pod_stuart_904": {"label": "904", "url": "https://www.youtube.com/watch?v=HXhlMbtXLPY", "grade": "C"},
     "rh_grant_wahoo": {"label": "Reel", "url": "https://www.youtube.com/watch?v=dR1un5tunBs", "grade": "C"},

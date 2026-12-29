@@ -109,7 +109,7 @@ On Dec 24, 80 tips from nine more Capt. Mike Genoun seminars were added: 430 of 
 The same day 76 tips from 18 more Florida videos were added: 462 of 1170 were usable.
 Later on Dec 24, 91 tips from 22 recorded seminars were added: 506 of 1261 were usable.
 That evening 42 tips from tournament winners and podcasts were added: 535 of 1303 are now usable. A checked win counts for only 5 points: winning shows skill, but doesn't prove each tip.
-On Dec 29, 61 tips for the Southeast and Space Coast were added: 570 of 1364 are now usable.
+On Dec 29, 26 Panhandle tips and 61 tips for the Southeast and Space Coast were added: 583 of 1390 are now usable.
 
 ### Grades never change scoring
 

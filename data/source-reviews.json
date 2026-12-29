@@ -6235,6 +6235,139 @@
    "read": "yes",
    "area": "florida"
   },
+  "pan_mrip": {
+   "title": "NOAA angler survey (MRIP), Florida Panhandle and Alabama interviews 2015-2025: 85,149 trips (tools/panhandle_2026_12)",
+   "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_rodeo": {
+   "title": "Destin Fishing Rodeo: overall winners 2017, 2019, 2022 and 2023",
+   "url": "https://destinfishingrodeo.org/wp-content/uploads/2024/10/75th-Annual-Destin-Fish-Rodeo-OVERALL-WINNERS.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_oisst": {
+   "title": "NOAA daily sea surface temperature (OISST v2.1), matched to 494 winter longline sets (tools/panhandle_2026_12)",
+   "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_nov27": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Nov 27 to Dec 3, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_nov6": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Nov 6 to 12, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_nov13": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Nov 13 to 19, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_nov20": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Nov 20 to 26, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_dec4": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Dec 4 to 10, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_dec11": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Dec 11 to 17, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_oct16": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Oct 16 to 22, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_sep18": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Sep 18 to 24, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_aug28": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Aug 28 to Sep 3, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_aug14": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Aug 14 to 20, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_jul24": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Jul 24 to 30, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_may22": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, May 22 to 28, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-22-28-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_feb20": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Feb 20 to 26, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_gdo_dec19": {
+   "title": "Great Days Outdoors: Northwest Florida Fishing Report, Dec 19 to 24, 2025",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-19-24-2025/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_sfm_cobia": {
+   "title": "Sport Fishing: Colossal Cobia Await off Florida's Panhandle",
+   "url": "https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_enc": {
+   "title": "NOAA nautical chart data (ENC Direct): deep platforms west of the Panhandle, read Dec 29, 2026",
+   "url": "https://encdirect.noaa.gov/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
   "atl_fs_lagoon": {
    "title": "Florida Sportsman: Fishing Mosquito Lagoon",
    "url": "https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726",

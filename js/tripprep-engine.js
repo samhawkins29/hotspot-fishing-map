@@ -265,7 +265,8 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
   let gearRule = '';
   if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[region === 'KEYS' ? 'keys' : coastOf(region)]; // the Keys have both coasts' rules
   if (isShark) gearRule = kb.gear_rules.shark;
-  const sst = rs.sst_f && rs.uses_sst_for_scoring !== false ? { min: rs.sst_f.opt_min, max: rs.sst_f.opt_max } : null;
+  const temp = rs.offshore_sst_f_by_region?.[region] || rs.sst_f;
+  const sst = temp && rs.uses_sst_for_scoring !== false ? { min: temp.opt_min, max: temp.opt_max } : null;
   // same order as the hot spot engine: this month's depth band, then this region's, then the general one
   const band = rs.seasonal_depth?.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(region)))
     || rs.depth_ft_by_region?.[region] || rs.depth_ft;

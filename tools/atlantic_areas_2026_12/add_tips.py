@@ -68,7 +68,6 @@ P = [
     ("abie_raymond", "Capt. Abie Raymond", "charter captain", "Miami, FL", ["mutton_snapper", "spotted_seatrout", "common_snook"], "SE", "atl_sws_biscayne", MIA, ""),
     ("dennis_forgione", "Capt. Dennis Forgione", "charter captain", "Miami, FL", ["mutton_snapper"], "SE", "atl_fs_muttonmoon", MIA, ""),
     ("ed_kimmen", "Capt. Ed Kimmen", "captain", "Boca Raton area, FL", ["yellowtail_snapper"], "SE", "atl_fs_bocatail", "palm_beach", ""),
-    ("joey_spoerle", "Capt. Joey Spoerle", "charter captain (Canaveral Kings Fishing)", "Port Canaveral, FL", ["lane_snapper"], "ECF", "atl_fs_whipper", SPACE, ""),
     ("trent_shapiro", "Capt. Trent Shapiro", "charter captain (Catch of the Day Charters)", "Stuart, FL", ["lane_snapper"], "SE", "atl_fs_whipper", STU, ""),
 ]
 EC, SE, MI = ["ECF"], ["SE"], ["SE", "KEYS"]

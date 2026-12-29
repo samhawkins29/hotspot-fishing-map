@@ -61,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Deep water past 330 ft, along fronts where bait gathers. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 - Canyons, humps and steep drop-offs. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 - PAN: A temperature break near 80°F, weed lines, floating debris and frigatebirds. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with sailfish. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 
 ## How to catch it
 
