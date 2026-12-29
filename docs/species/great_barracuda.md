@@ -173,7 +173,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
-| ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
+| ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.2 |
 | SE | 0.6 | 0.6 | 0.8 | 0.8 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.7 |
 | KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 |
@@ -214,6 +214,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ma
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: May 0.8 to 0.7, Nov 0.8 to 0.65, Dec 0.8 to 0.65. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: ECF Nov 0.2 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Nov 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle May 0.03 -> 0.4, October 0.03 -> 0.45. Why: angler interviews, both halves of the years agree.
 

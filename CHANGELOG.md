@@ -11,6 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Space Coast and Southeast: sheepshead, wahoo, hogfish, permit and more, and months that were hidden
+
+- **What:** 89 local tips and 81 fish card lines for Volusia to Miami-Dade. Sheepshead at the Ponce Inlet jetties and Stuart bridges, Space Coast wahoo by month and depth, the yellowfin run past the Gulf Stream, hogfish, permit and
+  mangrove snapper on Southeast wrecks, bluefish, black drum and Martin County surf fishing.
+- **On the map:** lane snapper off the Space Coast is no longer "Uncommon here", and its best spots go from 59 to 72. Thirteen fish now show in months that were hidden, mostly as "fair": in the Southeast cobia in July and August, bluefish in
+  April, October and November, gag in May to July and October, bull shark in June and July; on the Space Coast weakfish in winter, bluefish in May and October. No other spot moves.
+- **Why:** Samuel (Dec 29, voice): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast", and "go back and forth and fill all the gaps".
+- **How it was checked:** a second reader opened the pages again: of 100 tips, 25 were corrected and 6 dropped. A month was opened only when NOAA's dock interviews show the fish then in both 2005-2014 and 2015-2025.
+- **Not tested:** any tip or spot on the water. Dock interviews don't say which spot a fish came from. Lane snapper spots in the Southeast do worse than a coin flip against survey dives, and that is not fixed. Still missing: Southeast
+  flounder, weakfish and barracuda, and Space Coast tilefish. All of it: `tools/east_coast_2026_12/README.md`.
+
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them

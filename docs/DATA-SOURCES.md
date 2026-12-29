@@ -130,6 +130,9 @@ and captions are blocked from the build environment (captcha). Rules for credit,
 
 **Live bait by port (2026-12-29).** About 90 pages opened: captains, shops, magazines, forums. Which ones, and what was left out: [README](../tools/port_bait_2026_12/README.md).
 
+**Space Coast and Southeast, round two (2026-12-29).** About 40 pages: Coastal Angler Magazine, Treasure Coast and Daytona Beach newspaper columns, Florida Sportsman, Salt Water Sportsman, Sport Fishing, and
+federal, state and university reports ([method](../tools/east_coast_2026_12/README.md)).
+
 **Destin (2026-12-29).** 59 pages, mostly Great Days Outdoors, Florida Sportsman and captains' own reports. Which ones, and what was left out:
 [2026-12-29-destin.md](expert-tips-research/2026-12-29-destin.md).
 

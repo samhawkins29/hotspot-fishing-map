@@ -29,10 +29,18 @@
   "abie_raymond": {
    "file": "expert",
    "name": "Capt. Abie Raymond",
-   "score": 21,
+   "score": 24,
+   "grade": "D",
+   "tips": 6,
+   "usable_tips": 5
+  },
+  "adam_jeffrey": {
+   "file": "expert",
+   "name": "Capt. Adam Jeffrey",
+   "score": 25,
    "grade": "D",
    "tips": 5,
-   "usable_tips": 4
+   "usable_tips": 3
   },
   "adam_peeples": {
    "file": "expert",
@@ -178,6 +186,14 @@
    "tips": 2,
    "usable_tips": 2
   },
+  "billy_pettigrew": {
+   "file": "expert",
+   "name": "Capt. Billy Pettigrew",
+   "score": 16,
+   "grade": "F",
+   "tips": 2,
+   "usable_tips": 0
+  },
   "billy_roach": {
    "file": "expert",
    "name": "Billy Roach",
@@ -234,6 +250,14 @@
    "tips": 1,
    "usable_tips": 1
   },
+  "bo_samuel": {
+   "file": "expert",
+   "name": "Capt. Bo Samuel",
+   "score": 17,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 1
+  },
   "boat_daddy": {
    "file": "expert",
    "name": "Boat Daddy",
@@ -261,7 +285,7 @@
   "bob_stone": {
    "file": "expert",
    "name": "Capt. Bob Stone",
-   "score": 14,
+   "score": 16,
    "grade": "F",
    "tips": 1,
    "usable_tips": 1
@@ -293,10 +317,10 @@
   "bouncer_smith": {
    "file": "expert",
    "name": "Capt. Bouncer Smith",
-   "score": 10,
+   "score": 16,
    "grade": "F",
-   "tips": 3,
-   "usable_tips": 0
+   "tips": 8,
+   "usable_tips": 1
   },
   "branden_collier": {
    "file": "expert",
@@ -501,10 +525,10 @@
   "chris_cameron": {
    "file": "expert",
    "name": "Capt. Chris Cameron",
-   "score": 52,
+   "score": 51,
    "grade": "C",
-   "tips": 8,
-   "usable_tips": 8
+   "tips": 10,
+   "usable_tips": 10
   },
   "chris_cockerham": {
    "file": "expert",
@@ -562,6 +586,14 @@
    "tips": 4,
    "usable_tips": 2
   },
+  "cliff_budd": {
+   "file": "expert",
+   "name": "Cliff Budd",
+   "score": 6,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 0
+  },
   "cody_broughton": {
    "file": "expert",
    "name": "Capt. Cody Broughton",
@@ -584,6 +616,14 @@
    "score": 8,
    "grade": "F",
    "tips": 1,
+   "usable_tips": 0
+  },
+  "colton_hester": {
+   "file": "expert",
+   "name": "Capt. Colton Hester",
+   "score": 12,
+   "grade": "F",
+   "tips": 3,
    "usable_tips": 0
   },
   "coltonsoutdoors": {
@@ -616,6 +656,22 @@
    "score": 14,
    "grade": "F",
    "tips": 3,
+   "usable_tips": 0
+  },
+  "craig_korczynski": {
+   "file": "expert",
+   "name": "Capt. Craig Korczynski",
+   "score": 21,
+   "grade": "D",
+   "tips": 2,
+   "usable_tips": 1
+  },
+  "cs_steve_waters": {
+   "file": "community",
+   "name": "Steve Waters",
+   "score": 7,
+   "grade": "F",
+   "tips": 2,
    "usable_tips": 0
   },
   "damon_mcknight": {
@@ -665,6 +721,14 @@
    "grade": "F",
    "tips": 4,
    "usable_tips": 2
+  },
+  "dave_rogers": {
+   "file": "expert",
+   "name": "Dave Rogers",
+   "score": 6,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 0
   },
   "dave_sipler": {
    "file": "expert",
@@ -753,6 +817,14 @@
    "grade": "D",
    "tips": 2,
    "usable_tips": 2
+  },
+  "dustin_jones": {
+   "file": "expert",
+   "name": "Dustin Jones",
+   "score": 14,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 0
   },
   "dustin_lee_outdoors": {
    "file": "expert",
@@ -901,9 +973,9 @@
   "fs_frank_sargeant": {
    "file": "community",
    "name": "Frank Sargeant",
-   "score": 19,
-   "grade": "F",
-   "tips": 7,
+   "score": 21,
+   "grade": "D",
+   "tips": 9,
    "usable_tips": 1
   },
   "gabrielle_barnes": {
@@ -1042,6 +1114,14 @@
    "tips": 1,
    "usable_tips": 0
   },
+  "hank_baron": {
+   "file": "expert",
+   "name": "Hank Baron",
+   "score": 11,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 0
+  },
   "hardcore_fishing_of_daytona": {
    "file": "expert",
    "name": "Hardcore Fishing of Daytona",
@@ -1138,6 +1218,14 @@
    "tips": 3,
    "usable_tips": 0
   },
+  "jeff_patterson": {
+   "file": "expert",
+   "name": "Capt. Jeff Patterson",
+   "score": 27,
+   "grade": "D",
+   "tips": 6,
+   "usable_tips": 2
+  },
   "jeremy_williams": {
    "file": "expert",
    "name": "Capt. Jeremy Williams",
@@ -1146,10 +1234,18 @@
    "tips": 1,
    "usable_tips": 1
   },
+  "jim_mathie": {
+   "file": "expert",
+   "name": "Jim \"Chiefy\" Mathie",
+   "score": 23,
+   "grade": "D",
+   "tips": 2,
+   "usable_tips": 2
+  },
   "jim_ross": {
    "file": "expert",
    "name": "Capt. Jim Ross",
-   "score": 23,
+   "score": 24,
    "grade": "D",
    "tips": 10,
    "usable_tips": 3
@@ -1221,7 +1317,7 @@
   "joey_spoerle": {
    "file": "expert",
    "name": "Capt. Joey Spoerle",
-   "score": 32,
+   "score": 33,
    "grade": "D",
    "tips": 7,
    "usable_tips": 5
@@ -1269,7 +1365,7 @@
   "john_lloyd": {
    "file": "expert",
    "name": "Capt. John Lloyd",
-   "score": 4,
+   "score": 6,
    "grade": "F",
    "tips": 2,
    "usable_tips": 0
@@ -1410,6 +1506,14 @@
    "tips": 1,
    "usable_tips": 0
   },
+  "keith_lawhun": {
+   "file": "expert",
+   "name": "Capt. Keith Lawhun",
+   "score": 8,
+   "grade": "F",
+   "tips": 2,
+   "usable_tips": 0
+  },
   "ken_doxie": {
    "file": "expert",
    "name": "Capt. Ken Doxie",
@@ -1514,6 +1618,14 @@
    "tips": 2,
    "usable_tips": 0
   },
+  "maccabee_herman": {
+   "file": "expert",
+   "name": "Maccabee Herman",
+   "score": 17,
+   "grade": "F",
+   "tips": 3,
+   "usable_tips": 0
+  },
   "mark_benson": {
    "file": "expert",
    "name": "Capt. Mark Benson",
@@ -1570,6 +1682,14 @@
    "tips": 2,
    "usable_tips": 1
   },
+  "michael_anthony": {
+   "file": "expert",
+   "name": "Capt. Michael Anthony",
+   "score": 9,
+   "grade": "F",
+   "tips": 2,
+   "usable_tips": 1
+  },
   "michael_bales": {
    "file": "expert",
    "name": "Capt. Michael Bales",
@@ -1577,6 +1697,14 @@
    "grade": "D",
    "tips": 2,
    "usable_tips": 2
+  },
+  "michael_lauer": {
+   "file": "expert",
+   "name": "Michael Lauer",
+   "score": 10,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 0
   },
   "michael_sisto": {
    "file": "expert",
@@ -1613,10 +1741,10 @@
   "mike_holliday": {
    "file": "expert",
    "name": "Capt. Mike Holliday",
-   "score": 22,
+   "score": 25,
    "grade": "D",
-   "tips": 2,
-   "usable_tips": 2
+   "tips": 3,
+   "usable_tips": 3
   },
   "mike_jennings_tx": {
    "file": "expert",
@@ -1677,10 +1805,10 @@
   "nathaniel_lemmon": {
    "file": "expert",
    "name": "Capt. Nathaniel Lemmon",
-   "score": 14,
+   "score": 16,
    "grade": "F",
    "tips": 4,
-   "usable_tips": 1
+   "usable_tips": 2
   },
   "nefma_bucky_odom": {
    "file": "community",
@@ -1786,6 +1914,14 @@
    "tips": 5,
    "usable_tips": 1
   },
+  "paul_dabill": {
+   "file": "expert",
+   "name": "Paul Dabill",
+   "score": 10,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 1
+  },
   "paul_dozier": {
    "file": "expert",
    "name": "Capt. Paul Dozier",
@@ -1853,6 +1989,14 @@
   "rich_walker": {
    "file": "expert",
    "name": "Capt. Rich Walker",
+   "score": 9,
+   "grade": "F",
+   "tips": 1,
+   "usable_tips": 0
+  },
+  "richard_hunt": {
+   "file": "expert",
+   "name": "Capt. Richard Hunt",
    "score": 9,
    "grade": "F",
    "tips": 1,
@@ -1953,6 +2097,14 @@
    "grade": "C",
    "tips": 11,
    "usable_tips": 10
+  },
+  "roger_montz": {
+   "file": "expert",
+   "name": "Capt. Roger Montz",
+   "score": 12,
+   "grade": "F",
+   "tips": 2,
+   "usable_tips": 1
   },
   "russell_kleppinger": {
    "file": "expert",
@@ -2149,10 +2301,10 @@
   "skip_dana": {
    "file": "expert",
    "name": "Capt. Skip Dana",
-   "score": 10,
+   "score": 17,
    "grade": "F",
-   "tips": 1,
-   "usable_tips": 1
+   "tips": 7,
+   "usable_tips": 3
   },
   "sonny_schindler": {
    "file": "expert",
@@ -2241,6 +2393,14 @@
    "grade": "F",
    "tips": 4,
    "usable_tips": 1
+  },
+  "tcp_ed_killer": {
+   "file": "community",
+   "name": "Ed Killer",
+   "score": 27,
+   "grade": "D",
+   "tips": 13,
+   "usable_tips": 4
   },
   "td_alxtgr": {
    "file": "community",
@@ -2442,6 +2602,14 @@
    "tips": 1,
    "usable_tips": 0
   },
+  "terry_wildey": {
+   "file": "expert",
+   "name": "Capt. Terry Wildey",
+   "score": 44,
+   "grade": "C",
+   "tips": 20,
+   "usable_tips": 14
+  },
   "the_offshore_show": {
    "file": "expert",
    "name": "The Offshore Show",
@@ -2461,7 +2629,7 @@
   "tim_lewis": {
    "file": "expert",
    "name": "Tim L. Lewis",
-   "score": 24,
+   "score": 25,
    "grade": "D",
    "tips": 3,
    "usable_tips": 2
@@ -2717,36 +2885,37 @@
    "file": "expert",
    "poster": "abie_raymond",
    "own": 5,
-   "score": 11,
+   "score": 12,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.6"
    ]
   },
   "abie_raymond_atl_big_jacks_fall_winter": {
    "file": "expert",
    "poster": "abie_raymond",
-   "own": 35,
-   "score": 40,
+   "own": 41,
+   "score": 46,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
    "why": [
     "months match app season for crevalle_jack +10",
     "hand back-check: agrees +15",
+    "1 independent poster(s) give matching numbers (months) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +4.8"
+    "poster's grade from their other tips carries +5.5"
    ]
   },
   "abie_raymond_atl_mutton_patch_reefs_fall": {
    "file": "expert",
    "poster": "abie_raymond",
    "own": 40,
-   "score": 45,
+   "score": 46,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -2756,14 +2925,14 @@
     "2 independent poster(s) give matching numbers (depth) +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +4.6"
+    "poster's grade from their other tips carries +5.5"
    ]
   },
   "abie_raymond_atl_snook_haulover_moving_tide": {
    "file": "expert",
    "poster": "abie_raymond",
    "own": 44,
-   "score": 48,
+   "score": 49,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -2771,14 +2940,14 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +4.4"
+    "poster's grade from their other tips carries +5.4"
    ]
   },
   "abie_raymond_atl_trout_cork_shrimp": {
    "file": "expert",
    "poster": "abie_raymond",
    "own": 44,
-   "score": 48,
+   "score": 49,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -2786,7 +2955,103 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +4.4"
+    "poster's grade from their other tips carries +5.4"
+   ]
+  },
+  "abie_raymond_ecs_november_cold_fronts_ballyhoo_on_the_patch_ree": {
+   "file": "expert",
+   "poster": "abie_raymond",
+   "own": 43,
+   "score": 48,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 12-30 ft inside app range for mutton_snapper +8",
+    "months match app season for mutton_snapper +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +5.4"
+   ]
+  },
+  "adam_jeffrey_ecs_lures_to_skip_the_small_blackfin_and_mahi": {
+   "file": "expert",
+   "poster": "adam_jeffrey",
+   "own": 20,
+   "score": 26,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.1"
+   ]
+  },
+  "adam_jeffrey_ecs_no_birds_no_tuna": {
+   "file": "expert",
+   "poster": "adam_jeffrey",
+   "own": 32,
+   "score": 38,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +5.7"
+   ]
+  },
+  "adam_jeffrey_ecs_yellowfin_66_miles_is_close_most_days_it_s_mor": {
+   "file": "expert",
+   "poster": "adam_jeffrey",
+   "own": 35,
+   "score": 41,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +5.6"
+   ]
+  },
+  "adam_jeffrey_ecs_yellowfin_bunch_up_later_in_the_day": {
+   "file": "expert",
+   "poster": "adam_jeffrey",
+   "own": 35,
+   "score": 41,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +5.6"
+   ]
+  },
+  "adam_jeffrey_ecs_yellowfin_start_in_march_on_the_stream_s_east": {
+   "file": "expert",
+   "poster": "adam_jeffrey",
+   "own": 35,
+   "score": 41,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +5.6"
    ]
   },
   "adam_peeples_dst_casting_to_tuna_7_ft_fast": {
@@ -4258,6 +4523,37 @@
     "poster's grade from their other tips carries +4.3"
    ]
   },
+  "billy_pettigrew_ecs_late_december_flounder_show_up_on_volusia_flat": {
+   "file": "expert",
+   "poster": "billy_pettigrew",
+   "own": 35,
+   "score": 38,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for southern_flounder +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +2.5"
+   ]
+  },
+  "billy_pettigrew_ecs_volusia_sheepshead_fiddler_crab_on_a_jig_head": {
+   "file": "expert",
+   "poster": "billy_pettigrew",
+   "own": 20,
+   "score": 23,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for sheepshead +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.4"
+   ]
+  },
   "billy_roach_yt_party_boat_be_on_time_sun_gear_water": {
    "file": "expert",
    "poster": "billy_roach",
@@ -4929,6 +5225,22 @@
     "specific and checkable +5"
    ]
   },
+  "bo_samuel_ecs_december_snapper_90_150_ft_live_shrimp_or_cut": {
+   "file": "expert",
+   "poster": "bo_samuel",
+   "own": 47,
+   "score": 47,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 90-150 ft inside app core for vermilion_snapper (90-250) +15",
+    "months match app season for vermilion_snapper +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5"
+   ]
+  },
   "boat_daddy_yt_anchor_up_current_50_ft_off_the_reef": {
    "file": "expert",
    "poster": "boat_daddy",
@@ -5103,16 +5415,16 @@
   "bob_stone_close_spots_depth": {
    "file": "expert",
    "poster": "bob_stone",
-   "own": 57,
-   "score": 57,
-   "grade": "C",
+   "own": 63,
+   "score": 63,
+   "grade": "B",
    "use": true,
-   "label": "checked: some support",
+   "label": "checked",
    "why": [
     "depth 70-90 ft inside app core for gray_snapper (5-120) +15",
     "months match app season for gray_snapper +10",
     "hand back-check: agrees +15",
-    "2 independent poster(s) give matching numbers (depth) +12",
+    "3 independent poster(s) give matching numbers (depth) +18",
     "specific and checkable +5"
    ]
   },
@@ -5149,38 +5461,109 @@
    "file": "expert",
    "poster": "bouncer_smith",
    "own": 5,
-   "score": 8,
+   "score": 9,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +2.5"
+    "poster's grade from their other tips carries +4.2"
+   ]
+  },
+  "bouncer_smith_ecs_big_grouper_hold_on_the_up_current_side": {
+   "file": "expert",
+   "poster": "bouncer_smith",
+   "own": 5,
+   "score": 9,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "first-hand +5",
+    "poster's grade from their other tips carries +4.2"
+   ]
+  },
+  "bouncer_smith_ecs_mangrove_snapper_sit_on_top_of_the_wreck": {
+   "file": "expert",
+   "poster": "bouncer_smith",
+   "own": 5,
+   "score": 9,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "first-hand +5",
+    "poster's grade from their other tips carries +4.2"
+   ]
+  },
+  "bouncer_smith_ecs_south_florida_spanish_mackerel_20_to_40_ft_off": {
+   "file": "expert",
+   "poster": "bouncer_smith",
+   "own": 50,
+   "score": 53,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 20-40 ft inside app core for spanish_mackerel (5-40) +15",
+    "months match app season for spanish_mackerel +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.0"
+   ]
+  },
+  "bouncer_smith_ecs_trolling_for_spanish_mackerel_small_planer_and": {
+   "file": "expert",
+   "poster": "bouncer_smith",
+   "own": 15,
+   "score": 19,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "months match app season for spanish_mackerel +10",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.9"
+   ]
+  },
+  "bouncer_smith_ecs_winter_wrecks_live_shrimp_for_mangroves_yellow": {
+   "file": "expert",
+   "poster": "bouncer_smith",
+   "own": 17,
+   "score": 21,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "poster's grade from their other tips carries +3.9"
    ]
   },
   "bouncer_sword_day_lines": {
    "file": "expert",
    "poster": "bouncer_smith",
    "own": 24,
-   "score": 26,
+   "score": 28,
    "grade": "D",
    "use": false,
    "label": "unverified: one angler's report",
    "why": [
     "2 independent poster(s)/captain(s) say the same +24",
-    "poster's grade from their other tips carries +1.5"
+    "poster's grade from their other tips carries +3.7"
    ]
   },
   "bouncer_sword_night_planer": {
    "file": "expert",
    "poster": "bouncer_smith",
    "own": 0,
-   "score": 3,
+   "score": 4,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
-    "poster's grade from their other tips carries +2.7"
+    "poster's grade from their other tips carries +4.3"
    ]
   },
   "boyle_sword_bait_spacing": {
@@ -7139,7 +7522,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +13.1"
+    "poster's grade from their other tips carries +12.9"
    ]
   },
   "chris_cameron_bottom_bait_size": {
@@ -7172,7 +7555,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +13.2"
+    "poster's grade from their other tips carries +13.0"
    ]
   },
   "chris_cameron_cobia_march_70": {
@@ -7190,7 +7573,7 @@
     "5 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.7"
+    "poster's grade from their other tips carries +11.8"
    ]
   },
   "chris_cameron_cobia_tackle_lead": {
@@ -7210,10 +7593,44 @@
     "poster's grade from their other tips carries +12.3"
    ]
   },
+  "chris_cameron_ecs_june_mahi_140_180_ft_some_days_past_500": {
+   "file": "expert",
+   "poster": "chris_cameron",
+   "own": 49,
+   "score": 62,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 140-500 ft inside app range for dolphinfish +8",
+    "months match app season for dolphinfish +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s) give matching numbers (depth) +6",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +12.7"
+   ]
+  },
+  "chris_cameron_ecs_june_wahoo_and_blackfin_off_the_port": {
+   "file": "expert",
+   "poster": "chris_cameron",
+   "own": 35,
+   "score": 48,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for blackfin_tuna +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +13.0"
+   ]
+  },
   "chris_cameron_fall_mahi_weeds": {
    "file": "expert",
    "poster": "chris_cameron",
-   "own": 99,
+   "own": 100,
    "score": 100,
    "grade": "A",
    "use": true,
@@ -7224,6 +7641,7 @@
     "hand back-check: agrees +15",
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "2 independent poster(s)/captain(s) say the same +24",
+    "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +11.7"
@@ -7243,7 +7661,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.9"
+    "poster's grade from their other tips carries +12.8"
    ]
   },
   "chris_cameron_upwelling": {
@@ -7260,7 +7678,7 @@
     "3 independent poster(s) give matching numbers (months) +18",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.8"
+    "poster's grade from their other tips carries +12.6"
    ]
   },
   "chris_nguyen_pcb_sheepshead_spring": {
@@ -7588,6 +8006,18 @@
     "poster's grade from their other tips carries +4.3"
    ]
   },
+  "cliff_budd_ecs_summer_bonito_chum_with_glass_minnows": {
+   "file": "expert",
+   "poster": "cliff_budd",
+   "own": 5,
+   "score": 5,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "first-hand +5"
+   ]
+  },
   "cockerham_black_drum_ledge": {
    "file": "expert",
    "poster": "chris_cockerham",
@@ -7847,6 +8277,50 @@
     "specific and checkable +5"
    ]
   },
+  "colton_hester_ecs_august_mahi_live_greenies_and_pilchards_in_60": {
+   "file": "expert",
+   "poster": "colton_hester",
+   "own": 28,
+   "score": 30,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "depth 60-90 ft inside app range for dolphinfish +8",
+    "months match app season for dolphinfish +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +1.9"
+   ]
+  },
+  "colton_hester_ecs_august_wahoo_as_close_as_80_120_ft": {
+   "file": "expert",
+   "poster": "colton_hester",
+   "own": 8,
+   "score": 11,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "depth 80-120 ft inside app range for wahoo +8",
+    "hand back-check: differs -5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +2.9"
+   ]
+  },
+  "colton_hester_ecs_august_wahoo_slow_troll_live_bait_or_8_10_knot": {
+   "file": "expert",
+   "poster": "colton_hester",
+   "own": 5,
+   "score": 8,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.0"
+   ]
+  },
   "coltonsoutdoors_yt_keep_grouper_out_of_the_rubble": {
    "file": "expert",
    "poster": "coltonsoutdoors",
@@ -8051,6 +8525,64 @@
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +3.6"
+   ]
+  },
+  "craig_korczynski_ecs_jupiter_bluefish_flats_and_channel_edges_under": {
+   "file": "expert",
+   "poster": "craig_korczynski",
+   "own": 47,
+   "score": 50,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for bluefish +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.2"
+   ]
+  },
+  "craig_korczynski_ecs_jupiter_grass_flats_bucktail_tipped_with_shrim": {
+   "file": "expert",
+   "poster": "craig_korczynski",
+   "own": 32,
+   "score": 36,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for sheepshead +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +4.2"
+   ]
+  },
+  "cs_steve_waters_ecs_divers_look_behind_the_sea_fans_for_hogfish": {
+   "file": "community",
+   "poster": "cs_steve_waters",
+   "own": 0,
+   "score": 2,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "poster's grade from their other tips carries +2.0"
+   ]
+  },
+  "cs_steve_waters_ecs_hogfish_eat_live_shrimp_but_so_does_everything": {
+   "file": "community",
+   "poster": "cs_steve_waters",
+   "own": 12,
+   "score": 13,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "1 independent poster(s)/captain(s) say the same +12",
+    "poster's grade from their other tips carries +1.2"
    ]
   },
   "damon_mcknight_gs_bright_deepdiving_plugs_for_wahoo": {
@@ -8271,8 +8803,8 @@
   "dave_ferrell_yt_flounder_fall_bait_from_the_creeks": {
    "file": "expert",
    "poster": "dave_ferrell",
-   "own": 59,
-   "score": 66,
+   "own": 65,
+   "score": 72,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -8280,7 +8812,7 @@
     "months match app season for southern_flounder +10",
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
-    "2 independent poster(s) give matching numbers (months) +12",
+    "3 independent poster(s) give matching numbers (months) +18",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +7.1"
@@ -8540,7 +9072,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.1"
+    "poster's grade from their other tips carries +7.2"
    ]
   },
   "dave_ferrell_yt_tripletail_circle_hook_close_the_bail": {
@@ -8715,6 +9247,22 @@
     "first-hand +5",
     "timing/place info 16 years old -10",
     "poster's grade from their other tips carries +3.8"
+   ]
+  },
+  "dave_rogers_ecs_from_ponce_75_80_miles_past_the_current": {
+   "file": "expert",
+   "poster": "dave_rogers",
+   "own": 25,
+   "score": 25,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "timing/place info 26 years old -10"
    ]
   },
   "dave_sipler_yt_sheepshead_big_fiddlers_big_fish": {
@@ -9068,6 +9616,22 @@
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +2.8"
+   ]
+  },
+  "dustin_jones_ecs_find_the_bird_pack_on_radar_troll_around_it": {
+   "file": "expert",
+   "poster": "dustin_jones",
+   "own": 37,
+   "score": 37,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "won a tournament on this fish, checked (Otherside Invitational, Port Canaveral, top boat 2025) +5"
    ]
   },
   "dustin_lee_outdoors_yt_65_lb_braid_with_80_lb_leader_for_big_gr": {
@@ -10932,7 +11496,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +4.9"
+    "poster's grade from their other tips carries +5.4"
    ]
   },
   "fs_frank_sargeant_dst_kings_slow_troll_live_bait_along": {
@@ -10945,7 +11509,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +4.9"
+    "poster's grade from their other tips carries +5.4"
    ]
   },
   "fs_frank_sargeant_dst_panhandle_tarpon_anchor_outside_the_second": {
@@ -10960,7 +11524,7 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +3.8"
+    "poster's grade from their other tips carries +4.5"
    ]
   },
   "fs_frank_sargeant_dst_pier_pompano_jig_34_to_1": {
@@ -10974,7 +11538,7 @@
    "why": [
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +4.6"
+    "poster's grade from their other tips carries +5.2"
    ]
   },
   "fs_frank_sargeant_dst_pier_pompano_skip_the_end_fish": {
@@ -10988,14 +11552,14 @@
    "why": [
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +4.6"
+    "poster's grade from their other tips carries +5.2"
    ]
   },
   "fs_frank_sargeant_dst_pompano_bait_rig_live_sand_fleas": {
    "file": "community",
    "poster": "fs_frank_sargeant",
    "own": 32,
-   "score": 36,
+   "score": 37,
    "grade": "D",
    "use": false,
    "label": "unverified: one angler's report",
@@ -11003,7 +11567,7 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +4.2"
+    "poster's grade from their other tips carries +4.8"
    ]
   },
   "fs_frank_sargeant_dst_tournament_kings_15_to_25_lb": {
@@ -11017,7 +11581,40 @@
    "why": [
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +4.6"
+    "poster's grade from their other tips carries +5.2"
+   ]
+  },
+  "fs_frank_sargeant_ecs_sebastian_flounder_anchor_west_of_the_bridge": {
+   "file": "community",
+   "poster": "fs_frank_sargeant",
+   "own": 20,
+   "score": 25,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for southern_flounder +10",
+    "hand back-check: agrees +15",
+    "specific and checkable +5",
+    "timing/place info 27 years old -10",
+    "poster's grade from their other tips carries +5.1"
+   ]
+  },
+  "fs_frank_sargeant_ecs_sebastian_flounder_drift_the_first_and_last_ho": {
+   "file": "community",
+   "poster": "fs_frank_sargeant",
+   "own": 32,
+   "score": 37,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for southern_flounder +10",
+    "hand back-check: agrees +15",
+    "2 independent poster(s) give matching numbers (months) +12",
+    "specific and checkable +5",
+    "timing/place info 27 years old -10",
+    "poster's grade from their other tips carries +4.8"
    ]
   },
   "funt_sword_current": {
@@ -11364,15 +11961,15 @@
   "genoun_mango_where": {
    "file": "expert",
    "poster": "mike_genoun",
-   "own": 42,
-   "score": 50,
+   "own": 48,
+   "score": 56,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
    "why": [
     "depth 70-90 ft inside app core for gray_snapper (5-120) +15",
     "hand back-check: agrees +15",
-    "2 independent poster(s) give matching numbers (depth) +12",
+    "3 independent poster(s) give matching numbers (depth) +18",
     "first-hand +5",
     "specific and checkable +5",
     "timing/place info 11 years old -10",
@@ -12610,7 +13207,7 @@
     "hand back-check: agrees +15",
     "3 agency/peer-reviewed/survey source(s) agree +35",
     "1 independent poster(s)/captain(s) say the same +12",
-    "9 independent poster(s) give matching numbers (depth) +18",
+    "10 independent poster(s) give matching numbers (depth) +18",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +5.8"
@@ -12644,6 +13241,21 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "first-hand +5",
     "poster's grade from their other tips carries +8.5"
+   ]
+  },
+  "hank_baron_ecs_a_50_lb_gag_ate_a_small_live_reef_fish": {
+   "file": "expert",
+   "poster": "hank_baron",
+   "own": 25,
+   "score": 25,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for gag +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "won a tournament on this fish, checked (Sebastian Bluewater Open, gag 2025) +5"
    ]
   },
   "hardcore_fishing_of_daytona_yt_180_240_ft_ledges_40_mi_off_ponce_for_gr": {
@@ -13871,11 +14483,137 @@
     "poster's grade from their other tips carries +2.9"
    ]
   },
+  "jeff_patterson_ecs_bridge_black_drum_half_a_blue_crab": {
+   "file": "expert",
+   "poster": "jeff_patterson",
+   "own": 15,
+   "score": 22,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for black_drum +10",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +7.1"
+   ]
+  },
+  "jeff_patterson_ecs_jetty_drum_and_reds_sand_fleas_or_live_shrimp": {
+   "file": "expert",
+   "poster": "jeff_patterson",
+   "own": 32,
+   "score": 38,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for black_drum +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.5"
+   ]
+  },
+  "jeff_patterson_ecs_ponce_inlet_big_drum_in_february_crab_or_shrim": {
+   "file": "expert",
+   "poster": "jeff_patterson",
+   "own": 20,
+   "score": 27,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for black_drum +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.9"
+   ]
+  },
+  "jeff_patterson_ecs_ponce_inlet_jetty_sheepshead_sand_fleas_or_sma": {
+   "file": "expert",
+   "poster": "jeff_patterson",
+   "own": 27,
+   "score": 34,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for sheepshead +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.7"
+   ]
+  },
+  "jeff_patterson_ecs_volusia_sheepshead_jetties_docks_and_bridges": {
+   "file": "expert",
+   "poster": "jeff_patterson",
+   "own": 72,
+   "score": 77,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "months match app season for sheepshead +10",
+    "hand back-check: agrees +15",
+    "1 agency/peer-reviewed/survey source(s) agree +25",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +5.3"
+   ]
+  },
+  "jeff_patterson_ecs_whiting_from_a_boat_reefs_close_to_the_beach": {
+   "file": "expert",
+   "poster": "jeff_patterson",
+   "own": 35,
+   "score": 41,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for southern_kingfish +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.4"
+   ]
+  },
+  "jim_mathie_ecs_divers_work_the_west_face_of_the_third_reef": {
+   "file": "expert",
+   "poster": "jim_mathie",
+   "own": 45,
+   "score": 49,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 50-65 ft inside app core for hogfish (15-120) +15",
+    "months match app season for hogfish +10",
+    "hand back-check: agrees +15",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +4.1"
+   ]
+  },
+  "jim_mathie_ecs_divers_wrecks_in_65_ft_first_110_to_120_ft_lat": {
+   "file": "expert",
+   "poster": "jim_mathie",
+   "own": 45,
+   "score": 49,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 65-120 ft inside app core for hogfish (15-120) +15",
+    "months match app season for hogfish +10",
+    "hand back-check: agrees +15",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +4.1"
+   ]
+  },
   "jim_ross_yt_fall_mullet_run_means_lots_of_bait_optio": {
    "file": "expert",
    "poster": "jim_ross",
-   "own": 43,
-   "score": 48,
+   "own": 49,
+   "score": 54,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -13883,18 +14621,18 @@
     "months match app season for southern_flounder +10",
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
-    "1 independent poster(s) give matching numbers (months) +6",
+    "2 independent poster(s) give matching numbers (months) +12",
     "first-hand +5",
     "specific and checkable +5",
     "timing/place info 12 years old -10",
-    "poster's grade from their other tips carries +5.3"
+    "poster's grade from their other tips carries +5.5"
    ]
   },
   "jim_ross_yt_flounder_move_shallow_in_fall_then_into": {
    "file": "expert",
    "poster": "jim_ross",
-   "own": 23,
-   "score": 29,
+   "own": 29,
+   "score": 35,
    "grade": "D",
    "use": false,
    "label": "unverified: one angler's report",
@@ -13902,11 +14640,11 @@
     "months match app season for southern_flounder +10",
     "hand back-check: differs -5",
     "1 independent poster(s)/captain(s) say the same +12",
-    "1 independent poster(s) give matching numbers (months) +6",
+    "2 independent poster(s) give matching numbers (months) +12",
     "first-hand +5",
     "specific and checkable +5",
     "timing/place info 12 years old -10",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +5.9"
    ]
   },
   "jim_ross_yt_live_shrimp_on_port_buoys_that_hold_bait": {
@@ -13923,7 +14661,7 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "timing/place info 12 years old -10",
-    "poster's grade from their other tips carries +5.0"
+    "poster's grade from their other tips carries +5.2"
    ]
   },
   "jim_ross_yt_mullet_run_after_first_front": {
@@ -13941,7 +14679,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +4.7"
+    "poster's grade from their other tips carries +5.0"
    ]
   },
   "jim_ross_yt_mullet_run_free_line": {
@@ -13956,7 +14694,7 @@
     "months match app season for tarpon +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.1"
    ]
   },
   "jim_ross_yt_mullet_run_get_ahead": {
@@ -13971,7 +14709,7 @@
     "months match app season for tarpon +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.1"
    ]
   },
   "jim_ross_yt_mullet_run_jig_with_mullet": {
@@ -13986,7 +14724,7 @@
     "months match app season for tarpon +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.1"
    ]
   },
   "jim_ross_yt_pier_fish_along_the_pilings": {
@@ -14000,7 +14738,7 @@
    "why": [
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +5.9"
+    "poster's grade from their other tips carries +6.1"
    ]
   },
   "jim_ross_yt_tired_kings_spiral_like_tuna": {
@@ -14015,7 +14753,7 @@
     "months match app season for king_mackerel +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.1"
    ]
   },
   "jim_ross_yt_tripletail_gill_rakers_are_sharp": {
@@ -14028,7 +14766,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +6.1"
+    "poster's grade from their other tips carries +6.4"
    ]
   },
   "jimbo_kite_season_bait": {
@@ -14764,16 +15502,16 @@
   "joey_spoerle_atl_canaveral_lanes_deeper_bigger": {
    "file": "expert",
    "poster": "joey_spoerle",
-   "own": 71,
-   "score": 78,
-   "grade": "B",
+   "own": 77,
+   "score": 84,
+   "grade": "A",
    "use": true,
-   "label": "checked",
+   "label": "checked: strong",
    "why": [
     "depth 70-90 ft inside app core for lane_snapper (20-130) +15",
     "hand back-check: agrees +15",
     "1 agency/peer-reviewed/survey source(s) agree +25",
-    "1 independent poster(s) give matching numbers (depth) +6",
+    "2 independent poster(s) give matching numbers (depth) +12",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +6.9"
@@ -14783,10 +15521,10 @@
    "file": "expert",
    "poster": "joey_spoerle",
    "own": 52,
-   "score": 59,
-   "grade": "C",
+   "score": 60,
+   "grade": "B",
    "use": true,
-   "label": "checked: some support",
+   "label": "checked",
    "why": [
     "depth 20-50 ft inside app range for king_mackerel +8",
     "months match app season for king_mackerel +10",
@@ -14794,7 +15532,7 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "specific and checkable +5",
     "timing/place info 13 years old -10",
-    "poster's grade from their other tips carries +7.4"
+    "poster's grade from their other tips carries +7.6"
    ]
   },
   "joey_spoerle_kings_pogies": {
@@ -14810,7 +15548,7 @@
     "hand back-check: agrees +15",
     "3 independent poster(s)/captain(s) say the same +36",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.1"
+    "poster's grade from their other tips carries +7.2"
    ]
   },
   "joey_spoerle_kings_rig": {
@@ -14826,7 +15564,7 @@
     "hand back-check: agrees +15",
     "3 independent poster(s)/captain(s) say the same +36",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.1"
+    "poster's grade from their other tips carries +7.2"
    ]
   },
   "joey_spoerle_kings_tackle": {
@@ -14840,7 +15578,7 @@
    "why": [
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
-    "poster's grade from their other tips carries +8.1"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "joey_spoerle_kings_timing": {
@@ -14857,7 +15595,7 @@
     "3 independent poster(s) give matching numbers (months) +18",
     "specific and checkable +5",
     "timing/place info 13 years old -10",
-    "poster's grade from their other tips carries +7.8"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "joey_spoerle_kings_where": {
@@ -14870,7 +15608,7 @@
    "label": "don't use: not verified",
    "why": [
     "timing/place info 13 years old -10",
-    "poster's grade from their other tips carries +8.9"
+    "poster's grade from their other tips carries +9.1"
    ]
   },
   "john_brooks_gs_bright_calm_days_for_spotting_cobia": {
@@ -17464,7 +18202,7 @@
    "label": "checked: some support",
    "why": [
     "depth 70-100 ft inside app core for gray_snapper (5-120) +15",
-    "4 independent poster(s) give matching numbers (depth) +18",
+    "5 independent poster(s) give matching numbers (depth) +18",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +1.8"
@@ -17524,6 +18262,37 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5"
+   ]
+  },
+  "keith_lawhun_ecs_biggest_yellowfin_mid_july_to_mid_august": {
+   "file": "expert",
+   "poster": "keith_lawhun",
+   "own": 25,
+   "score": 26,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "timing/place info 26 years old -10",
+    "poster's grade from their other tips carries +0.9"
+   ]
+  },
+  "keith_lawhun_ecs_lures_out_a_quarter_mile_early_work_the_front": {
+   "file": "expert",
+   "poster": "keith_lawhun",
+   "own": 15,
+   "score": 17,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "months match app season for yellowfin_tuna +10",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +1.6"
    ]
   },
   "ken_doxie_gs_cut_up_a_blackfin_to_bring_in": {
@@ -18495,25 +19264,26 @@
    "file": "expert",
    "poster": "john_lloyd",
    "own": 0,
-   "score": 1,
+   "score": 2,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
-    "poster's grade from their other tips carries +1.4"
+    "poster's grade from their other tips carries +1.8"
    ]
   },
   "lloyd_ledges": {
    "file": "expert",
    "poster": "john_lloyd",
-   "own": 22,
-   "score": 22,
+   "own": 28,
+   "score": 28,
    "grade": "D",
    "use": false,
    "label": "unverified: one angler's report",
    "why": [
     "depth 200-200 ft inside app core for red_snapper (70-220) +15",
     "1 independent poster(s)/captain(s) say the same +12",
+    "1 independent poster(s) give matching numbers (depth) +6",
     "specific and checkable +5",
     "timing/place info 14 years old -10"
    ]
@@ -18672,6 +19442,53 @@
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +1.2"
+   ]
+  },
+  "maccabee_herman_ecs_big_baits_for_a_60_lb_king": {
+   "file": "expert",
+   "poster": "maccabee_herman",
+   "own": 25,
+   "score": 28,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for king_mackerel +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "won a tournament on this fish, checked (Fort Pierce Kingfish Invitational 2025) +5",
+    "poster's grade from their other tips carries +3.5"
+   ]
+  },
+  "maccabee_herman_ecs_winning_king_came_to_the_long_kite_bait": {
+   "file": "expert",
+   "poster": "maccabee_herman",
+   "own": 25,
+   "score": 28,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for king_mackerel +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "won a tournament on this fish, checked (Fort Pierce Kingfish Invitational 2025) +5",
+    "poster's grade from their other tips carries +3.5"
+   ]
+  },
+  "maccabee_herman_ecs_winning_king_rig_30_lb_main_50_lb_topshot_wire": {
+   "file": "expert",
+   "poster": "maccabee_herman",
+   "own": 20,
+   "score": 24,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for king_mackerel +10",
+    "specific and checkable +5",
+    "won a tournament on this fish, checked (Fort Pierce Kingfish Invitational 2025) +5",
+    "poster's grade from their other tips carries +3.8"
    ]
   },
   "maire_wahoo_hookup": {
@@ -18904,6 +19721,35 @@
     "poster's grade from their other tips carries +3.2"
    ]
   },
+  "michael_anthony_ecs_permit_in_government_cut_fish_the_strong_curre": {
+   "file": "expert",
+   "poster": "michael_anthony",
+   "own": 5,
+   "score": 8,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "first-hand +5",
+    "poster's grade from their other tips carries +2.5"
+   ]
+  },
+  "michael_anthony_ecs_permit_on_wrecks_20_to_80_ft": {
+   "file": "expert",
+   "poster": "michael_anthony",
+   "own": 40,
+   "score": 40,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 20-80 ft inside app core for permit (2-100) +15",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +0.3"
+   ]
+  },
   "michael_bales_atl_lagoon_shrimp_jighead": {
    "file": "expert",
    "poster": "michael_bales",
@@ -18937,6 +19783,20 @@
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +2.9"
+   ]
+  },
+  "michael_lauer_ecs_cold_front_let_a_soft_bait_sit_still_by_the_sc": {
+   "file": "expert",
+   "poster": "michael_lauer",
+   "own": 20,
+   "score": 20,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for red_drum +10",
+    "specific and checkable +5",
+    "won a tournament on this fish, checked (IFA Redfish Tour, Titusville 2020) +5"
    ]
   },
   "michael_sisto_yt_charter_spread_naked_ballyhoo_on_spinner": {
@@ -20370,7 +21230,7 @@
     "2 independent poster(s) give matching numbers (depth) +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.9"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "mike_genoun_yt_hi_vis_line_for_trolling_kites_clear_lea": {
@@ -21413,7 +22273,7 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.9"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "mike_genoun_yt_queens_single_hook_on_20_ft_leader_off_b": {
@@ -22975,7 +23835,7 @@
    "file": "expert",
    "poster": "mike_holliday",
    "own": 64,
-   "score": 67,
+   "score": 68,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -22987,14 +23847,31 @@
     "first-hand +5",
     "specific and checkable +5",
     "timing/place info 12 years old -10",
-    "poster's grade from their other tips carries +2.8"
+    "poster's grade from their other tips carries +4.2"
+   ]
+  },
+  "mike_holliday_ecs_big_jacks_off_palm_beach_december_to_march": {
+   "file": "expert",
+   "poster": "mike_holliday",
+   "own": 41,
+   "score": 46,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for crevalle_jack +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s) give matching numbers (months) +6",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +5.4"
    ]
   },
   "mike_holliday_yt_snook_stack_up_in_stuart_estuary_in_summ": {
    "file": "expert",
    "poster": "mike_holliday",
    "own": 44,
-   "score": 48,
+   "score": 49,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -23002,7 +23879,7 @@
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +4.0"
+    "poster's grade from their other tips carries +5.2"
    ]
   },
   "mike_jennings_tx_gs_april_wahoo_as_shallow_as_140_ft": {
@@ -23390,21 +24267,22 @@
    "file": "expert",
    "poster": "nathaniel_lemmon",
    "own": 0,
-   "score": 4,
+   "score": 5,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
     "timing/place info 14 years old -10",
-    "poster's grade from their other tips carries +4.2"
+    "won a tournament on this fish, checked (IFA Redfish Tour, Titusville 2014) +5",
+    "poster's grade from their other tips carries +4.6"
    ]
   },
   "nathaniel_lemmon_atl_lagoon_edges_first": {
    "file": "expert",
    "poster": "nathaniel_lemmon",
-   "own": 22,
-   "score": 25,
+   "own": 27,
+   "score": 30,
    "grade": "D",
    "use": false,
    "label": "unverified: one angler's report",
@@ -23413,29 +24291,31 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "timing/place info 14 years old -10",
-    "poster's grade from their other tips carries +3.3"
+    "won a tournament on this fish, checked (IFA Redfish Tour, Titusville 2014) +5",
+    "poster's grade from their other tips carries +3.5"
    ]
   },
   "nathaniel_lemmon_atl_lagoon_swimbait_weedless": {
    "file": "expert",
    "poster": "nathaniel_lemmon",
-   "own": 32,
-   "score": 35,
-   "grade": "D",
-   "use": false,
-   "label": "unverified: one angler's report",
+   "own": 37,
+   "score": 40,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
    "why": [
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +2.9"
+    "won a tournament on this fish, checked (IFA Redfish Tour, Titusville 2014) +5",
+    "poster's grade from their other tips carries +3.1"
    ]
   },
   "nathaniel_lemmon_atl_tarpon_beach_bait_pods": {
    "file": "expert",
    "poster": "nathaniel_lemmon",
    "own": 47,
-   "score": 49,
+   "score": 50,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -23445,7 +24325,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +2.2"
+    "poster's grade from their other tips carries +2.7"
    ]
   },
   "nefma_bucky_odom_bluewater_400ft_marlin": {
@@ -23882,6 +24762,23 @@
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +5.9"
+   ]
+  },
+  "paul_dabill_ecs_march_cobia_swim_behind_bull_sharks": {
+   "file": "expert",
+   "poster": "paul_dabill",
+   "own": 40,
+   "score": 40,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 100-120 ft inside app core for cobia (10-130) +15",
+    "months match app season for cobia +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "timing/place info 12 years old -10"
    ]
   },
   "paul_dozier_pod_wahoo_winter_100_125_ft": {
@@ -24922,6 +25819,19 @@
     "specific and checkable +5"
    ]
   },
+  "richard_hunt_ecs_february_wahoo_on_live_blue_runners": {
+   "file": "expert",
+   "poster": "richard_hunt",
+   "own": 15,
+   "score": 15,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "months match app season for wahoo +10",
+    "specific and checkable +5"
+   ]
+  },
   "richard_rutland_gs_bull_reds_at_dixie_bar_and_the": {
    "file": "expert",
    "poster": "richard_rutland",
@@ -25760,6 +26670,36 @@
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +12.5"
+   ]
+  },
+  "roger_montz_ecs_sebastian_sword_rig_10_lb_of_lead_65_lb_braid": {
+   "file": "expert",
+   "poster": "roger_montz",
+   "own": 15,
+   "score": 18,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "months match app season for swordfish +10",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +2.8"
+   ]
+  },
+  "roger_montz_ecs_swordfish_off_sebastian_1_500_ft_40_miles_out": {
+   "file": "expert",
+   "poster": "roger_montz",
+   "own": 45,
+   "score": 46,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 1500-1500 ft inside app core for swordfish (1000-1900) +15",
+    "months match app season for swordfish +10",
+    "hand back-check: agrees +15",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +0.9"
    ]
   },
   "russell_kleppinger_atl_tarpon_outgoing": {
@@ -26839,11 +27779,100 @@
     "poster's grade from their other tips carries +6.5"
    ]
   },
+  "skip_dana_ecs_gags_on_wrecks_in_75_to_120_ft_blacks_there_an": {
+   "file": "expert",
+   "poster": "skip_dana",
+   "own": 44,
+   "score": 48,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 75-240 ft inside app range for black_grouper +8",
+    "months match app season for black_grouper +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s) give matching numbers (depth) +6",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.6"
+   ]
+  },
+  "skip_dana_ecs_grouper_bite_lock_the_reel_and_pull": {
+   "file": "expert",
+   "poster": "skip_dana",
+   "own": 20,
+   "score": 24,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for black_grouper +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +4.3"
+   ]
+  },
+  "skip_dana_ecs_hogfish_do_bite_a_hook_dead_sardines_or_squid": {
+   "file": "expert",
+   "poster": "skip_dana",
+   "own": 5,
+   "score": 10,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "first-hand +5",
+    "poster's grade from their other tips carries +4.7"
+   ]
+  },
+  "skip_dana_ecs_permit_pick_tall_wrecks": {
+   "file": "expert",
+   "poster": "skip_dana",
+   "own": 5,
+   "score": 10,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "first-hand +5",
+    "poster's grade from their other tips carries +4.7"
+   ]
+  },
+  "skip_dana_ecs_red_grouper_as_shallow_as_30_to_40_ft": {
+   "file": "expert",
+   "poster": "skip_dana",
+   "own": 38,
+   "score": 42,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 30-40 ft inside app range for red_grouper +8",
+    "months match app season for red_grouper +10",
+    "hand back-check: agrees +15",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.8"
+   ]
+  },
+  "skip_dana_ecs_set_up_so_the_bait_falls_onto_the_wreck": {
+   "file": "expert",
+   "poster": "skip_dana",
+   "own": 20,
+   "score": 24,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for black_grouper +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +4.3"
+   ]
+  },
   "skip_dana_sail_kite_bait_order": {
    "file": "expert",
    "poster": "skip_dana",
    "own": 42,
-   "score": 42,
+   "score": 46,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -26851,7 +27880,8 @@
     "months match app season for sailfish +10",
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
-    "specific and checkable +5"
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +3.7"
    ]
   },
   "sonny_schindler_gs_big_birds_for_reds_small_birds_for": {
@@ -28095,6 +29125,196 @@
     "poster's grade from their other tips carries +2.5"
    ]
   },
+  "tcp_ed_killer_ecs_cool_day_cast_to_the_end_of_the_docks": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 0,
+   "score": 7,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "poster's grade from their other tips carries +7.1"
+   ]
+  },
+  "tcp_ed_killer_ecs_fort_pierce_jetty_flounder_inside_the_spur": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 30,
+   "score": 37,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for southern_flounder +10",
+    "hand back-check: agrees +15",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.6"
+   ]
+  },
+  "tcp_ed_killer_ecs_january_blackfin_current_edges_in_120_180_ft": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 69,
+   "score": 75,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 120-180 ft inside app core for sailfish (90-600) +15",
+    "months match app season for sailfish +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "2 independent poster(s) give matching numbers (depth) +12",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.0"
+   ]
+  },
+  "tcp_ed_killer_ecs_jetty_bluefish_and_spanish_mackerel_shiny_jig": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 15,
+   "score": 22,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for bluefish +10",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.8"
+   ]
+  },
+  "tcp_ed_killer_ecs_jetty_ends_in_january_cut_shrimp_or_sand_fleas": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 27,
+   "score": 34,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for sheepshead +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.7"
+   ]
+  },
+  "tcp_ed_killer_ecs_martin_county_docks_and_bridges_jig_tipped_wit": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 27,
+   "score": 34,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for sheepshead +10",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.7"
+   ]
+  },
+  "tcp_ed_killer_ecs_martin_county_surf_big_spoon_or_a_fast_jig": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 12,
+   "score": 19,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "1 independent poster(s)/captain(s) say the same +12",
+    "poster's grade from their other tips carries +6.9"
+   ]
+  },
+  "tcp_ed_killer_ecs_martin_county_surf_incoming_tide_and_the_start": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 0,
+   "score": 7,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "poster's grade from their other tips carries +7.1"
+   ]
+  },
+  "tcp_ed_killer_ecs_martin_county_surf_two_hooks_small_baits": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 0,
+   "score": 7,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "poster's grade from their other tips carries +7.1"
+   ]
+  },
+  "tcp_ed_killer_ecs_may_amberjack_on_the_same_160_200_ft_spots_as": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 57,
+   "score": 63,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 160-200 ft inside app core for greater_amberjack (80-250) +15",
+    "months match app season for greater_amberjack +10",
+    "hand back-check: agrees +15",
+    "2 independent poster(s) give matching numbers (depth) +12",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.2"
+   ]
+  },
+  "tcp_ed_killer_ecs_may_gag_160_200_ft_dead_sardines": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 51,
+   "score": 57,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 160-200 ft inside app core for gag (60-250) +15",
+    "months match app season for gag +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s) give matching numbers (depth) +6",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.2"
+   ]
+  },
+  "tcp_ed_killer_ecs_may_mahi_current_lines_in_180_300_ft": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 63,
+   "score": 69,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 180-300 ft inside app core for dolphinfish (150-1500) +15",
+    "months match app season for dolphinfish +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "1 independent poster(s) give matching numbers (depth) +6",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +6.0"
+   ]
+  },
+  "tcp_ed_killer_ecs_roosevelt_bridge_sheepshead_and_black_drum": {
+   "file": "community",
+   "poster": "tcp_ed_killer",
+   "own": 0,
+   "score": 7,
+   "grade": "F",
+   "use": false,
+   "label": "don't use: not verified",
+   "why": [
+    "poster's grade from their other tips carries +7.1"
+   ]
+  },
   "td_alxtgr_navarre_aj_butterfly": {
    "file": "community",
    "poster": "td_alxtgr",
@@ -28656,6 +29876,341 @@
     "specific and checkable +5"
    ]
   },
+  "terry_wildey_ecs_april_lanes_and_mangroves_artificial_reefs_in": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 68,
+   "score": 79,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 45-90 ft inside app core for lane_snapper (20-130) +15",
+    "months match app season for lane_snapper +10",
+    "hand back-check: agrees +15",
+    "4 independent poster(s) give matching numbers (depth) +18",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.7"
+   ]
+  },
+  "terry_wildey_ecs_april_mahi_5_6_in_popping_lures_or_ballyhoo": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 20,
+   "score": 31,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for dolphinfish +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.2"
+   ]
+  },
+  "terry_wildey_ecs_april_mahi_first_color_and_temp_change_past_12": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 55,
+   "score": 66,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 120-120 ft inside app range for dolphinfish +8",
+    "months match app season for dolphinfish +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.9"
+   ]
+  },
+  "terry_wildey_ecs_april_mahi_where_the_mid_70s_water_jumps_to_80": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 35,
+   "score": 46,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for dolphinfish +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.1"
+   ]
+  },
+  "terry_wildey_ecs_april_triggerfish_85_90_ft_reefs": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 50,
+   "score": 61,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 85-90 ft inside app core for gray_triggerfish (70-220) +15",
+    "months match app season for gray_triggerfish +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.9"
+   ]
+  },
+  "terry_wildey_ecs_april_wahoo_one_skirted_ballyhoo_run_deep": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 20,
+   "score": 31,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for wahoo +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.2"
+   ]
+  },
+  "terry_wildey_ecs_best_edge_color_change_plus_1_2_degrees": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 47,
+   "score": 58,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for wahoo +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.9"
+   ]
+  },
+  "terry_wildey_ecs_december_ballyhoo_down_the_green_to_blue_edge": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 47,
+   "score": 58,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for wahoo +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.9"
+   ]
+  },
+  "terry_wildey_ecs_december_snapper_the_80_and_90_ft_reefs": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 80,
+   "score": 91,
+   "grade": "A",
+   "use": true,
+   "label": "checked: strong",
+   "why": [
+    "depth 80-90 ft inside app core for gray_snapper (5-120) +15",
+    "months match app season for gray_snapper +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "4 independent poster(s) give matching numbers (depth) +18",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.6"
+   ]
+  },
+  "terry_wildey_ecs_december_triggerfish_65_85_ft_reefs": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 43,
+   "score": 54,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 65-85 ft inside app range for gray_triggerfish +8",
+    "months match app season for gray_triggerfish +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.0"
+   ]
+  },
+  "terry_wildey_ecs_high_speed_for_wahoo_12_14_knots_7_ft_of_wire": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 20,
+   "score": 31,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for wahoo +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.2"
+   ]
+  },
+  "terry_wildey_ecs_january_mahi_the_240_260_ft_peaks_and_the_blue": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 46,
+   "score": 57,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 240-260 ft inside app core for dolphinfish (150-1500) +15",
+    "hand back-check: agrees +15",
+    "1 independent poster(s) give matching numbers (depth) +6",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.0"
+   ]
+  },
+  "terry_wildey_ecs_january_snapper_reefs_in_85_90_ft": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 80,
+   "score": 91,
+   "grade": "A",
+   "use": true,
+   "label": "checked: strong",
+   "why": [
+    "depth 85-90 ft inside app core for lane_snapper (20-130) +15",
+    "months match app season for lane_snapper +10",
+    "hand back-check: agrees +15",
+    "1 independent poster(s)/captain(s) say the same +12",
+    "4 independent poster(s) give matching numbers (depth) +18",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.6"
+   ]
+  },
+  "terry_wildey_ecs_january_wahoo_troll_the_big_peaks_in_240_260_f": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 50,
+   "score": 61,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 240-260 ft inside app core for wahoo (130-600) +15",
+    "months match app season for wahoo +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.9"
+   ]
+  },
+  "terry_wildey_ecs_june_muttons_80_90_ft_light_fluoro_live_bait": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 68,
+   "score": 79,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 80-90 ft inside app core for mutton_snapper (30-120) +15",
+    "months match app season for mutton_snapper +10",
+    "hand back-check: agrees +15",
+    "3 independent poster(s) give matching numbers (depth) +18",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.7"
+   ]
+  },
+  "terry_wildey_ecs_june_school_mahi_come_in_to_the_80_90_ft_reefs": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 43,
+   "score": 54,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "depth 80-90 ft inside app range for dolphinfish +8",
+    "months match app season for dolphinfish +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.0"
+   ]
+  },
+  "terry_wildey_ecs_mahi_ballyhoo_60_80_lb_mono_leader": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 20,
+   "score": 31,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for dolphinfish +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.2"
+   ]
+  },
+  "terry_wildey_ecs_may_snapper_and_triggers_60_and_90_ft_reefs_wa": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 68,
+   "score": 79,
+   "grade": "B",
+   "use": true,
+   "label": "checked",
+   "why": [
+    "depth 60-90 ft inside app core for gray_snapper (5-120) +15",
+    "months match app season for gray_snapper +10",
+    "hand back-check: agrees +15",
+    "4 independent poster(s) give matching numbers (depth) +18",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +10.7"
+   ]
+  },
+  "terry_wildey_ecs_one_ballyhoo_50_60_ft_down_on_wire": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 20,
+   "score": 31,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for wahoo +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.2"
+   ]
+  },
+  "terry_wildey_ecs_wahoo_on_keep_the_boat_moving": {
+   "file": "expert",
+   "poster": "terry_wildey",
+   "own": 20,
+   "score": 31,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
+   "why": [
+    "months match app season for wahoo +10",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +11.2"
+   ]
+  },
   "the_offshore_show_yt_bonito_flapper_on_bottom_barracuda_on_bu": {
    "file": "expert",
    "poster": "the_offshore_show",
@@ -29102,14 +30657,14 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.0"
+    "poster's grade from their other tips carries +5.2"
    ]
   },
   "tim_lewis_blackfin_live_chum": {
    "file": "expert",
    "poster": "tim_lewis",
-   "own": 67,
-   "score": 71,
+   "own": 73,
+   "score": 77,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -29118,6 +30673,7 @@
     "months match app season for blackfin_tuna +10",
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
+    "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +4.0"
@@ -29135,7 +30691,7 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +5.7"
+    "poster's grade from their other tips carries +6.0"
    ]
   },
   "tom_van_horn_big_trout_lowlight": {

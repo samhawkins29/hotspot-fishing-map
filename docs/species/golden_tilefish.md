@@ -58,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - SE, KEYS: On the chart, look where the depth lines are far apart: that is flat mud. Off southeast Florida a captain likes 825-860 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) B)
+- ECF: About 15 miles off Fort Pierce. Start on a flat area in 500-700 ft, where the depth lines are far apart. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ## How to catch it
 
@@ -218,6 +219,7 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 36/36 after).
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

@@ -33,7 +33,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr. NE: Best in Mar-Apr: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Jan-Nov; BIGBEND all year; PAN Sep-Jul.
+- Mar-Apr. ECF, SE: Females ready to spawn were found off Florida in these months. ([Robillard 2007](https://consensus.app/papers/details/w:bd16b0ec-452c-4c9f-8147-a1fc8510dcd9/) A)
+- Tip, Dec. SE: Jupiter bluefish: flats and channel edges, under birds or bait. ([Capt. Craig Korczynski](https://coastalanglermag.com/?p=185312) C)
+- **Still missing:** NE May-Nov; ECF May-Dec; SE May-Feb; SW Jan-Nov; BIGBEND all year; PAN Sep-Jul.
 
 ### Spawning
 
@@ -55,7 +57,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- Dec. SE: Jupiter flats and channel edges. Find birds or a school of bait first, then free-line a live shrimp. ([Coastal 2020](https://coastalanglermag.com/?p=185312) C)
 
 ## How to catch it
 
@@ -71,6 +73,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jan. ECF: From the end of a jetty: a shiny jig, wound back fast. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
+- Nov-Mar. SE: From Martin County beaches: a large spoon, a topwater plug or a fast jig. ([Martin](https://discovermartin.com/surfs-up-for-pompano/) C)
 - Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
@@ -173,8 +177,8 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 1 | 0.9 | 0.8 | 0.8 | 0.6 | 0.4 | 0.3 | 0.1 | 0.1 | 0.3 | 0.7 | 0.9 |
-| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 |
-| SE | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
+| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 |
+| SE | 0.6 | 0.6 | 0.6 | 0.4 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.4 | 0.6 |
 | KEYS | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
 | SW | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.5 | 0.5 |
@@ -215,6 +219,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN May 0.6, Jun 0.6, Jul 0.6, Aug 0.6, Sep 0.6, Oct 0.5; ECF May 0.35; NE May 0.55, Jun 0.4, Jul 0.3. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): upper water temperature 80.6 to 92 F; upper water temperature 27 to 33.3 F. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: ECF May 0.35 -> 0.4, Oct 0.15 -> 0.4; SE Apr 0.05 -> 0.4, Oct 0.05 -> 0.4, Nov 0.05 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.3 -> 0.4, Jun 0.25 -> 0.4, Jul 0.25 -> 0.4, Aug 0.25 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives

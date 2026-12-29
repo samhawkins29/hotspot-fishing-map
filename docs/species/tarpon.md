@@ -76,6 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - KEYS: With bait or lures, fish bridges, channels and passes. In clear water 5-6 ft deep the splash spooks them, a captain says. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
 - Jun-Aug. PAN: Just outside the second sandbar. Calm days, near a color change, in 20-25 ft or less. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
+- ECF: Tagged tarpon ranged all over the Canaveral shoals, from the beach to the offshore reefs. ([BOEM 2022](https://espis.boem.gov/final%20reports/BOEM_2022-018.pdf) A)
 
 ## How to catch it
 

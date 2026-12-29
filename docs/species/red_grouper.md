@@ -40,6 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug, Nov-Dec. SW, BIGBEND, PAN: Their calls peak now. They are heard on the shelf in every month. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 - Apr-Sep. NE, ECF: Scarce. Survey traps caught them on about 1 set in 100. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. KEYS: Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Tip, May. SE: Red grouper as shallow as 30 to 40 ft. ([Capt. Skip Dana](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
 - **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS Dec-Apr; SW Jan, Sep-Oct; BIGBEND Jan, Sep-Oct; PAN Jan, Sep-Oct.
 
 ### Spawning
@@ -67,6 +68,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tagged fish mostly stayed in one area, so return to a good one. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
 - May. PAN: Natural bottom in about 100 ft or less, a Pensacola captain says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
 - Aug. AL: South and southeast of Orange Beach in about 70-165 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/) C)
+- May. SE: As shallow as 30-40 ft off Pompano Beach: rock piles, ledges, grass patches and wrecks. ([The](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
 
 ## How to catch it
 

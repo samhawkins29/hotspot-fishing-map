@@ -52,8 +52,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, Jan-Feb. TX: Bait on the up-current side of the rig. ([Capt. Tommy Gueldner](https://www.saltwatersportsman.com/?p=48568) B)
 - Tip, NE: Don't run past fish: start in about 120 ft and link spots out to the ledge. ([Steve Grant (C&H Lures)](https://www.youtube.com/watch?v=dR1un5tunBs) B)
+- Tip, Jan. ECF: January wahoo: troll the big peaks in 240-260 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=187355) B)
 - Tip, PAN: Wahoo: shelf edge, the Knuckle and the Nipple, 200 to 450 ft. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/) C)
-- Tip, SE: Troll 100-350 ft, zigzag over ~200 ft wrecks. ([Bar Jacks](https://www.youtube.com/watch?v=6gG3cg62aFo) C)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Nov-Jan. NE: Wahoo are the main offshore target November through January. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/what-you-missed) A)
 - Tip, Dec. NE: December: wahoo on the Ledge on good days. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
@@ -91,6 +91,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: A Destin-area captain gets most of his in 200-450 ft: the shelf edge, the Knuckle and the Nipple, near structure that holds bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/) C)
 - Dec-Feb. LA: Platforms in 175-500 ft, a Venice captain says. Another wants water over 60°F and bait on the sounder. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C; [Sport Fishing](https://www.sportfishingmag.com/?p=44015) C)
 - Jan-Feb. TX: A big mark of bait on the up-current side of the rig. Troll three divers and a ballyhoo at 7 to 8 knots. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48568) C)
+- Jan. ECF: Off Sebastian, the bigger peaks in 240-260 ft, a captain says. ([Coastal 2021](https://coastalanglermag.com/?p=187355) C)
+- Aug. ECF: Several came from only 80-120 ft off Fort Pierce in August 2021. ([Coastal 2021](https://coastalanglermag.com/?p=204411) C)
+- Dec. ECF: Any edge where green water turns clear blue-green. A degree or two of temperature change makes it better. ([Coastal 2025](https://coastalanglermag.com/?p=244732) C)
 
 ## How to catch it
 
@@ -128,6 +131,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar. PAN: In March, check the FADs with plugs on the corners and lure-and-ballyhoo rigs. Keep the boat moving when one hits. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-20-26-2026/) C)
 - Dec-Feb. LA: Diving plugs around the rigs at 7 to 9 knots. High speed hasn't paid off here for one Venice captain. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C; [Sport Fishing](https://www.sportfishingmag.com/?p=44015) C)
 - Feb-Mar. LA: Keep the boat moving when one hits. If another is coming, it's usually within 10 to 15 seconds. ([Louisiana Sportsman](https://www.louisianasportsman.com/?p=44560) C)
+- Jan. ECF: Wahoo lures at 12-14 knots on 7 ft of No. 10 wire. When one hits, keep the boat moving. ([Coastal 2021](https://coastalanglermag.com/?p=187355) C)
+- Feb. ECF: Live blue runners: one Fort Pierce charter boated eight that way on a February day in 2024. ([TCPalm](https://www.aol.com/florida-fishing-yahoo-wahoo-treasure-124106494.html) C)
+- Apr-May. ECF: While you troll for mahi, keep one ballyhoo down 40-60 ft on wire. ([Coastal 2021](https://coastalanglermag.com/?p=190857) C; [TCPalm](https://www.aol.com/florida-fishing-dolphin-tuna-cobia-090737479.html) C)
 - If it's slow: NE: Marking fish that won't hit lures, with boats all around? Switch to live bait. It took a later Wahoo Shootout winner until mid afternoon, then he caught four or five. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) B)
 - If it's slow: NE: Go back late to where you got bit early. The 2026 Wahoo Shootout winner caught one of 70 lb that way about 4 PM. ([Capt. Kris Nowicki](https://www.youtube.com/watch?v=SSeTn3DDIrM) C)
 - If it's slow: NE: After an hour with no more strikes, a captain out of Mayport moved in to where the water changed by a couple of degrees. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
@@ -335,6 +341,7 @@ Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-adv
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst max 89.6->87.8F (31C; ICCAT 20-30C preference, iccatwah2021); spawning filled Jun-Aug, Florida Atlantic/Bahamas/N Gulf (jenkins2009, iccatwah2021); caveat notes Pacific tag support (sepulveda2011). Season NE/ECF proposal rejected (spawning-only evidence); sst_confidence not raised (no new Florida data). weights {'sst': 0.3, 'front': 0.25, 'chl': 0.05, 'depth': 0.25, 'struct': 0.2} -> {'sst': 0.3, 'front': 0.2, 'chl': 0.1, 'depth': 0.1, 'slope': 0.2, 'struct': 0.1}; depth {'min': 100, 'opt_min': 150, 'opt_max': 600, 'max': 6000} -> {'min': 100, 'opt_min': 130, 'opt_max': 600, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4
 - 2026-12-18 [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) **(PR open, not live yet)**: Temperature breaks on the ledge boost wahoo there (PR open).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.35 -> 0.4, Jun 0.3 -> 0.5, Jul 0.3 -> 0.5, Aug 0.3 -> 0.5, Sep 0.35 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.
 

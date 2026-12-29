@@ -17,11 +17,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 70-220 ft, found in 40-400 ft; ECF best in 60-135 ft, found in 40-300 ft; KEYS best in 30-220 ft, found in 5-400 ft; PAN best in 70-150 ft, found in 40-400 ft; BIGBEND best in 70-150 ft, found in 40-400 ft; SW best in 70-150 ft, found in 40-400 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A; [University 2018](https://www.ncei.noaa.gov/archive/accession/0276878) A; [Dauphin 2011](https://www.ncei.noaa.gov/archive/accession/0130920) A)
+- Tip, May. ECF: May snapper and triggers: 60 and 90 ft reefs, watch for sharks. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=215526) B)
+- Tip, Apr. ECF: April triggerfish: 85-90 ft reefs. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=190857) B)
 - Tip, NE: Small spots in 170-185 ft hold triggers/vermilion. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - Tip, Nov. AL: November triggerfish in 120 to 140 ft. ([Capt. Spencer Kight](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-6-12-2026/) C)
+- Tip, Dec. ECF: December triggerfish: 65-85 ft reefs. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) C)
 - Tip, Mar. AL: March triggerfish in 90 to 120 ft on squid bits. ([Capt. Shane Toole](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-march-20-26-2026/) C)
-- Tip, Sep. PAN: Before deep-dropping, the trip bottom fished from about 280 ft out to about 550 ft and caught gag and scamp, amberjack, almaco jacks around 30 lb, beeliners and triggerfish. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
-- Tip, Dec-Jan. NE: Winter: big mangroves, triggers and beeliners around 130 ft. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
 
 ### Water temperature
 
@@ -70,6 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Anchor just up-current: triggers came to bait mostly from down-current and within about 330 ft of it. ([Bacheler 2018](https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/) A)
 - PAN: Small pyramids and reef balls. A captain does better there than on big barges and tugs. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - Mar, Nov. AL: In March 90-120 ft on bits of squid. In November good numbers in 120-140 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-march-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-6-12-2026/) C)
+- Apr-May, Dec. ECF: Reefs in 65-90 ft off Sebastian. They usually bite well as the water cools in December. ([Coastal 2025](https://coastalanglermag.com/?p=244732) C; [Coastal 2021](https://coastalanglermag.com/?p=190857) C; [Coastal 2022](https://coastalanglermag.com/?p=215526) C)
 
 ## How to catch it
 
@@ -81,6 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Squid strips (tough, stay on the hook), Barnacles and fiddler crabs, Chunks of grunt or pigfish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Tip, Dec. ECF: December snapper: 90-150 ft, live shrimp or cut bait. ([Capt. Bo Samuel](https://coastalanglermag.com/st-lucie-county-offshore-december-2026/) C)
 
 ### How to fish it
 
@@ -92,6 +95,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Hold the bait off the bottom, where the pecking starts. One captain likes 15-20 ft up for big ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
 - If it's slow: PAN: Only small ones? Move to the next pyramid or reef ball. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - If it's slow: PAN: No bites felt in the first six seconds? Your hook is probably bare. Check it. ([Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
+- If it's slow: ECF: Mahi haven't shown up yet in April? Drop to the bottom in 85-90 ft for triggerfish until they do. ([Coastal 2021](https://coastalanglermag.com/?p=190857) C)
 - 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Best light, tide and moon
@@ -107,6 +111,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Letting it go
 
 - Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+- ECF, SE: Many let-go triggerfish die. One study puts it at about 1 in 3 living in Florida. ([Runde 2019](https://consensus.app/papers/details/w:b0334195-5d7c-48cc-b587-fdd31d690ba8/) A)
 
 ## Checks
 
@@ -252,6 +257,7 @@ NE: peak Sep, Oct; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: p
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): No change. Note: traps rarely caught them in bottom water under 68 F, best near 81 F (SEDAR41-DW11). The app has no bottom temperature.
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): NE season: Jan 0.8 -> 0.5, Feb 0.8 -> 0.5, Mar 0.8 -> 0.55, Apr 0.8 -> 0.55, May 0.8 -> 0.55, Jun 0.8 -> 0.55, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Nov 0.8 -> 0.65, Dec 0.8 -> 0.55. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 70-150 ft, limits 40-400 ft; BIGBEND best depth now 70-150 ft, limits 40-400 ft; SW best depth now 70-150 ft, limits 40-400 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 - 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
 
 ## Where the data lives

@@ -17,6 +17,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 80-250 ft, found in 30-525 ft; NE best in 100-250 ft, found in 50-500 ft; ECF best in 100-250 ft, found in 50-500 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
+- Tip, May. ECF: May: amberjack on the same 160-200 ft spots as grouper. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
 - Tip, SE: Amberjack: deep wrecks from 150 ft out to 400. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
@@ -68,6 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Marks above the wreck, close to bait. In a strong current they may sit behind it or ahead of it. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - They circle wide: about 100 acres on average on North Carolina reefs. Drift the whole reef before you give up on it. ([Tharp 2025](https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/) A)
 - MS: At least 50 miles south of Biloxi, in 200 ft or more, where the rigs start. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/amberjack-fishing-is-not-for-the-faint-of-heart/) C)
+- May. ECF: The same 160-200 ft spots that hold grouper off Indian River County. ([TCPalm](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) C)
 
 ## How to catch it
 

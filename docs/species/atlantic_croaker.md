@@ -31,7 +31,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jul, Oct-Nov. NE: Best in Jul and Oct-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Aug-Sep, Dec-Jun; ECF Mar-Nov; SW all year; BIGBEND all year; PAN Nov-Jul.
+- **Still missing:** NE Aug-Sep, Dec-Jun; ECF Mar-Nov; SE all year; SW all year; BIGBEND all year; PAN Nov-Jul.
 
 ### Spawning
 
@@ -160,7 +160,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| common | common | hidden (rare) | hidden (rare) | occasional | common | common |
+| common | common | occasional | hidden (rare) | occasional | common | common |
 
 Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
@@ -170,7 +170,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.4 | 0.4 | 0.5 | 0.5 | 0.7 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.8 |
 | ECF | 0.4 | 0.4 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.7 | 0.5 |
-| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.2 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.4 |
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
@@ -208,6 +208,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 8/12 months; ECF: peak May, Ju
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.45, Apr 0.45, May 0.65, Dec 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: SE now shown as Uncommon here, Jan 0.2 -> 0.4, Feb 0.2 -> 0.4, Mar 0.2 -> 0.4, Apr 0.2 -> 0.4, May 0.2 -> 0.4, Jun 0.2 -> 0.4, Aug 0.2 -> 0.4, Sep 0.2 -> 0.4, Oct 0.2 -> 0.4, Nov 0.2 -> 0.4, Dec 0.2 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

@@ -16,6 +16,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - Tip, Sep. KEYS: Late summer: blackfin 400+ ft on small squid; mahi in a few hundred feet. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Tip, May. ECF: May mahi: current lines in 180-300 ft. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
+- Tip, May. ECF: In May, amberjack and mahi came off the same 160 to 200 foot spots as the grouper. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
+- Tip, Jun. ECF: June mahi: 140-180 ft, some days past 500. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=249105) B)
 - Tip, May-Aug. KEYS: Off Marathon, start looking at the 650 ft drop, about 13-15 miles out. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - **Still missing:** a source for the depth value the score uses.
 
@@ -50,9 +53,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, Jan. ECF: In January, run north of Sebastian Inlet and work current edges in 120 to 180 feet for blackfin, mahi and sailfish. Look for a color change or a small temperature change. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) B)
 - Tip, Jun. PAN: June mahi: big grass patches and 500 ft or deeper; chum and pitch bait. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) B)
-- Tip, SE, KEYS: Debris that hangs deep beats a flat pallet. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) B)
-- Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- Tip, Apr. ECF: April mahi: first color and temp change past 120 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=214958) B)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Mar-May. NE: Spring trolling for mahi, tuna, wahoo and billfish March to May. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
@@ -86,6 +89,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
 - SE, KEYS: One or two frigatebirds flying low mean better fish than a flock of small birds, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - Jun. PAN: Big grass patches, and 500 ft or more, a Destin captain says. Work the open sides and corners. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/) C)
+- Apr-May. ECF: The first color and temperature change past 120 ft. Where two currents meet is best. ([Coastal 2022](https://coastalanglermag.com/?p=214958) C)
+- Jun. ECF: Many came from 140-180 ft off Port Canaveral in June 2026. Some school fish come in to the 80-90 ft reefs. ([Coastal 2026](https://coastalanglermag.com/?p=249105) C; [Coastal 2022](https://coastalanglermag.com/?p=216674) C)
+- Jan. ECF: Off Sebastian, the peaks in 240-260 ft and wherever blue water meets green. ([Coastal 2021](https://coastalanglermag.com/?p=187355) C)
 
 ## How to catch it
 
@@ -288,6 +294,7 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Oct; shown 1
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.25, 'chl': 0.2, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'slope': 0.1, 'struct': 0.0}; depth {'min': 60, 'opt_min': 150, 'opt_max': 20000, 'max': 25000} -> {'min': 60, 'opt_min': 150, 'opt_max': 1500, 'max': 6000, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.45, Feb 0.5, Sep 0.9, Oct 1, Nov 0.7, Dec 0.5; ECF Jan 0.45, Feb 0.5, Jul 0.6, Aug 0.6, Oct 0.8, Nov 0.5, Dec 0.5; KEYS Apr 0.8, Sep 0.7, Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives

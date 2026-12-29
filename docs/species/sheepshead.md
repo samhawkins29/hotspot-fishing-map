@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It scrapes barnacles off rocks and pilings, so it lives on structure. It goes offshore to spawn in late winter and early spring. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sheepshead/) B)
 - NE: On natural reefs from South Carolina to Jacksonville, net tows caught few, but more in 52-72 ft than in 75-121 ft. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A)
+- ECF: Winter and early spring are when tagged fish from the Kennedy Space Center lagoon turned up at the inlets. Only 8 fish. ([Tremain 2004](https://corpora.tika.apache.org/base/docs/govdocs1/490/490190.pdf) A)
 - Oyster bars, seawalls and tidal creeks inshore. Live bottom, rigs and other hard things covered in growth offshore. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A; [Reeves 2018](https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - The app: Sticks close to bottom structure such as artificial reef modules, concrete rubble and bridge spans, rock piles and bottom snags; spots near mapped structure score higher. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 
@@ -45,6 +46,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 13% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Nov. SW: In Tampa Bay, adults were found more often near the inlets in September to November, and in the saltiest parts of the bay. ([Froeschke 2020](https://consensus.app/papers/details/w:1b5469d3-c080-42eb-85d1-60ef242f12eb/) A)
 - Dec-Apr. PAN: Along beaches, jetties and passes: on 7% of trips now, 0.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Dec. ECF: Volusia sheepshead: jetties, docks and bridges. ([Capt. Jeff Patterson](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) B)
 - Tip, Dec-Mar. PAN: Winter sheepshead: the down-current side of bridge pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Tip, Feb. AL: February: wood and seawalls in 5 to 6 ft. ([Capt. Tanner Deas](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-february-20-26-2026/) C)
 - Tip, Feb-Mar: Sheepshead pile up to spawn in February and March. ([Dave Ferrell](https://www.youtube.com/watch?v=AV3jpZfd6Qk) A)
@@ -75,6 +77,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oyster bars, seawalls and creeks. In late winter, rocks, artificial reefs and channel markers. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - Jan-Mar. SW: Tampa Bay: small rock piles and old bridge rubble in the middle of the bay, as well as the bridges. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) A)
 - Dec-Mar. PAN: The down-current side of bridge pilings on calm, foggy mornings. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- Dec-Jan. ECF: Ponce Inlet jetties, and docks and bridges on the Halifax and Indian River. ([The](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C)
+- Jan. ECF: The ends of the inlet jetties, and the ends of docks on a cool day. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C; [Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C)
+- SE: Stuart: the Roosevelt Bridge, and docks and bridges in Martin County. ([Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C; [Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
 
 ## How to catch it
 
@@ -99,6 +104,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. PAN: Fiddler crab, oyster or ghost shrimp right beside the piling. Lift the rod slowly; set the hook only if it stays loaded. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Mar-Apr. PAN: At the jetties: shrimp or fiddler crab on a No. 2 circle hook with only a split shot. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 - Dec. AL: Perdido Pass bridge: 1/2-1 1/2 oz Carolina rig, small hook, live shrimp or a fiddler crab. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/) C)
+- Dec-Feb. ECF: A fiddler crab on a jig head, or fresh shrimp on a sliding sinker rig. At the jetties, sand fleas and small shrimp work too. ([The](https://sports.yahoo.com/want-guess-fish-marco-pompano-100328622.html) C; [The](https://sports.yahoo.com/winter-bring-tough-days-anglers-101054239.html) C)
+- Jan. SE: A jig tipped with shrimp, at docks and bridges or over Jupiter's grass flats in 2-7 ft. Look for bait first. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C; [Coastal 2021](https://coastalanglermag.com/?p=187281) C)
 - If it's slow: Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=AV3jpZfd6Qk) C)
 - Tip, Dec. PAN: Destin Bridge sheepshead: sit down-current of the concrete pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 
@@ -272,6 +279,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Ma
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.6, May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4; BIGBEND Apr 0.65, Jun 0.4, Jul 0.4; ECF Apr 0.7, Jun 0.45, Jul 0.45, Aug 0.4, Sep 0.4; NE Apr 0.75, May 0.45, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.45, Nov 0.9; PAN May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: the map found them again in later nets, but fits photographed catches clearly worse: anglers catch them on docks and bridges, where nets don't work. Inshore spots top out at 84. Big Bend bays, November: better (season 0.6 to 0.95), in both NOAA interviews and FWC nets.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

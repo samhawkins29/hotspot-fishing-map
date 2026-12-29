@@ -16,7 +16,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | Why it's there | Spawning | 81 | 0 | 0 | 24 | 0 |
 | What it's looking for | Food | 104 | 0 | 0 | 1 | 0 |
 | What it's looking for | Stays put or follows | 62 | 0 | 0 | 43 | 0 |
-| What to look for | Signs to look for | 99 | 0 | 0 | 6 | 0 |
+| What to look for | Signs to look for | 100 | 0 | 0 | 5 | 0 |
 | How to catch it | Rigs and tackle | 87 | 0 | 0 | 13 | 5 |
 | How to catch it | Bait and lures | 77 | 0 | 1 | 22 | 5 |
 | How to catch it | How to fish it | 79 | 0 | 0 | 21 | 5 |
@@ -63,7 +63,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [African pompano](african_pompano.md) | 5 | part | **gap** | part | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Atlantic bluefin tuna](bluefin_tuna.md) | 5 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | 5 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
-| [Bluefish](bluefish.md) | 5 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 6 |
 | [Cubera snapper](cubera_snapper.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | **gap** | ✓ | 4 |
 | [Hardhead catfish](hardhead_catfish.md) | 5 | ✓ | **gap** | **gap** | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Lionfish (invasive)](lionfish.md) | 5 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 5 |
@@ -78,6 +77,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Atlantic spadefish](atlantic_spadefish.md) | 4 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Bank sea bass](bank_sea_bass.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Blue runner](blue_runner.md) | 4 | part | **gap** | **gap** | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
+| [Bluefish](bluefish.md) | 4 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 6 |
 | [Bluestriped grunt](bluestriped_grunt.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Cero](cero.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 3 |
 | [French grunt](french_grunt.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |

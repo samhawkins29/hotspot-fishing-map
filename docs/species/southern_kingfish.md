@@ -30,7 +30,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mar. NE: A club column says they are in the surf. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
 - Sep-Nov. ECF: In the Indian River Lagoon, FWC nets had them in 12 to 14% of hauls in these months, 4 to 6% in January to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE Apr-Feb; ECF Dec-Aug; SE all year; SW all year; BIGBEND all year; PAN all year.
+- Dec-Mar. ECF: In a 1970s count near Merritt Island, grown fish were more numerous in winter and early spring. ([Snelson 1979](https://ntrs.nasa.gov/api/citations/19800020438/downloads/19800020438.pdf) A)
+- Tip, Dec. ECF: Whiting from a boat: reefs close to the beach. ([Capt. Jeff Patterson](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C)
+- **Still missing:** NE Apr-Feb; ECF Apr-Aug; SE all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -52,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Shallow water along sandy beaches. ([FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
+- Dec. ECF: From a boat off Ponce Inlet: the reefs close to the beach, more than the river. ([The](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C)
 
 ## How to catch it
 
@@ -67,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Dec. NE: Live or dead shrimp in the river and at the jetties in December. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 - NE: Small sand fleas or fresh ghost shrimp in the sloughs and run-outs close to the beach. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
+- SE: Martin County surf: a two-hook rig with small baits, such as clam strips, shrimp pieces or sand fleas. ([Martin](https://discovermartin.com/surfs-up-for-pompano/) C)
 - If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
@@ -207,6 +211,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 1 of about 1,310 boats, against 31 of about 540 closer in; ECF 8 of about 3,190 boats, against 17 of about 1,170 closer in; BIGBEND 1 of about 980 boats, against 36 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

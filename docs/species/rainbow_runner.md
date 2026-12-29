@@ -134,7 +134,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Offshore blue water (zones: offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 100 / 200-20000 / 25000; confidence low |
 | Water temp °F (min / best / max) | 70 / 75.9-84.9 / 89.1; cold kill -; confidence low |
 | Weights | sst 0.3, front 0.3, chl 0.15, depth 0.15, struct 0.1 |
@@ -158,7 +158,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.4 | 0.5 | 0.5 | 0.4 | 0.2 | 0.1 | 0.1 |
 | ECF | 0.1 | 0.1 | 0.1 | 0.2 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.3 | 0.1 | 0.1 |
-| SE | 0.3 | 0.3 | 0.4 | 0.5 | 0.7 | 0.8 | 0.8 | 0.8 | 0.7 | 0.5 | 0.4 | 0.3 |
+| SE | 0.4 | 0.4 | 0.4 | 0.5 | 0.7 | 0.8 | 0.8 | 0.8 | 0.7 | 0.5 | 0.4 | 0.4 |
 | KEYS | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.5 | 0.4 |
 | SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.3 | 0.3 | 0.3 | 0.2 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 |
@@ -195,6 +195,7 @@ NE: peak none; shown 2/12 months; ECF: peak none; shown 4/12 months; SE: peak Ju
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: SE Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

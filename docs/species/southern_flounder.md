@@ -63,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sand, mud and silt, in salt, brackish and even river water. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
 - A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- Oct-Nov. ECF: Sebastian Inlet: drift the first and last hour of the tide, or anchor west of the bridge with a mullet or killifish on the bottom. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_se_r_9905_pair/396583) C)
 
 ## How to catch it
 
@@ -87,6 +88,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. NE: St. Johns pilings: a white 4 in soft bait on a 1/4 oz jighead, worked slowly so it never leaves the bottom. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
 - Feb. PAN: Drag a 2-3 oz jig slowly with a strip of bonito. At the thump, reel tight and lift until you feel weight, then set. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/) C)
 - Dec. PAN: Small live herring, 1-2 oz Carolina rig, and a Kahle or J-hook. A Destin captain hooks more flounder on those than on circles. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- Jan. ECF: Fort Pierce jetty, inshore of the spur: live shrimp or mud minnows. Most are small, a writer says. ([Treasure](https://www.aol.com/news/treasure-coast-anglers-target-snapper-203333331.html) C)
 - If it's slow: PAN: Give a reef 5 to 15 minutes, then try the next one. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
@@ -269,6 +271,7 @@ NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 mont
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 1 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.54 to 0.64 (0.5 = coin flip); the best-scored fifth of a bay caught 1.9 times the usual (was 1.3).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

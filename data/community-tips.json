@@ -504,6 +504,33 @@
    "access": "ok",
    "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
    "note": "Used for Panhandle how-to, Dec 2026."
+  },
+  {
+   "id": "tcpalm",
+   "name": "Treasure Coast Newspapers (TCPalm), columns carried by AOL",
+   "kind": "magazine",
+   "url": "https://www.tcpalm.com/",
+   "city": "stuart_treasure_coast",
+   "region_ids": [
+    "ECF",
+    "SE"
+   ],
+   "access": "ok",
+   "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
+   "note": "Used for the east coast, Dec 2026."
+  },
+  {
+   "id": "coastal_star",
+   "name": "The Coastal Star (Palm Beach County)",
+   "kind": "magazine",
+   "url": "https://thecoastalstar.com/",
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "access": "ok",
+   "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
+   "note": "Used for the east coast, Dec 2026."
   }
  ],
  "posters": [
@@ -1504,6 +1531,47 @@
    "identity_note": "Byline on the article.",
    "conflict_of_interest": null,
    "expert_id": null
+  },
+  {
+   "id": "tcp_ed_killer",
+   "handle": "Ed Killer",
+   "name": "Ed Killer",
+   "kind": "writer",
+   "community_ids": [
+    "tcpalm"
+   ],
+   "city": "stuart_treasure_coast",
+   "region_ids": [
+    "ECF",
+    "SE"
+   ],
+   "links": [
+    "https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Outdoors columnist, Treasure Coast Newspapers.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "cs_steve_waters",
+   "handle": "Steve Waters",
+   "name": "Steve Waters",
+   "kind": "writer",
+   "community_ids": [
+    "coastal_star"
+   ],
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Outdoors writer, byline in The Coastal Star.",
+   "conflict_of_interest": null,
+   "expert_id": null
   }
  ],
  "sources": [
@@ -2250,6 +2318,118 @@
    "date": "2026-04-27",
    "read": "full",
    "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_killer_dock_croaker",
+   "poster_ids": [
+    "tcp_ed_killer"
+   ],
+   "community_id": "tcpalm",
+   "type": "article",
+   "title": "Florida fishing: Sheepshead and croaker can be caught in the rivers; Sailfish are offshore",
+   "url": "https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html",
+   "publisher": "Treasure Coast Newspapers / TCPalm (via AOL)",
+   "date": null,
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_killer_2024_01",
+   "poster_ids": [
+    "tcp_ed_killer"
+   ],
+   "community_id": "tcpalm",
+   "type": "article",
+   "title": "Florida fishing: Bluefish, sailfish, pompano on the move with winter cold fronts",
+   "url": "https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html",
+   "publisher": "Treasure Coast Newspapers / TCPalm (via AOL)",
+   "date": "2024",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_killer_2022_01",
+   "poster_ids": [
+    "tcp_ed_killer"
+   ],
+   "community_id": "tcpalm",
+   "type": "article",
+   "title": "Treasure Coast anglers target snapper, pompano and sheepshead during Indian Summer",
+   "url": "https://www.aol.com/news/treasure-coast-anglers-target-snapper-203333331.html",
+   "publisher": "Treasure Coast Newspapers / TCPalm (via AOL)",
+   "date": "2022",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_sargeant_sebastian_1999",
+   "poster_ids": [
+    "fs_frank_sargeant"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "article",
+   "title": "Sebastian Inlet flounder (Southeast regional feature)",
+   "url": "https://www.floridasportsman.com/editorial/regions_se_r_9905_pair/396583",
+   "publisher": "Florida Sportsman",
+   "date": "1999-05-01",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_killer_martin_surf",
+   "poster_ids": [
+    "tcp_ed_killer"
+   ],
+   "community_id": "tcpalm",
+   "type": "article",
+   "title": "Surf's Up For Pompano",
+   "url": "https://discovermartin.com/surfs-up-for-pompano/",
+   "publisher": "Martin County tourism office (Discover Martin)",
+   "date": "2017-10-09",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_cs_grouper_hogfish_2024",
+   "poster_ids": [
+    "cs_steve_waters"
+   ],
+   "community_id": "coastal_star",
+   "type": "article",
+   "title": "On the Water: It's prime time to explore the reefs for grouper and hogfish",
+   "url": "https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and",
+   "publisher": "The Coastal Star",
+   "date": "2024-04-30",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_killer_late_may",
+   "poster_ids": [
+    "tcp_ed_killer"
+   ],
+   "community_id": "tcpalm",
+   "type": "article",
+   "title": "Florida fishing: Dolphin, tuna, cobia and bass are biting in the last weeks of May",
+   "url": "https://www.aol.com/florida-fishing-dolphin-tuna-cobia-090737479.html",
+   "publisher": "TCPalm (on AOL)",
+   "date": null,
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
+  },
+  {
+   "id": "src_ecse_killer_grouper",
+   "poster_ids": [
+    "tcp_ed_killer"
+   ],
+   "community_id": "tcpalm",
+   "type": "article",
+   "title": "Florida fishing: Grouper, amberjack, dolphin make for a full fishbox",
+   "url": "https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html",
+   "publisher": "TCPalm (on AOL)",
+   "date": null,
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked again by a second reader. Limits stated there were not copied."
   }
  ],
  "tips": [
@@ -7671,6 +7851,738 @@
    "water_temp_f": null,
    "troll_knots": null,
    "report_date": "2026-04-27",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_cool_day_cast_to_the_end_of_the_docks",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_dock_croaker"
+   ],
+   "species": [
+    "sheepshead",
+    "atlantic_croaker"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Docks, Indian River County",
+   "months": [],
+   "category": "location",
+   "summary": "Cool day: cast to the end of the docks",
+   "claim": "On a cool day in Indian River County, cast to the end of the docks for sheepshead and croaker.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_jetty_ends_in_january_cut_shrimp_or_sand_fleas",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_2024_01"
+   ],
+   "species": [
+    "sheepshead",
+    "black_drum",
+    "florida_pompano"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ends of the inlet jetty, Indian River County",
+   "months": [
+    1
+   ],
+   "category": "bait",
+   "summary": "Jetty ends in January: cut shrimp or sand fleas",
+   "claim": "At the ends of the jetty in January, fish cut shrimp or sand fleas for black drum, sheepshead and pompano.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jeff_patterson_ecs_volusia_sheepshead_jetties_docks_and_bridges"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_jetty_bluefish_and_spanish_mackerel_shiny_jig",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_2024_01"
+   ],
+   "species": [
+    "bluefish",
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ends of the inlet jetty, Indian River County",
+   "months": [
+    1
+   ],
+   "category": "technique",
+   "summary": "Jetty bluefish and Spanish mackerel: shiny jig, wind fast",
+   "claim": "For bluefish and mackerel at the end of the jetty, throw a shiny jig and wind it back fast.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_fort_pierce_jetty_flounder_inside_the_spur",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_2022_01"
+   ],
+   "species": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Fort Pierce Inlet jetty, inshore of the spur",
+   "months": [
+    1
+   ],
+   "category": "location",
+   "summary": "Fort Pierce jetty flounder: inside the spur",
+   "claim": "At the Fort Pierce Inlet jetty, fish the part inshore of the spur for flounder. Use live shrimp or live mud minnows. Most are small, with a good one now and then.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the depth and months the app has for this fish here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2022",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_ecs_sebastian_flounder_drift_the_first_and_last_ho",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_ecse_sargeant_sebastian_1999"
+   ],
+   "species": [
+    "southern_flounder"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Sebastian Inlet",
+   "months": [
+    10,
+    11
+   ],
+   "category": "timing",
+   "summary": "Sebastian flounder: drift the first and last hour of the tide",
+   "claim": "Drift Sebastian Inlet for flounder in the first and last hour of the tide. In the middle of the tide you move too fast.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the depth and months the app has for this fish here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "1999-05-01",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_ecs_sebastian_flounder_anchor_west_of_the_bridge",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_ecse_sargeant_sebastian_1999"
+   ],
+   "species": [
+    "southern_flounder"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Sebastian Inlet, west of the bridge",
+   "months": [
+    10,
+    11
+   ],
+   "category": "location",
+   "summary": "Sebastian flounder: anchor west of the bridge",
+   "claim": "Most locals anchor west of the Sebastian Inlet bridge and fish a mullet or killifish on the bottom.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the depth and months the app has for this fish here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "1999-05-01",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_roosevelt_bridge_sheepshead_and_black_drum",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_dock_croaker"
+   ],
+   "species": [
+    "sheepshead",
+    "black_drum"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Roosevelt Bridge, Stuart",
+   "months": [],
+   "category": "location",
+   "summary": "Roosevelt Bridge: sheepshead and black drum",
+   "claim": "The Roosevelt Bridge in Stuart is a place to try for sheepshead and black drum.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_martin_county_docks_and_bridges_jig_tipped_wit",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_2024_01"
+   ],
+   "species": [
+    "sheepshead",
+    "black_drum",
+    "atlantic_croaker"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Docks and bridges, Martin County",
+   "months": [
+    1
+   ],
+   "category": "bait",
+   "summary": "Martin County docks and bridges: jig tipped with shrimp",
+   "claim": "In January, cast a jig tipped with shrimp to Martin County docks and bridges. Expect sheepshead, croaker and black drum.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "craig_korczynski_ecs_jupiter_grass_flats_bucktail_tipped_with_shrim"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_martin_county_surf_big_spoon_or_a_fast_jig",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_martin_surf"
+   ],
+   "species": [
+    "bluefish",
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Beaches, Martin County",
+   "months": [],
+   "category": "technique",
+   "summary": "Martin County surf: big spoon or a fast jig",
+   "claim": "From Martin County beaches in fall and winter, throw a large spoon, a topwater plug or a fast jig for bluefish and Spanish mackerel.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "craig_korczynski_ecs_jupiter_bluefish_flats_and_channel_edges_under"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2017-10-09",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_martin_county_surf_incoming_tide_and_the_start",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_martin_surf"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish",
+    "gulf_kingfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Beaches, Martin County",
+   "months": [],
+   "category": "timing",
+   "summary": "Martin County surf: incoming tide, and the start of the outgoing",
+   "claim": "Fish the Martin County surf on the incoming tide and the start of the outgoing. The writer rates fall and winter highly.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2017-10-09",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_martin_county_surf_two_hooks_small_baits",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_martin_surf"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish",
+    "gulf_kingfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Beaches, Martin County",
+   "months": [],
+   "category": "rig",
+   "summary": "Martin County surf: two hooks, small baits",
+   "claim": "Use a two-hook rig with 1/0 or 2/0 hooks. Keep baits small: clam strips, shrimp pieces or sand fleas.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2017-10-09",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "cs_steve_waters_ecs_divers_look_behind_the_sea_fans_for_hogfish",
+   "poster_id": "cs_steve_waters",
+   "source_ids": [
+    "src_ecse_cs_grouper_hogfish_2024"
+   ],
+   "species": [
+    "hogfish",
+    "red_grouper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Reefs off Boca Inlet and Deerfield Beach",
+   "months": [],
+   "category": "technique",
+   "summary": "Divers: look behind the sea fans for hogfish",
+   "claim": "Hogfish and red grouper often try to hide behind a sea fan when a diver comes close. Black and gag grouper usually leave.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024-04-30",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "cs_steve_waters_ecs_hogfish_eat_live_shrimp_but_so_does_everything",
+   "poster_id": "cs_steve_waters",
+   "source_ids": [
+    "src_ecse_cs_grouper_hogfish_2024"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Reefs off southern Palm Beach and northern Broward",
+   "months": [],
+   "category": "bait",
+   "summary": "Hogfish eat live shrimp, but so does everything else",
+   "claim": "Hogfish will take a live shrimp, but other fish usually get to it first. That is why few are caught on a hook here.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "Bait, rig or method the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bouncer_smith_ecs_winter_wrecks_live_shrimp_for_mangroves_yellow"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024-04-30",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_may_gag_160_200_ft_dead_sardines",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_late_may"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Off Fort Pierce",
+   "months": [
+    5
+   ],
+   "category": "depth",
+   "summary": "May gag: 160-200 ft, dead sardines",
+   "claim": "Off Fort Pierce in May, the best gag depth was 160 to 200 feet. Use dead sardines or cut grunts.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 160,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the depth and months the app has for this fish here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_may_amberjack_on_the_same_160_200_ft_spots_as",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_grouper"
+   ],
+   "species": [
+    "greater_amberjack",
+    "gag",
+    "dolphinfish"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Off Indian River County (Sebastian / Vero Beach)",
+   "months": [
+    5
+   ],
+   "category": "depth",
+   "summary": "May: amberjack on the same 160-200 ft spots as grouper",
+   "claim": "In May, amberjack and mahi came off the same 160 to 200 foot spots as the grouper.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 160,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the depth and months the app has for this fish here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_may_mahi_current_lines_in_180_300_ft",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_grouper"
+   ],
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Off Fort Pierce",
+   "months": [
+    5
+   ],
+   "category": "depth",
+   "summary": "May mahi: current lines in 180-300 ft",
+   "claim": "In May, troll the currents in 180 to 300 feet for mahi.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 180,
+    "max": 300,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the depth and months the app has for this fish here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "terry_wildey_ecs_april_mahi_first_color_and_temp_change_past_12"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "tcp_ed_killer_ecs_january_blackfin_current_edges_in_120_180_ft",
+   "poster_id": "tcp_ed_killer",
+   "source_ids": [
+    "src_ecse_killer_2024_01"
+   ],
+   "species": [
+    "blackfin_tuna",
+    "dolphinfish",
+    "sailfish"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "North of Sebastian Inlet",
+   "months": [
+    1
+   ],
+   "category": "location",
+   "summary": "January blackfin: current edges in 120-180 ft",
+   "claim": "In January, run north of Sebastian Inlet and work current edges in 120 to 180 feet for blackfin, mahi and sailfish. Look for a color change or a small temperature change.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 120,
+    "max": 180,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the depth and months the app has for this fish here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "terry_wildey_ecs_december_ballyhoo_down_the_green_to_blue_edge",
+     "terry_wildey_ecs_best_edge_color_change_plus_1_2_degrees"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024",
    "replies_agree": null,
    "replies_disagree": null,
    "note": null
