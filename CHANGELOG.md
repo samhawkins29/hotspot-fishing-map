@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Crew limits and no-anchor banks off Alabama to Texas ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+### Crew limits and no-anchor banks off Alabama to Texas ([#208](https://github.com/samhawkins29/hotspot-fishing-map/pull/208))
 
 - **What:** in Plan my trip, Your box and Fill the box now add up limits in Alabama, Mississippi and Texas water too: that state's, NOAA's and those of the state you land in, whichever is smallest. A limit we can't read or that state doesn't list is left out, with the reason.
   The Flower Garden Banks and the Gulf's coral banks are outlined in amber with "No anchoring inside", and a tap there says so.
