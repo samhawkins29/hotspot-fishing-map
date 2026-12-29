@@ -60,6 +60,20 @@ const P = {
   hook: '<circle cx="15" cy="4.5" r="1.8"/><path d="M15 6.3V15a5 5 0 0 1-10 0v-3l3 3"/>',
   kite: '<path d="M14 3l6 6-9 5-2-5zM11 14l-3 2 1 3-3 2"/>',
   pier: '<path d="M2 9h20M5 9v11M12 9v11M19 9v11M5 14h14"/><path d="M19 9V5l3-2"/>',
+  flame: '<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500 0 2 1 2.500 1.500 2.500C11 9 10 6 12 3z"/>',
+  drop: '<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',
+  impact: '<path d="m12 3 2 5 5-2-2 5 4 3-5 1 1 5-5-3-4 4v-6l-5-1 4-3-3-5 6 2 2-5z"/>',
+  key: '<circle cx="7.500" cy="12" r="4"/><path d="M11.500 12H21v4M17 12v3"/>',
+  pulse: '<path d="M2 12h5l2.500-7 4 14 2.500-7h6"/>',
+  oil: '<path d="M3 11h4l2-3h6l5-2-3 12H7L3 11z"/><path d="M10 8V5h4v3"/>',
+  gauge: '<path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.200"/>',
+  prop: '<circle cx="12" cy="12" r="2"/><path d="M12 10c-3-3-2-7 0-7s3 4 0 7zM13.700 13c4-1 7 1.500 6 3.200s-5 .800-6-3.200zM10.300 13c-1 4-5 5-6 3.200S6.300 12 10.300 13z"/>',
+  twin: '<path d="M5 4h4l1 7H4l1-7zM15 4h4l1 7h-6l1-7zM7 11v9M17 11v9M5 20h4M15 20h4"/>',
+  wheel: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.800"/><path d="M12 2v8M12 14v8M2 12h8M14 12h8"/>',
+  bolt: '<path d="M13 2 5 14h6l-1 8 9-13h-6l1-7z"/>',
+  tilt: '<path d="M4 20h7M7 20V9"/><path d="M11 4a9 9 0 0 1 9 9"/><path d="m17 10.500 3 2.500 1.500-3.500"/>',
+  wrench: '<path d="M20.5 6.500 17 10l-3-3 3.500-3.500a5 5 0 0 0-6.500 6.500L3.500 17.500a2.100 2.100 0 0 0 3 3L14 13a5 5 0 0 0 6.500-6.500z"/>',
+  radio: '<rect x="7" y="8" width="10" height="14" rx="2"/><path d="M9.500 8V2M10 12h4M10 15h4M12 18.500v.4"/>',
   tackle: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
 };
 
@@ -70,7 +84,7 @@ const BY_SYMBOL = {
   '◎': 'gps', '💡': 'screen', '📄': 'file', '📏': 'ruler', '🛣': 'road', '🐟': 'fish', '🐬': 'fish', '👑': 'crown',
   '🪸': 'reef', '🦀': 'crab', '🦈': 'shark', '⚓': 'anchor', '🛰': 'satellite', '☁': 'cloud', '◧': 'square',
   '🗓': 'calendar', '☀': 'sun', '🚤': 'boat', '⛽': 'fuel', '🆘': 'ring', '⤓': 'save', '📲': 'install', '💬': 'chat', '⚠': 'warn',
-  '🪝': 'hook', '★': 'star', '📝': 'note', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish', '📨': 'mail', '☑': 'checklist', '🧾': 'tackle', '📘': 'book', '🌙': 'moon', '🌉': 'pier',
+  '🪝': 'hook', '★': 'star', '📝': 'note', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish', '📨': 'mail', '☑': 'checklist', '🧾': 'tackle', '📘': 'book', '🌙': 'moon', '🌉': 'pier', '🔧': 'wrench',
   '🧭': 'book', '🪨': 'reef', '🔦': 'hook', '🪁': 'kite', '🗡': 'hook', '⛵': 'fish',
 };
 
