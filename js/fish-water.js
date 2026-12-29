@@ -15,7 +15,7 @@ export const stateLine = (area) => (GULF.has(area) ? 9 : 3);
 const OFF_BAND = 2; // water must be this many times shallower or deeper than its usual depths before we say so
 const VERY_GOOD = 75;
 const num = (n) => n.toLocaleString('en-US');
-const PLACE = { NE: 'northeast Florida', ECF: 'east-central Florida', SE: 'southeast Florida', KEYS: 'the Keys', SW: 'southwest Florida', BIGBEND: 'the Big Bend', PAN: 'the Panhandle' };
+export const AREA_NAME = { NE: 'northeast Florida', ECF: 'east-central Florida', SE: 'southeast Florida', KEYS: 'the Keys', SW: 'southwest Florida', BIGBEND: 'the Big Bend', PAN: 'the Panhandle' };
 
 /** The depths (ft) a fish is most often in, for this area and month, or null. The widest reading of what we have: a spawning or
  *  one-season depth never narrows the usual one. */
@@ -49,7 +49,7 @@ export function initFishWater({ facts, rules, waters }) {
 
   function waterNote({ id, area, month, spots }) {
     const f = facts?.species?.[id], sp = byId.get(id), at = (spots || []).filter((s) => s);
-    if (!f || !sp || !at.length || !PLACE[area] || !(sp.season?.[area]?.[month - 1] > 0) || at.some((s) => s.score >= VERY_GOOD)) return null;
+    if (!f || !sp || !at.length || !AREA_NAME[area] || !(sp.season?.[area]?.[month - 1] > 0) || at.some((s) => s.score >= VERY_GOOD)) return null;
     const name = nameOf(sp), line = stateLine(area), deeps = at.map((s) => s.depth), past = at.map((s) => pastLine(s.lat, s.lon));
     const all = (list, test) => list.every((v) => Number.isFinite(v) && test(v));
 
@@ -64,7 +64,7 @@ export function initFishWater({ facts, rules, waters }) {
         const who = close ? `boats that fished the ocean within ${line} miles` : `boats that fished past ${line} miles`;
         return { kind: close ? 'close' : 'far', src: facts.sources,
           text: `Too ${close ? 'close to shore' : 'far out'} for a good shot at ${name}. ${here[0] ? num(here[0]) : 'None'} of about ${num(roundTen(here[1]))} ${who} caught one.`,
-          more: `${close ? 'Farther out' : 'Closer in'}, ${num(there[0])} of about ${num(roundTen(there[1]))} did. NOAA interviewed anglers at docks in ${PLACE[area]}, 2015 to 2025. They weren't all after ${name}, so it shows where ${name} get caught, not your odds.` };
+          more: `${close ? 'Farther out' : 'Closer in'}, ${num(there[0])} of about ${num(roundTen(there[1]))} did. NOAA interviewed anglers at docks in ${AREA_NAME[area]}, 2015 to 2025. They weren't all after ${name}, so it shows where ${name} get caught, not your odds.` };
       }
     }
     // 2. what we know by hand: a ledge, or blue water

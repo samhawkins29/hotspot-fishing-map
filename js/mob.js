@@ -10,7 +10,7 @@
 //      gpsOn(), getFreshPosition(ms, { gpsWasOn }) -> Promise<{lon, lat, acc} | null>, closeAll()
 import { isReady, whenReady } from './map-ready.js';
 import { distanceNM, circlePolygon, formatLatLon } from './geo.js';
-import { beep } from './beep.js';
+import { beep, soundBlocked } from './beep.js';
 import { iconSVG } from './icons.js';
 
 export const FT_PER_NM = 6076.12;
@@ -291,7 +291,7 @@ export function initMOB(ctx, goTo) {
     const now = sheet.querySelector('#anchor-now');
     if (now) now.textContent = anchorNowText();
     if (r.alarm) {
-      toast(`<b>⚓ ANCHOR DRAGGING</b><span>${Math.round(r.ft)} ft from the anchor spot (alarm at ${anchor.r} ft).</span>` +
+      toast(`<b>⚓ ANCHOR DRAGGING</b><span>${Math.round(r.ft)} ft from the anchor spot (alarm at ${anchor.r} ft).</span>${soundBlocked() ? '<span>No sound yet: tap the screen to turn it on.</span>' : ''}` +
         `<button type="button" data-act="silence">${silenced ? 'Silenced' : 'Silence'}</button><button type="button" data-act="anchor-stop">Stop alarm</button>`, 'is-anchor');
       if (!alarmTimer && !silenced) { beep({ n: 4 }); alarmTimer = setInterval(() => { if (!silenced) beep({ n: 4 }); }, 2500); }
     } else if (!r.outside) {
@@ -369,8 +369,19 @@ export function initMOB(ctx, goTo) {
   // anchor set before a reload: keep watching
   try {
     const a = JSON.parse(localStorage.getItem(ANCHOR_KEY) || 'null');
-    if (a && Number.isFinite(a.lon)) { ctx.holdGPS('anchor'); setAnchor(a, a.r || radius, a.t); }
+    if (a && Number.isFinite(a.lon)) { ctx.holdGPS('anchor'); setAnchor(a, a.r || radius, a.t); setTimeout(askForSound, 1000); }
   } catch { /* nothing saved */ }
+  // When the tablet closed the app and it is opened again, the browser keeps the alarm silent until someone touches the screen, so ask for that touch.
+  function askForSound() {
+    if (!anchor || !soundBlocked() || !banner.hidden) return; // a drag or man overboard already has the banner
+    toast('<b>⚓ Anchor alarm: no sound yet</b><span>It is still watching. Tap so it can beep.</span><button type="button" data-act="sound-on">Turn sound on</button>', 'is-sound');
+    const heard = () => setTimeout(() => {
+      if (soundBlocked()) return;
+      document.removeEventListener('pointerup', heard, true); document.removeEventListener('keydown', heard, true);
+      if (banner.classList.contains('is-sound')) { banner.hidden = true; beep({ n: 1 }); }
+    }, 300);
+    document.addEventListener('pointerup', heard, true); document.addEventListener('keydown', heard, true);
+  }
 
   document.addEventListener('gpschange', syncQuick);
   syncQuick();

@@ -3,12 +3,14 @@
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { compileRules } from '../js/hotspot-engine.js';
+import { tipsFor } from '../js/tripprep-engine.js';
 import { guideParts, nowLines, withSlow } from '../js/fishguide.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)));
 const guide = json('fish-guide.json'), rules = json('hotspot-rules.json'), grades = json('source-grades.json'), reviews = json('source-reviews.json').sources;
 const tipGrades = json('tip-grades.json').tips, values = json('value-sources.json').fish;
 const ids = rules.species.map((s) => s.id), regions = [...rules.regions.map((r) => r.id), 'MIAMI', 'MIDGROUNDS'];
+const WAITING = ['AL', 'MS', 'LA', 'TX']; // states the map does not cover yet: their lines are on file and must not show
 let bad = 0;
 const check = (name, problems) => { console.log(problems.length ? 'FAIL' : 'PASS', '', name, problems.slice(0, 8).join(' | ')); bad += problems.length ? 1 : 0; };
 const lines = Object.entries(guide.fish).flatMap(([id, f]) => Object.entries(f).flatMap(([part, list]) => list.map((e) => ({ id, part, ...e }))));
@@ -18,13 +20,17 @@ const PARTS = ['why', 'wants', 'look', 'catch', 'when', 'bigger', 'release', 'ye
 check('parts are ' + PARTS.join(', '), lines.filter((l) => !PARTS.includes(l.part)).map((l) => l.id + ' ' + l.part));
 check('every line has text and a source', lines.filter((l) => !l.text || !l.src?.length).map((l) => l.id + ': ' + l.text));
 check('every source is graded C or better', lines.flatMap((l) => l.src.filter((s) => (s.startsWith('tip:') ? !tipGrades[s.slice(4)]?.use : !(grades.sources[s]?.score >= 40))).map((s) => l.id + ' ' + s)));
-check('month lines name real months and regions', lines.filter((l) => (l.part === 'year' && !(l.months?.length && l.months.every((m) => m >= 1 && m <= 12))) || (l.regions && !(l.regions.length && l.regions.every((r) => regions.includes(r))))).map((l) => l.id + ': ' + l.text));
+check('month lines name real months and regions', lines.filter((l) => (l.part === 'year' && !(l.months?.length && l.months.every((m) => m >= 1 && m <= 12))) || (l.regions && !(l.regions.length && l.regions.every((r) => regions.includes(r) || WAITING.includes(r))))).map((l) => l.id + ': ' + l.text));
 check('no size, bag or season limits typed in', lines.filter((l) => /\b(bag|size) limit|\bper (person|angler|day)\b|minimum size|\d+\s*(in|inch|inches|")\s*(fork|total|minimum)|season (opens|closes)/i.test(l.text)).map((l) => l.id + ': ' + l.text));
 check('no guesses worded as fact', lines.filter((l) => /\bestimate\b|not verified|not sourced|probably our/i.test(l.text)).map((l) => l.id + ': ' + l.text));
 check('no long dashes', lines.filter((l) => /[\u2014\u2192]/.test(l.text)).map((l) => l.id + ': ' + l.text));
 check('lines are short enough for the card', lines.filter((l) => l.text.length > 220).map((l) => l.id + ' ' + l.text.length));
 check('every value source is on file', Object.entries(values).flatMap(([i, v]) => Object.values(v).flat().filter((s) => !reviews[s]).map((s) => i + ' ' + s)));
 
+const tips = json('expert-tips.json'), inFlorida = (l) => !l?.length || l.some((r) => regions.includes(r));
+const leaks = [];
+for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++) for (const t of tipsFor(tips, id, region, m, 999)) if (!inFlorida(t.regions)) leaks.push(`${t.id} in ${region}`);
+check('tips from states the map does not cover stay hidden', leaks);
 withSlow(guide, json('slow-bite.json')); // the cards carry the slow-bite lines too (checked in dev/dayplan-check.mjs)
 // the card: every fish, region and month gives clean text, and says so where nothing is known
 const broken = [];
@@ -35,6 +41,7 @@ for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++
   const plainText = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f = guide.fish[id], here = (l) => (l || []).filter((e) => (!e.regions || e.regions.includes(region)) && (!e.months || e.months.includes(m)));
   if ([...nowLines(guide, id, region, m), ...['look', 'why', 'follows', 'wants', 'temp', 'catch', 'slow', 'when', 'bigger', 'release'].flatMap((k) => here(f[k]))].some((e) => !h.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
+  if (Object.values(f).flat().some((e) => e.regions?.every((r) => WAITING.includes(r)) && h.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} shows a line from a state off the map`);
   if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
 }
 check('every card reads clean and shows its gaps', broken);
