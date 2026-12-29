@@ -233,7 +233,7 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not s
 - 2026-12-21 [#gaps-2026-12-21](https://github.com/samhawkins29/hotspot-fishing-map/pull/gaps-2026-12-21) **(PR open, not live yet)**: Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.45 -> 0.63. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.45 -> 0.54.
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SE best depth now 20-120 ft, limits 12-230 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE best depth now 20-120 ft, limits 12-230 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

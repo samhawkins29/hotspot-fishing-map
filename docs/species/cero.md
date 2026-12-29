@@ -201,7 +201,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 4/12 months; KEYS: peak Jan,
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.65, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: best depth now 33-85 ft, limits 0-150 ft; SE months: Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, May 0.5 to 0.4, Jun 0.5 to 0.4, Jul 0.5 to 0.4, Aug 0.5 to 0.4, Sep 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): best depth now 33-85 ft, limits 0-150 ft; SE months: Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, May 0.5 to 0.4, Jun 0.5 to 0.4, Jul 0.5 to 0.4, Aug 0.5 to 0.4, Sep 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

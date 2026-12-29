@@ -203,7 +203,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.91; East-central 0.48 -> 0.82. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 3-7 -> 3-9. Why: Sedberry 2006.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jun 0.5, Jul 0.5; PAN Jun 0.55, Jul 0.6, Aug 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SW months: Jan 0.8 to 0.9, Feb 0.8 to 1, Jun 1 to 0.85, Jul 1 to 0.8, Aug 1 to 0.85, Sep 1 to 0.85, Oct 1 to 0.8, Nov 0.9 to 0.7; BIGBEND months: Apr 0.9 to 0.75, May 1 to 0.8, Aug 1 to 0.9, Sep 1 to 0.9, Nov 0.8 to 0.95, Dec 0.7 to 0.9. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW months: Jan 0.8 to 0.9, Feb 0.8 to 1, Jun 1 to 0.85, Jul 1 to 0.8, Aug 1 to 0.85, Sep 1 to 0.85, Oct 1 to 0.8, Nov 0.9 to 0.7; BIGBEND months: Apr 0.9 to 0.75, May 1 to 0.8, Aug 1 to 0.9, Sep 1 to 0.9, Nov 0.8 to 0.95, Dec 0.7 to 0.9. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

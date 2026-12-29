@@ -301,7 +301,7 @@ NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Mar 0.9, May 0.6; ECF Jan 0.8, Apr 0.65, Dec 0.8; NE Sep 0.6, Oct 0.5, Nov 0.5; SE May 0.95, Jun 0.8, Jul 0.75, Aug 0.75, Sep 0.8, Oct 0.9. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 3 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: ECF months: Jan 0.8 to 0.7, Sep 0.8 to 0.7, Oct 0.8 to 0.6, Nov 0.8 to 0.65; KEYS months: Mar 1 to 0.9, Oct 0.4 to 0.5, Nov 1 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Jan 0.8 to 0.7, Sep 0.8 to 0.7, Oct 0.8 to 0.6, Nov 0.8 to 0.65; KEYS months: Mar 1 to 0.9, Oct 0.4 to 0.5, Nov 1 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

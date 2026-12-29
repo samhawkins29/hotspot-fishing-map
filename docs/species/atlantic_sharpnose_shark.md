@@ -209,7 +209,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Ju
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: PAN best depth now 66-230 ft, limits 0-330 ft; BIGBEND best depth now 66-230 ft, limits 0-330 ft; SW best depth now 66-230 ft, limits 0-330 ft; KEYS best depth now 66-230 ft, limits 0-330 ft; SE months: Mar 0.5 to 0.4, Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 66-230 ft, limits 0-330 ft; BIGBEND best depth now 66-230 ft, limits 0-330 ft; SW best depth now 66-230 ft, limits 0-330 ft; KEYS best depth now 66-230 ft, limits 0-330 ft; SE months: Mar 0.5 to 0.4, Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

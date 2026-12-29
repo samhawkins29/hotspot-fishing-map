@@ -210,7 +210,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.3} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.15, 'slope': 0.3}; slope set
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Southwest best 250-700 -> 400-900 ft, shown to 1,300 ft (was 774). Why: NOAA longlines (BP oil spill damage case), nearly all catches in 400-900 ft; thin evidence (31 catches).
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SW: shown now, was hidden as rare; SW months: Jan 0.3 to 0.5, Feb 0.3 to 0.5, Mar 0.3 to 0.5, Apr 0.3 to 0.5, May 0.3 to 0.5, Jun 0.3 to 0.5, Jul 0.3 to 0.5, Aug 0.3 to 0.5, Sep 0.3 to 0.5, Oct 0.3 to 0.5, Nov 0.3 to 0.5, Dec 0.3 to 0.5. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW: shown now, was hidden as rare; SW months: Jan 0.3 to 0.5, Feb 0.3 to 0.5, Mar 0.3 to 0.5, Apr 0.3 to 0.5, May 0.3 to 0.5, Jun 0.3 to 0.5, Jul 0.3 to 0.5, Aug 0.3 to 0.5, Sep 0.3 to 0.5, Oct 0.3 to 0.5, Nov 0.3 to 0.5, Dec 0.3 to 0.5. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

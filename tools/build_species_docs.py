@@ -180,7 +180,7 @@ def _catch_tests():
         for fish, areas in tests[key].items():
             lines.setdefault(fish, []).append(f"{', '.join(areas)}: {say}")
     for fish, what in lines.items():
-        MANUAL_CHANGES.setdefault(fish, []).append(("2026-12-28", CATCH_PR, "open", "; ".join(what) + ". Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there."))
+        MANUAL_CHANGES.setdefault(fish, []).append(("2026-12-28", CATCH_PR, "merged", "; ".join(what) + ". Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there."))
 
 
 

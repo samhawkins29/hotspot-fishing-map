@@ -205,7 +205,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 9/12 months; SE: peak al
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.55 -> 0.63; Keys 0.43 -> 0.45. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Keys score no longer uses survey catches: they stopped helping once mapped reefs filled in.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.5, Jul 0.5, Aug 0.5, Sep 0.5, Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: KEYS months: Jan 0.9 to 1, Feb 0.9 to 1, Mar 1 to 0.9, Apr 1 to 0.8, May 0.9 to 0.7, Nov 0.9 to 0.75. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.9 to 1, Feb 0.9 to 1, Mar 1 to 0.9, Apr 1 to 0.8, May 0.9 to 0.7, Nov 0.9 to 0.75. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

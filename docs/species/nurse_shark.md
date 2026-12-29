@@ -200,7 +200,7 @@ NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 
 ## Changes made to this fish
 
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SW months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.2 to 0.6; SW: shown now, was hidden as rare; BIGBEND months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.15 to 0.6; BIGBEND: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.2 to 0.6; SW: shown now, was hidden as rare; BIGBEND months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.15 to 0.6; BIGBEND: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

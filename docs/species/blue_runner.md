@@ -200,7 +200,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.65; SW Jul 0.7. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: SE months: Jan 0.7 to 0.8, Apr 0.9 to 0.75, May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9, Dec 0.7 to 0.85; BIGBEND months: Mar 0.3 to 0.45, Apr 0.6 to 0.8, May 0.9 to 1, Jul 1 to 0.8, Aug 1 to 0.8, Sep 0.9 to 0.75. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Jan 0.7 to 0.8, Apr 0.9 to 0.75, May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9, Dec 0.7 to 0.85; BIGBEND months: Mar 0.3 to 0.45, Apr 0.6 to 0.8, May 0.9 to 1, Jul 1 to 0.8, Aug 1 to 0.8, Sep 0.9 to 0.75. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

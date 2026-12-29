@@ -196,7 +196,7 @@ NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: p
 
 ## Changes made to this fish
 
-- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180) **(PR open, not live yet)**: PAN months: Feb 0.7 to 0.8, May 1 to 0.8, Jun 1 to 0.8, Jul 1 to 0.8, Sep 0.9 to 0.8, Oct 0.9 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN months: Feb 0.7 to 0.8, May 1 to 0.8, Jun 1 to 0.8, Jul 1 to 0.8, Sep 0.9 to 0.8, Oct 0.9 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 
