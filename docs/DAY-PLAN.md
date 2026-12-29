@@ -16,7 +16,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 
 - **Spots** use the map's own scores and closed areas for that month. The best score in reach wins, and within 3 points (about equal) the shorter run does (`js/close-calls.js`).
   The map's zoom doesn't matter: it looks at all the water a boat can reach from the inlet. When our own pick scores under 75, the stop says nothing very good is in reach.
-  The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
+  The app's own pick changes when you change the inlet, month or range, and in the last week it follows the newest water ([below](#as-the-day-gets-closer)). Further out, if newer water data points elsewhere it says so and you choose.
 - **How far will you run?** (step 1, any distance until you pick): miles one way from the inlet, with minutes once your cruising speed is set. It works with the range check: the shorter one
   counts. A fish with nothing in reach "isn't realistic", one whose best spot inside scores under 60 and at least 10 below the water past it "is a long shot", with how far the better water is and up to four open
   fish that do fit (`shortRun()`). The 60 and the 10 are our choice. The reason is under See more ([wrong water](SCORING.md#wrong-water-for-this-fish)).
@@ -39,6 +39,22 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
   NOAA's model days show wind and seas but no call.
 - **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
+
+## As the day gets closer
+
+Samuel (Dec 29, 2026, voice): "if they plan it 4 days in advance, the weather changes ... as the day creeps closer, it should change dynamically to be better and better and more targeted to that day."
+
+- **When it looks:** when the app opens, when it comes back on the screen or gets signal after an hour or more, and each time you open the trip. The trip being planned gets a full look (weather, rules, spots, fish) from 7 days
+  out. Other saved trips in the coming week get their weather, and the rest when you open them.
+- **What it does with news:** one line on the map (`js/tripbar.js`) opens the trip, and My day starts with **Changed since** the last look. It stays there until you tap **Got it**, so nothing is missed by a glance.
+- **What counts as a change** (`js/tripwatch.js`): a different call, seas by 2 ft, wind by 5 knots, water by 3 °F, a score by 10 points, a fish that closed or opened. Our choices, no source gives them. Model numbers are never held
+  against forecaster numbers.
+- **Our own spots move** to better water when it beats the old spot by more than 3 points and is 3 nm or more away. **Our own fish change** when one closes, has nothing good in reach any more, or another scores 10 points more. Both say so, with the old one a tap away.
+- **Never moved:** a spot or fish you picked, a trolling line, and anything on the day itself once the leaving time has passed. If your float plan was already opened to send, it says to send it again.
+- **Waves and wind for the day** are in view: height, seconds between waves and wind, lowest to highest over the whole run. From NWS up to about 5 days out, then NOAA's model (marked, no call), then "no forecast for this day yet" with the day to look again.
+- **Water temperature is a reading, never a forecast.** The page says how old it is and how many days off the trip is. NOAA's RTOFS ocean model does forecast it to 8 days, but nobody has tested here whether that beats the newest reading, so it isn't used.
+- You change the day, inlet, fish or a spot: the comparison starts over from there (`lookKey()` in `js/dayplan.js`; the last look is `look` in the saved trip).
+- Gap: it can only look while the app is open. There is no alert to a closed phone.
 
 ## Fill the box (step 1: "Fill the box", and "Your box" under your fish)
 

@@ -36,7 +36,7 @@ export function initTripBar({ onOpen }) {
       bar.hidden = !news || idOf(news) === seen();
       if (bar.hidden) return;
       watchDaily();
-      const call = news.items.find((i) => i.kind === 'call'), level = /^Stay in/.test(call?.short) ? 'stay' : /^Go/.test(call?.short) ? 'go' : news.items.some((i) => i.tone === 'bad') ? 'think' : 'none';
+      const call = news.items.find((i) => i.kind === 'call'), level = /^(First call: )?Stay in/.test(call?.short) ? 'stay' : /^(First call: )?Go/.test(call?.short) ? 'go' : news.items.some((i) => i.tone === 'bad') ? 'think' : 'none';
       const more = news.items.length - MOST;
       bar.className = `vw-toast td-bar td-${level}`;
       bar.innerHTML = `<button type="button" class="td-bar-open"><b>Your trip ${esc(dayLabel(news.date))}</b><span>${esc(news.items.slice(0, MOST).map((i) => i.short).join('. '))}.${more > 0 ? ` And ${more} more.` : ''}</span></button><button type="button" class="td-bar-x" aria-label="Close">✕</button>`;

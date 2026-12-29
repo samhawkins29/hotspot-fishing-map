@@ -43,20 +43,20 @@ const LABEL = { go: 'Go', think: 'Think twice', stay: 'Stay in' }, RANK = { go: 
 /**
  * was and now: { at, from, level, seas, wind, spots: { fish: { sst, score } }, keep: { fish: 'open' | 'closed' | ... } }, both about the same trip.
  * now.spots is read at the place was.spots was, so a stop that moved doesn't look like water that changed.
- * -> [{ kind, tone: 'bad' | 'good' | 'info', text, short }] with the most serious first
+ * -> [{ kind, tone: 'bad' | 'good' | 'info', text, short, id and reads (its temperature line) for water }] with the most serious first
  */
 export function compareTrip(was, now, { name = (id) => id } = {}) {
   const out = [], add = (kind, tone, text, short = text) => out.push({ kind, tone, text, short });
   const when = `on ${dayLabel(localIso(was.at))}`, said = LABEL[now.level];
-  if (now.level && !was.level) add('call', now.level === 'go' ? 'good' : now.level === 'stay' ? 'bad' : 'info', `The NWS forecast now reaches your day, so there is a call: ${said}.`, said);
+  if (now.level && !was.level) add('call', now.level === 'go' ? 'good' : now.level === 'stay' ? 'bad' : 'info', `The NWS forecast now reaches your day, so there is a call: ${said}.`, `First call: ${said}`);
   else if (now.level && now.level !== was.level) add('call', RANK[now.level] > RANK[was.level] ? 'bad' : 'good', `The call is now ${said}. It was ${LABEL[was.level]} ${when}.`, `${said} now, was ${LABEL[was.level]}`);
   else if (was.level && !now.level && now.from !== 'nws') add('call', 'bad', `There was a call ${when} (${LABEL[was.level]}). The forecast on this device can't give one now, so get a fresh one before you go.`, 'No call right now');
   // the numbers, only between two forecasts of the same kind: the model often reads lower than NWS
   if (was.from && was.from === now.from) {
     const seas = was.seas != null && now.seas != null && Math.abs(now.seas - was.seas) >= SEAS_FT, wind = was.wind != null && now.wind != null && Math.abs(now.wind - was.wind) >= WIND_KT;
-    const bits = [seas ? `seas to ${feet(now.seas)} ft, were ${feet(was.seas)}` : '', wind ? `wind to ${now.wind} kt, was ${was.wind}` : ''].filter(Boolean);
+    const bits = [seas ? `seas to ${feet(now.seas)} ft (were ${feet(was.seas)})` : '', wind ? `wind to ${now.wind} kt (was ${was.wind})` : ''].filter(Boolean);
     const worse = (seas && now.seas > was.seas) || (wind && now.wind > was.wind);
-    if (bits.length) { const t = bits.join(' and '); add('sea', worse ? 'bad' : 'good', `${now.from === 'model' ? 'Computer model: ' : 'Forecast: '}${t} ${when}.`, `${t.charAt(0).toUpperCase()}${t.slice(1)}`); }
+    if (bits.length) { const t = bits.join(', '); add('sea', worse ? 'bad' : 'good', `${now.from === 'model' ? 'Computer model: ' : 'Forecast: '}${t}.`, `${t.charAt(0).toUpperCase()}${t.slice(1)}`); }
   }
   for (const [id, k] of Object.entries(now.keep || {})) {
     const b = was.keep?.[id];
@@ -69,9 +69,10 @@ export function compareTrip(was, now, { name = (id) => id } = {}) {
     if (!b) continue;
     const temp = b.sst != null && s.sst != null && Math.abs(s.sst - b.sst) >= WATER_F, score = b.score != null && s.score != null && Math.abs(s.score - b.score) >= SCORE_PTS;
     if (!temp && !score) continue;
-    const f = name(id).toLowerCase(), better = score && s.score > b.score;
-    add('water', score ? (better ? 'good' : 'bad') : 'info', [temp ? `The water at your ${f} spot reads ${Math.round(s.sst)} °F, was ${Math.round(b.sst)} ${when}.` : '',
-      score ? `${temp ? 'It' : `Your ${f} spot`} now scores ${s.score}, was ${b.score}.` : ''].filter(Boolean).join(' '), score ? `${name(id)} spot ${better ? 'better' : 'worse'}` : `Water ${s.sst > b.sst ? 'warmer' : 'cooler'} for ${f}`);
+    const f = name(id).toLowerCase(), better = score && s.score > b.score, reads = temp ? `The water at your ${f} spot reads ${Math.round(s.sst)} °F. It read ${Math.round(b.sst)} ${when}.` : '';
+    add('water', score ? (better ? 'good' : 'bad') : 'info', [reads,
+      score ? (s.score ? `${temp ? 'It' : `Your ${f} spot`} now scores ${s.score}, was ${b.score}.` : `Nothing points to ${f} there now. It scored ${b.score}.`) : ''].filter(Boolean).join(' '), score ? `${name(id)} spot ${better ? 'better' : 'worse'}` : `Water ${s.sst > b.sst ? 'warmer' : 'cooler'} for ${f}`);
+    Object.assign(out.at(-1), { id, reads });
   }
   const order = ['call', 'rule', 'sea', 'water'];
   return out.sort((a, b) => (b.tone === 'bad') - (a.tone === 'bad') || order.indexOf(a.kind) - order.indexOf(b.kind));

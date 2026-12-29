@@ -379,15 +379,15 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
   /** Changed since you last looked, with a way back for whatever the app moved. */
   function changesHTML() {
-    const t = getTrip(), d = day(), rows = changes.map((c) => ({ ...c })), moved = t.fish.filter((id) => d.spots[id]?.was);
+    const t = getTrip(), d = day(), moved = t.fish.filter((id) => d.spots[id]?.was), rows = changes.filter((c) => !moved.includes(c.id));
     if (!sameTrip) return '';
     if (t.swapped) rows.push({ tone: 'info', text: `${t.swapped.why} So your fish are now ${t.fish.map(name).join(', ')}. They were ${t.swapped.fish.map(name).join(', ')}.`, btn: '<button type="button" class="tp-btn" data-tp-unswap>Keep my old fish</button>' });
     for (const id of moved) {
       const s = d.spots[id], w = s.was;
-      rows.push({ tone: 'info', text: `${name(id)} moved to ${where(s)}. With the newest water it scores ${s.score} there${w.score ? ` and ${w.score} at the old spot` : ', and the old spot no longer looks good for it'}.`, btn: `<button type="button" class="tp-btn" data-dp-back="${esc(id)}">Go back to the old spot</button>` });
+      rows.push({ tone: 'info', text: `${changes.find((c) => c.id === id)?.reads || ''} ${name(id)} moved to ${where(s)}. With the newest water it scores ${s.score} there${w.score ? ` and ${w.score} at the old spot` : ', and the old spot no longer looks good for it'}.`, btn: `<button type="button" class="tp-btn" data-dp-back="${esc(id)}">Go back to the old spot</button>` });
     }
     const since = dayLabel(localIso(new Date(t.look.at)));
-    if (!rows.length) return daysTo(localIso(new Date(t.look.at))) < 0 ? `<p class="small muted dp-same" role="status">Checked again just now. No big change since ${esc(since)}.</p>` : '';
+    if (!rows.length) return daysTo(localIso(new Date(t.look.at))) < 0 ? `<p class="small muted dp-same" role="status">${navigator.onLine === false ? `No signal, so this is what was saved on this device. No big change in it since ${esc(since)}.` : `Checked again just now. No big change since ${esc(since)}.`}</p>` : '';
     return `<section class="dp-changes" role="status"><h3>Changed since ${esc(since)}</h3><ul>${rows.map((r) => `<li class="dp-${r.tone}">${esc(r.text)}${r.btn ? ` ${r.btn}` : ''}</li>`).join('')}</ul>
       ${(t.swapped || moved.length) && floatSent() ? '<p><b>Your float plan was already opened to send. Send it again with the new stops.</b></p>' : ''}
       <button type="button" class="tp-btn tp-print" data-dp-seen>Got it</button></section>`;
@@ -709,7 +709,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   return {
     compute, fitFish, following, keepLook,
     /** What changed since the last look, for the bar on the map: [{ kind, tone, short }]. */
-    get news() { return sameTrip ? [...changes, ...getTrip().fish.filter((id) => day().spots[id]?.was).map((id) => ({ kind: 'spot', tone: 'info', short: `${name(id)} spot moved` }))] : []; },
+    get news() { return sameTrip ? [...changes.filter((c) => !day().spots[c.id]?.was), ...getTrip().fish.filter((id) => day().spots[id]?.was).map((id) => ({ kind: 'spot', tone: 'info', short: `${name(id)} spot moved` }))] : []; },
     /** A saved trip's weather against the last look at it: [{ tone, text, short }]. Spots and fish are looked at when it is opened. */
     async checkSaved(t) { await loadWeather(); const now = picture(t); return t.look?.key === now.key ? compareTrip(t.look, now, { name }) : []; },
  tapStop, dayHTML, boatHTML, click, change: changeEv, runHTML, shortRunHTML, wrongFor, inlet, fromName, limitNm,
