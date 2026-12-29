@@ -16,7 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft; SE best in 20-120 ft, found in 12-230 ft; SW best in 65-200 ft, found in 50-260 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B; [Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft; SE best in 20-120 ft, found in 12-230 ft; SW best in 65-200 ft, found in 50-260 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
 
 ### Water temperature
@@ -59,7 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Jul. MIAMI: Off Miami: reefs in 40-100 ft, day or night. Muttons and mangroves bite there too. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
+- Jul. MIAMI: Off Miami: reefs in 40-100 ft, day or night. Muttons and mangroves bite there too. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - SW: A Tampa Bay captain's boats now often catch them in as little as 60 or 70 ft, as well as farther out. ([Capt. Dylan Hubbard](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - The reef edge and the sand beside it, about 33-230 ft. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
 - A captain looks for boxy, uneven marks hanging in midwater on the sounder. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
@@ -68,27 +68,27 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Free-line in the chum slick. Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Rigs: Free-line in the chum slick. Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 - Tip, SE: Yellowtail: 15 lb braid, long 20 lb fluoro, 1/4 oz jig. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 
 ### Bait and lures
 
-- Bait: Ballyhoo strips 3/4 in wide, Shelled shrimp, Bonito or sardine strips, Glass minnows. Lures: 1/16-1/4 oz chartreuse or pink jig heads tipped with bait. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Bait: Ballyhoo strips 3/4 in wide, Shelled shrimp, Bonito or sardine strips, Glass minnows. Lures: 1/16-1/4 oz chartreuse or pink jig heads tipped with bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### How to fish it
 
-- SE: Off Boca: coarse chum, 20 lb fluorocarbon and a No. 4 hook. You need current. ([Florida](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
+- SE: Off Boca: coarse chum, 20 lb fluorocarbon and a No. 4 hook. You need current. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
 - Jun-Aug. BIGBEND: Middle Grounds, 80-100 ft: let a shrimp sink on a light jig head. A captain skips the chum there because of sharks. ([Capt. Clay Shidler](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - KEYS: Anchor up-current and chum a while first. Then let a bait drift back at the speed of the chum, with no more weight than the current needs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
 - Keep the chum steady, about a 7 lb box an hour, and let a bait drift back with it on 20 lb line. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
-- If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
-- If it's slow: KEYS: Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C; [Florida](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
-- If it's slow: SE: Give the chum 10 to 15 minutes to bring them up. If there is no current, fish for something else. ([Florida](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
+- If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- If it's slow: KEYS: Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
+- If it's slow: SE: Give the chum 10 to 15 minutes to bring them up. If there is no current, fish for something else. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, SE: Free-spool the bait at the same speed as the chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
 - Tip, KEYS: Feel line through your fingers; faster than current means a bite. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
-- Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
@@ -98,7 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- SE: They stack by size. The bigger ones are under the small ones, a Boca captain says. ([Florida](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
+- SE: They stack by size. The bigger ones are under the small ones, a Boca captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
 - KEYS: Go deeper: divers saw fish of 8.2 in on average in 60-100 ft, against 6.5 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SE: Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SW: Fish past 10 miles: kept ones averaged 12.4 inches to the fork there, against 11.2 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)

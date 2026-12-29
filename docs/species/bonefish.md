@@ -50,7 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Jun-Aug. MIAMI: Biscayne Bay in summer: small flats and strip banks where the tide moves well and the water is cooler. ([Salt](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
+- Jun-Aug. MIAMI: Biscayne Bay in summer: small flats and strip banks where the tide moves well and the water is cooler. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - In cold spells they shelter in the warmer water of canals. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 - Flats under about 6 ft deep (Bahamas study). (Lombardo 2020 B)
 
@@ -58,21 +58,21 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Bait and lures
 
-- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 - Tip, May. SE, KEYS: Shrimp for bonefish, silver-dollar crabs for permit. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 
 ### How to fish it
 
-- MIAMI: Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
-- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- MIAMI: Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
+- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
-- MIAMI: Biscayne Bay: a morning incoming tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Capt. Bob Branham](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
+- MIAMI: Biscayne Bay: a morning incoming tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Capt. Bob Branham](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - The rising tide, often in water less than a foot deep. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Bigger fish

@@ -55,16 +55,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### How to fish it
 
 - SE: Drift ledges in 300-750 ft with a two-hook rig. Most of the snapper take the upper hook, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
-- Shelf-edge drop-off, multi-hook rigs with squid. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Shelf-edge drop-off, multi-hook rigs with squid. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon
 

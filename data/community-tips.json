@@ -439,6 +439,71 @@
    "access": "ok",
    "terms_note": "robots.txt (https://www.tigerdroppings.com/robots.txt): Allow: / for *, only search/message/edit paths blocked; no AI-bot rules. ToS (https://www.tigerdroppings.com/site-matters/tigerdroppingscom-terms-of-service/13705482/) bars copying whole articles, silent on summarizing/bots.",
    "note": "Louisiana-based board (mostly LSU fans); Florida content is visiting anglers, mainly Panhandle. Tips paraphrased; no Jacksonville offshore threads found there."
+  },
+  {
+   "id": "marlin_magazine",
+   "name": "Marlin magazine",
+   "kind": "magazine",
+   "url": "https://www.marlinmag.com/",
+   "city": "statewide",
+   "region_ids": [
+    "PAN"
+   ],
+   "access": "ok",
+   "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
+   "note": "Used for Panhandle how-to, Dec 2026."
+  },
+  {
+   "id": "great_days",
+   "name": "Great Days Outdoors",
+   "kind": "magazine",
+   "url": "https://greatdaysoutdoors.com/",
+   "city": "panhandle",
+   "region_ids": [
+    "PAN"
+   ],
+   "access": "ok",
+   "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
+   "note": "Used for Panhandle how-to, Dec 2026."
+  },
+  {
+   "id": "scuba_diving",
+   "name": "Scuba Diving magazine",
+   "kind": "magazine",
+   "url": "https://www.scubadiving.com/",
+   "city": "statewide",
+   "region_ids": [
+    "PAN"
+   ],
+   "access": "ok",
+   "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
+   "note": "Used for Panhandle how-to, Dec 2026."
+  },
+  {
+   "id": "bluewater_outriggers",
+   "name": "BlueWater Outriggers (Port St. Joe tackle store)",
+   "kind": "store",
+   "url": "https://www.bluewateroutriggers.com/",
+   "city": "panhandle",
+   "region_ids": [
+    "PAN"
+   ],
+   "access": "ok",
+   "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
+   "note": "Used for Panhandle how-to, Dec 2026."
+  },
+  {
+   "id": "sport_fishing",
+   "name": "Sport Fishing magazine",
+   "kind": "magazine",
+   "url": "https://www.sportfishingmag.com/",
+   "city": "statewide",
+   "region_ids": [
+    "PAN"
+   ],
+   "access": "ok",
+   "terms_note": "Opened by the page reader on Dec 29, 2026 without a refusal. Terms page not read. Facts only, in our own words.",
+   "note": "Used for Panhandle how-to, Dec 2026."
   }
  ],
  "posters": [
@@ -1279,6 +1344,166 @@
    "identity_note": "Anonymous screen name on TigerDroppings.",
    "conflict_of_interest": null,
    "expert_id": null
+  },
+  {
+   "id": "fs_dave_lear",
+   "handle": "Dave Lear",
+   "name": "Dave Lear",
+   "kind": "writer",
+   "community_ids": [
+    "florida_sportsman"
+   ],
+   "city": "panhandle",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline on the article.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "fs_ed_mashburn",
+   "handle": "Ed Mashburn",
+   "name": "Ed Mashburn",
+   "kind": "writer",
+   "community_ids": [
+    "florida_sportsman"
+   ],
+   "city": "panhandle",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://www.floridasportsman.com/editorial/big-florida-panhandle-red-snapper/396072"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline on the article.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "fs_frank_sargeant",
+   "handle": "Frank Sargeant",
+   "name": "Frank Sargeant",
+   "kind": "writer",
+   "community_ids": [
+    "florida_sportsman"
+   ],
+   "city": "statewide",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline on the article.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "marlin_leland_stevens",
+   "handle": "Leland Stevens",
+   "name": "Leland Stevens",
+   "kind": "writer",
+   "community_ids": [
+    "marlin_magazine"
+   ],
+   "city": "unknown",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://www.marlinmag.com/destin-offshore-fishing/"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline on the article.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "gdo_david_thornton",
+   "handle": "David Thornton",
+   "name": "David Thornton",
+   "kind": "writer",
+   "community_ids": [
+    "great_days"
+   ],
+   "city": "outside_fl",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://greatdaysoutdoors.com/come-what-may/"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline on the article. Covers Alabama and Panhandle piers.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "scuba_becca_hurley",
+   "handle": "Becca Hurley",
+   "name": "Becca Hurley",
+   "kind": "writer",
+   "community_ids": [
+    "scuba_diving"
+   ],
+   "city": "unknown",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://www.scubadiving.com/lionfish-hunting-florida"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline on the article: a Destin lionfish trip.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "bwo_jeremiah_beasley",
+   "handle": "Jeremiah Beasley",
+   "name": "Jeremiah Beasley",
+   "kind": "store",
+   "community_ids": [
+    "bluewater_outriggers"
+   ],
+   "city": "panhandle",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://www.bluewateroutriggers.com/blogs/news/bluewater-outriggers-fishing-report-12-26-2026"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Signs the shop's weekly report.",
+   "conflict_of_interest": "sells tackle",
+   "expert_id": null
+  },
+  {
+   "id": "sfm_john_felsher",
+   "handle": "John N. Felsher",
+   "name": "John N. Felsher",
+   "kind": "writer",
+   "community_ids": [
+    "sport_fishing"
+   ],
+   "city": "unknown",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [
+    "https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline on the article.",
+   "conflict_of_interest": null,
+   "expert_id": null
   }
  ],
  "sources": [
@@ -1871,6 +2096,160 @@
    "date": "2015-07-26",
    "read": "full",
    "note": "Page 1 of 2 read."
+  },
+  {
+   "id": "src_pan_fs_lear",
+   "poster_ids": [
+    "fs_dave_lear"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "article",
+   "title": "Out of the Panhandle, Into the Fire",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121",
+   "publisher": "Florida Sportsman",
+   "date": "1998",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_marlin_destin",
+   "poster_ids": [
+    "marlin_leland_stevens"
+   ],
+   "community_id": "marlin_magazine",
+   "type": "article",
+   "title": "Destin Offshore Fishing",
+   "url": "https://www.marlinmag.com/destin-offshore-fishing/",
+   "publisher": "Marlin",
+   "date": "2015-01-07",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_fs_big_snapper",
+   "poster_ids": [
+    "fs_ed_mashburn"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "article",
+   "title": "Big Florida Panhandle Red Snapper",
+   "url": "https://www.floridasportsman.com/editorial/big-florida-panhandle-red-snapper/396072",
+   "publisher": "Florida Sportsman",
+   "date": "2012-03-27",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_scuba_lionfish",
+   "poster_ids": [
+    "scuba_becca_hurley"
+   ],
+   "community_id": "scuba_diving",
+   "type": "article",
+   "title": "Lionfish Hunting in Florida",
+   "url": "https://www.scubadiving.com/lionfish-hunting-florida",
+   "publisher": "Scuba Diving",
+   "date": "2019-08-06",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_fs_tarpon",
+   "poster_ids": [
+    "fs_frank_sargeant"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "article",
+   "title": "Best Baits, Lures and Tactics for Panhandle Tarpon",
+   "url": "https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910",
+   "publisher": "Florida Sportsman",
+   "date": "2024-10-22",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_fs_pier_pompano",
+   "poster_ids": [
+    "fs_frank_sargeant"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "article",
+   "title": "Pier Fishing for Pompano",
+   "url": "https://www.floridasportsman.com/editorial/pier-fishing-pompano/530292",
+   "publisher": "Florida Sportsman",
+   "date": "2025-08-13",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_fs_navarre",
+   "poster_ids": [
+    "fs_ed_mashburn"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "article",
+   "title": "Navarre Beach Fishing Pier",
+   "url": "https://www.floridasportsman.com/editorial/navarre-beach-fishing-pier/506215",
+   "publisher": "Florida Sportsman",
+   "date": "2024-09-16",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_gdo_may",
+   "poster_ids": [
+    "gdo_david_thornton"
+   ],
+   "community_id": "great_days",
+   "type": "article",
+   "title": "Come What May",
+   "url": "https://greatdaysoutdoors.com/come-what-may/",
+   "publisher": "Great Days Outdoors",
+   "date": "2017-05-01",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_bwo_dec26",
+   "poster_ids": [
+    "bwo_jeremiah_beasley"
+   ],
+   "community_id": "bluewater_outriggers",
+   "type": "store_report",
+   "title": "BlueWater Outriggers Fishing Report 12-26-2026",
+   "url": "https://www.bluewateroutriggers.com/blogs/news/bluewater-outriggers-fishing-report-12-26-2026",
+   "publisher": "Bluewater Outriggers",
+   "date": "2026-12-25",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_fs_kings",
+   "poster_ids": [
+    "fs_frank_sargeant"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "article",
+   "title": "How to Consistently Catch Monster King Mackerel",
+   "url": "https://www.floridasportsman.com/editorial/king-mackerel-fishing-tips/512547",
+   "publisher": "Florida Sportsman",
+   "date": "2024-12-16",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_pan_sfm_forgotten",
+   "poster_ids": [
+    "sfm_john_felsher"
+   ],
+   "community_id": "sport_fishing",
+   "type": "article",
+   "title": "Fishing Guide to Florida's Forgotten Coast",
+   "url": "https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/",
+   "publisher": "Sport Fishing",
+   "date": "2026-04-27",
+   "read": "full",
+   "note": "Read by page reader, Dec 29, 2026, and each tip checked a second time. Limits stated there were not copied."
   }
  ],
  "tips": [
@@ -6543,6 +6922,758 @@
     "contradicted_by": [],
     "catch_log": null
    }
+  },
+  {
+   "id": "fs_dave_lear_dst_floating_logs_and_pallets_mahi_or",
+   "poster_id": "fs_dave_lear",
+   "source_ids": [
+    "src_pan_fs_lear"
+   ],
+   "species": [
+    "wahoo",
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Floating logs and pallets: mahi or wahoo often wait below",
+   "claim": "Check every log, pallet, drum or other floating debris. It often holds baitfish, and then wahoo or mahi.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Debris matches the mahi card. Old article.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "matt_parramore_dst_mahi_off_panama_city_run_and"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "1998",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_dave_lear_dst_october_is_the_peak_month_for",
+   "poster_id": "fs_dave_lear",
+   "source_ids": [
+    "src_pan_fs_lear"
+   ],
+   "species": [
+    "blue_marlin",
+    "white_marlin",
+    "sailfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "category": "timing",
+   "summary": "October is the peak month for numbers of billfish near shore",
+   "claim": "After September 1, packs of white marlin, small (\"rat\") blue marlin and sailfish gather on schools of bait nearshore. October is the peak month for numbers. November can also be great, unless cold fronts come early.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "NOAA data also puts white marlin here into October.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "marlin_leland_stevens_dst_white_marlin_in_september_and_october"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "1998",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "marlin_leland_stevens_dst_white_marlin_in_september_and_october",
+   "poster_id": "marlin_leland_stevens",
+   "source_ids": [
+    "src_pan_marlin_destin"
+   ],
+   "species": [
+    "white_marlin",
+    "sailfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "timing",
+   "summary": "White marlin in September and October, sails near shore in late summer",
+   "claim": "September and October are white marlin season off Destin, with six to ten shots a day at them and plenty of blue marlin still around. Sailfish are often in nearshore water through late summer.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The app rates September high for both here.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "fs_dave_lear_dst_october_is_the_peak_month_for"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2015-01-07",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_ed_mashburn_dst_panama_city_beach_natural_bottom_to",
+   "poster_id": "fs_ed_mashburn",
+   "source_ids": [
+    "src_pan_fs_big_snapper"
+   ],
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Panama City Beach: natural bottom to the west, reefs to the east",
+   "claim": "Out of Panama City Beach, run west for natural bottom and east for mostly artificial reefs. Red snapper use both.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2012-03-27",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "scuba_becca_hurley_dst_lionfish_pole_spear_gloves_and_straight",
+   "poster_id": "scuba_becca_hurley",
+   "source_ids": [
+    "src_pan_scuba_lionfish"
+   ],
+   "species": [
+    "lionfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "safety",
+   "summary": "Lionfish: pole spear, gloves, and straight into the container",
+   "claim": "Lionfish move slowly and are taken with a pole spear. Their spines are venomous and cause pain and swelling, so always wear gloves, and put each fish in the containment tube right after you spear it.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2019-08-06",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_dst_panhandle_tarpon_anchor_outside_the_second",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_pan_fs_tarpon"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Panhandle tarpon: anchor outside the second bar and let them come",
+   "claim": "Most Panhandle tarpon are caught as they run just outside the second sandbar. Usually it works best to anchor and let them swim to you, because motoring up to moving fish often spooks them.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A Pensacola kayak guide also works the second bar.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "brandon_barton_dst_july_tarpon_from_a_kayak_second",
+     "mark_hotza_dst_beach_tarpon_get_away_from_people"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024-10-22",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_dst_pier_pompano_skip_the_end_fish",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_pan_fs_pier_pompano"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "NE",
+    "PAN"
+   ],
+   "where_note": "Piers from Jacksonville to Pensacola",
+   "months": [],
+   "category": "location",
+   "summary": "Pier pompano: skip the end, fish the bars and troughs, move at 20 min",
+   "claim": "Don't crowd the end of the pier. Fish the middle over the sandbars and the troughs between them, and try both. If nothing happens in 20 minutes, move to another section.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "blake_hunter_dst_august_pompano_a_beach_that_drops"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2025-08-13",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_dst_pier_pompano_jig_34_to_1",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_pan_fs_pier_pompano"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "NE",
+    "PAN"
+   ],
+   "where_note": "Piers from Jacksonville to Pensacola",
+   "months": [],
+   "category": "technique",
+   "summary": "Pier pompano jig: 3/4 to 1 oz, hop it hard and watch the fall",
+   "claim": "Drop a 3/4 to 1 oz jig to the bottom, hop it hard a foot or two, and follow it down with the rod tip, because nearly every bite comes on the fall. Add a small teaser fly and a half-inch strip of shrimp tail. Use a 2-ft leader of 15 to 20 lb fluorocarbon.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "15 lb braid or heavier",
+    "leader": "2 ft of 15-20 lb fluorocarbon",
+    "hook": null,
+    "weight": "3/4-1 oz jig",
+    "lure_or_bait": "yellow, pink, chartreuse or white jig, teaser fly, shrimp strip",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "adam_schroeder_dst_destin_pompano_38_oz_goofy_jig"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2025-08-13",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_dst_pompano_bait_rig_live_sand_fleas",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_pan_fs_pier_pompano"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "NE",
+    "PAN"
+   ],
+   "where_note": "Piers from Jacksonville to Pensacola",
+   "months": [],
+   "category": "rig",
+   "summary": "Pompano bait rig: live sand fleas, No. 1 or 2 circle, 2-4 oz sinker",
+   "claim": "For bait, use a No. 1 or 2 circle hook and a 2 to 4 oz pyramid or sputnik sinker. Live sand fleas are the top bait; shrimp, small crabs and clams work too. Look for rips where water runs out through the bars.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "#1 or #2 circle",
+    "weight": "2-4 oz pyramid or sputnik",
+    "lure_or_bait": "live sand fleas",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Sand fleas match other captains and the food web.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "justin_reed_surf_dst_march_pompano_spread_baits_from_the"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2025-08-13",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_ed_mashburn_dst_navarre_pier_big_fish_at_the",
+   "poster_id": "fs_ed_mashburn",
+   "source_ids": [
+    "src_pan_fs_navarre"
+   ],
+   "species": [
+    "king_mackerel",
+    "crevalle_jack",
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Navarre pier: big fish at the end, summer tarpon going east to west",
+   "claim": "The end of the Navarre pier is where to find big kings and jack crevalle, plus a good run of tarpon in summer. The tarpon pass from east to west, and a live bait or swim jig sometimes gets a bite.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live bait or swim jig",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024-09-16",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "gdo_david_thornton_dst_snobbling_from_the_pier_let_the",
+   "poster_id": "gdo_david_thornton",
+   "source_ids": [
+    "src_pan_gdo_may"
+   ],
+   "species": [
+    "king_mackerel",
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "technique",
+   "summary": "Snobbling from the pier: let the bait sink, then jerk it a few feet",
+   "claim": "To snobble a dead bait from a pier for kings, retrieve slowly, let it sink, then jerk it a few feet. Use a 15 to 20 lb class outfit with a 20 to 40 lb steel leader and a No. 4 or 2 treble. Hook a live bait in the tail so it swims away from the pier, or through the head or nose.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "15-20 lb class",
+    "leader": "20-40 lb steel",
+    "hook": "No. 4 or 2 treble",
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "pat_huggins_dst_pier_king_outfit_spinner_that_holds"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2017-05-01",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "bwo_jeremiah_beasley_dst_late_december_trout_and_reds_in",
+   "poster_id": "bwo_jeremiah_beasley",
+   "source_ids": [
+    "src_pan_bwo_dec26"
+   ],
+   "species": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "location",
+   "summary": "Late December: trout and reds in the deeper Intracoastal channels",
+   "claim": "In late December the deeper channels of the Intracoastal around Port St. Joe and Mexico Beach were loaded with trout and redfish, ready to hit a paddle tail. Trout in the Mexico Beach canal ran smaller.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "paddle tail",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2026-12-25",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_dst_boat_king_rig_no_4_to",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_pan_fs_kings"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [],
+   "where_note": "Statewide article that also names Panhandle spots",
+   "months": [],
+   "category": "rig",
+   "summary": "Boat king rig: No. 4 to 6 dark wire with a treble 6 to 8 in back",
+   "claim": "Big-king stinger rig: No. 4 to No. 6 dark wire, with 12 to 18 in running up to the swivel. A size 4 to 6, 4X-strong treble hangs about 6 to 8 in back on a second piece of wire. Tough swimmers like hardtails are good baits.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "12-18 in of No. 4-6 dark wire",
+    "hook": "stinger treble size 4-6, 4X strong",
+    "weight": null,
+    "lure_or_bait": "live hardtails",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024-12-16",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_dst_tournament_kings_15_to_25_lb",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_pan_fs_kings"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [],
+   "where_note": "Statewide article that also names Panhandle spots",
+   "months": [],
+   "category": "tackle",
+   "summary": "Tournament kings: 15 to 25 lb line and only about 3 lb of drag",
+   "claim": "Tournament king crews mostly use 15 to 25 lb mono or fluorocarbon, a rod with a slow tip, and very light drag, often only about 3 lb. For a weekend angler, 20 lb braid is a fair compromise.",
+   "quote": null,
+   "gear": {
+    "rod": "medium power, slow tip",
+    "reel": null,
+    "main_line": "15-25 lb mono or fluorocarbon; 20 lb braid",
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "about 3 lb of drag"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "pat_huggins_dst_pier_king_outfit_spinner_that_holds"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024-12-16",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "fs_frank_sargeant_dst_kings_slow_troll_live_bait_along",
+   "poster_id": "fs_frank_sargeant",
+   "source_ids": [
+    "src_pan_fs_kings"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [],
+   "where_note": "Statewide article that also names Panhandle spots",
+   "months": [],
+   "category": "location",
+   "summary": "Kings: slow-troll live bait along the color line outside a pass",
+   "claim": "On an outgoing tide, fish the rip or color line that forms outside the pass. Big kings mostly take large live baits, drifted or slow-trolled at about walking speed, from the prop wash to 200 ft back. For small school kings, pull a Drone spoon at 4 to 6 knots behind a No. 2 planer.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "large live bait; Drone spoon for school kings",
+    "other": "No. 2 planer for school kings"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique or gear the scoring does not cover.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2024-12-16",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
+  },
+  {
+   "id": "sfm_john_felsher_dst_tripletail_around_apalachicola_bay_check_buoys",
+   "poster_id": "sfm_john_felsher",
+   "source_ids": [
+    "src_pan_sfm_forgotten"
+   ],
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Apalachicola Bay",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "category": "technique",
+   "summary": "Tripletail around Apalachicola Bay: check buoys and trap floats, April to October",
+   "claim": "Around Apalachicola Bay, tripletail show up around April and leave by late October. Look around buoys, bridge pilings and crab trap floats, then come in quietly from upwind. Throw shrimp or squid past the float and pull it back to it.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "shrimp, squid, crab or soft plastic",
+    "other": "popping cork"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The app has tripletail here April to October.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "report_date": "2026-04-27",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null
   }
  ]
 }

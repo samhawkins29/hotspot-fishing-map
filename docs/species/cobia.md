@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Most Florida tag signals came at 68-86°F. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
 - They leave shallow water in fall when it drops below 68°F. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+- Apr. PAN: 67-69°F in late April was the peak for one Destin crew. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - The app: surface water best at 68-84.2 °F, found at 64.4-90.5 °F. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A; Jensen 2020 A; [Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
 
 ### Breaks, color and drop-offs
@@ -77,17 +78,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Jan-Mar. SE: Calm days: run the beach in 15-30 ft and look for rays with cobia behind them. In March, check nearshore reefs and wrecks too. ([Capt. Mike Holliday](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) B; [Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Salt](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) C; [Florida](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C)
+- Jan-Mar. SE: Calm days: run the beach in 15-30 ft and look for rays with cobia behind them. In March, check nearshore reefs and wrecks too. ([Capt. Mike Holliday](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) B; [Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C)
 - Captains look for manta rays and check each one for cobia. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-sight-fishing-cobia-on-manta-rays-ft-chew-on-this/) A; [Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) A)
 - Wrecks too: a captain watches the surface over them at slack tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tagged fish off Texas stayed near the surface in summer and spent less and less time there toward winter. ([Streich 2026](https://consensus.app/papers/details/w:0dd8261f-6903-4c9d-997d-d8e4fcc4712c/) A)
-- Mar-Apr. PAN: Small groups near the surface. Sun, a southeast wind and an east current help you see them. ([Sport](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Mar-Apr. PAN: Small groups near the surface. Sun, a southeast wind and an east current help you see them. ([Sport Fishing](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Mar-Apr. PAN: From just off the sandbar in 8 ft to half a mile out in 50-60 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Bucktail jig, Live eel on a circle hook, Fish-finder (Carolina) rig. Rods: Heavy spinning, Heavy bottom conventional, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Rigs: Bucktail jig, Live eel on a circle hook, Fish-finder (Carolina) rig. Rods: Heavy spinning, Heavy bottom conventional, Fly rod (optional). ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - Tip, Mar. ECF: 7 ft medium rod, 40 lb braid, 50 lb leader, 8/0 circle; lead the fish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
 - Tip, ECF: Live menhaden, croaker or mullet on a 6/0 circle. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
 - Tip: Cobia: 30-50 lb braid with 40-50 lb fluorocarbon. ([Dave Ferrell](https://www.youtube.com/watch?v=Ymr9zKOhmhA) C)
@@ -96,34 +98,38 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- Bait: Live eels (Panhandle), Live pinfish, menhaden, crabs, Dead bait in the chum when anchored. Lures: 2-4 oz bucktail jigs, Plastic eels. ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Bait: Live eels (Panhandle), Live pinfish, menhaden, crabs, Dead bait in the chum when anchored. Lures: 2-4 oz bucktail jigs, Plastic eels. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
 - Tip: Bring more than one cobia bait: mullet, eel and crab. ([Dave Ferrell](https://www.youtube.com/watch?v=Ymr9zKOhmhA) C)
 - Tip, Mar. ECF: Bucktail with a whole squid; live bunker or pinfish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) C)
-- Tip: No live well? Keep small baits and crabs in a bucket. ([Josh Jorgensen](https://www.tomrowlandpodcast.com/episodes/tom-rowland-podcast-blacktiph) C)
+- Tip, PAN: Live eel hooks about 9 of 10 cobia; 2-4 oz bucktails to cast. ([Corky Decker](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Tip, Mar-May. PAN: Cobia: cast a live eel or a 2 to 3 oz jig in front of the fish. ([Capt. Don Dineen](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Tip, PAN: Carry several live baits for picky cobia, not only eels. ([Capt. Pat Dineen](https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038) C)
 
 ### How to fish it
 
-- SE: Keep your eye on the ray, not the hooked fish, so you can find the rest. Live pinfish, crab, shrimp or a whole squid all work. ([Salt](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) C)
+- SE: Keep your eye on the ray, not the hooked fish, so you can find the rest. Live pinfish, crab, shrimp or a whole squid all work. ([Salt Water Sportsman](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) C)
 - BIGBEND: Anchor 50-75 ft up-current of a reef, chum, and let a live pinfish swim back with no weight, on 3-4 ft of 80 lb leader. ([Capt. Don Chancey](https://www.sportfishingmag.com/?p=45285) B)
 - Mar-May. ECF: Sight-cast. When a ray carries cobia, cast 10 to 20 yards ahead, across its nose, not over it. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
 - Mar-Apr. ECF: Bucktail jig with a soft-plastic eel, worked fast, or live croaker, pogy, mullet or crab. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C; [Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) A)
 - Nov. NE: Drop a jigging spoon on offshore wrecks in November. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Nov. KEYS: On Gulf wrecks, anchor up-current and chum back to the wreck. Live or dead bait both work. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Nov-Dec. SW: Keep a jig or a live bait rigged and ready from November: they show up nearshore. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
-- Mar-May. PAN: Cast a live eel or a 2-3 oz jig in front of the fish. Two feet of 60-80 lb leader. ([Sport](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
-- If it's slow: NE, ECF, SE: Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower. ([Salt](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
-- If it's slow: BIGBEND: A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down. ([Florida 2025](https://www.floridasportsman.com/editorial/cobia-fishing-tactics/521152) C)
+- Mar-May. PAN: Cast a live eel or a 2-3 oz jig in front of the fish. Two feet of 60-80 lb leader. ([Sport Fishing](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Mar-May. PAN: A live eel first, two Destin-area anglers say. Carry a live pinfish or mullet too, for fish that turn it down. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C; [Game & Fish](https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038) C)
+- If it's slow: NE, ECF, SE: Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower. ([Salt Water Sportsman](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
+- If it's slow: BIGBEND: A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down. ([Florida Sportsman](https://www.floridasportsman.com/editorial/cobia-fishing-tactics/521152) C)
+- If it's slow: PAN: Won't take the eel? Show it a live pinfish or mullet. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038) C)
 - Tip, Oct-Nov. ECF: Pitch baits to cobia riding on rays. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) A)
 - Tip, Mar-May. ECF: When the ray sounds, drop a bucktail, count five, sweep. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
 - Tip, Mar-Apr. ECF: Cast 10 ft to the side of a ray or turtle, never over it. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
-- Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting. Summer: anchor up-current of a wreck, chum and free-line live bait. Have a big net or gaff ready; cobia go crazy at the boat. ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting. Summer: anchor up-current of a wreck, chum and free-line live bait. Have a big net or gaff ready; cobia go crazy at the boat. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 
 ### Best light, tide and moon
 
 - Mar. ECF: Sunny days, so you can see into the water, from as high up as you can get. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
 - Nov-Feb. KEYS: Around slack tide in the middle of the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-- Mar-Apr. PAN: The beach run: about March 15 to April 15, half a mile to three miles out, moving west. (2013 article). ([Sport](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Mar-Apr. PAN: The beach run: about March 15 to April 15, half a mile to three miles out, moving west. (2013 article). ([Sport Fishing](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
 
 ### Bigger fish
 
