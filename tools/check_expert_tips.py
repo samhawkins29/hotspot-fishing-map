@@ -20,7 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIPS = os.path.join(ROOT, "data", "expert-tips.json")
 RULES = os.path.join(ROOT, "data", "hotspot-rules.json")
-REGIONS = {"NE", "ECF", "SE", "KEYS", "SW", "BIGBEND", "PAN"}
+REGIONS = {"NE", "ECF", "SE", "KEYS", "SW", "BIGBEND", "PAN", "AL", "MS", "LA", "TX"}  # the last four: states the map does not cover yet, so the app hides them
 LIMIT_WORDS = re.compile(r"\b(bag limit|size limit|slot limit|per person per day|minimum size|inches? (fork|total) length)\b", re.I)
 OLD_YEARS = 5
 
