@@ -54,7 +54,7 @@ Project files are the project's shared folder, outside this repo.
 | Nearshore (coastal pelagic) | [Banded rudderfish](banded_rudderfish.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Bar jack](bar_jack.md) | low | limited |  |  |  |
 | Nearshore (coastal pelagic) | [Blacktip shark](blacktip_shark.md) | medium | strong |  |  |  |
-| Nearshore (coastal pelagic) | [Blue runner](blue_runner.md) | low | weak |  |  | #201 |
+| Nearshore (coastal pelagic) | [Blue runner](blue_runner.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes |  |
 | Nearshore (coastal pelagic) | [Bull shark](bull_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Cero](cero.md) | low | weak |  | yes |  |
@@ -76,7 +76,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Atlantic spadefish](atlantic_spadefish.md) | low | weak |  |  |  |
 | Reef / bottom | [Bank sea bass](bank_sea_bass.md) | low | limited |  |  |  |
 | Reef / bottom | [Black grouper](black_grouper.md) | medium | weak |  |  | #33 |
-| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  | #gaps-2026-12-21 |
+| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  |  |
 | Reef / bottom | [Blackfin snapper](blackfin_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Blueline tilefish](blueline_tilefish.md) | medium | weak |  |  |  |
 | Reef / bottom | [Bluestriped grunt](bluestriped_grunt.md) | low | moderate |  |  |  |
@@ -92,7 +92,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  | #197 |
 | Reef / bottom | [Jolthead porgy](jolthead_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Knobbed porgy](knobbed_porgy.md) | low | limited |  |  |  |
-| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #201, #75 |
+| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #75 |
 | Reef / bottom | [Lionfish (invasive)](lionfish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Queen snapper](queen_snapper.md) | low | weak |  |  |  |
@@ -115,7 +115,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Whitebone porgy](whitebone_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Yellowedge grouper](yellowedge_grouper.md) | low | weak |  |  |  |
 | Reef / bottom | [Yellowfin grouper](yellowfin_grouper.md) | low | weak |  |  |  |
-| Reef / bottom | [Yellowtail snapper](yellowtail_snapper.md) | medium | weak |  |  | #gaps-2026-12-21 |
+| Reef / bottom | [Yellowtail snapper](yellowtail_snapper.md) | medium | weak |  |  |  |
 | Inshore and flats | [Atlantic croaker](atlantic_croaker.md) | low | weak |  |  |  |
 | Inshore and flats | [Black drum](black_drum.md) | medium | moderate | yes |  |  |
 | Inshore and flats | [Bonefish](bonefish.md) | low | weak | yes |  |  |
@@ -129,7 +129,7 @@ Project files are the project's shared folder, outside this repo.
 | Inshore and flats | [Ladyfish](ladyfish.md) | low | weak | yes |  |  |
 | Inshore and flats | [Northern kingfish](northern_kingfish.md) | low | weak |  |  |  |
 | Inshore and flats | [Permit](permit.md) | medium | moderate | yes |  | #33 |
-| Inshore and flats | [Pigfish](pigfish.md) | low | moderate |  |  | #201 |
+| Inshore and flats | [Pigfish](pigfish.md) | low | moderate |  |  |  |
 | Inshore and flats | [Pinfish](pinfish.md) | medium | moderate |  |  |  |
 | Inshore and flats | [Red drum (redfish)](red_drum.md) | medium | moderate | yes |  | #33 |
 | Inshore and flats | [Sand seatrout (white trout)](sand_seatrout.md) | low | weak |  |  |  |
