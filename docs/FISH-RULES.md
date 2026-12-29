@@ -36,6 +36,11 @@ python3 tools/fetch_fish_rules.py --out data/fish-rules.json --report /tmp/repor
 python3 tools/fetch_fish_rules.py --out data/fish-rules.json --report /tmp/report.md --cache /tmp/frcache --offline   # re-parse cached pages
 ```
 
+- **Shared federal limits** (`FEDERAL_BAG` in `tools/fishrules_map.py`, read by hand 2026-12-29) are the ones FWC's pages leave out: 20 other reef fish in Gulf federal water, 20 triggerfish, grunts, porgies and jacks (10 of any one) on the
+  Atlantic side, and **1 scamp or yellowmouth grouper** in Atlantic federal water since July 6, 2026 (NOAA bulletin FB26-031), where FWC's page still says 3. Shown on the fish card and counted in Your box ([DAY-PLAN.md](DAY-PLAN.md)). Read
+  them again when the job reports a change to 50 CFR part 622.
+- **Gulf red snapper** counts as open when FWC's private boat season is open. NOAA's table row is about charter boats.
+
 ## What it reads
 
 | Source | What we take | Allowed? |
