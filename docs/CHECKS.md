@@ -66,6 +66,7 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | `dev/tackle-check.mjs` | Trip prep tackle knowledge base and rundowns. |
 | `dev/rig-art-check.mjs` | Rig drawings: every part explained, matched sizes, parts in order. |
 | `dev/rig-premium-check.mjs` | Premium version of every rig: brands make the size, matched ratings, titanium knots, wording. |
+| `dev/boathelp-check.mjs` | Tools > Boat trouble: every step has a source, gas and battery warnings in place, notes fit the boat picked, an old position says it is old. |
 | `dev/guides-check.mjs` | Plan > Guides (sources, rig ids, no typed limits, every inlet has a port in the bait list). |
 
 ## Rules and seasons
