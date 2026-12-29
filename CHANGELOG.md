@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Boat trouble: step-by-step help when the engine or boat quits (pending merge)
+### Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192), pending merge)
 
 - **What:** a new row under Man overboard, **Tools > Boat trouble**. Pick what is wrong (fire, taking on water, won't crank, quits, too hot, oil alarm, no steering, screens dead and more) and it shows one check at a time. The red bar on top says when to
   call first and what to say on VHF 16, with your position filled in. Pick your boat and engine and the steps say where things are on it: Cobia 320 CC in detail, notes for four more boat brands and five engine brands. Also a **kit to keep aboard**
