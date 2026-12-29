@@ -3,6 +3,8 @@
 // (tools/fetch_fish_rules.py). Rules are shown in FWC's / NOAA's own words, always with the reminder to
 // confirm in the FWC Fish Rules app or with FWC/NOAA, because a copy can be wrong or out of date.
 
+import { STATES, gulf, loadStates, onStates, stateFiles } from './staterules.js';
+
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const STALE_DAYS = 3; // after this, never say "open": a quota or an emergency rule may have closed it since
 
@@ -70,7 +72,9 @@ function appLinks() {
     + `<a href="${esc(a.ios)}" target="_blank" rel="noopener">iPhone</a>`;
 }
 
-export function disclaimerHTML() {
+export function disclaimerHTML(water = null) {
+  const g = water && gulf(null, water);
+  if (g) return stateDisclaimer(g);
   const age = ageDays();
   const when = data ? `Checked ${esc(niceDate(data.checked_date))}${age > 0 && age < Infinity ? ` (${age} day${age === 1 ? '' : 's'} ago)` : ''}. ` : '';
   return `<p class="fr-disc">${when}Copied automatically from FWC and NOAA once a day, so it can be wrong, out of date or miss an emergency change. `
@@ -127,6 +131,7 @@ function sameRules(places) {
 
 function placeHTML(p, showLabel, label = p.label) {
   let h = '';
+  p = { ...p, season: (p.season || []).filter((x) => !/^season applies to:$/i.test(x)) }; // the list after it isn't on FWC's page as text
   if (showLabel && label) h += `<div class="fr-place">${esc(label)}</div>`;
   h += sizeLines(p.size) + lines('Bag', p.bag) + lines('Season', p.season);
   return h;
@@ -165,6 +170,7 @@ function look(id, water, iso) {
 // for a few days, or a fish the rules file doesn't list). A date that is closed by the calendar stays closed however old the file is.
 // Used for the short "Closed to keeping now" labels on the fish list and the Top spots card.
 export function closedNow(id, water, iso = today()) {
+  if (gulf(id, water)) { const k = keepAt(id, water, false, iso); return k === 'closed' ? true : k === 'open' ? false : null; }
   const l = look(id, water, iso);
   if (!l) return null;
   if (l.state === 'closed' || l.federal === 'closed' || l.fedShut) return true;
@@ -180,6 +186,10 @@ const PRIVATE = /^private anglers follow the state/;
  * federal waters comes home through state waters.
  */
 export function keepAt(id, water, inState, iso = today()) {
+  const g = gulf(id, water);
+  return g ? keepOff(id, g, inState, iso) : keepFL(id, water, inState, iso);
+}
+function keepFL(id, water, inState, iso) {
   const l = look(id, water, iso);
   if (!l) return null;
   if (l.state === 'closed' || (!inState && (l.federal === 'closed' || l.fedShut || l.noaaShut))) return 'closed';
@@ -194,6 +204,7 @@ export function keepAt(id, water, inState, iso = today()) {
 // Today's open/closed in one word, using the same badges as rulesBlock: 'open', 'closed', 'mixed'
 // (state and federal waters differ, or one is unknown), 'varies' (FWC's regions differ) or null when stale or unknown.
 export function rulesStatus(id, water) {
+  if (gulf(id, water)) { const k = keepAt(id, water, false); return k === 'unset' ? 'closed' : k; }
   const l = look(id, water, today());
   if (!l) return null;
   const st = [l.state, l.fedShut || (l.noaa[0] && on(l.noaa[0], 'status', today()) === 'closed') ? 'closed' : l.federal];
@@ -207,6 +218,7 @@ export function rulesStatus(id, water) {
 /** Today's answer as a small label: open, closed, or read the terms first ('' when unknown). onlyStop: '' when it is simply open. */
 export function rulesChip(id, water, { onlyStop = false } = {}) {
   const st = rulesStatus(id, water);
+  if (st === 'check') return `<span class="hs-closed" data-fr-chip="${esc(JSON.stringify({ id, water: pointOf(water) }))}">${esc(checkLabel(id, water))}</span>`;
   if (st === 'closed') return '<span class="hs-closed">Closed now: release only</span>';
   if (st === 'varies') return '<span class="hs-closed">Depends on the area: read the rules</span>';
   if (st === 'mixed') return '<span class="hs-closed">State and federal waters differ</span>';
@@ -220,6 +232,7 @@ export const CHECK_LABEL = 'Special terms: read them first';
  * until: the last day of the season published so far. Null when it is closed that day, because then there is nothing to declare.
  */
 export function termsFor(id, water, iso = today()) {
+  if (gulf(id, water)) return null;
   const l = look(id, water, iso);
   if (!l?.terms || l.state !== 'open') return null;
   const p = l.main.find((x) => x.terms), end = (p.ahead || []).find((a) => a.from > iso && a.state && a.state !== 'open');
@@ -231,7 +244,7 @@ export function termsLinks(t, { only = false } = {}) {
 }
 
 /** Is this fish open by a season that is only for private boats (Gulf red snapper)? Charter boats have their own. */
-export const privateOpen = (id, water, iso = today()) => !!look(id, water, iso)?.noaa.some((x) => PRIVATE.test(x.status_why || '')) && keepAt(id, water, false, iso) === 'open';
+export const privateOpen = (id, water, iso = today()) => !gulf(id, water) && !!look(id, water, iso)?.noaa.some((x) => PRIVATE.test(x.status_why || '')) && keepAt(id, water, false, iso) === 'open';
 
 /**
  * The words that say how many of a fish may be kept at a spot, for adding up a crew's box (js/box-limits.js): FWC's bag lines, the federal
@@ -239,6 +252,10 @@ export const privateOpen = (id, water, iso = today()) => !!look(id, water, iso)?
  * stale: this fish was not re-checked for a few days. season: FWC gives a season here that the daily job could not read.
  */
 export function bagWords(id, water, iso = today()) {
+  const g = gulf(id, water);
+  // out in federal water and home to Florida, it is Florida's and NOAA's limits; a state's own water isn't added up yet
+  if (g && floridaOnly(g)) water = FL_HOME;
+  else if (g) return { unread: `we don't add up ${nameOf([g.land, g.st, g.near].find((x) => x && x !== 'FL'))}'s limits yet` };
   const l = look(id, water, iso);
   if (!l) return null;
   const { rec, main, coast } = l, fed = fedBlocks(rec, coast);
@@ -267,6 +284,8 @@ function nextChange(p) {
 // The rules block folded under one line that still says open or closed today (fish tap cards).
 // The confirm-with-FWC line stays outside, on the card.
 export function rulesFold(id, water) {
+  const g = gulf(id, water);
+  if (g) return stateFold(id, water, g);
   const body = rulesBlock(id, water);
   if (!body) return '';
   // something to do before you go (declare the trip) stays in view, with its link
@@ -276,6 +295,8 @@ export function rulesFold(id, water) {
 
 // HTML block for a species card. water = app region id (NE, ECF, SE, KEYS, SW, BIGBEND, PAN), a point { region, lon, lat } or null.
 export function rulesBlock(id, water) {
+  const g = gulf(id, water);
+  if (g) return stateBlock(id, water, g);
   if (!data) return '';
   const rec = data.species?.[id];
   if (!rec) return `<div class="fr">${disclaimerHTML()}</div>`;
@@ -343,4 +364,170 @@ export function rulesNotices() {
   if (!data) return [];
   return [...(data.notices?.fwc_executive_orders || []).slice(0, 4).map((e) => ({ ...e, t: `FWC ${e.id}: ${e.title}` })),
     ...(data.notices?.noaa_bulletins || []).slice(0, 4).map((b) => ({ ...b, t: `NOAA ${b.date}: ${b.title}` }))];
+}
+
+// ---------------------------------------------------------------------------
+// Off Alabama, Mississippi, Louisiana and Texas (js/staterules.js). Which rules count for a spot there:
+//   in a state's water    that state's, and the state you go home to when it is another one
+//   in federal water      NOAA's, and the state you go home to (the state it is off, when nothing near is picked)
+// Never "open" on a guess: no file yet, words that changed, a state read by hand or a fish the state doesn't list all say "check".
+// ---------------------------------------------------------------------------
+const FL_HOME = { region: 'PAN', lon: -87.3, lat: 30.2 }; // home through Pensacola's water
+const ORDER = ['closed', 'unset', 'check', 'open'];
+const worst = (a) => ORDER.find((x) => a.includes(x)) || 'check';
+const pointOf = (w) => (w && typeof w === 'object' ? { region: w.region, lon: w.lon, lat: w.lat } : w);
+const floridaOnly = (g) => g.land === 'FL' && g.water === 'federal' && !g.near;
+const nameOf = (st) => (st === 'FL' ? 'Florida' : STATES[st].name);
+const book = (st) => stateFiles().rules?.states?.[st] || null;
+/** The states whose rules count at this spot, the one you are off first. */
+function counts(g, inState) {
+  const water = g.water || (inState ? 'state' : 'line'), land = g.land || g.st;
+  return [...new Set([...(water === 'federal' ? [] : [g.st]), ...(g.near ? [g.near] : []), land])];
+}
+const inWindow = ([from, to], iso) => {
+  if (from.length > 5) return iso >= from && (!to || iso <= to);
+  const d = iso.slice(5);
+  return from <= to ? d >= from && d <= to : d >= from || d <= to;
+};
+const noaaGulf = (id) => data?.species?.[id]?.federal?.gulf || [];
+/** What NOAA's table says about private boats in Gulf federal water: 'open' | 'closed' | 'unset' | 'check'. */
+function noaaSays(id, iso) {
+  if (id === 'red_drum' || id === 'goliath_grouper') return 'closed'; // 50 CFR 622.92: none from federal water
+  const rows = noaaGulf(id).filter((n) => !PRIVATE.test(n.status_why || ''));
+  const st = rows.map((n) => on(n, 'status', iso));
+  if (st.includes('closed')) return 'closed';
+  if (st.includes('unset')) return 'unset';
+  if (rulesStale() || st.some((x) => x !== 'open') || /closes when|prohibited/i.test(data?.species?.[id]?.hms?.bag || '')) return 'check';
+  return 'open';
+}
+const daysOld = (iso) => Math.floor((Date.now() - new Date(`${iso}T00:00`)) / 86400000);
+/** One state's answer for a fish on a date: { is: 'open' | 'closed' | 'unset' | 'check', why }. */
+function stateSays(st, id, iso, federal) {
+  const b = book(st), r = b?.species?.[id];
+  if (!b) return { is: 'check', why: 'wait' };
+  if (!r) return { is: 'check', why: 'unlisted' };
+  if (r.changed) return { is: 'check', why: 'changed' };
+  if ((r.closed || []).some((w) => inWindow(w, iso)) || (federal && r.fed?.closed || []).some((w) => inWindow(w, iso))) return { is: 'closed' };
+  if (r.follows) { const n = noaaSays(id, iso); if (n !== 'open') return { is: n, why: 'noaa' }; }
+  if (b.by_hand) return { is: 'check', why: 'hand' };
+  if (r.sure === false) return { is: 'check', why: 'sure' };
+  return daysOld(r.checked) > STALE_DAYS ? { is: 'check', why: 'stale' } : { is: 'open' };
+}
+function keepOff(id, g, inState, iso) {
+  const out = g.water ? g.water !== 'state' : !inState, a = [];
+  for (const st of counts(g, inState)) a.push(st === 'FL' ? keepFL(id, g.st === 'FL' ? g.at : FL_HOME, !out, iso) || 'check' : stateSays(st, id, iso, out).is);
+  if (out && g.st !== 'FL') a.push(noaaSays(id, iso));
+  // carrying it home past a state that may not allow it on board: read that first
+  if (g.land && carryOf(id, g, iso).length) a.push('check');
+  return worst(a);
+}
+/** The states on the way home that limit having this fish on board: [{ st, t, u }]. Only while that state isn't simply open. */
+const carryOf = (id, g, iso = today()) => g.pass.filter((s) => s === 'TX' || stateSays(s, id, iso, false).is !== 'open')
+  .flatMap((s) => (book(s)?.carry || []).filter((c) => c.fish.includes(id)).map((c) => ({ st: s, ...c })));
+
+/** Why it says "check", in a few words. */
+export function checkLabel(id, water) {
+  const g = gulf(id, water);
+  if (!g) return CHECK_LABEL;
+  const by = g.land ? carryOf(id, g).filter((c) => c.st !== g.land) : [];
+  if (by.length) return `Read ${by.map((c) => `${STATES[c.st].name}'s`).join(' and ')} rule first`;
+  const st = counts(g, false).filter((s) => s !== 'FL').find((s) => stateSays(s, id, today(), false).is === 'check');
+  if (!st) return CHECK_LABEL;
+  const why = stateSays(st, id, today(), false).why, name = STATES[st].name;
+  return why === 'unlisted' ? `No ${name} limit found: ask first` : why === 'changed' ? `${name} changed its page: read it first` : why === 'noaa' || why === 'sure' ? 'Season not clear: ask first' : `Check with ${name} first`;
+}
+/** Who to ask about a spot, for "Check ..." lines outside the rules box. */
+export function askWho(water) {
+  const g = gulf(null, water);
+  return g ? [...new Set([g.st, g.land || g.st, g.near || g.st])].map((s) => (s === 'FL' ? 'FWC' : STATES[s].agency)).join(' and ') : 'the FWC Fish Rules app';
+}
+
+const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+function stateDisclaimer(g) {
+  const who = [...new Set([g.st, g.land || g.st, g.near || g.st])], lines2 = who.map((s) => {
+    if (s === 'FL') return 'MyFWC.com';
+    const b = book(s);
+    return `${link(STATES[s].link, STATES[s].agency)}${b?.phone ? ` (${esc(b.phone)})` : ''}`;
+  });
+  const when = who.map(book).filter(Boolean).map((b) => (b.by_hand ? `${esc(b.name)}'s rules were copied by AI on ${esc(niceDate(b.checked))}. They are not re-checked, because its site does not let our daily check in. ` : `${esc(b.name)} checked ${esc(niceDate(b.checked))}. `)).join('');
+  return `<p class="fr-disc">${when}Our copy can be wrong, out of date or miss an emergency change. <strong>Always confirm with ${lines2.join(' and ')}, and NOAA for federal water, before you keep a fish.</strong> ${appLinks()}</p>`;
+}
+
+const waitAttr = (id, water, kind) => `data-fr-wait="${esc(JSON.stringify({ id, water: pointOf(water), kind }))}"`;
+function waiting(id, water, g, kind) {
+  const n = STATES[g.st] || STATES[g.land] || STATES[g.near], bad = stateFiles().failed;
+  if (!bad) loadStates();
+  return `<div class="fr" ${waitAttr(id, water, kind)}><div class="fr-head">Rules off ${esc(n.name)}</div><p class="hs-warn">${bad ? `${esc(n.name)}'s rules are not on this device.` : `Loading ${esc(n.name)}'s rules.`} ${g.st === 'FL' ? 'They count here too.' : "Florida's rules do not apply here."} Check with ${link(n.link, n.agency)} before you keep a fish.</p></div>`;
+}
+// Cards drawn before the files came: fill them in where they stand
+onStates(() => {
+  if (typeof document === 'undefined') return;
+  for (const el of document.querySelectorAll('[data-fr-wait]')) {
+    const w = JSON.parse(el.dataset.frWait), html = w.kind === 'fold' ? rulesFold(w.id, w.water) : rulesBlock(w.id, w.water);
+    el.outerHTML = html;
+  }
+  for (const el of document.querySelectorAll('[data-fr-chip]')) { const w = JSON.parse(el.dataset.frChip); el.outerHTML = rulesChip(w.id, w.water); }
+  document.dispatchEvent(new CustomEvent('staterules'));
+});
+
+function stateRow(st, id, r) {
+  const n = STATES[st].name;
+  if (!r) return `<p class="hs-small">${esc(book(st).unlisted || `${n}'s page gives no limit for this fish. That is not the same as no limit, so ask ${STATES[st].agency} first.`)}</p>`;
+  if (r.changed) return `<p class="hs-warn">${esc(n)} changed this part of its page, so we took our copy down${r.now ? `. It now reads: "${esc(r.now)}"` : '.'} ${link(r.url, 'Read it there')} first.</p>`;
+  const season = r.season || (r.follows ? `${n}'s water opens and closes with federal water` : '');
+  return sizeLines([r.size]) + lines('Bag', [r.bag]) + lines('Season', [season]) + (r.note ? `<p class="hs-small">${esc(r.note)}</p>` : '');
+}
+function noaaRow(id, st) {
+  const f = stateFiles().rules.federal?.[id], hms = data?.species?.[id]?.hms, fed = book(st)?.species?.[id]?.fed;
+  let h = fed ? sizeLines([fed.size]) + lines('Bag', [fed.bag]) + lines('Season', [fed.season]) : f ? sizeLines([f.size]) + lines('Bag', [f.bag]) : '';
+  if (hms) h += sizeLines([hms.size]) + lines('Bag', [String(hms.bag || '').replace(/ ?\(FWC:[^)]*\)| ?Florida state waters:[^.]*\./g, '')]);
+  if (!h) h = '<p class="hs-small">We have no federal limit written down for this fish in the Gulf. Ask NOAA before you keep one.</p>';
+  const src = noaaGulf(id);
+  if (!fed) for (const n of src) h += PRIVATE.test(n.status_why || '') ? lines('Season', ['Private boats go by the season of the state they land in']) : lines(['open', 'closed'].includes(n.status) ? 'Closed' : 'NOAA table', [n.recreational || 'none listed']);
+  const links2 = [f && link(f.url, id === 'red_drum' ? '50 CFR 622.92' : 'Federal rule: sizes'), f && id !== 'red_drum' && link(f.bag_url, 'bags'), src[0] && link(src[0].url, 'NOAA closures')].filter(Boolean);
+  return h + (links2.length ? `<p class="hs-small">${links2.join(' · ')}</p>` : '');
+}
+
+function stateHead(id, water, g) {
+  const home = g.land && g.land !== g.st ? `, landing in ${nameOf(g.land)}` : '', k = keepAt(id, water, false);
+  const b = k === 'closed' ? '<span class="fr-badge fr-closed">Closed now</span>' : k === 'open' ? '<span class="fr-badge fr-open">Open now</span>' : `<span class="fr-badge fr-closed">${esc(k === 'unset' ? 'No season announced' : checkLabel(id, water))}</span>`;
+  return `<div class="fr-head">Rules ${g.st === 'FL' ? 'in' : 'off'} ${esc(nameOf(g.st))}${esc(home)} ${b}</div>`;
+}
+/** What has to stay in view: the warning about carrying it past a state, and what to do before landing it. */
+function stateFirst(id, g) {
+  const c = carryOf(id, g), land = g.land || g.st, todo = land === 'FL' ? (reefAngler([id]) ? [{ t: reefAngler([id]).text, u: reefAngler([id]).url }] : []) : (book(land)?.todo || []).filter((t) => t.fish.includes(id)).slice(0, 1);
+  return c.map((x) => `<p class="hs-warn">${esc(x.t)} ${link(x.u, 'Source')}</p>`).join('') + todo.map((t) => `<p class="hs-warn">${esc(t.t)} ${link(t.u, 'How')}</p>`).join('');
+}
+function stateBlock(id, water, g, first = true) {
+  if (!stateFiles().rules) return waiting(id, water, g, 'block');
+  const n = STATES[g.st], who = counts(g, false), land = g.land || g.st, reach = g.water, hms = data?.species?.[id]?.hms;
+  const miles = stateFiles().rules.reef.includes(id) ? 9 : n?.all;
+  const where = g.near ? `This spot is within a mile of the line between ${nameOf(g.st)} and ${nameOf(g.near)}, so go by both states' rules.`
+    : !n ? `You land in ${nameOf(land)}, so its rules count too.` : reach === 'state' ? `This spot is in ${n.name} state water, which reaches ${miles} nautical miles out for this fish.`
+    : reach === 'federal' ? `This spot is in federal water. ${n.name}'s own water ends ${miles} nautical miles out for this fish.`
+    : reach === 'line' ? 'This spot is within a mile of a state or federal line, so go by every rule below.' : `${n.name}'s own water reaches ${miles} nautical miles out for this fish. Past that it is federal water.`;
+  let h = `<div class="fr">${stateHead(id, water, g)}<p class="hs-small">${esc(where)}</p>${first ? stateFirst(id, g) : ''}`;
+  const part = (st) => {
+    if (st === 'FL') {
+      const rec = data?.species?.[id], p = rec ? placesFor(rec, g.st === 'FL' ? g.at : FL_HOME).main[0] : null;
+      return `<div class="fr-place">Florida${land === 'FL' && g.st !== 'FL' ? ', where you land' : ''}</div>${p ? placeHTML(p, false) + (nextChange(p) ? `<p class="hs-small"><strong>${esc(nextChange(p))}</strong></p>` : '') : '<p class="hs-small">No Florida rule on this device.</p>'}<p class="hs-small">You need a Florida saltwater license to land fish in Florida, wherever you caught them, and fish must be landed whole. ${link('https://myfwc.com/license/recreational/saltwater-fishing/', 'FWC licenses')}${rec ? ` · ${link(rec.url, 'FWC rules page')}` : ''}</p>`;
+    }
+    const r = book(st).species[id];
+    return `<div class="fr-place">${esc(STATES[st].name)}${st === land && st !== g.st ? ', where you land' : ' state water'}</div>${stateRow(st, id, r)}<p class="hs-small">${link(r?.url || STATES[st].link, `${STATES[st].name} rules page`)}</p>`;
+  };
+  h += who.map(part).join('');
+  const fed = `<div class="fr-place">Federal water</div>${noaaRow(id, land)}`;
+  if (g.water !== 'state' || hms) h += `${fed}${stateFiles().rules.reef.includes(id) ? gearLine() : ''}<p class="hs-small">A fish from federal water has to meet the federal rule and the rule where you land it. When they differ, the stricter one is the safe one.</p>`;
+  else if (who.length > 1) h += '<p class="hs-small">Where the two states differ, the stricter rule is the safe one.</p>';
+  if (!g.land && !g.near) h += '<p class="hs-small">Going home to another state? Pick where you leave from at the top of the map, and that state\'s rules show here too.</p>';
+  const rest = [...new Set([g.st, land, g.near])].filter((s) => s && s !== 'FL'), out = who.includes(g.st) ? '' : part(g.st);
+  h += `<details class="more more-sub"><summary>${esc(rest.map((s) => STATES[s].name).join(' and '))}: licenses and more</summary>${out}${g.water === 'state' && !hms ? fed : ''}`
+    + rest.map((s) => book(s).lines.map((l) => `<p class="hs-small"><strong>${esc(rest.length > 1 ? `${STATES[s].name}, ${l.k.toLowerCase()}` : l.k)}:</strong> ${esc(l.t)} ${link(l.u, 'Source')}</p>`).join('')
+      + (book(s).news.length ? `<p class="fr-notice"><strong>${esc(STATES[s].name)} news:</strong> ${book(s).news.slice(0, 3).map((x) => link(x.url, x.t)).join(' · ')}</p>` : '')).join('') + '</details>';
+  return h + stateDisclaimer(g) + '</div>';
+}
+const gearLine = () => { const x = stateFiles().rules.gear; return `<p class="hs-small">${esc(x.t)} ${link(x.u, 'Source')}</p>`; };
+function stateFold(id, water, g) {
+  if (!stateFiles().rules) return waiting(id, water, g, 'fold');
+  return `${stateFirst(id, g)}<details class="more hs-rules-fold"><summary>Rules: size, bag, season ${rulesChip(id, water)}</summary><div class="more-body">${stateBlock(id, water, g, false)}</div></details>`;
 }
