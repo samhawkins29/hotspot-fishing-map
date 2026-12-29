@@ -66,6 +66,7 @@ import { longTripExtra } from './longtrip-engine.js';
 import { loadBoat, check as checkRange } from './boat.js';
 import { setLongTrip } from './dayplan.js';
 import { initTripPrep } from './tripprep.js';
+import { initTripBar } from './tripbar.js';
 import { initGuides } from './guides.js';
 import { initBoatHelp } from './boathelp.js';
 import { initRigs } from './rigs.js';
@@ -628,7 +629,7 @@ map.on('load', async () => {
     });
     buildPanel();
     rail?.refreshSearch();
-    fishRulesReady.then(() => buildPanel()); // add the "Closed to keeping" lines once today's rules arrive
+    fishRulesReady.then(() => { buildPanel(); checkTrips(); }); // add the "Closed to keeping" lines once today's rules arrive
     route?.schedule();
   } catch (e) {
     console.error('hot spots unavailable', e);
@@ -1364,6 +1365,8 @@ const tripPrep = initTripPrep({
   getMe: () => (watchId !== null ? myPosition : null),
   onStops: () => { if (window.innerWidth < 1000) topSpots?.setOpen(false); }, // it would cover the numbered stops
   openFishRank: () => openTrip(fishRank),
+  waterStamp: () => sat?.manifest?.generated || '', waterAge: () => sat?.inputAge() || '',
+  onNews: (news) => onWater.opened.then(() => { if (!onWater.goTo.active) tripBar.show(news); }),
   readyState: () => ({ checklist: checklist.progress, floatSent: floatPlan.sent }),
   // pick the fish on the map, go to its spot and let the route planner draw: true once a line is there
   async drawLine(id, spot) {
@@ -1381,6 +1384,18 @@ const tripPrep = initTripPrep({
     return route.plan?.points.length > 1;
   },
 });
+// A planned trip in the coming week changed since you last looked: one line on the map (js/tripbar.js)
+const tripBar = initTripBar({ onOpen: (news) => openTrip({ open: () => tripPrep.openNews(news) }) });
+// Looked at once the scores are ready, then again when you come back to the app or get signal, at most once an hour
+const CHECK_MS = 3600e3;
+let tripsAt = 0;
+function checkTrips() {
+  if (!hotspots || document.visibilityState !== 'visible' || Date.now() - tripsAt < CHECK_MS) return;
+  tripsAt = Date.now();
+  tripPrep.check().catch((e) => { console.warn('planned trips not checked', e); });
+}
+setInterval(checkTrips, 60e3); // late enough for newer satellite data to be in
+window.addEventListener('online', () => { tripsAt = 0; });
 // Guides (Plan > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
 // Download this area (Plan) + the offline pack saved in the background + the Offline badge (js/offline.js)

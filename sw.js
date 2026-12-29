@@ -145,6 +145,8 @@ const SHELL_FILES = [
   'js/onwater.js',
   'js/forecast.js',
   'js/today.js',
+  'js/tripbar.js',
+  'js/tripwatch.js',
   'js/goto.js',
   'js/mob.js',
   'js/share.js',
