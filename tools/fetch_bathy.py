@@ -2,14 +2,14 @@
 """Download the depth sources for tools/build_bathy.py into a work folder (about 10 minutes, 1.5 GB on disk).
 
     pip install rasterio shapely
-    python3 tools/fetch_bathy.py WORKDIR
+    python3 tools/fetch_bathy.py WORKDIR                       # AREA=west in front of it for Alabama to Texas (tools/area.py)
 
 1. NOAA BlueTopo (Office of Coast Survey, public domain CC0): the best sonar, lidar and chart survey depths NOAA has,
    in 4 to 16 m cells. Read from the overviews in the public S3 bucket (about 32 m) and averaged to 3 arc-seconds.
-2. NCEI Coastal Relief Model 2023 volumes 3 and 4 (1 arc-second), through the DEM_all image server. Fills what
+2. NCEI Coastal Relief Model 2023 volumes 3 and 4 (west: 4 and 5) (1 arc-second), through the DEM_all image server. Fills what
    BlueTopo leaves empty and stands in for it at the Dry Tortugas, where BlueTopo misses a whole reef.
 3. NOAA chart soundings (tools/fetch_chart_soundings.py), general, coastal and approach charts.
-4. SRTM15+, only for the far southwest corner that neither of the first two covers.
+4. SRTM15+, only for the far southwest corner that neither of the first two covers. Not used in the west: south of 24 N stays blank there.
 
 Writes blue_el.npy, blue_unc.npy, crm_el.npy (meters, up is positive, row 0 = north, 3 arc-second cells),
 soundings.json, soundings_approach.json and srtm15.nc.
@@ -24,7 +24,9 @@ from rasterio.io import MemoryFile
 from rasterio.transform import from_origin
 from rasterio.warp import Resampling, reproject
 
-WEST, EAST, SOUTH, NORTH = -88.5, -78.5, 23.5, 31.5
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves this folder out
+from area import EAST, IS_WEST, NORTH, SOUTH, WEST  # noqa: E402
+
 STEP = 3 / 3600
 NX, NY = round((EAST - WEST) / STEP), round((NORTH - SOUTH) / STEP)
 BUCKET = 'https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/'
@@ -92,7 +94,7 @@ def read_blue(t):
 
 
 def read_crm(corner):
-    x, y = corner
+    x, y = corner  # NOAA has a 1 degree square as a whole or not at all
     n = round(1 / STEP)
     rule = {'mosaicMethod': 'esriMosaicAttribute', 'sortField': 'CellsizeArcseconds', 'sortValue': '0', 'ascending': True,
             'where': "Name LIKE 'crm_vol%_2023'", 'mosaicOperation': 'MT_FIRST'}
@@ -112,9 +114,10 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     for bands, name in ((None, 'soundings.json'), ('enc_approach', 'soundings_approach.json')):
         subprocess.run([sys.executable, '-I', os.path.join(here, 'fetch_chart_soundings.py'), '--out', os.path.join(work, name)]
-                       + (['--bands', bands] if bands else []), check=True)
-    with open(os.path.join(work, 'srtm15.nc'), 'wb') as f:
-        f.write(get(SRTM.replace('[', '%5B').replace(']', '%5D')))
+                       + (['--bands', bands] if bands else []) + [f'--bbox={WEST},{SOUTH},{EAST},{NORTH}'], check=True)
+    if not IS_WEST:
+        with open(os.path.join(work, 'srtm15.nc'), 'wb') as f:
+            f.write(get(SRTM.replace('[', '%5B').replace(']', '%5D')))
     crm = np.full((NY, NX), np.nan, 'f4')
     with ThreadPoolExecutor(4) as ex:
         for y0, y1, x0, x1, a in ex.map(read_crm, [(WEST + i, SOUTH + j) for i in range(10) for j in range(8)]):

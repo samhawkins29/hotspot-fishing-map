@@ -1,9 +1,11 @@
-// Tap-to-read depth from the prebuilt grid (data/depth.bin + data/depth.json).
+// Tap-to-read depth from the prebuilt grid (data/depth.bin + data/depth.json; west of Florida data/west/, js/west.js).
 
 import { readTwice } from './raster.js';
+import { joinWest, onWest } from './west.js';
 
-let grid = null;
-let loading = null;
+let grid = null;     // Florida: scores, ledge and route read this one
+let wide = null;     // the same, with the west in front of it once that is loaded: what taps and the Bottom depth layer read
+let loading = null, wideLoading = null;
 
 /** Load once; later callers share the same promise. */
 export function loadDepthGrid(base = 'data/') {
@@ -11,17 +13,30 @@ export function loadDepthGrid(base = 'data/') {
   return loading;
 }
 
+/** Florida and the west in one grid. Florida alone when the western file can't be had. */
+export function loadWideGrid(base = 'data/') {
+  wideLoading ||= Promise.all([loadDepthGrid(base), readGrid(`${base}west/`)]).then(([f, w]) => (wide = joinWest(f, w, ['values'])))
+    .catch(() => { wideLoading = null; return loadDepthGrid(base); });
+  return wideLoading;
+}
+onWest(() => loadWideGrid());
+
 async function fetchGrid(base) {
+  grid = await readGrid(base);
+  wide ||= grid;
+  return grid;
+}
+
+async function readGrid(base) {
   const [hdr, buf] = await Promise.all([readTwice(base + 'depth.json', (r) => r.json()), readTwice(base + 'depth.bin', (r) => r.arrayBuffer())]);
   const view = new DataView(buf);
   const n = hdr.width * hdr.height;
   const values = new Uint16Array(n);
   for (let i = 0; i < n; i++) values[i] = view.getUint16(i * 2, true);
-  grid = { ...hdr, values };
-  return grid;
+  return { ...hdr, values };
 }
 
-/** The loaded grid ({ width, height, north, south, west, east, values }) or null. */
+/** The loaded grid of Florida ({ width, height, north, south, west, east, values }) or null. */
 export function getDepthGrid() { return grid; }
 
 export function depthInfo() {
@@ -33,8 +48,8 @@ export function depthInfo() {
  * Returns null on land, outside the grid, or before the grid has loaded.
  */
 export function depthAt(lon, lat) {
-  if (!grid) return null;
-  const { west, east, north, south, width, height, values } = grid;
+  if (!wide) return null;
+  const { west, east, north, south, width, height, values } = wide;
   if (lon < west || lon > east || lat < south || lat > north) return null;
   const fx = (lon - west) / (east - west) * (width - 1);
   const fy = (north - lat) / (north - south) * (height - 1);

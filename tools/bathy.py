@@ -1,9 +1,12 @@
 """Read the app's own depth data (data/bathy tiles, then data/depth.bin), for the other build scripts."""
-import gzip, json, pathlib
+import gzip, json, pathlib, sys
 
 import numpy as np
 
-DATA = pathlib.Path(__file__).resolve().parent.parent / 'data'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # python3 -I leaves this folder out
+import area  # noqa: E402
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / area.DATA
 
 
 def pack(t):

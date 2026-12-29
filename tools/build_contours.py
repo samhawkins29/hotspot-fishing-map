@@ -21,6 +21,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter, zoom
 from shapely.geometry import LineString
 
+from area import DATA, IS_WEST
 from bathy import Bathy
 from chart_caps import NORTH, WEST, read
 
@@ -89,10 +90,10 @@ xs, ys = WEST + (np.arange(depth.shape[1]) + .5) / n, NORTH - (np.arange(depth.s
 feats = list(lines(depth, xs, ys, LEVELS_FT + EXTRA_FT, .7 / n, lambda lv: MIN_DEG_EXTRA if lv in EXTRA_FT else MIN_DEG))
 cx, cy = np.linspace(h['west'], h['east'], h['width']), np.linspace(h['north'], h['south'], h['height'])
 feats += lines(smooth(app.coarse.astype('f4'), 1), cx, cy, FAR_FT, .35 * (cx[1] - cx[0]), lambda lv: MIN_DEG)
-out = os.path.join(ROOT, 'data/contours.json')
+out = os.path.join(ROOT, DATA, 'contours.json')
 json.dump({'type': 'FeatureCollection', 'source': 'NOAA BlueTopo and 2023 Coastal Relief Model, never deeper than NOAA\'s chart out to 600 ft', 'features': feats},
           open(out, 'w'), separators=(',', ':'))
 json.dump({'what': 'NOAA chart depths near the inlets, left out of data/contours.json: lon, lat, ft below low tide',
            'points': [[round(a, 5), round(b, 5), round(d, 1)] for a, b, d, _ in q[held]]},
-          open(os.path.join(ROOT, 'dev/contours-soundings.json'), 'w'), separators=(',', ':'))
+          open(os.path.join(ROOT, 'dev/contours-soundings-west.json' if IS_WEST else 'dev/contours-soundings.json'), 'w'), separators=(',', ':'))
 print(f'{len(feats)} depth lines, {os.path.getsize(out) / 1e6:.1f} MB; {held.sum()} soundings kept for the check')

@@ -13,6 +13,7 @@
 // stops in order), cruiseKn, date, el }, el being
 // the empty #tp-longtrip box under the range line. setLongTrip(fn) lets a long-trip module add miles: fn(detail) ->
 // { kind, addNm, why: [] } or null (js/boat.js check()).
+import { askWest, onWest, withWest } from './west.js';
 import { CLOSE } from './close-calls.js';
 import { termsLinks } from './fishrules.js';
 import { INLETS, pickedInlet, nearestInlet } from './inlets.js';
@@ -48,10 +49,12 @@ let longTrip = null;
 export function setLongTrip(fn) { longTrip = fn; }
 
 const files = {};
+const SAT = 'data/sat/';
+onWest(() => { for (const [url, f] of Object.entries(files)) if (url.startsWith(SAT)) f.at = 0; });
 async function load(url, keepMs = 20 * 60e3) {
   const c = files[url];
   if (c?.data && Date.now() - c.at < keepMs) return c.data;
-  try { const r = await fetch(url); if (r.ok) files[url] = { at: Date.now(), data: await r.json() }; } catch { /* offline: keep what we have */ }
+  try { const r = await fetch(url); if (r.ok) files[url] = { at: Date.now(), data: url.startsWith(SAT) ? await withWest(url.slice(SAT.length), await r.json()) : await r.json() }; } catch { /* offline: keep what we have */ }
   return files[url]?.data || null;
 }
 
@@ -98,6 +101,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (plan && planFor !== what) { plan = null; busy = true; redraw(); }
     planFor = what;
     let best, waters;
+    askWest(inlet().lon);
     [bite, forecast, outlook, tides, wind, best, waters] = await Promise.all([loadBite(),
       load('data/sat/forecast_latest.json'), load('data/sat/outlook_latest.json'), load('data/sat/tides_latest.json'), load('data/sat/wind_latest.json'),
       load('data/fish-best-water.json', Infinity), load('data/fish-waters.json', Infinity)]);

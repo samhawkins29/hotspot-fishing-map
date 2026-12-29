@@ -5,6 +5,7 @@
 //   bt.item             panel row (toggle + opacity)       bt.swatches   its color key
 //   bt.refresh()        load, or reload when there is a newer file
 //   bt.at(lon, lat)     { f, time, ageH, old } or null      bt.setDim(f)  fade while fish hot spots show
+import { joinWest, onWest, westSat } from './west.js';
 import { cellIndex, renderMercator, makeLUT, showCanvas } from './raster.js';
 
 const LAYER = 'bottom-temp', KEY = 'hotspot.bottomtemp.v1';
@@ -21,6 +22,17 @@ export function parseBottom(j) {
   if (s.length !== g.width * g.height) return null;
   const bytes = (b) => Uint8Array.from(b, (c) => c.charCodeAt(0));
   return { ...g, time, data: bytes(s), cold: j.cold ? bytes(atob(j.cold)) : null };
+}
+/** Florida's estimate with the western one in front of it. The cold flags (one bit a cell) are only set off northeast Florida. */
+export function joinBottom(f, w) {
+  const g = w ? joinWest(f, w) : f, skip = g.width - f.width;
+  if (!skip) return f;
+  g.time = Math.min(f.time, w.time);
+  if (f.cold) {
+    g.cold = new Uint8Array(Math.ceil(g.data.length / 8));
+    for (let i = 0; i < f.data.length; i++) if ((f.cold[i >> 3] >> (7 - (i & 7))) & 1) { const j = i + (Math.floor(i / f.width) + 1) * skip; g.cold[j >> 3] |= 128 >> (j & 7); }
+  }
+  return g;
 }
 export const toF = (v) => 30 + v / 4;
 
@@ -66,22 +78,30 @@ export function bottomBite(ids) {
 export function initBottomTemp(map, opts = {}) {
   const url = `${opts.base || 'data/sat/'}bottom_latest.json`;
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-  const state = { on: saved.on ?? false, opacity: saved.opacity ?? 0.8, grid: null, range: null, drawn: null, dim: 1 };
+  const state = { on: saved.on ?? false, opacity: saved.opacity ?? 0.8, grid: null, own: null, range: null, drawn: null, dim: 1 };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: state.on, opacity: state.opacity })); } catch { /* full */ } };
   let loading = null;
 
   function apply() {
     const show = state.on && state.grid && Date.now() - state.grid.time <= HIDE_H * 3600000;
-    if (show && state.drawn !== state.grid.time) {
+    if (show && state.drawn !== state.grid) {
       const [lo, hi] = state.range, { data } = state.grid;
       const colors = Uint32Array.from({ length: 256 }, (_, v) => (v ? LUT[Math.round(255 * Math.max(0, Math.min(1, (toF(v) - lo) / (hi - lo))))] : 0));
       showCanvas(map, LAYER, renderMercator(state.grid, (i) => colors[data[i]]), opts.beforeLayerId, { 'raster-opacity': state.opacity * state.dim, 'raster-resampling': 'linear' });
-      state.drawn = state.grid.time;
+      state.drawn = state.grid;
     }
     if (!map.getLayer(LAYER)) return;
     map.setLayoutProperty(LAYER, 'visibility', show ? 'visible' : 'none');
     map.setPaintProperty(LAYER, 'raster-opacity', state.opacity * state.dim);
   }
+
+  function use(g) { state.grid = g; state.range = bottomRange(g); opts.onChange?.(); }
+  // west of Florida (js/west.js), once somebody looks there
+  async function widen() {
+    const f = state.own, w = f && parseBottom(await westSat('bottom_latest.json'));
+    if (w && f === state.own) { const g = joinBottom(f, w); if (g !== f) { use(g); apply(); } }
+  }
+  onWest(widen);
 
   function refresh() {
     loading ??= (async () => {
@@ -90,7 +110,7 @@ export function initBottomTemp(map, opts = {}) {
         if (!res.ok) throw new Error(res.status);
         const g = parseBottom(await res.json());
         if (!g) throw new Error('unreadable file');
-        if (g.time !== state.grid?.time) { state.grid = g; state.range = bottomRange(g); opts.onChange?.(); }
+        if (g.time !== state.own?.time) { state.own = g; use(g); widen(); }
         apply();
       } catch (e) { console.warn('bottom temperature unavailable', e); } finally { loading = null; }
     })();

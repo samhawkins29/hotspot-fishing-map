@@ -4,31 +4,35 @@
 //   depthFine(lon, lat)      tapped depths, held to the chart (falls back to the ~0.5 nm grid in js/depth.js)
 //   addBathyLayer(map, ...)  the Bottom depth layer: depth colors with the bottom's shape shaded in
 // Without the tiles (first visit offline, very old browser) everything falls back to the coarse grid.
-import { depthAt, loadDepthGrid } from './depth.js';
+import { depthAt, loadDepthGrid, loadWideGrid } from './depth.js';
+import { MAP_BOUNDS, WEST_LINE } from './west.js';
 import { clipTile } from './watermask.js';
 
-const BASE = 'data/bathy/';
 const FINE_ZOOM = 9;       // below this a screen pixel is bigger than a fine cell, so the coarse grid is enough
 const MAX_TILES = 16;      // about 1.5 MB of memory each
 const SIZE = 256;
 const RETRY_MS = 20000;    // after a tile could not be loaded, wait this long before asking again
 
-let index = null, indexLoading = null;
+// Florida's tiles and, in columns -10 to -1, those west of it (js/west.js). Both have the same cells.
+const FL = { base: 'data/bathy/', first: 0, index: null, loading: null }, WE = { base: 'data/west/bathy/', first: -10, index: null, loading: null };
+const setOf = (c) => (c < 0 ? WE : FL);
+let index = null; // Florida's: where the cells start and how many there are
 const failedAt = new Map(); // file -> when it last could not be loaded
 const tooSoon = (f) => Date.now() - (failedAt.get(f) ?? -Infinity) < RETRY_MS;
 const tiles = new Map();   // 'r_c' -> { p: promise, d: { avg, safe } | null }, oldest use first
 
 const byPlace = (list) => new Map(list.map((t) => [`${t.r}_${t.c}`, t.f]));
 
-function loadIndex() {
-  if (!indexLoading) {
-    if (tooSoon('index')) return Promise.reject(new Error('depth tiles: waiting to retry'));
-    indexLoading = fetch(BASE + 'index.json')
+function loadIndex(set = FL) {
+  if (!set.loading) {
+    const name = set.base + 'index';
+    if (tooSoon(name)) return Promise.reject(new Error('depth tiles: waiting to retry'));
+    set.loading = fetch(set.base + 'index.json')
       .then((r) => { if (!r.ok) throw new Error('depth tiles ' + r.status); return r.json(); })
-      .then((j) => { index = { ...j, files: byPlace(j.tiles), cuts: byPlace(j.safe || []) }; return index; })
-      .catch((e) => { indexLoading = null; failedAt.set('index', Date.now()); throw e; });
+      .then((j) => { set.index = { ...j, files: byPlace(j.tiles), cuts: byPlace(j.safe || []) }; if (set === FL) index = set.index; return set.index; })
+      .catch((e) => { set.loading = null; failedAt.set(name, Date.now()); throw e; });
   }
-  return indexLoading;
+  return set.loading;
 }
 
 /** (N+2)^2 depths from a tile: gzip, low bytes then high bytes, differences down then across. */
@@ -43,31 +47,31 @@ async function unpack(res, w) {
   return v;
 }
 
-const getTile = (f, w) => fetch(BASE + f).then((res) => { if (!res.ok) throw new Error(`${f}: ${res.status}`); return unpack(res, w); });
+const getTile = (set, f, w) => fetch(set.base + f).then((res) => { if (!res.ok) throw new Error(`${f}: ${res.status}`); return unpack(res, w); });
 
 /**
  * The cut for the chart. It gets a new name most weeks, so the one asked for can be gone from the site (the app stayed open) or not
  * saved yet (no signal): then the one the site has now, or last time's from this device. Either is far better than the bare average.
  */
-async function getCut(f, own, key, w) {
-  try { return await getTile(f, w); } catch { /* look for another */ }
+async function getCut(set, f, own, key, w) {
+  try { return await getTile(set, f, w); } catch { /* look for another */ }
   try {
-    const j = await (await fetch(BASE + 'index.json')).json(), now = byPlace(j.safe || []).get(key);
-    if (now && now !== f && byPlace(j.tiles).get(key) === own) return await getTile(now, w);
+    const j = await (await fetch(set.base + 'index.json')).json(), now = byPlace(j.safe || []).get(key);
+    if (now && now !== f && byPlace(j.tiles).get(key) === own) return await getTile(set, now, w);
   } catch { /* no signal */ }
   try {
-    const names = (await (await caches.open('data-v1')).keys()).map((q) => q.url.split('/').pop());
+    const names = (await (await caches.open('data-v1')).keys()).filter((q) => q.url.includes('/' + set.base)).map((q) => q.url.split('/').pop());
     // a cut only fits the averages it was made for: with two sets of those saved, there is no telling which
     if (names.some((n) => n.startsWith(`b_${key}_`) && n !== own)) return null;
     const last = names.filter((n) => n.startsWith(`s_${key}_`)).pop();
-    if (last) return await getTile(last, w);
+    if (last) return await getTile(set, last, w);
   } catch { /* nothing saved */ }
   return null;
 }
 
 /** Both sets of depths in one tile: { avg, safe }. safe is null when only the cut for the chart could not be loaded. */
-async function bothDepths(f, cut, key, w) {
-  const [avg, less] = await Promise.all([f ? getTile(f, w) : new Uint16Array(w * w).fill(index.deep), cut ? getCut(cut, f, key, w) : 0]);
+async function bothDepths(set, f, cut, key, w) {
+  const [avg, less] = await Promise.all([f ? getTile(set, f, w) : new Uint16Array(w * w).fill(set.index.deep), cut ? getCut(set, cut, f, key, w) : 0]);
   if (!less && less !== 0) failedAt.set(cut, Date.now());
   if (!f && !less) throw new Error(`${cut}: not loaded`);
   return { avg, safe: less === 0 ? avg : less && avg.map((v, i) => v - less[i]) }; // wraps at 65,536, as tools/cap_depths.py packs it
@@ -75,8 +79,8 @@ async function bothDepths(f, cut, key, w) {
 
 /** Depths of tile row r, column c, or null where there is no tile. Rejects when it could not be loaded. */
 async function tile(r, c) {
-  const ix = index || await loadIndex();
-  const key = `${r}_${c}`, own = ix.files.get(key), cut = ix.cuts.get(key), f = own || cut;
+  const set = setOf(c), ix = set.index || await loadIndex(set);
+  const key = `${r}_${c}`, inSet = `${r}_${c - set.first}`, own = ix.files.get(inSet), cut = ix.cuts.get(inSet), f = own || cut;
   if (!f) return null;
   if (tooSoon(f)) throw new Error(`${f}: waiting to retry`);
   let t = tiles.get(key);
@@ -84,7 +88,7 @@ async function tile(r, c) {
   if (t) tiles.delete(key);
   else {
     t = { d: null };
-    t.p = bothDepths(own, cut, key, ix.cells + 2)
+    t.p = bothDepths(set, own, cut, inSet, ix.cells + 2)
       .then((d) => (t.d = d)).catch((e) => { if (tiles.get(key) === t) tiles.delete(key); failedAt.set(f, Date.now()); throw e; });
   }
   tiles.set(key, t);
@@ -193,7 +197,7 @@ function coarseBlock(x0, y0, w, h, g) {
 }
 
 async function drawTile(z, tx, ty, colorOf) {
-  const g = await loadDepthGrid();
+  const g = await (tileLon(tx, z) < WEST_LINE ? loadWideGrid() : loadDepthGrid());
   const west = tileLon(tx, z), east = tileLon(tx + 1, z), north = tileLat(ty, z), south = tileLat(ty + 1, z);
   if (east < g.west || west > g.east || south > g.north || north < g.south) return null;
   // cells per degree, and the position of cell (0, 0)
@@ -257,10 +261,10 @@ export function addBathyLayer(maplibregl, map, id, colorOf, beforeId) {
     return { data: await createImageBitmap(blank) };
   });
   const template = 'bathy://{z}/{x}/{y}';
-  map.addSource(id, { type: 'raster', tiles: [template], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: [-88.5, 23.5, -78.5, 31.5], attribution: 'Depths: NOAA BlueTopo, NCEI' });
+  map.addSource(id, { type: 'raster', tiles: [template], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: MAP_BOUNDS, attribution: 'Depths: NOAA BlueTopo, NCEI' });
   map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, beforeId);
   // signal came back: draw the coarse tiles again
-  const again = () => { if (rough && !tooSoon('index') && ![...failedAt.keys()].some(tooSoon)) { rough = false; map.getSource(id)?.setTiles([template]); } };
+  const again = () => { if (rough && ![...failedAt.keys()].some(tooSoon)) { rough = false; map.getSource(id)?.setTiles([template]); } };
   map.on('moveend', again);
   window.addEventListener('online', () => { failedAt.clear(); again(); });
 }
