@@ -46,7 +46,7 @@ Samuel (Dec 29, 2026, voice): "if they plan it 4 days in advance, the weather ch
 
 - **When it looks:** when the app opens, when it comes back on the screen or gets signal after an hour or more, and each time you open the trip. The trip being planned gets a full look (weather, rules, spots, fish) from 7 days
   out. Other saved trips in the coming week get their weather, and the rest when you open them.
-- **What it does with news:** one line on the map (`js/tripbar.js`) opens the trip, and My day starts with **Changed since** the last look. It stays there until you tap **Got it**, so nothing is missed by a glance. With two trips, closing one line brings up the next.
+- **What it does with news:** one line on the map (`js/tripbar.js`) opens the trip, and My day has **Changed since** the last look, right under the call. It stays there until you tap **Got it**, so nothing is missed by a glance. With two trips, closing one line brings up the next.
   The first look at a trip only takes the picture and moves nothing; if that first call is Stay in, the map says so.
 - **What counts as a change** (`js/tripwatch.js`): a different call, seas by 2 ft, wind by 5 knots, water by 3 °F, a score by 10 points, a fish that closed or opened. Our choices, no source gives them. Model numbers are never held
   against forecaster numbers.

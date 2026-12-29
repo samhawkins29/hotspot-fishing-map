@@ -428,6 +428,9 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     // who said so and when, right under the call; stops can fall under two NWS offices, so the oldest one counts
     const issued = w.filter((x) => x.from === 'nws').map((x) => x.issued).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     if (issued) h += `<p class="small muted">${esc(sourceLine(issued))}</p>`;
+    // the call first, then what changed, then the other days
+    const news = changesHTML();
+    if (news) h += `</section>${news}<section class="tp-fish">`;
     const chips = Array.from({ length: AHEAD }, (_, n) => addDays(n)).map((date) => {
       const c = dayCall(weather(date)), on = date === t.date;
       return c || on ? `<button type="button" class="dp-daychip${on ? ' on' : ''}" data-dp-date="${date}" aria-pressed="${on}"><b>${esc(dayLabel(date).replace(/,.*,|,/, ''))}</b><span class="dp-lv dp-${c?.level || 'none'}">${esc(c?.label || 'No call yet')}</span></button>` : '';
@@ -545,7 +548,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     const allow = bite?.day.reserve[0]?.src || [];
     if (boat.rangeOn && boat.rangeNm) used.push(...allow);
     return `<p class="tp-sub dp-date">${esc(new Date(`${t.date}T12:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}, out of ${esc(fromName())}</p>
-      ${noteHTML()}${changesHTML()}${weatherHTML()}
+      ${noteHTML()}${weatherHTML()}
       ${roadHTML()}
       <section class="tp-fish"><h3>Your hours</h3>
         ${boat.cruiseKn ? `<div class="tp-row">${time('Leave the dock', 'leave', spec.leave)}${time('Back by', 'back', spec.back)}</div>` : `<label class="tp-field dp-speed"><span>How fast does your boat cruise, in knots?</span><input type="number" inputmode="decimal" min="1" max="80" class="vw-name" data-dp-boat="cruiseKn" value="" placeholder="Your boat's speed"><small>Enter it once and every stop gets a clock time.</small></label>`}
