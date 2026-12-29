@@ -10,7 +10,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 |---|---|---|---|---|---|---|
 | Why it's there | Bottom and structure | 75 | 26 | 0 | 4 | 0 |
 | Why it's there | Depth | 75 | 4 | 0 | 26 | 0 |
-| Why it's there | Water temperature | 45 | 19 | 0 | 41 | 0 |
+| Why it's there | Water temperature | 45 | 20 | 0 | 40 | 0 |
 | Why it's there | Breaks, color and drop-offs | 22 | 10 | 0 | 73 | 0 |
 | Why it's there | Where it is by month and area | 2 | 95 | 0 | 8 | 0 |
 | Why it's there | Spawning | 81 | 0 | 0 | 24 | 0 |
@@ -75,7 +75,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Atlantic croaker](atlantic_croaker.md) | 4 | part | **gap** | part | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 7 |
 | [Atlantic spadefish](atlantic_spadefish.md) | 4 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Bank sea bass](bank_sea_bass.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
-| [Blue runner](blue_runner.md) | 4 | part | **gap** | **gap** | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | [Bluefish](bluefish.md) | 4 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 6 |
 | [Bluestriped grunt](bluestriped_grunt.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Cero](cero.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 3 |
@@ -87,6 +86,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Almaco jack](almaco_jack.md) | 3 | ✓ | ✓ | part | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 1 |
 | [Blackfin tuna](blackfin_tuna.md) | 3 | **gap** | **gap** | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Blacktip shark](blacktip_shark.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
+| [Blue runner](blue_runner.md) | 3 | part | **gap** | part | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | [Blueline tilefish](blueline_tilefish.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
 | [Bull shark](bull_shark.md) | 3 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Great barracuda](great_barracuda.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 5 |

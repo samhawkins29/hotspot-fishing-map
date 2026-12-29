@@ -22,6 +22,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Mar. BIGBEND: A captain says they stay until it drops below 65°F. Dock interviews agree: on 6% of cold-month Gulf trips above 66°F, 1% below 62. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A; [Fall](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
 - Nov-Mar. SW: In the cold months, 68°F and up: anglers had them on 16% of Gulf trips there, 8% at 66-68°F and 3% at 62-66. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Usually caught in about 70-81°F water. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
+- Nov-Apr. PAN: 66°F and up: anglers had them on 9% of Gulf trips there and 1% below. In the bays, none on 858 trips with the Gulf below 64°F. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 70-84.2 °F, found at 64.4-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
 
 ### Breaks, color and drop-offs

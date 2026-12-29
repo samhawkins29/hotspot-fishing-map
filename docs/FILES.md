@@ -362,6 +362,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/jax_inshore_2026_12/`: northeast Florida inshore tune-up
 - `tools/consensus_2026_12/`: facts from research papers found with Consensus, the quote behind each, what was left out, score questions tested on real catches
 - `tools/atlantic_areas_2026_12/`: captain tips and fish card lines for the Southeast and Space Coast (`add_tips.py`, `add_lines.py`, safe to run again), and the test of whether Miami fishes like the Keys (`miami_check.py`)
+- `tools/panhandle_temp_2026_12/`: winter water temperature on real Panhandle trips, and the card lines from it
 - `tools/podcast_winners_2026_12/`: tips from tournament winners
 - `tools/rig_art_2026_12/`: rig drawings
 - `tools/rig_sets_2026_12/`: the Dec 23 rigs

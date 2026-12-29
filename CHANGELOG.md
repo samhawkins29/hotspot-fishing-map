@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Panhandle: what winter water temperature each fish is caught in ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+
+- **What:** 11 Panhandle fish cards now say what water temperature to look for from November to April. Kings: 9% of Gulf trips had one at 70°F and up, 2% at 66-70, and none on 635 trips below 66. In the bays, sheepshead like it colder
+  and redfish like it warmer. Vermilion snapper and triggerfish bite just as well over cold surface water. No score changes.
+- **Why:** it was the last gap on the Destin list: no source gave a temperature next to real catches here.
+- **How:** 13,011 real trips from NOAA dock interviews next to NOAA satellite temperature that day. A line is there only if both 2005-2014 and 2015-2025 agree.
+- **Good to know:** it is the Gulf off the county, not the water under the boat, and bay lines use the Gulf's temperature too. Cobia, pompano, ladyfish and bluefish were left out: too few fish, or the years disagree.
+  [Method and limits](tools/panhandle_temp_2026_12/README.md).
+
 ### Southwest and Big Bend: winter tripletail, the Middle Grounds, and gaps filled from St. Marks to Naples ([#210](https://github.com/samhawkins29/hotspot-fishing-map/pull/210))
 
 - **What, on the map:** winter tripletail now show in the Gulf off Boca Grande to Naples, in the lowest colors. Today the map shows none on that coast. It is the only score that changes.

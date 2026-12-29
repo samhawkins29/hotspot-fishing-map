@@ -22,6 +22,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Nov-Mar. SW: Best below about 68°F: anglers had them on 16% of cold-month bay trips at 60-68°F and 8% above 70. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - In winter it looks for warmer spots, such as spring outlets and river discharges. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sheepshead/) B)
+- Nov-Apr. PAN: In the bays, colder is better: on 9% of trips when the Gulf off the beach is below 68°F, 5% at 68-72°F and 2% above. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
