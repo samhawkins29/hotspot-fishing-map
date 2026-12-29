@@ -80,6 +80,9 @@ CONSENSUS_PR = 171
 MANUAL_CHANGES.setdefault("red_grouper", []).append(("2026-12-29", 187, "merged", "The 521 reef camera spots added off the Panhandle don't count for red grouper (avoid_types survey_reef_camera). Why: with them the score matched NOAA's camera counts worse, 0.34 to 0.29 in May; cameras there saw few red grouper."))
 for _f in ("red_snapper", "vermilion_snapper", "gag", "scamp", "gray_triggerfish"):
     MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", 187, "merged", "521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else."))
+MANUAL_CHANGES.setdefault("scamp", []).append(("2026-12-29", 197, "open", "The card shows the Atlantic federal limit of 1 a person (with yellowmouth grouper) since July 6, 2026, NOAA bulletin FB26-031. FWC's page still said 3."))
+MANUAL_CHANGES.setdefault("red_snapper", []).append(("2026-12-29", 197, "open", "Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules."))
+MANUAL_CHANGES.setdefault("hogfish", []).append(("2026-12-29", 197, "open", "Gulf side south of 25 09 N goes by the Atlantic season and limit (FWC hogfish page, NOAA 2017 final rule). It had shown as open in winter."))
 BAIT_PR = 181
 
 

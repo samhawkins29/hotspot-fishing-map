@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
+## 2026-12-29
+
+### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
 
 - **What, the drive:** Plan my trip, My day, has a new fold, **Drive to the ramp**. Type your town once. It shows when to leave home, the last truck stop, travel center or Buc-ee's, a closer big station, and where to buy ice last so it doesn't melt on the road. Jacksonville to Destin: 323 miles, last truck stop at Ponce de Leon, ice 8 minutes from the ramp.
 - **What, stores:** search for trailer shops, marine stores, tires, bait and tackle, gas, ice or a wash, near the ramp or along the drive. Tap Add to put one in your trip.
@@ -22,7 +24,17 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/drive-check.mjs`: five known drives within 1%, every stop on a road, all 1,332 ramps and marinas reachable, saving and reusing, at phone, upright, sideways and large text. A second Claude that didn't build it found six faults, all fixed: a saved trip could lose its town, a full list dropped the oldest trip, and ice was sometimes picked hours from the ramp. It looked up about 20 stops: one had the wrong name and one wash was taken out.
   Mexico Beach and Sneads now show Central time everywhere in the app. Not tested: pulling a real boat into any stop, a real tablet, whether each store is still open. Room for a trailer is what the chain says; big stations say "not checked".
 
-## 2026-12-29
+### 2:47 PM — Plan my trip: fill the box ([#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197))
+
+- **What:** step 1 has two ways to pick your fish, **Best scores** or **Fill the box**. Fill the box picks the fish most boats in that area go for, then the ones that bring home the most, that are open on your day and fit in one trip.
+  Under your fish, one line says the most your crew may keep. Open it for each fish: how many, what size, limits that are shared, what boats here really bring home, and the sign-ups you need. Each stop in step 2 shows its number too.
+- **Fixed on the way:** out of Destin and the rest of the Gulf, red snapper was skipped as "special rules" on days it is open to private boats. It now counts as open, also in Fish to target now. Scamp on the Atlantic side: the card now shows
+  the federal limit of 1, which FWC's page (3) doesn't have yet. Hogfish on the Gulf side of the Keys (south of 25°09' N) showed as open all winter: they go by the Atlantic season, closed until May 1.
+- **Why:** Samuel (Dec 29, voice): "maximize the amount of fish in your box and how to do that ... the fish that people desire most ... within the limits of the FWC. Make sure we tell them to go check that stuff".
+- **Good to know:** the number is the legal ceiling for a private boat, not what to expect. Limits come from the daily FWC and NOAA copy. A limit the app can't read, that is in pounds or that is over three days old is left out, and the
+  daily job reports new wordings.
+- **Tested:** `dev/box-check.mjs` (every limit line in today's rules, and 300 made-up crews against every legal split), a second reader worked the limits out from FWC and NOAA and found five faults, all fixed (Keys hogfish, flounder counted twice, limits in pounds, Monroe County groupers near the Gulf line, trips in both state and federal water), four Florida inlets with every kind of trip, phone and tablet sizes, large text, and with no signal.
+  Not tested: a real tablet, or whether these picks fill a box faster. The averages are whole-year and include years with other rules.
 
 ### 1:40 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
 

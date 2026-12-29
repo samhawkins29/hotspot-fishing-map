@@ -6,6 +6,7 @@
 //     { from, place (the ramp or marina, js/inlets.js pickedPlace), leave, back, order, mins: {fish: minutes}, spots: {fish: spot}, text, leaveAt, backAt, fromName }
 //     spot = { lat, lon, name, score, run, auto: true (ours) | false (yours), key, why..., line?: { nm, outLat, outLon } }
 //   change() saves the trip, redraw() draws the sheet again, data() -> { kb, rules, rundown }
+//   boxLine(id) -> how many of this fish the crew may keep, and how big, or '' (js/yourbox.js)
 //   keepOn(id, spot, date) -> { state: 'open' | 'closed' | 'check' | null, text }
 //
 // After the miles are worked out it fires 'dayplan' on document: { dayNm, farthestNm, points (where you leave from, then the
@@ -57,7 +58,7 @@ async function load(url, keepMs = 20 * 60e3) {
 const localIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localIso(d); };
 
-export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, hide, show }) {
+export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOpen = () => false, roadHTML = () => '', homeHTML = () => '', saveHTML = () => '', route = () => null, keepOn, limits = () => ({}), buoyAt = () => null, drawLine = null, goTo = null, onStops = null, boxLine = () => '', hide, show }) {
   let bite = null, forecast = null, outlook = null, tides = null, wind = null;
   let rows = null, legs = null, legKey = '', plan = null, busy = false, err = '', seq = 0, note = '', computed = '', planFor = '', water = null;
 
@@ -416,6 +417,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         <p class="dp-when">${esc(best)}</p>
         ${newer ? `<p class="tp-gear">Newer water data now points ${esc(placeOf(newer))}. <button type="button" class="tp-btn" data-dp-spot="${esc(id)}" data-n="0" data-auto="1">Use the new spot</button></p>` : ''}
         ${keepHTML(id, s)}
+        ${boxLine(id) ? `<p class="dp-box"><b>Box:</b> ${esc(boxLine(id))}</p>` : ''}
         <div class="tp-actions"><button type="button" class="tp-btn" data-dp-go="${esc(id)}">Go to</button></div>
         ${seeMore(`stop-${id}`, 'See more', `${howHTML(id)}${slow.html}${spotHTML(id, s, moves)}`)}
       </li>`;

@@ -72,8 +72,18 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
     await page.selectOption('[data-dp-run]', ''); await settled();
     await page.click('[data-tp-pick]').catch(() => {}); await settled();
   }
+  // fill the box: picks again, opens your box, and more people means more fish
+  await page.waitForSelector('#trip-sheet .bx', { timeout: 30000 });
+  await page.click('[data-tp-pick="box"]'); await settled(); await page.waitForSelector('#trip-sheet .bx[open]', { timeout: 30000 });
+  const total = () => page.$eval('.bx summary', (e) => Number(e.textContent.match(/up to (\d+) fish/)?.[1] || 0)), was = await total();
+  await page.click('[data-bx-crew="1"]');
+  ok(was > 0 && await total() > was, `${name}: fill the box adds up (${was}), and one more person adds fish (${await total()})`);
+  ok(/MyFWC\.com before you keep/.test(await page.$eval('.bx', (e) => e.textContent)), `${name}: your box says to confirm with FWC`);
+  await fits('your box, open');
+  await page.click('[data-bx-crew="-1"]'); await page.click('[data-tp-pick="score"]'); await settled();
   await page.click('.dp-next button');
   await settled();
+  ok(await page.$('.dp-stop .dp-box'), `${name}: a stop says how many you may keep`);
   ok((await page.$$('.dp-stop')).length > 0, `${name}: one tap more shows the day`);
   await fits('step 2');
   await page.fill('#trip-sheet [data-dp-boat="cruiseKn"]', '25');

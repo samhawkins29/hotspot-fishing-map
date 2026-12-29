@@ -96,7 +96,8 @@ const GULF = new Set(['SW', 'BIGBEND', 'PAN']);
 export function watersOf({ region, lon, lat, shore }) {
   const gulf = GULF.has(region) || (region === 'KEYS' && keysGulfSide(lon, lat));
   const inState = shore < (gulf ? 9 : 3) - 1;
-  return { region: region === 'KEYS' && gulf && !inState ? 'SW' : region, inState };
+  // too near the Gulf line to tell: stay on the Keys rules, because Monroe County's state waters close groupers that Gulf federal water doesn't
+  return { region: region === 'KEYS' && gulf && shore >= 10 ? 'SW' : region, inState };
 }
 
 // Never kept from federal waters, whatever the season, though FWC's page only gives the state season: red drum

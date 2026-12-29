@@ -126,10 +126,11 @@ async function run(name, width, height, { full = false, zoom = 1 } = {}) {
     ok((await days())[0].name === 'Wahoo run', `${name}: a saved trip renamed`);
     await shot('6-saved', '[data-tp-fold="saved"]');
     // a trip from last month opens on tomorrow with everything in it
-    await page.evaluate(() => { const l = JSON.parse(localStorage.getItem('hotspot.days.v1')); l[1].trip.date = '2026-01-05'; l[1].trip.goal = 'box'; localStorage.setItem('hotspot.days.v1', JSON.stringify(l)); });
+    await page.evaluate(() => { const l = JSON.parse(localStorage.getItem('hotspot.days.v1')); l[1].trip.date = '2026-01-05'; l[1].trip.goal = 'box'; l[1].trip.crew = 5; localStorage.setItem('hotspot.days.v1', JSON.stringify(l)); });
     await page.locator(`${S} [data-tp-load="1"]`).click(); await ready();
     const T = await trip();
     ok(T.date > new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) && T.day.place.id === PLACE.id && T.plan.name === 'Destin weekend' && T.drive.home === 'Jacksonville', `${name}: used again on ${T.date} with the same place, fish and town`);
+    ok(T.goal === 'box' && T.crew === 5, `${name}: the way you picked fish and the number of people come back too`);
     ok((await days())[1].trip.date === '2026-01-05', `${name}: the saved one is untouched until you save changes`);
     // start over keeps only the remembered town: saving puts it in the trip. A full list says so and drops nothing
     await page.evaluate(() => { const l = JSON.parse(localStorage.getItem('hotspot.days.v1')); while (l.length < 39) l.push({ ...l[0], key: `x${l.length}` }); localStorage.setItem('hotspot.days.v1', JSON.stringify(l)); });
