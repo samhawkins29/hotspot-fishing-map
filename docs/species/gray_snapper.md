@@ -296,9 +296,9 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.55 (0.5 = coin flip); the best-scored fifth of a bay caught 1.5 times the usual (was 1.1). Southwest bays, November to April: a little slower (season 0.9 to 0.72-0.79), in both NOAA interviews and FWC nets.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND best depth now 80-150 ft, limits 0-300 ft; summer depth no longer applies in BIGBEND; PAN months: Feb 0.2 to 0.4, Mar 0.2 to 0.4, Apr 0.2 to 0.4; KEYS months: Feb 1 to 0.9, Mar 1 to 0.85, Apr 1 to 0.85, May 1 to 0.85; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
-- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Feb 0.3 -> 0.55, Mar 0.3 -> 0.45, Apr 0.3 -> 0.5. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December 0.2 -> 0.4 (slow month). Why: angler interviews, 37 days.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

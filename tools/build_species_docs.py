@@ -352,7 +352,7 @@ def _swbb():
 for _sid, _txt in _swbb().items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", SWBB_PR, "merged", _txt + ". Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md)."))
 # East coast round two (tools/east_coast_2026_12): months from its own list, and a note for each fish that only got words
-EAST_PR = 0
+EAST_PR = 214
 
 
 def _east():

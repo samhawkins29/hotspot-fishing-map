@@ -208,7 +208,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 8/12 months; ECF: peak May, Ju
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.45, Apr 0.45, May 0.65, Dec 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: SE now shown as Uncommon here, Jan 0.2 -> 0.4, Feb 0.2 -> 0.4, Mar 0.2 -> 0.4, Apr 0.2 -> 0.4, May 0.2 -> 0.4, Jun 0.2 -> 0.4, Aug 0.2 -> 0.4, Sep 0.2 -> 0.4, Oct 0.2 -> 0.4, Nov 0.2 -> 0.4, Dec 0.2 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE now shown as Uncommon here, Jan 0.2 -> 0.4, Feb 0.2 -> 0.4, Mar 0.2 -> 0.4, Apr 0.2 -> 0.4, May 0.2 -> 0.4, Jun 0.2 -> 0.4, Aug 0.2 -> 0.4, Sep 0.2 -> 0.4, Oct 0.2 -> 0.4, Nov 0.2 -> 0.4, Dec 0.2 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 
