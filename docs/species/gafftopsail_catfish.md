@@ -173,7 +173,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.3 | 0.4 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.5 |
-| BIGBEND | 0.1 | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 | 0.1 |
+| BIGBEND | 0.1 | 0.3 | 0.4 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 | 0.1 |
 | PAN | 0.3 | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 | 0.3 |
 
 NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; SE: not shown; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 8/12 months.
@@ -207,6 +207,7 @@ NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Se
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Feb 0.3, Nov 0.5; ECF Jan 0.4, Feb 0.4, Mar 0.6, Dec 0.4; NE Jan 0.3, May 0.7, Nov 0.55, Dec 0.4; PAN Jan 0.3, Feb 0.3, Nov 0.6, Dec 0.3; SW Feb 0.4, Dec 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 4 of about 1,310 boats, against 30 of about 540 closer in; ECF 10 of about 3,190 boats, against 38 of about 1,170 closer in; SW 10 of about 3,270 boats, against 109 of about 4,020 closer in; BIGBEND 10 of about 980 boats, against 494 of about 7,010 closer in; KEYS 13 of about 3,440 boats, against 76 of about 4,250 closer in; PAN 2 of about 2,150 boats, against 16 of about 3,000 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Mar 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

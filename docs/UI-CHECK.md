@@ -48,7 +48,8 @@ Windows always shows its scroll bars, and Safari on a Mac has its own way to ins
 
 **Man overboard stays in reach** while a sheet or menu is open and GPS is on. Phone: it takes the place of Leaving from in the top bar, and nothing opens over that
 bar. Tablet: it moves to the left bar, above Me, when the sheet shares its side of the screen (`dockMob()` in `js/cards.js`). A press on it must never close a menu first,
-because that moves the button from under the finger. Test it with a real press, not a scripted click: `node dev/screens-check.mjs`.
+because that moves the button from under the finger. If it moves anyway in the middle of a press, or the finger shakes or slides a little, the press still counts: `js/mob.js`
+starts it when the finger lifts within 24 px of where the button was; sliding further away calls it off. A sheet opens first and fills in its text after, never the other way round. Test it with a real press, not a scripted click: `node dev/screens-check.mjs`.
 
 **Every tablet sheet opens in the same place** beside the left bar, 44 em wide. Download this area stays narrow, because you draw on the map next to it.
 The title of a sheet stays at the top with its X. Folds have an arrow. A picked choice is light blue; solid blue is for the one button that does the job.

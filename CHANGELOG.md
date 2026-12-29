@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 1:00 PM — Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
+### 1:25 PM — Captain advice for Southeast Florida and the Space Coast ([#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183))
 
 - **What:** fish cards from New Smyrna to Miami now say how and where to catch bay, beach and reef fish that had little or nothing local: redfish, seatrout, black drum, snook, tarpon, pompano, Spanish mackerel, bonefish, permit, cobia,
   yellowtail, mutton, lane snapper, jacks and blackfin. 43 lines, plus 5 for when the bite is slow. 61 captain tips from 23 captains were added; 32 pass the trust grade.
@@ -22,6 +22,24 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida."
 - **Tested:** the fish guide, tips, day planner, food web, rigs, guides, engine and card checks; cards opened in Chrome at phone and sideways tablet size in Biscayne Bay, off Miami, in Mosquito Lagoon and at Key West.
   Articles were read through a page reader that quotes them, and many are 10 to 20 years old. Not tested on an upright tablet, with large text, on a real device or on the water. Still missing: sheepshead for both areas, and hogfish, flounder and bluefish for the Southeast.
+
+### 1:10 PM — Southwest and Big Bend: hidden months, the deep Gulf, and local captains ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
+
+- **What, on the map:** 20 fish now show in months when anglers here do catch them and the map showed nothing. In the Southwest: yellowtail snapper, graysby, tripletail January to March, bluefish May to September, barracuda, cobia in January, wahoo and mahi at the edges
+  of their season. In the Big Bend: mangrove snapper February to April, pompano, Spanish mackerel in January and February, little tunny in summer and others. Most show as slow, at 0.4 to 0.5.
+  Southwest yellowtail spots sit in 65-200 ft, and winter tripletail shows in the Gulf, not up the rivers.
+- **What, far offshore:** the Southwest area now reaches 86.6 W and 25.0 N, so swordfish, yellowfin tuna, wahoo and marlin water west of Tampa Bay and Naples gets scores. South of 25.7 N and west of 85.0 W stays blank: the Cuba and Mexico lines were not checked.
+- **What, on the cards:** 52 lines and 4 slow-bite lines, from 50 tips by captains who fish these waters (20 new to the app) and from NOAA dock interviews.
+- **Why:** Samuel (Dec 29, voice): "try to get the same information we've got for our Northeast Florida area in all other areas of Florida" and "I want you to check every panhandle fish and every gulf fish".
+- **Tested:** every changed month against NOAA dock interviews 2015-2025, and the deep water against 5,209 longline sets. The scoring checks pass. Not tested: which exact spots are better for the newly shown fish (the interviews have no positions),
+  the deep water against anything newer than 2005, a real phone or tablet, on the water. Method, limits and what stayed hidden: `tools/sw_bigbend_2026_12/README.md`.
+
+### 1:05 PM — Man overboard: a press is no longer lost when the button moves ([#186](https://github.com/samhawkins29/hotspot-fishing-map/pull/186))
+
+- **What:** the red Man overboard button now starts when your finger lifts near where it came down, even if a sheet opened and moved the button in between, or your hand slid a little on a rocking boat. Slide well away before lifting to call it off. A second tap right after the first does nothing, so it can't open a card or press Stop. **Fishing rules** now
+  opens the moment you tap it and shows "check FWC and NOAA" with "Loading…" until its text is there. It used to wait for the text, which on a weak signal opened it seconds later, over whatever you were doing.
+- **Why:** a check failed now and then on an upright tablet. It was not only the test: when Fishing rules opened late, in the middle of a press, the button jumped to the left bar and the press was lost with no sign of it.
+- **Tested:** real finger presses in Chrome on five screen sizes, over each of 19 sheets and menus, plus a sheet opening mid press, a 1.5 second hold, a 30 px slide, a slide away, a double tap, a palm resting on the button, and a mouse. The old version failed on the move, the slide and the slow Fishing rules. Someone who didn't build it checked it too and found the double tap, palm and mouse slide-away problems, now fixed. Not tested on a real tablet or phone, on an iPhone, or on the water.
 
 ### 12:53 PM — Destin on the map: fish buoys, the SS United States, 521 reef camera spots, East Pass ([#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187))
 
