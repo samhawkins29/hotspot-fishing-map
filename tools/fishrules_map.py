@@ -88,6 +88,13 @@ SPECIES = {
     'rock_hind': {'page': 'groupers', 'match': r'rock hind', 'noaa': {'atlantic': ['Shallow Water Grouper']}},
     'snowy_grouper': {'page': 'groupers', 'match': r'\|\s*snowy\s*\|', 'noaa': {'atlantic': ['Snowy Grouper'], 'gulf': ['Deep water grouper']}},
     'yellowedge_grouper': {'page': 'groupers', 'match': r'yellowedge', 'noaa': {'gulf': ['Deep water grouper']}},
+    # groupers with rules but no hot spots of their own: the grouper guide shows them (data/guides/grouper.json)
+    'warsaw_grouper': {'page': 'groupers', 'match': r'warsaw', 'noaa': {'gulf': ['Deep water grouper']}},
+    'speckled_hind': {'page': 'groupers', 'match': r'speckled hind', 'noaa': {'gulf': ['Deep water grouper']}, 'words': ['kitty mitchell']},
+    'misty_grouper': {'page': 'groupers', 'match': r'misty'},
+    'yellowmouth_grouper': {'page': 'groupers', 'match': r'yellowmouth', 'noaa': {'atlantic': ['Shallow Water Grouper'], 'gulf': ['Shallow-water grouper']}},
+    'coney': {'page': 'groupers', 'match': r'coney', 'noaa': {'atlantic': ['Shallow Water Grouper']}},
+    'nassau_grouper': {'page': 'groupers', 'match': r'nassau', 'prohibited': True},
     'goliath_grouper': {'page': 'goliath', 'match': r'goliath harvest program', 'noaa': {'gulf': ['Goliath Grouper']}, 'federal_closed': True,
                         'terms': {'atlantic': ['Only with an FWC goliath permit and tag, won in a yearly lottery. Everyone else must release goliath right away.', FWC_BASE + 'goliath/'],
                                   'gulf': ['Only with an FWC goliath permit and tag, won in a yearly lottery. Everyone else must release goliath right away.', FWC_BASE + 'goliath/']},

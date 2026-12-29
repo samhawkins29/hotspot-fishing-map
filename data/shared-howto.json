@@ -75,7 +75,7 @@
       {"to": ["NE"], "months": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Small 20-60 g jigs on light spinning tackle in 70-100 ft.", "who": "Justin Ritchey", "port": "Orlando", "from": ["ECF"], "area": "East-central Florida", "src": ["tip:justin_ritchey_yt_micro_jigs_70_100"]},
       {"to": ["SE", "KEYS", "SW"], "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Small 20-60 g jigs on light spinning tackle in 70-100 ft.", "who": "Justin Ritchey", "port": "Orlando", "from": ["ECF"], "area": "East-central Florida", "src": ["tip:justin_ritchey_yt_micro_jigs_70_100"]},
       {"to": ["BIGBEND"], "months": [4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Small 20-60 g jigs on light spinning tackle in 70-100 ft.", "who": "Justin Ritchey", "port": "Orlando", "from": ["ECF"], "area": "East-central Florida", "src": ["tip:justin_ritchey_yt_micro_jigs_70_100"]},
-      {"to": ["PAN"], "months": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "text": "Small 20-60 g jigs on light spinning tackle in 70-100 ft.", "who": "Justin Ritchey", "port": "Orlando", "from": ["ECF"], "area": "East-central Florida", "src": ["tip:justin_ritchey_yt_micro_jigs_70_100"]}
+      {"to": ["PAN"], "months": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Small 20-60 g jigs on light spinning tackle in 70-100 ft.", "who": "Justin Ritchey", "port": "Orlando", "from": ["ECF"], "area": "East-central Florida", "src": ["tip:justin_ritchey_yt_micro_jigs_70_100"]}
     ],
     "greater_amberjack": [
       {"to": ["ECF"], "months": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Wrecks from about 90 ft off Fort Myers: a live blue runner or a big tomtate.", "who": "Capt. Dan Medina", "port": "Fort Myers", "from": ["SW"], "area": "Southwest Florida", "src": ["tip:dan_medina_swbb_aj_wrecks_live_runners"]},

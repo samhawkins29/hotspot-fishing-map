@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bs4 import BeautifulSoup  # noqa: E402
 from fishrules_fwc import parse_page, clean  # noqa: E402
 from fishrules_map import SPECIES, FWC_BASE, HMS_CURATED, HMS_GUIDE_PAGE, FEDERAL_BAG, STATE_BAG, REEF_ANGLER, REGION_COAST, GULF_REGIONS, ATL_REGIONS  # noqa: E402
-from fishrules_season import status, split_state_federal, last_set_day, status_ahead, NO_HARVEST  # noqa: E402
+from fishrules_season import status, ranges_in, split_state_federal, last_set_day, status_ahead, NO_HARVEST  # noqa: E402
 
 UA = 'HotspotFishingMap/1.0 (free non-commercial fishing map; daily regulations check; +https://github.com/samhawkins29/hotspot-fishing-map)'
 NOAA = 'https://www.fisheries.noaa.gov'
@@ -249,7 +249,8 @@ def build_species(sid, cfg, page, today):
                     continue
                 # a management region where the page only says "Catch-and-Release only." (redfish, Indian River Lagoon)
                 shut = [ln for ln in e['other'] if NO_HARVEST.search(ln) and len(ln) < 60]
-                if not (cfg.get('regional') and shut):
+                # or a fish it lists with nothing but "Harvest Prohibited" (Nassau grouper)
+                if not ((cfg.get('regional') or cfg.get('prohibited')) and shut):
                     continue
                 e = {**e, 'season': shut[:1]}
             coasts = coast_of(block_text(e))
@@ -340,6 +341,13 @@ def noaa_status(text, today):
     m = re.search(r'currently (closed|open)', t, re.I)
     if m:
         return m.group(1).lower(), 'NOAA says currently ' + m.group(1).lower()
+    # "Effective Jan 1, 2027, harvest ... will be prohibited between Jan 1 and June 30."
+    m = re.search(r'effective (\w+\.? \d+, \d{4}),? .*?prohibited between (\w+\.? \d+) and (\w+\.? \d+)', t, re.I)
+    if m:
+        since = ranges_in(f'{m.group(1)} - {m.group(1)}', today.year)
+        if since and today < since[0][0]:
+            return 'open', f'closure starts {m.group(1)}'
+        return status([f'Closed {m.group(2)} - {m.group(3)}'], today)
     if re.search(r'see \(|under state management|effective', t, re.I):
         return 'unknown', 'see notes'
     # the table lists closure periods

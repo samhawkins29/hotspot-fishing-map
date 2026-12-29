@@ -33,7 +33,7 @@ const MAX_TILES = 8000;
 const tileKB = () => (isSharp() ? 31 : 13);
 const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
-const PACK_STATIC = ['data/road-stops.json', 'data/drive-net.json', 'data/drive-net.bin', 'data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json', 'data/charted-dangers.json', 'data/relief/index.json'];
+const PACK_STATIC = ['data/state-rules.json', 'data/gulf-waters.json', 'data/road-stops.json', 'data/drive-net.json', 'data/drive-net.bin', 'data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/gulf-places.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json', 'data/charted-dangers.json', 'data/relief/index.json'];
 // Satellite files with fixed names that are not in the manifest
 const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json', 'bottom_latest.json'];
 const SAT_BASE = 'data/sat/';
@@ -140,6 +140,7 @@ const fmtDate = (t) => new Date(t).toLocaleString(undefined, { month: 'short', d
 
 // What needs internet, said once in the sheet and the Offline badge.
 export const ONLINE_ONLY = [
+  'Rain radar, lightning and new storm warnings: keep a VHF weather radio on',
   'Satellite photo and Today base maps: only places you looked at with signal are kept',
   'New water temp, water color, weed and Gulf Stream pictures (the last saved ones keep working)',
   'Sending the float plan or catch log: your email or text app sends it when you get signal',

@@ -1,0 +1,11 @@
+{
+ "about": "Panhandle months changed on Dec 29, 2026, after month_test.py. apply.py puts these in.",
+ "changes": [
+  {"fish": "pigfish", "set": "season.PAN", "old": [0.2, 0.2, 0.5, 0.8, 1, 1, 0.9, 0.9, 0.9, 0.8, 0.5, 0.2], "new": [0.5, 0.4, 0.4, 0.45, 0.6, 0.6, 0.6, 0.6, 0.7, 0.8, 1, 0.9], "why": "The old months did worse than luck (0.46). Months picked from 2005-2014 alone scored 0.63 on 2015-2025. Summer is kept above the docks' figure because small ones are on the grass then. It is mostly a bait fish."},
+  {"fish": "lane_snapper", "set": "season.PAN", "old": [0.35, 0.4, 0.4, 0.5, 0.55, 0.55, 0.55, 0.55, 0.55, 0.5, 0.4, 0.35], "new": [0.35, 0.4, 0.4, 0.5, 0.55, 0.55, 0.55, 0.55, 0.55, 0.5, 0.4, 0.4], "why": "December runs at 0.41 of the best months, caught in 6 of 21 years. Few trips: 9."},
+  {"fish": "blue_runner", "set": "season.PAN", "old": [0.1, 0.1, 0.3, 0.6, 0.9, 1.0, 1.0, 1.0, 0.9, 0.7, 0.3, 0.1], "new": [0.1, 0.1, 0.3, 0.6, 0.9, 1.0, 1.0, 1.0, 0.9, 0.7, 0.4, 0.1], "why": "November runs at 0.29 of the best months, caught in 12 of 21 years. Shows faintly, no more."}
+ ],
+ "card_text": {
+  "pigfish": "In Panhandle bays anglers catch the most from October to December, with November on top."
+ }
+}

@@ -19,6 +19,7 @@ choice. A shared link or a newly picked inlet wins over the saved map.
   waypoints, saved views, fish, see-through settings and catches stay.
 - **A switch that is on always shows something.** Reef and wreck dots thin out as you zoom out, they never all vanish
   (`js/dots.js`): each dot needs about 24 px of its own, named reefs and wrecks go first, and all of them show from zoom 9.
+  Off Alabama, Mississippi, Louisiana and Texas they keep thinning to zoom 11 (about 14 px each): Alabama has 1,700 reefs side by side.
   From Dec 19 to 25 none showed below zoom 9, and the app opens at about 7 to 8, so the switch looked broken.
 - Lines and dots thin out when you zoom out: the thin in-between depth lines start at zoom 11, small obstructions at 11,
   state roads at 9.5. Slope shading in Bottom depth is softer the farther out you are.
@@ -34,9 +35,9 @@ One list, `STACK` in `js/stack.js`, bottom to top:
 | relief | Shaded relief, depth highlight: no full color of their own, so they can lie over any picture |
 | areas | hard bottom, fish havens, 1963 grounds, Gulf Stream tint, closed areas |
 | fish | hot spot colors, cobia band, weed |
-| weather | radar |
+| weather | rain radar |
 | (sharp chart) | its lines, danger outlines and words, `encm-*`, just below the depth lines, so no color hides them |
-| lines | depth lines, area outlines, sea height, Gulf Stream edge, breaks, trolling route, warning outlines |
+| lines | depth lines, area outlines, sea height, Gulf Stream edge, breaks, trolling route, storm warning areas, lightning bolts |
 | labels | names, depths, arrows (when two collide the higher one in the list is kept; towns give way first) |
 | marks | reef and pier dots, the sharp chart's dangers, lights and buoys (nothing of ours may cover them), hot spot rings, catches, waypoints, route stops, Top spots numbers |
 | tools | ramp pick, shared spots, day plan stops, download box, measure, the tapped spot |
@@ -60,10 +61,10 @@ A tap still reads the water temperature and the bottom temperature, whichever pi
 
 ## The Layers list
 
-`PANEL_GROUPS` in `js/app.js`. Open: **Most used** (water temperature, depth lines, reefs and wrecks, waypoints) and
+`PANEL_GROUPS` in `js/app.js`. First, always: **Weather now** (rain radar and storm warnings). Open: **Most used** (water temperature, depth lines, reefs and wrecks, waypoints) and
 **Fish hot spots** (the first five fish, the rest behind a button). Folded: **More about the water** (water color, breaks,
 Gulf Stream, weed, bottom temperature, currents, sea height) and **More about the bottom, and piers** (Bottom depth, shaded
-relief, hard bottom, piers, fish havens, 1963 grounds). Search finds a layer in any group. Rows stay where they are when
+relief, highlight a depth range, hard bottom, piers, fish havens, 1963 grounds). Search finds a layer in any group. Rows stay where they are when
 you switch them, and a group you opened stays open. A row's explanation is behind its ⋯. A picture that is on shows its
 color key under its row; satellite dates and colors are in the **Colors and dates** fold.
 

@@ -16,7 +16,8 @@ import { loadDepthGrid } from './depth.js';
 import { readTwice, renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate, isoDate } from './closed-seasons.js';
-import { rulesBlock, rulesFold, keepAt, CHECK_LABEL } from './fishrules.js';
+import { rulesBlock, rulesFold, keepAt, checkLabel, askWho } from './fishrules.js';
+import { STATES, regionFor } from './staterules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
 import { loadGuide, guideParts, guideRegion, catchLines } from './fishguide.js';
@@ -327,9 +328,9 @@ export async function initHotspots(map, opts = {}) {
     // the published season dates, plus the closed-season calendar
     const ruleTag = (id) => {
       const k = keepAt(id, { region, lon, lat }, false, isoDate(cardDate(month)));
-      if (k === 'closed' || closureFor(id, region, cardDate(month))) return ` <span class="hs-closed">Closed${today ? ' now' : ''}: release only</span>`;
+      if (k === 'closed' || closureFor(id, { region, lon, lat }, cardDate(month))) return ` <span class="hs-closed">Closed${today ? ' now' : ''}: release only</span>`;
       if (k === 'unset') return ' <span class="hs-closed">No season announced yet</span>';
-      return k === 'check' && today ? ` <span class="hs-closed">${CHECK_LABEL}</span>` : '';
+      return k === 'check' && today ? ` <span class="hs-closed">${esc(checkLabel(id, { region, lon, lat }))}</span>` : '';
     };
     let h = '<ul class="hs-reef-list">' + rows.map((r) => {
       const count = seen(r.id) ? ` <span class="hs-conf">${trap ? 'caught or seen on' : 'seen on'} ${near.fish[r.id]} of ${near.visits} survey ${trap ? 'trap sets' : camera ? 'camera drops' : 'dives'}</span>` : '';
@@ -342,7 +343,7 @@ export async function initHotspots(map, opts = {}) {
     h += schools.length ? `<p><strong>Bait schools usually around:</strong> ${esc(schools.map((s) => s.name + (s.level === 3 ? ' (peak)' : '')).join(', '))}. If you mark or catch them here, a live one is worth a drop.</p>`
       : '<p>No bait school is known to be common at this depth this month.</p>';
     h += `<p class="hs-small">${near ? `Survey counts are within ${SURVEY_CARD_NM} nm, ${near.area.years.join('-')}${trap ? ', spring to fall only, fish of any size' : camera ? '; only red, vermilion and lane snapper, gag and red grouper were listed' : '; for snappers, grouper, hogfish and triggerfish only good-sized fish count'}. ` : 'No survey crew has worked this spot; these fish are the best fit for its depth and bottom. '}Bait comes from stomach studies and where each food is by month; many months are estimates. With natural bait on a reef, use circle hooks.</p>`;
-    return moreHTML(`This reef in ${MONTHS_LONG[month - 1]}: fish and bait`, h + rulesLine(), { sub: true, cls: 'hs-reef' });
+    return moreHTML(`This reef in ${MONTHS_LONG[month - 1]}: fish and bait`, h + rulesLine({ region, lon, lat }), { sub: true, cls: 'hs-reef' });
   }
   // see-and-release fish: the same folds as a scored fish, without a score
   function infoMore(sp, region) {
@@ -359,7 +360,8 @@ export async function initHotspots(map, opts = {}) {
   function modNotesHTML(notes) {
     return (notes || []).map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
   }
-  function rulesLine() {
+  function rulesLine(water) {
+    if (STATES[regionFor(water)]) return `<p class="hs-rules">Rules: confirm with ${esc(askWho(water))}, and NOAA for federal water, before you keep a fish.</p>`;
     return `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
   }
 
@@ -384,7 +386,7 @@ export async function initHotspots(map, opts = {}) {
       let warn = p.cold ? '<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>' : '';
       warn += modNotesHTML(p.notes);
       // the FWC rules box shows open/closed for TODAY; planning another month needs the closed-season calendar
-      if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) warn += closedSeasonHTML(r.id, res.region, state.month);
+      if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) warn += closedSeasonHTML(r.id, { region: res.region, lon, lat }, state.month);
       const parts = speciesParts(sp, res.region, state.month, { cold, depth: r.depth, area: guideRegion(res.region, lon, lat) });
       const spot = (!p.cold && r.structName && r.structDist < 1 ? `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>` : '')
         + `<p class="hs-small">${esc(CONF_TEXT[String(p.confidence || '').toLowerCase()] || '')}</p>`;
@@ -395,7 +397,7 @@ export async function initHotspots(map, opts = {}) {
     for (const sp of info) {
       h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${sp.raw.regulatory_note ? `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>` : ''}${rulesFold(sp.id, { region: res.region, lon, lat })}${infoMore(sp, res.region)}</div>`;
     }
-    h += rulesLine() + '</div>';
+    h += rulesLine({ region: res.region, lon, lat }) + '</div>';
     return h;
   }
 
@@ -499,6 +501,8 @@ export async function initHotspots(map, opts = {}) {
     },
     /** Rules depth band for a fish: { min, opt_min, opt_max, max } in feet, or null. */
     depthBand(id) { const d = C.byId[id]?.raw?.depth_ft; return d ? { ...d } : null; },
+    /** A fish's entry in data/hotspot-rules.json, or null. */
+    rawOf(id) { return C.byId[id]?.raw || null; },
     speciesName(id) { return C.byId[id]?.common || id; },
     /**
      * Hot spot score for any fish at a spot this month, picked on the map or not (catch log).

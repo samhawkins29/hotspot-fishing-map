@@ -46,6 +46,7 @@ const SHELL_FILES = [
   'js/bathy.js',
   'js/dangers.js',
   'js/relief.js',
+  'js/depthband.js', 'js/map-chips.js',
   'js/map-ready.js',
   'js/chart-tiles.js', 'js/chart-backup.js',
   'js/chart-sharp.js', 'js/chart-draw.js', 'js/chart-tilefiles.js', 'js/chart-explain.js',
@@ -65,6 +66,7 @@ const SHELL_FILES = [
   'js/gulfstream.js',
   'js/bottomtemp.js',
   'js/ocean.js',
+  'js/radar.js', 'js/radar-worker.js', 'js/radar-colors.js', 'js/mrms.js', 'js/warnings.js',
   'js/ledge.js',
   'js/refresh.js', 'js/route.js',
   'js/route-plan.js',
@@ -99,6 +101,7 @@ const SHELL_FILES = [
   'js/closed-seasons.js',
   'js/closed-areas.js',
   'js/fishrules.js',
+  'js/staterules.js',
   'js/views.js',
   'js/restore.js',
   'js/rail.js',
@@ -210,6 +213,7 @@ const CORE_DATA = [
   'data/guides/kite-fishing.json',
   'data/guides/sailfish.json',
   'data/guides/marlin.json',
+  'data/guides/grouper.json',
   'data/guides/swordfish.json',
   'data/expert-tips.json',
   'data/community-tips.json',
@@ -337,7 +341,7 @@ async function savedFirst(req, cacheName, event) {
 //   - it doesn't, or there is no list: network first, as for everything else
 //   - the list itself is looked at once per open, behind the map; files that changed are saved for next time
 // Closed areas and size, bag and season rules never take the short way.
-const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|closed-areas|regulations|files|chart\/index)\.json$/;
+const ALWAYS_ASK = /\/data\/(fish-rules|state-rules|closed-seasons|closed-areas|regulations|files|chart\/index)\.json$/;
 // Relief pictures and depth tiles have a fingerprint in the name: a saved one is always right.
 const NAMED = /\/data\/(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
 const LIST = new URL('data/files.json', self.location.href).href;
