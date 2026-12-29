@@ -70,6 +70,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/fishcard.js`: the fish part of the tap card
 - `js/fishguide.js`: where, when and what to look for on the fish card
 - `js/foodweb.js`: what fish eat, bait now
+- `js/staterules.js`: whose water a spot is in west of Florida, and loads those states' rules
 - `js/fishrules.js`: size, bag and season block
 - `js/closed-seasons.js`: closed-season note on the card
 - `js/conditions.js`: buoy, tide and moon notes on the card
@@ -184,6 +185,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/closed-areas.json`: where fishing is closed
 - `data/closed-seasons.json`: closed-season notes
 - `data/regulations.json`: rules reminder words and links, no limits
+- `data/state-rules.json`: size, bag and season limits, licenses and reporting for Alabama, Mississippi, Louisiana and Texas, built by the daily job. Never edit
+- `data/gulf-waters.json`: where those states' water ends, for reef fish and for all other fish
 - `data/fish-rules.json`: size, bag and season limits, built by the daily job. Never edit
 - `data/source-reviews.json`: every source, what kind it is, how much we read
 - `data/value-sources.json`: which source backs which scored value
@@ -270,6 +273,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/chart/`: builds and checks the sharp chart from NOAA's data (`data/chart/`, not kept in the repo)
 - `tools/road_stops/`: builds the stops and roads for Drive to the ramp; `notes.json` is kept by hand
 - `tools/fetch_fish_rules.py`: daily rules job
+- `tools/fetch_state_rules.py`, `tools/staterules_map.py`: the same for Alabama to Texas, and the limits written from each state's page
 - `tools/fishrules_fwc.py`: reads FWC pages
 - `tools/fishrules_season.py`: open or closed from season text
 - `tools/fishrules_map.py`: which FWC block belongs to which fish
@@ -319,6 +323,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 ### Research rounds: tests and builds that can be run again
 
+- `tools/gulf_states_2026_12/`: builds the water lines off Alabama to Texas
 - `tools/angler_odds_2026_12/`: builds the angler odds
 - `tools/also_caught_2026_12/`: builds what else boats after a fish caught
 - `tools/most_wanted_2026_12/`: builds what boats go for and how many they keep
@@ -393,6 +398,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
 - `dev/d1-stand-in.mjs`: for the checks: plays the trip report database
 - `dev/map-button.mjs`: for the checks: opens Maps, Layers or Views on any screen size
+- `dev/safety-check.mjs`: leaving from Destin: right rules, float plan place and clock, anchor alarm sound
 - `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
 - `dev/reef-survey/`: survey catches packed for the checks
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses

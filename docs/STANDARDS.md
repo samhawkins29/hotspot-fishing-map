@@ -33,7 +33,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 - **Terms page** (`terms.html`) opens with the owner's line **"Please don't sue me."** in big bold text, with the full legal
   text intact below it. It is not legal advice; get a lawyer to review it if the app grows or makes money.
 - **Size, bag and season limits are shown, always with the double-check line** (owner, 2026-12-19; this replaces the
-  earlier "never show limits" rule). They come only from `data/fish-rules.json`, rebuilt every morning from FWC and NOAA
+  earlier "never show limits" rule). They come only from `data/fish-rules.json` (and, off Alabama, Mississippi, Louisiana and Texas, `data/state-rules.json`), rebuilt every morning from FWC and NOAA
   pages by `.github/workflows/fish-rules.yml` (see `docs/FISH-RULES.md`). Every place that shows them also says they are
   copied automatically, can be wrong or out of date, and must be confirmed in the FWC Fish Rules app or with FWC/NOAA.
   "Open" is shown only when the season text was read with confidence and the data is under 3 days old. A fish the dates say is closed still says closed on older data.

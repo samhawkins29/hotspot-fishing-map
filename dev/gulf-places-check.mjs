@@ -7,12 +7,16 @@ import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { dotZooms, ALL_GULF_ZOOM } from '../js/dots.js';
+import { setStates, stateAt, STATES } from '../js/staterules.js';
 
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
 const J = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const G = J('data/gulf-places.json').features, F = J('data/structures.json').features, types = J('data/structure_types.json');
 const P = G.map((f) => f.properties);
+setStates(J('data/state-rules.json'), J('data/gulf-waters.json'));
+// whose rules count at a place goes by the federal lines, which put some Louisiana lease blocks off Mississippi or Texas
+const lawOf = (c) => STATES[stateAt(...c)].name;
 
 // ---- the list ----
 ok(G.length > 6000 && new Set([...F, ...G].map((f) => f.properties.id)).size === F.length + G.length, `${G.length} places, no id twice, none shared with Florida`);
@@ -93,7 +97,12 @@ for (const [name, w, h] of [['phone', 412, 892], ['tablet', 1280, 800]]) {
   }
   let t = await tap(page, rig);
   ok(t.includes(rp.name) && /2026/.test(t) && /Bureau of Ocean Energy|BOEM/.test(t), `${name}: a Louisiana rig opens its card with the source and list date`);
+  ok(t.includes(`off ${lawOf(rig)}, so Florida's rules are not`) && !/FWC/.test(t), `${name}: with no fish picked it says whose rules count`);
   if (shots) await page.screenshot({ path: join(shots, `${name}-rig.png`) });
+  await page.evaluate(() => document.getElementById('btn-rules').click());
+  await page.waitForFunction(() => document.querySelector('#rules-fish'), null, { timeout: 15000 }).catch(() => {});
+  const sheet = await page.evaluate(async () => { const s = document.querySelector('#rules-fish'); if (!s) return 'no list'; s.value = 'red_snapper'; s.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((r) => setTimeout(r, 1500)); const x = document.querySelector('#rules-fish-out').textContent; document.querySelector('#rules-sheet [data-close], #rules-sheet .sheet-close, #rules-sheet [aria-label^=Close]')?.click(); return x; });
+  ok(sheet.includes(`Rules off ${lawOf(rig)}`) && !/FWC/.test(sheet), `${name}: Fishing rules there gives ${lawOf(rig)}'s red snapper rules, not Florida's`);
   const [bank, bp] = place((p) => /anchor/i.test(p.regulation_note || '') && p.structure_type === 'survey_reef_camera');
   t = await tap(page, bank);
   ok(t.includes(bp.regulation_note.slice(0, 40)) && await page.evaluate(() => [...document.querySelectorAll('#info-body .warn')].some((e) => /anchor/i.test(e.textContent) && !e.closest('details'))), `${name}: the no-anchor note is in view, not folded`);
@@ -108,9 +117,10 @@ for (const [name, w, h] of [['phone', 412, 892], ['tablet', 1280, 800]]) {
   for (const st of ['AL', 'MS', 'LA', 'TX']) {
     const [c] = place((p) => p.state === st && (st !== 'AL' || p.lon_dm?.startsWith('087\u00b0 3') || p.lon_dm?.startsWith('87\u00b0 3')));
     const words = await tap(page, c), cards = await page.evaluate(() => document.querySelectorAll('#info-body .hs, #info-body .hs-card, #info-body .hs-rules').length);
-    ok(/check that state's rules/.test(words) && !cards && !/FWC|Florida Fish|Open today|Closed today/i.test(words), `${name}: ${st} place shows no Florida score, limit or season`);
+    const full = lawOf(c), pos = await page.evaluate(() => document.querySelectorAll('#info-body [data-fr-wait]').length);
+    ok(new RegExp(`${full} checked|${full}'s rules were copied`).test(words) && !pos && !cards && (!/FWC|Florida Fish/i.test(words) || /go by both states' rules/.test(words)), `${name}: ${st} place shows ${full}'s own rules for the picked fish, and no Florida score, limit or season`);
   }
-  ok(t.includes(ap.name) && /not tested yet. This is outside Florida, so check that state's rules/.test(t) && !/This reef in/.test(t), `${name}: an Alabama reef opens its card, says it is untested, and gives no fish list made for Florida`);
+  ok(t.includes(ap.name) && /not tested yet/.test(t) && /Red snapper/i.test(t) && /Alabama checked/.test(t) && !/This reef in/.test(t), `${name}: an Alabama reef opens its card, says it is untested, and gives no fish list made for Florida`);
   ok(!errors.length, `${name}: no errors ${errors.join('; ')}`);
   await ctx.close();
 }

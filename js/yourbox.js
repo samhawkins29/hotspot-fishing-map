@@ -26,7 +26,7 @@ const people = (n) => (n === 1 ? '1 person' : `${n} people`);
 const inStateAt = (s) => watersOf({ region: s.region, lon: s.lon, lat: s.lat, shore: s.shore ?? Infinity }).inState;
 /** What bounds this fish at this spot on this date. outside: another stop is in federal water, where the fish already on board count too. */
 export function rulesAt(id, spot, date, outside = false) {
-  const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
+  const w = watersOf({ id, region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
   const bag = bagWords(id, { region: w.region, lon: spot.lon, lat: spot.lat }, date);
   return { id, bag, ...boxRules(bag, w.inState && !outside, Number(date.split('-')[1])) };
 }
