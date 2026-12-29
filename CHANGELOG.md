@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
+### 4:05 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
 
 - **What, the drive:** Plan my trip, My day, has a new fold, **Drive to the ramp**. Type your town once. It shows when to leave home, the last truck stop, travel center or Buc-ee's, a closer big station, and where to buy ice last so it doesn't melt on the road. Jacksonville to Destin: 323 miles, last truck stop at Ponce de Leon, ice 8 minutes from the ramp.
 - **What, stores:** search for trailer shops, marine stores, tires, bait and tackle, gas, ice or a wash, near the ramp or along the drive. Tap Add to put one in your trip.
@@ -36,7 +36,22 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/box-check.mjs` (every limit line in today's rules, and 300 made-up crews against every legal split), a second reader worked the limits out from FWC and NOAA and found five faults, all fixed (Keys hogfish, flounder counted twice, limits in pounds, Monroe County groupers near the Gulf line, trips in both state and federal water), four Florida inlets with every kind of trip, phone and tablet sizes, large text, and with no signal.
   Not tested: a real tablet, or whether these picks fill a box faster. The averages are whole-year and include years with other rules.
 
-### 1:40 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
+### 2:54 PM — Live bait, port by port: where people catch it and how ([#193](https://github.com/samhawkins29/hotspot-fishing-map/pull/193))
+
+- **What:** Plan > Guides > Live bait has a new part, "Catching bait, port by port". Pick one of 26 ports from Fernandina to Pensacola and see which bait people catch there, with a cast net, sabiki or trap, where, and what
+  to look for. It opens on the port you leave from. A table below sums up how each bait is usually caught. Where we found nothing solid, it says so.
+- **Fixed:** the cast net part said to chum for threadfins. A Tampa Bay captain says chum draws them only when whitebait are mixed in, so it now says guides disagree.
+- **Why:** Samuel (Dec 29, voice) asked for a forum check of where people catch live bait at ports and inlets around Florida, how, and what they look for.
+- **Tested:** about 90 pages opened, and the key spots, depths and net sizes at 18 ports read a second time. The guide check, and the guide in Chrome at phone, large text, upright and sideways tablet size. No score changed.
+  Not tested: a real tablet, or whether bait is at these spots today. Some advice is ten or more years old. Steinhatchee to Carrabelle is nearly empty: the good local forum could not be used. Notes: `tools/port_bait_2026_12/README.md`.
+
+### 2:56 PM — Destin bays: why trout, redfish, sheepshead and flounder hold where they do ([#195](https://github.com/samhawkins29/hotspot-fishing-map/pull/195))
+
+- **What:** under **See more > Why this spot** on a bay spot from Pensacola to Panama City, ten notes from local captains, for example fishing the calm, down-current side of the Destin Bridge pilings for sheepshead, or bridges on a falling tide for big reds. Each names the captain, the place and the month. No score changes.
+- **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. Northeast Florida had notes like these and the Panhandle had none.
+- **Tested:** each captain's page opened again and the sentence found; `dev/inshore-check.mjs`; cards on a phone and a sideways tablet in Chrome. Still missing: bay water temperatures for Destin fish, because no source measured them with catches.
+
+### 1:47 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
 
 - **What, right area:** most water past a few miles fell in no forecast area and borrowed a neighbor's. Now it gets its own: 99% of the water off the Panhandle (was 44%), and all of it off Northeast Florida, the Keys and the Southwest.
 - **What, new areas:** Walton County, west Choctawhatchee Bay, St. Andrew Bay, Perdido Bay and four in the Keys were missing. Past 60 nm the app now reads the National Hurricane Center's offshore forecast, so the deep rigs have their own.
