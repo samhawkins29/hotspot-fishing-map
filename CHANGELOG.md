@@ -25,7 +25,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 2:48 PM — Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192))
+### 3:01 PM — Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192))
 
 - **What:** a new row under Man overboard, **Tools > Boat trouble**. Pick what is wrong (fire, taking on water, won't crank, quits, too hot, oil alarm, no steering, screens dead and more) and it shows one check at a time. The red bar on top says when to
   call first and what to say on VHF 16, with your position filled in. Pick your boat and engine and the steps say where things are on it: Cobia 320 CC in detail, notes for four more boat brands and five engine brands. Also a **kit to keep aboard**
@@ -34,7 +34,22 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/boathelp-check.mjs`; every screen in Chrome at phone, large text, upright and sideways tablet, day, night and Sunlight; opened with the server off. A separate checker read the steps against the manuals and found 18 things to fix
   (such as a Honda oil light that is on when the oil is good); all were fixed. Not tested: on a real boat, phone or tablet, or by a mechanic. Gaps are listed in [BOAT-HELP](docs/BOAT-HELP.md).
 
-### 1:40 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
+### 2:54 PM — Live bait, port by port: where people catch it and how ([#193](https://github.com/samhawkins29/hotspot-fishing-map/pull/193))
+
+- **What:** Plan > Guides > Live bait has a new part, "Catching bait, port by port". Pick one of 26 ports from Fernandina to Pensacola and see which bait people catch there, with a cast net, sabiki or trap, where, and what
+  to look for. It opens on the port you leave from. A table below sums up how each bait is usually caught. Where we found nothing solid, it says so.
+- **Fixed:** the cast net part said to chum for threadfins. A Tampa Bay captain says chum draws them only when whitebait are mixed in, so it now says guides disagree.
+- **Why:** Samuel (Dec 29, voice) asked for a forum check of where people catch live bait at ports and inlets around Florida, how, and what they look for.
+- **Tested:** about 90 pages opened, and the key spots, depths and net sizes at 18 ports read a second time. The guide check, and the guide in Chrome at phone, large text, upright and sideways tablet size. No score changed.
+  Not tested: a real tablet, or whether bait is at these spots today. Some advice is ten or more years old. Steinhatchee to Carrabelle is nearly empty: the good local forum could not be used. Notes: `tools/port_bait_2026_12/README.md`.
+
+### 2:56 PM — Destin bays: why trout, redfish, sheepshead and flounder hold where they do ([#195](https://github.com/samhawkins29/hotspot-fishing-map/pull/195))
+
+- **What:** under **See more > Why this spot** on a bay spot from Pensacola to Panama City, ten notes from local captains, for example fishing the calm, down-current side of the Destin Bridge pilings for sheepshead, or bridges on a falling tide for big reds. Each names the captain, the place and the month. No score changes.
+- **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. Northeast Florida had notes like these and the Panhandle had none.
+- **Tested:** each captain's page opened again and the sentence found; `dev/inshore-check.mjs`; cards on a phone and a sideways tablet in Chrome. Still missing: bay water temperatures for Destin fish, because no source measured them with catches.
+
+### 1:47 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
 
 - **What, right area:** most water past a few miles fell in no forecast area and borrowed a neighbor's. Now it gets its own: 99% of the water off the Panhandle (was 44%), and all of it off Northeast Florida, the Keys and the Southwest.
 - **What, new areas:** Walton County, west Choctawhatchee Bay, St. Andrew Bay, Perdido Bay and four in the Keys were missing. Past 60 nm the app now reads the National Hurricane Center's offshore forecast, so the deep rigs have their own.
