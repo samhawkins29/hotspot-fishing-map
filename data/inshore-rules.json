@@ -312,7 +312,10 @@
     "fldep_ne_seacar",
     "asmfc_trout_habitat2025",
     "swsm_ne_trout",
-    "fs_winter_trout_bump"
+    "fs_winter_trout_bump",
+    "pan_gdo_jun26",
+    "pan_vpcb_aug26",
+    "pan_gdo_jun12"
    ],
    "sst_f_by_region": {
     "NE": {
@@ -329,6 +332,12 @@
      "marsh_edge": "Spartina edges and creek mouths funnel shrimp and mullet to trout, best on a falling tide.",
      "channel_edge": "Creek bends and drop-offs give trout deeper, steadier water to drop back into on cold days.",
      "docks": "Docks along the creeks and ICW hold trout year round, and lighted docks draw them at night in summer."
+    },
+    "PAN": {
+     "seagrass": "Captain Blake Nelson (Destin) found trout steadier over grass flats in 4 to 6 ft in late June. Around Panama City, Captain Nathan Chennaux looks in 2 to 5 ft in August.",
+     "marsh_edge": "Points and the mouths of creeks and bayous in 2 to 5 ft are August trout water around Panama City (Captain Nathan Chennaux).",
+     "oyster": "Oyster bars in 2 to 5 ft hold trout around Panama City in August (Captain Nathan Chennaux).",
+     "docks": "Look for docks with mullet around them. Near Pensacola in June, trout fed on those schools at sunset on a falling tide (kayak angler Brandon Barton)."
     }
    },
    "season_by_region": {
@@ -488,8 +497,19 @@
     "fwc_howtofish",
     "sfm_jax",
     "https://www.floridasportsman.com/editorial/fall-redfish-florida/533539",
-    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031"
-   ]
+    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031",
+    "pan_gdo_jan9",
+    "pan_vpcb_aug26",
+    "pan_gdo_jun26",
+    "pan_gdo_dec12_2025"
+   ],
+   "why_by_region": {
+    "PAN": {
+     "bridges": "A falling tide washes bait and crabs through the bridges, and big reds wait for it: Pensacola in winter (Brandon Barton), Panama City in August (Captain Nathan Chennaux).",
+     "docks": "In early summer around Destin, reds hold at bridges and the deeper docks in about 6 to 12 ft (Captain Blake Nelson).",
+     "channel_edge": "At dead low tide in December, reds leave the flats and stack on small drops where inches become 3 to 4 ft (Captain Blake Nelson, Destin)."
+    }
+   }
   },
   "sheepshead": {
    "affinity": {
@@ -645,7 +665,9 @@
     "scdnr_sheepshead",
     "gadnr_sheepshead_fmp2017",
     "fs_sheepshead_elcheapo",
-    "fishjax_2024"
+    "fishjax_2024",
+    "pan_gdo_dec11",
+    "pan_vpcb_apr26"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -665,6 +687,10 @@
      "hard_structure": "The Mayport and Fernandina jetties and other rock piles are the top winter sheepshead spots in Northeast Florida.",
      "bridges": "Barnacle-covered bridge pilings (Nassau Sound, Fort George, the ICW and the lower St Johns) hold sheepshead, best in winter.",
      "inlet": "Winter sheepshead crowd toward the inlets before moving out to the nearshore reefs to spawn."
+    },
+    "PAN": {
+     "bridges": "At the Destin Bridge, fish the calm water on the down-current side of the concrete pilings. Sheepshead start gathering there in December (Captain Adam Schroeder, Destin).",
+     "hard_structure": "Fish the jetties as the tide slows and turns, when sheepshead come up off the rocks (Captain Nathan Chennaux, Panama City, April)."
     }
    },
    "season_by_region": {
@@ -1088,7 +1114,8 @@
     "steffen2023",
     "gadnr_winter2024",
     "fs_flounder_jax",
-    "cam_staug_dec2018"
+    "cam_staug_dec2018",
+    "pan_gdo_dec11"
    ],
    "season_by_region": {
     "NE": [
@@ -1110,6 +1137,9 @@
     "NE": {
      "hard_structure": "Flounder lie on the sand right where jetty rocks or pilings end, waiting for bait to wash past.",
      "inlet": "Flounder funnel out through the inlets to spawn offshore in late fall and come back in during March and April."
+    },
+    "PAN": {
+     "hard_structure": "Let the current carry a bait along the jetty rocks. In December flounder are moving off the Destin jetties toward the reefs outside (Captain Adam Schroeder, Destin)."
     }
    }
   },
@@ -1214,8 +1244,14 @@
     "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf",
     "gilbert1986",
     "fwc_gulf_flounder",
-    "usgs_ofr2026_1012"
-   ]
+    "usgs_ofr2026_1012",
+    "pan_gdo_dec11"
+   ],
+   "why_by_region": {
+    "PAN": {
+     "hard_structure": "Let the current carry a bait along the jetty rocks. In December flounder are moving off the Destin jetties toward the reefs outside (Captain Adam Schroeder, Destin)."
+    }
+   }
   },
   "tarpon": {
    "affinity": {
@@ -2117,7 +2153,14 @@
   "fldep_ne_seacar": "https://floridadep.gov/sites/default/files/Northeast-SEACAR-synopsis.pdf",
   "swsm_ne_trout": "https://www.saltwatersportsman.com/?p=52820",
   "fs_winter_trout_bump": "https://floridasportsman.com/editorial/wintertime-trout-fishing/398520",
-  "fs_florida_creeks": "https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653"
+  "fs_florida_creeks": "https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653",
+  "pan_gdo_jun26": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/",
+  "pan_vpcb_aug26": "https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/",
+  "pan_gdo_jun12": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/",
+  "pan_gdo_jan9": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/",
+  "pan_gdo_dec12_2025": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/",
+  "pan_gdo_dec11": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/",
+  "pan_vpcb_apr26": "https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/"
  },
  "restricted_areas": [
   {

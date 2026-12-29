@@ -11,9 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Destin bays: why trout, redfish, sheepshead and flounder hold where they do ([#194](https://github.com/samhawkins29/hotspot-fishing-map/pull/194))
+
+- **What:** under **See more > Why this spot** on a bay spot from Pensacola to Panama City, ten notes from local captains, for example fishing the calm, down-current side of the Destin Bridge pilings for sheepshead, or bridges on a falling tide for big reds. Each names the captain, the place and the month. No score changes.
+- **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. Northeast Florida had notes like these and the Panhandle had none.
+- **Tested:** each captain's page opened again and the sentence found; `dev/inshore-check.mjs`; cards on a phone and a sideways tablet in Chrome. Still missing: bay water temperatures for Destin fish, because no source measured them with catches.
+
 ## 2026-12-29
 
-### 1:40 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
+### 1:47 PM — Marine forecast: the right area everywhere, and the deep water off Destin ([#188](https://github.com/samhawkins29/hotspot-fishing-map/pull/188))
 
 - **What, right area:** most water past a few miles fell in no forecast area and borrowed a neighbor's. Now it gets its own: 99% of the water off the Panhandle (was 44%), and all of it off Northeast Florida, the Keys and the Southwest.
 - **What, new areas:** Walton County, west Choctawhatchee Bay, St. Andrew Bay, Perdido Bay and four in the Keys were missing. Past 60 nm the app now reads the National Hurricane Center's offshore forecast, so the deep rigs have their own.
