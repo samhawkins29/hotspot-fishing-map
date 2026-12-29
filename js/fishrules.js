@@ -169,6 +169,8 @@ export function closedNow(id, water, iso = today()) {
   return l.stale ? null : false;
 }
 
+// NOAA's Gulf red snapper row is the charter season; it sends private anglers to the state's season, which FWC's page gives for state and federal waters
+const PRIVATE = /^private anglers follow the state/;
 /**
  * May this fish be kept at one spot today (or on iso, 'YYYY-MM-DD')? 'closed' | 'check' (special terms, or FWC's regions differ:
  * read them first) | 'unset' (no season announced for that date yet) | 'open' | null (stale or no rules).
@@ -183,7 +185,7 @@ export function keepAt(id, water, inState, iso = today()) {
   if (l.state === 'unset' || (!inState && l.federal === 'unset')) return 'unset';
   if (l.terms || l.state === 'varies' || (!inState && l.federal === 'varies')) return 'check';
   // NOAA's table gives words instead of dates (red snapper: declared trips only), or a quota can shut it any day (bluefin)
-  if ((!inState && l.noaa.some((n) => on(n, 'status', iso) === 'unknown' && n.recreational)) || /closes when/i.test(l.rec.hms?.bag || '')) return 'check';
+  if ((!inState && l.noaa.some((n) => on(n, 'status', iso) === 'unknown' && n.recreational && !(l.federal === 'open' && PRIVATE.test(n.status_why || '')))) || /closes when/i.test(l.rec.hms?.bag || '')) return 'check';
   return 'open';
 }
 
@@ -207,7 +209,7 @@ export function rulesChip(id, water, { onlyStop = false } = {}) {
   if (st === 'varies') return '<span class="hs-closed">Depends on the area: read the rules</span>';
   if (st === 'mixed') return '<span class="hs-closed">State and federal waters differ</span>';
   if (st === 'open' && keepAt(id, water, false) === 'check') return `<span class="hs-closed">${CHECK_LABEL}</span>`;
-  return st === 'open' && !onlyStop ? '<span class="hs-open">Open now</span>' : '';
+  return st === 'open' && !onlyStop ? `<span class="hs-open">Open now${privateOpen(id, water) ? ' on private boats' : ''}</span>` : '';
 }
 export const CHECK_LABEL = 'Special terms: read them first';
 
@@ -225,6 +227,27 @@ export function termsFor(id, water, iso = today()) {
 export function termsLinks(t, { only = false } = {}) {
   return (t.links || []).slice(0, only ? 1 : 9).map((x) => `<a class="fr-do" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ›</a>`).join(' ');
 }
+
+/** Is this fish open by a season that is only for private boats (Gulf red snapper)? Charter boats have their own. */
+export const privateOpen = (id, water, iso = today()) => !!look(id, water, iso)?.noaa.some((x) => PRIVATE.test(x.status_why || '')) && keepAt(id, water, false, iso) === 'open';
+
+/**
+ * The words that say how many of a fish may be kept at a spot, for adding up a crew's box (js/box-limits.js): FWC's bag lines, the federal
+ * HMS line, and the shared federal limits it falls under. null = the rules file is missing or doesn't list the fish.
+ * stale: this fish was not re-checked for a few days. season: FWC gives a season here that the daily job could not read.
+ */
+export function bagWords(id, water, iso = today()) {
+  const l = look(id, water, iso);
+  if (!l) return null;
+  const { rec, main, coast } = l, fed = fedBlocks(rec, coast);
+  const age = rec.checked ? Math.round((Date.now() - new Date(`${rec.checked}T00:00`)) / 86400000 - 0.5) : Infinity;
+  return { places: [...main.map((p) => ({ ...p, federal: /federal waters$/i.test(p.label) && !/state/i.test(p.label) })), ...fed.map((p) => ({ ...p, federal: true }))],
+    hms: rec.hms?.bag || '', extra: data.federal_bag ? (data.federal_bag[coast] || []).filter((g) => g.fish.includes(id)) : null,
+    stale: l.stale || age > STALE_DAYS, season: main.some((p) => p.season?.length && p.status_state === 'unknown'),
+    size: [...new Set([...main, ...fed].flatMap((p) => p.size || []))], permit: (main.flatMap((p) => p.notes || []).find((x) => /hms angling permit.*required/i.test(x) && !/not required in state or/i.test(x)) || '').split('. ')[0] };
+}
+/** The free sign-up some reef fish need on a private boat: { text, url } when one of these fish is on FWC's list, else null. */
+export const reefAngler = (ids) => (data?.reef_angler && ids.some((id) => data.reef_angler.fish.includes(id)) ? data.reef_angler : null);
 
 // "Closes Jan 1" / "Opens Mar 1": the next change within SOON_DAYS, so nobody plans past the end of a season
 const SOON_DAYS = 45;
@@ -273,6 +296,10 @@ export function rulesBlock(id, water) {
     if (next) h += `<p class="hs-small"><strong>${esc(next)}</strong></p>`;
   }
   if (rec.hms) h += `<div class="fr-place">Federal HMS rules (NOAA)</div>` + sizeLines([rec.hms.size]) + lines('Bag', [rec.hms.bag]);
+  // shared federal limits FWC's page leaves out or hasn't caught up with (scamp: 1, while FWC still says 3)
+  for (const g of (data.federal_bag?.[coast] || []).filter((x) => x.fish.includes(id))) {
+    h += `<div class="fr-row"><span class="fr-k">Federal waters</span> <span>${g.per} per person, ${esc(g.name)} together${g.each ? `, and ${g.each} of any one` : ''}. <a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.label)}</a></span></div>`;
+  }
   const notes = [...new Set(main.flatMap((p) => p.notes || []))].slice(0, 2);
   if (notes.length) h += `<p class="hs-small">${notes.map(esc).join(' ')}</p>`;
   const other = coast === 'gulf' ? /atlantic/i : coast === 'atlantic' ? /gulf/i : null;

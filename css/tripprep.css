@@ -179,3 +179,11 @@
 .tp-left-row { display: flex; align-items: center; gap: 8px; }
 .tp-left-row p { flex: 1; }
 a.tp-todo { text-decoration: none; }
+
+/* Your box: how many of each fish the crew may keep (js/yourbox.js) */
+.bx-list { margin: 8px 0; padding-left: 1.6em; }
+.bx-list li { margin: 0 0 10px; }
+.bx-list small { display: block; color: var(--text-2); font-size: .9rem; }
+.bx > summary small { font-weight: 400; }
+.bx .onw-step { flex-wrap: wrap; }
+.dp-box { margin: 4px 0; }
