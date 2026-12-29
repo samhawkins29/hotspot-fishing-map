@@ -14,7 +14,7 @@ Move each one into its date below, with the merge time, when it merges.
 ### Fish research for Alabama, Mississippi, Louisiana and Texas
 
 - **What:** 348 new fish card lines for 58 fish from universities, marine labs and surveys: how far down fish hang at the rigs, how close to them, which hook size gets bigger snapper, when tripletail and cobia are where, what the summer dead zone does, and the best months at each state's docks.
-- **On the boat:** out of Destin, seven fish get a new line now, from cameras and hooks on reefs from Alabama to Cape San Blas. The rest shows once the map covers those states. No score, month or depth changed.
+- **On the boat:** out of Destin, seven fish get a new line now, from cameras and hooks on reefs from Alabama to Cape San Blas. The rest stays hidden until a later pull request turns on fish regions for those states. No score, month or depth changed.
 - **Also:** food and temperature notes from those states no longer show on Florida's cards.
 - **Why:** Samuel (Dec 29, voice): "We need to get all the data from the schools in those [...] four states."
 - **Checked:** second readers went back to the source of every fact: 85 stood, 243 were corrected, 36 thrown out. Months and depths for each state are worked out and tested on later years, and wait for the step that turns scores on there ([method, results, limits](tools/gulf_universities_2026_12/README.md)).

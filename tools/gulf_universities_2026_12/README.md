@@ -10,7 +10,7 @@ Samuel (Dec 29, 2026, voice): "We need to get all the data from the schools in t
 3. Some were then left out because they help an angler little or a card already had too many. **348 lines for 58 fish are in `facts.json`**, 54 of them best months from the dock interviews below. What was left out is there too, with the reason.
 
 Lines show only in the state they are about. A how-to line that a checker marked as true for the whole northern Gulf shows in all four, and names the place it was studied. Seven cover reefs from Alabama to Cape San Blas and show in the Panhandle now.
-Everything else waits until the map names these states. `js/fishguide.js` now keeps food and temperature lines from these states off Florida's cards.
+Everything else stays hidden until `data/hotspot-rules.json` lists these states as regions. The new Gulf map alone does not do that. `js/fishguide.js` now keeps food and temperature lines from these states off Florida's cards.
 
 ## Months: `state-values.json`
 
