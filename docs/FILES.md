@@ -55,6 +55,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/score-scale.js`: how high a score can go, and the bands (fair, good, very good, prime)
 - `js/topspots.js`: Top spots list
 - `js/fishrank.js`: Fish to target now, the sheet
+- `js/alsocaught.js`: the "Focus on" card: what else a trip for one fish can bring
 - `js/fish-water.js`: the one line that says you're in the wrong water for a fish
 - `js/fishrank-engine.js`: Fish to target now, the ranking
 - `js/box-limits.js`: Your box, reads FWC's bag limit words and adds them up for a crew (no DOM)
@@ -184,6 +185,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/fish-waters.json`: built, bay and beach fish not scored past state waters, by area, and why
 - `data/reef-fill.json`: built, points on mapped reef
 - `data/angler-odds.json`: built, how often boats after a fish caught one
+- `data/also-caught.json`: built, what else those boats caught
+- `data/two-fish.json`: one way of fishing for more than one fish, every line sourced
 - `data/most-wanted.json`: built, which fish boats go for in each part of Florida and how many they keep
 - `data/expert-tips.json`: captain tips
 - `data/community-tips.json`: forum, club and store tips
@@ -266,6 +269,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/grade_tips.py`: tip grades
 - `tools/build_fish_guide.py`: source names and grades in the fish guide
 - `tools/build_slow_bite.py`: the same for the slow-bite lines
+- `tools/build_two_fish.py`: the same for the two-fish lines
 - `tools/check_expert_tips.py`: checks captain tips
 - `tools/check_community_tips.py`: checks forum, club and store tips
 - `tools/import_rigbook.py`: copies rigs from the Rig Book
@@ -300,6 +304,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 ### Research rounds: tests and builds that can be run again
 
 - `tools/angler_odds_2026_12/`: builds the angler odds
+- `tools/also_caught_2026_12/`: builds what else boats after a fish caught
 - `tools/most_wanted_2026_12/`: builds what boats go for and how many they keep
 - `tools/angler_survey_2026_12/`: best months, sizes and seasons from dockside interviews
 - `tools/assessment_papers_2026_12/`: spawning months

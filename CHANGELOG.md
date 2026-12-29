@@ -25,6 +25,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 3:05 PM — Focus on: what else one trip can bring, and one way to try for both ([#191](https://github.com/samhawkins29/hotspot-fishing-map/pull/191))
+
+- **What:** Fish to target now and step 1 of Plan my trip have a new card. It names the fish to focus on, how many of the boats after it caught one, what else those same boats caught, and one way of fishing that suits both when a source gives one.
+  It also says what not to count on: off Destin, blackfin on a wahoo trip. Tap a fish to add it to the trip, or to see its spot. Closed fish are never suggested. The counts, captain tips and sources are under See more. No score or order changed.
+- **Why:** Samuel (Dec 29, voice): "We should suggest that to people so they know. Like, hey, I should focus on [this], because I have a chance of catching the blackfin and the wahoo."
+- **Data:** NOAA dock interviews, 2015 to 2025, all of Florida, one count per boat. Of the pairs named from 2015-2019, 83% were still caught together that often in 2020-2025.
+- **Tested:** `dev/alsocaught-check.mjs` from all 43 inlets in February, July and December, and the app in Chrome at phone, upright and sideways tablet size and with large text. Not tested: a real tablet or on the water.
+  Not known: whether blackfin eat at high speed, and whether both fish came from the same spot.
+
 ### 2:54 PM — Live bait, port by port: where people catch it and how ([#193](https://github.com/samhawkins29/hotspot-fishing-map/pull/193))
 
 - **What:** Plan > Guides > Live bait has a new part, "Catching bait, port by port". Pick one of 26 ports from Fernandina to Pensacola and see which bait people catch there, with a cast net, sabiki or trap, where, and what

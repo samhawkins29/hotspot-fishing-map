@@ -26,6 +26,7 @@ import { loadBoat } from './boat.js';
 import { loadOdds } from './fishrank.js';
 import { orderFish, anglerOdds, SIDE_FISH, SPECIAL_TRIP } from './fishrank-engine.js';
 import { initDayPlan } from './dayplan.js';
+import { loadAlso, suggest, worthSaying, alsoHTML } from './alsocaught.js';
 import { loadWanted, loadCrew, saveCrew, pickBox, yourBox, boxHTML, boxLine, boxText } from './yourbox.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
@@ -341,6 +342,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       <div class="rp-scope tp-goal" role="group" aria-label="Pick fish for me by">${[['score', 'Best scores'], ['box', 'Fill the box']].map(([id, l]) => `<button type="button" data-tp-pick="${id}" aria-pressed="${trip.auto && (trip.goal || 'score') === id}">${l}</button>`).join('')}</div>
       ${picking ? '<p class="rp-busy">Checking the water for the best fish…</p>' : mine ? `<div class="rp-fishes tp-mine">${mine}</div>` : ''}
       ${pickNote && !picking ? `<p class="small tp-picknote" role="status">${esc(pickNote)}</p>` : ''}
+      ${picking ? '' : focusHTML()}
       ${picking ? '' : planner.shortRunHTML(fitsRun())}
       ${picking ? '' : leftOutHTML()}
       ${picking ? '' : yourBoxHTML()}
@@ -373,6 +375,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   const nearKey = () => [planner.inlet().id, month(), Math.round(planner.limitNm() ?? -1)].join('|');
   async function rankHere(hs) {
     const key = nearKey(), rows = near.key === key ? near.rows : await hs.rankFish(planner.inletStart(), month(), planner.limitNm());
+    also ||= await loadAlso();
     near = { key, rows };
     return rows;
   }
@@ -391,6 +394,17 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     return orderFish(rows).open.slice(0, 4).map((r) => chip({ id: r.id, name: fishName(r.id), season: r.season }));
   }
   const fishName = (id) => (rules.species.find((s) => s.id === id)?.common_name || id).replace(/\s*\(.*\)$/, '');
+  /** The first of your fish with a second one to hope for on the same trip: what, how often, and how to fish for both (js/alsocaught.js). */
+  let also = null;
+  function focusHTML() {
+    if (near.key !== nearKey() || !also) return '';
+    const trolled = (id) => hotspots().isTrolled(id);
+    for (const id of trip.fish) {
+      const s = suggest(also, { id, rows: near.rows, month: month(), trolled, keep: (r) => keepOn(r.id, r, trip.date).state });
+      if (worthSaying(s)) return alsoHTML(s, also, { trolls: trolled(id), month: month(), name: fishName, fold: 'data-tp-fold="also"', open: isOpen('also'), act: (f) => ({ attr: `data-tp-fish="${esc(f)}" aria-pressed="${trip.fish.includes(f)}"`, on: trip.fish.includes(f) }) });
+    }
+    return '';
+  }
   /** In season and in reach, but closed or with terms on that day, so we never pick it for you. */
   function leftOut() {
     if (near.key !== nearKey()) return [];
