@@ -7,13 +7,13 @@ how other features should use it, and how it gets back-checked over time.
 Fishing aid only. Not for navigation. Tips are what experts have said in public, written in our own words. They are not
 rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
-## What's in it (2026-12-25)
+## What's in it (2026-12-29)
 
 | | Count |
 |---|---|
-| Experts | 163 (every Florida city has at least four) |
-| Sources | 284, each with a link (132 YouTube videos) |
-| Tips | 1329 (548 pass the zero-trust grade) |
+| Experts | 205 (every Florida city has at least four) |
+| Sources | 330, each with a link (145 YouTube videos) |
+| Tips | 1440 (620 pass the zero-trust grade) |
 
 Main groups:
 
@@ -37,6 +37,9 @@ Main groups:
   Joel Brandenburg and Jamie Connell (Keys), Shannon Attales (Islamorada blackfin), Stamper, Drogue, Sklorenko
   (Naples/Fort Myers), Ray Markham (Tampa Bay), William Toney and Greg DeVault (Big Bend), Lanier, Mitchell, Barnes,
   Hotza, Nguyen (Panhandle). Research notes per coast: [expert-tips-research/](expert-tips-research/).
+- **Southeast and Space Coast bays, beaches and reefs (added 2026-12-29)**: 23 captains from magazine articles, by `tools/atlantic_areas_2026_12/`: 61 tips and
+  48 card and slow-bite lines. Sebastian to New Smyrna reds, trout, black drum and snook; Stuart pompano and mackerel; Miami bonefish, tarpon and trout.
+  Sources, the Miami test and what is still missing: [expert-tips-research/2026-12-29-southeast-space-coast.md](expert-tips-research/2026-12-29-southeast-space-coast.md).
 - **Release**: Nick Haddad (Florida Sea Grant, Return 'Em Right) on descending devices.
 
 ### Video transcripts (added 2026-12-21)
@@ -56,6 +59,8 @@ Later on Dec 24 `tools/captain_seminars_2026_12/` added 22 recorded seminars: 15
 The same evening `tools/podcast_winners_2026_12/` added tournament winners and podcasts: 42 tips (21 pass) and 12 card and slow-bite lines, from Capts. Kris Nowicki,
 Art Sapp, Ray Rosher and Nathan Stuart, Frank Vining, Clayton Kirby and others. Which wins were checked, and where they disagree:
 [expert-tips-research/2026-12-24-podcast-winners.md](expert-tips-research/2026-12-24-podcast-winners.md).
+On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips (37 pass) from 20 captains new to the library, 52 card lines and 4 slow-bite lines
+([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.

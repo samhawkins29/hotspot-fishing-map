@@ -3,7 +3,7 @@
 // Under "See more": every other line, by question. Rules for what goes where: docs/CARDS.md.
 import { moreHTML, firstLine } from './more.js';
 import { rulesFold, rulesChip } from './fishrules.js';
-import { lookFor, topTip } from './fishguide.js';
+import { guideRegion, lookFor, topTip } from './fishguide.js';
 import { resolveFish, gradedRig, FISH_GUIDES } from './tripprep-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,7 +41,8 @@ function rigHTML(kb, id) {
  * cold: leave the fish alone, so no advice in view. kb: loadTackle().
  */
 export function fishCardHTML(f, { guide, kb, cold = false }) {
-  const look = cold ? '' : firstLine(lookFor(guide, f.id, f.region)), why = cold ? '' : firstLine(f.why), tip = cold ? '' : firstLine(topTip(guide, f.id, f.region, f.month));
+  const area = guideRegion(f.region, f.lon, f.lat);
+  const look = cold ? '' : firstLine(lookFor(guide, f.id, area, f.month)), why = cold ? '' : firstLine(f.why), tip = cold ? '' : firstLine(topTip(guide, f.id, area, f.month));
   const spot = (f.why && !cold ? `<p>${esc(cap(f.why))}</p>` : '') + (f.limiting ? `<p><strong>Holding it back:</strong> ${esc(f.limiting)}.</p>` : '') + (f.spot || '');
   const guideBtn = FISH_GUIDES[f.id] ? `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[f.id]}">Full ${esc(f.name.toLowerCase())} guide ›</button></p>` : '';
   return `<div class="hs-card hs-${esc(f.cls.replace(' ', '-'))}">

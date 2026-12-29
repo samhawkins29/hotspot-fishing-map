@@ -47,7 +47,8 @@ export function hoursFor(bite, id, region, month, sun) {
 }
 /** What to do when it's slow. own = lines about this fish here; else the ones for this kind of fishing; else none (a gap). */
 export function slowLines(bite, id, region, month, method = null) {
-  const here = (l) => (l || []).filter((e) => inList(e.regions, region) && inList(e.months, month));
+  const areas = String(region).split('+'); // 'KEYS+MIAMI': the map's region and a smaller area in it (guideRegion in fishguide.js)
+  const here = (l) => (l || []).filter((e) => areas.some((r) => inList(e.regions, r)) && inList(e.months, month));
   const own = here(bite?.slow?.[id]);
   return own.length ? { own: true, lines: own } : { own: false, lines: here(bite?.general?.[method]) };
 }

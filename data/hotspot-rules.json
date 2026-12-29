@@ -183,8 +183,8 @@
     "Pinellas"
    ],
    "bbox": [
-    -85.0,
-    25.8,
+    -86.6,
+    25.0,
     -80.8,
     28.18
    ],
@@ -279,6 +279,15 @@
      23.5,
      -78.5,
      24.2
+    ]
+   },
+   {
+    "name": "Far southeast Gulf, near the Cuba and Mexico lines (never scored; the lines were not checked)",
+    "bbox": [
+     -88.5,
+     23.5,
+     -85.0,
+     25.7
     ]
    }
   ],
@@ -896,12 +905,12 @@
      0.1,
      0.1,
      0.1,
-     0.3,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.3,
+     0.4,
      0.1,
      0.1,
      0.1
@@ -1197,11 +1206,11 @@
      0.5,
      0.5,
      0.45,
-     0.35,
-     0.3,
-     0.3,
-     0.3,
-     0.35,
+     0.4,
+     0.5,
+     0.5,
+     0.5,
+     0.4,
      0.45,
      0.5,
      0.5
@@ -1380,6 +1389,9 @@
    "why_by_region": {
     "PAN": {
      "season": "Off the Panhandle: spring and fall are best on the edge. In winter they are still over the deep water, but anglers rarely connect."
+    },
+    "SW": {
+     "season": "Far offshore. Longline boats had the most here June to August, and some every month."
     }
    }
   },
@@ -2591,6 +2603,12 @@
      "opt_min": 2000,
      "opt_max": 9000,
      "max": 25000
+    },
+    "SW": {
+     "min": 1500,
+     "opt_min": 2500,
+     "opt_max": 11000,
+     "max": 25000
     }
    },
    "depth_confidence": "low",
@@ -2684,18 +2702,18 @@
      0.5
     ],
     "SW": [
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "BIGBEND": [
      0.2,
@@ -2797,6 +2815,10 @@
      "depth": "Off the Panhandle the line is about 2,000 ft: past it, longline boats had a yellowfin on 8 or 9 of 10 sets; inside 1,500 ft on 1 or 2 of 10.",
      "sst": "Cool water does not send them away here. In winter longline boats had them just as often in 68-72°F water as in warmer water.",
      "season": "Out here all year, winter included. It is a long run: the nearest deep rig is about 95 nautical miles from Destin Pass and 70 from Pensacola Pass. In dock interviews about 1 in 8 trips aimed at them brought one home."
+    },
+    "SW": {
+     "season": "Longline boats had them all year here, most August to December.",
+     "depth": "A very long run: from 1992 to 2005, longline boats had them on about half their sets or more past 2,500 ft, and far fewer closer in."
     }
    },
    "overall_confidence": "low",
@@ -4032,8 +4054,8 @@
      0.5
     ],
     "BIGBEND": [
-     0.05,
-     0.05,
+     0.4,
+     0.4,
      0.6,
      0.8,
      0.8,
@@ -4529,7 +4551,7 @@
      0.6
     ],
     "SW": [
-     0.35,
+     0.4,
      0.4,
      0.4,
      0.8,
@@ -4545,7 +4567,7 @@
     "BIGBEND": [
      0.05,
      0.05,
-     0.25,
+     0.4,
      0.7,
      0.9,
      0.8,
@@ -4553,7 +4575,7 @@
      0.5,
      0.6,
      0.65,
-     0.25,
+     0.4,
      0.05
     ],
     "PAN": [
@@ -4855,11 +4877,11 @@
      0.55,
      0.5,
      0.4,
-     0.3,
-     0.25,
-     0.25,
-     0.25,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.4,
      0.5,
      0.55
@@ -4982,7 +5004,12 @@
     "asmfc_bluefish",
     "fwc_gonecoastal2014",
     "stormer2018"
-   ]
+   ],
+   "why_by_region": {
+    "SW": {
+     "season": "Caught all year here, most in November and December."
+    }
+   }
   },
   {
    "id": "crevalle_jack",
@@ -5124,7 +5151,7 @@
     "BIGBEND": [
      0.3,
      0.3,
-     0.3,
+     0.4,
      0.45,
      0.7,
      0.7,
@@ -5377,9 +5404,9 @@
      0.4
     ],
     "SW": [
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
      0.4,
      0.4,
      0.4,
@@ -5388,7 +5415,7 @@
      0.6,
      0.6,
      0.6,
-     0.3
+     0.5
     ],
     "BIGBEND": [
      0.1,
@@ -5401,7 +5428,7 @@
      0.8,
      0.8,
      0.8,
-     0.1,
+     0.4,
      0.1
     ],
     "PAN": [
@@ -5497,7 +5524,12 @@
     "fwc_tripletail",
     "gcfi_tripletail",
     "streich2013"
-   ]
+   ],
+   "why_by_region": {
+    "SW": {
+     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too."
+    }
+   }
   },
   {
    "id": "great_barracuda",
@@ -5628,15 +5660,15 @@
      0.3,
      0.3,
      0.3,
-     0.3,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.3,
-     0.3
+     0.4,
+     0.4
     ],
     "BIGBEND": [
      0.03,
@@ -5755,6 +5787,9 @@
    "why_by_region": {
     "PAN": {
      "season": "A warm-water visitor off the Panhandle, mostly June to October."
+    },
+    "SW": {
+     "season": "April to December, best in summer and early fall."
     }
    }
   },
@@ -5907,10 +5942,10 @@
      0.5,
      0.5,
      0.5,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5
@@ -6138,7 +6173,7 @@
      0.2,
      0.2,
      0.2,
-     0.2,
+     0.4,
      0.7,
      0.7,
      0.7,
@@ -7526,9 +7561,9 @@
     ],
     "BIGBEND": [
      0.65,
-     0.3,
-     0.3,
-     0.3,
+     0.55,
+     0.45,
+     0.5,
      0.7,
      0.7,
      0.7,
@@ -7665,7 +7700,8 @@
    },
    "why_by_region": {
     "BIGBEND": {
-     "depth": "On open-water reefs off the Big Bend, survey cameras and trawls find them most in about 75-150 ft."
+     "depth": "On open-water reefs off the Big Bend, survey cameras and trawls find them most in about 75-150 ft.",
+     "season": "All year. Slowest February to April, when boats still catch them on offshore reefs and in the rivers."
     }
    }
   },
@@ -7987,6 +8023,12 @@
      "opt_min": 20,
      "opt_max": 120,
      "max": 230
+    },
+    "SW": {
+     "min": 50,
+     "opt_min": 65,
+     "opt_max": 200,
+     "max": 260
     }
    },
    "depth_confidence": "high",
@@ -8082,18 +8124,18 @@
      1.0
     ],
     "SW": [
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2
+     0.5,
+     0.45,
+     0.4,
+     0.4,
+     0.45,
+     0.4,
+     0.4,
+     0.4,
+     0.45,
+     0.5,
+     0.5,
+     0.5
     ],
     "BIGBEND": [
      0.05,
@@ -8125,7 +8167,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -8212,6 +8254,9 @@
    "why_by_region": {
     "SE": {
      "depth": "Off SE Florida divers count them on reefs from about 20 ft out."
+    },
+    "SW": {
+     "season": "All year off southwest Florida, though not on most trips. About 1 in 25 offshore trips NOAA interviewed had one, and nearly 1 in 5 of those back in Collier County."
     }
    }
   },
@@ -14624,18 +14669,18 @@
      0.6
     ],
     "BIGBEND": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.9,
      0.9,
      0.9,
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
      0.9,
      0.9,
      0.9,
-     0.3
+     0.4
     ],
     "PAN": [
      0.4,
@@ -14723,6 +14768,9 @@
    "why_by_region": {
     "PAN": {
      "season": "Best in April and again in fall. Some stay on Panhandle beaches all winter; the bite falls off as the water nears 60°F."
+    },
+    "BIGBEND": {
+     "season": "Now and then all year; spring and fall are best."
     }
    }
   },
@@ -22376,8 +22424,8 @@
     ],
     "BIGBEND": [
      0.25,
-     0.25,
-     0.25,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5,
@@ -24091,7 +24139,7 @@
     "BIGBEND": [
      0.1,
      0.3,
-     0.3,
+     0.4,
      0.6,
      0.9,
      1,
@@ -24316,18 +24364,18 @@
      0.9
     ],
     "SW": [
-     0.05,
-     0.05,
-     0.05,
-     0.1,
-     0.15,
-     0.15,
-     0.15,
-     0.15,
-     0.15,
-     0.1,
-     0.05,
-     0.05
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
     ],
     "BIGBEND": [
      0.0,
@@ -24447,6 +24495,9 @@
    "why_by_region": {
     "KEYS": {
      "depth": "In the Keys divers count the most in about 60-110 ft."
+    },
+    "SW": {
+     "season": "A small grouper boats catch now and then here, all year."
     }
    }
   },
@@ -25847,13 +25898,13 @@
      0.05,
      0.1,
      0.1,
-     0.2,
+     0.4,
      0.6,
      0.6,
      0.6,
      0.6,
-     0.1,
-     0.1,
+     0.4,
+     0.4,
      0.05
     ],
     "BIGBEND": [
@@ -25961,7 +26012,12 @@
     "nps_drto_nurse",
     "fwc_sharks"
    ],
-   "regulatory_note": "Check the FWC shark rules (including the list of sharks you may not keep) and the federal HMS shark rules before keeping one; the rules block on this card is copied from FWC and NOAA daily. Shore-based shark fishing needs the free FWC shore-based shark fishing permit."
+   "regulatory_note": "Check the FWC shark rules (including the list of sharks you may not keep) and the federal HMS shark rules before keeping one; the rules block on this card is copied from FWC and NOAA daily. Shore-based shark fishing needs the free FWC shore-based shark fishing permit.",
+   "why_by_region": {
+    "SW": {
+     "season": "May to November here, best in summer."
+    }
+   }
   },
   {
    "id": "pigfish",
@@ -26112,7 +26168,7 @@
      0.9,
      0.8,
      0.5,
-     0.3
+     0.5
     ],
     "PAN": [
      0.2,
@@ -27099,7 +27155,7 @@
     ],
     "BIGBEND": [
      0.3,
-     0.3,
+     0.4,
      0.6,
      0.8,
      1,
@@ -28609,14 +28665,15 @@
      "whitebone_porgy",
      "nurse_shark",
      "yellowedge_grouper",
-     "blueline_tilefish"
+     "blueline_tilefish",
+     "yellowtail_snapper",
+     "graysby",
+     "yellowfin_tuna"
     ],
     "rare": [
-     "yellowfin_tuna",
      "skipjack_tuna",
      "bluefin_tuna",
      "cero",
-     "yellowtail_snapper",
      "cubera_snapper",
      "golden_tilefish",
      "snowy_grouper",
@@ -28634,7 +28691,6 @@
      "bar_jack",
      "bluestriped_grunt",
      "french_grunt",
-     "graysby",
      "horse_eye_jack",
      "margate",
      "schoolmaster"

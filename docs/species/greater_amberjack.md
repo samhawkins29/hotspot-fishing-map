@@ -35,7 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun. SE: A captain drifts wrecks in 200 ft or more, around the outside. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Sep-Oct. ECF: A captain finds them around the holes in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
 - Sep-Oct. SW: A captain finds them past 120 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-- Aug-Sep. PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Aug-Sep. PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Jul-Sep. NE: Best July to September: a camera on an 82 ft reef 45 miles off Georgia saw them in 15% of checks then, 1% in January to March. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Dec. NE: As water cools, bait moves offshore and holds near bottom; snapper and grouper move onto the party grounds and fish havens 10-30 miles out, with the barges at the Amberjack Hole a named option. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
@@ -64,7 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 - Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
-- A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - SE: Marks above the wreck, close to bait. In a strong current they may sit behind it or ahead of it. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - They circle wide: about 100 acres on average on North Carolina reefs. Drift the whole reef before you give up on it. ([Tharp 2025](https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/) A)
 
@@ -80,7 +80,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- SW: Wrecks from about 90 ft off Fort Myers: a live blue runner or a big tomtate. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
+- Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Sep-Oct. ECF: Big bucktails or live bait in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
 - May-Jun. SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - SE: Live blue runner, big pinfish or small bonito on 20-30 ft of leader, held at the depth where you mark them. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C; [Florida](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
@@ -92,7 +93,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- Mar-May. SE: March to May, a captain says, when they gather on deep wrecks to spawn. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) B)
+- Mar-May. SE: March to May, a captain says, when they gather on deep wrecks to spawn. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) A)
 
 ### Bigger fish
 

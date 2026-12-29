@@ -14,6 +14,7 @@
       {"regions": ["PAN"], "moveMin": 5, "text": "No bite in 3 to 5 minutes? A Panama City captain moves.", "src": ["pan_gdo_jul24"]}
     ],
     "gag": [
+      {"regions": ["BIGBEND"], "text": "On shallow rocks, 30 to 40 casts with no bite means go to the next rock. When one bites, keep casting: they quit when you stop.", "src": ["swbb_branch"]},
       {"regions": ["BIGBEND", "SW"], "text": "When the bite stops, move, but not far. Swap a tired bait for a lively one.", "src": ["fs_fall_grouper"]}
     ],
     "black_sea_bass": [
@@ -21,13 +22,15 @@
     ],
     "yellowtail_snapper": [
       {"regions": ["KEYS"], "text": "Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum.", "src": ["fs_yellowtail"]},
-      {"regions": ["KEYS"], "moveMin": 45, "text": "Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef.", "src": ["tip:mike_genoun_yt_sem_patch_reefs_move_after_45", "fsftv_yellowtail"]}
+      {"regions": ["KEYS"], "moveMin": 45, "text": "Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef.", "src": ["tip:mike_genoun_yt_sem_patch_reefs_move_after_45", "fsftv_yellowtail"]},
+      {"regions": ["SE"], "text": "Give the chum 10 to 15 minutes to bring them up. If there is no current, fish for something else.", "src": ["atl_fs_bocatail"]}
     ],
     "cobia": [
       {"regions": ["NE", "ECF", "SE"], "moveMin": 30, "text": "Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower.", "src": ["sws_fl_cobia"]},
       {"regions": ["BIGBEND"], "moveMin": 15, "text": "A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down.", "src": ["fs_cobia_tactics"]}
     ],
     "king_mackerel": [
+      {"regions": ["BIGBEND"], "text": "No bites at anchor? Troll two plugs at 6-7 mph, one shallow and one deep, until you find them.", "src": ["swbb_crystal_river"]},
       {"regions": ["NE", "SE"], "text": "Marking bait and know big fish are there? Stay. A tournament captain sat from 7 AM to 1 PM with nothing, then caught his big ones in the last three hours.", "src": ["pod_stuart_904"]},
       {"regions": ["SE"], "text": "Move to a different water depth, not just another spot in the same depth.", "src": ["sf_kings_12"]},
       {"regions": ["SE"], "text": "Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger.", "src": ["tip:mike_genoun_yt_deep_summer_midday"]}
@@ -63,7 +66,8 @@
     ],
     "common_snook": [
       {"regions": ["SE"], "text": "Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide.", "src": ["fsftv_snook"]},
-      {"regions": ["SE"], "text": "On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand.", "src": ["fsftv_shore"]}
+      {"regions": ["SE"], "text": "On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand.", "src": ["fsftv_shore"]},
+      {"regions": ["ECF"], "text": "No current, no snook. Go to a creek mouth or culvert where water is running out.", "src": ["atl_gf_snook"]}
     ],
     "greater_amberjack": [
       {"regions": ["SE"], "text": "If they are there they bite right away. No bite after two or three drifts over a wreck? Go to the next one.", "src": ["fifr_amberjack"]}
@@ -75,13 +79,16 @@
       {"text": "Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth.", "src": ["fifr_sheepshead"]}
     ],
     "tripletail": [
+      {"regions": ["SW"], "text": "Buoys near the beach get fished hard. Try the ones farther out.", "src": ["tip:justin_napior_swbb_tripletail_beach_buoys_idle"]},
       {"regions": ["ECF"], "text": "It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat.", "src": ["fifr_tripletail"]}
     ],
     "tarpon": [
-      {"regions": ["KEYS"], "text": "Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly.", "src": ["fifr_tarpon"]}
+      {"regions": ["KEYS"], "text": "Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly.", "src": ["fifr_tarpon"]},
+      {"regions": ["MIAMI"], "text": "Miami inlets: nothing in 15 to 20 minutes? Move, a tarpon captain says. In clear water, wait for full dark.", "src": ["atl_fs_nightbeat"], "moveMin": 20}
     ],
     "spotted_seatrout": [
-      {"text": "Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon.", "src": ["tip:dave_ferrell_yt_trout_midday_potholes"]}
+      {"text": "Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon.", "src": ["tip:dave_ferrell_yt_trout_midday_potholes"]},
+      {"regions": ["ECF"], "text": "Leave the flat for a sharp drop by a creek mouth, best with oysters, on the falling tide.", "src": ["atl_fs_bigtrout"]}
     ],
     "florida_pompano": [
       {"regions": ["NE"], "text": "Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out.", "src": ["josfc_surf"]}
@@ -109,6 +116,12 @@
     ],
     "gulf_flounder": [
       {"regions": ["PAN"], "moveMin": 15, "text": "Give a reef 5 to 15 minutes, then try the next one.", "src": ["pan_gdo_nov27"]}
+    ],
+    "hogfish": [
+      {"regions": ["SW"], "text": "Move off the ledge onto the sand beside it, and reel on any soft tap.", "src": ["tip:dustin_fishncrazy_swbb_hogfish_sand_off_ledge"]}
+    ],
+    "red_drum": [
+      {"regions": ["ECF"], "text": "Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel.", "src": ["atl_fs_lagoon"]}
     ]
   },
   "general": {
@@ -185,6 +198,11 @@
     ]
   },
   "sources": {
+    "atl_fs_bigtrout": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289", "grade": "C"},
+    "atl_fs_bocatail": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/features_yellowtail/396030", "grade": "C"},
+    "atl_fs_lagoon": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726", "grade": "C"},
+    "atl_fs_nightbeat": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/night-beat/396061", "grade": "C"},
+    "atl_gf_snook": {"label": "Game", "url": "https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820", "grade": "C"},
     "bacheler2019_trigger": {"label": "Bacheler 2019", "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19677", "grade": "A"},
     "cam_winter_wahoo": {"label": "Coastal Angler Magazine", "url": "https://coastalanglermag.com/tips-for-winter-wahoo/", "grade": "C"},
     "davis2017": {"label": "Davis 2017", "url": "https://repository.library.noaa.gov/view/noaa/27171", "grade": "A"},
@@ -233,16 +251,20 @@
     "sf_kings_12": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=47156", "grade": "C"},
     "sf_wahoo_techniques": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/wahoo-fishing-techniques/", "grade": "C"},
     "sf_winter_sails": {"label": "Sport Fishing", "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/", "grade": "C"},
+    "swbb_branch": {"label": "Flats", "url": "https://www.youtube.com/watch?v=j86RF_EfbvY", "grade": "C"},
+    "swbb_crystal_river": {"label": "Sport", "url": "https://www.sportfishingmag.com/?p=45285", "grade": "C"},
     "sws_fl_cobia": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/", "grade": "C"},
     "sws_sailfish_depths": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/", "grade": "C"},
     "tip:art_sapp_pod_sail_change_to_what_they_eat": {"label": "Capt. Art Sapp", "url": "https://www.youtube.com/watch?v=Z9dv36mesyA", "grade": "C"},
     "tip:dave_ferrell_yt_trout_midday_potholes": {"label": "Dave Ferrell", "url": "https://www.youtube.com/watch?v=bx6TUSxftuA", "grade": "B"},
+    "tip:dustin_fishncrazy_swbb_hogfish_sand_off_ledge": {"label": "Capt. Dustin (FishNCrazy Charters)", "url": "https://www.youtube.com/watch?v=gZR9aGyUtFw", "grade": "B"},
     "tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle": {"label": "Fisher Family Adventures", "url": "https://www.youtube.com/watch?v=oTKgqoBrDOA", "grade": "B"},
     "tip:frank_vining_pod_wahoo_switch_to_live_bait": {"label": "Frank Vining", "url": "https://www.youtube.com/watch?v=lZ7B6u3KS34", "grade": "B"},
     "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"},
     "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
     "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
     "tip:josfc_club_wahoo_18kt_timing": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf", "grade": "B"},
+    "tip:justin_napior_swbb_tripletail_beach_buoys_idle": {"label": "Capt. Justin Napior", "url": "https://www.youtube.com/watch?v=cRuliWWiHyU", "grade": "B"},
     "tip:kris_nowicki_pod_wahoo_back_through_the_bite": {"label": "Capt. Kris Nowicki", "url": "https://www.youtube.com/watch?v=SSeTn3DDIrM", "grade": "C"},
     "tip:mike_genoun_golden_tile_timing_bait": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "C"},
     "tip:mike_genoun_smoker_summer_heat": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html", "grade": "B"},
