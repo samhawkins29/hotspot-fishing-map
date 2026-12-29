@@ -1347,6 +1347,7 @@ const tripPrep = initTripPrep({
   openChecklist: () => fromTrip(() => openTrip(checklist)),
   openOffline: () => fromTrip(() => offline.open()),
   goTo: (spot) => { closeTrip(); onWater.goTo.start(spot); },
+  getMe: () => (watchId !== null ? myPosition : null),
   onStops: () => { if (window.innerWidth < 1000) topSpots?.setOpen(false); }, // it would cover the numbered stops
   openFishRank: () => openTrip(fishRank),
   readyState: () => ({ checklist: checklist.progress, floatSent: floatPlan.sent }),
@@ -1401,7 +1402,7 @@ const piers = initPiers({
 const leaving = initLeaving({
   map, getMe: () => (watchId !== null ? myPosition : null), openSheet: openTrip, toast: (t) => onWater.toast(t), onBestRamp: () => $('#tm-ramps').click(),
   box: () => (window.innerHeight > window.innerWidth ? START_BOUNDS_UPRIGHT : START_BOUNDS),
-  backTo: { 'trip-sheet': () => openTrip({ open: () => tripPrep.open({ tab: 'fish' }) }), 'fishrank-sheet': () => openTrip(fishRank), 'ramps-sheet': () => $('#tm-ramps').click(), 'route-card': () => route?.unfold() },
+  backTo: { 'trip-sheet': () => openTrip({ open: () => tripPrep.open({ tab: tripPrep.tab }) }), 'fishrank-sheet': () => openTrip(fishRank), 'ramps-sheet': () => $('#tm-ramps').click(), 'route-card': () => route?.unfold() },
 });
 function openPier(id) { openTrip({ open: () => piers.open(id) }); }
 tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, piers, rigs, guides, boatHelp, offline, install, leaving];

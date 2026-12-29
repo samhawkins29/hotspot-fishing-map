@@ -81,5 +81,8 @@ After a change: `python3 -I tools/grade_sources.py`, `python3 -I tools/build_slo
 
 ## Storage (this device only)
 
-`hotspot.tripprep.v1` (the trip; the day is its `day`, `goal` is 'box' when you asked to fill the box), `hotspot.crew.v1` (people fishing), `hotspot.days.v1` (up to 20 saved days), `hotspot.boat.v1`. A planned day that has passed moves to
-saved days by itself. Opening an old day moves it to tomorrow and works out weather, tides and times again.
+`hotspot.tripprep.v1` (the trip; the day is its `day`, `goal` is 'box' when you asked to fill the box), `hotspot.crew.v1` (people fishing), `hotspot.days.v1` (up to 40 saved trips; when full it says so and drops nothing), `hotspot.boat.v1`, `hotspot.home.v1` (the town you drive from).
+
+**Saved trips** sit at the top of step 1. Each has a name, which you can change. A trip opened from there remembers it (`trip.plan`), so step 2 offers **Save changes** and **Save as a new trip**; nothing changes the saved one until you tap. Opening an old one
+moves it to tomorrow and works out weather, tides, rules and our own spots again; the place, fish, spots you chose, number of people, drive and stops stay. `save()` in `js/tripprep.js` lists every field a trip keeps: add new ones there.
+A planned day that has passed is saved by itself, unless it came from a saved trip or the same fish from the same place is there already.

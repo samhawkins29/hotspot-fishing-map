@@ -84,6 +84,7 @@ SEC = {'id': 'destin', 'title': 'Live bait out of Destin', 'short': 'Destin', 'b
         '**The water is dirty after a storm.** Dead bait did better in July 2026, maybe because it smells more.'
     ],
      'src': ['gdo_jan23', 'gdo_may15', 'gdo_jul24']},
+    {'guide': {'id': 'destin-offshore', 'label': 'Guide: Destin offshore, tuna and the oil rigs'}},
 ]}
 g['sources'].update({k: v for k, v in SRC.items() if k in json.dumps(SEC)})
 g['sections'] = [s for s in g['sections'] if s['id'] != 'destin']
