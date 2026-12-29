@@ -1,6 +1,6 @@
 // The safety tools on a trip out of Destin with the map still on Mayport: node dev/safety-check.mjs   Needs Playwright.
 // "Can I keep it?" uses the water you are in, the float plan says where you leave from and on whose clock, and the anchor alarm says when
-// the browser keeps it silent after the app was closed and opened again.
+// the browser keeps it silent after the app was closed and opened again. No small message covers what to do when someone goes overboard.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -20,8 +20,8 @@ const OFF_DESTIN = { latitude: 30.2, longitude: -86.6, accuracy: 5 };
 const ready = (page) => page.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import'), null, { timeout: 60000 });
 const leave = (page, id) => page.evaluate(async (i) => { (await import('./js/inlets.js')).pickInlet(i); }, id);
 
-async function open({ gps = null, from = null, clock = 'America/New_York', store = {} }) {
-  const ctx = await browser.newContext({ viewport: { width: 800, height: 1280 }, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: clock, permissions: ['geolocation'], geolocation: gps || undefined });
+async function open({ gps = null, from = null, clock = 'America/New_York', store = {}, size = [800, 1280] }) {
+  const ctx = await browser.newContext({ viewport: { width: size[0], height: size[1] }, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', timezoneId: clock, permissions: ['geolocation'], geolocation: gps || undefined });
   await ctx.addInitScript((st) => {
     localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA'));
     if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); for (const k in st) localStorage.setItem(k, st[k]); }
@@ -90,6 +90,25 @@ async function oldPlan() {
   await ctx.close();
 }
 
+// ---- a small message still up when someone goes overboard ----
+async function covered(name, size) {
+  const { ctx, page } = await open({ gps: OFF_DESTIN, size });
+  await page.evaluate(() => document.getElementById('btn-from').click());
+  await page.fill('.lv-search', 'East Pass');
+  await page.locator('.lv-results button').first().click();
+  await page.waitForSelector('.onw-toast:not([hidden])', { timeout: 5000 });
+  const said = await page.locator('.onw-toast').innerText();
+  await page.evaluate(() => { const c = document.createElement('div'); c.className = 'cl-toast'; c.textContent = 'Cobia removed.'; document.body.append(c); document.getElementById('tm-mob').click(); });
+  await page.waitForTimeout(500);
+  const over = await page.evaluate(() => {
+    const m = document.getElementById('anchor-banner'), q = m.getBoundingClientRect(), seen = new Set();
+    for (let x = q.left + 4; x < q.right; x += 12) for (let y = q.top + 4; y < q.bottom; y += 8) { const e = document.elementFromPoint(x, y); if (e && !m.contains(e) && e.tagName !== 'CANVAS') /* the map shows at the round corners */ seen.add(e.className || e.id); }
+    return m.hidden ? ['no banner'] : [...seen];
+  });
+  ok(!over.length, `man overboard, ${name}: nothing covers what to do${over.length ? ` (${over.join(', ')})` : ''}, with "${said.slice(0, 40)}..." just shown`);
+  await ctx.close();
+}
+
 // ---- anchor alarm after the app was closed ----
 async function anchor() {
   const first = await open({ gps: OFF_DESTIN }), { ctx } = first;
@@ -115,8 +134,10 @@ async function anchor() {
   await ctx.close();
 }
 
-const jobs = [() => rules('GPS off Destin', { gps: OFF_DESTIN }, 'the Panhandle, where you are', '(Gulf side)'), () => rules('Destin picked, no GPS', { from: 'destin' }, 'the Panhandle, where you leave from: Destin', '(Gulf side)'),
-  () => rules('GPS off Destin, Mayport picked', { gps: OFF_DESTIN, from: 'mayport' }, 'the Panhandle, where you are', '(Gulf side)'), () => rules('nothing picked', {}, 'northeast Florida, the middle of the map', '(Atlantic side)'), floatPlan, oldPlan, anchor];
+const SIZES = [['phone', [393, 760]], ['small phone', [375, 553]], ['phone on its side', [780, 360]], ['tablet upright', [800, 1280]], ['tablet sideways', [1280, 800]]];
+const all = [() => rules('GPS off Destin', { gps: OFF_DESTIN }, 'the Panhandle, where you are', '(Gulf side)'), () => rules('Destin picked, no GPS', { from: 'destin' }, 'the Panhandle, where you leave from: Destin', '(Gulf side)'),
+  () => rules('GPS off Destin, Mayport picked', { gps: OFF_DESTIN, from: 'mayport' }, 'the Panhandle, where you are', '(Gulf side)'), () => rules('nothing picked', {}, 'northeast Florida, the middle of the map', '(Atlantic side)'), floatPlan, oldPlan, anchor, ...SIZES.map((a) => () => covered(...a))];
+const jobs = process.argv[2] === 'covered' ? all.slice(-SIZES.length) : all; // "covered" runs only the last part
 for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map((j) => j().catch((e) => ok(false, e.message.split('\n')[0]))));
 await browser.close(); server.close();
 console.log(fails ? `${fails} failed` : 'All good');

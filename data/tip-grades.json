@@ -2679,8 +2679,8 @@
    "name": "Capt. Tyler Massey",
    "score": 32,
    "grade": "D",
-   "tips": 16,
-   "usable_tips": 9
+   "tips": 17,
+   "usable_tips": 10
   },
   "victor_landshark": {
    "file": "expert",
@@ -30816,7 +30816,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.7"
+    "poster's grade from their other tips carries +7.8"
    ]
   },
   "tyler_massey_dst_bite_died_on_live_bottom_try": {
@@ -30830,7 +30830,7 @@
    "why": [
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "tyler_massey_dst_december_deep_scamp_450_to_700": {
@@ -30847,7 +30847,7 @@
     "hand back-check: differs -5",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.0"
+    "poster's grade from their other tips carries +8.1"
    ]
   },
   "tyler_massey_dst_december_tuna_flying_fish_and_bonita": {
@@ -30863,7 +30863,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.9"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "tyler_massey_dst_dolphin_stealing_your_fish_move_at": {
@@ -30877,7 +30877,7 @@
    "why": [
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "tyler_massey_dst_july_scamp_off_pensacola_scattered_limestone": {
@@ -30894,7 +30894,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.6"
+    "poster's grade from their other tips carries +7.7"
    ]
   },
   "tyler_massey_dst_june_mahi_fish_every_side_of": {
@@ -30911,7 +30911,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.7"
+    "poster's grade from their other tips carries +7.8"
    ]
   },
   "tyler_massey_dst_mangrove_snapper_off_pensacola_bigger_wrecks": {
@@ -30927,7 +30927,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.8"
+    "poster's grade from their other tips carries +7.9"
    ]
   },
   "tyler_massey_dst_march_triggers_small_overlooked_reefs_hold": {
@@ -30942,7 +30942,7 @@
     "months match app season for gray_triggerfish +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.0"
+    "poster's grade from their other tips carries +8.1"
    ]
   },
   "tyler_massey_dst_mingos_small_hooks_40_lb_fluorocarbon": {
@@ -30957,7 +30957,7 @@
     "months match app season for vermilion_snapper +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.0"
+    "poster's grade from their other tips carries +8.1"
    ]
   },
   "tyler_massey_dst_natural_bottom_two_hook_rigs_start": {
@@ -30972,7 +30972,7 @@
     "months match app season for vermilion_snapper +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.0"
+    "poster's grade from their other tips carries +8.1"
    ]
   },
   "tyler_massey_dst_scamp_from_about_170_ft_out": {
@@ -30988,7 +30988,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.8"
+    "poster's grade from their other tips carries +7.9"
    ]
   },
   "tyler_massey_dst_september_kings_off_pensacola_live_bottom": {
@@ -31006,7 +31006,7 @@
     "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.5"
+    "poster's grade from their other tips carries +7.7"
    ]
   },
   "tyler_massey_pan_bull_reds_bay_nov": {
@@ -31022,7 +31022,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.8"
+    "poster's grade from their other tips carries +7.9"
    ]
   },
   "tyler_massey_pan_gag_250_290_mackerel": {
@@ -31039,7 +31039,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.7"
+    "poster's grade from their other tips carries +7.8"
    ]
   },
   "tyler_massey_pan_triggers_pyramids": {
@@ -31054,7 +31054,23 @@
     "months match app season for gray_triggerfish +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.0"
+    "poster's grade from their other tips carries +8.1"
+   ]
+  },
+  "tyler_massey_pan_white_trout_bay_bridge": {
+   "file": "expert",
+   "poster": "tyler_massey",
+   "own": 35,
+   "score": 43,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
+   "why": [
+    "months match app season for sand_seatrout +10",
+    "hand back-check: agrees +15",
+    "first-hand +5",
+    "specific and checkable +5",
+    "poster's grade from their other tips carries +7.9"
    ]
   },
   "vernon_wahoo_landing": {

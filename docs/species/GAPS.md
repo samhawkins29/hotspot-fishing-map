@@ -19,7 +19,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | What to look for | Signs to look for | 100 | 0 | 0 | 5 | 0 |
 | How to catch it | Rigs and tackle | 87 | 0 | 0 | 13 | 5 |
 | How to catch it | Bait and lures | 78 | 0 | 1 | 21 | 5 |
-| How to catch it | How to fish it | 77 | 0 | 0 | 23 | 5 |
+| How to catch it | How to fish it | 80 | 0 | 0 | 20 | 5 |
 | How to catch it | Best light, tide and moon | 44 | 0 | 0 | 56 | 5 |
 | How to catch it | Bigger fish | 50 | 0 | 0 | 50 | 5 |
 | How to catch it | Letting it go | 104 | 0 | 0 | 1 | 0 |
@@ -47,28 +47,28 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Jolthead porgy](jolthead_porgy.md) | 7 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Knobbed porgy](knobbed_porgy.md) | 7 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Pigfish](pigfish.md) | 7 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
-| [Striped mullet](striped_mullet.md) | 7 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | 8 |
 | [Yellowfin grouper](yellowfin_grouper.md) | 7 | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
 | [Bar jack](bar_jack.md) | 6 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Bonnethead](bonnethead.md) | 6 | ✓ | **gap** | part | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 10 |
 | [Gafftopsail catfish](gafftopsail_catfish.md) | 6 | ✓ | **gap** | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Graysby](graysby.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | **gap** | ✓ | 6 |
 | [Ladyfish](ladyfish.md) | 6 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 9 |
-| [Lionfish (invasive)](lionfish.md) | 6 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Pinfish](pinfish.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Queen snapper](queen_snapper.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Sand perch](sand_perch.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
-| [Sand seatrout (white trout)](sand_seatrout.md) | 6 | ✓ | **gap** | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 10 |
 | [Schoolmaster](schoolmaster.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Southern kingfish (whiting)](southern_kingfish.md) | 6 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
+| [Striped mullet](striped_mullet.md) | 6 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 8 |
 | [Whitebone porgy](whitebone_porgy.md) | 6 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Atlantic bluefin tuna](bluefin_tuna.md) | 5 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | 5 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Cubera snapper](cubera_snapper.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | **gap** | ✓ | 4 |
 | [Hardhead catfish](hardhead_catfish.md) | 5 | ✓ | **gap** | **gap** | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
+| [Lionfish (invasive)](lionfish.md) | 5 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Northern kingfish](northern_kingfish.md) | 5 | part | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Nurse shark](nurse_shark.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Red hind](red_hind.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
+| [Sand seatrout (white trout)](sand_seatrout.md) | 5 | ✓ | **gap** | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 10 |
 | [Spinner shark](spinner_shark.md) | 5 | ✓ | **gap** | **gap** | ✓ | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 7 |
 | [Weakfish](weakfish.md) | 5 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [White margate](margate.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |

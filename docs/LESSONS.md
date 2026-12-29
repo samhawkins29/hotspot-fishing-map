@@ -51,6 +51,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 | The map never came up on Samuel's phone: NOAA's chart server took every call and answered none, and three fixes in a row had only asked it again, faster (Dec 27) | Nothing on the first screen may depend on one outside server. Have a second source and switch to it by itself | `dev/chart-backup-check.mjs` |
 | "Can I keep it?" used the middle of the map. Out of Destin with the map still on Mayport, it showed Atlantic rules: amberjack open, 10 triggerfish. The float plan said "leaving from Mayport" too (Dec 29) | Anything about where the boat is uses GPS, then the picked place, and the map last. It says which one it used | `dev/safety-check.mjs` |
 | The anchor alarm came back after the app was reopened, but without sound, and said nothing (known Dec 25, fixed Dec 29) | An alarm that can't be heard must say so | `dev/safety-check.mjs` |
+| The East Pass caution, and any other small message, was drawn over the Man overboard instructions for 4 seconds or more (Dec 29) | While an alarm is up, small messages step aside | `dev/safety-check.mjs` |
 
 ## Checking
 

@@ -30,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Jan-Mar. ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Sep-Dec. ECF: Mullet leave the Indian River Lagoon for the ocean from September to December to spawn. ([Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
-- **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN all year.
+- Oct-Dec. PAN: The main spawning months. They school up and leave the bays for the open Gulf. ([UF 2019](https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet) B)
+- **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN Jan-Sep.
 
 ### Spawning
 
@@ -52,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Young ones run far up tidal creeks. Grown fish leave in big schools to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
+- PAN: Swirls and gliding schools over grass beds, in bayous, marsh creeks and the Intracoastal around Pensacola. ([UF 2019](https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet) B)
 
 ## How to catch it
 
@@ -65,7 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- On a rod: several tiny baited hooks (No. 2) under a very small cork, with pellet feed as chum. Keep the drag loose. ([Florida Sportsman](https://www.floridasportsman.com/editorial/mullet-fishing/401913) C)
 
 ### Best light, tide and moon
 

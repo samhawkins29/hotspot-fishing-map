@@ -38,9 +38,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep. NE, ECF: The best survey month: 34% of trap sets caught them. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Apr-May. NE, ECF: From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Sep. NE: Best in Sep: anglers caught them on 35% of boat trips past 3 miles, against 19% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-May. PAN: Still here: charters past 10 miles caught them on 77% of trips September to May, against 64% in summer. Fish let go count too. Few boats were asked in midwinter. (2015-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Jun-Aug. BIGBEND: Middle Grounds in summer: mangroves, yellowtail, vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW May, Sep-Jan; BIGBEND Sep-May; PAN Sep-May.
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW May, Sep-Jan; BIGBEND Sep-May.
 
 ### Spawning
 

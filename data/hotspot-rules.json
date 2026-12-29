@@ -8438,7 +8438,7 @@
      0.55,
      0.5,
      0.4,
-     0.35
+     0.4
     ]
    },
    "season_confidence": "low",
@@ -21751,7 +21751,7 @@
      1.0,
      0.9,
      0.7,
-     0.3,
+     0.4,
      0.1
     ]
    },
@@ -26180,18 +26180,18 @@
      0.5
     ],
     "PAN": [
-     0.2,
-     0.2,
      0.5,
+     0.4,
+     0.4,
+     0.45,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.7,
      0.8,
      1,
-     1,
-     0.9,
-     0.9,
-     0.9,
-     0.8,
-     0.5,
-     0.2
+     0.9
     ]
    },
    "season_confidence": "low",
@@ -26263,8 +26263,13 @@
    "sources": [
     "ifas_fa160"
    ],
-   "info_only_note": "Pigfish are mostly caught as live bait, and are a favorite bait for big spotted seatrout. They are also a small panfish. The map shows this fish for information only and does not rank spots for it. Look for them on grass flats and channel edges, mainly spring to fall.",
-   "info_label": "bait fish"
+   "info_only_note": "Pigfish are mostly caught as live bait, and are a favorite bait for big spotted seatrout. They are also a small panfish. The map shows this fish for information only and does not rank spots for it. Look for them on grass flats and channel edges.",
+   "info_label": "bait fish",
+   "why_by_region": {
+    "PAN": {
+     "season": "In Panhandle bays anglers catch the most from October to December, with November on top."
+    }
+   }
   },
   {
    "id": "pinfish",
