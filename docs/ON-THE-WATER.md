@@ -177,6 +177,7 @@ it goes quiet and re-arms. The screen is kept on while it runs; the sheet says p
 the screen sleeps or you switch apps, so keep the app open and the tablet plugged in. The anchor spot survives a reload.
 The sound does not: a browser keeps a page silent until someone touches it. So when the app opens again with an anchor set, a banner says
 "no sound yet" and asks for one tap. It then beeps once, so you know it works.
+While an alarm or the man overboard banner is up, small messages ("Link copied", the East Pass caution) don't show, because they sat on top of it.
 
 ## Share by link
 
