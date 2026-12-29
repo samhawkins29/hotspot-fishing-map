@@ -35,9 +35,16 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/ledge.js`: finds the shelf-edge ledge
 - `js/gulfstream.js`: Gulf Stream layer
 - `js/ocean.js`: Currents and Sea surface height
+- `js/radar.js`: rain radar and lightning layer, its age and the replay
+- `js/radar-worker.js`: fetches and reads the radar files in the background
+- `js/radar-colors.js`: radar colors and the words for rain strength
+- `js/mrms.js`: reads NOAA's radar and lightning files (GRIB2)
+- `js/map-chips.js`: the lines that must stay in sight on the map: radar age, a storm warning where you are
+- `js/warnings.js`: storm warnings from the National Weather Service
 - `js/bottomtemp.js`: bottom temperature
 - `js/depth.js`: the half-mile depth grid
 - `js/bathy.js`: fine depths and the Bottom depth layer
+- `js/depthband.js`: Highlight a depth range
 - `js/dangers.js`: charted wrecks, rocks, obstructions and fish havens near a tapped spot
 - `js/relief.js`: shaded relief
 - `js/cobia-run.js`: cobia beach run band

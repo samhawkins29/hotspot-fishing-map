@@ -19,7 +19,7 @@ export const STACK = [
   // lines: the bottom first, then the water, then your route
   ['lines', ['contours-minor', 'contours-casing', 'contours-line', 'hardbottom-line', 'reefzones-line', 'oldgrounds-line', 'closed-areas-line',
     'ssh-casing', 'ssh-line', 'gs-edge-casing', 'gs-edge', 'breaks-ledge-glow', 'breaks-casing', 'breaks-line-minor', 'breaks-line',
-    'route-runin', 'route-casing', 'route-line', 'warnings-fill', 'warnings-line']],
+    'route-runin', 'route-casing', 'route-line', 'warnings-fill', 'warnings-line', 'lightning']],
   // words and arrows: when two collide the higher one is kept, so land names give way first
   ['labels', ['land-road-label', 'land-town', 'contours-minor-label', 'contours-label', 'oldgrounds-label', 'gs-arrow', 'cur-arrow', 'ssh-label', 'ssh-center',
     'gs-label', 'sat-gaps-age', 'breaks-label', 'breaks-ledge-label', 'closed-areas-label', 'route-leg-label', 'warnings-label']],

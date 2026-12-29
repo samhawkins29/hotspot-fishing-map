@@ -8,6 +8,7 @@ import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { dangerHTML, dangerNow } from './dangers.js';
 import { addReliefLayer, surveyAt } from './relief.js';
+import { initDepthBand, bandFor } from './depthband.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale, askWho, rulesFold, disclaimerHTML } from './fishrules.js';
 import { setLanding, STATES, regionFor } from './staterules.js';
 import { initRulesSheet } from './rules-sheet.js';
@@ -31,6 +32,8 @@ import { ledgeBreaksForScoring } from './ledge.js';
 import { initGulfStream } from './gulfstream.js';
 import { initBottomTemp, bottomHTML } from './bottomtemp.js';
 import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
+import { initRadar } from './radar.js';
+import { initWarnings } from './warnings.js';
 import { initRoute } from './route.js';
 import { keepStack, switchPicture, onePicture, PICTURES } from './stack.js';
 import { initTopSpots } from './topspots.js';
@@ -213,6 +216,15 @@ const LAYERS = [
     render: renderRelief,
   },
   {
+    id: 'depthband', label: 'Highlight a depth range', on: false, opacity: 0.4,
+    hint: 'Light up only the depths you want to fish',
+    note: 'Colors only the water between two depths, such as 90 to 120 ft, so you can see at a glance where to run. It starts with the best depth for the fish on your map; tap + and - to set your own.',
+    parts: [['depthband', 'raster-opacity', 1]],
+    render: () => { depthBand.render(); applyLayer(LAYERS.find((x) => x.id === 'depthband')); },
+    get attach() { return depthBand.el; },
+    onApply: () => depthBand?.sync(),
+  },
+  {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
     hint: 'Things on the bottom that hold fish',
     note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Zoomed out you see some of the dots, so the map stays readable; zoom in and they all show. Wrecks that are always dry or awash are left off. Tap a dot for details.',
@@ -260,6 +272,7 @@ const LAYERS = [
   },
 ];
 
+let depthBand = null;
 const STORE_KEY = 'hotspot.settings.v1';
 const settings = loadSettings();
 
@@ -459,6 +472,17 @@ const map = new maplibregl.Map({
   },
 });
 watchReady(map);
+// Highlight a depth range (Layers): follows the fish on the map, or a range you set (js/depthband.js)
+depthBand = initDepthBand({
+  map, maplibregl,
+  isOn: () => LAYERS.find((l) => l.id === 'depthband').on,
+  beforeId: () => (map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined),
+  fish: () => {
+    if (!hotspots?.item.on) return [];
+    const c = map.getCenter(), sea = hotspots.seasonAt(c.lng, c.lat);
+    return hotspots.selected.map((id) => ({ id, name: (sea.names?.[id] || hotspots.speciesName(id)).replace(/\s*\(.*\)$/, ''), band: bandFor(hotspots.rawOf(id), sea.region) }));
+  },
+});
 initWaterMask(map); // clip color layers to water (data/water/)
 map.once('style.load', () => keepStack(map)); // every layer in its place, whichever file adds it (js/stack.js)
 
@@ -475,7 +499,7 @@ let tripSheets = []; // Before you go sheets (float plan, checklist): closed whe
 let topSpots = null; // Top spots card API (js/topspots.js)
 let fishWater = null; // which water each fish is really caught in (js/fish-water.js), null until its two small files are in
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let bayBottom = null, sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
+let bayBottom = null, sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null, radar = null, warnings = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 function foldCredits() {
@@ -577,7 +601,7 @@ map.on('load', async () => {
       hotspots.setSelected(resume.start.picked).catch((e) => console.warn('last fish not scored', e));
       if (!resume.start.fishOn) hotspots.item.setOn(false);
     }
-    hotspots.onChange(() => { route?.schedule(); syncQuick(); resume.save(); });
+    hotspots.onChange(() => { route?.schedule(); syncQuick(); depthBand.sync(); resume.save(); });
     // water temp fades while fish hot spots show, so the two color scales don't blend together
     const dimSat = setDim;
     hotspots.onChange(dimSat); dimSat();
@@ -683,6 +707,11 @@ function initBreaksAndRoute() {
   setDim();
   // the Currents layer already shows the flow inside the stream (and for the day picked), so only one set of arrows is up
   ocean = initOcean(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'], onShow: (on) => gulfStream.setArrows(!on) });
+  // over the hot spot colors, under the breaks and the route
+  radar = initRadar(map, { beforeId: () => ['breaks-casing', 'breaks-ledge-glow', 'warnings-fill', 'lightning', 'tap-point'].find((id) => map.getLayer(id)), lightningBeforeId: () => 'tap-point' });
+  radar.start();
+  warnings = initWarnings(map, { getMyPosition: () => (watchId !== null ? myPosition : null), beforeId: () => (map.getLayer('lightning') ? 'lightning' : 'tap-point') });
+  warnings.start();
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
     breaks,
@@ -704,7 +733,7 @@ function initBreaksAndRoute() {
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, gulfStream, bottomTemp, ocean, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, bottomTemp, ocean, radar, warnings, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 let structuresData = null, landData = null; // kept for the rail search
@@ -792,6 +821,7 @@ function persistLayer(l) {
 }
 
 function applyLayer(l) {
+  l.onApply?.();
   if (l.render && l.on && (l.follows || !map.getLayer(l.parts[0][0]))) { l.render(); return; }
   if (!isReady(map)) return;
   const visible = new Set();
@@ -1081,7 +1111,7 @@ map.on('moveend', () => {
 const PANEL_GROUPS = {
   main: ['sst', 'contours', 'structures', 'gpx'], // what most people use; the other groups start folded
   water: ['chl', 'breaks', 'gulfstream', 'sarg', 'bottomtemp', 'currents', 'height'],
-  map: ['depthshade', 'relief', 'baybottom', 'hardbottom', 'piers', 'reefzones', 'oldgrounds'],
+  map: ['depthshade', 'relief', 'depthband', 'baybottom', 'hardbottom', 'piers', 'reefzones', 'oldgrounds'],
 };
 const PANEL_RARE = new Set();
 /** Rows sorted into their groups. */
@@ -1101,8 +1131,8 @@ function panelGroups(mapItems, waterItems) {
 let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
-    id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity,
-    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'piers' ? 'pier jetty bridge dock shore no boat' : l.id === 'baybottom' ? 'seagrass grass flats oyster bar shell reef marsh bay bays inshore trout redfish flounder drop-off' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
+    id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity, attach: l.attach,
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'piers' ? 'pier jetty bridge dock shore no boat' : l.id === 'baybottom' ? 'seagrass grass flats oyster bar shell reef marsh bay bays inshore trout redfish flounder drop-off' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthband' ? 'highlight depth range target band shading feet deep between' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
     keyOpen: PICTURES.includes(l.id),
     onToggle: (on) => {
       if (PICTURES.includes(l.id)) { setPicture(l.id, on); return; }
@@ -1157,6 +1187,15 @@ function buildPanel() {
     { id: 'water', title: 'More about the water', fixed: true, collapsed: true, items: groups.water },
     { id: 'map', title: 'More about the bottom, and piers', fixed: true, collapsed: true, items: groups.map },
   ];
+  if (radar) sections.unshift({ id: 'weather', title: 'Weather now', fixed: true, items: [satItem(radar.item, {
+    attach: radar.item.attach, swatches: radar.swatches, keywords: 'radar rain storm storms thunderstorm lightning weather live squall precipitation',
+    hint: 'Where it is raining and where lightning hit',
+    note: 'Rain and storms seen by NOAA weather radar, a new picture about every 5 minutes. Green is light rain, yellow is moderate, red is heavy and may hold hail. A bolt marks where lightning hit the ground or water in the last 30 minutes. Tap the map to read the rain at a spot and how far the nearest strike was.',
+  }), satItem(warnings.item, {
+    attach: warnings.item.attach, swatches: warnings.swatches, keywords: 'storm warning warnings alert alerts special marine thunderstorm tornado waterspout gale small craft advisory wind weather nws',
+    hint: 'Danger areas from the National Weather Service',
+    note: 'Red: a storm warning is in effect inside that outline, for danger that is short and close, usually up to 2 hours. Orange: a gale warning (34 to 47 knots of wind) or stronger for that whole stretch of water. One that starts later shows its time. Tap the map to read what covers a spot, including small craft advisories and watches, which are too common to color in.',
+  })] });
   if (hotspots) {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
@@ -2194,7 +2233,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const avgTxt = fineDepth && depth && avgDepth - depth > 3 ? `~${avgDepth.toLocaleString()} ft` : '';
   const depthSub = useChart ? 'chart, low tide' : !depth ? (p0?.depth_ft != null ? 'from the reef list' : '') : avgTxt ? `averages ${avgTxt} around here` : !fineDepth && depth < 1200 ? 'rough, half-mile average' : fineDepth && !held && depth < 1200 ? 'average, the chart can show less' : '';
   const fact = (k, val, sub) => `<div><dt>${k}</dt><dd>${val}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`;
-  const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}`; // only for layers that are on
+  const layerRows = `${depth || chartFt != null ? surveyHTML(survey) : ''}${ocean?.tapRows(at.lon, at.lat, depth) || ''}${radar?.tapRow(at.lon, at.lat) || ''}`; // only for layers that are on
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
   const where = formatLatLon(at.lat, at.lon).split(/\s{2,}/).map((half) => `<span class="sc-half">${esc(half)}</span>`).join('  '), // breaks between the two halves, never inside one
      away = myPosition ? `<strong class="wpt-from">${fromYou()}</strong>` : '';
@@ -2204,6 +2243,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       ${fact('Water temp', v?.sstF != null ? `${v.sstF.toFixed(1)} °F` : '—', v?.sstF != null ? (cloudy ? `cloudy, temp from ${old}` : sstAge) : 'no reading')}
       ${btm ? fact('Bottom temp', `~${Math.round(btm.f)} °F`, btm.old ? `${Math.round(btm.ageH / 24)} days old` : 'NOAA model') : ''}
     </dl>
+    ${warnings?.tapHTML(at.lon, at.lat) || ''}
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;
   // safety lines, so they are not help notes that can be switched off
   html = html.replace('<dl class="kv sc-facts">', '<div class="sc-now"></div>$&'); // phones: the fish, its score and any closure come first (css/layouts.css)

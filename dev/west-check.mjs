@@ -7,6 +7,7 @@ import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { joinWest, askWest, withWest, WEST_LINE, MAP_BOUNDS } from '../js/west.js';
 import { joinBottom } from '../js/bottomtemp.js';
+import { parseAlerts, summary } from '../js/warnings.js';
 import { tideText } from '../js/conditions.js';
 
 let fails = 0;
@@ -36,6 +37,9 @@ const ROOT = new URL('..', import.meta.url).pathname, PICS = process.argv[2];
   ok((await withWest('tides_latest.json', was)).stations[1].e[0][0] === 70, 'western tides are moved to the start of Florida\'s file');
   ok((await withWest('outlook_latest.json', { cycle: '2026-12-29T00:00:00Z', zones: { F: 1 } })).cycle.includes('12-28'), 'outlook: the older of the two model runs is the one shown');
   globalThis.fetch = real;
+  const gale = { features: [{ properties: { id: 'g', event: 'Gale Warning', status: 'Actual', expires: '2099-01-01T00:00:00Z', geocode: { UGC: ['GMZ250'] } }, geometry: null }] };
+  const [g] = parseAlerts(gale, [{ id: 'GMZ250', rings: [[[-97, 27], [-96, 27], [-96, 28], [-97, 27]]] }]);
+  ok(g.near && g.rings.length === 1 && /Gale Warning/.test(summary([g])), 'a gale off Texas is drawn and named once the map has been there');
   const at = Date.parse('2026-12-29T18:00:00Z'), day = (h) => (Date.parse(`2026-12-29T${h}:00Z`) - at) / 60000;
   const tide = tideText({ base: at / 60000, stations: [{ id: 'g', name: 'Galveston', lat: 29.31, lon: -94.79, e: [[day('15:00'), 0, 0], [day('22:19'), 1.4, 1], [day('23:59'), 0, 0]] }] }, 29.3, -94.8, at);
   ok(/high 4:19/.test(tide) && (new Date().getTimezoneOffset() === 360 || /Central time/.test(tide)), `tides in the station's own time: ${tide}`);
