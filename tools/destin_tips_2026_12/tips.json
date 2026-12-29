@@ -1,0 +1,5507 @@
+{
+ "sources": {
+  "pan_gdo_slow_wahoo": {
+   "title": "Northwest Florida Fishing Report Special: Slow Trolling Wahoo For Any Boat",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-special-slow-trolling-wahoo-for-any-boat/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-04-25",
+   "captains": [
+    "chris_vecsey"
+   ],
+   "writers": []
+  },
+  "pan_gdo_mar13": {
+   "title": "Northwest Florida Fishing Report for March 13 – 19, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-03-13",
+   "captains": [
+    "blake_nelson",
+    "tyler_massey",
+    "justin_reed_surf"
+   ],
+   "writers": []
+  },
+  "pan_gdo_apr10": {
+   "title": "Northwest Florida Fishing Report for April 10 – 16, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-04-10",
+   "captains": [
+    "blake_nelson",
+    "blake_hunter"
+   ],
+   "writers": []
+  },
+  "pan_gdo_may15": {
+   "title": "Northwest Florida Fishing Report for May 15 – 21, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-05-14",
+   "captains": [
+    "blake_nelson",
+    "harris_scruggs"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jun26": {
+   "title": "Northwest Florida Fishing Report for June 26 – July 2, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-06-24",
+   "captains": [
+    "blake_nelson",
+    "harris_scruggs",
+    "justin_reed_surf"
+   ],
+   "writers": []
+  },
+  "pan_gdo_sep4": {
+   "title": "Northwest Florida Fishing Report for September 4 – 10, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-09-03",
+   "captains": [
+    "blake_nelson",
+    "justin_leake",
+    "justin_reed_surf"
+   ],
+   "writers": []
+  },
+  "pan_gdo_oct23": {
+   "title": "Northwest Florida Fishing Report for October 23 – 29, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-10-22",
+   "captains": [
+    "blake_nelson",
+    "brandon_barton"
+   ],
+   "writers": []
+  },
+  "pan_gdo_dec12_2025": {
+   "title": "Northwest Florida Fishing Report December 12 – 18, 2025",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/",
+   "publisher": "Great Days Outdoors",
+   "date": "2025-12-12",
+   "captains": [
+    "blake_nelson",
+    "tyler_massey"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jan9": {
+   "title": "Northwest Florida Fishing Report for January 9 – 15, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-01-10",
+   "captains": [
+    "brandon_barton",
+    "justin_leake"
+   ],
+   "writers": []
+  },
+  "pan_gdo_feb6": {
+   "title": "Northwest Florida Fishing Report for February 6 – 12, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-02-05",
+   "captains": [
+    "brandon_barton"
+   ],
+   "writers": []
+  },
+  "pan_gdo_mar27": {
+   "title": "Northwest Florida Fishing Report for March 27 – April 2, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-03-26",
+   "captains": [
+    "brandon_barton",
+    "harris_scruggs",
+    "blake_hunter"
+   ],
+   "writers": []
+  },
+  "pan_gdo_may1": {
+   "title": "Northwest Florida Fishing Report for May 1 – 7, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-05-01",
+   "captains": [
+    "brandon_barton",
+    "adam_peeples",
+    "blake_hunter"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jun12": {
+   "title": "Northwest Florida Fishing Report for June 12 – 18, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-06-12",
+   "captains": [
+    "brandon_barton",
+    "adam_peeples"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jul3": {
+   "title": "Northwest Florida Fishing Report for July 3 – 9, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-07-06",
+   "captains": [
+    "brandon_barton",
+    "adam_schroeder"
+   ],
+   "writers": []
+  },
+  "pan_gdo_aug7": {
+   "title": "Northwest Florida Fishing Report for August 7 – 13, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-08-07",
+   "captains": [
+    "evan_wheeler",
+    "adam_schroeder",
+    "blake_hunter"
+   ],
+   "writers": []
+  },
+  "pan_gdo_apr17": {
+   "title": "Northwest Florida Fishing Report for April 17 – 23, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-17-23-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-04-16",
+   "captains": [
+    "justin_leake"
+   ],
+   "writers": []
+  },
+  "pan_gdo_oct9": {
+   "title": "Northwest Florida Fishing Report for October 9 – 15, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-9-15-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-10-08",
+   "captains": [
+    "justin_leake",
+    "harris_scruggs"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jan23": {
+   "title": "Northwest Florida Fishing Report for January 23 – 29, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-01-21",
+   "captains": [
+    "adam_peeples",
+    "justin_reed_surf"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jul10": {
+   "title": "Northwest Florida Fishing Report for July 10 – 16, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-10-16-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-07-10",
+   "captains": [
+    "adam_peeples",
+    "blake_hunter"
+   ],
+   "writers": []
+  },
+  "pan_gdo_wahoo": {
+   "title": "Wahoo Fishing Tips and Tricks",
+   "url": "https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/",
+   "publisher": "Great Days Outdoors",
+   "date": "2023-03-06",
+   "captains": [
+    "adam_peeples"
+   ],
+   "writers": []
+  },
+  "pan_sfm_dover": {
+   "title": "\"It Took Off and Just Kept Going!\" Record 101-Pound Wahoo Caught Off Florida's Panhandle",
+   "url": "https://www.sportfishingmag.com/?p=51256",
+   "publisher": "Sport Fishing",
+   "date": "2022-10-13",
+   "captains": [
+    "derrick_dover"
+   ],
+   "writers": []
+  },
+  "pan_fs_lear": {
+   "title": "Out of the Panhandle, Into the Fire",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121",
+   "publisher": "Florida Sportsman",
+   "date": "1998",
+   "captains": [],
+   "writers": [
+    "fs_dave_lear"
+   ]
+  },
+  "pan_fs_billfish": {
+   "title": "Destin Billfish Slam",
+   "url": "https://www.floridasportsman.com/editorial/destin-billfish-slam/399941",
+   "publisher": "Florida Sportsman",
+   "date": "2013-04",
+   "captains": [
+    "corky_decker"
+   ],
+   "writers": []
+  },
+  "pan_itb_tales": {
+   "title": "Tales from the Gulf (fishing captains)",
+   "url": "https://inthebite.com/2025/07/tales-from-the-gulf-fishing-captains/",
+   "publisher": "InTheBite",
+   "date": "2025-07-11",
+   "captains": [
+    "chase_lake"
+   ],
+   "writers": []
+  },
+  "pan_marlin_destin": {
+   "title": "Destin Offshore Fishing",
+   "url": "https://www.marlinmag.com/destin-offshore-fishing/",
+   "publisher": "Marlin",
+   "date": "2015-01-07",
+   "captains": [],
+   "writers": [
+    "marlin_leland_stevens"
+   ]
+  },
+  "pan_gdo_sword": {
+   "title": "Catching Swordfish",
+   "url": "https://greatdaysoutdoors.com/catching-swordfish/",
+   "publisher": "Great Days Outdoors",
+   "date": "2021-07-13",
+   "captains": [
+    "adam_peeples"
+   ],
+   "writers": []
+  },
+  "pan_sws_jarvis": {
+   "title": "Grouper and snapper are alive and well off the Florida Gulf Coast",
+   "url": "https://www.saltwatersportsman.com/?p=47313",
+   "publisher": "Salt Water Sportsman",
+   "date": "2010-03-24",
+   "captains": [
+    "gary_jarvis"
+   ],
+   "writers": []
+  },
+  "pan_fs_pier_kings": {
+   "title": "Walk the Planks for Kings",
+   "url": "https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939",
+   "publisher": "Florida Sportsman",
+   "date": "2011-06-08",
+   "captains": [
+    "pat_huggins"
+   ],
+   "writers": []
+  },
+  "pan_fs_romiti": {
+   "title": "Appetite for Red Snapper",
+   "url": "https://www.floridasportsman.com/editorial/appetite-for-red-snapper/396451",
+   "publisher": "Florida Sportsman",
+   "date": "2011-05-25",
+   "captains": [
+    "brent_romiti"
+   ],
+   "writers": []
+  },
+  "pan_fs_big_snapper": {
+   "title": "Big Florida Panhandle Red Snapper",
+   "url": "https://www.floridasportsman.com/editorial/big-florida-panhandle-red-snapper/396072",
+   "publisher": "Florida Sportsman",
+   "date": "2012-03-27",
+   "captains": [
+    "sean_kelly",
+    "scott_robson",
+    "bj_burkett"
+   ],
+   "writers": [
+    "fs_ed_mashburn"
+   ]
+  },
+  "pan_gdo_trigger": {
+   "title": "Triggerfish",
+   "url": "https://greatdaysoutdoors.com/triggerfish/",
+   "publisher": "Great Days Outdoors",
+   "date": "2024-02-27",
+   "captains": [
+    "harris_scruggs"
+   ],
+   "writers": []
+  },
+  "pan_fs_cobia": {
+   "title": "The Jig and Switch for Cobia",
+   "url": "https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296",
+   "publisher": "Florida Sportsman",
+   "date": "2011-03",
+   "captains": [
+    "corky_decker"
+   ],
+   "writers": []
+  },
+  "pan_gf_cobia": {
+   "title": "Shallow Cobia In The Spring",
+   "url": "https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038",
+   "publisher": "Game & Fish",
+   "date": "2010-09-28",
+   "captains": [
+    "pat_dineen"
+   ],
+   "writers": []
+  },
+  "pan_fs_mangrove": {
+   "title": "Hidden Gems: Gulf Mangrove Snapper",
+   "url": "https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298",
+   "publisher": "Florida Sportsman",
+   "date": "2024-11-08",
+   "captains": [
+    "gabrielle_barnes"
+   ],
+   "writers": []
+  },
+  "pan_scuba_lionfish": {
+   "title": "Lionfish Hunting in Florida",
+   "url": "https://www.scubadiving.com/lionfish-hunting-florida",
+   "publisher": "Scuba Diving",
+   "date": "2019-08-06",
+   "captains": [],
+   "writers": [
+    "scuba_becca_hurley"
+   ]
+  },
+  "pan_vpcb_apr26": {
+   "title": "April Fishing Report 2026",
+   "url": "https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/",
+   "publisher": "Visit Panama City Beach",
+   "date": "2026-04-08",
+   "captains": [
+    "nathan_chennaux"
+   ],
+   "writers": []
+  },
+  "pan_vpcb_aug26": {
+   "title": "August Fishing Report 2026",
+   "url": "https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/",
+   "publisher": "Visit Panama City Beach",
+   "date": "2026-08-03",
+   "captains": [
+    "nathan_chennaux"
+   ],
+   "writers": []
+  },
+  "pan_vpcb_jun25": {
+   "title": "June Fishing Report 2025",
+   "url": "https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/",
+   "publisher": "Visit Panama City Beach",
+   "date": "2025-06-13",
+   "captains": [
+    "nathan_chennaux"
+   ],
+   "writers": []
+  },
+  "pan_gdo_tarpon": {
+   "title": "Tarpon",
+   "url": "https://greatdaysoutdoors.com/tarpon/",
+   "publisher": "Great Days Outdoors",
+   "date": "2024-07-24",
+   "captains": [
+    "mark_hotza"
+   ],
+   "writers": []
+  },
+  "pan_fs_tarpon": {
+   "title": "Best Baits, Lures and Tactics for Panhandle Tarpon",
+   "url": "https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910",
+   "publisher": "Florida Sportsman",
+   "date": "2024-10-22",
+   "captains": [],
+   "writers": [
+    "fs_frank_sargeant"
+   ]
+  },
+  "pan_fs_pier_pompano": {
+   "title": "Pier Fishing for Pompano",
+   "url": "https://www.floridasportsman.com/editorial/pier-fishing-pompano/530292",
+   "publisher": "Florida Sportsman",
+   "date": "2025-08-13",
+   "captains": [],
+   "writers": [
+    "fs_frank_sargeant"
+   ]
+  },
+  "pan_fs_navarre": {
+   "title": "Navarre Beach Fishing Pier",
+   "url": "https://www.floridasportsman.com/editorial/navarre-beach-fishing-pier/506215",
+   "publisher": "Florida Sportsman",
+   "date": "2024-09-16",
+   "captains": [],
+   "writers": [
+    "fs_ed_mashburn"
+   ]
+  },
+  "pan_nh_walker": {
+   "title": "John's Journal, Entry 140, Day 1",
+   "url": "https://www.nighthawkpublications.com/journal/journal140-1.htm",
+   "publisher": "Night Hawk Publications",
+   "date": null,
+   "captains": [
+    "rich_walker"
+   ],
+   "writers": []
+  },
+  "pan_gdo_may": {
+   "title": "Come What May",
+   "url": "https://greatdaysoutdoors.com/come-what-may/",
+   "publisher": "Great Days Outdoors",
+   "date": "2017-05-01",
+   "captains": [],
+   "writers": [
+    "gdo_david_thornton"
+   ]
+  },
+  "pan_bwo_dec26": {
+   "title": "BlueWater Outriggers Fishing Report 12-26-2026",
+   "url": "https://www.bluewateroutriggers.com/blogs/news/bluewater-outriggers-fishing-report-12-26-2026",
+   "publisher": "Bluewater Outriggers",
+   "date": "2026-12-25",
+   "captains": [],
+   "writers": [
+    "bwo_jeremiah_beasley"
+   ]
+  },
+  "pan_gdo_sep18": {
+   "title": "Northwest Florida Fishing Report for September 18 - 24, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-09-18",
+   "captains": [
+    "tyler_massey",
+    "king_marchand",
+    "adam_schroeder"
+   ],
+   "writers": []
+  },
+  "pan_sfm_pcb": {
+   "title": "How to Best Fish Panama City Beach",
+   "url": "https://www.sportfishingmag.com/gulf-mexico-fishing-excitement-at-panama-city/",
+   "publisher": "Sport Fishing",
+   "date": "2024-08-29",
+   "captains": [
+    "matt_parramore"
+   ],
+   "writers": []
+  },
+  "pan_fs_kings": {
+   "title": "How to Consistently Catch Monster King Mackerel",
+   "url": "https://www.floridasportsman.com/editorial/king-mackerel-fishing-tips/512547",
+   "publisher": "Florida Sportsman",
+   "date": "2024-12-16",
+   "captains": [],
+   "writers": [
+    "fs_frank_sargeant"
+   ]
+  },
+  "pan_gdo_oct2": {
+   "title": "Northwest Florida Fishing Report for October 2 - 8, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-2-8-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-10-01",
+   "captains": [
+    "brandon_barton",
+    "justin_leake"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jun5": {
+   "title": "Northwest Florida Fishing Report for June 5 - 11, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-06-05",
+   "captains": [
+    "tyler_massey"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jun19": {
+   "title": "Northwest Florida Fishing Report for June 19 - 25, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-06-19",
+   "captains": [
+    "adam_peeples"
+   ],
+   "writers": []
+  },
+  "pan_gdo_may8": {
+   "title": "Northwest Florida Fishing Report for May 8 - 14, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-05-08",
+   "captains": [
+    "tyler_massey"
+   ],
+   "writers": []
+  },
+  "pan_gdo_jul17": {
+   "title": "Northwest Florida Fishing Report for July 17 - 23, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-07-17",
+   "captains": [
+    "tyler_massey"
+   ],
+   "writers": []
+  },
+  "pan_gdo_dec11": {
+   "title": "Northwest Florida Fishing Report for December 11 - 17, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-12-11",
+   "captains": [
+    "justin_leake",
+    "adam_schroeder"
+   ],
+   "writers": []
+  },
+  "pan_gdo_oct30": {
+   "title": "Northwest Florida Fishing Report for October 30 - November 5, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-10-30",
+   "captains": [
+    "adam_schroeder"
+   ],
+   "writers": []
+  },
+  "pan_gdo_mar20": {
+   "title": "Northwest Florida Fishing Report for March 20 - 26, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-20-26-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-03-19",
+   "captains": [
+    "adam_peeples"
+   ],
+   "writers": []
+  },
+  "pan_sfm_forgotten": {
+   "title": "Fishing Guide to Florida's Forgotten Coast",
+   "url": "https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/",
+   "publisher": "Sport Fishing",
+   "date": "2026-04-27",
+   "captains": [],
+   "writers": [
+    "sfm_john_felsher"
+   ]
+  },
+  "pan_gdo_nov27": {
+   "title": "Northwest Florida Fishing Report for November 27 - December 3, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-11-30",
+   "captains": [
+    "adam_schroeder"
+   ],
+   "writers": []
+  },
+  "pan_gdo_nov20": {
+   "title": "Northwest Florida Fishing Report for November 20 - 26, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/",
+   "publisher": "Great Days Outdoors",
+   "date": "2026-11-20",
+   "captains": [
+    "dylan_kiene"
+   ],
+   "writers": []
+  }
+ },
+ "tips": [
+  {
+   "id": "chris_vecsey_dst_small_boat_wahoo_slow_troll_at",
+   "who": "chris_vecsey",
+   "community": false,
+   "src": "pan_gdo_slow_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Small boat wahoo: slow troll at 6 to 8 knots",
+   "claim": "You don't need high speed for wahoo. Run to a good area, slow to 6 to 8 knots and fish a small, controlled spread. He has caught plenty this way.",
+   "depth_ft": null,
+   "gear": {
+    "other": "6-8 knots"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "chris_vecsey_dst_four_line_wahoo_spread_one_plug",
+   "who": "chris_vecsey",
+   "community": false,
+   "src": "pan_gdo_slow_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Four-line wahoo spread: one plug, the rest skirted ballyhoo",
+   "claim": "On the corners he may run a diving or lipless plug on one side and a weighted skirted ballyhoo on the other. The longer lines are usually more skirted ballyhoo. He mixes light colors (blue and white, pink and white) with dark ones (black and purple). Without outriggers he keeps it to four lines; with them, six.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "diving or lipless plug; weighted skirted ballyhoo; skirted ballyhoo on long lines",
+    "other": "4 lines without outriggers, 6 with"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "chris_vecsey_dst_wahoo_leaders_wire_on_plugs_heavy",
+   "who": "chris_vecsey",
+   "community": false,
+   "src": "pan_gdo_slow_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Wahoo leaders: wire on plugs, heavy mono on ballyhoo",
+   "claim": "Put plugs on wire or cable of 175 to 275 lb. Surface lures and skirted ballyhoo can go on 200 to 300 lb mono.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "plugs: 175-275 lb wire or cable; ballyhoo and surface lures: 200-300 lb mono"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "chris_vecsey_dst_see_wahoo_marks_at_60_to",
+   "who": "chris_vecsey",
+   "community": false,
+   "src": "pan_gdo_slow_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "See wahoo marks at 60 to 80 ft? Cast heavy metal to them",
+   "claim": "Around structure, look for strong marks 60 to 80 feet down. Cast a 3 to 5 ounce spoon or fast-sinking plug up-current, let it sink, then reel as fast as you can.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "3-5 oz spoons, fast-sinking plugs"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_march_trout_in_the_destin_bayous",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_mar13",
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "depth",
+   "summary": "March trout in the Destin bayous: 5 to 8 ft, tail-hooked live shrimp",
+   "claim": "In March, look for trout in the deeper bayous in about 5 to 8 ft. Free-line a live shrimp with almost no hardware: small light-wire hook through the tail, often on 12 lb leader. Learn the shrimp's own kicks so you can tell a real bite.",
+   "depth_ft": [
+    5,
+    8
+   ],
+   "gear": {
+    "leader": "12 lb",
+    "hook": "small light-wire",
+    "lure_or_bait": "live shrimp, hooked in the tail"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Fits the winter deep-bayou tip for Panama City.",
+   "supported_by": [
+    "justin_leake_pan_trout_winter_deep_bayous"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_march_flats_by_the_creeks_popping",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_mar13",
+   "species": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "rig",
+   "summary": "March flats by the creeks: popping cork and live shrimp on an 18 to 24 in leader",
+   "claim": "In March, a popping cork with a live shrimp was his most reliable setup on shallow flats near small feeder creeks. It caught mostly smaller trout and young redfish; better fish were a bit farther from the drains. Keep the leader 18 to 24 in so the shrimp rides above the grass.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "18-24 in",
+    "lure_or_bait": "live shrimp",
+    "other": "popping cork"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_march_triggers_small_overlooked_reefs_hold",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_mar13",
+   "species": [
+    "gray_triggerfish",
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "location",
+   "summary": "March triggers: small overlooked reefs hold fewer but bigger fish",
+   "claim": "Small pyramids, chicken coops and lesser reef pieces hold fewer triggers, but bigger ones. On the fish finder, big triggers are separate dots higher up; vermilions are a thick cloud near the bottom.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_mangrove_snapper_off_pensacola_bigger_wrecks",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_mar13",
+   "species": [
+    "gray_snapper",
+    "lane_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "depth",
+   "summary": "Mangrove snapper off Pensacola: bigger wrecks in 65 to 90 ft",
+   "claim": "For mangrove snapper, try bigger wrecks and structure, often in about 65 to 90 ft. Put a live shrimp on the bottom hook of a two-drop rig to pick off mangroves and lanes. Carry 6, 8, 12 and 16 oz sinkers so you are ready when wind and current change.",
+   "depth_ft": [
+    65,
+    90
+   ],
+   "gear": {
+    "weight": "6, 8, 12, 16 oz",
+    "lure_or_bait": "live shrimp on the bottom hook",
+    "other": "two-drop rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_reed_surf_dst_march_pompano_spread_baits_from_the",
+   "who": "justin_reed_surf",
+   "community": false,
+   "src": "pan_gdo_mar13",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "location",
+   "summary": "March pompano: spread baits from the wash to past the bar; use live fleas",
+   "claim": "In March put baits at every distance, from very close to the beach out past the bar, and move rods that aren't getting bit. Live sand fleas are his favorite bait; look for the fleas along the first lip and drop-off. Try plain, beaded and double-drop rigs.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live sand fleas",
+    "other": "pill floats"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates March best for pompano here.",
+   "supported_by": [
+    "fs_frank_sargeant_dst_pompano_bait_rig_live_sand_fleas"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_april_spanish_by_the_destin_bridge",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_apr10",
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "location",
+   "summary": "April Spanish by the Destin Bridge: where shallows fall into 5 to 10 ft",
+   "claim": "In April, look for Spanish around the Destin Bridge and nearby flats where shallow water drops into 5 to 10 ft. Troll with a small weight to get the lure down until you find them, then switch to casting small white pompano jigs or free-lining live bait.",
+   "depth_ft": [
+    5,
+    10
+   ],
+   "gear": {
+    "lure_or_bait": "small plain white pompano jigs; live greenies"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates April high for Spanish here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_hunter_dst_april_pompano_give_a_hole_15",
+   "who": "blake_hunter",
+   "community": false,
+   "src": "pan_gdo_apr10",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "timing",
+   "summary": "April pompano: give a hole 15 to 20 minutes; an east wind can help",
+   "claim": "In April, 15 to 20 minutes is often enough to tell if pompano are moving through a spot, because they travel in waves. An east to southeast wind can help while the surf is still fishable. Around a neap tide, fish already there may stay.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live sand fleas",
+    "other": "orange-and-white, pink-and-white, or one orange bead"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates April best for pompano here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_may_spanish_in_choctawhatchee_bay_troll",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_may15",
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "location",
+   "summary": "May Spanish in Choctawhatchee Bay: troll the south-side drop-offs, 5 to 12 ft",
+   "claim": "In May, troll the edges where the flats roll down into 5 to 12 ft. He names the south bank near Eglin, Bluewater, Legendary Flat and the Mid-Bay Bridge, plus the Destin Bridge area. Pull Christmas tree rigs or Clark spoons behind small planers or light weights.",
+   "depth_ft": [
+    5,
+    12
+   ],
+   "gear": {
+    "weight": "light weights or small planer",
+    "lure_or_bait": "Christmas tree rig, Clark spoon"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates May high for Spanish here.",
+   "supported_by": [
+    "justin_leake_dst_april_spanish_near_panama_city_troll",
+    "harris_scruggs_dst_spring_spanish_smallest_clarkspoon_long_30"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_may_reds_and_trout_from_four",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_may15",
+   "species": [
+    "red_drum",
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "bait",
+   "summary": "May reds and trout from Four Mile Point: live pogies, and toss a few as chum",
+   "claim": "In May he fished the flats from Four Mile Point toward the mouth of the sound. He had moved from greenies to pogies because pogies were easier to find. When free-lining, a few live ones thrown as chum can fire the fish up. He also uses Carolina and knocker rigs.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live pogies (menhaden) or greenies"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_redfish_lure_by_bottom_weedless_in",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_may15",
+   "species": [
+    "red_drum",
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "tackle",
+   "summary": "Redfish lure by bottom: weedless in grass, jig head on mud, topwater when spooky",
+   "claim": "Match the lure to the bottom. Thick grass: weedless paddle tail on a weighted twist-lock hook. Grass you can still fish through: weedless gold spoon. Mud: jig head and soft plastic. Spooky fish on a flat: topwater.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "Owner TwistLock weighted hook",
+    "lure_or_bait": "paddle tail, gold spoon, topwater"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "kevin_lanier_spring_shallows_spoons"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_may_mingos_3_hook_chicken_rig",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_may15",
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "rig",
+   "summary": "May mingos: 3-hook chicken rig; go single hook and bigger bait for the big ones",
+   "claim": "For vermilions he uses three-hook chicken rigs with cut Boston mackerel, squid or half cigar minnows. The bigger ones were coming on single-hook rigs with larger baits.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "cut Boston mackerel, squid, half cigar minnow",
+    "other": "three-hook chicken rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Squid for mingos matches another captain.",
+   "supported_by": [
+    "kevin_lanier_beeliners_scamp_squid"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_early_summer_in_choctawhatchee_bay_bridges",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_jun26",
+   "species": [
+    "red_drum",
+    "black_drum",
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "depth",
+   "summary": "Early summer in Choctawhatchee Bay: bridges and docks in 6 to 12 ft",
+   "claim": "In late June, redfish, black drum and mangrove snapper hold around bridges and the deeper docks in about 6 to 12 ft. Some of his captains get more bites by going lighter: Carolina rig, 15 lb leader, smaller hook.",
+   "depth_ft": [
+    6,
+    12
+   ],
+   "gear": {
+    "leader": "15 lb",
+    "hook": "smaller",
+    "other": "Carolina rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Bridges and docks are the app's summer water for these fish.",
+   "supported_by": [
+    "adam_schroeder_dst_destin_mangroves_small_carolina_rig_small"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_late_june_grass_flats_free_line",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_jun26",
+   "species": [
+    "spotted_seatrout",
+    "spanish_mackerel",
+    "bluefish",
+    "ladyfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "bait",
+   "summary": "Late June grass flats: free-line a live greenie in 4 to 6 ft",
+   "claim": "Trout and Spanish were steadier over grass flats in 4 to 6 ft, with bluefish and ladyfish mixed in. Free-lining live greenies there is one of his surest ways to get bites. Look for the bait at flat edges and bayou mouths: greenies make a hard flick on top, pogies swirl.",
+   "depth_ft": [
+    4,
+    6
+   ],
+   "gear": {
+    "lure_or_bait": "live greenies, no weight"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Grass flats are the top trout water in the app.",
+   "supported_by": [
+    "nathan_chennaux_dst_august_trout_2_to_5_ft"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_pressured_june_snapper_live_cigar_minnow",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_jun26",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "rig",
+   "summary": "Pressured June snapper: live cigar minnow, 1 oz egg, long light leader",
+   "claim": "On public numbers that get hit hard, use a small hook, live cigar minnow, 1 oz egg sinker and fluorocarbon. A leader of 10 ft or more keeps the bait away from the swivel and weight. When you go down to 40 lb leader, back off the drag so it doesn't break, and in shallower water use 6 to 8 oz instead of 12 to 16.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "40 lb fluorocarbon, 10 ft or more",
+    "hook": "small",
+    "weight": "1 oz egg; or 6-8 oz in shallower water",
+    "lure_or_bait": "live cigar minnow"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_summer_wahoo_in_grass_small_jet",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_jun26",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "technique",
+   "summary": "Summer wahoo in grass: small jet heads, no trolling lead, 12 to 14 knots",
+   "claim": "With sargassum around, he runs smaller jet heads without trolling leads when he can, hoping they shed grass better. At 12 to 14 knots he doesn't think cable costs nearly as many bites as it might at slower ballyhoo speeds.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "small jet heads",
+    "other": "12-14 knots; cable is acceptable at that speed"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_reed_surf_dst_early_summer_surf_pompano_fade_near",
+   "who": "justin_reed_surf",
+   "community": false,
+   "src": "pan_gdo_jun26",
+   "species": [
+    "florida_pompano",
+    "red_drum",
+    "gulf_kingfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "timing",
+   "summary": "Early summer surf: pompano fade near the mid 80s; try after dark",
+   "claim": "As the surf warms toward the mid 80s, pompano taper off. Whiting and redfish may show up after the first hour or two of dark. In dirty water use brighter colors and more scent.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates summer lower for pompano here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_redfish_school_moving_stop_and_wait",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_sep4",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "boat_handling",
+   "summary": "Redfish school moving? Stop and wait 5 to 10 minutes instead of chasing",
+   "claim": "When a redfish school moves off, put the shallow-water anchor down and wait 5 to 10 minutes rather than chasing them.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_fall_spanish_on_the_flats_live",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_sep4",
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "technique",
+   "summary": "Fall Spanish on the flats: live chum, 4 to 8 ft where grass meets sand",
+   "claim": "Set up in 4 to 8 ft where grass meets sand and toss live bait as chum. Give it 10 to 15 minutes for the first fish to start popping on top. He uses about 3 ft of 40 lb fluorocarbon instead of wire.",
+   "depth_ft": [
+    4,
+    8
+   ],
+   "gear": {
+    "leader": "3 ft of 40 lb fluorocarbon",
+    "other": "Albright knot, 21 wraps"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates September and October high for Spanish here.",
+   "supported_by": [
+    "blake_nelson_dst_october_spanish_zigzag_the_edge_where"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_amberjack_halfway_down_start_your_bait",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_sep4",
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "depth",
+   "summary": "Amberjack halfway down? Start your bait well above them",
+   "claim": "If amberjack show halfway down, start the bait well above them and let them come up to it. He uses about 20 ft of 40 lb fluorocarbon, 50 lb braid and about 15 lb of drag.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "50 lb braid",
+    "leader": "20 ft of 40 lb fluorocarbon (sometimes 50)",
+    "other": "15 lb drag"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_september_sails_close_in_30_to",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_sep4",
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "location",
+   "summary": "September sails close in: 30 to 80 ft, live bait on calm days",
+   "claim": "On calm days he fishes live baits for sailfish in 30 to 80 ft, sometimes only a few hundred yards to a few miles off the beach. Leader is about 15 ft of 40 lb fluorocarbon with 8 to 10 in of wire near the hook.",
+   "depth_ft": [
+    30,
+    80
+   ],
+   "gear": {
+    "leader": "15 ft of 40 lb fluorocarbon, 8-10 in of about 40-44 lb wire near the hook",
+    "lure_or_bait": "fresh live bait"
+   },
+   "evidence": "first_hand",
+   "status": "differs",
+   "note": "Shallower than the app scores sailfish well. One guide.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_reed_surf_dst_september_pompano_700_to_830_am",
+   "who": "justin_reed_surf",
+   "community": false,
+   "src": "pan_gdo_sep4",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "timing",
+   "summary": "September pompano: 7:00 to 8:30 am, past the bar in the dark blue water",
+   "claim": "In early September his best window was 7:00 to 8:30 am. About 90% of his recent pompano came from outside the bar, most of all in darker blue water.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "Owner Mutu Light circle"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates September high for pompano here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_reed_surf_dst_september_surf_reds_half_a_blue",
+   "who": "justin_reed_surf",
+   "community": false,
+   "src": "pan_gdo_sep4",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "rig",
+   "summary": "September surf reds: half a blue crab, 30 lb leader, drag loose enough to slip",
+   "claim": "Use half or a quarter of a blue crab on about 30 lb fluorocarbon and a stouter hook. If the current moves your weight, use a Sputnik sinker. If you can pull the line hard enough to lift the rod out of the holder and the drag doesn't slip, it is too tight.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "30 lb fluorocarbon",
+    "weight": "Sputnik sinker in current",
+    "lure_or_bait": "blue crab, halved or quartered"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_october_spanish_zigzag_the_edge_where",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_oct23",
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "technique",
+   "summary": "October Spanish: zigzag the edge where 3 ft falls to 6, 10 or 15 ft",
+   "claim": "In October, find edges where a flat drops from about 3 ft to 6, 10 or 15 ft. Zigzag along the edge on the trolling motor and cast small metal jigs, spoons or soft plastics on a short wire leader. He goes for Spanish when the water is low, because shallow redfish spook more easily then.",
+   "depth_ft": [
+    3,
+    15
+   ],
+   "gear": {
+    "leader": "short wire",
+    "lure_or_bait": "small metal jigs, spoons, soft plastics"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates October high for Spanish here.",
+   "supported_by": [
+    "justin_leake_dst_fall_spanish_on_the_flats_live"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_october_flats_reds_14_oz_paddle",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_oct23",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "tackle",
+   "summary": "October flats reds: 1/4 oz paddle tail, reeled fast; cut mullet after a front",
+   "claim": "For redfish you can see, throw a paddle tail on a 1/4 oz jig head and reel it fast enough to make them react. He uses a light 6 ft 6 in spinning rod and 10 lb braid. After a cold front, chunks of cut mullet on a Carolina rig were steadier.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "light 6 ft 6 in spinning",
+    "main_line": "10 lb braid",
+    "weight": "1/4 oz jig head",
+    "lure_or_bait": "paddle tail; cut mullet"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_october_mangrove_snapper_destin_and_mid",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_oct23",
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "location",
+   "summary": "October mangrove snapper: Destin and Mid-Bay bridges, jetties, deep docks",
+   "claim": "In late October mangrove snapper were still around the Destin Bridge, the Mid-Bay Bridge, the jetties and some of the deeper docks.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates October high for mangrove snapper here.",
+   "supported_by": [
+    "adam_schroeder_dst_destin_mangroves_small_carolina_rig_small"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_october_blackfin_from_a_small_boat",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_oct23",
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "technique",
+   "summary": "October blackfin from a small boat: one shallow and one deep plug at sunrise",
+   "claim": "Launch early and troll around sunrise. He pulls two diving plugs, one shallow and one deep, 4 to 6 in long. He stays inshore if wind is much over 10 knots (he is in a kayak).",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "4-6 in diving plugs such as Rapala X-Rap"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Sunrise and plugs match a second Pensacola angler.",
+   "supported_by": [
+    "chris_vecsey_pan_blackfin_beach_nov"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_october_bull_reds_at_the_bridges",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_oct23",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "tackle",
+   "summary": "October bull reds at the bridges: outgoing tide and 30 lb gear",
+   "claim": "In late October he fishes for bull redfish at the bridges inside the pass. He likes an outgoing tide, more so when it lines up with a strong feeding time, though recent incoming tides also gave fish. He uses a 7 ft 2 in medium-heavy rod, 30 lb braid and 3 to 4 ft of about 30 lb leader to pull fish off the pilings.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "7 ft 2 in medium-heavy",
+    "reel": "3000-4000 spinning",
+    "main_line": "30 lb braid",
+    "leader": "3-4 ft of about 30 lb"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Outgoing tide at bridges matches two other captains.",
+   "supported_by": [
+    "nathan_chennaux_dst_august_bull_reds_bridges_last_half",
+    "adam_schroeder_dst_destin_reds_at_the_bridges_and"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_nelson_dst_december_reds_at_dead_low_they",
+   "who": "blake_nelson",
+   "community": false,
+   "src": "pan_gdo_dec12_2025",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "timing",
+   "summary": "December reds: at dead low they sit on small drops; tailing resumes as tide moves",
+   "claim": "At dead low in December, redfish stack on slight drop-offs, where inches of water becomes 3 to 4 ft. When the tide starts moving they go back up shallow and tail. His main lure was a weedless Gulp jerk shad on a 3/0 twist-lock hook with 1/8 oz.",
+   "depth_ft": [
+    0,
+    4
+   ],
+   "gear": {
+    "hook": "3/0 twist-lock",
+    "weight": "1/8 oz",
+    "lure_or_bait": "weedless Gulp jerk shad"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Matches the low-water fishing on the redfish card.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_december_deep_scamp_450_to_700",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_dec12_2025",
+   "species": [
+    "scamp"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "depth",
+   "summary": "December deep scamp: 450 to 700 ft on the ridges south of Pensacola",
+   "claim": "In December scamp fishing was excellent in 450 to 700 ft on the ridges and edges south of Pensacola. Use live cigar minnows, sardines, small hardtails, pinfish or fresh cut bonita. Slow-pitch jigs work, but some days only live bait does.",
+   "depth_ft": [
+    450,
+    700
+   ],
+   "gear": {
+    "lure_or_bait": "live cigar minnow, sardine, hardtail, pinfish; cut bonita; slow-pitch jig"
+   },
+   "evidence": "first_hand",
+   "status": "differs",
+   "note": "Deeper than most scamp catches the app knows. The top of its range is 620 ft.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_december_tuna_flying_fish_and_bonita",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_dec12_2025",
+   "species": [
+    "blackfin_tuna",
+    "yellowfin_tuna",
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "location",
+   "summary": "December tuna: flying fish and bonita matter more than perfect blue water",
+   "claim": "When looking for tuna offshore, flying fish and bonita are a better sign than perfect blue water. For wahoo, he looks to edges, ridges and FADs.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_january_bull_reds_three_mile_bridge",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_jan9",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "timing",
+   "summary": "January bull reds: Three Mile Bridge lights on a falling tide",
+   "claim": "In winter he fishes for bull reds under the Three Mile Bridge lights. A falling tide is best because it washes bait and crabs through the bridge. Cast a plopper-style topwater, reel steadily and change speed until one hits; if they sit a couple of feet down, use a hard jerkbait.",
+   "depth_ft": null,
+   "gear": {
+    "reel": "4500 size",
+    "main_line": "30-40 lb braid",
+    "leader": "30-40 lb",
+    "lure_or_bait": "Savage Gear Smash Tail; X-Rap style jerkbait",
+    "other": "drag tighter than usual"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A falling tide at bridges matches other captains.",
+   "supported_by": [
+    "nathan_chennaux_dst_august_bull_reds_bridges_last_half"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_winter_bull_red_bait_catch_a",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_jan9",
+   "species": [
+    "red_drum",
+    "sand_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "bait",
+   "summary": "Winter bull red bait: catch a white trout under the lights, then send it down",
+   "claim": "Catch small white trout under the bridge lights with a Gulp shrimp on a jig head. Then fish one live on the bottom, on a Carolina or knocker rig, for the big reds.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live white trout"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_winter_scamp_come_shallow_75_to",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_jan9",
+   "species": [
+    "scamp"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "depth",
+   "summary": "Winter scamp come shallow: 75 to 90 ft on a small jig",
+   "claim": "In winter he gets a strong scamp bite in only 75 to 90 ft. He trims a small fluke-style soft plastic and puts it on a stout 1/2 to 3/4 oz jig head. Big red snapper and flounder turn up on it as a bonus.",
+   "depth_ft": [
+    75,
+    90
+   ],
+   "gear": {
+    "weight": "1/2 to 3/4 oz jig head",
+    "lure_or_bait": "trimmed fluke-style soft plastic"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_february_flounder_reefs_in_50_to",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_feb6",
+   "species": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    2
+   ],
+   "category": "depth",
+   "summary": "February flounder: reefs in 50 to 65 ft, a mile to a mile and a half out",
+   "claim": "In early February flounder were on nearshore reefs and wrecks in 50 to 65 ft, often only 1 to 1.5 miles off the beach. He started with a 2 oz jig and went to 3 oz when it wouldn't stay on the bottom. When the local piers start catching flounder, the reefs close by are worth trying.",
+   "depth_ft": [
+    50,
+    65
+   ],
+   "gear": {
+    "main_line": "30 lb braid",
+    "leader": "40 lb fluorocarbon",
+    "weight": "2 to 3 oz jig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Winter flounder on near reefs match two other captains.",
+   "supported_by": [
+    "adam_schroeder_pan_flounder_wrecks_winter"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_winter_flounder_jigging_drag_it_slow",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_feb6",
+   "species": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    2
+   ],
+   "category": "technique",
+   "summary": "Winter flounder jigging: drag it slow, tip with bonita strip, lift before you set",
+   "claim": "Drag a bucktail-style jig with a strip bait slowly along the bottom, with a hop now and then. Strips of bonita stayed on best; frozen cigar minnows went mushy and came off. When you feel the thump, reel up slack, lift slowly until you feel weight, then set the hook.",
+   "depth_ft": [
+    50,
+    65
+   ],
+   "gear": {
+    "lure_or_bait": "bucktail-style jig with strip bait; bonita strips stayed on best"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_early_spring_jerkbait_a_few_hard",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_mar27",
+   "species": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "technique",
+   "summary": "Early spring jerkbait: a few hard snaps, then a long pause",
+   "claim": "Around deeper docks and edges, throw a shallow-running jerkbait about 3 in long. Snap it hard several times, then let it sit longer. Most of his bites come on the pause.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "3 in shallow jerkbait such as Rapala X-Rap"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_spring_triggers_big_strip_of_bonita",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_mar27",
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "rig",
+   "summary": "Spring triggers: big strip of bonita on 30 to 40 lb line, held off the bottom",
+   "claim": "When you know triggerfish are there, he likes 30 to 40 lb line and 1 to 3 oz of weight, by depth and current. Use a flat-line knocker rig that keeps the bait up in the water, with a big strip of bonita, squid or a whole cigar minnow.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "30-40 lb",
+    "weight": "1-3 oz",
+    "lure_or_bait": "strip of bonita, squid, whole cigar minnow",
+    "other": "knocker rig"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_spring_spanish_smallest_clarkspoon_long_30",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_mar27",
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "tackle",
+   "summary": "Spring Spanish: smallest Clarkspoon, long 30 lb mono, different weights per rod",
+   "claim": "Use long 30 lb mono leaders and the smallest Clarkspoon. Put a different egg sinker on each rod so the spoons run at different distances. That week the outgoing tide was better than the incoming.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "long 30 lb mono",
+    "weight": "egg sinkers, a different size per rod",
+    "lure_or_bait": "smallest Clarkspoon"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates spring high for Spanish here.",
+   "supported_by": [
+    "blake_nelson_dst_may_spanish_in_choctawhatchee_bay_troll",
+    "justin_leake_dst_april_spanish_near_panama_city_troll"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_spring_grouper_keep_the_bait_5",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_mar27",
+   "species": [
+    "red_grouper",
+    "scamp"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "depth",
+   "summary": "Spring grouper: keep the bait 5 to 6 ft or less off the bottom",
+   "claim": "For red grouper and scamp, keep baits within about 5 or 6 ft of the bottom. His baits were half and whole minnows, squid and Boston mackerel.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "cigar minnows, squid, Boston mackerel"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Bottom fish: matches where the app looks.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_hunter_dst_spring_pompano_run_wait_for_68f",
+   "who": "blake_hunter",
+   "community": false,
+   "src": "pan_gdo_mar27",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "timing",
+   "summary": "Spring pompano run: wait for 68°F water, start east and work west through April",
+   "claim": "The beach bite needs water in the more dependable 68°F range. In late March and early April, fish farther east where the first fish arrive, then work west as April goes on. At low tide, early and late, fish can be very close in, sometimes right on top of the bar.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates March to May best for pompano here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_hunter_dst_spring_surf_bait_by_fish_half",
+   "who": "blake_hunter",
+   "community": false,
+   "src": "pan_gdo_mar27",
+   "species": [
+    "black_drum",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "bait",
+   "summary": "Spring surf bait by fish: half a crab for drum, half a mullet for bull reds",
+   "claim": "For black drum he likes half a crab. For bull reds he uses a larger mullet cut in half. For one really big fish around the full moon, he goes with a single-drop rig and a big sand flea in a good hole.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "half crab; half of a larger mullet; big sand flea",
+    "other": "single-drop rig"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_may_clear_flats_fish_may_be",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_may1",
+   "species": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "tackle",
+   "summary": "May clear flats: fish may be in a foot of water; drop to 12 lb and a 2 in shrimp",
+   "claim": "In early May reds and trout may sit in a foot of water or less. When bigger trout got spooky on clear flats, he went from his normal 20 lb leader to 12 lb fluorocarbon and a 2 in artificial shrimp and got bites. Around a front, fish just before it arrives and again after it passes.",
+   "depth_ft": [
+    0,
+    1
+   ],
+   "gear": {
+    "main_line": "20 lb braid",
+    "leader": "20 lb, down to 12 lb fluorocarbon",
+    "lure_or_bait": "2 in artificial shrimp"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_may_load_up_on_bait_at",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_may1",
+   "species": [
+    "spanish_mackerel",
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "location",
+   "summary": "May: load up on bait at East Pass; kings settle in by mid May",
+   "claim": "In early May the bait around East Pass was tinker mackerel, cigar minnows and squid. Troll tree rigs or small diving plugs for Spanish. He expects king mackerel to get reliable by the second or third week of May.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "tree rigs, small diving plugs"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates May high for kings and Spanish here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_hunter_dst_may_pompano_rig_5_oz_and",
+   "who": "blake_hunter",
+   "community": false,
+   "src": "pan_gdo_may1",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "rig",
+   "summary": "May pompano rig: 5 oz and 20-25 lb leader in rough surf, 15-20 lb when calm",
+   "claim": "Start with a 5 oz bank sinker, then go to a pyramid. Heavier surf: bigger floats and 20 to 25 lb fluorocarbon. Calmer: small floats, beads or no float, and 15 to 20 lb. If you must clear rigs every 10 minutes or baits slide down the beach, change sinkers or move.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "20-25 lb rough, 15-20 lb calm",
+    "weight": "5 oz bank, then pyramid"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_hunter_dst_may_pompano_and_wind_south_wind",
+   "who": "blake_hunter",
+   "community": false,
+   "src": "pan_gdo_may1",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "location",
+   "summary": "May pompano and wind: south wind brings them in, north wind sends them deeper",
+   "claim": "A southeast or south wind often puts fish close to the beach or just behind the bar. After a front, a north wind can move them deeper once the surf lies down.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_june_trout_falling_tide_near_sunset",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_jun12",
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6
+   ],
+   "category": "technique",
+   "summary": "June trout: falling tide near sunset, topwater past the mullet and back through",
+   "claim": "Line up a falling tide with low light near sunset. Cast a topwater past a school of mullet by the docks and bring it back through them. His was a white bone color.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "20 lb braid",
+    "leader": "3-4 ft of 20 lb fluorocarbon",
+    "lure_or_bait": "bone topwater (Southern Salt Apex)"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Low light and mullet fit what the trout card says.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_june_mahi_big_grass_patches_and",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_jun12",
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6
+   ],
+   "category": "location",
+   "summary": "June mahi: big grass patches and 500 ft or deeper; chum and pitch bait",
+   "claim": "In June look for mahi around large grass patches and in 500 ft or more. When grass makes trolling impossible, toss cut squid or ballyhoo and pitch a bait on spinning tackle with a circle hook. A plain pompano jig works on fish you can see.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "circle",
+    "lure_or_bait": "cut squid or ballyhoo, pompano jig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Weed and deep blue water match the mahi card.",
+   "supported_by": [
+    "tyler_massey_dst_june_mahi_fish_every_side_of"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_july_tarpon_from_a_kayak_second",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_jul3",
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "location",
+   "summary": "July tarpon from a kayak: second sandbar out to 20 to 25 ft, on calm days",
+   "claim": "When the seas lie down in July, work the beach from about the second sandbar out to 20 to 25 ft, near the color change. Slow-troll one bait and watch to the east for rolling fish. Keep a second bait already hooked in the livewell, ready to cast.",
+   "depth_ft": [
+    20,
+    25
+   ],
+   "gear": {
+    "hook": "Owner Hybrid circle, 6/0-8/0 by bait size",
+    "lure_or_bait": "live bait; threadfin herring, crazy fish and cigar minnows are named"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A second writer also puts them just past the second bar.",
+   "supported_by": [
+    "fs_frank_sargeant_dst_panhandle_tarpon_anchor_outside_the_second"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_chunk_for_snapper_get_them_eating",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_jul3",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "technique",
+   "summary": "Chunk for snapper: get them eating free pieces, then hide the hook in one",
+   "claim": "Toss a few chunks of thawed frozen sardine and let the snapper start eating. Then hide the hook inside a matching chunk and feed it back with no resistance. He avoids oilier bait like mackerel when he thinks it may draw too many sharks.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "40 lb braid",
+    "leader": "40 lb fluorocarbon",
+    "lure_or_bait": "sardine chunk",
+    "other": "about 20 lb drag"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_clear_july_water_40_to_50",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_jul3",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "tackle",
+   "summary": "Clear July water: 40 to 50 lb fluorocarbon for snapper; 60 if big ones are there",
+   "claim": "His usual snapper leader is 40 to 50 lb fluorocarbon because the water is clear and the fish are pressured. He may start around 60 lb where he knows there are big ones. For dead bait, cut down both sides of the spine and take the backbone out so it gives off scent.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "40-50 lb fluorocarbon, 60 for big fish",
+    "lure_or_bait": "butterflied cigar minnow, threadfin or sardine"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Another angler also got more bites on lighter leader.",
+   "supported_by": [
+    "logan_otwell_yt_lighter_leader_got_bit_where_80_lb_knock"
+   ],
+   "contradicted_by": [
+    "scott_robson_dst_destin_fish_the_biggest_bait_you"
+   ]
+  },
+  {
+   "id": "evan_wheeler_dst_august_big_trout_near_pensacola_about",
+   "who": "evan_wheeler",
+   "community": false,
+   "src": "pan_gdo_aug7",
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "depth",
+   "summary": "August big trout near Pensacola: about 12 ft down, 1/4 to 3/8 oz jig heads",
+   "claim": "In August heat, one pattern had bigger trout about 12 ft down, fished with 1/4 and 3/8 oz jig heads. Hot fish won't move far, so put the bait right on the spot. Croakers are a traditional August choice for a big one.",
+   "depth_ft": [
+    12,
+    12
+   ],
+   "gear": {
+    "weight": "1/4 and 3/8 oz jig heads",
+    "lure_or_bait": "soft plastics; croaker"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_august_triggers_stop_the_rig_where",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_aug7",
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "rig",
+   "summary": "August triggers: stop the rig where the bites start and reel when it loads",
+   "claim": "Use a two-hook rig, about 6 oz and 40 lb leader. When triggers are up off the bottom, stop the rig at the depth where the pecking starts. As soon as the rod loads, reel.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "40 lb",
+    "weight": "6 oz",
+    "other": "two-hook rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Another captain also fishes triggers up off the bottom.",
+   "supported_by": [
+    "harris_scruggs_dst_triggers_fish_15_to_20_ft"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_august_red_grouper_rig_6_to",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_aug7",
+   "species": [
+    "red_grouper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "rig",
+   "summary": "August red grouper rig: 6 to 8 oz, 6 ft of 50 lb leader, 5/0 or 6/0 hook",
+   "claim": "His usual grouper rig is a 6 to 8 oz sinker, about 6 ft of 50 lb leader and a 5/0 or 6/0 hook.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "6 ft of 50 lb",
+    "hook": "5/0 or 6/0",
+    "weight": "6-8 oz"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_give_natural_bottom_10_to_15",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_aug7",
+   "species": [
+    "vermilion_snapper",
+    "red_grouper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "timing",
+   "summary": "Give natural bottom 10 to 15 minutes; after 3 or 4 dead spots run 5 to 10 miles",
+   "claim": "Give a piece of natural bottom 10 to 15 minutes before you leave. If three or four spots near each other are dead, go 5 to 10 miles. When the vermilion bite is tough, drop from 40 lb leader to 25 or 30.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "40 lb, down to 25-30 lb"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_hunter_dst_august_pompano_a_beach_that_drops",
+   "who": "blake_hunter",
+   "community": false,
+   "src": "pan_gdo_aug7",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "location",
+   "summary": "August pompano: a beach that drops off fast past the bar; scout it at low tide",
+   "claim": "Drive and look at low tide for a beach where the bottom falls away quickly past the bar. In still water, move after 20 to 30 minutes with no bite. Where current runs through a cut, stay an hour or more.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "fs_frank_sargeant_dst_pier_pompano_skip_the_end_fish"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_april_spanish_near_panama_city_troll",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_apr17",
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "technique",
+   "summary": "April Spanish near Panama City: troll Clarkspoons at 5 to 6 mph",
+   "claim": "In the bay and the pass, troll Clarkspoons behind trolling leads at about 5 to 6 mph.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "Clarkspoon behind a trolling lead"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates April high for Spanish here.",
+   "supported_by": [
+    "blake_nelson_dst_may_spanish_in_choctawhatchee_bay_troll",
+    "harris_scruggs_dst_spring_spanish_smallest_clarkspoon_long_30"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_live_bait_under_kites_drift_about",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_oct9",
+   "species": [
+    "sailfish",
+    "dolphinfish",
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "boat_handling",
+   "summary": "Live bait under kites: drift about 1 mph; 3 mph is too fast",
+   "claim": "When live-baiting with kites and flat lines for sails, mahi and kings, he wants a drift of about 1 mph. Three mph is usually too fast. As the drift speeds up, move the bridle closer to the bait's head.",
+   "depth_ft": null,
+   "gear": {
+    "other": "kites, flat lines, small bridles"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_october_wahoo_close_in_85_ft",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_oct9",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "depth",
+   "summary": "October wahoo close in: 85 ft at 11 miles, 125 ft at 23 miles",
+   "claim": "Two wahoo bites reported October 8 came close to home: one in about 85 ft about 11 miles from the pass, one in about 125 ft about 23 miles out. Both hit the same chrome jet head at about 13 knots.",
+   "depth_ft": [
+    85,
+    125
+   ],
+   "gear": {
+    "lure_or_bait": "chrome jet head",
+    "other": "13 knots"
+   },
+   "evidence": "first_hand",
+   "status": "differs",
+   "note": "Shallower than the app's best wahoo depth. Two fish only.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_january_red_grouper_dead_bait_is",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_jan23",
+   "species": [
+    "red_grouper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "bait",
+   "summary": "January red grouper: dead bait is fine, often better than lively bait",
+   "claim": "Red grouper readily eat dead bait and often like it better than a very lively one. For live cigar minnows, drop a sabiki on nearshore structure in about 60 to 80 ft; for pinfish, set a trap in deeper pockets of the bay.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "dead bait; cigar minnows, pinfish"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A Panama City captain also fishes dead bait for red grouper.",
+   "supported_by": [
+    "harris_scruggs_pan_red_grouper_knocker"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_reed_surf_dst_january_surf_drum_deep_pockets_between",
+   "who": "justin_reed_surf",
+   "community": false,
+   "src": "pan_gdo_jan23",
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "location",
+   "summary": "January surf drum: deep pockets between the first and second bars, at midday",
+   "claim": "In January look for black drum in the trough between the first and second sandbars, then in the deeper pockets in it. His best bite was midday, once the sun had warmed the water. A single-drop rig casts farther and hooks fewer doubles when a school comes by. Use ghost shrimp, fresh dead shrimp or crab knuckles.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "ghost shrimp, fresh dead shrimp, crab knuckles",
+    "other": "single-drop rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates January high for black drum here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_reed_surf_dst_january_pompano_pass_by_in_small",
+   "who": "justin_reed_surf",
+   "community": false,
+   "src": "pan_gdo_jan23",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "timing",
+   "summary": "January pompano pass by in small groups, mostly at sunset",
+   "claim": "Pompano are still possible in the January surf, in small groups that pass by, mostly right at sunset.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Angler interviews show a few pompano in January.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_july_swords_off_destin_fresh_bonita",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_jul10",
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "bait",
+   "summary": "July swords off Destin: fresh bonita, morning and afternoon",
+   "claim": "He wants fresh red-meat bait: bonita, skipjack or blackfin belly. Fresh bonita hooks more fish and lasts several drops. The bite was best in the morning and afternoon and slow around midday.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "fresh bonita, skipjack or blackfin belly"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Bonito matches a second Destin captain.",
+   "supported_by": [
+    "gabrielle_barnes_winter_swordfish_baits"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "blake_hunter_dst_july_pompano_wade_to_the_first",
+   "who": "blake_hunter",
+   "community": false,
+   "src": "pan_gdo_jul10",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "technique",
+   "summary": "July pompano: wade to the first bar and throw a 3/8 oz jig in the afternoon",
+   "claim": "In July wade to the first sandbar and cast a 3/8 oz wobble jig in white with pink, orange or yellow. Use 15 lb braid and 20 lb fluorocarbon. Afternoons beat mornings as the southwest wind came up. If grass is in, fish the clean sand right beside it.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "medium-action spinning",
+    "main_line": "15 lb braid",
+    "leader": "20 lb fluorocarbon",
+    "weight": "3/8 oz",
+    "lure_or_bait": "wobble jig, white with pink/orange/yellow"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_feb_and_march_wahoo_fish_just",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    2,
+    3
+   ],
+   "category": "timing",
+   "summary": "Feb and March wahoo: fish just outside the 70-degree break",
+   "claim": "Look for wahoo in water of 70 degrees or warmer. In February and March good numbers often sit just outside the 70-degree break.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Winter wahoo here are few in angler interviews, but longline boats had them. Temperature fits the app.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_even_a_half_degree_temperature_change",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Even a half-degree temperature change can hold wahoo",
+   "claim": "A change of half a degree can be enough to hold wahoo. A bigger break of about three degrees is much easier to fish. Check temperature and current maps before you leave.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_wahoo_shelf_edge_the_knuckle_and",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Wahoo: shelf edge, the Knuckle and the Nipple, 200 to 450 ft",
+   "claim": "Most of his wahoo come from 200 to 450 feet along the shelf edge, the Knuckle and the Nipple. Look for a reef or oil structure that gathers bait.",
+   "depth_ft": [
+    200,
+    450
+   ],
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Shelf edge matches the app's wahoo depth.",
+   "supported_by": [
+    "chris_vecsey_dst_wahoo_work_depth_changes_from_200"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_no_second_wahoo_bite_in_30",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "No second wahoo bite in 30 minutes? Move",
+   "claim": "Wahoo often travel three or four together, so make several passes where you got a bite. If 30 minutes go by without another bite, move on.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_wahoo_ilander_lures_on_400_to",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Wahoo: Ilander lures on 400 to 500 lb cable",
+   "claim": "He pulls a lot of Ilander lures, set to run just under the surface and catch air now and then. Rig them on 400 to 500 lb steel cable, because wahoo teeth cut mono.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "400-500 lb steel cable",
+    "lure_or_bait": "Ilander lures"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_troll_for_wahoo_on_the_way",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "timing",
+   "summary": "Troll for wahoo on the way out to marlin and sword grounds",
+   "claim": "He trolls for wahoo on the way out to the swordfish and marlin grounds, and again on the way back. One December trip hit a huge school on a break line.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "derrick_dover_dst_slow_bottom_bite_a_switch_to",
+   "who": "derrick_dover",
+   "community": false,
+   "src": "pan_sfm_dover",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "technique",
+   "summary": "Slow bottom bite? A switch to trolling won the Rodeo with a 101 lb wahoo",
+   "claim": "In early October 2022 the bottom bite was slow, so the crew trolled 30 miles southwest of Destin. A 30 lb wahoo came first, then a 101 lb one. The report names a Blue Water Candy Jag-A-Hoo lure.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "Blue Water Candy Jag-A-Hoo"
+   },
+   "evidence": "reported",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_dave_lear_dst_floating_logs_and_pallets_mahi_or",
+   "who": "fs_dave_lear",
+   "community": true,
+   "src": "pan_fs_lear",
+   "species": [
+    "wahoo",
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Floating logs and pallets: mahi or wahoo often wait below",
+   "claim": "Check every log, pallet, drum or other floating debris. It often holds baitfish, and then wahoo or mahi.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Debris matches the mahi card. Old article.",
+   "supported_by": [
+    "matt_parramore_dst_mahi_off_panama_city_run_and"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_dave_lear_dst_october_is_the_peak_month_for",
+   "who": "fs_dave_lear",
+   "community": true,
+   "src": "pan_fs_lear",
+   "species": [
+    "blue_marlin",
+    "white_marlin",
+    "sailfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "category": "timing",
+   "summary": "October is the peak month for numbers of billfish near shore",
+   "claim": "After September 1, packs of white marlin, small (\"rat\") blue marlin and sailfish gather on schools of bait nearshore. October is the peak month for numbers. November can also be great, unless cold fronts come early.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "NOAA data also puts white marlin here into October.",
+   "supported_by": [
+    "marlin_leland_stevens_dst_white_marlin_in_september_and_october"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "corky_decker_dst_destin_billfish_thick_weed_lines_and",
+   "who": "corky_decker",
+   "community": false,
+   "src": "pan_fs_billfish",
+   "species": [
+    "blue_marlin",
+    "white_marlin",
+    "sailfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Destin billfish: thick weed lines and an 80-degree break",
+   "claim": "His best billfish water off Destin is a weed line, the thicker the better, near a temperature break around 80 degrees. The best water often starts about 40 miles out.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "80°F and weed match the trolling library for Destin.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "corky_decker_dst_six_line_destin_billfish_spread_with",
+   "who": "corky_decker",
+   "community": false,
+   "src": "pan_fs_billfish",
+   "species": [
+    "blue_marlin",
+    "white_marlin",
+    "sailfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Six-line Destin billfish spread, with distances",
+   "claim": "Flat lines: big noisy concave heads, 12 to 15 inches, at 40 and 60 feet. Outriggers: 7 or 9 inch pushers or slant heads at 120 and 140 feet. A plain ballyhoo sits in the center at 80 to 100 feet, and a bullet head runs 200 yards or more back.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "concave heads, 7-9 in pushers/slants, naked ballyhoo, bullet head"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "corky_decker_dst_live_bait_at_the_rigs_stay",
+   "who": "corky_decker",
+   "community": false,
+   "src": "pan_fs_billfish",
+   "species": [
+    "blue_marlin"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Live bait at the rigs: stay 100 yards off the legs",
+   "claim": "Bridle a live hardtail, blackfin or small yellowfin on a circle hook and send it down into a feed line or bait ball. At a rig, stay about 100 yards from the legs, which seems to be far enough that barracuda don't see the bait.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "circle hook",
+    "lure_or_bait": "live hardtail, blackfin or small yellowfin, bridled"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Matches live-bait tips from other Gulf captains.",
+   "supported_by": [
+    "chase_lake_dst_blue_marlin_a_live_bonito_or"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "chase_lake_dst_blue_marlin_a_live_bonito_or",
+   "who": "chase_lake",
+   "community": false,
+   "src": "pan_itb_tales",
+   "species": [
+    "blue_marlin"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Blue marlin: a live bonito or small blackfin beside a marked fish",
+   "claim": "When Destin-based Team Supreme captain Chase Lake marks a marlin, he likes to get the boat close and then put out a live bait, usually a bonito or small blackfin tuna. The writer says that usually gets a bite.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live bonito or small blackfin tuna"
+   },
+   "evidence": "reported",
+   "status": "agrees",
+   "note": "Matches live-bait tips from other Gulf captains.",
+   "supported_by": [
+    "corky_decker_dst_live_bait_at_the_rigs_stay"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "marlin_leland_stevens_dst_white_marlin_in_september_and_october",
+   "who": "marlin_leland_stevens",
+   "community": true,
+   "src": "pan_marlin_destin",
+   "species": [
+    "white_marlin",
+    "sailfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "timing",
+   "summary": "White marlin in September and October, sails near shore in late summer",
+   "claim": "September and October are white marlin season off Destin, with six to ten shots a day at them and plenty of blue marlin still around. Sailfish are often in nearshore water through late summer.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates September high for both here.",
+   "supported_by": [
+    "fs_dave_lear_dst_october_is_the_peak_month_for"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_swordfish_bait_a_fresh_bonito_strip",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_sword",
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Swordfish bait: a fresh bonito strip",
+   "claim": "His first choice for swordfish is a fresh bonito strip, on a Mustad 7691 hook.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "Mustad 7691",
+    "lure_or_bait": "fresh bonito strip"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Bonito matches a second Destin captain.",
+   "supported_by": [
+    "gabrielle_barnes_winter_swordfish_baits"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_swordfish_80_lb_braid_130_lb",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_sword",
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Swordfish: 80 lb braid, 130 lb mono, 18 to 20 lb of drag",
+   "claim": "He fishes 80 lb hollow-core braid with a long 130 lb mono wind-on leader on a Penn International 70VIS. He sets the drag at 18 to 20 lb while he waits for a bite.",
+   "depth_ft": null,
+   "gear": {
+    "reel": "Penn International 70VIS",
+    "main_line": "80 lb hollow-core braid",
+    "leader": "long 130 lb mono wind-on",
+    "other": "18-20 lb drag while waiting"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "gary_jarvis_dst_yellowedge_grouper_mackerel_fillet_in_500",
+   "who": "gary_jarvis",
+   "community": false,
+   "src": "pan_sws_jarvis",
+   "species": [
+    "yellowedge_grouper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Rigs off Alabama, a two-hour run from Destin",
+   "months": [],
+   "category": "bait",
+   "summary": "Yellowedge grouper: mackerel fillet in 500 to 700 ft",
+   "claim": "Two hours from Destin, rigs in 500 to 700 ft gave a Destin boat yellowedge grouper to start the morning. The boat favored mackerel fillets on deep-drop circle hooks.",
+   "depth_ft": [
+    500,
+    700
+   ],
+   "gear": {
+    "hook": "deep-drop circle hook",
+    "lure_or_bait": "mackerel fillet"
+   },
+   "evidence": "reported",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "pat_huggins_dst_pier_kings_first_ones_in_april",
+   "who": "pat_huggins",
+   "community": false,
+   "src": "pan_fs_pier_kings",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    6,
+    9,
+    10,
+    11
+   ],
+   "category": "timing",
+   "summary": "Pier kings: first ones in April, best around the second week of June",
+   "claim": "Off Panhandle piers she sees the first kings in April, during cobia season. The second week of June has been the best stretch of spring and summer. Late September through November is also very good.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates kings from April to November here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "pat_huggins_dst_pier_king_bait_fresh_cigar_minnows",
+   "who": "pat_huggins",
+   "community": false,
+   "src": "pan_fs_pier_kings",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Pier king bait: fresh cigar minnows or threadfins first, hardtails second",
+   "claim": "For kings from the pier she wants fresh cigar minnows or threadfins. She uses hardtails (blue runners) when she can't get the others.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "fresh cigar minnow or threadfin; blue runner as backup"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "pat_huggins_dst_pier_king_outfit_spinner_that_holds",
+   "who": "pat_huggins",
+   "community": false,
+   "src": "pan_fs_pier_kings",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Pier king outfit: spinner that holds 300 yards of 15-20 lb mono",
+   "claim": "Use a spinning outfit that holds at least 300 yards of 15 to 20 lb mono. Heavier line pulls hooks and makes tangles on a crowded rail.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "spinning",
+    "reel": "300+ yd capacity",
+    "main_line": "15-20 lb mono"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "gdo_david_thornton_dst_snobbling_from_the_pier_let_the",
+    "fs_frank_sargeant_dst_tournament_kings_15_to_25_lb"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "pat_huggins_dst_pier_king_leader_27_30_lb",
+   "who": "pat_huggins",
+   "community": false,
+   "src": "pan_fs_pier_kings",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Pier king leader: 27-30 lb bare steel wire with a No. 1 or 2 hook",
+   "claim": "For king rigs she uses uncoated steel leader in 27 or 30 lb test, a No. 1 or No. 2 hook, and a good swivel of at least 30 lb test.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "27-30 lb uncoated steel",
+    "hook": "No. 1 or 2",
+    "other": "30 lb+ swivel"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brent_romiti_dst_mexico_beach_snapper_45_60_ft",
+   "who": "brent_romiti",
+   "community": false,
+   "src": "pan_fs_romiti",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Off Mexico Beach",
+   "months": [],
+   "category": "location",
+   "summary": "Mexico Beach snapper: 45-60 ft, only 3 to 6 miles out",
+   "claim": "Most red snapper spots off Mexico Beach are in 45 to 60 ft and just 3 to 6 miles from land. Most are inshore wrecks such as shrimp boats, plus bridge rubble and limestone bottom.",
+   "depth_ft": [
+    45,
+    60
+   ],
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brent_romiti_dst_nearshore_snapper_rig_4_6_oz",
+   "who": "brent_romiti",
+   "community": false,
+   "src": "pan_fs_romiti",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Nearshore snapper rig: 4-6 oz lead, 3 ft of 40-60 lb fluoro",
+   "claim": "For red snapper he suggests 20 to 40 lb mono or braid, 4 to 6 oz of lead and 3 ft of 40 to 60 lb fluorocarbon. In 2011 he expected good catches in 30 to 100 ft all season.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "20-40 lb mono or braid",
+    "leader": "3 ft of 40-60 lb fluorocarbon",
+    "weight": "4-6 oz"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brent_romiti_dst_hang_a_chum_block_and_use",
+   "who": "brent_romiti",
+   "community": false,
+   "src": "pan_fs_romiti",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Hang a chum block and use big live baits for big snapper",
+   "claim": "He hangs bunker chum or a frozen block over the side to keep fish biting. Squid and cut bait catch snapper, but he sticks with big live pinfish, cigar minnows or menhaden for big ones.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live pinfish, cigar minnow or menhaden",
+    "other": "chum block"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Live pinfish first matches another Panhandle captain.",
+   "supported_by": [
+    "george_mitchell_snapper_baits",
+    "scott_robson_dst_destin_fish_the_biggest_bait_you"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "sean_kelly_dst_80_lb_mono_to_250_ft",
+   "who": "sean_kelly",
+   "community": false,
+   "src": "pan_fs_big_snapper",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "80 lb mono to 250 ft, then switch to braid",
+   "claim": "For large red snapper he likes 80 lb mono in less than 250 ft. At 250 ft and deeper he uses Spectra braid, because the lack of stretch helps keep a big fish out of the wreck.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "80 lb mono under 250 ft; Spectra braid at 250 ft and deeper"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "scott_robson_dst_destin_fish_the_biggest_bait_you",
+   "who": "scott_robson",
+   "community": false,
+   "src": "pan_fs_big_snapper",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Destin: fish the biggest bait you can for a big red snapper",
+   "claim": "For big red snapper he uses the largest bait he can, such as a hand-size hardtail (blue runner) or a very big pinfish. He says red snapper are not leader-shy; the article says 100 lb mono is good.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "100 lb mono (article text)",
+    "lure_or_bait": "hand-size blue runner or very big pinfish"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Big live bait matches other captains.",
+   "supported_by": [
+    "george_mitchell_snapper_baits",
+    "brent_romiti_dst_hang_a_chum_block_and_use"
+   ],
+   "contradicted_by": [
+    "adam_schroeder_dst_clear_july_water_40_to_50"
+   ]
+  },
+  {
+   "id": "scott_robson_dst_suspended_snapper_1_oz_silver_soft",
+   "who": "scott_robson",
+   "community": false,
+   "src": "pan_fs_big_snapper",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Suspended snapper: 1 oz silver soft-plastic jig, worked gently",
+   "claim": "When red snapper are suspended off the bottom, he suggests a 1 oz soft plastic jig in silver, because a lighter jig sinks more slowly. The article adds: work it gently, since they won't chase hard, and try a 1 to 3 oz jig with a scented soft tail.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "1 oz silver soft plastic; 1-3 oz jig with scented tail"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "bj_burkett_dst_big_snapper_ride_above_the_small",
+   "who": "bj_burkett",
+   "community": false,
+   "src": "pan_fs_big_snapper",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Big snapper ride above the small ones: stop your bait up high",
+   "claim": "The bigger snapper are usually above the smaller ones, so look for fish marked off the bottom and fish up at that level.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A second captain got a 31 lb one fished high.",
+   "supported_by": [
+    "tyler_massey_dst_31_lb_snapper_whole_boston_mackerel"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_ed_mashburn_dst_panama_city_beach_natural_bottom_to",
+   "who": "fs_ed_mashburn",
+   "community": true,
+   "src": "pan_fs_big_snapper",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Panama City Beach: natural bottom to the west, reefs to the east",
+   "claim": "Out of Panama City Beach, run west for natural bottom and east for mostly artificial reefs. Red snapper use both.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_big_triggers_cut_a_long_slim",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_trigger",
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Big triggers: cut a long, slim fish strip so it flutters",
+   "claim": "He cuts baitfish fillet, such as mackerel, into strips longer than they are wide, up to 4 or 5 inches. A slim strip flutters down and doesn't spin or tangle the leader the way a square chunk can.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "slim strip of mackerel or other baitfish fillet, up to 4-5 in"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_big_triggers_skip_the_chicken_rig",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_trigger",
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Big triggers: skip the chicken rig, use a 4-5 ft leader and small hook",
+   "claim": "For bigger triggerfish he says the two-hook chicken rig often fails. He uses one 25 to 40 lb leader 4 or 5 ft long, 3 or 4 oz of lead and a small hook, on a 3000 to 4000 spinner.",
+   "depth_ft": null,
+   "gear": {
+    "reel": "3000-4000 spinning",
+    "leader": "25-40 lb, 4-5 ft",
+    "hook": "small",
+    "weight": "3-4 oz"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_triggers_fish_15_to_20_ft",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_trigger",
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Triggers: fish 15 to 20 ft above the bottom",
+   "claim": "He holds his bait 15 to 20 ft off the bottom for big triggerfish instead of leaving it on the bottom.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A Destin captain also stops the rig above the bottom.",
+   "supported_by": [
+    "adam_schroeder_dst_august_triggers_stop_the_rig_where"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "harris_scruggs_dst_no_trigger_bite_in_6_seconds",
+   "who": "harris_scruggs",
+   "community": false,
+   "src": "pan_gdo_trigger",
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "No trigger bite in 6 seconds? Your bait is probably gone",
+   "claim": "Count the bait down so you're ready when it gets there. If you can't feel bites within about the first six seconds, triggerfish have probably cleaned the hook, so check it.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "corky_decker_dst_cobia_run_peaks_in_late_april",
+   "who": "corky_decker",
+   "community": false,
+   "src": "pan_fs_cobia",
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "timing",
+   "summary": "Cobia run peaks in late April with water at 67 to 69 F",
+   "claim": "The Panhandle cobia run peaks in late April with the water at 67 to 69°F. His best days that year had a light southwest wind.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates April high for cobia here. Two weeks later than another Destin captain's peak.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "corky_decker_dst_look_for_cobia_from_the_sandbar",
+   "who": "corky_decker",
+   "community": false,
+   "src": "pan_fs_cobia",
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Look for cobia from the sandbar in 8 ft out to 50-60 ft",
+   "claim": "Cobia can be anywhere from just off the sandbar in 8 ft to about half a mile out in 50 to 60 ft.",
+   "depth_ft": [
+    8,
+    60
+   ],
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "corky_decker_dst_live_eel_hooks_about_9_of",
+   "who": "corky_decker",
+   "community": false,
+   "src": "pan_fs_cobia",
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Live eel hooks about 9 of 10 cobia; 2-4 oz bucktails to cast",
+   "claim": "The favorite natural bait is a live freshwater eel on a circle hook, with a hookup rate of about 90 percent on his crew. Bucktail jigs of 2 to 4 oz are the standard casting lure.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "circle",
+    "lure_or_bait": "live freshwater eel; 2-4 oz bucktail jig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Eel and bucktail match two other Destin captains.",
+   "supported_by": [
+    "don_dineen_pan_cobia_eel_or_jig",
+    "pat_dineen_dst_carry_several_live_baits_for_picky"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "pat_dineen_dst_carry_several_live_baits_for_picky",
+   "who": "pat_dineen",
+   "community": false,
+   "src": "pan_gf_cobia",
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Carry several live baits for picky cobia, not only eels",
+   "claim": "His first choice is usually a live eel. Live pinfish, mangrove snapper and mullet are also good. The more choices you have on board, the better.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live eel, pinfish, mangrove snapper or mullet"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Eel first matches two other Destin captains.",
+   "supported_by": [
+    "don_dineen_pan_cobia_eel_or_jig",
+    "corky_decker_dst_live_eel_hooks_about_9_of"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "pat_dineen_dst_cobia_jigs_bright_chartreuse_yellow_or",
+   "who": "pat_dineen",
+   "community": false,
+   "src": "pan_gf_cobia",
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Cobia jigs: bright chartreuse, yellow or pink bucktails",
+   "claim": "He throws bucktails in bright colors: chartreuse, yellow, pink and sometimes white. His outfit is a medium to heavy spinning rod, 30 lb line, a foot or two of 40 to 50 lb leader, and he prefers J-hooks.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "medium to heavy spinning",
+    "main_line": "30 lb",
+    "leader": "1-2 ft of 40-50 lb",
+    "hook": "J-hook",
+    "lure_or_bait": "bright bucktail jig"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "gabrielle_barnes_dst_black_snapper_free_line_cut_boston",
+   "who": "gabrielle_barnes",
+   "community": false,
+   "src": "pan_fs_mangrove",
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Black snapper: free-line cut Boston mackerel on 10 ft of fluoro",
+   "claim": "She free-lines small chunks of Boston mackerel in a chum line. She starts with 10 ft of 30 or 40 lb fluorocarbon tied to a 3/0 light wire circle hook, buried in the bait.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "10 ft of 30-40 lb fluorocarbon",
+    "hook": "3/0 light wire circle",
+    "weight": "none",
+    "lure_or_bait": "small chunk of Boston mackerel"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "gabrielle_barnes_dst_black_snapper_wont_eat_drop_to",
+   "who": "gabrielle_barnes",
+   "community": false,
+   "src": "pan_fs_mangrove",
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Black snapper won't eat? Drop to 20 lb fluoro and a 1/0 hook",
+   "claim": "When mangroves refuse the bait she goes down to 20 lb fluorocarbon and a 1/0 hook.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "20 lb fluorocarbon",
+    "hook": "1/0"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "gabrielle_barnes_dst_chumming_up_black_snapper_works_best",
+   "who": "gabrielle_barnes",
+   "community": false,
+   "src": "pan_fs_mangrove",
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Chumming up black snapper works best in light current",
+   "claim": "Chumming mangroves up depends on not having too much current. You can also catch them on the bottom with a normal Carolina rig and live bait.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "scuba_becca_hurley_dst_lionfish_pole_spear_gloves_and_straight",
+   "who": "scuba_becca_hurley",
+   "community": true,
+   "src": "pan_scuba_lionfish",
+   "species": [
+    "lionfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "safety",
+   "summary": "Lionfish: pole spear, gloves, and straight into the container",
+   "claim": "Lionfish move slowly and are taken with a pole spear. Their spines are venomous and cause pain and swelling, so always wear gloves, and put each fish in the containment tube right after you spear it.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_jetty_sheepshead_fish_the_change_of",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_apr26",
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "timing",
+   "summary": "Jetty sheepshead: fish the change of tide",
+   "claim": "Around Panama City Beach in April, the best sheepshead bite is when the tide slows and changes direction. At dead slack you can often see them come up off the bottom of the rocks.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A Destin captain says the same about the end of a tide.",
+   "supported_by": [
+    "adam_schroeder_dst_destin_bridge_sheepshead_sit_down_current"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_april_sheepshead_small_no_2_circle",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_apr26",
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "rig",
+   "summary": "April sheepshead: small No. 2 circle, split shot, shrimp or fiddler",
+   "claim": "Fish a shrimp or fiddler crab on a small No. 2 circle hook with just a split shot. The small hook helps with fish that nibble.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "#2 VMC circle",
+    "weight": "split shot",
+    "lure_or_bait": "shrimp or fiddler crab"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Fiddler crab on a light rig matches the sheepshead card.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_spring_pompano_where_the_jetty_rocks",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_apr26",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "location",
+   "summary": "Spring pompano: where the jetty rocks meet the beach",
+   "claim": "In April look for pompano in rough-water pockets along the beach, where the surf stirs up sand fleas, crabs and shrimp, and at the corners of the jetties where the rocks meet the beach. From shore use natural bait on a two-hook rig, or work a small hair or metal jig along the bottom.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "natural bait; small hair or metal jigs",
+    "other": "two-hook rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates April best for pompano here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_august_bull_reds_bridges_last_half",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_aug26",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "timing",
+   "summary": "August bull reds: bridges, last half of a strong outgoing tide",
+   "claim": "For big bull reds in August, fish the bridges on the bottom half of a strong outgoing tide.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Outgoing tide at bridges matches two other captains.",
+   "supported_by": [
+    "brandon_barton_dst_october_bull_reds_at_the_bridges",
+    "adam_schroeder_dst_destin_reds_at_the_bridges_and",
+    "brandon_barton_dst_january_bull_reds_three_mile_bridge"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_august_reds_bigger_groups_in_3",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_aug26",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "depth",
+   "summary": "August reds: bigger groups in 3 to 10 ft; pinfish for picky ones",
+   "claim": "In August the bigger groups of redfish sit a little deeper, 3 to 10 ft. Soft plastic jigs usually work around docks. If they are picky, use a medium pinfish with a light split shot.",
+   "depth_ft": [
+    3,
+    10
+   ],
+   "gear": {
+    "weight": "light split shot",
+    "lure_or_bait": "soft plastic jig; medium pinfish"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_august_trout_2_to_5_ft",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_aug26",
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "depth",
+   "summary": "August trout: 2 to 5 ft on grass, points, creek mouths, oyster bars",
+   "claim": "Look for August trout in 2 to 5 ft around grass flats, points, creek and bayou mouths, and oyster bars. Topwater works early in the morning.",
+   "depth_ft": [
+    2,
+    5
+   ],
+   "gear": {
+    "lure_or_bait": "topwater early; artificial shrimp, jigs, live bait"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Grass, points and oyster bars are the app's trout water too.",
+   "supported_by": [
+    "blake_nelson_dst_late_june_grass_flats_free_line"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_august_mangroves_drop_offs_with_current",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_aug26",
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "technique",
+   "summary": "August mangroves: drop-offs with current, free-lined pilchards",
+   "claim": "Inshore, target mangrove snapper in about 5 to 10 ft on drop-offs with good current and some structure. Chum, and if you have pilchards, free-line a few and keep one ready to toss when fish bust the chum or come up.",
+   "depth_ft": [
+    5,
+    10
+   ],
+   "gear": {
+    "lure_or_bait": "free-lined pilchard",
+    "other": "chum"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates August high for mangrove snapper here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_panama_city_beach_tarpon_passing_from",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_jun25",
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "timing",
+   "summary": "Panama City Beach tarpon: passing from about mid-June to mid-July",
+   "claim": "Tarpon pass Panama City Beach from about mid-June to mid-July (his June 2025 report). When conditions are right they eat live bait, soft plastics and flies.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live bait, soft plastics, flies"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app has tarpon here June to September.",
+   "supported_by": [
+    "chris_nguyen_pcb_tarpon_summer"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "nathan_chennaux_dst_june_mangroves_net_menhaden_in_the",
+   "who": "nathan_chennaux",
+   "community": false,
+   "src": "pan_vpcb_jun25",
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6
+   ],
+   "category": "bait",
+   "summary": "June mangroves: net menhaden in the bayous and chum them up",
+   "claim": "In June he catches menhaden in the bayous and uses them to chum mangrove snapper away from the structure, so he can use much lighter tackle.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "menhaden",
+    "other": "chum"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "mark_hotza_dst_panhandle_tarpon_outfit_8000_reel_40",
+   "who": "mark_hotza",
+   "community": false,
+   "src": "pan_gdo_tarpon",
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Panhandle tarpon outfit: 8000 reel, 40-lb braid, 60-lb leader, 7/0",
+   "claim": "He casts for tarpon with an 8000-size spinning reel, 40-lb braid, a 60-lb fluorocarbon leader, and an 8-ft rod stout enough for 5-oz lures. Live bait gives the best chance, usually on a 7/0 hook; he also likes swimbaits on a big jig head.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "8 ft, handles 5 oz",
+    "reel": "8000 spinning",
+    "main_line": "40 lb braid",
+    "leader": "60 lb fluorocarbon",
+    "hook": "7/0 Owner Mutu Light",
+    "lure_or_bait": "live bait; Z-Man ElaZtech swimbait on a big jig head"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "mark_hotza_dst_beach_tarpon_get_away_from_people",
+   "who": "mark_hotza",
+   "community": false,
+   "src": "pan_gdo_tarpon",
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Beach tarpon: get away from people and never run at the fish",
+   "claim": "Look for tarpon away from crowds, such as from 30A east to Crooked Island, or far west toward Navarre. Don't motor at them or chase them, and don't bring the bait toward the fish. If they refuse, cast again; some like the second or third offering better.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "fs_frank_sargeant_dst_panhandle_tarpon_anchor_outside_the_second"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_frank_sargeant_dst_panhandle_tarpon_anchor_outside_the_second",
+   "who": "fs_frank_sargeant",
+   "community": true,
+   "src": "pan_fs_tarpon",
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Panhandle tarpon: anchor outside the second bar and let them come",
+   "claim": "Most Panhandle tarpon are caught as they run just outside the second sandbar. Usually it works best to anchor and let them swim to you, because motoring up to moving fish often spooks them.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A Pensacola kayak guide also works the second bar.",
+   "supported_by": [
+    "brandon_barton_dst_july_tarpon_from_a_kayak_second",
+    "mark_hotza_dst_beach_tarpon_get_away_from_people"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_frank_sargeant_dst_pier_pompano_skip_the_end_fish",
+   "who": "fs_frank_sargeant",
+   "community": true,
+   "src": "pan_fs_pier_pompano",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "NE",
+    "PAN"
+   ],
+   "where_note": "Piers from Jacksonville to Pensacola",
+   "months": [],
+   "category": "location",
+   "summary": "Pier pompano: skip the end, fish the bars and troughs, move at 20 min",
+   "claim": "Don't crowd the end of the pier. Fish the middle over the sandbars and the troughs between them, and try both. If nothing happens in 20 minutes, move to another section.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "blake_hunter_dst_august_pompano_a_beach_that_drops"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_frank_sargeant_dst_pier_pompano_jig_34_to_1",
+   "who": "fs_frank_sargeant",
+   "community": true,
+   "src": "pan_fs_pier_pompano",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "NE",
+    "PAN"
+   ],
+   "where_note": "Piers from Jacksonville to Pensacola",
+   "months": [],
+   "category": "technique",
+   "summary": "Pier pompano jig: 3/4 to 1 oz, hop it hard and watch the fall",
+   "claim": "Drop a 3/4 to 1 oz jig to the bottom, hop it hard a foot or two, and follow it down with the rod tip, because nearly every bite comes on the fall. Add a small teaser fly and a half-inch strip of shrimp tail. Use a 2-ft leader of 15 to 20 lb fluorocarbon.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "15 lb braid or heavier",
+    "leader": "2 ft of 15-20 lb fluorocarbon",
+    "weight": "3/4-1 oz jig",
+    "lure_or_bait": "yellow, pink, chartreuse or white jig, teaser fly, shrimp strip"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "adam_schroeder_dst_destin_pompano_38_oz_goofy_jig"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_frank_sargeant_dst_pompano_bait_rig_live_sand_fleas",
+   "who": "fs_frank_sargeant",
+   "community": true,
+   "src": "pan_fs_pier_pompano",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "NE",
+    "PAN"
+   ],
+   "where_note": "Piers from Jacksonville to Pensacola",
+   "months": [],
+   "category": "rig",
+   "summary": "Pompano bait rig: live sand fleas, No. 1 or 2 circle, 2-4 oz sinker",
+   "claim": "For bait, use a No. 1 or 2 circle hook and a 2 to 4 oz pyramid or sputnik sinker. Live sand fleas are the top bait; shrimp, small crabs and clams work too. Look for rips where water runs out through the bars.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "#1 or #2 circle",
+    "weight": "2-4 oz pyramid or sputnik",
+    "lure_or_bait": "live sand fleas"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Sand fleas match other captains and the food web.",
+   "supported_by": [
+    "justin_reed_surf_dst_march_pompano_spread_baits_from_the"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_ed_mashburn_dst_navarre_pier_big_fish_at_the",
+   "who": "fs_ed_mashburn",
+   "community": true,
+   "src": "pan_fs_navarre",
+   "species": [
+    "king_mackerel",
+    "crevalle_jack",
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Navarre pier: big fish at the end, summer tarpon going east to west",
+   "claim": "The end of the Navarre pier is where to find big kings and jack crevalle, plus a good run of tarpon in summer. The tarpon pass from east to west, and a live bait or swim jig sometimes gets a bite.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live bait or swim jig"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "rich_walker_dst_choctawhatchee_trout_quiet_drift_with_free",
+   "who": "rich_walker",
+   "community": false,
+   "src": "pan_nh_walker",
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Choctawhatchee trout: quiet drift with free-swimming menhaden",
+   "claim": "Stop about 50 yards above a grass bed, shut the motor off, and let wind or tide carry you over it. Cast 2 to 2.5 inch live menhaden on a No. 1 circle hook tied straight to 10 or 12 lb line and let them swim free. Aim for holes in the grass and the points of the beds, as shallow as 2 to 2.5 ft.",
+   "depth_ft": [
+    2,
+    2.5
+   ],
+   "gear": {
+    "main_line": "10 or 12 lb",
+    "hook": "No. 1 circle",
+    "weight": "none",
+    "lure_or_bait": "2-2.5 in live menhaden"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "gdo_david_thornton_dst_snobbling_from_the_pier_let_the",
+   "who": "gdo_david_thornton",
+   "community": true,
+   "src": "pan_gdo_may",
+   "species": [
+    "king_mackerel",
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "technique",
+   "summary": "Snobbling from the pier: let the bait sink, then jerk it a few feet",
+   "claim": "To snobble a dead bait from a pier for kings, retrieve slowly, let it sink, then jerk it a few feet. Use a 15 to 20 lb class outfit with a 20 to 40 lb steel leader and a No. 4 or 2 treble. Hook a live bait in the tail so it swims away from the pier, or through the head or nose.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "15-20 lb class",
+    "leader": "20-40 lb steel",
+    "hook": "No. 4 or 2 treble"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "pat_huggins_dst_pier_king_outfit_spinner_that_holds"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "bwo_jeremiah_beasley_dst_late_december_trout_and_reds_in",
+   "who": "bwo_jeremiah_beasley",
+   "community": true,
+   "src": "pan_bwo_dec26",
+   "species": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "location",
+   "summary": "Late December: trout and reds in the deeper Intracoastal channels",
+   "claim": "In late December the deeper channels of the Intracoastal around Port St. Joe and Mexico Beach were loaded with trout and redfish, ready to hit a paddle tail. Trout in the Mexico Beach canal ran smaller.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "paddle tail"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_september_kings_off_pensacola_live_bottom",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_sep18",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "depth",
+   "summary": "September kings off Pensacola: live bottom in 100 to 120 ft",
+   "claim": "In mid September kings were starting to show over live bottom in about 100 to 120 ft. He had not yet seen the full nearshore fall run. East current, cleaner water and more bait could help.",
+   "depth_ft": [
+    100,
+    120
+   ],
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "king_marchand_dst_bigger_amberjack_use_a_large_live",
+   "who": "king_marchand",
+   "community": false,
+   "src": "pan_gdo_sep18",
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "bait",
+   "summary": "Bigger amberjack: use a large live hardtail, not a small bait",
+   "claim": "Large live hardtails are his first pick for bigger amberjack, because smaller baits tend to bring more undersized fish. Slow-pitch and bucktail jigs work too, but on the closer artificial reefs they often bring more small fish than a big live bait.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "large live hardtail; slow-pitch or bucktail jig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Live hardtails match another Panhandle captain.",
+   "supported_by": [
+    "mark_hotza_aj_live_hardtails"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_amberjack_free_line_a_live",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_sep18",
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "rig",
+   "summary": "Destin amberjack: free-line a live bait up high on an 8 to 10 ft leader",
+   "claim": "Amberjack are more likely to chase a lively bait that is swimming away. Fish it higher in the water. He may free-line it on large spinning tackle, usually with an 8 to 10 ft leader.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "large spinning",
+    "leader": "8-10 ft",
+    "lure_or_bait": "live bait, free-lined"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_gag_bait_a_medium_pinfish",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_sep18",
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "bait",
+   "summary": "Destin gag bait: a medium pinfish beats the biggest one",
+   "claim": "For gags he picks medium pinfish over the largest he can catch, because they get eaten more often. When amberjack are on the same spot, a butterflied ruby red lip helps him get past them to the gags.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "medium live pinfish; butterflied ruby red lips"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_gag_rig_80_lb_mono",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_sep18",
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "rig",
+   "summary": "Destin gag rig: 80 lb mono, 60 lb leader, 6 to 8 oz",
+   "claim": "Gag rig: 80 lb mono main line, a Carolina rig with 6 to 8 oz of lead, and 5 to 6 ft of about 60 lb leader. Fish right on the bottom and be ready, because a gag heads straight back to the structure.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "80 lb mono",
+    "leader": "5-6 ft of about 60 lb",
+    "weight": "6-8 oz, Carolina rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A gag racing for the hole matches another captain.",
+   "supported_by": [
+    "kevin_lanier_gag_set_fast"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "king_marchand_dst_tuna_travel_with_whale_sharks_watch",
+   "who": "king_marchand",
+   "community": false,
+   "src": "pan_gdo_sep18",
+   "species": [
+    "blackfin_tuna",
+    "yellowfin_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "location",
+   "summary": "Tuna travel with whale sharks: watch the frigate birds",
+   "claim": "Yellowfin, blackfin and skipjack can travel around a whale shark. Keep watching frigate birds and the surface, because the shark can be hard to spot. He says these meetings have become less common lately.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_mangroves_small_carolina_rig_small",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_sep18",
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "rig",
+   "summary": "Destin mangroves: small Carolina rig, small hook, 20 lb fluorocarbon",
+   "claim": "Around Brooks Bridge, the Destin Bridge, the jetties and deeper docks he fishes mangrove snapper with a small Carolina rig, a smaller hook and about 20 lb fluorocarbon.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "about 20 lb fluorocarbon",
+    "hook": "small",
+    "weight": "small Carolina rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Bridges, jetties and docks match the app.",
+   "supported_by": [
+    "blake_nelson_dst_early_summer_in_choctawhatchee_bay_bridges",
+    "blake_nelson_dst_october_mangrove_snapper_destin_and_mid"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "matt_parramore_dst_big_kings_off_panama_city_live",
+   "who": "matt_parramore",
+   "community": false,
+   "src": "pan_sfm_pcb",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Big kings off Panama City: live runners hung from a kite",
+   "claim": "For big kings he likes live runners dangled from a kite. On this trip, a couple of miles to 12 miles off the beach, the group caught a couple of big kings trolling deep-diving X-Rap Magnum 40 plugs. They also drift-jigged in 60 to 130 ft.",
+   "depth_ft": [
+    60,
+    130
+   ],
+   "gear": {
+    "lure_or_bait": "live runners under a kite; X-Rap Magnum 40; metal slow-pitch and bucktail jigs"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "matt_parramore_dst_mahi_off_panama_city_run_and",
+   "who": "matt_parramore",
+   "community": false,
+   "src": "pan_sfm_pcb",
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Mahi off Panama City: run and gun for weeds and debris",
+   "claim": "He covers water fast looking for weeds and floating debris, and says mahi are usually under whatever he finds.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Weed and debris match the mahi card.",
+   "supported_by": [
+    "fs_dave_lear_dst_floating_logs_and_pallets_mahi_or"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_frank_sargeant_dst_boat_king_rig_no_4_to",
+   "who": "fs_frank_sargeant",
+   "community": true,
+   "src": "pan_fs_kings",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [],
+   "where_note": "Statewide article that also names Panhandle spots",
+   "months": [],
+   "category": "rig",
+   "summary": "Boat king rig: No. 4 to 6 dark wire with a treble 6 to 8 in back",
+   "claim": "Big-king stinger rig: No. 4 to No. 6 dark wire, with 12 to 18 in running up to the swivel. A size 4 to 6, 4X-strong treble hangs about 6 to 8 in back on a second piece of wire. Tough swimmers like hardtails are good baits.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "12-18 in of No. 4-6 dark wire",
+    "hook": "stinger treble size 4-6, 4X strong",
+    "lure_or_bait": "live hardtails"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_frank_sargeant_dst_tournament_kings_15_to_25_lb",
+   "who": "fs_frank_sargeant",
+   "community": true,
+   "src": "pan_fs_kings",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [],
+   "where_note": "Statewide article that also names Panhandle spots",
+   "months": [],
+   "category": "tackle",
+   "summary": "Tournament kings: 15 to 25 lb line and only about 3 lb of drag",
+   "claim": "Tournament king crews mostly use 15 to 25 lb mono or fluorocarbon, a rod with a slow tip, and very light drag, often only about 3 lb. For a weekend angler, 20 lb braid is a fair compromise.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "medium power, slow tip",
+    "main_line": "15-25 lb mono or fluorocarbon; 20 lb braid",
+    "other": "about 3 lb of drag"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [
+    "pat_huggins_dst_pier_king_outfit_spinner_that_holds"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "fs_frank_sargeant_dst_kings_slow_troll_live_bait_along",
+   "who": "fs_frank_sargeant",
+   "community": true,
+   "src": "pan_fs_kings",
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [],
+   "where_note": "Statewide article that also names Panhandle spots",
+   "months": [],
+   "category": "location",
+   "summary": "Kings: slow-troll live bait along the color line outside a pass",
+   "claim": "On an outgoing tide, fish the rip or color line that forms outside the pass. Big kings mostly take large live baits, drifted or slow-trolled at about walking speed, from the prop wash to 200 ft back. For small school kings, pull a Drone spoon at 4 to 6 knots behind a No. 2 planer.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "large live bait; Drone spoon for school kings",
+    "other": "No. 2 planer for school kings"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_fluorocarbon_or_wire_off_the_beach",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_oct2",
+   "species": [
+    "king_mackerel",
+    "sailfish",
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "rig",
+   "summary": "Fluorocarbon or wire off the beach? What you give up with each",
+   "claim": "Fluorocarbon and a circle hook is the stealthier choice, but kings, Spanish or a wahoo can cut it. A wire king rig gives up some stealth but keeps more kinds of fish in play.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "fluorocarbon, or a wire king rig",
+    "hook": "circle hook on fluorocarbon"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "brandon_barton_dst_kayak_mahi_one_live_bait_and",
+   "who": "brandon_barton",
+   "community": false,
+   "src": "pan_gdo_oct2",
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "technique",
+   "summary": "Kayak mahi: one live bait and one deep-diving plug, staggered",
+   "claim": "From a kayak, pull one live bait and one deep-diving lure, staggered behind you. Mahi are generally willing to eat either one.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live bait plus a deep-diving lure"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_picky_mahi_6_ft_of_20",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_oct2",
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "rig",
+   "summary": "Picky mahi: 6 ft of 20 lb fluorocarbon and a small circle hook",
+   "claim": "When mahi get picky he drops to about 6 ft of 20 lb fluorocarbon and a small circle hook with a lively Spanish sardine or cigar minnow. He tosses small amounts of live pilchards to keep the school around the boat.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "about 6 ft of 20 lb fluorocarbon",
+    "hook": "small circle",
+    "lure_or_bait": "live Spanish sardine or cigar minnow"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_june_mahi_fish_every_side_of",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_jun5",
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6
+   ],
+   "category": "technique",
+   "summary": "June mahi: fish every side of the grass patch and give the bait time",
+   "claim": "Scattered grass makes trolling hard, so run to the bigger patches and pitch live baits around them. Fish all sides, and give the bait time to draw fish out from under the grass.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live bait, pitched"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Weed matches the mahi card.",
+   "supported_by": [
+    "adam_peeples_dst_june_mahi_big_grass_patches_and",
+    "adam_peeples_dst_june_mahi_on_grass_work_the"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_dolphin_stealing_your_fish_move_at",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_jun5",
+   "species": [],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6
+   ],
+   "category": "boat_handling",
+   "summary": "Dolphin stealing your fish? Move at least 3.5 to 4 miles",
+   "claim": "If a dolphin (the mammal) is stealing your fish or bait, he likes to move at least 3.5 to 4 miles to get away from it.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_31_lb_snapper_whole_boston_mackerel",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_jun5",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6
+   ],
+   "category": "bait",
+   "summary": "31 lb snapper: whole Boston mackerel fished up off the bottom",
+   "claim": "He caught a 31 lb snapper on a whole Boston mackerel fished higher in the water on a spinning rod. He also likes a butterflied white snapper as a big-fish bait.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "spinning",
+    "lure_or_bait": "whole Boston mackerel; butterflied white snapper",
+    "other": "Aqua Rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A second captain says the big ones ride higher.",
+   "supported_by": [
+    "bj_burkett_dst_big_snapper_ride_above_the_small"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_june_mahi_on_grass_work_the",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_jun19",
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    6
+   ],
+   "category": "technique",
+   "summary": "June mahi on grass: work the open sides and corners first",
+   "claim": "Around a grass patch, fish the open sides and the corners. Pitch live baits and be ready for the rest of the school to show.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "live bait, pitched"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Weed matches the mahi card.",
+   "supported_by": [
+    "tyler_massey_dst_june_mahi_fish_every_side_of"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_mingos_small_hooks_40_lb_fluorocarbon",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_may8",
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "rig",
+   "summary": "Mingos: small hooks, 40 lb fluorocarbon, and not always on bottom",
+   "claim": "For mingos he uses smaller hooks and 40 lb fluorocarbon leader. He puts the bait at the level where the fish are, and does not drop to the bottom every time.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "40 lb fluorocarbon",
+    "hook": "small"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_scamp_from_about_170_ft_out",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_may8",
+   "species": [
+    "scamp",
+    "red_grouper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "depth",
+   "summary": "Scamp from about 170 ft out; red grouper around 100 ft or less",
+   "claim": "Pick depth by fish. Scamp commonly start around 170 ft and go deeper. Red grouper are more common on natural bottom in about 100 ft or less.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Both depths fit the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_natural_bottom_two_hook_rigs_start",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_jul17",
+   "species": [
+    "vermilion_snapper",
+    "gray_snapper",
+    "red_snapper",
+    "scamp"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "technique",
+   "summary": "Natural bottom: two-hook rigs start the feed, small fish eat first",
+   "claim": "Drop two-hook rigs with cut bait or Boston mackerel to get a natural-bottom spot feeding. White snapper, mingos and mangroves start first, and that can draw in red snapper, scamp and other bigger fish. The bait on the rigs works as the chum.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "cut bait, whole or butterflied Boston mackerel",
+    "other": "two-hook rig"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_bite_died_on_live_bottom_try",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_jul17",
+   "species": [],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "location",
+   "summary": "Bite died on live bottom? Try a move of 50 to 100 yards",
+   "claim": "A bite on natural bottom may last only about 20 minutes. On a big patch, moving 50 to 100 yards can start it again. Good bottom often looks poor on the screen: one mark or a little hard-bottom return.",
+   "depth_ft": null,
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "tyler_massey_dst_july_scamp_off_pensacola_scattered_limestone",
+   "who": "tyler_massey",
+   "community": false,
+   "src": "pan_gdo_jul17",
+   "species": [
+    "scamp"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "depth",
+   "summary": "July scamp off Pensacola: scattered limestone in 200 to 220 ft",
+   "claim": "In July he found scamp on scattered limestone and live bottom in about 200 to 220 ft.",
+   "depth_ft": [
+    200,
+    220
+   ],
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "justin_leake_dst_december_snapper_on_a_1_oz",
+   "who": "justin_leake",
+   "community": false,
+   "src": "pan_gdo_dec11",
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "technique",
+   "summary": "December snapper on a 1 oz jig: swim it up 20 ft, then let it fall",
+   "claim": "As the water cools, many baitfish move into about 70 to 90 ft. For snapper, fish low natural bottom in 70 to 100 ft. Cast a 1 oz jig head with a soft plastic up-current, swim it slowly up about 20 ft, then open the bail and let it fall.",
+   "depth_ft": [
+    70,
+    100
+   ],
+   "gear": {
+    "rod": "7 ft spinning",
+    "reel": "5500 size",
+    "main_line": "30 lb braid",
+    "leader": "10-12 ft of 30 lb fluorocarbon",
+    "weight": "1 oz jig head",
+    "lure_or_bait": "soft-plastic jerk shad"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_bridge_sheepshead_sit_down_current",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_dec11",
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "boat_handling",
+   "summary": "Destin Bridge sheepshead: sit down-current of the concrete pilings",
+   "claim": "At the Destin Bridge he holds the boat on the down-current side of the concrete pilings. At the jetties he anchors up-current and casts down. Best time: the end of one tide into the start of the next. He and two anglers caught 16 in about two hours.",
+   "depth_ft": null,
+   "gear": {
+    "main_line": "10-15 lb braid",
+    "leader": "about 1 ft of 15-20 lb fluorocarbon",
+    "hook": "small J-hook",
+    "weight": "Carolina rig",
+    "lure_or_bait": "fiddler crab, oyster or ghost shrimp"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "A Panama City Beach captain says the same about the change of tide.",
+   "supported_by": [
+    "nathan_chennaux_dst_jetty_sheepshead_fish_the_change_of"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_december_flounder_at_destin_live_herring",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_dec11",
+   "species": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "rig",
+   "summary": "December flounder at Destin: live herring, 1 to 2 oz, Kahle or J-hook",
+   "claim": "Small live herring on a Carolina rig with 1 to 2 oz and a Kahle or octopus J-hook. He finds those hook up better on flounder than circles. At the jetties let the current carry it with a bounce now and then; on wrecks in 50 to 60 ft cast away from the boat.",
+   "depth_ft": null,
+   "gear": {
+    "hook": "Kahle or octopus J",
+    "weight": "1-2 oz",
+    "lure_or_bait": "small live herring",
+    "other": "Carolina rig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Kahle hook and Carolina rig match a second Destin captain.",
+   "supported_by": [
+    "gabrielle_barnes_flounder_carolina_rig"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_blackfin_two_staggered_flat_lines",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_oct30",
+   "species": [
+    "blackfin_tuna",
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11
+   ],
+   "category": "technique",
+   "summary": "Destin blackfin: two staggered flat lines and one deeper bait",
+   "claim": "For blackfin he sets two staggered flat lines and one deeper bait. The surface baits get a long piece of about 40 lb fluorocarbon. Keep a popper or swimbait ready in case fish bust on top. If toothy fish cut you off, consider wire and bigger live baits for a chance at wahoo.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "long section of about 40 lb fluorocarbon on surface baits; wire if cut off",
+    "lure_or_bait": "live bait; popper or swimbait to cast"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_reds_at_the_bridges_and",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_oct30",
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11
+   ],
+   "category": "rig",
+   "summary": "Destin reds at the bridges and pass: outgoing tide, 6 to 8 oz, 60 lb leader",
+   "claim": "For redfish at the bridges and pass he likes an outgoing tide. Rig: 65 lb braid, 60 lb fluorocarbon, 6 to 8 oz Carolina rig and a 5/0 inline circle. On a slow tide 2 to 4 oz can be enough.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "heavy spinning",
+    "main_line": "65 lb braid",
+    "leader": "60 lb fluorocarbon",
+    "hook": "5/0 inline circle",
+    "weight": "6-8 oz; 2-4 oz on slow tides",
+    "lure_or_bait": "pinfish, croakers, spot minnows, cigar minnows, herring"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Outgoing tide at bridges matches two other captains.",
+   "supported_by": [
+    "nathan_chennaux_dst_august_bull_reds_bridges_last_half",
+    "brandon_barton_dst_october_bull_reds_at_the_bridges"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_pompano_38_oz_goofy_jig",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_oct30",
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11
+   ],
+   "category": "technique",
+   "summary": "Destin pompano: 3/8 oz goofy jig, hopped a foot to a foot and a half",
+   "claim": "Hop a 3/8 oz chartreuse and pink goofy jig about 1 to 1.5 ft off the bottom on 10 lb braid and 15 to 20 lb fluorocarbon. He usually adds a small teaser fly above it and says that gets more bites. If pompano won't take the jig, free-line a shrimp.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "7 ft",
+    "reel": "3000 spinning",
+    "main_line": "10 lb braid",
+    "leader": "15-20 lb fluorocarbon",
+    "lure_or_bait": "3/8 oz goofy jig; free-lined shrimp",
+    "other": "small teaser fly above the jig"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates fall high for pompano here.",
+   "supported_by": [
+    "fs_frank_sargeant_dst_pier_pompano_jig_34_to_1"
+   ],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_casting_to_tuna_7_ft_fast",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_mar20",
+   "species": [
+    "yellowfin_tuna",
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "tackle",
+   "summary": "Casting to tuna: 7 ft fast-tip rod, 65 or 80 lb braid, swimbait",
+   "claim": "When open-water tuna schools show up, he keeps spinning rods rigged: about 7 ft with a fast tip, able to throw a 2 to 4 oz bait, and a 6500 to 7500 reel with 65 or 80 lb braid. Swimbaits are his favorite because the single hook holds better.",
+   "depth_ft": null,
+   "gear": {
+    "rod": "about 7 ft, fast tip",
+    "reel": "6500-7500 spinning",
+    "main_line": "65 or 80 lb braid",
+    "lure_or_bait": "2-4 oz swimbait"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_peeples_dst_march_fads_pull_a_mixed_spread",
+   "who": "adam_peeples",
+   "community": false,
+   "src": "pan_gdo_mar20",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "technique",
+   "summary": "March FADs: pull a mixed spread, and keep moving when a wahoo hits",
+   "claim": "In March the FADs are worth a look for wahoo. Pull a mix: diving plugs on the corners, Mold Craft lures and Ilander-ballyhoo, on 200 to 250 lb mono. When a wahoo hits, keep the boat moving at first; don't slow down right away.",
+   "depth_ft": null,
+   "gear": {
+    "leader": "200-250 lb mono, no wire",
+    "lure_or_bait": "Nomad diving plugs, Mold Craft lures, Ilander with ballyhoo"
+   },
+   "evidence": "first_hand",
+   "status": "new_info",
+   "note": "Technique or gear the scoring does not cover.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "sfm_john_felsher_dst_tripletail_around_apalachicola_bay_check_buoys",
+   "who": "sfm_john_felsher",
+   "community": true,
+   "src": "pan_sfm_forgotten",
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Apalachicola Bay",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "category": "technique",
+   "summary": "Tripletail around Apalachicola Bay: check buoys and trap floats, April to October",
+   "claim": "Around Apalachicola Bay, tripletail show up around April and leave by late October. Look around buoys, bridge pilings and crab trap floats, then come in quietly from upwind. Throw shrimp or squid past the float and pull it back to it.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "shrimp, squid, crab or soft plastic",
+    "other": "popping cork"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app has tripletail here April to October.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "adam_schroeder_dst_destin_jetties_fiddler_crabs_or_shrimp",
+   "who": "adam_schroeder",
+   "community": false,
+   "src": "pan_gdo_nov27",
+   "species": [
+    "black_drum",
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "The jetties (a Destin captain)",
+   "months": [
+    11,
+    12
+   ],
+   "category": "location",
+   "summary": "Destin jetties: fiddler crabs or shrimp for black drum and mangroves",
+   "claim": "Around the jetties in late November, fiddler crabs and shrimp caught permit, mangrove snapper and black drum.",
+   "depth_ft": null,
+   "gear": {
+    "lure_or_bait": "fiddler crabs or shrimp"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "The app rates December high for black drum here.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "dylan_kiene_dst_flounder_jigs_pensacola_to_panama_city",
+   "who": "dylan_kiene",
+   "community": false,
+   "src": "pan_gdo_nov20",
+   "species": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "technique",
+   "summary": "Flounder jigs, Pensacola to Panama City: 20 to 70 ft, pop it twice",
+   "claim": "Look in about 20 to 70 ft from Pensacola toward Panama City. Tie a jig on each end of a 3 to 4 ft leader with an off-center loop. Pop it twice off the bottom, then let it down under control. Strong current can twist the two-jig rig.",
+   "depth_ft": [
+    20,
+    70
+   ],
+   "gear": {
+    "leader": "3-4 ft with a jig on each end",
+    "lure_or_bait": "two jigs"
+   },
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Depth fits the app's range.",
+   "supported_by": [],
+   "contradicted_by": []
+  },
+  {
+   "id": "chris_vecsey_dst_wahoo_work_depth_changes_from_200",
+   "who": "chris_vecsey",
+   "community": false,
+   "src": "pan_gdo_slow_wahoo",
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Northwest Florida special; no spot named",
+   "months": [],
+   "category": "location",
+   "summary": "Wahoo: work depth changes from 200 ft out to 450 or 500",
+   "claim": "Look for depth changes from about 200 ft out to 450 or 500 ft. Shelf edges, natural bottom, FADs, oil rigs and floating debris can all hold wahoo.",
+   "depth_ft": [
+    200,
+    500
+   ],
+   "gear": {},
+   "evidence": "first_hand",
+   "status": "agrees",
+   "note": "Shelf edge matches the app's wahoo depth and a Destin captain.",
+   "supported_by": [
+    "adam_peeples_dst_wahoo_shelf_edge_the_knuckle_and"
+   ],
+   "contradicted_by": []
+  }
+ ]
+}

@@ -55,11 +55,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 
 ### Bait and lures
 
-- Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: Soft plastic paddle tails and shrimp, Topwater plugs at first light. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+- Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: Soft plastic paddle tails and shrimp, Topwater plugs at first light. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 
 ### How to fish it
 

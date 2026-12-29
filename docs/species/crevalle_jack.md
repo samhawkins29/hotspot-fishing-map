@@ -33,6 +33,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May, Jul-Sep. NE: Best in Apr-May and Jul-Sep: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 10% of trips in bays and rivers, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Jul. PAN: Summer jacks in the Destin bayous, and at East Pass late in the incoming tide. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 - **Still missing:** NE Oct-Feb; ECF Sep, Dec-Feb; SE Sep-Feb; KEYS all year; BIGBEND Aug, Nov-Jun; PAN Nov-Aug.
 
 ### Spawning
@@ -54,25 +55,25 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Oct-Feb. MIAMI: Biscayne Bay channels in fall and winter, for jacks of 15-30 lb. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
+- Oct-Feb. MIAMI: Biscayne Bay channels in fall and winter, for jacks of 15-30 lb. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
 - From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-- Jul. PAN: Rocky, Boggy and Joe's bayous, and East Pass late in the incoming tide. Fish of 15 to 25 lb. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
+- Jul. PAN: Rocky, Boggy and Joe's bayous, and East Pass late in the incoming tide. Fish of 15 to 25 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Live mullet for big jacks, Topwater plug, Jig head and soft plastic. Rods: Medium-heavy spinning, Heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+- Rigs: Live mullet for big jacks, Topwater plug, Jig head and soft plastic. Rods: Medium-heavy spinning, Heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
 - Tip, Sep. KEYS: Start on 30-lb fluoro; add wire only if cut off. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 
 ### Bait and lures
 
-- Bait: Live mullet. Lures: Topwater plugs, Swimbaits. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+- Bait: Live mullet. Lures: Topwater plugs, Swimbaits. ([Florida Sportsman](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
 - Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
 
-- Follow the fall mullet run and busting schools; heavy leader. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+- Follow the fall mullet run and busting schools; heavy leader. ([Florida Sportsman](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
 
 ### Best light, tide and moon
 

@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 205 (every Florida city has at least four) |
-| Sources | 330, each with a link (145 YouTube videos) |
-| Tips | 1440 (620 pass the zero-trust grade) |
+| Experts | 220 (every Florida city has at least four) |
+| Sources | 375, each with a link (145 YouTube videos) |
+| Tips | 1588 (692 pass the zero-trust grade) |
 
 Main groups:
 
@@ -59,6 +59,8 @@ Later on Dec 24 `tools/captain_seminars_2026_12/` added 22 recorded seminars: 15
 The same evening `tools/podcast_winners_2026_12/` added tournament winners and podcasts: 42 tips (21 pass) and 12 card and slow-bite lines, from Capts. Kris Nowicki,
 Art Sapp, Ray Rosher and Nathan Stuart, Frank Vining, Clayton Kirby and others. Which wins were checked, and where they disagree:
 [expert-tips-research/2026-12-24-podcast-winners.md](expert-tips-research/2026-12-24-podcast-winners.md).
+On Dec 29 `tools/destin_tips_2026_12/` added Destin and the rest of the Panhandle: 148 captain tips here and 16 writer and shop tips in `data/community-tips.json`, 69 card lines and 12 slow-bite lines, every tip checked on its page a second time
+by another reader ([notes](expert-tips-research/2026-12-29-destin.md)).
 On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips (37 pass) from 20 captains new to the library, 52 card lines and 4 slow-bite lines
 ([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
@@ -184,7 +186,7 @@ Goal: the top socially active, teaching captains in each major Florida fishing c
 | Naples / Fort Myers | Stamper, Drogue, Sklorenko, *Fisher Family Adventures, Capt. Gordy, Jason Diver* | Good |
 | Tampa Bay | Mike Anderson, Ray Markham, *Dylan Hubbard, Alex Applefield, GROUPERMVP, Randall Shaw, See Ya Dude, Badfish TV, Hog Squad* | Good |
 | Big Bend | William Toney, Greg DeVault, *Capt. Matt (GON), NickeeGee* | Thin offshore |
-| Panhandle | Lanier, Mitchell, Barnes, Hotza, Nguyen, *Southern Salt and Saltwater Mercs (Pensacola), VitaminDee TV, Otwell Outdoors, FishingBooker* | Started |
+| Panhandle | Schroeder, Peeples, Nelson, Lake, Robson, Jarvis, Walker, Pat and Don Dineen (Destin area), Barnes, Hotze, Hunter (30A), Massey, Barton, Reed, Kelly (Pensacola), Leake, Scruggs, Chennaux, Burkett, Nguyen (Panama City), Lanier, Mitchell, Romiti, *Southern Salt and Saltwater Mercs (Pensacola), VitaminDee TV, Otwell Outdoors, FishingBooker* | Good; thin on wahoo, boat kings and FADs |
 | Outside Florida | Blake Rigby (Venice, Louisiana) | Shown (Samuel decided 2026-12-20) |
 
 ## Known gaps

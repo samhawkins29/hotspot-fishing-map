@@ -29,7 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- May-Oct. BIGBEND: Late spring to the middle of fall, for as long as the water stays warm. ([Sport](https://www.sportfishingmag.com/?p=47632) C; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. BIGBEND: Late spring to the middle of fall, for as long as the water stays warm. ([Sport Fishing](https://www.sportfishingmag.com/?p=47632) C; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Oct-Dec. SW: Best in Oct-Dec: anglers caught them on 2% of boat trips in the open Gulf, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
@@ -65,31 +65,32 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Dec. SW: Idle along the crab trap buoys, from a quarter mile to a mile off the beach. Calm days suit small boats. ([Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) B)
 - Anything floating: buoys, channel markers and debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - A captain picks the buoys with the most growth and bait. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+- Apr-Oct. PAN: Around Apalachicola Bay: buoys, bridge pilings and crab trap floats. Come in quietly from upwind. ([Sport Fishing](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Shrimp under a float (tripletail), Live bait under a small float. Rods: Inshore spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
+- Rigs: Shrimp under a float (tripletail), Live bait under a small float. Rods: Inshore spinning, Fly rod (optional). ([Florida Sportsman](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 - Tip, ECF: On weed lines use a 1/16 oz jig under a popping cork. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 
 ### Bait and lures
 
-- Bait: Live shrimp. Lures: Jig tipped with a bit of white rag or shrimp, Shrimp fly (7-8 wt). ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
+- Bait: Live shrimp. Lures: Jig tipped with a bit of white rag or shrimp, Shrimp fly (7-8 wt). ([Florida Sportsman](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
 ### How to fish it
 
-- BIGBEND: Cast a shrimp under a cork just past the marker or buoy, then reel it back slowly with a small pop. ([Sport](https://www.sportfishingmag.com/?p=47632) C)
+- BIGBEND: Cast a shrimp under a cork just past the marker or buoy, then reel it back slowly with a small pop. ([Sport Fishing](https://www.sportfishingmag.com/?p=47632) C)
 - SW: See one? Don't stop. Go past, circle back and coast up. Then float a live shrimp past it with no weight, starting with long casts. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=XwSnV40HsgQ) B; [Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) C)
 - Sep-Oct. NE: Shrimp, or a mud minnow when they won't take shrimp, at the buoys off Mayport and in the St. Johns River. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: Live shrimp or a plastic shrimp under a cork, by crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - ECF: Drop live shrimp by buoys that hold bait. The dirtier the buoy, the better. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - SE: Drop a small bait right in front of one by floating debris and set the hook hard. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - If it's slow: SW: Buoys near the beach get fished hard. Try the ones farther out. ([Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) B)
-- If it's slow: ECF: It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat. ([Florida](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
+- If it's slow: ECF: It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Tip, ECF: Put the bait right in a tripletail's face. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Tip, Dec-Feb. ECF: Two laps per buoy; reel 3 ft, pause, tap. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
-- Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
+- Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
 ### Best light, tide and moon
 
@@ -97,7 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- ECF: Offshore, ease up to big mats of sargassum. A longtime Florida angler caught many of his biggest there on the way in from trolling. ([Florida](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
+- ECF: Offshore, ease up to big mats of sargassum. A longtime Florida angler caught many of his biggest there on the way in from trolling. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 
 ### Letting it go
 

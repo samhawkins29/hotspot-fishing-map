@@ -16,7 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 400-4000 ft, found in 250-15000 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C; [Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
+- The app: best in 400-4000 ft, found in 250-15000 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C; [Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
 
 ### Water temperature
 
@@ -36,13 +36,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Sep. SE, KEYS: Spawning in the Straits of Florida, with the peak in mid-July. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
 - Jun-Jul. PAN: Spawning near the Loop Current. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
 - Mar-Apr. NE: A St. Augustine club heads farther out for temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
-- May-Sep. PAN: The season. Boats run 28 miles or more to the Nipple and past it. ([Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- May-Sep. PAN: The season. Boats run 28 miles or more to the Nipple and past it. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Sep-Oct. PAN: Still here in fall: longline boats offshore had them on 31% of sets from September to November. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Aug. NE: Summer visitors, on about 1 in 3 longline sets off the coast. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - all year. ECF: Out there all year: longline boats off the coast had them on 20 to 31% of sets in every season. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
-- May-Jun. SE: The best window for a light-tackle try, one writer says, in 200-800 ft. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- May-Jun. SE: The best window for a light-tackle try, one writer says, in 200-800 ft. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 - Aug-Sep. SW: Longline boats far offshore had them on 37% of sets in August and 48% in September. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
-- Jul-Oct. SW: Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current. ([Marlin](https://www.marlinmag.com/florida-west-coast-marlin-fishing/) C)
+- Jul-Oct. SW: Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current. ([Marlin Magazine](https://www.marlinmag.com/florida-west-coast-marlin-fishing/) C)
 - **Still missing:** NE May, Sep-Feb; SE Oct-Apr; KEYS Oct-Apr; SW Nov-Jun; PAN Nov-Apr.
 
 ### Spawning
@@ -66,35 +66,37 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - PAN, SW: The outer shelf and shelf edge in summer (northern Gulf tags). ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
 - PAN, SW, KEYS: Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
-- Weed lines, floating debris and frigatebirds over deep water. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
-- PAN: Canyon edges and rises: the Nipple in about 600 ft, the Elbow, the Spur and the 131 Hole. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
-- SW: Cobalt blue water. One crew found them about 135 miles out, over 1,400 ft. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
-- SE: Blue water from 200 to 800 ft, around the 100-fathom curve. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
-- Jul-Aug. PAN: Current of about 1 to 1.5 knots. Above 2.5 it gets much harder, a captain says. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
+- Weed lines, floating debris and frigatebirds over deep water. ([Florida Sportsman](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- PAN: Canyon edges and rises: the Nipple in about 600 ft, the Elbow, the Spur and the 131 Hole. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
+- SW: Cobalt blue water. One crew found them about 135 miles out, over 1,400 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
+- SE: Blue water from 200 to 800 ft, around the 100-fathom curve. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- Jul-Aug. PAN: Current of about 1 to 1.5 knots. Above 2.5 it gets much harder, a captain says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
+- PAN: The thickest weed line you can find near a break around 80°F. A Destin angler finds the best water often starts about 40 miles out. ([Florida Sportsman](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Marlin lure, single hook, Pitch bait for blue marlin, Live tuna for blue marlin, Dredge teaser (no hooks). Rods: Big game trolling (50-130 lb). ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport](https://www.sportfishingmag.com/?p=48567) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
+- Rigs: Marlin lure, single hook, Pitch bait for blue marlin, Live tuna for blue marlin, Dredge teaser (no hooks). Rods: Big game trolling (50-130 lb). ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport Fishing](https://www.sportfishingmag.com/?p=48567) C; [Marlin Magazine](https://www.marlinmag.com/live-bait-blue-marlin) C)
 
 ### Bait and lures
 
-- Bait: Rigged Spanish mackerel, Horse ballyhoo, Live blackfin tuna, bonito or skipjack. Lures: Large skirted marlin lures. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport](https://www.sportfishingmag.com/?p=48567) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
+- Bait: Rigged Spanish mackerel, Horse ballyhoo, Live blackfin tuna, bonito or skipjack. Lures: Large skirted marlin lures. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport Fishing](https://www.sportfishingmag.com/?p=48567) C; [Marlin Magazine](https://www.marlinmag.com/live-bait-blue-marlin) C)
 
 ### How to fish it
 
-- PAN: Troll 400-1,200 ft, about 25 to 50 miles out of Pensacola and Destin. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
-- Jul-Sep. PAN: Live skipjack or small tuna on circle hooks. One captain wants the Spur or DeSoto Canyon from July to September for big fish. ([Salt](https://www.saltwatersportsman.com/?p=55545) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
-- PAN: Set lures at different distances: flatlines at 40 and 60 ft, riggers at 120 and 140 ft, one far back. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
-- May-Jun. SE: Troll ballyhoo on non-offset circle hooks with light tackle over 200-800 ft. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
-- SW: Lures on 80 lb class tackle with 130-200 lb leader, at 8-10 knots. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
-- Troll the 100-fathom curve, canyon edges and color changes. Release in the water; circle hooks on natural bait. Federal HMS permit needed for billfish in federal waters. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport](https://www.sportfishingmag.com/?p=48567) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
+- PAN: Troll 400-1,200 ft, about 25 to 50 miles out of Pensacola and Destin. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
+- Jul-Sep. PAN: Live skipjack or small tuna on circle hooks. One captain wants the Spur or DeSoto Canyon from July to September for big fish. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=55545) C; [Marlin Magazine](https://www.marlinmag.com/live-bait-blue-marlin) C)
+- PAN: Set lures at different distances: flatlines at 40 and 60 ft, riggers at 120 and 140 ft, one far back. ([Florida Sportsman](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
+- May-Jun. SE: Troll ballyhoo on non-offset circle hooks with light tackle over 200-800 ft. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- SW: Lures on 80 lb class tackle with 130-200 lb leader, at 8-10 knots. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
+- PAN: A Destin tournament captain marks the fish, gets close, then puts out a live bonito or small blackfin. ([InTheBite](https://inthebite.com/2025/07/tales-from-the-gulf-fishing-captains/) C)
+- Troll the 100-fathom curve, canyon edges and color changes. Release in the water; circle hooks on natural bait. Federal HMS permit needed for billfish in federal waters. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport Fishing](https://www.sportfishingmag.com/?p=48567) C; [Marlin Magazine](https://www.marlinmag.com/live-bait-blue-marlin) C)
 
 ### Best light, tide and moon
 
 - Daytime. On Gulf longlines the catch rate was about six times higher by day than at night. ([Orbesen 2017](https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf) A)
-- May-Jun. SE: Just before and after the full moon in May and June, one writer says. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- May-Jun. SE: Just before and after the full moon in May and June, one writer says. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 
 ### Bigger fish
 

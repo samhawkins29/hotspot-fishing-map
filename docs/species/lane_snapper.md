@@ -15,6 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- Tip, Mar. PAN: For mangrove snapper, try bigger wrecks and structure, often in about 65 to 90 ft. Put a live shrimp on the bottom hook of a two-drop rig to pick off mangroves and lanes. Carry 6, 8, 12 and 16 oz sinkers so you are ready when wind and current change. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 
 ### Water temperature
 
@@ -53,26 +54,26 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Bait and lures
 
-- Bait: Cut bait, Live shrimp. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Cut bait, Live shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
-- BIGBEND: Trout tackle: a 2 oz sinker sliding down to a circle hook, on light braid. ([Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- BIGBEND: Trout tackle: a 2 oz sinker sliding down to a circle hook, on light braid. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SW: From about 60 ft: a live shrimp or a small piece of threadfin. When they get picky, use a smaller bait and a lighter leader. ([Capt. Dylan Hubbard](https://hubbardsmarina.com/?p=21371) C; [Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C; [Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - ECF: Small 20-60 g jigs on light spinning tackle in 70-100 ft. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
-- Small hooks over patch reefs and hard bottom, often in the chum. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Small hooks over patch reefs and hard bottom, often in the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
@@ -80,7 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- ECF: Go past the 70-90 ft reefs. A Canaveral captain gets two-pounders on deeper ones. ([Capt. Joey Spoerle](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) B; [Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- ECF: Go past the 70-90 ft reefs. A Canaveral captain gets two-pounders on deeper ones. ([Capt. Joey Spoerle](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SW: Farther out, in 120-200 ft. ([Capt. Dylan Hubbard](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SE: Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - KEYS: Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)

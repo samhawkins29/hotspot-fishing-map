@@ -56,15 +56,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Cubera snapper lobster rig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Cubera snapper lobster rig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Salt Water Sportsman](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Large live baits (lobster where legal, mullet, jacks). Lures: Vertical jigs, Bucktails. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Large live baits (lobster where legal, mullet, jacks). Lures: Vertical jigs, Bucktails. ([Salt Water Sportsman](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
-- Heavy tackle near wrecks, ledges and bridges, mostly at night. Spawning sites are info only. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Heavy tackle near wrecks, ledges and bridges, mostly at night. Spawning sites are info only. ([Salt Water Sportsman](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon
 

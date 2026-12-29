@@ -58,15 +58,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Rigs: Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling. ([Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### Bait and lures
 
-- Lures: Small feathers, Spoons, Small metal jigs. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Lures: Small feathers, Spoons, Small metal jigs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### How to fish it
 
-- Birds and breaking fish. Great bait for bigger fish: keep a few. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Birds and breaking fish. Great bait for bigger fish: keep a few. ([Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### Best light, tide and moon
 

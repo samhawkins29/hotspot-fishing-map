@@ -54,16 +54,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Free-line in the chum slick, Short wire drift rig, Spoon on light wire (Spanish). Rods: Light spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Rigs: Free-line in the chum slick, Short wire drift rig, Spoon on light wire (Spanish). Rods: Light spinning, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Bait and lures
 
-- Bait: Small live baits, Ballyhoo strips in the chum. Lures: Small spoons. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Bait: Small live baits, Ballyhoo strips in the chum. Lures: Small spoons. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### How to fish it
 
 - Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
-- Keys reef edge in the chum slick; a short light wire trace. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Keys reef edge in the chum slick; a short light wire trace. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
