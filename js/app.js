@@ -2234,7 +2234,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       .catch(() => {});
   }
   windHTML(at.lon, at.lat).then((h) => { const el = $('#info-body .sc-wind'); if (h && el && tap === infoTap) el.innerHTML = h; }).catch(() => {});
-  if (hotspots) {
+  if (hotspots && !p0?.state) { // off another state: no fish card, its scores, seasons and rules are Florida's
     const slot = $('#info-body .sc-fish'); // gone from the page when another tap replaces the card
     const add = (h) => { if (h && slot?.isConnected) slot.insertAdjacentHTML('beforeend', h); };
     try {
@@ -2243,7 +2243,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       add(await hotspots.explainAt(at.lon, at.lat, ins?.ids || null));
       const now = $('#info-body .sc-now'), chips = slot?.isConnected ? [...slot.querySelectorAll('.hs-card > .hs-chips')] : [];
       if (now && chips.length) { now.classList.toggle('is-one', chips.length === 1); now.replaceChildren(...chips.map((c) => c.cloneNode(true))); }
-      const reef = structure?.properties?.category === 'fish_buoy' || structure?.properties?.state ? '' : await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
+      const reef = structure?.properties?.category === 'fish_buoy' ? '' : await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
       // no fish picked: what lives on this reef is the answer, so it gets its own row in view
       if (reef && slot?.isConnected) (slot.childElementCount ? $('#info-body .sc-more > .more-body') : slot)?.insertAdjacentHTML('afterbegin', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }

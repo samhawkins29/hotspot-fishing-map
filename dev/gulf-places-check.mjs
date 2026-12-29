@@ -103,6 +103,13 @@ for (const [name, w, h] of [['phone', 412, 892], ['tablet', 1280, 800]]) {
   const [reef, ap] = place((p) => p.state === 'AL' && p.depth_ft > 80 && p.structure_type === 'reef_modules');
   t = await tap(page, reef);
   if (shots) await page.screenshot({ path: join(shots, `${name}-alabama-reef.png`) });
+  // right beside Florida, where its own scores still reach, and with fish picked: nothing of Florida's on the card
+  await page.evaluate(() => window.hotspot.getHotspots().setSelected(['red_snapper', 'king_mackerel', 'yellowfin_tuna', 'blackfin_tuna', 'red_drum']));
+  for (const st of ['AL', 'MS', 'LA', 'TX']) {
+    const [c] = place((p) => p.state === st && (st !== 'AL' || p.lon_dm?.startsWith('087\u00b0 3') || p.lon_dm?.startsWith('87\u00b0 3')));
+    const words = await tap(page, c), cards = await page.evaluate(() => document.querySelectorAll('#info-body .hs, #info-body .hs-card, #info-body .hs-rules').length);
+    ok(/check that state's rules/.test(words) && !cards && !/FWC|Florida Fish|Open today|Closed today/i.test(words), `${name}: ${st} place shows no Florida score, limit or season`);
+  }
   ok(t.includes(ap.name) && /not tested yet. This is outside Florida, so check that state's rules/.test(t) && !/This reef in/.test(t), `${name}: an Alabama reef opens its card, says it is untested, and gives no fish list made for Florida`);
   ok(!errors.length, `${name}: no errors ${errors.join('; ')}`);
   await ctx.close();
