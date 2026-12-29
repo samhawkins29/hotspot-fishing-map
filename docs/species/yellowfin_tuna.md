@@ -34,7 +34,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. ECF: Longline boats far offshore had them on 57 to 65% of sets in these months, 27 to 49% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Aug-Nov. SW: Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - all year. PAN: Here all year past 2,000 ft. Longline boats had one on 9 of 10 sets there in January and February, and on 1 or 2 of 10 inside 1,500 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- Nov. PAN: Some years they also come within sight of the beach. In November 2026 a boat near Pensacola got one of about 117 lb in under 50 ft. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/) C; [Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Nov. PAN: Some years they also come within sight of the beach. In November 2026 a boat near Pensacola got one of about 117 lb in under 50 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year.
 
 ### Spawning
@@ -66,24 +66,24 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig. Rods: 30-50 lb trolling, Big game trolling (50-130 lb), Heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- Rigs: Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig. Rods: 30-50 lb trolling, Big game trolling (50-130 lb), Heavy spinning. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### Bait and lures
 
-- Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 - Tip, Nov-Dec. PAN: Late fall yellowfin at the rigs: live hardtail, poppers and soft plastics. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 
 ### How to fish it
 
-- PAN: Mark them first. At 180 ft or higher, throw live bait to bring them up, a captain says. At 250 to 300 ft they hardly move. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
-- Nov-Feb. PAN: A live hardtail, a topwater popper or a soft plastic at the rigs. A Destin captain got four of 60 to 100 lb this way in late November. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
-- If it's slow: PAN: Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
-- Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- PAN: Mark them first. At 180 ft or higher, throw live bait to bring them up, a captain says. At 250 to 300 ft they hardly move. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Nov-Feb. PAN: A live hardtail, a topwater popper or a soft plastic at the rigs. A Destin captain got four of 60 to 100 lb this way in late November. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- If it's slow: PAN: Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### Best light, tide and moon
 
 - Daylight. It hunts by sight near the surface. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
-- PAN: The last hour before dark: a captain went back then and the bite was on. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- PAN: The last hour before dark: a captain went back then and the bite was on. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 
 ### Bigger fish
 

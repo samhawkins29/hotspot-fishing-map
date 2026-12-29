@@ -54,15 +54,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Small pieces of shrimp, Squid strips. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+- Bait: Small pieces of shrimp, Squid strips. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### How to fish it
 
-- Anchor up-current of patch reefs, chum lightly and fish small baits on the bottom; evenings are good. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+- Anchor up-current of patch reefs, chum lightly and fish small baits on the bottom; evenings are good. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### Best light, tide and moon
 

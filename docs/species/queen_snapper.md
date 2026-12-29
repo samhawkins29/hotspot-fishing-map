@@ -55,17 +55,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### How to fish it
 
 - SE: Whole squid on a deep-drop rig, in canyons and on ledges near 1,000 ft. ([Nick (Spot On)](https://www.youtube.com/watch?v=wOpeoz6uttI) B)
-- KEYS: Fish 50-80 ft above the bottom, a captain says: they sit higher than snowy grouper. A slim strip or one squid suits their small mouth. ([Florida](https://www.youtube.com/watch?v=-TtdYQ6OZpE) C)
-- High-relief slope bottom; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- KEYS: Fish 50-80 ft above the bottom, a captain says: they sit higher than snowy grouper. A slim strip or one squid suits their small mouth. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=-TtdYQ6OZpE) C)
+- High-relief slope bottom; electric reels. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon
 

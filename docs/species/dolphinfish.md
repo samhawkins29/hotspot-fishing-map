@@ -51,8 +51,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, SE, KEYS: Debris that hangs deep beats a flat pallet. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) B)
+- Tip, Jun. PAN: June mahi: big grass patches and 500 ft or deeper; chum and pitch bait. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
-- Tip, Jul. ECF: Big-snapper spots also produce cobia and mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Mar-May. NE: Spring trolling for mahi, tuna, wahoo and billfish March to May. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
@@ -85,6 +85,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
 - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
 - SE, KEYS: One or two frigatebirds flying low mean better fish than a flock of small birds, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- Jun. PAN: Big grass patches, and 500 ft or more, a Destin captain says. Work the open sides and corners. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/) C)
 
 ## How to catch it
 
@@ -108,15 +109,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Troll to find them by birds and weeds, then throw live pinfish or pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
 - NE: Slowing to about 8 knots, with ballyhoo under skirts on fluorocarbon, caught 25 lb fish. ([Mark Lacovara](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
 - SE, KEYS: Four rods ready to pitch: a few chunks to hold the school, then a whole squid, one rod at a time. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
-- If it's slow: If a weed patch has no small bait under it, move on to the next one. ([Florida](https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074) C)
+- Jun-Jul. PAN: Too much grass to troll? Run to the big patches and pitch live bait on every side. Give it time to draw them out. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C)
+- Oct. PAN: Picky fish: 6 ft of 20 lb fluorocarbon, a small circle hook and a lively sardine. Toss a few live baits to hold the school. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-2-8-2026/) C)
+- If it's slow: If a weed patch has no small bait under it, move on to the next one. ([Florida Sportsman](https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074) C)
 - If it's slow: SE, KEYS: No bite trolling past good debris? Stop, throw chunks and give it 15 to 20 minutes. The fish may be deep under it. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - If it's slow: SE, KEYS: They look but won't eat? Drop the leader from 40 lb to 30, then 20. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- If it's slow: PAN: Following but not eating? Go to 20 lb fluorocarbon and a small circle hook with a lively bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-2-8-2026/) C)
+- Tip, Jun. PAN: June mahi: fish every side of the grass patch and give the bait time. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C)
+- Tip, Jun. PAN: June mahi on grass: work the open sides and corners first. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/) C)
 - Tip, SE, KEYS: No bite trolling past debris? Stop and chunk 15-20 minutes. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - Tip, ECF: Troll along a weed line for mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=0eZoBaqtCXc) C)
 - Tip, May. SE: Mid-May big dolphin: troll, then pitch a fresh squid. ([Jay Pottlitzer, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) C)
 - Tip, SE, KEYS: Keep a diamond jig or bucktail on a little wire ready. Drop it to about 300 feet under floating debris and rip it back; wahoo often hang below the dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
-- Tip, SE, KEYS: Keep each lure on the front face of the wake wave. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
-- Tip, SE, KEYS: Picky fish: step the leader down 40, 30, then 20 lb. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - **Source not rated yet:** Weedlines, floating debris and birds: most catches come near Sargassum. Leave a hooked fish in the water: the school stays with it, then pitch baits. 20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
 
 ### Best light, tide and moon

@@ -57,15 +57,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Bait and lures
 
-- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### How to fish it
 
-- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 

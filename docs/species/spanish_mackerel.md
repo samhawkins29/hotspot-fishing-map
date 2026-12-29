@@ -39,6 +39,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct, Dec-Jan. SE: Best in Dec-Jan and Oct: anglers caught them on 6% of boat trips inside 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-Aug. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
+- Tip, May. PAN: May Spanish in Choctawhatchee Bay: troll the south-side drop-offs, 5 to 12 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) A)
+- Tip, Apr. PAN: April Spanish by the Destin Bridge: where shallows fall into 5 to 10 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) B)
+- Tip, May. PAN: In early May the bait around East Pass was tinker mackerel, cigar minnows and squid. Troll tree rigs or small diving plugs for Spanish. He expects king mackerel to get reliable by the second or third week of May. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
 - **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Nov-Apr; BIGBEND Dec-Mar; PAN Oct-Feb.
 
 ### Spawning
@@ -61,26 +64,35 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Schools near the surface off barrier islands and in the passes between them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
+- Apr-May. PAN: Destin Bridge and the bay's south side, where flats fall into 5-12 ft. Troll a small Clarkspoon with a little weight. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
+- Sep-Oct. PAN: Grass meeting sand in 4-8 ft, and edges that drop from 3 ft to 6-15 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Spoon on light wire (Spanish), Short wire drift rig. Rods: Light spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Rigs: Spoon on light wire (Spanish), Short wire drift rig. Rods: Light spinning, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Tip, Mar-Apr. PAN: Spring Spanish: smallest Clarkspoon, long 30 lb mono, different weights per rod. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) B)
 - Tip, Aug. PAN: Kastmaster spoon in the Navarre surf for Spanish and hardtails in August. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
 
 ### Bait and lures
 
-- Bait: Live threadfins or glass minnows, Shrimp. Lures: 5/8 oz Kastmaster or Krocodile spoon, Clarkspoons (size 0-1) under a popping cork, Gotcha plugs from piers. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Bait: Live threadfins or glass minnows, Shrimp. Lures: 5/8 oz Kastmaster or Krocodile spoon, Clarkspoons (size 0-1) under a popping cork, Gotcha plugs from piers. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Tip, Jun-Jul. PAN: Late June grass flats: free-line a live greenie in 4 to 6 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
 
 ### How to fish it
 
 - Aug-Oct. SW: Troll a small spoon, about 3 in, on 40 lb line or a short light wire. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Mar-Apr. PAN: Cast small spoons with a 1/4 to 1/2 oz weight ahead of them. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Sep-Oct. PAN: Toss live bait where grass meets sand and give it 10-15 minutes. One guide uses 3 ft of 40 lb fluorocarbon, not wire. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- If it's slow: PAN: Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- Tip, Apr. PAN: April Spanish near Panama City: troll Clarkspoons at 5 to 6 mph. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-17-23-2026/) B)
+- Tip, Oct. PAN: October Spanish: zigzag the edge where 3 ft falls to 6, 10 or 15 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) B)
+- Tip, Sep-Oct. PAN: Fall Spanish on the flats: live chum, 4 to 8 ft where grass meets sand. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) B)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
 - Tip: With a charter captain he fished flatlines and three live baits behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
-- Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
 
 ### Best light, tide and moon
 

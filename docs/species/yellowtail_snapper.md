@@ -65,23 +65,23 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Free-line in the chum slick. Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Rigs: Free-line in the chum slick. Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Bait and lures
 
-- Bait: Ballyhoo strips 3/4 in wide, Shelled shrimp, Bonito or sardine strips, Glass minnows. Lures: 1/16-1/4 oz chartreuse or pink jig heads tipped with bait. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Bait: Ballyhoo strips 3/4 in wide, Shelled shrimp, Bonito or sardine strips, Glass minnows. Lures: 1/16-1/4 oz chartreuse or pink jig heads tipped with bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### How to fish it
 
 - KEYS: Anchor up-current and chum a while first. Then let a bait drift back at the speed of the chum, with no more weight than the current needs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
 - Keep the chum steady, about a 7 lb box an hour, and let a bait drift back with it on 20 lb line. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
-- If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
-- If it's slow: KEYS: Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C; [Florida](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
+- If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- If it's slow: KEYS: Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, SE: Free-spool the bait at the same speed as the chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
 - Tip, KEYS: Feel line through your fingers; faster than current means a bite. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
-- Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 

@@ -15,6 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- Tip, Mar. PAN: For mangrove snapper, try bigger wrecks and structure, often in about 65 to 90 ft. Put a live shrimp on the bottom hook of a two-drop rig to pick off mangroves and lanes. Carry 6, 8, 12 and 16 oz sinkers so you are ready when wind and current change. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 
 ### Water temperature
 
@@ -58,17 +59,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Bait and lures
 
-- Bait: Cut bait, Live shrimp. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Cut bait, Live shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
 - Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - ECF: Small 20-60 g jigs on light spinning tackle in 70-100 ft. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
-- Small hooks over patch reefs and hard bottom, often in the chum. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Small hooks over patch reefs and hard bottom, often in the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 

@@ -42,8 +42,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jul. SW: Best in May-Jul: anglers caught them on 1% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Jul, Sep-Nov. NE, ECF: Tagged fish mostly moved north from early June to early July and back south from mid-September to early November. ([Griffin 2023](https://consensus.app/papers/details/w:9e7d42cf-eab0-4ef8-9d90-a4a3395b4f35/) A)
 - Apr-Jun, Aug-Oct. KEYS: In the Keys most big ones arrive in April near 79°F, peak in May and leave in June. Fewest are around August to October. ([Griffin 2021](https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/) A)
+- Jun-Jul. PAN: Passing Panama City Beach from about mid-June to mid-July, a captain says. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
+- Tip, Jul. PAN: July tarpon from a kayak: second sandbar out to 20 to 25 ft, on calm days. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
+- Tip, PAN: Panhandle tarpon: anchor outside the second bar and let them come. ([Frank Sargeant, Florida Sportsman (newswire tournament write-ups)](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, Jun-Jul. PAN: Panama City Beach tarpon: passing from about mid-June to mid-July. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
 - Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - **Still missing:** NE Dec-May; ECF Aug, Dec-May; SE Apr-Dec; KEYS Jul, Nov-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
@@ -69,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - KEYS: With bait or lures, fish bridges, channels and passes. In clear water 5-6 ft deep the splash spooks them, a captain says. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
+- Jun-Aug. PAN: Just outside the second sandbar. Calm days, near a color change, in 20-25 ft or less. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
 
 ## How to catch it
 
@@ -92,7 +97,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May. KEYS: Pinfish around Key West, blue crab at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Sep. SW: Threadfin herring, live mullet or ladyfish along the beach from Boca Grande to Sanibel. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Sep. SW: Cut blue crab or menhaden on the bottom at the Tampa Bay bridges in late September. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-- If it's slow: KEYS: Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly. ([Florida](https://www.youtube.com/watch?v=XOiFQ1Tznm4) C)
+- Jun-Aug. PAN: Get ahead and let them come to you: running at them spooks them. Live bait on a 7/0 hook and 60 lb leader. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/tarpon/) C)
+- If it's slow: KEYS: Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=XOiFQ1Tznm4) C)
 - Tip, Jun. KEYS: Key West June tarpon: hooked 5, landed 1 in six hours. ([LSUCouyon, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/florida-keys-help/57979173/) B)
 - Tip: Flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande. Keep tarpon in the water: FWC rules limit taking them out (check the rules block). Circle hooks and short fights help them survive. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)

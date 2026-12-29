@@ -72,13 +72,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Oyster bars, seawalls and creeks. In late winter, rocks, artificial reefs and channel markers. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - Jan-Mar. SW: Tampa Bay: small rock piles and old bridge rubble in the middle of the bay, as well as the bridges. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) A)
-- Dec-Mar. PAN: The down-current side of bridge pilings on calm, foggy mornings. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- Dec-Mar. PAN: The down-current side of bridge pilings on calm, foggy mornings. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- **Gap:** no source graded C or better yet.
+- Tip, Apr. PAN: April sheepshead: small No. 2 circle, split shot, shrimp or fiddler. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 
 ### Bait and lures
 
@@ -93,12 +93,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar. SW: A jig tipped with shrimp on the rock piles in March. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Jan-Mar. PAN: The lightest tackle that will do, at deep docks, jetties and bridges near the pass. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - SW: Light graphite rod, 10 lb braid, 15-20 lb leader, split shot and a number 1 hook, so you can feel the bite. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) C)
-- Dec-Mar. PAN: Fiddler crab, oyster or ghost shrimp right beside the piling. Lift the rod slowly; set the hook only if it stays loaded. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
-- If it's slow: Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth. ([Florida](https://www.youtube.com/watch?v=AV3jpZfd6Qk) C)
+- Dec-Mar. PAN: Fiddler crab, oyster or ghost shrimp right beside the piling. Lift the rod slowly; set the hook only if it stays loaded. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- Mar-Apr. PAN: At the jetties: shrimp or fiddler crab on a No. 2 circle hook with only a split shot. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
+- If it's slow: Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=AV3jpZfd6Qk) C)
+- Tip, Dec. PAN: Destin Bridge sheepshead: sit down-current of the concrete pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 
 ### Best light, tide and moon
 
 - At Gulf rigs it fed more often, and longer, the further the tide was from slack. ([Reeves 2018](https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/) A)
+- Dec-Apr. PAN: Around the change of tide, two captains say: the end of one tide into the start of the next. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C; [Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
+- Tip, Apr. PAN: Jetty sheepshead: fish the change of tide. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) B)
 
 ### Bigger fish
 

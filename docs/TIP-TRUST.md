@@ -130,6 +130,7 @@ well-graded tips disagree with `data/hotspot-rules.json`, that's a proposal for 
 | Strike-Zone Fishing (Jacksonville, Beach Blvd): how-to pages | store | ok | 8 |
 | Kingfish Zone (Strike-Zone's kingfish shop): tips page | store | ok | 4 |
 | InTheBite magazine: 2026 article quoting Strike-Zone's owner | magazine | ok | 2 |
+| Panhandle writers and one shop (Florida Sportsman, Marlin, Sport Fishing, Great Days Outdoors, Scuba Diving, BlueWater Outriggers), added Dec 29 | magazine, store | ok | 16 |
 | TigerDroppings Outdoor Board (Florida trips by visiting anglers, mostly Panhandle) | forum | ok | 36 |
 
 **"Wahoo Zone" and "Strike Zone"**: Strike-Zone Fishing is the Jacksonville tackle store at 11702 Beach Blvd

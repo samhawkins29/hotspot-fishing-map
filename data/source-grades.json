@@ -3652,6 +3652,230 @@
   "pan_enc": {
    "grade": "A",
    "score": 80
+  },
+  "pan_gdo_slow_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_mar13": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_apr10": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_may15": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jun26": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_sep4": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_oct23": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_dec12_2025": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jan9": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_feb6": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_mar27": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_may1": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jun12": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jul3": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_aug7": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_apr17": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_oct9": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jan23": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jul10": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_sfm_dover": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_lear": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_billfish": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_itb_tales": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_marlin_destin": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_sword": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_sws_jarvis": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_pier_kings": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_romiti": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_big_snapper": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_trigger": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gf_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_mangrove": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_scuba_lionfish": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_vpcb_apr26": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_vpcb_aug26": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_vpcb_jun25": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_tarpon": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_tarpon": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_pier_pompano": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_navarre": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_nh_walker": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_may": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_bwo_dec26": {
+   "grade": "C",
+   "score": 50
+  },
+  "pan_sfm_pcb": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_fs_kings": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_oct2": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jun5": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jun19": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_may8": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_jul17": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_oct30": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_gdo_mar20": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_sfm_forgotten": {
+   "grade": "C",
+   "score": 55
+  },
+  "pan_rodeo_2022": {
+   "grade": "A",
+   "score": 90
   }
  },
  "matches": {
