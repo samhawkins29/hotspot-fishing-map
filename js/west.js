@@ -66,7 +66,9 @@ export async function withWest(name, d) {
   if (d.stations && w.stations) { const late = Number.isFinite(d.base) ? w.base - d.base : 0; out.stations = more(d.stations, late ? w.stations.map((s) => ({ ...s, e: s.e.map(([t, ...x]) => [t + late, ...x]) })) : w.stations); }
   if (Array.isArray(d.zones)) out.zones = more(d.zones, w.zones || []);
   else if (d.zones) out.zones = { ...w.zones, ...d.zones };
-  if ('alerts' in d) out.alerts = d.alerts && w.alerts ? more(d.alerts, w.alerts) : null; // null = not known
+  // One warning can cover water in both files, and each file names only its own zones: put the two lists together. null = not known
+  if ('alerts' in d) out.alerts = d.alerts && w.alerts ? more(d.alerts, w.alerts).map((a) => { const b = w.alerts.find((x) => x.id === a.id); return b ? { ...a, zones: [...new Set([...a.zones || [], ...b.zones || []])] } : a; }) : null;
+  if (d.cycle && w.cycle && w.cycle < d.cycle) out.cycle = w.cycle; // say the older model run of the two
   return out;
 }
 

@@ -69,7 +69,7 @@ jobs:
         continue-on-error: true
         run: |
           rm -rf west_sat
-          nohup bash -c 'bash tools/west_sat.sh west_sat https://samhawkins29.github.io/hotspot-fishing-map/ .sat_cache/w; touch west_sat.done' > west_sat.log 2>&1 &
+          nohup setsid bash -c 'echo $$ > west_sat.pid; bash tools/west_sat.sh west_sat https://samhawkins29.github.io/hotspot-fishing-map/ .sat_cache/w; touch west_sat.done' > west_sat.log 2>&1 &
 
       # --budget-min: stop starting downloads (and cap every wait) at 20 min and write what we have; timeout-minutes is
       # the hard stop. Either way the steps below still restore missing products and deploy
@@ -142,9 +142,10 @@ jobs:
         timeout-minutes: 9
         run: |
           for i in $(seq 1 48); do [ -f west_sat.done ] && break; sleep 10; done
-          [ -f west_sat.done ] || { echo "::warning::the western data is not ready: taking the last good set"; pkill -f west_sat.sh || true; }
+          [ -f west_sat.done ] || { echo "::warning::the western data is not ready: taking the last good set"; kill -- "-$(cat west_sat.pid)" || true; sleep 2; }
           cat west_sat.log
           mkdir -p data/sat/w
+          for f in west_sat/*.json; do [ ! -f "$f" ] || python3 -I -m json.tool "$f" > /dev/null 2>&1 || { echo "half written, dropped: $f"; rm -f "$f"; }; done
           if [ -f west_sat/manifest.json ]; then cp -r west_sat/. data/sat/w/; fi
           python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --sub w --out data/sat/w --cache .sat_cache/w
 

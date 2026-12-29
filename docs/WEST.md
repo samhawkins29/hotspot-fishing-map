@@ -19,7 +19,7 @@ Ports wait on purpose. Picking one starts Florida's rules and seasons, which wou
 
 The map runs from 98.5 W to 78.5 W, 23.5 N to 31.5 N, in two halves of the same size that share one column at **88.5 W**.
 
-- **Florida's half is untouched**: same files, same grids, same scores. Alabama (87.5 to 88.5 W) has always been inside it, so its forecast areas, buoys and tides are in Florida's files.
+- **Florida's half keeps its files, grids and scores.** Its water outline, depth lines, chart cuts and danger list were rebuilt from the wider download (below). Alabama (87.5 to 88.5 W) has always been inside it, so its forecast areas, buoys and tides are in Florida's files.
 - **The western half** is a mirror: `data/west/` for `data/`, and `data/sat/w/` for `data/sat/`, with its own manifest.
 - **Nothing of it is read until the map shows water west of 88.5 W** (`js/west.js`), so opening the app in Florida costs nothing extra. After that `joinWest` puts two grids side by side
   for drawing and tap cards. Scores and the trolling route never get the joined grid.
@@ -38,10 +38,23 @@ Working limits for data only, not legal boundaries.
 | What | Result |
 |---|---|
 | Fine depths against NOAA chart depths left out of the build | typically 0.5 ft off under 100 ft, 1.4 ft at 100 to 300 ft, 7.9 ft at 300 to 1,000 ft, 46 ft deeper |
-| Tapped depth deeper than NOAA's chart says it can be | 0.0% of squares |
+| Tapped depth over NOAA's chart depth number at the same spot | 0.0% of 109,769 numbers under 600 ft where a cut holds it; none of the other 104 by over 3 ft |
 | Depth lines: chart depths on the wrong side of the 30 and 60 ft lines | 2 of 384, and 0 of 256 (limit 2%) |
 | Sharp chart against NOAA's data | every buoy, danger and depth number is there |
 | The two depth grids where they meet | 95% of squares within 4.3% |
+
+## After the merge: one run by hand
+
+The guards refuse a chart that grew by over half, and this one did. So the weekly job stops until somebody runs **Update the sharp chart from NOAA** once with **accept** ticked. Until that run is
+through, the site keeps the last published chart and depths: Florida's sharp chart only, and the old danger list off Alabama. It takes a few hours.
+
+## What a second reader found (Dec 29, 2026), all fixed
+
+- **A warning could vanish.** New Orleans' forecast areas are split between the two files, and each names only its own. Joining kept one list, so a Small Craft Advisory could read as "Go" south of Grand Isle. Now the lists are put together.
+- **Up to 91 ft too deep on the banks of the Mississippi.** Where a square had no fine depth, the half-mile grid answered, with nothing holding it to the chart. Now those squares are cut too, and the build stops if any are left.
+- **Off Alabama, 88.1 to 88.5 W, 264 of 266 charted dangers were missing**, in the app before this too: the old download stopped at 88.1 W.
+- **Tide times on the weather card followed the tablet's clock.** Now they are in the station's own time, and say so when the tablet is on another.
+- An old western file could show Florida's newer date, or hide Florida's bottom temperature.
 
 ## Good to know
 

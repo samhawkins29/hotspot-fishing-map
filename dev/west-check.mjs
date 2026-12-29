@@ -5,8 +5,9 @@ import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
-import { joinWest, WEST_LINE, MAP_BOUNDS } from '../js/west.js';
+import { joinWest, askWest, withWest, WEST_LINE, MAP_BOUNDS } from '../js/west.js';
 import { joinBottom } from '../js/bottomtemp.js';
+import { tideText } from '../js/conditions.js';
 
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
@@ -19,8 +20,25 @@ const ROOT = new URL('..', import.meta.url).pathname, PICS = process.argv[2];
   ok(g.width === 5 && g.west === -88.7 && g.east === f.east && [...g.data].join() === '7,8,1,2,3,10,11,4,5,6', 'joined: the shared column is Florida\'s');
   ok(JSON.stringify(g.list) === '[7,8,1,2,3,null,11,4,5,null]' && f.data.length === 6, 'joined: lists too, and Florida\'s own grid is left alone');
   ok(joinWest(f, null) === f && joinWest(f, { ...w, height: 3 }) === f && joinWest(f, { ...w, east: -88.6 }) === f, 'no western grid, or one that does not fit: Florida alone');
-  const cold = Uint8Array.from([0b00101000]), b = joinBottom({ ...f, cold, time: 2 }, { ...w, time: 1 });
-  ok(b.time === 1 && [...Array(10).keys()].filter((i) => (b.cold[i >> 3] >> (7 - (i & 7))) & 1).join() === '4,8', 'bottom temperature: cold flags move with their cells, the older time counts');
+  const cold = Uint8Array.from([0b00101000]), now = Date.now(), b = joinBottom({ ...f, cold, time: now }, { ...w, time: now - 1 });
+  ok(b.time === now - 1 && [...Array(10).keys()].filter((i) => (b.cold[i >> 3] >> (7 - (i & 7))) & 1).join() === '4,8', 'bottom temperature: cold flags move with their cells, the older time counts');
+  ok(joinBottom({ ...f, time: now }, { ...w, time: now - 8 * 864e5 }).width === f.width, 'bottom temperature: a western file too old to show does not hide Florida\'s');
+}
+{ // one warning over water in both files (New Orleans' areas are split between them), each file naming only its own areas
+  const real = globalThis.fetch, was = { base: 0, stations: [{ id: 'a', e: [[10, 1, 1]] }] };
+  const files = { 'forecast_latest.json': { zones: [{ id: 'GMZ572' }], alerts: [{ id: 'x', zones: ['GMZ572'] }, { id: 'y', zones: ['GMZ570'] }] }, 'tides_latest.json': { base: 60, stations: [{ id: 'b', e: [[10, 1, 1]] }] }, 'outlook_latest.json': { cycle: '2026-12-28T00:00:00Z', zones: { W: 1 } } };
+  globalThis.fetch = async (u) => { const d = files[u.split('/').pop()]; return { ok: !!d, json: async () => d }; };
+  askWest(-90);
+  const j = await withWest('forecast_latest.json', { zones: [{ id: 'GMZ575' }], alerts: [{ id: 'x', zones: ['GMZ575'] }] });
+  ok(j.alerts.length === 2 && j.alerts[0].zones.join() === 'GMZ575,GMZ572' && j.zones.length === 2, 'a warning over water on both sides of the line keeps every area it covers');
+  delete files['forecast_latest.json'].alerts;
+  ok((await withWest('forecast_latest.json', { zones: [], alerts: [] })).alerts === null, 'western warnings not known: says so, never "none"');
+  ok((await withWest('tides_latest.json', was)).stations[1].e[0][0] === 70, 'western tides are moved to the start of Florida\'s file');
+  ok((await withWest('outlook_latest.json', { cycle: '2026-12-29T00:00:00Z', zones: { F: 1 } })).cycle.includes('12-28'), 'outlook: the older of the two model runs is the one shown');
+  globalThis.fetch = real;
+  const at = Date.parse('2026-12-29T18:00:00Z'), day = (h) => (Date.parse(`2026-12-29T${h}:00Z`) - at) / 60000;
+  const tide = tideText({ base: at / 60000, stations: [{ id: 'g', name: 'Galveston', lat: 29.31, lon: -94.79, e: [[day('15:00'), 0, 0], [day('22:19'), 1.4, 1], [day('23:59'), 0, 0]] }] }, 29.3, -94.8, at);
+  ok(/high 4:19/.test(tide) && (new Date().getTimezoneOffset() === 360 || /Central time/.test(tide)), `tides in the station's own time: ${tide}`);
 }
 { // the files
   const read = (p) => JSON.parse(readFileSync(join(ROOT, p)));
@@ -72,6 +90,8 @@ await Promise.all(Object.entries(sizes).map(async ([size, viewport]) => {
   ok(west().some((p) => p.endsWith('/data/west/depth.bin')) && west().some((p) => p.endsWith('/data/sat/w/manifest.json')), `${size}: looking at the Mississippi delta reads the west`);
   const depth = await page.evaluate(() => [[-90, 28.2], [-95, 28.3], [-97, 27], [-88.6, 29.2], [-88.4, 29.2], [-97, 29.8], [-81, 30.3]].map(([x, y]) => window.hotspot.depthAt(x, y)));
   ok(depth.slice(0, 5).every((d) => d > 20) && !depth[5] && depth[6] > 20, `${size}: depths off Louisiana, Texas, both sides of the line, none on land: ${depth.join(', ')}`);
+  const river = await page.evaluate(async () => { const { depthFine } = await import('/js/bathy.js'), out = []; for (const [x, y] of [[-89.5965, 29.4367], [-90.0619, 29.9545]]) { await depthFine(x, y); await new Promise((r) => setTimeout(r, 1500)); out.push((await depthFine(x, y)).ft); } return out; });
+  ok(river[0] <= 2 && river[1] <= 16, `${size}: Mississippi River banks held to the chart's 1.3 and 15.7 ft (${river.join(', ')} ft)`);
   const lines = await page.evaluate(() => window.hotspot.map.querySourceFeatures('contours').filter((f) => f.geometry.type.includes('Line')).length);
   ok(lines > 5, `${size}: depth lines there (${lines})`);
   if (PICS) {

@@ -6,6 +6,7 @@
 //   data/sat/wind_latest.json   tools/fetch_wind.py   (NOAA NDBC buoys and C-MAN stations)
 //   data/sat/tides_latest.json  tools/fetch_tides.py  (NOAA CO-OPS high/low predictions, ~15 days)
 import { lunarNoteText } from './moon.js';
+import { floridaZone } from './solunar.js';
 import { onWest, withWest } from './west.js';
 
 const NM_PER_DEG = 60;
@@ -157,13 +158,13 @@ export function tideStage(baseMin, events, now = Date.now()) {
   return { rising: prev[2] === 0, nextHigh: at(nextH), nextLow: at(nextL), prevHeight: prev[1] };
 }
 
-function fmtTime(d, now) {
-  const t = d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-  const today = new Date(now);
-  if (d.toDateString() === today.toDateString()) return t;
-  const tomorrow = new Date(+today + 86400000);
-  if (d.toDateString() === tomorrow.toDateString()) return `${t} tomorrow`;
-  return `${d.toLocaleDateString(undefined, { weekday: 'short' })} ${t}`;
+/** In the time of the tide station, not of the tablet. */
+function fmtTime(d, now, timeZone) {
+  const day = (v) => new Date(v).toLocaleDateString('en-CA', { timeZone });
+  const t = d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZone });
+  if (day(d) === day(now)) return t;
+  if (day(d) === day(+now + 86400000)) return `${t} tomorrow`;
+  return `${d.toLocaleDateString(undefined, { weekday: 'short', timeZone })} ${t}`;
 }
 
 /** Tide line text for a spot from tides_latest.json, or '' if no station is near / no data for now. */
@@ -173,8 +174,10 @@ export function tideText(data, lat, lon, now = Date.now()) {
   if (!n) return '';
   const st = tideStage(data.base, n.station.e, now);
   const next = [st.nextHigh && ['high', st.nextHigh], st.nextLow && ['low', st.nextLow]].filter(Boolean).sort((a, b) => a[1] - b[1]);
+  const tz = floridaZone(n.station.lat, n.station.lon), clock = (z) => new Date(now).toLocaleTimeString('en-US', { timeZone: z, hour: 'numeric' });
+  const zone = clock(tz) === clock() ? '' : tz === 'America/Chicago' ? ' (Central time)' : ' (Eastern time)'; // only when the tablet is on another clock
   const name = String(n.station.name).replace(/\s*\(([^)]*)\)/g, ' $1').trim(); // Mayport (Bar Pilots Dock) -> Mayport Bar Pilots Dock
-  return `Tide (${name}): ${st.rising ? 'rising' : 'falling'}${next.map(([k, d]) => `, ${k} ${fmtTime(d, now)}`).join('')}.`;
+  return `Tide (${name}): ${st.rising ? 'rising' : 'falling'}${next.map(([k, d]) => `, ${k} ${fmtTime(d, now, tz)}`).join('')}${next.length ? zone : ''}.`;
 }
 
 // ---- per-fish notes ----
