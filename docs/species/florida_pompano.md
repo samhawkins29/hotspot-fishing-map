@@ -241,7 +241,7 @@ NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, No
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: ECF 5 of about 3,190 boats, against 16 of about 1,170 closer in; KEYS 2 of about 3,440 boats, against 21 of about 4,250 closer in; SW 3 of about 3,270 boats, against 37 of about 4,020 closer in; PAN 0 of about 2,150 boats, against 16 of about 3,000 closer in; BIGBEND 2 of about 980 boats, against 62 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.8 times the usual (was 1.3).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.
 
 ## Where the data lives
 

@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Panhandle fish: yellowfin back off Destin, deep rigs on the map, better months ([#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184))
+### Panhandle fish: yellowfin back off Destin, deep rigs on the map, better months ([#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185))
 
 - **What, yellowfin:** they now show off the Panhandle in every month, over water past about 2,000 ft. The scored area reaches west to the deep rigs, nine rigs are on the map, and water beside one scores up to 10% more.
 - **What, other fish:** whiting turned around (best November to February, not summer) and off the bays. Blackfin show all year, best in October. Bigeye show October to March as uncommon. Pompano, Spanish mackerel, barracuda, mangrove and

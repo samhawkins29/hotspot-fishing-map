@@ -142,7 +142,7 @@ for _sid, _txt in {
     "lane_snapper": "Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.",
     "wahoo": "Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.",
 }.items():
-    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", 184, "open", _txt))
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", 185, "open", _txt))
 # River and bay fix, 2026-12-25: tools/salinity_2026_12/ (all 105 fish checked, reasons in its README).
 for _sid, _n in {"cobia": "none", "king_mackerel": "3", "little_tunny": "1"}.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 149, "merged", f"No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: {_n} caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water)."))
