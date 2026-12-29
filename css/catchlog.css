@@ -47,6 +47,7 @@
 .ts-where { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
 .ts-where > span { flex: 1 1 100%; }
 .ts-drop { margin-top: 12px; }
+.ts-again { margin: 10px 0 0; }
 .ts-note:empty { display: none; }
 .ts-note { font-weight: 700; padding: 8px 10px; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn-fg); }
 .ts-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }

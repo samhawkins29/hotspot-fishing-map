@@ -18,7 +18,7 @@ Move each one into its date below, with the merge time, when it merges.
   logged catches fill it in. The terms and privacy pages say the same, and everyone sees the launch note once more because the terms changed.
 - **Switched off for now:** the row and the note stay hidden until the private report server exists ([TRIP-REPORTS](docs/TRIP-REPORTS.md)).
 - **Why:** Samuel (Dec 28): "so it would be better to launch the app now to collect that data" and "let our users know that we are going to improve using their reports and AI". Catches alone can't test a score: the trips with no fish count too.
-- **Tested:** `dev/trip-server-check.mjs`, `dev/tripshare-check.mjs` on four screen sizes against the real server code, and that code in Cloudflare's own local test tool. Not tested on Cloudflare itself, a real phone or tablet, an iPhone, or on the water.
+- **Tested:** `dev/trip-server-check.mjs`, `dev/tripshare-check.mjs` on four screen sizes against the real server code, and that code in Cloudflare's own local test tool. A separate checker found 11 problems before this shipped (a delete overtaking a slow send, trips sent twice, zeros for fish nobody was after); all are fixed or written down. Not tested on Cloudflare itself, a real phone or tablet, an iPhone, or on the water.
 
 ## 2026-12-28
 

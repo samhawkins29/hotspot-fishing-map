@@ -10,6 +10,12 @@ enabled = false # keep no request logs: they would hold IP addresses
 # Web addresses allowed to send reports, separated by spaces. Change this when the app moves.
 ALLOWED_ORIGINS = "https://samhawkins29.github.io"
 
+# At most 30 messages a minute from one internet address. Cloudflare counts them; we store no address.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "7301"
+simple = { limit = 30, period = 60 }
+
 [[d1_databases]]
 binding = "DB"
 database_name = "hotspot-reports"

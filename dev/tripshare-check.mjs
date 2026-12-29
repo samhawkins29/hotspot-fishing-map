@@ -37,6 +37,7 @@ async function start(size, on, extra = {}) {
     if (!net.up) return r.abort('internetdisconnected');
     const q = r.request();
     net.calls.push({ url: q.url(), body: q.postData() });
+    if (net.hold && /trips$/.test(q.url())) await new Promise((go) => setTimeout(go, net.hold));
     const a = await worker.fetch(new Request(q.url(), { method: q.method(), headers: q.headers(), body: q.postData() ?? undefined }), env);
     return r.fulfill({ status: a.status, headers: Object.fromEntries(a.headers), body: await a.text() });
   });
@@ -50,7 +51,7 @@ async function start(size, on, extra = {}) {
 }
 const openTrip = async (page) => { await page.evaluate(() => { document.querySelector('#catch-sheet').hidden = true; document.querySelector('#btn-trip').click(); }); };
 const tap = (page, act, v) => page.locator(`#catch-sheet [data-trip="${act}"]${v == null ? '' : `[data-v="${v}"]`}`).first().click();
-const fish = async (page, id) => { const chip = page.locator(`#catch-sheet [data-trip="fish"][data-v="${id}"]`); if (await chip.count()) await chip.click(); else await page.selectOption('#ts-more', id); };
+const fish = async (page, id) => { const chip = page.locator(`#catch-sheet [data-trip="fish"][data-v="${id}"]`); if (await chip.count()) await chip.click(); else await page.selectOption('.ts-more >> nth=0', id); };
 const title = (page) => page.locator('#catch-sheet h2').innerText();
 
 // ---- no report address: nothing to see ----
@@ -105,7 +106,7 @@ for (const [name, size] of [['phone', { width: 412, height: 915 }], ['small phon
   say(rest.rules?.length === 12 && rest.places[0].fish[0].score != null && rest.places[0].depth_ft > 20, `score, depth and rules version filled in (${rest.places[0].fish[0].score}, ${rest.places[0].depth_ft} ft)`);
 
   // a second trip: trolling, two spots, picked on the map
-  await openTrip(page); await fish(page, 'wahoo'); await tap(page, 'method', 'troll');
+  await openTrip(page); say(/already sent a trip/.test(await page.locator('#catch-sheet').innerText()), 'a second trip that day: says one was sent'); await fish(page, 'wahoo'); await tap(page, 'method', 'troll');
   for (const end of ['', '1']) {
     await page.locator(`[data-trip="map"][data-end="${end}"]`).first().click();
     await page.evaluate((e) => window.hotspot.map.jumpTo({ center: [-80.3 - (e ? 0.05 : 0), 30.2], zoom: 10 }), end);
@@ -124,16 +125,40 @@ for (const [name, size] of [['phone', { width: 412, height: 915 }], ['small phon
   say(/removed from our records/.test(await page.locator('#catch-sheet').innerText()), 'delete all with no signal: says it still has to go');
   net.up = true; await page.evaluate(() => window.dispatchEvent(new Event('online'))); await page.waitForTimeout(600);
   say((await kept()).length === 0 && await page.evaluate(() => !localStorage.getItem('hotspot.trips.v1')), '...and it does');
-  await tap(page, 'stop'); const n = net.calls.length;
-  await openTrip(page);
-  say(/make the hot spots better/.test(await title(page)) && net.calls.length === n, 'stop: asks again next time, sends nothing');
 
-  // today's logged catches fill it in
-  await tap(page, 'yes'); await tap(page, 'close');
-  await page.evaluate(() => { document.querySelector('#btn-catch').click(); }); await page.waitForSelector('.cl-fish'); await page.locator('.cl-fish').first().click(); await page.waitForSelector('#cl-n');
-  await page.locator('[data-catch="done"]').click(); await page.evaluate(() => localStorage.removeItem('hotspot.trips.draft'));
+  // today's logged catches fill it in, also one logged after the form was opened
+  const log = async () => { await page.evaluate(() => { document.querySelector('#catch-sheet').hidden = true; document.querySelector('#btn-catch').click(); }); await page.waitForSelector('.cl-fish'); await page.locator('.cl-fish').first().click(); await page.waitForSelector('#cl-n'); await page.locator('[data-catch="done"]').click(); };
+  const count = () => page.locator('.ts-spot .cl-count strong').first().innerText();
+  await openTrip(page); await log(); await openTrip(page);
+  say(await count() === '1' && /✓/.test(await page.locator('.ts-where').first().innerText()), 'a logged catch fills in the fish and the spot');
+  say(await page.locator('.ts-spot [data-trip="fish"][aria-pressed="true"]').count() === 0, 'never guesses what they were after');
+  const got1 = await page.locator('.ts-spot [data-trip="fish"]').first().getAttribute('data-v');
+  await tap(page, 'fish'); await tap(page, 'method', 'bottom'); await tap(page, 'hours', 1); await tap(page, 'picked', 'own');
+  await log(); await openTrip(page);
+  say(await count() === '2', 'a catch logged later is added to a half-filled report');
+  await tap(page, 'add');
+  say(await page.locator('.ts-spot').nth(1).locator('[aria-pressed="true"][data-trip="fish"]').count() === 0 && await page.locator('.ts-spot').nth(1).locator('.cl-count').count() === 0, 'another spot has its own fish');
+  await page.locator('[data-trip="drop"][data-i="1"]').click();
+
+  // stuck downloads don't stop it from being saved; Delete while it is on its way; another tab
+  await page.evaluate(() => { const h = window.hotspot.getHotspots(); h.scoreAt = () => new Promise(() => {}); });
+  net.hold = 2500;
+  await tap(page, 'send'); await page.waitForSelector('.ts-thanks', { timeout: 15000 });
+  say(true, 'saved although the scores never came');
+  await tap(page, 'mine'); await tap(page, 'del');
+  await page.waitForFunction(() => !localStorage.getItem('hotspot.trips.v1'), null, { timeout: 15000 }); net.hold = 0; await page.waitForTimeout(300);
+  say((await kept()).length === 0, 'deleted while it was being sent: gone from the server');
+  await page.evaluate(() => { document.querySelector('#catch-sheet').hidden = true; });
+
+  await openTrip(page); await tap(page, 'fish', got1); await tap(page, 'method', 'bottom'); await tap(page, 'hours', 1); await tap(page, 'picked', 'own'); await tap(page, 'send');
+  await page.waitForFunction(() => /Sent/.test(document.querySelector('#catch-sheet h2').innerText), null, { timeout: 15000 });
   await openTrip(page);
-  say(await page.locator('.ts-spot .cl-count strong').first().innerText() === '1' && /✓/.test(await page.locator('.ts-where').first().innerText()), 'a logged catch fills in the fish and the spot');
+  say(await page.locator('.ts-spot .cl-count').count() === 0, 'catches already sent are not filled in again');
+  await tap(page, 'mine'); await tap(page, 'stop'); await page.waitForTimeout(200); const n = net.calls.length;
+  await openTrip(page);
+  say(/make the hot spots better/.test(await title(page)) && net.calls.length === n, 'stop: asks again next time, sends nothing'); await shot('10-ask-again');
+  await tap(page, 'mine'); await tap(page, 'del'); await page.waitForTimeout(500);
+  say((await kept()).length === 0, 'after Stop, sent trips can still be deleted without a new yes');
   say(!errors.length, `no page errors ${errors}`);
   await ctx.close();
 }

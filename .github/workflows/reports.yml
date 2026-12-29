@@ -15,8 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       WRANGLER_SEND_METRICS: "false"
     defaults:
       run:
@@ -29,6 +27,9 @@ jobs:
       - run: node ../../dev/trip-server-check.mjs
       - run: npm install --no-save --prefix "$RUNNER_TEMP/w" wrangler@4.177.0
       - name: Find the database, or make it
+        env: # only the steps that talk to Cloudflare see the token
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           w="$RUNNER_TEMP/w/node_modules/.bin/wrangler"
           find_db() { "$w" d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));process.stdout.write(l.find((d)=>d.name==="hotspot-reports")?.uuid||"")'; }
@@ -39,6 +40,8 @@ jobs:
           "$w" d1 execute hotspot-reports --remote --yes --file schema.sql
       - name: Publish the server and set the read key
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           READ_KEY: ${{ secrets.REPORTS_READ_KEY }}
         run: |
           test "${#READ_KEY}" -ge 24 || { echo "::error::REPORTS_READ_KEY is missing or shorter than 24 characters"; exit 1; }

@@ -1852,15 +1852,14 @@ function initCatchLogUI() {
     getSpecies: () => (hotspots?.species || []).filter((s) => !s.infoOnly).map((s) => ({ id: s.id, name: s.common_name })).sort((a, b) => a.name.localeCompare(b.name)),
     getPicked: () => (hotspots?.item.on ? [...hotspots.selected] : []),
     getSuggested: (lon, lat) => (hotspots?.suggestedSpecies(lon, lat) || []).map((s) => s.id),
-    satLoaded: () => !!sat,
     placeInfo: async (lon, lat) => {
       const inside = await inshore?.isInshore(lon, lat).catch(() => false);
       return { inshore: !!inside, depth_ft: (await depthAndSource(lon, lat)).depth_ft ?? null };
     },
     scorePlace: async (lon, lat, ids, month) => {
-      if (!ids.length || !hotspots) return {};
+      if (!ids.length || !hotspots) return { scores: {}, sat: false };
       const r = await hotspots.scoreAt(lon, lat, ids, month);
-      return Object.fromEntries(ids.map((id) => [id, r.closed?.ids?.includes(id) ? 'closed' : r.scores.find((x) => x.id === id)?.score ?? null]));
+      return { sat: Number.isFinite(r.env?.sstF), scores: Object.fromEntries(ids.map((id) => [id, r.closed?.ids?.includes(id) ? 'closed' : r.scores.find((x) => x.id === id)?.score ?? null])) };
     },
   });
   if (trips) {

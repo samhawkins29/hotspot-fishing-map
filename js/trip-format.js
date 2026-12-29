@@ -15,6 +15,8 @@ const num = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) && v >= 
 const pick = (v, list) => (list.includes(v) ? v : null);
 const word = (v, re = /^[a-z0-9_]{1,40}$/) => (typeof v === 'string' && re.test(v) ? v : null);
 const inFlorida = (lat, lon) => typeof lat === 'number' && typeof lon === 'number' && lat >= 23 && lat <= 32 && lon >= -89 && lon <= -77;
+/** Depth to the nearest 5 ft, 10 past 100 ft, 50 past 300: an exact depth would help undo the rounded spot. */
+const roundDepth = (ft) => { const v = num(ft, 0, 12000), by = v > 300 ? 50 : v > 100 ? 10 : 5; return v === null ? null : Math.round(v / by) * by; };
 export const snap = (v, grid) => Math.round(Math.round(v / grid) * grid * 1000) / 1000;
 
 function cleanFish(f) {
@@ -29,7 +31,7 @@ function cleanPlace(p) {
   const end = inFlorida(p.lat2, p.lon2);
   return {
     lat: snap(p.lat, grid), lon: snap(p.lon, grid), lat2: end ? snap(p.lat2, grid) : null, lon2: end ? snap(p.lon2, grid) : null,
-    grid, hours, picked, method: pick(p.method, METHODS), depth_ft: num(p.depth_ft, 0, 12000), fish,
+    grid, hours, picked, method: pick(p.method, METHODS), depth_ft: roundDepth(p.depth_ft), fish,
   };
 }
 /** The cleaned report, or null when it can't be used. */

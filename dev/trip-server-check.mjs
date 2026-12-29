@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import worker from '../server/reports/worker.js';
 import { cleanTrip, GRID, TRIP_SCHEMA } from '../js/trip-format.js';
-import { spotsFromCatches } from '../js/tripshare.js';
+import { addCatches } from '../js/tripshare.js';
 import { REPORTS_URL } from '../js/reports-url.js';
 import { makeEnv } from './d1-stand-in.mjs';
 
@@ -33,9 +33,15 @@ for (const bad of [null, {}, trip(1, { id: 'x' }), trip(1, { date: '2020-01-01' 
   assert.equal(cleanTrip(bad), null);
 
 // ---- catches fill in the report ----
-const at = (lat, lon, species_id, count = 1, day = today) => ({ lat, lon, species_id, count, time_local: `${day} 09:00` });
-const s = spotsFromCatches([at(30.3, -80.9, 'gag', 2), at(30.301, -80.9, 'gag'), at(30.4, -80.9, 'other:bob_spot'), at(30.3, -80.9, 'gag', 1, '2026-01-01')], today);
+let made = 0;
+const fresh = () => ({ date: today, catches: [], spots: [{ lat: null, lon: null, caught: {}, fish: [] }] });
+const at = (lat, lon, species_id, count = 1, day = today) => ({ id: `c${++made}`, lat, lon, species_id, count, time_local: `${day} 09:00` });
+const logged = [at(30.3, -80.9, 'gag', 2), at(30.301, -80.9, 'gag'), at(30.4, -80.9, 'other:bob_spot'), at(30.3, -80.9, 'gag', 1, '2026-01-01')], d = addCatches(fresh(), logged), s = d.spots;
 assert.equal(s.length, 2); assert.equal(s[0].caught.gag, 3); assert.deepEqual(s[1].caught, { other: 1 }, 'typed fish names are not sent');
+addCatches(d, [...logged, at(30.3, -80.9, 'gag')]);
+assert.equal(s[0].caught.gag, 4, 'a later catch is added, the earlier ones are not counted again');
+assert.deepEqual(addCatches(fresh(), logged, new Set(d.catches)).spots[0].caught, {}, 'catches in a sent report are not used twice');
+assert.equal(cleanTrip(trip()).places[0].depth_ft, 120, 'depth is rounded');
 
 // ---- the server ----
 const env = makeEnv(), ORIGIN = 'https://app.example';
@@ -68,6 +74,12 @@ assert.equal((await call('/v1/delete', { key: A, id: id(3) })).body.deleted, 1);
 assert.equal((await call('/v1/delete', { key: A })).body.deleted, 19);
 all = await read();
 assert.deepEqual(all.body.trips.map((t) => t.id), [id(30)]);
+
+assert.equal((await call('/v1/trips', { key: A, trip: trip(3) })).code, 410, 'a late copy of a deleted report is refused');
+assert.equal((await call('/v1/delete', { key: A, id: id(40) })).body.deleted, 0);
+assert.equal((await call('/v1/trips', { key: A, trip: trip(40) })).code, 410, '...also when the delete came first');
+assert.equal((await call('/v1/trips', { key: B, trip: trip(40) })).code, 200, 'nobody can block another phone\'s report');
+env.LIMIT = { limit: async () => ({ success: false }) }; assert.equal((await call('/v1/trips', { key: B, trip: trip(41) })).code, 429, 'too fast'); delete env.LIMIT;
 
 // ---- the app says what is true ----
 const file = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');

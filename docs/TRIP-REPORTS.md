@@ -22,19 +22,19 @@ The list is `js/trip-format.js`. The server rebuilds every report from the same 
 | Field | Meaning |
 |---|---|
 | `id`, `date` | Random id, the day fished |
-| `rules`, `sat` | Which `data/hotspot-rules.json` gave the scores (first 12 characters of its SHA-256), and if water data was loaded |
+| `rules`, `sat` | Which `data/hotspot-rules.json` gave the scores (first 12 characters of its SHA-256), and if a score had water temperature. It can be an older saved image: its age is not known |
 | `consent` | Which version of the ask they said yes to |
 | `places[]` | One per spot, up to 8 |
 | `lat`, `lon`, `lat2`, `lon2` | Rounded spot; when trolling, where lines went out and came in |
 | `grid` | The rounding step in degrees: 0.002 in bays and rivers (about 1/8 nm), 0.004 in open water (1/4 nm), 0.008 trolling (1/2 nm) |
 | `hours` | Low end of the choice: 0.5 (under 1), 1, 2, 4, 6 |
 | `picked` | `app` (a hot spot), `own`, `other`. Needed because people fish where the map says |
-| `method`, `depth_ft` | How they fished; depth at the exact spot |
+| `method`, `depth_ft` | How they fished; depth at the spot, rounded to 5 ft (10 past 100 ft, 50 past 300), because an exact depth helps undo the rounded spot |
 | `fish[]` | `id`, `target` (they were after it), `caught` (0 is a real zero), `score` (0 to 100, `closed`, or null when unknown), read at the exact spot |
 
 Left out on purpose: name, notes, mark names, typed-in fish names, the nearest reef and its distance (they would undo the rounding), water temperature, kept or released.
 
-**A zero counts only for a fish they were after.** Other fish in the list were caught without being the target.
+**A zero counts only for a fish they were after.** Other fish in the list were caught without being the target. The app never picks the target for them, and every spot has its own fish and method, so trout in the bay and snapper offshore don't give each other false zeros.
 
 ## Reading them
 
@@ -42,15 +42,17 @@ Left out on purpose: name, notes, mark names, typed-in fish names, the nearest r
   blank trip that goes with them. For wahoo, where about 7 trips in 100 catch one, that is 500 to 1,000 trips. If people only fish our top spots it takes about 3 times as many.
 - `sender` in the export is the same for all reports from one phone. No single phone should be most of the data.
 - A date two days back is scored with today's water, so don't use `score` from those to judge water temperature.
+- Inshore scores use the tide when they tapped Send, not when they fished (redfish can differ by up to 15%). A trolling score is read where lines went out.
 - Anyone can type anything. Look for impossible reports before using them.
 
 ## The server (`server/reports/`)
 
-A Cloudflare Worker with a D1 database, chosen Dec 28 with the "prepare to sell" work, which plans to use the same account. The free plan covers it: 100,000 requests and 100,000 rows written a day, 5 GB
+A Cloudflare Worker with a D1 database, chosen Dec 28 with the "prepare to sell" work, which plans to use the same account. The free plan covers it: 100,000 requests and 100,000 rows written a day, 500 MB a database, 5 GB in all
 ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)); over the limit it returns errors, and the app keeps the report and tries again. Supabase's free plan
 [pauses after a quiet week](https://supabase.com/docs/guides/platform/free-project-pausing).
 
-- One phone can send 20 reports a day, all phones 3,000. Only `ALLOWED_ORIGINS` may send (that stops other websites, not a determined person).
+- One phone can send 20 reports a day, all phones 3,000, and one internet address 30 messages a minute. Someone with many addresses could still use up a day; real reports then wait on the phones. Only `ALLOWED_ORIGINS` may send (that stops other websites, not a determined person).
+- A deleted report leaves its two random codes in the `gone` table for 30 days, so a late copy on a weak signal is refused.
 - It stores no IP address and request logs are off. A deleted report can stay in Cloudflare's own backups for [7 days on the free plan, 30 on the paid one](https://developers.cloudflare.com/d1/reference/time-travel/).
 - **When the app moves to a new address:** change `ALLOWED_ORIGINS` in `server/reports/wrangler.toml` and run the job again. Reports waiting on a phone, and the code that deletes sent ones, stay with the old address (`hotspot.trips.*` in local
   storage), so a move-my-data page must carry them.

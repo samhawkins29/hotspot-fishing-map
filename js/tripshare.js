@@ -3,14 +3,14 @@
 // cleaned report (js/trip-format.js) is kept or sent: no name, spots rounded on the phone.
 // With no signal a report waits here and goes out later. Format, server and setup: docs/TRIP-REPORTS.md
 //
-// const trips = initTripShare(map, { sheet, url, getMyPosition, getCatches, getSpecies, getSuggested, scorePlace, placeInfo, satLoaded })
+// const trips = initTripShare(map, { sheet, url, getMyPosition, getCatches, getSpecies, getPicked, getSuggested, scorePlace, placeInfo })
 //   sheet: the Fish on! sheet (js/catchlog.js); url: '' = the whole thing stays off
-//   scorePlace(lon, lat, ids) -> Promise<{ id: score | 'closed' | null }>, placeInfo(lon, lat) -> Promise<{ depth_ft, inshore }>
+//   scorePlace(lon, lat, ids) -> Promise<{ scores: { id: score | 'closed' | null }, sat: was water temperature loaded }>, placeInfo(lon, lat) -> Promise<{ depth_ft, inshore }>
 import { TRIP_SCHEMA, CONSENT, HOURS, GRID, MAX_PLACES, MAX_FISH, cleanTrip } from './trip-format.js';
 import { distanceNM, formatLatLon } from './geo.js';
 
 const YES_KEY = 'hotspot.trips.consent', KEY_KEY = 'hotspot.trips.key', BOX_KEY = 'hotspot.trips.v1', DRAFT_KEY = 'hotspot.trips.draft';
-const SAME_SPOT_NM = 0.5, GPS_FRESH_MS = 120000, SEND_WAIT_MS = 20000;
+const SAME_SPOT_NM = 0.5, GPS_FRESH_MS = 120000, SEND_WAIT_MS = 20000, READ_WAIT_MS = 6000;
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const load = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -22,18 +22,22 @@ const HOW = { troll: 'Trolling', bottom: 'Bottom', cast: 'Casting', live_bait: '
 const WHY = { app: 'Hot spot on this map', own: 'My own spot', other: 'Other' };
 const LONG = { 0.5: 'Under 1 hr', 1: '1 hr', 2: '2-3 hrs', 4: '4-5 hrs', 6: '6+ hrs' };
 
-/** Today's logged catches, grouped into the spots they came from. */
-export function spotsFromCatches(catches, date) {
-  const out = [];
-  for (const c of catches.filter((r) => r.time_local?.slice(0, 10) === date)) {
-    let s = out.find((x) => distanceNM(x, c) < SAME_SPOT_NM);
-    if (!s) { if (out.length >= MAX_PLACES) continue; s = newSpot(); s.lon = c.lon; s.lat = c.lat; out.push(s); }
+/** Adds the day's logged catches that no report has used yet to the draft's spots, grouped by where they came from. */
+export function addCatches(draft, catches, used = new Set()) {
+  for (const c of catches) {
+    if (c.time_local?.slice(0, 10) !== draft.date || used.has(c.id) || draft.catches.includes(c.id)) continue;
+    let s = draft.spots.find((x) => x.lat != null && distanceNM(x, c) < SAME_SPOT_NM) || draft.spots.find((x) => x.lat == null && !Object.keys(x.caught).length);
+    if (!s) { if (draft.spots.length >= MAX_PLACES) continue; s = newSpot(); draft.spots.push(s); }
+    if (s.lat == null) { s.lon = c.lon; s.lat = c.lat; }
     const id = String(c.species_id).startsWith('other:') ? 'other' : c.species_id;
     s.caught[id] = (s.caught[id] || 0) + (c.count || 1);
+    draft.catches.push(c.id);
   }
-  return out;
+  return draft;
 }
-const newSpot = () => ({ lat: null, lon: null, lat2: null, lon2: null, hours: null, picked: null, caught: {} });
+const newSpot = () => ({ lat: null, lon: null, lat2: null, lon2: null, fish: [], method: null, hours: null, picked: null, caught: {} });
+/** p, or null when it takes too long: a stuck download must not keep a report from being saved. */
+const within = (p, ms) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((done) => setTimeout(() => done(null), ms))]);
 
 export function initTripShare(map, opts) {
   const { sheet, url } = opts;
@@ -41,7 +45,8 @@ export function initTripShare(map, opts) {
   const names = () => new Map(opts.getSpecies().map((s) => [s.id, s.name]));
   const nameOf = (id) => (id === 'other' ? 'Other fish' : names().get(id) || id);
   const agreed = () => load(YES_KEY)?.v === CONSENT;
-  const box = () => load(BOX_KEY) || []; // [{ trip, state: 'waiting' | 'sent' | 'deleting' | 'refused' }]
+  const box = () => load(BOX_KEY) || []; // [{ trip, state: 'waiting' | 'sent' | 'deleting' | 'refused', catches: [ids of the logged catches in it, never sent] }]
+  const kept = () => box().filter((x) => x.state !== 'deleting');
   const listeners = [];
   let draft = null, busy = false, note = '';
 
@@ -67,6 +72,7 @@ export function initTripShare(map, opts) {
       </ul>
       <button class="wide-btn cl-done" data-trip="yes">Yes, I'll share my trips</button>
       <button class="wide-btn" data-trip="close">No thanks</button>
+      ${kept().length ? `<button class="wide-btn" data-trip="mine">Trips I sent before (${kept().length})</button>` : ''}
       <p class="small muted">For ages 18 and up. <a href="privacy.html#trips" target="_blank" rel="noopener">Privacy details</a></p>`);
   }
   function agree() {
@@ -77,21 +83,27 @@ export function initTripShare(map, opts) {
   }
 
   // ---- the report ----
-  function startDraft(date = daysAgo(0)) {
-    const spots = spotsFromCatches(opts.getCatches(), date);
-    const caught = new Set(spots.flatMap((s) => Object.keys(s.caught)).filter((id) => id !== 'other'));
-    return { date, fish: opts.getPicked().filter((id) => caught.has(id) || !caught.size).slice(0, 3), method: null, spots: spots.length ? spots : [newSpot()] };
-  }
+  const used = () => new Set(kept().flatMap((x) => x.catches || []));
+  const startDraft = (date = daysAgo(0)) => addCatches({ date, edited: false, catches: [], spots: [newSpot()] }, opts.getCatches(), used());
   const chips = (act, list, on, extra = '') => list.map(([v, t]) => `<button class="ts-chip" data-trip="${act}" data-v="${esc(v)}" ${extra} aria-pressed="${on(v)}">${esc(t)}</button>`).join('');
   const whereText = (s, end) => { const la = end ? s.lat2 : s.lat, lo = end ? s.lon2 : s.lon; return la == null ? '' : formatLatLon(la, lo); };
 
   function spotHTML(s, i) {
-    const many = draft.spots.length > 1, troll = draft.method === 'troll';
-    const ids = [...new Set([...draft.fish, ...Object.keys(s.caught)])];
+    const many = draft.spots.length > 1, troll = s.method === 'troll';
+    const ids = [...new Set([...s.fish, ...Object.keys(s.caught)])];
     const where = (end) => `<div class="ts-where"><span>${troll ? `<b>${end ? 'Lines in' : 'Lines out'}:</b> ` : ''}${whereText(s, end) ? `✓ ${esc(whereText(s, end))}` : '<span class="muted">Not set</span>'}</span>
         <button class="cl-small" data-trip="gps" data-i="${i}" data-end="${end ? 1 : ''}">I'm here now</button>
         <button class="cl-small" data-trip="map" data-i="${i}" data-end="${end ? 1 : ''}">Pick on map</button></div>`;
-    return `<fieldset class="ts-spot"><legend>${many ? `Spot ${i + 1}` : 'Where you fished'}</legend>
+    // no fish is picked for them: a zero only means something for a fish they say they were after, at this spot
+    const c = map.getCenter(), mine = `data-i="${i}"`;
+    const near = [...new Set([...s.fish, ...Object.keys(s.caught), ...draft.spots.flatMap((x) => x.fish), ...opts.getPicked(), ...opts.getSuggested(s.lon ?? c.lng, s.lat ?? c.lat)])].filter((id) => id !== 'other').slice(0, Math.max(6, s.fish.length));
+    const rest = opts.getSpecies().filter((x) => !near.includes(x.id));
+    return `<fieldset class="ts-spot"><legend>${many ? `Spot ${i + 1}` : 'Your spot'}</legend>
+      <p class="ts-q">What were you after${many ? ' here' : ''}?</p>
+      <div class="ts-chips">${chips('fish', near.map((id) => [id, nameOf(id)]), (v) => s.fish.includes(v), mine)}
+        <select class="ts-chip ts-more" ${mine} aria-label="Another fish"><option value="">Another fish…</option>${rest.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select></div>
+      <p class="ts-q">How did you fish?</p><div class="ts-chips">${chips('method', Object.entries(HOW), (v) => v === s.method, mine)}</div>
+      <p class="ts-q">Where?</p>
       ${where(false)}${troll ? where(true) : ''}
       ${ids.map((id) => `<div class="cl-row cl-count"><span>${esc(nameOf(id))}</span>
         <button class="cl-step" data-trip="less" data-i="${i}" data-v="${esc(id)}" aria-label="One less ${esc(nameOf(id))}">−</button><strong>${s.caught[id] || 0}</strong>
@@ -102,53 +114,47 @@ export function initTripShare(map, opts) {
       ${many ? `<button class="cl-small ts-drop" data-trip="drop" data-i="${i}">Remove this spot</button>` : ''}</fieldset>`;
   }
   function missing() {
-    if (!draft.fish.length) return 'Pick the fish you were after.';
-    if (!draft.method) return 'Pick how you fished.';
     for (const [i, s] of draft.spots.entries()) {
       const at = draft.spots.length > 1 ? ` for spot ${i + 1}` : '';
+      if (!s.fish.length) return `Pick the fish you were after${at}.`;
+      if (!s.method) return `Pick how you fished${at}.`;
       if (s.lat == null) return `Set where you fished${at}.`;
-      if (draft.method === 'troll' && s.lat2 == null) return `Set where you brought the lines in${at}.`;
+      if (s.method === 'troll' && s.lat2 == null) return `Set where you brought the lines in${at}.`;
       if (!s.hours) return `Pick how long${at}.`;
       if (!s.picked) return `Pick why you fished there${at}.`;
     }
     return '';
   }
   function formView(keep) {
-    draft ||= load(DRAFT_KEY) || startDraft();
-    store(DRAFT_KEY, draft);
-    const c = map.getCenter(), s0 = draft.spots[0];
-    const near = [...new Set([...draft.fish, ...opts.getPicked(), ...opts.getSuggested(s0.lon ?? c.lng, s0.lat ?? c.lat)])].slice(0, Math.max(6, draft.fish.length));
-    const rest = opts.getSpecies().filter((s) => !near.includes(s.id));
-    const n = box().filter((x) => x.state !== 'deleting').length;
+    draft ||= startDraft();
+    if (draft.edited) store(DRAFT_KEY, draft);
+    const again = kept().some((x) => x.trip.date === draft.date);
     show(`${head('How was the trip?')}
       <div class="ts-chips">${chips('date', [[daysAgo(0), 'Today'], [daysAgo(1), 'Yesterday'], [daysAgo(2), '2 days ago']], (v) => v === draft.date)}</div>
-      <p class="ts-q">What were you after?</p>
-      <div class="ts-chips">${chips('fish', near.map((id) => [id, nameOf(id)]), (v) => draft.fish.includes(v))}
-        <select class="ts-chip" id="ts-more" aria-label="Another fish"><option value="">Another fish…</option>${rest.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select></div>
-      <p class="ts-q">How did you fish?</p><div class="ts-chips">${chips('method', Object.entries(HOW), (v) => v === draft.method)}</div>
+      ${again ? '<p class="ts-again">You already sent a trip for this day. Send another only for a different trip.</p>' : ''}
       ${draft.spots.map(spotHTML).join('')}
       ${draft.spots.length < MAX_PLACES ? '<button class="wide-btn" data-trip="add">+ Another spot</button>' : ''}
       <p class="ts-note" role="status">${esc(note)}</p>
       <button class="wide-btn cl-done" data-trip="send">Send</button>
-      <div class="cl-row"><button class="cl-small" data-trip="peek">See exactly what is sent</button><button class="cl-small" data-trip="mine">Sent trips (${n})</button></div>`, keep);
+      <div class="cl-row"><button class="cl-small" data-trip="peek">See exactly what is sent</button><button class="cl-small" data-trip="mine">Sent trips (${kept().length})</button></div>`, keep);
     note = '';
   }
 
   /** The report as it will be sent: rounded and cleaned. Scores and depth are read at the exact spot first, on the phone. */
   async function build() {
-    const places = [];
-    for (const s of draft.spots) {
-      const ids = [...new Set([...draft.fish, ...Object.keys(s.caught).filter((id) => s.caught[id] > 0)])].slice(0, MAX_FISH);
-      const info = await opts.placeInfo(s.lon, s.lat).catch(() => ({}));
-      const scores = await opts.scorePlace(s.lon, s.lat, ids.filter((id) => id !== 'other'), Number(draft.date.slice(5, 7))).catch(() => ({}));
-      const troll = draft.method === 'troll';
-      places.push({
-        lat: s.lat, lon: s.lon, lat2: troll ? s.lat2 : null, lon2: troll ? s.lon2 : null, grid: troll ? GRID.troll : info.inshore ? GRID.inshore : GRID.open,
-        hours: s.hours, picked: s.picked, method: draft.method, depth_ft: info.depth_ft ?? null,
-        fish: ids.map((id) => ({ id, target: draft.fish.includes(id), caught: s.caught[id] || 0, score: scores[id] ?? null })),
-      });
-    }
-    return cleanTrip({ schema: TRIP_SCHEMA, id: draft.id ||= crypto.randomUUID(), date: draft.date, rules: await rulesHash(), sat: !!opts.satLoaded(), consent: CONSENT, places });
+    const d = draft;
+    let sat = false;
+    const places = await Promise.all(d.spots.map(async (s) => {
+      const ids = [...new Set([...s.fish, ...Object.keys(s.caught).filter((id) => s.caught[id] > 0)])].slice(0, MAX_FISH), troll = s.method === 'troll';
+      const [info, read] = await Promise.all([within(opts.placeInfo(s.lon, s.lat), READ_WAIT_MS), within(opts.scorePlace(s.lon, s.lat, ids.filter((id) => id !== 'other'), Number(d.date.slice(5, 7))), READ_WAIT_MS)]);
+      if (read?.sat) sat = true;
+      return {
+        lat: s.lat, lon: s.lon, lat2: troll ? s.lat2 : null, lon2: troll ? s.lon2 : null, grid: troll ? GRID.troll : info?.inshore ? GRID.inshore : GRID.open,
+        hours: s.hours, picked: s.picked, method: s.method, depth_ft: info?.depth_ft ?? null,
+        fish: ids.map((id) => ({ id, target: s.fish.includes(id), caught: s.caught[id] || 0, score: read?.scores[id] ?? null })),
+      };
+    }));
+    return cleanTrip({ schema: TRIP_SCHEMA, id: d.id ||= crypto.randomUUID(), date: d.date, rules: await within(rulesHash(), READ_WAIT_MS), sat, consent: CONSENT, places });
   }
   let hash = null;
   async function rulesHash() {
@@ -165,13 +171,14 @@ export function initTripShare(map, opts) {
     busy = true;
     sheet.querySelector('[data-trip="send"]').textContent = 'Saving…';
     try {
-      const trip = await build();
+      const from = draft.catches, trip = await build();
       if (!trip) { note = 'That spot is outside Florida waters, so it can\'t be used.'; formView(true); return; }
-      if (!saveBox([...box(), { trip, state: 'waiting' }])) { note = 'This phone is out of storage, so the report was not saved.'; formView(true); return; }
+      if (!saveBox([...box().filter((x) => x.trip.id !== trip.id), { trip, state: 'waiting', catches: from }])) { note = 'This phone is out of storage, so the report was not saved.'; formView(true); return; }
       draft = null; store(DRAFT_KEY, null);
-      thanksView(trip.id);
+      const shown = !sheet.hidden; // closed while it was saving: leave it closed
+      if (shown) thanksView(trip.id);
       await flush();
-      if (sheet.querySelector('.ts-thanks')) thanksView(trip.id);
+      if (!sheet.hidden && sheet.querySelector('.ts-thanks')) thanksView(trip.id);
     } finally { busy = false; }
   }
   function thanksView(id) {
@@ -184,9 +191,9 @@ export function initTripShare(map, opts) {
 
   const lineOf = (p) => p.fish.filter((f) => f.target || f.caught).map((f) => `${nameOf(f.id)} ${f.caught}`).join(', ');
   function mineView() {
-    const rows = box().filter((x) => x.state !== 'deleting').reverse(), gone = box().some((x) => x.state === 'deleting');
+    const rows = kept().reverse(), gone = box().some((x) => x.state === 'deleting');
     const said = { waiting: 'Waiting for signal', sent: 'Sent', refused: 'Not accepted, only on this phone' };
-    show(`${head('Sent trips')}
+    show(`${head('Sent trips')}<div class="ts-mine"></div>
       ${rows.length ? `<ul class="cl-list">${rows.map(({ trip, state }) => `<li class="ts-row"><span><b>${esc(new Date(`${trip.date}T12:00`).toLocaleDateString([], { month: 'short', day: 'numeric' }))}</b> · ${esc(said[state])}<br><span class="small">${esc(trip.places.map(lineOf).join(' · '))}</span></span>
         <button class="cl-small" data-trip="del" data-v="${esc(trip.id)}">Delete</button></li>`).join('')}</ul>` : '<p class="muted">No trips sent from this phone.</p>'}
       ${gone ? '<p class="small" role="status">Deleted trips are removed from our records the next time you have signal.</p>' : ''}
@@ -208,30 +215,37 @@ export function initTripShare(map, opts) {
     const r = await fetch(url + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: load(KEY_KEY), ...body }), credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(SEND_WAIT_MS) });
     return r.status;
   }
-  let going = null;
-  /** Send what waits. Safe to call often: the server keeps one copy of each report. */
+  const next = (done) => { // deletes first, so nothing can hold them up
+    const b = box().filter((x) => !done.has(x.trip.id + x.state));
+    return b.find((x) => x.state === 'deleting') || (agreed() ? b.find((x) => x.state === 'waiting') : null);
+  };
+  async function sendWaiting() {
+    const done = new Set();
+    for (let x = next(done); x; x = next(done)) { // read again each time: Stop, Delete or another tab may have changed it
+      const { trip, state } = x;
+      done.add(trip.id + state);
+      let code;
+      try { code = await post(state === 'waiting' ? '/v1/trips' : '/v1/delete', state === 'waiting' ? { trip } : { id: trip.id }); } catch { return; } // no signal: next time
+      if (state === 'deleting') { if (code === 200) saveBox(box().filter((y) => y.trip.id !== trip.id)); else return; continue; }
+      const to = code === 200 ? 'sent' : [409, 410, 422].includes(code) ? 'refused' : null;
+      if (!to) return; // busy, or too many today: next time
+      saveBox(box().map((y) => (y.trip.id === trip.id && y.state === 'waiting' ? { ...y, state: to } : y))); // deleted while it was on its way: the delete goes next
+    }
+  }
+  let going = null, more = false;
+  /** Send what waits, in one tab at a time. Safe to call often: the server keeps one copy of each report. */
   function flush() {
-    going ||= (async () => {
-      for (const { trip, state } of box()) {
-        if (state !== 'waiting' && state !== 'deleting') continue;
-        if (state === 'waiting' && !agreed()) continue;
-        let code;
-        try { code = await post(state === 'waiting' ? '/v1/trips' : '/v1/delete', state === 'waiting' ? { trip } : { id: trip.id }); } catch { break; } // no signal: next time
-        const b = box(), x = b.find((y) => y.trip.id === trip.id);
-        if (!x) continue;
-        if (state === 'deleting') { if (code === 200) saveBox(b.filter((y) => y !== x)); continue; }
-        if (x.state !== 'waiting') continue; // deleted while it was on its way: the delete goes next time
-        if (code === 200) x.state = 'sent'; else if (code === 409 || code === 422) x.state = 'refused'; else break; // busy or too many today
-        saveBox(b);
-      }
-    })().finally(() => { going = null; });
+    if (going) { more = true; return going; }
+    going = (async () => { do { more = false; await (navigator.locks ? navigator.locks.request('hotspot-trips', sendWaiting) : sendWaiting()); } while (more); })().finally(() => { going = null; });
     return going;
   }
+  const refreshMine = () => { if (!sheet.hidden && sheet.querySelector('.ts-mine')) mineView(); };
   function drop(all, id) {
     // a waiting report may already have reached us on a weak signal, so it is deleted there too
-    saveBox(box().map((x) => (all || x.trip.id === id ? { ...x, state: 'deleting' } : x)));
+    const ok = saveBox(box().map((x) => (all || x.trip.id === id ? { trip: { id: x.trip.id }, state: 'deleting' } : x)));
     mineView();
-    Promise.resolve(going).then(flush).then(() => { if (!sheet.hidden && sheet.querySelector('[data-trip="del"], [data-trip="stop"]')) mineView(); });
+    if (!ok) sheet.insertAdjacentHTML('beforeend', '<p class="ts-note" role="alert">This phone is out of storage, so that did not work. Free some space and try again.</p>');
+    flush().then(refreshMine);
   }
   window.addEventListener('online', () => flush());
   if (box().some((x) => x.state === 'waiting' || x.state === 'deleting')) setTimeout(flush, 8000); // after the map has had the signal
@@ -245,7 +259,7 @@ export function initTripShare(map, opts) {
     if (at) setSpot(i, end, at.lon, at.lat); else note = 'No GPS fix. Pick it on the map instead.';
     if (!sheet.hidden) formView(true);
   }
-  function setSpot(i, end, lon, lat) { const s = draft.spots[i]; if (end) { s.lon2 = lon; s.lat2 = lat; } else { s.lon = lon; s.lat = lat; } }
+  function setSpot(i, end, lon, lat) { const s = draft.spots[i]; draft.edited = true; if (end) { s.lon2 = lon; s.lat2 = lat; } else { s.lon = lon; s.lat = lat; } }
   function pickOnMap(i, end) {
     sheet.hidden = true;
     document.querySelector('.ts-pick')?.remove();
@@ -265,8 +279,8 @@ export function initTripShare(map, opts) {
   }
 
   sheet.addEventListener('change', (e) => {
-    if (e.target.id !== 'ts-more' || !e.target.value) return;
-    draft.fish.push(e.target.value); formView(true);
+    if (!e.target.classList.contains('ts-more') || !e.target.value || !draft) return;
+    draft.spots[Number(e.target.dataset.i)].fish.push(e.target.value); draft.edited = true; formView(true);
   });
   sheet.addEventListener('click', (e) => {
     const b = e.target.closest('[data-trip]');
@@ -283,21 +297,25 @@ export function initTripShare(map, opts) {
     else if (act === 'delall') { if (b.dataset.sure) drop(true); else { b.dataset.sure = '1'; b.textContent = 'Tap again to delete them all'; } }
     else if (act === 'stop') {
       store(YES_KEY, null);
-      saveBox(box().map((x) => (x.state === 'waiting' ? { ...x, state: 'deleting' } : x))); // not sent yet: never will be
+      saveBox(box().map((x) => (x.state === 'waiting' ? { trip: { id: x.trip.id }, state: 'deleting' } : x))); // not sent yet: never will be
       draft = null; store(DRAFT_KEY, null);
-      mineView(); flush();
+      mineView(); flush().then(refreshMine);
     } else if (!draft) return;
     else {
       if (act === 'gps') { b.textContent = 'Finding you…'; useGps(i, !!b.dataset.end); return; }
       if (act === 'map') { pickOnMap(i, !!b.dataset.end); return; }
-      if (act === 'date') { const keep = draft.fish, how = draft.method; draft = startDraft(v); if (keep.length) draft.fish = keep; draft.method = how; }
-      if (act === 'fish') draft.fish = draft.fish.includes(v) ? draft.fish.filter((x) => x !== v) : [...draft.fish, v];
-      if (act === 'method') draft.method = v;
+      if (act === 'date') { // another day's logged catches don't belong in it; what was typed in by hand stays
+        if (!draft.edited || draft.catches.length) draft = startDraft(v); else { draft.date = v; addCatches(draft, opts.getCatches(), used()); }
+        formView(true); return;
+      }
+      draft.edited = true;
+      if (act === 'fish') s.fish = s.fish.includes(v) ? s.fish.filter((x) => x !== v) : [...s.fish, v];
+      if (act === 'method') s.method = v;
       if (act === 'hours') s.hours = Number(v);
       if (act === 'picked') s.picked = v;
       if (act === 'more') s.caught[v] = Math.min(500, (s.caught[v] || 0) + 1);
       if (act === 'less') s.caught[v] = Math.max(0, (s.caught[v] || 0) - 1);
-      if (act === 'add') draft.spots.push(newSpot());
+      if (act === 'add') draft.spots.push({ ...newSpot(), method: draft.spots.at(-1).method });
       if (act === 'drop') draft.spots.splice(i, 1);
       formView(true);
     }
@@ -306,7 +324,7 @@ export function initTripShare(map, opts) {
   function open() {
     if (!agreed()) { askView(); return; }
     const d = load(DRAFT_KEY); // a half-filled report from an earlier day is no use
-    draft = d && d.date >= daysAgo(2) && d.spots?.length ? d : startDraft();
+    draft = d?.edited && d.date >= daysAgo(2) && d.date <= daysAgo(0) && d.spots?.length ? addCatches(d, opts.getCatches(), used()) : startDraft();
     formView();
   }
   return { open, flush, onChange: (f) => listeners.push(f), get waiting() { return box().filter((x) => x.state === 'waiting').length; } };

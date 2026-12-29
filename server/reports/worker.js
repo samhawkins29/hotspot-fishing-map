@@ -6,7 +6,7 @@
 import { cleanTrip } from '../../js/trip-format.js';
 
 const MAX_BYTES = 16384, PER_SENDER = 20, PER_DAY = 3000, PAGE = 1000;
-const KEY = /^[0-9a-f]{64}$/;
+const KEY = /^[0-9a-f]{64}$/, UUID = /^[0-9a-f-]{36}$/;
 
 const sha = async (s) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
 const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -44,30 +44,37 @@ export default {
 
     if (req.method !== 'POST') return say(404, { error: 'not found' });
     if (!origin || !allowed.includes(origin)) return say(403, { error: 'not from the app' });
+    if (env.LIMIT && !(await env.LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'none' })).success) return say(429, { error: 'slow down' });
     const b = await readBody(req);
     if (!b || typeof b.key !== 'string' || !KEY.test(b.key)) return say(400, { error: 'bad request' });
     const sender = hex(await sha(b.key));
 
+    const day = new Date().toISOString().slice(0, 10), run = (sql, ...v) => env.DB.prepare(sql).bind(...v).run();
+
     if (url.pathname === '/v1/delete') {
-      const r = typeof b.id === 'string'
-        ? await env.DB.prepare('DELETE FROM trips WHERE sender = ? AND id = ?').bind(sender, b.id).run()
-        : await env.DB.prepare('DELETE FROM trips WHERE sender = ?').bind(sender).run();
+      if (typeof b.id !== 'string') return say(200, { deleted: (await run('DELETE FROM trips WHERE sender = ?', sender)).meta?.changes ?? 0 });
+      if (!UUID.test(b.id)) return say(400, { error: 'bad request' });
+      await run('INSERT INTO gone (id, sender, day) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', b.id, sender, day); // first: a copy still on its way is refused
+      const r = await run('DELETE FROM trips WHERE id = ? AND sender = ?', b.id, sender);
+      await run('DELETE FROM gone WHERE day < ?', new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10));
       return say(200, { deleted: r.meta?.changes ?? 0 });
     }
 
     if (url.pathname === '/v1/trips') {
       const trip = cleanTrip(b.trip);
       if (!trip) return say(422, { error: 'not a trip report' });
-      const day = new Date().toISOString().slice(0, 10);
       const old = await env.DB.prepare('SELECT sender FROM trips WHERE id = ?').bind(trip.id).first();
       if (old && old.sender !== sender) return say(409, { error: 'not yours' });
       if (!old) {
-        const n = await env.DB.prepare('SELECT COUNT(*) AS n, COALESCE(SUM(sender = ?), 0) AS mine FROM trips WHERE received = ?').bind(sender, day).first();
-        if (n.mine >= PER_SENDER || n.n >= PER_DAY) return say(429, { error: 'too many today' });
+        const all = await env.DB.prepare('SELECT n FROM days WHERE day = ?').bind(day).first();
+        const mine = await env.DB.prepare('SELECT COUNT(*) AS n FROM trips WHERE sender = ? AND received = ?').bind(sender, day).first();
+        if (all?.n >= PER_DAY || mine.n >= PER_SENDER) return say(429, { error: 'too many today' });
+        await run('INSERT INTO days (day, n) VALUES (?, 1) ON CONFLICT (day) DO UPDATE SET n = n + 1', day);
       }
-      await env.DB.prepare('INSERT INTO trips (id, sender, received, body) VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET body = excluded.body WHERE trips.sender = excluded.sender')
-        .bind(trip.id, sender, day, JSON.stringify(trip)).run();
-      return say(200, { ok: true });
+      // one step, so a delete can't slip in between the look and the save
+      const r = await run('INSERT INTO trips (id, sender, received, body) SELECT ?1, ?2, ?3, ?4 WHERE NOT EXISTS (SELECT 1 FROM gone WHERE id = ?1 AND sender = ?2) ON CONFLICT (id) DO UPDATE SET body = excluded.body WHERE trips.sender = excluded.sender',
+        trip.id, sender, day, JSON.stringify(trip));
+      return r.meta?.changes ? say(200, { ok: true }) : say(410, { error: 'deleted' });
     }
     return say(404, { error: 'not found' });
   },
