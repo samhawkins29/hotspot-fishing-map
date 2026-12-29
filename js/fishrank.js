@@ -26,7 +26,9 @@ let oddsJob = null;
 export const loadOdds = () => (oddsJob ||= fetch('data/angler-odds.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { oddsJob = null; return null; }));
 
 export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imageLine = () => '', onShow }) {
-  let kind = 'all', more = false, details = false, about = false, also = false, busy = false, err = '', result = null, seq = 0;
+  let kind = 'all', more = false, details = false, about = false, busy = false, err = '', result = null, seq = 0;
+
+  const also = new Set(); // the open folds of the Focus on card
 
   const sheet = document.createElement('section');
   sheet.id = 'fishrank-sheet';
@@ -66,7 +68,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     // the first of the five best that is open to keep and has a second fish to hope for, and what else that trip can bring (js/alsocaught.js)
     const trolled = (id) => hotspots().isTrolled(id);
     const s = result.also && main.slice(0, FIRST).filter((m) => result.keep.get(m.id) === 'open').map((m) => suggest(result.also, { id: m.id, rows: result.rows, month: result.month, trolled, keep: (r) => result.keep.get(r.id) })).find(worthSaying);
-    const card = s ? alsoHTML(s, result.also, { trolls: trolled(s.id), month: result.month, open: also, fold: 'data-fk-also', name: plain, act: (id) => ({ attr: `data-fish="${esc(id)}"`, on: false }) }) : '';
+    const card = s ? alsoHTML(s, result.also, { trolls: trolled(s.id), month: result.month, open: [also.has('card'), also.has('more')], fold: ['data-fk-also="card"', 'data-fk-also="more"'], name: plain, act: (id) => ({ attr: `data-fish="${esc(id)}"`, on: false }) }) : '';
     let h = warn + card + (main.length ? list(cut)
       : `<p class="rp-none">No ${kind === 'all' ? '' : `${esc(KINDS.find((k) => k[0] === kind)[1].toLowerCase())} `}fish scores in reach of ${esc(short(result.from))} today. Try another kind or another inlet.</p>`);
     if (main.length) h += `<button type="button" class="dp-link" data-fk-details aria-pressed="${details}">${details ? 'Hide the reasons' : 'Why this order?'}</button>`;
@@ -139,7 +141,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     const r = f && result?.rows.find((x) => x.id === f.dataset.fish);
     if (r) { close(); onShow({ ...r, from: result.from }); }
   });
-  sheet.addEventListener('toggle', (e) => { if ('fkAbout' in (e.target.dataset || {})) about = e.target.open; if ('fkAlso' in (e.target.dataset || {})) also = e.target.open; }, true);
+  sheet.addEventListener('toggle', (e) => { if ('fkAbout' in (e.target.dataset || {})) about = e.target.open; const f = e.target.dataset?.fkAlso; if (f) also[e.target.open ? 'add' : 'delete'](f); }, true);
 
   function open() { more = false; sheet.scrollTop = 0; sheet.hidden = false; run(); }
   function close() { sheet.hidden = true; }

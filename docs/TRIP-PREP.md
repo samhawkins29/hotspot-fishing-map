@@ -18,6 +18,9 @@ Check: `node dev/tackle-check.mjs`.
 - **One inlet for the whole app** (`js/inlets.js`, `inletchange` event): the trip, Fish to target now, Best ramp and Long trip never ask twice.
 - **Any screen can hand over a fish**: `new CustomEvent('plantrip', { detail: { fish: ['wahoo'], ramp } })`. It joins the fish you chose and replaces the ones we picked.
 - **Folded, never gone.** "See more" is the shared fold (`js/more.js`). What you open stays open when the sheet is drawn again. Warnings, closed fish and the go / no-go call are never folded.
+- **One line each until you open it** (Dec 29, 2026, after six additions in one day made step 1 more than three phone screens long). In view: where, when, what kind of trip, your fish, the go / no-go call,
+  the stops. As a row that says what is inside: Add other fish, Focus on, Your box, Fish we left out, My boat, Drive to the ramp, Miles, Wash down, Save this trip, Pack list, each fish's gear.
+  Miles opens by itself, and can't be shut, when the day is too long for your range or a long trip has more to say. **A new part of the plan starts as a row**: `<summary><span>Title <small>what is inside</small></span></summary>`.
 - The checklist, float plan and offline sheet, opened from step 3, come back to step 3 when closed.
 
 Check: `node dev/plan-check.mjs` (five screen sizes, also with 150% text).

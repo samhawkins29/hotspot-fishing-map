@@ -171,6 +171,7 @@ export function initGuides({ beforeOpen } = {}) {
   let current = null; // guide id or null for the list
   let picks = {};
   let openSecs = new Set();
+  const openGroups = new Set(); // groups you opened in the list
 
   const close = '<button type="button" class="close-btn" data-gd-close aria-label="Close">✕</button>';
   async function renderList() {
@@ -178,8 +179,15 @@ export function initGuides({ beforeOpen } = {}) {
     try {
       const idx = await loadIndex();
       if (current) return;
-      sheet.querySelector('.gd-cards').innerHTML = idx.guides.map((g) => `<button type="button" class="gd-card" data-gd-open="${esc(g.id)}">
-          <span class="gd-card-ico" aria-hidden="true">${iconSVG(iconFor(g.icon) || 'book')}</span><span class="gd-card-txt"><b>${esc(g.title)}</b><small>${esc(g.summary || '')}</small></span></button>`).join('');
+      const card = (g) => `<button type="button" class="gd-card" data-gd-open="${esc(g.id)}">
+          <span class="gd-card-ico" aria-hidden="true">${iconSVG(iconFor(g.icon) || 'book')}</span><span class="gd-card-txt"><b>${esc(g.title)}</b><small>${esc(g.summary || '')}</small></span></button>`;
+      // the first group is in view; the others are one line each, naming what is inside
+      const names = (list) => list.slice(0, 3).map((g) => g.title.split(':')[0]).join(', ') + (list.length > 3 ? ` and ${list.length - 3} more` : '');
+      sheet.querySelector('.gd-cards').innerHTML = idx.groups.map((k, n) => {
+        const list = idx.guides.filter((g) => (idx.groups.some((x) => x.id === g.group) ? g.group : idx.groups.at(-1).id) === k.id);
+        return !list.length ? '' : n === 0 ? list.map(card).join('')
+          : `<details class="more" data-gd-group="${esc(k.id)}"${openGroups.has(k.id) ? ' open' : ''}><summary><span>${esc(k.title)} (${list.length}) <small>${esc(names(list))}</small></span></summary><div class="more-body gd-cards">${list.map(card).join('')}</div></details>`;
+      }).join('');
     } catch {
       sheet.querySelector('.gd-cards').textContent = 'Guides could not load. Open the app once with signal so they are saved for offline.';
     }
@@ -228,7 +236,8 @@ export function initGuides({ beforeOpen } = {}) {
     if (b) api.open(b.dataset.fishGuide);
   });
   sheet.addEventListener('toggle', (e) => {
-    const s = e.target.dataset?.gdSec;
+    const s = e.target.dataset?.gdSec, k = e.target.dataset?.gdGroup;
+    if (k) openGroups[e.target.open ? 'add' : 'delete'](k);
     if (s) (e.target.open ? openSecs.add(s) : openSecs.delete(s));
   }, true);
   sheet.addEventListener('change', (e) => {
