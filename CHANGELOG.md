@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
+## 2026-12-29
+
+### 3:45 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
 
 - **What, Plan my trip:** step 1 shows where, when, what kind of trip and your fish. Everything else is one line that says what is inside: Add other fish, Focus on, Your box, Fish we left out, My boat. My day keeps the go / no-go call, who issued the forecast and when, and your stops in view; Miles and Save this trip are now one line each, and "See the stops on the map" sits right under the stops. Get ready folds the pack list. A fish you picked has an ✕ to take it off.
 - **What, elsewhere:** Focus on is one line above the list in Fish to target now, so the ranking shows sooner. Guides has two to start with, then By fish, By area and Ways to fish. Fishing rules moved up in Tools, next to Fish on!. Fishing piers no longer shows two arrows on top of each other.
@@ -19,7 +21,14 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice): check the menus after everything added that day, make them user friendly, make sure things open, close and can be hidden, "not overload people".
 - **Tested:** the new `dev/folds-check.mjs` opened and shut every menu, sheet and fold at phone, upright tablet and laptop size. On a phone, step 1 went from 3.4 screens to 1.8, My day from 4.1 to 3.3, Get ready from 2.6 to 1.6, Guides from 2.5 to 1. Not tested: a real phone or tablet, a moving boat.
 
-## 2026-12-29
+### 3:16 PM — Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192))
+
+- **What:** a new row under Man overboard, **Tools > Boat trouble**. Pick what is wrong (fire, taking on water, won't crank, quits, too hot, oil alarm, no steering, screens dead and more) and it shows one check at a time. The red bar on top says when to
+  call first and what to say on VHF 16, with your position filled in. Pick your boat and engine and the steps say where things are on it: Cobia 320 CC in detail, notes for four more boat brands and five engine brands. Also a **kit to keep aboard**
+  you can tick off, and **upkeep**. Works with no signal.
+- **Why:** Samuel (Dec 29, voice): "give people a step-by-step easy list, so they don't panic, and if they're out there they have a chance of repairing the engine themselves and getting home by themselves", with a suggested kit, help fitted to the boat and engine, and the Cobia 320 CC included.
+- **Tested:** `dev/boathelp-check.mjs`; every screen in Chrome at phone, large text, upright and sideways tablet, day, night and Sunlight; opened with the server off. A separate checker read the steps against the manuals and found 18 things to fix
+  (such as a Honda oil light that is on when the oil is good); all were fixed. Not tested: on a real boat, phone or tablet, or by a mechanic. Gaps are listed in [BOAT-HELP](docs/BOAT-HELP.md).
 
 ### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
 
