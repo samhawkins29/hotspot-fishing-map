@@ -44,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- Tip, Nov-Dec. PAN: November blackfin close to the beach: 35-60 ft, Pensacola to Navarre. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
 - **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Aug, Nov-May; BIGBEND all year; PAN Dec-Jun.
 
@@ -70,45 +71,48 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
-- Nov-Dec. PAN: A fall run close to the beach: 35-60 ft from Pensacola to Navarre, many of 20 to 30 lb. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Nov-Dec. PAN: A fall run close to the beach: 35-60 ft from Pensacola to Navarre, many of 20 to 30 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: 30-50 lb trolling, Medium-heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: 30-50 lb trolling, Medium-heavy spinning. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, SE: 12-15 ft of 30-50 lb fluoro; float, egg sinker. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
-- Tip, Oct. PAN: Blackfin on fluoro; switch to wire if you lose hooks. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Tip, Oct. PAN: Blackfin on fluoro; switch to wire if you lose hooks. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip: Deeper water wants thinner line, not heavier. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Live pilchards (scaled sardines), Chunks of cut fish. Lures: Small feathers and lures run far back, Bird teasers, 2-6 oz metal jigs, Small diamond jigs or Kastmasters for small fish. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Bait: Live pilchards (scaled sardines), Chunks of cut fish. Lures: Small feathers and lures run far back, Bird teasers, 2-6 oz metal jigs, Small diamond jigs or Kastmasters for small fish. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### How to fish it
 
-- May. MIAMI: Off Miami in May: vertical jigs over the deeper wrecks. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
+- May. MIAMI: Off Miami in May: vertical jigs over the deeper wrecks. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Mar-Jun. ECF, SE: Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) B)
 - Sep. KEYS: Little squid baits in about 400 ft and deeper in September. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Jun. ECF: A 300 g slow-pitch jig on 30 lb braid hooked one 80-100 ft down. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
 - SE: At midday drop a slow-pitch jig to the bottom in 400-600 ft and work it up 100-200 ft. Expect bites as it falls. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A; [Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) B)
 - KEYS: Hold just up-current of the hump, throw live pilchards and drift one back on a hook among them. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
-- Nov-Dec. PAN: Near the beach: deep-diving plugs 50-70 ft back at sunrise, each next line 20 ft farther. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Nov-Dec. PAN: Near the beach: deep-diving plugs 50-70 ft back at sunrise, each next line 20 ft farther. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Oct-Nov. PAN: A Destin captain sets two staggered flat lines and one deeper bait, on about 40 lb fluorocarbon, with a popper ready to cast. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
 - If it's slow: SE: Gone from the edge at midday? A captain drops a jig to the bottom in 400-600 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A)
 - If it's slow: SE: From 10 to 4, look for a fuzzy layer of squid off the bottom in 350-500 ft and jig the lowest 50 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
 - Tip, SE: 10 to 4: jig the bottom 50 ft in 350-500 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
+- Tip, Oct. PAN: October blackfin from a small boat: one shallow and one deep plug at sunrise. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 - Tip, Jun-Jul. ECF, SE: 2-6 oz long metal jigs; small schoolies in 80-135 ft in summer. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 - Tip, KEYS: Trickle live pilchards, then toss a dozen to fire them up. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - Tip, KEYS: Heavy drag on the humps, or the sharks get the tuna. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
 - Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
-- Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
 
 - Dec. KEYS: Sunrise and sunset on the humps. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - SE: Low light on the edge. In bright midday sun a captain finds them deep, on tiny squid near the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A)
 - May-Jun. SE: May and June for the biggest ones. Before dawn, anchor in about 130 ft and throw live pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
+- Tip, Oct. PAN: October blackfin from a small boat: one shallow and one deep plug at sunrise. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 
 ### Bigger fish
 

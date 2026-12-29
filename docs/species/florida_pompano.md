@@ -20,7 +20,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - About 63-90°F in Tampa Bay. Below 59°F is poor, and small ones leave the beach below 66°F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
-- Dec-Feb. PAN: A Pensacola surf guide sees the bite fall off as the water nears 60°F. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
+- Dec-Feb. PAN: A Pensacola surf guide sees the bite fall off as the water nears 60°F. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
+- Mar-Apr. PAN: The beach bite gets steady at about 68°F. Late March fish show farther east first, a 30A guide says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 - The app: surface water best at 68-86 °F, found at 59-95 °F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
 
 ### Breaks, color and drop-offs
@@ -36,7 +37,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. SE: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-May. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
 - Dec-Feb. PAN: Fewer, but some stay: beach anglers got them on 2% of trips, against 6% in April. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Mar. PAN: March pompano: spread baits from the wash to past the bar; use live fleas. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
+- Tip, Apr. PAN: Spring pompano: where the jetty rocks meet the beach. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 - Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
+- Tip, Jun-Jul. PAN: Early summer surf: pompano fade near the mid 80s; try after dark. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
 - **Still missing:** NE Jun-Feb; ECF Jun-Mar; SE Jan-Mar, Jun-Nov; KEYS Jun-Mar; SW Mar, Aug-Nov; BIGBEND Aug-Mar; PAN Aug-Nov.
 
 ### Spawning
@@ -59,34 +63,43 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- SE: Shallow flats near the inlets, where the water is clean. ([Salt](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
+- SE: Shallow flats near the inlets, where the water is clean. ([Salt Water Sportsman](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 - Sandy beaches, oyster bars and grass beds, often in cloudy water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - NE: Walk the beach at low tide. Find the sloughs and run-outs, then fish those when the water comes back. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
+- PAN: At low tide, find a beach that drops off fast past the bar. A cut with moving water is worth an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida Sportsman](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 - Tip, Sep. SW: Pompano: 1/2-oz Doc's Goofy Jig with a teaser. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 
 ### Bait and lures
 
-- Bait: Sand fleas, Clams, Shrimp. Lures: 1/4 oz banana jig (yellow; pink in dirty water), Two small crappie jigs in tandem. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Sand fleas, Clams, Shrimp. Lures: 1/4 oz banana jig (yellow; pink in dirty water), Two small crappie jigs in tandem. ([Florida Sportsman](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### How to fish it
 
-- Nov-Mar. SE: Stuart: a 3/8 oz jig in shallow water, 1/2 oz deeper. At anchor, sand fleas on a pompano rig. ([Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C)
-- SE: On the flats: a 2 in soft shrimp on a 1/16 oz jighead, twitched so it puffs up sand. ([Salt](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
+- Nov-Mar. SE: Stuart: a 3/8 oz jig in shallow water, 1/2 oz deeper. At anchor, sand fleas on a pompano rig. ([Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C)
+- SE: On the flats: a 2 in soft shrimp on a 1/16 oz jighead, twitched so it puffs up sand. ([Salt Water Sportsman](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 - Apr. PAN: Sand fleas and shrimp along the beaches in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
-- ECF: From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom. ([Florida](https://www.youtube.com/watch?v=yHvU99wax74) C)
-- PAN: Ghost shrimp on a single drop with 20 lb leader. Check it every 15 minutes. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
+- ECF: From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=yHvU99wax74) C)
+- PAN: Ghost shrimp on a single drop with 20 lb leader. Check it every 15 minutes. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
+- Oct-Nov. PAN: In the bay and pass: hop a 3/8 oz pink and chartreuse jig about a foot off the bottom, with a small teaser fly above it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
 - If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
-- Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- If it's slow: PAN: Still water: move after 20 to 30 minutes. Current through a cut: stay an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
+- Tip, Oct-Nov. PAN: Destin pompano: 3/8 oz goofy jig, hopped a foot to a foot and a half. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
+- Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida Sportsman](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 
-- SE: The incoming tide, after about 10 a.m., with bright sun and little wind. ([Salt](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
+- SE: The incoming tide, after about 10 a.m., with bright sun and little wind. ([Salt Water Sportsman](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
+- Sep. PAN: 7:00 to 8:30 am, mostly outside the bar in darker blue water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- May. PAN: South or southeast wind brings them close to the beach. After a front they go deeper. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- Tip, Sep. PAN: September pompano: 7:00 to 8:30 am, past the bar in the dark blue water. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- Tip, Apr. PAN: In April, 15 to 20 minutes is often enough to tell if pompano are moving through a spot, because they travel in waves. An east to southeast wind can help while the surf is still fishable. Around a neap tide, fish already there may stay. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) C)
+- Tip, Mar-Apr. PAN: The beach bite needs water in the more dependable 68°F range. In late March and early April, fish farther east where the first fish arrive, then work west as April goes on. At low tide, early and late, fish can be very close in, sometimes right on top of the bar. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 
 ### Bigger fish
 

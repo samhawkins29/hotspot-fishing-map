@@ -70,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- Dec. PAN: Right at dark with baits about 100 ft down: a Destin captain got three on one trip, the biggest 225 lb. ([Great 2025](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-19-24-2025/) C)
+- Dec. PAN: Right at dark with baits about 100 ft down: a Destin captain got three on one trip, the biggest 225 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-19-24-2025/) C)
 
 ### Bigger fish
 

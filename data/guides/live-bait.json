@@ -145,6 +145,101 @@
    "title": "NOAA Florida Keys National Marine Sanctuary: baitfish permits",
    "url": "https://floridakeys.noaa.gov/permits/baitfish.html",
    "type": "agency"
+  },
+  "gdo_jan23": {
+   "title": "Great Days Outdoors, January 23, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/",
+   "type": "magazine"
+  },
+  "gdo_may1": {
+   "title": "Great Days Outdoors, May 1, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/",
+   "type": "magazine"
+  },
+  "gdo_may15": {
+   "title": "Great Days Outdoors, May 15, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/",
+   "type": "magazine"
+  },
+  "gdo_jun5": {
+   "title": "Great Days Outdoors, June 5, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/",
+   "type": "magazine"
+  },
+  "gdo_jun26": {
+   "title": "Great Days Outdoors, June 26, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/",
+   "type": "magazine"
+  },
+  "gdo_jul24": {
+   "title": "Great Days Outdoors, July 24, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/",
+   "type": "magazine"
+  },
+  "gdo_aug14": {
+   "title": "Great Days Outdoors, August 14, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/",
+   "type": "magazine"
+  },
+  "gdo_sep18": {
+   "title": "Great Days Outdoors, September 18, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/",
+   "type": "magazine"
+  },
+  "gdo_oct2": {
+   "title": "Great Days Outdoors, October 2, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-2-8-2026/",
+   "type": "magazine"
+  },
+  "gdo_oct9": {
+   "title": "Great Days Outdoors, October 9, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-9-15-2026/",
+   "type": "magazine"
+  },
+  "gdo_nov27": {
+   "title": "Great Days Outdoors, November 27, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/",
+   "type": "magazine"
+  },
+  "gdo_dec11": {
+   "title": "Great Days Outdoors, December 11, 2026",
+   "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/",
+   "type": "magazine"
+  },
+  "destin_find": {
+   "title": "Destin fishing guide: finding bait",
+   "url": "https://fishingdestinguide.com/BAIT-aaMainFINDING.html",
+   "type": "guide"
+  },
+  "noaa_scad": {
+   "title": "NOAA: Species profile of round scad (cigar minnow)",
+   "url": "https://repository.library.noaa.gov/view/noaa/5717",
+   "type": "agency"
+  },
+  "harborwalk": {
+   "title": "HarborWalk Marina, Destin",
+   "url": "https://emeraldgrande.com/harborwalk-village/harborwalk-marina-destin-fl",
+   "type": "guide"
+  },
+  "fs_traps": {
+   "title": "Florida Sportsman: Pinfish trap basics",
+   "url": "https://www.floridasportsman.com/editorial/pinfish-trap-basics/401079",
+   "type": "magazine"
+  },
+  "fs_nwf": {
+   "title": "Florida Sportsman: Northwest fishing forecast (Capt. Kevin Lanier)",
+   "url": "https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039",
+   "type": "magazine"
+  },
+  "fs_cobia_dst": {
+   "title": "Florida Sportsman: The jig and switch for cobia",
+   "url": "https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296",
+   "type": "magazine"
+  },
+  "coast_pilot5": {
+   "title": "NOAA Coast Pilot 5 (East Pass)",
+   "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C06_WEB.pdf",
+   "type": "agency"
   }
  },
  "sections": [
@@ -554,6 +649,424 @@
        }
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "destin",
+   "title": "Live bait out of Destin",
+   "short": "Destin",
+   "blocks": [
+    {
+     "h": "What bait, month by month",
+     "table": {
+      "head": [
+       "When",
+       "In the bay and harbor",
+       "Outside East Pass"
+      ],
+      "rows": [
+       [
+        "Jan to Mar",
+        "Pinfish: a trap in the deeper pockets of the bay. Live shrimp from a shop.",
+        "Few cigar minnows near the beach. Try a sabiki on structure in about 60 to 80 ft, later in the morning. Ruby red lips stay on the wrecks."
+       ],
+       [
+        "Apr to May",
+        "Threadfins (greenies) first, then pogies. In May 2026 pogies were the easier ones to find.",
+        "Cigar minnows arrive. In early May 2026 a sabiki around East Pass caught cigar minnows, tinker mackerel and squid."
+       ],
+       [
+        "Jun to Aug",
+        "Greenies and pogies at the edges of the flats and the bayou mouths. Pinfish around docks and grass.",
+        "Cigar minnows and sardines near the pass, the channel buoys and the beach."
+       ],
+       [
+        "Sep to Oct",
+        "Croakers, spot, pinfish and small herring.",
+        "Cigar minnows stay until about October. Hardtails for amberjack."
+       ],
+       [
+        "Nov to Dec",
+        "Small herring by the Destin Bridge. Pinfish on deeper structure, 15 to 60 ft.",
+        "Most summer bait has left by November. Off Panama City, cigar minnows, sardines and pilchards move to reefs in about 70 to 90 ft."
+       ]
+      ]
+     },
+     "p": "Captains reported these in 2026, on top of a local guide page with no date. Bait moves from week to week.",
+     "src": [
+      "destin_bait",
+      "noaa_scad",
+      "gdo_jan23",
+      "gdo_may1",
+      "gdo_may15",
+      "gdo_jun26",
+      "gdo_sep18",
+      "gdo_dec11"
+     ]
+    },
+    {
+     "h": "Where to catch it",
+     "list": [
+      "**Cigar minnows:** right after sunup, near East Pass: the outer bar, the channel buoys, and along the beach out to about a mile. They sit near the bottom by day. Size 6 or 8 sabiki, or a cast net.",
+      "**Hardtails:** they grab the same sabikis and can wreck one fast. Reel up after the first bite.",
+      "**Ruby red lips:** most offshore wrecks, all year. Size 8 or bigger sabiki tipped with squid.",
+      "**Pinfish:** a baited trap or small sabiki around docks, Destin Harbor and the grass flats on both sides of the bay, May to October.",
+      "**Greenies and pogies in the bay:** early, at flat edges and bayou mouths. Greenies make a hard flick on top. Pogies swirl.",
+      "**No bait where you looked?** High-diving pelicans mean bigger bait such as menhaden. Terns and pelicans making short hops mean tiny bait."
+     ],
+     "src": [
+      "destin_bait",
+      "destin_find",
+      "gdo_oct2",
+      "gdo_jun26",
+      "gdo_jun5"
+     ]
+    },
+    {
+     "warn": "NOAA's Coast Pilot says not to run East Pass in rough weather. The channel shifts and buoys get moved. No bait is worth a breaking bar.",
+     "src": [
+      "coast_pilot5"
+     ]
+    },
+    {
+     "h": "Buying it",
+     "p": "HarborWalk Marina lists live shrimp, bull minnows, fiddler crabs and, in season, eels. We found no current page for a boat selling live cigar minnows off Destin. Call ahead.",
+     "src": [
+      "harborwalk",
+      "destin_bait"
+     ]
+    },
+    {
+     "h": "Keeping it alive here",
+     "list": [
+      "**Summer bay water is hot and salty.** Pilchards last much better in it than pogies. Carry fewer pogies in a small well.",
+      "**Cigar minnows are tough. Sardines are not:** they need strong flow, most of all in summer.",
+      "**How many:** a Panama City guide likes about 200 small baits for half a day of live chumming. A kayak guide takes one to two dozen.",
+      "**Pinfish traps:** past four or five days in the trap the bait is too bruised. Check it before then."
+     ],
+     "src": [
+      "gdo_aug14",
+      "gdo_oct2",
+      "destin_bait",
+      "fs_traps"
+     ]
+    },
+    {
+     "h": "How to fish it",
+     "p": "From captains in Destin, Panama City, Pensacola and Mexico Beach. Most of it was said in 2026.",
+     "pick": {
+      "key": "destin_fish",
+      "label": "I'm fishing for",
+      "options": [
+       {
+        "id": "red_snapper",
+        "label": "Red snapper",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Small bay herring or greenies (Destin). Live cigar minnows and pogies (Panama City).",
+           "On reefs everyone fishes: small hook, 1 oz egg sinker, 10 ft or more of fluorocarbon leader."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "For the biggest ones: a whole Boston mackerel, or a chunk of bonito sinking slowly.",
+           "Live bait is not always needed. It helps when triggerfish pick dead bait apart."
+          ],
+          "src": [
+           "gdo_sep18",
+           "gdo_jun26",
+           "gdo_dec11",
+           "gdo_jun5"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gag",
+        "label": "Gag grouper",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "A medium pinfish on the bottom, on a Carolina rig. Gags eat it more often than the biggest one in the well."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "Amberjack in the way? Drop a butterflied ruby red lip.",
+           "In 250 to 290 ft off Pensacola, a butterflied Boston mackerel."
+          ],
+          "src": [
+           "gdo_sep18"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "greater_amberjack",
+        "label": "Amberjack",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "A big hardtail. Small baits bring undersized fish.",
+           "Fish it above them, higher in the water, and let it swim away."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "Jigs work too, but on the closer reefs they often bring smaller fish."
+          ],
+          "src": [
+           "gdo_sep18"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "king_mackerel",
+        "label": "King mackerel",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Flat-line a cigar minnow or pinfish on a short wire leader.",
+           "Off northwest Florida, cigar minnows were in about 1 in 4 king stomachs."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "A Mexico Beach captain trolls cigar minnows around structure at about 4 mph. Take three or four fish, then move before the sharks come."
+          ],
+          "src": [
+           "fs_nwf",
+           "noaa_scad"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "spanish_mackerel",
+        "label": "Spanish mackerel",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Set up in 4 to 8 ft where grass meets sand and toss small live baits. Give it 10 to 15 minutes."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "Trolling around bait schools in mid-bay catches plenty, mostly 12 to 16 in. Bigger ones are often on the flats."
+          ],
+          "src": [
+           "gdo_oct9"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "dolphinfish",
+        "label": "Mahi",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Pitch a live bait to every side of a big grass patch, and give fish time to come out.",
+           "Picky fish: a lively sardine or cigar minnow, 6 ft of 20 lb fluorocarbon, small circle hook."
+          ],
+          "src": [
+           "gdo_jun5",
+           "gdo_oct2"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "cobia",
+        "label": "Cobia",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "A live eel on a circle hook is the favorite for the spring run."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "Bucktail jigs of 2 to 4 oz are the standard lure to cast."
+          ],
+          "src": [
+           "fs_cobia_dst"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "yellowfin_tuna",
+        "label": "Yellowfin at the rigs",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Toss live hornbellies (crazy fish) behind the boat when tuna mark at 180 ft or shallower. Small tuna take after 4 or 5, big ones after 20 to 25.",
+           "A live hardtail caught one in November 2026."
+          ],
+          "src": [
+           "gdo_sep18",
+           "gdo_nov27"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "spotted_seatrout",
+        "label": "Speckled trout",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Free-line a greenie or pogy over grass in 4 to 6 ft in summer.",
+           "Winter (Panama City): live shrimp on a light drop shot. In 8 ft of water the fish were only 3 to 4 ft down.",
+           "Bigger trout (Pensacola): a croaker, hooked near the top of the tail."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "Once you find the school, artificial shrimp are quicker."
+          ],
+          "src": [
+           "gdo_jun26",
+           "gdo_dec11",
+           "gdo_sep18",
+           "gdo_jul24"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "red_drum",
+        "label": "Redfish",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Summer: pogies, free-lined on the flats. Redfish also hold by bridges and deeper docks in 6 to 12 ft.",
+           "Late fall: live shrimp on a Carolina rig at docks in 7 to 10 ft.",
+           "Bull reds: a croaker or spot by the bridges on the outgoing tide."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "From the beach, cut mullet, ladyfish or blue crab."
+          ],
+          "src": [
+           "gdo_jun26",
+           "gdo_jul24",
+           "gdo_nov27",
+           "gdo_sep18"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gray_snapper",
+        "label": "Mangrove snapper",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "A small pinfish tight to a dock, or live shrimp or pilchards at bridges and jetties (Pensacola).",
+           "They take live bait better than lures."
+          ],
+          "src": [
+           "gdo_jul24",
+           "gdo_sep18",
+           "gdo_aug14"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "flounder",
+        "label": "Flounder",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Small live herring, caught by the Destin Bridge and fished at the jetties. By mid-December the fish were moving out to the wrecks.",
+           "On wrecks in 50 to 70 ft: live herring or cigar minnows of 4 to 5 in."
+          ],
+          "src": [
+           "gdo_dec11",
+           "gdo_nov27"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "red_grouper",
+        "label": "Red grouper",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Not needed most days."
+          ]
+         },
+         {
+          "h": "Other ways, and when they are better",
+          "list": [
+           "Dead bait on the bottom is often better than a frisky live one. After a July 2026 storm, dead bait beat live cigar minnows off Panama City."
+          ],
+          "src": [
+           "gdo_jan23",
+           "gdo_jul24"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sailfish",
+        "label": "Sailfish",
+        "blocks": [
+         {
+          "h": "Live bait",
+          "list": [
+           "Live baits under kites or on flat lines, drifting at about 1 mph. Around 3 mph is too fast."
+          ],
+          "src": [
+           "gdo_oct9",
+           "gdo_oct2"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "Skip the bait hunt when",
+     "list": [
+      "**You are after vermilion snapper or red grouper.** Vermilion take cut mackerel, squid and half cigar minnows. Red grouper readily eat dead bait too.",
+      "**The water is dirty after a storm.** Dead bait did better in July 2026, maybe because it smells more."
+     ],
+     "src": [
+      "gdo_jan23",
+      "gdo_may15",
+      "gdo_jul24"
+     ]
     }
    ]
   },
