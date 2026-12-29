@@ -36,7 +36,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/box-check.mjs` (every limit line in today's rules, and 300 made-up crews against every legal split), a second reader worked the limits out from FWC and NOAA and found five faults, all fixed (Keys hogfish, flounder counted twice, limits in pounds, Monroe County groupers near the Gulf line, trips in both state and federal water), four Florida inlets with every kind of trip, phone and tablet sizes, large text, and with no signal.
   Not tested: a real tablet, or whether these picks fill a box faster. The averages are whole-year and include years with other rules.
 
-### How-to tips shared between ports
+### How-to tips shared between ports ([#200](https://github.com/samhawkins29/hotspot-fishing-map/pull/200))
 
 - **What:** when nobody in your area has said how to catch a fish this month, its card now shows how a captain does it in another area: "How they do it in Big Bend: ...". The captain and home port are under **See more**. Plan my trip fills its captain tips the same way, after the local ones.
   166 card lines for 31 fish and 149 captain tips can now travel. No score, season, rule or spot changes.
