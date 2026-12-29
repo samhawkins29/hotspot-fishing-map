@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 220 (every Florida city has at least four) |
-| Sources | 375, each with a link (145 YouTube videos) |
-| Tips | 1589 (693 pass the zero-trust grade) |
+| Experts | 287 (every Florida city has at least four) |
+| Sources | 428, each with a link (145 YouTube videos) |
+| Tips | 1757 (754 pass the zero-trust grade) |
 
 Main groups:
 
@@ -63,6 +63,8 @@ On Dec 29 `tools/destin_tips_2026_12/` added Destin and the rest of the Panhandl
 by another reader ([notes](expert-tips-research/2026-12-29-destin.md)).
 On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips (37 pass) from 20 captains new to the library, 52 card lines and 4 slow-bite lines
 ([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
+On Dec 29 `tools/gulf_states_2026_12/` added Alabama, Mississippi, Louisiana and Texas: 168 tips (52 pass) from 69 captains and anglers, hidden until the map covers their water
+([notes](expert-tips-research/2026-12-29-gulf-states.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.
@@ -94,7 +96,7 @@ person's tips on that fish ahead of others of the same kind, and the grader adds
 |---|---|
 | `id`, `expert_id`, `source_ids` | who said it and where |
 | `species` | species ids from `data/hotspot-rules.json` (`[]` = general) |
-| `regions`, `where_note`, `months` | app region ids (NE, ECF, SE, KEYS, SW, BIGBEND, PAN), place in words, months 1-12 |
+| `regions`, `where_note`, `months` | app region ids (NE, ECF, SE, KEYS, SW, BIGBEND, PAN, and AL, MS, LA, TX, which stay hidden until the map covers them), place in words, months 1-12 |
 | `category` | tackle, rig, bait, depth, location, timing, technique, fight, release, safety, boat_handling |
 | `summary` | one-line headline in angler language |
 | `claim` | the tip, paraphrased, numbers kept |
@@ -102,6 +104,8 @@ person's tips on that fish ahead of others of the same kind, and the grader adds
 | `timestamp` | mm:ss in a video, when known |
 | `gear` | rod, reel, main_line, leader, hook, weight, lure_or_bait, other (null when not given) |
 | `depth_ft` | `{min, max, of: "bottom" or "bait"}` |
+| `depends_on`, `place_bound` | optional: the `bait` and `structure` a tip needs, so it can be shared with water that matches. Structure words: rig, wreck, reef, jetty, dock, bridge, grass, oyster, buoy, pass, beach, marsh, mangrove, river, open_water. `place_bound: true` = never share it: one place only, or it leans on a local rule or hazard |
+| `water_temp_f`, `troll_knots` | optional, `[low, high]` |
 | `evidence` | first_hand (their own words) or reported (a writer's paraphrase) |
 | `verification` | optional, same as forum tips: `supported_by` (tip ids from a different person and source saying the same thing), `science_support` (`{kind, url, note}`, agency or peer-reviewed page actually opened), `contradicted_by`. Read by `tools/grade_tips.py` ([TIP-TRUST.md](TIP-TRUST.md)) |
 | `review` | `status` (unchecked, agrees, differs, conflicts, new_info, retired), `note`, `last_checked` |
@@ -187,6 +191,10 @@ Goal: the top socially active, teaching captains in each major Florida fishing c
 | Tampa Bay | Mike Anderson, Ray Markham, *Dylan Hubbard, Alex Applefield, GROUPERMVP, Randall Shaw, See Ya Dude, Badfish TV, Hog Squad* | Good |
 | Big Bend | William Toney, Greg DeVault, *Capt. Matt (GON), NickeeGee* | Thin offshore |
 | Panhandle | Schroeder, Peeples, Nelson, Lake, Robson, Jarvis, Walker, Pat and Don Dineen (Destin area), Barnes, Hotze, Hunter (30A), Massey, Barton, Reed, Kelly (Pensacola), Leake, Scruggs, Chennaux, Burkett, Nguyen (Panama City), Lanier, Mitchell, Romiti, *Southern Salt and Saltwater Mercs (Pensacola), VitaminDee TV, Otwell Outdoors, FishingBooker* | Good; thin on wahoo, boat kings and FADs |
+| Alabama (hidden for now) | Rutland, Garmeson, Kight, Annan, Deas, Rogers, Day, Knight, Broughton, Soto, Collier, Thornton and others | Good, 2026 reports |
+| Mississippi (hidden for now) | Schindler, Bellais, Moore, Brodie, Sullivan, Williams, McDonnell, Brumfield and others | Thin, mostly 2011-2017 |
+| Louisiana (hidden for now) | McKnight, Caballero, Marvel, Covington, Wanko, Wagoner, Pellegrin, Rando, Frenette and others | Good on wahoo, tuna, swordfish |
+| Texas (hidden for now) | Cardwell, Platt, Gueldner, Doxie, Jennings, Farah, Ging, Smith, Uzzle, Barrera and others | Started |
 | Outside Florida | Blake Rigby (Venice, Louisiana) | Shown (Samuel decided 2026-12-20) |
 
 ## Known gaps

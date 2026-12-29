@@ -76,7 +76,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Atlantic spadefish](atlantic_spadefish.md) | low | weak |  |  |  |
 | Reef / bottom | [Bank sea bass](bank_sea_bass.md) | low | limited |  |  |  |
 | Reef / bottom | [Black grouper](black_grouper.md) | medium | weak |  |  | #33 |
-| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  |  |
+| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  | #gaps-2026-12-21 |
 | Reef / bottom | [Blackfin snapper](blackfin_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Blueline tilefish](blueline_tilefish.md) | medium | weak |  |  |  |
 | Reef / bottom | [Bluestriped grunt](bluestriped_grunt.md) | low | moderate |  |  |  |
@@ -115,7 +115,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Whitebone porgy](whitebone_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Yellowedge grouper](yellowedge_grouper.md) | low | weak |  |  |  |
 | Reef / bottom | [Yellowfin grouper](yellowfin_grouper.md) | low | weak |  |  |  |
-| Reef / bottom | [Yellowtail snapper](yellowtail_snapper.md) | medium | weak |  |  |  |
+| Reef / bottom | [Yellowtail snapper](yellowtail_snapper.md) | medium | weak |  |  | #gaps-2026-12-21 |
 | Inshore and flats | [Atlantic croaker](atlantic_croaker.md) | low | weak |  |  |  |
 | Inshore and flats | [Black drum](black_drum.md) | medium | moderate | yes |  |  |
 | Inshore and flats | [Bonefish](bonefish.md) | low | weak | yes |  |  |

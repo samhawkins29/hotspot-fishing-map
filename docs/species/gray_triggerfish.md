@@ -18,6 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 70-220 ft, found in 40-400 ft; ECF best in 60-135 ft, found in 40-300 ft; KEYS best in 30-220 ft, found in 5-400 ft; PAN best in 70-150 ft, found in 40-400 ft; BIGBEND best in 70-150 ft, found in 40-400 ft; SW best in 70-150 ft, found in 40-400 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A; [University 2018](https://www.ncei.noaa.gov/archive/accession/0276878) A; [Dauphin 2011](https://www.ncei.noaa.gov/archive/accession/0130920) A)
 - Tip, NE: Small spots in 170-185 ft hold triggers/vermilion. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
+- Tip, Nov. AL: November triggerfish in 120 to 140 ft. ([Capt. Spencer Kight](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-6-12-2026/) C)
+- Tip, Mar. AL: March triggerfish in 90 to 120 ft on squid bits. ([Capt. Shane Toole](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-march-20-26-2026/) C)
 - Tip, Sep. PAN: Before deep-dropping, the trip bottom fished from about 280 ft out to about 550 ft and caught gag and scamp, amberjack, almaco jacks around 30 lb, beeliners and triggerfish. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 - Tip, Dec-Jan. NE: Winter: big mangroves, triggers and beeliners around 130 ft. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
 
@@ -67,6 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Fish tight to the reef. Tagged fish averaged about 150 ft from theirs. (Herbig 2016 A; [Herbig 2014](https://etd.auburn.edu/handle/10415/4155) A)
 - Anchor just up-current: triggers came to bait mostly from down-current and within about 330 ft of it. ([Bacheler 2018](https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/) A)
 - PAN: Small pyramids and reef balls. A captain does better there than on big barges and tugs. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Mar, Nov. AL: In March 90-120 ft on bits of squid. In November good numbers in 120-140 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-march-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-6-12-2026/) C)
 
 ## How to catch it
 

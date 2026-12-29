@@ -7040,6 +7040,377 @@
    "area": "florida",
    "note": "Dec 29, 2026: read the part on which fish took the plugs only."
   },
+  "gulf_sfm_wahoo": {
+   "title": "Sport Fishing: The Gulf's Wintertime Wahoo Wonderland",
+   "url": "https://www.sportfishingmag.com/?p=44015",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_cold": {
+   "title": "Louisiana Sportsman: Cold water means hot action for tuna and wahoo out of Venice",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_wahoo20": {
+   "title": "Louisiana Sportsman: Wahoo bite out of Venice already great",
+   "url": "https://www.louisianasportsman.com/?p=74931",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_wahoo13": {
+   "title": "Louisiana Sportsman: Wahoo Wonderland",
+   "url": "https://www.louisianasportsman.com/?p=44560",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sws_rigs": {
+   "title": "Salt Water Sportsman: Oil Rig Tuna Fishing in Louisiana",
+   "url": "https://www.saltwatersportsman.com/?p=54521",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sws_marvel": {
+   "title": "Salt Water Sportsman: Louisiana yellowfin with Capt. Peace Marvel",
+   "url": "https://www.saltwatersportsman.com/?p=50897",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sfm_wells": {
+   "title": "Sport Fishing: Live baiting Louisiana yellowfin",
+   "url": "https://www.sportfishingmag.com/?p=45826",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_sword": {
+   "title": "Louisiana Sportsman: The sword whisperer",
+   "url": "https://www.louisianasportsman.com/?p=56288",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_wdelta": {
+   "title": "Louisiana Sportsman: West Delta Unwrapped",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/west-delta-unwrapped/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_grandisle": {
+   "title": "Louisiana Sportsman: Winter fishing at Grand Isle",
+   "url": "https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_snapper": {
+   "title": "Louisiana Sportsman: Try something different to catch red snapper",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/snapper/try-something-different-to-catch-red-snapper/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_aj": {
+   "title": "Louisiana Sportsman: Amberjack fishing is not for the faint of heart",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/amberjack-fishing-is-not-for-the-faint-of-heart/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_options": {
+   "title": "Louisiana Sportsman: Offshore fishing options",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/offshore-options/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_fourchon": {
+   "title": "Louisiana Sportsman: Anglers can find exciting action out of Fourchon Marina",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/anglers-can-find-exciting-action-out-of-fourchon-marina/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_delacroix": {
+   "title": "Louisiana Sportsman: Fish in a barrel: top cold-water tactics for Delacroix",
+   "url": "https://www.louisianasportsman.com/fishing/inshore-fishing/fish-in-a-barrel-top-cold-water-tactics-for-delacroix-trout-and-redfish/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_jetties": {
+   "title": "Louisiana Sportsman: Jetties create excellent cover for many fish species",
+   "url": "https://www.louisianasportsman.com/fishing/inshore-fishing/jetties-create-excellent-cover-for-many-fish-species/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ls_calcasieu": {
+   "title": "Louisiana Sportsman: Head to these spots for Calcasieu Lake reds and specks",
+   "url": "https://www.louisianasportsman.com/fishing/inshore-fishing/redfish/head-to-these-spots-for-calcasieu-lake-reds-and-specks/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ms_summer": {
+   "title": "Mississippi Sportsman: Anglers can maximize summer offshore fishing trips",
+   "url": "https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ms_five": {
+   "title": "Mississippi Sportsman: Five great summer fishing trips to Mississippi's Gulf Coast",
+   "url": "https://mississippisportsman.com/fishing/offshore-fishing/cobia/five-great-summer-fishing-trips-to-mississippis-gulf-coast/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ms_hot": {
+   "title": "Mississippi Sportsman: Hot saltwater tips for summer trips",
+   "url": "https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ms_sept": {
+   "title": "Mississippi Sportsman: Mississippi's Gulf Coast has redfish, cobia, tarpon and more",
+   "url": "https://www.ms-sportsman.com/fishing/inshore-fishing/mississippis-gulf-coast/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ms_big": {
+   "title": "Mississippi Sportsman: Catch big snapper, cobia on Gulf Coast",
+   "url": "https://mississippisportsman.com/fishing/offshore-fishing/catch-big-snapper-cobia-on-gulf-coast/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ms_snapper": {
+   "title": "Mississippi Sportsman: How to catch big red snapper",
+   "url": "https://mississippisportsman.com/fishing/offshore-fishing/snapper/how-to-catch-big-red-snapper/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_ms_oct": {
+   "title": "Mississippi Sportsman: Pompano, cobia, tuna show up along the Mississippi coast",
+   "url": "https://mississippisportsman.com/fishing/pompano-cobia-tuna-show-up/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sws_tripletail": {
+   "title": "Salt Water Sportsman: Proven Tripletail Tactics in the Mississippi Gulf",
+   "url": "https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_tsf_smack": {
+   "title": "Texas Saltwater Fishing Magazine: Winter's Wahoo Smackdown",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/winter-wahoo-smackdown",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sws_txwahoo": {
+   "title": "Salt Water Sportsman: Texas winter wahoo",
+   "url": "https://www.saltwatersportsman.com/?p=48568",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_tsf_tuna": {
+   "title": "Texas Saltwater Fishing Magazine: Texas Tuna in Winter",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_tsf_kings": {
+   "title": "Texas Saltwater Fishing Magazine: The Riddles of Kingfish",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_tsf_tools": {
+   "title": "Texas Saltwater Fishing Magazine: Add New Tools to your Bag of Tricks",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/add-new-tools-bag-tricks",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sfm_freeport": {
+   "title": "Sport Fishing: Hot Spot: Freeport, Texas",
+   "url": "https://www.sportfishingmag.com/?p=51213",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sws_txsnapper": {
+   "title": "Salt Water Sportsman: Red Snapper Fishing in Texas",
+   "url": "https://www.saltwatersportsman.com/red-snapper-winter-season-texas/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sws_livebait": {
+   "title": "Salt Water Sportsman: Choosing and Fishing Live Bait in the Gulf of Mexico",
+   "url": "https://www.saltwatersportsman.com/story/howto/choosing-and-fishing-live-bait-in-the-gulf-of-mexico/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_sfm_texas": {
+   "title": "Sport Fishing: Texas: A Wide Variety of Target Fish",
+   "url": "https://www.sportfishingmag.com/travel/texas-a-wide-variety-of-target-fish/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_tsf_jan26": {
+   "title": "Texas Saltwater Fishing Magazine: Reports & Forecasts: January 2026",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_tsf_five": {
+   "title": "Texas Saltwater Fishing Magazine: Five Locales to Fish When Winter Turns Cold",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/non-current/bink-grimes/five-locales-fish-when-winter-turns-cold",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_dec11": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, December 11-17, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_dec4": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, December 4-10, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_nov20": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, November 20-26, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-20-26-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_nov6": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, November 6-12, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-6-12-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_oct23": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, October 23-29, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_sep4": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, September 4-10, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-september-4-10-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_aug7": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, August 7-13, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_jul17": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, July 17-23, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_jul3": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, July 3-9, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-3-9-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_jun19": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, June 19-25, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-june-19-25-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_may8": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, May 8-14, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-may-8-14-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_mar20": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, March 20-26, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-march-20-26-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_feb20": {
+   "title": "Great Days Outdoors: Alabama Saltwater Fishing Report, February 20-26, 2026",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-february-20-26-2026/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_cobia": {
+   "title": "Great Days Outdoors: Big Cobia Fishing Close to the Coast",
+   "url": "https://greatdaysoutdoors.com/big-cobia-fishing-close-coast/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_kite": {
+   "title": "Great Days Outdoors: Kite Fishing For Pelagics",
+   "url": "https://greatdaysoutdoors.com/kite-fishing/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_gdo_aj": {
+   "title": "Great Days Outdoors: Amberjack Fish: Lots of Work But Even More Fun",
+   "url": "https://greatdaysoutdoors.com/amberjack-fish/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gulf_itb_soto": {
+   "title": "InTheBite: Captain Alex Soto claims Gulf Coast Heavy Hitter",
+   "url": "https://inthebite.com/2026/07/captain-alex-soto-claims-gulf-coast-heavy-hitter-with-788-6-pound-blue-marlin/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
   "pan_hotspots_dec17": {
    "title": "Hot Spots Charters, Pensacola: fishing report, December 2017",
    "url": "https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/",

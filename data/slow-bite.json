@@ -5,7 +5,8 @@
       {"moveMin": 15, "text": "If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding.", "src": ["fsf_beeliner"]},
       {"regions": ["SE"], "text": "They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave.", "src": ["fsftv_snapper"]},
       {"regions": ["PAN"], "text": "Bite died on a big patch of natural bottom? Move 50 to 100 yards before you leave it.", "src": ["pan_gdo_jul17"]},
-      {"regions": ["PAN"], "moveMin": 15, "text": "Nothing in 10 to 15 minutes? Next spot. After three or four dead ones, a Destin captain runs 5 to 10 miles.", "src": ["pan_gdo_aug7"]}
+      {"regions": ["PAN"], "moveMin": 15, "text": "Nothing in 10 to 15 minutes? Next spot. After three or four dead ones, a Destin captain runs 5 to 10 miles.", "src": ["pan_gdo_aug7"]},
+      {"regions": ["AL"], "moveMin": 20, "text": "Give a good-looking spot 20 to 30 minutes at night, then go.", "src": ["gulf_gdo_dec11"]}
     ],
     "red_snapper": [
       {"regions": ["PAN"], "text": "A Panhandle captain leaves the dock with a plan A, B and C, and tries nearby bottom that is a little deeper or shallower.", "src": ["yamaha_red_snapper"]}
@@ -36,7 +37,8 @@
       {"regions": ["BIGBEND"], "text": "No bites at anchor? Troll two plugs at 6-7 mph, one shallow and one deep, until you find them.", "src": ["swbb_crystal_river"]},
       {"regions": ["NE", "SE"], "text": "Marking bait and know big fish are there? Stay. A tournament captain sat from 7 AM to 1 PM with nothing, then caught his big ones in the last three hours.", "src": ["pod_stuart_904"]},
       {"regions": ["SE"], "text": "Move to a different water depth, not just another spot in the same depth.", "src": ["sf_kings_12"]},
-      {"regions": ["SE"], "text": "Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger.", "src": ["tip:mike_genoun_yt_deep_summer_midday"]}
+      {"regions": ["SE"], "text": "Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger.", "src": ["tip:mike_genoun_yt_deep_summer_midday"]},
+      {"regions": ["TX"], "text": "Not eating? Slow down, speed up or add weight. Deep plugs and fast lures come last.", "src": ["gulf_tsf_kings"]}
     ],
     "wahoo": [
       {"regions": ["NE"], "text": "Marking fish that won't hit lures, with boats all around? Switch to live bait. It took a later Wahoo Shootout winner until mid afternoon, then he caught four or five.", "src": ["tip:frank_vining_pod_wahoo_switch_to_live_bait"]},
@@ -47,7 +49,9 @@
       {"regions": ["SE"], "text": "If one lure color gets more than one bite, switch the others to it.", "src": ["cam_winter_wahoo"]},
       {"regions": ["SE", "KEYS"], "text": "Check for grass: one strand on a plug stops the bites. If it is everywhere, move, or slow-troll live blue runners.", "src": ["fsftv_wahoo"]},
       {"regions": ["NE"], "text": "Fast lures not working? Slow to about 8 knots and pull ballyhoo. Be on your best spot for the hour before slack tide.", "src": ["rh_grant_wahoo"]},
-      {"regions": ["PAN"], "moveMin": 30, "text": "Got one bite and then nothing for 30 minutes? A Destin-area captain moves on.", "src": ["pan_gdo_wahoo"]}
+      {"regions": ["PAN"], "moveMin": 30, "text": "Got one bite and then nothing for 30 minutes? A Destin-area captain moves on.", "src": ["pan_gdo_wahoo"]},
+      {"regions": ["LA"], "text": "Jacks on the lines? Leave that rig.", "src": ["gulf_sfm_wahoo"]},
+      {"regions": ["LA"], "text": "Nobody home? Try more rigs. One Venice captain checks a bunch before he finds them.", "src": ["gulf_ls_wahoo20"]}
     ],
     "sailfish": [
       {"regions": ["SE"], "text": "Watch which bait they pick. If they swim past goggle-eyes to eat herring or sardines, change the rest.", "src": ["tip:art_sapp_pod_sail_change_to_what_they_eat"]},
@@ -87,7 +91,8 @@
     ],
     "tripletail": [
       {"regions": ["SW"], "text": "Buoys near the beach get fished hard. Try the ones farther out.", "src": ["tip:justin_napior_swbb_tripletail_beach_buoys_idle"]},
-      {"regions": ["ECF"], "text": "It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat.", "src": ["fifr_tripletail"]}
+      {"regions": ["ECF"], "text": "It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat.", "src": ["fifr_tripletail"]},
+      {"regions": ["AL"], "text": "Won't commit? Slide the cork so the bait swims a little deeper.", "src": ["gulf_gdo_aug7"]}
     ],
     "tarpon": [
       {"regions": ["KEYS"], "text": "Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly.", "src": ["fifr_tarpon"]},
@@ -96,7 +101,9 @@
     "spotted_seatrout": [
       {"text": "Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon.", "src": ["tip:dave_ferrell_yt_trout_midday_potholes"]},
       {"regions": ["ECF"], "text": "Leave the flat for a sharp drop by a creek mouth, best with oysters, on the falling tide.", "src": ["atl_fs_bigtrout"]},
-      {"regions": ["PAN"], "text": "Clear, shallow water and spooky fish? Go to 12 lb leader and a 2 in shrimp lure.", "src": ["pan_gdo_may1"]}
+      {"regions": ["PAN"], "text": "Clear, shallow water and spooky fish? Go to 12 lb leader and a 2 in shrimp lure.", "src": ["pan_gdo_may1"]},
+      {"regions": ["AL"], "text": "Good spot slowed down? Rest it 15 minutes or more, then go back.", "src": ["gulf_gdo_dec4"]},
+      {"regions": ["TX"], "text": "No fish on this reef? Hop to the next shell with mullet on it.", "src": ["gulf_tsf_five"]}
     ],
     "florida_pompano": [
       {"regions": ["NE"], "text": "Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out.", "src": ["josfc_surf"]},
@@ -115,7 +122,8 @@
       {"regions": ["SE"], "text": "Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind.", "src": ["tip:mike_genoun_yt_sem_sword_bite_drop_back"]}
     ],
     "yellowfin_tuna": [
-      {"regions": ["PAN"], "text": "Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light.", "src": ["pan_gdo_sep18"]}
+      {"regions": ["PAN"], "text": "Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light.", "src": ["pan_gdo_sep18"]},
+      {"regions": ["AL"], "text": "Feeding behind the boat but not eating? Go to 40 or 50 lb leader or fly a kite. They may turn on later in the day.", "src": ["gulf_gdo_jul17"]}
     ],
     "gray_triggerfish": [
       {"regions": ["PAN"], "text": "Only small ones? Move to the next pyramid or reef ball.", "src": ["pan_gdo_nov13"]},
@@ -136,6 +144,9 @@
     ],
     "spanish_mackerel": [
       {"regions": ["PAN"], "moveMin": 5, "text": "Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next.", "src": ["pan_gdo_sep4"]}
+    ],
+    "yellowedge_grouper": [
+      {"regions": ["AL"], "text": "No bite in about 45 seconds on a deep drop? One captain picks up and moves.", "src": ["gulf_gdo_dec11"]}
     ]
   },
   "general": {
@@ -250,6 +261,14 @@
     "fsftv_tile": {"label": "Florida Sport Fishing TV", "url": "https://www.youtube.com/watch?v=__COXZkLwuU", "grade": "C"},
     "fsftv_wahoo": {"label": "Florida Sport Fishing TV", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
     "fsftv_yellowtail": {"label": "Florida Sport Fishing TV", "url": "https://www.youtube.com/watch?v=VH1PdUc-qgk", "grade": "C"},
+    "gulf_gdo_aug7": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/", "grade": "C"},
+    "gulf_gdo_dec11": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/", "grade": "C"},
+    "gulf_gdo_dec4": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/", "grade": "C"},
+    "gulf_gdo_jul17": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/", "grade": "C"},
+    "gulf_ls_wahoo20": {"label": "Louisiana Sportsman", "url": "https://www.louisianasportsman.com/?p=74931", "grade": "C"},
+    "gulf_sfm_wahoo": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=44015", "grade": "C"},
+    "gulf_tsf_five": {"label": "Texas Saltwater Fishing Magazine", "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/non-current/bink-grimes/five-locales-fish-when-winter-turns-cold", "grade": "C"},
+    "gulf_tsf_kings": {"label": "Texas Saltwater Fishing Magazine", "url": "https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish", "grade": "C"},
     "jolley1977": {"label": "Jolley 1977", "url": "https://core.ac.uk/download/11016907.pdf", "grade": "A"},
     "josfc_surf": {"label": "Jacksonville", "url": "https://www.youtube.com/watch?v=3dqhOgU1imw", "grade": "C"},
     "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
@@ -283,7 +302,7 @@
     "tip:dustin_fishncrazy_swbb_hogfish_sand_off_ledge": {"label": "Capt. Dustin (FishNCrazy Charters)", "url": "https://www.youtube.com/watch?v=gZR9aGyUtFw", "grade": "B"},
     "tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle": {"label": "Fisher Family Adventures", "url": "https://www.youtube.com/watch?v=oTKgqoBrDOA", "grade": "B"},
     "tip:frank_vining_pod_wahoo_switch_to_live_bait": {"label": "Frank Vining", "url": "https://www.youtube.com/watch?v=lZ7B6u3KS34", "grade": "B"},
-    "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"},
+    "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "B"},
     "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
     "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
     "tip:josfc_club_wahoo_18kt_timing": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf", "grade": "B"},
@@ -300,7 +319,7 @@
     "tip:mike_genoun_yt_sem_blackfin_midday_350_500": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=QIi8yTqk_Yo", "grade": "B"},
     "tip:mike_genoun_yt_sem_patch_reefs_move_after_45": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=QWG7PzH52Tc", "grade": "C"},
     "tip:mike_genoun_yt_sem_sword_bite_drop_back": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=vVF9JHhtCR4", "grade": "C"},
-    "tip:mike_genoun_yt_wahoo_on_edge_before_7": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
+    "tip:mike_genoun_yt_wahoo_on_edge_before_7": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "B"},
     "yamaha_red_snapper": {"label": "Yamaha Outboards", "url": "https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell", "grade": "B"}
   }
 }
