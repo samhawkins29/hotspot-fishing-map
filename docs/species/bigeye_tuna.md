@@ -38,10 +38,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Deep-water fish such as pomfret and lanternfish, then squid and deep shrimp. ([Vaske 2012](https://consensus.app/papers/details/w:582ea8ea-3c51-41c5-91a1-a6ff258ea3f9/) B; [da 2019](https://consensus.app/papers/details/w:065390df-44fe-4bf1-84e0-181d9e7b596f/) B)
 
 ### Stays put or follows
 
+- Travels long distances north and south. It goes deep by day and comes up at night, as much of its food does. Whether bait alone moves it has not been tested. ([Vaske 2012](https://consensus.app/papers/details/w:582ea8ea-3c51-41c5-91a1-a6ff258ea3f9/) B; [Lam 2014](https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/) A)
 - Travels north and south off the East Coast: tagged fish ranged from Georges Bank past the Carolinas and Georgia to the Caribbean. ([Lam 2014](https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/) A)
 
 ## What to look for
@@ -203,6 +204,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BI
 
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

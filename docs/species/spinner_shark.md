@@ -36,11 +36,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Young ones eat mainly herrings, the family of pogies and sardines. For grown ones there is only a museum summary: small schooling fish such as sardines, herrings and anchovies. ([Bethea 2004](https://int-res.com/abstracts/meps/v268/p245-264) A)
 - Mainly bait fish, plus rays, squid and octopus. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- It comes inshore in spring and summer to feed and have its pups. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/) B)
 
 ## What to look for
 
@@ -197,6 +198,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 5/12 months; SE: peak no
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed water temp, depth, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 4/4 before, 4/4 after).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

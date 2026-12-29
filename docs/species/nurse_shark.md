@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Caves and rock crevices in shallow water, or sandy bottom, where it rests by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
 - The app: Rests in caves, under ledges and on sand next to reefs by day, often at the same spot; spots near mapped reef and rock score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
 
 ### Depth
@@ -36,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small fish, mostly grunts, plus some octopus or squid. It sucks them in. ([Castro 2000](https://doi.org/10.1023%2FA%3A1007698017645) A; [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - Fish, stingrays, octopus, squid, clams, crabs and lobsters. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
 
 ### Stays put or follows
@@ -201,6 +203,7 @@ NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 ## Changes made to this fish
 
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.2 to 0.6; SW: shown now, was hidden as rare; BIGBEND months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.15 to 0.6; BIGBEND: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

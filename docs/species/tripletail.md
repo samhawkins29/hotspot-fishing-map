@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It gathers at buoys, markers, pilings and wrecks, and in summer moves into bays and near inlets. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 - In Texas bays they bunch up near the inlets and along shores the wind blows onto. ([Ushakow 2024](https://consensus.app/papers/details/w:f0963930-ebf5-48c1-9c8b-bbbe751304b6/) A)
+- Things that float or stand up in open water: channel markers, wrecks, drifting debris and Sargassum. ([Franks 2003](https://core.ac.uk/download/301286439.pdf) A)
 - The app: Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 
 ### Depth
@@ -44,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Shrimp, crabs and small fish such as pogies and bumpers, in about equal shares. It eats what drifts by. ([Franks 2003](https://core.ac.uk/download/301286439.pdf) A)
 - Small fish such as menhaden and anchovies, plus crabs and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 - PAN: Off Alabama they ate mostly shrimp, small fish and swimming crabs. The bigger the fish, the more fish it ate. ([Strelcheck 2004](https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/) A)
 
@@ -227,6 +229,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 1
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 105 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

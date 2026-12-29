@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Young fish stay in estuaries and river mouths until age 3 or 4, then move to open coast. Grown ones come back in to spawn. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/) B)
+- Seagrass, oyster reef and the edges where one bottom meets another (Texas tracking). ([Moulton 2016](https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/) A)
 - The app: Often feeds around artificial reef modules, concrete rubble and bridge spans, rock piles and hard bottom, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 
 ### Depth
@@ -56,10 +57,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly crabs and shrimp, plus small fish like menhaden and pinfish. Many big ones caught off Georgia beaches had also eaten sea cucumbers and sand dollars. ([Overstreet 1978](https://aquila.usm.edu/cgi/viewcontent.cgi?article=1090&context=gcr) A; [Facendola 2010](https://dl.uncw.edu/Etd/2010-1/facendolaj/josephfacendola.pdf) B; [Red 1984](https://www.govinfo.gov/content/pkg/CZIC-ql638-s34m38-1984/html/CZIC-ql638-s34m38-1984.htm) B)
 - Small fish once they pass about 8 in, and blue crab for the grown ones. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/) B)
 
 ### Stays put or follows
 
+- In a North Carolina creek, tagged two-year-old fish were found more where there was more food. In the Indian River Lagoon, tagged adults kept to home areas from winter to early summer and moved more in the fall spawning months. ([Bacheler 2008](https://consensus.app/papers/details/w:97264bb9-d7d9-4b46-9859-bdb6e0639b6a/) A; [Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
 - NE: Young reds (10-15 in) in a Georgia marsh came back to the same spot at low tide and spread out on the rising tide by day. ([Dresser 2007](https://consensus.app/papers/details/w:a59c1c59-1628-4507-9a53-ebead46774b5/) A)
 - North Carolina's big reds winter in the ocean, come in through the inlets in spring and summer, and leave in fall. ([Bacheler 2009](https://consensus.app/papers/details/w:c8200ec2-3b86-4d06-87e6-53b81bda808a/) A)
 
@@ -135,9 +138,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_drum.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Redfish live statewide in shallow estuaries on grass, oyster bars, marsh and mangrove edges and docks, and drop into deeper channels in the hottest and coldest weeks. Big adults leave the estuary to spawn near passes and nearshore from late summer to fall, with the best-documented aggregations between Tampa Bay and Charlotte Harbor.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Inshore near grass beds, oyster bars and dock pilings; deeper channels in the warmest and coolest months [fwc_tampa].
@@ -272,6 +272,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Cold-kill level 37.4F (3C) for winter-acclimated fish. Why: Procarione & King 1993.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jul 0.8, Aug 0.8; NE Dec 1; PAN Mar 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It spawns close to shore through spring and summer. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/sand-seatrout/) A)
+- Deep mud bottom with no seagrass (Tampa Bay and Charlotte Harbor). ([Knapp 2008](https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/) A)
 
 ### Depth
 
@@ -36,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small fish, mostly anchovies, and shrimp. Smaller ones in Apalachicola Bay also ate tiny shrimp called mysids. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A)
 - Small fish and shrimp. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/sand-seatrout/) A)
 
 ### Stays put or follows
@@ -199,6 +201,7 @@ NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not show
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN Mar 0.45, Apr 0.45, May 0.5, Jun 0.45, Jul 0.4, Aug 0.45; SW May 0.5, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SW 0 of about 3,270 boats, against 15 of about 4,020 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

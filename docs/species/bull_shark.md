@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It goes north along the coast in summer and comes back as the water cools. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
 - ECF: In the Indian River Lagoon, young bull sharks use creeks, power plant outflows, inlets and grass, in water above 68°F, spring to fall. ([Curtis 2011](https://consensus.app/papers/details/w:2badbc24-fafa-4e10-964d-95454d825433/) A)
+- Shallow coast and bays, mostly in under about 65 ft. ([Carlson 2010](https://consensus.app/papers/details/w:17894f52-e789-4316-b272-df1d24a0b003/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -43,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Young ones in the Indian River Lagoon ate mostly stingrays and catfish. In Texas bays it was mullet, croaker-type fish and catfish. ([Snelson 1984](https://stars.library.ucf.edu/facultybib1980/349) A; [TinHan 2021](https://www.frontiersin.org/articles/10.3389/fmars.2021.664316/full) A)
 - Mullet, tarpon, catfish, menhaden, snook, snapper, stingrays and small sharks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
 
 ### Stays put or follows
@@ -213,6 +215,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 77-87.8 -> 73.4-86.0F (adult preference 24-26C in SE FL, Gulf use >28C); SE season Nov-Feb high/Jun-Oct low (contradicted flat 0.6); KEYS spring-summer peak; sst_confidence low->medium (Florida adult telemetry) (rider2021).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Coastal water with fast current, near shoals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
 - The app: Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
 
 ### Depth
@@ -41,6 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Off southeast Florida: sardines and herrings, then small jacks and scads, with some squid. Across the whole southeast, anchovies are near the top too. ([Manooch 1985](https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/) A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Mostly herrings and sardines, then squid. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
 - Mostly sardines and herrings, then anchovies, scads and squid, by 1,212 stomachs from the Southeast and Gulf coasts. ([Manooch 1985](https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/) A)
 
@@ -212,6 +214,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 9/12 months; SE: peak Ju
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SE season: Mar 0.6 -> 0.5, Apr 0.65 -> 0.5, May 0.8 -> 0.65, Sep 0.8 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 1 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.6 to 0.45, Mar 0.6 to 0.5, Oct 0.6 to 0.4, Nov 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

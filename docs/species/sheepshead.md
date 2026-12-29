@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It scrapes barnacles off rocks and pilings, so it lives on structure. It goes offshore to spawn in late winter and early spring. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sheepshead/) B)
 - NE: On natural reefs from South Carolina to Jacksonville, net tows caught few, but more in 52-72 ft than in 75-121 ft. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A)
+- Oyster bars, seawalls and tidal creeks inshore. Live bottom, rigs and other hard things covered in growth offshore. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A; [Reeves 2018](https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - The app: Sticks close to bottom structure such as artificial reef modules, concrete rubble and bridge spans, rock piles and bottom snags; spots near mapped structure score higher. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 
 ### Depth
@@ -54,11 +55,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- It grazes what grows on hard things: barnacles, mussels, clams and sea squirts, plus the small crabs and worms living there. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A; [Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [Trophic](https://consensus.app/papers/details/w:f0fa294c-9470-43c7-af8d-6ae6ea0a50a7/) A; [Gutierrez 2023](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Regional-Variation-in-Feeding-Patternsof-Sheepshead.pdf) A)
 - Barnacles, crabs and shrimp, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - NE: On offshore reefs from the Carolinas to north Florida it eats growths scraped off the rock. Barnacles and crabs were a smaller part. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A)
 
 ### Stays put or follows
 
+- Half of tagged adults in Mississippi stayed in their home bay all year. The other half left in the spawning months. Diets differed between two Texas ports, perhaps because the food on hand differed. ([Gutierrez 2023](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Regional-Variation-in-Feeding-Patternsof-Sheepshead.pdf) A)
 - PAN: About half of tagged Mississippi fish stayed in one bay system all year. The rest left in the spawning months. ([Pagel 2026](https://consensus.app/papers/details/w:69f53933-c445-4957-a611-e79d34aa70ba/) A)
 
 ## What to look for
@@ -118,9 +121,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/sheepshead.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Sheepshead live on hard, barnacle-covered structure: oyster bars, seawalls, pilings, docks and rocks. In late winter and early spring they school up nearshore over rocks, reefs and markers to spawn, then spread back into bays, creeks and canals. Almost none of this has hard numbers behind it.
-
-### Checked on survey nets (Dec 28, 2026)
-- Tested on FWC survey nets, not put on the inshore catch map: the map found them again in later nets, but fits photographed catches clearly worse: anglers catch them on docks and bridges, where nets don't work. Inshore spots top out at 84. Big Bend bays, November: better (season 0.6 to 0.95), in both NOAA interviews and FWC nets. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Around oyster bars, seawalls and tidal creeks [fwc_tampa; fwc_shp].
@@ -258,6 +258,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Ma
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF max depth 60 -> 120 ft, so offshore reef sheepshead show. Why: on 18% of NOAA SERFS reef videos off Florida, 2% or less elsewhere (Bacheler 2019).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.6, May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4; BIGBEND Apr 0.65, Jun 0.4, Jul 0.4; ECF Apr 0.7, Jun 0.45, Jul 0.45, Aug 0.4, Sep 0.4; NE Apr 0.75, May 0.45, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.45, Nov 0.9; PAN May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: the map found them again in later nets, but fits photographed catches clearly worse: anglers catch them on docks and bridges, where nets don't work. Inshore spots top out at 84. Big Bend bays, November: better (season 0.6 to 0.95), in both NOAA interviews and FWC nets.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It likes open channels with some current, and shallow bars and eddies at bends. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/) B)
+- Brackish lagoons and bays, now and then several miles offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -40,6 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small fish, mostly anchovies, and shrimp. ([Biological 1993](https://consensus.app/papers/details/w:8fbf2f80-05bc-41b1-b310-411426d96fea/) B)
 - Small fish such as menhaden and silversides, plus shrimp and crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/) B)
 
 ### Stays put or follows
@@ -94,9 +96,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/ladyfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Ladyfish are common on nearshore beaches, bays and estuaries, especially in the warmer half of the state. They are cold-sensitive and die in hard freezes. Note that two ladyfish species occur on Florida's east coast and older data lump them together.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.56 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Common in nearshore beaches, bays and estuaries [levesque2015].
@@ -220,6 +219,7 @@ NE: peak none; shown 6/12 months; ECF: peak Apr, May, Jun, Aug, Sep, Oct, Nov, D
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jan 0.6, Feb 0.6, Mar 0.6, Nov 0.6, Dec 0.6; ECF Jan 0.7, Feb 0.6, Mar 0.65, Jul 0.65, Dec 0.8; SE Apr 0.4, May 0.4, Jun 0.4, Jul 0.4, Aug 0.45; SW Jun 0.55. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: ECF 7 of about 3,190 boats, against 58 of about 1,170 closer in; KEYS 27 of about 3,440 boats, against 363 of about 4,250 closer in; SW 40 of about 3,270 boats, against 371 of about 4,020 closer in; BIGBEND 25 of about 980 boats, against 1228 of about 7,010 closer in; PAN 6 of about 2,150 boats, against 66 of about 3,000 closer in; SE 6 of about 4,790 boats, against 31 of about 5,560 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.56 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

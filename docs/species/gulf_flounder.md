@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lies on sand or mud inshore, often in tidal creeks, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
+- Hard or sandy bottom. Offshore they gather on natural and artificial reefs to spawn in late fall (Panhandle). ([Gulf](https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - The app: Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 
 ### Depth
@@ -43,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small fish, with some shrimp. ([ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A; [Gulf](https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf) B)
 - Crustaceans and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
 
 ### Stays put or follows
@@ -99,9 +101,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gulf_flounder.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Gulf flounder favor firmer sand and shell bottom in saltier water near estuary mouths, and adults also live offshore on reefs and hard bottom. In NW Florida they migrate offshore to spawn, peaking in late October-November, so fall is a time to look at nearshore structure as well as passes.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.51 to 0.62 (0.5 = coin flip); the best-scored fifth of a bay caught 1.4 times the usual (was 1.0). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Offshore adults in NW Florida were sampled by divers spearing them (pointing to reef and hard-bottom use); inshore fish by trammel nets [fitzhugh2008].
@@ -233,6 +232,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore NE: salty-water reach up the St Johns 10 -> 18 km (with PR 32). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.51 to 0.62 (0.5 = coin flip); the best-scored fifth of a bay caught 1.4 times the usual (was 1.0).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

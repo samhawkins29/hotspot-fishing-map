@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: Around the St. Johns River, weakfish and sand seatrout live side by side and cross-breed, so some fish are a mix. ([Tringali 2011](https://consensus.app/papers/details/w:02ff783e-df2e-418d-85a8-256b1bd2ee4e/) A)
+- The surf, inlets, bays and channels in warm months. Offshore and south in cold months. ([Use](https://consensus.app/papers/details/w:ec865864-c71c-422b-af21-243e63b9056d/) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -39,11 +40,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Anchovies first, then other small fish, shrimp and tiny shrimp. It even eats young weakfish. ([Diet](https://consensus.app/papers/details/w:48213211-58f2-489d-b02e-b8ac75d62106/) B; [SC DNR](https://dnr.sc.gov/marine/NERR/pdf/Weakfishdiet.pdf) B; [ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
 - Shrimp and fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- They come into bays to feed and spawn, and leave for the ocean in fall. ([Seasonal](https://consensus.app/papers/details/w:1e5c1908-e32c-476d-9b42-fb92d1df9d7f/) B)
 
 ## What to look for
 
@@ -93,9 +95,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/weakfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** In Florida, weakfish are an Atlantic-coast fish of the northeast, rare south of about Cape Canaveral and typically absent from the Gulf. They come inshore to the surf, inlets, bays and channels in warm months and move offshore and south when it turns cold.
-
-### Checked on survey nets (Dec 28, 2026)
-- Tested on FWC survey nets, not put on the inshore catch map: FWC records them only as a mix with sand seatrout. Inshore spots top out at 84. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Warm months: surf, inlets, bays, channels and estuaries; estuaries are juvenile nurseries [fwc_weak; fwc_duval].
@@ -216,6 +215,7 @@ NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 5 of about 1,310 boats, against 16 of about 540 closer in; ECF 9 of about 3,190 boats, against 15 of about 1,170 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: FWC records them only as a mix with sand seatrout. Inshore spots top out at 84.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

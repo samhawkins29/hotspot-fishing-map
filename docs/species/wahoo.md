@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Not a home-reef fish. Ledges and drop-offs with small tuna. (Poland 2014 B; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
+- Not a home-reef fish. Gulf fish were caught mostly at oil platforms and along current edges. ([GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
 - The app: Often feeds over the same reefs, wrecks and ledges where snapper are caught, so nearby structure in this depth band adds a lot. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B)
 
 ### Depth
@@ -66,13 +66,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Fish are 93% of the diet. Small tunas come first in every season; flyingfish and squid matter more in summer. In the northern Gulf, blue runner led (31% by weight), then flyingfish, squid and small mahi. (Poland 2014 B; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
+- Nearly all fish. Small tunas lead off the Carolinas. In the northern Gulf it was blue runners, then small tunas and mahi. Off southeast Florida there were only 20 stomachs and most of the fish could not be named; squid was the most common food that could. (Poland 2014 B; [Rudershausen 2010](https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf) A; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Fish first: blue runners, small mahi, small tunas and flyingfish, then squid, by studies off North Carolina and in the northern Gulf. (Poland 2014 B; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
 - SE, KEYS: Off southeast Florida they ate mostly fish, with ballyhoo and its kin the top kind by weight, plus squid (17%). Only 20 stomachs. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 
 ### Stays put or follows
 
-- Travels along the shelf edge. Whether it follows bait or temperature has not been tested here yet. (Poland 2014 B; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
+- Probably travels, but little is known about where. Off the Carolinas small tunas were its top food in every season. Whether bait alone moves it has not been tested. (Poland 2014 B)
 
 ## What to look for
 
@@ -317,6 +317,7 @@ Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-adv
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolling route (wahoo line): waypoints 120-300 ft, prefer 150-250 ft, no leg under 110 ft (route override in js/route.js, BAND_OVERRIDES). Why: the line ran at 80-107 ft on the tablet, too shallow; 120-300 ft is the Jacksonville captain band, checked against forums.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst max 89.6->87.8F (31C; ICCAT 20-30C preference, iccatwah2021); spawning filled Jun-Aug, Florida Atlantic/Bahamas/N Gulf (jenkins2009, iccatwah2021); caveat notes Pacific tag support (sepulveda2011). Season NE/ECF proposal rejected (spawning-only evidence); sst_confidence not raised (no new Florida data). weights {'sst': 0.3, 'front': 0.25, 'chl': 0.05, 'depth': 0.25, 'struct': 0.2} -> {'sst': 0.3, 'front': 0.2, 'chl': 0.1, 'depth': 0.1, 'slope': 0.2, 'struct': 0.1}; depth {'min': 100, 'opt_min': 150, 'opt_max': 600, 'max': 6000} -> {'min': 100, 'opt_min': 130, 'opt_max': 600, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4
 - 2026-12-18 [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) **(PR open, not live yet)**: Temperature breaks on the ledge boost wahoo there (PR open).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

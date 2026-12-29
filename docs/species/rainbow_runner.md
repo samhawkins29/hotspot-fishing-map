@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Not a home-reef fish. It gathers under floating objects. ([Forget 2020](https://consensus.app/papers/details/w:011bbad7-6a9e-434f-9187-2cf3dea474f4/) B)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -35,11 +36,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Small herring close to the coast. Around open-ocean islands, tiny krill, plus flyingfish when they gather there. ([Garcia 2014](https://consensus.app/papers/details/w:7bf69c29-fff0-4756-9481-d6ef69925e20/) B; [Vaske 2006](https://consensus.app/papers/details/w:0033abd5-a45b-4da8-a39a-cd68b9bcb872/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Travels with floating objects. Tagged fish in the Indian Ocean stayed with the same drifting object about 3 months on average. Whether bait alone moves it has not been tested. ([Forget 2020](https://consensus.app/papers/details/w:011bbad7-6a9e-434f-9187-2cf3dea474f4/) B)
 
 ## What to look for
 
@@ -193,6 +194,7 @@ NE: peak none; shown 2/12 months; ECF: peak none; shown 4/12 months; SE: peak Ju
 
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

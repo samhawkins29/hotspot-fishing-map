@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes up on the flats from channels to dig for food. Big schools also hold on reefs, jetties and wrecks out to about 100 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
+- Seagrass flats to feed. Reefs and wrecks to spawn, mostly March to September in the lower Keys. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
 - The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and artificial reef modules; spots near mapped structure score higher. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 
 ### Depth
@@ -41,6 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Hard-shelled food it can crush: crabs, clams, urchins and snails. ([FWC](https://myfwc.com/media/26235/status-trends-permit.pdf) A)
 - Crabs, sea urchins, snails and clams. Smaller ones eat mole crabs, clams and barnacles. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
 
 ### Stays put or follows
@@ -103,9 +105,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/permit.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Permit split their time between inshore flats, channels and holes and offshore wrecks and reefs. From spring through summer the big fish gather on wrecks and reefs in 33-100 ft to spawn, especially in the Keys and southeast Florida. They are cold-sensitive.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3). Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Adults: offshore wrecks, oil platforms and artificial reefs; inshore grass and sand flats, deep channels and holes [fwc_permit].
@@ -235,6 +234,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; s
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 31/36 before, 36/36 after).
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning adds March. Why: Brownscombe 2023 Keys telemetry (FIU/BTT/FWRI).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

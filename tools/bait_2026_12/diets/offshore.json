@@ -1,0 +1,1686 @@
+{
+ "read_note": "Papers marked part were read through a page-reading tool that summarizes long PDFs, so table numbers and quotes should be checked against the PDF before they go on a card. Papers marked abstract were read as the abstract only, from the saved Consensus searches. Text in evidence marked paraphrase is not a quote.",
+ "sources": {
+  "moore2014": {
+   "title": "Moore 2014, Nova Southeastern University thesis: stomachs of blackfin and skipjack tuna, mahi, kingfish, little tunny and wahoo off southeast Florida",
+   "url": "https://core.ac.uk/download/51078416.pdf",
+   "read": "part",
+   "kind": "university",
+   "where": "Broward, Miami-Dade and Monroe counties, 2010-2013"
+  },
+  "suca_llopiz": {
+   "title": "Suca & Llopiz: barrelfish food web off southeast Florida, with 46 mahi stomachs",
+   "url": "https://core.ac.uk/download/222887393.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "landed at Key Biscayne, November 2014 to November 2015"
+  },
+  "manooch1984": {
+   "title": "Manooch, Mason & Nelson, NOAA Tech Memo: food of dolphin (mahi), North Carolina to Texas (2,219 stomachs with food)",
+   "url": "https://repository.library.noaa.gov/view/noaa/5537/noaa_5537_DS1.pdf",
+   "read": "part",
+   "kind": "agency",
+   "where": "southeast US and Gulf; 864 from south Florida, 364 from northwest Florida, 28 from east-central Florida"
+  },
+  "rudershausen2010": {
+   "title": "Rudershausen et al. 2010, Transactions of the American Fisheries Society: blue marlin, mahi, yellowfin and wahoo stomachs",
+   "url": "https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "North Carolina, June tournament"
+  },
+  "poland2014": {
+   "title": "Poland 2014, UNC Wilmington thesis: wahoo, mahi, yellowfin and blackfin stomachs",
+   "url": "https://safmc.net/documents/a05_trophic-dynamics-of-pelagic-fishes-poland-2014-pdf",
+   "read": "part",
+   "kind": "university",
+   "where": "off North and South Carolina"
+  },
+  "hildebrand2022": {
+   "title": "Hildebrand 2022, Nova Southeastern University thesis: tuna, billfish, mahi and wahoo stomachs from longline boats",
+   "url": "https://nsuworks.nova.edu/hcas_etd_all/106",
+   "read": "part",
+   "kind": "university",
+   "where": "South Atlantic Bight, 137-446 nautical miles offshore"
+  },
+  "gcfi_wahoo2007": {
+   "title": "Gulf and Caribbean Fisheries Institute 60: wahoo stomachs (127 analyzed, 1997-2007)",
+   "url": "https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "northern Gulf of Mexico"
+  },
+  "oxenford2003": {
+   "title": "Oxenford et al. 2003, Gulf and Caribbean Research: the biology of wahoo in the western central Atlantic",
+   "url": "https://consensus.app/papers/details/w:3345a673-3bcd-46a7-9d19-d51c05af78a2/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "western central Atlantic"
+  },
+  "saloman1983": {
+   "title": "Saloman & Naughton 1983, NOAA Tech Memo: king mackerel stomachs, southeast US and Gulf, 1977-1981",
+   "url": "https://repository.library.noaa.gov/view/noaa/5533/noaa_5533_DS1.pdf",
+   "read": "part",
+   "kind": "agency",
+   "where": "North Carolina to Texas; three Florida areas"
+  },
+  "wall2006": {
+   "title": "Wall 2006, University of South Florida thesis: kingfish tournament catches, fronts and bait",
+   "url": "https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/",
+   "read": "abstract",
+   "kind": "university",
+   "where": "west-central Florida"
+  },
+  "schaefer1994": {
+   "title": "Schaefer et al. 1994: king mackerel tag returns, Florida east coast, 1985-1993",
+   "url": "https://consensus.app/papers/details/w:b8b25e6a-4889-4470-8a27-2dfef150748b/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "east Florida"
+  },
+  "lovell2024": {
+   "title": "Lovell et al. 2024, Scientific Reports: yellowfin tuna stomachs by season",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11286940/",
+   "read": "part",
+   "kind": "paper",
+   "where": "northern Gulf, landed at Venice, Louisiana, April 2019 to March 2020"
+  },
+  "weng2009": {
+   "title": "Weng et al. 2009, Journal of Fish Biology: six tagged yellowfin tuna in the Gulf",
+   "url": "https://consensus.app/papers/details/w:6c37a3e3-47ca-4969-a65b-4b5898630890/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Gulf of Mexico"
+  },
+  "price2022": {
+   "title": "Price et al. 2022, Marine and Coastal Fisheries: 110 tagged yellowfin tuna at deepwater platforms",
+   "url": "https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "northern Gulf of Mexico"
+  },
+  "butler2010": {
+   "title": "Butler et al. 2010: bluefin tuna stomachs off North Carolina in winter (448 fish)",
+   "url": "https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "North Carolina shelf, late fall and winter, 2003-2006"
+  },
+  "butler2014": {
+   "title": "Butler et al. 2014, Journal of Fish Biology: bluefin tuna diet in the northern Gulf",
+   "url": "https://consensus.app/papers/details/w:502374c9-e3c4-4fcd-96d8-121816ac7f71/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "northern Gulf of Mexico"
+  },
+  "vaske2012": {
+   "title": "Vaske et al. 2012: bigeye tuna stomachs (291 fish)",
+   "url": "https://consensus.app/papers/details/w:582ea8ea-3c51-41c5-91a1-a6ff258ea3f9/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "western tropical Atlantic"
+  },
+  "dasilva2019": {
+   "title": "da Silva et al. 2019, Journal of Applied Ichthyology: bigeye (195) and yellowfin (212) tuna diet",
+   "url": "https://consensus.app/papers/details/w:065390df-44fe-4bf1-84e0-181d9e7b596f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "western equatorial Atlantic"
+  },
+  "lam2014": {
+   "title": "Lam et al. 2014, Canadian Journal of Fisheries and Aquatic Sciences: tagged bigeye tuna",
+   "url": "https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Northwest Atlantic, including the South Atlantic Bight"
+  },
+  "garcia2014": {
+   "title": "Garcia et al. 2014, Acta Biologica Colombiana: rainbow runner diet",
+   "url": "https://consensus.app/papers/details/w:7bf69c29-fff0-4756-9481-d6ef69925e20/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Caribbean coast of Colombia"
+  },
+  "vaske2006": {
+   "title": "Vaske et al. 2006: rainbow runner stomachs (192 with food)",
+   "url": "https://consensus.app/papers/details/w:0033abd5-a45b-4da8-a39a-cd68b9bcb872/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Saint Peter and Saint Paul islands, Brazil"
+  },
+  "forget2020": {
+   "title": "Forget et al. 2020, Marine Environmental Research: tagged rainbow runner at floating objects",
+   "url": "https://consensus.app/papers/details/w:011bbad7-6a9e-434f-9187-2cf3dea474f4/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "western Indian Ocean"
+  },
+  "merten2014": {
+   "title": "Merten et al. 2014, Marine Biology: six tagged male mahi, depth by day and night",
+   "url": "https://consensus.app/papers/details/w:34dcbe13-e6ac-496a-bf7a-47d46a35d0e2/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "western central Atlantic"
+  },
+  "merten2014b": {
+   "title": "Merten et al. 2014, Bulletin of Marine Science: 1,188 mahi tagged around the Bahamas",
+   "url": "https://consensus.app/papers/details/w:cb9e0275-c0ac-48ab-9937-8ade64808a7f/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Bahamas and US east coast"
+  },
+  "bielsa1987": {
+   "title": "Bielsa & Labisky 1987, Northeast Gulf Science: blueline tilefish (96) and snowy grouper stomachs, lower Florida Keys",
+   "url": "https://consensus.app/papers/details/w:0fd1c8f2-3962-4724-b4b0-56e7f93963f9/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "lower Florida Keys, 404-840 ft, July 1980 and May-October 1981"
+  },
+  "ross1982": {
+   "title": "Ross 1982: blueline (gray) tilefish feeding habits",
+   "url": "https://consensus.app/papers/details/w:294fefbd-f475-4e6b-98d4-96f937768f14/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "North and South Carolina, 230-774 ft"
+  },
+  "williams2024": {
+   "title": "Williams et al. 2024, Frontiers in Marine Science: food of queen snapper from DNA (157 fish)",
+   "url": "https://consensus.app/papers/details/w:7f8eae69-d5b9-4093-9b63-72cffc02825d/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "west coast of Puerto Rico"
+  },
+  "sedar4dw7": {
+   "title": "SEDAR 4 data workshop paper 7: silk snapper review",
+   "url": "https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf",
+   "read": "part",
+   "kind": "agency",
+   "where": "US Virgin Islands stomachs, early 1970s"
+  },
+  "turingan1993": {
+   "title": "Turingan & Wainwright 1993: how queen triggerfish crush hard prey (diet cited from older stomach studies)",
+   "url": "https://fishlab.ucdavis.edu/wp-content/uploads/sites/397/2020/06/Turnigan-Wainwright-1993.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Puerto Rico"
+  },
+  "bryan2019": {
+   "title": "Bryan et al. 2019, Marine Ecology Progress Series: 55 tagged queen triggerfish",
+   "url": "https://consensus.app/papers/details/w:059f740a-73f4-4477-b473-4086ec99f3c7/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "St. Croix, US Virgin Islands"
+  },
+  "randall1967": {
+   "title": "Randall 1967: food habits of reef fishes of the West Indies",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Puerto Rico and the Virgin Islands"
+  },
+  "burke1995": {
+   "title": "Burke 1995, Environmental Biology of Fishes: where French and bluestriped grunts feed at night",
+   "url": "https://consensus.app/papers/details/w:49400413-a6ab-4ef7-8018-8f3fe6c5ea69/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Belize"
+  },
+  "sedberry1989": {
+   "title": "Sedberry 1989, Fishery Bulletin 87: whitebone porgy feeding habits",
+   "url": "https://consensus.app/papers/details/w:69db170f-dac4-433c-a2d8-c994711b1909/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "hard bottom, southeast US shelf"
+  },
+  "munoz2011": {
+   "title": "Munoz et al. 2011, Marine Ecology Progress Series: lionfish stomachs (183 fish)",
+   "url": "https://consensus.app/papers/details/w:35a61a6a-821e-4308-acc2-b21319835848/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Onslow Bay, North Carolina, 100-150 ft, summer"
+  },
+  "dahl2014": {
+   "title": "Dahl & Patterson 2014, PLoS ONE: lionfish density and diet (934 fish)",
+   "url": "https://consensus.app/papers/details/w:16d9c7a2-25fc-4d7c-94f0-8e0c2cff2b03/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "northern Gulf of Mexico"
+  },
+  "mccallister2018": {
+   "title": "McCallister et al. 2018, Gulf and Caribbean Research: 14 tagged lionfish",
+   "url": "https://consensus.app/papers/details/w:b4bae8c1-796c-4032-9286-17f983d857b3/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida Keys reefs"
+  }
+ },
+ "prey_new": {
+  "sardine_herring_mix": {
+   "name": "sardines and herrings (kind not named)",
+   "group": "bait schools",
+   "bait": null,
+   "where": "Southeast Florida stomachs. The study could only name the family, so this can be Spanish sardines, threadfins or pilchards.",
+   "src": [
+    "moore2014"
+   ],
+   "evidence": "Moore 2014: family Clupeidae is the top identified food of blackfin (38.92% by weight) and skipjack tuna (53.6%).",
+   "months": null
+  },
+  "small_jacks": {
+   "name": "small jacks and scads (kind not named)",
+   "group": "bait schools",
+   "bait": null,
+   "where": "Southeast Florida stomachs and Gulf surface water. The studies could only name the family, so this can include cigar minnows and blue runners.",
+   "src": [
+    "moore2014",
+    "lovell2024"
+   ],
+   "evidence": "Moore 2014: \"the family Carangidae (%O = 18%), %N = 13.7, %W = 50.6%) made up the majority of the diet\" (king mackerel). Lovell 2024: carangids 54.2% IRI in adult yellowfin in summer.",
+   "months": null
+  },
+  "weed_life": {
+   "name": "small life around floating weed (triggerfish, filefish, swimming crabs)",
+   "group": "drifting food",
+   "bait": null,
+   "where": "On and under floating sargassum weed.",
+   "src": [
+    "manooch1984",
+    "rudershausen2010"
+   ],
+   "evidence": "Manooch: triggerfish family (Balistidae) in 31.5% of mahi stomachs and weed in 48.6%. Rudershausen 2010 abstract: \"the consumption of small prey associated with algae Sargassum spp. occurred across the full size range of dolphinfish examined.\"",
+   "months": null
+  },
+  "small_mahi": {
+   "name": "small mahi",
+   "group": "bait schools",
+   "bait": null,
+   "where": "Open blue water, with the bigger mahi.",
+   "src": [
+    "gcfi_wahoo2007",
+    "rudershausen2010",
+    "lovell2024"
+   ],
+   "evidence": "GCFI wahoo table: Coryphaena hippurus 11.0% occurrence, 13.4% weight. Rudershausen 2010 abstract: \"Dolphinfish diets included exocoetids, portunids, and conspecifics as important prey.\"",
+   "months": null
+  },
+  "needlefish": {
+   "name": "needlefish",
+   "group": "bait schools",
+   "bait": null,
+   "where": "At the surface, off southeast Florida.",
+   "src": [
+    "suca_llopiz"
+   ],
+   "evidence": "Suca & Llopiz Table 1, mahi: Belonidae in 9.7% of stomachs, 21.4% by weight.",
+   "months": null
+  },
+  "deep_fish": {
+   "name": "deep-water fish (lanternfish, pomfret, bristlemouths)",
+   "group": "bait schools",
+   "bait": null,
+   "where": "Deep, dark water by day. Many rise at night.",
+   "src": [
+    "vaske2012",
+    "williams2024"
+   ],
+   "evidence": "Vaske 2012 abstract: \"The Caribbean pomfret Brama caribbea was the most important food item\". Williams 2024 abstract: common fish prey of queen snapper included \"Diaphus brachycephalus, D. dumerilii ... Sigmops elongatus\".",
+   "months": null
+  },
+  "dwarf_herring": {
+   "name": "dwarf herring",
+   "group": "bait schools",
+   "bait": null,
+   "where": "Caribbean coast of Colombia. Where it schools off Florida was not looked up.",
+   "src": [
+    "garcia2014"
+   ],
+   "evidence": "Garcia 2014 abstract: \"Its diet is dominated by the dwarf herring ( Jenkinsia lamprotaenia )\".",
+   "months": null
+  },
+  "sea_squirts": {
+   "name": "sea squirts and salps",
+   "group": "drifting food",
+   "bait": null,
+   "where": "Deep bottom off the lower Keys, 404-840 ft.",
+   "src": [
+    "bielsa1987"
+   ],
+   "evidence": "Bielsa 1987 abstract: \"urochordates 40% of the volumetric intestinal contents of blueline tilefish.\"",
+   "months": null
+  }
+ },
+ "fish": {
+  "dolphinfish": {
+   "eats": [
+    {
+     "prey": "flyingfish",
+     "amount": "main",
+     "src": [
+      "suca_llopiz",
+      "moore2014",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "weed_life",
+     "amount": "main",
+     "src": [
+      "manooch1984",
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "suca_llopiz",
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "some",
+     "src": [
+      "moore2014",
+      "suca_llopiz"
+     ]
+    },
+    {
+     "prey": "needlefish",
+     "amount": "some",
+     "src": [
+      "suca_llopiz"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "little",
+     "src": [
+      "suca_llopiz"
+     ]
+    },
+    {
+     "prey": "small_mahi",
+     "amount": "little",
+     "src": [
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "suca_llopiz",
+      "moore2014"
+     ]
+    }
+   ],
+   "diet_basis": "Southeast Florida stomachs (67 with food in one study, 46 fish in another), plus 2,219 stomachs with food from North Carolina to Texas, 864 of them from south Florida",
+   "diet": "Flyingfish first, then small fish and crabs that live around floating weed. Also small jacks, sardines and needlefish.",
+   "moves": "follows",
+   "follows_food": "Travels, and roams around the western Atlantic. It stops at floating weed and eats the small life there. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. Look for floating weed and debris.",
+   "feeds": "Near the top by day. Tagged males made their longest, deepest dives at night, and the authors think they feed at both levels.",
+   "src": [
+    "suca_llopiz",
+    "moore2014",
+    "manooch1984",
+    "rudershausen2010",
+    "poland2014",
+    "merten2014",
+    "merten2014b"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "suca_llopiz",
+      "quote": "Table 1 (n=46), %F / %W / %IRI: Exocoetidae 29 / 28.7 / 28.6; Carangidae 16.1 / 11.5 / 7.3; Clupeidae 16.1 / 8.6 / 6.2; Belonidae 9.7 / 21.4 / 5.6; Hemiramphidae 6.5 / 4.4 / 1.0; unidentified squid 3.2 / 8.5 / 0.7; unidentified fish 51.6 / 5.7 / 44.2"
+     },
+     {
+      "src": "moore2014",
+      "quote": "Table 8 (67 with food), %N / %W: Exocoetidae 4.39 / 19.60; Clupeidae 10.09 / 10.21; Carangidae 2.63 / 7.60; Balistidae 10.53 / 3.30; cephalopods 1.32 / 0.73"
+     },
+     {
+      "src": "manooch1984",
+      "quote": "Balistids in 31.5% of stomachs, unidentified fish in 38.6%; south Florida top groups: unidentified fish, balistids, carangids, exocoetids, squid"
+     },
+     {
+      "src": "poland2014",
+      "quote": "Carolinas, 457 stomachs: Exocoetidae %O 22.89, %M 19.18"
+     }
+    ],
+    "moves": [
+     {
+      "src": "merten2014b",
+      "quote": "dolphinfish migrate in a circuit around the western central Atlantic to The Bahamas"
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "merten2014b",
+      "quote": "dolphinfish migrate in a circuit around the western central Atlantic to The Bahamas, but paths can vary widely in temporal and spatial scale"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "manooch1984",
+      "quote": "Sargassum found in 48.6% of stomachs; it \"was considered to be consumed incidental to normal foods.\""
+     },
+     {
+      "src": "rudershausen2010",
+      "quote": "the consumption of small prey associated with algae Sargassum spp. occurred across the full size range of dolphinfish examined"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "merten2014",
+      "quote": "The longest (>60 min), deepest (>30 m), and most extensive vertical movement patterns occurred during night rather than day, with the most time spent near the surface during the day."
+     },
+     {
+      "src": "merten2014",
+      "quote": "Our results suggest dolphinfish vertically shift between surface and at-depth feeding strategies to exploit aggregating epipelagic and mesopelagic prey items"
+     }
+    ]
+   }
+  },
+  "blackfin_tuna": {
+   "eats": [
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "main",
+     "src": [
+      "moore2014",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "poland2014",
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "some",
+     "src": [
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "bullet_tuna",
+     "amount": "little",
+     "src": [
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "little",
+     "src": [
+      "moore2014"
+     ]
+    }
+   ],
+   "diet_basis": "Southeast Florida stomachs (55 with food), plus 285 stomachs off the Carolinas (94% with food)",
+   "diet": "Off southeast Florida: sardines and herrings, then flyingfish and small jacks. Off the Carolinas they ate more small shrimp-like animals and squid.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": null,
+   "src": [
+    "moore2014",
+    "poland2014"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "moore2014",
+      "quote": "Table 7 (55 with food), %N / %W: Clupeidae 13.02 / 38.92; Exocoetidae 5.58 / 26.54; Carangidae 2.33 / 16.40; Penaeidae 14.88 / 0.71; cephalopods 6.51 / 3.37; Hemiramphidae 0.47 / 1.68"
+     },
+     {
+      "src": "poland2014",
+      "quote": "Table A, %O / %M: crustaceans 73.41 / 46.45; Teuthida 43.82 / 11.67; Exocoetidae 11.61 / 7.98; Auxis 3.37 / 1.74. Stomatopods \"the single most important prey by mass (%M = 9.52).\""
+     }
+    ]
+   }
+  },
+  "yellowfin_tuna": {
+   "eats": [
+    {
+     "prey": "squid",
+     "amount": "main",
+     "src": [
+      "lovell2024",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "main",
+     "src": [
+      "lovell2024"
+     ]
+    },
+    {
+     "prey": "bullet_tuna",
+     "amount": "some",
+     "src": [
+      "poland2014",
+      "lovell2024"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "lovell2024",
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "some",
+     "src": [
+      "lovell2024"
+     ]
+    },
+    {
+     "prey": "plankton",
+     "amount": "some",
+     "src": [
+      "lovell2024",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "small_mahi",
+     "amount": "little",
+     "src": [
+      "lovell2024"
+     ]
+    }
+   ],
+   "diet_basis": "Northern Gulf stomachs (178 adults and 311 smaller fish), plus 245 off the Carolinas (77% with food). None from Florida",
+   "diet": "It changes with the season. In the Gulf: squid in spring, young jacks and small tunas in summer, mullet and jacks in fall, small mahi, flyingfish and tiny drifting animals in winter.",
+   "moves": "follows",
+   "follows_food": "Travels between rigs and other stopping points, and eats whatever is common that season. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. Tagged Gulf fish gathered at deepwater oil platforms and moved between them.",
+   "feeds": "By day it dives; at night it stays near the top. No study read says when it eats most.",
+   "src": [
+    "lovell2024",
+    "poland2014",
+    "rudershausen2010",
+    "weng2009",
+    "price2022"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "lovell2024",
+      "quote": "%IRI, adults: spring ommastrephid squids 46.3; summer carangids 54.2, juvenile scombrids 35.7; fall mugilids 41.1, carangids 16.1, squids 11.9, exocoetids 10.8; winter juvenile coryphaenids 23.0, amphipods 19.2, exocoetids 11.9, salps 11.0"
+     },
+     {
+      "src": "poland2014",
+      "quote": "Table A, %O / %M: Scombridae 20.63 / 20.00 (Auxis 12.17 / 11.97); Teuthida 27.51 / 13.11; Exocoetidae 3.70 / 3.33; Carangidae 4.76 / 3.61. Amphipods %O 43.92, %M 10.59"
+     },
+     {
+      "src": "rudershausen2010",
+      "quote": "The dominant prey of BRT yellowfin tuna were exocoetids, scombrids, and cephalopods. (55 with prey)"
+     }
+    ],
+    "moves": [
+     {
+      "src": "price2022",
+      "quote": "109 movements between platforms by 46 (51%) different individuals were detected, traveling distances of up to 98.2 km"
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "lovell2024",
+      "quote": "Findings highlight ... the importance of seasonal cycles in prey availability to predator resource utilization in open-ocean ecosystems."
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "price2022",
+      "quote": "by way of aggregating or using them as meeting points, landmarks, and stopovers within a movement corridor"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "weng2009",
+      "quote": "Fish showed a diel pattern in depth distribution, remaining in surface and mixed layer waters at night and diving to deeper waters during the day."
+     }
+    ]
+   }
+  },
+  "skipjack_tuna": {
+   "eats": [
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "moore2014"
+     ]
+    }
+   ],
+   "diet_basis": "Southeast Florida stomachs (31 with food)",
+   "diet": "Mostly sardines and herrings, then small shrimp, a few flyingfish and squid.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": null,
+   "src": [
+    "moore2014"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "moore2014",
+      "quote": "Table 11 (31 with food), %O / %N / %W: Clupeidae 19.4 / 39.88 / 53.57; Penaeidae 19.4 / 29.17 / 4.00; Exocoetidae 3.2 / 1.79 / 13.71; Loliginidae 6.5 / 2.38 / 6.65"
+     }
+    ]
+   }
+  },
+  "bluefin_tuna": {
+   "eats": [
+    {
+     "prey": "menhaden",
+     "amount": "main",
+     "src": [
+      "butler2010"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "butler2010"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "butler2010",
+      "butler2014"
+     ]
+    }
+   ],
+   "diet_basis": "North Carolina stomachs in late fall and winter (448 fish). None from Florida",
+   "diet": "Off North Carolina in winter it is mostly pogies (menhaden). Other fish, swimming crabs and squid are minor. In the Gulf: fish, squid, shrimp-like animals and drifting jelly tubes.",
+   "moves": "follows",
+   "follows_food": "Yes, off North Carolina. It comes in over the shelf in winter to eat pogies, so if they move, the tuna should too. Not tested off Florida.",
+   "finds_its_rock": "Not a home-reef fish. In winter off North Carolina it goes where the pogies are.",
+   "feeds": null,
+   "src": [
+    "butler2010",
+    "butler2014"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "butler2010",
+      "quote": "Bluefin tuna diet (n= 448) was dominated by Atlantic menhaden; other teleosts, portunid crabs, and squid were of mostly minor importance."
+     },
+     {
+      "src": "butler2014",
+      "quote": "Diets include teleosts, cephalopods, crustaceans and a pelagic tunicate (Pyrosoma atlanticum)."
+     }
+    ],
+    "moves": [
+     {
+      "src": "butler2010",
+      "quote": "Bluefin tuna appear to occupy coastal waters in North Carolina during winter to prey upon Atlantic menhaden."
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "butler2010",
+      "quote": "changes in the Atlantic menhaden stock status or distribution would alter the winter foraging locations of bluefin"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "butler2010",
+      "quote": "Bluefin tuna appear to occupy coastal waters in North Carolina during winter to prey upon Atlantic menhaden."
+     }
+    ]
+   }
+  },
+  "bigeye_tuna": {
+   "eats": [
+    {
+     "prey": "deep_fish",
+     "amount": "main",
+     "src": [
+      "vaske2012",
+      "dasilva2019"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "main",
+     "src": [
+      "vaske2012",
+      "dasilva2019"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "vaske2012"
+     ]
+    }
+   ],
+   "diet_basis": "Western tropical Atlantic stomachs (291 fish in one study, 195 in another). 86 from far off the southeast US also held mostly fish. None from Florida",
+   "diet": "Deep-water fish such as pomfret and lanternfish, then squid and deep shrimp.",
+   "moves": "follows",
+   "follows_food": "Travels long distances north and south. It goes deep by day and comes up at night, as much of its food does. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": null,
+   "feeds": "Day and night. Tagged fish averaged about 640 ft deep by day and 150 ft at night.",
+   "src": [
+    "vaske2012",
+    "dasilva2019",
+    "lam2014",
+    "hildebrand2022"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "vaske2012",
+      "quote": "The Caribbean pomfret Brama caribbea was the most important food item, followed by other mesopelagic fishes ... The squid Ornithoteuthis antillarum was the main preyed-on cephalopod, and the crustaceans Caridea and Brachyuran megalopae were also important food items."
+     },
+     {
+      "src": "dasilva2019",
+      "quote": "Bigeye tuna feed mainly at prey that commonly occurs in deeper habitats like squids, drift fish, lanternfish, and pomfret."
+     },
+     {
+      "src": "hildebrand2022",
+      "quote": "86 bigeye stomachs, 32% empty: \"teleost fishes had the greatest contribution to the diets of each species\""
+     }
+    ],
+    "moves": [
+     {
+      "src": "lam2014",
+      "quote": "pronounced north-south movements in pelagic waters between areas including Georges Bank, Mid- and South Atlantic Bight, Caribbean Sea, and Brazilian shelf"
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "vaske2012",
+      "quote": "most of its prey items perform diel migrations and can be preyed on both near the surface and in deeper waters"
+     },
+     {
+      "src": "lam2014",
+      "quote": "models did not identify the deep scattered layer as an important predictor of daytime swimming depth"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "vaske2012",
+      "quote": "The feeding may occur continuously, all the time, or at least during the greater part of the day or night"
+     },
+     {
+      "src": "lam2014",
+      "quote": "deeper depths in the daytime (daily mean 196 +/- 92 m) than at nighttime (45 +/- 29 m)"
+     }
+    ]
+   }
+  },
+  "rainbow_runner": {
+   "eats": [
+    {
+     "prey": "dwarf_herring",
+     "amount": "main",
+     "src": [
+      "garcia2014"
+     ]
+    },
+    {
+     "prey": "plankton",
+     "amount": "main",
+     "src": [
+      "vaske2006"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "vaske2006"
+     ]
+    }
+   ],
+   "diet_basis": "Colombian Caribbean stomachs, plus 192 with food from islands off Brazil. None from Florida",
+   "diet": "Small herring close to the coast. Around open-ocean islands, tiny krill, plus flyingfish when they gather there.",
+   "moves": "follows",
+   "follows_food": "Travels with floating objects. Tagged fish in the Indian Ocean stayed with the same drifting object about 3 months on average. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. It gathers under floating objects.",
+   "feeds": "By day, more in the afternoon than the morning (Colombia).",
+   "src": [
+    "garcia2014",
+    "vaske2006",
+    "forget2020"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "garcia2014",
+      "quote": "Its diet is dominated by the dwarf herring ( Jenkinsia lamprotaenia )"
+     },
+     {
+      "src": "vaske2006",
+      "quote": "Euphausiacea ... were the main prey items, accounting for 79.2 % of total numbers and having been identified in 29.2 % of the examined stomachs. A remarkable predation was also observed upon flying fishes"
+     }
+    ],
+    "moves": [
+     {
+      "src": "forget2020",
+      "quote": "mean residence time by rainbow runner and oceanic triggerfish was of 94 and 65 days, respectively (drifting objects)"
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "forget2020",
+      "quote": "Both species remained associated with the same floating object for extended periods"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "forget2020",
+      "quote": "Both species remained associated with the same floating object for extended periods"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "garcia2014",
+      "quote": "significantly more in the afternoon that in the morning suggesting preference for daylight feeding"
+     }
+    ]
+   }
+  },
+  "blueline_tilefish": {
+   "eats": [
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "bielsa1987",
+      "ross1982"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "bielsa1987",
+      "ross1982"
+     ]
+    },
+    {
+     "prey": "sea_squirts",
+     "amount": "main",
+     "src": [
+      "bielsa1987"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "ross1982"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "some",
+     "src": [
+      "bielsa1987",
+      "ross1982"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "some",
+     "src": [
+      "ross1982"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "ross1982"
+     ]
+    }
+   ],
+   "diet_basis": "Lower Florida Keys fish (gut contents of 96), plus fish off North and South Carolina",
+   "diet": "Small bottom life. In the Keys: worms and shrimp in over half of them, and sea squirts the most by volume. Off the Carolinas: crabs first, then shrimp and fish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Deep shelf-edge bottom. The food it eats lives on or in the bottom there.",
+   "feeds": null,
+   "src": [
+    "bielsa1987",
+    "ross1982"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "bielsa1987",
+      "quote": "Copepods, ophiuroids, and gastropods comprised 60% of the numerical, and urochordates 40% of the volumetric intestinal contents of blueline tilefish. Frequency of occurrence of prey consumed by tilefish exceeded 50% only for two major taxa Polychaeta and Natantia."
+     },
+     {
+      "src": "ross1982",
+      "quote": "in decreasing order of importance, are: crabs, shrimp, fish, echinoderms (holothurians, echinoids, stelleroids), polychaetes, ascideans, molluscs (gastropods and bivalves), stomatopods and sipunculids"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "ross1982",
+      "quote": "This strategy is advantageous for predation on the faunal assemblages of the shelf-edge habitat"
+     },
+     {
+      "src": "ross1982",
+      "quote": "opportunistic predators that consume fishes and macroinvertebrates closely associated with the substrate"
+     }
+    ]
+   }
+  },
+  "queen_snapper": {
+   "eats": [
+    {
+     "prey": "squid",
+     "amount": "main",
+     "src": [
+      "williams2024",
+      "sedar4dw7"
+     ]
+    },
+    {
+     "prey": "deep_fish",
+     "amount": "main",
+     "src": [
+      "williams2024",
+      "sedar4dw7"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "williams2024"
+     ]
+    }
+   ],
+   "diet_basis": "Puerto Rico fish (157), food named from DNA. None from Florida",
+   "diet": "Squid, deep-water shrimp and small deep-water fish such as lanternfish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": null,
+   "src": [
+    "williams2024",
+    "sedar4dw7"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "williams2024",
+      "quote": "E. oculatus is a large carnivore, primarily preying on squids, shrimps, and deep-water fishes. ... prevalent invertebrate prey consisted of Abralia veranyi, Doryteuthis pealeii, Abralia redfieldi, Oplophorus gracilirostris, and Systellaspis debilis"
+     }
+    ]
+   }
+  },
+  "queen_triggerfish": {
+   "eats": [
+    {
+     "prey": "hard_growth",
+     "amount": "main",
+     "src": [
+      "turingan1993"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "turingan1993"
+     ]
+    }
+   ],
+   "diet_basis": "Caribbean fish, as summed up by a feeding study that cites older stomach work. No percentages",
+   "diet": "Sea urchins, crabs, clams and snails that it cracks with strong jaws.",
+   "moves": "stays",
+   "follows_food": "No. Tagged fish kept to about one square mile for more than a year, apart from short full-moon spawning trips from November to March. Whether food sets that range was not tested.",
+   "finds_its_rock": null,
+   "feeds": null,
+   "src": [
+    "turingan1993",
+    "bryan2019"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "turingan1993",
+      "quote": "dominated by hard-shelled and spiny benthic invertebrates such as sea urchins, decapod crabs, pelecypods, gastropods, and chitons"
+     }
+    ],
+    "moves": [
+     {
+      "src": "bryan2019",
+      "quote": "Queen triggerfish displayed high site fidelity within the reserve during non-spawning months."
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "bryan2019",
+      "quote": "Home range sizes, as measured by 95% minimum convex polygons and kernel utilization distributions, averaged 2.44 +/- 0.30 and 3.34 +/- 0.17 km2"
+     },
+     {
+      "src": "bryan2019",
+      "quote": "High site fidelity was interrupted briefly during full moons from November to March (2015-2017), when 22% of the tagged population (n = 12) undertook repeated migrations"
+     }
+    ]
+   }
+  },
+  "french_grunt": {
+   "eats": [
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "randall1967"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "randall1967"
+     ]
+    }
+   ],
+   "diet_basis": "Puerto Rico and Virgin Islands stomachs (47 fish, 30 with food)",
+   "diet": "Mostly worms, then small crabs.",
+   "moves": "stays",
+   "follows_food": "No. It rests on the reef by day and goes out to nearby sand flats to feed at night. Some used the same sand patch again and again.",
+   "finds_its_rock": "Reef with sand flats close by.",
+   "feeds": "At night, from dusk, on sand flats.",
+   "src": [
+    "randall1967",
+    "burke1995"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "randall1967",
+      "quote": "47 specimens, 113 to 228 mm SL; 17 empty. By volume: polychaetes 39.6%, crabs 15.5%, sipunculids 10.2%"
+     }
+    ],
+    "moves": [
+     {
+      "src": "burke1995",
+      "quote": "nocturnal foraging sites may be used repeatedly by the same individuals"
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "burke1995",
+      "quote": "Grunts leave the reef at dusk to forage in the grass beds and sand flats surrounding the reef."
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "burke1995",
+      "quote": "Foraging French grunts used sand flats, whereas bluestriped grunts usually fed in grass beds."
+     }
+    ],
+    "feeds": [
+     {
+      "src": "burke1995",
+      "quote": "Grunts leave the reef at dusk to forage in the grass beds and sand flats surrounding the reef."
+     }
+    ]
+   }
+  },
+  "margate": {
+   "eats": [
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "randall1967"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "main",
+     "src": [
+      "randall1967"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "randall1967"
+     ]
+    }
+   ],
+   "diet_basis": "Puerto Rico and Virgin Islands stomachs (57 fish, 39 with food)",
+   "diet": "Worms and sea urchins first, then a few crabs.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "By day as well as at night.",
+   "src": [
+    "randall1967"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "randall1967",
+      "quote": "57 specimens, 278 to 535 mm SL; 18 empty. By volume: sipunculids 25.2%, echinoids 19.9%, polychaetes 14.0%, crabs 7.6%"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "randall1967",
+      "quote": "also feeds heavily by day"
+     }
+    ]
+   }
+  },
+  "whitebone_porgy": {
+   "eats": [
+    {
+     "prey": "hard_growth",
+     "amount": "main",
+     "src": [
+      "sedberry1989"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "sedberry1989"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "sedberry1989"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "src": [
+      "sedberry1989"
+     ]
+    }
+   ],
+   "diet_basis": "Fish caught on hard bottom off the southeast US (number of stomachs not read)",
+   "diet": "Small hard-shelled snails, hermit crabs and worms. Bigger ones also eat fish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Hard bottom with sand beside it. It feeds on the sand.",
+   "feeds": null,
+   "src": [
+    "sedberry1989"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "sedberry1989",
+      "quote": "Whitebone porgy were found to feed mainly on small hard-shelled species of gastropods, pagurid decapods, and sipunculids. Polychaetes, pelecypods, barnacles, and fishes were also eaten. Fishes and echinoderms were consumed by larger individuals."
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "sedberry1989",
+      "quote": "selected invertebrate species that were not abundant in benthic samples from the reef, suggesting that these fish forage on sand bottom fauna"
+     }
+    ]
+   }
+  },
+  "lionfish": {
+   "eats": [
+    {
+     "prey": "small_reef_fish",
+     "amount": "main",
+     "src": [
+      "munoz2011"
+     ]
+    },
+    {
+     "prey": "tomtate",
+     "amount": "some",
+     "src": [
+      "munoz2011"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "munoz2011"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "some",
+     "src": [
+      "dahl2014"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "dahl2014"
+     ]
+    }
+   ],
+   "diet_basis": "North Carolina stomachs (183 fish) and northern Gulf fish (934 speared)",
+   "diet": "Almost all small fish: little sea basses, parrotfish, grunts and small jacks, whatever is common there. Smaller lionfish eat more bottom invertebrates. On artificial reefs they feed over the open bottom nearby.",
+   "moves": "stays",
+   "follows_food": "No. It eats what is around. Tagged fish in the Keys moved about 80 to 380 ft a day.",
+   "finds_its_rock": "Reefs and wrecks. In the northern Gulf there were far more on artificial reefs than natural ones.",
+   "feeds": "Dawn and dusk.",
+   "src": [
+    "munoz2011",
+    "dahl2014",
+    "mccallister2018"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "munoz2011",
+      "quote": "prey categories were predominately fish (~99% of total volume) from 16 families. ... Serranidae and Scaridae dominated the diet in 2004, while Haemulidae and Carangidae were important in 2006."
+     },
+     {
+      "src": "dahl2014",
+      "quote": "smaller (<250 mm total length) fish consuming more benthic invertebrates and the diet of lionfish sampled from artificial reefs being composed predominantly of non-reef associated prey"
+     }
+    ],
+    "moves": [
+     {
+      "src": "mccallister2018",
+      "quote": "Lionfish movements were generally localized, with mean daily distance moved ranging from 24-116 m"
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "munoz2011",
+      "quote": "prey are consumed in relation to their local abundance"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "dahl2014",
+      "quote": "By fall 2013, mean lionfish density at artificial reefs (14.7 fish 100 m(-2)) was two orders of magnitude higher than at natural reefs (0.49 fish 100 m(-2))"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "mccallister2018",
+      "quote": "lionfish are most active at dawn and dusk when they are foraging"
+     }
+    ]
+   }
+  },
+  "wahoo": {
+   "eats": [
+    {
+     "prey": "bullet_tuna",
+     "amount": "main",
+     "src": [
+      "poland2014",
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "blue_runner",
+     "amount": "some",
+     "src": [
+      "gcfi_wahoo2007"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "moore2014",
+      "poland2014",
+      "gcfi_wahoo2007"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "gcfi_wahoo2007",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "small_mahi",
+     "amount": "some",
+     "src": [
+      "gcfi_wahoo2007"
+     ]
+    },
+    {
+     "prey": "weed_life",
+     "amount": "little",
+     "src": [
+      "moore2014",
+      "gcfi_wahoo2007"
+     ]
+    }
+   ],
+   "diet_basis": "Southeast Florida stomachs (20 with food), offshore of the southeast US (28 fish), the Carolinas (239 fish, 60% with food; 80 more with food from a June tournament) and the northern Gulf (127)",
+   "diet": "Nearly all fish. Small tunas lead off the Carolinas. Off southeast Florida most of the fish could not be named; of the rest, ballyhoo and squid weighed the most. In the Gulf: blue runners, small tunas and mahi.",
+   "moves": "follows",
+   "follows_food": "Probably travels, but little is known about where. Off the Carolinas small tunas were its top food in every season. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. Gulf fish were caught mostly at oil platforms and along current edges.",
+   "feeds": "Gulf researchers think it feeds in the evening or early morning, and by day too. That is their reading of the stomachs, not a test.",
+   "src": [
+    "moore2014",
+    "hildebrand2022",
+    "poland2014",
+    "rudershausen2010",
+    "gcfi_wahoo2007",
+    "oxenford2003"
+   ],
+   "evidence": {
+    "moves": [
+     {
+      "src": "oxenford2003",
+      "quote": "Wahoo is believed to be migratory, but little is known of the migration patterns."
+     }
+    ],
+    "eats": [
+     {
+      "src": "moore2014",
+      "quote": "Table 12 (20 with food), %O / %N / %W: Hemiramphidae 3 / 1.28 / 9.73; Ommastrephidae 9 / 7.69 / 9.17; unidentified cephalopods 19 / 12.82 / 7.39; Balistidae 6 / 3.85 / 2.39; Monacanthidae 6 / 2.56 / 0.56; Carangidae 3 / 1.28 / 0.70. \"The family Hemiramphidae had the largest contribution by weight (%W = 9.73%).\" Unidentified fish 83.97 %IRI"
+     },
+     {
+      "src": "poland2014",
+      "quote": "Table A, %O / %M: Scombridae 43.66 / 41.68 (Auxis 23.94 / 22.88); Teuthida 11.27 / 4.05; Exocoetidae 4.23 / 2.96; Carangidae 3.52 / 1.79; all fish %M 92.67"
+     },
+     {
+      "src": "rudershausen2010",
+      "quote": "scombrid fishes, principally Auxis spp., were the most important prey of blue marlins and wahoos (80 wahoo with prey)"
+     },
+     {
+      "src": "gcfi_wahoo2007",
+      "quote": "Table 1, %O / %N / %W: Caranx crysos 17.3 / 8.7 / 30.7; unidentified scombrid 7.9 / 3.2 / 16.9; Coryphaena hippurus 11.0 / 5.5 / 13.4; exocoetid 15.0 / 9.4 / 2.0; squid 13.4 / 6.5 / <0.01; Auxis 6.3 / 5.8 / 2.7"
+     },
+     {
+      "src": "hildebrand2022",
+      "quote": "28 wahoo stomachs, 3% empty: fish first, then squid and kin, then crustaceans"
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "poland2014",
+      "quote": "Scombrids were the top prey in all seasons (paraphrase of the seasonal results)"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "gcfi_wahoo2007",
+      "quote": "primarily at petroleum platforms and oceanic frontal zones"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "gcfi_wahoo2007",
+      "quote": "can be assumed that the wahoo we examined fed during the previous evening and/or early morning"
+     },
+     {
+      "src": "gcfi_wahoo2007",
+      "quote": "presume the fish were in an active feeding phase (all were caught in daylight)"
+     }
+    ]
+   }
+  },
+  "king_mackerel": {
+   "eats": [
+    {
+     "prey": "spanish_sardine",
+     "amount": "main",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "main",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "main",
+     "src": [
+      "saloman1983",
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "main",
+     "src": [
+      "moore2014",
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "some",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "saloman1983",
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "saloman1983",
+      "moore2014"
+     ]
+    }
+   ],
+   "diet_basis": "Florida stomachs with food: 2,784 from the northwest, 518 from the south and 210 from the east-central coast (1977-1981), plus 114 from southeast Florida (2010-2013)",
+   "diet": "Schooling bait, and it differs by coast. Spanish sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle. Newer southeast Florida fish held mostly small jacks and scads.",
+   "moves": "follows",
+   "follows_food": "Travels along the coast, and some may stay off east Florida all year. In 19 west-central Florida tournaments, anglers caught clearly better where they saw bait than where they saw none.",
+   "finds_its_rock": "Not a home-reef fish. Look for bait. Off west-central Florida, middling-clear water was also best.",
+   "feeds": null,
+   "src": [
+    "saloman1983",
+    "moore2014",
+    "wall2006",
+    "schaefer1994"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "saloman1983",
+      "quote": "Most important species: \"Sardinella aurita in east central Florida\", \"Hemiramphus brasiliensis in south Florida\"; \"Decapterus punctatus was especially important as prey in northwest Florida.\" Anchovies important in fall off east-central Florida, flyingfish family in fall and winter off south Florida. Main invertebrate: squid (east-central, northwest), penaeid shrimp (south). Striped mullet \"not especially noteworthy.\""
+     },
+     {
+      "src": "moore2014",
+      "quote": "Table 9 (114 with food), %N / %W: Carangidae 13.71 / 50.60; Clupeidae 9.71 / 11.21; Exocoetidae 1.14 / 2.95; Hemiramphidae 1.14 / 1.89; Penaeidae 3.43 / 0.57"
+     }
+    ],
+    "moves": [
+     {
+      "src": "schaefer1994",
+      "quote": "Cyclical tag return patterns were noted along eastern Florida and in North Carolina."
+     },
+     {
+      "src": "schaefer1994",
+      "quote": "The data indicate that eastern Florida waters may maintain resident king mackerel."
+     }
+    ],
+    "follows_food": [
+     {
+      "src": "saloman1983",
+      "quote": "the propensity of king mackerel to feed upon schooling prey"
+     },
+     {
+      "src": "wall2006",
+      "quote": "Fishing success was found to be significantly higher at fishing locations where baitfish were reported present compared to where they were not reported. (19 tournaments, 415 angler interviews, 2004-2005)"
+     }
+    ],
+    "finds_its_rock": [
+     {
+      "src": "wall2006",
+      "quote": "Intermediate water clarity (0.7 to 1.0 mW cm-2 microm-1 sr-1), the presence of baitfish, and the side of the front with relatively less chlorophyll showed the greatest influence on the king mackerel catch rates."
+     }
+    ]
+   }
+  },
+  "silk_snapper": {
+   "eats": [
+    {
+     "prey": "bottom_fish",
+     "amount": "main",
+     "src": [
+      "sedar4dw7"
+     ]
+    }
+   ],
+   "diet_basis": "US Virgin Islands stomachs from the early 1970s (number not given). None from Florida",
+   "diet": "About half fish. The rest was small bottom animals.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Reported to move up into shallower water at night to feed.",
+   "src": [
+    "sedar4dw7"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "sedar4dw7",
+      "quote": "Stomachs contained fish (51%), isopods (8%), and invertebrates (31%)"
+     }
+    ],
+    "feeds": [
+     {
+      "src": "sedar4dw7",
+      "quote": "reported to move to shallower water at night to feed (citing Bohlke and Chaplin)"
+     }
+    ]
+   }
+  }
+ },
+ "gaps": {
+  "blackfin_tuna": "No source opened for moves, follows_food, what place it picks, or when it feeds.",
+  "yellowfin_tuna": "No Florida stomachs. The feeds line is depth by day and night, not feeding time.",
+  "skipjack_tuna": "Small sample. No source opened for moves, follows_food, what place it picks, or when it feeds.",
+  "bluefin_tuna": "Percentages not read (abstracts only). No feeding time read. No Florida stomachs.",
+  "bigeye_tuna": "No Florida stomachs. No source for the place it picks. Percentages not read (abstracts).",
+  "rainbow_runner": "No Florida or US stomachs found.",
+  "blueline_tilefish": "No source opened for whether it stays or moves, whether it follows food, or when it feeds.",
+  "queen_snapper": "DNA shows which foods, not how much of each, so all three are marked main. No source for moves, follows_food, finds_its_rock or feeds.",
+  "queen_triggerfish": "The stomach studies themselves (Randall 1967 page for this fish, Reinthal et al. 1984) could not be opened. No source for the place it picks or when it feeds.",
+  "margate": "No source opened for whether it stays or moves, whether it follows food, or the place it picks.",
+  "whitebone_porgy": "Sample size and percentages not read (abstract only); the full paper is probably https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1989/874/sedberry.pdf. No source for moves, follows_food or feeds.",
+  "lionfish": "dahl2014 says bottom invertebrates and non-reef prey without naming them in the abstract, so shrimp and bottom_fish are the nearest existing foods, not exact matches. \"tomtate\" stands for the grunt family.",
+  "wahoo": "round_scad is in the current entry as \"some\"; no wahoo study opened here names it, so it is left out. No source that tests how wahoo move along Florida. finds_its_rock is where Gulf fish were caught, not proof of choice.",
+  "king_mackerel": "ballyhoo is main in south Florida only, spanish_sardine in east-central only, round_scad in the northwest only. The current entry has thread_herring as main, plus menhaden and mullet: in what was read of the report, thread herring is only listed as present, menhaden is named only for the northern Gulf, and mullet is called not especially noteworthy, so they are left out. No feeding time.",
+  "shortfin_mako": "Diet study found (Wood et al. 2009, Fishery Bulletin 107; northwest Atlantic) at https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2009/1071/wood.pdf but not opened: the shared page-read allowance ran out. Not a Florida study.",
+  "golden_tilefish": "No stomach study opened. Not tried because the page-read allowance ran out: https://repository.library.noaa.gov/view/noaa/47626/noaa_47626_DS1.pdf and https://core.ac.uk/download/235420166.pdf (came up in searches; contents unknown). NOAA Fisheries page only (shrimp, crabs, clams, snails, worms; feeds by day), already on the card.",
+  "yellowedge_grouper": "No diet study found. Habitat only: 25 of 66 seen from a submersible off Texas were in burrows in mud at 870-950 ft and 39 among rocks (Jones et al. 1989, abstract).",
+  "silk_snapper": "The review does not name the fish or invertebrates, so bottom_fish is the nearest existing food, not an exact match. No sample size. No source for moves, follows_food or finds_its_rock.",
+  "blackfin_snapper": "No diet study found. The SEDAR 4 review has no food data for it.",
+  "bluestriped_grunt": "The Randall 1967 page for this fish could not be opened (the copy cuts off before it). Behavior is sourced: rests on the reef by day, feeds in grass beds at night, and returns to the same spots (Burke 1995; Beets et al. 2003).",
+  "jolthead_porgy": "The Randall 1967 page for this fish could not be opened. FishBase summary only (urchins, crabs, molluscs).",
+  "knobbed_porgy": "No diet study found. FWC says only that it eats mainly invertebrates."
+ }
+}

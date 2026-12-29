@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It ambushes bait in the shallows. Grass beds in warm months, deeper pockets in the estuary when it is cool. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
+- Seagrass (Tampa Bay and Texas tracking). In Louisiana, trout over about 16 inches kept close to reefs. ([Moulton 2016](https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/) A; [Spatial](https://consensus.app/papers/details/w:7cdff773-065a-4d2d-a8f2-758d5baef464/) B; [Boucek 2017](https://consensus.app/papers/details/w:e223786d-7fb2-402d-8fa7-b75ff2a0e6c8/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -52,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small fish and shrimp. At Cedar Key, Florida, bigger trout ate mostly fish, above all pinfish, and smaller trout ate mostly shrimp. In Mississippi, anchovies and menhaden were the fish named most. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [Consistencies](https://consensus.app/papers/details/w:fc79a30d-5275-4595-b06c-30481010021d/) A)
 - Anchovies, pinfish, mullet, menhaden and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
 
 ### Stays put or follows
@@ -128,9 +130,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/spotted_seatrout.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
 **Bottom line for finding them:** Seatrout are seagrass fish that stay in their home estuary year-round. Fish grass flats most of the year, and move to deeper holes, creek bends, canals and channel drop-offs next to the flats when water is very cold or very hot.
-
-### Checked on survey nets (Dec 28, 2026)
-- Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.57 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0). Northeast Florida bays, June to September: slower than the rest of the year (season 0.9 to 0.62-0.69), in both NOAA interviews and FWC nets. Source: FWC-FWRI Fisheries-Independent Monitoring; method and limits: [tools/inshore_catch_2026_12](../../tools/inshore_catch_2026_12/README.md).
 
 ### Habitat and depth
 - Seagrass is the main habitat at every life stage; in Florida Bay juveniles were most common in the densest, most diverse grass [asmfc_sst]. Also over sand and muddy bottom [fwc_tampa].
@@ -281,6 +280,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 72/72 before, 72/72 after).
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: seagrass weight 1.0 -> 0.2 all year (almost none mapped north of the Indian River Lagoon); marsh edge, oyster, creek-mouth drop-offs and docks carry the score by season; winter 2/4-12/20 ft; inshore temperature band 45/55-82°F; NE techniques by season. Why: FWC SIMM and FL DEP show no NE seagrass, and NE guides fish creek bends, oyster bars and spartina edges.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.57 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0). Northeast Florida bays, June to September: slower than the rest of the year (season 0.9 to 0.62-0.69), in both NOAA interviews and FWC nets.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 
