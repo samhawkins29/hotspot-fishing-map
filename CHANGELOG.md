@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Destin bays: why trout, redfish, sheepshead and flounder hold where they do ([#194](https://github.com/samhawkins29/hotspot-fishing-map/pull/194))
+### Destin bays: why trout, redfish, sheepshead and flounder hold where they do ([#195](https://github.com/samhawkins29/hotspot-fishing-map/pull/195))
 
 - **What:** under **See more > Why this spot** on a bay spot from Pensacola to Panama City, ten notes from local captains, for example fishing the calm, down-current side of the Destin Bridge pilings for sheepshead, or bridges on a falling tide for big reds. Each names the captain, the place and the month. No score changes.
 - **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. Northeast Florida had notes like these and the Panhandle had none.
