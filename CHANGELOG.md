@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Test only: the "pick a fish" check taps the button you can see
+### Test only: the "pick a fish" check taps the button you can see ([#216](https://github.com/samhawkins29/hotspot-fishing-map/pull/216))
 
 - **What:** `dev/pick-check.mjs` opened Fish to target now and tapped the first triggerfish button, which since [#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203) sits inside the closed Focus on line. It now taps the one in view. Nothing changes in the app.
 - **Why:** the check timed out on main. It was not run on #203.
