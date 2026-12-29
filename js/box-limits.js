@@ -94,6 +94,8 @@ export function boxRules(bag, inState, month) {
     if (r.rule) rules.push(r.rule);
   }
   if (!said) return { unread: 'no bag limit is given' };
+  // one limit for several fish (all flounders, all sharks): the number is the fish's own, so it is never typed here
+  for (const g of bag.shared || []) for (const r of [...rules]) if (r.per != null || r.boat != null) rules.push({ groups: [{ id: g.id, name: g.name, per: r.per, boat: r.boat, more: r.more }] });
   // outside state waters the shared federal limits count too; without them the total could come out too high
   if (!inState) {
     if (!bag.extra) return { unread: 'the federal shared limits are not on this device' };
@@ -139,7 +141,7 @@ export function crewBox(fish, crew) {
   let total = 0;
   for (const f of out) {
     if (f.unread) continue;
-    if (!Number.isFinite(f.max)) { f.max = null; f.unread = f.weight ? 'its limit is in pounds, not fish' : 'it has no bag limit'; continue; }
+    if (f.weight || !Number.isFinite(f.max)) { f.max = null; f.unread = f.weight ? 'its limit is in pounds, not fish' : 'it has no bag limit'; continue; }
     f.takes = Math.max(0, Math.min(f.max, ...f.groups.map((g) => left.get(g))));
     for (const g of f.groups) left.set(g, left.get(g) - f.takes);
     total += f.takes;

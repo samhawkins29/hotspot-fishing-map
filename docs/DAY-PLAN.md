@@ -35,7 +35,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 - **Times need your cruising speed**, asked once. Without it you get the order and miles, never made-up times.
 - **Miles** are rough distances by water on the depth grid, plus trolling at the top speed in our sourced trolling notes. Where no speed is
   sourced the card says those miles aren't counted. Ramp to inlet comes from the ramp file.
-- **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the highest seas and strongest wind of them all make the call, and the line under it says who issued the forecast and when. A stop with no forecast can't be a Go.
+- **Forecast**: the NWS marine forecast for the inlet, every stop and every forecast area the run crosses on that date; the highest seas and strongest wind of them all make the call, and the line under it says who issued the forecast and when. A stop, or a stretch of the run, with no forecast of its own can't be a Go. The run is checked about every mile in straight lines, so a run around land can count an area it doesn't enter, and miss a corner of one it does.
   NOAA's model days show wind and seas but no call.
 - **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
@@ -46,6 +46,8 @@ Samuel (Dec 29, 2026, voice): help people "maximize the amount of fish they can 
 
 - **Your box** is one folded line for any trip: the most fish this crew may keep of the fish in the plan, in the order you fish them. Each stop in step 2 shows its own number and size.
 - **It is the legal ceiling, not a forecast**, and says so. Beside it: how many boats after that fish kept one, and how many a boat kept on average (`data/most-wanted.json`, NOAA dock interviews).
+- **Without a cruising speed** the day planner assumes a slow boat. If the trolling fish then fits with nothing else, fill the box drops it for the fish that do fit together, and says so.
+- **Shared limits:** FWC's (all flounder, all sharks) are `STATE_BAG` and NOAA's are `FEDERAL_BAG`, both in `tools/fishrules_map.py`. With one stop in federal water, every fish on board counts toward the federal ones. A limit in pounds is never added up.
 - **Fill the box** picks the fish by what people want, not by the best score: the one most boats in that area went for, then the other wanted ones by how many a boat brings home. Only fish with a spot scoring 60 or more, open to keep on that
   day, that add to the box (a third grouper adds nothing once two use up the shared limit) and fit in one trip (`fitStops()`). An offshore trip keeps one trolled fish. The six most wanted, the 1 in 20 and the 0.1 fish a boat are our choices.
 - **Limits come only from `data/fish-rules.json`.** `js/box-limits.js` reads FWC's words. A line has to match a known pattern from start to end; if not, that fish is left out and the screen says so. The daily job lists new wordings in its issue.

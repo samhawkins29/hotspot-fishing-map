@@ -147,10 +147,12 @@ function agree(rec, main, key, iso) {
   return v.size > 1 ? 'varies' : [...v][0];
 }
 /** Everything the short answers need, or null when the rules file is missing or doesn't list the fish. */
+// Hogfish south of 25°09' N on the Gulf side go by the Keys and Atlantic rules, in state and federal water (FWC's hogfish page; NOAA's 2017 final rule)
+const HOG_LINE = (id, w) => id === 'hogfish' && w?.region === 'SW' && Number.isFinite(w.lat) && w.lat < 25.15;
 function look(id, water, iso) {
   const rec = data?.species?.[id];
   if (!rec) return null;
-  const { main, coast } = placesFor(rec, water);
+  const { main, coast } = placesFor(rec, HOG_LINE(id, water) ? { ...water, region: 'KEYS' } : water);
   if (!main.length) return null;
   const noaa = coast ? rec.federal?.[coast] || [] : [];
   return { rec, main, coast, noaa, stale: ageDays() > STALE_DAYS, state: agree(rec, main, 'status_state', iso), federal: agree(rec, main, 'status_federal', iso),
@@ -243,6 +245,7 @@ export function bagWords(id, water, iso = today()) {
   const age = rec.checked ? Math.round((Date.now() - new Date(`${rec.checked}T00:00`)) / 86400000 - 0.5) : Infinity;
   return { places: [...main.map((p) => ({ ...p, federal: /federal waters$/i.test(p.label) && !/state/i.test(p.label) })), ...fed.map((p) => ({ ...p, federal: true }))],
     hms: rec.hms?.bag || '', extra: data.federal_bag ? (data.federal_bag[coast] || []).filter((g) => g.fish.includes(id)) : null,
+    shared: (data.state_bag || []).filter((g) => g.fish.includes(id)),
     stale: l.stale || age > STALE_DAYS, season: main.some((p) => p.season?.length && p.status_state === 'unknown'),
     size: [...new Set([...main, ...fed].flatMap((p) => p.size || []))], permit: (main.flatMap((p) => p.notes || []).find((x) => /hms angling permit.*required/i.test(x) && !/not required in state or/i.test(x)) || '').split('. ')[0] };
 }

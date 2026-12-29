@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Patch the existing inshore tiles with the Northeast Florida jetties and St Marys Entrance.
+"""Patch the existing inshore tiles with the Northeast Florida and Panhandle jetties and St Marys Entrance.
 
 For every inshore cell within 3 km of a jetty line, hard_structure distance becomes the smaller of
 the stored value and the straight-line distance from the cell center to the jetty. For every cell
 within 12.7 km of an added inlet point, inlet distance becomes the smaller of the stored value and
 the distance to that point. Nothing else changes. Safe to run twice (min() is idempotent).
 
-usage: python3 -I tools/inshore_patches/apply_ne_jetties.py [REPO_DIR]
+usage: python3 -I tools/inshore_patches/apply_ne_jetties.py [REPO_DIR [ne|pan]]
 """
 import json
 import math
@@ -32,8 +32,20 @@ def seg_dist(p, a, b):
     return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
 
 
+NOTES = {
+    'ne_jetties.geojson': 'tools/inshore_patches/ne_jetties.geojson: Mayport and Fernandina rock jetties added to hard_structure, St Marys Entrance added to inlet',
+    'pan_jetties.geojson': 'tools/inshore_patches/pan_jetties.geojson: East Pass (Destin) and St. Andrew Pass (Panama City) rock jetties added to hard_structure',
+}
+
+
 def main():
-    with open(os.path.join(HERE, 'ne_jetties.geojson')) as f:
+    for name, note in NOTES.items():
+        if len(sys.argv) < 3 or name.startswith(sys.argv[2] + '_'):
+            patch(name, note)
+
+
+def patch(name, note):
+    with open(os.path.join(HERE, name)) as f:
         feats = json.load(f)['features']
     lat0 = 30.4
     segs, inlets = [], []
@@ -94,12 +106,11 @@ def main():
         with open(path, 'wb') as f:
             f.write(buf)
     patches = index.setdefault('patches', [])
-    note = 'tools/inshore_patches/ne_jetties.geojson: Mayport and Fernandina rock jetties added to hard_structure, St Marys Entrance added to inlet'
     if note not in patches:
         patches.append(note)
     with open(os.path.join(TILES, 'index.json'), 'w') as f:
         json.dump(index, f, separators=(',', ':'))
-    print('hard_structure cells changed', changed_hard, '; inlet cells changed', changed_inlet)
+    print(name, 'hard_structure cells changed', changed_hard, '; inlet cells changed', changed_inlet)
 
 
 if __name__ == '__main__':

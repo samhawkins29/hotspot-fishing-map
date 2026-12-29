@@ -10,7 +10,7 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = async () => ({ ok: false });
 const L = await import('../js/box-limits.js'), F = await import('../js/fishrules.js'), Y = await import('../js/yourbox.js');
 const { keepOnDate } = await import('../js/closed-seasons.js');
-const { SIDE_FISH } = await import('../js/fishrank-engine.js');
+const { SIDE_FISH, watersOf } = await import('../js/fishrank-engine.js');
 globalThis.fetch = realFetch;
 const data = JSON.parse(readFileSync(new URL('../data/fish-rules.json', import.meta.url)));
 // sharks, bait, billfish and catch-and-release fish are never in a box; bluefin limits change in season; the last two have rules by zone
@@ -79,6 +79,18 @@ const gulf = L.crewBox(['vermilion_snapper', 'lane_snapper', 'gray_triggerfish']
 assert.equal(gulf.total, 2 * fed.gulf[0].per, 'Gulf reef fish share one federal limit');
 for (const c of ['atlantic', 'gulf']) for (const g of fed[c]) { assert.ok(g.url.startsWith('https://') && g.per > 0); for (const id of g.fish) assert.ok(data.species[id], id); }
 ok('federal shared limits: only offshore, and only ever lower');
+
+// ---- what a second reader found (Dec 29) ----
+const gulfKeys = { region: 'KEYS', lon: -81.9, lat: 24.95, shore: 20 }, winter = '2026-12-30', hog = (iso, crew) => L.crewBox([Y.rulesAt('hogfish', gulfKeys, iso)], crew).fish[0].max;
+assert.equal(keepOnDate('hogfish', { region: 'SW', lon: -81.9, lat: 24.95 }, false, winter).state, 'closed', 'hogfish south of 25 09 N goes by the Atlantic season on the Gulf side too');
+assert.notEqual(keepOnDate('hogfish', { region: 'SW', lon: -82.8, lat: 26.5 }, false, winter).state, 'closed', 'and north of it by the Gulf one');
+assert.equal(hog('2027-06-01', 4), 4, 'one each there');
+for (const [x, y, s] of [['southern_flounder', 'gulf_flounder', at.neState]]) assert.equal(L.crewBox([rules(x, s), rules(y, s)], 2).total, max(x, s, 2).max, `${x} and ${y} share one limit`);
+for (const id of ['golden_tilefish', 'almaco_jack']) assert.ok(max(id, at.pan).unread, `${id}: a limit in pounds is never swapped for the shared one`);
+const near = { region: 'PAN', lon: -86.5, lat: 30.35, shore: 2 }, two = (spots) => Y.yourBox(['lane_snapper', 'vermilion_snapper'].map((id, i) => ({ id, spot: spots[i], keep: { state: 'open' } })), 1, isoOf(day)).total;
+assert.equal(two([near, at.pan]), 20, 'fish from state water count once the boat goes on to federal water'); assert.equal(two([near, near]), 30);
+assert.equal(watersOf({ region: 'KEYS', lon: -81.6, lat: 25, shore: 8.5 }).region, 'KEYS', 'near the Gulf line off Monroe County: the Keys rules');
+ok('Keys hogfish, flounder, limits in pounds, a trip in both waters');
 
 // ---- old or missing rules never add up ----
 F.setFishRules(fresh(isoOf(new Date(+day - 6 * 864e5)))); assert.ok(rules('vermilion_snapper', at.ne).unread, 'six days old');

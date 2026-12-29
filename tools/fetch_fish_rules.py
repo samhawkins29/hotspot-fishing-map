@@ -38,7 +38,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bs4 import BeautifulSoup  # noqa: E402
 from fishrules_fwc import parse_page, clean  # noqa: E402
-from fishrules_map import SPECIES, FWC_BASE, HMS_CURATED, HMS_GUIDE_PAGE, FEDERAL_BAG, REEF_ANGLER, REGION_COAST, GULF_REGIONS, ATL_REGIONS  # noqa: E402
+from fishrules_map import SPECIES, FWC_BASE, HMS_CURATED, HMS_GUIDE_PAGE, FEDERAL_BAG, STATE_BAG, REEF_ANGLER, REGION_COAST, GULF_REGIONS, ATL_REGIONS  # noqa: E402
 from fishrules_season import status, split_state_federal, last_set_day, status_ahead, NO_HARVEST  # noqa: E402
 
 UA = 'HotspotFishingMap/1.0 (free non-commercial fishing map; daily regulations check; +https://github.com/samhawkins29/hotspot-fishing-map)'
@@ -680,6 +680,7 @@ def main():
         'monitors': mon,
         'hms_checked': HMS_CURATED['_checked'],
         'federal_bag': FEDERAL_BAG,
+        'state_bag': STATE_BAG,
         'reef_angler': REEF_ANGLER,
         'closed_now': closed_seasons(species, today)['closed'],
         'problems': sorted(set(problems)),

@@ -198,6 +198,12 @@ FEDERAL_BAG = {
     ],
 }
 
+# One FWC limit shared by several fish; the number is the fish's own on FWC's page (read 2026-12-29)
+STATE_BAG = [
+    {'id': 'flounder', 'name': 'flounder', 'fish': ['southern_flounder', 'gulf_flounder'], 'label': 'Rule 68B-48.004', 'url': 'https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68B-48-004'},
+    {'id': 'shark', 'name': 'sharks', 'fish': ['blacktip_shark', 'spinner_shark', 'bull_shark', 'atlantic_sharpnose_shark', 'bonnethead', 'nurse_shark'], 'label': 'FWC sharks page', 'url': FWC_BASE + 'sharks/'},
+]
+
 # Fish that need the free State Reef Fish Angler sign-up on a private boat (FWC's page, read 2026-12-29)
 REEF_ANGLER = {
     'fish': ['mutton_snapper', 'yellowtail_snapper', 'hogfish', 'red_snapper', 'vermilion_snapper', 'gag', 'red_grouper', 'black_grouper', 'greater_amberjack',

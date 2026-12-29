@@ -6800,6 +6800,32 @@
    }
   ]
  },
+ "state_bag": [
+  {
+   "id": "flounder",
+   "name": "flounder",
+   "fish": [
+    "southern_flounder",
+    "gulf_flounder"
+   ],
+   "label": "Rule 68B-48.004",
+   "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68B-48-004"
+  },
+  {
+   "id": "shark",
+   "name": "sharks",
+   "fish": [
+    "blacktip_shark",
+    "spinner_shark",
+    "bull_shark",
+    "atlantic_sharpnose_shark",
+    "bonnethead",
+    "nurse_shark"
+   ],
+   "label": "FWC sharks page",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  }
+ ],
  "reef_angler": {
   "fish": [
    "mutton_snapper",

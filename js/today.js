@@ -7,7 +7,7 @@
 // all it says plainly that the forecast needs a signal.
 //
 // const today = initToday({ map, getManifest });  today.open(); today.dailyBar(); today.close()
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS, feet } from './forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS, OFFSHORE_NOTE, feet } from './forecast.js';
 import { windText, tideText, distNM } from './conditions.js';
 import { moonPhase, nextMoon } from './moon.js';
 import { loadBoat, saveBoat, BOAT_MIN, BOAT_MAX } from './boat.js';
@@ -80,7 +80,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const fcAgeH = issued ? (Date.now() - Date.parse(issued)) / 3600e3 : null;
     const periods = datePeriods(zone?.periods, issued); // the ones not over yet
     const call = goCall({ periods, alerts, buoy, user: userLimits(),
-      ageH: Number.isFinite(fcAgeH) ? fcAgeH : 0, alertsKnown: !zone || fc?.alerts != null });
+      ageH: Number.isFinite(fcAgeH) ? fcAgeH : 0, alertsKnown: !zone || fc?.alerts != null, awayNm: hit?.nm || 0 });
     return { useMe, port, lat, lon, fc, wind, tides, outlook, L, hit, zone, alerts, issued, fcAgeH, periods, call };
   }
 
@@ -105,6 +105,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     // alerts
     if (alerts.length) h += alerts.map((a) => `<p class="td-alert">⚠ <b>${esc(a.event)}</b>${a.ends ? ` until ${esc(new Date(a.ends).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}` : ''}</p>`).join('');
     else if (zone && fc?.alerts === null) h += '<p class="small muted">Marine alerts could not be checked on the last update.</p>';
+    if (zone?.offshore) h += `<p class="small muted">${esc(OFFSHORE_NOTE)}</p>`;
     // forecast periods
     if (zone) {
       const name = String(zone.name || zone.id).replace(/\s+/g, ' ');

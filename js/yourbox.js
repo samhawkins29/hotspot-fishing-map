@@ -23,11 +23,12 @@ export const loadCrew = () => { try { return Math.min(MAX_CREW, Math.max(1, Math
 export const saveCrew = (n) => { const v = Math.min(MAX_CREW, Math.max(1, n)); try { localStorage.setItem(CREW_KEY, String(v)); } catch { /* storage blocked */ } return v; };
 const people = (n) => (n === 1 ? '1 person' : `${n} people`);
 
-/** What bounds this fish at this spot on this date. */
-export function rulesAt(id, spot, date) {
+const inStateAt = (s) => watersOf({ region: s.region, lon: s.lon, lat: s.lat, shore: s.shore ?? Infinity }).inState;
+/** What bounds this fish at this spot on this date. outside: another stop is in federal water, where the fish already on board count too. */
+export function rulesAt(id, spot, date, outside = false) {
   const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
   const bag = bagWords(id, { region: w.region, lon: spot.lon, lat: spot.lat }, date);
-  return { id, bag, ...boxRules(bag, w.inState, Number(date.split('-')[1])) };
+  return { id, bag, ...boxRules(bag, w.inState && !outside, Number(date.split('-')[1])) };
 }
 
 /**
@@ -39,12 +40,13 @@ export function pickBox(rows, crew, date) {
   const list = rows.map((r) => ({ r, w: wantedOf(r.region, r.id) })).filter(({ r, w }) => w && w.avg >= MIN_AVG && r.score >= GOOD)
     .sort((a, b) => b.w.boats - a.w.boats).slice(0, WANT).filter((x, _, a) => x.w.boats >= SHARE * a[0].w.boats);
   const [first, ...rest] = list, order = first ? [first, ...rest.sort((a, b) => b.w.avg - a.w.avg || b.w.boats - a.w.boats)] : [];
-  return addsToBox(order.map(({ r }) => rulesAt(r.id, r, date)).filter((x) => !x.unread), crew).map((x) => x.id);
+  return addsToBox(order.map(({ r }) => rulesAt(r.id, r, date, order.some((x) => !inStateAt(x.r)))).filter((x) => !x.unread), crew).map((x) => x.id);
 }
 
 /** Add up the trip. fish: [{ id, spot, keep }] in fishing order, keep = keepOnDate()'s answer. */
 export function yourBox(fish, crew, date) {
-  const at = fish.map((f) => ({ ...f, ...(f.spot ? rulesAt(f.id, f.spot, date) : { unread: 'no spot for it in reach' }) }));
+  const outside = fish.some((f) => f.spot && !inStateAt(f.spot));
+  const at = fish.map((f) => ({ ...f, ...(f.spot ? rulesAt(f.id, f.spot, date, outside) : { unread: 'no spot for it in reach' }) }));
   // open ones first, so a fish that needs a declared trip never takes from them
   const open = at.filter((f) => f.keep?.state === 'open'), first = at.filter((f) => f.keep?.state === 'check' && f.keep.terms?.links);
   const base = crewBox(open, crew), all = crewBox([...open, ...first], crew);
