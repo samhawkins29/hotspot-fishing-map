@@ -162,6 +162,9 @@ def person(guide, experts, tips, src):
     return None
 
 
+SMALL = {"MIAMI": "SE", "MIDGROUNDS": "BIGBEND"}  # small card areas inside the map's own. The Middle Grounds is one far-off place, so its lines stay there
+
+
 def build(listing=False):
     m = Match()
     guide, lib, grades, skip = load("fish-guide.json"), load("expert-tips.json"), load("tip-grades.json")["tips"], load("skip.json", HERE)
@@ -173,8 +176,8 @@ def build(listing=False):
             if not e.get("regions"):
                 continue
             by = person(guide, experts, tips, e["src"])
-            homes = sorted({"SE" if r == "MIAMI" else r for r in e["regions"]})
-            why = "no captain and port named" if not by else "place, hazard or rule" if any((tips.get(s[4:]) or {}).get("place_bound") for s in e["src"]) else ""
+            homes = sorted({SMALL.get(r, r) for r in e["regions"]})
+            why = "no captain and port named" if not by else "place, hazard or rule" if "MIDGROUNDS" in e["regions"] or any((tips.get(s[4:]) or {}).get("place_bound") for s in e["src"]) else ""
             for to in [a for a in m.areas if a not in homes and not (a == "KEYS" and "MIAMI" in e["regions"])]:
                 ok, r = ([], why) if why else ([], "read by hand: stays home") if to not in only.get(e["text"], {"in": [to]})["in"] else m.months(fish, e["text"], homes, to, e.get("months"))
                 if ok:
