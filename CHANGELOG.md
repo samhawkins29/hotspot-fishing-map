@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Destin offshore guide: wahoo, tuna and the oil rigs ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+### Destin offshore guide: wahoo, tuna and the oil rigs ([#194](https://github.com/samhawkins29/hotspot-fishing-map/pull/194))
 
 - **What:** a new guide, **Plan > Guides > Destin offshore**. Winter odds first, then where, how fast and with what for wahoo, blackfin and yellowfin. What lives beside a rig and how deep, a flat line and chum step by step, miles to the four nearest named rigs, the Coast Guard zone, and tying up. Rules boxes in every guide now name the fish, and this guide always shows Gulf rules.
 - **Why:** Samuel (Dec 29): more on Destin than for Jacksonville. The call notes that day asked for wahoo, tuna and what you catch at the rigs.
