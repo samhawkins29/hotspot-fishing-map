@@ -137,7 +137,7 @@ const SHELL_FILES = [
   'css/guides.css',
   'js/boathelp.js', 'css/boathelp.css',
   'css/rig-art.css',
-  'js/watermask.js', 'js/west.js',
+  'js/watermask.js', 'js/west.js', 'js/baybottom.js',
   'js/offline.js',
   'js/install.js',
   'css/offline.css',

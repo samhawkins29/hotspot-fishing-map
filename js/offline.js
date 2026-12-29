@@ -36,7 +36,7 @@ const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
 const PACK_STATIC = ['data/road-stops.json', 'data/drive-net.json', 'data/drive-net.bin', 'data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json', 'data/charted-dangers.json', 'data/relief/index.json'];
 // West of Florida (js/west.js): saved once somebody looked there, or when a downloaded area reaches it
-const PACK_WEST = ['depth.json', 'depth.bin', 'contours.json', 'charted-dangers.json', 'bathy/index.json', 'relief/index.json', 'water/index.json'].map((f) => `data/west/${f}`);
+const PACK_WEST = ['depth.json', 'depth.bin', 'contours.json', 'charted-dangers.json', 'bathy/index.json', 'relief/index.json', 'water/index.json', 'inshore/index.json'].map((f) => `data/west/${f}`);
 const PACK_WEST_FIXED = ['wind_latest.json', 'tides_latest.json', 'bottom_latest.json', 'forecast_latest.json', 'outlook_latest.json', 'manifest.json'];
 // Satellite files with fixed names that are not in the manifest
 const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json', 'bottom_latest.json'];
@@ -214,6 +214,7 @@ export function initOffline({ map, getManifest = () => null, isOpening = () => f
       if (west) {
         await idx('data/west/bathy/index.json', (j) => (westDepths = [...(j.tiles || []), ...(j.safe || [])].map((t) => `data/west/bathy/${t.f}`)));
         await idx('data/west/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/west/relief/${f}`));
+        await idx('data/west/inshore/index.json', (j) => j.tiles.map((t) => `data/west/inshore/${t.f}`));
         await idx('data/west/water/index.json', (j) => [j.coarse.f, ...j.tiles.map((t) => t.f)].filter(Boolean).map((f) => `data/west/water/${f}`));
       }
       const todo = [];

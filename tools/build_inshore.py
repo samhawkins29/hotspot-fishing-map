@@ -20,6 +20,12 @@ Each tile file (little endian):
   then one uint8 plane of N values per channel, in index.json "channels" order.
 
 usage: python3 -I tools/build_inshore.py RAW_DIR REPO_DIR
+       AREA=west python3 -I tools/build_inshore.py RAW_DIR REPO_DIR     (Alabama to Texas, docs/GULF-BAYS.md)
+
+AREA=west works on 98.5 W to 86.5 W at once, so a reef on one side of 88.5 W counts for the water on the other. It writes
+data/west/inshore/ (west of 88.5 W, read only when somebody looks there) and adds what Alabama has to the tiles of
+data/inshore/ that are already there. No cell in Florida changes.
+Its inputs come from tools/gulf_bays_2026_12/fetch.sh.
 """
 import json
 import math
@@ -32,11 +38,12 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-NORTH, WEST, STEP = 31.5, -88.5, 0.002
-W, H = 5000, 4000
+IS_WEST = os.environ.get('AREA') == 'west'
+NORTH, WEST, STEP = 31.5, (-98.5 if IS_WEST else -88.5), 0.002
+W, H = (6000, 3000) if IS_WEST else (5000, 4000)
 TILE = 500  # cells per tile side = 1 degree
 LAT_M = STEP * 111_320
-LON_M = STEP * 111_320 * math.cos(math.radians(27.5))
+LON_M = STEP * 111_320 * math.cos(math.radians(29.3 if IS_WEST else 27.5))
 
 RAW, REPO = sys.argv[1], sys.argv[2]
 T0 = time.time()
@@ -161,6 +168,8 @@ def depth_ft(p):
 depth_img = Image.new('I', (W, H), 0)  # depth in tenths of a foot + 1; 0 = unknown; -1 = land
 dd = ImageDraw.Draw(depth_img)
 dredged = new_mask()
+chart_img = Image.new('I', (W, H), 0)  # which chart each depth came from (AREA=west: no drop-off where two charts meet)
+cd, chart_no = ImageDraw.Draw(chart_img), {}
 for band in ('coastal', 'approach', 'harbour'):
     dep = load(f'enc/{band}_depare.geojson')
     items = []
@@ -170,10 +179,12 @@ for band in ('coastal', 'approach', 'harbour'):
             if v is None or len(p[0]) < 3:
                 continue
             pr = px(p[0])
-            items.append((ring_area(pr), pr, [px(h) for h in p[1:] if len(h) >= 3], v))
+            items.append((ring_area(pr), pr, [px(h) for h in p[1:] if len(h) >= 3], v,
+                          chart_no.setdefault((f.get('properties') or {}).get('DSNM'), len(chart_no) + 1)))
     items.sort(key=lambda t: -t[0])
-    for _, ext, holes, v in items:
+    for _, ext, holes, v, no in items:
         dd.polygon(ext, fill=int(round(v * 10)) + 1)
+        cd.polygon(ext, fill=no)
         for h in holes:
             dd.polygon(h, fill=0)
     for f in load(f'enc/{band}_drgare.geojson'):
@@ -258,24 +269,29 @@ del T
 # ---------------------------------------------------------------------------
 # Habitat masks
 # ---------------------------------------------------------------------------
-sg = load('fwc/seagrass.geojson')
-grass_dense, grass_patchy = new_mask(), new_mask()
-draw_polys(grass_patchy, [f for f in sg if (f['properties'].get('SEAGRASS') or '').startswith('Dis')])
-draw_polys(grass_dense, [f for f in sg if (f['properties'].get('SEAGRASS') or '').startswith('Con')])
-grass_dense, grass_patchy = arr(grass_dense), arr(grass_patchy)
-del sg
-log('seagrass', int(grass_dense.sum()), int(grass_patchy.sum()))
+if IS_WEST:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gulf_bays_2026_12'))
+    import habitat  # noqa: E402  (the four states' own maps)
+    grass_dense, grass_patchy, oyster, marsh = habitat.masks(RAW, sys.modules[__name__])
+else:
+    sg = load('fwc/seagrass.geojson')
+    grass_dense, grass_patchy = new_mask(), new_mask()
+    draw_polys(grass_patchy, [f for f in sg if (f['properties'].get('SEAGRASS') or '').startswith('Dis')])
+    draw_polys(grass_dense, [f for f in sg if (f['properties'].get('SEAGRASS') or '').startswith('Con')])
+    grass_dense, grass_patchy = arr(grass_dense), arr(grass_patchy)
+    del sg
+    log('seagrass', int(grass_dense.sum()), int(grass_patchy.sum()))
 
-oy = new_mask()
-draw_any(oy, load('fwc/oyster.geojson'))
-oyster = arr(oy)
-log('oyster', int(oyster.sum()))
+    oy = new_mask()
+    draw_any(oy, load('fwc/oyster.geojson'))
+    oyster = arr(oy)
+    log('oyster', int(oyster.sum()))
 
-mm = new_mask()
-draw_any(mm, load('fwc/mangroves.geojson'))
-draw_any(mm, load('fwc/salt_marsh.geojson'))
-marsh = arr(mm)
-log('marsh', int(marsh.sum()))
+    mm = new_mask()
+    draw_any(mm, load('fwc/mangroves.geojson'))
+    draw_any(mm, load('fwc/salt_marsh.geojson'))
+    marsh = arr(mm)
+    log('marsh', int(marsh.sum()))
 
 DOCK = {'pier', 'promenade pier', 'wharf', 'fender', 'solid face wharf', 'open face wharf', 'pier (jetty)'}
 HARD = {'breakwater', 'groin', 'groyne', 'mole', 'training wall', 'rip rap', 'revetment', 'sea wall', 'seawall'}
@@ -308,11 +324,16 @@ except Exception as e:  # noqa: BLE001
 _patch = [os.path.join(REPO, 'tools/inshore_patches', f) for f in ('ne_jetties.geojson', 'pan_jetties.geojson')]
 _patch_feats = [f for p in _patch if os.path.exists(p) for f in json.load(open(p))['features']]
 draw_any(hard_i, [f for f in _patch_feats if f['properties'].get('kind') == 'jetty'])
+if IS_WEST:
+    rock = habitat.jetties([f for band in ('harbour', 'approach') for f in load(f'enc/{band}_slcons_line.geojson')])
+    draw_any(hard_i, rock)
+    log('jetties the charts code as piers', len(rock))
 docks, hard, bridges = arr(docks_i), arr(hard_i), arr(bridge_i)
 log('docks', int(docks.sum()), 'hard', int(hard.sum()), 'bridges', int(bridges.sum()))
 
 inl = new_mask()
-draw_any(inl, load('fwc/inlets.geojson'))
+draw_any(inl, load('fwc/inlets.geojson') if not IS_WEST else [
+    {'geometry': {'type': 'Point', 'coordinates': [x, y]}} for _, x, y, _j in habitat.passes()])
 draw_any(inl, [f for f in _patch_feats if f['properties'].get('kind') == 'inlet'])  # St Marys Entrance
 inlets = arr(inl)
 
@@ -322,10 +343,14 @@ dfill = np.where(water, depth, np.nan)
 # band step is not a drop-off. Count a cell when a direct neighbour (about 200 m away) is at least
 # 6 ft deeper or shallower: a flat next to 12+ ft, a drying bar next to 6-12 ft, or a deep channel wall.
 cross = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+if IS_WEST:
+    habitat.same_chart(sys.modules[__name__])
 dmax = ndimage.maximum_filter(np.nan_to_num(dfill, nan=-1), footprint=cross)
 dmin = ndimage.minimum_filter(np.nan_to_num(dfill, nan=999), footprint=cross)
 dr = arr(dredged)
 dr_edge = dr & ~ndimage.binary_erosion(dr)
+if IS_WEST:
+    dmax, dmin = NEAR_MAX, NEAR_MIN
 edge = water & ((((dmax - depth) >= 6) | ((depth - dmin) >= 6)) & (dmax >= 6) | dr_edge)
 log('channel edge cells', int(edge.sum()))
 
@@ -345,9 +370,14 @@ grass_any = grass_dense | grass_patchy
 # mapped seagrass and oyster beds are water even where the chart has no depth area
 # (newer surveys than the chart, or a shallow cove charted as marsh); depth stays unknown
 extra = (grass_any | oyster) & ~domain & (dist_land <= 20_000)
+if IS_WEST:
+    extra |= habitat.marsh_water(sys.modules[__name__], domain | extra)
 log('habitat cells added without chart depth', int(extra.sum()))
 depth = np.where(extra, np.nan, depth)
 domain = domain | extra
+if IS_WEST:
+    fresh = habitat.fresh(sys.modules[__name__])
+    domain &= ~fresh
 channels = {}
 channels['depth'] = np.where(domain & np.isfinite(depth), np.minimum(np.round(np.nan_to_num(depth) * 4), 254), 255).astype(np.uint8)
 channels['grass'] = (grass_dense * 2 + (grass_patchy & ~grass_dense) * 1).astype(np.uint8)
@@ -356,6 +386,11 @@ for name, mask, unit in (('seagrass', grass_any, 20), ('oyster', oyster, 20), ('
                          ('channel_edge', edge, 20), ('inlet', inlets, 50)):
     channels[name] = q(dist(mask), unit)
     log('distance', name)
+
+if IS_WEST:
+    import tiles  # noqa: E402
+    tiles.write(REPO, sys.modules[__name__])
+    raise SystemExit
 
 # ---------------------------------------------------------------------------
 # Write tiles
