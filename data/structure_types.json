@@ -107,5 +107,13 @@
   "survey_reef_camera": {
     "label": "Reef camera spot (exact position)",
     "about": "NOAA reef survey crews lowered a camera at this exact spot and filmed reef fish. The description lists which. Look for the ledge or live bottom right around it on the sounder."
+  },
+  "reefed_rig": {
+    "label": "Old rig left as a reef",
+    "about": "An oil or gas platform cut down or laid over and left on the bottom on purpose. Texas Parks and Wildlife says these reefs give homes to snapper and grouper, and that mackerel, sharks and billfish come to feed on the fish that live there. Look for the top of it on the sounder: many stand well up off the bottom."
+  },
+  "charted_bank": {
+    "label": "Named bank (chart)",
+    "about": "A shallow rise with a name on NOAA's chart. The dot is the middle, so look over the edges on the sounder."
   }
 }
