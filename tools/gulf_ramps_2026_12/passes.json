@@ -1,0 +1,281 @@
+{
+ "read": "2026-12-29",
+ "note": "A pass is a point outside the mouth on water our depth map reads as deep enough. use:false = not to be offered. note null = the Coast Pilot gives no warning we could use.",
+ "passes": [
+  {
+   "id": "perdido",
+   "name": "Perdido Pass",
+   "state": "AL",
+   "lat": 30.258,
+   "lon": -87.556,
+   "use": true,
+   "note": "Over half of the east jetty is 1 to 3 ft under at low tide. Sunken wrecks lie in the approach. Follow the marked channel.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 6"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile Bay entrance",
+   "state": "AL",
+   "lat": 30.13,
+   "lon": -88.07,
+   "use": true,
+   "note": "Breakers and shoals reach 4 miles south on both sides. Stay in the marked ship channel.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 7"
+  },
+  {
+   "id": "petitbois",
+   "name": "Petit Bois Pass",
+   "state": "AL",
+   "lat": 30.19,
+   "lon": -88.43,
+   "use": false,
+   "note": "Not maintained and changes often. Used mostly by fishing boats with local knowledge drawing about 6 ft or less.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 7",
+   "why_not": "Depth map reads 0 to 4 ft just inside; local knowledge only."
+  },
+  {
+   "id": "littlelagoon",
+   "name": "Little Lagoon Pass",
+   "state": "AL",
+   "lat": 30.24,
+   "lon": -87.738,
+   "use": false,
+   "note": "Reported 1.5 ft deep in 1985, with a footbridge, a road bridge and a pipeline 7.5 ft over it.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 6",
+   "why_not": "Too shallow and low for a boat headed offshore."
+  },
+  {
+   "id": "hornisland",
+   "name": "Horn Island Pass (Pascagoula)",
+   "state": "MS",
+   "lat": 30.19,
+   "lon": -88.52,
+   "use": true,
+   "note": null,
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 7"
+  },
+  {
+   "id": "dogkeys",
+   "name": "Little Dog Keys Pass (Biloxi)",
+   "state": "MS",
+   "lat": 30.21,
+   "lon": -88.84,
+   "use": true,
+   "note": "Used by sport fishermen. 14 ft or more was reported, often used instead of Dog Keys Pass.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 7"
+  },
+  {
+   "id": "shipisland",
+   "name": "Ship Island Pass (Gulfport)",
+   "state": "MS",
+   "lat": 30.19,
+   "lon": -88.97,
+   "use": true,
+   "note": "A dredged ship channel about 10 miles long to Gulfport.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 7"
+  },
+  {
+   "id": "collette",
+   "name": "Baptiste Collette (Venice, east side)",
+   "state": "LA",
+   "lat": 29.46,
+   "lon": -89.27,
+   "use": true,
+   "note": "Jetties at the Breton Sound end. Marked by lights and daybeacons.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 8"
+  },
+  {
+   "id": "southpass",
+   "name": "South Pass (Mississippi River)",
+   "state": "LA",
+   "lat": 28.97,
+   "lon": -89.12,
+   "use": true,
+   "note": "The east jetty is reported completely under water, and boats have been damaged crossing it. The west jetty can be covered in rough seas. Severe shoaling and strong river current: hard for strangers.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 8"
+  },
+  {
+   "id": "swpass",
+   "name": "Southwest Pass (Mississippi River)",
+   "state": "LA",
+   "lat": 28.88,
+   "lon": -89.43,
+   "use": true,
+   "note": "Main ship channel to New Orleans. A shoal of 8 to 15 ft runs along the west side of the approach.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 8"
+  },
+  {
+   "id": "tiger",
+   "name": "Tiger Pass (Venice, west side)",
+   "state": "LA",
+   "lat": 29.11,
+   "lon": -89.46,
+   "use": true,
+   "note": "Jetties at the Gulf end. Lights and daybeacons mark the entrance and the lower 5 miles.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 8"
+  },
+  {
+   "id": "barataria",
+   "name": "Barataria Pass (Grand Isle)",
+   "state": "LA",
+   "lat": 29.235,
+   "lon": -89.9,
+   "use": true,
+   "note": "A jetty runs southeast from the tip of Grand Isle. Oil structures stand in the approach.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
+  },
+  {
+   "id": "bellepass",
+   "name": "Belle Pass (Port Fourchon)",
+   "state": "LA",
+   "lat": 29.07,
+   "lon": -90.23,
+   "use": true,
+   "note": null,
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
+  },
+  {
+   "id": "catisland",
+   "name": "Cat Island Pass (Cocodrie)",
+   "state": "LA",
+   "lat": 29.04,
+   "lon": -90.57,
+   "use": true,
+   "note": "Except in fair weather the shallow passes on this coast are dangerous to enter, and the channels move after storms. Local knowledge is generally needed.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
+  },
+  {
+   "id": "freshwater",
+   "name": "Freshwater Bayou",
+   "state": "LA",
+   "lat": 29.52,
+   "lon": -92.31,
+   "use": true,
+   "note": "A dredged channel through very shallow water. A saltwater barrier lock is about 1.3 miles in.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
+  },
+  {
+   "id": "mermentau",
+   "name": "Mermentau River Channel",
+   "state": "LA",
+   "lat": 29.72,
+   "lon": -93.1,
+   "use": true,
+   "note": "Jettied entrance and land cut. Marked.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
+  },
+  {
+   "id": "calcasieu",
+   "name": "Calcasieu Pass (Cameron)",
+   "state": "LA",
+   "lat": 29.74,
+   "lon": -93.343,
+   "use": true,
+   "note": "Deep ship channel.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
+  },
+  {
+   "id": "sabine",
+   "name": "Sabine Pass",
+   "state": "TX",
+   "lat": 29.63,
+   "lon": -93.82,
+   "use": true,
+   "note": "Two jetties about 3.5 miles long. Many obstructions in and just outside the outer channels.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 10"
+  },
+  {
+   "id": "galveston",
+   "name": "Galveston Entrance",
+   "state": "TX",
+   "lat": 29.32,
+   "lon": -94.68,
+   "use": true,
+   "note": "Strong cross-currents can run in the entrance channel. Unmarked dangerous wrecks lie in the approaches.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 10"
+  },
+  {
+   "id": "sanluis",
+   "name": "San Luis Pass",
+   "state": "TX",
+   "lat": 29.08,
+   "lon": -95.11,
+   "use": false,
+   "note": "Unmarked, reported 0.5 ft deep in 1981. Not recommended for strangers.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 10",
+   "why_not": "NOAA does not recommend it."
+  },
+  {
+   "id": "freeport",
+   "name": "Freeport Harbor",
+   "state": "TX",
+   "lat": 28.92,
+   "lon": -95.28,
+   "use": true,
+   "note": "About 6 miles southwest, the mouth of the Brazos River is foul: give it a wide berth.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
+  },
+  {
+   "id": "matagorda",
+   "name": "Matagorda Ship Channel (Port O'Connor)",
+   "state": "TX",
+   "lat": 28.4,
+   "lon": -96.3,
+   "use": true,
+   "note": "Abandoned structures stand just outside the channel, some under water. Stay in the channel.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
+  },
+  {
+   "id": "cavallo",
+   "name": "Pass Cavallo",
+   "state": "TX",
+   "lat": 28.37,
+   "lon": -96.4,
+   "use": false,
+   "note": "3 to 8 ft over a moving bar, swift currents, and breakers nearly all the way across in a swell. NOAA does not consider it navigable.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11",
+   "why_not": "NOAA does not consider it navigable."
+  },
+  {
+   "id": "aransas",
+   "name": "Aransas Pass (Port Aransas)",
+   "state": "TX",
+   "lat": 27.82,
+   "lon": -97.03,
+   "use": true,
+   "note": "With north wind the current across the jetty mouth has been reported as high as 4 knots.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
+  },
+  {
+   "id": "packery",
+   "name": "Packery Channel (Corpus Christi)",
+   "state": "TX",
+   "lat": 27.61,
+   "lon": -97.19,
+   "use": false,
+   "note": null,
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11",
+   "why_not": "Not in the Coast Pilot, so no official warning or depth found yet."
+  },
+  {
+   "id": "mansfield",
+   "name": "Port Mansfield Channel",
+   "state": "TX",
+   "lat": 26.56,
+   "lon": -97.26,
+   "use": true,
+   "note": "Jettied entrance and land cut, then a dredged channel across Laguna Madre.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
+  },
+  {
+   "id": "brazos",
+   "name": "Brazos Santiago Pass (South Padre)",
+   "state": "TX",
+   "lat": 26.065,
+   "lon": -97.13,
+   "use": true,
+   "note": "Deep ship channel to Brownsville.",
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
+  }
+ ]
+}
