@@ -3652,6 +3652,18 @@
   "pan_enc": {
    "grade": "A",
    "score": 80
+  },
+  "fs_wahoo_seven": {
+   "grade": "C",
+   "score": 45
+  },
+  "gdo_slow_wahoo": {
+   "grade": "C",
+   "score": 45
+  },
+  "fs_hard_plastics": {
+   "grade": "C",
+   "score": 45
   }
  },
  "matches": {
