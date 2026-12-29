@@ -8,6 +8,9 @@ asked for another reef fish back-check, more science behind the scoring, and a f
 months July to October for round scad, squid, pinfish and shrimp. No tows there cover November to June, so those months are
 still older estimates. Wahoo food now also counts 127 northern Gulf stomachs.
 
+**Every fish (Dec 28, 2026).** 101 of 105 fish now have an entry. Bait was then tested on held-back catches of 33 more fish (angler trips, nets, trawls,
+longlines): it helped none of them, so it stays words on the card. Results, limits, sources: `tools/bait_2026_12/README.md`.
+
 ## Do reef fish follow their food?
 
 Mostly no. A good reef keeps producing, and fish eat what is there.
@@ -23,13 +26,13 @@ Mostly no. A good reef keeps producing, and fish eat what is there.
   fish caught again in an Atlantic study had moved over 100 nm (McGovern 2005).
 - **Exceptions.** Gray triggerfish: 8 of 15 tagged fish kept switching reefs in one study, 64% stayed a year in another, and their
   survey record is a weak clue (15% and 10%). Vermilion feed up in the water at night, not on the rock. Amberjack and almaco
-  hunt bait over the structure. Kingfish and wahoo travel; not tested yet.
+  hunt bait over the structure. Kingfish and wahoo travel, and bait didn't help find them on past catches.
 - **Bottom temperature changes the bite.** Traps in 60-200 ft off east Florida caught red snapper on 8% of sets under 64 F,
   22% at 64-68 F and about 40% above 75 F (`tools/food_web_2026_12/bottom_temp.py`). Live bottom temperature is on the map and the cards since Dec 2026, but not in the score: it didn't help pick reefs (docs/BOTTOM-TEMP.md).
 
 ## Survey catches in the score
 
-`data/reef-survey.json` holds 11,971 trap sets (2016-2022) and dives (2014-2024), and 3,717 Gulf camera stations (1995-2017), in 0.01 degree cells. `js/survey.js` turns them into a score part:
+`data/reef-survey.json` holds 15,522 trap sets (2010-2023, with what the camera on each trap saw) and dives (2014-2024), and 3,717 Gulf camera stations (1995-2017), in 0.01 degree cells. `js/survey.js` turns them into a score part:
 
 1. Visits near the spot count by distance (bell curve, 1 nm wide, nothing past 3 nm), plus 5 "average" visits, so one lucky
    set can't make a spot. Visits at half the spot's depth or less, or twice or more, don't count, and spots under 10 ft get none.
@@ -70,6 +73,9 @@ Best fifth = catch rate in the app's best fifth of sites.
 
 **Update, 2026-12-23:** mapped reefs now fill in the habitat score (docs/ASSESSMENT-PAPERS.md), so the southeast and Keys numbers moved. Now 42 fish and areas use survey catches,
 all get better, by 0.14 on average (0.05 with the block hidden, 7 of 42 worse). Red hind, rock hind and queen triggerfish in the southeast and jolthead porgy in the Keys came out: habitat alone does as well or better. The table above and the text below are from the first test.
+
+**Update, 2026-12-28:** NOAA's own trap file replaced the rounded one, with two more years of traps past 2021 and the cameras on them ([catch tests](../tools/catch_tests_2026_12/README.md)). Now 46 fish and areas
+use survey catches, all get better, by 0.15 on average (0.05 with the block hidden). Gray snapper, mutton snapper and almaco jack joined off NE and east-central Florida; red porgy (NE) and margate (Keys) came out.
 
 All 46 fish and areas that use it got better, by 0.13 in rank on average. The settings (1 nm, 5 visits, 0.75) were picked on
 earlier years.
@@ -117,6 +123,12 @@ stations still have a camera in the next block, so that is not a test of new wat
 early years of this survey, so it likely understates them. Southwest red and vermilion snapper got worse with the cameras and
 do not use them. New depth ranges for the Gulf and their evidence: `tools/gulf_reef_2026_12/README.md`.
 
+**Camera reefs as map points (2026-12-29).** 521 of these reefs off the Panhandle are now also points on the map (`survey_reef_camera`). The check takes every point within reach of a hidden station
+off the map first (`--no-spots` leaves them all out). Panhandle rank without and with them: red snapper 0.68, 0.69; vermilion 0.64, 0.65; gag 0.64, 0.66; gray triggerfish 0.66, 0.68 (a one-time test).
+With the station's own block of cameras hidden it is about the same or slightly lower (gag 0.51, 0.50). Red grouper fell in the square-by-square check (0.34 to 0.29 in May), because cameras off the
+Panhandle saw few of them on these reefs, so `survey_reef_camera` is in its `avoid_types`. In that check gray triggerfish also fell, 0.41 to 0.35. The other fish rose there, but that is
+no proof: the squares and the points come from the same cameras.
+
 ## The food web: `data/food-web.json`
 
 Source of truth, edited by hand.
@@ -127,7 +139,12 @@ Source of truth, edited by hand.
 - `fish`: `eats` (food, `main` / `some` / `little`, optional `ft` range), `diet`, `diet_basis` (where the stomachs came from),
   `moves` (`stays`, `moves`, `follows`), `follows_food`, `finds_its_rock`, `bottom_temp`, `feeds`, `src`.
 
-27 reef fish are in, plus kingfish, wahoo, sailfish, blue marlin and white marlin. To add a fish, add its entry and any new food, then run
+A family of baits a study couldn't split ("sardines and herrings") has `of` (its kinds) instead of months. A food nobody has counted by month has no `around`: it shows under
+"Eats", never as around now. `moves`, `follows_food` and `finds_its_rock` are null when no source says; the card then says so or leaves the line out. `bait: null` on a food line means don't suggest it as bait.
+`src_for` says which source backs which text (the fish files cite it).
+`measured_in` lists the areas whose months come from NOAA angler interviews.
+
+Missing, because no diet study was found: cero, jolthead porgy, blackfin snapper, yellowedge grouper. To add a fish, add its entry and any new food, then run
 `node dev/food-web-check.mjs`. No size, bag or season limits go in this file.
 
 Weak spots: many month levels outside NE Florida are estimates (each food's `note` says which). Several diets come from
@@ -135,7 +152,7 @@ the Caribbean or the Carolinas. Wahoo stomachs are all from North Carolina.
 
 ## On the cards
 
-- **Fish card** (under "Season, food and how to fish"): what it eats, food around at that depth this month, bait that copies
+- **Fish card** (See more > What it eats): what it eats, food around at that depth this month, bait that copies
   it, whether it follows food, how it picks a spot, sources. "Why here" gives the survey count when it moved the score, or says survey crews did well or poorly within 3 nm.
 - **This reef in <month>: fish and bait** (tap any reef, wreck, hard bottom or surveyed spot): up to 5 reef fish, survey
   counts within 1.5 nm, bait for each, and bait schools usually around. Closed fish are tagged; fish closed by a no-take area are left out.

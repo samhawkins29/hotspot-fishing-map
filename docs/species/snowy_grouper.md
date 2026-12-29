@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- NE, ECF: Lone wrecks, artificial reefs and boulders on open sand can hold far more deep grouper than the bottom around them (six spots, NC to Canaveral). ([Paxton 2021](https://consensus.app/papers/details/w:b2c89626-3055-4575-b3f3-edc7e539049b/) A)
 - Deep ledges and wrecks, best around 525 ft. (Bielsa 1987 A; [Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
 
 ### Depth
@@ -18,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Cool bottom water. Catches fall off above about 59°F. ([Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
+- NE, ECF: Spawning snowy grouper were caught in cold bottom water, about 56°F on average (48-59°F). ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 
 ### Breaks, color and drop-offs
 
@@ -31,7 +33,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Apr-Sep. Upper slope at about 615-990 ft off the Carolinas (Sedberry 2006); 575-730 ft in the council's summary. Mostly May to August, when up to 31% of females were ready. ([Wyanski 2000](https://fishbase.se/references/FBRefSummary.php?ID=45886) C)
 
 ## What it's looking for
 
@@ -54,23 +56,27 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig, Two-hook deep-drop rig for big snowies (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- Tip: Deeper water wants thinner line, not heavier. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### How to fish it
 
-- Ledges and rough bottom on the upper slope; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- KEYS, SW: Two 9/0 circle hooks on 3-4 ft branches: one near the lead, one 10 ft higher. A captain gets most of his snowies on the high one. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- SE, KEYS: Clean squid with fresh fish: a captain uses bonito, or kingfish where sharks are bad. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
+- Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Ledges and rough bottom on the upper slope; electric reels. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Most spawning happens around the new moon (off the Carolinas). ([Kolmos 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Kolmos.pdf) A)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Go deeper: in survey catches off the Carolinas, longer fish came from deeper water. ([Wyanski 2000](https://fishbase.se/references/FBRefSummary.php?ID=45886) C)
 
 ### Letting it go
 
@@ -153,7 +159,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.28 |
 | Spawning | Apr, May, Jun, Jul, Aug, Sep |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Deep-drop dropper rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Deep-drop dropper rig, Two-hook deep-drop rig for big snowies (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

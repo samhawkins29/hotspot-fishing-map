@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It hunts crabs in shallow bays, down to about 40 ft. Pups live in the grass beds. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
+- SW: In summer near Tarpon Springs, bonnetheads favored water under about 13 ft and warmer than 86°F, by grass beds and barrier islands. ([Mullins 2021](https://doi.org/10.1002/ece3.8277) A)
 
 ### Depth
 
@@ -27,7 +28,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - May-Jul. NE: Best in May-Jul: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Aug-Apr; ECF all year; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Dec-Feb. NE, ECF: Bonnetheads that summer in South Carolina spend winter just off the beach from Georgia to central Florida. ([Keller 2024](https://consensus.app/papers/details/w:a1c3cd0c-b75e-4d51-b47b-bf54b9fa4b66/) A)
+- **Still missing:** NE Mar-Apr, Aug-Nov; ECF Mar-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -37,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Blue crabs above all. In grass beds it also swallows a lot of seagrass. Off the Carolinas it adds shrimp. ([Branham 2022](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Branham et al. 2022_ABC.pdf) A; [Ryburn 2026](https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/) A; [NOAA](https://www.fisheries.noaa.gov/inport/item/24912) A)
 - Blue crab above all, plus shrimp, mantis shrimp and small fish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
 
 ### Stays put or follows
@@ -203,6 +206,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.3, Feb 0.3, Mar 0.5, Dec 0.3; SW Jan 0.7, Feb 0.7, Nov 0.9, Dec 0.85. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

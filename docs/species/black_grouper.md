@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- KEYS: It keeps to a home cave or ledge, so anchor where that is allowed. A drifting bait is past it too soon, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A)
+- KEYS: Tagged fish on an upper Keys reef were found most over spur-and-groove coral (ridges with sand channels) and artificial reef. ([Koch 2011](https://consensus.app/papers/details/w:b69bf2f5-a7ab-47df-bdd3-057c899cff15/) A)
 - Tall coral and ledges on the outer reef. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as ledges, coral reef, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A)
 
@@ -29,9 +31,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jan-Apr. SE, KEYS: Spawning peak, in large groups. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B)
 - May-Nov. KEYS: Survey divers saw one of 24 in or more on about 1 dive in 10 past 60 ft and 1 in 50 inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Dec-Feb. KEYS: Off Key West (Western Dry Rocks) tagged grouper, 10 of 18 of them black grouper, were around more in winter, though some stayed all year. ([Keller 2020](https://consensus.app/papers/details/w:ff34bdc9-088f-427d-a1c2-e5a8d9c4c147/) A)
 - Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
-- **Still missing:** ECF all year; SE May-Dec; KEYS Dec; SW all year.
+- **Still missing:** ECF all year; SE May-Dec; SW all year.
 
 ### Spawning
 
@@ -59,23 +62,28 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
 
-- Live bait along the reef drop-off; very strong first run. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- KEYS: Troll two big deep-diving plugs at 5 knots along the edges of patch reefs in 26-35 ft. They sit under the ledges, not on top. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
+- KEYS: While you chum yellowtail, soak a live pinfish on the bottom off the bow: 6-10 oz of lead and a 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
+- Tip, SE, KEYS: Drift for muttons, anchor for grouper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
+- Live bait along the reef drop-off; very strong first run. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- KEYS: At Riley's Hump (Dry Tortugas) their courting calls were heard most in the evening, 4 PM to midnight, December to May. No-fishing reserve. ([Locascio 2015](https://spo.nmfs.noaa.gov/sites/default/files/locascio.pdf) A)
 
 ### Bigger fish
 
 - KEYS: Go deeper: divers saw fish of 22.9 in on average in 45-60 ft, against 16.1 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- KEYS: Use a big bait: a whole fresh butterflied yellowtail (a legal one) or rainbow runner, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Letting it go
 

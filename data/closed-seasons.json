@@ -1,6 +1,6 @@
 {
  "version": 1,
- "last_checked": "2026-12-19",
+ "last_checked": "2026-12-24",
  "about": "Recreational closed seasons shown as a note on the hot spot card. The map still shows where the fish live; the note says harvest is closed. Dates are month-day (MM-DD), inclusive. 'year' set = that year only (dates set yearly); null = every year until changed. Regions use the app's region ids (NE, ECF, SE, KEYS, SW, BIGBEND, PAN). Kept up to date by the daily FWC rules check; always tell people to confirm in the FWC Fish Rules app.",
  "check_line": "Rules change, sometimes by emergency rule: check the FWC Fish Rules app before you keep one.",
  "closures": [
@@ -124,6 +124,39 @@
    "year": 2026,
    "reason": "outside the 2026 Gulf amberjack season",
    "source": "https://myfwc.com/fishing/saltwater/recreational/amberjacks/"
+  },
+  {
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS"
+   ],
+   "waters": "Atlantic state and federal waters",
+   "from": "01-01",
+   "to": "05-31",
+   "year": 2027,
+   "reason": "FWC Executive Order 26-54",
+   "source": "https://myfwc.com/media/k4vh0la1/eo-26-54.pdf"
+  },
+  {
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "SW",
+    "BIGBEND",
+    "PAN"
+   ],
+   "waters": "Gulf (state and federal waters)",
+   "from": "01-01",
+   "to": "08-31",
+   "year": 2027,
+   "reason": "FWC: closed until September 1, 2027",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
   }
  ]
 }

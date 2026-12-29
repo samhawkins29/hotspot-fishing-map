@@ -13,7 +13,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 15-90 ft, found in 5-200 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- The app: best in 15-90 ft, found in 5-200 ft; KEYS best in 40-90 ft, found in 5-200 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 ### Water temperature
 
@@ -36,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Worms and sea urchins first, then a few crabs. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - Worms, urchins and crabs dug out of the sand. ([FishBase](https://www.fishbase.se/summary/1126) C)
 
 ### Stays put or follows
@@ -52,15 +53,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Shrimp, Squid, Cut fish. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+- Bait: Shrimp, Squid, Cut fish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### How to fish it
 
-- Anchor near the sand edge of a patch reef or wreck and chum; late afternoon into night is best. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+- Anchor near the sand edge of a patch reef or wreck and chum; late afternoon into night is best. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### Best light, tide and moon
 
@@ -140,6 +141,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 5 / 15-90 / 200; confidence low |
+| Depth in KEYS | 5 / 40-90 / 200 |
 | Water temp °F (min / best / max) | 64 / 74-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck, unverified_reef_site; reach 0.5 nm |
@@ -196,6 +198,8 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ## Changes made to this fish
 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.40 -> 0.56. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS best depth now 40-90 ft, limits 5-200 ft; KEYS: survey catches no longer count, the score does as well without. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

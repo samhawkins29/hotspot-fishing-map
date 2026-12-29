@@ -6,6 +6,9 @@
 //   opts.origin     { lon, lat, name }  inlet or boat position the line should start near
 //   opts.portFree   true = no home port: pick the best line on screen wherever it is, with no run out
 //                   (origin is then only used to start the line from its nearer end)
+//   opts.home       { lon, lat }  the inlet "far" and "near" are measured from (default: origin). Not the boat: out on the water the
+//                   far end would swap sides while you troll back
+//   opts.farFirst   true = the first stop is the end of the line farthest from home, and you troll back toward it; else the nearest end
 //   opts.candidates [{ lon, lat, value 0..1, kind: 'hotspot'|'break', label, axis? (deg) }]
 //   opts.maxStops   number of fishing stops
 //   opts.maxNm      trolling-line length budget in nm (Infinity = no limit)
@@ -317,8 +320,9 @@ export function planRoute(o) {
   const dRun = (b) => leg(origin, b, false).nm; // run out from the inlet
   // with no home port the run out costs nothing, so the best water wins wherever it is
   const dIn = portFree ? () => 0 : dRun;
-  // which end the line starts from: the end nearer the inlet or boat (straight distance when port-free)
-  const nearEnd = portFree ? (b) => distNm(origin, b) : dRun;
+  // which end the line starts from: how far each end is from the inlet, by water (straight distance when port-free or with no way there)
+  const home = o.home || origin, farFirst = !!o.farFirst;
+  const homeNm = (b) => { const w = portFree ? Infinity : leg(home, b, false).nm; return Number.isFinite(w) ? w : distNm(home, b); };
 
   const deepFor = (c) => (o.deepFor ? o.deepFor(c) : isDeep);
   const okCands = o.candidates.filter((c) => isDeep(c.lon, c.lat) && deepFor(c)(c.lon, c.lat));
@@ -357,8 +361,8 @@ export function planRoute(o) {
   const sClash = (c) => useS && stops.some((q) => distNm(q, c) < ((pattern(q)?.span || 0) + (pattern(c)?.span || 0)) / 2 + 0.2);
   const len = (arr) => arr.slice(1).reduce((sum, q, i) => sum + d(arr[i], q), 0);
 
-  // Greedy insertion by value per added mile. The run out counts toward the order
-  // (so the line starts near the inlet) but not toward the trolling-line budget.
+  // Greedy insertion: the best water first, then by value per mile added to the trolling line. The run out from the inlet
+  // never counts against a stop (Samuel, Dec 24, 2026: catching fish comes before a short run); it only settles a tie.
   const stops = [];
   let troll = 0, sRes = 0, sNoRoom = false;
   function greedy() {
@@ -375,17 +379,15 @@ export function planRoute(o) {
       if (sClash(c)) continue;
       for (let k = 0; k <= stops.length; k++) {
         const prev = stops[k - 1], next = stops[k];
-        let addTroll, addAll;
+        let addTroll;
         if (!prev) {
           addTroll = next ? d(c, next) : 0;
-          addAll = dIn(c) + addTroll - (next ? dIn(next) : 0);
         } else {
           addTroll = next ? d(prev, c) + d(c, next) - d(prev, next) : d(prev, c);
-          addAll = addTroll;
         }
-        if (!Number.isFinite(addTroll) || !Number.isFinite(addAll)) continue;
+        if (!Number.isFinite(addTroll)) continue;
         if (troll + addTroll + sRes + sNm(c) > maxNm) continue;
-        const score = (c.value * c.value) / (Math.max(0, addAll) + 2);
+        const score = (c.value * c.value) / (Math.max(0, addTroll) + 2) - 1e-6 * dIn(c);
         if (!best || score > best.score) best = { score, ci, k, addTroll };
       }
     }
@@ -400,7 +402,7 @@ export function planRoute(o) {
   // two S-turn patterns don't fit here (too close together or too long for the line): run it straight
   // with 2+ stops rather than show a single spot
   if (useS && stops.length < 2) { useS = false; greedy(); if (stops.length >= 2) sNoRoom = true; else { useS = true; greedy(); } }
-  // 2-opt on the open line, then start it from the end nearest the inlet
+  // 2-opt on the open line, then start it from the end asked for (farFirst)
   const cost = (arr) => (arr.length ? dIn(arr[0]) : 0) + len(arr);
   for (let pass = 0, improved = true; improved && pass < 20; pass++) {
     improved = false;
@@ -411,7 +413,12 @@ export function planRoute(o) {
       }
     }
   }
-  const orient = (arr) => { if (arr.length > 1 && nearEnd(arr[arr.length - 1]) < nearEnd(arr[0])) arr.reverse(); return arr; };
+  const orient = (arr) => {
+    if (arr.length < 2) return arr;
+    const more = homeNm(arr[arr.length - 1]) - homeNm(arr[0]);
+    if (farFirst ? more > 0 : more < 0) arr.reverse();
+    return arr;
+  };
   orient(stops);
   // the weakest stop that can go (never the last one of the required kind)
   const weakest = (arr) => {
@@ -458,10 +465,12 @@ export function planRoute(o) {
       let entry = s, exit = s, sPts = null;
       const pt = useS ? pattern(s) : null;
       if (pt) {
-        // start the pattern at the end nearest the boat's approach
-        const approach = prevPt || origin;
+        // start the pattern at the end nearest the boat's approach; at the far end of the line, at its outer end, so you
+        // come out of it toward the next stop and don't cross the same water twice
+        const approach = prevPt || origin, outer = !prevPt && farFirst && stops[1];
         sPts = pt.pts.map((q) => ({ ...q, floor: s.floor }));
-        if (distNm(approach, sPts[sPts.length - 1]) < distNm(approach, sPts[0])) sPts.reverse();
+        const a = sPts[0], z = sPts[sPts.length - 1];
+        if (outer ? distNm(outer, a) < distNm(outer, z) : distNm(approach, z) < distNm(approach, a)) sPts.reverse();
         entry = sPts[0]; exit = sPts[sPts.length - 1];
       }
       if (!prevPt && portFree) {

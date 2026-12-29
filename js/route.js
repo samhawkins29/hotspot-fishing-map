@@ -1,10 +1,10 @@
 // Trolling route ("wahoo line"): an automatic trolling line through the best hot
-// spots and temperature breaks in the area on screen. It starts at the end nearest
-// your inlet (or your position); the run out to it is drawn dashed and is not part
+// spots and temperature breaks in the area on screen. It starts at the end farthest from ("Go first to" on the card turns it around)
+// the inlet your ramp or marina goes out of ("Leaving from", js/inlets.js; or your position); the run out to it is drawn dashed and is not part
 // of the GPX. Waypoints sit in the target fish's core depth band (wahoo 120-300 ft,
 // preferring 150-250) and legs never go under its safety floor (wahoo 110 ft) and within a max distance of the nearest inlet (60 nm default).
-// Stays put once drawn: panning doesn't re-plan it; "Re-plan for this view" on the card does (and a new fish
-// pick or a settings change re-plans for the view on screen). "Line settings" (the ⚙ button on the card) lets you turn the home port
+// A new line looks past the screen: it goes to the best water in reach of the inlet (reachBox), and the card offers "Show the line" when
+// that is off screen. Stays put once drawn: panning doesn't re-plan it; "Re-plan for this view" and the refresh button plan for the view on screen. "Line settings" (the ⚙ button on the card) lets you turn the home port
 // off (then the line is simply the best water on screen, with no run out: you run to it yourself),
 // pick straight runs or S-turns (and their size), set one waypoint depth band for the whole line,
 // the start point, max distance from port, line length and number of stops; Reset puts the defaults back.
@@ -16,11 +16,12 @@
 //   route.schedule()    replan soon (call when inputs change)
 import { whenReady } from './map-ready.js';
 import { planRoute, makeWaterGraph, distNm, bearing, offset } from './route-plan.js';
-import { INLETS, DEFAULT_INLET } from './inlets.js';
+import { INLETS, DEFAULT_INLET, fromButtonHTML, nearestInlet, outAtSea, pickedInlet, pickedPlace, shortInlet } from './inlets.js';
+import { usableNm } from './boat.js';
 import { buildLedge } from './ledge.js';
 import { getDepthGrid } from './depth.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
-import { toDM, viewMoved } from './geo.js';
+import { toDM, viewMoved, viewBoxOf } from './geo.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 
 const SRC = 'route';
@@ -81,6 +82,7 @@ export function initRoute(map, opts) {
     reach: saved.reach ?? 0,          // index into REACH
     len: saved.len ?? 0,              // index into LENGTHS
     sturns: saved.sturns ?? false,
+    far: saved.far ?? true,           // run to the far end of the line, then troll back toward the inlet (its own switch on the card, not a line setting)
     runout: saved.runout ?? true,     // draw the dashed run out from port
     ssize: S_SIZES[saved.ssize] ? saved.ssize : 'std',
     depth: DEPTHS[saved.depth] !== undefined ? saved.depth : 0, // index into DEPTHS
@@ -94,13 +96,16 @@ export function initRoute(map, opts) {
     open: false, setOpen: false, wptOpen: false,
   };
   const KEYS = Object.keys(DEFAULTS);
-  const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...Object.fromEntries(['on', 'opacity', ...KEYS].map((k) => [k, s[k]])), sv: 2 })); } catch { /* full */ } };
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...Object.fromEntries(['on', 'opacity', 'far', ...KEYS].map((k) => [k, s[k]])), sv: 2 })); } catch { /* full */ } };
   const changed = () => KEYS.some((k) => s[k] !== DEFAULTS[k]);
   let plan = null, lastInfo = null, sst = null, cardEl = null, timer = null, lastGpsPlan = null, note = '';
   // the view the line was planned for: new data (breaks, SST, GPS) re-plans inside it, panning doesn't
   let planBox = null, fishKey = null;
   let plannedAt = 0, refreshing = false, flash = '', flashTimer = null; // refresh button on the card
+  // useView: plan for what is on screen (you asked for this view). Off = the best water in reach of the inlet, wherever the map is.
+  let useView = false, anchor = null;
   const replanHere = () => { planBox = null; };
+  const planView = () => { useView = true; replanHere(); };
 
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
   const nearMouth = (lon, lat) => INLETS.some((i) => Math.abs(i.lat - lat) < MOUTH_NM / 60 && distNm(i, { lon, lat }) <= MOUTH_NM);
@@ -284,6 +289,29 @@ export function initRoute(map, opts) {
   }
   const inBox = (p, bx) => p.lon >= bx.w && p.lon <= bx.e && p.lat >= bx.s && p.lat <= bx.n;
 
+  /** Where to plan when you didn't ask for this view: around the best-scoring water a boat can reach from the inlet for this view, the
+   *  same way Plan my trip picks (js/dayplan.js). { box, start }; null = plan for the view (it already holds that water, or there is none). */
+  let boxSeq = 0;
+  async function reachBox(ids) {
+    const hs = getHotspots();
+    if (!s.runout || !hs?.daySpots || !hs.scoreGrid?.() || !ids.length) return null; // home port off = the best water on screen
+    const v = viewBox(), start = pickStart(v), range = usableNm();
+    if (!start) return null;
+    let rows;
+    try { rows = await hs.daySpots(start.exit || start, ids, hs.month, Math.min(REACH[s.reach] || AUTO_REACH_MAX, range == null ? Infinity : Math.max(0, range / 2 - (start.id && start.id === pickedInlet()?.id ? pickedPlace()?.nm || 0 : 0)))); }
+    catch (e) { console.warn('route: best water in reach', e); return null; }
+    const top = rows.flatMap((r) => r.spots.slice(0, 1)).reduce((a, b) => (!a || b.score > a.score ? b : a), null);
+    if (!top || inBox(top, v)) return null;
+    // the size of the view, kept between 24 and 60 nm across, so the line is as long as it would be on screen
+    const kx = Math.cos(top.lat * Math.PI / 180), h = clamp((v.n - v.s) / 2, 0.2, 0.5), w = clamp((v.e - v.w) / 2, 0.2 / kx, 0.5 / kx);
+    return { box: { w: top.lon - w, e: top.lon + w, s: top.lat - h, n: top.lat + h }, start };
+  }
+  const offScreen = () => { const v = viewBoxOf(map); return !!plan && plan.stops > 1 && !plan.points.some((p) => inBox(p, v)); };
+  function showLine() {
+    const lons = plan.points.map((p) => p.lon), lats = plan.points.map((p) => p.lat);
+    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: { top: 90, bottom: 240, left: 60, right: 60 }, maxZoom: 11, duration: 1200 });
+  }
+
   function hotspotCandidates(bx, sepNm) {
     const hs = getHotspots()?.scoreGrid?.();
     if (!hs) return [];
@@ -360,12 +388,29 @@ export function initRoute(map, opts) {
     // plan through that inlet's exit like the inlet itself
     const viaExit = (p) => { const i = INLETS.find((q) => q.exit && distNm(q, p) <= 3); return i ? { lon: p.lon, lat: p.lat, name: 'My position', exit: i.exit } : { lon: p.lon, lat: p.lat, name: 'My position' }; };
     if (s.start === 'gps' && me) return viaExit(me);
+    // "Leaving from" is one answer for the whole app: the inlet your ramp or marina goes out of, until GPS shows you out past it
+    const picked = pickedInlet();
+    if (picked) return outAtSea(me, me && depthAt(me.lon, me.lat)) ? viaExit(me) : picked;
+    // a start chosen in Line settings before "Leaving from" was there (2026-12-27)
     const fixed = INLETS.find((i) => i.id === s.start);
     if (fixed) return fixed;
     if (me && inBox(me, bx)) return viaExit(me);
     const home = INLETS.find((i) => i.id === DEFAULT_INLET);
     if (home && inBox(home, bx)) return home;
     return inletsByDistance(bx)[0];
+  }
+  /** The inlet the first stop is far from or near to: the one you leave from. Never the boat once it is out: the far end would swap sides
+   *  while you troll back. */
+  let leftFrom = null; // with no place picked: the inlet GPS last saw you at
+  function homeOf(start, bx) {
+    let i = pickedInlet();
+    if (!i && start.name !== 'My position') i = start;
+    if (!i) {
+      const me = getMyPosition();
+      if (me && !outAtSea(me, depthAt(me.lon, me.lat))) leftFrom = nearestInlet(me.lat, me.lon);
+      i = leftFrom || nearestInlet((bx.s + bx.n) / 2, (bx.w + bx.e) / 2);
+    }
+    return i.exit || i;
   }
   const inletsByDistance = (bx) => { const c = { lon: (bx.w + bx.e) / 2, lat: (bx.s + bx.n) / 2 }; return [...INLETS].sort((a, b) => distNm(c, a) - distNm(c, b)); };
 
@@ -374,17 +419,23 @@ export function initRoute(map, opts) {
     timer = null;
     if (!s.on) return;
     ensureLayers();
-    if (depthAt(-81.0, 30.3) == null) { note = 'Loading depth data…'; renderCard(); schedule(1500); return; }
+    // no trolled fish, no card: checked before the depths, or an empty card flashes up while the app opens
     const tr = trolled();
     if (hiddenForFish !== !tr.ok) { hiddenForFish = !tr.ok; apply(); }
     if (hiddenForFish) { plan = null; draw(); renderCard(); return; }
+    if (depthAt(-81.0, 30.3) == null) { note = 'Loading depth data…'; renderCard(); schedule(1500); return; }
     // a different set of trolled fish: plan for the view on screen
     const key = tr.ids.slice().sort().join(',');
-    if (key !== fishKey) { fishKey = key; planBox = null; }
+    if (key !== fishKey) { fishKey = key; planBox = null; useView = false; }
     if (s.sturns && !sst) { try { sst = await getSST(); } catch { sst = null; } }
     ex = await loadExtras();
     plannedAt = Date.now();
-    const bx = planBox || (planBox = viewBox());
+    if (!planBox) {
+      const my = ++boxSeq, b = (!useView && await reachBox(tr.ids)) || { box: viewBox(), start: null };
+      if (my !== boxSeq) return; // a newer plan took over while this one looked for water
+      planBox = b.box; anchor = b.start;
+    }
+    const bx = planBox;
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
     const budget = LENGTHS[s.len] || autoLen(diag);
     const maxStops = STOPS[s.stops] || clamp(Math.round(3 + diag / 50), 3, 10);
@@ -422,16 +473,22 @@ export function initRoute(map, opts) {
         all.splice(0, all.length, ...ok);
       }
     }
-    for (const c of all) c.port = inletNm(c);
-    // stay close to port: prefer the nearest good water, stretch only if nothing is closer
+    // from the inlet you leave from, or from the nearest one when none is picked
+    const port = s.runout && s.start !== 'gps' ? pickedInlet() : null;
+    for (const c of all) c.port = port ? distNm(c, port) : inletNm(c);
+    // how far from an inlet to look (Max from port). Inside it the best water wins, however long the run
     let reach = REACH[s.reach] || AUTO_REACH;
     let cands = all.filter((c) => c.port <= reach);
     if (!REACH[s.reach] && cands.length < 2) { reach = AUTO_REACH_MAX; cands = all.filter((c) => c.port <= reach); }
-    // with the home port on, water nearer an inlet ranks higher; with it off the best water wins
-    if (s.runout) cands = cands.map((c) => ({ ...c, value: c.value * (1 - 0.35 * (c.port / reach)) }));
-    let start = pickStart(bx);
+    let start = anchor && anchor.name !== 'My position' ? anchor : pickStart(bx);
+    // Auto starts from Mayport whenever it is on screen. If all the good water is farther than a normal run from there
+    // (yellowfin off Ponce Inlet are 90 nm from Mayport), start from the inlet nearest the best of it instead.
+    if (s.start === 'auto' && !port && start.id === DEFAULT_INLET && cands.length && cands.every((c) => distNm(c, start) > AUTO_REACH)) {
+      const best = cands.reduce((a, c) => (c.value > a.value ? c : a));
+      start = INLETS.reduce((a, i) => (distNm(best, i) < distNm(best, a) ? i : a), start);
+    }
     const hsOn = !!getHotspots()?.scoreGrid?.();
-    lastInfo = { floor, reach, candidates: cands.length };
+    lastInfo = { floor, reach, candidates: cands.length, port: port ? shortInlet(port) : '' };
     // the picked fish have no hot spot good enough in view: no line (breaks alone used to draw a long line
     // for mahi and sailfish in December, when nothing scored 40+)
     if (hsOn && cands.length && !cands.some((c) => c.kind === 'hotspot')) {
@@ -444,7 +501,7 @@ export function initRoute(map, opts) {
     if (!cands.length) {
       plan = null; draw();
       note = offLedge ? 'No ledge water in view (the 100-300 ft drop wahoo follow), so there is no wahoo line. Zoom out or move the map.'
-        : all.length ? `No good water within ${reach} nm of an inlet in view. Raise "Max from port" or move the map.`
+        : all.length ? `No good water within ${reach} nm of ${port ? `${shortInlet(port)}, where you leave from,` : 'an inlet'} in view. ${port ? 'Move the map back, or change "Leaving from"' : 'Raise "Max from port" or move the map'}.`
           : hsOn ? `No hot spots or breaks in ${floor.ft} ft+ water in view. Zoom out or move the map.`
             : `No temperature breaks in ${floor.ft} ft+ water in view. Pick a fish under Layers to add its hot spots, or zoom out.`;
       renderCard();
@@ -457,8 +514,8 @@ export function initRoute(map, opts) {
       if (2 * sLen + 1 > budget) { sCfg = null; sDropped = true; }
     }
     if (!runGraph) runGraph = makeWaterGraph(isWater, 0.8);
-    const planFrom = (origin) => planRoute({
-      origin, candidates: cands, maxStops, maxNm: budget, minSepNm: sepNm,
+    const planFrom = (origin, home) => planRoute({
+      origin, home, farFirst: s.far, candidates: cands, maxStops, maxNm: budget, minSepNm: sepNm,
       isWater, graph: runGraph, isDeep, graphDeep: graphFor(line.lo),
       // stops and S-turn points sit in their fish's band and outside closed areas that close a picked fish
       deepFor: (c) => { const ok = inBand(c.band || line); return (lon, lat) => ok(lon, lat) && !closedFor({ lon, lat }, ids); },
@@ -470,10 +527,11 @@ export function initRoute(map, opts) {
     // inlets with an exit point (reef gap or long channel the depth grid can't see): plan from the exit,
     // then put the inlet-to-exit piece at the front of the run out
     const planVia = (o) => {
-      if (!o.exit) return planFrom(o);
+      const home = homeOf(o, bx);
+      if (!o.exit) return planFrom(o, home);
       const ex = { lon: o.exit.lon, lat: o.exit.lat, name: o.name };
-      const p = planFrom(ex);
-      if (p.runIn?.path) p.runIn = { ...p.runIn, path: [{ lon: o.lon, lat: o.lat }, ...p.runIn.path], nm: p.runIn.nm + distNm(o, ex), brg: bearing(o, ex), via: o.exit.via };
+      const p = planFrom(ex, home);
+      if (p.runIn?.path) p.runIn = { ...p.runIn, path: [{ lon: o.lon, lat: o.lat }, ...p.runIn.path], fromExit: p.runIn.nm, nm: p.runIn.nm + distNm(o, ex), brg: bearing(o, ex), via: o.exit.via };
       return p;
     };
     plan = planVia(start);
@@ -481,19 +539,22 @@ export function initRoute(map, opts) {
     // Auto tries the next nearest inlets; a picked inlet or your position says so
     let fellBack = null;
     const dead = plan.noRunOut ? start : null;
-    if (dead && s.start === 'auto' && start.name !== 'My position') {
+    if (dead && s.start === 'auto' && !port && start.name !== 'My position') {
       for (const alt of inletsByDistance(bx).filter((i) => i.id !== start.id).slice(0, 5)) {
         const p2 = planVia(alt);
         if (p2.stops) { plan = p2; start = alt; fellBack = alt; break; }
       }
     }
+    // the run from your ramp or marina: by water to the inlet (or to the end of its way out), then the run out
+    const place = port && start.id === port.id ? pickedPlace() : null, ri = plan.runIn;
+    plan.leave = place && Number.isFinite(ri?.nm) ? { name: place.name, inlet: shortInlet(port), nm: place.nm, exit: !!port.exit, runNm: place.nm + (ri.fromExit ?? ri.nm) } : null;
     if (start.name === 'My position') { const me = getMyPosition(); lastGpsPlan = me ? { ...me } : null; }
     const noLine = (dead && !fellBack) || plan.stops < 2;
     const sNote = noLine || !s.sturns ? ''
       : sDropped || plan.sDropped ? 'Line length is too short for S-turns, so it runs straight. Make the line longer for S-turns.'
         : sTight || plan.sNoRoom ? 'Not enough room for two S-turn runs here, so the line runs straight. Zoom out or make the line longer for S-turns.'
           : plan.sNone ? 'The edge is too narrow here for S-turns, so the line runs straight.' : '';
-    const main = dead && !fellBack ? `No deep-water route from ${dead.name} to ${floor.label} water in view. ${s.start === 'auto' || s.start === 'gps' ? 'Move the map toward another inlet' : 'Pick another inlet under Line settings'}.`
+    const main = dead && !fellBack ? `No deep-water route from ${dead.name} to ${floor.label} water in view. ${!port && (s.start === 'auto' || s.start === 'gps') ? 'Move the map toward another inlet' : port ? 'Pick another place under "Leaving from"' : 'Pick another inlet under Line settings'}.`
       : !plan.stops ? 'Line length is too short for any stop. Slide it longer.'
         : plan.stops === 1 ? 'Only one good spot fits here, so there is no line to troll. Zoom out, move the map or make the line longer.'
           : fellBack ? `${dead.name} has no deep-water route out to this water, so the line starts from ${fellBack.name}.`
@@ -510,7 +571,7 @@ export function initRoute(map, opts) {
     const plan1 = async () => { clearTimeout(timer); await replan(); };
     let res = { how: 'fail', age: '' };
     try {
-      replanHere(); renderCard(null, true);
+      planView(); renderCard(null, true);
       await plan1();
       res = (await opts.refreshData?.()) || res;
       await plan1();
@@ -560,7 +621,7 @@ export function initRoute(map, opts) {
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
  <rte>
   <name>HOTSPOT ${day.slice(5)} ${st.hm}</name>
-  <desc>Trolling line, ${plan.stops} stop${plan.stops === 1 ? '' : 's'}, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}${plan.runIn.via ? `, ${x(plan.runIn.via)},` : ''}: ${plan.runIn.nm.toFixed(1)} nm, first heading ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
+  <desc>Trolling line, ${plan.stops} stop${plan.stops === 1 ? '' : 's'}, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` ${plan.leave ? `${x(plan.leave.name)} to ${x(plan.leave.inlet)}: ${plan.leave.nm.toFixed(1)} nm. ` : ''}Run out from ${x(plan.runIn.from)}${plan.runIn.via ? `, ${x(plan.runIn.via)},` : ''}: ${plan.runIn.nm.toFixed(1)} nm, first heading ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
 ${pts}
  </rte>
 </gpx>
@@ -591,7 +652,7 @@ ${pts}
   const stopsText = (i) => (STOPS[i] ? String(STOPS[i]) : 'Auto');
   const seg = (act, cur, opts) => `<div class="rt-seg" role="group">${opts.map(([v, l]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   function settingsHtml() {
-    const inletOpts = INLETS.map((i) => `<option value="${i.id}"${s.start === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('');
+    const old = !pickedInlet() && INLETS.find((i) => i.id === s.start); // a start inlet set here before "Leaving from"
     const depthOpts = DEPTHS.map((d, i) => `<option value="${i}"${s.depth === i ? ' selected' : ''}>${d ? `${d[0]}–${d[1]} ft` : 'Auto (each fish’s band)'}</option>`).join('');
     return `
       <div class="rt-set">
@@ -600,8 +661,8 @@ ${pts}
         <help-note class="small muted rt-hint2">${esc(sHint(s.ssize))}. Narrows (or runs straight) where the edge is too thin. Straighten out on a bite.</help-note>` : ''}
         <div class="rt-row">Home port ${seg('port', s.runout ? 'on' : 'off', [['on', 'On'], ['off', 'Off']])}</div>
         <help-note class="small muted rt-hint2">${s.runout ? 'Plans from the inlet and shows the run out (dashed).' : 'Just the line: the best water on screen, no run out. You run to the start yourself.'}</help-note>
-        ${s.runout ? `<label class="rt-row">Start near
-          <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>` : ''}
+        ${s.runout ? `<div class="rt-row">Count the run from ${seg('start', s.start === 'gps' ? 'gps' : 'auto', [['auto', 'Port'], ['gps', 'GPS']])}</div>
+        ${s.start === 'gps' ? '' : `<div class="rt-row rt-leave">Leaving from ${fromButtonHTML('route-card', old ? shortInlet(old) : '')}</div>`}` : ''}
         <label class="rt-row">Waypoint depth
           <select data-k="depth">${depthOpts}</select></label>
         <label class="rt-row rt-range">Max from port <output>${reachText(s.reach)}</output>
@@ -633,13 +694,16 @@ ${pts}
     cardEl.hidden = !s.on || hiddenForFish;
     // title: where it starts and how long, e.g. "From Mayport · 24.7 nm", with the stops under it
     const from = !s.runout ? 'Trolling line' : !plan ? 'Trolling route'
-      : plan.startName === 'My position' ? 'From you' : `From ${String(plan.startName || 'port').replace(/\s*\(.*\)\s*$/, '')}`;
+      : plan.leave ? `From ${plan.leave.name}` : plan.startName === 'My position' ? 'From you' : `From ${String(plan.startName || 'port').replace(/\s*\(.*\)\s*$/, '')}`;
+    // the run and the line are two numbers: say which is which
+    const run = !s.runout ? null : plan?.leave ? plan.leave.runNm : plan?.runIn?.nm;
     const summary = plan && plan.stops > 1
-      ? `<span class="rt-title"><strong>${esc(from)} · ${plan.totalNm.toFixed(1)} nm</strong><small>${plan.stops} stops${s.sturns ? ', S-turns' : ''}</small></span>`
+      ? `<span class="rt-title"><strong>${esc(from)}</strong><small>${Number.isFinite(run) ? `${run.toFixed(1)} nm run · ` : ''}${plan.totalNm.toFixed(1)} nm line · ${plan.stops} stops${s.sturns ? ', S-turns' : ''}</small></span>`
       : `<span class="rt-title"><strong>Trolling route</strong><small>${plan && plan.stops === 1 ? '1 spot, no line' : 'No route'}</small></span>`;
     const movedAway = plan && plan.stops > 1 && planBox && viewMoved(planBox, viewBox());
+    const off = offScreen();
     const ri = s.runout ? plan?.runIn : null;
-    const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)}${ri.via ? `, ${esc(ri.via)},` : ''} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
+    const runLi = (ri && plan.leave ? `<li class="rt-run"><span>${esc(plan.leave.name)} → ${plan.leave.exit ? 'open water off ' : ''}${esc(plan.leave.inlet)}, by water</span><b>${plan.leave.nm.toFixed(1)} nm</b></li>` : '') + (ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)}${ri.via ? `, ${esc(ri.via)},` : ''} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '');
     const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
       ? `<li class="rt-s">S-turns at ${esc(l.toTag)}: ${l.nm.toFixed(1)} nm weaving along ${brg3(l.brg)}</li>`
       : `<li><span>${esc(`→ ${l.toTag}: ${l.to}`)}</span><b>${Number.isFinite(l.nm) ? `${l.nm.toFixed(1)} nm  ${brg3(l.brg)}` : 'no water route'}</b></li>`)).join('') : '');
@@ -655,9 +719,12 @@ ${pts}
       </div>
       <p class="rt-note rt-upd" role="status">${flash ? esc(flash) : stampHTML(plannedAt)}</p>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
-      ${movedAway ? '<button type="button" class="rt-replan" data-act="replan">Re-plan for this view</button>' : ''}
+      ${off ? `<p class="rt-note rt-off">The line is off your screen${useView ? '' : ', on the best water in reach'}.</p>` : ''}
+      ${off || movedAway ? `<div class="rt-pair">${off ? '<button type="button" class="rt-replan rt-show" data-act="showline">Show the line</button>' : ''}${movedAway ? '<button type="button" class="rt-replan" data-act="replan">Re-plan for this view</button>' : ''}</div>` : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
-        ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of an inlet${s.runout ? '' : '. Home port off: best water on screen, no run out'}</p>` : ''}
+        <div class="rt-row rt-order">Go first to ${seg('order', s.far ? 'far' : 'near', [['far', 'Far end'], ['near', 'Near end']])}</div>
+        <help-note class="small muted rt-hint2">${s.far ? 'Run out to the far end of the line, then troll back toward the inlet.' : 'Start at the end nearest the inlet, then troll away from it.'}</help-note>
+        ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of ${esc(lastInfo.port || 'an inlet')}${s.runout ? '' : '. Home port off: best water on screen, no run out'}</p>` : ''}
         <button type="button" class="rt-settings" data-act="settings" aria-expanded="${s.setOpen}">⚙ Line settings${changed() ? ' <span class="rt-dot">changed</span>' : ''}</button>
         ${s.setOpen ? settingsHtml() : ''}
         <ol class="rt-legs">${legs}</ol>
@@ -674,6 +741,8 @@ ${pts}
         <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths. Stops stay out of closed areas for your fish, but the runs between them can cross one, and it does not know about shoals, buoys or traffic. Check it on the chart before using autopilot.</p>
       </div>`;
     cardEl.scrollTop = top;
+    cardEl.classList.toggle('is-folded', !s.open);
+    document.dispatchEvent(new CustomEvent('cardline')); // the phone's line on the bottom bar
   }
   function setAndReplan(k, v) { s[k] = v; save(); replanHere(); renderCard(null, true); replan(); }
   function onCardClick(e) {
@@ -684,10 +753,16 @@ ${pts}
     else if (act === 'wpts') { s.wptOpen = !s.wptOpen; renderCard(null, true); }
     else if (act === 'gear') { const show = !(s.open && s.setOpen); s.open = show || s.open; s.setOpen = show; renderCard(null, true); if (show) { cardEl.querySelector('.rt-settings')?.scrollIntoView({ block: 'nearest' }); announceOpen(); } }
     else if (act === 'port') { const v = btn.dataset.v === 'on'; if (v !== s.runout) setAndReplan('runout', v); }
+    else if (act === 'start') { if ((btn.dataset.v === 'gps') !== (s.start === 'gps')) setAndReplan('start', btn.dataset.v); }
+    else if (act === 'order') { // the same stops the other way around
+      const v = btn.dataset.v === 'far';
+      if (v !== s.far) { s.far = v; save(); renderCard(null, true); clearTimeout(timer); replan(); }
+    }
     else if (act === 'pattern') { const v = btn.dataset.v === 's'; if (v !== s.sturns) setAndReplan('sturns', v); }
     else if (act === 'ssize') { if (btn.dataset.v !== s.ssize) setAndReplan('ssize', btn.dataset.v); }
     else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); replanHere(); renderCard(null, true); replan(); }
-    else if (act === 'replan') { replanHere(); replan(); }
+    else if (act === 'replan') { planView(); replan(); }
+    else if (act === 'showline') showLine();
     else if (act === 'refresh') refreshNow();
     else if (act === 'gpx') download();
     else if (act === 'share') share();
@@ -717,13 +792,24 @@ ${pts}
   // panning keeps the line; with no line yet, try again for the new view
   map.on('moveend', () => {
     if (!s.on || hiddenForFish) return;
-    if (!plan || plan.stops < 2) { replanHere(); schedule(); } else renderCard();
+    if (timer && !planBox && !useView) return; // a new line is on its way (another ramp, another fish)
+    if (!plan || plan.stops < 2) { planView(); schedule(); } else renderCard();
   });
   breaks?.onChange?.(() => schedule(100));
+  // another ramp, marina or inlet: a new line from there, and never the old one's miles in the meantime
+  globalThis.document?.addEventListener?.('inletchange', () => {
+    if (INLETS.some((i) => i.id === s.start)) { s.start = 'auto'; save(); }
+    useView = false; replanHere(); boxSeq++; plan = null; draw();
+    note = s.on ? 'Working out the line from there…' : '';
+    renderCard(null, true);
+    if (s.on) schedule(100);
+  });
   setInterval(() => {
     // follow the boat when the route starts from it
     const me = getMyPosition();
-    if (!s.on || !s.runout || !me || !plan || plan.startName !== 'My position') return;
+    if (!s.on || !s.runout || !me || !plan) return;
+    // past the inlet: from here on the run counts from the boat
+    if (plan.startName !== 'My position') { if (s.start === 'auto' && pickedInlet() && outAtSea(me, depthAt(me.lon, me.lat))) { anchor = null; schedule(0); } return; }
     if (!lastGpsPlan || distNm(me, lastGpsPlan) > 1) schedule(0);
   }, 15000);
 
@@ -731,7 +817,7 @@ ${pts}
     id: 'route', label: 'Trolling route (wahoo line)',
     get on() { return s.on; },
     get opacity() { return s.opacity; },
-    setOn(v) { s.on = !!v; save(); ensureLayers(); if (s.on) replanHere(); apply(); if (s.on) schedule(0); renderCard(); },
+    setOn(v) { s.on = !!v; save(); ensureLayers(); if (s.on) { useView = false; replanHere(); } apply(); if (s.on) schedule(0); renderCard(); },
     setOpacity(v) { s.opacity = clamp(v, 0, 1); save(); apply(); },
   };
   whenReady(map, () => { ensureLayers(); schedule(300); });
@@ -746,6 +832,8 @@ ${pts}
     unfold() { if (!s.open) { s.open = true; renderCard(null, true); } },
     refreshSST() { sst = null; if (s.sturns) schedule(); },
     get plan() { return plan; },
+    /** The folded card in one line, for the phone (js/phone-screen.js). */
+    get line() { return cardEl && !cardEl.hidden ? { text: plan?.stops > 1 ? `${plan.totalNm.toFixed(1)} nm line` : 'None here' } : null; },
     get info() { return lastInfo; },
     get note() { return note; },
     gpxText: () => (plan ? gpxText() : null),

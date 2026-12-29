@@ -9,15 +9,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- ECF, SE, KEYS: Food and moving water. The Florida Current runs along the reef edge and piles bait there, and captains fish that edge in 90-250 ft. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A; [Marlin](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
+- ECF, SE, KEYS: Food. Bait gathers at the color edges just off the reef, and captains find most of them in about 90 to 200 ft. ([Marlin Magazine](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
 - SE: In summer, to spawn: they move in close to shore off southeast Florida from late May to early September. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
-- NE, ECF: Bait on the ledge. Captains find them around cigar minnow schools and flyingfish in 100-300 ft. ([Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- NE, ECF: Bait. A St. Augustine writer looks for cigar minnow schools on the sounder, and flyingfish. Sailfish mostly feed over 50 to 300 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
 - Not a home-reef fish. It works the edge where the current meets the reef drop-off. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
-- The app: best in 90-600 ft, found in 60-1500 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Marlin](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Florida](https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982) C; [Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- The app: best in 90-600 ft, found in 60-1500 ft; KEYS best in 90-600 ft, found in 60-1500 ft; SE best in 90-600 ft, found in 60-1500 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Marlin Magazine](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ### Water temperature
 
@@ -28,33 +28,34 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Breaks, color and drop-offs
 
 - The app: Temperature breaks and current edges pile up bait, and this fish hunts along them. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A; [Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A; [Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
-- The app: The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher. ([Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [Salt](https://www.saltwatersportsman.com/?p=54631) C)
+- The app: The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher. ([Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54631) C)
 - **Still missing:** a source for the water color value the score uses.
 
 ### Where it is by month and area
 
 - Jan-Mar. SE: The traditional season. ([Capt. Jimbo Thomas](https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810) A)
 - Apr-May. SE: A captain says this can be as good as winter. ([Capt. Jimbo Thomas](https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810) A)
-- Dec. SE: Captains fish kites along the edge now. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B; [Capt. Carlos Rodriguez](https://www.floridasportfishing.com/offshore/downsizing-your-tackle-for-sailfish/article_9581a5c6-af28-11ee-a260-a3a84074f6c0.html) B)
-- Jul-Aug. SE: Spawning. A captain gets a good bite about 6 miles out on calm days off Martin County. ([Capt. Scott Fawcett](https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605) C; [Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
+- Dec. SE: Cold fronts bring them, and captains fly kites. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B; [Capt. Carlos Rodriguez](https://www.floridasportfishing.com/offshore/downsizing-your-tackle-for-sailfish/article_9581a5c6-af28-11ee-a260-a3a84074f6c0.html) B)
+- Jul-Aug. SE: Spawning. A captain gets a good bite about 6 miles out on calm days off Martin County. ([Capt. Scott Fawcett](https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605) B; [Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
 - Nov-Feb. KEYS: A captain looks in 25-225 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
-- Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
 - Jul-Aug. KEYS, SW: A hot spot for tagged fish in summer. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
-- Sep-Oct. ECF: A captain catches them while trolling weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- Sep-Oct. ECF: A Port Canaveral captain caught some while trolling. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Apr-Jun. PAN: A hot spot for tagged fish. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
 - Mar-May. NE: A captain lists billfish in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Jun-Aug. NE: Longline boats off the coast had them on 67% of sets in these months, against 14% in fall. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
-- Sep-Dec. NE: Fishing the ledge in 100-300 ft now holds up through December, a 2014 article says. Some come within 25 miles in fall. ([Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [Marlin](https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/) C)
-- Nov-Mar. ECF: The winter run along the edge. Most tagged fish came back to the same stretch of coast. ([Orbesen 2008](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf) A)
-- Apr-May. ECF: Reports of sailfish in 90-280 ft off Canaveral. ([Florida](https://www.floridasportsman.com/editorial/east-central-offshore-action/397166) C)
+- Sep-Dec. NE: Now a true fall and winter fishery off St. Augustine, a 2014 article says. Some come within 25 miles in fall. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [Marlin Magazine](https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/) C)
+- Nov-Mar. ECF: The winter run along the edge. About 9 in 10 tagged fish that were caught again turned up off the same coast. ([Orbesen 2008](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf) A)
+- Apr-May. ECF: Reports of sailfish off Canaveral and Sebastian, out to about 280 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/east-central-offshore-action/397166) C)
 - Jun-Aug. ECF: Longline boats off the coast had them on 56% of sets in these months, against 10% in winter. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Aug. SE: Longline boats off the coast had them on 44% of sets in these months, mostly in June. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
-- Nov-Jan. KEYS: Fish cruise close along the reef, some in less than 30 ft, when a hard current runs in about 120 ft. ([Sport](https://www.sportfishingmag.com/?p=46607) C)
+- Nov-Jan. KEYS: An Islamorada captain's best months, with ballyhoo on the reef. Some fish are in less than 30 ft. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 - Mar-May. SW: Longline boats offshore had them on 22% of sets in these months, against 3% in winter. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
-- Sep-Oct. PAN: Fall run. A captain had steady sailfish from mid-September to mid-October. ([Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+- Sep-Oct. PAN: They gather on bait closer to shore after September 1, and October has the most billfish, an older Panhandle article says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Feb, Apr, Nov. KEYS: Best in Feb and Apr and Nov: anglers caught them on 7% of boat trips past 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jan-Feb. SE: Stuart sailfishing is best January-February; seas can be rough. ([Rounder1, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) B)
+- Tip, Jul-Aug. SE: Summer sailfish off Stuart, in flat calm. ([Capt. Art Sapp](https://www.youtube.com/watch?v=GkiArhfmhUM) C)
 - **Still missing:** NE Jan-Feb; SE Sep-Nov; KEYS May-Jun, Sep-Oct; SW Jun, Sep-Feb; PAN Jul-Aug, Nov-Mar.
 
 ### Spawning
@@ -66,7 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Small tunas and mackerels first, then squid, flyingfish, jacks, needlefish and herrings. About 85% of stomachs with food in them had fish. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
-- Small tunas and mackerels first, then squid, flyingfish, jacks, needlefish and herrings (778 southeast Florida stomachs). ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
+- Small tunas and mackerels first, then squid, ballyhoo and other halfbeaks, jacks, needlefish and herrings (778 southeast Florida stomachs). ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
 
 ### Stays put or follows
 
@@ -76,19 +77,22 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- KEYS: The powder-blue side of the edge, in 80-200 ft, a Keys captain says. ([Capt. Brandon Simmons](https://www.youtube.com/watch?v=awVKeEcDgAA) B)
 - The edge of the Florida Current. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
 - Edges between two kinds of water. All 8 tagged sailfish in one study spent over 60% of their time at breaks and eddy edges. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
 - Near the top: tagged fish spent about 75% of their time in the upper 66 ft. ([Kerstetter 2011](https://doi.org/10.1080/19425120.2011.623990) A)
-- SE: The powder-blue edge. A captain says the fish swim into the current, so get ahead of the ones you see. ([Marlin](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C)
+- SE: The powder-blue edge. A captain says the fish swim into the current, so get ahead of the ones you see. ([Marlin Magazine](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C)
 - SE: A captain searches where green water turns blue, out to about 100-120 ft, and watches for flying fish. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B)
 - KEYS: Frigate birds and showering bait along the reef line, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- NE: The ledge in about 170 ft with bait on the sounder: cigar minnow schools and flyingfish. ([Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- NE: Cigar minnow schools on the sounder, and flyingfish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- Dec-Apr. SE: Clean blue water in 80-180 ft with the current running north. Free-jumping sails are a good sign. Dark green water: leave. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=uXxEjsIHKSI) A)
+- Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with white marlin. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Kite live-bait rig, Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks), Sabiki (catch your own bait). Rods: 20 lb live bait conventional, 30-50 lb trolling. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Kite live-bait rig, Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks), Sabiki (catch your own bait). Rods: 20 lb live bait conventional, 30-50 lb trolling. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida Sportsman](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Dec-Mar. SE: Drift: 40-50 lb fluoro, 7/0-8/0 circle, 2-3 oz slip egg. ([Capt. Carlos Rodriguez](https://www.floridasportfishing.com/offshore/downsizing-your-tackle-for-sailfish/article_9581a5c6-af28-11ee-a260-a3a84074f6c0.html) B)
 - Tip: Most anglers fish line that's too heavy. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=PONHigOrArQ) B)
 - Tip, SE: 20-lb mono fishing line; 50-100 lb braid kite line. ([Capt. Jimbo Thomas](https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810) C)
@@ -98,33 +102,37 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- Bait: Live goggle-eyes, sardines, threadfin herring, pilchards or blue runners. Lures: Dredges and teasers when trolling. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live goggle-eyes, sardines, threadfin herring, pilchards or blue runners. Lures: Dredges and teasers when trolling. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida Sportsman](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, SE: Watch which bait they pick, then change the rest. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C)
 - Tip, Dec-Feb. SE: Goggle-eyes long, herring middle, sardines short. ([Capt. Skip Dana](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
 
 ### How to fish it
 
 - SE, KEYS: Fly live baits from a kite so they splash on top, on the edge in 100-200 ft of clean blue water, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B; [George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) B)
-- SE, KEYS, ECF: Live goggle-eyes, herring or sardines on 20 lb line, 30-50 lb leader and a 5/0-7/0 circle hook. ([Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- SE: See one jump? Run over and set baits down in front of it. There are often more with it, two tournament-winning captains say. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C; [Capt. Ray Rosher](https://www.youtube.com/watch?v=3PQ9kuE-MZ8) B)
+- SE, KEYS, ECF: Live goggle-eyes, herring or sardines on 20 lb line, 30-50 lb leader and a 5/0-7/0 circle hook. ([Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Jul-Aug. SE: Slow-troll live baits on one engine across the current on calm days, a captain says. ([Capt. Scott Fawcett](https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605) C)
-- Nov-Jan. KEYS: Sight-cast live ballyhoo to fish cruising in less than 30 ft when a hard current runs along the reef. ([Sport](https://www.sportfishingmag.com/?p=46607) C)
-- NE, ECF: Troll ballyhoo behind a dredge at 3-7 knots along the ledge in 100-300 ft. ([Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
-- Troll ballyhoo on 6/0 circle hooks at about 5 knots. On a bite, drop back with light drag, then come tight without jerking. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C)
+- Nov-Jan. KEYS: On a sunny day, look for fish in less than 30 ft. A captain throws live pilchards first, then sends out one on a hook. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
+- NE, ECF: Troll small ballyhoo with no skirt where you mark bait. Most of the pros pull a dredge too. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- Troll ballyhoo on 6/0 circle hooks at about 5 knots. On a bite, drop back with light drag, then come tight without jerking. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C)
 - Sep-Oct. SW: Slow-troll live baits as slowly as the boat will go, a captain says. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
-- If it's slow: SE, KEYS: Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits. ([Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
-- If it's slow: SE, KEYS: Add a bait set deeper. ([Salt](https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/) C)
+- If it's slow: SE: Watch which bait they pick. If they swim past goggle-eyes to eat herring or sardines, change the rest. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C)
+- If it's slow: SE, KEYS: Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits. ([Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
+- If it's slow: SE, KEYS: Add a bait set deeper. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/) C)
+- If it's slow: SE: One drift and no bites? Move. If you got bites, run back and do the same drift again. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=uXxEjsIHKSI) C)
 - Tip, Jan. SE: January sails: kite live baits on the narrow shelf depths, drift anchor. ([Tom Twyford, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) A)
-- Best on the reef edge after a winter cold front, with a north wind against the current. Circle hooks only with bait; reel tight, don't jerk. Bridle baits so the hook point stays free. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Best on the reef edge after a winter cold front, with a north wind against the current. Circle hooks only with bait; reel tight, don't jerk. Bridle baits so the hook point stays free. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida Sportsman](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
 - They feed by day. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
 - SE: A captain likes cold-front days with a northwest wind. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
-- Mar-May. SE: North-running current is what a captain wants for the spring run off Miami. ([Salt](https://www.saltwatersportsman.com/?p=54631) C)
+- Mar-May. SE: North-running current is what a captain wants for the spring run off Miami. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54631) C)
 
 ### Bigger fish
 
 - SE, ECF: The biggest ones are females: past about 50 lb there were almost 8 females for every male. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
-- SE: Spring brings the heavier fish off Miami, 50 to 70 lb, one writer and captain says. ([Salt](https://www.saltwatersportsman.com/?p=54631) C)
+- SE: Spring brings the heavier fish off Miami, 50 to 70 lb, one writer and captain says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54631) C)
 
 ### Letting it go
 
@@ -209,6 +217,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Offshore blue water (zones: offshore, nearshore) |
 | Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 60 / 90-600 / 1500 (soft max: deep water tapers); confidence medium |
+| Depth in KEYS | 60 / 90-600 / 1500 |
+| Depth in SE | 60 / 90-600 / 1500 |
 | Water temp °F (min / best / max) | 69.8 / 76.1-84.2 / 89.6; cold kill -; confidence medium |
 | Weights | sst 0.3, front 0.35, chl 0.1, depth 0.1, slope 0.1, struct 0.05 |
 | Structure | prefers coral_reef, ledge; reach 3 nm |
@@ -232,14 +242,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 |
-| ECF | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 |
+| ECF | 0.9 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 |
 | SE | 1 | 1 | 1 | 1 | 0.8 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 1 | 1 |
-| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.6 | 0.6 | 0.4 | 0.4 | 0.9 | 0.9 |
+| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.9 | 0.9 |
 | SW | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
 
-NE: peak none; shown 9/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 8/12 months; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: peak none; shown 7/12 months.
+NE: peak none; shown 9/12 months; ECF: peak Jan, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 0, front 1.0, chlorophyll 0, slope 0.65.
 
@@ -250,7 +260,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Best along the edge in about 90-600 ft. Captains fish 90-250 ft; past 300 ft, observed longline sets had them more often in the shallower water.
 - **structure:** Often bites along the outer reef edge, so a nearby reef or ledge adds a little.
-- **season:** Best along the reef edge off southeast and east-central Florida and the Keys in winter and early spring. Off northeast Florida, June to December. In the Panhandle, spring to fall.
+- **season:** Best along the reef edge off southeast Florida and the Keys in winter and early spring, and off east-central Florida November to January. Off northeast Florida, June to December. In the Panhandle, spring to fall.
 - **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
 
 **Forage:**
@@ -282,6 +292,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only). weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'struct': 0.05} -> {'sst': 0.3, 'front': 0.25, 'chl': 0.2, 'depth': 0.1, 'slope': 0.1, 'struct': 0.05}; depth {'min': 60, 'opt_min': 90, 'opt_max': 300, 'max': 3000} -> {'min': 60, 'opt_min': 90, 'opt_max': 400, 'max': 1500, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.9 to 0.7, Mar 0.9 to 0.7, Apr 0.9 to 0.7; KEYS months: Jul 0.6 to 0.4, Aug 0.6 to 0.4, Oct 0.4 to 0.5; KEYS: steep reef edge no longer hidden; SE: steep reef edge no longer hidden. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

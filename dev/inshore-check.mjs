@@ -39,8 +39,12 @@ export function viewBounds(lon, lat, z, width = 1280, height = 800) {
 }
 
 /** initInshore with a stubbed map (no drawing), file fetch, fixed SST (°F or NaN), tides and clock. */
-export async function inshoreHarness({ sstF = NaN, tides = null, now = null, selected = ['red_drum'], month = 12, modInputs = null } = {}) {
+export async function inshoreHarness({ sstF = NaN, tides = null, now = null, selected = ['red_drum'], month = 12, modInputs = null, survey } = {}) {
   installFileFetch();
+  if (survey !== undefined) { // another catch map than the app's, or null for none (tools/inshore_catch_2026_12)
+    const files = globalThis.fetch;
+    globalThis.fetch = async (u) => (String(u).endsWith('inshore-survey.json') ? { ok: true, status: 200, json: async () => survey } : files(u));
+  }
   // zoom 0 = layer hidden, so the app's own scheduled redraws (which need a canvas) do nothing here;
   // set view.zoom >= 9 only around explainAt / update calls that stop before drawing
   const view = { lon: -81.5, lat: 30.4, zoom: 0, width: 1280, height: 800 };
@@ -195,7 +199,8 @@ async function main() {
     const topScore = +Object.entries(freq).sort((a, b) => b[1] - a[1])[0][0];
     const tied = rows.filter((x) => x.score === topScore);
     const top10 = tied.slice(0, 10).map((x) => x.rank.toFixed(4));
-    ok(`NE red drum: ${tied.length} cells tie at ${topScore} (best ${rows[0].score}); tie-break separates the first 10`, tied.length >= 10 && new Set(top10).size >= 8, top10.join(' '));
+    ok(`NE red drum: ${tied.length} cells tie at ${topScore} (best ${rows[0].score}); tie-break separates the first 10`, tied.length >= 10 && new Set(top10).size >= 5, // 8 before Dec 25, 2026: the score limits put more spots level, some with the same habitat all around
+      top10.join(' '));
     ok('shown scores stay whole numbers', rows.every((x) => Number.isInteger(x.score)));
     // findSpots on the Jacksonville view (zoom 10.5): distinct reasons
     for (const [name, lon, lat] of [['Jacksonville', -81.5, 30.38], ['Fernandina / Nassau', -81.48, 30.6], ['St Augustine', -81.32, 29.9]]) {

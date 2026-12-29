@@ -1,0 +1,24 @@
+name: Feed alarm (is any data feed stuck?)
+
+# A failed feed keeps its last good copy and the build stays green, so nobody notices. Twice a day this looks at the
+# dates on the live site and keeps one issue open while any feed is overdue. See tools/check_feeds.py.
+
+on:
+  schedule:
+    - cron: "41 11,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the dates on the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/check_feeds.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --issue

@@ -10,20 +10,22 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - KEYS: More common on deeper reef: divers saw one of any size on 15% of dives in 0-15 ft and 43% in 60-100 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- Reef edges and rubble next to sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- Reef edges and rubble next to sand. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
 
 ### Depth
 
-- The app: best in 30-120 ft, found in 0-300 ft; KEYS best in 60-120 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
-- Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- The app: best in 30-120 ft, found in 0-300 ft; KEYS best in 60-120 ft, found in 0-300 ft; NE best in 120-200 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0277676) A)
 - Tip, Dec. KEYS: In December yellowtail school on reefs and wrecks from 20 to 100 ft in good numbers and size, and mutton and black grouper show up on the reef around slack or slack-ish tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Tip, Jul. SE, KEYS: July snappers off Miami: 40 to 100 ft, day and night. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
-- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Tip, May-Sep. KEYS: Warm months: mutton mostly past 150 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
 
 ### Water temperature
 
-- A Virgin Islands spawning site was 83-84°F. No cold limit is known. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
+- Water near a Virgin Islands spawning site was 83-84°F in summer. No cold limit is known. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
 - The app: surface water best at 64.4-86 °F, found at 57.2-91.4 °F. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -33,10 +35,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - May-Jul. SE, KEYS: Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
-- Nov-Mar. KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
+- Nov-Mar. KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) B)
 - Aug-Sep. NE: A captain lists late summer for them. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
 - May-Nov. SE: Deeper reef first: survey divers saw one of 16 in or more on 22% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
 - Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Tip, KEYS: Big muttons: the sand around the wreck, not the wreck. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - **Still missing:** NE Oct-Jul; ECF all year; SE Dec-Apr; KEYS Apr, Aug-Oct; SW all year.
 
@@ -48,33 +52,48 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, fish and snails. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
-- Crabs and fish, then snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Crabs, fish and snails. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- Crabs and fish, then snails (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
 
 ## What to look for
 
 ### Signs to look for
 
+- May. MIAMI: Off Miami in May: hard bottom and wrecks in 100-200 ft. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
+- SE, KEYS: The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
+- KEYS: In the upper Keys their gathering sites sit by drowned rock ridges just seaward of the reef, beside a steep slope. ([Gleason 2011](https://consensus.app/papers/details/w:92964a9c-fc9a-4af1-8d50-e500f8af3d1a/) A)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick. Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick, Long-leader mutton rig with a lead you unclip (Capt. Mike Genoun). Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip, KEYS, SW: Drift rig: sliding swivel with a 20-30 lb weak link to the lead. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Bait and lures
 
-- Bait: Live or cut ballyhoo, pilchards, Squid. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live or cut ballyhoo, pilchards, Squid, Fresh goggle-eye cut on a slant, or a kingfish strip folded skin to skin. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Tip, SE, KEYS: Mutton baits: live pinfish in the Keys, goggle-eye up the coast, all fresh. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 
 ### How to fish it
 
-- KEYS: A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C; [Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
-- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Sep-Nov. MIAMI: Miami to north Key Largo: after a cold front, chum a patch reef in 10-30 ft and put out live ballyhoo on 30 lb leader. ([Capt. Abie Raymond](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C)
+- KEYS: A long leader between the sinker and the hook. Some keep it to 20 ft of 40 lb or lighter, others use 50 ft or more. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
+- KEYS: Anchor up-current, about 50 ft off the reef. ([Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
+- SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- KEYS: Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
+- KEYS: Drifting slower than 1 mph, 6-8 oz is enough. Faster than that, back into the current to slow the boat, with only two baits out. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
+- If it's slow: SE, KEYS: Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- If it's slow: KEYS: Change depth, not just the spot. If 225 ft is empty, try 165. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
+- Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip, SE, KEYS: Work a 250 g slow-pitch jig while the bait rod soaks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 
 ### Best light, tide and moon
 
@@ -96,7 +115,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Studies from elsewhere
 
 - [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B, from elsewhere in the US Atlantic, used for sst, depth, spawning, guide temp: matches ours on bottom temp f yes (Bottom water at 80 ft, June to August. Ours is the summer surface in the Keys, because we have no bottom record there.); depth ft yes (Half of the detections were in 60-72 ft. Our reef edge has those depths.); bottom yes (The same kind of reef.); season yes (Same part of the year.). Stock: Same species, US Virgin Islands fish.
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 
@@ -160,7 +179,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun's big ones in 150-250 ft is half right. On Florida observer trips (SEDAR79-DW-04, 2009-2022, read off its Figure 3), Keys mutton averaged 13.4 in under 100 ft and 17.6-19.3 in past it, but 150-250 ft was no better than 100-130. Off southeast Florida depth made little difference (14 to 14.8 in). Fish kept September to February were not bigger. [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app
@@ -173,6 +192,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 30-120 / 300; confidence low |
 | Depth in KEYS | 0 / 60-120 / 300 |
+| Depth in NE | 0 / 120-200 / 300 |
 | Seasonal depth (May, Jun, Jul, SE/KEYS/SW) | core 50-110 ft: Spawning aggregations on shelf-edge reefs (e.g., Riley's Hump), mostly 60-100 ft; protected areas apply, check current rules. |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, depth 0.45, struct 0.4 |
@@ -180,7 +200,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Apr, May, Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick, Long-leader mutton rig with a lead you unclip (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -199,7 +219,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | NE | 0.1 | 0.1 | 0.1 | 0.2 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.2 | 0.1 |
 | ECF | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.7 | 1 | 1 | 1 | 1 |
+| KEYS | 1 | 1 | 0.9 | 0.9 | 1 | 0.8 | 0.8 | 0.7 | 0.8 | 1 | 1 | 1 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
@@ -238,6 +258,8 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak al
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.50 -> 0.71. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.50 -> 0.57; southeast 0.61 -> 0.58.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Aug 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): NE best depth now 120-200 ft, limits 0-300 ft; KEYS months: Mar 1 to 0.9, Apr 1 to 0.9, Jun 1 to 0.8, Jul 1 to 0.8, Sep 1 to 0.8; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

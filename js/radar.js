@@ -4,6 +4,7 @@
 //
 // const radar = initRadar(map, { beforeId(), lightningBeforeId(), onChange() })
 //   radar.item  layer row    radar.swatches    radar.alert    radar.tapRow(lon, lat)
+import { mapChip } from './map-chips.js';
 import { cellIndex } from './raster.js';
 import { distanceNM, bearingDeg } from './geo.js';
 import { RADAR, LIGHTNING, listUrls, parseList } from './mrms.js';
@@ -177,14 +178,12 @@ export function initRadar(map, opts = {}) {
   }
 
   // ---- words: on the map, and under the row in Layers ----
-  const chip = document.createElement('div');
-  chip.className = 'maplibregl-ctrl map-chip radar-chip'; chip.hidden = true; chip.setAttribute('role', 'status');
-  map.addControl({ onAdd: () => chip, onRemove: () => chip.remove() }, 'bottom-left');
+  const chip = mapChip('radar-chip', 'status');
   const el = document.createElement('div');
   el.className = 'rd-box';
   el.innerHTML = `<p class="rd-now"></p><button type="button" class="rp-fish rd-play"></button>
-    <p class="small muted">Uses up to about 4 MB of data every ${EVERY_MIN} minutes while it is on. Needs signal.</p>
-    <p class="small muted">Far offshore, radar looks over the top of low showers, and lightning here means ground strikes only. A clear map is not a promise of clear weather: watch the sky.</p>`;
+    <p class="small muted">Clear here doesn't promise clear weather: far offshore, radar looks over low showers. Watch the sky.</p>
+    <p class="small muted">Needs signal. Up to 4 MB every ${EVERY_MIN} minutes.</p>`;
   const now = el.querySelector('.rd-now'), btn = el.querySelector('.rd-play');
   btn.addEventListener('click', () => { st.playError = false; play(); });
 

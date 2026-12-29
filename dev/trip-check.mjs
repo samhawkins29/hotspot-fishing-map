@@ -22,6 +22,12 @@ const plan = {
   skipper: 'Samuel', skipperPhone: '904 555 0100', crew: 'Ben\nJoe, Mike',
 };
 const m = fp.buildMessage(plan, { position: { lat: 30.4, lon: -81.4 } });
+{ // a position from hours ago must carry its own time
+  const now = new Date(2026, 11, 26, 12, 0), at = (min) => fp.buildMessage(plan, { now, position: { lat: 30.4, lon: -81.4, t: now - min * 60e3 } }).body;
+  assert.match(at(2), /Our position when I sent this: /);
+  assert.match(at(300), /Our position at Sat, Dec 26, 7:00 AM: /);
+  assert.doesNotMatch(at(300), /when I sent this/);
+}
 assert.match(m.subject, /^Float plan: Reel Time, back by /);
 for (const s of ['Sarah, here', 'LEAVING:', 'BACK BY:', 'Mayport boat ramp', '55 nm east', 'Wahoo, Blackfin tuna',
   'PEOPLE ABOARD (4)', '- Samuel (captain, cell 904 555 0100)', '- Ben', '- Joe', '- Mike', 'FL 1234 AB', 'Coast Guard', '30°']) {

@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Patch reef and rubble. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- KEYS: Try the low, flatter reef: at Elbow Reef in the Keys they were more common there, in about 35-65 ft, than on tall spurs. ([Sluka 1998](https://consensus.app/papers/details/w:a475f67b-976c-4abc-83c8-2949ee6b281c/) A)
+- Patch reef and rubble. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Lives on coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ### Depth
@@ -32,18 +33,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Dec-Feb. USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81°F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+- The app: Jan-May. Riley's Hump off the Dry Tortugas: their calls run January to May and peak about March, but no one has seen them spawn there. In the Virgin Islands, late December to about February 20, on shelf-edge reef at about 98-197 ft. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B; [Locascio 2015](https://spo.nmfs.noaa.gov/sites/default/files/locascio.pdf) A)
 
 ## What it's looking for
 
 ### Food
 
-- Crabs, small fish and mantis shrimp. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
-- Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Crabs, small fish and mantis shrimp. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
+- Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 
 ## What to look for
 
@@ -55,7 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
@@ -82,7 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Studies from elsewhere
 
 - [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B, from elsewhere in the US Atlantic, used for sst, depth, structure, front, spawning, guide temp, guide look: matches ours on surface temp f part (Bottom water at 130 ft while they spawned, December to February. Ours is the winter surface.); depth ft yes (Spawning reefs at 98-115 and 115-148 ft.); bottom yes (The same kind of reef, with less living coral here.). Stock: Same species, US Virgin Islands fish.
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 
@@ -154,7 +155,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jan, Feb, Dec |
+| Spawning | Jan, Feb, Mar, Apr, May |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -213,6 +214,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.56; Keys 0.46 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.46 -> 0.42 (worse). Southeast 0.52 -> 0.58, better than with survey catches, so it no longer uses them there.
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 
 ## Where the data lives
 

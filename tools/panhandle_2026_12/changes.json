@@ -1,0 +1,525 @@
+{
+ "about": "Every Panhandle setting changed on Dec 29, 2026: what it was, what it is, the catches behind it, how it did on catches held back from the choice, and its weak spot. apply.py puts these in.",
+ "more_boxes": {
+  "PAN": [
+   [
+    -88.5,
+    28.3,
+    -87.65,
+    29.35
+   ]
+  ]
+ },
+ "card_text": {
+  "yellowfin_tuna": {
+   "PAN.depth": "Off the Panhandle the line is about 2,000 ft: past it, longline boats had a yellowfin on 8 or 9 of 10 sets; inside 1,500 ft on 1 or 2 of 10.",
+   "PAN.sst": "Cool water does not send them away here. In winter longline boats had them just as often in 68-72°F water as in warmer water.",
+   "PAN.season": "Out here all year, winter included. It is a long run: the nearest deep rig is about 95 nautical miles from Destin Pass and 70 from Pensacola Pass. In dock interviews about 1 in 8 trips aimed at them brought one home."
+  },
+  "blackfin_tuna": {
+   "PAN.season": "Caught in every month off the Panhandle, best August to November with October on top."
+  },
+  "gulf_kingfish": {
+   "PAN.season": "On Panhandle beaches this is a cool-weather fish: best November to February, slow in summer."
+  },
+  "florida_pompano": {
+   "PAN.season": "Best in April and again in fall. Some stay on Panhandle beaches all winter; the bite falls off as the water nears 60°F."
+  },
+  "great_barracuda": {
+   "PAN.season": "A warm-water visitor off the Panhandle, mostly June to October."
+  },
+  "wahoo": {
+   "PAN.season": "Off the Panhandle: spring and fall are best on the edge. In winter they are still over the deep water, but anglers rarely connect."
+  },
+  "bigeye_tuna": {
+   "PAN.season": "Uncommon. Most turn up October to March over deep water."
+  }
+ },
+ "changes": [
+  {
+   "fish": "yellowfin_tuna",
+   "set": "depth_ft_by_region.PAN",
+   "old": null,
+   "new": {
+    "min": 1000,
+    "opt_min": 2000,
+    "opt_max": 9000,
+    "max": 25000
+   },
+   "factor": null,
+   "sources": [
+    "noaa_longline_log",
+    "teo_block2010"
+   ],
+   "evidence": "Share of longline sets with a yellowfin, 1992-1998: 27% under 600 ft, 18% at 600-1,000, 9% at 1,000-1,500, 43% at 1,500-2,000, 79% at 2,000-2,500, 90% or more past 2,500.",
+   "held_back": "1999-2005: 28%, 23%, 19%, 54%, 90%, 82-97%. Same step at about 2,000 ft.",
+   "weak_spot": "Longline boats, not anglers, and 20 to 34 years old. In some Novembers boats also find them within sight of the beach; that is a card line, not in the score."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "offshore_sst_f_by_region",
+   "old": null,
+   "new": {
+    "PAN": {
+     "min": 63.0,
+     "opt_min": 68.0,
+     "opt_max": 84.2,
+     "max": 87.8
+    }
+   },
+   "factor": null,
+   "sources": [
+    "noaa_longline_log",
+    "pan_oisst"
+   ],
+   "evidence": "November to April sets past 2,000 ft, matched to NOAA daily surface temperature: a yellowfin on 93% under 68 F, 88% at 68-70, 86% at 70-72, 71% at 72-74, 82% at 74-76 (1992-1998).",
+   "held_back": "1999-2005: 88% at 68-70, 94% at 70-72, 95% at 72-74, 97% at 74-76. Under 68 F: 2 of 4 sets.",
+   "weak_spot": "Under 68 F rests on few sets in the later years. The 63 F floor is a judgment: the coldest sets are rare. Temperature grid is about 15 miles wide."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "season.PAN",
+   "old": [
+    0.3,
+    0.3,
+    0.6,
+    0.6,
+    0.6,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.3
+   ],
+   "new": [
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65
+   ],
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log",
+    "pan_mrip"
+   ],
+   "evidence": "Past 2,000 ft, 79% to 97% of longline sets had one in every month (January 91%, February 90%).",
+   "held_back": "1999-2005: December 83% (12 sets), January 96%, February 84%. Anglers in 2015-2025 brought them in every month.",
+   "weak_spot": "0.65 (no hot, slow or uncommon badge) is a judgment. Trips aimed at yellowfin caught one 12% of the time, so it is never a sure thing."
+  },
+  {
+   "fish": "yellowfin_tuna",
+   "set": "rig_bonus",
+   "old": null,
+   "new": {
+    "bonus": 0.1,
+    "max_distance_nm": 3,
+    "decay_nm": 1.5,
+    "regions": [
+     "PAN"
+    ],
+    "why": "Tagged yellowfin off the Mississippi delta gathered at deep rigs like this one and moved between them.",
+    "notes": "Price et al. 2022 showed they gather at deep rigs, not by how much. The size (up to 10%) and the 3 nm reach are judgment calls. NOAA chart positions; a platform can be gone."
+   },
+   "factor": null,
+   "sources": [
+    "price2022"
+   ],
+   "evidence": "110 tagged fish: longer stays at platforms in deeper water, 51% moved between platforms.",
+   "held_back": "Not tested: no public catches by exact spot.",
+   "weak_spot": "The size of the bonus is a judgment."
+  },
+  {
+   "fish": "blackfin_tuna",
+   "set": "season.PAN",
+   "old": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "new": [
+    0.4,
+    0.4,
+    0.45,
+    0.45,
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.7,
+    0.65,
+    0.5
+   ],
+   "factor": "season",
+   "sources": [
+    "pan_mrip"
+   ],
+   "evidence": "October 15.5 per 1,000 offshore trips against 3.4 in June and July; caught in every month.",
+   "held_back": "2021-2025: rank value 0.45 to 0.62 (+0.18, +0.01 to +0.36), 91 catches on 57 days; catches in a hidden month 37% to 0%.",
+   "weak_spot": "January and December rest on one interview day each. Winter trips are few."
+  },
+  {
+   "fish": "gulf_kingfish",
+   "set": "season.PAN",
+   "old": [
+    0.2,
+    0.2,
+    0.4,
+    0.7,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.8,
+    0.4,
+    0.2
+   ],
+   "new": [
+    0.95,
+    0.95,
+    0.6,
+    0.45,
+    0.45,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    1,
+    1
+   ],
+   "factor": "season",
+   "sources": [
+    "pan_mrip"
+   ],
+   "evidence": "Beach trips: 69 to 77 per 1,000 in November to February, 8 to 13 in June to October. The old months were a guess and upside down.",
+   "held_back": "2021-2025: rank value 0.31 to 0.72 (+0.41, +0.29 to +0.50), 456 catches on 175 days; catches in a hidden month 34% to 0%.",
+   "weak_spot": "Catch per trip, not per hour. Summer beach trips aim at other fish."
+  },
+  {
+   "fish": "florida_pompano",
+   "set": "season.PAN",
+   "old": [
+    0.1,
+    0.1,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    0.5,
+    0.5,
+    0.9,
+    0.9,
+    0.9,
+    0.1
+   ],
+   "new": [
+    0.4,
+    0.5,
+    1,
+    1,
+    1,
+    0.5,
+    0.5,
+    0.5,
+    0.9,
+    0.9,
+    0.9,
+    0.5
+   ],
+   "factor": "season",
+   "sources": [
+    "pan_mrip"
+   ],
+   "evidence": "Beach trips: January 15, February 27 and December 20 per 1,000, against 59 in the best month, April.",
+   "held_back": "2021-2025: order of months no better or worse (0.62 and 0.62); catches in a hidden month 8% to 0%.",
+   "weak_spot": "A Navarre surf captain says the bite falls off as the water nears 60 F, so a cold week is worse than the month says."
+  },
+  {
+   "fish": "spanish_mackerel",
+   "set": "season.PAN",
+   "old": [
+    0.05,
+    0.05,
+    0.6,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.3,
+    0.05
+   ],
+   "new": [
+    0.05,
+    0.05,
+    0.6,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.5,
+    0.05
+   ],
+   "factor": "season",
+   "sources": [
+    "pan_mrip"
+   ],
+   "evidence": "November: 46% of the best months on beach trips, on 53 days (28% to 2020, 67% after).",
+   "held_back": "2021-2025: order unchanged (0.58); catches in a hidden month 8% to 2%.",
+   "weak_spot": "November is mostly the first weeks."
+  },
+  {
+   "fish": "great_barracuda",
+   "set": "season.PAN",
+   "old": [
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.03,
+    0.03,
+    0.03
+   ],
+   "new": [
+    0.03,
+    0.03,
+    0.03,
+    0.03,
+    0.4,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.45,
+    0.03,
+    0.03
+   ],
+   "factor": "season",
+   "sources": [
+    "pan_mrip"
+   ],
+   "evidence": "October: 67% of the best months offshore on 18 days; May 28% on 10 days.",
+   "held_back": "Both halves of the years agree (October 38% and 107%, May 30% and 21%). 2021-2025: catches in a hidden month 35% to about 13%.",
+   "weak_spot": "November and December look good too, but on too few trips to use."
+  },
+  {
+   "fish": "gray_snapper",
+   "set": "season.PAN",
+   "old": [
+    0.2,
+    0.4,
+    0.4,
+    0.4,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.45,
+    0.2
+   ],
+   "new": [
+    0.2,
+    0.4,
+    0.4,
+    0.4,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.45,
+    0.4
+   ],
+   "factor": "season",
+   "sources": [
+    "pan_mrip"
+   ],
+   "evidence": "December: 33% of the best months, on 37 days.",
+   "held_back": "Same in both halves (35% and 30%). Order of months unchanged (0.57).",
+   "weak_spot": "January left alone."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.PAN",
+   "old": [
+    0.35,
+    0.35,
+    0.4,
+    0.5,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.5,
+    0.4,
+    0.35
+   ],
+   "new": [
+    0.35,
+    0.4,
+    0.4,
+    0.5,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.5,
+    0.4,
+    0.35
+   ],
+   "factor": "season",
+   "sources": [
+    "pan_mrip"
+   ],
+   "evidence": "February: 82% of the best months offshore, on 9 days.",
+   "held_back": "Same in both halves (87% and 64%). Order unchanged (0.44).",
+   "weak_spot": "Few trips. Only lifted to a slow month."
+  },
+  {
+   "fish": "wahoo",
+   "set": "season.PAN",
+   "old": [
+    0.3,
+    0.3,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.3
+   ],
+   "new": [
+    0.4,
+    0.4,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.4
+   ],
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "evidence": "Past 2,000 ft: January 36%, February 56% of longline sets against 40-44% in summer (1992-1998).",
+   "held_back": "1999-2005: January 39%, February 36%. December 25% and 8%.",
+   "weak_spot": "Anglers aiming for wahoo in December to February caught none on 17 trips, so it only goes to a slow month."
+  },
+  {
+   "fish": "bigeye_tuna",
+   "set": "season.PAN",
+   "old": [
+    0.15,
+    0.15,
+    0.2,
+    0.25,
+    0.25,
+    0.2,
+    0.15,
+    0.15,
+    0.15,
+    0.2,
+    0.2,
+    0.15
+   ],
+   "new": [
+    0.5,
+    0.5,
+    0.5,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "factor": "season",
+   "sources": [
+    "noaa_longline_log",
+    "pan_rodeo"
+   ],
+   "evidence": "Past 2,000 ft: 7% to 13% of longline sets in November to March, 1% to 4% in the other months. The Destin Rodeo weighed October bigeyes in 2017, 2019, 2022 and 2023.",
+   "held_back": "A Destin captain boated three in December 2025.",
+   "weak_spot": "Still uncommon: capped at 59. October rests on tournament winners."
+  },
+  {
+   "fish": "bigeye_tuna",
+   "set": "tier.PAN",
+   "old": "rare",
+   "new": "occasional",
+   "factor": null,
+   "sources": [
+    "noaa_longline_log"
+   ],
+   "evidence": "See the season entry.",
+   "held_back": "",
+   "weak_spot": ""
+  },
+  {
+   "fish": "bigeye_tuna",
+   "set": "structure.preferred_types",
+   "old": [
+    "wellhead"
+   ],
+   "new": [
+    "wellhead",
+    "oil_platform"
+   ],
+   "factor": null,
+   "sources": [
+    "musyl2003"
+   ],
+   "evidence": "Its structure setting was written for deep rigs, but no rig was on the map.",
+   "held_back": "Not tested.",
+   "weak_spot": "Weight stays 0.05."
+  }
+ ]
+}

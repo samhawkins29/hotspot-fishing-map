@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Burrows it digs in mud or clay bottom on the outer shelf. Crabs live in the same burrows. ([Able 1982](https://consensus.app/papers/details/w:4ba2b812-ba7d-488d-9384-476aac9ede44/) B)
 - The app: Lives in burrows in soft mud, not on reefs; the map scores depth only. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 
 ### Depth
@@ -20,6 +21,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+- NE, ECF: Off Georgia and South Carolina the best catches came from 55-58°F bottom water at about 635-665 ft. ([Barans 1993](https://consensus.app/papers/details/w:0863dfc4-4ff0-475d-8326-990c15d04868/) A)
+- NE, ECF: Twelve catches of spawning tilefish came from about 615-785 ft, in 50-61°F bottom water. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 
 ### Breaks, color and drop-offs
 
@@ -29,7 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Apr-Jun: Peak spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
 - all year. NE, ECF: In burrows at about 490-950 ft (measured off east-central Florida). ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
-- all year. SE, KEYS, SW: A captain fishes flat, soft mud at about 700 to just over 1,000 ft, and names no season. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
+- all year. SE, KEYS, SW: A captain fishes flat, soft mud from 700 ft to well over 1,000 ft, and names no season. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
 - Tip, SE: Deep drop hard bottom in 800-900 ft. ([Capt. Dylan (Hog Squad Fishing)](https://www.youtube.com/watch?v=wOpeoz6uttI) C)
 - **Still missing:** PAN Jul-Mar.
 
@@ -41,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Crabs most, especially squat lobsters and spider crabs. Smaller ones also eat shellfish and urchin-type animals; bigger ones catch more fish. ([NOAA](https://repository.library.noaa.gov/view/noaa/47626/noaa_47626_DS1.pdf) C)
 - Shrimp, crabs, clams, snails and worms. They feed by day. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
 
 ### Stays put or follows
@@ -53,21 +57,27 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
+- SE, KEYS: On the chart, look where the depth lines are far apart: that is flat mud. Off southeast Florida a captain likes 825-860 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) B)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip: Deeper water wants thinner line, not heavier. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### How to fish it
 
 - SE, KEYS, SW: Whole squid on flat mud in 700-1,000 ft or more, away from rocks. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
-- Soft mud bottom at about 500-600 ft (400-700 ft). Squid or fish strips on two 9/0 hooks; feel the lead stick in mud. Deep fish come up with barotrauma: descending device ready. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. If the bottom has dropped away, run back up and drift it again. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Soft mud bottom at about 500-600 ft (400-700 ft). Squid or fish strips on two 9/0 hooks; feel the lead stick in mud. Deep fish come up with barotrauma: descending device ready. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
 
@@ -76,7 +86,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SE, KEYS: Squid with a strip of fresh fish, and a big bait: small ones leave it alone, a captain says. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- PAN, BIGBEND: Go deeper for older fish in the northeast Gulf. Four in five commercial samples came from about 655-1,310 ft. ([SEDAR 2010](https://sedarweb.org/documents/s22dw01-golden-tilefish-lopholatilus-chamaeleonticeps-age-growth-and-reproduction-from-the-northeastern-gulf-of-mexico-19851997-2009) B)
 
 ### Letting it go
 
@@ -154,7 +165,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | depth 1 |
 | Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Deep-drop dropper rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Deep-drop dropper rig, Slow-pitch jig rig (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -206,6 +217,7 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 36/36 after).
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

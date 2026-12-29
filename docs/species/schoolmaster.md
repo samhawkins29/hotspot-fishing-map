@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Shallow coral with branching cover. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Shallow coral with branching cover. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Groups up on shallow coral heads and patch reefs; spots near mapped reef score higher. ([FishBase](https://fishbase.se/summary/1404) C; [Potts 2016](https://doi.org/10.7717/peerj.2543) A)
 
 ### Depth
@@ -38,12 +38,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Mostly small fish, then crabs. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Mostly small fish, then crabs. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - Small fish, shrimp, crabs, worms and snails. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C)
 
 ### Stays put or follows
 
-- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 
 ## What to look for
 

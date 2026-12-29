@@ -28,6 +28,8 @@
   "tackleroom_dredge": { "title": "The Tackle Room: How to rig a dredge (setup, hardware and retrieval)", "url": "https://thetackleroom.com/blogs/news/how-to-rig-a-dredge-setup-hardware-retrieval-systems" },
   "sws_cubera": { "title": "Salt Water Sportsman: How to catch cubera snapper (Capts. Jeffries and Bouncer Smith, Key Largo)", "url": "https://www.saltwatersportsman.com/how-to-catch-cuber-snapper" },
   "mm_stanczyk": { "title": "Marlin Magazine: Popular daytime swordfish baits (Capt. Nick Stanczyk, Islamorada)", "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/" },
+  "fsftv_mutton": { "title": "Florida Sport Fishing TV: Mutton snapper seminar (Capt. Mike Genoun, video)", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs" },
+  "fsftv_grouper": { "title": "Florida Sport Fishing TV: Grouper seminar (Capt. Mike Genoun, video)", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg" },
   "fs_spadefish": { "title": "Florida Sportsman: Fishing for spadefish (off Mayport)", "url": "https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143" },
   "fs_seabass": { "title": "Florida Sportsman: Black sea bass fishing off Northeast Florida (Rick Ryals)", "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977" }
  },
@@ -130,7 +132,13 @@
    "what": "A swivel with three rings: one for the main line, one for the weight and one for the hook leader.",
    "why": "It holds the bait off to the side, away from the main line and the weight, so it tangles less and swims more naturally near the bottom.",
    "tip": "No standard size chart exists for three-ways: match the rating to the heaviest line tied to it.",
-   "src": ["fs_top10rigs", "rig_sizing"]
+   "src": ["fs_top10rigs", "rig_sizing"],
+   "variants": [
+    { "match": "sleeve swivel", "name": "Sleeve swivel",
+      "what": "A small sleeve crimped on the main leader with a ring that turns around it, holding a side branch.",
+      "why": "The long branch can spin freely around the main leader instead of wrapping it.",
+      "src": ["fsftv_grouper"] }
+   ]
   },
   "crimp": {
    "name": "Crimp sleeve",
@@ -197,6 +205,10 @@
    "tip": "Keep droppers shorter than the space between them so the hooks don't wrap each other.",
    "src": ["fs_top10rigs"],
    "variants": [
+    { "match": "loop in the braid", "name": "Loop for the lead",
+      "what": "A small loop tied in the main line, just above the leader knot.",
+      "why": "The lead snaps on here and comes off on the way up, so you can wind a very long leader onto the reel instead of pulling it in by hand.",
+      "src": ["fsftv_mutton"] },
     { "match": "floss|top of the wind-on", "name": "Weight station on the leader",
       "what": "Loops of waxed rigging floss tied tightly around the wind-on leader.",
       "why": "It gives the weight a fixed spot on the leader without cutting or knotting it.",

@@ -44,6 +44,7 @@ const OVERLAY = { 'raster-brightness-max': T(1, 0.85, 1) };
 
 export const MAP_THEME = {
   bg: { 'background-color': T('#cfe3ee', '#0d1418', '#cfe3ee') },
+  'chart-under': CHART,
   chart: CHART,
   'base-s2': PHOTO,
   'base-naip': PHOTO,
@@ -66,12 +67,14 @@ export const MAP_THEME = {
   'structures-circle': {
     'circle-stroke-color': T('#ffffff', '#0d1418', '#000000'),
     'circle-stroke-width': T(['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5], ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6], 2),
-    'circle-radius': T(['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9], ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9],
-      ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 7, 14, 10]),
+    'circle-radius': T(['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9], ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9],
+      ['interpolate', ['linear'], ['zoom'], 5, 3.5, 8, 5, 11, 7, 14, 10]),
   },
   'structures-label': {
     'text-color': INK, 'text-halo-color': HALO, 'text-halo-width': T(1.8, 1.8, 3), 'layout:text-size': T(13, 13, 16),
   },
+  'piers-circle': { 'circle-stroke-color': T('#ffffff', '#0d1418', '#000000') },
+  'piers-label': { 'text-color': INK, 'text-halo-color': HALO, 'text-halo-width': T(1.8, 1.8, 3), 'layout:text-size': T(13, 13, 16) },
   'tap-point': { 'circle-stroke-color': T('#000000', '#ffffff', '#000000') },
   'me-dot': { 'circle-color': T('#1e88e5', '#4da3ff', '#0047c2'), 'circle-stroke-color': T('#ffffff', '#0d1418', '#ffffff') },
   'me-acc': { 'fill-color': T('#1e88e5', '#4da3ff', '#0047c2') },

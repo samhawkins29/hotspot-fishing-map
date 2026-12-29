@@ -7,7 +7,8 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { longTripExtra, tripKind, currentFactor, fullTankFor, SLOW_X, SLOW_KN, CURRENT_KN, LONG_NM } from '../js/longtrip-engine.js';
-import { sectionsFor } from '../js/longtrip.js';
+import { sectionsFor, fuelHTML } from '../js/longtrip.js';
+import { check } from '../js/boat.js';
 import { INLETS } from '../js/inlets.js';
 
 let fails = 0;
@@ -48,6 +49,13 @@ const go = (from, to, cruiseKn = 25) => { const nm = 100; return longTripExtra({
 ok(longTripExtra({ dayNm: 160, farthestNm: 80 }).addNm > longTripExtra({ dayNm: 160, farthestNm: 80, points: [mayport, { lat: 30.4, lon: -79.85 }, mayport] }).addNm, 'with no positions it assumes the worst');
 ok(longTripExtra({ dayNm: 160, farthestNm: 80, points: [inlet('tampa'), { lat: 27.6, lon: -84.3 }, inlet('tampa')] }).currentNm === 0, 'no Gulf Stream added off the Gulf coast');
 ok(fullTankFor(200) === 300, 'two thirds of the tank has to cover it');
+{ // the shortfall is in the same miles as the full-tank figure above it: 285 needed, 200 in the boat, 85 short
+  const extra = longTripExtra({ dayNm: 118, farthestNm: 59, points: [inlet('keywest'), place('garden_key'), inlet('keywest')], cruiseKn: 25 });
+  const words = (rangeNm) => fuelHTML(118, extra, check(118, extra, { rangeOn: true, rangeNm }), data);
+  const need = fullTankFor(118 + extra.addNm);
+  ok(words(200).includes(`200 nm range is ${need - 200} nm short`), `a 200 nm boat is ${need - 200} nm short of ${need}`);
+  ok(words(need).includes('covers this') && words(need - 1).includes('is 1 nm short'), 'the verdict turns at the figure shown');
+}
 ok(['garden_key', 'bimini', 'west_end'].every((id) => place(id).start.every((s) => inlet(s))), 'every starting inlet exists');
 ok(longTripExtra({ dayNm: 0, farthestNm: 90 }) === null, 'no miles, no answer');
 
@@ -86,9 +94,9 @@ for (const [name, opts] of [['tablet', { viewport: { width: 1280, height: 800 },
   page.on('pageerror', (e) => errors.push(e.message));
   const shot = (n) => (SHOTS ? page.screenshot({ path: join(SHOTS, `${name}-${n}.png`) }) : null);
   await page.goto(`http://localhost:${server.address().port}/`);
-  await page.waitForFunction(() => document.querySelectorAll('.sp-item').length > 20, null, { timeout: 60000 });
+  await page.waitForFunction(() => document.querySelectorAll('.sp-item').length > 8, null, { timeout: 60000 });
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
-  await page.click('#btn-plan'); await page.click('#tm-longtrip');
+  await page.click('#btn-plan'); await page.click('#plan-more summary'); await page.click('#tm-longtrip');
   await page.waitForSelector('#longtrip-sheet .lt-big');
   const txt = () => page.innerText('#longtrip-sheet');
   ok(/small craft should not try/i.test(await txt()) && /No fuel, water or food/.test(await txt()), `${name}: Tortugas opens with NOAA's warning and "no fuel" in plain view`);

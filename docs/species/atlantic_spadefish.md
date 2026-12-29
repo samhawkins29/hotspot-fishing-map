@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Rocky or live bottom, wrecks, artificial reefs and piers. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
 - The app: Schools around wrecks, artificial reefs, piers and live bottom; spots near mapped structure score higher. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
 
 ### Depth
@@ -29,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. NE: Peak spawning at the surface offshore (South Carolina study). ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
 - Jul-Nov. SE: Survey divers saw them most at 40-60 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE Jul-Apr; ECF Oct-Jun; SE Dec-Jun; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Apr-Aug. PAN: Best now: anglers near the beach got them on 2% of trips, against 0.7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jul-Apr; ECF Oct-Jun; SE Dec-Jun; KEYS all year; SW all year; BIGBEND all year; PAN Sep-Mar.
 
 ### Spawning
 
@@ -39,7 +41,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Soft growth picked off reefs and wrecks, such as hydroids and anemones, plus worms. It takes jellyfish readily. (Hayse 1990 C; [SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
 - Growth on structure and small drifting animals. They feed by day. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- Jellyfish work as bait: that is how a South Carolina study hooked them. Left alone they mostly eat growth off the reef. (Hayse 1990 C)
 
 ### Stays put or follows
 
@@ -55,16 +59,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Spadefish jellyfish rig, Knocker rig (light). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+- Rigs: Spadefish jellyfish rig, Knocker rig (light). Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
 
 ### Bait and lures
 
-- Bait: Cannonball jellyfish strips, Small pieces of shrimp or cuttlefish. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+- Bait: Cannonball jellyfish strips, Small pieces of shrimp or cuttlefish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
 
 ### How to fish it
 
 - Aug. NE: A small hook with shrimp or squid on light spinning tackle. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) C)
-- Chum around wrecks and reefs; small hooks. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+- Chum around wrecks and reefs; small hooks. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
 
 ### Best light, tide and moon
 
@@ -202,6 +206,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.38 -> 0.46. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

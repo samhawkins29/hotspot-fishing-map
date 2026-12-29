@@ -1,0 +1,596 @@
+{
+ "about": "Dockside interviews about bay and river trips, and how many of them caught each fish. NOAA MRIP, 2015-2025. Built by inland.py.",
+ "trips": {
+  "BIGBEND": 7821,
+  "ECF": 20689,
+  "KEYS": 4,
+  "NE": 14570,
+  "PAN": 12779,
+  "SE": 8887,
+  "SW": 66004
+ },
+ "caught": {
+  "dolphinfish": {
+   "PAN": 2,
+   "SE": 6
+  },
+  "wahoo": {},
+  "sailfish": {
+   "KEYS": 2
+  },
+  "blue_marlin": {},
+  "white_marlin": {},
+  "swordfish": {},
+  "yellowfin_tuna": {},
+  "blackfin_tuna": {
+   "SE": 1
+  },
+  "skipjack_tuna": {
+   "SE": 2
+  },
+  "bluefin_tuna": {},
+  "king_mackerel": {
+   "BIGBEND": 3,
+   "ECF": 2,
+   "NE": 3,
+   "PAN": 16,
+   "SE": 10,
+   "SW": 35
+  },
+  "spanish_mackerel": {
+   "BIGBEND": 135,
+   "ECF": 257,
+   "NE": 55,
+   "PAN": 532,
+   "SE": 61,
+   "SW": 3362
+  },
+  "cero": {
+   "ECF": 2,
+   "SE": 9
+  },
+  "cobia": {
+   "BIGBEND": 23,
+   "ECF": 2,
+   "PAN": 13,
+   "SE": 1,
+   "SW": 220
+  },
+  "bluefish": {
+   "BIGBEND": 90,
+   "ECF": 513,
+   "NE": 612,
+   "PAN": 238,
+   "SE": 123,
+   "SW": 467
+  },
+  "crevalle_jack": {
+   "BIGBEND": 183,
+   "ECF": 2079,
+   "KEYS": 2,
+   "NE": 970,
+   "PAN": 133,
+   "SE": 1252,
+   "SW": 4821
+  },
+  "tripletail": {
+   "BIGBEND": 54,
+   "ECF": 45,
+   "NE": 9,
+   "PAN": 4,
+   "SE": 9,
+   "SW": 163
+  },
+  "great_barracuda": {
+   "BIGBEND": 3,
+   "ECF": 42,
+   "PAN": 6,
+   "SE": 530,
+   "SW": 126
+  },
+  "little_tunny": {
+   "BIGBEND": 1,
+   "ECF": 7,
+   "NE": 1,
+   "PAN": 34,
+   "SE": 26,
+   "SW": 32
+  },
+  "blacktip_shark": {
+   "BIGBEND": 8,
+   "ECF": 5,
+   "NE": 4,
+   "PAN": 6,
+   "SE": 10,
+   "SW": 93
+  },
+  "spinner_shark": {
+   "ECF": 2,
+   "PAN": 1,
+   "SE": 4,
+   "SW": 8
+  },
+  "bull_shark": {
+   "BIGBEND": 1,
+   "ECF": 6,
+   "PAN": 1,
+   "SE": 10,
+   "SW": 27
+  },
+  "red_snapper": {
+   "BIGBEND": 9,
+   "ECF": 6,
+   "NE": 7,
+   "PAN": 395,
+   "SW": 13
+  },
+  "vermilion_snapper": {
+   "ECF": 7,
+   "NE": 3,
+   "PAN": 10,
+   "SE": 2,
+   "SW": 8
+  },
+  "gray_snapper": {
+   "BIGBEND": 594,
+   "ECF": 3904,
+   "KEYS": 2,
+   "NE": 1182,
+   "PAN": 604,
+   "SE": 1728,
+   "SW": 12054
+  },
+  "mutton_snapper": {
+   "ECF": 313,
+   "NE": 14,
+   "SE": 576,
+   "SW": 16
+  },
+  "yellowtail_snapper": {
+   "ECF": 8,
+   "KEYS": 1,
+   "SE": 290,
+   "SW": 23
+  },
+  "lane_snapper": {
+   "BIGBEND": 1,
+   "ECF": 262,
+   "NE": 60,
+   "PAN": 16,
+   "SE": 319,
+   "SW": 723
+  },
+  "cubera_snapper": {
+   "ECF": 13,
+   "SE": 8
+  },
+  "gag": {
+   "BIGBEND": 42,
+   "ECF": 35,
+   "NE": 36,
+   "PAN": 89,
+   "SE": 40,
+   "SW": 2639
+  },
+  "red_grouper": {
+   "BIGBEND": 3,
+   "ECF": 17,
+   "NE": 1,
+   "PAN": 11,
+   "SE": 51,
+   "SW": 783
+  },
+  "black_grouper": {
+   "ECF": 12,
+   "NE": 1,
+   "SE": 22,
+   "SW": 11
+  },
+  "scamp": {
+   "BIGBEND": 1,
+   "SW": 3
+  },
+  "goliath_grouper": {
+   "ECF": 62,
+   "NE": 13,
+   "PAN": 1,
+   "SE": 23,
+   "SW": 141
+  },
+  "greater_amberjack": {
+   "BIGBEND": 3,
+   "ECF": 2,
+   "NE": 2,
+   "PAN": 6,
+   "SE": 6,
+   "SW": 2
+  },
+  "almaco_jack": {
+   "PAN": 1,
+   "SE": 7,
+   "SW": 1
+  },
+  "gray_triggerfish": {
+   "BIGBEND": 4,
+   "ECF": 5,
+   "PAN": 60,
+   "SE": 50,
+   "SW": 25
+  },
+  "hogfish": {
+   "BIGBEND": 3,
+   "SE": 28,
+   "SW": 4
+  },
+  "black_sea_bass": {
+   "BIGBEND": 255,
+   "ECF": 43,
+   "NE": 673,
+   "PAN": 32,
+   "SW": 609
+  },
+  "red_porgy": {
+   "PAN": 10,
+   "SW": 4
+  },
+  "golden_tilefish": {},
+  "blueline_tilefish": {},
+  "snowy_grouper": {
+   "ECF": 1,
+   "SW": 2
+  },
+  "yellowedge_grouper": {},
+  "common_snook": {
+   "BIGBEND": 248,
+   "ECF": 1570,
+   "NE": 57,
+   "SE": 526,
+   "SW": 11656
+  },
+  "red_drum": {
+   "BIGBEND": 1541,
+   "ECF": 2329,
+   "NE": 4073,
+   "PAN": 1530,
+   "SE": 35,
+   "SW": 6673
+  },
+  "spotted_seatrout": {
+   "BIGBEND": 2352,
+   "ECF": 3314,
+   "NE": 2613,
+   "PAN": 1800,
+   "SE": 163,
+   "SW": 15584
+  },
+  "tarpon": {
+   "BIGBEND": 14,
+   "ECF": 126,
+   "NE": 24,
+   "PAN": 8,
+   "SE": 103,
+   "SW": 347
+  },
+  "bonefish": {
+   "ECF": 10,
+   "SE": 158,
+   "SW": 1
+  },
+  "permit": {
+   "BIGBEND": 18,
+   "ECF": 14,
+   "NE": 2,
+   "PAN": 1,
+   "SE": 36,
+   "SW": 44
+  },
+  "florida_pompano": {
+   "BIGBEND": 45,
+   "ECF": 187,
+   "NE": 78,
+   "PAN": 78,
+   "SE": 80,
+   "SW": 420
+  },
+  "sheepshead": {
+   "BIGBEND": 213,
+   "ECF": 1367,
+   "NE": 737,
+   "PAN": 253,
+   "SE": 160,
+   "SW": 4201
+  },
+  "black_drum": {
+   "BIGBEND": 192,
+   "ECF": 562,
+   "NE": 864,
+   "PAN": 155,
+   "SE": 58,
+   "SW": 478
+  },
+  "southern_flounder": {
+   "BIGBEND": 29,
+   "ECF": 106,
+   "NE": 660,
+   "PAN": 43,
+   "SE": 7,
+   "SW": 21
+  },
+  "gulf_flounder": {
+   "BIGBEND": 85,
+   "ECF": 30,
+   "NE": 8,
+   "PAN": 176,
+   "SE": 3,
+   "SW": 369
+  },
+  "weakfish": {
+   "ECF": 10,
+   "NE": 51,
+   "SE": 1
+  },
+  "southern_kingfish": {
+   "BIGBEND": 101,
+   "ECF": 50,
+   "NE": 429,
+   "PAN": 37,
+   "SE": 3,
+   "SW": 119
+  },
+  "ladyfish": {
+   "BIGBEND": 836,
+   "ECF": 1254,
+   "NE": 619,
+   "PAN": 661,
+   "SE": 336,
+   "SW": 7984
+  },
+  "striped_mullet": {
+   "BIGBEND": 117,
+   "ECF": 31,
+   "NE": 28,
+   "PAN": 230,
+   "SE": 37,
+   "SW": 201
+  },
+  "white_grunt": {
+   "BIGBEND": 80,
+   "ECF": 18,
+   "NE": 1,
+   "PAN": 6,
+   "SE": 222,
+   "SW": 2656
+  },
+  "red_hind": {},
+  "rock_hind": {
+   "ECF": 1
+  },
+  "yellowfin_grouper": {},
+  "silk_snapper": {},
+  "queen_snapper": {},
+  "blackfin_snapper": {},
+  "queen_triggerfish": {
+   "SE": 1
+  },
+  "atlantic_spadefish": {
+   "BIGBEND": 13,
+   "ECF": 29,
+   "NE": 53,
+   "PAN": 49,
+   "SE": 5,
+   "SW": 184
+  },
+  "african_pompano": {
+   "PAN": 2,
+   "SW": 7
+  },
+  "banded_rudderfish": {
+   "PAN": 1,
+   "SW": 1
+  },
+  "lionfish": {
+   "ECF": 1,
+   "PAN": 1,
+   "SE": 2
+  },
+  "bigeye_tuna": {},
+  "rainbow_runner": {
+   "SE": 4
+  },
+  "atlantic_sharpnose_shark": {
+   "BIGBEND": 23,
+   "ECF": 14,
+   "NE": 9,
+   "PAN": 31,
+   "SE": 4,
+   "SW": 70
+  },
+  "bonnethead": {
+   "BIGBEND": 73,
+   "ECF": 104,
+   "NE": 276,
+   "PAN": 12,
+   "SE": 61,
+   "SW": 1508
+  },
+  "tiger_shark": {},
+  "great_hammerhead": {
+   "SW": 2
+  },
+  "lemon_shark": {
+   "BIGBEND": 1,
+   "NE": 3,
+   "SE": 11
+  },
+  "blue_runner": {
+   "BIGBEND": 39,
+   "ECF": 134,
+   "NE": 5,
+   "PAN": 289,
+   "SE": 453,
+   "SW": 719
+  },
+  "atlantic_croaker": {
+   "BIGBEND": 274,
+   "ECF": 300,
+   "NE": 720,
+   "PAN": 595,
+   "SE": 106,
+   "SW": 15
+  },
+  "sand_seatrout": {
+   "BIGBEND": 154,
+   "ECF": 28,
+   "NE": 256,
+   "PAN": 336,
+   "SE": 7,
+   "SW": 207
+  },
+  "gulf_kingfish": {
+   "BIGBEND": 48,
+   "ECF": 29,
+   "NE": 62,
+   "PAN": 11,
+   "SE": 6,
+   "SW": 121
+  },
+  "northern_kingfish": {
+   "BIGBEND": 1,
+   "ECF": 8,
+   "NE": 3,
+   "PAN": 3
+  },
+  "spot": {
+   "BIGBEND": 7,
+   "ECF": 39,
+   "NE": 171,
+   "PAN": 18,
+   "SW": 4
+  },
+  "bank_sea_bass": {
+   "BIGBEND": 10,
+   "ECF": 1,
+   "NE": 1,
+   "PAN": 6,
+   "SE": 1,
+   "SW": 1
+  },
+  "bar_jack": {
+   "SE": 20
+  },
+  "bluestriped_grunt": {
+   "ECF": 6,
+   "SE": 158,
+   "SW": 3
+  },
+  "french_grunt": {
+   "SE": 22
+  },
+  "gafftopsail_catfish": {
+   "BIGBEND": 659,
+   "ECF": 1291,
+   "NE": 721,
+   "PAN": 464,
+   "SE": 150,
+   "SW": 2731
+  },
+  "graysby": {
+   "NE": 2,
+   "SE": 3,
+   "SW": 1
+  },
+  "hardhead_catfish": {
+   "BIGBEND": 1213,
+   "ECF": 3925,
+   "NE": 1519,
+   "PAN": 1256,
+   "SE": 618,
+   "SW": 7241
+  },
+  "horse_eye_jack": {
+   "BIGBEND": 1,
+   "ECF": 1,
+   "PAN": 1,
+   "SE": 3,
+   "SW": 1
+  },
+  "jolthead_porgy": {
+   "SE": 46,
+   "SW": 3
+  },
+  "knobbed_porgy": {
+   "SE": 1,
+   "SW": 4
+  },
+  "margate": {
+   "ECF": 6,
+   "SE": 8
+  },
+  "nurse_shark": {
+   "BIGBEND": 1,
+   "ECF": 12,
+   "NE": 8,
+   "SE": 45,
+   "SW": 35
+  },
+  "pigfish": {
+   "BIGBEND": 80,
+   "ECF": 204,
+   "NE": 194,
+   "PAN": 140,
+   "SE": 3,
+   "SW": 752
+  },
+  "pinfish": {
+   "BIGBEND": 617,
+   "ECF": 769,
+   "NE": 676,
+   "PAN": 1854,
+   "SE": 102,
+   "SW": 8027
+  },
+  "sand_perch": {
+   "BIGBEND": 36,
+   "ECF": 11,
+   "NE": 11,
+   "PAN": 152,
+   "SE": 12,
+   "SW": 680
+  },
+  "schoolmaster": {
+   "ECF": 10,
+   "KEYS": 2,
+   "SE": 86,
+   "SW": 1
+  },
+  "silver_perch": {
+   "BIGBEND": 55,
+   "ECF": 44,
+   "NE": 68,
+   "PAN": 10,
+   "SE": 2,
+   "SW": 45
+  },
+  "spottail_pinfish": {
+   "BIGBEND": 11,
+   "ECF": 55,
+   "NE": 40,
+   "PAN": 5,
+   "SE": 23,
+   "SW": 237
+  },
+  "tomtate": {
+   "BIGBEND": 5,
+   "ECF": 16,
+   "NE": 3,
+   "PAN": 70,
+   "SE": 11,
+   "SW": 35
+  },
+  "whitebone_porgy": {
+   "ECF": 1,
+   "PAN": 4,
+   "SE": 10
+  }
+ }
+}

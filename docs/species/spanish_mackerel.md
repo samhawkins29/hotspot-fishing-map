@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It follows warm coastal water: north in summer, back to Florida in fall and winter. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
+- Close to the beach and in the outer parts of bays, usually nearer shore than kingfish. ([Godcharles 1986](https://consensus.app/papers/details/w:a3d0d28f-c2aa-47c3-b2a4-2facefe1f070/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -27,8 +28,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Sep-Nov. SW: Best in Sep-Nov: anglers caught them on 19% of boat trips in the open Gulf, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Feb. SE, KEYS: Winter grounds off south Florida. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
-- Nov-Jan. KEYS: A captain anchors on hard bottom in 10-12 ft on the Gulf side and chums. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Nov-Jan. KEYS: A captain anchors on hard bottom in 10-12 ft on the Gulf side and chums. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - Jun-Aug. PAN, BIGBEND: Summer grounds along the northern Gulf coast. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
 - May-Sep. SW, BIGBEND, PAN: Spawning season on the shallow shelf, in water above 77°F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
 - Apr, Oct-Nov. BIGBEND: Best in Apr and Oct-Nov: anglers caught them on 7% of boat trips inside 10 miles, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -37,7 +39,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr, Aug-Sep. PAN: Best in Apr and Aug-Sep: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Oct, Dec-Jan. SE: Best in Dec-Jan and Oct: anglers caught them on 6% of boat trips inside 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Nov-Apr; BIGBEND Dec-Mar; PAN Oct-Mar.
+- Mar-Aug. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
+- Tip, May. PAN: May Spanish in Choctawhatchee Bay: troll the south-side drop-offs, 5 to 12 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) A)
+- Tip, Apr. PAN: April Spanish by the Destin Bridge: where shallows fall into 5 to 10 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) B)
+- Tip, Oct-Dec. SW: From mid October, troll the stone crab trap lines. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=XwSnV40HsgQ) C)
+- Tip, May. PAN: In early May the bait around East Pass was tinker mackerel, cigar minnows and squid. Troll tree rigs or small diving plugs for Spanish. He expects king mackerel to get reliable by the second or third week of May. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Dec-Apr; BIGBEND Dec-Mar; PAN Oct-Feb.
 
 ### Spawning
 
@@ -47,40 +54,54 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small schooling fish: sardines and anchovies most, then scads. Small ones eat mainly anchovies. ([Saloman 1983](https://repository.library.noaa.gov/view/noaa/5552/noaa_5552_DS1.pdf) A)
 - Herrings, sardines and small jacks, with some shrimp and squid. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- They winter on feeding grounds off south Florida and spend summer farther north, where they spawn and feed. ([Godcharles 1986](https://consensus.app/papers/details/w:a3d0d28f-c2aa-47c3-b2a4-2facefe1f070/) A)
 
 ## What to look for
 
 ### Signs to look for
 
+- Dec-Feb. SE: Peck Lake, just south of St. Lucie Inlet, mostly in less than 15 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/peck-lake-mackerel/396985) C)
 - Schools near the surface off barrier islands and in the passes between them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
+- Apr-May. PAN: Destin Bridge and the bay's south side, where flats fall into 5-12 ft. Troll a small Clarkspoon with a little weight. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
+- Sep-Oct. PAN: Grass meeting sand in 4-8 ft, and edges that drop from 3 ft to 6-15 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Spoon on light wire (Spanish), Short wire drift rig. Rods: Light spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Rigs: Spoon on light wire (Spanish), Short wire drift rig. Rods: Light spinning, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Tip, Mar-Apr. PAN: Spring Spanish: smallest Clarkspoon, long 30 lb mono, different weights per rod. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) B)
 - Tip, Aug. PAN: Kastmaster spoon in the Navarre surf for Spanish and hardtails in August. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
 
 ### Bait and lures
 
-- Bait: Live threadfins or glass minnows, Shrimp. Lures: 5/8 oz Kastmaster or Krocodile spoon, Clarkspoons (size 0-1) under a popping cork, Gotcha plugs from piers. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Bait: Live threadfins or glass minnows, Shrimp. Lures: 5/8 oz Kastmaster or Krocodile spoon, Clarkspoons (size 0-1) under a popping cork, Gotcha plugs from piers. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Tip, Jun-Jul. PAN: Late June grass flats: free-line a live greenie in 4 to 6 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
 
 ### How to fish it
 
+- Dec-Feb. SE: Peck Lake: cast a 3/8 oz glass minnow jig and wind fast. Slow retrieves don't catch them. ([Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/peck-lake-mackerel/396985) C)
+- Apr. BIGBEND: Follow the bait pods. Start with 30 lb leader, and add a foot of light wire only if you get cut off. ([Capt. Brian Smith](https://coastalanglermag.com/?p=165191) C)
 - Aug-Oct. SW: Troll a small spoon, about 3 in, on 40 lb line or a short light wire. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-- Mar-Apr. PAN: Cast small spoons with a 1/4 to 1/2 oz weight ahead, on about 20 lb fluorocarbon. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
-- Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-- Tip: With a charter captain he flatlined live baits and slow-trolled three more behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
-- Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Mar-Apr. PAN: Cast small spoons with a 1/4 to 1/2 oz weight ahead of them. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+- Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Sep-Oct. PAN: Toss live bait where grass meets sand and give it 10-15 minutes. One guide uses 3 ft of 40 lb fluorocarbon, not wire. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- If it's slow: PAN: Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- Tip, Apr. PAN: April Spanish near Panama City: troll Clarkspoons at 5 to 6 mph. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-17-23-2026/) B)
+- Tip, Oct. PAN: October Spanish: zigzag the edge where 3 ft falls to 6, 10 or 15 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) B)
+- Tip, Sep-Oct. PAN: Fall Spanish on the flats: live chum, 4 to 8 ft where grass meets sand. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) B)
+- Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
+- Tip: With a charter captain he fished flatlines and three live baits behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
 
 ### Best light, tide and moon
 
-- Nov-Jan. KEYS: About 11 a.m. to 3 p.m. in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Nov-Jan. KEYS: About 11 a.m. to 3 p.m. in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 
 ### Bigger fish
 
@@ -186,10 +207,10 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | SE | 1 | 1 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 0.7 | 1 |
 | KEYS | 0.9 | 0.6 | 0.5 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.9 | 0.9 |
 | SW | 0.5 | 0.5 | 1 | 1 | 0.8 | 0.6 | 0.6 | 0.6 | 0.9 | 1 | 1 | 0.5 |
-| BIGBEND | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.5 |
-| PAN | 0.1 | 0.1 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.3 | 0.1 |
+| BIGBEND | 0.4 | 0.4 | 0.6 | 0.8 | 0.8 | 0.5 | 0.4 | 0.5 | 0.7 | 0.8 | 0.8 | 0.5 |
+| PAN | 0.1 | 0.1 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.5 | 0.1 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 11/12 months; SE: peak Jan, Feb, Dec; shown 6/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Sep, Oct, Nov; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 11/12 months; SE: peak Jan, Feb, Dec; shown 6/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Oct, Nov; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -221,6 +242,11 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Ja
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Coldest workable water 68 -> 64.4F; Atlantic spawning Jul-Sep off Florida. Why: ASMFC habitat sheet (rarely below 18C).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Feb 0.6, Mar 0.5, Apr 0.1, May 0.1, Jun 0.1, Jul 0.1, Aug 0.1, Sep 0.1, Nov 0.9; BIGBEND Jun 0.5, Jul 0.5, Aug 0.5, Nov 0.8, Dec 0.5; ECF Jan 0.95, Feb 1, Apr 0.7, Jun 0.4; PAN Mar 0.6; SE Mar 0.6, Apr 0.4, Oct 0.65; SW May 0.75, Sep 0.95. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND months: Mar 0.4 to 0.6, Jul 0.5 to 0.4, Sep 0.8 to 0.65. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jan 0.05 -> 0.4, Feb 0.05 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle November 0.3 -> 0.5. Why: angler interviews, 53 days.
 
 ## Where the data lives
 

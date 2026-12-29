@@ -9,7 +9,8 @@
    "season": [
     "safmc_dw_hapc",
     "safmc2017_dolphin",
-    "mrip"
+    "mrip",
+    "noaa_longline_log"
    ],
    "structure": [
     "farrell2014"
@@ -35,7 +36,8 @@
     "theisen2012"
    ],
    "season": [
-    "safmc_dw_hapc"
+    "safmc_dw_hapc",
+    "noaa_longline_log"
    ],
    "structure": [
     "iccatwah2021",
@@ -69,7 +71,8 @@
     "sf_winter_sails",
     "mm_david_sails",
     "fs_fathom_sails",
-    "fs_sail_north"
+    "fs_sail_north",
+    "iccat_tags"
    ],
    "slope": [
     "sf_winter_sails",
@@ -88,7 +91,8 @@
     "richardson2009",
     "jolley1977",
     "fs_sail_north",
-    "fs_out_panhandle"
+    "fs_out_panhandle",
+    "mrip"
    ],
    "spawning": [
     "richardson2009",
@@ -190,7 +194,8 @@
   },
   "yellowfin_tuna": {
    "depth": [
-    "teo_block2010"
+    "teo_block2010",
+    "noaa_longline_log"
    ],
    "front": [
     "teo_block2010",
@@ -198,6 +203,10 @@
    ],
    "slope": [
     "teo_block2010"
+   ],
+   "season": [
+    "noaa_longline_log",
+    "pan_mrip"
    ]
   },
   "blackfin_tuna": {
@@ -206,7 +215,8 @@
    ],
    "season": [
     "iccat_blf",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "front": [
     "iccat_blf",
@@ -234,6 +244,9 @@
    ],
    "forage": [
     "iccat_skj"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "bluefin_tuna": {
@@ -279,6 +292,9 @@
    "forage": [
     "gsmfc_kgm",
     "iccat_kgm"
+   ],
+   "spawning": [
+    "finucane1986"
    ]
   },
   "spanish_mackerel": {
@@ -290,7 +306,8 @@
    ],
    "season": [
     "sutherland1980",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "spawning": [
     "gsmfc_spm"
@@ -298,7 +315,8 @@
   },
   "cero": {
    "depth": [
-    "flmnh_cero"
+    "flmnh_cero",
+    "rvc_keys"
    ],
    "season": [
     "flmnh_cero",
@@ -308,7 +326,8 @@
     "flmnh_cero"
    ],
    "spawning": [
-    "flmnh_cero"
+    "flmnh_cero",
+    "finucane1984"
    ],
    "forage": [
     "flmnh_cero"
@@ -328,18 +347,25 @@
     "perkinson2018",
     "perkinson2019",
     "friess2021",
-    "mrip"
+    "mrip",
+    "sedar28_dw22",
+    "cobia_acoustic"
    ],
    "structure": [
     "perkinson2018"
    ],
    "front": [
     "perkinson2018"
+   ],
+   "spawning": [
+    "brownpeterson2000_cobia"
    ]
   },
   "bluefish": {
    "sst": [
-    "asmfc_bluefish"
+    "asmfc_bluefish",
+    "gulfspan",
+    "mrip"
    ],
    "season": [
     "stormer2018",
@@ -379,6 +405,9 @@
    ],
    "structure": [
     "fwc_tripletail"
+   ],
+   "spawning": [
+    "saillant2014"
    ]
   },
   "great_barracuda": {
@@ -388,13 +417,15 @@
    ],
    "season": [
     "hansen2015",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "structure": [
     "flmnh_barracuda"
    ],
    "spawning": [
-    "flmnh_barracuda"
+    "flmnh_barracuda",
+    "kadison2010"
    ],
    "forage": [
     "flmnh_barracuda"
@@ -419,7 +450,8 @@
    ],
    "spawning": [
     "iccat_lta",
-    "flmnh_littletunny"
+    "flmnh_littletunny",
+    "ahrabinejad2014"
    ],
    "forage": [
     "iccat_lta",
@@ -433,12 +465,14 @@
    ],
    "depth": [
     "kajiura_sicb",
-    "kajiura2016"
+    "kajiura2016",
+    "nrda_longline"
    ],
    "season": [
     "kajiura_sicb",
     "kajiura2026",
-    "kajiura2016"
+    "kajiura2016",
+    "mrip"
    ],
    "front": [
     "kajiura2026"
@@ -533,13 +567,18 @@
    ],
    "depth": [
     "ncrmp",
-    "bacheler2016"
+    "bacheler2016",
+    "noaa_dismap",
+    "sedar51_cams"
    ],
    "season": [
     "trotter2025",
     "hare2012",
     "morley2021",
-    "mrip"
+    "mrip",
+    "disl_reef",
+    "uf_rov",
+    "pan_mrip"
    ],
    "structure": [
     "bacheler2016",
@@ -547,6 +586,9 @@
    ],
    "forage": [
     "fwc_graysnapper"
+   ],
+   "spawning": [
+    "wechsler2024"
    ]
   },
   "mutton_snapper": {
@@ -556,7 +598,8 @@
    "depth": [
     "ncrmp",
     "gcoos_mutton",
-    "heidmann2024"
+    "heidmann2024",
+    "sefis2023"
    ],
    "season": [
     "gcoos_mutton",
@@ -574,7 +617,8 @@
   "yellowtail_snapper": {
    "depth": [
     "ncrmp",
-    "noaa_yellowtail"
+    "noaa_yellowtail",
+    "swbb_snappers"
    ],
    "structure": [
     "noaa_yellowtail"
@@ -584,6 +628,9 @@
    ],
    "forage": [
     "noaa_yellowtail"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "lane_snapper": {
@@ -599,7 +646,8 @@
     "trejo2021"
    ],
    "season": [
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ]
   },
   "cubera_snapper": {
@@ -624,7 +672,8 @@
    ],
    "season": [
     "alvarez2020",
-    "collins2017"
+    "collins2017",
+    "mrip"
    ],
    "structure": [
     "collins2017",
@@ -640,11 +689,13 @@
   "red_grouper": {
    "depth": [
     "wall2014",
-    "collins2017"
+    "collins2017",
+    "nrda_longline",
+    "noaa_dismap"
    ],
    "season": [
     "wall2014",
-    "fwc_redtide2005"
+    "sedar61_redtide"
    ],
    "structure": [
     "oe_pulley2014",
@@ -765,18 +816,25 @@
     "ncrmp",
     "serfs",
     "gsmfc_gtf",
-    "fwc_triggerfish"
+    "fwc_triggerfish",
+    "noaa_dismap",
+    "uf_rov",
+    "disl_reef"
    ],
    "structure": [
     "gsmfc_gtf",
     "herbig2014"
    ],
    "spawning": [
-    "gsmfc_gtf"
+    "gsmfc_gtf",
+    "mackichan2007"
    ],
    "forage": [
     "gsmfc_gtf",
     "fwc_triggerfish"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "hogfish": {
@@ -807,7 +865,8 @@
    ],
    "season": [
     "vecchio2025",
-    "safmc_spawning"
+    "safmc_spawning",
+    "mrip"
    ],
    "structure": [
     "vecchio2025",
@@ -868,10 +927,14 @@
     "noaa_bluelinetile"
    ],
    "spawning": [
-    "noaa_bluelinetile"
+    "noaa_bluelinetile",
+    "low2026"
    ],
    "forage": [
     "noaa_bluelinetile"
+   ],
+   "season": [
+    "nrda_longline"
    ]
   },
   "snowy_grouper": {
@@ -887,6 +950,9 @@
    ],
    "slope": [
     "sedberry2006"
+   ],
+   "spawning": [
+    "wyanski2000"
    ]
   },
   "yellowedge_grouper": {
@@ -951,7 +1017,8 @@
     "asmfc_reddrum"
    ],
    "spawning": [
-    "asmfc_reddrum"
+    "asmfc_reddrum",
+    "lowerrebarbieri2008"
    ]
   },
   "spotted_seatrout": {
@@ -1019,7 +1086,8 @@
     "fwc_permit"
    ],
    "spawning": [
-    "fwc_permit"
+    "fwc_permit",
+    "crabtree2002"
    ]
   },
   "florida_pompano": {
@@ -1032,7 +1100,8 @@
    ],
    "season": [
     "gilbert1986",
-    "mrip"
+    "mrip",
+    "pan_mrip"
    ],
    "front": [
     "fwc_tampa_guide",
@@ -1075,6 +1144,11 @@
    ],
    "front": [
     "asmfc_blackdrum"
+   ],
+   "spawning": [
+    "murphy1989",
+    "locascio2011",
+    "saucier1993"
    ]
   },
   "southern_flounder": {
@@ -1104,13 +1178,22 @@
     "fitzhugh2008"
    ],
    "spawning": [
-    "fitzhugh2008"
+    "fitzhugh2008",
+    "tucker2011"
    ]
   },
-  "weakfish": {},
+  "weakfish": {
+   "spawning": [
+    "merriner1976",
+    "luczkovich1999"
+   ]
+  },
   "southern_kingfish": {
    "season": [
     "clardy2014"
+   ],
+   "spawning": [
+    "smith1985"
    ]
   },
   "ladyfish": {
@@ -1130,6 +1213,9 @@
    ],
    "forage": [
     "fwc_mullet"
+   ],
+   "spawning": [
+    "pafford1983"
    ]
   },
   "white_grunt": {
@@ -1163,7 +1249,8 @@
     "nemeth2007"
    ],
    "spawning": [
-    "nemeth2007"
+    "nemeth2007",
+    "locascio2015"
    ]
   },
   "rock_hind": {
@@ -1225,7 +1312,11 @@
     "scdnr_spade"
    ]
   },
-  "african_pompano": {},
+  "african_pompano": {
+   "spawning": [
+    "moran2025"
+   ]
+  },
   "banded_rudderfish": {
    "front": [
     "smithvaniz2002"
@@ -1238,11 +1329,18 @@
    "depth": [
     "ncrmp",
     "kimball2004"
+   ],
+   "spawning": [
+    "fogg2017"
    ]
   },
   "bigeye_tuna": {
    "sst": [
     "musyl2003"
+   ],
+   "season": [
+    "noaa_longline_log",
+    "pan_rodeo"
    ]
   },
   "rainbow_runner": {},
@@ -1251,7 +1349,11 @@
     "drymon2010"
    ],
    "depth": [
-    "drymon2010"
+    "drymon2010",
+    "nrda_longline"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "bonnethead": {
@@ -1311,9 +1413,17 @@
   "sand_seatrout": {
    "season": [
     "mrip"
+   ],
+   "spawning": [
+    "ditty1991"
    ]
   },
-  "gulf_kingfish": {},
+  "gulf_kingfish": {
+   "season": [
+    "pan_mrip",
+    "mrip"
+   ]
+  },
   "northern_kingfish": {
    "depth": [
     "fwc_nkingfish"
@@ -1325,7 +1435,11 @@
     "fwc_nkingfish"
    ]
   },
-  "spot": {},
+  "spot": {
+   "spawning": [
+    "allen2024"
+   ]
+  },
   "bank_sea_bass": {
    "depth": [
     "serfs",
@@ -1428,7 +1542,8 @@
    ],
    "season": [
     "burton2019_graysby",
-    "bnp_creel"
+    "bnp_creel",
+    "mrip"
    ],
    "structure": [
     "fishbase_graysby",
@@ -1534,7 +1649,9 @@
    ],
    "season": [
     "flmnh_nurse",
-    "nps_drto_nurse"
+    "nps_drto_nurse",
+    "nrda_longline",
+    "mrip"
    ],
    "structure": [
     "flmnh_nurse"
@@ -1639,6 +1756,9 @@
    "forage": [
     "fwc_silverperch",
     "scdnr_silverperch"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "spottail_pinfish": {
@@ -1687,6 +1807,9 @@
    ],
    "spawning": [
     "waltz1982"
+   ],
+   "season": [
+    "mrip"
    ]
   }
  }

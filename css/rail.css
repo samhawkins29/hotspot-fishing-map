@@ -55,6 +55,32 @@ body {
 .rail-btn[aria-expanded="true"] .rail-avatar, .rail-btn[aria-pressed="true"] .rail-avatar { background: var(--rail-active-fg); color: var(--rail-active-bg); }
 #btn-tools.has-on::before { top: 6px; right: 10px; }
 
+/* ---- Top left: where the trip starts (js/leaving.js) ---- */
+.from-btn {
+  position: absolute; z-index: 4; top: calc(8px + env(safe-area-inset-top)); left: calc(var(--rail-w) + 8px);
+  max-width: min(17em, calc(100% - var(--rail-w) - var(--ro-w) - 16px)); min-height: var(--touch); padding: 4px 12px;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; text-align: left;
+  border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow-1); font: inherit; line-height: 1.2; cursor: pointer;
+}
+.from-btn small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: .85rem; color: var(--text-2); white-space: nowrap; }
+.from-btn b { display: flex; align-items: center; gap: 6px; max-width: 100%; font-size: 1rem; }
+.from-btn b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.from-btn b::after { content: ''; flex: none; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px; }
+/* on the way to a spot, or with someone in the water, its room goes to the bar that steers you */
+body:is(.goto-on, .mob-on) .from-btn { display: none; }
+
+/* a phone with its text turned up: no room left of the gear, so it takes the line under it and the water temp label the one after */
+@media (max-width: 21.25em) and (orientation: portrait) { /* 340 px at the usual text size, 510 px at 150% */
+  .from-btn { top: calc(var(--top-h) + 6px); max-width: calc(100% - var(--rail-w) - var(--map-btn) - 32px); } /* less --rail-w: before the bar is measured, sticking out would widen the page */
+  :root { --under-from: calc(var(--top-h) + max(var(--touch), 2.3rem + 12px) + 18px); }
+  :root:has(#mob-quick:not([hidden])) { --under-from: calc(var(--top-h) + 5.6rem + 14px); }
+  .sat-badge:not(.is-open) { top: var(--under-from) !important; }
+  .chart-wait { top: var(--under-from) !important; }
+  body:has(#sat-badge:not([hidden])) .chart-wait { top: calc(var(--under-from) + 58px) !important; }
+  body:has(#mob-quick:not([hidden])) .from-btn { max-width: calc(100% - var(--rail-w) - var(--map-btn) - 5rem - 36px); padding-inline: 8px; }
+}
+
 /* ---- Top right: gear + position box ---- */
 #top-right {
   position: absolute; z-index: 5; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right));
@@ -72,10 +98,13 @@ body {
   background: var(--box-bg); color: var(--box-fg); border: 2px solid var(--box-line); border-radius: var(--radius);
   box-shadow: var(--shadow-1, 0 2px 8px rgba(0, 0, 0, .35));
   font-variant-numeric: tabular-nums; font-weight: 700; font-size: .95rem; line-height: 1.25; text-align: right;
-  cursor: pointer; user-select: none;
+  cursor: pointer; user-select: none; font-family: inherit;
 }
+.readout > * { pointer-events: none; } /* the numbers are redrawn every second: a tap must land on the button, not on one that is gone */
 .readout .ro-pos { font-size: 1.05rem; white-space: nowrap; }
 .readout .ro-nav { font-size: .85rem; font-weight: 600; opacity: .92; white-space: nowrap; }
+
+.readout .ro-danger { font-size: .85rem; font-weight: 700; padding: 1px 6px; margin-top: 2px; border-radius: 6px; background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); }
 
 /* ---- Menus beside the rail ---- */
 .tm-head { margin: 2px 6px 0; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--row-hint); }
@@ -109,6 +138,8 @@ a.tm-item { text-decoration: none; }
   background: var(--row-bg); color: var(--row-fg); font-size: 1.05rem; cursor: pointer;
 }
 .srch-pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.srch-fish { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8em, 100%), 1fr)); gap: 8px; }
+.srch-fish .srch-go { justify-content: center; text-align: center; font-weight: 700; }
 .srch-empty { color: var(--row-hint); padding: 8px 2px; }
 /* second fish picked from Search: "Show both" / "Switch to ..." (js/rail.js askFish) */
 .srch-ask { padding: 6px 2px; }
@@ -126,7 +157,7 @@ a.tm-item { text-decoration: none; }
 }
 
 /* Map views and Best ramp sheets open beside the rail like the other panels */
-#views-sheet, #ramps-sheet, #fishrank-sheet, #spots-sheet {
+#views-sheet, #ramps-sheet, #fishrank-sheet, #spots-sheet, #leaving-sheet {
   left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
   max-height: none; width: min(44em, calc(100% - var(--rail-w) - 16px));
 }
@@ -144,14 +175,19 @@ a.tm-item { text-decoration: none; }
    --------------------------------------------------------------------------- */
 /* Tablet portrait (Galaxy Tab S11 upright is about 800 x 1280) */
 @media (min-width: 700px) and (orientation: portrait) {
-  :root { --fs: 18.5px; --touch: 58px; --touch-sm: 50px; --touch-lg: 66px; --check: 44px; --rail-btn: 68px; --map-btn: 54px; --rail-size: 84px; }
+  :root { --fs: 115.6%; --touch: 58px; --touch-sm: 50px; --touch-lg: 66px; --check: 44px; --rail-btn: 68px; --map-btn: 54px; --rail-size: 84px; }
 }
 /* Tablet landscape (Tab S11 sideways is about 1280 x 800) and laptop / desktop windows */
 @media (min-width: 1000px) and (min-height: 650px) and (orientation: landscape) {
-  :root { --fs: 19px; --touch: 60px; --touch-sm: 52px; --touch-lg: 68px; --check: 46px; --rail-btn: 72px; --map-btn: 56px; --rail-size: 90px; }
+  :root { --fs: 118.75%; --touch: 60px; --touch-sm: 52px; --touch-lg: 68px; --check: 46px; --rail-btn: 72px; --map-btn: 56px; --rail-size: 90px; }
   .rail-btn { font-size: .74rem; }
   .rail-ico { font-size: 1.6rem; }
 }
+/* Big desktop screens: text, buttons and boxes grow together */
+@media (min-width: 1700px) and (min-height: 900px) {
+  :root { --fs: 137.5%; --touch: 66px; --touch-sm: 58px; --touch-lg: 76px; --rail-btn: 80px; --rail-size: 102px; }
+}
+@media (min-width: 2300px) and (min-height: 1200px) { :root { --fs: 150%; } }
 /* Phones upright: the rail becomes a bottom bar. The five main buttons and Me share the width evenly; pinned icons
    scroll sideways after Tools. "+ Pin" moves into the Me menu here (no room for it on the bar). */
 @media (max-width: 640px) and (orientation: portrait) {
@@ -164,6 +200,7 @@ a.tm-item { text-decoration: none; }
   .rail-btn { width: 60px; min-height: 56px; }
   .rail-top .rail-btn { flex: 1 1 0; width: auto; min-width: 44px; }
   .rail-top .rail-pin { flex: 0 0 56px; }
+  .rail-lbl { font-size: min(.72rem, 3.1vw); } /* whole words even with the phone's text size turned up */
   .rail-add { display: none; }
   .rail-pin, .rail-pin + .rail-pin { border-top: none; border-radius: var(--radius); }
   .rail-me { flex: 1 1 0; width: auto; min-width: 48px; max-width: 60px; }
@@ -174,9 +211,14 @@ a.tm-item { text-decoration: none; }
   .rail-avatar { width: 1.45rem; height: 1.45rem; font-size: .9rem; }
   .readout { padding: 5px 9px; font-size: .85rem; }
   .readout .ro-pos { font-size: .92rem; }
-  .readout .ro-nav { font-size: .78rem; }
+  .readout .ro-nav, .readout .ro-danger { font-size: .78rem; }
   .gear-btn { width: 46px; height: 46px; font-size: 1.3rem; }
-  #views-sheet, #ramps-sheet, #fishrank-sheet, #spots-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+  #views-sheet, #ramps-sheet, #fishrank-sheet, #spots-sheet, #leaving-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+/* Very narrow (a phone with its text size turned up): every button still fits, Tools (man overboard) too */
+@media (max-width: 340px) and (orientation: portrait) {
+  .rail-top .rail-btn, .rail-me { min-width: 30px; }
+  .rail-btn { padding-left: 0; padding-right: 0; }
 }
 /* Short screens (phone on its side, about 852 x 393): icons only on the rail (labels hidden, the name stays
    as the button's accessible name and tooltip), and a smaller position box */
@@ -191,6 +233,6 @@ a.tm-item { text-decoration: none; }
   #rail { gap: 2px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
   .readout { padding: 3px 8px; min-height: 44px; font-size: .78rem; line-height: 1.15; }
   .readout .ro-pos { font-size: .85rem; }
-  .readout .ro-nav { font-size: .72rem; }
+  .readout .ro-nav, .readout .ro-danger { font-size: .72rem; }
   .gear-btn { width: 44px; height: 44px; font-size: 1.25rem; }
 }

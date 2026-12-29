@@ -7,13 +7,13 @@ how other features should use it, and how it gets back-checked over time.
 Fishing aid only. Not for navigation. Tips are what experts have said in public, written in our own words. They are not
 rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
-## What's in it (2026-12-21)
+## What's in it (2026-12-29)
 
 | | Count |
 |---|---|
-| Experts | 128 (every Florida city has at least four) |
-| Sources | 204, each with a link (72 YouTube videos) |
-| Tips | 1006 (359 pass the zero-trust grade) |
+| Experts | 220 (every Florida city has at least four) |
+| Sources | 375, each with a link (145 YouTube videos) |
+| Tips | 1588 (692 pass the zero-trust grade) |
 
 Main groups:
 
@@ -27,7 +27,7 @@ Main groups:
   tips found yet) and several Jacksonville wahoo and cobia anglers quoted in articles.
 - **Capt. Mike Genoun** (Marathon): Samuel's "Captain Mike", founder of Florida Sport Fishing magazine and host of
   Florida Sport Fishing TV and Capt. Mike's Rigging Station. Yellowtail chum and rigs, Ponce Inlet mangrove snapper,
-  party-boat basics. His filmed seminars (terminal tackle, wahoo, kite fishing, dolphin, deep dropping, wreck and reef fishing) are now in from their transcripts (110 tips).
+  party-boat basics. His filmed seminars (terminal tackle, wahoo, kite fishing, dolphin, deep dropping, wreck and reef fishing, mutton, snook, grouper, slow-pitch jigging) are in from their transcripts.
 - **Seminar speakers statewide**: George Poveromo, Harry Vernon III, Jimbo Thomas, Capt. Mike Anderson (Tampa,
   Reel Animals), John Lloyd (Ponce Inlet).
 - **Magazine captains statewide (added 2026-12-20)**: captains who write for or are profiled in Florida Sport Fishing
@@ -37,6 +37,9 @@ Main groups:
   Joel Brandenburg and Jamie Connell (Keys), Shannon Attales (Islamorada blackfin), Stamper, Drogue, Sklorenko
   (Naples/Fort Myers), Ray Markham (Tampa Bay), William Toney and Greg DeVault (Big Bend), Lanier, Mitchell, Barnes,
   Hotza, Nguyen (Panhandle). Research notes per coast: [expert-tips-research/](expert-tips-research/).
+- **Southeast and Space Coast bays, beaches and reefs (added 2026-12-29)**: 23 captains from magazine articles, by `tools/atlantic_areas_2026_12/`: 61 tips and
+  48 card and slow-bite lines. Sebastian to New Smyrna reds, trout, black drum and snook; Stuart pompano and mackerel; Miami bonefish, tarpon and trout.
+  Sources, the Miami test and what is still missing: [expert-tips-research/2026-12-29-southeast-space-coast.md](expert-tips-research/2026-12-29-southeast-space-coast.md).
 - **Release**: Nick Haddad (Florida Sea Grant, Return 'Em Right) on descending devices.
 
 ### Video transcripts (added 2026-12-21)
@@ -47,14 +50,28 @@ seminars, BlacktipH, Blair Wiggins, Hubbard's Marina, Keys party boats and regio
 timestamps. 541 are in the library (one had an unclear speaker), each source `type: youtube`, `read: full`, with the
 moment in the video in the tip's `timestamp`. They were cross-checked like every other tip; 130 pass the trust grade.
 Videos, numbers, rule conflicts and leads: [expert-tips-research/2026-12-21-youtube.md](expert-tips-research/2026-12-21-youtube.md).
-To add more videos: run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
+On Dec 24 Samuel sent nine more of Capt. Mike Genoun's seminars. They were read in the built-in browser of the Claude app on his PC
+("Show transcript" on the video page) and added by `tools/genoun_seminars_2026_12/`: 80 tips (46 pass), five rigs, and lines on the fish cards.
+The same day `tools/captain_videos_2026_12/` added 18 more Florida videos from Genoun and six other captains and hosts: 76 tips (27 pass) and 28 card and slow-bite
+lines ([notes](expert-tips-research/2026-12-24-youtube-more-captains.md)).
+Later on Dec 24 `tools/captain_seminars_2026_12/` added 22 recorded seminars: 15 more of Genoun's, and talks from Jacksonville, Orlando and Tampa Bay. 91 tips (38 pass) and
+48 card and slow-bite lines. The list of seminars, done and not done: [expert-tips-research/2026-12-25-seminars.md](expert-tips-research/2026-12-25-seminars.md).
+The same evening `tools/podcast_winners_2026_12/` added tournament winners and podcasts: 42 tips (21 pass) and 12 card and slow-bite lines, from Capts. Kris Nowicki,
+Art Sapp, Ray Rosher and Nathan Stuart, Frank Vining, Clayton Kirby and others. Which wins were checked, and where they disagree:
+[expert-tips-research/2026-12-24-podcast-winners.md](expert-tips-research/2026-12-24-podcast-winners.md).
+On Dec 29 `tools/destin_tips_2026_12/` added Destin and the rest of the Panhandle: 148 captain tips here and 16 writer and shop tips in `data/community-tips.json`, 69 card lines and 12 slow-bite lines, every tip checked on its page a second time
+by another reader ([notes](expert-tips-research/2026-12-29-destin.md)).
+On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips (37 pass) from 20 captains new to the library, 52 card lines and 4 slow-bite lines
+([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
+Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
+To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.
 
 ## Trust grades and forum/club tips
 
 Every tip here, and every captain, also gets a zero-trust grade in `data/tip-grades.json`, built by
 `python3 -I tools/grade_tips.py` together with the forum, club and store tips in `data/community-tips.json`.
-Method, numbers and sources: [TIP-TRUST.md](TIP-TRUST.md). Zero trust applies here too: Trip prep shows a captain tip only when its grade is C or better (Samuel, Dec 20),
+Method, numbers and sources: [TIP-TRUST.md](TIP-TRUST.md). Zero trust applies here too: Plan my trip shows a captain tip only when its grade is C or better (Samuel, Dec 20),
 so set `review.status` after back-checking and re-run the grader.
 
 ## The file
@@ -64,7 +81,9 @@ Top level: `policy`, `enums`, `experts[]`, `sources[]`, `tips[]`.
 **Expert**: `id`, `name`, `role`, `home_port`, `city` (roster group, see `enums.city`), `known_for` (species ids),
 `region_ids`, `links`, `identity_confidence` and `identity_note` (how we know who this is), `permission`
 (`status`: not_asked / asked / granted / declined), and `owner_review` (something Samuel should decide before the
-expert is featured by name; `owner_review_status` pending/done).
+expert is featured by name; `owner_review_status` pending/done). `wins` (optional): tournaments won, each with `event`, `year`, `species`, `url`, `note`.
+Only wins checked in the event's own or published results go here; a claimed win goes in the source note. Plan my trip shows the win next to the name, puts that
+person's tips on that fish ahead of others of the same kind, and the grader adds 5 points.
 
 **Source**: `id`, `expert_ids`, `type` (youtube, article, seminar, website, podcast, interview), `title`, `url`,
 `publisher`, `date`, `read` (full, summary, title_only), `note`.
@@ -98,6 +117,13 @@ The trip prep planner and how-to guides read this file. Suggested rules:
 3. Don't show tips with `review.status` `conflicts` or `retired` by default. If shown, label them "one captain's view".
 4. Skip experts whose `owner_review_status` is `pending` until Samuel decides.
 5. Tips never override `data/hotspot-rules.json` scoring or `data/fish-rules.json` limits.
+
+## Tested against real catches
+
+`tools/captain_tests_2026_12/` (Dec 25, 2026) checked 165 claims from 110 tips against government catch records from the water each claim is about
+(`tips[].regions`, or the captain's home water in `experts[].region_ids` when that is empty). 40 hold, 21 don't, 104 can't be judged. Round 2 did the same for the 91 seminar tips: 29 checks from 17 tips, 10 hold, 4 don't, 15 can't be judged.
+Seven fish got new best months from it (Samuel's pick).
+Results by tip id, method and limits: [README](../tools/captain_tests_2026_12/README.md). To test new tips, write a new claims file like `claims-2.json` and commit it before running.
 
 ## Credit and permission
 
@@ -160,7 +186,7 @@ Goal: the top socially active, teaching captains in each major Florida fishing c
 | Naples / Fort Myers | Stamper, Drogue, Sklorenko, *Fisher Family Adventures, Capt. Gordy, Jason Diver* | Good |
 | Tampa Bay | Mike Anderson, Ray Markham, *Dylan Hubbard, Alex Applefield, GROUPERMVP, Randall Shaw, See Ya Dude, Badfish TV, Hog Squad* | Good |
 | Big Bend | William Toney, Greg DeVault, *Capt. Matt (GON), NickeeGee* | Thin offshore |
-| Panhandle | Lanier, Mitchell, Barnes, Hotza, Nguyen, *Southern Salt and Saltwater Mercs (Pensacola), VitaminDee TV, Otwell Outdoors, FishingBooker* | Started |
+| Panhandle | Schroeder, Peeples, Nelson, Lake, Robson, Jarvis, Walker, Pat and Don Dineen (Destin area), Barnes, Hotze, Hunter (30A), Massey, Barton, Reed, Kelly (Pensacola), Leake, Scruggs, Chennaux, Burkett, Nguyen (Panama City), Lanier, Mitchell, Romiti, *Southern Salt and Saltwater Mercs (Pensacola), VitaminDee TV, Otwell Outdoors, FishingBooker* | Good; thin on wahoo, boat kings and FADs |
 | Outside Florida | Blake Rigby (Venice, Louisiana) | Shown (Samuel decided 2026-12-20) |
 
 ## Known gaps

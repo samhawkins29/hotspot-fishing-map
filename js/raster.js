@@ -6,8 +6,24 @@
 // west..east and north..south inclusive (as written by tools/*.py).
 import { showClipped } from './watermask.js';
 
-export async function fetchArray(url, Type) {
-  const res = await fetch(url);
+/**
+ * Read a file the app can't do without: read = (response) => its contents. If the download breaks it is asked for once
+ * more, past the browser's own cache: Chrome can drop a large file half way when the service worker saves the same one.
+ */
+export async function readTwice(url, read) {
+  const get = async (init) => {
+    const res = await fetch(url, init);
+    if (!res.ok) throw new Error(`${url}: ${res.status}`);
+    return read(res);
+  };
+  try { return await get(); } catch (e) {
+    if (!(e instanceof TypeError)) throw e; // the site answered (not found, not JSON): asking again won't help
+    return get({ cache: 'reload' });
+  }
+}
+
+export async function fetchArray(url, Type, init) {
+  const res = await fetch(url, init);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   const buf = await res.arrayBuffer();
   // when the site published this copy (null when unknown), so a leftover saved file can be told from a new one

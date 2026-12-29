@@ -16,7 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 70-220 ft, found in 40-400 ft; ECF best in 60-135 ft, found in 40-300 ft; KEYS best in 30-220 ft, found in 5-400 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/) A)
+- The app: best in 70-220 ft, found in 40-400 ft; ECF best in 60-135 ft, found in 40-300 ft; KEYS best in 30-220 ft, found in 5-400 ft; PAN best in 70-150 ft, found in 40-400 ft; BIGBEND best in 70-150 ft, found in 40-400 ft; SW best in 70-150 ft, found in 40-400 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A; [University 2018](https://www.ncei.noaa.gov/archive/accession/0276878) A; [Dauphin 2011](https://www.ncei.noaa.gov/archive/accession/0130920) A)
 - Tip, NE: Small spots in 170-185 ft hold triggers/vermilion. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - Tip, Sep. PAN: Before deep-dropping, the trip bottom fished from about 280 ft out to about 550 ft and caught gag and scamp, amberjack, almaco jacks around 30 lb, beeliners and triggerfish. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 - Tip, Dec-Jan. NE: Winter: big mangroves, triggers and beeliners around 130 ft. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
@@ -32,6 +32,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- May-Jul. BIGBEND: Best in May-Jul: anglers caught them on 2% of boat trips in the open Gulf, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 4% of boat trips in the open Gulf, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug: Nesting. They lay eggs in the sand right beside a reef head, so fish the sand edge too. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B)
 - Jun-Jul. NE, ECF: Nesting peak off the Southeast, on flat sand and hard bottom near the shelf edge, about 160-255 ft. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 - Sep-Oct. NE: A captain rates these good trigger months. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
@@ -39,11 +41,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Nov. SE: Deeper reef is better: survey divers saw one of 11 in or more on 16-20% of dives past 60 ft and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - Tip, Jun-Oct. NE: Big mangroves June-July; muttons, grouper, triggers Aug-Oct. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
-- **Still missing:** NE Nov-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS Sep-Apr; SW Sep-Apr; BIGBEND Sep-Apr; PAN Sep-Apr.
+- **Still missing:** NE Nov-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS Sep-Apr; SW Apr, Sep-Nov; BIGBEND Sep-Apr; PAN Sep-Apr.
 
 ### Spawning
 
-- The app: May-Aug. Nests in sand patches beside natural and artificial reef heads, late spring to summer. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017). ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B)
+- The app: May-Aug. Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017). ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [MacKichan 2007](https://consensus.app/papers/details/w:15cc1b35-38b5-442a-9736-48be0bbc421c/) A)
 
 ## What it's looking for
 
@@ -55,39 +57,48 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Mixed. In one small tagging study about half kept switching reefs; in another most stayed a year. In survey traps, last year's good trigger reef was a weak clue. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Herbig 2016 A; Our 2016 A)
+- A hurricane swell moves them out: off North Carolina tagged triggers left a 120 ft reef, mostly toward deeper water. ([Bacheler 2019](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6365635/) A)
 
 ## What to look for
 
 ### Signs to look for
 
 - Fish tight to the reef. Tagged fish averaged about 150 ft from theirs. (Herbig 2016 A; [Herbig 2014](https://etd.auburn.edu/handle/10415/4155) A)
+- Anchor just up-current: triggers came to bait mostly from down-current and within about 330 ft of it. ([Bacheler 2018](https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/) A)
+- PAN: Small pyramids and reef balls. A captain does better there than on big barges and tugs. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Knocker rig (light), Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Knocker rig (light), Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, Aug. PAN: August triggers: stop the rig where the bites start and reel when it loads. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 
 ### Bait and lures
 
-- Bait: Squid strips (tough, stay on the hook), Barnacles and fiddler crabs, Chunks of grunt or pigfish. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Bait: Squid strips (tough, stay on the hook), Barnacles and fiddler crabs, Chunks of grunt or pigfish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### How to fish it
 
+- SW: A small circle hook and a neat, chewy strip of bait they can't steal. ([Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - NE: Small baits and small hooks: squid, and rigs with 2/0 to 4/0 hooks. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A; [Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - PAN: Frozen cigar minnows on the near reefs, from a forum report. Shrimp also works. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C; [Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
 - SE: Cast up-drift and ease the engine into reverse to slow the drift. Small chunks for triggers. ([Rich (FishAholic Fishing)](https://www.youtube.com/watch?v=zd8G-IqA890) B)
-- 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- PAN: Hold the bait off the bottom, where the pecking starts. One captain likes 15-20 ft up for big ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
+- If it's slow: PAN: Only small ones? Move to the next pyramid or reef ball. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- If it's slow: PAN: No bites felt in the first six seconds? Your hook is probably bare. Check it. ([Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
+- 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Best light, tide and moon
 
-- Daytime. Tagged fish off North Carolina moved over three times as much by day and mostly rested at night. ([Bacheler 2019](https://research-repository.st-andrews.ac.uk/handle/10023/19677) A)
+- Daytime. Tagged fish off North Carolina were active by day and mostly rested at night. ([Bacheler 2019](https://research-repository.st-andrews.ac.uk/handle/10023/19677) A)
 
 ### Bigger fish
 
 - NE: Go deeper: 2.1 lb on average in 120-200 ft against 1.1 to 1.8 lb in 60-120 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: Go deeper: 2.4 lb on average in 120-200 ft against 1.5 lb in 60-80 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- PAN: One small hook on 4-5 ft of 25-40 lb leader with a long, slim strip of fish, instead of a two-hook rig. ([Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
 
 ### Letting it go
 
@@ -166,10 +177,13 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 40 / 70-220 / 400; confidence medium |
 | Depth in ECF | 40 / 60-135 / 300 |
 | Depth in KEYS | 5 / 30-220 / 400 |
+| Depth in PAN | 40 / 70-150 / 400 |
+| Depth in BIGBEND | 40 / 70-150 / 400 |
+| Depth in SW | 40 / 70-150 / 400 |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.4, struct 0.55 |
 | Structure | prefers reef_modules, ledge, hardbottom_polygon, survey_hardbottom_station, rock, concrete, vessel, metal, charted_wreck, unverified_reef_site; reach 0.5 nm; relief moderate |
@@ -190,7 +204,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| NE | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 | 0.8 | 0.7 | 0.6 |
 | ECF | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
@@ -198,7 +212,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
+NE: peak Sep, Oct; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.9, front 0, chlorophyll 0, slope 0.
 
@@ -209,7 +223,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/1
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 80-200 ft of water.
 - **structure:** Sticks close to artificial reefs, ledges, hard bottom, rock piles, sunken ships and steel reefs; spots near mapped structure score higher.
-- **season:** On offshore hard bottom year-round.
+- **season:** On offshore hard bottom year-round; off NE Florida anglers do best September and October.
 
 **Forage:**
 - all year: bivalves (natural reefs), barnacles (artificial reefs), crabs, sea urchins, sand dollars, shrimp, worms, snails
@@ -232,6 +246,9 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/1
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 70-220 -> 60-135 ft; Keys from 5 ft, best from 30 ft (was hidden under 40 ft). Why: SERFS traps; Keys divers saw good-sized fish on shallow reefs the app hid.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.62 -> 0.67. Helps only on reefs with a survey close by. Depth, season and other values unchanged. Not used off NE (it got worse, 0.47 -> 0.40) or east-central Florida: tagged triggerfish often switch reefs.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): No change. Note: traps rarely caught them in bottom water under 68 F, best near 81 F (SEDAR41-DW11). The app has no bottom temperature.
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): NE season: Jan 0.8 -> 0.5, Feb 0.8 -> 0.5, Mar 0.8 -> 0.55, Apr 0.8 -> 0.55, May 0.8 -> 0.55, Jun 0.8 -> 0.55, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Nov 0.8 -> 0.65, Dec 0.8 -> 0.55. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 70-150 ft, limits 40-400 ft; BIGBEND best depth now 70-150 ft, limits 40-400 ft; SW best depth now 70-150 ft, limits 40-400 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
 
 ## Where the data lives
 

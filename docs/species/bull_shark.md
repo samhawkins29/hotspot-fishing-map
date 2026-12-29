@@ -10,6 +10,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It goes north along the coast in summer and comes back as the water cools. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+- ECF: In the Indian River Lagoon, young bull sharks use creeks, power plant outflows, inlets and grass, in water above 68°F, spring to fall. ([Curtis 2011](https://consensus.app/papers/details/w:2badbc24-fafa-4e10-964d-95454d825433/) A)
+- Shallow coast and bays, mostly in under about 65 ft. ([Carlson 2010](https://consensus.app/papers/details/w:17894f52-e789-4316-b272-df1d24a0b003/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -31,7 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Oct. SE: Tagged fish stay the least now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
 - Apr-Aug. KEYS, SW, BIGBEND, PAN: The spring and summer peak for tagged fish. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
 - Jun-Jul. SW: Newborns appear in the Caloosahatchee River. ([Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
-- **Still missing:** NE all year; ECF all year; SE Mar-May; KEYS Sep-Mar; SW Sep-Mar; BIGBEND Sep-Mar; PAN Sep-Mar.
+- Dec-Jan. KEYS: Around the Keys and Florida Bay, bull sharks are there all year, but survey lines caught the most in December and January. ([Hammerschlag 2012](https://doi.org/10.1371/journal.pone.0045958) A)
+- **Still missing:** NE all year; ECF all year; SE Mar-May; KEYS Feb-Mar, Sep-Nov; SW Sep-Mar; BIGBEND Sep-Mar; PAN Sep-Mar.
 
 ### Spawning
 
@@ -41,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Young ones in the Indian River Lagoon ate mostly stingrays and catfish. In Texas bays it was mullet, croaker-type fish and catfish. ([Snelson 1984](https://stars.library.ucf.edu/facultybib1980/349) A; [TinHan 2021](https://www.frontiersin.org/articles/10.3389/fmars.2021.664316/full) A)
 - Mullet, tarpon, catfish, menhaden, snook, snapper, stingrays and small sharks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
 
 ### Stays put or follows
@@ -65,6 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Tip, KEYS: Keys flats sharks: 3-5 ft beside a deep channel, and don't cast until you see one. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
 - FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
 
 ### Best light, tide and moon
@@ -73,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- KEYS: In south Florida the biggest bull sharks, over 7.5 ft, were caught April to July, when tarpon are thickest. ([Hammerschlag 2012](https://doi.org/10.1371/journal.pone.0045958) A)
 
 ### Letting it go
 
@@ -210,6 +215,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 77-87.8 -> 73.4-86.0F (adult preference 24-26C in SE FL, Gulf use >28C); SE season Nov-Feb high/Jun-Oct low (contradicted flat 0.6); KEYS spring-summer peak; sst_confidence low->medium (Florida adult telemetry) (rider2021).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

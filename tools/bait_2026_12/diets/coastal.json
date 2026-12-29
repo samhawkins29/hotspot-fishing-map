@@ -1,0 +1,1892 @@
+{
+ "sources": {
+  "meyer1996": {
+   "title": "Meyer & Franks 1996, Gulf Research Reports 9(3): food of cobia",
+   "url": "https://core.ac.uk/download/301286383.pdf",
+   "read": "full",
+   "kind": "paper",
+   "where": "Mississippi, Alabama and northwest Florida, 1987-90"
+  },
+  "perkinson2019": {
+   "title": "Perkinson et al. 2019, Fishery Bulletin: cobia tags and genetics",
+   "url": "https://consensus.app/papers/details/w:9197bff5-7415-473b-a660-baf35fa002de/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Southeast US and Gulf"
+  },
+  "streich2026": {
+   "title": "Streich et al. 2026, Animal Biotelemetry: tagged cobia",
+   "url": "https://consensus.app/papers/details/w:0dd8261f-6903-4c9d-997d-d8e4fcc4712c/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Texas"
+  },
+  "saloman1983spm": {
+   "title": "Saloman & Naughton 1983, NOAA Tech Memo NMFS-SEFC-128: food of Spanish mackerel",
+   "url": "https://repository.library.noaa.gov/view/noaa/5552/noaa_5552_DS1.pdf",
+   "read": "part",
+   "kind": "survey",
+   "where": "Texas to the Carolinas, incl. east-central and northwest Florida, 1977-81"
+  },
+  "godcharles1986": {
+   "title": "Godcharles & Murphy 1986, species profile (South Florida): king and Spanish mackerel",
+   "url": "https://consensus.app/papers/details/w:a3d0d28f-c2aa-47c3-b2a4-2facefe1f070/",
+   "read": "abstract",
+   "kind": "report",
+   "where": "South Florida"
+  },
+  "saloman1984blue": {
+   "title": "Naughton & Saloman 1984, NOAA Tech Memo: food of bluefish, US south Atlantic and Gulf",
+   "url": "https://repository.library.noaa.gov/view/noaa/5610/noaa_5610_DS1.pdf",
+   "read": "part",
+   "kind": "survey",
+   "where": "Carolinas, southeast, south and northwest Florida, Louisiana, 1977-80"
+  },
+  "stormer2018": {
+   "title": "Stormer et al. 2018, Estuaries and Coasts: young bluefish wintering off northern Florida",
+   "url": "https://consensus.app/papers/details/w:d1a45928-89a9-4ba1-ba4f-8e8d53cf0c25/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Northern Florida"
+  },
+  "shepherd2006": {
+   "title": "Shepherd et al. 2006, Fishery Bulletin: bluefish tag returns",
+   "url": "https://consensus.app/papers/details/w:42730207-9cd1-4b27-b0ac-c1e024ead8e4/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Massachusetts to Florida"
+  },
+  "harding2001": {
+   "title": "Harding & Mann 2001, Environmental Biology of Fishes: bluefish diet and habitat",
+   "url": "https://consensus.app/papers/details/w:5af0c084-415a-4535-b440-8267ef9c5b04/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Piankatank River, Virginia"
+  },
+  "manooch1985": {
+   "title": "Manooch et al. 1985, Nippon Suisan Gakkaishi 51: foods of little tunny",
+   "url": "https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Southeast US and Gulf, 1980-81"
+  },
+  "iccat_lta": {
+   "title": "ICCAT Manual 2.1.10.5: little tunny",
+   "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf",
+   "read": "part",
+   "kind": "agency",
+   "where": "Whole Atlantic"
+  },
+  "saloman1984crev": {
+   "title": "Saloman & Naughton 1984, NOAA Tech Memo: food of crevalle jack",
+   "url": "https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf",
+   "read": "part",
+   "kind": "survey",
+   "where": "East-central, south and northwest Florida, Louisiana, Texas, 1980-81"
+  },
+  "flmnh_crevalle": {
+   "title": "Florida Museum: crevalle jack",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/",
+   "read": "part",
+   "kind": "university",
+   "where": "Summary"
+  },
+  "franks2003": {
+   "title": "Franks et al. 2003, Gulf and Caribbean Research 15: diet of tripletail",
+   "url": "https://core.ac.uk/download/301286439.pdf",
+   "read": "full",
+   "kind": "paper",
+   "where": "Mississippi, 1995-97"
+  },
+  "streich2013": {
+   "title": "Streich et al. 2013, Marine and Coastal Fisheries: tagged tripletail",
+   "url": "https://consensus.app/papers/details/w:c33452a7-0be9-41d8-a916-0c2b785a91a1/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Ossabaw Sound, Georgia"
+  },
+  "hansen2015": {
+   "title": "Hansen 2015, Nova Southeastern University thesis: great barracuda feeding and tags",
+   "url": "https://nsuworks.nova.edu/cgi/viewcontent.cgi?article=1361&context=occ_stuetd",
+   "read": "part",
+   "kind": "university",
+   "where": "Southeast Florida"
+  },
+  "hansen2015abs": {
+   "title": "Hansen 2015 thesis, abstract as saved in Consensus",
+   "url": "https://consensus.app/papers/details/w:7a237cc6-3b91-489c-af7b-f082bd240d64/",
+   "read": "abstract",
+   "kind": "university",
+   "where": "Southeast Florida"
+  },
+  "williams1966": {
+   "title": "Williams et al. 1966 (record as listed), Copeia: great barracuda life history",
+   "url": "https://consensus.app/papers/details/w:96c4af57-3203-4904-93a5-5c74ea1e73da/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Off Miami and Bimini"
+  },
+  "randall1967": {
+   "title": "Randall 1967, food habits of reef fishes of the West Indies",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "Puerto Rico and Virgin Islands area"
+  },
+  "otoole2011": {
+   "title": "O'Toole et al. 2011, Marine Biology: tagged adult great barracuda",
+   "url": "https://consensus.app/papers/details/w:d3ef341a-8c92-49bc-9ad0-d2767621fa64/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Bahamas"
+  },
+  "moran2025": {
+   "title": "Moran et al. 2025, Aquaculture Fish and Fisheries: African pompano",
+   "url": "https://digitalcommons.coastal.edu/cgi/viewcontent.cgi?article=1026&context=biology",
+   "read": "full",
+   "kind": "paper",
+   "where": "Off Georgia and South Carolina, May-Oct 2024"
+  },
+  "moran2025abs": {
+   "title": "Moran et al. 2025, abstract as saved in Consensus",
+   "url": "https://consensus.app/papers/details/w:d5aef48f-26fe-431f-afe2-bf405ae50952/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Off Georgia and South Carolina"
+  },
+  "alewijnse2020": {
+   "title": "Alewijnse & Wells 2020, Gulf and Caribbean Research 31: blacktip shark diet",
+   "url": "https://consensus.app/papers/details/w:7fc94646-ffdd-4052-a7fa-3e2b60d9ab35/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Northwest Gulf"
+  },
+  "matich2020": {
+   "title": "Matich et al. 2020, Journal of Fish Biology: blacktip shark food",
+   "url": "https://consensus.app/papers/details/w:096d2a20-5413-436e-b041-b583a814288b/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Texas bays"
+  },
+  "bethea2004": {
+   "title": "Bethea et al. 2004, Marine Ecology Progress Series 268: food of young sharks",
+   "url": "https://int-res.com/abstracts/meps/v268/p245-264",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Apalachicola Bay, Florida"
+  },
+  "kajiura2016": {
+   "title": "Kajiura & Tellman 2016, PLoS ONE: winter blacktip schools",
+   "url": "https://consensus.app/papers/details/w:ffd0ef84-5ec6-4f8e-8165-152e139391c1/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Palm Beach County, Florida"
+  },
+  "bowers2025": {
+   "title": "Bowers et al. 2025: tagged male blacktip sharks",
+   "url": "https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "US East Coast"
+  },
+  "flmnh_spinner_shark": {
+   "title": "Florida Museum: spinner shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/",
+   "read": "part",
+   "kind": "university",
+   "where": "Summary"
+  },
+  "ncei0164343": {
+   "title": "NOAA stomach data, Atlantic sharpnose shark (NCEI 0164343), counted for this entry",
+   "url": "https://www.ncei.noaa.gov/archive/accession/0164343",
+   "read": "full",
+   "kind": "survey",
+   "where": "East Florida, 27.1-30.2 N, 2001-05"
+  },
+  "bethea2006": {
+   "title": "Bethea et al., NOAA InPort 46082: Atlantic sharpnose shark diet, Crooked Island Sound",
+   "url": "https://www.fisheries.noaa.gov/inport/item/46082",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Panhandle, Florida"
+  },
+  "reyier_small": {
+   "title": "Reyier et al.: tagged blacknose, finetooth and sharpnose sharks",
+   "url": "https://consensus.app/papers/details/w:e84bc8d5-f5e4-4416-b157-f0a2d7c0fdaa/",
+   "read": "abstract",
+   "kind": "report",
+   "where": "Cape Canaveral, Florida, 2013-16"
+  },
+  "ahr2025": {
+   "title": "Ahr et al. 2025, Marine Ecology Progress Series: coastal shark migrations",
+   "url": "https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "US southeast coast, 2010-22"
+  },
+  "snelson1984": {
+   "title": "Snelson et al. 1984: bull shark food in Florida coastal lagoons",
+   "url": "https://stars.library.ucf.edu/facultybib1980/349",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Indian River Lagoon, Florida, 1975-79"
+  },
+  "tinhan2021": {
+   "title": "TinHan & Wells 2021, Frontiers in Marine Science: young bull shark diet",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmars.2021.664316/full",
+   "read": "part",
+   "kind": "paper",
+   "where": "Texas bays, 2013-16"
+  },
+  "rider2021": {
+   "title": "Rider et al. 2021, Aquatic Ecology: tagged bull sharks",
+   "url": "https://consensus.app/papers/details/w:83654e9b-8685-405c-a2ee-1b82620eeb69/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Biscayne Bay, Florida"
+  },
+  "carlson2010": {
+   "title": "Carlson et al. 2010, Journal of Fish Biology: satellite-tagged bull sharks",
+   "url": "https://consensus.app/papers/details/w:17894f52-e789-4316-b272-df1d24a0b003/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "US Gulf and southeast"
+  },
+  "fleischer2026": {
+   "title": "Fleischer et al. 2026, Environmental Biology of Fishes: lemon shark diet",
+   "url": "https://link.springer.com/10.1007/s10641-026-01838-4",
+   "read": "part",
+   "kind": "paper",
+   "where": "Florida Gulf coast (50 of 67 sharks) and South Atlantic, 2011-18"
+  },
+  "flmnh_lemon_shark": {
+   "title": "Florida Museum: lemon shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/",
+   "read": "part",
+   "kind": "university",
+   "where": "Summary"
+  },
+  "kessel2014": {
+   "title": "Kessel et al. 2014, Marine Ecology Progress Series: adult lemon sharks",
+   "url": "https://consensus.app/papers/details/w:7693660f-348f-449d-9e57-187076f7d4c5/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Southeast Florida, 2007-11"
+  },
+  "aines2017": {
+   "title": "Aines et al. 2017, Environmental Biology of Fishes: tiger shark food",
+   "url": "https://dukespace.lib.duke.edu/server/api/core/bitstreams/9035a5da-24bb-4e32-b0b6-c9ee392fac91/content",
+   "read": "full",
+   "kind": "paper",
+   "where": "Louisiana to North Carolina, 2000-16"
+  },
+  "natanson_tiger": {
+   "title": "Natanson et al.: tiger shark tags, North Atlantic, 1963-2018",
+   "url": "https://consensus.app/papers/details/w:e4bb320f-5c70-45be-9c43-d45ab474d809/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "North Atlantic"
+  },
+  "flmnh_tiger_shark": {
+   "title": "Florida Museum: tiger shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/",
+   "read": "part",
+   "kind": "university",
+   "where": "Summary"
+  },
+  "hlavin2025": {
+   "title": "Hlavin et al. 2025, Ecology and Evolution: great hammerhead food from body chemistry",
+   "url": "https://consensus.app/papers/details/w:157bc840-89ee-4740-9270-5c60e00387ac/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Biscayne Bay, Florida"
+  },
+  "casselberry2024": {
+   "title": "Casselberry et al. 2024, Marine and Coastal Fisheries: hammerheads and tarpon",
+   "url": "https://consensus.app/papers/details/w:a2df4e1f-4390-4a07-a8b5-df81e5cb64f7/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Bahia Honda, Florida Keys"
+  },
+  "casselberry2025": {
+   "title": "Casselberry et al. 2025, Journal of Fish Biology: tagged great hammerheads",
+   "url": "https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Florida Keys and southeast US, 2019-22"
+  },
+  "doan2020": {
+   "title": "Doan & Kajiura 2020, Journal of Fish Biology: hammerheads chasing blacktips",
+   "url": "https://consensus.app/papers/details/w:73310d39-0ded-4bed-b9b8-09665b87724a/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Southeast Florida beaches"
+  },
+  "castro2000": {
+   "title": "Castro 2000, Environmental Biology of Fishes: nurse shark biology",
+   "url": "https://doi.org/10.1023%2FA%3A1007698017645",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "East Florida and Bahamas"
+  },
+  "flmnh_nurse": {
+   "title": "Florida Museum: nurse shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/",
+   "read": "part",
+   "kind": "university",
+   "where": "Summary"
+  },
+  "altobelli2020": {
+   "title": "Altobelli et al. 2020: tagged sharks on artificial reefs",
+   "url": "https://consensus.app/papers/details/w:e056c5eb-7790-40f4-961a-dde1a1e99f03/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Northern Gulf, 2012-19"
+  }
+ },
+ "prey_new": {
+  "small_drums": {
+   "name": "croakers, spot, whiting and other drums",
+   "group": "sand fish",
+   "bait": null,
+   "where": null,
+   "src": [
+    "alewijnse2020",
+    "saloman1984blue"
+   ],
+   "evidence": {
+    "src": "alewijnse2020",
+    "quote": "Of identified teleost species, Atlantic Croaker (Micropogonias undulatus) (28.43% IRI), and Gulf Menhaden (Brevoortia patronus) (2.31% IRI) were the most important."
+   },
+   "months": null
+  },
+  "sardine_herring_mix": {
+   "name": "herrings and sardines (kind not told)",
+   "group": "bait schools",
+   "bait": null,
+   "where": null,
+   "src": [
+    "saloman1984blue",
+    "bethea2004"
+   ],
+   "evidence": {
+    "src": "saloman1984blue",
+    "quote": "Table 2, all areas: Clupeidae 18.2% frequency, 23.0% volume"
+   },
+   "months": null,
+   "note": "Used only where the study names the family Clupeidae, not the fish. Covers existing ids spanish_sardine, thread_herring, scaled_sardine, menhaden; roll it up to those, do not map it by itself."
+  },
+  "small_jacks": {
+   "name": "small jacks, scads and bumpers",
+   "group": "bait schools",
+   "bait": null,
+   "where": null,
+   "src": [
+    "franks2003",
+    "saloman1984blue"
+   ],
+   "evidence": {
+    "src": "franks2003",
+    "quote": "Chloroscombrus chrysurus 16.9%N, 4.2%V, 10.3%F, 7.4%IRI"
+   },
+   "months": null,
+   "note": "Family Carangidae where the fish is not named. Overlaps round_scad and blue_runner."
+  },
+  "puffers": {
+   "name": "puffers, boxfish, triggerfish and filefish",
+   "group": "reef bait fish",
+   "bait": null,
+   "where": null,
+   "src": [
+    "williams1966"
+   ],
+   "evidence": {
+    "src": "williams1966",
+    "quote": "Tetraodontiform fishes, hemiramphids, and carangids were most commonly taken by the adults."
+   },
+   "months": null
+  },
+  "sea_catfish": {
+   "name": "hardhead and other sea catfish",
+   "group": "sand fish",
+   "bait": null,
+   "where": null,
+   "src": [
+    "meyer1996",
+    "snelson1984"
+   ],
+   "evidence": {
+    "src": "meyer1996",
+    "quote": "The hardhead catfish, Arius felis, and eels (Order Anguilliformes) were by far the predominant fishes in the diet."
+   },
+   "months": null
+  },
+  "rays": {
+   "name": "stingrays and other rays",
+   "group": "sand fish",
+   "bait": null,
+   "where": null,
+   "src": [
+    "snelson1984",
+    "hlavin2025"
+   ],
+   "evidence": {
+    "src": "snelson1984",
+    "quote": "Fetch tool summary of the abstract: juveniles mainly ate stingrays and marine catfishes"
+   },
+   "months": null
+  },
+  "small_sharks": {
+   "name": "small sharks",
+   "group": "other",
+   "bait": null,
+   "where": null,
+   "src": [
+    "fleischer2026"
+   ],
+   "evidence": {
+    "src": "fleischer2026",
+    "quote": "The next most common prey category was elasmobranchs (6.2%)."
+   },
+   "months": null
+  },
+  "other_fish": {
+   "name": "fish of many kinds",
+   "group": "other",
+   "bait": null,
+   "where": null,
+   "src": [
+    "aines2017"
+   ],
+   "evidence": {
+    "src": "aines2017",
+    "quote": "Table: teleosts 73.81 %IRI, all tiger sharks"
+   },
+   "months": null,
+   "note": "For studies that only say \"bony fish\". Not mappable."
+  },
+  "sea_snails": {
+   "name": "sea snails and whelks",
+   "group": "other",
+   "bait": null,
+   "where": null,
+   "src": [
+    "aines2017"
+   ],
+   "evidence": {
+    "src": "aines2017",
+    "quote": "Juvenile tiger sharks also demonstrated selective feeding by targeting gastropod feet over ingesting the entire animal."
+   },
+   "months": null
+  },
+  "sea_birds": {
+   "name": "birds",
+   "group": "other",
+   "bait": null,
+   "where": null,
+   "src": [
+    "aines2017"
+   ],
+   "evidence": {
+    "src": "aines2017",
+    "quote": "Table: birds 4.81 %IRI, all tiger sharks"
+   },
+   "months": null,
+   "note": "Never a bait."
+  },
+  "sea_turtles": {
+   "name": "sea turtles",
+   "group": "other",
+   "bait": null,
+   "where": null,
+   "src": [
+    "aines2017"
+   ],
+   "evidence": {
+    "src": "aines2017",
+    "quote": "Table, adults: reptiles 10.41 %IRI; green sea turtle 5.91 %IRI"
+   },
+   "months": null,
+   "note": "Protected. Never a bait."
+  }
+ },
+ "fish": {
+  "cobia": {
+   "eats": [
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "meyer1996"
+     ]
+    },
+    {
+     "prey": "sea_catfish",
+     "amount": "some",
+     "src": [
+      "meyer1996"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "some",
+     "src": [
+      "meyer1996"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "meyer1996"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "meyer1996"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "meyer1996"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "little",
+     "src": [
+      "meyer1996"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "little",
+     "src": [
+      "meyer1996"
+     ]
+    }
+   ],
+   "diet_basis": "287 stomachs with identifiable food (403 checked), hook and line, April-October, Mississippi to northwest Florida",
+   "diet": "Crabs first: swimming crabs were in about 7 of 10 stomachs. Bigger cobia eat more fish, mostly catfish and eels.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Mostly on or near the bottom. Off Texas, tagged fish were near the surface a lot in summer and less toward winter.",
+   "src": [
+    "meyer1996",
+    "perkinson2019",
+    "streich2026"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "meyer1996",
+      "quote": "Crustaceans were the primary food of cobia and, essentially, dominated the diet."
+     },
+     {
+      "src": "meyer1996",
+      "quote": "Portunid crabs 72.8% of stomachs, 60.7% by number; hardhead catfish 24.4% of stomachs; eels 18.1%; sicyoniid and penaeid shrimp 9.6% by number; cephalopods 13.2% of stomachs; round scad and pinfish each under 7%"
+     },
+     {
+      "src": "meyer1996",
+      "quote": "the importance of fish as prey increased with increasing size of cobia"
+     }
+    ],
+    "moves": {
+     "src": "perkinson2019",
+     "quote": "Cobia tagged at Cape Canaveral distributed widely throughout the entire southeastern coast of the United States."
+    },
+    "feeds": [
+     {
+      "src": "meyer1996",
+      "quote": "cobia fed primarily on or near the seafloor"
+     },
+     {
+      "src": "streich2026",
+      "quote": "Cobia displayed strong preferences for surface waters in summer and progressively reduced their time near the surface into winter."
+     }
+    ]
+   }
+  },
+  "spanish_mackerel": {
+   "eats": [
+    {
+     "prey": "spanish_sardine",
+     "amount": "main",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "some",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "thread_herring",
+     "amount": "some",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "saloman1983spm"
+     ]
+    }
+   ],
+   "diet_basis": "1,067 stomachs from east-central Florida and 2,779 from northwest Florida (6,933 in all, about 64% empty). Amounts follow the east-central Florida table",
+   "diet": "Small schooling fish: sardines and anchovies most, then scads. Small ones eat mainly anchovies.",
+   "moves": "moves",
+   "follows_food": "They winter on feeding grounds off south Florida and spend summer farther north, where they spawn and feed.",
+   "finds_its_rock": "Close to the beach and in the outer parts of bays, usually nearer shore than kingfish.",
+   "feeds": null,
+   "src": [
+    "saloman1983spm",
+    "godcharles1986"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "saloman1983spm",
+      "quote": "East-central Florida, % frequency / % volume: Sardinella aurita 3.2/20.4; Engraulidae 9.3/14.0; Decapterus punctatus 1.3/10.3; Opisthonema oglinum 0.6/6.6; squid 3.5/0.6; shrimp 0.3/0.1"
+     },
+     {
+      "src": "saloman1983spm",
+      "quote": "Small Spanish mackerel ate mainly anchovies."
+     }
+    ],
+    "moves": {
+     "src": "godcharles1986",
+     "quote": "They are highly migratory, exhibiting seasonal migrations to winter feeding grounds off south Florida and summer spawning/feeding grounds in the northern Gulf of Mexico and off the Atlantic coast of the Southeastern US."
+    },
+    "follows_food": {
+     "src": "godcharles1986",
+     "quote": "They are highly migratory, exhibiting seasonal migrations to winter feeding grounds off south Florida and summer spawning/feeding grounds in the northern Gulf of Mexico and off the Atlantic coast of the Southeastern US."
+    },
+    "finds_its_rock": {
+     "src": "godcharles1986",
+     "quote": "Both inhabit coastal waters, but Spanish mackerel are generally found closer to beaches and in outer estuarine waters."
+    }
+   }
+  },
+  "bluefish": {
+   "eats": [
+    {
+     "prey": "small_drums",
+     "amount": "main",
+     "src": [
+      "saloman1984blue"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "saloman1984blue"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "saloman1984blue"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "some",
+     "src": [
+      "saloman1984blue"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "some",
+     "src": [
+      "saloman1984blue"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "little",
+     "src": [
+      "saloman1984blue",
+      "stormer2018"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "saloman1984blue"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "saloman1984blue"
+     ]
+    }
+   ],
+   "diet_basis": "1,547 stomachs with food (4,841 checked, 68% empty), Carolinas to Louisiana; 260 with food from southeast Florida",
+   "diet": "Croaker-type fish and herrings, then jacks and mullet. In southeast Florida in spring, mullet was over half of the food. Young ones wintering off northern Florida eat mainly striped anchovy.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Fish over about 18 inches spend winter offshore. In a Virginia river, more were at an oyster reef than away from it.",
+   "feeds": null,
+   "src": [
+    "saloman1984blue",
+    "stormer2018",
+    "shepherd2006",
+    "harding2001"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "saloman1984blue",
+      "quote": "All areas, % frequency / % volume: Sciaenidae 11.6/27.6; Clupeidae 18.2/23.0; Carangidae 5.9/14.7; Mugilidae 2.1/11.1; Sparidae 3.4/9.4; Engraulidae volume 1.8; mollusks 4/1.7; shrimp 1.1/0.3. Southeast Florida spring: Mugilidae 57.3% of volume"
+     },
+     {
+      "src": "saloman1984blue",
+      "quote": "A preference for schooling coastal prey fishes is evident."
+     },
+     {
+      "src": "stormer2018",
+      "quote": "striped anchovy (Anchoa hepsetus) was the primary prey"
+     }
+    ],
+    "moves": {
+     "src": "shepherd2006",
+     "quote": "Tag returns indicated seasonal migrations of fish between the Middle Atlantic Bight and Florida."
+    },
+    "finds_its_rock": [
+     {
+      "src": "shepherd2006",
+      "quote": "larger fish (>45 cm) spend winters in offshore areas"
+     },
+     {
+      "src": "harding2001",
+      "quote": "Bluefish from all sites were predominantly piscivorous and were more abundant at reef sites than non-reef sites."
+     }
+    ]
+   }
+  },
+  "little_tunny": {
+   "eats": [
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "some",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "src": [
+      "manooch1985"
+     ]
+    }
+   ],
+   "diet_basis": "1,212 stomachs with food (2,134 checked), southeast US and Gulf, 1980-81. The abstract gives the order, not the numbers",
+   "diet": "Sardines and anchovies most, then scads and squid.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Coastal water with fast current, near shoals.",
+   "feeds": "By day, in a study off Colombia.",
+   "src": [
+    "manooch1985",
+    "iccat_lta"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "manooch1985",
+      "quote": "In decreasing order of importance clupeids, engraulids, unidentifiable fish, carangids, squid, stomatopods, penaeids, diogenids, stromateids, and synodontids were the most important foods in the diet, based on the index of relative importance (IRI)."
+     },
+     {
+      "src": "manooch1985",
+      "quote": "Little tunny feed primarily in coastal waters on fishes, such as sardines, scads, and anchovies, and invertebrates."
+     }
+    ],
+    "finds_its_rock": {
+     "src": "iccat_lta",
+     "quote": "usually found in coastal waters with swift currents, near shoals"
+    },
+    "feeds": {
+     "src": "iccat_lta",
+     "quote": "had a daylight feed behaviour"
+    }
+   }
+  },
+  "crevalle_jack": {
+   "eats": [
+    {
+     "prey": "scaled_sardine",
+     "amount": "main",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "main",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "pinfish",
+     "amount": "main",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "spanish_sardine",
+     "amount": "some",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "some",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "some",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "saloman1984crev"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "little",
+     "src": [
+      "saloman1984crev"
+     ]
+    }
+   ],
+   "diet_basis": "3,643 stomachs (about 40% empty): 361 from east-central, 194 from south and 2,860 from northwest Florida, 1980-81. East-central fish were under 20 inches",
+   "diet": "Fish first, and it changes by area: pilchards on the east coast, pinfish and ballyhoo-type fish in south Florida, pogies and pinfish in the Panhandle. Shrimp and crabs come next.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Hunts by day.",
+   "src": [
+    "saloman1984crev",
+    "flmnh_crevalle"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "saloman1984crev",
+      "quote": "% frequency / % volume. East-central: Harengula jaguana 15.1/14.4; Anchoa 13.6/5.0; crabs 3.0/3.8. South: Lagodon rhomboides 12.6/32.5; Hemiramphus 10.7/10.3; Sardinella aurita 5.8/9.3; shrimp 12.6/6.4. Northwest: Brevoortia patronus 11.8/27.3; Lagodon 14.4/14.2; Carangidae 12.5/27.4; crabs 9.1/2.7"
+     },
+     {
+      "src": "saloman1984crev",
+      "quote": "The major food of C. hippos was fish."
+     }
+    ],
+    "feeds": {
+     "src": "flmnh_crevalle",
+     "quote": "The crevalle jack is a diurnal predator."
+    }
+   }
+  },
+  "tripletail": {
+   "eats": [
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "franks2003"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "main",
+     "src": [
+      "franks2003"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "franks2003"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "franks2003"
+     ]
+    }
+   ],
+   "diet_basis": "136 stomachs with food (178 checked), 7 to 31 inches, Mississippi, April-September 1995-97. No Florida stomach study found",
+   "diet": "Shrimp and small fish such as pogies and bumpers, plus blue crabs. It eats what drifts by.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Things that float or stand up in open water: channel markers, wrecks, drifting debris and Sargassum.",
+   "feeds": "In a Georgia sound every tagged fish rode the tide, up on the flood and back on the ebb. They suck in prey, perhaps while drifting like debris.",
+   "src": [
+    "franks2003",
+    "streich2013"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "franks2003",
+      "quote": "%N / %V / %F / %IRI: Farfantepenaeus aztecus 5.9/16.7/20.6/15.8; Brevoortia patronus 5.7/25.3/11.8/12.4; Chloroscombrus chrysurus 16.9/4.2/10.3/7.4; Callinectes sapidus 8.9/5.6/9.6/4.7; fish remains 18.4/10.1/41.9/40.6"
+     },
+     {
+      "src": "franks2003",
+      "quote": "Brevoortia patronus was the most important identifiable fish consumed (12.4%IRI)"
+     },
+     {
+      "src": "franks2003",
+      "quote": "The variety of prey in the diet suggested that tripletail fed opportunistically."
+     }
+    ],
+    "moves": {
+     "src": "streich2013",
+     "quote": "Atlantic Tripletails were detected in the estuary during March–November at sustained water temperatures above 21°C; tagged fish were not detected by the stationary array during any other period."
+    },
+    "finds_its_rock": {
+     "src": "franks2003",
+     "quote": "Tripletail often associate with channel markers, wrecks, flotsam, and Sargassum algae"
+    },
+    "feeds": [
+     {
+      "src": "streich2013",
+      "quote": "100% of the tagged fish moved upstream with flood tides and returned to the sound with the ebbing tide on a daily basis"
+     },
+     {
+      "src": "franks2003",
+      "quote": "Fetch tool paraphrase: captive fish were seen suction-feeding; authors suggest it is used while drifting as camouflaged predators"
+     }
+    ]
+   }
+  },
+  "great_barracuda": {
+   "eats": [
+    {
+     "prey": "puffers",
+     "amount": "main",
+     "src": [
+      "williams1966"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "main",
+     "src": [
+      "williams1966"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "main",
+     "src": [
+      "williams1966",
+      "hansen2015"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "some",
+     "src": [
+      "hansen2015"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "hansen2015"
+     ]
+    },
+    {
+     "prey": "small_reef_fish",
+     "amount": "little",
+     "src": [
+      "hansen2015"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "little",
+     "src": [
+      "hansen2015"
+     ]
+    },
+    {
+     "prey": "octopus",
+     "amount": "little",
+     "src": [
+      "randall1967"
+     ]
+    }
+   ],
+   "diet_basis": "Grown fish off Miami and Bimini (1966 study; the abstract gives the order, no stomach count), plus 39 adult stomachs with food off southeast Florida, only 14 with fish that could be named, and 58 in the West Indies",
+   "diet": "Almost all fish: puffers and their kin, ballyhoo-type fish and jacks most often. A newer, small sample also turned up herrings and flyingfish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Grown ones live by offshore reefs and structure.",
+   "feeds": null,
+   "src": [
+    "williams1966",
+    "hansen2015",
+    "randall1967",
+    "otoole2011",
+    "hansen2015abs"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "williams1966",
+      "quote": "Tetraodontiform fishes, hemiramphids, and carangids were most commonly taken by the adults."
+     },
+     {
+      "src": "hansen2015",
+      "quote": "Offshore fish, %IRI / %W: unidentified teleosts 83.0 %IRI; Clupeidae 9.6/17.3; Carangidae 2.4/14.1; Exocoetidae 2.3/15.7; Holocentridae 0.6/8.0; Scaridae 0.5/6.9; Mugilidae 0.4/4.0"
+     },
+     {
+      "src": "hansen2015",
+      "quote": "Of the 68 specimens caught offshore, 39 (57.3%) had prey items in the stomach"
+     },
+     {
+      "src": "randall1967",
+      "quote": "104 specimens, 46 empty: fishes 95.5%, octopuses 2.6%, scyllarid lobster larvae 1.9% of volume"
+     }
+    ],
+    "moves": {
+     "src": "otoole2011",
+     "quote": "Most tagged barracuda were transient and would often disappear from the array for months at a time"
+    },
+    "finds_its_rock": {
+     "src": "hansen2015abs",
+     "quote": "juveniles inhabiting mangrove and seagrass habitats, while adults live near offshore reefs and associated structure"
+    }
+   }
+  },
+  "african_pompano": {
+   "eats": [
+    {
+     "prey": "squid",
+     "amount": "main",
+     "src": [
+      "moran2025"
+     ]
+    },
+    {
+     "prey": "octopus",
+     "amount": "some",
+     "src": [
+      "moran2025"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "src": [
+      "moran2025"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "little",
+     "src": [
+      "moran2025"
+     ]
+    }
+   ],
+   "diet_basis": "26 stomachs with food (51 checked), fish of about 28 inches and up, 30-60 miles off Georgia and South Carolina, May-October 2024",
+   "diet": "Squid by far, plus some octopus and a few fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Tall structure offshore: wrecks, big drop-offs, reefs and towers.",
+   "feeds": null,
+   "src": [
+    "moran2025",
+    "moran2025abs"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "moran2025abs",
+      "quote": "Diet analysis revealed a strong preference for cephalopods, particularly squid, which comprised over 80% of prey items."
+     },
+     {
+      "src": "moran2025",
+      "quote": "Squid about 64 %IRI; only identifiable fish was a snakefish (Trachinocephalus myops); fish in under 20% of stomachs; barnacles and coral fragments present; octopus share garbled in the copy read"
+     }
+    ],
+    "moves": {
+     "src": "moran2025abs",
+     "quote": "These findings support the hypothesis that A. ciliaris in the southeastern U.S. are migratory, arriving from Florida waters to spawn and feed during summer mo[nths]"
+    },
+    "finds_its_rock": {
+     "src": "moran2025",
+     "quote": "Fetch tool paraphrase: taken at high-relief sites such as shipwrecks, large drop-offs, reefs, and towers"
+    }
+   }
+  },
+  "blacktip_shark": {
+   "eats": [
+    {
+     "prey": "small_drums",
+     "amount": "main",
+     "src": [
+      "alewijnse2020",
+      "bethea2004"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "some",
+     "src": [
+      "matich2020"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "some",
+     "src": [
+      "bethea2004"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "some",
+     "src": [
+      "alewijnse2020"
+     ]
+    },
+    {
+     "prey": "sea_catfish",
+     "amount": "little",
+     "src": [
+      "alewijnse2020",
+      "matich2020"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "alewijnse2020"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "alewijnse2020"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "alewijnse2020"
+     ]
+    }
+   ],
+   "diet_basis": "90 stomachs from the northwest Gulf, plus Texas bays and young sharks in Apalachicola Bay. No stomach study of grown blacktips from east Florida was found",
+   "diet": "Nearly all fish: croakers most, then mullet and herrings such as pogies. Grown ones also take catfish.",
+   "moves": "moves",
+   "follows_food": "Their trip along the East Coast lines up in time and place with bait schools that gather to spawn. That is a match, not proof.",
+   "finds_its_rock": "Very close to the beach off southeast Florida in winter, in big numbers only when the water is under 77°F.",
+   "feeds": "They also take fish thrown back by shrimp boats.",
+   "src": [
+    "alewijnse2020",
+    "bethea2004",
+    "matich2020",
+    "bowers2025",
+    "kajiura2016"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "alewijnse2020",
+      "quote": "Of identified teleost species, Atlantic Croaker (Micropogonias undulatus) (28.43% IRI), and Gulf Menhaden (Brevoortia patronus) (2.31% IRI) were the most important."
+     },
+     {
+      "src": "alewijnse2020",
+      "quote": "adult diets had greater proportions of Sciaenidae, Ariidae and cephalopods"
+     },
+     {
+      "src": "matich2020",
+      "quote": "Clupeids comprised <2% of diets, while striped mullet (Mugil cephalus) and red drum (Sciaenops ocellatus) comprised >70% of identifiable prey."
+     },
+     {
+      "src": "bethea2004",
+      "quote": "Young-of-the-year blacktip sharks were found to feed mainly on sciaenids, whereas juveniles fed on clupeids."
+     }
+    ],
+    "moves": {
+     "src": "bowers2025",
+     "quote": "several individuals migrated from Palm Beach County, FL, in the winter to as far north as Long Island, NY, in the summer"
+    },
+    "follows_food": {
+     "src": "kajiura2016",
+     "quote": "The shark migration along the United States eastern seaboard corresponds spatially and temporally with the spawning aggregations of various baitfish species."
+    },
+    "finds_its_rock": {
+     "src": "kajiura2016",
+     "quote": "large numbers of sharks were found only when water temperatures were less than 25 °C"
+    },
+    "feeds": {
+     "src": "alewijnse2020",
+     "quote": "Suspected shrimp fishery discards were found in 11% of stomachs"
+    }
+   }
+  },
+  "spinner_shark": {
+   "eats": [
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "bethea2004"
+     ]
+    }
+   ],
+   "diet_basis": "Young sharks only, Apalachicola Bay. The abstract gives no stomach count. No study of grown spinner sharks was found",
+   "diet": "Young ones eat mainly herrings, the family of pogies and sardines. No stomach study of grown ones was found.",
+   "moves": "moves",
+   "follows_food": "It comes inshore in spring and summer to feed and have its pups.",
+   "finds_its_rock": null,
+   "feeds": "Swims fast up through a school of fish while spinning, snapping as they scatter, and often leaps clear of the water.",
+   "src": [
+    "bethea2004",
+    "flmnh_spinner_shark"
+   ],
+   "evidence": {
+    "eats": {
+     "src": "bethea2004",
+     "quote": "The primary prey of young-of-the-year and juvenile finetooth and spinner sharks was clupeids."
+    },
+    "moves": {
+     "src": "flmnh_spinner_shark",
+     "quote": "considered a highly migratory species off the Florida and Louisiana coasts"
+    },
+    "follows_food": {
+     "src": "flmnh_spinner_shark",
+     "quote": "inshore during spring and summer months to reproduce and feed"
+    },
+    "feeds": {
+     "src": "flmnh_spinner_shark",
+     "quote": "It has an unusual method of feeding, swimming rapidly through schools, while spinning around the axis of its body."
+    }
+   }
+  },
+  "atlantic_sharpnose_shark": {
+   "eats": [
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "ncei0164343",
+      "bethea2006"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "some",
+     "src": [
+      "ncei0164343",
+      "bethea2006"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "some",
+     "src": [
+      "ncei0164343"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "ncei0164343"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "ncei0164343"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "src": [
+      "ncei0164343"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "ncei0164343"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "little",
+     "src": [
+      "ncei0164343"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "little",
+     "src": [
+      "ncei0164343"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "little",
+     "src": [
+      "ncei0164343"
+     ]
+    }
+   ],
+   "diet_basis": "300 stomachs with food (389 sharks) from east Florida, mostly 27-28.5 N, nearly all May-September 2001-05",
+   "diet": "Mostly fish: 7 of 10 stomachs held some, and herrings were the most common kind that could be named. Crabs, shrimp and squid come next. In the Panhandle, grown ones ate mostly croaker-type fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Off Cape Canaveral they liked deeper water than the other small sharks tagged there, and did not stay long at any one spot.",
+   "feeds": null,
+   "src": [
+    "ncei0164343",
+    "bethea2006",
+    "ahr2025",
+    "reyier_small"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "ncei0164343",
+      "quote": "Own count of 300 stomachs with food, % of stomachs / % of weight: any fish 69.7/80.7; herring family 9.0/10.7; croaker family 3.3/6.1; crabs 12.7/2.9; shrimp 11.7/1.7; cephalopods 7.3/4.7; mantis shrimp 5.3/0.6; clams and snails 5.7/1.2; worms 3.7/2.7; eels, flounders and lizardfish 3.3/4.4; anchovies 1.3/1.4. Script: /home/user/bait/scripts/coastal_sharpnose.py"
+     },
+     {
+      "src": "bethea2006",
+      "quote": "mature sharks (n = 105 examined, 67 non-empty stomachs) on sciaenids (71.4 %IRIPC)"
+     }
+    ],
+    "moves": {
+     "src": "ahr2025",
+     "quote": "sharpnose sharks dispersed widely in winter but commonly migrated south into east Florida by summer"
+    },
+    "finds_its_rock": [
+     {
+      "src": "reyier_small",
+      "quote": "finetooth sharks were strongly shore-associated and sharpnose preferred proportionally deeper waters"
+     },
+     {
+      "src": "reyier_small",
+      "quote": "All species exhibited low site fidelity when at Cape Canaveral"
+     }
+    ]
+   }
+  },
+  "bull_shark": {
+   "eats": [
+    {
+     "prey": "rays",
+     "amount": "main",
+     "src": [
+      "snelson1984",
+      "tinhan2021"
+     ]
+    },
+    {
+     "prey": "sea_catfish",
+     "amount": "main",
+     "src": [
+      "snelson1984",
+      "tinhan2021"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "main",
+     "src": [
+      "tinhan2021"
+     ]
+    },
+    {
+     "prey": "small_drums",
+     "amount": "some",
+     "src": [
+      "tinhan2021"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "some",
+     "src": [
+      "tinhan2021"
+     ]
+    }
+   ],
+   "diet_basis": "Young sharks only: Indian River Lagoon (stomach count not given in the abstract) and 171 stomachs with food from Texas bays. No stomach study of grown bull sharks was found",
+   "diet": "Young ones in the Indian River Lagoon ate mostly stingrays and catfish. In Texas bays it was mullet, croaker-type fish and catfish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Shallow coast and bays, mostly in under about 65 ft.",
+   "feeds": null,
+   "src": [
+    "snelson1984",
+    "tinhan2021",
+    "rider2021",
+    "carlson2010"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "snelson1984",
+      "quote": "Fetch tool summary of the abstract: juvenile bull sharks in the lagoon system fed primarily on stingrays and marine catfishes"
+     },
+     {
+      "src": "tinhan2021",
+      "quote": "Table 2, small / large young sharks, %IRI: mullet 32.5/23.7; drums 25.0/35.1; catfish 14.2/19.0; herrings 16.5/8.2; rays 1.7/10.8"
+     }
+    ],
+    "moves": {
+     "src": "rider2021",
+     "quote": "During summer months when residencies of C. leucas declined in Biscayne Bay, their residencies increased in other regions (e.g., Florida Gulf Coast), demonstrative of seasonal migrations."
+    },
+    "finds_its_rock": {
+     "src": "carlson2010",
+     "quote": "C. leucas spent the majority of their time in waters <20 m"
+    }
+   }
+  },
+  "lemon_shark": {
+   "eats": [
+    {
+     "prey": "octopus",
+     "amount": "main",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "small_sharks",
+     "amount": "some",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "small_reef_fish",
+     "amount": "little",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "tomtate",
+     "amount": "little",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "rays",
+     "amount": "little",
+     "src": [
+      "fleischer2026"
+     ]
+    }
+   ],
+   "diet_basis": "53 stomachs with food (67 checked), sharks about 6 to 9 ft, 50 of the 67 from the Florida Gulf coast, 2011-18",
+   "diet": "Fish of many kinds and a lot of octopus, with jacks and snappers among the fish. Small sharks and rays too.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Reefs, mangroves, bays and river mouths, out to about 300 ft.",
+   "feeds": "On the bottom and up in the water about equally.",
+   "src": [
+    "fleischer2026",
+    "kessel2014",
+    "flmnh_lemon_shark"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "fleischer2026",
+      "quote": "Of these two categories, family Octopodidae had the highest %IRI (48.0%) followed by families Carangidae (jacks) (3.8%) and Lutjanidae (snappers) (1.9%)."
+     },
+     {
+      "src": "fleischer2026",
+      "quote": "The next most common prey category was elasmobranchs (6.2%)."
+     },
+     {
+      "src": "fleischer2026",
+      "quote": "Fetch tool paraphrase: common teleosts named include crevalle jack, white grunt and red snapper; elasmobranchs include Atlantic sharpnose shark and Rajidae"
+     }
+    ],
+    "moves": {
+     "src": "kessel2014",
+     "quote": "Lemon sharks are distributed across a wide geographical area in the summer months and migrate south concentrating off southeast Florida in the winter, with this pattern repeated each year."
+    },
+    "finds_its_rock": {
+     "src": "flmnh_lemon_shark",
+     "quote": "around coral reefs, mangroves, enclosed bays, sounds and river mouths."
+    },
+    "feeds": {
+     "src": "fleischer2026",
+     "quote": "Fetch tool paraphrase: prey from the bottom and the water column were about evenly split"
+    }
+   }
+  },
+  "tiger_shark": {
+   "eats": [
+    {
+     "prey": "other_fish",
+     "amount": "main",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "sea_snails",
+     "amount": "some",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "sea_turtles",
+     "amount": "some",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "sea_birds",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "small_sharks",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    }
+   ],
+   "diet_basis": "162 stomachs with food (169 checked), Louisiana to North Carolina, 2000-16. Nearly all young sharks: only 5 were adults",
+   "diet": "Fish most of all. Small ones also eat sea snails; big ones add turtles. Birds, squid and sharks turn up too.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Mainly at night.",
+   "src": [
+    "aines2017",
+    "natanson_tiger",
+    "flmnh_tiger_shark"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "aines2017",
+      "quote": "All sharks, %IRI: teleosts 73.81; molluscs 13.33; birds 4.81; reptiles 1.85; elasmobranchs 1.68; arthropods 1.59. Adults (n=5): teleosts 66.96; reptiles 10.41; cephalopods 9.82"
+     },
+     {
+      "src": "aines2017",
+      "quote": "Molluscs were the most common prey in smaller sharks, while teleosts and reptiles became more important in the diet of larger sharks."
+     }
+    ],
+    "moves": {
+     "src": "natanson_tiger",
+     "quote": "Seasonal north–south movements were observed in all life stages"
+    },
+    "feeds": {
+     "src": "flmnh_tiger_shark",
+     "quote": "Tiger sharks are solitary hunters that feed primarily at night"
+    }
+   }
+  },
+  "great_hammerhead": {
+   "eats": [
+    {
+     "prey": "rays",
+     "amount": "main",
+     "src": [
+      "hlavin2025"
+     ]
+    },
+    {
+     "prey": "other_fish",
+     "amount": "main",
+     "src": [
+      "hlavin2025"
+     ]
+    },
+    {
+     "prey": "small_sharks",
+     "amount": "some",
+     "src": [
+      "hlavin2025",
+      "doan2020"
+     ]
+    }
+   ],
+   "diet_basis": "Body chemistry of sharks in and near Biscayne Bay, not stomachs. No Florida stomach study was found, so the kinds of fish are unknown",
+   "diet": "Young ones in Biscayne Bay eat mostly rays. Bigger ones switch mainly to fish along the coast, and some also eat sharks.",
+   "moves": "moves",
+   "follows_food": "In the Keys their main areas often match places where reef fish gather to spawn. During tarpon season at Bahia Honda they shift to where the tarpon are.",
+   "finds_its_rock": "Of those that stay in the Keys all year: inshore channels in spring and summer, then artificial reefs and the reef line from summer through winter.",
+   "feeds": "At Bahia Honda, hooked tarpon were most at risk on the outgoing current and in the first 5 to 12 minutes of the fight.",
+   "src": [
+    "hlavin2025",
+    "doan2020",
+    "casselberry2025",
+    "casselberry2024"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "hlavin2025",
+      "quote": "Bayesian models suggested dependence on bay batoids supplemented by bay teleosts during nursery association, before transitioning to a coastal teleost-dominated diet."
+     },
+     {
+      "src": "hlavin2025",
+      "quote": "with some also incorporating coastal shark prey alongside teleosts and others continuing to primarily exploit bay prey groups"
+     },
+     {
+      "src": "doan2020",
+      "quote": "shows adult blacktips fleeing to the shallow water adjacent to the beach when confronted with or chased by a predatory great hammerhead shark"
+     }
+    ],
+    "moves": {
+     "src": "casselberry2025",
+     "quote": "Great hammerheads exhibited partial migration"
+    },
+    "follows_food": [
+     {
+      "src": "casselberry2025",
+      "quote": "These shifts may be driven by prey availability, as core use areas often corresponded to known locations of seasonal spawning aggregations for reef fish."
+     },
+     {
+      "src": "casselberry2024",
+      "quote": "During the spawning season, Great Hammerheads shifted their space use in Bahia Honda to overlap with Tarpon core use areas."
+     }
+    ],
+    "finds_its_rock": {
+     "src": "casselberry2025",
+     "quote": "Great hammerheads that remained in the Florida Keys shifted their habitat use seasonally from inshore channels (spring and summer) to offshore artificial reefs and the natural reef tract (summer through winter)."
+    },
+    "feeds": {
+     "src": "casselberry2024",
+     "quote": "depredation risk was highest in the first 5–12 min of the fight and on the outgoing current"
+    }
+   }
+  },
+  "nurse_shark": {
+   "eats": [
+    {
+     "prey": "tomtate",
+     "amount": "main",
+     "src": [
+      "castro2000"
+     ]
+    },
+    {
+     "prey": "other_fish",
+     "amount": "some",
+     "src": [
+      "castro2000",
+      "randall1967"
+     ]
+    },
+    {
+     "prey": "octopus",
+     "amount": "some",
+     "src": [
+      "randall1967"
+     ]
+    }
+   ],
+   "diet_basis": "Castro 2000, east Florida and Bahamas (abstract, no stomach count), plus only 9 stomachs with food from the West Indies",
+   "diet": "Small fish, mostly grunts, plus some octopus or squid. It sucks them in.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Caves and rock crevices in shallow water, or sandy bottom, where it rests by day.",
+   "feeds": "At night, near the bottom.",
+   "src": [
+    "castro2000",
+    "randall1967",
+    "altobelli2020",
+    "flmnh_nurse"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "castro2000",
+      "quote": "The nurse shark is an opportunistic predator that consumes a wide range of small fishes, primarily grunts (Haemulidae)."
+     },
+     {
+      "src": "randall1967",
+      "quote": "24 specimens, 15 empty: fishes 89.0%, cephalopods 11.0% of volume (kind of cephalopod not told)"
+     }
+    ],
+    "moves": [
+     {
+      "src": "altobelli2020",
+      "quote": "One Sandbar Shark and one Nurse Shark had long-term preferences (>3 years) for specific sites."
+     },
+     {
+      "src": "altobelli2020",
+      "quote": "Counter-evidence: two Bull Sharks and two Nurse Sharks made winter migrations to the southern end of Florida (Florida Keys)"
+     }
+    ],
+    "finds_its_rock": {
+     "src": "flmnh_nurse",
+     "quote": "The nurse shark rests on sandy bottoms or in shallow-water caves and rock crevices during the day."
+    },
+    "feeds": {
+     "src": "flmnh_nurse",
+     "quote": "Nurse sharks are active during the night, often swimming near the bottom or clambering across the sea floor."
+    }
+   }
+  }
+ },
+ "gaps": {
+  "cero": "Entry left out: no stomach study could be opened. Randall 1967 has the numbers but the readable copy is cut off before cero. The ICCAT manual only says it eats anchovies, herrings and silversides, plus squid and shrimp; the Florida Museum adds squid and shrimp.",
+  "banded_rudderfish": "Entry left out: the only numbers found are 2 fish of 7 inches north of Cape Hatteras (97% fish, 3% shrimp by weight; NOAA NMFS-NE-155). FWC says small fish and shrimp. Habitat is sourced (Bacheler et al. 2022 video, abstract): the most inshore of the amberjacks, in tight groups, most common at middle relief and where there is less hard bottom.",
+  "cobia": "follows_food and finds_its_rock not sourced from a study (captains say rays, wrecks and buoys). No Atlantic Florida stomachs. The mantis shrimp share is a garbled scan (69%, probably 6.9%). The shrimp figure mixes penaeid and rock shrimp.",
+  "spanish_mackerel": "feeds not sourced. Most stomachs were empty (64%).",
+  "bluefish": "follows_food and feeds not sourced. Tables name families, not fish: Sparidae is entered as pinfish, which is an inference. The Appendix with species by area is unreadable in the scan.",
+  "little_tunny": "moves and follows_food: null. ICCAT says \"The migratory patterns of this species are still not fully known.\" Percentages are in the paper, which could not be opened. Which herrings is not told.",
+  "crevalle_jack": "moves, follows_food and finds_its_rock not sourced. East-central stomachs were mostly from fish 8 to 12 inches; big jacks there are not covered. Jefferson 2022 (Gulf) not opened in full.",
+  "tripletail": "follows_food not sourced. No Florida stomachs.",
+  "great_barracuda": "follows_food and feeds not sourced. The two south Florida studies disagree: puffers and ballyhoo-type fish led in 1966, herrings in 2015, when only 14 stomachs could be named to family. The Exocoetidae in the table may include halfbeaks (ballyhoo).",
+  "african_pompano": "follows_food and feeds not sourced. No Florida stomachs. Octopus share unreadable, \"some\" is a judgement.",
+  "blacktip_shark": "No grown fish from east Florida. \"follows\" was not used for moves because the bait match is only a correlation.",
+  "spinner_shark": "finds_its_rock not sourced. Grown sharks: no diet study found. follows_food rests on a museum summary.",
+  "atlantic_sharpnose_shark": "follows_food and feeds not sourced. No winter stomachs to speak of (10 in January). \"Cephalopods\" entered as squid, kind not told. Most fish were too digested to name. 6 of 300 stomachs held loggerhead turtles.",
+  "bull_shark": "follows_food and feeds not sourced. Diet is young sharks only. Tables 1 and 2 in the Texas paper disagree on catfish and rays.",
+  "lemon_shark": "follows_food not sourced. Sharks and rays are one figure (6.2%); the split into some and little is a judgement.",
+  "tiger_shark": "follows_food and finds_its_rock not sourced here. Kinds of fish are not told in what was read. Only 5 adults.",
+  "great_hammerhead": "No stomach study found. Chemistry gives groups, not fish. feeds covers hooked tarpon only.",
+  "nurse_shark": "follows_food not sourced. \"stays\" is weak: one shark kept a site over 3 years, but two others travelled over 900 km. Cephalopods entered as octopus, kind not told."
+ }
+}

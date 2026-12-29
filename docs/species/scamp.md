@@ -17,11 +17,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 130-280 ft, found in 40-620 ft; NE best in 160-330 ft, found in 50-620 ft; ECF best in 160-330 ft, found in 50-620 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Tip, Jul. PAN: July scamp off Pensacola: scattered limestone in 200 to 220 ft. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
+- Tip, Dec-Feb. PAN: Winter scamp come shallow: 75 to 90 ft on a small jig. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+- Tip, May. PAN: Scamp from about 170 ft out; red grouper around 100 ft or less. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
+- Tip, Mar-Apr. PAN: Spring grouper: keep the bait 5 to 6 ft or less off the bottom. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 
 ### Water temperature
 
 - Grown fish are recorded in bottom water of about 57-82°F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
+- NE, ECF: Females about to spawn were caught in bottom water of about 70°F on average (61-81°F), at about 170 ft on average. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 - The app: surface water best at 60.8-86 °F, found at 53.6-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -56,29 +61,35 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- May-Jul. PAN: Off Pensacola they start around 170 ft. In July, scattered limestone in 200-220 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
+- Dec-Feb. PAN: In winter some come in to 75-90 ft off Panama City. A small soft plastic on a 1/2-3/4 oz jig takes them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait), Drift rig with a weak link to the lead (Capt. Mike Genoun), Slow-pitch jig rig (Capt. Mike Genoun). Rods: Heavy bottom conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, KEYS, SW: Drift rig: sliding swivel with a 20-30 lb weak link to the lead. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Bait and lures
 
-- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
-- Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
-- Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- KEYS: Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- Tip, Jun-Jul. SW: 160-200 ft: wind hard for the first 10 seconds. ([Capt. Chris Seager](https://www.youtube.com/watch?v=DmAkLSRvF6g) C)
+- Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: A computer model puts peak spawning near the new moon, on tall ridges at 157-167 ft in 67-71°F bottom water (South Carolina). ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
+- NE, ECF: Spawning is likely in late afternoon and evening, with more fish spawning around the new and full moons, late February to mid-July. ([Harris 2002](https://consensus.app/papers/details/w:5c77b3d0-0e66-4909-9652-6f76b3d09d5c/) A)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SW, BIGBEND, PAN: Go deeper: Gulf camera surveys found longer scamp in deeper water. How strongly varied by survey. ([Coffill 2026](https://consensus.app/papers/details/w:1ffe9166-98f7-490a-af24-3a6569a89b37/) A)
 
 ### Letting it go
 
@@ -172,7 +183,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | shelf_break weight 0.1 |
 | Spawning | Mar, Apr, May, Jun |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait), Drift rig with a weak link to the lead (Capt. Mike Genoun), Slow-pitch jig rig (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -227,6 +238,8 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE + ECF best 130-280 -> 160-330 ft (takes over the scamp part of PR 22). Why: most SERFS and MARMAP trap catches off NE and east-central Florida came from past 140 ft, with a few at 70-85 ft; Bacheler 2016 agrees it is a deeper fish.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.65 -> 0.73. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.65 -> 0.60 (worse).
+- 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
+- 2026-12-29 [#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197) **(PR open, not live yet)**: The card shows the Atlantic federal limit of 1 a person (with yellowmouth grouper) since July 6, 2026, NOAA bulletin FB26-031. FWC's page still said 3.
 
 ## Where the data lives
 

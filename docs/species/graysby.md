@@ -9,12 +9,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Coral heads with holes. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- KEYS: By day on Keys patch reefs they spend most time at the tallest coral rock, likely because of the holes in it. ([Harborne 2022](https://consensus.app/papers/details/w:549fad03-69e3-470e-be01-e92a14b6b045/) A)
+- Coral heads with holes. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Hides in holes in coral heads and ledges; spots on or right next to mapped reef score higher. ([FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
 
 ### Depth
 
-- The app: best in 20-100 ft, found in 5-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
+- The app: best in 20-100 ft, found in 5-300 ft; KEYS best in 60-110 ft, found in 5-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
 
 ### Water temperature
 
@@ -28,7 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Nov. KEYS: Deeper reef: survey divers saw them on 78% of dives past 60 ft and 21% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Reefs of 20-80 ft: survey divers saw them on 35-44% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Still missing:** SE Dec-Apr; KEYS Dec-Apr.
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW all year.
 
 ### Spawning
 
@@ -38,12 +39,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Small reef fish, about two thirds of the diet. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
-- Small reef fish. They hunt at night. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [FishBase](https://fishbase.se/summary/12) C)
+- Small reef fish, about two thirds of the diet. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
+- Small reef fish. They hunt at night. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; [FishBase](https://fishbase.se/summary/12) C)
 
 ### Stays put or follows
 
-- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 
 ## What to look for
 
@@ -55,7 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
@@ -71,7 +72,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Bigger ones sit on taller reef with fewer soft corals (Florida Keys). ([Sluka 2001](https://consensus.app/papers/details/w:7444588a-eb36-462f-a09e-020a7acc9e8a/) A)
+- NE, ECF, SE, KEYS: They grow bigger from southeast Florida north: about 15 in at full size, against about 10.5 in in the Keys. ([Burton 2019](https://doi.org/10.3390/fishes4030036) A)
 
 ### Letting it go
 
@@ -81,7 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 
@@ -152,6 +154,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 5 / 20-100 / 300; confidence medium |
+| Depth in KEYS | 5 / 60-110 / 300 |
 | Water temp °F (min / best / max) | 64 / 74-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck, unverified_reef_site; reach 0.6 nm |
@@ -166,7 +169,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| hidden (rare) | hidden (rare) | occasional | common | hidden (rare) | hidden (rare) | hidden (rare) |
+| hidden (rare) | hidden (rare) | occasional | common | occasional | hidden (rare) | hidden (rare) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -176,7 +179,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0 | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 |
 | SE | 0.5 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.5 |
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 |
-| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -209,6 +212,8 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ## Changes made to this fish
 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.59 -> 0.63; Keys 0.58 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS best depth now 60-110 ft, limits 5-300 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW now shown as Uncommon here, Jan 0.05 -> 0.4, Feb 0.05 -> 0.4, Mar 0.05 -> 0.4, Apr 0.1 -> 0.4, May 0.15 -> 0.4, Jun 0.15 -> 0.4, Jul 0.15 -> 0.4, Aug 0.15 -> 0.4, Sep 0.15 -> 0.4, Oct 0.1 -> 0.4, Nov 0.05 -> 0.4, Dec 0.05 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

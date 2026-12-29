@@ -1,5 +1,6 @@
 // Rain radar and lightning: the file reader, then the layer in a browser with made-up storms, old pictures and no signal.
 // node dev/radar-check.mjs [--shots dir]   Needs Playwright. (dev/mrms-reference.py compares the reader with Python on a real file.)
+import { pressMap } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { deflateSync, gzipSync, crc32 } from 'node:zlib';
@@ -58,10 +59,13 @@ const storm = (lat, lon) => (y, set) => {
 const t0 = Date.UTC(2026, 7, 15, 22, 58, 41);
 const g = await decodeMRMS(makeFile(t0, storm(29.505, -80.005)));
 const at = (gr, lat, lon) => gr.data[Math.round((gr.north - lat) * 100) * gr.width + Math.round((lon - gr.west) * 100)];
-ok(g.time === t0 && g.width === 1200 && g.height === 950 && Math.abs(g.north - 32.495) < 1e-6 && Math.abs(g.west + 88.495) < 1e-6, 'reads the time and cuts out Florida');
+ok(g.time === t0 && g.width === 1750 && g.height === 950 && Math.abs(g.north - 32.495) < 1e-6 && Math.abs(g.west + 93.995) < 1e-6, 'reads the time and cuts out Florida');
 ok(at(g, 29.505, -80.005) === 55 && at(g, 29.605, -80.005) === 55 && at(g, 29.615, -80.005) === 45 && at(g, 29.505, -79.605) === 25 && at(g, 29.505, -79.595) === -99 && at(g, 23.105, -88.005) === -999, 'every storm edge lands on the right cell');
 let n = 0; for (const v of g.data) n += v > 0;
 ok(n === 81 * 81, `no stray echoes (${n} cells)`);
+const calm = await decodeMRMS(await readFile('dev/samples/mrms/lightning-none-20261229-195600.grib2.gz'));
+ok(calm.data.every((v) => v === -1) && !strikes(calm).length && calm.time === Date.UTC(2026, 11, 29, 19, 56), 'a day with no lightning in the whole country reads as none, not as a failure');
+ok(calm.west < -88.7 && calm.south < 25 && calm.north > 31, 'it covers the water off Destin past the farthest rig');
 const real = await readFile('dev/samples/mrms/lightning-20260815-235900.grib2.gz'), l = await decodeMRMS(real);
 ok(l.time === Date.UTC(2026, 7, 15, 23, 59, 0) && strikes(l).length / 2 === 267, 'a real NOAA lightning file: 267 cells with strikes off and over Florida, same as Python');
 for (const [bad, why] of [[real.subarray(0, 9000), 'half a file'], [gzipSync('<html>busy</html>'), 'an error page']]) ok(await decodeMRMS(bad).then(() => false, () => true), `${why} is refused, not drawn`);
@@ -116,7 +120,7 @@ async function run(name, viewport) {
   const vis = (id) => page.evaluate((i) => { const m = window.hotspot.map; return !!m.getLayer(i) && m.getLayoutProperty(i, 'visibility') !== 'none'; }, id);
   const says = (re) => page.waitForFunction((s) => new RegExp(s).test(document.querySelector('.radar-chip')?.textContent || ''), re.source);
   ok(NOAA.asked === 0 && !(await chip.isVisible()), `${name}: off to start, nothing downloaded`);
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   await row.locator('input[type=checkbox]').check();
   await says(/Radar .*[34] min ago$/);
   ok(await vis('radar') && await vis('lightning'), `${name}: on shows rain and lightning, with the age (${await chip.textContent()})`);
@@ -138,7 +142,7 @@ async function run(name, viewport) {
   const red = '225,0,0', org = '255,145,0', grn = '40,200,80';
   ok(px.slice(0, 5).join('|') === [red, red, org, org, grn].join('|') && px[6] === org && px[7] === grn && ![red, org, grn].includes(px[5]) && px[5] === px[8], `${name}: the storm is drawn in the right place (${px.join(' ')})`);
   // replay
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   await page.locator('.rd-play').click();
   await says(/earlier/);
   ok(!(await vis('lightning')) && (await page.locator('.rd-play').textContent()).includes('Stop'), `${name}: the replay names each time and hides today's bolts (${await chip.textContent()})`);
@@ -149,7 +153,7 @@ async function run(name, viewport) {
   await page.clock.fastForward(20 * MIN);
   await says(/^OLD radar/);
   ok(await vis('radar') && await chip.evaluate((e) => e.classList.contains('bad')), `${name}: no signal, 20 minutes on: marked old (${await chip.textContent()})`);
-  if (SHOTS) { await page.click('#layers-panel .close-btn'); await page.screenshot({ path: `${SHOTS}/${name}-radar-old.png` }); await page.click('#btn-layers'); }
+  if (SHOTS) { await page.click('#layers-panel .close-btn'); await page.screenshot({ path: `${SHOTS}/${name}-radar-old.png` }); await pressMap(page, 'btn-layers'); }
   await page.clock.fastForward(45 * MIN);
   await says(/^No radar now/);
   ok(!(await vis('radar')) && !(await vis('lightning')), `${name}: after an hour the old picture is gone (${await now.textContent()})`);

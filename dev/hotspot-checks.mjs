@@ -19,9 +19,9 @@ const S0 = { n: 0, lon: [], lat: [], depth: [], type: [], conf: [], notake: [], 
 // (2026-12-18 science round: front floor 0.35 and a small shelf-break term moved "no front" from 78 to 76)
 let sp = C.byId.dolphinfish;
 let r = evalCell(C, sp, { ...base, lon: -79.9, lat: 26.5, region: reg('SE'), depth: 600, sstF: F(27), front: 0, dBreak: 0, dSteep: 0 }, 5, null, S0);
-check('mahi SE May 27C 600ft no front', r?.score ?? 0, 76);
+check('mahi SE May 27C 600ft no front', r?.score ?? 0, 67); // 76 before Dec 25, 2026: no break is a weak main factor (js/score-scale.js)
 r = evalCell(C, sp, { ...base, lon: -79.9, lat: 26.5, region: reg('SE'), depth: 600, sstF: F(27), front: 1, chl: 0.08, edge: 1, dBreak: 0, dSteep: 0 }, 5, null, S0);
-check('mahi with front + color edge', r?.score ?? 0, 100);
+check('mahi with front + color edge', r?.score ?? 0, 91); // was 100: part of mahi's values has no strong source
 // 1b. slope factor: wahoo NE in January at 200 ft with a front, on the drop vs 10 nm from it
 sp = C.byId.wahoo;
 const wa = { ...base, lon: -80.4, lat: 30.3, region: reg('NE'), depth: 200, sstF: F(24), front: 1, chl: 0.1, edge: 1 };
@@ -52,7 +52,7 @@ const wreck = { type: 'FeatureCollection', features: [{ type: 'Feature', geometr
 const S = packStructures(wreck);
 const idx = buildStructIndex(C, sp, S);
 r = evalCell(C, sp, { ...base, lon: -86.5, lat: 30.0, region: reg('PAN'), depth: 100, sstF: F(26), front: 0 }, 7, idx, S);
-check('red snapper PAN wreck July', r?.score ?? 0, 96);
+check('red snapper PAN wreck July', r?.score ?? 0, 84); // was 96: a wreck with no survey catches
 r = evalCell(C, sp, { ...base, lon: -86.5 + 1 / 60 / Math.cos(30 * Math.PI / 180), lat: 30.0, region: reg('PAN'), depth: 100, sstF: F(26), front: 0 }, 7, idx, S);
 check('red snapper 1 nm away (structure reach now 0.5 nm, tracking data)', r?.score ?? 0, 28);
 // 3. pompano NE April vs July

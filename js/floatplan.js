@@ -16,12 +16,13 @@
 // where and when, what to do if overdue). Privacy: nothing leaves the device unless you send it.
 import { formatLatLon } from './geo.js';
 import { placeName } from './ramps.js';
-import { INLETS, DEFAULT_INLET } from './inlets.js';
+import { INLETS, DEFAULT_INLET, fromLabel, pickedInlet } from './inlets.js';
 import { distNM } from './ramps-engine.js';
 
 const STORE = 'hotspot.floatplan.v1';
 const TRIP_KEY = 'hotspot.tripprep.v1';
 const OVERDUE_GRACE_H = 1;
+const POSITION_OLD_MS = 10 * 60e3;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -79,7 +80,11 @@ export function buildMessage(p, { now = new Date(), position = null, back = fals
     if (p[k]) L.push(`- ${label}: ${p[k]}`);
   }
   if (p.vehicle) L.push(`- Truck and trailer: ${p.vehicle}`);
-  if (position) { L.push(''); L.push(`Our position when I sent this: ${formatLatLon(position.lat, position.lon)}`); }
+  if (position) {
+    // an old fix (GPS off since the dock) says its time, so nobody searches there thinking it is new
+    const at = position.t ? new Date(position.t) : now;
+    L.push(''); L.push(`Our position ${now - at > POSITION_OLD_MS ? `at ${niceTime(at)}` : 'when I sent this'}: ${formatLatLon(position.lat, position.lon)}`);
+  }
   L.push('');
   L.push(`IF WE'RE LATE: if you haven't heard from us by ${lateBy ? niceTime(lateBy) : `${OVERDUE_GRACE_H} hour after our back-by time`}, ${p.skipperPhone ? `try the captain's cell (${p.skipperPhone}) first. If you can't reach us, call` : 'call'} the Coast Guard (or 911 and ask for the Coast Guard) and read them this message.`);
   L.push('');
@@ -96,9 +101,9 @@ export function describeWhere({ route, center }) {
   if (route?.points?.length >= 2) {
     const pts = route.points;
     const first = pts[0], last = pts[pts.length - 1];
-    const lines = [`Trolling line ${placeName(first)}${route.totalNm ? `, about ${Math.round(route.totalNm)} nm long` : ''}, ${pts.length} stops:`];
+    const lines = [`Trolling line ${placeName(first, route.leave ? pickedInlet() : null)}${route.totalNm ? `, about ${Math.round(route.totalNm)} nm long` : ''}, ${pts.length} stops:`];
     for (const p of pts) lines.push(`- ${p.name ? `${p.name}: ` : ''}${formatLatLon(p.lat, p.lon)}`);
-    if (route.runIn?.from) lines.push(`Running out from ${route.runIn.from}.`);
+    if (route.runIn?.from) lines.push(route.leave ? `Leaving from ${route.leave.name}, running out from ${route.leave.inlet}.` : `Running out from ${route.runIn.from}.`);
     return { where: lines.join('\n'), near: last };
   }
   if (center) return { where: `Fishing around ${formatLatLon(center.lat, center.lon)} (${placeName(center)}).`, near: center };
@@ -177,8 +182,17 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     if (!p.from) {
       const me = getMyPosition?.();
       const r = getRoute?.();
-      p.from = inletNear(me || r?.points?.[0] || null);
+      p.from = !me && r?.leave?.inlet || inletNear(me || r?.runIn?.path?.[0] || r?.points?.[0] || null); // the route's own inlet: its first stop can be nearer another one
     }
+  }
+
+  // times that would make the person ashore call too early, too late or not at all
+  function timeProblem() {
+    const leave = fromLocalInput(p.leave), ret = fromLocalInput(p.back);
+    if (!ret) return 'Set a Back by time. It tells them when to call the Coast Guard.';
+    if (leave && ret <= leave) return 'Back by is before Leaving. Check both times.';
+    if (!p.sentAt && ret < new Date()) return 'Back by has already passed. Check the time.';
+    return '';
   }
 
   // the Email / Text buttons follow the contact fields as you type (no full redraw, so the keyboard stays put)
@@ -187,13 +201,14 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     const el = sheet.querySelector('#fp-send');
     if (!el) return;
     el.innerHTML = `
-        ${p.toEmail || !p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="email"${p.toEmail ? '' : ' aria-describedby="fp-need"'}>📨 Email it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
-        ${p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="sms">💬 Text it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
+        ${p.toEmail || !p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="email"${p.toEmail ? '' : ' aria-describedby="fp-need"'}>Email it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
+        ${p.toPhone ? `<button type="button" class="wide-btn fp-go" data-act="sms">Text it${p.toName ? ` to ${esc(p.toName)}` : ''}</button>` : ''}
         <div class="cl-row">
           ${canShare ? '<button type="button" class="cl-small" data-act="share">Share another way</button>' : ''}
           <button type="button" class="cl-small" data-act="copy">Copy the text</button>
           <button type="button" class="cl-small" data-act="preview" aria-expanded="${!!p.fromDay}">Preview</button>
         </div>
+        ${timeProblem() ? `<p class="warn" role="alert">${esc(timeProblem())}</p>` : ''}
         ${haveTo ? '' : '<p id="fp-need" class="small muted">Add their email or mobile number above, or use Share.</p>'}
         ${typeof navigator !== 'undefined' && navigator.onLine === false ? '<p class="small fp-offline" role="note">You\'re offline. Sending needs signal: your email or text app keeps the message and sends it when you get signal. Send it at the dock if you can.</p>' : ''}
         ${p.fromDay ? '<p class="fp-spots">This message has your fishing spots in it. Read it before you send it, and take out anything you want to keep to yourself.</p>' : ''}
@@ -203,24 +218,27 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
 
   function render() {
     const sent = p.sentAt ? new Date(p.sentAt) : null;
+    const contactOpen = !(p.toEmail || p.toPhone); // asked once; folded to one line after that
     sheet.innerHTML = `
       <button class="close-btn" data-close="floatplan-sheet" aria-label="Close">✕</button>
       <h2>Float plan</h2>
       <help-note class="small muted">Tell someone ashore where you're going and when you'll be back. If you're late, they know where the Coast Guard should look.</help-note>
 
-      ${changed ? `<p class="warn">Your day in Trip prep has changed since this was ${p.sentAt ? 'sent' : 'filled in'}. ${p.sentAt ? 'Fill it in again and send the new one, so they look in the right place.' : 'Fill it in again to use the new plan.'}</p><button type="button" class="wide-btn" data-act="fill">↻ Fill in from my day in Trip prep</button>` : ''}
-      <h3 class="fp-h">Who gets it</h3>
-      ${FIELDS.contact.map(field).join('')}
+      ${changed ? `<p class="warn">Your trip plan has changed since this was ${p.sentAt ? 'sent' : 'filled in'}. ${p.sentAt ? 'Fill it in again and send the new one, so they look in the right place.' : 'Fill it in again to use the new plan.'}</p><button type="button" class="wide-btn" data-act="fill">↻ Fill in from my trip plan</button>` : ''}
+      <details class="fp-more"${contactOpen ? ' open' : ''}><summary><strong>Who gets it</strong><small>${summary(['toName', 'toPhone', 'toEmail'])}</small></summary>
+        ${FIELDS.contact.map(field).join('')}
+      </details>
 
-      <h3 class="fp-h">This trip</h3>
+      <details class="fp-more"${p.fromDay && !changed ? '' : ' open'}><summary><strong>This trip</strong><small>${p.fromDay ? `From your trip plan: ${esc(niceTime(fromLocalInput(p.leave)))}, back ${esc(niceTime(fromLocalInput(p.back)))}` : summary(['from', 'target'])}</small></summary>
       <div class="fp-two">${field(['leave', 'Leaving', '', 'datetime-local'])}${field(['back', 'Back by', '', 'datetime-local'])}</div>
-      ${field(['from', 'Leaving from (ramp, marina or inlet)', 'e.g. Mayport boat ramp'])}
+      ${field(['from', 'Leaving from (ramp, marina or inlet)', fromLabel() ? `e.g. ${fromLabel()}` : 'Name of the ramp or marina'])}
       ${field(['where', p.fromDay ? 'Your plan for the day' : 'Where you\'re going', 'Area, spots, how far out'])}
-      <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from ${readTrip(getTrip)?.day?.text ? 'my day in Trip prep' : `the map${getRoute?.() ? ' and trolling route' : ''}`}</button>
+      <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from ${readTrip(getTrip)?.day?.text ? 'my trip plan' : `the map${getRoute?.() ? ' and trolling route' : ''}`}</button>
       ${field(['target', 'Fishing for (optional)', 'e.g. wahoo, blackfin tuna'])}
+      </details>
 
       <details class="fp-more"${p.boatName ? '' : ' open'}><summary><strong>Boat</strong><small>${summary(['boatName', 'boatDesc', 'boatReg'])}</small></summary>
-        ${FIELDS.boat.map(field).join('')}${field(['vehicle', 'Truck and trailer (where parked)', 'e.g. Silver F-150, Mayport ramp lot'])}
+        ${FIELDS.boat.map(field).join('')}${field(['vehicle', 'Truck and trailer (where parked)', 'e.g. Silver F-150, ramp parking lot'])}
       </details>
       <details class="fp-more"${p.skipper ? '' : ' open'}><summary><strong>People aboard</strong><small>${summary(['skipper', 'crew'])}</small></summary>
         ${FIELDS.crew.map(field).join('')}
@@ -279,7 +297,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     // the message on screen is always the one that would be sent
     const pre = sheet.querySelector('.fp-preview');
     if (pre && !pre.hidden) pre.textContent = msg().body;
-    if (k === 'toEmail' || k === 'toPhone' || k === 'toName') renderSend();
+    if (['toEmail', 'toPhone', 'toName', 'leave', 'back'].includes(k)) renderSend();
   });
 
   function open() {
@@ -292,5 +310,5 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     sheet.scrollTop = 0;
   }
   function close() { sheet.hidden = true; }
-  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; } };
+  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; }, get sent() { return !!loadPlan().sentAt; } };
 }

@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- NE: North of about Jacksonville, U.S. longline catches were highest in cool-core eddies, the ones that spin counter-clockwise. ([Hsu 2015](https://consensus.app/papers/details/w:940615d5-5e7e-462a-b4e4-7e672a3f3c59/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -28,6 +29,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Aug-Nov. ECF: Longline boats far offshore had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Nov-Jan. SW: Longline boats far out in the Gulf had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Oct-Mar. PAN: The better months. Longline boats had one on about 1 in 10 deep sets from November to March, 1 in 50 in summer. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Tip, Dec. PAN: Winter bigeye: right at dark, about 100 ft down. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-19-24-2025/) C)
+- **Still missing:** PAN Apr-Sep.
 
 ### Spawning
 
@@ -37,11 +41,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Deep-water fish such as pomfret and lanternfish, then squid and deep shrimp. ([Vaske 2012](https://consensus.app/papers/details/w:582ea8ea-3c51-41c5-91a1-a6ff258ea3f9/) B; [da 2019](https://consensus.app/papers/details/w:065390df-44fe-4bf1-84e0-181d9e7b596f/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Travels long distances north and south. It goes deep by day and comes up at night, as much of its food does. Whether bait alone moves it has not been tested. ([Vaske 2012](https://consensus.app/papers/details/w:582ea8ea-3c51-41c5-91a1-a6ff258ea3f9/) B; [Lam 2014](https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/) A)
+- Travels north and south off the East Coast: tagged fish ranged from Georges Bank past the Carolinas and Georgia to the Caribbean. ([Lam 2014](https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/) A)
 
 ## What to look for
 
@@ -65,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Dec. PAN: Right at dark with baits about 100 ft down: a Destin captain got three on one trip, the biggest 225 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-19-24-2025/) C)
 
 ### Bigger fish
 
@@ -140,11 +145,11 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Offshore blue water (zones: offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 400 / 1000-20000 / 25000; confidence medium |
 | Water temp °F (min / best / max) | 63 / 70-82 / 86; cold kill -; confidence low |
 | Weights | sst 0.3, front 0.3, chl 0.1, depth 0.25, struct 0.05 |
-| Structure | prefers wellhead; reach 3 nm |
+| Structure | prefers wellhead, oil_platform; reach 3 nm |
 | Temperature breaks | weight 0.3, any side |
 | Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.4 |
 | Trolling route | yes: listed for the trolling route |
@@ -156,7 +161,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) |
+| hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -168,9 +173,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| PAN | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.1 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 |
 
-NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 6/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.83, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -202,6 +207,8 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BI
 
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: rare -> occasional, October-March 0.5, and deep rigs count as its structure. Why: 7-13% of deep longline sets in November-March; Destin Rodeo weigh-ins in four Octobers. Still uncommon, capped at 59.
 
 ## Where the data lives
 

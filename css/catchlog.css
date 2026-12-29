@@ -3,7 +3,7 @@
 .catch-sheet h2 { font-size: 1.35rem; }
 .tm-catch { border-color: var(--warn-line); background: var(--warn-bg); color: var(--warn-fg); }
 .cl-where { margin: 4px 0 8px; font-size: 1.05rem; }
-.cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; }
+.cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5em), 1fr)); gap: 8px; margin: 8px 0; }
 .cl-fish {
   min-height: 72px; padding: 6px 10px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong);
   background: var(--surface); color: var(--text); font-size: 1.15rem; font-weight: 700; cursor: pointer; line-height: 1.2;
@@ -14,7 +14,7 @@
 .cl-go { min-height: var(--touch); padding: 0 18px; border-radius: var(--radius); border: 2px solid var(--accent); background: var(--accent); color: var(--accent-fg); font-weight: 700; cursor: pointer; }
 .cl-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
 .cl-opt { flex: 1; min-height: 60px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
-.cl-opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.cl-opt[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }
 .cl-count span { flex: 1; font-weight: 600; }
 .cl-count strong { min-width: 2.2em; text-align: center; font-size: 1.4rem; }
 .cl-step { width: 60px; height: 60px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 1.6rem; font-weight: 800; cursor: pointer; }
@@ -23,7 +23,7 @@
 .cl-done { margin: 6px 0; background: var(--accent); border-color: var(--accent); color: var(--accent-fg); min-height: 60px; font-size: 1.15rem; }
 .cl-small { flex: 1; min-height: var(--touch); padding: 4px 12px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
 .cl-cond { margin: 6px 0; padding: 8px 10px; background: var(--surface-2); color: var(--text); border-radius: var(--radius); font-weight: 600; }
-.cl-list-btn, .cl-here { margin: 8px 0 4px; }
+.cl-list-btn { margin: 8px 0 4px; }
 .cl-export { margin: 10px 0; padding: 10px; border: var(--border-w) solid var(--border); border-radius: var(--radius); }
 .cl-export .wide-btn { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .cl-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
@@ -35,3 +35,28 @@
 }
 .cl-toast button { min-height: 48px; padding: 0 14px; border-radius: var(--radius); border: none; background: var(--accent); color: var(--accent-fg); font-weight: 800; cursor: pointer; }
 
+
+/* How was the trip? (js/tripshare.js), in the same sheet as Fish on! */
+.ts-facts { padding-left: 1.2em; margin: 8px 0; display: grid; gap: 6px; }
+.ts-q { font-weight: 700; margin: 12px 0 6px; }
+.ts-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ts-chip { min-height: 48px; max-width: 100%; padding: 4px 14px; border-radius: 24px; border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.ts-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.ts-spot { min-width: 0; margin: 14px 0 8px; padding: 4px 12px 12px; border: var(--border-w) solid var(--border); border-radius: var(--radius); }
+.ts-spot legend { padding: 0 6px; font-weight: 700; }
+.ts-where { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.ts-where > span { flex: 1 1 100%; }
+.ts-drop { margin-top: 12px; }
+.ts-again { margin: 10px 0 0; }
+.ts-note:empty { display: none; }
+.ts-note { font-weight: 700; padding: 8px 10px; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn-fg); }
+.ts-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ts-row > span { flex: 1; min-width: 0; }
+.ts-row .cl-small { flex: none; }
+.ts-raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; padding: 10px; border-radius: var(--radius); background: var(--surface-2); color: var(--text); }
+.ts-pick { position: fixed; inset: 0; z-index: 13; pointer-events: none; }
+.ts-cross { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); border: 3px solid #d6006c; border-radius: 50%; box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; }
+.ts-cross::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 50%; background: #d6006c; box-shadow: 0 0 0 2px #fff; }
+.ts-bar { position: absolute; pointer-events: auto; top: calc(8px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(420px, calc(100% - 16px)); padding: 10px 14px; border-radius: var(--radius); background: var(--panel); color: var(--text); box-shadow: var(--shadow-2); }
+.ts-bar p { margin: 0 0 6px; font-weight: 600; }
+.safety-new { padding: 8px 10px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent-soft-fg); }

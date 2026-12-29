@@ -1,4 +1,4 @@
-// Day planner checks (Tools > Trip prep, "My day"): node dev/dayplan-check.mjs
+// Day planner checks (Plan > Plan my trip, "My day"): node dev/dayplan-check.mjs
 // Order, hours, miles, range, forecast for the date, closures, and that every line of data/slow-bite.json is sourced.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -9,8 +9,9 @@ globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) =>
 const realFetch = globalThis.fetch;
 globalThis.fetch = async () => ({ ok: false });
 const E = await import('../js/dayplan-engine.js');
+const { fitStops, MIN_STOP } = E;
 const B = await import('../js/boat.js');
-const { pickClose, CLOSE } = await import('../js/close-calls.js');
+const { pickClose } = await import('../js/close-calls.js');
 const { setFishRules } = await import('../js/fishrules.js');
 const { setClosedSeasons, keepOnDate } = await import('../js/closed-seasons.js');
 globalThis.fetch = realFetch;
@@ -19,7 +20,7 @@ const bite = json('slow-bite.json'), rules = json('hotspot-rules.json'), tipGrad
 const ok = (m) => console.log('ok  ', m);
 
 // ---- the data file ----
-const ids = new Set(rules.species.map((s) => s.id)), regions = new Set(rules.regions.map((r) => r.id));
+const ids = new Set(rules.species.map((s) => s.id)), regions = new Set([...rules.regions.map((r) => r.id), 'MIAMI']);
 const lines = ['slow', 'general', 'hours', 'day'].flatMap((part) => Object.entries(bite[part]).flatMap(([id, l]) => l.map((e) => ({ part, id, ...e }))));
 for (const l of lines) {
   const at = `${l.part} ${l.id}`;
@@ -102,7 +103,7 @@ B.saveBoat({ rangeNm: 'x' }); assert.equal(B.usableNm(), null, 'no number, no an
 ok('range check, reserve taken once, what to cut');
 
 // ---- picking a spot ----
-assert.deepEqual(pickClose([{ score: 90, run: 40 }, { score: 90 - CLOSE, run: 12 }, { score: 89 - CLOSE, run: 2 }]), { score: 90 - CLOSE, run: 12 });
+assert.deepEqual(pickClose([{ score: 90, run: 40 }, { score: 87, run: 12 }, { score: 86, run: 2 }]), { score: 87, run: 12 });
 ok('close calls go to the shorter run');
 
 // ---- weather for the date ----
@@ -122,7 +123,23 @@ const model = E.weatherAt({ forecast: fc, outlook: out, date: '2026-12-27', lat:
 assert.ok(model.from === 'model' && model.call === null, 'the model days get no Go');
 assert.equal(E.dayCall([W('2026-12-22'), W('2026-12-23')]).level, 'stay', 'the worst spot decides');
 assert.equal(E.dayCall([W('2026-12-22'), W('2026-12-29')]).level, 'think', 'a spot with no forecast is never a Go');
-ok('the forecast and the call follow the date');
+// near and far water, both "Stay in": the far one's bigger seas and the near one's stronger wind are both said, whatever the order
+const spot = (id, lat, text) => ({ id, name: id, lat, lon: -81.2, rings: [], updated: '2026-12-21T04:00:00-05:00', periods: [per('Today', 'E winds 5 kt. Seas 2 ft.'), per('Tuesday and Tuesday Night', text)] });
+const two = { generated: fc.generated, alerts: [], zones: [spot('NEAR', 30.4, 'NW winds 25 to 30 kt. Seas 4 to 6 ft, occasionally to 8 ft.'), spot('FAR', 29.4, 'NW winds 20 to 25 kt. Seas 5 to 8 ft, occasionally to 10 ft.')] };
+const at = (lat) => E.weatherAt({ forecast: two, outlook: null, date: '2026-12-22', lat, lon: -81.2, now });
+for (const l of [[at(30.4), at(29.4)], [at(29.4), at(30.4)]]) assert.equal(E.dayCall(l).reason, 'Seas at times to 10 ft Tuesday, day and night and wind to 30 kt Tuesday, day and night.');
+// a run crosses water nobody stops in: a point every 8 nm or so, home again too, and none on land
+const run = E.onTheWay([{ lat: 30.38, lon: -86.515 }, { lat: 29.229, lon: -87.781 }]);
+assert.ok(run.length === 190 && run.every((p) => p.lat < 30.38 && p.lat > 29.22), `points on the way to the rigs: ${run.length}`);
+assert.equal(E.onTheWay([{ lat: 30.4, lon: -81.4 }]).length, 0);
+assert.equal(E.onTheWay([{ lat: 30.38, lon: -86.515 }, { lat: 29.229, lon: -87.781 }], () => false).length, 0);
+{ // a stop well outside every forecast area can't make the day a Go on a neighbor's calm forecast
+  const sq = { ...fc, zones: [{ ...fc.zones[0], rings: [[[-81.5, 30], [-81, 30], [-81, 30.8], [-81.5, 30.8]]], periods: fc.zones[0].periods.map((p) => ({ ...p, text: 'N winds 5 kt. Seas 1 ft.' })) }] };
+  const w = (lon) => E.weatherAt({ forecast: sq, outlook: null, date: '2026-12-22', lat: 30.4, lon, now });
+  assert.equal(E.dayCall([w(-81.2)]).level, 'go');
+  assert.equal(E.dayCall([w(-81.2), w(-80.3)]).level, 'think');
+}
+ok('the forecast and the call follow the date, with the highest seas and wind of every stop');
 
 // ---- closed fish ----
 const fr = json('fish-rules.json');
@@ -139,4 +156,13 @@ const { buildMessage } = await import('../js/floatplan.js');
 const m = buildMessage({ where: '6:45 AM: leave Mayport\n8:45 AM to 11:00 AM: Wahoo', fromDay: true, leave: '2026-12-25T06:45', back: '2026-12-25T15:00', from: 'Mayport' });
 assert.ok(m.body.includes('OUR PLAN FOR THE DAY:\n6:45 AM: leave Mayport') && m.body.includes('BACK BY: Fri, Dec 25'));
 ok('the float plan carries the hours');
+// fish we pick must fit one trip: points on a line, miles from the inlet
+{
+  const fit = (at, o) => fitStops({ stops: at.map(() => ({ mins: null, hours: [] })), dist: (a, b) => Math.abs((a < 0 ? 0 : at[a]) - (b < 0 ? 0 : at[b])), dockNm: 0, cruiseKn: 25, leave: 420, back: 900 }, o);
+  assert.deepEqual(fit([12, 10, 8]), [0, 1, 2], 'three close stops all fit');
+  assert.deepEqual(fit([12, -40, 10]), [0, 2], 'a stop far the other way is left out');
+  assert.deepEqual(fit([70, -20, 60], { keepFirst: true }), [0, 2], 'a long wahoo run keeps the fish on the way home');
+  assert.deepEqual(fit([85, 60], { keepFirst: true }), [0], `no room for ${MIN_STOP} minutes each: just the first`);
+  assert.deepEqual(fit([70, 12]), [1], 'nothing says the far one must stay: fish close in');
+}
 console.log('\nAll day planner checks passed');

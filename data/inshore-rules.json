@@ -8,7 +8,8 @@
   "seasonal": "seasonal entries apply when month (and region, if listed) match; apply in listed order, later entries override earlier ones key by key. Overrides replace only the keys given.",
   "temperature": "water temperature and regional presence come from hotspot-rules.json (sst_f and season arrays). These habitat rules add where in the estuary a fish is likely, not whether it is in the region. Coarse satellite SST is used only to decide whether the 'cold' entries should be used early or late: if local SST is below the species' cold trigger listed in cold_trigger_f, treat the month as a winter month.",
   "app_implementation": "js/inshore.js: per feature kernel = exp(-max(0, d - 150 m) / distance_scale_m) (d is between ~200 m cell centers, so the next cell counts as touching), 0 beyond max_effect_m; inside a mapped seagrass bed uses seagrass_inside. H = 0.55*best + 0.30*second + 0.15*third affinity*kernel, divided by the best possible H for that fish and month so a perfect mix scores 1. habitat = H * (0.25 + 0.75*depth trapezoid) (0.5 when chart depth unknown). score = 100 * season(region, month from hotspot-rules.json) * habitat * temperature, where temperature = 0.35 + 0.65*SST trapezoid from the nearest satellite reading within ~15 km (1 when none; 0.3 at or below the cold-kill level). Seasonal entries apply only in their listed regions; if SST is below cold_trigger_f the January entries are used.",
-  "jax_inshore_2026_12": "2026-12-19 NE Florida tune-up. New keys: species season_by_region (inshore-only season, overrides hotspot-rules season), why_by_region (card text per feature), seasonal inlet_pull {near_m, far_m, floor, why} (habitat x 1 within near_m of an inlet, fading to floor at far_m), seasonal replace_why (drop the statewide wording for that month), species sst_f_by_region {min, opt_min, opt_max, max} in \u00b0F (inshore temperature band for that region)."
+  "jax_inshore_2026_12": "2026-12-19 NE Florida tune-up. New keys: species season_by_region (inshore-only season, overrides hotspot-rules season), why_by_region (card text per feature), seasonal inlet_pull {near_m, far_m, floor, why} (habitat x 1 within near_m of an inlet, fading to floor at far_m), seasonal replace_why (drop the statewide wording for that month), species sst_f_by_region {min, opt_min, opt_max, max} in °F (inshore temperature band for that region).",
+  "inshore_catch_2026_12": "2026-12-28: season_by_region for gray snapper SW, sheepshead BIGBEND and spotted seatrout NE: months where NOAA dockside interviews (2005-2025) and FWC survey nets (1996-2023) both disagree with the statewide season, the same way in every block of years. Built by tools/inshore_catch_2026_12/months.py; method in its README.md."
  },
  "features": {
   "seagrass": {
@@ -311,7 +312,10 @@
     "fldep_ne_seacar",
     "asmfc_trout_habitat2025",
     "swsm_ne_trout",
-    "fs_winter_trout_bump"
+    "fs_winter_trout_bump",
+    "pan_gdo_jun26",
+    "pan_vpcb_aug26",
+    "pan_gdo_jun12"
    ],
    "sst_f_by_region": {
     "NE": {
@@ -319,7 +323,7 @@
      "opt_min": 55,
      "opt_max": 82.4,
      "max": 91.4,
-     "note": "Winter trout on their deep creek holes keep feeding in mid-50s water; below 50\u00b0F they go deep and slow, below about 45\u00b0F cold-stun risk (ASMFC 2025, Ellis et al. 2017, SC DNR)."
+     "note": "Winter trout on their deep creek holes keep feeding in mid-50s water; below 50°F they go deep and slow, below about 45°F cold-stun risk (ASMFC 2025, Ellis et al. 2017, SC DNR)."
     }
    },
    "why_by_region": {
@@ -328,7 +332,29 @@
      "marsh_edge": "Spartina edges and creek mouths funnel shrimp and mullet to trout, best on a falling tide.",
      "channel_edge": "Creek bends and drop-offs give trout deeper, steadier water to drop back into on cold days.",
      "docks": "Docks along the creeks and ICW hold trout year round, and lighted docks draw them at night in summer."
+    },
+    "PAN": {
+     "seagrass": "Captain Blake Nelson (Destin) found trout steadier over grass flats in 4 to 6 ft in late June. Around Panama City, Captain Nathan Chennaux looks in 2 to 5 ft in August.",
+     "marsh_edge": "Points and the mouths of creeks and bayous in 2 to 5 ft are August trout water around Panama City (Captain Nathan Chennaux).",
+     "oyster": "Oyster bars in 2 to 5 ft hold trout around Panama City in August (Captain Nathan Chennaux).",
+     "docks": "Look for docks with mullet around them. Near Pensacola in June, trout fed on those schools at sunset on a falling tide (kayak angler Brandon Barton)."
     }
+   },
+   "season_by_region": {
+    "NE": [
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.62,
+     0.62,
+     0.65,
+     0.69,
+     0.9,
+     0.9,
+     0.9
+    ]
    }
   },
   "red_drum": {
@@ -471,8 +497,19 @@
     "fwc_howtofish",
     "sfm_jax",
     "https://www.floridasportsman.com/editorial/fall-redfish-florida/533539",
-    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031"
-   ]
+    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031",
+    "pan_gdo_jan9",
+    "pan_vpcb_aug26",
+    "pan_gdo_jun26",
+    "pan_gdo_dec12_2025"
+   ],
+   "why_by_region": {
+    "PAN": {
+     "bridges": "A falling tide washes bait and crabs through the bridges, and big reds wait for it: Pensacola in winter (Brandon Barton), Panama City in August (Captain Nathan Chennaux).",
+     "docks": "In early summer around Destin, reds hold at bridges and the deeper docks in about 6 to 12 ft (Captain Blake Nelson).",
+     "channel_edge": "At dead low tide in December, reds leave the flats and stack on small drops where inches become 3 to 4 ft (Captain Blake Nelson, Destin)."
+    }
+   }
   },
   "sheepshead": {
    "affinity": {
@@ -628,7 +665,9 @@
     "scdnr_sheepshead",
     "gadnr_sheepshead_fmp2017",
     "fs_sheepshead_elcheapo",
-    "fishjax_2024"
+    "fishjax_2024",
+    "pan_gdo_dec11",
+    "pan_vpcb_apr26"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -640,7 +679,7 @@
      "opt_min": 55,
      "opt_max": 78.8,
      "max": 89.6,
-     "note": "Jax jetty fish are reported biting in 56-60\u00b0F January water; the bite slows in the low 50s (Florida Sportsman, one source)."
+     "note": "Jax jetty fish are reported biting in 56-60°F January water; the bite slows in the low 50s (Florida Sportsman, one source)."
     }
    },
    "why_by_region": {
@@ -648,7 +687,27 @@
      "hard_structure": "The Mayport and Fernandina jetties and other rock piles are the top winter sheepshead spots in Northeast Florida.",
      "bridges": "Barnacle-covered bridge pilings (Nassau Sound, Fort George, the ICW and the lower St Johns) hold sheepshead, best in winter.",
      "inlet": "Winter sheepshead crowd toward the inlets before moving out to the nearshore reefs to spawn."
+    },
+    "PAN": {
+     "bridges": "At the Destin Bridge, fish the calm water on the down-current side of the concrete pilings. Sheepshead start gathering there in December (Captain Adam Schroeder, Destin).",
+     "hard_structure": "Fish the jetties as the tide slows and turns, when sheepshead come up off the rocks (Captain Nathan Chennaux, Panama City, April)."
     }
+   },
+   "season_by_region": {
+    "BIGBEND": [
+     1.0,
+     1.0,
+     1.0,
+     0.65,
+     0.6,
+     0.4,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.95,
+     0.8
+    ]
    }
   },
   "black_drum": {
@@ -1055,7 +1114,8 @@
     "steffen2023",
     "gadnr_winter2024",
     "fs_flounder_jax",
-    "cam_staug_dec2018"
+    "cam_staug_dec2018",
+    "pan_gdo_dec11"
    ],
    "season_by_region": {
     "NE": [
@@ -1077,6 +1137,9 @@
     "NE": {
      "hard_structure": "Flounder lie on the sand right where jetty rocks or pilings end, waiting for bait to wash past.",
      "inlet": "Flounder funnel out through the inlets to spawn offshore in late fall and come back in during March and April."
+    },
+    "PAN": {
+     "hard_structure": "Let the current carry a bait along the jetty rocks. In December flounder are moving off the Destin jetties toward the reefs outside (Captain Adam Schroeder, Destin)."
     }
    }
   },
@@ -1181,8 +1244,14 @@
     "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf",
     "gilbert1986",
     "fwc_gulf_flounder",
-    "usgs_ofr2026_1012"
-   ]
+    "usgs_ofr2026_1012",
+    "pan_gdo_dec11"
+   ],
+   "why_by_region": {
+    "PAN": {
+     "hard_structure": "Let the current carry a bait along the jetty rocks. In December flounder are moving off the Destin jetties toward the reefs outside (Captain Adam Schroeder, Destin)."
+    }
+   }
   },
   "tarpon": {
    "affinity": {
@@ -1660,6 +1729,22 @@
    "seagrass_inside": {
     "dense": 1.0,
     "patchy": 1.0
+   },
+   "season_by_region": {
+    "SW": [
+     0.77,
+     0.72,
+     0.74,
+     0.78,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.78,
+     0.79
+    ]
    }
   },
   "crevalle_jack": {
@@ -1920,6 +2005,36 @@
     "max": 40
    },
    "cold_trigger_f": 68,
+   "season_by_region": {
+    "ECF": [
+     0.3,
+     0.3,
+     0.3,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.3
+    ],
+    "SW": [
+     0.3,
+     0.3,
+     0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.3
+    ]
+   },
    "seasonal": [
     {
      "months": [
@@ -1972,12 +2087,30 @@
   "max_station_nm": 20,
   "build": "estimate: the effect is 40% of the species amplitude just after the tide turns, building to 100% by the next high or low",
   "species": {
-   "red_drum": { "amp": 0.15, "why": "Marsh and mangrove edges at higher tides, creek mouths, oyster bars and holes as it falls (docs/species/red_drum.md inshore notes; expert tips greg_stamper_redfish_oysters_low_mangroves_high, greg_devault_winter_airboat_low_tides, cockerham_summer_reds_incoming, all graded usable in data/tip-grades.json). Amplitude is an estimate." },
-   "spotted_seatrout": { "amp": 0.12, "why": "Falling/low tide pulls trout into creek-mouth holes and drop-offs, high/incoming puts them on shallow edges (docs/species/spotted_seatrout.md, 3+ sources; expert tip william_toney_trout_rock_grass_jighead). Amplitude is an estimate." },
-   "common_snook": { "amp": 0.10, "why": "Mangrove fringe at high tide (FWC Tampa Bay boating and angling guide, fwc_tampa_guide); creek mouths on the outgoing (expert tip william_toney_snook_creek_mouths). Amplitude is an estimate." },
-   "southern_flounder": { "amp": 0.10, "why": "Docks and creek mouths on the falling tide, best from the end of the falling tide into the start of the incoming (docs/species/southern_flounder.md; expert tip cockerham_flounder_falling_tide). Amplitude is an estimate." },
-   "gulf_flounder": { "amp": 0.08, "why": "Same falling-tide pattern as southern flounder (expert tip cockerham_flounder_falling_tide); fewer sources name gulf flounder, so a smaller estimate." },
-   "sheepshead": { "amp": 0, "why": "Sources disagree on tide stage for sheepshead; moving water mildly better (docs/species/sheepshead.md). No stage effect until a back-check finds agreement." }
+   "red_drum": {
+    "amp": 0.15,
+    "why": "Marsh and mangrove edges at higher tides, creek mouths, oyster bars and holes as it falls (docs/species/red_drum.md inshore notes; expert tips greg_stamper_redfish_oysters_low_mangroves_high, greg_devault_winter_airboat_low_tides, cockerham_summer_reds_incoming, all graded usable in data/tip-grades.json). Amplitude is an estimate."
+   },
+   "spotted_seatrout": {
+    "amp": 0.12,
+    "why": "Falling/low tide pulls trout into creek-mouth holes and drop-offs, high/incoming puts them on shallow edges (docs/species/spotted_seatrout.md, 3+ sources; expert tip william_toney_trout_rock_grass_jighead). Amplitude is an estimate."
+   },
+   "common_snook": {
+    "amp": 0.1,
+    "why": "Mangrove fringe at high tide (FWC Tampa Bay boating and angling guide, fwc_tampa_guide); creek mouths on the outgoing (expert tip william_toney_snook_creek_mouths). Amplitude is an estimate."
+   },
+   "southern_flounder": {
+    "amp": 0.1,
+    "why": "Docks and creek mouths on the falling tide, best from the end of the falling tide into the start of the incoming (docs/species/southern_flounder.md; expert tip cockerham_flounder_falling_tide). Amplitude is an estimate."
+   },
+   "gulf_flounder": {
+    "amp": 0.08,
+    "why": "Same falling-tide pattern as southern flounder (expert tip cockerham_flounder_falling_tide); fewer sources name gulf flounder, so a smaller estimate."
+   },
+   "sheepshead": {
+    "amp": 0,
+    "why": "Sources disagree on tide stage for sheepshead; moving water mildly better (docs/species/sheepshead.md). No stage effect until a back-check finds agreement."
+   }
   }
  },
  "new_sources": {
@@ -2020,7 +2153,14 @@
   "fldep_ne_seacar": "https://floridadep.gov/sites/default/files/Northeast-SEACAR-synopsis.pdf",
   "swsm_ne_trout": "https://www.saltwatersportsman.com/?p=52820",
   "fs_winter_trout_bump": "https://floridasportsman.com/editorial/wintertime-trout-fishing/398520",
-  "fs_florida_creeks": "https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653"
+  "fs_florida_creeks": "https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653",
+  "pan_gdo_jun26": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/",
+  "pan_vpcb_aug26": "https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/",
+  "pan_gdo_jun12": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/",
+  "pan_gdo_jan9": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/",
+  "pan_gdo_dec12_2025": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/",
+  "pan_gdo_dec11": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/",
+  "pan_vpcb_apr26": "https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/"
  },
  "restricted_areas": [
   {
@@ -6753,6 +6893,45 @@
     "name": "Coast Guard Station Mayport restricted area",
     "rule": "33 CFR 334.505",
     "source": "NOAA ENC US5JAXFF RESARE (harbour layer 197)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -86.52709,
+       30.39263
+      ],
+      [
+       -86.52703,
+       30.39324
+      ],
+      [
+       -86.52527,
+       30.39269
+      ],
+      [
+       -86.52467,
+       30.39222
+      ],
+      [
+       -86.52506,
+       30.39171
+      ],
+      [
+       -86.52709,
+       30.39263
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Coast Guard Station Destin restricted area",
+    "rule": "33 CFR 334.746",
+    "source": "33 CFR 334.746 (corner points in the rule), same shape as NOAA ENC US5FL1IN RESARE (harbour layer 197)"
    }
   }
  ]

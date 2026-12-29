@@ -29,7 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Apr-May. NE, ECF: Main spawning months. Survey traps caught them on 3 sets in 4 inside 70 ft. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Jun-Sep. NE, ECF: Shallow reefs: 78% of trap sets inside 70 ft and 20% past 130 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Dec-Feb. NE, ECF: In winter look farther offshore, where they were most common off the Southeast. None were caught in water below 50°F. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+- **Still missing:** NE Mar, Oct-Nov; ECF Mar, Oct-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -56,15 +57,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Squid bits, Shrimp. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+- Bait: Squid bits, Shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### How to fish it
 
-- Small hooks over low ledges and live bottom; often kept as live or cut bait for grouper and snapper. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+- Small hooks over low ledges and live bottom; often kept as live or cut bait for grouper and snapper. ([Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### Best light, tide and moon
 

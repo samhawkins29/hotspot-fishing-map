@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It moves in and out with the tide along sandy beaches, oyster bars and grass, and its longer trips follow water temperature. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
+- Sandy beaches, oyster bars and seagrass, often in cloudy water. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -19,6 +20,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - About 63-90°F in Tampa Bay. Below 59°F is poor, and small ones leave the beach below 66°F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+- Dec-Feb. PAN: A Pensacola surf guide sees the bite fall off as the water nears 60°F. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
+- Mar-Apr. PAN: The beach bite gets steady at about 68°F. Late March fish show farther east first, a 30A guide says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 - The app: surface water best at 68-86 °F, found at 59-95 °F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
 
 ### Breaks, color and drop-offs
@@ -29,11 +32,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Apr-May: Young fish reach Florida beaches from mid-April to mid-May. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
 - Mar. NE: A club column says they may show late in the month. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-- Dec-Feb. SW: A captain switches to them in winter. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Dec-Feb. SW: A captain switches to them in winter. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
 - Jun-Jul. SW, BIGBEND, PAN: Spawning near beaches and passes. ([FWC](https://myfwc.com/research/saltwater/fish/pompano-permit/research/) A)
 - Dec. SE: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) C)
-- **Still missing:** NE Jun-Feb; ECF Jun-Mar; SE Jan-Mar, Jun-Nov; KEYS Jun-Mar; SW Mar, Aug-Nov; BIGBEND Aug-Mar; PAN Aug-Mar.
+- Mar-May. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
+- Dec-Feb. PAN: Fewer, but some stay: beach anglers got them on 2% of trips, against 6% in April. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Mar. PAN: March pompano: spread baits from the wash to past the bar; use live fleas. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
+- Tip, Apr. PAN: Spring pompano: where the jetty rocks meet the beach. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
+- Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
+- Tip, Jun-Jul. PAN: Early summer surf: pompano fade near the mid 80s; try after dark. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
+- **Still missing:** NE Jun-Feb; ECF Jun-Mar; SE Jan-Mar, Jun-Nov; KEYS Jun-Mar; SW Mar, Aug-Nov; BIGBEND Aug-Mar; PAN Aug-Nov.
 
 ### Spawning
 
@@ -43,41 +51,59 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small clams above all in the Indian River. Tiny young ones in the surf ate sand fleas and coquinas, and FWC says the fish eats sand fleas especially. ([Armitage 1980](https://repository.fit.edu/cgi/viewcontent.cgi?article=1104&context=oems_faculty) A; [Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A; [Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 - Sand fleas above all, plus other crustaceans and shellfish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
+- ECF: Grown pompano in the Indian River ate mostly small clams. Sand fleas and coquina clams were the main food of young ones in the surf. ([Alevizon 1980](https://repository.fit.edu/oems_faculty/112) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- It seems to eat whatever shellfish is easiest to get, not the richest food. ([Armitage 1980](https://repository.fit.edu/cgi/viewcontent.cgi?article=1104&context=oems_faculty) A)
 
 ## What to look for
 
 ### Signs to look for
 
+- SE: Shallow flats near the inlets, where the water is clean. ([Salt Water Sportsman](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
 - Sandy beaches, oyster bars and grass beds, often in cloudy water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- NE: Walk the beach at low tide. Find the sloughs and run-outs, then fish those when the water comes back. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
+- PAN: At low tide, find a beach that drops off fast past the bar. A cut with moving water is worth an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida Sportsman](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 - Tip, Sep. SW: Pompano: 1/2-oz Doc's Goofy Jig with a teaser. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 
 ### Bait and lures
 
-- Bait: Sand fleas, Clams, Shrimp. Lures: 1/4 oz banana jig (yellow; pink in dirty water), Two small crappie jigs in tandem. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Sand fleas, Clams, Shrimp. Lures: 1/4 oz banana jig (yellow; pink in dirty water), Two small crappie jigs in tandem. ([Florida Sportsman](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### How to fish it
 
-- Apr. PAN: Sand fleas and shrimp in the shallows in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
-- Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Nov-Mar. SE: Stuart: a 3/8 oz jig in shallow water, 1/2 oz deeper. At anchor, sand fleas on a pompano rig. ([Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C)
+- SE: On the flats: a 2 in soft shrimp on a 1/16 oz jighead, twitched so it puffs up sand. ([Salt Water Sportsman](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
+- Apr. PAN: Sand fleas and shrimp along the beaches in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- ECF: From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=yHvU99wax74) C)
+- PAN: Ghost shrimp on a single drop with 20 lb leader. Check it every 15 minutes. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
+- Oct-Nov. PAN: In the bay and pass: hop a 3/8 oz pink and chartreuse jig about a foot off the bottom, with a small teaser fly above it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
+- If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
+- If it's slow: PAN: Still water: move after 20 to 30 minutes. Current through a cut: stay an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
+- Tip, Oct-Nov. PAN: Destin pompano: 3/8 oz goofy jig, hopped a foot to a foot and a half. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
+- Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida Sportsman](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- SE: The incoming tide, after about 10 a.m., with bright sun and little wind. ([Salt Water Sportsman](https://www.saltwatersportsman.com/pompano-fishing-tips-in-florida/) C)
+- Sep. PAN: 7:00 to 8:30 am, mostly outside the bar in darker blue water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- May. PAN: South or southeast wind brings them close to the beach. After a front they go deeper. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- Tip, Sep. PAN: September pompano: 7:00 to 8:30 am, past the bar in the dark blue water. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- Tip, Apr. PAN: In April, 15 to 20 minutes is often enough to tell if pompano are moving through a spot, because they travel in waves. An east to southeast wind can help while the surf is still fishable. Around a neap tide, fish already there may stay. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) C)
+- Tip, Mar-Apr. PAN: The beach bite needs water in the more dependable 68°F range. In late March and early April, fish farther east where the first fish arrive, then work west as April goes on. At low tide, early and late, fish can be very close in, sometimes right on top of the bar. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE: Blue crab knuckle: half a small crab, legs off, hook through the hard side. A Jacksonville surf angler gets bigger ones on it than on sand fleas. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 
 ### Letting it go
 
@@ -184,10 +210,10 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | SE | 0.9 | 0.9 | 0.9 | 0.7 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.7 | 0.9 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 |
 | SW | 0.6 | 0.6 | 1 | 1 | 0.7 | 0.6 | 0.4 | 0.4 | 0.6 | 1 | 1 | 0.6 |
-| BIGBEND | 0.3 | 0.3 | 0.9 | 0.9 | 0.9 | 0.3 | 0.3 | 0.3 | 0.9 | 0.9 | 0.9 | 0.3 |
-| PAN | 0.1 | 0.1 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.1 |
+| BIGBEND | 0.4 | 0.4 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.4 | 0.9 | 0.9 | 0.9 | 0.4 |
+| PAN | 0.4 | 0.5 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.5 |
 
-NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak none; shown 5/12 months; SW: peak Mar, Apr, Oct, Nov; shown 10/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 9/12 months.
+NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak none; shown 5/12 months; SW: peak Mar, Apr, Oct, Nov; shown 10/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 11/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 0.85, structure 0, front 0.85, chlorophyll 0, slope 0.
 
@@ -228,6 +254,12 @@ NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, No
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 39/46 before, 46/46 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning contradicted: Apr-Jun,Sep-Oct -> Feb-Sep (peak Mar-Jun), near beaches and passes (fwc_pomp_res).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Jun 0.6, Sep 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: ECF 5 of about 3,190 boats, against 16 of about 1,170 closer in; KEYS 2 of about 3,440 boats, against 21 of about 4,250 closer in; SW 3 of about 3,270 boats, against 37 of about 4,020 closer in; PAN 0 of about 2,150 boats, against 16 of about 3,000 closer in; BIGBEND 2 of about 980 boats, against 62 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.8 times the usual (was 1.3).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.
 
 ## Where the data lives
 

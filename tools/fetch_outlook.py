@@ -122,7 +122,7 @@ def in_ring(x, y, ring):
 def pick_cell(zone, lats, lons, sea):
     """Index of the sea cell nearest the middle of the zone's own sea cells, else the nearest one close by, else None."""
     import numpy as np
-    rings = zone.get("rings") or []
+    rings = [] if zone.get("offshore") else zone.get("rings") or []  # offshore zones run hundreds of miles: their own point, on Florida's side
     idx = np.empty(0, int)
     if rings:
         xs = [p[0] for r in rings for p in r]

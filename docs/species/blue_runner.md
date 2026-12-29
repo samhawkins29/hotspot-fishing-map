@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It moves offshore to spawn from January to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+- Structure. In August, about half the tagged fish kept to one Gulf platform for a week or more. ([Brown 2010](https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -40,11 +41,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- In summer it eats a lot of drifting crab and shrimp larvae and baby fish. FWC also lists fish, shrimp and squid. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
 - Small fish, shrimp and squid. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+- PAN: In summer they eat a lot of tiny drifting food: crab and shrimp larvae and baby fish. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: Around oil rigs in the northern Gulf, most tagged fish stayed near one rig for at least three days. ([Brown 2010](https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/) A)
 
 ## What to look for
 
@@ -56,20 +59,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Sabiki (catch your own bait). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Rigs: Sabiki (catch your own bait). Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Bait and lures
 
-- Lures: Small jigs. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Lures: Small jigs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### How to fish it
 
 - Aug. PAN: A 1 1/8 oz casting spoon from the beach in August, a forum report says. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
-- Mostly caught as bait for kings, grouper and wahoo: sabiki around markers and buoys. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Mostly caught as bait for kings, grouper and wahoo: sabiki around markers and buoys. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- PAN: At rigs in the Gulf they fed as hard at night as by day, and took bigger food such as small fish at night. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A)
 
 ### Bigger fish
 
@@ -163,13 +166,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.2 |
 | ECF | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.4 |
-| SE | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.7 |
+| SE | 0.8 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 0.7 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
 | SW | 0.4 | 0.4 | 0.6 | 0.8 | 1 | 1 | 0.7 | 1 | 0.9 | 0.8 | 0.6 | 0.4 |
-| BIGBEND | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.2 |
+| BIGBEND | 0.2 | 0.2 | 0.5 | 0.8 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.7 | 0.3 | 0.2 |
 | PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
 
-NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak Apr, May, Jun, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak Jan, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak Apr, May, Jun, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -199,6 +202,8 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.65; SW Jul 0.7. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Jan 0.7 to 0.8, Apr 0.9 to 0.75, May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9, Dec 0.7 to 0.85; BIGBEND months: Mar 0.3 to 0.45, Apr 0.6 to 0.8, May 0.9 to 1, Jul 1 to 0.8, Aug 1 to 0.8, Sep 0.9 to 0.75. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

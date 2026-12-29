@@ -1,4 +1,4 @@
-// Checks the guides (Tools > Guides): data/guides/index.json and one data/guides/<id>.json per guide.
+// Checks the guides (Plan > Guides): data/guides/index.json and one data/guides/<id>.json per guide.
 //   node dev/guides-check.mjs
 // - every guide in the index has a file whose id matches, with title, summary and sections
 // - every block uses a known type; picks have options with blocks

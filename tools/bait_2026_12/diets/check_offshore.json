@@ -1,0 +1,3576 @@
+{
+ "read_note": "Second read, 2026-12-28. Consensus abstracts were read as exact text. PDFs and pages were read again through the same page tool the writers used, with different questions; it paraphrases and scans are rough, so a table figure confirmed here is two matching readings, not a look at the page image. \"ok\" on a blank field means leaving it blank is right. In eats, each food has its own verdict under items.",
+ "cobia": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "meyer1996"
+   ],
+   "note": "All numbers match. Mantis shrimp share is still a bad scan (69%, surely 6.9% by number). Rays were in only 2.4% of stomachs.",
+   "items": {
+    "crabs": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "sea_catfish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "bottom_fish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "mantis_shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "round_scad": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "pinfish": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "meyer1996"
+   ],
+   "note": "Alabama was missing, and the paper says most fish came from Mississippi.",
+   "corrected_value": "287 stomachs with food that could be named (403 checked), hook and line, April-October 1987-90, mostly Mississippi, plus Alabama and northwest Florida"
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "meyer1996"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "perkinson2019"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "meyer1996",
+    "streich2026"
+   ],
+   "note": "Two places: bottom feeding is northern Gulf stomachs, surface time is Texas tags. The card says so."
+  }
+ },
+ "spanish_mackerel": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "saloman1983spm"
+   ],
+   "note": "All listed foods match the east-central Florida table. Menhaden can be added as minor.",
+   "items": {
+    "spanish_sardine": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "anchovies": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "round_scad": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "thread_herring": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "menhaden": {
+     "verdict": "fix",
+     "amount": "(missing)",
+     "corrected_amount": "little",
+     "corrected_src": [
+      "saloman1983spm"
+     ],
+     "note": "East-central Florida table: Brevoortia tyrannus 0.3% of stomachs, 2.6% of volume."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "spanish_sardine",
+     "amount": "main",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "some",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "thread_herring",
+     "amount": "some",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "saloman1983spm"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "little",
+     "src": [
+      "saloman1983spm"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "saloman1983spm"
+   ],
+   "note": "The original gave stomachs checked as if they held food.",
+   "corrected_value": "312 stomachs with food from east-central Florida (1,067 checked) and 850 from northwest Florida (2,779 checked), 1977-81. Amounts follow the east-central Florida table"
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "saloman1983spm"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "godcharles1986"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "godcharles1986"
+   ],
+   "note": "The sentence covers king and Spanish mackerel together. It says where they feed and spawn by season, not that they track bait."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "godcharles1986"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "bluefish": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "saloman1984blue",
+    "stormer2018"
+   ],
+   "note": "Family numbers match. Pinfish are named only in the appendix, under Sparidae. \"Squid\" is the table line for mollusks (4% of stomachs, 1.7% of volume).",
+   "items": {
+    "small_drums": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "mullet": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "pinfish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "anchovies": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "saloman1984blue",
+    "stormer2018"
+   ],
+   "note": "1,058 of the 1,547 were under 400 mm. Anglers should know the diet leans to small fish.",
+   "corrected_value": "1,547 stomachs with food (4,841 checked, 68% empty), Carolinas to Louisiana, 1977-80; 260 with food from southeast Florida. About two thirds were fish under 16 inches"
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "saloman1984blue",
+    "stormer2018"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "shepherd2006"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "harding2001",
+    "shepherd2006"
+   ],
+   "note": "Matches: over 45 cm (about 18 inches) winter offshore; Virginia reef sentence is exact."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "little_tunny": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "manooch1985"
+   ],
+   "note": "Moore 2014, already in offshore.json, has a little tunny table from southeast Florida that the coastal file missed. It gives real numbers.",
+   "items": {
+    "sardine_herring_mix": {
+     "verdict": "fix",
+     "amount": "main",
+     "corrected_amount": "main",
+     "corrected_src": [
+      "manooch1985",
+      "moore2014"
+     ],
+     "note": "Moore 2014: Clupeidae 25% of stomachs, 35.1% of weight, 45.5 %IRI. Adds a Florida source."
+    },
+    "anchovies": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "round_scad": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "squid": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "some",
+     "corrected_src": [
+      "manooch1985",
+      "moore2014"
+     ],
+     "note": "Moore 2014: squid and kin 5% of stomachs, 12.5% of weight."
+    },
+    "mantis_shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "bottom_fish": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "small_jacks": {
+     "verdict": "fix",
+     "amount": "(missing)",
+     "corrected_amount": "main",
+     "corrected_src": [
+      "moore2014"
+     ],
+     "note": "Moore 2014 Table 10, southeast Florida: Carangidae 10% of stomachs, 33.7% of weight, 18.9 %IRI."
+    },
+    "ballyhoo": {
+     "verdict": "fix",
+     "amount": "(missing)",
+     "corrected_amount": "little",
+     "corrected_src": [
+      "moore2014"
+     ],
+     "note": "Moore 2014: Hemiramphidae 5% of stomachs, 8.8% of weight, 1.8 %IRI."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "manooch1985",
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "main",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "some",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "manooch1985",
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "mantis_shrimp",
+     "amount": "little",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "src": [
+      "manooch1985"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "little",
+     "src": [
+      "moore2014"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "manooch1985",
+    "moore2014"
+   ],
+   "note": "Adds the Florida numbers.",
+   "corrected_value": "Southeast Florida stomachs (35 with food of 54, 2010-13), plus 1,212 with food (2,134 checked) from the southeast US and Gulf, 1980-81. The big study gives the order in its abstract, not the numbers"
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "manooch1985",
+    "moore2014"
+   ],
+   "note": "Adds the Florida result; the order from the 1985 abstract is kept.",
+   "corrected_value": "Off southeast Florida: sardines and herrings, then small jacks and scads, with some squid. Across the whole southeast, anchovies are near the top too."
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "iccat_lta"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "iccat_lta"
+   ],
+   "note": ""
+  }
+ },
+ "crevalle_jack": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "saloman1984crev"
+   ],
+   "note": "Amounts match. Keep menhaden as main: 36.2% of volume on the east coast and about 27-30% in the Panhandle.",
+   "items": {
+    "scaled_sardine": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "menhaden": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "pinfish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "spanish_sardine": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "anchovies": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "ballyhoo": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "mullet": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "saloman1984crev"
+   ],
+   "note": "\"Under 20 inches\" is wrong: about 154 of 200 were under 400 mm, but some 38 were 400-699 mm and 8 larger. Size counts come from a rough scan. Northwest Florida had about 1,059 fish of 700 mm and up, so big jacks are covered there.",
+   "corrected_value": "2,193 stomachs with food (3,643 checked, 40% empty), 1980-81: 199 from east-central, 103 from south and 1,715 from northwest Florida. Most east-central fish were under 16 inches; big jacks came from the Panhandle"
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "saloman1984crev"
+   ],
+   "note": "Important miss. The east-central table has Atlantic menhaden (Brevoortia tyrannus) at 36.2% of volume in 3.5% of stomachs, more than double pilchards (14.4% of volume, 15.1% of stomachs). Read twice, column confirmed.",
+   "corrected_value": "Fish first, and it changes by area. East coast: pogies made up the most by volume, but pilchards and anchovies were in far more stomachs. South Florida: pinfish, ballyhoo-type fish and Spanish sardines. Panhandle: pogies, small jacks and pinfish. Some shrimp and crabs."
+  },
+  "moves": {
+   "verdict": "fix",
+   "source_opened": [
+    "gervasi2025"
+   ],
+   "note": "Fills a gap. Gervasi Bloom 2025 abstract, Florida Keys and northern Gulf: \"Crevalle Jack are seasonal residents, inhabiting the Florida Keys mainly in the winter months\" and \"adult Crevalle Jack appear to make regular long-distance movements to the northern Gulf of Mexico\". No east-coast tags.",
+   "corrected_value": "moves"
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_crevalle"
+   ],
+   "note": ""
+  }
+ },
+ "tripletail": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "franks2003"
+   ],
+   "note": "Crabs are understated.",
+   "items": {
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "menhaden": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "crabs": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "main",
+     "note": "Paper text: crabs as a group were in 41.2% of stomachs, 31.8% by number, 16.0% by volume, 12.9 %IRI. That equals menhaden (12.4 %IRI). The 4.7 %IRI used is blue crab alone."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "franks2003"
+     ]
+    },
+    {
+     "prey": "menhaden",
+     "amount": "main",
+     "src": [
+      "franks2003"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "franks2003"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "franks2003"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "franks2003"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "franks2003"
+   ],
+   "note": "The abstract says shrimp, crabs and fishes were about equal in number and volume.",
+   "corrected_value": "Shrimp, crabs and small fish such as pogies and bumpers, in about equal shares. It eats what drifts by."
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "streich2013"
+   ],
+   "note": "Seasonal: in the Georgia sound March to November only, and it mostly stayed in that estuary while there."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "franks2003"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "franks2003",
+    "streich2013"
+   ],
+   "note": ""
+  }
+ },
+ "great_barracuda": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "hansen2015",
+    "randall1967",
+    "williams1966"
+   ],
+   "note": "Matches. The 1966 study gives an order only. 2015: jacks and flyingfish are 2 stomachs each, each named reef fish or mullet is 1.",
+   "items": {
+    "puffers": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "ballyhoo": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "flyingfish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "small_reef_fish": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "mullet": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "octopus": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "hansen2015",
+    "randall1967",
+    "williams1966"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "hansen2015",
+    "randall1967",
+    "williams1966"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "otoole2011"
+   ],
+   "note": "Right, and there is a better Florida source: Williams et al. 1966 abstract, \"The barracuda migrates seasonally along both coasts of Florida.\""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "hansen2015abs"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "african_pompano": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "moran2025"
+   ],
+   "note": "Octopus is understated. The group \"hard shelled\" (barnacle, coral, shell) is 10.2 %IRI but only 0.5% of weight, so \"little\" is fair and it may be swallowed by accident.",
+   "items": {
+    "squid": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "octopus": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "main",
+     "note": "The table is readable by arithmetic: octopus is 57.2% of weight, IRI 1050.7 against squid 3639, so about 18.6 %IRI, second to squid. Top food by weight."
+    },
+    "bottom_fish": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "hard_growth": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "squid",
+     "amount": "main",
+     "src": [
+      "moran2025"
+     ]
+    },
+    {
+     "prey": "octopus",
+     "amount": "main",
+     "src": [
+      "moran2025"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "src": [
+      "moran2025"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "little",
+     "src": [
+      "moran2025"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "moran2025"
+   ],
+   "note": "The paper disagrees with itself on how many were checked (44 in the methods, 51 from the results), so leave that number out. All fish were speared.",
+   "corrected_value": "26 stomachs with food, fish of about 28 inches and up, speared 30-60 miles off Georgia and South Carolina, May-October 2024"
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "moran2025"
+   ],
+   "note": "See octopus.",
+   "corrected_value": "Squid most often, but octopus made up over half the weight. A few fish."
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "moran2025abs"
+   ],
+   "note": "The authors call this a belief that fits their data, not tags."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "moran2025"
+   ],
+   "note": "Matches, but that is where divers speared them, not a test of choice."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "blacktip_shark": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "alewijnse2020",
+    "bethea2004",
+    "matich2020"
+   ],
+   "note": "Matches. In the Gulf study 61.7 %IRI was fish nobody could name. Mullet and red drum were over 70% of named prey in Texas bays, so mullet may be main there.",
+   "items": {
+    "small_drums": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "mullet": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "menhaden": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "sea_catfish": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "mantis_shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "alewijnse2020",
+    "bethea2004",
+    "matich2020"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "alewijnse2020",
+    "bethea2004",
+    "matich2020"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "bowers2025"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "kajiura2016"
+   ],
+   "note": ""
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "kajiura2016"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "fix",
+   "source_opened": [
+    "alewijnse2020"
+   ],
+   "note": "The abstract says \"Suspected shrimp fishery discards\", in 11% of stomachs, northwest Gulf.",
+   "corrected_value": "They probably also take fish thrown back by shrimp boats (Gulf)."
+  }
+ },
+ "spinner_shark": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "bethea2004"
+   ],
+   "note": "",
+   "items": {
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "main"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "bethea2004"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "bethea2004"
+   ],
+   "note": "The Florida Museum page does name foods; the original said nothing about it.",
+   "corrected_value": "Young ones eat mainly herrings, the family of pogies and sardines. For grown ones there is only a museum summary: small schooling fish such as sardines, herrings and anchovies."
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_spinner_shark"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_spinner_shark"
+   ],
+   "note": ""
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_spinner_shark"
+   ],
+   "note": "Spinning through schools matches. The snapping and leaping words were not shown by the page tool on this read."
+  }
+ },
+ "atlantic_sharpnose_shark": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "bethea2006",
+    "ncei0164343"
+   ],
+   "note": "Script re-run on the NOAA file: every figure reproduced (300 of 389 with food).",
+   "items": {
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_drums": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "bottom_fish": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "mantis_shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "worms": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "hard_growth": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "anchovies": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "bethea2006",
+    "ncei0164343"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "bethea2006",
+    "ncei0164343"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "ahr2025"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "reyier_small"
+   ],
+   "note": "Matches. The saved abstract is garbled on how long they stay at one site, but \"low site fidelity\" is clear."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "bull_shark": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "snelson1984",
+    "tinhan2021"
+   ],
+   "note": "Rays are from the Indian River Lagoon; in Texas they were 1.7 to 10.8 %IRI. Exact IRL sentence confirmed; its young sharks were up to 202 cm.",
+   "items": {
+    "rays": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "sea_catfish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "mullet": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_drums": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "some"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "snelson1984",
+    "tinhan2021"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "snelson1984",
+    "tinhan2021"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "rider2021"
+   ],
+   "note": "Matches, but most of the 16 tagged sharks showed high residency in Biscayne Bay, highest in November-February."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "carlson2010"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "lemon_shark": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "fleischer2026"
+   ],
+   "note": "Fish overall must be shown as main. The 48.0% octopus figure is among prey named to family only, not of the whole diet.",
+   "items": {
+    "octopus": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "small_sharks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "small_reef_fish": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "tomtate": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "rays": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "other_fish": {
+     "verdict": "fix",
+     "amount": "(missing)",
+     "corrected_amount": "main",
+     "corrected_src": [
+      "fleischer2026"
+     ],
+     "note": "Abstract: \"fed primarily on teleost fish (78.0%) and mollusks (15.1%)\". As listed, octopus looked like the only main food."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "octopus",
+     "amount": "main",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "other_fish",
+     "amount": "main",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "small_sharks",
+     "amount": "some",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "small_reef_fish",
+     "amount": "little",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "tomtate",
+     "amount": "little",
+     "src": [
+      "fleischer2026"
+     ]
+    },
+    {
+     "prey": "rays",
+     "amount": "little",
+     "src": [
+      "fleischer2026"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "fleischer2026"
+   ],
+   "note": "Adds the 16 Atlantic sharks.",
+   "corrected_value": "53 stomachs with food (67 checked), sharks about 6 to 9 ft, 50 from the Florida Gulf coast and 16 from the Florida Atlantic coast, 2011-18"
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "fleischer2026"
+   ],
+   "note": "Puts fish first, as the abstract does.",
+   "corrected_value": "Mostly fish of many kinds, with jacks, grunts and snappers among those named. Octopus was the single most common prey. Small sharks and skates too."
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "kessel2014"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_lemon_shark"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "fleischer2026"
+   ],
+   "note": ""
+  }
+ },
+ "tiger_shark": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "aines2017"
+   ],
+   "note": "One amount to lower. The diet text already says it is big ones that add turtles.",
+   "items": {
+    "other_fish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "sea_snails": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "sea_turtles": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "little",
+     "note": "Reptiles are 1.85 %IRI overall. The 10.4 %IRI is from only 5 adults."
+    },
+    "sea_birds": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "small_sharks": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "other_fish",
+     "amount": "main",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "sea_snails",
+     "amount": "some",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "sea_turtles",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "sea_birds",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "small_sharks",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "little",
+     "src": [
+      "aines2017"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "aines2017"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "aines2017"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "natanson_tiger"
+   ],
+   "note": "Matches. The Florida Museum page also says they move to temperate water in warm months."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_tiger_shark"
+   ],
+   "note": ""
+  }
+ },
+ "great_hammerhead": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "doan2020",
+    "hlavin2025"
+   ],
+   "note": "",
+   "items": {
+    "rays": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "other_fish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_sharks": {
+     "verdict": "ok",
+     "amount": "some"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "doan2020",
+    "hlavin2025"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "doan2020",
+    "hlavin2025"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "casselberry2025"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "casselberry2024",
+    "casselberry2025"
+   ],
+   "note": "Authors say prey \"may\" drive the shifts. The card wording is careful enough."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "casselberry2025"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "casselberry2024"
+   ],
+   "note": "Matches, but it is about hooked tarpon at one bridge, not natural feeding."
+  }
+ },
+ "nurse_shark": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "castro2000",
+    "randall1967"
+   ],
+   "note": "",
+   "items": {
+    "tomtate": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "other_fish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "octopus": {
+     "verdict": "ok",
+     "amount": "some"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "castro2000",
+    "randall1967"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "castro2000",
+    "randall1967"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "unsupported",
+   "source_opened": [
+    "altobelli2020"
+   ],
+   "note": "Not enough for \"stays\". The abstract gives one nurse shark that kept to a site over 3 years and two that went over 900 km to the Keys, northern Gulf. Leave blank, or say both in words.",
+   "corrected_value": null
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_nurse"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "flmnh_nurse"
+   ],
+   "note": ""
+  }
+ },
+ "dolphinfish": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "manooch1984",
+    "moore2014",
+    "poland2014",
+    "rudershausen2010",
+    "suca_llopiz"
+   ],
+   "note": "Table numbers for Suca, Moore, Manooch and Poland all match. In Manooch, the flyingfish family also includes ballyhoo and other halfbeaks.",
+   "items": {
+    "flyingfish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "weed_life": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "needlefish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "ballyhoo": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "small_mahi": {
+     "verdict": "fix",
+     "amount": "little",
+     "corrected_amount": "some",
+     "note": "Rudershausen 2010: other mahi in 10.1% of tournament mahi stomachs (about 270 with prey)."
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "flyingfish",
+     "amount": "main",
+     "src": [
+      "suca_llopiz",
+      "moore2014",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "weed_life",
+     "amount": "main",
+     "src": [
+      "manooch1984",
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "suca_llopiz",
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "some",
+     "src": [
+      "moore2014",
+      "suca_llopiz"
+     ]
+    },
+    {
+     "prey": "needlefish",
+     "amount": "some",
+     "src": [
+      "suca_llopiz"
+     ]
+    },
+    {
+     "prey": "small_mahi",
+     "amount": "some",
+     "src": [
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "little",
+     "src": [
+      "suca_llopiz"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "suca_llopiz",
+      "moore2014"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "manooch1984",
+    "moore2014",
+    "poland2014",
+    "rudershausen2010",
+    "suca_llopiz"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "manooch1984",
+    "moore2014",
+    "poland2014",
+    "rudershausen2010",
+    "suca_llopiz"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "fix",
+   "source_opened": [
+    "merten2014b"
+   ],
+   "note": "The label \"follows\" is not shown by the sources: they show travel, and the text itself says bait has not been tested. \"moves\" is what is proven. (The live file uses \"follows\" loosely for sailfish and wahoo too, so decide one rule for all.)",
+   "corrected_value": "moves"
+  },
+  "follows_food": {
+   "verdict": "fix",
+   "source_opened": [
+    "merten2014b"
+   ],
+   "note": "\"It stops at floating weed\" is not in any source cited; eating weed-dwelling prey is.",
+   "corrected_value": "Travels, and roams around the western Atlantic. Much of what it eats is small life that lives around floating weed. Whether bait alone moves it has not been tested."
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": [
+    "manooch1984",
+    "rudershausen2010"
+   ],
+   "note": "\"Debris\" has no source here. The weed part is an inference from stomachs (48.6% held Sargassum).",
+   "corrected_value": "Not a home-reef fish. Look for floating weed: about half of stomachs held some, with small animals that live in it."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "merten2014"
+   ],
+   "note": ""
+  }
+ },
+ "blackfin_tuna": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "moore2014",
+    "poland2014"
+   ],
+   "note": "All numbers match both tables. Squid was in 43.8% of Carolina stomachs, so it is close to main there. Ballyhoo is one stomach.",
+   "items": {
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "flyingfish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "mantis_shrimp": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "bullet_tuna": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "ballyhoo": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "moore2014",
+    "poland2014"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "moore2014",
+    "poland2014"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "yellowfin_tuna": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "lovell2024",
+    "poland2014",
+    "rudershausen2010"
+   ],
+   "note": "Other numbers match. Blue runner was the jack found most often in summer.",
+   "items": {
+    "squid": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "bullet_tuna": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "flyingfish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "mullet": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "plankton": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "small_mahi": {
+     "verdict": "fix",
+     "amount": "little",
+     "corrected_amount": "some",
+     "note": "Lovell 2024: young mahi were the top food of adults in winter, 23.0 %IRI."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "squid",
+     "amount": "main",
+     "src": [
+      "lovell2024",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "main",
+     "src": [
+      "lovell2024"
+     ]
+    },
+    {
+     "prey": "bullet_tuna",
+     "amount": "some",
+     "src": [
+      "poland2014",
+      "lovell2024"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "lovell2024",
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "mullet",
+     "amount": "some",
+     "src": [
+      "lovell2024"
+     ]
+    },
+    {
+     "prey": "plankton",
+     "amount": "some",
+     "src": [
+      "lovell2024",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "small_mahi",
+     "amount": "some",
+     "src": [
+      "lovell2024"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "lovell2024",
+    "poland2014",
+    "rudershausen2010"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "lovell2024",
+    "poland2014",
+    "rudershausen2010"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "fix",
+   "source_opened": [
+    "price2022"
+   ],
+   "note": "The label \"follows\" is not shown by the sources: they show travel, and the text itself says bait has not been tested. \"moves\" is what is proven. (The live file uses \"follows\" loosely for sailfish and wahoo too, so decide one rule for all.)",
+   "corrected_value": "moves"
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "lovell2024"
+   ],
+   "note": ""
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "price2022"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "weng2009"
+   ],
+   "note": ""
+  }
+ },
+ "skipjack_tuna": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "moore2014"
+   ],
+   "note": "Small sample. One amount to lower.",
+   "items": {
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "flyingfish": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "little",
+     "note": "One stomach out of 31 (3 fish). The 13.7% of weight comes from that one stomach."
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "main",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "little",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "moore2014"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "moore2014"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "moore2014"
+   ],
+   "note": "See flyingfish.",
+   "corrected_value": "Mostly sardines and herrings, then small shrimp and a little squid. One fish held flyingfish."
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": [
+    "schaefer2004"
+   ],
+   "note": "Fills a gap, Pacific only. Schaefer & Fuller 2004 abstract: movements \"within large multi-species aggregations associated with moored buoys or a drifting vessel\". Optional.",
+   "corrected_value": "Not a home-reef fish. In the eastern Pacific, tagged ones gathered around moored buoys and a drifting boat. No Florida study found."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "bluefin_tuna": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "butler2010",
+    "butler2014"
+   ],
+   "note": "",
+   "items": {
+    "menhaden": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "butler2010",
+    "butler2014"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "butler2010",
+    "butler2014"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "butler2010"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "butler2010"
+   ],
+   "note": "Authors infer this from diet; no tags. The card says not tested off Florida."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "butler2010"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "bigeye_tuna": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "dasilva2019",
+    "vaske2012"
+   ],
+   "note": "",
+   "items": {
+    "deep_fish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "some"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "not_checked",
+   "source_opened": [
+    "dasilva2019",
+    "vaske2012"
+   ],
+   "note": "291 and 195 match the abstracts. The \"86 from far off the southeast US\" was not re-found: only the thesis abstract page was read."
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "dasilva2019",
+    "vaske2012"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "fix",
+   "source_opened": [
+    "lam2014"
+   ],
+   "note": "The label \"follows\" is not shown by the sources: they show travel, and the text itself says bait has not been tested. \"moves\" is what is proven. (The live file uses \"follows\" loosely for sailfish and wahoo too, so decide one rule for all.)",
+   "corrected_value": "moves"
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "lam2014",
+    "vaske2012"
+   ],
+   "note": ""
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "lam2014",
+    "vaske2012"
+   ],
+   "note": ""
+  }
+ },
+ "rainbow_runner": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "garcia2014",
+    "vaske2006"
+   ],
+   "note": "",
+   "items": {
+    "dwarf_herring": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "plankton": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "flyingfish": {
+     "verdict": "ok",
+     "amount": "some"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "garcia2014",
+    "vaske2006"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "garcia2014",
+    "vaske2006"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "fix",
+   "source_opened": [
+    "forget2020"
+   ],
+   "note": "The label \"follows\" is not shown by the sources: they show travel, and the text itself says bait has not been tested. \"moves\" is what is proven. (The live file uses \"follows\" loosely for sailfish and wahoo too, so decide one rule for all.)",
+   "corrected_value": "moves"
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "forget2020"
+   ],
+   "note": "Matches: 94 days on average, 24 tagged fish, Indian Ocean. That is following objects, not food."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "forget2020"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "garcia2014"
+   ],
+   "note": ""
+  }
+ },
+ "blueline_tilefish": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "bielsa1987",
+    "ross1982"
+   ],
+   "note": "Matches. Keys fish were gut contents, because stomachs turn inside out coming up. The authors warn this favors hard-to-digest food.",
+   "items": {
+    "worms": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "sea_squirts": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "hard_growth": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "bottom_fish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "mantis_shrimp": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "bielsa1987",
+    "ross1982"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "bielsa1987",
+    "ross1982"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "ross1982"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "queen_snapper": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedar4dw7",
+    "williams2024"
+   ],
+   "note": "Foods match. DNA shows which, not how much, so \"main\" for all three means \"named first by the authors\".",
+   "items": {
+    "squid": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "deep_fish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "shrimp": {
+     "verdict": "ok",
+     "amount": "main"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedar4dw7",
+    "williams2024"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedar4dw7",
+    "williams2024"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": [
+    "overly2024",
+    "sedar4dw7"
+   ],
+   "note": "Fills a gap. Overly et al. 2024 abstract: \"Positive detections showed strong regional patterns localized around large bathymetric features, such as seamounts and ridges.\" SEDAR 4 paper 7 adds rocky bottom.",
+   "corrected_value": "Around big bottom features such as seamounts and ridges (Puerto Rico)."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "queen_triggerfish": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "turingan1993"
+   ],
+   "note": "",
+   "items": {
+    "hard_growth": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "main"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "turingan1993"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "turingan1993"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "bryan2019"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "fix",
+   "source_opened": [
+    "bryan2019"
+   ],
+   "note": "The abstract says 22% (12 fish) made the trips, not all.",
+   "corrected_value": "No. Tagged fish kept to about one square mile for more than a year. About 1 in 5 made short full-moon spawning trips from November to March. Whether food sets that range was not tested."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "french_grunt": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "randall1967"
+   ],
+   "note": "",
+   "items": {
+    "worms": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "some"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "randall1967"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "randall1967"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "burke1995"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "burke1995"
+   ],
+   "note": "Matches. The repeat spots rest on two tagged French grunts."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "burke1995"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "burke1995"
+   ],
+   "note": ""
+  }
+ },
+ "margate": {
+  "eats": {
+   "verdict": "ok",
+   "source_opened": [
+    "randall1967"
+   ],
+   "note": "",
+   "items": {
+    "worms": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "hard_growth": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "little"
+    }
+   }
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "randall1967"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "randall1967"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "feeds": {
+   "verdict": "not_checked",
+   "source_opened": [
+    "randall1967"
+   ],
+   "note": "The page tool confirmed the stomach numbers but did not show the \"feeds heavily by day\" sentence on this read."
+  }
+ },
+ "whitebone_porgy": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "sedberry1989"
+   ],
+   "note": "Full paper opened: gastropods 58.5% of stomachs, worms (polychaetes) 46.5%, decapods 70.4%, peanut worms 22.6%, clams 21.4%, barnacles 14.5%.",
+   "items": {
+    "hard_growth": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "crabs": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "worms": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "bottom_fish": {
+     "verdict": "fix",
+     "amount": "little",
+     "corrected_amount": "some",
+     "note": "Full paper Table 1: fishes in 12.0% of stomachs and 12.8% of volume, the most of any one non-crustacean group."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "hard_growth",
+     "amount": "main",
+     "src": [
+      "sedberry1989"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "sedberry1989"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "main",
+     "src": [
+      "sedberry1989"
+     ]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "some",
+     "src": [
+      "sedberry1989"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "fix",
+   "source_opened": [
+    "sedberry1989"
+   ],
+   "note": "Fills the missing sample size. Sites 6-69 m.",
+   "corrected_value": "159 stomachs with food (219 checked), fish 4 to 12 inches, 11 hard-bottom sites in 20-226 ft off the southeast US"
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedberry1989"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedberry1989"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "lionfish": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "dahl2014",
+    "munoz2011"
+   ],
+   "note": "Drop these two or open the full PLoS ONE paper. The other three match (sea basses and parrotfish in 2004, grunts and jacks in 2006).",
+   "items": {
+    "small_reef_fish": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "tomtate": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "bottom_fish": {
+     "verdict": "unsupported",
+     "amount": "some",
+     "note": "The abstract cited says \"non-reef associated prey\" and names none."
+    },
+    "shrimp": {
+     "verdict": "unsupported",
+     "amount": "little",
+     "note": "The abstract cited says \"benthic invertebrates\" and names none."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "small_reef_fish",
+     "amount": "main",
+     "src": [
+      "munoz2011"
+     ]
+    },
+    {
+     "prey": "tomtate",
+     "amount": "some",
+     "src": [
+      "munoz2011"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "some",
+     "src": [
+      "munoz2011"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "dahl2014",
+    "munoz2011"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "dahl2014",
+    "munoz2011"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "mccallister2018"
+   ],
+   "note": ""
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "munoz2011"
+   ],
+   "note": ""
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "dahl2014"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "mccallister2018"
+   ],
+   "note": ""
+  }
+ },
+ "wahoo": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "gcfi_wahoo2007",
+    "moore2014",
+    "poland2014",
+    "rudershausen2010"
+   ],
+   "note": "Two amounts to change, one food to add.",
+   "items": {
+    "bullet_tuna": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "blue_runner": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "main",
+     "note": "Gulf table: 17.3% of stomachs, 30.7% of weight, the top named food there."
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "ballyhoo": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "little",
+     "note": "One stomach, one fish, 36.2 g (Moore 2014 Table 12). The 9.7% of weight is that single fish."
+    },
+    "flyingfish": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "small_mahi": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "weed_life": {
+     "verdict": "ok",
+     "amount": "little"
+    },
+    "round_scad": {
+     "verdict": "fix",
+     "amount": "(missing)",
+     "corrected_amount": "little",
+     "corrected_src": [
+      "poland2014"
+     ],
+     "note": "The gaps note says no wahoo study names it. Poland 2014 Table A does: Decapterus in 2.1% of stomachs, 1.1% of mass (read from a table with blank cells). \"some\" in the live file is too high."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "bullet_tuna",
+     "amount": "main",
+     "src": [
+      "poland2014",
+      "rudershausen2010"
+     ]
+    },
+    {
+     "prey": "blue_runner",
+     "amount": "main",
+     "src": [
+      "gcfi_wahoo2007"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "moore2014",
+      "poland2014",
+      "gcfi_wahoo2007"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "some",
+     "src": [
+      "gcfi_wahoo2007",
+      "poland2014"
+     ]
+    },
+    {
+     "prey": "small_mahi",
+     "amount": "some",
+     "src": [
+      "gcfi_wahoo2007"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "little",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "weed_life",
+     "amount": "little",
+     "src": [
+      "moore2014",
+      "gcfi_wahoo2007"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "little",
+     "src": [
+      "poland2014"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "gcfi_wahoo2007",
+    "moore2014",
+    "poland2014",
+    "rudershausen2010"
+   ],
+   "note": "20, 239 (60%), 80 and 127 all match. The 28 fish from Hildebrand were not re-found: only the abstract page was read."
+  },
+  "diet": {
+   "verdict": "fix",
+   "source_opened": [
+    "gcfi_wahoo2007",
+    "moore2014",
+    "poland2014",
+    "rudershausen2010"
+   ],
+   "note": "The original said ballyhoo \"weighed the most\" in Florida, which is one fish.",
+   "corrected_value": "Nearly all fish. Small tunas lead off the Carolinas. In the northern Gulf it was blue runners, then small tunas and mahi. Off southeast Florida there were only 20 stomachs and most of the fish could not be named; squid was the most common food that could."
+  },
+  "moves": {
+   "verdict": "fix",
+   "source_opened": [
+    "oxenford2003"
+   ],
+   "note": "The label \"follows\" is not shown by the sources: they show travel, and the text itself says bait has not been tested. \"moves\" is what is proven. (The live file uses \"follows\" loosely for sailfish and wahoo too, so decide one rule for all.)",
+   "corrected_value": "moves"
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "poland2014"
+   ],
+   "note": ""
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "gcfi_wahoo2007"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "gcfi_wahoo2007"
+   ],
+   "note": "Matches: evening or early morning is what the authors infer; all fish were caught by day."
+  }
+ },
+ "king_mackerel": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "moore2014",
+    "saloman1983"
+   ],
+   "note": "Squid checked: 11.9% of stomachs east-central, 36.2% northwest, 0.6% south Florida (rough scan), so \"some\" holds. Threadfin herring: the report has no percentage that could be read, but cites an earlier study (Beaumariage 1973) that found it the most frequent herring, so it should not be called minor or absent.",
+   "items": {
+    "spanish_sardine": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "round_scad": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "ballyhoo": {
+     "verdict": "fix",
+     "amount": "main",
+     "corrected_amount": "main",
+     "corrected_src": [
+      "saloman1983"
+     ],
+     "note": "South Florida only, strongest in fall and winter. Moore 2014 had it in just 1% of stomachs, so it does not support \"main\"."
+    },
+    "small_jacks": {
+     "verdict": "ok",
+     "amount": "main"
+    },
+    "sardine_herring_mix": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "anchovies": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "flyingfish": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "little",
+     "corrected_src": [
+      "moore2014"
+     ],
+     "note": "Wrong fish. In Saloman 1983 the family \"Exocoetidae\" holds only Hemiramphus (ballyhoo) in Table 2; no flyingfish is listed. So \"flyingfish in fall and winter off south Florida\" is really ballyhoo. Only Moore 2014 has flyingfish: 2% of stomachs, 3% of weight."
+    },
+    "squid": {
+     "verdict": "ok",
+     "amount": "some"
+    },
+    "shrimp": {
+     "verdict": "fix",
+     "amount": "some",
+     "corrected_amount": "little",
+     "note": "Moore 2014: 5% of stomachs, 0.6% of weight. In Saloman it beat squid only in south Florida, where squid was 0.6% of stomachs."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "spanish_sardine",
+     "amount": "main",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "round_scad",
+     "amount": "main",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "ballyhoo",
+     "amount": "main",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "small_jacks",
+     "amount": "main",
+     "src": [
+      "moore2014",
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "sardine_herring_mix",
+     "amount": "some",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "anchovies",
+     "amount": "some",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "saloman1983"
+     ]
+    },
+    {
+     "prey": "flyingfish",
+     "amount": "little",
+     "src": [
+      "moore2014"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "little",
+     "src": [
+      "saloman1983",
+      "moore2014"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "moore2014",
+    "saloman1983"
+   ],
+   "note": "2,784, 518, 210 and 114 all match."
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "moore2014",
+    "saloman1983"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [
+    "schaefer1994"
+   ],
+   "note": "\"follows\" has the best support of any fish here: catch was significantly better where bait was seen (Wall 2006). It is still a link, not proof bait moves them."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [
+    "saloman1983",
+    "wall2006"
+   ],
+   "note": ""
+  },
+  "finds_its_rock": {
+   "verdict": "ok",
+   "source_opened": [
+    "wall2006"
+   ],
+   "note": ""
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  }
+ },
+ "silk_snapper": {
+  "eats": {
+   "verdict": "fix",
+   "source_opened": [
+    "sedar4dw7"
+   ],
+   "note": "Same finding, honest label.",
+   "items": {
+    "bottom_fish": {
+     "verdict": "unsupported",
+     "amount": "main",
+     "note": "The review only says \"fish (51%)\". It does not say bottom fish."
+    },
+    "other_fish": {
+     "verdict": "fix",
+     "amount": "(missing)",
+     "corrected_amount": "main",
+     "corrected_src": [
+      "sedar4dw7"
+     ],
+     "note": "Use other_fish from coastal.json, made for studies that say only \"fish\"."
+    }
+   },
+   "corrected_value": [
+    {
+     "prey": "other_fish",
+     "amount": "main",
+     "src": [
+      "sedar4dw7"
+     ]
+    }
+   ]
+  },
+  "diet_basis": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedar4dw7"
+   ],
+   "note": ""
+  },
+  "diet": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedar4dw7"
+   ],
+   "note": ""
+  },
+  "moves": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "follows_food": {
+   "verdict": "ok",
+   "source_opened": [],
+   "note": "Left blank by the writer. No source found on this read either."
+  },
+  "finds_its_rock": {
+   "verdict": "fix",
+   "source_opened": [],
+   "note": "Fills a gap. SEDAR 4 paper 7: \"common near the edge of the continental and island shelves, inhabits waters mainly between 90 and 140 m\"; adults \"found mainly over mud bottom\". Caribbean and general, not Florida.",
+   "corrected_value": "Near the edge of the shelf, mostly in about 300 to 460 ft, with grown fish mainly over mud bottom."
+  },
+  "feeds": {
+   "verdict": "ok",
+   "source_opened": [
+    "sedar4dw7"
+   ],
+   "note": ""
+  }
+ },
+ "new_fish": {
+  "shortfin_mako": {
+   "eats": [
+    {
+     "prey": "bluefish",
+     "amount": "main",
+     "src": [
+      "wood2009"
+     ]
+    },
+    {
+     "prey": "other_fish",
+     "amount": "little",
+     "src": [
+      "wood2009"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "little",
+     "src": [
+      "wood2009"
+     ]
+    },
+    {
+     "prey": "small_sharks",
+     "amount": "little",
+     "src": [
+      "wood2009"
+     ]
+    }
+   ],
+   "diet_basis": "120 sharks with food (189 checked), about 5 to 11 ft, summer and fall tournaments off the northeast US, 2001-02. None from Florida",
+   "diet": "Off the northeast coast in summer it was nearly all bluefish. Farther offshore they turn to squid and other fish.",
+   "moves": "moves",
+   "follows_food": "Tagged sharks ranged from South Carolina in winter to Nova Scotia in fall and seemed to follow the seasonal peaks of rich water, while keeping to warmer water. Not tested off Florida.",
+   "finds_its_rock": null,
+   "feeds": null,
+   "src": [
+    "wood2009",
+    "vaudo2017"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "wood2009",
+      "quote": "Bluefish 99.21 %IRI / 92.62 %W / 87.50 %O; Atlantic mackerel 0.22 %IRI; Loligo 0.14 and Illex 0.10 %IRI; sharks 0.00 %IRI (2001-02). Page-tool reading of the table"
+     }
+    ],
+    "moves": {
+     "src": "vaudo2017",
+     "quote": "Their core distribution was largely over the continental shelf and fluctuated seasonally, ranging from South Carolina, USA, in the winter to Nova Scotia, Canada, in the autumn"
+    },
+    "follows_food": {
+     "src": "vaudo2017",
+     "quote": "and appeared to follow seasonal productivity peaks while favouring warmer waters"
+    }
+   }
+  },
+  "golden_tilefish": {
+   "eats": [
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "freeman1977"
+     ]
+    },
+    {
+     "prey": "hard_growth",
+     "amount": "some",
+     "src": [
+      "freeman1977"
+     ]
+    },
+    {
+     "prey": "other_fish",
+     "amount": "some",
+     "src": [
+      "freeman1977"
+     ]
+    }
+   ],
+   "diet_basis": "About 150 fish of 11 to 41 inches from the Middle Atlantic. The report lists foods, not percentages. No Florida stomachs found",
+   "diet": "Crabs most, especially squat lobsters and spider crabs. Smaller ones also eat shellfish and urchin-type animals; bigger ones catch more fish.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Burrows it digs in mud or clay bottom on the outer shelf. Crabs live in the same burrows.",
+   "feeds": "By day, most from about 10 am to 3 pm, within 10 ft of the bottom (Middle Atlantic).",
+   "src": [
+    "freeman1977",
+    "able1982",
+    "vecchio2020"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "freeman1977",
+      "quote": "Paraphrase: nearly 150 tilefish, 29 to 105 cm; crustaceans the main food, especially Munida and Euprognatha; fish under about 50 cm ate more mollusks and echinoderms; fish parts in all sizes, more with size"
+     }
+    ],
+    "moves": {
+     "src": "vecchio2020",
+     "quote": "Tilefish Lopholatilus chamaeleonticeps inhabit burrows on the outer continental shelf, which results in exceptional site fidelity."
+    },
+    "finds_its_rock": {
+     "src": "able1982",
+     "quote": "observed in and around vertical burrows in the clay substrate; upper conical portions containing numerous smaller burrows of associated crabs"
+    },
+    "feeds": {
+     "src": "freeman1977",
+     "quote": "Paraphrase: mainly daytime feeders, most active roughly 10 a.m. to 3 p.m.; most feeding within 3 m of the bottom"
+    }
+   }
+  },
+  "banded_rudderfish": {
+   "eats": [
+    {
+     "prey": "anchovies",
+     "amount": "main",
+     "src": [
+      "galbraith2022"
+     ]
+    },
+    {
+     "prey": "spanish_sardine",
+     "amount": "some",
+     "src": [
+      "galbraith2022"
+     ]
+    },
+    {
+     "prey": "squid",
+     "amount": "some",
+     "src": [
+      "galbraith2022"
+     ]
+    },
+    {
+     "prey": "shrimp",
+     "amount": "some",
+     "src": [
+      "galbraith2022"
+     ]
+    },
+    {
+     "prey": "other_fish",
+     "amount": "main",
+     "src": [
+      "galbraith2022"
+     ]
+    }
+   ],
+   "diet_basis": "23 stomachs with food (25 checked) from trawl surveys, Cape Hatteras to the Gulf of Maine. Fish sizes not told in what was read. None from Florida",
+   "diet": "Mostly small fish such as anchovies and sardines, plus a little squid and shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "The most inshore of the amberjacks: in the trawl surveys, mostly inside about 90 ft. An old report from Massachusetts has it common around piers, stakes, boats and floating weed.",
+   "feeds": null,
+   "src": [
+    "galbraith2022"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "galbraith2022",
+      "quote": "Table 9: 25 examined, 23 with food; 19 with fish (3 Sardinella, 7 Anchoa); 3 squid; 3 shrimp"
+     }
+    ],
+    "moves": {
+     "src": "galbraith2022",
+     "quote": "Paraphrase: a summer and fall visitor in the north; young of the year appear to move south in fall past Cape Hatteras. Authors' reading of survey catches, not tags"
+    },
+    "finds_its_rock": {
+     "src": "galbraith2022",
+     "quote": "inside the 27 m depth zone, and no confirmed specimens beyond the 55 m depth zone; \"rather common about piers, pound-net stakes, vessels, and under floating seaweed and eelgrass\" (Sumner et al. 1913)"
+    }
+   }
+  },
+  "knobbed_porgy": {
+   "eats": [
+    {
+     "prey": "hard_growth",
+     "amount": "main",
+     "src": [
+      "horvath1990"
+     ]
+    },
+    {
+     "prey": "crabs",
+     "amount": "main",
+     "src": [
+      "horvath1990"
+     ]
+    },
+    {
+     "prey": "worms",
+     "amount": "some",
+     "src": [
+      "horvath1990"
+     ]
+    }
+   ],
+   "diet_basis": "Fish from the southeast US coast. The authors call their diet data limited, and the abstract gives no stomach count or percentages",
+   "diet": "Bottom food it can crush: shellfish, crabs, worms and sea urchins.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Crushes its food with strong jaws and throat teeth.",
+   "src": [
+    "horvath1990"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "horvath1990",
+      "quote": "Limited diet data showed that knobbed porgy are benthic carnivores ... (mollusks, crabs, polychaetes, and sea urchins). Amounts follow the order listed"
+     }
+    ],
+    "feeds": {
+     "src": "horvath1990",
+     "quote": "Paraphrase: crush prey with strong jaw and pharyngeal teeth"
+    }
+   }
+  },
+  "bluestriped_grunt": {
+   "eats": [
+    {
+     "prey": "shrimp",
+     "amount": "main",
+     "src": [
+      "hammerschlag2010"
+     ]
+    }
+   ],
+   "diet_basis": "Young fish only, Biscayne Bay, Florida. The abstract gives no stomach count. No study of grown ones could be opened",
+   "diet": "Young ones in Biscayne Bay eat mainly tiny shrimp. No study of grown ones was found.",
+   "moves": "stays",
+   "follows_food": "No. It rests on the reef by day and goes out to feed at night (Belize).",
+   "finds_its_rock": "Reef with grass beds close by.",
+   "feeds": "At night, from dusk, mostly in grass beds.",
+   "src": [
+    "hammerschlag2010",
+    "burke1995"
+   ],
+   "evidence": {
+    "eats": [
+     {
+      "src": "hammerschlag2010",
+      "quote": "BSG fed primarily on caridean shrimps"
+     }
+    ],
+    "moves": {
+     "src": "burke1995",
+     "quote": "Repeated sightings of two French grunts and one bluestriped grunt in the same individual night-time locations"
+    },
+    "follows_food": {
+     "src": "burke1995",
+     "quote": "Grunts leave the reef at dusk to forage in the grass beds and sand flats surrounding the reef."
+    },
+    "finds_its_rock": {
+     "src": "burke1995",
+     "quote": "bluestriped grunts usually fed in grass beds"
+    },
+    "feeds": {
+     "src": "burke1995",
+     "quote": "Grunts leave the reef at dusk to forage in the grass beds and sand flats surrounding the reef."
+    }
+   }
+  }
+ },
+ "new_prey": {
+  "bluefish": {
+   "name": "bluefish",
+   "group": "bait schools",
+   "bait": null,
+   "where": null,
+   "src": [
+    "wood2009"
+   ],
+   "evidence": {
+    "src": "wood2009",
+    "quote": "2001-02: bluefish 99.21 %IRI, 92.62% of weight, in 87.5% of mako stomachs with food"
+   },
+   "months": null
+  }
+ },
+ "new_sources": {
+  "gervasi2025": {
+   "title": "Gervasi Bloom 2025, Florida International University dissertation: crevalle jack",
+   "url": "https://consensus.app/papers/details/w:bd53158c-8b78-435f-86ee-3e8acf301348/",
+   "read": "abstract",
+   "kind": "university",
+   "where": "Florida Keys and northern Gulf"
+  },
+  "overly2024": {
+   "title": "Overly et al. 2024, PLoS ONE: queen snapper habitat maps",
+   "url": "https://consensus.app/papers/details/w:0a25c222-6ac4-4158-9a21-54e850ba9591/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Puerto Rico"
+  },
+  "schaefer2004": {
+   "title": "Schaefer et al. 2004, Marine Biology: bigeye and skipjack at buoys",
+   "url": "https://consensus.app/papers/details/w:35052423-53cf-4196-852b-2370ed126edc/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "equatorial eastern Pacific"
+  },
+  "wood2009": {
+   "title": "Wood et al. 2009, Fishery Bulletin 107: shortfin mako diet",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2009/1071/wood.pdf",
+   "read": "part",
+   "kind": "paper",
+   "where": "northeast US coast, May-October, 2001-02 and 1972-83"
+  },
+  "vaudo2017": {
+   "title": "Vaudo et al. 2017, Journal of Applied Ecology: 26 satellite-tagged shortfin makos",
+   "url": "https://consensus.app/papers/details/w:1c8f46ff-f28c-41b5-9a5c-d4ce07808d0a/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "western North Atlantic, Gulf and Caribbean"
+  },
+  "freeman1977": {
+   "title": "NOAA technical report on tilefish biology and fishery (about 150 fish examined; probably Freeman & Turner 1977)",
+   "url": "https://repository.library.noaa.gov/view/noaa/47626/noaa_47626_DS1.pdf",
+   "read": "part",
+   "kind": "agency",
+   "where": "Middle Atlantic, not Florida"
+  },
+  "able1982": {
+   "title": "Able et al. 1982, Environmental Biology of Fishes: tilefish burrows seen from a submersible",
+   "url": "https://consensus.app/papers/details/w:4ba2b812-ba7d-488d-9384-476aac9ede44/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Hudson Canyon, 360-755 ft"
+  },
+  "vecchio2020": {
+   "title": "Vecchio et al. 2020, Marine Ecology Progress Series: lifetime movement of tilefish and red grouper",
+   "url": "https://consensus.app/papers/details/w:f18647c9-8700-4849-a169-5575f07bcee5/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "northeastern Gulf of Mexico"
+  },
+  "galbraith2022": {
+   "title": "Galbraith et al. 2022, NOAA Professional Paper NMFS 22: four amberjack species",
+   "url": "https://repository.library.noaa.gov/view/noaa/60640/noaa_60640_DS1.pdf",
+   "read": "part",
+   "kind": "agency",
+   "where": "trawl surveys, Cape Hatteras to the Gulf of Maine"
+  },
+  "horvath1990": {
+   "title": "Horvath, Grimes & Huntsman 1990, Bulletin of Marine Science 46(3): knobbed porgy growth and feeding",
+   "url": "https://marineinfo.org/id/publication/144229",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "southeast US coast"
+  },
+  "hammerschlag2010": {
+   "title": "Hammerschlag et al. 2010, Aquatic Biology: diet of young fishes",
+   "url": "https://consensus.app/papers/details/w:2d08902c-ccc4-4402-a329-5e19eb842670/",
+   "read": "abstract",
+   "kind": "paper",
+   "where": "Biscayne Bay, Florida"
+  }
+ },
+ "gaps": {
+  "cero": "Still out. Randall 1967 online copy stops at white grunt. ICCAT manual (agency summary, read) says anchovies, herrings and silversides, plus squid and shrimp, no numbers.",
+  "jolthead_porgy": "Still out. No stomach study could be opened.",
+  "blackfin_snapper": "Still out. SEDAR 4 paper 7 has no food data for it.",
+  "yellowedge_grouper": "Still out. No diet study found; the one NOAA document tried came back empty. Habitat only (Jones et al. 1989): 25 of 66 in mud burrows, 39 among rocks, off Texas.",
+  "shortfin_mako": "Northeast US, summer and fall only. Do not present bluefish as its Florida diet.",
+  "golden_tilefish": "No percentages, no Florida stomachs, no follows_food.",
+  "banded_rudderfish": "Small sample, north of Florida, sizes unknown.",
+  "knobbed_porgy": "Abstract only, \"limited diet data\".",
+  "bluestriped_grunt": "Young fish only."
+ }
+}

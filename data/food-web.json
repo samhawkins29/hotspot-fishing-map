@@ -1,61 +1,253 @@
 {
  "version": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-28",
  "about": "What each fish eats, where that food is and when, by area. Source of truth, edit by hand. Format and method: docs/FOOD-WEB.md.",
  "levels": { "0": "not around", "1": "a few", "2": "around", "3": "peak" },
  "sources": {
+  "michael2025": {"title": "Michael et al. 2025. Flying Fish Habitat and Co-Occurrence With Seabirds in the Northern Gulf of Mexico. Fisheries Oceanography", "url": "https://consensus.app/papers/details/w:1c829af4-2ed7-4093-8cae-28f3c21f485a/"},
+  "kennedy1981": {"title": "Kennedy et al. 1981. Spawning and Recruitment of Pink Shrimp, Penaeus duorarum, off Eastern Florida. Journal of Crustacean Biology", "url": "https://consensus.app/papers/details/w:db67dbc2-9114-43f5-ac32-7aa837e576d4/"},
+  "chagaris2015": {"title": "Chagaris et al. 2015. Temporal and spatial availability of Atlantic Thread Herring, Opisthonema oglinum, in relation to oceanographic drivers and fishery landings on the Florida Panhandle. Fisheries Oceanography", "url": "https://consensus.app/papers/details/w:5cd33e6c-fa7a-4026-818b-5ede65feea36/"},
+  "mcbride2003": {"title": "McBride et al. 2003. Spawning cycles and habitats for ballyhoo (Hemiramphus brasiliensis) and balao (H. balao) in south Florida. Fishery Bulletin", "url": "https://consensus.app/papers/details/w:48fe28dd-90e3-4f9b-8c3c-c1c580854a55/"},
+  "kroger1973": {"title": "Kroger et al. 1973. Migrations of Tagged Juvenile Atlantic Menhaden. Transactions of the American Fisheries Society", "url": "https://consensus.app/papers/details/w:031ef9b6-c050-4121-8eee-bd660a60662d/"},
+  "nicholson1978": {"title": "Nicholson 1978. Movements and Population Structure of Atlantic Menhaden Indicated by Tag Returns. Estuaries", "url": "https://consensus.app/papers/details/w:ef2d0706-236d-44ef-bd41-4d5a4306d2ca/"},
   "jolley1977": {"title": "Jolley 1977, Florida Marine Research Publications 28: southeast Florida sailfish stomachs (778 fish)", "url": "https://core.ac.uk/download/11016907.pdf"},
   "iccatbum": {"title": "ICCAT Manual, chapter 2.1.6: description of blue marlin", "url": "https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf"},
   "iccatwhm2013": {"title": "ICCAT Manual, chapter 2.1.7: description of white marlin", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf"},
   "gulf_trawl": {"title": "NOAA SEAMAP Gulf trawls off west Florida, July, August and October 2008-2009 (297 trawls)", "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0150631"},
   "gcfi_wahoo2007": {"title": "Gulf and Caribbean Fisheries Institute 60: wahoo stomachs, northcentral Gulf of Mexico (127 with food)", "url": "https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf"},
-  "spanik2021": { "title": "Spanik et al. 2021, Fishery Bulletin 119: red snapper stomachs, NC to Florida (105 fish)", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf" },
-  "dillon2022": { "title": "Dillon et al. 2022, Marine Ecology Progress Series 699: red snapper stomachs off Mississippi (862 fish)", "url": "https://doi.org/10.3354/meps14167" },
-  "goldman2016": { "title": "Goldman et al. 2016, Fishery Bulletin 114: red porgy and gray triggerfish stomachs, NC to Florida", "url": "https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf" },
-  "sedberry1993": { "title": "Sedberry & Cuellar 1993, Fishery Bulletin 91: vermilion snapper stomachs and night feeding", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf" },
-  "sedberry1985": { "title": "Sedberry 1985, Fishery Bulletin 83: tomtate stomachs, shelter on the reef by day, sand at night", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf" },
-  "naughton1985": { "title": "Naughton & Saloman 1985, NOAA Tech Memo NMFS-SEFC-160: gag stomachs (2,377 fish)", "url": "https://repository.library.noaa.gov/view/noaa/9139" },
-  "lindberg2006": { "title": "Lindberg et al. 2006, Ecological Applications 16: gag choose shelter over food (Big Bend reef experiment)", "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059" },
-  "auster2013": {
-   "title": "Auster et al. 2013, Bulletin of Marine Science 89: jacks, scamp, gag and sea bass attacking bait on Georgia and Gulf reefs",
-   "url": "https://reef.org/sites/default/files/auster_et_al_2013.pdf"
-  },
-  "bohaboy2022": { "title": "Bohaboy et al. 2022, Scientific Reports 12: tagged red snapper and triggerfish around Gulf artificial reefs", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/" },
-  "mcgovern2005": { "title": "McGovern et al. 2005: gag tag and recapture study, southeast US", "url": "https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us" },
-  "herbig2016": { "title": "Herbig & Szedlmayer 2016: tagged gray triggerfish on Alabama artificial reefs" },
-  "friess2021": {
-   "title": "Friess et al. 2021, Marine Ecology Progress Series 663: tagged reef fish and sharks on the West Florida shelf",
-   "url": "https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf"
-  },
-  "farmer_tortugas": { "title": "Tagged groupers and snappers at Dry Tortugas: home range table", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/" },
-  "bacheler2020": { "title": "Bacheler & Shertzer 2020, Marine Ecology Progress Series 642: bottom temperature and reef fish trap catches", "url": "https://int-res.com/abstracts/meps/v642/p179-190" },
-  "survey2026": { "title": "Our own test on public survey catches (traps 2016-22, dives 2014-2024), docs/FOOD-WEB.md" },
-  "randall1967": { "title": "Randall 1967: food habits of reef fishes of the West Indies", "url": "https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf" },
-  "brule2023": { "title": "Brulé et al. 2023: lane and yellowtail snapper stomachs, Yucatan shelf" },
-  "flmnh": { "title": "Florida Museum of Natural History fish profiles", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/" },
-  "noaa_bsb": { "title": "NOAA Fisheries: black sea bass", "url": "https://www.fisheries.noaa.gov/species/black-sea-bass" },
-  "noaa_rock": { "title": "NOAA Fisheries: brown rock shrimp", "url": "https://www.fisheries.noaa.gov/species/brown-rock-shrimp" },
-  "darcy1983": { "title": "Darcy 1983, NOAA Circular 448: tomtate and white grunt", "url": "https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf" },
-  "andaloro1997": { "title": "Andaloro & Pipitone 1997: greater amberjack stomachs, Mediterranean (308 fish), as cited by Encyclopedia of Life", "url": "https://media.eol.org/pages/46578022/articles" },
-  "bielsa1987": { "title": "Bielsa & Labisky 1987: snowy grouper stomachs, Florida Keys" },
-  "spanik2025": {
-   "title": "Spanik et al. 2025, Fishery Bulletin 123: snowy grouper and blueline tilefish depth and temperature",
-   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf"
-  },
-  "matheson1986": { "title": "Matheson et al. 1986: scamp food and growth, NC and SC" },
-  "sheridan2008": { "title": "Sheridan 2008, NOAA Tech Memo NMFS-SEFSC-566: stomachs of Gulf shelf fish" },
-  "hales1987": { "title": "Hales 1987, Fishery Bulletin 85: round scad, South Atlantic shelf" },
-  "klima": { "title": "Klima: NOAA exploratory fishing for Spanish sardine, thread herring and round scad off Florida" },
-  "ifas_bait": { "title": "UF/IFAS Florida Sea Grant: southwest Florida baitfish" },
-  "mcbride1996": { "title": "McBride et al. 1996, Fishery Bulletin: ballyhoo and balao off southeast Florida and the Keys" },
-  "seamap_trawl": { "title": "SEAMAP South Atlantic coastal trawls off NE Florida, 15-30 ft, 2018-2022 (served by FWC)", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP" },
-  "serfs": { "title": "SERFS chevron traps 2016-2022 (SCDNR, NOAA; served by FWC)", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP" },
-  "ncrmp": { "title": "NOAA / FWC / NPS diver counts, Florida reefs 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida" },
-  "guide": { "title": "This app's live bait guide (sources listed there)" },
-  "saloman1983": { "title": "Saloman & Naughton 1983, NOAA Tech Memo: king mackerel stomachs, southeast US and Gulf" },
-  "heemsoth2009": { "title": "Heemsoth 2009, Nova Southeastern University: swordfish stomachs, Straits of Florida (131 fish)", "url": "https://nsuworks.nova.edu/occ_stuetd/132" },
-  "lerner2013": { "title": "Lerner et al. 2013, Transactions of the American Fisheries Society: ten swordfish tagged off southeast Florida", "url": "https://doi.org/10.1080/00028487.2012.720629" },
-  "poland2014": { "title": "Poland 2014: wahoo, dolphin and tuna stomachs off North Carolina (239 wahoo)" }
+  "spanik2021": {"title": "Spanik et al. 2021, Fishery Bulletin 119: red snapper stomachs, NC to Florida (105 fish)", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf"},
+  "dillon2022": {"title": "Dillon et al. 2022, Marine Ecology Progress Series 699: red snapper stomachs off Mississippi (862 fish)", "url": "https://doi.org/10.3354/meps14167"},
+  "goldman2016": {"title": "Goldman et al. 2016, Fishery Bulletin 114: red porgy and gray triggerfish stomachs, NC to Florida", "url": "https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf"},
+  "sedberry1993": {"title": "Sedberry & Cuellar 1993, Fishery Bulletin 91: vermilion snapper stomachs and night feeding", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf"},
+  "sedberry1985": {"title": "Sedberry 1985, Fishery Bulletin 83: tomtate stomachs, shelter on the reef by day, sand at night", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf"},
+  "naughton1985": {"title": "Naughton & Saloman 1985, NOAA Tech Memo NMFS-SEFC-160: gag stomachs (2,377 fish)", "url": "https://repository.library.noaa.gov/view/noaa/9139"},
+  "lindberg2006": {"title": "Lindberg et al. 2006, Ecological Applications 16: gag choose shelter over food (Big Bend reef experiment)", "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059"},
+  "auster2013": {"title": "Auster et al. 2013, Bulletin of Marine Science 89: jacks, scamp, gag and sea bass attacking bait on Georgia and Gulf reefs", "url": "https://reef.org/sites/default/files/auster_et_al_2013.pdf"},
+  "bohaboy2022": {"title": "Bohaboy et al. 2022, Scientific Reports 12: tagged red snapper and triggerfish around Gulf artificial reefs", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/"},
+  "mcgovern2005": {"title": "McGovern et al. 2005: gag tag and recapture study, southeast US", "url": "https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us"},
+  "herbig2016": {"title": "Herbig & Szedlmayer 2016: tagged gray triggerfish on Alabama artificial reefs"},
+  "friess2021": {"title": "Friess et al. 2021, Marine Ecology Progress Series 663: tagged reef fish and sharks on the West Florida shelf", "url": "https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf"},
+  "farmer_tortugas": {"title": "Tagged groupers and snappers at Dry Tortugas: home range table", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/"},
+  "bacheler2020": {"title": "Bacheler & Shertzer 2020, Marine Ecology Progress Series 642: bottom temperature and reef fish trap catches", "url": "https://int-res.com/abstracts/meps/v642/p179-190"},
+  "survey2026": {"title": "Our own test on public survey catches (traps 2016-22, dives 2014-2024), docs/FOOD-WEB.md"},
+  "randall1967": {"title": "Randall 1967: food habits of reef fishes of the West Indies", "url": "https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf"},
+  "brule2023": {"title": "Brulé et al. 2023: lane and yellowtail snapper stomachs, Yucatan shelf"},
+  "flmnh": {"title": "Florida Museum of Natural History fish profiles", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/"},
+  "noaa_bsb": {"title": "NOAA Fisheries: black sea bass", "url": "https://www.fisheries.noaa.gov/species/black-sea-bass"},
+  "noaa_rock": {"title": "NOAA Fisheries: brown rock shrimp", "url": "https://www.fisheries.noaa.gov/species/brown-rock-shrimp"},
+  "darcy1983": {"title": "Darcy 1983, NOAA Circular 448: tomtate and white grunt", "url": "https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf"},
+  "andaloro1997": {"title": "Andaloro & Pipitone 1997: greater amberjack stomachs, Mediterranean (308 fish), as cited by Encyclopedia of Life", "url": "https://media.eol.org/pages/46578022/articles"},
+  "bielsa1987": {"title": "Bielsa & Labisky 1987: snowy grouper stomachs, Florida Keys"},
+  "spanik2025": {"title": "Spanik et al. 2025, Fishery Bulletin 123: snowy grouper and blueline tilefish depth and temperature", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf"},
+  "matheson1986": {"title": "Matheson et al. 1986: scamp food and growth, NC and SC"},
+  "sheridan2008": {"title": "Sheridan 2008, NOAA Tech Memo NMFS-SEFSC-566: stomachs of Gulf shelf fish"},
+  "hales1987": {"title": "Hales 1987, Fishery Bulletin 85: round scad, South Atlantic shelf"},
+  "klima": {"title": "Klima: NOAA exploratory fishing for Spanish sardine, thread herring and round scad off Florida"},
+  "ifas_bait": {"title": "UF/IFAS Florida Sea Grant: southwest Florida baitfish"},
+  "mcbride1996": {"title": "McBride et al. 1996, Fishery Bulletin: ballyhoo and balao off southeast Florida and the Keys"},
+  "seamap_trawl": {"title": "SEAMAP South Atlantic coastal trawls off NE Florida, 15-30 ft, 2018-2022 (served by FWC)", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP"},
+  "serfs": {"title": "SERFS chevron traps 2016-2022 (SCDNR, NOAA; served by FWC)", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP"},
+  "ncrmp": {"title": "NOAA / FWC / NPS diver counts, Florida reefs 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida"},
+  "guide": {"title": "This app's live bait guide (sources listed there)"},
+  "saloman1983": {"title": "Saloman & Naughton 1983, NOAA Tech Memo: king mackerel stomachs, southeast US and Gulf"},
+  "heemsoth2009": {"title": "Heemsoth 2009, Nova Southeastern University: swordfish stomachs, Straits of Florida (131 fish)", "url": "https://nsuworks.nova.edu/occ_stuetd/132"},
+  "lerner2013": {"title": "Lerner et al. 2013, Transactions of the American Fisheries Society: ten swordfish tagged off southeast Florida", "url": "https://doi.org/10.1080/00028487.2012.720629"},
+  "poland2014": {"title": "Poland 2014: wahoo, dolphin and tuna stomachs off North Carolina (239 wahoo)"},
+  "able1982": {"title": "Able et al. 1982, Environmental Biology of Fishes: tilefish burrows seen from a submersible", "url": "https://consensus.app/papers/details/w:4ba2b812-ba7d-488d-9384-476aac9ede44/"},
+  "ahr2025": {"title": "Ahr et al. 2025. Multi-year migrations of four coastal shark species in the southeastern USA: trends in timing and temperature. Marine Ecology Progress Series", "url": "https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/"},
+  "aines2017": {"title": "Aines et al. 2017, Environmental Biology of Fishes: tiger shark food", "url": "https://dukespace.lib.duke.edu/server/api/core/bitstreams/9035a5da-24bb-4e32-b0b6-c9ee392fac91/content"},
+  "ajemian2018": {"title": "Moving Forward in a Reverse Estuary: Habitat Use and Movement Patterns of Black Drum (Pogonias cromis) Under Distinct Hydrological Regimes", "url": "https://consensus.app/papers/details/w:979bd74d-959c-43e3-9433-02ecef35a56c/"},
+  "akin2015": {"title": "Akin and Winemiller 2015, diets of juvenile spot and croaker", "url": "https://consensus.app/papers/details/w:467a9f92-4936-4051-afa3-f08387c0ffff/"},
+  "alewijnse2020": {"title": "Alewijnse & Wells 2020, Gulf and Caribbean Research 31: blacktip shark diet", "url": "https://consensus.app/papers/details/w:7fc94646-ffdd-4052-a7fa-3e2b60d9ab35/"},
+  "altobelli2020": {"title": "Altobelli et al. 2020: tagged sharks on artificial reefs", "url": "https://consensus.app/papers/details/w:e056c5eb-7790-40f4-961a-dde1a1e99f03/"},
+  "armitage1980": {"title": "Armitage & Alevizon 1980. The Diet of the Florida Pompano along the East Coast of Central Florida", "url": "https://repository.fit.edu/cgi/viewcontent.cgi?article=1104&context=oems_faculty"},
+  "ault2021": {"title": "Ault et al. 2021. Offshore behavioral contingent of an estuarine fish population, common snook Centropomus undecimalis. Marine Ecology Progress Series", "url": "https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/"},
+  "bacheler2005": {"title": "Bacheler et al. 2005. Movements and Mortality Rates of Striped Mullet in North Carolina. North American Journal of Fisheries Management", "url": "https://consensus.app/papers/details/w:e7a80d36-a00e-4653-b69e-f646ea4d29d5/"},
+  "bacheler2008": {"title": "Bacheler et al. 2008. Abiotic and biotic factors influence the habitat use of an estuarine fish", "url": "https://consensus.app/papers/details/w:97264bb9-d7d9-4b46-9859-bdb6e0639b6a/"},
+  "benefield1969": {"title": "Study of Sand Seatrout of the Galveston Bay Area", "url": "https://consensus.app/papers/details/w:19b79c9b-69f7-4f19-9b12-1d4d1ea718ea/"},
+  "bethea2004": {"title": "Bethea et al. 2004, Marine Ecology Progress Series 268: food of young sharks", "url": "https://int-res.com/abstracts/meps/v268/p245-264"},
+  "bethea2006": {"title": "Bethea et al., NOAA InPort 46082: Atlantic sharpnose shark diet, Crooked Island Sound", "url": "https://www.fisheries.noaa.gov/inport/item/46082"},
+  "bethea_inport": {"title": "NOAA dataset record: diet of bonnethead in the eastern Gulf", "url": "https://www.fisheries.noaa.gov/inport/item/24912"},
+  "blewett2006": {"title": "Blewett et al. 2006. Feeding Habits of Common Snook, Centropomus undecimalis, in Charlotte Harbor, Florida. Gulf and Caribbean Research", "url": "https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/"},
+  "bnp_bonefish": {"title": "High Site Fidelity and Elevated δ¹⁵N in Bonefish (Albula vulpes) Suggest Localized Wastewater Stress in a Marine National Park", "url": "https://consensus.app/papers/details/w:cd238494-334d-4c74-b701-4eb5bbc686ba/"},
+  "boucek2017": {"title": "Boucek et al. 2017. More Than Just a Spawning Location", "url": "https://consensus.app/papers/details/w:e223786d-7fb2-402d-8fa7-b75ff2a0e6c8/"},
+  "bowers2025": {"title": "Bowers et al. 2025. Seasonal distribution and environmental predictors of the movement of male blacktip sharks Carcharhinus limbatus off the US East Coast. Marine Ecology Progress Series", "url": "https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/"},
+  "branham2022": {"title": "Branham 2022, diet of the bonnethead", "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/Branham et al. 2022_ABC.pdf"},
+  "brown2010": {"title": "Brown et al. 2010. Movement patterns and home ranges of a pelagic carangid fish, Caranx crysos, around a petroleum platform complex. Marine Ecology Progress Series", "url": "https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/"},
+  "brownscombe2020": {"title": "Brownscombe et al. 2020. Seasonal occupancy and connectivity amongst nearshore flats and reef habitats by permit Trachinotus falcatus: considerations for fisheries management. Journal of Fish Biology", "url": "https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/"},
+  "brownscombe2022": {"title": "Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA", "url": "https://consensus.app/papers/details/w:4ea08b6c-9521-4e4a-b450-3d7a8e5fa32c/"},
+  "bryan2019": {"title": "Bryan et al. 2019, Marine Ecology Progress Series: 55 tagged queen triggerfish", "url": "https://consensus.app/papers/details/w:059f740a-73f4-4477-b473-4086ec99f3c7/"},
+  "burke1995": {"title": "Burke 1995, Environmental Biology of Fishes: where French and bluestriped grunts feed at night", "url": "https://consensus.app/papers/details/w:49400413-a6ab-4ef7-8018-8f3fe6c5ea69/"},
+  "butler2010": {"title": "Butler et al. 2010. Feeding ecology of Atlantic bluefin tuna (Thunnus thynnus) in North Carolina: diet, daily ration, and consumption of Atlantic menhaden (Brevoortia tyrannus).", "url": "https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/"},
+  "butler2014": {"title": "Butler et al. 2014, Journal of Fish Biology: bluefin tuna diet in the northern Gulf", "url": "https://consensus.app/papers/details/w:502374c9-e3c4-4fcd-96d8-121816ac7f71/"},
+  "carlson2010": {"title": "Carlson et al. 2010, Journal of Fish Biology: satellite-tagged bull sharks", "url": "https://consensus.app/papers/details/w:17894f52-e789-4316-b272-df1d24a0b003/"},
+  "casselberry2024": {"title": "Depredation rates and spatial overlap between Great Hammerheads and Tarpon in a recreational fishing hot spot", "url": "https://consensus.app/papers/details/w:a2df4e1f-4390-4a07-a8b5-df81e5cb64f7/"},
+  "casselberry2025": {"title": "Casselberry et al. 2025. Migratory patterns and seasonal habitat use of great hammerhead sharks (Sphyrna mokarran) in the southeastern United States. Journal of Fish Biology", "url": "https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/"},
+  "castro2000": {"title": "Castro 2000, Environmental Biology of Fishes: nurse shark biology", "url": "https://doi.org/10.1023%2FA%3A1007698017645"},
+  "chesmmap2025": {"title": "ChesMMAP trawl survey report 2002-2024, May 2025", "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf"},
+  "collins1981": {"title": "Collins 1981. The feeding periodicity of striped mullet, Mugil cephalus L., in two Florida habitats. Journal of Fish Biology", "url": "https://consensus.app/papers/details/w:7343f550-23d2-441c-95ae-7fc2def7bd8a/"},
+  "crabtree1998_bonefish": {"title": "Crabtree et al. 1998. Feeding habits of bonefish, Albula vulpes, from the waters of the Florida Keys", "url": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/59741315"},
+  "craig2015": {"title": "Craig et al. 2015. Estuarine Residency and Migration of Southern Flounder Inferred from Conventional Tag Returns at Multiple Spatial Scales. Marine and Coastal Fisheries", "url": "https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/"},
+  "cummings2003": {"title": "Cummings 2003. Information on the general biology of silk and queen snapper in the Caribbean (SEDAR 4 DW-07). NOAA NMFS SEFSC working paper, SEDAR 4", "url": "https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf"},
+  "dahl2014": {"title": "Dahl KA, Patterson WF III. 2014. Habitat-specific density and diet of rapidly expanding invasive red lionfish, Pterois volitans, populations in the northern Gulf of Mexico. PLoS ONE 9(8):e105852 (not re-checked)", "url": "https://doi.org/10.1371/journal.pone.0105852"},
+  "dasilva2019": {"title": "da Silva et al. 2019, Journal of Applied Ichthyology: bigeye (195) and yellowfin (212) tuna diet", "url": "https://consensus.app/papers/details/w:065390df-44fe-4bf1-84e0-181d9e7b596f/"},
+  "doan2020": {"title": "Doan & Kajiura 2020, Journal of Fish Biology: hammerheads chasing blacktips", "url": "https://consensus.app/papers/details/w:73310d39-0ded-4bed-b9b8-09665b87724a/"},
+  "ekpem2026": {"title": "Ekpem 2026, seasonal diet of grey mullet", "url": "https://consensus.app/papers/details/w:86b20fb6-5771-4030-bcd0-17b0469579b3/"},
+  "facendola2010": {"title": "Facendola 2010. Red drum diet and daily ration, New River", "url": "https://dl.uncw.edu/Etd/2010-1/facendolaj/josephfacendola.pdf"},
+  "facendola2012": {"title": "Seasonal and Ontogenetic Variation in the Diet and Daily Ration of Estuarine Red Drum as Derived from Field-Based Estimates of Gastric Evacuation and Consumption", "url": "https://consensus.app/papers/details/w:cf445a01-26a4-4ee2-ade6-ec1c38e1c57c/"},
+  "fao_cuba": {"title": "Food habits tables for Cuban fishes (REBYC Cuba)", "url": "https://www.fao.org/fi/static-media/FI/DOCUMENT/rebyc/cuba/Habitos_alimentarios.pdf"},
+  "fitzhugh2008": {"title": "Fitzhugh GR, Fable WA Jr, Trent WL. 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2)", "url": "https://doi.org/10.18785/goms.2602.02"},
+  "fleischer2026": {"title": "Fleischer et al. 2026, Environmental Biology of Fishes: lemon shark diet", "url": "https://link.springer.com/10.1007/s10641-026-01838-4"},
+  "flmnh_barjack": {"title": "Florida Museum of Natural History, Discover Fishes: bar jack (Caranx ruber).", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack"},
+  "flmnh_bonefish": {"title": "Florida Museum species profile: bonefish", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/"},
+  "flmnh_crevalle": {"title": "Florida Museum species profile: Crevalle jack", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/"},
+  "flmnh_ladyfish": {"title": "Florida Museum species profile: ladyfish", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/"},
+  "flmnh_lemon_shark": {"title": "Florida Museum species profile: lemon shark", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/"},
+  "flmnh_mullet": {"title": "Florida Museum: striped mullet", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/"},
+  "flmnh_nurse": {"title": "Florida Museum of Natural History, Discover Fishes: nurse shark (Ginglymostoma cirratum).", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/"},
+  "flmnh_permit": {"title": "Florida Museum species profile: permit", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/"},
+  "flmnh_sandperch": {"title": "Florida Museum of Natural History. Discover Fishes: Sand perch, Diplectrum formosum.", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/"},
+  "flmnh_spinner_shark": {"title": "Florida Museum species profile: spinner shark", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/"},
+  "flmnh_tarpon": {"title": "Florida Museum species profile: tarpon", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/"},
+  "flmnh_tiger_shark": {"title": "Florida Museum species profile: tiger shark", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/"},
+  "flounder_profile1986": {"title": "ADA181588. Species profile: southern, gulf and summer flounders", "url": "https://apps.dtic.mil/sti/pdfs/ADA181588.pdf"},
+  "forget2020": {"title": "Forget et al. 2020, Marine Environmental Research: tagged rainbow runner at floating objects", "url": "https://consensus.app/papers/details/w:011bbad7-6a9e-434f-9187-2cf3dea474f4/"},
+  "franks2003": {"title": "Franks et al. 2003, Gulf and Caribbean Research 15: diet of tripletail", "url": "https://core.ac.uk/download/301286439.pdf"},
+  "freeman1977": {"title": "NOAA technical report on tilefish biology and fishery (about 150 fish examined; probably Freeman & Turner 1977)", "url": "https://repository.library.noaa.gov/view/noaa/47626/noaa_47626_DS1.pdf"},
+  "fwc_fim": {"title": "FWC Fisheries-Independent Monitoring: 212,341 net sets in Florida bays and rivers, 1996-2023", "url": "https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1"},
+  "fwc_gulf_flounder": {"title": "FWC species profile: Gulf flounder", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder"},
+  "fwc_horseeye": {"title": "FWC species profile: horse-eye jack (Caranx latus).", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack"},
+  "fwc_nkingfish": {"title": "FWC species profile: Northern kingfish (compares the three Menticirrhus species)", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish"},
+  "fwc_permit_status": {"title": "FWC permit status and trends report", "url": "https://myfwc.com/media/26235/status-trends-permit.pdf"},
+  "fwc_sheepshead": {"title": "FWC species profile: Sheepshead", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/"},
+  "fwc_spottail": {"title": "FWC species profile: spottail pinfish (Diplodus holbrookii).", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/"},
+  "fwc_weakfish": {"title": "FWC species profile: Weakfish", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/"},
+  "fwcp_atlantic_croaker": {"title": "FWC species profile: Atlantic croaker", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/"},
+  "fwcp_black_drum": {"title": "FWC species profile: black drum", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/"},
+  "fwcp_blue_runner": {"title": "FWC species profile: blue runner", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/"},
+  "fwcp_florida_pompano": {"title": "FWC species profile: Florida pompano", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/"},
+  "fwcp_gulf_kingfish": {"title": "FWC species profile: gulf kingfish", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/"},
+  "fwcp_permit": {"title": "FWC species page: permit", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/permit/"},
+  "fwcp_southern_kingfish": {"title": "FWC species profile: southern kingfish", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/"},
+  "galbraith2022": {"title": "Galbraith et al. 2022, NOAA Professional Paper NMFS 22: four amberjack species", "url": "https://repository.library.noaa.gov/view/noaa/60640/noaa_60640_DS1.pdf"},
+  "garcia2014": {"title": "Garcia et al. 2014, Acta Biologica Colombiana: rainbow runner diet", "url": "https://consensus.app/papers/details/w:7bf69c29-fff0-4756-9481-d6ef69925e20/"},
+  "gervasi2025": {"title": "Gervasi Bloom 2025, Florida International University dissertation: crevalle jack", "url": "https://consensus.app/papers/details/w:bd53158c-8b78-435f-86ee-3e8acf301348/"},
+  "gibran2007": {"title": "Gibran 2007, feeding of four sea basses", "url": "https://consensus.app/papers/details/w:95877d0a-ad1d-4cde-98cc-83557abae516/"},
+  "gilbert1986": {"title": "Gilbert 1986. Florida pompano species profile. USFWS Biological Report 82(11.42)", "url": "https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf"},
+  "godcharles1986": {"title": "Godcharles & Murphy 1986, species profile (South Florida): king and Spanish mackerel", "url": "https://consensus.app/papers/details/w:a3d0d28f-c2aa-47c3-b2a4-2facefe1f070/"},
+  "gonzalez2021": {"title": "Gonzalez 2021, diet of juvenile horse-eye and crevalle jacks", "url": "https://consensus.app/papers/details/w:d051cc2f-89cf-4b50-9d1d-2508d085e439/"},
+  "griffin2021": {"title": "Griffin et al. 2021. Seasonal variation in the phenology of Atlantic tarpon in the Florida Keys: migration, occupancy, repeatability, and management implications. Marine Ecology Progress Series", "url": "https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/"},
+  "griffin2026": {"title": "Griffin et al. 2026. Discrete foraging landscapes support large scale migrations of a marine fish", "url": "https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/"},
+  "gsmfc_flounder": {"title": "Gulf States flounder management plan (GSMFC 247)", "url": "https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf"},
+  "gutierrez2023": {"title": "Gutierrez et al. 2023. Regional Variation in Feeding Patterns of Sheepshead in the Northwest Gulf of Mexico", "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/Regional-Variation-in-Feeding-Patternsof-Sheepshead.pdf"},
+  "hammerschlag2010": {"title": "Hammerschlag et al. 2010, Aquatic Biology: diet of young fishes", "url": "https://consensus.app/papers/details/w:2d08902c-ccc4-4402-a329-5e19eb842670/"},
+  "hammerschlag2012": {"title": "Hammerschlag et al. 2012. A Comparison of Spatial and Movement Patterns between Sympatric Predators: Bull Sharks (Carcharhinus leucas) and Atlantic Tarpon (Megalops atlanticus). PLoS ONE", "url": "https://doi.org/10.1371/journal.pone.0045958"},
+  "hansen1970": {"title": "Hansen 1970. Food, growth, migration, reproduction, and abundance of pinfish, Lagodon rhomboides, and Atlantic croaker, Micropogon undulatus, near Pensacola, Florida, 1963-65. OakTrust (Texas A&M University Libraries)", "url": "https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/"},
+  "hansen2015_thesis": {"title": "Hansen 2015, Nova Southeastern University thesis: great barracuda feeding and tags", "url": "https://nsuworks.nova.edu/cgi/viewcontent.cgi?article=1361&context=occ_stuetd"},
+  "harding2001": {"title": "Harding & Mann 2001, Environmental Biology of Fishes: bluefish diet and habitat", "url": "https://consensus.app/papers/details/w:5af0c084-415a-4535-b440-8267ef9c5b04/"},
+  "hayse1990": {"title": "Hayse JW. 1990. Feeding habits, age, growth, and reproduction of Atlantic spadefish Chaetodipterus faber in South Carolina. Fish Bull 88:67-83. No working URL."},
+  "hernandez2008": {"title": "Hernandez 2008, reef fish food webs off northwest Cuba: stomach contents", "url": "https://www.redalyc.org/pdf/449/44918833012.pdf"},
+  "hildebrand2022": {"title": "Hildebrand 2022, Nova Southeastern University thesis: tuna, billfish, mahi and wahoo stomachs from longline boats", "url": "https://nsuworks.nova.edu/hcas_etd_all/106"},
+  "hlavin2025": {"title": "Hlavin et al. 2025, Ecology and Evolution: great hammerhead food from body chemistry", "url": "https://consensus.app/papers/details/w:157bc840-89ee-4740-9270-5c60e00387ac/"},
+  "horvath1990": {"title": "Horvath, Grimes & Huntsman 1990, Bulletin of Marine Science 46(3): knobbed porgy growth and feeding", "url": "https://marineinfo.org/id/publication/144229"},
+  "howe2001": {"title": "Howe 2001, diet of juvenile pigfish", "url": "https://consensus.app/papers/details/w:98d342f3-6f9b-433b-b9cc-84426e621f14/"},
+  "iccat_lta": {"title": "ICCAT Manual 2.1.10.5 Little tunny", "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf"},
+  "josfc_surf": {"title": "Jacksonville Offshore Sport Fishing Club: Surf fishing talk (Chip Brundage and Spencer Brogden, video)", "url": "https://www.youtube.com/watch?v=3dqhOgU1imw"},
+  "kajiura2016": {"title": "Kajiura & Tellman 2016. Blacktip shark winter aggregations off southeast Florida. PLoS ONE", "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911"},
+  "keenan2002": {"title": "Keenan 2002. The importance of zooplankton in the diets of blue runner (Caranx crysos) near offshore petroleum platforms in the northern Gulf of Mexico. Louisiana State University and Agricultural and Mechanical College", "url": "https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/"},
+  "keller2024": {"title": "Keller et al. 2024. The spatiotemporal effect of sea surface temperature on the seasonal migrations of the bonnethead, Sphyrna tiburo. Environmental Biology of Fishes", "url": "https://consensus.app/papers/details/w:a1c3cd0c-b75e-4d51-b47b-bf54b9fa4b66/"},
+  "kessel2014": {"title": "Kessel ST, Chapman DD, Franks BR, Gedamke T, et al. 2014. Predictable temperature-regulated residency, movement and migration in a large, highly mobile marine predator (Negaprion brevirostris). Marine Ecology Progress Series 514:175-190", "url": "https://doi.org/10.3354/meps10966"},
+  "knapp2008": {"title": "Knapp et al. 2008. Relative Abundance and Distribution of Sand Seatrout (Cynoscion arenarius) in Relation to Environmental Conditions, Habitat, and River Discharge in Two Florida Estuaries. Gulf of Mexico Science", "url": "https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/"},
+  "krause2020": {"title": "Krause et al. 2020. Using Acoustic Telemetry to Estimate Weakfish Survival Rates along the U.S. East Coast. Marine and Coastal Fisheries", "url": "https://consensus.app/papers/details/w:dc071904-dca2-4059-b120-6e96139fec4f/"},
+  "la_trout_habitat": {"title": "Spatial ecology of adult spotted seatrout, Cynoscion nebulosus, in Louisiana coastal waters", "url": "https://consensus.app/papers/details/w:7cdff773-065a-4d2d-a8f2-758d5baef464/"},
+  "lam2014": {"title": "Lam et al. 2014. Movements and oceanographic associations of bigeye tuna (Thunnus obesus) in the Northwest Atlantic. Canadian Journal of Fisheries and Aquatic Sciences", "url": "https://consensus.app/papers/details/w:b78a20a4-eab7-4c60-995b-7176613f483f/"},
+  "livingston1982": {"title": "Livingston 1982, trophic organization of fishes in a coastal seagrass system", "url": "https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf"},
+  "lovell2024": {"title": "Lovell et al. 2024. Seasonal variability in the feeding ecology of an oceanic predator. Scientific Reports", "url": "https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/"},
+  "macrae2024": {"title": "Consistencies in the dietary and isotopic niche of spotted seatrout, Cynoscion nebulosus, across a salinity gradient within a coastal Louisiana estuary", "url": "https://consensus.app/papers/details/w:fc79a30d-5275-4595-b06c-30481010021d/"},
+  "manooch1984": {"title": "Manooch, Mason & Nelson, NOAA Tech Memo: food of dolphin (mahi), North Carolina to Texas (2,219 stomachs with food)", "url": "https://repository.library.noaa.gov/view/noaa/5537/noaa_5537_DS1.pdf"},
+  "manooch1985": {"title": "Manooch et al. 1985. Foods of little tunny Euthynnus alletteratus collected along the Southeastern and Gulf Coasts of the United States. NIPPON SUISAN GAKKAISHI", "url": "https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/"},
+  "matich2020": {"title": "Matich et al. 2020, Journal of Fish Biology: blacktip shark food", "url": "https://consensus.app/papers/details/w:096d2a20-5413-436e-b041-b583a814288b/"},
+  "mccallister2018": {"title": "McCallister et al. 2018. Diel Activity Patterns and Movement of Invasive Lionfish (Pterois volitans/P. miles) in the Florida Keys Identified Using Acoustic Telemetry.", "url": "https://consensus.app/papers/details/w:b4bae8c1-796c-4032-9286-17f983d857b3/"},
+  "mcmichael1987": {"title": "McMichael and Ross 1987, abundance and feeding of juvenile kingfish in a Gulf surf zone", "url": "https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/"},
+  "mendoza2003": {"title": "Mendoza-Carranza 2003, feeding habits of gafftopsail catfish", "url": "https://consensus.app/papers/details/w:a96ee6d4-ab9b-4b72-bd75-ecaad647e576/"},
+  "merten2014": {"title": "Merten et al. 2014. Diel vertical movements of adult male dolphinfish (Coryphaena hippurus) in the western central Atlantic as determined by use of pop-up satellite archival transmitters. Marine Biology", "url": "https://consensus.app/papers/details/w:34dcbe13-e6ac-496a-bf7a-47d46a35d0e2/"},
+  "merten2014b": {"title": "Merten et al. 2014, Bulletin of Marine Science: 1,188 mahi tagged around the Bahamas", "url": "https://consensus.app/papers/details/w:cb9e0275-c0ac-48ab-9937-8ade64808a7f/"},
+  "meyer1996": {"title": "Meyer et al. 1996. Food of Cobia, Rachycentron canadum, from the Northcentral Gulf of Mexico. Gulf Research Reports", "url": "https://consensus.app/papers/details/w:214a5771-fbfd-4ceb-a02f-65dcd0c9cdb0/"},
+  "modde1983": {"title": "Modde et al. 1983. Trophic Relationships of Fishes Occurring Within a Surf Zone Habitat in the Northern Gulf of Mexico. Northeast Gulf Science", "url": "https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/"},
+  "moore2014": {"title": "Moore 2014. Trophic Dynamics and Feeding Ecology of the Southeast Florida Coastal Pelagic Fish Community. HCNSO Student Theses and Dissertations", "url": "https://core.ac.uk/download/51078416.pdf"},
+  "moran2025": {"title": "Moran et al. 2025. Age, Growth, Diet and Reproduction of African Pompano (Alectis ciliaris). Aquaculture Fish and Fisheries", "url": "https://doi.org/10.1002/aff2.70145"},
+  "moulton2016": {"title": "Moulton et al. 2016. Habitat Partitioning and Seasonal Movement of Red Drum and Spotted Seatrout. Estuaries and Coasts", "url": "https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/"},
+  "mrip": {"title": "NOAA angler survey (MRIP): dockside interviews in Florida 2005-2025", "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads"},
+  "munoz2011": {"title": "Munoz et al. 2011, Marine Ecology Progress Series: lionfish stomachs (183 fish)", "url": "https://consensus.app/papers/details/w:35a61a6a-821e-4308-acc2-b21319835848/"},
+  "myers2020": {"title": "Myers et al. 2020. Striped Mullet Migration Patterns in the Indian River Lagoon: A Network Analysis Approach to Spatial Fisheries Management. Marine and Coastal Fisheries", "url": "https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/"},
+  "natanson_tiger": {"title": "Natanson et al.: tiger shark tags, North Atlantic, 1963-2018", "url": "https://consensus.app/papers/details/w:e4bb320f-5c70-45be-9c43-d45ab474d809/"},
+  "ncei0164343": {"title": "NOAA stomach data, Atlantic sharpnose shark (NCEI 0164343), counted for this entry", "url": "https://www.ncei.noaa.gov/archive/accession/0164343"},
+  "nelson2002": {"title": "Nelson 2002. Age, growth, mortality, and distribution of pinfish (Lagodon rhomboides) in Tampa Bay and adjacent Gulf of Mexico waters.", "url": "https://consensus.app/papers/details/w:c682b79b-5a93-44ac-b573-2b22f117d0ba/"},
+  "novak2020": {"title": "Novak 2020, horse-eye jack residency", "url": "https://consensus.app/papers/details/w:42b3c41a-a043-42c5-85c5-6fc9d8ebf73e/"},
+  "osowski2023": {"title": "Osowski et al. 2023. Dietary Habits of Hardhead (Ariopsis felis) and Gafftopsail (Bagre marinus) Catfish Revealed through DNA Barcoding of Stomach Contents. Fishes", "url": "https://consensus.app/papers/details/w:b43e61e3-0024-446a-90cb-af69000194ed/"},
+  "otoole2011": {"title": "O'Toole et al. 2011, Marine Biology: tagged adult great barracuda", "url": "https://consensus.app/papers/details/w:d3ef341a-8c92-49bc-9ad0-d2767621fa64/"},
+  "overly2024": {"title": "Overly et al. 2024, PLoS ONE: queen snapper habitat maps", "url": "https://consensus.app/papers/details/w:0a25c222-6ac4-4158-9a21-54e850ba9591/"},
+  "overstreet1983": {"title": "Aspects of the Biology of the Spotted Seatrout, Cynoscion nebulosus, in Mississippi", "url": "https://consensus.app/papers/details/w:5101b473-7ea3-488b-afe5-e4dafb925a3f/"},
+  "overstreet_heard1978": {"title": "Overstreet & Heard 1978. Food of the Red Drum, Sciaenops ocellata, from Mississippi Sound", "url": "https://aquila.usm.edu/cgi/viewcontent.cgi?article=1090&context=gcr"},
+  "overstreet_heard1982": {"title": "Overstreet & Heard 1982. Food contents of six commercial fishes from Mississippi Sound", "url": "https://core.ac.uk/download/301286602.pdf"},
+  "oxenford2003": {"title": "Oxenford HA et al. 2003. Wahoo diet, western central Atlantic (cited in ICCAT manual)."},
+  "perkinson2019": {"title": "Perkinson et al. 2019. Cobia stock structure and movement. Fishery Bulletin 117(3):220-233", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf"},
+  "prestrelo2010": {"title": "Prestrelo 2010, food habits of pompano and gulf kingfish", "url": "https://consensus.app/papers/details/w:9530e8f7-0d15-45ff-b0db-b31d624d51ad/"},
+  "price2022": {"title": "Price et al. 2022. Temporal and Spatial Relationships of Yellowfin Tuna to Deepwater Petroleum Platforms in the Northern Gulf of Mexico. Marine and Coastal Fisheries", "url": "https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/"},
+  "reddrum_profile1984": {"title": "Red drum profile, 1984 (Gulf States)", "url": "https://www.govinfo.gov/content/pkg/CZIC-ql638-s34m38-1984/html/CZIC-ql638-s34m38-1984.htm"},
+  "reeves2018": {"title": "Reeves et al. 2018. Sheepshead Foraging Patterns at Oil and Gas Platforms in the Northern Gulf of Mexico. North American Journal of Fisheries Management", "url": "https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/"},
+  "reeves2019": {"title": "Trophic Ecology of Sheepshead and Stone Crabs at Oil and Gas Platforms in the Northern Gulf of Mexico's Hypoxic Zone", "url": "https://consensus.app/papers/details/w:f0fa294c-9470-43c7-af8d-6ae6ea0a50a7/"},
+  "rehage2022": {"title": "Untangling Flow-Ecology Relationships: Effects of Seasonal Stage Variation on Common Snook Aggregation and Movement Rates in the Everglades", "url": "https://consensus.app/papers/details/w:2d664cc1-1659-45a4-a521-78197fcf430f/"},
+  "reyesdelgado2024": {"title": "Diet variation and trophic impact of weakfish, Cynoscion regalis, within multiple marine habitats of the eastern United States", "url": "https://consensus.app/papers/details/w:48213211-58f2-489d-b02e-b8ac75d62106/"},
+  "reyier2010": {"title": "Reyier et al. 2010. Movement patterns of adult red drum, Sciaenops ocellatus, in shallow Florida lagoons as inferred through autonomous acoustic telemetry. Environmental Biology of Fishes", "url": "https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/"},
+  "reyier_small": {"title": "Reyier et al.: tagged blacknose, finetooth and sharpnose sharks", "url": "https://consensus.app/papers/details/w:e84bc8d5-f5e4-4416-b157-f0a2d7c0fdaa/"},
+  "rider2021": {"title": "Rider MJ, McDonnell LH, Hammerschlag N. 2021. Multi-year movements of adult and subadult bull sharks: philopatry, connectivity, and environmental influences. Aquatic Ecology", "url": "https://doi.org/10.1007/s10452-021-09845-6"},
+  "rondineli2007": {"title": "Rondineli 2007, diet of southern kingfish", "url": "https://consensus.app/papers/details/w:6b4392dc-b62e-46a3-bf8e-daea794b2b1c/"},
+  "ross1982": {"title": "Ross 1982. Feeding-Habits Of The Gray Tilefish, Caulolatilus-microps (Goode And Bean, 1878) From North-Carolina And South-Carolina Waters. VIMS Articles", "url": "https://consensus.app/papers/details/w:294fefbd-f475-4e6b-98d4-96f937768f14/"},
+  "rubio2018": {"title": "Dietary composition of black drum Pogonias cromis in a hypersaline estuary reflects water quality and prey availability", "url": "https://consensus.app/papers/details/w:520ca39f-7643-40b3-a1b9-969dfe2d032f/"},
+  "rubio_thesis": {"title": "Diet of black drum based on stable isotope and stomach content analyses (thesis abstract, Texas A&M Corpus Christi)", "url": "https://tamucc-ir.tdl.org/handle/1969.6/660"},
+  "rudershausen2001": {"title": "Rudershausen et al. 2001. Dietary Habits of the Gafftopsail Catfish, Bagre marinus, in Tarpon Bay and Pine Island South, Florida. Gulf of Mexico Science", "url": "https://consensus.app/papers/details/w:7bc8d021-d2cb-4b82-a686-808085fde1a5/"},
+  "rudershausen2010": {"title": "Rudershausen et al. 2010, Transactions of the American Fisheries Society: blue marlin, mahi, yellowfin and wahoo stomachs", "url": "https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf"},
+  "ryburn2026": {"title": "Ryburn et al. 2026. Using DNA Metabarcoding of Cloacal Swabs to Elucidate the Diets of Four Coastal Shark Species. Wild", "url": "https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/"},
+  "sabine_drums": {"title": "Movement Patterns of Red Drum (Sciaenops ocellatus) and Black Drum (Pogonias cromis) in a Subtropical Estuary", "url": "https://consensus.app/papers/details/w:a368c51c-3289-4da1-973f-f252ad3f66e3/"},
+  "saloman1983spm": {"title": "Saloman & Naughton 1983, NOAA Tech Memo NMFS-SEFC-128: food of Spanish mackerel", "url": "https://repository.library.noaa.gov/view/noaa/5552/noaa_5552_DS1.pdf"},
+  "saloman1984blue": {"title": "Naughton & Saloman 1984, NOAA Tech Memo: food of bluefish, US south Atlantic and Gulf", "url": "https://repository.library.noaa.gov/view/noaa/5610/noaa_5610_DS1.pdf"},
+  "saloman1984crev": {"title": "Saloman & Naughton 1984, NOAA Tech Memo: food of crevalle jack", "url": "https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf"},
+  "santarosa2024": {"title": "Santa Rosa 2024, DNA diets of seven jacks", "url": "https://consensus.app/papers/details/w:4aac8a06-f798-4154-8f65-0a4b90804468/"},
+  "santos1993": {"title": "Biological and ecological aspects of ladyfish, Elops saurus, in the Cienaga Grande de Santa Marta (Santos-Martinez et al. 1993, in Spanish)", "url": "https://consensus.app/papers/details/w:8fbf2f80-05bc-41b1-b310-411426d96fea/"},
+  "scdnr_silverperch": {"title": "South Carolina DNR. 2015. State Wildlife Action Plan supplemental species account: Silver perch.", "url": "https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf"},
+  "scdnr_spade": {"title": "SC DNR marine species profile: Atlantic spadefish (citing Hayse 1987/1990, Fish Bull 88:67-83; Bell 2005)", "url": "https://www.dnr.sc.gov/marine/species/atlanticspadefish.html"},
+  "scdnr_spot": {"title": "SC DNR species page: spot", "url": "https://www.dnr.sc.gov/marine/species/spot.html"},
+  "scdnr_weakfish_diet": {"title": "SC DNR weakfish diet table", "url": "https://dnr.sc.gov/marine/NERR/pdf/Weakfishdiet.pdf"},
+  "schaefer1994": {"title": "Schaefer et al. 1994. King Mackerel, Scomberomorus cavalla, Mark-Recapture Studies Off Florida's East Coast. Marine Fisheries Review 56(3)", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf"},
+  "schaefer2004": {"title": "Schaefer et al. 2004, Marine Biology: bigeye and skipjack at buoys", "url": "https://consensus.app/papers/details/w:35052423-53cf-4196-852b-2370ed126edc/"},
+  "sedberry1987": {"title": "Sedberry 1987. Feeding Habits of Sheepshead, Archosargus probatocephalus, in Offshore Reef Habitats of the Southeastern Continental Shelf. Northeast Gulf Science", "url": "https://aquila.usm.edu/goms/vol9/iss1/3"},
+  "sedberry1989": {"title": "Sedberry 1989. Feeding habits of Whitebone Porgy, Calamus leucosteus (Teleostei: Sparidae), associated with hard bottom reefs off the Southeastern United States.", "url": "https://consensus.app/papers/details/w:69db170f-dac4-433c-a2d8-c994711b1909/"},
+  "sheep_ms_tags": {"title": "Spatial and temporal use of Sheepshead (Archosargus probatocephalus) in north-central Gulf of Mexico and surrounding estuarine sub-systems", "url": "https://consensus.app/papers/details/w:69f53933-c445-4957-a611-e79d34aa70ba/"},
+  "shepherd2006": {"title": "Shepherd et al. 2006. The migration patterns of bluefish (Pomatomus saltatrix) along the Atlantic coast determined from tag recoveries. Fishery Bulletin", "url": "https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag"},
+  "snelson1984": {"title": "Snelson et al. 1984: bull shark food in Florida coastal lagoons", "url": "https://stars.library.ucf.edu/facultybib1980/349"},
+  "snook_shorelines": {"title": "Relative Abundance and Distribution of Common Snook along Shoreline Habitats of Florida Estuaries", "url": "https://consensus.app/papers/details/w:8574ba81-2c21-47fe-869f-7dc0373536ac/"},
+  "steffen2023": {"title": "Steffen et al. 2023. Southern flounder egress telemetry, Galveston Bay. Estuarine, Coastal and Shelf Science", "url": "https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf"},
+  "stehlik2017": {"title": "Use of gill nets and telemetry in tracking movements and feeding of striped bass (Morone saxatilis), bluefish (Pomatomus saltatrix), and weakfish (Cynoscion regalis) at a salinity front in a small estuary", "url": "https://consensus.app/papers/details/w:ec865864-c71c-422b-af21-243e63b9056d/"},
+  "stormer2018": {"title": "Stormer DG, Juanes F. 2018. Overwinter habitat use, feeding habits and energetics of juvenile bluefish in the northern Florida coastal ocean. Estuaries and Coasts 41(5):1422-1435", "url": "https://doi.org/10.1007/s12237-018-0370-2"},
+  "streich2013": {"title": "Streich MK et al. 2013. Residence, habitat use, and movement patterns of Atlantic tripletail in a Georgia estuary (Ossabaw Sound). Marine and Coastal Fisheries 5(1). Univ. of Georgia / GA DNR (M.K. Streich MS thesis work). The full author list was not shown on the fetched page.", "url": "https://doi.org/10.1080/19425120.2013.829144"},
+  "streich2026": {"title": "Streich et al. 2026. Seasonal movements and habitat use of cobia (Rachycentron canadum) in the Gulf of Mexico. Animal Biotelemetry", "url": "https://consensus.app/papers/details/w:0dd8261f-6903-4c9d-997d-d8e4fcc4712c/"},
+  "suca_llopiz": {"title": "Suca & Llopiz: barrelfish food web off southeast Florida, with 46 mahi stomachs", "url": "https://core.ac.uk/download/222887393.pdf"},
+  "sutter1987": {"title": "Sutter et al. 1987. Species Profiles. Life Histories and Environmental Requirements of Coastal Fishes and Invertebrates (Gulf of Mexico). Pigfish. OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)", "url": "https://consensus.app/papers/details/w:980a1180-4b72-4e0e-9534-69c897f1a8c1/"},
+  "tinhan2021": {"title": "TinHan & Wells 2021, Frontiers in Marine Science: young bull shark diet", "url": "https://www.frontiersin.org/articles/10.3389/fmars.2021.664316/full"},
+  "turingan1993": {"title": "Turingan & Wainwright 1993: how queen triggerfish crush hard prey (diet cited from older stomach studies)", "url": "https://fishlab.ucdavis.edu/wp-content/uploads/sites/397/2020/06/Turnigan-Wainwright-1993.pdf"},
+  "turnure2014": {"title": "Seasonal residency of adult weakfish (Cynoscion regalis) in a small temperate estuary based on acoustic telemetry: a local perspective of a coast wide phenomenon", "url": "https://consensus.app/papers/details/w:1e5c1908-e32c-476d-9b42-fb92d1df9d7f/"},
+  "vaske2006": {"title": "Vaske et al. 2006: rainbow runner stomachs (192 with food)", "url": "https://consensus.app/papers/details/w:0033abd5-a45b-4da8-a39a-cd68b9bcb872/"},
+  "vaske2012": {"title": "Vaske et al. 2012: bigeye tuna stomachs (291 fish)", "url": "https://consensus.app/papers/details/w:582ea8ea-3c51-41c5-91a1-a6ff258ea3f9/"},
+  "vaudo2017": {"title": "Vaudo et al. 2017, Journal of Applied Ecology: 26 satellite-tagged shortfin makos", "url": "https://consensus.app/papers/details/w:1c8f46ff-f28c-41b5-9a5c-d4ce07808d0a/"},
+  "vecchio2020": {"title": "Vecchio et al. 2020, Marine Ecology Progress Series: lifetime movement of tilefish and red grouper", "url": "https://consensus.app/papers/details/w:f18647c9-8700-4849-a169-5575f07bcee5/"},
+  "wall2006": {"title": "Wall 2006. Linkages between environmental conditions and recreational king mackerel catch off west-central Florida. USF Tampa Graduate Theses and Dissertations", "url": "https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/"},
+  "walton2022": {"title": "Walton et al. 2022. Determining the influence of abiotic factors on spatial–temporal patterns of marine catfish (family: Ariidae) within the Apalachicola Bay System, Florida. Environmental Biology of Fishes", "url": "https://consensus.app/papers/details/w:cdfdf57d-ffee-41dc-9fc2-db66c623e018/"},
+  "weng2009": {"title": "Weng et al. 2009, Journal of Fish Biology: six tagged yellowfin tuna in the Gulf", "url": "https://consensus.app/papers/details/w:6c37a3e3-47ca-4969-a65b-4b5898630890/"},
+  "williams1966": {"title": "Williams et al. 1966. Systematics and Life History of the Great Barracuda, Sphyraena barracuda (Walbaum). Copeia", "url": "https://consensus.app/papers/details/w:96c4af57-3203-4904-93a5-5c74ea1e73da/"},
+  "williams2024": {"title": "Williams SM, Prada C, Beltran DM. 2024. Prey diversity in the deep ocean: metabarcoding feeding ecology of the commercially important queen snapper in the US Caribbean. Front Mar Sci 11:1409336", "url": "https://doi.org/10.3389/fmars.2024.1409336"},
+  "wood2009": {"title": "Wood et al. 2009, Fishery Bulletin 107: shortfin mako diet", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2009/1071/wood.pdf"},
+  "young2016": {"title": "Spawning Site Fidelity, Catchment, and Dispersal of Common Snook along the East Coast of Florida", "url": "https://consensus.app/papers/details/w:56591b13-a62c-4e59-9ca5-7bdd8f751933/"}
  },
  "prey": {
   "round_scad": {
@@ -64,19 +256,10 @@
    "bait": "live or frozen cigar minnows",
    "where": "Schools over and beside reefs, wrecks and buoys.",
    "around": { "NE": "222223333222", "ECF": "222223333222", "SE": "222222222222", "KEYS": "222222222222", "SW": "122222222221", "BIGBEND": "011223333221", "PAN": "111233333321" },
-   "depth_ft": [
-    {
-     "months": [5, 6, 7, 8, 9, 10, 11],
-     "ft": [30, 250]
-    },
-    {
-     "months": [12, 1, 2, 3, 4],
-     "ft": [90, 360]
-    }
-   ],
+   "depth_ft": [{"months": [5, 6, 7, 8, 9, 10, 11], "ft": [30, 250]}, {"months": [12, 1, 2, 3, 4], "ft": [90, 360]}],
    "basis": "paper",
    "src": ["hales1987", "klima", "guide", "gulf_trawl"],
-   "note": "Off the Atlantic coast they spread over the shelf in summer and fall and pull out to about 90-360 ft in winter and spring. Southeast, Keys, southwest and Big Bend months are estimates. Measured in Gulf trawls July to October: in about 1 in 4 off the Panhandle and Big Bend, 1 in 5 off southwest Florida."
+   "note": "Off the Atlantic coast they spread over the shelf in summer and fall and pull out to about 90-360 ft in winter and spring. Southeast, Keys, southwest and Big Bend months are estimates. Measured in Gulf trawls July to October: in about 1 in 4 off the Panhandle and Big Bend, 1 in 5 off southwest Florida. In winter, trawls caught more over live bottom than over sand, in water above 59°F."
   },
   "spanish_sardine": {
    "name": "Spanish sardines",
@@ -84,20 +267,7 @@
    "bait": "live or frozen sardines",
    "where": "Midwater schools near the beach in warm months, farther out in cold ones.",
    "around": { "NE": "111223333221", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222333222", "BIGBEND": "111222333221", "PAN": "111223333221" },
-   "depth_ft": [
-    {
-     "months": [6, 7, 8, 9],
-     "ft": [10, 130]
-    },
-    {
-     "months": [3, 4, 5, 10, 11],
-     "ft": [60, 260]
-    },
-    {
-     "months": [12, 1, 2],
-     "ft": [90, 650]
-    }
-   ],
+   "depth_ft": [{"months": [6, 7, 8, 9], "ft": [10, 130]}, {"months": [3, 4, 5, 10, 11], "ft": [60, 260]}, {"months": [12, 1, 2], "ft": [90, 650]}],
    "basis": "paper",
    "src": ["klima", "ifas_bait", "saloman1983"],
    "note": "Depths by season come from southwest Florida; other areas are estimates."
@@ -107,30 +277,24 @@
    "group": "bait schools",
    "bait": "live threadfins",
    "where": "Beaches, inlets, markers and buoys, near the top.",
-   "around": { "NE": "122333333332", "ECF": "122333333332", "SE": "222222222222", "KEYS": "222222222222", "SW": "222233333222", "BIGBEND": "111233333221", "PAN": "111223333321" },
-   "depth_ft": [
-    {
-     "ft": [5, 70]
-    }
-   ],
+   "around": { "NE": "122333333332", "ECF": "122333333332", "SE": "222222222222", "KEYS": "222222222222", "SW": "111232222211", "BIGBEND": "111233333221", "PAN": "111223333321" },
+   "depth_ft": [{"ft": [5, 70]}],
    "basis": "measured",
-   "src": ["seamap_trawl", "ifas_bait", "guide"],
-   "note": "Measured off NE Florida April to November (in about half to four fifths of trawls); other months and areas are estimates."
+   "src": ["seamap_trawl", "ifas_bait", "guide", "chagaris2015", "mrip"],
+   "note": "Measured off NE Florida April to November (in about half to four fifths of trawls); other months and areas are estimates. Off the Panhandle they go where the water is greener, fed by river flow (a model checked against boat catches). Months in SW are measured: share of NOAA angler interviews that caught it, 2004-2025.",
+   "measured_in": ["SW"]
   },
   "scaled_sardine": {
    "name": "pilchards (scaled sardines, whitebait)",
    "group": "bait schools",
    "bait": "live pilchards",
    "where": "Beaches, bays and grass flats.",
-   "around": { "NE": "000122223321", "ECF": "111122223321", "SE": "222233333322", "KEYS": "222223333222", "SW": "112333333321", "BIGBEND": "001222233210", "PAN": "000122333210" },
-   "depth_ft": [
-    {
-     "ft": [3, 60]
-    }
-   ],
+   "around": { "NE": "000122223321", "ECF": "111122223321", "SE": "111122223322", "KEYS": "222223333222", "SW": "111233333332", "BIGBEND": "001222233210", "PAN": "000122333210" },
+   "depth_ft": [{"ft": [3, 60]}],
    "basis": "measured",
-   "src": ["seamap_trawl", "ifas_bait", "guide"],
-   "note": "Measured off NE Florida: in 1 trawl in 8 in April, 7 in 10 in September. Other areas are estimates."
+   "src": ["seamap_trawl", "ifas_bait", "guide", "mrip"],
+   "note": "Measured off NE Florida: in 1 trawl in 8 in April, 7 in 10 in September. Other areas are estimates. Months in SE, SW are measured: share of NOAA angler interviews that caught it, 2004-2025.",
+   "measured_in": ["SE", "SW"]
   },
   "menhaden": {
    "name": "pogies (menhaden)",
@@ -138,14 +302,10 @@
    "bait": "live pogies, or cut",
    "where": "Along the beach and inlet mouths.",
    "around": { "NE": "123332222221", "ECF": "112222222211", "SE": "001111111100", "KEYS": "000000000000", "SW": "111222222111", "BIGBEND": "011222222110", "PAN": "011222222110" },
-   "depth_ft": [
-    {
-     "ft": [3, 50]
-    }
-   ],
+   "depth_ft": [{"ft": [3, 50]}],
    "basis": "estimate",
-   "src": ["seamap_trawl", "guide"],
-   "note": "Trawls off NE Florida hold them most in April and May. Captains net them on the beach all summer."
+   "src": ["seamap_trawl", "guide", "nicholson1978", "kroger1973"],
+   "note": "Trawls off NE Florida hold them most in April and May. Captains net them on the beach all summer. Tags: grown fish winter offshore off the Southeast; young ones come down as far as Florida in fall and winter."
   },
   "anchovies": {
    "name": "anchovies (glass minnows)",
@@ -153,11 +313,7 @@
    "bait": "small jigs or a glass minnow chum",
    "where": "Close to the beach and inlets.",
    "around": { "NE": "112222233332", "ECF": "112222233332", "SE": "111222333321", "KEYS": "111222333321", "SW": "122222333321", "BIGBEND": "112222333321", "PAN": "112222333321" },
-   "depth_ft": [
-    {
-     "ft": [3, 60]
-    }
-   ],
+   "depth_ft": [{"ft": [3, 60]}],
    "basis": "measured",
    "src": ["seamap_trawl"],
    "note": "Measured off NE Florida April to November; the rest is an estimate."
@@ -167,43 +323,36 @@
    "group": "bait schools",
    "bait": "ballyhoo, live, dead or in strips",
    "where": "On top over the reef edge.",
-   "around": { "NE": "111111111111", "ECF": "111111111111", "SE": "332222222333", "KEYS": "332222222333", "SW": "111111111111", "BIGBEND": "011111111110", "PAN": "011111111110" },
-   "depth_ft": [
-    {
-     "ft": [15, 120]
-    }
-   ],
+   "around": { "NE": "111111111111", "ECF": "111111111111", "SE": "332222222333", "KEYS": "322111112233", "SW": "111111111111", "BIGBEND": "011111111110", "PAN": "011111111110" },
+   "depth_ft": [{"ft": [15, 120]}],
    "basis": "paper",
-   "src": ["mcbride1996", "guide"],
-   "note": "Peak October to February over reefs in 30-50 ft in southeast Florida and the Keys. Other areas are estimates."
+   "src": ["mcbride1996", "guide", "mcbride2003", "mrip"],
+   "note": "Peak October to February over reefs in 30-50 ft in southeast Florida and the Keys. Other areas are estimates. In spring and summer, spawning fish are along the reef, inshore of it and on Florida Bay banks. Months in KEYS are measured: share of NOAA angler interviews that caught it, 2004-2025.",
+   "measured_in": ["KEYS"]
   },
   "mullet": {
    "name": "mullet",
    "group": "bait schools",
    "bait": "finger mullet, or cut mullet",
    "where": "Beaches and inlets, running south in fall.",
-   "around": { "NE": "111111123321", "ECF": "111111123321", "SE": "111111123321", "KEYS": "111111112211", "SW": "111111123321", "BIGBEND": "111111123321", "PAN": "111111123321" },
-   "depth_ft": [
-    {
-     "ft": [2, 40]
-    }
-   ],
+   "around": { "NE": "222222233222", "ECF": "222222223322", "SE": "222222222322", "KEYS": "111111112211", "SW": "222222223332", "BIGBEND": "222222222222", "PAN": "111222233222" },
+   "depth_ft": [{"ft": [2, 40]}],
    "basis": "estimate",
-   "src": ["guide"]
+   "src": ["guide", "mrip", "fwc_fim"],
+   "measured_in": ["BIGBEND", "ECF", "NE", "PAN", "SE", "SW"],
+   "note": "Months in BIGBEND, ECF, NE, PAN, SE, SW are measured: share of NOAA angler interviews that caught it, 2004-2025. FWC nets find them in the bays all year."
   },
   "blue_runner": {
    "name": "blue runners (hardtails)",
    "group": "bait schools",
    "bait": "live blue runners",
    "where": "Around wrecks, buoys and reef tops.",
-   "around": { "NE": "011222222221", "ECF": "122222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "011222222211", "PAN": "011223333221" },
-   "depth_ft": [
-    {
-     "ft": [15, 250]
-    }
-   ],
+   "around": { "NE": "011222222221", "ECF": "122222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "112321112211", "BIGBEND": "011231111111", "PAN": "011223333221" },
+   "depth_ft": [{"ft": [15, 250]}],
    "basis": "estimate",
-   "src": ["seamap_trawl", "ncrmp", "guide"]
+   "src": ["seamap_trawl", "ncrmp", "guide", "mrip"],
+   "measured_in": ["BIGBEND", "SW"],
+   "note": "Months in BIGBEND, SW are measured: share of NOAA angler interviews that caught it, 2004-2025."
   },
   "flyingfish": {
    "name": "flyingfish",
@@ -211,13 +360,10 @@
    "bait": "rigged flyingfish or ballyhoo",
    "where": "On top in blue water.",
    "around": { "NE": "111122222111", "ECF": "111222222111", "SE": "222222222222", "KEYS": "222222222222", "SW": "011122222110", "BIGBEND": "000111111000", "PAN": "011122222110" },
-   "depth_ft": [
-    {
-     "ft": [150, 6000]
-    }
-   ],
+   "depth_ft": [{"ft": [150, 6000]}],
    "basis": "estimate",
-   "src": ["poland2014", "saloman1983"]
+   "src": ["poland2014", "saloman1983", "michael2025"],
+   "note": "In the northern Gulf, thickest in warm, clear water from spring to early fall."
   },
   "bullet_tuna": {
    "name": "bullet and frigate tunas",
@@ -225,11 +371,7 @@
    "bait": "skirted bonito strips, or lures that size",
    "where": "Fast schools along the shelf edge and beyond.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "111111111111", "BIGBEND": "000000000000", "PAN": "111111111111" },
-   "depth_ft": [
-    {
-     "ft": [120, 3000]
-    }
-   ],
+   "depth_ft": [{"ft": [120, 3000]}],
    "basis": "estimate",
    "src": ["poland2014"],
    "note": "The top wahoo food off North Carolina in every season. No Florida month-by-month data found."
@@ -240,13 +382,9 @@
    "bait": "whole or strip squid",
    "where": "Near bottom by day, up in the water at night.",
    "around": { "NE": "112222333332", "ECF": "112222333332", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "112222222221", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [15, 1000]
-    }
-   ],
+   "depth_ft": [{"ft": [15, 6000]}],
    "basis": "measured",
-   "src": ["seamap_trawl", "sedberry1993", "gulf_trawl"],
+   "src": ["seamap_trawl", "sedberry1993", "gulf_trawl", "heemsoth2009", "lovell2024"],
    "note": "Measured off NE Florida: in 3 trawls in 10 in April, nearly all by September. Other areas are estimates. Gulf trawls off west Florida had squid in at least 7 of every 10 tows, July to October."
   },
   "octopus": {
@@ -255,11 +393,7 @@
    "bait": "squid or cut octopus",
    "where": "Holes and rubble on the reef.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [5, 400]
-    }
-   ],
+   "depth_ft": [{"ft": [5, 400]}],
    "basis": "estimate",
    "src": ["flmnh"]
   },
@@ -269,11 +403,7 @@
    "bait": "tomtate, live or cut",
    "where": "On the reef by day, over sand near it at night.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [10, 250]
-    }
-   ],
+   "depth_ft": [{"ft": [10, 250]}],
    "basis": "measured",
    "src": ["serfs", "ncrmp", "sedberry1985", "auster2013"],
    "note": "In 3 to 4 of every 10 survey traps off east Florida, spring through fall. They live there year-round."
@@ -284,16 +414,7 @@
    "bait": "live pinfish",
    "where": "Grass flats in warm months; many move out to reefs late fall and winter.",
    "around": { "NE": "221222222222", "ECF": "221222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "332222222333", "BIGBEND": "332222222233", "PAN": "332122222233" },
-   "depth_ft": [
-    {
-     "months": [4, 5, 6, 7, 8, 9, 10],
-     "ft": [2, 60]
-    },
-    {
-     "months": [11, 12, 1, 2, 3],
-     "ft": [2, 130]
-    }
-   ],
+   "depth_ft": [{"months": [4, 5, 6, 7, 8, 9, 10], "ft": [2, 60]}, {"months": [11, 12, 1, 2, 3], "ft": [2, 130]}],
    "basis": "paper",
    "src": ["ifas_bait", "naughton1985", "guide", "gulf_trawl"],
    "note": "The late fall move offshore is documented for southwest Florida; other areas are estimates. Gulf trawls caught them offshore too, in 3 to 6 of every 10 tows July to October."
@@ -304,11 +425,7 @@
    "bait": "small live bait or cut bait",
    "where": "In and just above the reef.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [5, 400]
-    }
-   ],
+   "depth_ft": [{"ft": [5, 400]}],
    "basis": "estimate",
    "src": ["randall1967"]
   },
@@ -318,11 +435,7 @@
    "bait": "cut fish on the bottom",
    "where": "Sand and rubble around the reef.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [20, 400]
-    }
-   ],
+   "depth_ft": [{"ft": [20, 400]}],
    "basis": "paper",
    "src": ["spanik2021"]
   },
@@ -332,14 +445,10 @@
    "bait": "live or fresh dead shrimp",
    "where": "Sand and mud near inlets and beside reefs, active at night.",
    "around": { "NE": "122222233333", "ECF": "122222233332", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [3, 250]
-    }
-   ],
+   "depth_ft": [{"ft": [3, 250]}],
    "basis": "measured",
-   "src": ["seamap_trawl", "gulf_trawl"],
-   "note": "Measured off NE Florida beaches April to November (in 6 to 10 of every 10 trawls). Other areas are estimates. Gulf trawls had pink shrimp in 3 to 4 of every 10 tows, July to October."
+   "src": ["seamap_trawl", "gulf_trawl", "kennedy1981"],
+   "note": "Measured off NE Florida beaches April to November (in 6 to 10 of every 10 trawls). Other areas are estimates. Gulf trawls had pink shrimp in 3 to 4 of every 10 tows, July to October. Off NE Florida pink shrimp move out to about 85-130 ft in fall and again in spring."
   },
   "rock_shrimp": {
    "name": "rock shrimp",
@@ -347,11 +456,7 @@
    "bait": "shrimp or squid strips on the bottom",
    "where": "Sand beside deep reefs; buried by day, out at night.",
    "around": { "NE": "222222333322", "ECF": "222222333322", "SE": "111111111111", "KEYS": "111111111111", "SW": "111111222211", "BIGBEND": "111111222211", "PAN": "111111222211" },
-   "depth_ft": [
-    {
-     "ft": [80, 250]
-    }
-   ],
+   "depth_ft": [{"ft": [80, 250]}],
    "basis": "estimate",
    "src": ["noaa_rock", "spanik2021", "gulf_trawl"],
    "note": "Depth from NOAA. Months follow when the fishing fleet lands most (July to October). Gulf trawls had them in 2 to 6 of every 10 tows, July to October."
@@ -362,11 +467,7 @@
    "bait": "shrimp",
    "where": "Burrows in sand and mud around the reef.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [10, 400]
-    }
-   ],
+   "depth_ft": [{"ft": [10, 400]}],
    "basis": "paper",
    "src": ["dillon2022", "randall1967"]
   },
@@ -376,11 +477,7 @@
    "bait": "pieces of crab, or small live crabs",
    "where": "Reef edges, rubble and the sand around it.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [3, 600]
-    }
-   ],
+   "depth_ft": [{"ft": [3, 600]}],
    "basis": "paper",
    "src": ["spanik2021", "goldman2016", "randall1967"]
   },
@@ -390,11 +487,7 @@
    "bait": "small pieces of squid, shrimp or clam on a small strong hook",
    "where": "Growing on the reef or buried right beside it.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [3, 300]
-    }
-   ],
+   "depth_ft": [{"ft": [3, 300]}],
    "basis": "paper",
    "src": ["goldman2016", "randall1967"]
   },
@@ -404,11 +497,7 @@
    "bait": "small pieces of shrimp or squid",
    "where": "In sand and rubble.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [3, 300]
-    }
-   ],
+   "depth_ft": [{"ft": [3, 300]}],
    "basis": "paper",
    "src": ["darcy1983", "randall1967"]
   },
@@ -418,38 +507,299 @@
    "bait": "small pieces of squid or shrimp in a chum slick",
    "where": "Mid-water, up-current of the reef.",
    "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
-   "depth_ft": [
-    {
-     "ft": [20, 400]
-    }
-   ],
+   "depth_ft": [{"ft": [20, 400]}],
    "basis": "paper",
    "src": ["sedberry1993", "goldman2016"]
+  },
+  "small_clams": {
+   "name": "small clams and coquinas",
+   "group": "sand and mud bottom",
+   "bait": null,
+   "where": "In the sand of the surf and the lagoon bottom (Brevard County and Indian River stomachs).",
+   "basis": "paper",
+   "src": ["armitage1980", "rubio2018", "modde1983"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "sand_fleas": {
+   "name": "sand fleas (mole crabs)",
+   "group": "sand and mud bottom",
+   "bait": "live sand fleas",
+   "where": "In the surf zone (Brevard County pompano stomachs).",
+   "basis": "paper",
+   "src": ["armitage1980", "fwc_sheepshead", "mcmichael1987", "josfc_surf"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "grass_shrimp": {
+   "name": "grass shrimp",
+   "group": "crustaceans",
+   "bait": null,
+   "where": "Tidal creeks (South Carolina).",
+   "basis": "paper",
+   "src": ["scdnr_silverperch", "blewett2006"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "tiny_crustaceans": {
+   "name": "tiny shrimp-like animals (amphipods, mysids)",
+   "group": "drifting food",
+   "bait": null,
+   "where": "On the bottom and in seagrass beds. Too small to hook.",
+   "basis": "paper",
+   "src": ["reyesdelgado2024", "scdnr_weakfish_diet", "gutierrez2023", "rudershausen2001", "livingston1982"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "sea_squirts": {
+   "name": "sea squirts and moss animals (bryozoans)",
+   "group": "reef growth",
+   "bait": null,
+   "where": "Growing on live bottom, 52-121 ft, off South Carolina, Georgia and Jacksonville.",
+   "basis": "paper",
+   "src": ["sedberry1987", "bielsa1987"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "small_drums": {
+   "name": "small croaker, spot, whiting and silver perch",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Grass beds, bays and the bottom near shore.",
+   "basis": "paper",
+   "src": ["blewett2006", "scdnr_weakfish_diet", "overstreet_heard1982", "osowski2023", "ryburn2026", "alewijnse2020", "saloman1984blue"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "killifish": {
+   "name": "killifish (mud minnows)",
+   "group": "creek and marsh fish",
+   "bait": null,
+   "where": "Goldspotted killifish: mangrove shorelines (Charlotte Harbor).",
+   "basis": "paper",
+   "src": ["blewett2006"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "mojarras": {
+   "name": "mojarras (sand brim)",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["blewett2006"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "ghost_shrimp": {
+   "name": "ghost shrimp (burrowing shrimp)",
+   "group": "crustaceans",
+   "bait": "fresh ghost shrimp",
+   "where": "In burrows on the bottom.",
+   "basis": "paper",
+   "src": ["osowski2023", "josfc_surf"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "other_fish": {
+   "name": "other fish (kinds not named)",
+   "group": "small fish",
+   "bait": null,
+   "where": "Not known. The studies did not say which fish.",
+   "basis": "paper",
+   "src": ["hansen1970", "aines2017"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "seagrass_algae": {
+   "name": "seagrass and algae",
+   "group": "plants",
+   "bait": null,
+   "where": "Shallow seagrass beds.",
+   "basis": "paper",
+   "src": ["livingston1982"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "mud_algae": {
+   "name": "bottom film (tiny algae and rotting plant bits)",
+   "group": "plants",
+   "bait": null,
+   "where": "The top layer of mud and sand.",
+   "basis": "paper",
+   "src": ["flmnh_mullet"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "soft_growth": {
+   "name": "soft reef growth (hydroids, anemones, sponges)",
+   "group": "reef growth",
+   "bait": null,
+   "where": "On artificial reefs, wrecks, piers and hard bottom.",
+   "basis": "paper",
+   "src": ["hayse1990", "scdnr_spade"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "jellyfish": {
+   "name": "jellyfish (cannonball)",
+   "group": "drifting food",
+   "bait": "cannonball jellyfish",
+   "where": "Drifting in the water.",
+   "basis": "paper",
+   "src": ["hayse1990"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "sardine_herring_mix": {
+   "name": "sardines and herrings",
+   "group": "other food",
+   "bait": null,
+   "where": "Southeast Florida stomachs. The study could only name the family, so this can be Spanish sardines, threadfins or pilchards.",
+   "of": ["spanish_sardine", "thread_herring", "scaled_sardine", "menhaden"],
+   "basis": "paper",
+   "src": ["chagaris2015", "guide", "ifas_bait", "klima", "kroger1973", "mrip", "nicholson1978", "saloman1983", "seamap_trawl"],
+   "note": "Worked out from the named kinds."
+  },
+  "small_jacks": {
+   "name": "small jacks and scads",
+   "group": "other food",
+   "bait": null,
+   "where": "Southeast Florida stomachs and Gulf surface water. The studies could only name the family, so this can include cigar minnows and blue runners.",
+   "of": ["round_scad", "blue_runner"],
+   "basis": "paper",
+   "src": ["guide", "gulf_trawl", "hales1987", "klima", "mrip", "ncrmp", "seamap_trawl"],
+   "note": "Worked out from the named kinds."
+  },
+  "puffers": {
+   "name": "puffers, boxfish, triggerfish and filefish",
+   "group": "reef bait fish",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["williams1966"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "sea_catfish": {
+   "name": "hardhead and other sea catfish",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["meyer1996", "snelson1984"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "rays": {
+   "name": "stingrays and other rays",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["snelson1984", "hlavin2025"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "small_sharks": {
+   "name": "small sharks",
+   "group": "other food",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["fleischer2026"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "snails": {
+   "name": "snails and whelks",
+   "group": "other food",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["aines2017", "crabtree1998_bonefish", "fwc_permit_status"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "sea_birds": {
+   "name": "birds",
+   "group": "other food",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["aines2017"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "sea_turtles": {
+   "name": "sea turtles",
+   "group": "other food",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["aines2017"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "weed_life": {
+   "name": "small life around floating weed (triggerfish, filefish, swimming crabs)",
+   "group": "drifting food",
+   "bait": null,
+   "where": "On and under floating sargassum weed.",
+   "basis": "paper",
+   "src": ["manooch1984", "rudershausen2010"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "small_mahi": {
+   "name": "small mahi",
+   "group": "other food",
+   "bait": null,
+   "where": "Open blue water, with the bigger mahi.",
+   "basis": "paper",
+   "src": ["gcfi_wahoo2007", "rudershausen2010", "lovell2024"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "needlefish": {
+   "name": "needlefish",
+   "group": "other food",
+   "bait": null,
+   "where": "At the surface, off southeast Florida.",
+   "basis": "paper",
+   "src": ["suca_llopiz"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "deep_fish": {
+   "name": "deep-water fish (lanternfish, pomfret, bristlemouths)",
+   "group": "other food",
+   "bait": null,
+   "where": "Deep, dark water by day. Many rise at night.",
+   "basis": "paper",
+   "src": ["vaske2012", "williams2024"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "dwarf_herring": {
+   "name": "dwarf herring",
+   "group": "other food",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["garcia2014"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "sand_dollars": {
+   "name": "sand dollars and sea cucumbers",
+   "group": "sand and mud bottom",
+   "bait": null,
+   "where": "Sandy bottom off Georgia beaches (Sapelo Island).",
+   "basis": "paper",
+   "src": ["overstreet_heard1978", "reddrum_profile1984"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "toadfish": {
+   "name": "gulf toadfish",
+   "group": "sand fish",
+   "bait": null,
+   "where": "Bonefish stomachs from the Florida Keys and Florida Bay.",
+   "basis": "paper",
+   "src": ["crabtree1998_bonefish"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
+  },
+  "bluefish": {
+   "name": "bluefish",
+   "group": "other food",
+   "bait": null,
+   "where": "Not known.",
+   "basis": "paper",
+   "src": ["wood2009"],
+   "note": "In stomachs. Nobody we found has counted it by month here, so its months are left blank."
   }
  },
  "fish": {
   "red_snapper": {
    "eats": [
-    {
-     "prey": "bottom_fish",
-     "amount": "main",
-     "ft": [0, 200]
-    },
-    {
-     "prey": "bottom_fish",
-     "amount": "little",
-     "ft": [200, 600]
-    },
-    {
-     "prey": "rock_shrimp",
-     "amount": "some",
-     "ft": [0, 150]
-    },
-    {
-     "prey": "rock_shrimp",
-     "amount": "main",
-     "ft": [150, 600]
-    },
+    { "prey": "bottom_fish", "amount": "main", "ft": [0, 200] },
+    { "prey": "bottom_fish", "amount": "little", "ft": [200, 600] },
+    { "prey": "rock_shrimp", "amount": "some", "ft": [0, 150] },
+    { "prey": "rock_shrimp", "amount": "main", "ft": [150, 600] },
     { "prey": "crabs", "amount": "main" },
     { "prey": "shrimp", "amount": "some" },
     { "prey": "mantis_shrimp", "amount": "some" },
@@ -839,39 +1189,50 @@
   "king_mackerel": {
    "eats": [
     { "prey": "spanish_sardine", "amount": "main" },
-    { "prey": "thread_herring", "amount": "main" },
     { "prey": "round_scad", "amount": "main" },
-    { "prey": "ballyhoo", "amount": "some" },
-    { "prey": "menhaden", "amount": "some" },
-    { "prey": "mullet", "amount": "little" },
+    { "prey": "ballyhoo", "amount": "main" },
+    { "prey": "small_jacks", "amount": "main" },
+    { "prey": "sardine_herring_mix", "amount": "some" },
+    { "prey": "anchovies", "amount": "some" },
     { "prey": "squid", "amount": "some" },
-    { "prey": "flyingfish", "amount": "little" }
+    { "prey": "flyingfish", "amount": "little" },
+    { "prey": "shrimp", "amount": "little" }
    ],
-   "diet_basis": "Southeast US and Gulf stomachs",
-   "diet": "Schooling bait. Sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle, menhaden farther north.",
+   "diet_basis": "Florida stomachs with food: 2,784 from the northwest, 518 from the south and 210 from the east-central coast (1977-1981), plus 114 from southeast Florida (2010-2013)",
+   "diet": "Schooling bait, and it differs by coast. Spanish sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle. Newer southeast Florida fish held mostly small jacks and scads.",
    "moves": "follows",
-   "follows_food": "Travels. It follows water temperature and bait along the coast, so bait schools are a real clue. Not tested with catches yet.",
-   "finds_its_rock": "Not a home-reef fish. Look for bait over reefs, wrecks and off inlets.",
-   "src": ["saloman1983"]
+   "follows_food": "Travels along the coast, and some may stay off east Florida all year. In 19 west-central Florida tournaments, anglers caught clearly better where they saw bait than where they saw none.",
+   "finds_its_rock": "Not a home-reef fish. Look for bait. Off west-central Florida, middling-clear water was also best.",
+   "src": ["saloman1983", "moore2014", "wall2006", "schaefer1994"],
+   "src_for": {"diet": ["saloman1983", "moore2014"], "follows_food": ["saloman1983", "wall2006"], "finds_its_rock": ["wall2006"]}
   },
   "wahoo": {
    "eats": [
     { "prey": "bullet_tuna", "amount": "main" },
-    { "prey": "blue_runner", "amount": "some" }, { "prey": "round_scad", "amount": "some" },
+    { "prey": "blue_runner", "amount": "main" },
+    { "prey": "squid", "amount": "some" },
     { "prey": "flyingfish", "amount": "some" },
-    { "prey": "squid", "amount": "some" }
+    { "prey": "small_mahi", "amount": "some" },
+    { "prey": "ballyhoo", "amount": "little" },
+    { "prey": "weed_life", "amount": "little" },
+    { "prey": "round_scad", "amount": "little" }
    ],
-   "diet_basis": "North Carolina stomachs (239 fish) and northern Gulf stomachs (127 fish)",
-   "diet": "Fish are 93% of the diet. Small tunas come first in every season; flyingfish and squid matter more in summer. In the northern Gulf, blue runner led (31% by weight), then flyingfish, squid and small mahi.",
-   "moves": "follows",
-   "follows_food": "Travels along the shelf edge. Whether it follows bait or temperature has not been tested here yet.",
-   "finds_its_rock": "Not a home-reef fish. Ledges and drop-offs with small tuna.",
-   "src": ["poland2014", "gcfi_wahoo2007"]
+   "diet_basis": "Southeast Florida stomachs (20 with food), offshore of the southeast US (28 fish), the Carolinas (239 fish, 60% with food; 80 more with food from a June tournament) and the northern Gulf (127)",
+   "diet": "Nearly all fish. Small tunas lead off the Carolinas. In the northern Gulf it was blue runners, then small tunas and mahi. Off southeast Florida there were only 20 stomachs and most of the fish could not be named; squid was the most common food that could.",
+   "moves": "moves",
+   "follows_food": "Probably travels, but little is known about where. Off the Carolinas small tunas were its top food in every season. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. Gulf fish were caught mostly at oil platforms and along current edges.",
+   "feeds": "Gulf researchers think it feeds in the evening or early morning, and by day too. That is their reading of the stomachs, not a test.",
+   "src": ["poland2014", "rudershausen2010", "gcfi_wahoo2007", "moore2014", "hildebrand2022", "oxenford2003"],
+   "src_for": {"diet": ["poland2014", "rudershausen2010", "gcfi_wahoo2007", "moore2014"], "follows_food": ["poland2014"], "finds_its_rock": ["gcfi_wahoo2007"]}
   },
   "sailfish": {
    "eats": [
-    { "prey": "bullet_tuna", "amount": "main" }, { "prey": "flyingfish", "amount": "main" },
-    { "prey": "blue_runner", "amount": "some" }, { "prey": "ballyhoo", "amount": "some" }, { "prey": "thread_herring", "amount": "some" },
+    { "prey": "bullet_tuna", "amount": "main" },
+    { "prey": "flyingfish", "amount": "main" },
+    { "prey": "blue_runner", "amount": "some" },
+    { "prey": "ballyhoo", "amount": "some" },
+    { "prey": "thread_herring", "amount": "some" },
     { "prey": "squid", "amount": "some" }
    ],
    "diet_basis": "southeast Florida stomachs (778 fish)",
@@ -906,13 +1267,1143 @@
    "src": ["iccatwhm2013"]
   },
   "swordfish": {
-   "eats": [{ "prey": "squid", "amount": "main" }],
+   "eats": [
+    { "prey": "squid", "amount": "main" }
+   ],
    "diet_basis": "Straits of Florida stomachs (131 fish, 2007-2008)",
    "diet": "Squid and their kin are 72% of the food by weight, shortfin squid first. Then chub mackerel, pomfret and royal red shrimp. They eat what is around.",
    "moves": "follows",
    "follows_food": "Goes deep by day and up at night, as squid do. Tagged fish off southeast Florida ended up anywhere from 2 to over 1,000 miles away.",
    "finds_its_rock": "Not a home-reef fish. Captains find them near humps, holes and walls on the slope.",
    "src": ["heemsoth2009", "lerner2013"]
+  },
+  "red_drum": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "menhaden", "amount": "some" },
+    { "prey": "pinfish", "amount": "some" },
+    { "prey": "anchovies", "amount": "some", "bait": null },
+    { "prey": "worms", "amount": "some" },
+    { "prey": "sand_dollars", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "little" }
+   ],
+   "diet_basis": "104 fish with food from Mississippi Sound (7.5 to 31 inches without the tail), 16 big ones from Georgia beaches, and young fish (age 0 and 1) from a North Carolina river. None from Florida.",
+   "diet": "Mostly crabs and shrimp, plus small fish like menhaden and pinfish. Many big ones caught off Georgia beaches had also eaten sea cucumbers and sand dollars.",
+   "moves": "stays",
+   "follows_food": "In a North Carolina creek, tagged two-year-old fish were found more where there was more food. In the Indian River Lagoon, tagged adults kept to home areas from winter to early summer and moved more in the fall spawning months.",
+   "finds_its_rock": "Seagrass, oyster reef and the edges where one bottom meets another (Texas tracking).",
+   "feeds": "Hardest just after dark (North Carolina).",
+   "src": ["overstreet_heard1978", "facendola2010", "reddrum_profile1984", "reyier2010", "moulton2016", "facendola2012", "bacheler2008"],
+   "src_for": {"diet": ["overstreet_heard1978", "facendola2010", "reddrum_profile1984"], "follows_food": ["bacheler2008", "reyier2010"], "finds_its_rock": ["moulton2016"]}
+  },
+  "spotted_seatrout": {
+   "eats": [
+    { "prey": "anchovies", "amount": "main", "bait": null },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "pinfish", "amount": "main" },
+    { "prey": "menhaden", "amount": "some" },
+    { "prey": "crabs", "amount": "some", "bait": null },
+    { "prey": "grass_shrimp", "amount": "little" },
+    { "prey": "small_drums", "amount": "little" },
+    { "prey": "mullet", "amount": "little" },
+    { "prey": "worms", "amount": "little" }
+   ],
+   "diet_basis": "340 fish with food from Mississippi Sound (3 to 21 inches without the tail), and adults from Louisiana. A 1950 Cedar Key, Florida study is quoted in the Mississippi paper, with no percentages.",
+   "diet": "Small fish and shrimp. At Cedar Key, Florida, bigger trout ate mostly fish, above all pinfish, and smaller trout ate mostly shrimp. In Mississippi, anchovies and menhaden were the fish named most.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Seagrass (Tampa Bay and Texas tracking). In Louisiana, trout over about 16 inches kept close to reefs.",
+   "src": ["overstreet_heard1982", "macrae2024", "overstreet1983", "moulton2016", "la_trout_habitat", "boucek2017"],
+   "src_for": {"diet": ["overstreet_heard1982", "macrae2024"], "finds_its_rock": ["moulton2016", "la_trout_habitat", "boucek2017"]}
+  },
+  "southern_flounder": {
+   "eats": [
+    { "prey": "anchovies", "amount": "main", "bait": null },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "mullet", "amount": "some" },
+    { "prey": "menhaden", "amount": "some" },
+    { "prey": "small_drums", "amount": "some" },
+    { "prey": "tiny_crustaceans", "amount": "little" },
+    { "prey": "grass_shrimp", "amount": "little" },
+    { "prey": "crabs", "amount": "little" },
+    { "prey": "mantis_shrimp", "amount": "little" },
+    { "prey": "squid", "amount": "little" },
+    { "prey": "pinfish", "amount": "little" }
+   ],
+   "diet_basis": "97 fish with food (of 212) from Mississippi Sound, 5 to 16 inches without the tail and mostly small. Texas and Louisiana studies of fish over 6 inches are quoted in reviews. None from Florida.",
+   "diet": "Mostly small fish, such as anchovies, mullet, menhaden and croaker, then shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Soft bottom: mud, clay or silt.",
+   "src": ["overstreet_heard1982", "flounder_profile1986", "craig2015", "steffen2023"],
+   "src_for": {"diet": ["overstreet_heard1982", "flounder_profile1986"]}
+  },
+  "sheepshead": {
+   "eats": [
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "sea_squirts", "amount": "main" },
+    { "prey": "tiny_crustaceans", "amount": "main" },
+    { "prey": "worms", "amount": "some" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "seagrass_algae", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "little" }
+   ],
+   "diet_basis": "31 fish with food from live bottom off South Carolina, Georgia and Jacksonville (52-121 ft), 125 from Mississippi Sound, and 38 adults from Texas jetties, piers and rigs.",
+   "diet": "It grazes what grows on hard things: barnacles, mussels, clams and sea squirts, plus the small crabs and worms living there.",
+   "moves": "moves",
+   "follows_food": "Half of tagged adults in Mississippi stayed in their home bay all year. The other half left in the spawning months. Diets differed between two Texas ports, perhaps because the food on hand differed.",
+   "finds_its_rock": "Oyster bars, seawalls and tidal creeks inshore. Live bottom, rigs and other hard things covered in growth offshore.",
+   "feeds": "More as the tide gets moving, less near slack (cameras on Gulf rigs).",
+   "src": ["sedberry1987", "overstreet_heard1982", "reeves2019", "gutierrez2023", "sheep_ms_tags", "reeves2018", "fwc_sheepshead"],
+   "src_for": {"diet": ["sedberry1987", "overstreet_heard1982", "reeves2019", "gutierrez2023"], "follows_food": ["gutierrez2023"], "finds_its_rock": ["sedberry1987", "reeves2018", "fwc_sheepshead"]}
+  },
+  "black_drum": {
+   "eats": [
+    { "prey": "small_clams", "amount": "main" },
+    { "prey": "worms", "amount": "main" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "hard_growth", "amount": "some", "bait": null }
+   ],
+   "diet_basis": "264 stomachs from Baffin Bay, Texas, a very salty bay, and 15 from Mississippi Sound. No grown fish from Florida.",
+   "diet": "Small clams and worms dug from the bottom, plus crabs and shrimp.",
+   "moves": "stays",
+   "follows_food": "They depend on clam beds. In a Texas bay, very salty water cut how far they roamed and could keep them from good feeding bottom.",
+   "finds_its_rock": "Oyster beds, docks and bridge pilings.",
+   "src": ["rubio_thesis", "rubio2018", "overstreet_heard1982", "fwcp_black_drum", "sabine_drums", "ajemian2018"],
+   "src_for": {"diet": ["rubio_thesis", "rubio2018", "overstreet_heard1982", "fwcp_black_drum"], "follows_food": ["ajemian2018"], "finds_its_rock": ["fwcp_black_drum"]}
+  },
+  "common_snook": {
+   "eats": [
+    { "prey": "pinfish", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "anchovies", "amount": "some" },
+    { "prey": "small_drums", "amount": "some" },
+    { "prey": "mullet", "amount": "some" },
+    { "prey": "tomtate", "amount": "some" },
+    { "prey": "bottom_fish", "amount": "some" },
+    { "prey": "mojarras", "amount": "little" },
+    { "prey": "scaled_sardine", "amount": "little" },
+    { "prey": "menhaden", "amount": "little" },
+    { "prey": "crabs", "amount": "little" },
+    { "prey": "killifish", "amount": "little" },
+    { "prey": "grass_shrimp", "amount": "little" }
+   ],
+   "diet_basis": "432 fish with food (of 694) from Charlotte Harbor, Florida, 12 to 35 inches without the tail.",
+   "diet": "Mostly fish, with pinfish first, plus pink shrimp. Pinfish matter most in summer and shrimp in winter.",
+   "moves": "moves",
+   "follows_food": "In the Everglades, falling water in the dry season packs them together where food is easy to catch. Adults also travel to inlets to spawn and often return to the same one.",
+   "finds_its_rock": "Mangrove and seagrass shorelines. In southeast Florida some live offshore, far more often on artificial reefs than natural ones.",
+   "src": ["blewett2006", "young2016", "rehage2022", "snook_shorelines", "ault2021"],
+   "src_for": {"diet": ["blewett2006"], "follows_food": ["rehage2022"], "finds_its_rock": ["snook_shorelines", "ault2021"]}
+  },
+  "weakfish": {
+   "eats": [
+    { "prey": "anchovies", "amount": "main", "bait": null },
+    { "prey": "tiny_crustaceans", "amount": "main" },
+    { "prey": "small_drums", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "8,161 fish from Chesapeake Bay, East Coast shelf survey fish from 2007 to 2019 (abstract only, mixed sizes), and a South Carolina agency table with no count, size or place. None from Florida.",
+   "diet": "Anchovies first, then other small fish, shrimp and tiny shrimp. It even eats young weakfish.",
+   "moves": "moves",
+   "follows_food": "They come into bays to feed and spawn, and leave for the ocean in fall.",
+   "finds_its_rock": "The surf, inlets, bays and channels in warm months. Offshore and south in cold months.",
+   "src": ["reyesdelgado2024", "scdnr_weakfish_diet", "chesmmap2025", "fwc_weakfish", "krause2020", "turnure2014", "stehlik2017"],
+   "src_for": {"diet": ["reyesdelgado2024", "scdnr_weakfish_diet", "chesmmap2025", "fwc_weakfish"], "follows_food": ["turnure2014"], "finds_its_rock": ["stehlik2017"]}
+  },
+  "sand_seatrout": {
+   "eats": [
+    { "prey": "anchovies", "amount": "main", "bait": null },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "menhaden", "amount": "some" },
+    { "prey": "tiny_crustaceans", "amount": "some" }
+   ],
+   "diet_basis": "74 fish with food (of 108) from Mississippi Sound, 2 to 13 inches without the tail. A large Apalachicola Bay, Florida study (1,545 fish, 79% used) is quoted in the Mississippi paper.",
+   "diet": "Small fish, mostly anchovies, and shrimp. Smaller ones in Apalachicola Bay also ate tiny shrimp called mysids.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Deep mud bottom with no seagrass (Tampa Bay and Charlotte Harbor).",
+   "src": ["overstreet_heard1982", "benefield1969", "knapp2008"],
+   "src_for": {"diet": ["overstreet_heard1982"], "finds_its_rock": ["knapp2008"]}
+  },
+  "silver_perch": {
+   "eats": [
+    { "prey": "grass_shrimp", "amount": "main" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "tiny_crustaceans", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "other_fish", "amount": "little" }
+   ],
+   "diet_basis": "Grass bed fish from Apalachee Bay, Florida (760 in the largest size group), and a South Carolina tidal creek study as summed up by SC DNR.",
+   "diet": "Shrimp, above all grass shrimp, with small crabs, tiny side-swimmers and a few small fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Narrow tidal creeks more than wide creeks or open bays (South Carolina trawls).",
+   "feeds": "Mainly at night, and it seemed linked to high tide (South Carolina creek).",
+   "src": ["scdnr_silverperch", "livingston1982"],
+   "src_for": {"diet": ["scdnr_silverperch", "livingston1982"], "finds_its_rock": ["scdnr_silverperch"]}
+  },
+  "florida_pompano": {
+   "eats": [
+    { "prey": "small_clams", "amount": "main" },
+    { "prey": "hard_growth", "amount": "some" },
+    { "prey": "sand_fleas", "amount": "some" },
+    { "prey": "shrimp", "amount": "little" },
+    { "prey": "crabs", "amount": "little" },
+    { "prey": "worms", "amount": "little" }
+   ],
+   "diet_basis": "54 adults with food (of 176) from the Indian River, Florida, 8 to 11 inches without the tail. Also 51 tiny fish from the Brevard surf and 19 adults from Tampa Bay.",
+   "diet": "Small clams above all in the Indian River. Tiny young ones in the surf ate sand fleas and coquinas, and FWC says the fish eats sand fleas especially.",
+   "moves": "moves",
+   "follows_food": "It seems to eat whatever shellfish is easiest to get, not the richest food.",
+   "finds_its_rock": "Sandy beaches, oyster bars and seagrass, often in cloudy water.",
+   "feeds": "Mostly by day (young fish in the Mississippi surf).",
+   "src": ["armitage1980", "gilbert1986", "fwcp_florida_pompano", "modde1983"],
+   "src_for": {"diet": ["armitage1980", "gilbert1986", "fwcp_florida_pompano", "modde1983"], "follows_food": ["armitage1980"], "finds_its_rock": ["fwcp_florida_pompano"]}
+  },
+  "southern_kingfish": {
+   "eats": [
+    { "prey": "worms", "amount": "main" },
+    { "prey": "tiny_crustaceans", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "small_clams", "amount": "some" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "sand_fleas", "amount": "some" },
+    { "prey": "other_fish", "amount": "little" }
+   ],
+   "diet_basis": "No Florida stomachs found. Chesapeake Bay stomachs (2,860 kingfish of all three kinds pooled), young fish in the Mississippi surf, and 233 fish from Brazil.",
+   "diet": "Bottom food: worms, tiny crustaceans, shrimp, small clams and crabs. Only a little fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Rough, sandy surf. Waves over sandbars are thought to dig up small crabs for it. Also muddy sand in shallow coastal water and salty bays.",
+   "src": ["chesmmap2025", "mcmichael1987", "rondineli2007", "fwcp_southern_kingfish"],
+   "src_for": {"diet": ["chesmmap2025", "mcmichael1987"], "finds_its_rock": ["fwcp_southern_kingfish"]}
+  },
+  "gulf_kingfish": {
+   "eats": [
+    { "prey": "small_clams", "amount": "main" },
+    { "prey": "sand_fleas", "amount": "main" },
+    { "prey": "worms", "amount": "main" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "other_fish", "amount": "little" }
+   ],
+   "diet_basis": "No Florida stomachs found. Fish in the Mississippi surf (spring) and 88 young fish (under about 4.5 inches) from Rio de Janeiro. No grown fish.",
+   "diet": "Coquina clams, sand fleas and worms dug out of the surf sand. Bigger ones add crabs and some fish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "The open surf. Waves over sandbars are thought to dig up small crabs for it.",
+   "feeds": "Young ones feed partly at night. In the Mississippi surf there were more of them around dusk and dawn.",
+   "src": ["modde1983", "mcmichael1987", "prestrelo2010", "fwcp_gulf_kingfish"],
+   "src_for": {"diet": ["modde1983", "mcmichael1987", "prestrelo2010"], "finds_its_rock": ["fwcp_gulf_kingfish"]}
+  },
+  "northern_kingfish": {
+   "eats": [
+    { "prey": "tiny_crustaceans", "amount": "main" },
+    { "prey": "worms", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "small_clams", "amount": "some" },
+    { "prey": "other_fish", "amount": "little" }
+   ],
+   "diet_basis": "No Florida stomachs found. Chesapeake Bay stomachs (2,860 kingfish of all three kinds pooled) and young fish in the Mississippi surf. FWC lists the same foods.",
+   "diet": "Worms, tiny crustaceans, shrimp and small crabs off the bottom, with a little fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Shallow coastal water over sand or near hard bottom, mostly surf and estuaries.",
+   "src": ["chesmmap2025", "fwc_nkingfish", "mcmichael1987"],
+   "src_for": {"diet": ["chesmmap2025", "fwc_nkingfish", "mcmichael1987"], "finds_its_rock": ["fwc_nkingfish"]}
+  },
+  "atlantic_croaker": {
+   "eats": [
+    { "prey": "worms", "amount": "main" },
+    { "prey": "other_fish", "amount": "some" },
+    { "prey": "tiny_crustaceans", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "crabs", "amount": "some" }
+   ],
+   "diet_basis": "2,520 stomachs near Pensacola, 5,629 fish in Chesapeake Bay, and young fish in Texas.",
+   "diet": "Worms first, then small fish, shrimp and crabs picked off the bottom.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Estuaries when young. Fish of 2 to 3 years use bays and estuaries spring to fall and deep offshore water in winter.",
+   "src": ["hansen1970", "chesmmap2025", "akin2015", "fwcp_atlantic_croaker"],
+   "src_for": {"diet": ["hansen1970", "chesmmap2025", "akin2015"], "finds_its_rock": ["fwcp_atlantic_croaker"]}
+  },
+  "spot": {
+   "eats": [
+    { "prey": "worms", "amount": "main" },
+    { "prey": "tiny_crustaceans", "amount": "main" },
+    { "prey": "mud_algae", "amount": "some" },
+    { "prey": "hard_growth", "amount": "little" }
+   ],
+   "diet_basis": "4,559 fish in Chesapeake Bay, plus young fish in Texas and in Apalachee Bay, Florida. Much of the food in the Chesapeake fish could not be identified.",
+   "diet": "It gulps mud and sand and sorts out worms and tiny animals.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Muddy or sand-mud bottom in estuaries, tidal creeks and shallow coastal water. Grown fish also use oyster reefs and beaches.",
+   "feeds": "Grown fish gulp the bottom and sort out the food.",
+   "src": ["chesmmap2025", "scdnr_spot", "akin2015", "livingston1982"],
+   "src_for": {"diet": ["chesmmap2025", "scdnr_spot", "akin2015", "livingston1982"], "finds_its_rock": ["scdnr_spot"]}
+  },
+  "striped_mullet": {
+   "eats": [
+    { "prey": "mud_algae", "amount": "main", "bait": null },
+    { "prey": "seagrass_algae", "amount": "some", "bait": null },
+    { "prey": "plankton", "amount": "little", "bait": null }
+   ],
+   "diet_basis": "Florida study of when they feed (one river site, one estuary site) and a Florida Museum summary. The only counted stomachs are 1,086 fish from Nigeria.",
+   "diet": "It sucks up the top layer of mud for tiny algae and rotting plant bits. It is bait, not a fish to chase with bait.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Coastal water, estuaries and rivers. It feeds inshore, then leaves in fall to spawn in the ocean.",
+   "feeds": "By day, most around 11 am. Little or nothing at night.",
+   "src": ["flmnh_mullet", "ekpem2026", "collins1981", "myers2020", "bacheler2005"],
+   "src_for": {"diet": ["flmnh_mullet", "ekpem2026", "collins1981"], "finds_its_rock": ["flmnh_mullet", "myers2020"]}
+  },
+  "pinfish": {
+   "eats": [
+    { "prey": "seagrass_algae", "amount": "main" },
+    { "prey": "tiny_crustaceans", "amount": "some" },
+    { "prey": "worms", "amount": "some" }
+   ],
+   "diet_basis": "Florida stomachs: 3,577 near Pensacola and thousands more from grass beds in Apalachee Bay.",
+   "diet": "Plants, tiny crustaceans and worms. Once past about 5 inches it eats mostly seagrass.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Shallow water. Off Tampa Bay most were in less than about 56 ft, with fewer the deeper you go.",
+   "src": ["hansen1970", "livingston1982", "nelson2002"],
+   "src_for": {"diet": ["hansen1970", "livingston1982"], "finds_its_rock": ["nelson2002"]}
+  },
+  "pigfish": {
+   "eats": [
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "worms", "amount": "main" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "tiny_crustaceans", "amount": "some" },
+    { "prey": "other_fish", "amount": "little" },
+    { "prey": "soft_growth", "amount": "little" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "137 young fish with food on Alabama artificial reefs, and grass bed fish from Apalachee Bay, Florida (only 15 in the largest size group).",
+   "diet": "Shrimp and worms, plus crabs and other small crustaceans picked off the bottom.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Sand with plants, mud, or hard places such as reefs, jetties and platforms. Grown fish keep to saltier water.",
+   "src": ["howe2001", "livingston1982", "sutter1987"],
+   "src_for": {"diet": ["howe2001", "livingston1982"], "finds_its_rock": ["sutter1987"]}
+  },
+  "gafftopsail_catfish": {
+   "eats": [
+    { "prey": "other_fish", "amount": "main" },
+    { "prey": "menhaden", "amount": "some" },
+    { "prey": "small_drums", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "tiny_crustaceans", "amount": "some" }
+   ],
+   "diet_basis": "655 fish from the northern Gulf (279 with food) and 507 from Pine Island Sound, Florida (234 with food that could be named). Crabs come mainly from 430 fish in Mexico.",
+   "diet": "Mostly fish such as menhaden and small croaker once it is over a foot long, plus shrimp and crabs.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "src": ["osowski2023", "rudershausen2001", "mendoza2003", "walton2022"],
+   "src_for": {"diet": ["osowski2023", "rudershausen2001", "mendoza2003"]}
+  },
+  "hardhead_catfish": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "ghost_shrimp", "amount": "main" },
+    { "prey": "other_fish", "amount": "some" }
+   ],
+   "diet_basis": "693 fish from the northern Gulf, 194 with food.",
+   "diet": "Crabs and burrowing ghost shrimp off the bottom, with some fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "src": ["osowski2023", "walton2022"],
+   "src_for": {"diet": ["osowski2023"]}
+  },
+  "bonnethead": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "seagrass_algae", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "little" },
+    { "prey": "small_drums", "amount": "little" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "423 stomachs from Texas to South Carolina, 144 of them from Florida, plus 510 from the Panhandle, Anclote Key and Florida Bay (NOAA).",
+   "diet": "Blue crabs above all. In grass beds it also swallows a lot of seagrass. Off the Carolinas it adds shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "src": ["branham2022", "ryburn2026", "bethea_inport", "keller2024"],
+   "src_for": {"diet": ["branham2022", "ryburn2026", "bethea_inport"]}
+  },
+  "spottail_pinfish": {
+   "eats": [
+    { "prey": "seagrass_algae", "amount": "main" },
+    { "prey": "soft_growth", "amount": "main" },
+    { "prey": "tiny_crustaceans", "amount": "some" }
+   ],
+   "diet_basis": "About 1,300 fish from grass beds in Apalachee Bay, Florida, mostly small ones. 95 were in the largest size group.",
+   "diet": "Plants and soft growth such as hydroids, more so as it gets bigger. Small ones eat tiny crustaceans.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Coastal water with plants on the bottom.",
+   "src": ["livingston1982", "fwc_spottail"],
+   "src_for": {"diet": ["livingston1982"], "finds_its_rock": ["fwc_spottail"]}
+  },
+  "sand_perch": {
+   "eats": [
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "tiny_crustaceans", "amount": "some" }
+   ],
+   "diet_basis": "Weak. A Florida Museum summary, backed by a Brazil diet study that says mostly crustaceans. No counts from Florida.",
+   "diet": "Shrimp, crabs and other small crustaceans on the bottom.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "A home hole or crevice that it digs or finds, and keeps coming back to.",
+   "feeds": "By day and at dusk and dawn. It lies still at night (Brazil).",
+   "src": ["flmnh_sandperch", "gibran2007"],
+   "src_for": {"diet": ["flmnh_sandperch"], "finds_its_rock": ["flmnh_sandperch"]}
+  },
+  "atlantic_spadefish": {
+   "eats": [
+    { "prey": "soft_growth", "amount": "main" },
+    { "prey": "worms", "amount": "some" },
+    { "prey": "jellyfish", "amount": "some" }
+   ],
+   "diet_basis": "South Carolina stomachs, 1985 to 1987. The abstract does not give the count.",
+   "diet": "Soft growth picked off reefs and wrecks, such as hydroids and anemones, plus worms. It takes jellyfish readily.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Rocky or live bottom, wrecks, artificial reefs and piers.",
+   "feeds": "By day, at any depth from the bottom up, and right on the structure.",
+   "src": ["hayse1990", "scdnr_spade"],
+   "src_for": {"diet": ["hayse1990", "scdnr_spade"], "finds_its_rock": ["scdnr_spade"]}
+  },
+  "blue_runner": {
+   "eats": [
+    { "prey": "plankton", "amount": "main" },
+    { "prey": "other_fish", "amount": "some" },
+    { "prey": "shrimp", "amount": "little" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "Fish around oil platforms in the northern Gulf, summer only. No Atlantic or Florida reef stomachs found.",
+   "diet": "In summer it eats a lot of drifting crab and shrimp larvae and baby fish. FWC also lists fish, shrimp and squid.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Structure. In August, about half the tagged fish kept to one Gulf platform for a week or more.",
+   "feeds": "Day and night around Gulf platforms in summer. Bigger food such as fish at night, tiny crustaceans by day.",
+   "src": ["keenan2002", "fwcp_blue_runner", "brown2010"],
+   "src_for": {"diet": ["keenan2002", "fwcp_blue_runner"], "finds_its_rock": ["brown2010"]}
+  },
+  "bar_jack": {
+   "eats": [
+    { "prey": "small_reef_fish", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "tomtate", "amount": "little" },
+    { "prey": "bottom_fish", "amount": "little" }
+   ],
+   "diet_basis": "Cuban stomachs: 985 fish of 4 to 18 inches in the Gulf of Batabano, and a second study off Havana. No Florida stomachs found.",
+   "diet": "Mostly small reef fish such as young parrotfish, wrasses and damselfish. The Florida Museum adds shrimp.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Clear, shallow water over coral reefs, usually in schools.",
+   "feeds": "By sight, by day. It is quiet at night.",
+   "src": ["hernandez2008", "fao_cuba", "flmnh_barjack"],
+   "src_for": {"diet": ["hernandez2008", "fao_cuba", "flmnh_barjack"], "finds_its_rock": ["flmnh_barjack"]}
+  },
+  "horse_eye_jack": {
+   "eats": [
+    { "prey": "other_fish", "amount": "main" },
+    { "prey": "anchovies", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "Brazil only: young fish in three estuaries, and fish taken with sardines offshore (sizes not stated). None from Florida.",
+   "diet": "Mostly small fish such as anchovies and herring types, plus shrimp.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Schools near offshore reefs.",
+   "src": ["gonzalez2021", "santarosa2024", "fwc_horseeye", "novak2020"],
+   "src_for": {"diet": ["gonzalez2021", "santarosa2024", "fwc_horseeye"], "finds_its_rock": ["fwc_horseeye"]}
+  },
+  "cobia": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "sea_catfish", "amount": "some" },
+    { "prey": "bottom_fish", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "little" },
+    { "prey": "squid", "amount": "little" },
+    { "prey": "round_scad", "amount": "little" },
+    { "prey": "pinfish", "amount": "little" }
+   ],
+   "diet_basis": "287 stomachs with food that could be named (403 checked), hook and line, April-October 1987-90, mostly Mississippi, plus Alabama and northwest Florida",
+   "diet": "Crabs first: swimming crabs were in about 7 of 10 stomachs. Bigger cobia eat more fish, mostly catfish and eels.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Mostly on or near the bottom. Off Texas, tagged fish were near the surface a lot in summer and less toward winter.",
+   "src": ["meyer1996", "perkinson2019", "streich2026"],
+   "src_for": {"diet": ["meyer1996"]}
+  },
+  "spanish_mackerel": {
+   "eats": [
+    { "prey": "spanish_sardine", "amount": "main" },
+    { "prey": "anchovies", "amount": "main" },
+    { "prey": "round_scad", "amount": "some" },
+    { "prey": "thread_herring", "amount": "some" },
+    { "prey": "squid", "amount": "little" },
+    { "prey": "shrimp", "amount": "little" },
+    { "prey": "menhaden", "amount": "little" }
+   ],
+   "diet_basis": "312 stomachs with food from east-central Florida (1,067 checked) and 850 from northwest Florida (2,779 checked), 1977-81. Amounts follow the east-central Florida table",
+   "diet": "Small schooling fish: sardines and anchovies most, then scads. Small ones eat mainly anchovies.",
+   "moves": "moves",
+   "follows_food": "They winter on feeding grounds off south Florida and spend summer farther north, where they spawn and feed.",
+   "finds_its_rock": "Close to the beach and in the outer parts of bays, usually nearer shore than kingfish.",
+   "src": ["saloman1983spm", "godcharles1986"],
+   "src_for": {"diet": ["saloman1983spm"], "follows_food": ["godcharles1986"], "finds_its_rock": ["godcharles1986"]}
+  },
+  "bluefish": {
+   "eats": [
+    { "prey": "small_drums", "amount": "main" },
+    { "prey": "sardine_herring_mix", "amount": "main" },
+    { "prey": "small_jacks", "amount": "some" },
+    { "prey": "mullet", "amount": "some" },
+    { "prey": "pinfish", "amount": "some" },
+    { "prey": "anchovies", "amount": "little" },
+    { "prey": "squid", "amount": "little" },
+    { "prey": "shrimp", "amount": "little" }
+   ],
+   "diet_basis": "1,547 stomachs with food (4,841 checked, 68% empty), Carolinas to Louisiana, 1977-80; 260 with food from southeast Florida. About two thirds were fish under 16 inches",
+   "diet": "Croaker-type fish and herrings, then jacks and mullet. In southeast Florida in spring, mullet was over half of the food. Young ones wintering off northern Florida eat mainly striped anchovy.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Fish over about 18 inches spend winter offshore. In a Virginia river, more were at an oyster reef than away from it.",
+   "src": ["saloman1984blue", "stormer2018", "shepherd2006", "harding2001"],
+   "src_for": {"diet": ["saloman1984blue", "stormer2018"], "finds_its_rock": ["shepherd2006", "harding2001"]}
+  },
+  "little_tunny": {
+   "eats": [
+    { "prey": "sardine_herring_mix", "amount": "main" },
+    { "prey": "anchovies", "amount": "main" },
+    { "prey": "small_jacks", "amount": "main" },
+    { "prey": "round_scad", "amount": "some" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "little" },
+    { "prey": "shrimp", "amount": "little" },
+    { "prey": "bottom_fish", "amount": "little" },
+    { "prey": "ballyhoo", "amount": "little" }
+   ],
+   "diet_basis": "Southeast Florida stomachs (35 with food of 54, 2010-13), plus 1,212 with food (2,134 checked) from the southeast US and Gulf, 1980-81. The big study gives the order in its abstract, not the numbers",
+   "diet": "Off southeast Florida: sardines and herrings, then small jacks and scads, with some squid. Across the whole southeast, anchovies are near the top too.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Coastal water with fast current, near shoals.",
+   "feeds": "By day, in a study off Colombia.",
+   "src": ["manooch1985", "moore2014", "iccat_lta"],
+   "src_for": {"diet": ["manooch1985", "moore2014"], "finds_its_rock": ["iccat_lta"]}
+  },
+  "crevalle_jack": {
+   "eats": [
+    { "prey": "scaled_sardine", "amount": "main" },
+    { "prey": "menhaden", "amount": "main" },
+    { "prey": "pinfish", "amount": "main" },
+    { "prey": "small_jacks", "amount": "some" },
+    { "prey": "spanish_sardine", "amount": "some" },
+    { "prey": "anchovies", "amount": "some" },
+    { "prey": "ballyhoo", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "mullet", "amount": "little" }
+   ],
+   "diet_basis": "2,193 stomachs with food (3,643 checked, 40% empty), 1980-81: 199 from east-central, 103 from south and 1,715 from northwest Florida. Most east-central fish were under 16 inches; big jacks came from the Panhandle",
+   "diet": "Fish first, and it changes by area. East coast: pogies made up the most by volume, but pilchards and anchovies were in far more stomachs. South Florida: pinfish, ballyhoo-type fish and Spanish sardines. Panhandle: pogies, small jacks and pinfish. Some shrimp and crabs.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Hunts by day.",
+   "src": ["saloman1984crev", "flmnh_crevalle", "gervasi2025"],
+   "src_for": {"diet": ["saloman1984crev"], "moves": ["gervasi2025"]}
+  },
+  "tripletail": {
+   "eats": [
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "menhaden", "amount": "main" },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "small_jacks", "amount": "some" }
+   ],
+   "diet_basis": "136 stomachs with food (178 checked), 7 to 31 inches, Mississippi, April-September 1995-97. No Florida stomach study found",
+   "diet": "Shrimp, crabs and small fish such as pogies and bumpers, in about equal shares. It eats what drifts by.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Things that float or stand up in open water: channel markers, wrecks, drifting debris and Sargassum.",
+   "feeds": "In a Georgia sound every tagged fish rode the tide, up on the flood and back on the ebb. They suck in prey, perhaps while drifting like debris.",
+   "src": ["franks2003", "streich2013"],
+   "src_for": {"diet": ["franks2003"], "finds_its_rock": ["franks2003"]}
+  },
+  "great_barracuda": {
+   "eats": [
+    { "prey": "puffers", "amount": "main" },
+    { "prey": "ballyhoo", "amount": "main" },
+    { "prey": "small_jacks", "amount": "main" },
+    { "prey": "sardine_herring_mix", "amount": "some" },
+    { "prey": "flyingfish", "amount": "some" },
+    { "prey": "small_reef_fish", "amount": "little" },
+    { "prey": "mullet", "amount": "little" },
+    { "prey": "octopus", "amount": "little" }
+   ],
+   "diet_basis": "Grown fish off Miami and Bimini (1966 study; the abstract gives the order, no stomach count), plus 39 adult stomachs with food off southeast Florida, only 14 with fish that could be named, and 58 in the West Indies",
+   "diet": "Almost all fish: puffers and their kin, ballyhoo-type fish and jacks most often. A newer, small sample also turned up herrings and flyingfish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Grown ones live by offshore reefs and structure.",
+   "src": ["williams1966", "hansen2015_thesis", "randall1967", "otoole2011"],
+   "src_for": {"diet": ["williams1966", "hansen2015_thesis", "randall1967"], "finds_its_rock": ["hansen2015_thesis"]}
+  },
+  "african_pompano": {
+   "eats": [
+    { "prey": "squid", "amount": "main" },
+    { "prey": "octopus", "amount": "main" },
+    { "prey": "bottom_fish", "amount": "little" },
+    { "prey": "hard_growth", "amount": "little" }
+   ],
+   "diet_basis": "26 stomachs with food, fish of about 28 inches and up, speared 30-60 miles off Georgia and South Carolina, May-October 2024",
+   "diet": "Squid most often, but octopus made up over half the weight. A few fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Tall structure offshore: wrecks, big drop-offs, reefs and towers.",
+   "src": ["moran2025"],
+   "src_for": {"diet": ["moran2025"], "finds_its_rock": ["moran2025"]}
+  },
+  "blacktip_shark": {
+   "eats": [
+    { "prey": "small_drums", "amount": "main" },
+    { "prey": "mullet", "amount": "some" },
+    { "prey": "sardine_herring_mix", "amount": "some" },
+    { "prey": "menhaden", "amount": "some" },
+    { "prey": "sea_catfish", "amount": "little" },
+    { "prey": "shrimp", "amount": "little" },
+    { "prey": "squid", "amount": "little" },
+    { "prey": "mantis_shrimp", "amount": "little" }
+   ],
+   "diet_basis": "90 stomachs from the northwest Gulf, plus Texas bays and young sharks in Apalachicola Bay. No stomach study of grown blacktips from east Florida was found",
+   "diet": "Nearly all fish: croakers most, then mullet and herrings such as pogies. Grown ones also take catfish.",
+   "moves": "moves",
+   "follows_food": "Their trip along the East Coast lines up in time and place with bait schools that gather to spawn. That is a match, not proof.",
+   "finds_its_rock": "Very close to the beach off southeast Florida in winter, in big numbers only when the water is under 77°F.",
+   "feeds": "They probably also take fish thrown back by shrimp boats (Gulf).",
+   "src": ["alewijnse2020", "bethea2004", "matich2020", "bowers2025", "kajiura2016"],
+   "src_for": {"diet": ["alewijnse2020", "bethea2004", "matich2020"], "follows_food": ["kajiura2016"], "finds_its_rock": ["kajiura2016"]}
+  },
+  "spinner_shark": {
+   "eats": [
+    { "prey": "sardine_herring_mix", "amount": "main" }
+   ],
+   "diet_basis": "Young sharks only, Apalachicola Bay. The abstract gives no stomach count. No study of grown spinner sharks was found",
+   "diet": "Young ones eat mainly herrings, the family of pogies and sardines. For grown ones there is only a museum summary: small schooling fish such as sardines, herrings and anchovies.",
+   "moves": "moves",
+   "follows_food": "It comes inshore in spring and summer to feed and have its pups.",
+   "finds_its_rock": null,
+   "feeds": "Swims fast up through a school of fish while spinning, snapping as they scatter, and often leaps clear of the water.",
+   "src": ["bethea2004", "flmnh_spinner_shark"],
+   "src_for": {"diet": ["bethea2004"], "follows_food": ["flmnh_spinner_shark"]}
+  },
+  "atlantic_sharpnose_shark": {
+   "eats": [
+    { "prey": "sardine_herring_mix", "amount": "main" },
+    { "prey": "small_drums", "amount": "some" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "bottom_fish", "amount": "little" },
+    { "prey": "mantis_shrimp", "amount": "little" },
+    { "prey": "worms", "amount": "little" },
+    { "prey": "hard_growth", "amount": "little" },
+    { "prey": "anchovies", "amount": "little" }
+   ],
+   "diet_basis": "300 stomachs with food (389 sharks) from east Florida, mostly 27-28.5 N, nearly all May-September 2001-05",
+   "diet": "Mostly fish: 7 of 10 stomachs held some, and herrings were the most common kind that could be named. Crabs, shrimp and squid come next. In the Panhandle, grown ones ate mostly croaker-type fish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Off Cape Canaveral they liked deeper water than the other small sharks tagged there, and did not stay long at any one spot.",
+   "src": ["ncei0164343", "bethea2006", "ahr2025", "reyier_small"],
+   "src_for": {"diet": ["ncei0164343", "bethea2006"], "finds_its_rock": ["reyier_small"]}
+  },
+  "bull_shark": {
+   "eats": [
+    { "prey": "rays", "amount": "main" },
+    { "prey": "sea_catfish", "amount": "main" },
+    { "prey": "mullet", "amount": "main" },
+    { "prey": "small_drums", "amount": "some" },
+    { "prey": "sardine_herring_mix", "amount": "some" }
+   ],
+   "diet_basis": "Young sharks only: Indian River Lagoon (stomach count not given in the abstract) and 171 stomachs with food from Texas bays. No stomach study of grown bull sharks was found",
+   "diet": "Young ones in the Indian River Lagoon ate mostly stingrays and catfish. In Texas bays it was mullet, croaker-type fish and catfish.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Shallow coast and bays, mostly in under about 65 ft.",
+   "src": ["snelson1984", "tinhan2021", "rider2021", "carlson2010"],
+   "src_for": {"diet": ["snelson1984", "tinhan2021"], "finds_its_rock": ["carlson2010"]}
+  },
+  "lemon_shark": {
+   "eats": [
+    { "prey": "octopus", "amount": "main" },
+    { "prey": "other_fish", "amount": "main" },
+    { "prey": "small_jacks", "amount": "some" },
+    { "prey": "small_sharks", "amount": "some" },
+    { "prey": "small_reef_fish", "amount": "little" },
+    { "prey": "tomtate", "amount": "little" },
+    { "prey": "rays", "amount": "little" }
+   ],
+   "diet_basis": "53 stomachs with food (67 checked), sharks about 6 to 9 ft, 50 from the Florida Gulf coast and 16 from the Florida Atlantic coast, 2011-18",
+   "diet": "Mostly fish of many kinds, with jacks, grunts and snappers among those named. Octopus was the single most common prey. Small sharks and skates too.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Reefs, mangroves, bays and river mouths, out to about 300 ft.",
+   "feeds": "On the bottom and up in the water about equally.",
+   "src": ["fleischer2026", "kessel2014", "flmnh_lemon_shark"],
+   "src_for": {"diet": ["fleischer2026"], "finds_its_rock": ["flmnh_lemon_shark"]}
+  },
+  "tiger_shark": {
+   "eats": [
+    { "prey": "other_fish", "amount": "main" },
+    { "prey": "snails", "amount": "some" },
+    { "prey": "sea_turtles", "amount": "little" },
+    { "prey": "sea_birds", "amount": "little" },
+    { "prey": "squid", "amount": "little" },
+    { "prey": "small_sharks", "amount": "little" },
+    { "prey": "crabs", "amount": "little" }
+   ],
+   "diet_basis": "162 stomachs with food (169 checked), Louisiana to North Carolina, 2000-16. Nearly all young sharks: only 5 were adults",
+   "diet": "Fish most of all. Small ones also eat sea snails; big ones add turtles. Birds, squid and sharks turn up too.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Mainly at night.",
+   "src": ["aines2017", "natanson_tiger", "flmnh_tiger_shark"],
+   "src_for": {"diet": ["aines2017"]}
+  },
+  "great_hammerhead": {
+   "eats": [
+    { "prey": "rays", "amount": "main" },
+    { "prey": "other_fish", "amount": "main" },
+    { "prey": "small_sharks", "amount": "some" }
+   ],
+   "diet_basis": "Body chemistry of sharks in and near Biscayne Bay, not stomachs. No Florida stomach study was found, so the kinds of fish are unknown",
+   "diet": "Young ones in Biscayne Bay eat mostly rays. Bigger ones switch mainly to fish along the coast, and some also eat sharks.",
+   "moves": "moves",
+   "follows_food": "In the Keys their main areas often match places where reef fish gather to spawn. During tarpon season at Bahia Honda they shift to where the tarpon are.",
+   "finds_its_rock": "Of those that stay in the Keys all year: inshore channels in spring and summer, then artificial reefs and the reef line from summer through winter.",
+   "feeds": "At Bahia Honda, hooked tarpon were most at risk on the outgoing current and in the first 5 to 12 minutes of the fight.",
+   "src": ["hlavin2025", "doan2020", "casselberry2025", "casselberry2024"],
+   "src_for": {"diet": ["hlavin2025", "doan2020"], "follows_food": ["casselberry2025", "casselberry2024"], "finds_its_rock": ["casselberry2025"]}
+  },
+  "nurse_shark": {
+   "eats": [
+    { "prey": "tomtate", "amount": "main" },
+    { "prey": "other_fish", "amount": "some" },
+    { "prey": "octopus", "amount": "some" }
+   ],
+   "diet_basis": "Castro 2000, east Florida and Bahamas (abstract, no stomach count), plus only 9 stomachs with food from the West Indies",
+   "diet": "Small fish, mostly grunts, plus some octopus or squid. It sucks them in.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Caves and rock crevices in shallow water, or sandy bottom, where it rests by day.",
+   "feeds": "At night, near the bottom.",
+   "src": ["castro2000", "randall1967", "altobelli2020", "flmnh_nurse"],
+   "src_for": {"diet": ["castro2000", "randall1967"], "finds_its_rock": ["flmnh_nurse"]}
+  },
+  "dolphinfish": {
+   "eats": [
+    { "prey": "flyingfish", "amount": "main" },
+    { "prey": "weed_life", "amount": "main" },
+    { "prey": "small_jacks", "amount": "some" },
+    { "prey": "sardine_herring_mix", "amount": "some" },
+    { "prey": "needlefish", "amount": "some" },
+    { "prey": "small_mahi", "amount": "some" },
+    { "prey": "ballyhoo", "amount": "little" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "Southeast Florida stomachs (67 with food in one study, 46 fish in another), plus 2,219 stomachs with food from North Carolina to Texas, 864 of them from south Florida",
+   "diet": "Flyingfish first, then small fish and crabs that live around floating weed. Also small jacks, sardines and needlefish.",
+   "moves": "moves",
+   "follows_food": "Travels, and roams around the western Atlantic. Much of what it eats is small life that lives around floating weed. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. Look for floating weed: about half of stomachs held some, with small animals that live in it.",
+   "feeds": "Near the top by day. Tagged males made their longest, deepest dives at night, and the authors think they feed at both levels.",
+   "src": ["suca_llopiz", "moore2014", "poland2014", "manooch1984", "rudershausen2010", "merten2014", "merten2014b"],
+   "src_for": {"diet": ["suca_llopiz", "moore2014", "poland2014", "manooch1984", "rudershausen2010"], "follows_food": ["merten2014b"], "finds_its_rock": ["manooch1984", "rudershausen2010"]}
+  },
+  "blackfin_tuna": {
+   "eats": [
+    { "prey": "sardine_herring_mix", "amount": "main" },
+    { "prey": "flyingfish", "amount": "main" },
+    { "prey": "small_jacks", "amount": "some" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "bullet_tuna", "amount": "little" },
+    { "prey": "ballyhoo", "amount": "little" }
+   ],
+   "diet_basis": "Southeast Florida stomachs (55 with food), plus 285 stomachs off the Carolinas (94% with food)",
+   "diet": "Off southeast Florida: sardines and herrings, then flyingfish and small jacks. Off the Carolinas they ate more small shrimp-like animals and squid.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "src": ["moore2014", "poland2014"],
+   "src_for": {"diet": ["moore2014", "poland2014"]}
+  },
+  "yellowfin_tuna": {
+   "eats": [
+    { "prey": "squid", "amount": "main" },
+    { "prey": "small_jacks", "amount": "main" },
+    { "prey": "bullet_tuna", "amount": "some" },
+    { "prey": "flyingfish", "amount": "some" },
+    { "prey": "mullet", "amount": "some" },
+    { "prey": "plankton", "amount": "some" },
+    { "prey": "small_mahi", "amount": "some" }
+   ],
+   "diet_basis": "Northern Gulf stomachs (178 adults and 311 smaller fish), plus 245 off the Carolinas (77% with food). None from Florida",
+   "diet": "It changes with the season. In the Gulf: squid in spring, young jacks and small tunas in summer, mullet and jacks in fall, small mahi, flyingfish and tiny drifting animals in winter.",
+   "moves": "moves",
+   "follows_food": "Travels between rigs and other stopping points, and eats whatever is common that season. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. Tagged Gulf fish gathered at deepwater oil platforms and moved between them.",
+   "feeds": "By day it dives; at night it stays near the top. No study read says when it eats most.",
+   "src": ["lovell2024", "poland2014", "rudershausen2010", "weng2009", "price2022"],
+   "src_for": {"diet": ["lovell2024", "poland2014", "rudershausen2010"], "follows_food": ["lovell2024"], "finds_its_rock": ["price2022"]}
+  },
+  "skipjack_tuna": {
+   "eats": [
+    { "prey": "sardine_herring_mix", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "flyingfish", "amount": "little" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "Southeast Florida stomachs (31 with food)",
+   "diet": "Mostly sardines and herrings, then small shrimp and a little squid. One fish held flyingfish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Not a home-reef fish. In the eastern Pacific, tagged ones gathered around moored buoys and a drifting boat. No Florida study found.",
+   "src": ["moore2014", "schaefer2004"],
+   "src_for": {"diet": ["moore2014"], "finds_its_rock": ["schaefer2004"]}
+  },
+  "bluefin_tuna": {
+   "eats": [
+    { "prey": "menhaden", "amount": "main" },
+    { "prey": "crabs", "amount": "little" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "North Carolina stomachs in late fall and winter (448 fish). None from Florida",
+   "diet": "Off North Carolina in winter it is mostly pogies (menhaden). Other fish, swimming crabs and squid are minor. In the Gulf: fish, squid, shrimp-like animals and drifting jelly tubes.",
+   "moves": "follows",
+   "follows_food": "Yes, off North Carolina. It comes in over the shelf in winter to eat pogies, so if they move, the tuna should too. Not tested off Florida.",
+   "finds_its_rock": "Not a home-reef fish. In winter off North Carolina it goes where the pogies are.",
+   "src": ["butler2010", "butler2014"],
+   "src_for": {"diet": ["butler2010", "butler2014"], "follows_food": ["butler2010"], "finds_its_rock": ["butler2010"]}
+  },
+  "bigeye_tuna": {
+   "eats": [
+    { "prey": "deep_fish", "amount": "main" },
+    { "prey": "squid", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "Western tropical Atlantic stomachs (291 fish in one study, 195 in another). None from Florida",
+   "diet": "Deep-water fish such as pomfret and lanternfish, then squid and deep shrimp.",
+   "moves": "moves",
+   "follows_food": "Travels long distances north and south. It goes deep by day and comes up at night, as much of its food does. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": null,
+   "feeds": "Day and night. Tagged fish averaged about 640 ft deep by day and 150 ft at night.",
+   "src": ["vaske2012", "dasilva2019", "lam2014", "hildebrand2022"],
+   "src_for": {"diet": ["vaske2012", "dasilva2019"], "follows_food": ["vaske2012", "lam2014"]}
+  },
+  "rainbow_runner": {
+   "eats": [
+    { "prey": "dwarf_herring", "amount": "main" },
+    { "prey": "plankton", "amount": "main" },
+    { "prey": "flyingfish", "amount": "some" }
+   ],
+   "diet_basis": "Colombian Caribbean stomachs, plus 192 with food from islands off Brazil. None from Florida",
+   "diet": "Small herring close to the coast. Around open-ocean islands, tiny krill, plus flyingfish when they gather there.",
+   "moves": "moves",
+   "follows_food": "Travels with floating objects. Tagged fish in the Indian Ocean stayed with the same drifting object about 3 months on average. Whether bait alone moves it has not been tested.",
+   "finds_its_rock": "Not a home-reef fish. It gathers under floating objects.",
+   "feeds": "By day, more in the afternoon than the morning (Colombia).",
+   "src": ["garcia2014", "vaske2006", "forget2020"],
+   "src_for": {"diet": ["garcia2014", "vaske2006"], "follows_food": ["forget2020"], "finds_its_rock": ["forget2020"]}
+  },
+  "blueline_tilefish": {
+   "eats": [
+    { "prey": "worms", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "sea_squirts", "amount": "main" },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "hard_growth", "amount": "some" },
+    { "prey": "bottom_fish", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "little" }
+   ],
+   "diet_basis": "Lower Florida Keys fish (gut contents of 96), plus fish off North and South Carolina",
+   "diet": "Small bottom life. In the Keys: worms and shrimp in over half of them, and sea squirts the most by volume. Off the Carolinas: crabs first, then shrimp and fish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Deep shelf-edge bottom. The food it eats lives on or in the bottom there.",
+   "src": ["bielsa1987", "ross1982"],
+   "src_for": {"diet": ["bielsa1987", "ross1982"], "finds_its_rock": ["ross1982"]}
+  },
+  "queen_snapper": {
+   "eats": [
+    { "prey": "squid", "amount": "main" },
+    { "prey": "deep_fish", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" }
+   ],
+   "diet_basis": "Puerto Rico fish (157), food named from DNA. None from Florida",
+   "diet": "Squid, deep-water shrimp and small deep-water fish such as lanternfish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Around big bottom features such as seamounts and ridges (Puerto Rico).",
+   "src": ["williams2024", "cummings2003", "overly2024"],
+   "src_for": {"diet": ["williams2024", "cummings2003"], "finds_its_rock": ["overly2024"]}
+  },
+  "queen_triggerfish": {
+   "eats": [
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "crabs", "amount": "main" }
+   ],
+   "diet_basis": "Caribbean fish, as summed up by a feeding study that cites older stomach work. No percentages",
+   "diet": "Sea urchins, crabs, clams and snails that it cracks with strong jaws.",
+   "moves": "stays",
+   "follows_food": "No. Tagged fish kept to about one square mile for more than a year. About 1 in 5 made short full-moon spawning trips from November to March. Whether food sets that range was not tested.",
+   "finds_its_rock": null,
+   "src": ["turingan1993", "bryan2019"],
+   "src_for": {"diet": ["turingan1993"], "follows_food": ["bryan2019"]}
+  },
+  "french_grunt": {
+   "eats": [
+    { "prey": "worms", "amount": "main" },
+    { "prey": "crabs", "amount": "some" }
+   ],
+   "diet_basis": "Puerto Rico and Virgin Islands stomachs (47 fish, 30 with food)",
+   "diet": "Mostly worms, then small crabs.",
+   "moves": "stays",
+   "follows_food": "No. It rests on the reef by day and goes out to nearby sand flats to feed at night. Some used the same sand patch again and again.",
+   "finds_its_rock": "Reef with sand flats close by.",
+   "feeds": "At night, from dusk, on sand flats.",
+   "src": ["randall1967", "burke1995"],
+   "src_for": {"diet": ["randall1967"], "follows_food": ["burke1995"], "finds_its_rock": ["burke1995"]}
+  },
+  "margate": {
+   "eats": [
+    { "prey": "worms", "amount": "main" },
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "crabs", "amount": "little" }
+   ],
+   "diet_basis": "Puerto Rico and Virgin Islands stomachs (57 fish, 39 with food)",
+   "diet": "Worms and sea urchins first, then a few crabs.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "src": ["randall1967"],
+   "src_for": {"diet": ["randall1967"]}
+  },
+  "whitebone_porgy": {
+   "eats": [
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "worms", "amount": "main" },
+    { "prey": "bottom_fish", "amount": "some" }
+   ],
+   "diet_basis": "159 stomachs with food (219 checked), fish 4 to 12 inches, 11 hard-bottom sites in 20-226 ft off the southeast US",
+   "diet": "Small hard-shelled snails, hermit crabs and worms. Bigger ones also eat fish.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Hard bottom with sand beside it. It feeds on the sand.",
+   "src": ["sedberry1989"],
+   "src_for": {"diet": ["sedberry1989"], "finds_its_rock": ["sedberry1989"]}
+  },
+  "lionfish": {
+   "eats": [
+    { "prey": "small_reef_fish", "amount": "main", "bait": null },
+    { "prey": "tomtate", "amount": "some", "bait": null },
+    { "prey": "small_jacks", "amount": "some", "bait": null }
+   ],
+   "diet_basis": "North Carolina stomachs (183 fish) and northern Gulf fish (934 speared)",
+   "diet": "Almost all small fish: little sea basses, parrotfish, grunts and small jacks, whatever is common there. Smaller lionfish eat more bottom invertebrates. On artificial reefs they feed over the open bottom nearby.",
+   "moves": "stays",
+   "follows_food": "No. It eats what is around. Tagged fish in the Keys moved about 80 to 380 ft a day.",
+   "finds_its_rock": "Reefs and wrecks. In the northern Gulf there were far more on artificial reefs than natural ones.",
+   "feeds": "Dawn and dusk.",
+   "src": ["munoz2011", "dahl2014", "mccallister2018"],
+   "src_for": {"diet": ["munoz2011"], "follows_food": ["munoz2011"], "finds_its_rock": ["dahl2014"]}
+  },
+  "silk_snapper": {
+   "eats": [
+    { "prey": "other_fish", "amount": "main" }
+   ],
+   "diet_basis": "US Virgin Islands stomachs from the early 1970s (number not given). None from Florida",
+   "diet": "About half fish. The rest was small bottom animals.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Near the edge of the shelf, mostly in about 300 to 460 ft, with grown fish mainly over mud bottom.",
+   "feeds": "Reported to move up into shallower water at night to feed.",
+   "src": ["cummings2003"],
+   "src_for": {"diet": ["cummings2003"]}
+  },
+  "bonefish": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "toadfish", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "snails", "amount": "little" },
+    { "prey": "small_clams", "amount": "little" },
+    { "prey": "worms", "amount": "little" }
+   ],
+   "diet_basis": "385 bonefish from the Florida Keys and Florida Bay, 9 to 28 inches to the fork of the tail.",
+   "diet": "Small crabs first, then toadfish and shrimp. Bigger fish eat more crabs and toadfish, smaller ones more shrimp.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Shallow flats of sand, grass or rock, plus mangrove edges and river mouths.",
+   "feeds": "On the flats, coming up shallow with the rising tide.",
+   "src": ["crabtree1998_bonefish", "bnp_bonefish", "flmnh_bonefish"],
+   "src_for": {"diet": ["crabtree1998_bonefish"], "finds_its_rock": ["flmnh_bonefish"]}
+  },
+  "gulf_flounder": {
+   "eats": [
+    { "prey": "other_fish", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "Weak. A 1954 Florida study (Reid) as reported in a 1986 review, with no count or percentages. The kinds of fish eaten are not known.",
+   "diet": "Mostly small fish, with some shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Hard or sandy bottom. Offshore they gather on natural and artificial reefs to spawn in late fall (Panhandle).",
+   "feeds": "Lies in wait on the bottom and lunges.",
+   "src": ["flounder_profile1986", "fwc_gulf_flounder", "gsmfc_flounder", "fitzhugh2008"],
+   "src_for": {"diet": ["flounder_profile1986", "fwc_gulf_flounder", "gsmfc_flounder"], "finds_its_rock": ["gsmfc_flounder", "fitzhugh2008"]}
+  },
+  "ladyfish": {
+   "eats": [
+    { "prey": "anchovies", "amount": "main", "bait": null },
+    { "prey": "shrimp", "amount": "main" }
+   ],
+   "diet_basis": "1,535 fish from the Caribbean coast of Colombia, 96% of those sexed not yet grown. The abstract gives no stomach count or percentages. None from Florida.",
+   "diet": "Small fish, mostly anchovies, and shrimp.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": "Brackish lagoons and bays, now and then several miles offshore.",
+   "src": ["santos1993", "flmnh_ladyfish"],
+   "src_for": {"diet": ["santos1993"], "finds_its_rock": ["flmnh_ladyfish"]}
+  },
+  "tarpon": {
+   "eats": [
+    { "prey": "mullet", "amount": "some" },
+    { "prey": "pinfish", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "sea_catfish", "amount": "some" },
+    { "prey": "sardine_herring_mix", "amount": "some" }
+   ],
+   "diet_basis": "No stomach study found. Foods are from a Florida Museum summary, with no amounts measured.",
+   "diet": "Mullet, pinfish, catfish, sardines and other fish in midwater, plus shrimp and crabs. It swallows food whole.",
+   "moves": "moves",
+   "follows_food": "It feeds in different places along its route: South Florida, the northern Gulf and the Mid-Atlantic.",
+   "finds_its_rock": "Coastal water, bays, river mouths and rivers. Off South Florida, tagged fish slowed and wandered, as if feeding, in shallow places with a lot of structure.",
+   "feeds": "Day and night.",
+   "src": ["flmnh_tarpon", "griffin2021", "griffin2026", "hammerschlag2012"],
+   "src_for": {"diet": ["flmnh_tarpon"], "follows_food": ["griffin2026"], "finds_its_rock": ["hammerschlag2012"]}
+  },
+  "permit": {
+   "eats": [
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "hard_growth", "amount": "some" },
+    { "prey": "snails", "amount": "some" }
+   ],
+   "diet_basis": "No stomach study found. Foods are from FWC, citing a 1967 Caribbean study, with no amounts.",
+   "diet": "Hard-shelled food it can crush: crabs, clams, urchins and snails.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "Seagrass flats to feed. Reefs and wrecks to spawn, mostly March to September in the lower Keys.",
+   "feeds": "On the flats, coming up shallow with the incoming tide.",
+   "src": ["fwc_permit_status", "fwcp_permit", "flmnh_permit", "brownscombe2020", "brownscombe2022"],
+   "src_for": {"diet": ["fwc_permit_status"], "finds_its_rock": ["brownscombe2020"]}
+  },
+  "shortfin_mako": {
+   "eats": [
+    { "prey": "bluefish", "amount": "main" },
+    { "prey": "other_fish", "amount": "little" },
+    { "prey": "squid", "amount": "little" },
+    { "prey": "small_sharks", "amount": "little" }
+   ],
+   "diet_basis": "120 sharks with food (189 checked), about 5 to 11 ft, summer and fall tournaments off the northeast US, 2001-02. None from Florida",
+   "diet": "Off the northeast coast in summer it was nearly all bluefish. Farther offshore they turn to squid and other fish.",
+   "moves": "moves",
+   "follows_food": "Tagged sharks ranged from South Carolina in winter to Nova Scotia in fall and seemed to follow the seasonal peaks of rich water, while keeping to warmer water. Not tested off Florida.",
+   "finds_its_rock": null,
+   "src": ["wood2009", "vaudo2017"],
+   "src_for": {"diet": ["wood2009"], "follows_food": ["vaudo2017"]}
+  },
+  "golden_tilefish": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "hard_growth", "amount": "some" },
+    { "prey": "other_fish", "amount": "some" }
+   ],
+   "diet_basis": "About 150 fish of 11 to 41 inches from the Middle Atlantic. The report lists foods, not percentages. No Florida stomachs found",
+   "diet": "Crabs most, especially squat lobsters and spider crabs. Smaller ones also eat shellfish and urchin-type animals; bigger ones catch more fish.",
+   "moves": "stays",
+   "follows_food": null,
+   "finds_its_rock": "Burrows it digs in mud or clay bottom on the outer shelf. Crabs live in the same burrows.",
+   "feeds": "By day, most from about 10 am to 3 pm, within 10 ft of the bottom (Middle Atlantic).",
+   "src": ["freeman1977", "able1982", "vecchio2020"],
+   "src_for": {"diet": ["freeman1977"], "finds_its_rock": ["able1982"]}
+  },
+  "banded_rudderfish": {
+   "eats": [
+    { "prey": "anchovies", "amount": "main" },
+    { "prey": "other_fish", "amount": "main" },
+    { "prey": "spanish_sardine", "amount": "some" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "23 stomachs with food (25 checked) from trawl surveys, Cape Hatteras to the Gulf of Maine. None from Florida",
+   "diet": "Mostly small fish such as anchovies and sardines, plus a little squid and shrimp.",
+   "moves": "moves",
+   "follows_food": null,
+   "finds_its_rock": "The most inshore of the amberjacks: in the trawl surveys, mostly inside about 90 ft. An old report from Massachusetts has it common around piers, stakes, boats and floating weed.",
+   "src": ["galbraith2022"],
+   "src_for": {"diet": ["galbraith2022"], "finds_its_rock": ["galbraith2022"]}
+  },
+  "knobbed_porgy": {
+   "eats": [
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "worms", "amount": "some" }
+   ],
+   "diet_basis": "Fish from the southeast US coast. The authors call their diet data limited, and the abstract gives no stomach count or percentages",
+   "diet": "Bottom food it can crush: shellfish, crabs, worms and sea urchins.",
+   "moves": null,
+   "follows_food": null,
+   "finds_its_rock": null,
+   "feeds": "Crushes its food with strong jaws and throat teeth.",
+   "src": ["horvath1990"],
+   "src_for": {"diet": ["horvath1990"]}
+  },
+  "bluestriped_grunt": {
+   "eats": [
+    { "prey": "shrimp", "amount": "main" }
+   ],
+   "diet_basis": "Young fish only, Biscayne Bay, Florida. The abstract gives no stomach count. No grown fish",
+   "diet": "Young ones in Biscayne Bay eat mainly tiny shrimp. No study of grown ones was found.",
+   "moves": "stays",
+   "follows_food": "No. It rests on the reef by day and goes out to feed at night (Belize).",
+   "finds_its_rock": "Reef with grass beds close by.",
+   "feeds": "At night, from dusk, mostly in grass beds.",
+   "src": ["hammerschlag2010", "burke1995"],
+   "src_for": {"diet": ["hammerschlag2010"], "follows_food": ["burke1995"], "finds_its_rock": ["burke1995"]}
   }
  }
 }

@@ -2718,6 +2718,90 @@
      ]
     }
    }
+  },
+  "tackle:wahoo_plug": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "hardmono"
+    }
+   ]
+  },
+  "tackle:mutton_unclip": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:slow_pitch": {
+   "swap": [
+    {
+     "at": [
+      "2",
+      "4"
+     ],
+     "use": "assist"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "rings",
+     "type": "loop",
+     "name": "Solid ring and split ring",
+     "size": "Both rated above 80 lb: solid ring 5 (150 lb), split ring 8 (120 lb)"
+    }
+   ]
+  },
+  "tackle:grouper_weak_link": {
+   "swap": [
+    {
+     "at": [
+      "1",
+      "4"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:snowy_two_hook": {
+   "swap": [
+    {
+     "at": [
+      "2",
+      "4",
+      "6"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "3b1",
+      "5b1"
+     ],
+     "use": "circle"
+    }
+   ]
   }
  },
  "sources": {

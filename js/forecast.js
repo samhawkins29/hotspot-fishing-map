@@ -3,13 +3,23 @@
 // Pure functions only (no DOM), so dev/onwater-check.mjs can test them in Node.
 //
 // Data: data/sat/forecast_latest.json, written every 2 h by tools/fetch_forecast.py from api.weather.gov
-// (zone forecasts + active marine alerts). The service worker keeps the last copy for offline use.
+// (zone forecasts + active marine alerts; past 60 nm the National Hurricane Center's offshore text). The service worker keeps the last copy for offline use.
 
 const NM_PER_DEG = 60;
 export const ZONE_MAX_NM = 80;          // nearest zone point must be this close when the map center is in no zone
+export const BORROW_NM = 10;            // farther than this outside every forecast area: never a "Go" on a neighbor's forecast
 export const FORECAST_OLD_H = 12;       // older than this: say so loudly
 export const DEFAULT_LIMITS = { goSeas: 3, goWind: 15 }; // small-boat defaults (owner approved)
 export const STAY_SEAS = 6, STAY_WIND = 25;
+
+// With your boat's length and lowest side saved (js/boat.js), the call uses these instead. Sources, and which parts
+// are our own judgment: docs/ON-THE-WATER.md, "The call for your boat".
+/** The Coast Guard's own number for a boat, in feet: length / 10 + lowest side above the water (33 CFR 165.1325). */
+export const boatLine = (lengthFt, sideIn) => lengthFt / 10 + sideIn / 12;
+const BOAT_GO = [{ under: 25, seas: 3, stayWind: 20 }, { under: 30, seas: 4, stayWind: 25 }, { under: Infinity, seas: 5, stayWind: 25 }];
+
+/** Said wherever an offshore zone's forecast is used: NWS alerts gave nothing for those zones when we looked (Dec 29 2026). */
+export const OFFSHORE_NOTE = 'Past 60 nm, NWS alerts may not reach this app. Gale and storm warnings there are in the forecast text.';
 
 // Alerts that mean "stay in" for a small boat; any other marine alert means "think twice".
 const STAY_EVENTS = /small craft advisory|gale|storm warning|hurricane|tropical storm|special marine warning|hazardous seas|high wind|waterspout/i;
@@ -30,7 +40,20 @@ export function inRing(lon, lat, ring) {
   return c;
 }
 
-/** The zone at (lat, lon): the one whose outline holds the point, else the nearest zone point within ZONE_MAX_NM. */
+/** Distance from a point to a zone: to its outline when it has one, else to its point. */
+function zoneNM(z, lat, lon) {
+  const k = Math.cos(lat * Math.PI / 180);
+  let best = Infinity;
+  for (const r of z.rings || []) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const ax = (r[j][0] - lon) * k, ay = r[j][1] - lat, dx = (r[i][0] - r[j][0]) * k, dy = r[i][1] - r[j][1];
+    const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(ax + f * dx, ay + f * dy) * NM_PER_DEG);
+  }
+  if (best < Infinity) return best;
+  return Number.isFinite(z.lat) && Number.isFinite(z.lon) ? distNM(lat, lon, z.lat, z.lon) : Infinity;
+}
+
+/** The zone at (lat, lon): the one whose outline holds the point, else the nearest one within ZONE_MAX_NM. */
 export function pickZone(data, lat, lon) {
   const zones = data?.zones || [];
   const inside = zones.filter((z) => (z.rings || []).some((r) => inRing(lon, lat, r)));
@@ -42,8 +65,7 @@ export function pickZone(data, lat, lon) {
   }
   let best = null, bd = Infinity;
   for (const z of zones) {
-    if (!Number.isFinite(z.lat) || !Number.isFinite(z.lon)) continue;
-    const d = distNM(lat, lon, z.lat, z.lon);
+    const d = zoneNM(z, lat, lon);
     if (d < bd) { bd = d; best = z; }
   }
   return best && bd <= ZONE_MAX_NM ? { zone: best, nm: bd, inside: false } : null;
@@ -56,12 +78,12 @@ const SPEED = new RegExp(`(\\d+)\\s*(?:to\\s*(\\d+)\\s*)?${KT}|less than\\s*(\\d
 
 /**
  * Read one NWS marine period text into numbers.
- * -> { dir, windLo, windHi, gust, seasLo, seasHi, seasOcc, periodS, bay, sca, caution, text }
+ * -> { dir, windLo, windHi, gust, seasLo, seasHi, seasOcc, periodS, steep, bay, sca, caution, storms, fog, text }
  * Highs are the most the text says in the period (an "increasing to 20 to 25 kt" counts).
  */
 export function parsePeriod(text) {
-  const t = String(text || '').replace(/\s+/g, ' ');
-  const out = { dir: null, windLo: null, windHi: null, gust: null, seasLo: null, seasHi: null, seasOcc: null, periodS: null, bay: null, sca: false, caution: false, text: t };
+  const t = String(text || '').replace(/\s+/g, ' ').replace(/\btstms?\b/gi, 'thunderstorms'); // offshore forecasts shorten it
+  const out = { dir: null, windLo: null, windHi: null, gust: null, seasLo: null, seasHi: null, seasOcc: null, periodS: null, steep: null, bay: null, sca: false, caution: false, storms: null, fog: null, text: t };
   out.sca = /small craft advisory/i.test(t);
   out.gale = /gale warning|storm warning|hurricane (force wind )?warning|tropical storm warning/i.test(t);
   out.caution = /exercise caution/i.test(t);
@@ -83,23 +105,36 @@ export function parsePeriod(text) {
   }
   if (highs.length) { out.windLo = Math.min(...lows); out.windHi = Math.max(...highs); }
   else if (/winds? (?:light|calm)|light winds/i.test(windTxt)) { out.windLo = 0; out.windHi = 5; }
-  // seas: "Seas 4 to 6 ft", "Seas around 3 ft", "Seas 2 ft or less", "Seas less than 1 foot", "occasionally to 10 ft"
-  // also "Seas subsiding to 6 to 9 feet" (Key West), so allow a few words between "Seas" and the number
-  for (const m of noGust.matchAll(/\b(?:seas|waves)\s+((?:[a-z]+\s+){0,5}?)(\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet|foot)/gi)) {
-    const lo = /less than/i.test(m[1]) ? 0 : num(m[2]), hi = num(m[3] ?? m[2]);
-    out.seasLo = out.seasLo == null ? lo : Math.min(out.seasLo, lo);
-    out.seasHi = out.seasHi == null ? hi : Math.max(out.seasHi, hi);
+  // seas: every number of feet outside the wave detail, so no wording hides the high one: "Seas 4 to 6 ft",
+  // "Seas 2 to 3 feet. In the Gulf Stream, 5 to 8 feet.",
+  // "Seas 2 ft or less", "3 to 5 ft, building to 6 to 8 ft", "2 to 3 feet, then 5 to 7 feet after midnight",
+  // "2 to 3 ft, except 4 to 6 ft in the Gulf Stream". "Occasionally to 10 ft" is the odd big one (seasOcc).
+  for (const s of noGust.split(/(?<=\.)\s/)) {
+    if (/wave detail|visibilit/i.test(s)) continue;
+    for (const m of s.matchAll(/(occasional\w*(?:\s+[a-z]+){0,3}?\s+|less than\s+)?(\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet|foot)\b/gi)) {
+      const hi = num(m[3] ?? m[2]), word = m[1] || '';
+      if (/^occ/i.test(word)) { out.seasOcc = Math.max(out.seasOcc ?? 0, hi); continue; }
+      const lo = word ? 0 : num(m[2]);
+      out.seasLo = out.seasLo == null ? lo : Math.min(out.seasLo, lo);
+      out.seasHi = out.seasHi == null ? hi : Math.max(out.seasHi, hi);
+    }
   }
-  // "Seas 3 to 5 ft, building to 6 to 8 ft" / "subsiding to" (the high side is what matters for the call)
-  for (const m of noGust.matchAll(/(?:building|increasing|becoming|rising) to (\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet)/gi)) {
-    const hi = num(m[2] ?? m[1]);
-    out.seasHi = out.seasHi == null ? hi : Math.max(out.seasHi, hi);
-    if (out.seasLo == null) out.seasLo = num(m[1]);
+  // storms and fog: 'likely' changes the call, 'maybe' is only said ("Winds and seas higher in and near thunderstorms" is neither)
+  for (const s of t.split(/(?<=\.)\s/)) {
+    if (/waterspout/i.test(s) || (/thunderstorm/i.test(s) && !/near thunderstorms|\bno (?:showers or )?thunderstorms/i.test(s))) {
+      const sure = /severe|strong|numerous|widespread|thunderstorms? likely|waterspout/i.test(s) || !/chance|isolated|scattered|possible/i.test(s);
+      out.storms = sure ? 'likely' : out.storms || 'maybe';
+    }
+    if (/\bdense fog\b/i.test(s) || /visibilit\w+[^.]*?\b(?:one|1|1\/[24]|3\/4|half|quarter|less than|below|under|near zero)\b/i.test(s)) out.fog = 'dense';
+    else if (/\bfog\b/i.test(s)) out.fog ||= 'some';
   }
-  const occ = [...noGust.matchAll(/occasionally to (\d+)\s*(?:ft|feet)/gi)].map((m) => num(m[1]));
-  if (occ.length) out.seasOcc = Math.max(...occ);
   const p = noGust.match(/dominant period (\d+) seconds/i) || noGust.match(/at (\d+) seconds/i);
   if (p) out.periodS = num(p[1]);
+  // steep: a set of waves with no more seconds between them than feet of height; keeps the highest such set
+  const sets = [...t.matchAll(/(\d+) (?:feet|foot|ft) at (\d+)(?: to \d+)? seconds?/gi)].map((m) => ({ ft: num(m[1]), s: num(m[2]) }));
+  const range = t.match(/period (\d+)(?: to \d+)? seconds/i), one = out.periodS ?? (range ? num(range[1]) : null);
+  if (!sets.length && one && out.seasHi != null) sets.push({ ft: out.seasHi, s: one });
+  for (const w of sets) if (w.s <= w.ft && (!out.steep || w.ft > out.steep.ft)) out.steep = w;
   // bay waters have a word, not a seas number ("Bay waters a light to moderate chop, becoming extremely rough.", "Choppy."):
   // take the worst one, with a rough number for the call (light chop ~1 ft, choppy ~3 ft, rough 4+)
   if (out.seasHi == null) {
@@ -132,60 +167,136 @@ export function alertsFor(data, zoneId, now = Date.now()) {
   return (data?.alerts || []).filter((a) => (a.zones || []).includes(zoneId) && !(a.ends && Date.parse(a.ends) < now));
 }
 
-/** Limits with sane bounds; stay-in numbers move up if someone sets a bigger boat's go numbers. */
+/**
+ * Limits with sane bounds; stay-in numbers move up if someone sets a bigger boat's go numbers.
+ * With user.lengthFt and user.sideIn (both needed) they come from the boat, and line is the boat's own number in feet.
+ * Go numbers set by hand can then only make it stricter.
+ */
 export function limits(user = {}) {
   const goSeas = Math.min(10, Math.max(1, Number(user.goSeas) || DEFAULT_LIMITS.goSeas));
   const goWind = Math.min(35, Math.max(5, Number(user.goWind) || DEFAULT_LIMITS.goWind));
+  if (user.lengthFt > 0 && user.sideIn > 0) {
+    const size = BOAT_GO.find((g) => user.lengthFt < g.under), line = boatLine(user.lengthFt, user.sideIn);
+    return { goSeas: Math.min(size.seas, Number(feet(line)), user.goSeas ? goSeas : Infinity), goWind: Math.min(DEFAULT_LIMITS.goWind, goWind), staySeas: line, stayWind: size.stayWind, line, lengthFt: user.lengthFt };
+  }
   return { goSeas, goWind, staySeas: Math.max(STAY_SEAS, goSeas + 2), stayWind: Math.max(STAY_WIND, goWind + 5) };
 }
 
 /**
  * The rough call from the first `n` forecast periods (today and tonight by default), alerts and the buoy now.
+ * awayNm: how far this water is from the forecast area used, 0 when inside it.
  * buoy: { windKt, gustKt, seasFt } or null. -> { level: 'go'|'think'|'stay'|null, label, reason }
  */
-export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 2, ageH = 0, alertsKnown = true } = {}) {
+export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 2, ageH = 0, alertsKnown = true, awayNm = 0 } = {}) {
   const L = limits(user);
   const ps = periods.slice(0, n).map((x) => ({ name: x.name, ...parsePeriod(x.text) }));
   const stayAlert = alerts.find((a) => STAY_EVENTS.test(a.event || ''));
   if (stayAlert) return { level: 'stay', label: 'Stay in', reason: `${stayAlert.event} in effect.` };
   const sca = ps.find((p) => p.sca || p.gale);
-  if (sca) return { level: 'stay', label: 'Stay in', reason: `${sca.gale ? 'Gale or storm warning' : 'Small craft advisory'} in the forecast (${(sca.name || 'today').toLowerCase()}).` };
+  if (sca) return { level: 'stay', label: 'Stay in', reason: `${sca.gale ? 'Gale or storm warning' : 'Small craft advisory'} in the forecast (${whenOf(sca.name || 'today')}).` };
   // worst wind and seas over the periods (gusts count as wind for the stay-in line), plus the buoy now
-  let wind = null, windFrom = '', seas = null, seasFrom = '', gust = null;
+  let wind = null, windFrom = '', seas = null, seasFrom = '', seasOdd = false, gust = null;
   for (const p of ps) {
-    if (p.windHi != null && (wind == null || p.windHi > wind)) { wind = p.windHi; windFrom = (p.name || '').toLowerCase(); }
+    if (p.windHi != null && (wind == null || p.windHi > wind)) { wind = p.windHi; windFrom = whenOf(p.name); }
     if (p.gust != null && (gust == null || p.gust > gust)) gust = p.gust;
-    const s = p.seasOcc ?? p.seasHi;
-    if (s != null && (seas == null || s > seas)) { seas = s; seasFrom = (p.name || '').toLowerCase(); }
+    const s = p.seasOcc == null ? p.seasHi : Math.max(p.seasOcc, p.seasHi ?? 0);
+    if (s != null && (seas == null || s > seas)) { seas = s; seasFrom = whenOf(p.name); seasOdd = s > (p.seasHi ?? 0); }
   }
   if (buoy) {
     if (buoy.windKt != null && (wind == null || buoy.windKt > wind)) { wind = Math.round(buoy.windKt); windFrom = 'at the buoy now'; }
     if (buoy.gustKt != null && (gust == null || buoy.gustKt > gust)) gust = Math.round(buoy.gustKt);
-    if (buoy.seasFt != null && (seas == null || buoy.seasFt > seas)) { seas = Math.round(buoy.seasFt * 10) / 10; seasFrom = 'at the buoy now'; }
+    if (buoy.seasFt != null && (seas == null || buoy.seasFt > seas)) { seas = Math.round(buoy.seasFt * 10) / 10; seasFrom = 'at the buoy now'; seasOdd = false; }
+  }
+  const gale = ps.find((p) => /gusts? (?:up )?to (?:near )?(?:gale|storm)\b/i.test(p.text)); // gusts given as a word
+  if (L.line) {
+    const own = boatSeas(ps, buoy, L);
+    const stay = own.stay ? [own.stay] : [];
+    if (wind != null && wind > L.stayWind) stay.push(`wind to ${wind} kt ${windFrom}`);
+    else if (gale) stay.push(`gusts to gale force ${whenOf(gale.name)}`);
+    else if (gust != null && gust >= L.stayWind + 5) stay.push(`gusts to ${gust} kt`);
+    if (stay.length) return { level: 'stay', label: 'Stay in', reason: cap(`${stay.join(' and ')}.${own.stay && own.limit ? ` ${own.limit}` : ''}`) };
+    const think = own.think ? [own.think] : [];
+    if (wind != null && wind > L.goWind) think.push(`wind to ${wind} kt ${windFrom}`);
+    if (think.length) return { level: 'think', label: 'Think twice', reason: cap(`${think.join(' and ')}.${own.overLine ? ` ${own.limit}` : ` Go for your boat is ${L.goSeas} ft and ${L.goWind} kt or less${own.steep ? ', with no steep waves' : ''}.`}`) };
   }
   if (wind == null && seas == null) return { level: null, label: 'No call', reason: 'No forecast or buoy reading here.' };
+  const seasTo = `seas ${seasOdd ? 'at times ' : ''}to ${seas} ft ${seasFrom}`; // "at times": the "occasionally to 6 feet" in the forecast
   const why = [];
-  if (seas != null && seas >= L.staySeas) why.push(`seas to ${seas} ft ${seasFrom}`);
-  if (wind != null && wind >= L.stayWind) why.push(`wind to ${wind} kt ${windFrom}`);
+  if (!L.line && seas != null && seas >= L.staySeas) why.push(seasTo);
+  if (L.line) { /* done above */ } else if (wind != null && wind >= L.stayWind) why.push(`wind to ${wind} kt ${windFrom}`);
+  else if (gale) why.push(`gusts to gale force ${whenOf(gale.name)}`);
   else if (gust != null && gust >= L.stayWind + 5) why.push(`gusts to ${gust} kt`);
   if (why.length) return { level: 'stay', label: 'Stay in', reason: cap(`${why.join(' and ')}.`) };
   const over = [];
-  if (seas != null && seas > L.goSeas) over.push(`seas to ${seas} ft ${seasFrom}`);
-  if (wind != null && wind > L.goWind) over.push(`wind to ${wind} kt ${windFrom}`);
+  if (!L.line && seas != null && seas > L.goSeas) over.push(seasTo);
+  if (!L.line && wind != null && wind > L.goWind) over.push(`wind to ${wind} kt ${windFrom}`);
   const otherAlert = alerts[0];
   if (over.length) return { level: 'think', label: 'Think twice', reason: cap(`${over.join(' and ')}. Over your ${L.goSeas} ft / ${L.goWind} kt line.`) };
   if (otherAlert) return { level: 'think', label: 'Think twice', reason: `${otherAlert.event} in effect.` };
   if (ps.some((p) => p.caution)) return { level: 'think', label: 'Think twice', reason: 'NWS says small craft should exercise caution.' };
+  // calm water is no help in lightning or thick fog
+  const bad = ps.find((p) => p.storms === 'likely') || ps.find((p) => p.fog === 'dense');
+  if (bad) return { level: 'think', label: 'Think twice', reason: `${bad.storms === 'likely' ? 'Thunderstorms' : 'Thick fog or poor visibility'} in the forecast (${whenOf(bad.name || 'today')}).` };
   // "Go" only when the forecast itself was read in full, is fresh and the alert check worked; otherwise
   // the best the card says is "Think twice", with the reason.
   if (!ps.length) return { level: 'think', label: 'Think twice', reason: 'No NWS forecast here, only the buoy reading, and no advisory check. Check the marine forecast before you go.' };
-  if (ps.some((p) => p.text && (p.windHi == null || p.seasHi == null))) return { level: 'think', label: 'Think twice', reason: 'Part of the forecast could not be read. Read the full NWS text below.' };
+  if (ps.some((p) => p.text && (p.windHi == null || p.seasHi == null))) return { level: 'think', label: 'Think twice', reason: 'Part of the forecast could not be read. Read the full NWS text.' };
+  if (awayNm > BORROW_NM) return { level: 'think', label: 'Think twice', reason: `This water has no forecast of its own here. The nearest one is for water ${Math.round(awayNm)} nm away.` };
   if (!alertsKnown) return { level: 'think', label: 'Think twice', reason: 'Could not check for marine warnings. Check NWS before you go.' };
   if (ageH > FORECAST_OLD_H) return { level: 'think', label: 'Think twice', reason: `The forecast is ${Math.round(ageH)} h old. Get a fresh one before you go.` };
+  const watch = `${ps.some((p) => p.storms) ? ' Thunderstorms possible: watch the sky.' : ''}${ps.some((p) => p.fog) ? ' Some fog possible.' : ''}`;
   const parts = [seas != null ? `seas ${seas} ft or less` : '', wind != null ? `wind ${wind} kt or less` : ''].filter(Boolean);
-  return { level: 'go', label: 'Go', reason: cap(`${parts.join(', ')}.${seas == null ? ' No seas number here.' : ''}${wind == null ? ' No wind number here.' : ''}`) };
+  if (L.line) {
+    const top = Math.max(0, ...ps.map((p) => p.seasHi ?? 0), buoy?.seasFt != null ? Math.round(buoy.seasFt * 10) / 10 : 0);
+    return { level: 'go', label: 'Go', reason: `Seas to ${top} ft${seas > top ? `, at times ${seas}` : ''}, wind to ${wind} kt${gust > wind ? `, gusts ${gust}` : ''}. Your boat's limit is ${feet(L.line)} ft.${watch}` };
+  }
+  return { level: 'go', label: 'Go', reason: cap(`${parts.join(', ')}.${seas == null ? ' No seas number here.' : ''}${wind == null ? ' No wind number here.' : ''}${watch}`) };
 }
+/**
+ * Seas against the boat's own number, period by period: the normal seas count in full; the odd bigger waves
+ * ("occasionally to") mean Think twice, or Stay in when the waves of that period are steep.
+ * -> { stay, think, overLine, steep, limit }: stay and think are the reason in words, or ''.
+ */
+function boatSeas(ps, buoy, L) {
+  const rows = ps.map((p) => ({ sea: p.seasHi ?? p.seasOcc, occ: p.seasHi == null ? null : p.seasOcc, steep: p.steep, bay: p.bay, when: whenOf(p.name) }));
+  if (buoy?.seasFt != null) rows.push({ sea: Math.round(buoy.seasFt * 10) / 10, occ: null, steep: null, when: 'at the buoy now' });
+  const over = (ft) => ft != null && ft >= L.line - 1e-9;
+  const top = (list, k) => list.reduce((a, r) => (r[k] != null && (!a || r[k] > a[k]) ? r : a), null);
+  const big = top(rows, 'sea'), odd = top(rows.filter((r) => over(r.occ)), 'occ'), oddSteep = top(rows.filter((r) => over(r.occ) && r.steep), 'occ');
+  const steep = top(rows.filter((r) => r.steep).map((r) => ({ ...r, ft: r.steep.ft })), 'ft');
+  const say = (r) => `seas to ${r.sea} ft ${r.when}`, sayOdd = (r) => `seas at times to ${r.occ} ft ${r.when}`;
+  const saySteep = (r) => `steep waves, ${r.steep.ft} ft at ${r.steep.s} seconds, ${r.when}`;
+  const out = { stay: '', think: '', overLine: false, steep: !!steep, limit: `Your boat's limit is ${feet(L.line)} ft.` };
+  // bay waters come as a word, not feet, so a big boat gets no more room than anyone: the usual numbers apply too
+  const bay = top(rows.filter((r) => r.bay), 'sea');
+  if (over(big?.sea)) out.stay = say(big);
+  else if (bay?.sea >= STAY_SEAS) { out.stay = `bay waters ${bay.bay} ${bay.when}`; out.limit = ''; }
+  else if (oddSteep) out.stay = `${sayOdd(oddSteep)}, with ${saySteep(oddSteep).replace(`, ${oddSteep.when}`, '')}`;
+  else if (odd) { out.think = sayOdd(odd); out.overLine = true; }
+  else {
+    const why = [];
+    if (big && big.sea > L.goSeas) why.push(say(big));
+    else if (bay?.sea > DEFAULT_LIMITS.goSeas) why.push(`bay waters ${bay.bay} ${bay.when}`);
+    if (steep) why.push(saySteep(steep));
+    out.think = why.join(' and ');
+  }
+  return out;
+}
+/** One decimal, always rounded down, so a limit is never shown higher than it is. */
+export const feet = (n) => String(Math.floor(n * 10 + 1e-6) / 10);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A period name inside a sentence: "Rest Of Today" -> "rest of today", "Saturday and Saturday Night" -> "Saturday, day and night". */
+const whenOf = (name) => String(name || '').toLowerCase()
+  .replace(/^(\w+day) and \1 night$/, '$1, day and night')
+  .replace(/\b(?:sun|mon|tue|wed|thu|fri|sat|christmas)/g, cap);
+
+/** Who made the forecast and when, by the forecast's own clock: "National Weather Service forecast, issued Thu, Dec 24, 12:07 PM." */
+export function sourceLine(issued) {
+  if (!Number.isFinite(Date.parse(issued))) return '';
+  const wall = String(issued).match(/^(\d{4}-\d\d-\d\dT\d\d:\d\d).*[+-]\d\d:?\d\d$/);
+  const at = new Date(wall ? `${wall[1]}:00Z` : issued).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', ...(wall ? { timeZone: 'UTC' } : {}) });
+  return `National Weather Service forecast, issued ${at}.`;
+}
 
 /** "Forecast from 6 h ago, no signal" style age line. */
 export function ageLine(iso, online = true, now = Date.now()) {

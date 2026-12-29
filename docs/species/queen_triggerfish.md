@@ -37,7 +37,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Mostly sea urchins, then crabs (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Sea urchins, crabs, clams and snails that it cracks with strong jaws. ([Turingan 1993](https://fishlab.ucdavis.edu/wp-content/uploads/sites/397/2020/06/Turnigan-Wainwright-1993.pdf) B)
+- Mostly sea urchins, then crabs (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
@@ -53,15 +54,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Squid, Shrimp. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Bait: Squid, Shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### How to fish it
 
-- Anchor tight on the spot: being 20 ft off can mean no bites. Small strong hooks and small baits for small mouths. Use the lightest sinker that holds bottom so you feel the bite. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Anchor tight on the spot: being 20 ft off can mean no bites. Small strong hooks and small baits for small mouths. Use the lightest sinker that holds bottom so you feel the bite. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
@@ -79,7 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 - [Rivera 2019](https://doi.org/10.1002/tafs.10124) B, from elsewhere in the US Atlantic, used for spawning: **not compared with our water yet.**
 
 ### Size, bag and season rules
@@ -198,6 +199,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak none; shown 12/12 mon
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.66 -> 0.70. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Southeast 0.66 -> 0.72, better than with survey catches, so it no longer uses them.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

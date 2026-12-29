@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: On the outer shelf: survey traps only caught them in 120-200 ft, averaging 10 lb. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Tall wrecks first: nine tagged almaco off North Carolina kept picking vessels over lower reef pieces. ([Tharp 2024](https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/) A)
 - Tall wrecks and ledges. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
 - The app: Hangs around sunken ships, wrecks, ledges, steel reefs and concrete rubble; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
@@ -20,7 +21,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Southeast reef cameras counted more almaco over taller bottom and in warmer bottom water. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -31,7 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Sep. NE, ECF: Survey traps only caught them at about 130-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. SE: Survey divers saw them most at 60-80 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Aug-Oct. SE: Best in Aug-Oct: anglers caught them on 7% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- all year. NE, ECF: Not rare: almaco showed on 26% of reef videos from North Carolina to Florida, against 18% for greater amberjack, and rose from 2011 to 2019. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- **Still missing:** SE Dec-Apr; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -46,27 +49,28 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Partly. In southeast Florida dives it was seen more often on reefs with a history of holding bait. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
+- NE: Almaco show up with scad too: 1.2 to 2.6 times more likely on a Georgia reef camera when scad were there. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
 
 ## What to look for
 
 ### Signs to look for
 
-- Hard bottom on the outer shelf. Cameras saw them on 18% of Southeast survey videos. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Hard bottom on the outer shelf. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Vertical (metal) jig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Vertical (metal) jig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
 - NE: A crew got bites right away on a butterfly jig. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
-- Mixed with amberjack on deep wrecks; jigs work well. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
+- Mixed with amberjack on deep wrecks; jigs work well. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Best light, tide and moon
 
@@ -165,21 +169,21 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| occasional | occasional | occasional | occasional | occasional | occasional | occasional |
+| common | occasional | occasional | occasional | occasional | occasional | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| NE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.8 | 0.5 | 0.5 |
-| KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| KEYS | 0.4 | 0.5 | 0.5 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| PAN | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| PAN | 0.6 | 0.5 | 0.5 | 0.4 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak Jul, Aug, Sep, Oct; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
+NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak Jul, Aug, Sep, Oct; shown 12/12 months; KEYS: peak none; shown 6/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 8/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.9, front 0, chlorophyll 0, slope 0.
 
@@ -207,6 +211,8 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/72 before, 72/72 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Apr-Oct, spring in SE Florida (gcoos_almaco; profile cites no references, low). weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 60, 'opt_min': 100, 'opt_max': 400, 'max': 600} -> {'min': 60, 'opt_min': 120, 'opt_max': 400, 'max': 800}
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jul 0.8, Aug 0.8, Sep 0.8, Oct 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE season 0.5 -> 0.8 all year, no longer "Uncommon here". Why: caught by 143 of 1,596 reef boats past 3 nm (9.0%), 2015-2025, as often as greater amberjack (9.2%). Charters catch most of them (25.7% of charters, 3.2% of private boats).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Apr 0.5 to 0.4, May 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4; PAN months: Feb 0.6 to 0.45, Mar 0.6 to 0.45, Apr 0.6 to 0.4, May 0.6 to 0.45, Jun 0.6 to 0.5; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

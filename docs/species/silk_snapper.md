@@ -9,7 +9,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Not only on rock: older studies also found them over mud bottom, grown fish most of all. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
+- Near the edge of the shelf, mostly in about 300 to 460 ft, with grown fish mainly over mud bottom. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -35,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- About half fish. The rest was small bottom animals. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
 - Fish and crustaceans. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/silk-snapper/) A)
 
 ### Stays put or follows
@@ -46,20 +49,22 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Rocky ledges in very deep water, mostly off south Florida. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/silk-snapper/) A)
+- At night they are reported to move up into shallower water to feed. ([Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### How to fish it
 
-- Shelf-edge drop-off, multi-hook rigs with squid. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- SE: Drift ledges in 300-750 ft with a two-hook rig. Most of the snapper take the upper hook, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
+- Shelf-edge drop-off, multi-hook rigs with squid. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon
 
@@ -195,6 +200,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

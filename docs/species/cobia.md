@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Most Florida tag signals came at 68-86°F. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
 - They leave shallow water in fall when it drops below 68°F. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+- Apr. PAN: 67-69°F in late April was the peak for one Destin crew. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - The app: surface water best at 68-84.2 °F, found at 64.4-90.5 °F. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A; Jensen 2020 A; [Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
 
 ### Breaks, color and drop-offs
@@ -29,23 +30,25 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Sep-Dec. SW: Best in Sep-Dec, but never common: anglers caught them on 1.3% of boat trips in the open Gulf, against 0.6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jan-Feb. ECF: The peak for tagged fish off Canaveral. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
 - Mar-May. ECF: Captains' main run, once the water reaches about 69-70°F. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) A; [Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
 - Jun-Jul. ECF: A captain does best on wrecks in 30-60 ft. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
 - Aug. ECF: Tag signals rise when cold upwelling cools the water. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
 - Mar-May. SE: The peak for tagged fish from St. Lucie to Jupiter. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
-- Apr-May. NE: A captain starts about April 15. Another says it begins when the surface hits 68-69°F. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) C; [Scott Jones](https://www.saltwatersportsman.com/year-round-florida-cobia/) B)
+- Apr-May. NE: The beach run. A captain says it begins when the surface hits 68-69°F. One regular likes the last two weeks of April best. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) C; [Scott Jones](https://www.saltwatersportsman.com/year-round-florida-cobia/) B)
 - Nov-Dec. NE: A captain looks for a short run near the beaches when the water is around 68°F. ([Tony Eden](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
 - Jan-Feb. NE: A captain finds the ones that stay on structure in about 85-120 ft. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) B)
 - Dec-Mar. KEYS: Most Keys fish were tagged now. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
 - Nov. KEYS: A captain anchors up-current of Gulf wrecks and chums. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Apr-May. KEYS: East-coast fish arrive. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
-- Nov-Dec. SW: A captain sees them on nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Nov-Dec. SW: A captain sees them on nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
 - Apr-Sep. SW, BIGBEND, PAN: Most tagged Gulf fish were caught again now, with the peak in April. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
 - Apr-Jun. BIGBEND: Best in Apr-Jun: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov. ECF: Best in Nov: anglers caught them on 11% of boat trips past 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Feb-Mar, Nov. NE: Tagged Virginia cobia were all 9 miles or more offshore after mid-November, 38 on average. One went as far south as Daytona Beach. (Jensen 2020 A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
-- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
+- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Jul. ECF: Big-snapper spots also produce cobia and mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - Tip, Feb-Mar. ECF: Cobia show when the surface reaches the upper 60s. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) A)
@@ -54,67 +57,84 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec. NE: Jig cobia on deeper wrecks from early December. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) B)
 - Tip, Sep-Nov. SW: In fall big snook and redfish work the offshore mullet run; permit show up, then cobia nearshore, and sharks are good in the 10,000 Islands at the same time. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
-- **Still missing:** NE Mar, Jun-Oct; ECF Sep-Oct, Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar, Oct; BIGBEND Oct-Mar; PAN Oct-Mar.
+- **Still missing:** NE Jun-Oct; ECF Sep-Oct, Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar; BIGBEND Oct-Mar; PAN Oct-Mar.
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Apr-Sep. Coastal waters from the Carolinas to Cape Canaveral and in the Gulf, most from May to July. ([Brown-Peterson 2000](https://consensus.app/papers/details/w:1620e8e0-1d62-4f41-914b-e8964d78d8bd/) A)
 
 ## What it's looking for
 
 ### Food
 
+- Crabs first: swimming crabs were in about 7 of 10 stomachs. Bigger cobia eat more fish, mostly catfish and eels. ([Meyer 1996](https://consensus.app/papers/details/w:214a5771-fbfd-4ceb-a02f-65dcd0c9cdb0/) A)
 - Crabs first. Also mullet, eels, jacks, herring and squid. It follows rays, turtles and sharks for leftovers. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Off North Carolina they travel close to shore in spring and spread offshore in fall. ([Gottesman 2021](https://consensus.app/papers/details/w:9cca3345-9fd2-4c91-82eb-59ee31518185/) B)
 
 ## What to look for
 
 ### Signs to look for
 
+- Jan-Mar. SE: Calm days: run the beach in 15-30 ft and look for rays with cobia behind them. In March, check nearshore reefs and wrecks too. ([Capt. Mike Holliday](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) B; [Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C)
 - Captains look for manta rays and check each one for cobia. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-sight-fishing-cobia-on-manta-rays-ft-chew-on-this/) A; [Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) A)
 - Wrecks too: a captain watches the surface over them at slack tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Tagged fish off Texas stayed near the surface in summer and spent less and less time there toward winter. ([Streich 2026](https://consensus.app/papers/details/w:0dd8261f-6903-4c9d-997d-d8e4fcc4712c/) A)
+- Mar-Apr. PAN: Small groups near the surface. Sun, a southeast wind and an east current help you see them. ([Sport Fishing](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Mar-Apr. PAN: From just off the sandbar in 8 ft to half a mile out in 50-60 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Bucktail jig, Live eel on a circle hook, Fish-finder (Carolina) rig. Rods: Heavy spinning, Heavy bottom conventional, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Rigs: Bucktail jig, Live eel on a circle hook, Fish-finder (Carolina) rig. Rods: Heavy spinning, Heavy bottom conventional, Fly rod (optional). ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Tip, Mar. ECF: 7 ft medium rod, 40 lb braid, 50 lb leader, 8/0 circle; lead the fish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
 - Tip, ECF: Live menhaden, croaker or mullet on a 6/0 circle. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
-- Tip, Mar. ECF: 7 ft medium rod, 40 lb braid, 50 lb leader, 8/0 circle; lead the fish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) C)
+- Tip: Cobia: 30-50 lb braid with 40-50 lb fluorocarbon. ([Dave Ferrell](https://www.youtube.com/watch?v=Ymr9zKOhmhA) C)
+- Tip, ECF: 30-50 lb braid, 40-50 lb fluoro, pink or chartreuse bucktails. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
 - Tip, Mar-Apr. ECF: Fly: 11-12 weight, 6-8 ft of 60 lb mono. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
 
 ### Bait and lures
 
-- Bait: Live eels (Panhandle), Live pinfish, menhaden, crabs, Dead bait in the chum when anchored. Lures: 2-4 oz bucktail jigs, Plastic eels. ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Bait: Live eels (Panhandle), Live pinfish, menhaden, crabs, Dead bait in the chum when anchored. Lures: 2-4 oz bucktail jigs, Plastic eels. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+- Tip: Bring more than one cobia bait: mullet, eel and crab. ([Dave Ferrell](https://www.youtube.com/watch?v=Ymr9zKOhmhA) C)
 - Tip, Mar. ECF: Bucktail with a whole squid; live bunker or pinfish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) C)
-- Tip: No live well? Keep small baits and crabs in a bucket. ([Josh Jorgensen](https://www.tomrowlandpodcast.com/episodes/tom-rowland-podcast-blacktiph) C)
+- Tip, PAN: Live eel hooks about 9 of 10 cobia; 2-4 oz bucktails to cast. ([Corky Decker](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Tip, Mar-May. PAN: Cobia: cast a live eel or a 2 to 3 oz jig in front of the fish. ([Capt. Don Dineen](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Tip, PAN: Carry several live baits for picky cobia, not only eels. ([Capt. Pat Dineen](https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038) C)
 
 ### How to fish it
 
+- SE: Keep your eye on the ray, not the hooked fish, so you can find the rest. Live pinfish, crab, shrimp or a whole squid all work. ([Salt Water Sportsman](https://www.saltwatersportsman.com/techniques/how-catch-cobia-south-florida/) C)
+- BIGBEND: Anchor 50-75 ft up-current of a reef, chum, and let a live pinfish swim back with no weight, on 3-4 ft of 80 lb leader. ([Capt. Don Chancey](https://www.sportfishingmag.com/?p=45285) B)
 - Mar-May. ECF: Sight-cast. When a ray carries cobia, cast 10 to 20 yards ahead, across its nose, not over it. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
-- Mar-Apr. ECF: Bucktail jig with a soft-plastic eel, worked fast, or live croaker, pogy, mullet or crab. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C; [Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) B)
+- Mar-Apr. ECF: Bucktail jig with a soft-plastic eel, worked fast, or live croaker, pogy, mullet or crab. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C; [Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) A)
 - Nov. NE: Drop a jigging spoon on offshore wrecks in November. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Nov. KEYS: On Gulf wrecks, anchor up-current and chum back to the wreck. Live or dead bait both work. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- Nov-Dec. SW: Keep a jig or a live bait rigged and ready from November: they show up nearshore. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
-- If it's slow: NE, ECF, SE: Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower. ([Salt](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
-- If it's slow: BIGBEND: A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down. ([Florida 2025](https://www.floridasportsman.com/editorial/cobia-fishing-tactics/521152) C)
+- Nov-Dec. SW: Keep a jig or a live bait rigged and ready from November: they show up nearshore. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
+- Mar-May. PAN: Cast a live eel or a 2-3 oz jig in front of the fish. Two feet of 60-80 lb leader. ([Sport Fishing](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
+- Mar-May. PAN: A live eel first, two Destin-area anglers say. Carry a live pinfish or mullet too, for fish that turn it down. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C; [Game & Fish](https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038) C)
+- If it's slow: NE, ECF, SE: Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower. ([Salt Water Sportsman](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
+- If it's slow: BIGBEND: A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down. ([Florida Sportsman](https://www.floridasportsman.com/editorial/cobia-fishing-tactics/521152) C)
+- If it's slow: PAN: Won't take the eel? Show it a live pinfish or mullet. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_saltwater-fishing_ra_0409_03/245038) C)
 - Tip, Oct-Nov. ECF: Pitch baits to cobia riding on rays. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) A)
 - Tip, Mar-May. ECF: When the ray sounds, drop a bucktail, count five, sweep. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
 - Tip, Mar-Apr. ECF: Cast 10 ft to the side of a ray or turtle, never over it. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
-- Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting. Summer: anchor up-current of a wreck, chum and free-line live bait. Have a big net or gaff ready; cobia go crazy at the boat. ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
+- Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting. Summer: anchor up-current of a wreck, chum and free-line live bait. Have a big net or gaff ready; cobia go crazy at the boat. ([Florida Sportsman](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 
 ### Best light, tide and moon
 
 - Mar. ECF: Sunny days, so you can see into the water, from as high up as you can get. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
 - Nov-Feb. KEYS: Around slack tide in the middle of the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Mar-Apr. PAN: The beach run: about March 15 to April 15, half a mile to three miles out, moving west. (2013 article). ([Sport Fishing](https://sportfishingmag.com/cobia-fishing/colossal-cobia-await-florida-s-panhandle) C)
 
 ### Bigger fish
 
 - Apr-May. NE: The first week of May usually brings the biggest ones. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) C)
+- PAN: In the northern Gulf, crabs were the main food. Bigger cobia ate more fish, and those were mostly hardhead catfish and eels. ([Meyer 1996](https://consensus.app/papers/details/w:214a5771-fbfd-4ceb-a02f-65dcd0c9cdb0/) A)
 
 ### Letting it go
 
@@ -203,7 +223,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, chl 0.05, depth 0.1, struct 0.45 |
 | Structure | prefers vessel, charted_wreck, reef_modules, concrete, metal, wellhead, obstruction; reach 1.5 nm |
 | Water color (chlorophyll) | prefers [0.2, 2.0] mg/m³, edge weight 0 |
-| Spawning | Mar, Apr, May, Jun, Jul, Aug |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Bucktail jig, Live eel on a circle hook, Fish-finder (Carolina) rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -221,13 +241,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.4 | 0.2 | 0.3 | 0.6 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
 | ECF | 0.8 | 0.8 | 0.7 | 0.6 | 0.5 | 0.5 | 0.7 | 0.6 | 0.6 | 0.5 | 0.8 | 0.8 |
-| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.2 | 0.2 | 0.4 | 0.4 | 0.5 | 0.5 |
+| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.4 | 0.4 | 0.5 | 0.5 |
 | KEYS | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.2 | 0.2 | 0.2 | 0.4 | 0.5 | 0.6 | 0.6 |
-| SW | 0.3 | 0.3 | 0.4 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 |
-| BIGBEND | 0.1 | 0.1 | 0.2 | 0.7 | 0.9 | 0.8 | 0.6 | 0.5 | 0.6 | 0.7 | 0.2 | 0.1 |
-| PAN | 0.1 | 0.1 | 0.4 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.5 | 0.1 | 0.1 |
+| SW | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 |
+| BIGBEND | 0.1 | 0.1 | 0.4 | 0.7 | 0.9 | 0.8 | 0.6 | 0.5 | 0.6 | 0.7 | 0.4 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.4 | 0.7 | 0.8 | 0.7 | 0.6 | 0.7 | 0.7 | 0.6 | 0.4 | 0.1 |
 
-NE: peak Jun; shown 9/12 months; ECF: peak Jan, Feb, Nov, Dec; shown 11/12 months; SE: peak none; shown 6/12 months; KEYS: peak none; shown 6/12 months; SW: peak Apr, May; shown 9/12 months; BIGBEND: peak May, Jun; shown 7/12 months; PAN: peak May; shown 6/12 months.
+NE: peak Jun; shown 9/12 months; ECF: peak Jan, Feb, Nov, Dec; shown 11/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 6/12 months; SW: peak Apr, May; shown 9/12 months; BIGBEND: peak May, Jun; shown 7/12 months; PAN: peak May; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.9, structure 0.85, front 0.85, chlorophyll 0, slope 0.
 
@@ -268,6 +288,13 @@ NE: peak Jun; shown 9/12 months; ECF: peak Jan, Feb, Nov, Dec; shown 11/12 month
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, structure, weights, depth by month, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 23/34 before, 50/50 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst 66.2/69.8/80.6/91.4 -> 64.4/68.0/84.2/90.5F (Florida telemetry: most detections 20-30C, range 18.3-32.4C; replaces Chesapeake optimum); ECF/SE/KEYS seasons from Florida acoustic detections (Canaveral Jan-Feb peak, Sep-Oct absence; St Lucie/Jupiter Mar-May peak; Keys Apr-May arrivals) (perkinson2018). weights {'sst': 0.35, 'front': 0.05, 'chl': 0.05, 'depth': 0.15, 'struct': 0.4} -> {'sst': 0.4, 'front': 0.0, 'chl': 0.05, 'depth': 0.1, 'struct': 0.45}
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.4, Nov 0.5, Dec 0.5; ECF Jul 0.7, Sep 0.6, Oct 0.5, Nov 0.8; SE Jan 0.5, Feb 0.5, Mar 0.5, Apr 0.5, May 0.5, Sep 0.4, Oct 0.4, Dec 0.5; KEYS Jan 0.6, Feb 0.5, Mar 0.5, Apr 0.4, May 0.4, Sep 0.4, Oct 0.5, Nov 0.6, Dec 0.6; SW Mar 0.4, Nov 0.7, Dec 0.6; PAN Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: none caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
+- 2026-12-25 [#157](https://github.com/samhawkins29/hotspot-fishing-map/pull/157): No score in the Halifax River and Tomoka Basin, nor from the Loxahatchee and Lake Worth Lagoon down the Intracoastal to Miami. Why: 2 caught on 20,689 bay and river trips in east central Florida, 1 on 8,887 in the southeast (docs/SCORING.md, Fresh and salt water).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Jun 0.3 to 0.5; SW months: Feb 0.35 to 0.4; PAN months: Aug 0.55 to 0.65, Sep 0.45 to 0.65, Oct 0.5 to 0.6, Nov 0.15 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Jan 0.35 -> 0.4; BIGBEND Mar 0.25 -> 0.4, Nov 0.25 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

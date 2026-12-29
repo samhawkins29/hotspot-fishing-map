@@ -21,11 +21,15 @@ while b[p:p + 4] != b"7777":
     n, k = struct.unpack(">IB", b[p:p + 5])
     sec[k] = b[p:p + n]
     p += n
-a = np.array(Image.open(io.BytesIO(sec[7][5:]))).astype(int)
-if a.ndim == 3:
-    a = a[..., 0] * 65536 + a[..., 1] * 256 + a[..., 2]
-ref = (struct.unpack(">f", sec[5][11:15])[0] + a) / 10 ** struct.unpack(">H", sec[5][17:19])[0]
-ref = ref[2250:3200, 4150:5350].astype("<f4")  # 32.5 to 23 N, 88.5 to 76.5 W
+start = struct.unpack(">f", sec[5][11:15])[0]
+if sec[5][19] == 0:  # no bits: one value everywhere, no picture (a day with no lightning)
+    ref = np.full((3500, 7000), start)
+else:
+    a = np.array(Image.open(io.BytesIO(sec[7][5:]))).astype(int)
+    if a.ndim == 3:
+        a = a[..., 0] * 65536 + a[..., 1] * 256 + a[..., 2]
+    ref = (start + a) / 10 ** struct.unpack(">H", sec[5][17:19])[0]
+ref = ref[2250:3200, 3600:5350].astype("<f4")  # 32.5 to 23 N, 94 to 76.5 W
 
 js = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "js", "mrms.js")
 code = f"""import {{ readFile }} from 'node:fs/promises'; const {{ decodeMRMS }} = await import(process.argv[1]);

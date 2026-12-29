@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: On artificial reefs off east-central Florida, survey hook lines did best on rubble reefs deeper than 130 ft. More fish in summer. ([McCallister 2022](https://consensus.app/papers/details/w:f4d65753-a870-4349-b4c9-387b32269fe1/) A)
 - Any reef, wreck or ledge with sand around it, at every shelf depth off Jacksonville. The reef's own track record says more than depth or bait. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as sunken ships, concrete rubble and bridge spans, artificial reef modules and steel reefs; spots near mapped structure score higher. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A; [Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B; [Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
 
@@ -34,14 +35,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jul. NE, ECF: Peak spawning, beside hard bottom. One study puts it at about 80-100 ft off northeast Florida, another at about 165-230 ft across the Southeast. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
 - Apr-Jun, Aug-Sep. NE, ECF: Reefs at every depth from 60 to 200 ft. Survey traps caught them on about 3 sets in 10. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- Oct. PAN: A captain finds them in about 50 ft near the beach, and again past 100 ft. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Oct. PAN: A captain finds them in about 50 ft near the beach, and again past 100 ft. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Jun-Aug. SW: A captain finds them from about 120 ft, with bigger ones deeper. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Tip, Dec. NE: Red snapper thick from 9 to 25 miles out. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 - Tip, Jul. PAN: Navarre kayak reefs: 1-1.5 mi out in about 60 ft, live bait from 15-20 ft. ([Tiger Prawn, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
+- Tip, PAN: Mexico Beach snapper: 45-60 ft, only 3 to 6 miles out. ([Capt. Brent Romiti](https://www.floridasportsman.com/editorial/appetite-for-red-snapper/396451) C)
 - Tip, Dec. NE: December: snapper and grouper move onto the party grounds. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
 - Tip, Dec. NE: 60 ft edge ~10 mi off Mayport still held snapper. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
-- Tip, May. NE: Ledges were loaded with 3-12 lb red snapper. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=zDjYxJMXemE) C)
 - Tip, Apr. NE: April outlook: cobia should show on nearshore wrecks and a dolphin run is expected; snapper closer to shore, grouper farther out. Skip the main public numbers for smaller ledges and live bottom. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
 - **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS all year; SW Sep-May; BIGBEND all year; PAN Nov-Sep.
 
@@ -59,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - The reef keeps producing. Survey traps catch them on the same reefs year after year. While on a reef, tagged fish keep within about 100 ft of it from spring to fall, but single fish do move: half had left their first reef within about 6 weeks. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
+- SW: Storms move them: on very low-pressure days about 7 in 100 tagged west Florida fish left the area, against almost none on a normal day. ([Lowerre 2025](https://consensus.app/papers/details/w:68608637-1136-45ec-b707-693ae7511013/) A)
 
 ## What to look for
 
@@ -66,12 +68,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rough natural bottom with some structure, not only the famous wrecks. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A)
 - Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
+- Dec. PAN: Low natural bottom in 70-100 ft as the water cools. Swim a 1 oz soft-plastic jig up about 20 ft, then let it fall. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- PAN: Off Mexico Beach most spots are in 45-60 ft, 3 to 6 miles out. ([Florida Sportsman](https://www.floridasportsman.com/editorial/appetite-for-red-snapper/396451) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Knocker rig (heavy), Fish-finder (Carolina) rig, Sabiki (catch your own bait). Rods: Heavy bottom conventional, Medium bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Rigs: Knocker rig (heavy), Fish-finder (Carolina) rig, Sabiki (catch your own bait). Rods: Heavy bottom conventional, Medium bottom conventional. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 - Tip, PAN: Snapper rig: 50 lb braid, 4 oz egg, 60 lb fluoro. ([Southern Salt](https://www.youtube.com/watch?v=m0F9xHzvXf8) B)
 - Tip, BIGBEND: Frozen squid on circle-hook fish finder rig. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
 - Tip, PAN: Big snapper rig: 65 lb braid, 3 oz egg, 40 lb fluoro. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
@@ -79,32 +83,36 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- Bait: Live grunts, pinfish or sardines, Cut bait (squid, sardine, bonito). Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Bait: Live grunts, pinfish or sardines, Cut bait (squid, sardine, bonito). Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 - Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+- Tip, Jun. PAN: 31 lb snapper: whole Boston mackerel fished up off the bottom. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C)
 - Tip, Jul. PAN: Frozen cigar minnows on the near reefs: triggers and small snapper. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
+- Tip, PAN: Hang a chum block and use big live baits for big snapper. ([Capt. Brent Romiti](https://www.floridasportsman.com/editorial/appetite-for-red-snapper/396451) C)
 - Tip, PAN: Whole frozen cigar minnow threaded through the eye. ([Southern Salt](https://www.youtube.com/watch?v=m0F9xHzvXf8) C)
-- Tip, PAN: Cut bonita for big snapper; shrimp for others. ([Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
-- Tip, Dec. NE: Flatlined live Spanish sardine drew snapper up. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 
 ### How to fish it
 
+- SW: Off Sarasota in 160-200 ft: a sardine hooked through the nose. On the bite, wind hard for 10 seconds to get it off the bottom. ([Capt. Chris Seager](https://www.youtube.com/watch?v=DmAkLSRvF6g) C)
 - PAN: A captain picks live pinfish first, and a crew uses live grunts and pinfish for the big ones. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) C; [Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - Oct-Nov. PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Dec. NE: Live bait on the bottom got a crew big snapper right away in December. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 - Dec-Feb. ECF: A crew uses bonito strips and chunks when big winter snapper are lazy. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
 - Jul. NE: They can ride above the bottom in July: a captain also drifts a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
 - SW: A captain uses a bonito strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
+- Jun-Jul. PAN: Busy public spots: 40-50 lb fluorocarbon. Toss sardine chunks until they eat, then hide the hook in one and let it drift back. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
 - If it's slow: PAN: A Panhandle captain leaves the dock with a plan A, B and C, and tries nearby bottom that is a little deeper or shallower. ([Yamaha](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) B)
+- Tip, Dec. PAN: December snapper on a 1 oz jig: swim it up 20 ft, then let it fall. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) B)
 - Tip, SW: Hammerhead around: reel as fast as possible. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) B)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Tip, BIGBEND: Get snapper up quickly before sharks. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
-- Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs. Lightest sinker that keeps you near bottom; big fish often suspend. Season is short and set by FWC/NOAA: check the rules block below. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs. Lightest sinker that keeps you near bottom; big fish often suspend. Season is short and set by FWC/NOAA: check the rules block below. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon
 
 - PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - PAN, BIGBEND, SW: Morning or midday on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
+- PAN: Stomachs were fuller by day than at dusk on northern Gulf artificial reefs. ([Ouzts 2003](https://consensus.app/papers/details/w:a4f4b1a6-b040-489a-8152-7656d877e9e7/) A)
 - Tip, Jun-Jul. PAN: Tarpon come through in June and July, the same window as the main red snapper trips; redfish and trout are year-round, and he reads tides, weather and structure to find feeding reds. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
 
 ### Bigger fish
@@ -113,6 +121,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - SW: Past 150-170 ft, a captain says. They start around 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - PAN: Use live grunts or pinfish: a big one's belly was full of them. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- PAN: Fish above the pack: the bigger ones ride higher, a captain says. Another got a 31-pounder on a whole mackerel fished up off the bottom. ([Florida Sportsman](https://www.floridasportsman.com/editorial/big-florida-panhandle-red-snapper/396072) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C)
+- PAN: The biggest bait you can: a hand-size hardtail or a very big pinfish, a Destin captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/big-florida-panhandle-red-snapper/396072) C)
 
 ### Letting it go
 
@@ -120,8 +130,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
 - About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - Tip, Jun. ECF: Use a descending tool for out-of-season snapper. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) A)
-- Tip, ECF: Vent red snapper and send them back down. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) A)
 - Tip, SW: Vent behind the pectoral fin before release. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) A)
+- Tip, ECF: Vent red snapper and send them back down. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) A)
 - Tip, ECF: Vent big red snapper before release. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=m-mo91AcFMM) B)
 - Tip, SW: Release fast; venting needs vary by spot. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) C)
 
@@ -287,6 +297,8 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend best 90-250 -> 150-300 ft, Southwest 110-280 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Why: cameras saw them on about 20% of Big Bend stations past 200 ft against 3-5% in 80-150 ft; a commercial catch study puts the west Florida peak at about 200-330 ft.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): No change to values: checked against 412 files behind the two federal rulings. NE Florida charter boats averaged 92-110 ft in every short season reported, 2017-2024; survey video peaks near 130 ft. Both sit inside the 60-200 ft best range.
+- 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
+- 2026-12-29 [#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197) **(PR open, not live yet)**: Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules.
 
 ## Where the data lives
 

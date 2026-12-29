@@ -74,6 +74,7 @@ async function open(sat) {
   await page.waitForFunction(() => window.hotspot?.ocean && window.hotspot.getHotspots(), null, { timeout: 40000 });
   await page.evaluate(() => { [...document.querySelectorAll('button')].find((b) => /agree/i.test(b.textContent))?.click(); window.hotspot.map.jumpTo({ center: [-80, 30], zoom: 8 }); });
   await page.click('#btn-layers');
+  for (const id of ['water', 'map']) { const h = page.locator(`.sp-section[data-sid="${id}"] .sp-head[aria-expanded="false"]`); if (await h.count()) await h.click(); } // these groups start folded
   return { ctx, page, errors };
 }
 const row = (id) => `.sp-item[data-id="${id}"]`;
@@ -100,7 +101,7 @@ try {
   t = await rows(page);
   ok((t.match(/forecast for/g) || []).length === 2, 'picking tomorrow moves both layers and the card says so');
   await page.click(`${row('currents')} .sp-more`);
-  ok(/Limits:/.test(await page.textContent(`${row('currents')} .sp-note`)), 'the explanation is behind the ⋯ button');
+  ok(/Limits:/.test(await page.textContent(`${row('currents')} .sp-extra`)), 'the explanation is behind the ⋯ button');
   // a day that can't be loaded must not leave another day's arrows up
   delete files[items.currents[2].file];
   await page.click(`${row('currents')} [data-date="${day(2)}"]`);

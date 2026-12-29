@@ -10,6 +10,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It likes rough surf, such as sandbars, where breaking waves stir food out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/) A)
+- SW, BIGBEND, PAN: Southern kingfish live from under 16 ft to about 89 ft, most in 16 ft or less (Texas Gulf side). ([Harding 1987](https://consensus.app/papers/details/w:39cc09aa-5245-4dc5-9d1c-af57dc1d9766/) A)
+- Rough, sandy surf. Waves over sandbars are thought to dig up small crabs for it. Also muddy sand in shallow coastal water and salty bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/) A)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -32,12 +34,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Apr-Aug. Off the Southeast, most from April to early June. ([Smith 1985](https://consensus.app/papers/details/w:59df451c-973d-4030-8d41-121352a3a39f/) A)
 
 ## What it's looking for
 
 ### Food
 
+- Bottom food: worms, tiny crustaceans, shrimp, small clams and crabs. Only a little fish. ([ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [McMichael 1987](https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/) A)
 - Small crabs and other crustaceans that the surf digs up, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/) A)
 
 ### Stays put or follows
@@ -54,16 +57,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Bait and lures
 
-- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### How to fish it
 
 - Dec. NE: Live or dead shrimp in the river and at the jetties in December. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
-- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- NE: Small sand fleas or fresh ghost shrimp in the sloughs and run-outs close to the beach. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
+- If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
+- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 
@@ -145,6 +150,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
 | Structure | prefers concrete, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Two-hook surf (pompano) rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -197,6 +203,10 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 48/72 before, 72/72 after).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; BIGBEND 1 of 2,776 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 1 of about 1,310 boats, against 31 of about 540 closer in; ECF 8 of about 3,190 boats, against 17 of about 1,170 closer in; BIGBEND 1 of about 980 boats, against 36 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

@@ -27,6 +27,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 
 MONTHS = "J F M A M J J A S O N D".split()
 MONTH_NAMES = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -71,9 +72,37 @@ MANUAL_CHANGES = {
     "scamp": [("2026-12-18", 22, "open", "NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.")],
 }
 JAX_PR = 32
+FAR_PR = 152
 MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver."))
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
+MANUAL_CHANGES["yellowfin_tuna"].append(("2026-12-25", 136, "open", "ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick."))
+CONSENSUS_PR = 171
+MANUAL_CHANGES.setdefault("red_grouper", []).append(("2026-12-29", 187, "merged", "The 521 reef camera spots added off the Panhandle don't count for red grouper (avoid_types survey_reef_camera). Why: with them the score matched NOAA's camera counts worse, 0.34 to 0.29 in May; cameras there saw few red grouper."))
+for _f in ("red_snapper", "vermilion_snapper", "gag", "scamp", "gray_triggerfish"):
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", 187, "merged", "521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else."))
+MANUAL_CHANGES.setdefault("scamp", []).append(("2026-12-29", 197, "open", "The card shows the Atlantic federal limit of 1 a person (with yellowmouth grouper) since July 6, 2026, NOAA bulletin FB26-031. FWC's page still said 3."))
+MANUAL_CHANGES.setdefault("red_snapper", []).append(("2026-12-29", 197, "open", "Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules."))
+MANUAL_CHANGES.setdefault("hogfish", []).append(("2026-12-29", 197, "open", "Gulf side south of 25 09 N goes by the Atlantic season and limit (FWC hogfish page, NOAA 2017 final rule). It had shown as open in winter."))
+BAIT_PR = 181
+
+
+def _food_web_new():
+    """Fish whose food web entry came with the Dec 28 bait work: everything the readers' files hold."""
+    import glob
+    ids = set()
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bait_2026_12", "diets", "*.json")):
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        for part in ("fish", "new_fish", "new_fish_agency_only"):
+            ids |= set(d.get(part) or {})
+    return sorted(ids)
+
+
 GAPS_PR = "gaps-2026-12-21"
+ATLANTIC_PR = 183
+for _fish in ("red_drum spotted_seatrout black_drum common_snook tarpon florida_pompano spanish_mackerel bonefish permit cobia yellowtail_snapper mutton_snapper "
+              "lane_snapper crevalle_jack blackfin_tuna").split():
+    MANUAL_CHANGES.setdefault(_fish, []).append(("2026-12-29", ATLANTIC_PR, "merged", "Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change."))
 MANUAL_CHANGES.setdefault("yellowtail_snapper", []).append(("2026-12-21", GAPS_PR, "open", "Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate."))
 MANUAL_CHANGES.setdefault("black_sea_bass", []).append(("2026-12-21", GAPS_PR, "open", "Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates."))
 MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))
@@ -102,6 +131,57 @@ _UNI = {
 }
 for _sid, _txt in _UNI.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-19", 33, "open", _txt))
+# Dec 25 source check: tools/advice_check_2026_12/ (reasons in its README).
+_ADV = {
+    "hogfish": "Rig is a knocker rig, or a jig head with a circle hook. Why: FWC's reef fish hook rule calls for circle hooks with natural bait in the Gulf and north of 28° N, and doesn't mention jig heads, so this is the safe reading.",
+    "gray_snapper": "Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.",
+    "black_sea_bass": "Squid and shrimp line now says circle hook. Why: FWC reef fish hook rule.",
+    "red_grouper": "Source for the red tide note changed to SEDAR61-WP-06. Why: the FWC page cited before names goliath grouper, not red grouper. No score change.",
+}
+for _sid, _txt in _ADV.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 144, "merged", _txt))
+for _sid, _txt in {
+    "yellowfin_tuna": "Panhandle: season 0.3-0.6 -> 0.65 in every month, depth best from 2,000 ft (from 1,000), surface water best from 68°F, up to +10% beside deep rigs, and the area now reaches west to the rigs (more_boxes). Why: longline sets 1999-2005, held back: a yellowfin on 74% of sets in colored water in December to February against 7% in blank water. Turns back the December 18 cut (0.6 -> 0.3), which was made because the color covered so much deep Gulf.",
+    "blackfin_tuna": "Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.",
+    "bigeye_tuna": "Panhandle: rare -> occasional, October-March 0.5, and deep rigs count as its structure. Why: 7-13% of deep longline sets in November-March; Destin Rodeo weigh-ins in four Octobers. Still uncommon, capped at 59.",
+    "gulf_kingfish": "Panhandle months turned around: best November-February (was summer). Why: angler interviews, 2021-2025 held back: rank 0.31 to 0.72.",
+    "florida_pompano": "Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.",
+    "spanish_mackerel": "Panhandle November 0.3 -> 0.5. Why: angler interviews, 53 days.",
+    "great_barracuda": "Panhandle May 0.03 -> 0.4, October 0.03 -> 0.45. Why: angler interviews, both halves of the years agree.",
+    "gray_snapper": "Panhandle December 0.2 -> 0.4 (slow month). Why: angler interviews, 37 days.",
+    "lane_snapper": "Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.",
+    "wahoo": "Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.",
+}.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", 185, "merged", _txt))
+# River and bay fix, 2026-12-25: tools/salinity_2026_12/ (all 105 fish checked, reasons in its README).
+for _sid, _n in {"cobia": "none", "king_mackerel": "3", "little_tunny": "1"}.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 149, "merged", f"No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: {_n} caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water)."))
+MANUAL_CHANGES.setdefault("cobia", []).append(("2026-12-25", 157, "merged", "No score in the Halifax River and Tomoka Basin, nor from the Loxahatchee and Lake Worth Lagoon down the Intracoastal to Miami. Why: 2 caught on 20,689 bay and river trips in east central Florida, 1 on 8,887 in the southeast (docs/SCORING.md, Fresh and salt water)."))
+# Two reef fish set to how often boats really catch them, Samuel's card tap 2026-12-25: tools/consensus_2026_12/README.md.
+SCORE_PR = 172
+MANUAL_CHANGES.setdefault("white_grunt", []).append(("2026-12-25", SCORE_PR, "merged", "NE and ECF now \"Uncommon here\": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting."))
+MANUAL_CHANGES.setdefault("almaco_jack", []).append(("2026-12-25", SCORE_PR, "merged", "NE season 0.5 -> 0.8 all year, no longer \"Uncommon here\". Why: caught by 143 of 1,596 reef boats past 3 nm (9.0%), 2015-2025, as often as greater amberjack (9.2%). Charters catch most of them (25.7% of charters, 3.2% of private boats)."))
+# Bay and beach fish far offshore, 2026-12-25: tools/fish_waters_2026_12/ (every fish checked, reasons in its README).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fish-waters.json"), encoding="utf-8") as _f:
+    _FAR = json.load(_f)["species"]
+for _sid, _n in {"southern_flounder": ["SW"], "atlantic_croaker": ["SW"], "black_drum": ["SW", "KEYS", "PAN"], "silver_perch": ["SW", "BIGBEND", "PAN"],
+                 "sand_seatrout": ["SW", "PAN"], "spot": ["SW"], "southern_kingfish": ["SW", "BIGBEND", "PAN"], "gulf_kingfish": ["BIGBEND"], "common_snook": ["NE"], "bonefish": ["KEYS"]}.items():
+    _t = "; ".join(f"{g} {_FAR[_sid][g]['caught']} of {_FAR[_sid][g]['trips']:,} boats" for g in _n)
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", FAR_PR, "merged", f"No score past state waters where boats out there don't catch it: {_t} (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore)."))
+# Food web for every fish, 2026-12-28: tools/bait_2026_12/ (words only, no score reads it).
+for _sid in _food_web_new():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-28", BAIT_PR, "merged", "What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md."))
+# Papers found with Consensus, 2026-12-25: tools/consensus_2026_12/ (every fact checked against its paper by a second reader).
+for _sid in ["cobia", "great_barracuda", "black_drum", "king_mackerel", "african_pompano", "tripletail", "gulf_flounder", "red_hind", "striped_mullet", "weakfish", "southern_kingfish", "spot"]:
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", CONSENSUS_PR, "merged", "Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md."))
+# Fish boats catch closer in, 2026-12-25: fair at best past state waters (tools/fish_waters_2026_12/best_water.py).
+HELD_PR = 164
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fish-best-water.json"), encoding="utf-8") as _f:
+    _BEST = json.load(_f)["species"]
+for _sid, _v in _BEST.items():
+    _t = "; ".join(f"{g} {a['off'][0]} of about {round(a['off'][1], -1):,} boats, against {a['near'][0]} of about {round(a['near'][1], -1):,} closer in" for g, a in {**_v.get("areas", {}), **_v.get("also", {})}.items() if a.get("fair"))
+    if _t:
+        MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", HELD_PR, "merged", f"Fair at best (59) past state waters, where boats rarely catch it: {_t} (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in)."))
 # "Uncommon here" review, 2026-12-21 (PR 75): raised only where a public source backs a regular catch.
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-21", 75, "open", "SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate."))
 MANUAL_CHANGES.setdefault("gag", []).append(("2026-12-21", 75, "open", "ECF season 0.5 -> 0.6 all year (same as NE), so gag off Canaveral and Fort Pierce lose the Uncommon here badge. Why: SEDAR 71-WP05 puts east Florida far above every other South Atlantic state for gag recreational landings; NOAA notes gag spawning aggregations on the Oculina reefs from Fort Pierce to Cape Canaveral. Month shape is an estimate."))
@@ -124,6 +204,28 @@ _REEF = {
 }
 for _sid, _txt in _REEF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "merged", _txt))
+CATCH_PR = 180
+# Offshore catch tests, 2026-12-28: tools/catch_tests_2026_12/ (every change with its evidence is in changes.json there)
+def _catch_tests():
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catch_tests_2026_12")
+    sys.path.insert(0, here)
+    from fish_table import change_text
+    with open(os.path.join(here, "changes.json"), encoding="utf-8") as h:
+        rows = json.load(h)["changes"]
+    with open(os.path.join(here, "tests.json"), encoding="utf-8") as h:
+        tests = json.load(h)
+    lines = {}
+    for c in rows:
+        lines.setdefault(c["fish"], []).append(change_text(c))
+    for key, say in (("survey_added", "survey catches now count in the score"), ("survey_dropped", "survey catches no longer count, the score does as well without")):
+        for fish, areas in tests[key].items():
+            lines.setdefault(fish, []).append(f"{', '.join(areas)}: {say}")
+    for fish, what in lines.items():
+        MANUAL_CHANGES.setdefault(fish, []).append(("2026-12-28", CATCH_PR, "merged", "; ".join(what) + ". Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there."))
+
+
+
+_catch_tests()
 # Gulf reef fish round, 2026-12-23: tools/gulf_reef_2026_12/ and docs/FOOD-WEB.md ("Gulf cameras").
 _SWORD = "Depth 1,200-3,000 ft everywhere -> by region (Gulf 1,000-1,800, Keys 900-1,900, SE 900-2,100, ECF 900-1,800, NE 1,000-2,600 ft). Flat months -> August to December best off NE, less so in the Keys and SE. Southwest Florida shown. Breaks 0.26 -> 0.10, drop-offs 0.16 -> 0.10, water color out. Why: catch per hook on 35,000 NOAA longline sets; on held-back years the match went -0.08 -> 0.45, mostly in the Gulf. See docs/SWORDFISH.md."
 MANUAL_CHANGES.setdefault("swordfish", []).append(("2026-12-24", 107, "merged", _SWORD))
@@ -206,6 +308,44 @@ _PAPERS = {
 }
 for _sid, _txt in _PAPERS.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", PAPERS_PR, "merged", _txt))
+# where FWC nets caught each inshore fish (tools/inshore_catch_2026_12)
+_NETS = {
+    "spotted_seatrout": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.57 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0). Northeast Florida bays, June to September: slower than the rest of the year (season 0.9 to 0.62-0.69), in both NOAA interviews and FWC nets.",
+    "red_drum": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0).",
+    "black_drum": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.59 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).",
+    "common_snook": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).",
+    "southern_flounder": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.54 to 0.64 (0.5 = coin flip); the best-scored fifth of a bay caught 1.9 times the usual (was 1.3).",
+    "gulf_flounder": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.51 to 0.62 (0.5 = coin flip); the best-scored fifth of a bay caught 1.4 times the usual (was 1.0).",
+    "permit": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3).",
+    "florida_pompano": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.8 times the usual (was 1.3).",
+    "gray_snapper": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.55 (0.5 = coin flip); the best-scored fifth of a bay caught 1.5 times the usual (was 1.1). Southwest bays, November to April: a little slower (season 0.9 to 0.72-0.79), in both NOAA interviews and FWC nets.",
+    "ladyfish": "Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.56 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).",
+    "sheepshead": "Tested on FWC survey nets, not put on the inshore catch map: the map found them again in later nets, but fits photographed catches clearly worse: anglers catch them on docks and bridges, where nets don't work. Inshore spots top out at 84. Big Bend bays, November: better (season 0.6 to 0.95), in both NOAA interviews and FWC nets.",
+    "crevalle_jack": "Tested on FWC survey nets, not put on the inshore catch map: the map fits photographed catches a little worse. Inshore spots top out at 84.",
+    "tarpon": "Tested on FWC survey nets, not put on the inshore catch map: only 238 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.",
+    "tripletail": "Tested on FWC survey nets, not put on the inshore catch map: only 105 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.",
+    "bonefish": "Tested on FWC survey nets, not put on the inshore catch map: only 66 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.",
+    "weakfish": "Tested on FWC survey nets, not put on the inshore catch map: FWC records them only as a mix with sand seatrout. Inshore spots top out at 84.",
+}
+for _sid, _txt in _NETS.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-28", 179, "merged", _txt))
+# Southwest and Big Bend round (tools/sw_bigbend_2026_12): one note per fish, from its own list of settings
+SWBB_PR = 184
+
+
+def _swbb():
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sw_bigbend_2026_12", "changes.json"), encoding="utf-8") as f:
+        changes = json.load(f)["changes"]
+    out = {}
+    for c in changes:
+        kind, area, *month = c["set"].split(".")
+        out.setdefault(c["fish"], {}).setdefault(area, []).append(
+            f"{MONTH_NAMES[int(month[0])]} {c['old']:g} -> {c['new']:g}" if kind == "season" else "now shown as Uncommon here" if kind == "tier" else f"depth {c['new']['min']}-{c['new']['max']} ft, best {c['new']['opt_min']}-{c['new']['opt_max']}")
+    return {f: "; ".join(f"{a} " + ", ".join(v) for a, v in areas.items()) for f, areas in out.items()}
+
+
+for _sid, _txt in _swbb().items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", SWBB_PR, "merged", _txt + ". Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md)."))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 
@@ -393,6 +533,20 @@ def write_cards(out_dir):
 
 
 @functools.lru_cache(maxsize=1)
+def captain_seasons():
+    """Best months changed where captains beat the app (tools/captain_tests_2026_12/seasons.py), as one change note per fish."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "captain_tests_2026_12", "season-changes.json")
+    out = {}
+    for f, areas in load_json(path).items():
+        for r, x in areas.items():
+            diff = [f"{MONTH_NAMES[m]} {a:g} -> {b:g}" for m, (a, b) in enumerate(zip(x["was"], x["now"])) if a != b]
+            if diff:
+                out.setdefault(f, []).append(("2026-12-25", 131, "merged", f"{r} season: {', '.join(diff)}. Why: captains' best months beat the app's in NOAA dockside interviews, "
+                                              "in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md)."))
+    return out
+
+
+@functools.lru_cache(maxsize=1)
 def survey_seasons():
     """Season values set from the angler survey (tools/angler_survey_2026_12/apply_seasons.py), as one change note per fish."""
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "angler_survey_2026_12", "apply_seasons.py")
@@ -432,6 +586,11 @@ def live_block(sp, ctx):
     else:
         L.append(f"| Water temp °F (min / best / max) | {fmt(t.get('min'))} / {fmt(t.get('opt_min'))}-{fmt(t.get('opt_max'))} / {fmt(t.get('max'))}; "
                  f"cold kill {fmt(t.get('lethal_min'))}; confidence {sp.get('sst_confidence', '-')} |")
+        for rid, b in (sp.get("offshore_sst_f_by_region") or {}).items():
+            L.append(f"| Water temp in {rid} °F | {fmt(b['min'])} / {fmt(b['opt_min'])}-{fmt(b['opt_max'])} / {fmt(b['max'])} |")
+    rig = sp.get("rig_bonus")
+    if rig:
+        L.append(f"| Deep oil and gas rigs | up to +{round(100 * rig['bonus'])}% within {fmt(rig['max_distance_nm'])} nm ({', '.join(rig['regions'])}) |")
     L.append("| Weights | " + ", ".join(f"{k} {fmt(v)}" for k, v in w.items() if v) + " |")
     st = sp.get("structure") or {}
     if st.get("weight"):
@@ -559,7 +718,7 @@ def live_block(sp, ctx):
         changes.append(("2026-12-18", 18, "merged", txt))
     if is_trolled(sp):
         changes.append(ROUTE_PR)
-    changes += MANUAL_CHANGES.get(sid, []) + survey_seasons().get(sid, [])
+    changes += MANUAL_CHANGES.get(sid, []) + survey_seasons().get(sid, []) + captain_seasons().get(sid, [])
     changes.sort(key=lambda c: (c[0], c[1]))
     if changes:
         for date, pr, status, text in changes:

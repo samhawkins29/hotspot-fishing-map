@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Around big bottom features such as seamounts and ridges (Puerto Rico). ([Overly 2024](https://consensus.app/papers/details/w:0a25c222-6ac4-4158-9a21-54e850ba9591/) B)
 - The app: Gathers on high-relief bottom on the slope (ridges, steep breaks, pinnacles); almost none of it is mapped, so structure adds little. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
 
 ### Depth
@@ -25,7 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- all year. KEYS: Captains catch them all year, mostly in 500-1,000 ft and deeper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+- all year. KEYS: Captains fish 500-1,000 ft and deeper, and name no season. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
 - all year. SE: A captain says strong Gulf Stream current keeps anglers off them here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A)
 - **Still missing:** ECF all year.
 
@@ -37,7 +38,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Lanternfish and other small deep-water fish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
+- Squid, deep-water shrimp and small deep-water fish such as lanternfish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B; [Cummings 2003](https://sedarweb.org/docs/wpapers/SEDAR4_DW_07.pdf) B)
+- Squid, shrimp and deep-water fish such as lanternfish (Puerto Rico study). ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
 
 ### Stays put or follows
 
@@ -53,16 +55,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### How to fish it
 
 - SE: Whole squid on a deep-drop rig, in canyons and on ledges near 1,000 ft. ([Nick (Spot On)](https://www.youtube.com/watch?v=wOpeoz6uttI) B)
-- High-relief slope bottom; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- KEYS: Fish 50-80 ft above the bottom, a captain says: they sit higher than snowy grouper. A slim strip or one squid suits their small mouth. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=-TtdYQ6OZpE) C)
+- High-relief slope bottom; electric reels. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon
 
@@ -197,6 +200,7 @@ NE: not shown; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 mon
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

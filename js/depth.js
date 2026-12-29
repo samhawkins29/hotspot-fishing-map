@@ -1,5 +1,7 @@
 // Tap-to-read depth from the prebuilt grid (data/depth.bin + data/depth.json).
 
+import { readTwice } from './raster.js';
+
 let grid = null;
 let loading = null;
 
@@ -10,10 +12,7 @@ export function loadDepthGrid(base = 'data/') {
 }
 
 async function fetchGrid(base) {
-  const [hdrRes, binRes] = await Promise.all([fetch(base + 'depth.json'), fetch(base + 'depth.bin')]);
-  if (!hdrRes.ok || !binRes.ok) throw new Error('depth grid not available');
-  const hdr = await hdrRes.json();
-  const buf = await binRes.arrayBuffer();
+  const [hdr, buf] = await Promise.all([readTwice(base + 'depth.json', (r) => r.json()), readTwice(base + 'depth.bin', (r) => r.arrayBuffer())]);
   const view = new DataView(buf);
   const n = hdr.width * hdr.height;
   const values = new Uint16Array(n);

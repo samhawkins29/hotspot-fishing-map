@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes onto the flats to dig food out of the bottom, then drops back to deeper water as the tide falls. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
+- Shallow flats of sand, grass or rock, plus mangrove edges and river mouths. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Depth
 
@@ -17,8 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- Cold snaps kill them in shallow Florida Bay. No exact cold limit is known. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
-- In the Bahamas they still used creeks at 93°F and left when it got near 97°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
+- Cold snaps kill them in shallow Florida Bay. In the 2010 freeze, water under 60°F was stressful, and four days at 52°F killed many warm-water fish. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+- In the Bahamas tagged fish still used creeks at 93°F, and others were caught there above 95°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
 - The app: surface water best at 71.6-87.8 °F, found at 62.6-95 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Breaks, color and drop-offs
@@ -38,16 +39,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Small crabs first, then toadfish and shrimp. Bigger fish eat more crabs and toadfish, smaller ones more shrimp. ([Crabtree 1998](https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/59741315) A)
 - Crabs, shrimp, clams, snails, worms and small fish such as toadfish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- KEYS: In the upper Keys, few tagged fish kept to one flat. They used the study area for anywhere from 3 days to 2 months. ([Humston 2005](https://consensus.app/papers/details/w:10b5ab80-581b-4779-bea0-c129c2639b55/) A)
 
 ## What to look for
 
 ### Signs to look for
 
+- Jun-Aug. MIAMI: Biscayne Bay in summer: small flats and strip banks where the tide moves well and the water is cooler. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - In cold spells they shelter in the warmer water of canals. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 - Flats under about 6 ft deep (Bahamas study). (Lombardo 2020 B)
 
@@ -55,18 +58,21 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Bait and lures
 
-- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Tip, May. SE, KEYS: Shrimp for bonefish, silver-dollar crabs for permit. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
 
 ### How to fish it
 
-- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- MIAMI: Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
+- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
+- MIAMI: Biscayne Bay: a morning incoming tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Capt. Bob Branham](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - The rising tide, often in water less than a foot deep. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Bigger fish
@@ -222,6 +228,11 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 21/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning.where filled with offshore deep-dive spawning (Bahamas; lombardo2020); months left empty because the Nov-Apr timing rests on unverified danylchuk2011.
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: KEYS 6 of 8,886 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SE 2 of about 4,790 boats, against 21 of about 5,560 closer in; KEYS 4 of about 3,440 boats, against 149 of about 4,250 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 66 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

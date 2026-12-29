@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It spawns close to shore through spring and summer. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/sand-seatrout/) A)
+- Deep mud bottom with no seagrass (Tampa Bay and Charlotte Harbor). ([Knapp 2008](https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/) A)
 
 ### Depth
 
@@ -26,16 +27,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Feb, Dec. NE: Best in Feb and Dec: anglers caught them on 4% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year; PAN all year.
+- Aug-Dec. PAN: Best now: bay anglers got them on 12% of trips, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year; PAN Jan-Jul.
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Mar-Sep. Mostly in lower bays and the shallow Gulf, in about 23-49 ft. ([Ditty 1991](https://consensus.app/papers/details/w:6a5cf3fe-7621-486e-89fa-7cda6de08392/) B)
 
 ## What it's looking for
 
 ### Food
 
+- Small fish, mostly anchovies, and shrimp. Smaller ones in Apalachicola Bay also ate tiny shrimp called mysids. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A)
 - Small fish and shrimp. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/sand-seatrout/) A)
 
 ### Stays put or follows
@@ -52,11 +55,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 
 ### Bait and lures
 
-- Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: Soft plastic paddle tails and shrimp, Topwater plugs at first light. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+- Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: Soft plastic paddle tails and shrimp, Topwater plugs at first light. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 
 ### How to fish it
 
@@ -69,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - BIGBEND: Fish inside 10 miles: kept ones averaged 12.6 inches to the fork there, against 11.5 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Sand seatrout over about 7 inches (not counting the tail) hold in the saltier lower bay; smaller ones stay near river mouths (Tampa Bay, Charlotte Harbor). ([Knapp 2008](https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/) A)
 
 ### Letting it go
 
@@ -196,6 +200,9 @@ NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not show
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN Mar 0.45, Apr 0.45, May 0.5, Jun 0.45, Jul 0.4, Aug 0.45; SW May 0.5, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SW 0 of about 3,270 boats, against 15 of about 4,020 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

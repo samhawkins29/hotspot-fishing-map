@@ -1,7 +1,7 @@
-# Trip prep (Plan > Trip prep)
+# Plan my trip (called Trip prep until Dec 2026)
 
-Pick the day, where you leave from and up to 4 fish. Steps 2 and 3 plan the day hour by hour: [DAY-PLAN.md](DAY-PLAN.md). This page is about
-step 4, **Gear**: the app builds a rundown for the trip: what to focus on, rods and reels,
+Three steps: **1 Fish**, **2 My day**, **3 Get ready**. The first two are in [DAY-PLAN.md](DAY-PLAN.md). This page is about
+step 3: float plan, boat checklist, saving the maps, one pack list for the trip, then each fish's gear folded under its name. For each fish the app builds a rundown for the trip: what to focus on, rods and reels,
 rigs to tie (hooks, leaders, weights, line), bait and lures, what else people use, release gear and gear rules, and
 the daily FWC/NOAA rules block for each fish, then a pack list and a "night before" list. **Print or save as PDF**
 gives a compact two-column sheet: 2 pages for 1-2 fish, about 3 for 3-4 fish. Works offline.
@@ -11,6 +11,15 @@ Data: `data/tackle.json` (knowledge base), plus `data/hotspot-rules.json` (seaso
 depth, forage, technique notes, release tip) and `data/fish-rules.json` (limits, via `js/fishrules.js`).
 Check: `node dev/tackle-check.mjs`.
 
+## How it stays simple (Samuel, Dec 24, 2026: "it's clunky ... we need to be more streamlined")
+
+- **Fish are picked for you** (`trip.auto`), and picked again when the inlet, month or kind of trip changes, until you tap a fish. Then they are yours.
+- **One inlet for the whole app** (`js/inlets.js`, `inletchange` event): the trip, Fish to target now, Best ramp and Long trip never ask twice.
+- **Any screen can hand over a fish**: `new CustomEvent('plantrip', { detail: { fish: ['wahoo'], ramp } })`. It joins the fish you chose and replaces the ones we picked.
+- **Folded, never gone.** "See more" is the shared fold (`js/more.js`). What you open stays open when the sheet is drawn again. Warnings, closed fish and the go / no-go call are never folded.
+- The checklist, float plan and offline sheet, opened from step 3, come back to step 3 when closed.
+
+Check: `node dev/plan-check.mjs` (five screen sizes, also with 150% text).
 
 ## Plan > Rigs
 
@@ -27,11 +36,11 @@ directly or with a reviewed patch script, then run the check. The seed script re
 | Key | What it holds |
 |---|---|
 | `setups` | Rod and reel outfits (15): rod, reel, line, leader, use, basis, sources |
-| `rigs` | Rigs (55): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
+| `rigs` | Rigs (60): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
 | `profiles` | Shared tackle for fish that fish alike (reef_light, reef_heavy, deep, inshore, surf, shark, pelagic_troll) |
 | `species` | One entry per fish in the hot spot rules (105). Names a profile and/or lists its own setups, rigs, baits, lures, focus, variations. Species fields replace the profile's |
 | `release` | Release gear by fish group (reef fish: descending device and dehooker) |
-| `gear_rules` | Hook and release-gear rules copied by hand from FWC (reef fish Atlantic/Gulf, sharks), with the date checked |
+| `gear_rules` | Hook and release-gear rules copied by hand from FWC (reef fish Atlantic/Gulf/Keys, sharks), with the date checked. The Keys text covers both coasts, because a Keys boat can fish either side |
 | `night_before` | Prep notes by kind of fishing (troll, live, bottom, deep, inshore, surf); picked from the rigs a trip uses |
 | `kinds` | The four "kind of trip" buttons and which fish groups they show |
 | `compare` | Fish whose rigs get mixed up (kingfish and wahoo): a side-by-side table, and `rigs` (`tackle:<id>` or `book:<id>`) saying who each rig is for and what to change for the other fish. Depth and water temp rows are read live from `hotspot-rules.json`. A new kingfish or wahoo rig needs an entry here or the check fails |
@@ -54,10 +63,17 @@ Rig Book and our own research notes carry no letter. Not graded yet: the links i
 `goliath_spin`, `jack_live`. A size or length its source doesn't give is left off the drawing. All the older sources were opened again the same day
 (three would not open or are video). Leader sizes on four older lure rigs were not in their sources and were corrected or removed.
 
+**Dec 24, 2026 seminar rigs.** `tools/genoun_seminars_2026_12/add_rigs.py` (applied once) added five of Capt. Mike Genoun's rigs from his filmed
+seminars: `wahoo_plug`, `mutton_unclip`, `slow_pitch` (3 sizes), `grouper_weak_link`, `snowy_two_hook`. Lengths he doesn't give are left off.
+
 **Never put limits here.** Size, bag and season come only from `data/fish-rules.json`; the check fails on limit-like
 text. "Peak/fair/slow" in the rundown is when the fish are around (hot spot season), not legal seasons.
 
-**Gear rules are dated.** `gear_rules` was copied from the FWC gear rules and shark pages on 2026-12-20 and is shown
+**Jig heads with bait.** FWC's reef fish hook rule doesn't mention jig heads. Where circle hooks are required, a reef fish rig or line with natural bait on a jig head says to use one with a circle hook, the safe reading.
+
+**Season words match the map.** Hot month, Fair month, Slow month, Not around now and Uncommon here use the cut-offs in `js/hotspot-engine.js`.
+
+**Gear rules are dated.** `gear_rules` was copied from the FWC gear rules and shark pages on 2026-12-20 (reef hooks read again 2026-12-25) and is shown
 with "confirm with FWC". Re-check it when FWC changes reef fish gear rules, and update `checked`.
 
 ## Main sources
@@ -220,10 +236,8 @@ trip date. A saved trip older than today is ignored and the planner starts on to
 
 ## Known gaps
 
-- No weather or sea forecast in the rundown (no offline source); the night-before list says to check it.
-- Rig Book rigs have no size options yet; only the 7 trip prep rigs with sources for several sizes do.
-- Knots are named and explained in the tap card but not illustrated here. The Rig Book has step-by-step knot drawings (`data/knots.json`
-  there); "Step through in Rig Book" reaches them.
+- The gear rundown has no weather in it; the forecast is in step 2, My day.
+- Most rigs have one size only: 18 of the 60 trip prep rigs and 14 of the 38 Rig Book rigs have size sets with a source.
 - Tackle is not yet split by region beyond the trolling library and technique notes (for example Panhandle vs Keys
   grouper leaders). Add `regions` notes on a fish when a source shows a real difference.
 - Fish added later to the hot spot rules need a tackle entry (the check fails until they have one).

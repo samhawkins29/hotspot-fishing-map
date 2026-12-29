@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Deep wrecks and ledges. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Deep wrecks and ledges. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - The app: Sticks close to bottom structure such as sunken ships, ledges, coral reef and concrete rubble and bridge spans; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 
 ### Depth
@@ -26,7 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Jun-Jul. SE, KEYS: Spawning season. Groups form in the week before the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+- Jun-Jul. SE, KEYS: Spawning season. Spawning is usually 4 to 8 days after the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 - Aug. SE, KEYS: Anglers land the most in July and August. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 - Aug-Oct. SE: A survey found a spawning gathering at about 200 ft off Homestead. ([Binder 2021](https://doi.org/10.3389/fmars.2021.671477) A)
 - **Still missing:** SE Nov-May; KEYS Sep-May.
@@ -39,12 +39,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Fish. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
-- Fish: nothing else was in the 11 stomachs looked at (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Fish. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
+- Fish: nothing else was in the 11 stomachs looked at (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
-- Little tracking data. Gathers at spawning sites in summer. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Little tracking data. Gathers at spawning sites in summer. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ## What to look for
 
@@ -56,15 +56,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Cubera snapper lobster rig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Cubera snapper lobster rig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Salt Water Sportsman](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- Bait: Large live baits (lobster where legal, mullet, jacks). Lures: Vertical jigs, Bucktails. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Large live baits (lobster where legal, mullet, jacks). Lures: Vertical jigs, Bucktails. ([Salt Water Sportsman](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
-- Heavy tackle near wrecks, ledges and bridges, mostly at night. Spawning sites are info only. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Heavy tackle near wrecks, ledges and bridges, mostly at night. Spawning sites are info only. ([Salt Water Sportsman](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon
 
@@ -82,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 

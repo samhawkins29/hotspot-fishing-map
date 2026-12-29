@@ -10,15 +10,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lies flat on the bottom of bays, creeks and even fresh water, matching its color, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
+- Soft bottom: mud, clay or silt. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B; [Craig 2015](https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/) A; [Steffen 2023](https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and artificial reef modules, so nearby structure adds a little. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
 
 ### Depth
 
 - The app: best in 2-30 ft, found in 0-230 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+- Tip, Feb. PAN: February flounder: reefs in 50 to 65 ft, a mile to a mile and a half out. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/) B)
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- The fall run comes in bursts after the water drops 7°F or more. (Texas inlets). ([Cummings 2026](https://consensus.app/papers/details/w:3a587122-d92f-4808-85ce-d06d75942044/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -26,12 +29,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Oct-Nov. NE: A captain's fall run, set off by rain and cooling water. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
+- Oct-Nov. NE: A captain's fall run, set off by rain and cooling water. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) B)
 - Dec-Jan. NE: Offshore to spawn. Tagged fish were at about 50-100 ft. ([White 2020](https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open) B)
 - Mar. NE: A club column says the spring run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
 - Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Nov-Feb. PAN: Offshore to spawn. A captain checks the sand beside wrecks 1-3 miles out. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
 - Oct-Nov. SW, BIGBEND: The run out to the Gulf, mostly mid-October to mid-November and often after cold fronts. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+- Tip, Nov-Dec. PAN: Early winter flounder: reefs and wrecks in 65-70 ft. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) B)
+- Tip, Dec-Feb. PAN: Winter flounder on near reefs: late December through January. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) B)
 - Tip, Oct-Nov. ECF: Fall mullet run means lots of bait options. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - **Still missing:** NE Feb, Apr-Sep; ECF Dec-Sep; SW Dec-Sep; BIGBEND Dec-Sep; PAN Mar-Oct.
 
@@ -43,47 +48,62 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly small fish, such as anchovies, mullet, menhaden and croaker, then shrimp. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [ADA181588](https://apps.dtic.mil/sti/pdfs/ADA181588.pdf) B)
 - Mostly small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- It stays put, usually within half a mile or so in spring and summer. The big move is in fall. (North Carolina tags). ([Craig 2015](https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/) A)
+- Not all of them leave. Some tagged fish spent the whole winter in the bay. (Texas and North Carolina). ([Steffen 2023](https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf) A)
 
 ## What to look for
 
 ### Signs to look for
 
 - Sand, mud and silt, in salt, brackish and even river water. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
-- A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) C)
+- A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
+- Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+- Tip, Dec. PAN: December flounder at Destin: live herring, 1 to 2 oz, Kahle or J-hook. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 
 ### Bait and lures
 
-- Bait: Mud minnows, Finger mullet, Live shrimp. Lures: 1/4-3/8 oz jig with a 3-5 in Gulp (chartreuse/white). ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
+- Bait: Mud minnows, Finger mullet, Live shrimp. Lures: 1/4-3/8 oz jig with a 3-5 in Gulp (chartreuse/white). ([Florida Sportsman](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 
 ### How to fish it
 
-- Aug. NE: Finger mullet, mud minnows or a soft plastic at docks and creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) C)
+- BIGBEND: A live bull minnow or mud minnow on the bottom at a creek mouth, on a high tide or as it turns. Bait comes out with the water. ([Leif Lundquist](https://www.sportfishingmag.com/?p=61960) C)
+- Aug. NE: Finger mullet, mud minnows or a soft plastic at docks and creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Oct-Nov. ECF: Finger mullet on nearshore wrecks in 55-60 ft. Let it run, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B; [Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
-- Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C; [Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Aug-Sep. NE: A 1/4 oz painted jighead with a small finger mullet or mud minnow. Lift it straight up and down, and set the hook once. ([Capt. Roger Bump](https://www.youtube.com/watch?v=cHhyWSyqpA4) B)
+- ECF: In a fast inlet such as Sebastian, keep the leader to 12 inches or less so the bait stays near the bottom. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=b-iSNsAAcNM) C)
+- Sep-Nov. NE: St. Johns pilings: a white 4 in soft bait on a 1/4 oz jighead, worked slowly so it never leaves the bottom. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
+- Feb. PAN: Drag a 2-3 oz jig slowly with a strip of bonito. At the thump, reel tight and lift until you feel weight, then set. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/) C)
+- Dec. PAN: Small live herring, 1-2 oz Carolina rig, and a Kahle or J-hook. A Destin captain hooks more flounder on those than on circles. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- If it's slow: PAN: Give a reef 5 to 15 minutes, then try the next one. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
-- Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
+- Tip, Nov. PAN: Flounder jigs, Pensacola to Panama City: 20 to 70 ft, pop it twice. ([Dr. Dylan Kiene](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C)
+- Tip, Feb. PAN: Winter flounder jigging: drag it slow, tip with bonita strip, lift before you set. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/) C)
+- Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida Sportsman](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 
 ### Best light, tide and moon
 
-- Aug. NE: The falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) C)
+- Aug. NE: The falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
+- Sep-Dec. NE: After the first cold front of fall they leave the river for the inlet. Big ones go offshore in November and early December. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) A)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
+- Tip, Sep-Nov. NE, ECF: Fall flounder wait for bait washing out on big tides. ([Dave Ferrell](https://www.youtube.com/watch?v=b-iSNsAAcNM) B)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Small ones leave first, mostly in October. Fish over about 2 lb follow in November and December. (Texas inlets). ([Cummings 2026](https://consensus.app/papers/details/w:3a587122-d92f-4808-85ce-d06d75942044/) A)
 
 ### Letting it go
 
@@ -246,6 +266,9 @@ NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 mont
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth by month, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/60 before, 60/60 after).
 - 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): December season cut (NE/PAN 1.0 -> 0.6, Big Bend 0.9 -> 0.6, ECF/SW 0.8 -> 0.5); December uses the inshore pattern; offshore spawning depths in January only. Why: offshore water off Jax and Destin scored 100 in December, but adults are spawning offshore then and December catches are inshore and at jetties.
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver.
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 1 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.54 to 0.64 (0.5 = coin flip); the best-scored fifth of a bay caught 1.9 times the usual (was 1.3).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

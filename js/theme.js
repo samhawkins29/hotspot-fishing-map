@@ -1,9 +1,9 @@
 // Day / Night / Sunlight themes. The colors live in css/theme.css; this file switches them,
 // remembers the choice, fills the switch in Settings (#theme-slot) and tells the map (themechange event).
 //
-// Auto Night (default on, switch in Settings under the look picker): when your chosen look is Day, the app
-// goes to Night after sunset and back to Day after sunrise, worked out on the device from the map center
-// (js/sun.js). It never replaces Sunlight. Tapping Day or Night yourself wins until the next sunrise or
+// Auto Night (off until you turn it on in Settings, under the look picker; Night turns the chart black, which is a
+// surprise if you didn't ask for it): when your chosen look is Day, the app goes to Night after sunset and back to
+// Day after sunrise, worked out on the device from the map center (js/sun.js). It never replaces Sunlight. Tapping Day or Night yourself wins until the next sunrise or
 // sunset, then Auto takes over again.
 import { isNightAt } from './sun.js';
 
@@ -18,7 +18,7 @@ const HINTS = {
   sun: 'Black on white with bold text and borders, for direct sun.',
 };
 const KEY = 'hotspot.theme.v1';
-const AUTO_KEY = 'hotspot.theme.auto.v1';     // '0' = Auto Night off (on by default)
+const AUTO_KEY = 'hotspot.theme.auto.v1';     // '1' = Auto Night on (off by default)
 const OVR_KEY = 'hotspot.theme.override.v1';  // { theme, phase }: a manual Day/Night pick, good until the phase changes
 const BAR = { day: '#ffffff', night: '#1d1f22', sun: '#ffffff' };
 const valid = (t) => THEMES.some((x) => x.id === t);
@@ -45,10 +45,9 @@ const store = {
 /** The look you picked (what Auto works from). Same fallback as js/theme-boot.js. */
 export function getBaseTheme() {
   const t = store.get(KEY);
-  if (valid(t)) return t;
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+  return valid(t) ? t : 'day'; // not the phone's own dark mode: that would open the chart in black
 }
-export const autoNightOn = () => store.get(AUTO_KEY) !== '0';
+export const autoNightOn = () => store.get(AUTO_KEY) === '1';
 let autoCenter = () => ({ lat: 28.5, lon: -82 }); // middle of Florida until the map says where it is
 const phaseNow = () => { const c = autoCenter(); return isNightAt(new Date(), c.lat, c.lon) ? 'night' : 'day'; };
 function readOverride() { try { return JSON.parse(store.get(OVR_KEY) || 'null'); } catch { return null; } }
@@ -80,7 +79,7 @@ function pickTheme(t) {
 }
 
 export function setAutoNight(on) {
-  store.set(AUTO_KEY, on ? null : '0');
+  store.set(AUTO_KEY, on ? '1' : null);
   store.set(OVR_KEY, null);
   if (on) applyAutoNight(); else setTheme(getBaseTheme(), { save: false });
   syncSwitch();

@@ -10,11 +10,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It feeds on the bottom by oyster beds, docks and bridge pilings, and spawns near shore in winter and early spring. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
+- Oyster beds, docks and bridge pilings. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - The app: Not tied to bottom structure in this map. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 
 ### Depth
 
 - The app: best in 3-30 ft, found in 0-90 ft. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+- Tip, Jun-Jul. PAN: Early summer in Choctawhatchee Bay: bridges and docks in 6 to 12 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
 
 ### Water temperature
 
@@ -27,69 +29,81 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Nov-Feb. SW: Best in Nov-Feb: anglers caught them on 1.1% of trips in bays and rivers, against 0.6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Feb-Mar: Peak spawning, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 - Jan, Nov: Spawning season, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 - Dec. NE: A club column fishes fresh shrimp, clams or crab on the bottom. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
-- Dec-Jan. PAN: A captain catches them on the beach with oysters or sand fleas. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-- May-Jun. NE: A club column finds big ones in deep water at the rocks. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
-- Apr. NE: A captain fishes the river channel ledge. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
+- Dec-Jan. PAN: Big ones cruise the beaches. Bridges and jetties hold them too, a captain says. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- May-Jun. NE: A club column finds big drum in deep water at the rocks. It doesn't say if they are black or red. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
+- May. NE: A captain fishes the river channel ledge. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
 - Oct. SW: A captain catches 20-40 lb fish on cut crab. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Sep-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Oct. BIGBEND: Best in Oct: anglers caught them on 3% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov-Dec. NE: Best in Nov-Dec: anglers caught them on 9% of trips in bays and rivers, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep, Dec; BIGBEND Apr-Sep, Dec; PAN Apr-Oct.
+- Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- Tip, Jan. PAN: January surf drum: deep pockets between the first and second bars, at midday. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
+- **Still missing:** NE Apr, Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep; BIGBEND Apr-Sep, Dec; PAN Apr-Oct.
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Jan-Apr. Deep inshore water: sounds, passes and channels. In northeast Florida January to April, strongest in March and April. ([Murphy 1989](https://consensus.app/papers/details/w:1b31a01c-f192-49a4-97f3-24cd70ae97ed/) A; [Locascio 2011](https://consensus.app/papers/details/w:298478c1-1f19-4f4c-a755-778e8f827ebe/) A; [Saucier 1993](https://consensus.app/papers/details/w:044c4d6b-3834-4a98-82b7-093b4cf74bd9/) A)
 
 ## What it's looking for
 
 ### Food
 
+- Small clams and worms dug from the bottom, plus crabs and shrimp. ([Diet](https://tamucc-ir.tdl.org/handle/1969.6/660) B; [Dietary](https://consensus.app/papers/details/w:520ca39f-7643-40b3-a1b9-969dfe2d032f/) A; [Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - Oysters, mussels, crabs and shrimp. It crushes the shells with strong throat teeth. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- They depend on clam beds. In a Texas bay, very salty water cut how far they roamed and could keep them from good feeding bottom. ([Moving](https://consensus.app/papers/details/w:979bd74d-959c-43e3-9433-02ecef35a56c/) A)
+- ECF: Tagged fish near Cape Canaveral stay in the same waters for months, but roam more when it is time to spawn. ([Reyier 2020](https://consensus.app/papers/details/w:7425619b-44e2-4452-9b1e-79f928149cca/) A)
 
 ## What to look for
 
 ### Signs to look for
 
+- ECF: Near Titusville: the flats in January and February, then Haulover Canal. Big schools can pass along the beach from January to April. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
 - Oyster and shell bottom. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 - A captain drops just inside the ledge of the river channel they travel. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
+- Jan. PAN: In the surf: deep pockets between the first and second bars, at midday once the sun has warmed the water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
+- Jun-Jul. PAN: Bay bridges and deeper docks in 6-12 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Cut bait on the bottom (drum), Jig head and soft plastic. Rods: Inshore spinning. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
-- Tip, Apr. PAN: In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano ate sand fleas and shrimp, with inshore water in the low 70s. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Rigs: Cut bait on the bottom (drum), Jig head and soft plastic. Rods: Inshore spinning. ([Florida Sportsman](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
-- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- Tip, Apr. PAN: In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano along the beaches ate sand fleas and shrimp, with inshore water in the low 70s. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
 ### Bait and lures
 
-- Bait: Halved or quartered blue crab, Shrimp with the tail clipped, Clams, oysters. Lures: Gulp shrimp on a 1/8-1/4 oz jig. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
+- Bait: Halved or quartered blue crab, Shrimp with the tail clipped, Clams, oysters. Lures: Gulp shrimp on a 1/8-1/4 oz jig. ([Florida Sportsman](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 
 ### How to fish it
 
-- Apr-May. NE: Half a large blue crab on a 6/0 to 8/0 circle hook, with up to 12 oz of lead for the big spring fish. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) B)
+- Jan-Apr. ECF: Beach schools: put a heavy yellow bucktail in front of them. For bait: blue crab, clams or sand fleas. ([Capt. Jamie Glasner](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
+- SW: Tampa Bay bridges: the down-current side of the pilings, with half a live blue crab or a dark 3-4 in shad tail. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
+- May. NE: Half a large blue crab on a 6/0 to 8/0 circle hook, with 12 oz of lead or more if the current needs it. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) A)
 - Dec. NE: Fresh shrimp, cut clam or blue crab on the bottom in December. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
 - Oct. SW: A third of a blue crab, or a large shrimp on a 1/2 oz jig. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-- Dec-Jan. PAN: Oysters or sand fleas off the beach in early winter. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-- Soak bait on the bottom in channels, docks, jetties and oyster bars. Circle hooks; reel down before lifting. Skip the popping cork: drum feed low. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
+- Dec-Jan. PAN: Oysters or sand fleas at bridges and jetties in early winter. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Mar-Apr. PAN: From the beach: half a crab. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
+- Soak bait on the bottom in channels, docks, jetties and oyster bars. Circle hooks; reel down before lifting. Skip the popping cork: drum feed low. ([Florida Sportsman](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- SW: In southwest Florida spawning schools drum from late afternoon into the night, January to March, in 64-72°F water. ([Locascio 2011](https://consensus.app/papers/details/w:298478c1-1f19-4f4c-a755-778e8f827ebe/) A)
+- Louisiana spawning schools were often in deep moving water between islands and in channels, drumming from about 6 to 10 p.m. ([Saucier 1993](https://consensus.app/papers/details/w:044c4d6b-3834-4a98-82b7-093b4cf74bd9/) A)
 
 ### Bigger fish
 
-- May-Jun. NE: Deep water at the rocks, with a quarter of a crab on the bottom. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
+- May-Jun. NE: Deep water at the rocks, with a quarter of a crab on the bottom, for big drum (the column doesn't say black or red). ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 
 ### Letting it go
 
@@ -170,7 +184,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
 | Structure | prefers concrete, rock; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jan, Feb, Mar, Apr, Nov, Dec |
+| Spawning | Jan, Feb, Mar, Apr |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Cut bait on the bottom (drum), Jig head and soft plastic; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -231,6 +245,11 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed water temp, depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Jun 0.5; NE Feb 0.75, Nov 1; PAN Jun 0.4; SW Mar 0.65, Apr 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats; KEYS 3 of 8,886 boats; PAN 1 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.59 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

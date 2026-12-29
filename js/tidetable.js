@@ -1,13 +1,14 @@
 // Tides and solunar (Plan > Tides and solunar): highs and lows for the day at any of the NOAA tide stations in the
 // app, a tide curve, solunar feeding times, sun and moon, and a table of the next two weeks. See docs/TIDES.md.
 //
-// initTideTable({ map, getMyPosition, gpsOn }) -> { open(), close() }
+// initTideTable({ map, getMyPosition, gpsOn }) -> { open(near?), close() }
 //
 // Works offline: data/sat/tides_latest.json holds about 15 days of NOAA predictions and is saved on the device by the
 // service worker; sun, moon and solunar times are worked out here (js/solunar.js). Display only: no hot spot score uses it.
 import { skyEvents, solunarPeriods, solunarStrength, tideHeight, tidesBetween, floridaZone, dayBounds } from './solunar.js';
 import { moonPhase, nextMoon } from './moon.js';
 import { distNM, TIDE_MAX_NM } from './conditions.js';
+import { pickedInlet, shortInlet } from './inlets.js';
 
 const PLACE_KEY = 'hotspot.tides.place.v1';
 const DAYS = 15; // today and the next two weeks: as far as the saved NOAA predictions go
@@ -49,7 +50,8 @@ export function dayTable(data, station, now, add = 0) {
 
 export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => false }) {
   let place = (() => { try { return localStorage.getItem(PLACE_KEY) || ''; } catch { return ''; } })(); // '' = nearest
-  let add = 0, helpOpen = false, data = null, loadedAt = 0, seq = 0, view = null;
+  let near = null; // open(near): the table for one place, such as a pier, whatever station is saved
+  let add = 0, helpOpen = false, weeksOpen = false, data = null, loadedAt = 0, seq = 0, view = null;
 
   const sheet = document.createElement('section');
   sheet.id = 'tides-sheet';
@@ -69,12 +71,13 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
   }
 
   function pickStation() {
-    const me = gpsOn() ? getMyPosition() : null;
+    const me = !near && gpsOn() ? getMyPosition() : null;
     const useMe = !!(me && Number.isFinite(me.lat) && Number.isFinite(me.lon));
-    const c = map.getCenter(), lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
+    const port = near || useMe || place === 'map' ? null : pickedInlet(), at = near || port;
+    const c = at ? { lat: at.lat, lng: at.lon } : map.getCenter(), lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
     const list = data.stations.map((s) => ({ s, nm: distNM(lat, lon, s.lat, s.lon) })).sort((a, b) => a.nm - b.nm);
-    const saved = place && list.find((x) => x.s.id === place);
-    return { ...(saved || list[0]), auto: !saved, useMe, nearest: list[0], list };
+    const saved = !near && place && list.find((x) => x.s.id === place);
+    return { ...(saved || list[0]), auto: !saved, useMe, port, nearest: list[0], list };
   }
 
   const clock = (t, tz) => new Date(t).toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
@@ -179,8 +182,8 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
         <td>${tide(true)}</td><td>${tide(false)}</td><td>${sol('major')}</td><td class="tt-minor-col">${sol('minor')}</td>
         <td class="tt-moon-col">${d.turn ? `<b>${d.turn === 'full' ? 'Full' : 'New'} moon</b>` : `${Math.round(d.moon.lit * 100)}%`}<small>${STRENGTH[d.strength][0]}</small></td></tr>`);
     }
-    return `<h3>Next two weeks</h3><help-note class="small muted">Tap a day to see it above. Major and minor show the start time: majors last 2 hours, minors 1.</help-note>
-      <table class="tt-table tt-weeks"><thead><tr><th>Day</th><th>High</th><th>Low</th><th>Major</th><th class="tt-minor-col">Minor</th><th class="tt-moon-col">Moon</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    return `<details class="more" data-tt-weeks${weeksOpen ? ' open' : ''}><summary>Next two weeks</summary><div class="more-body"><help-note class="small muted">Tap a day to see it above. Major and minor show the start time: majors last 2 hours, minors 1.</help-note>
+      <table class="tt-table tt-weeks"><thead><tr><th>Day</th><th>High</th><th>Low</th><th>Major</th><th class="tt-minor-col">Minor</th><th class="tt-moon-col">Moon</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></details>`;
   }
 
   const helpHTML = () => `<button type="button" class="td-fold" data-act="help" aria-expanded="${helpOpen}">${helpOpen ? '▾' : '▸'} What are these, and how do I use them?</button>
@@ -198,7 +201,7 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
     const my = ++seq;
     await load();
     if (my !== seq || sheet.hidden) return;
-    const head = '<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>🌙 Tides and solunar</h2>';
+    const head = '<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>Tides and solunar</h2>';
     if (!data) {
       sheet.innerHTML = `${head}<p class="warn">No tide times saved on this device yet. ${navigator.onLine === false ? 'They need a signal the first time, then work offline.' : 'They load with the next data update.'}</p>`;
       return;
@@ -210,7 +213,8 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
     const top = sheet.scrollTop;
     view = null;
     sheet.innerHTML = `${head}
-      <label class="fk-from"><span>Place</span><select data-place><option value="">Nearest to ${pick.useMe ? 'you' : 'the map'}: ${esc(stationName(pick.nearest.s.name))}</option>
+      <label class="fk-from"><span>Place</span><select data-place><option value="">Nearest to ${pick.useMe ? 'you' : pick.port || (place === 'map' && pickedInlet()) ? esc(shortInlet(pickedInlet())) : 'the map'}${place === 'map' && pickedInlet() ? '' : `: ${esc(stationName(pick.nearest.s.name))}`}</option>
+        ${pickedInlet() && !pick.useMe ? `<option value="map"${place === 'map' ? ' selected' : ''}>Nearest to the map${place === 'map' ? `: ${esc(stationName(pick.nearest.s.name))}` : ''}</option>` : ''}
         <optgroup label="Close by">${near.map((x) => opt(x.s, x.nm)).join('')}</optgroup><optgroup label="All of Florida">${byName.filter((s) => !near.some((x) => x.s === s)).map((s) => opt(s)).join('')}</optgroup></select></label>
       ${far ? `<p class="small muted">The nearest tide station is ${Math.round(pick.nm)} nm away. These are the tides there, at the coast, not out here.</p>` : ''}
       ${nowLine(st, now, tz)}
@@ -236,17 +240,19 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
     else if (act === 'next') go(add + 1);
     else if (act === 'help') { helpOpen = !helpOpen; render(); }
   });
+  sheet.addEventListener('toggle', (e) => { if ('ttWeeks' in (e.target.dataset || {})) weeksOpen = e.target.open; }, true);
   sheet.addEventListener('pointerdown', readCurve);
   sheet.addEventListener('pointermove', readCurve);
   sheet.addEventListener('change', (e) => {
     if (!e.target.matches('[data-place]')) return;
     place = e.target.value;
-    try { if (place) localStorage.setItem(PLACE_KEY, place); else localStorage.removeItem(PLACE_KEY); } catch { /* storage blocked: kept until the app closes */ }
+    try { if (place && place !== 'map') localStorage.setItem(PLACE_KEY, place); else localStorage.removeItem(PLACE_KEY); } catch { /* storage blocked: kept until the app closes */ }
     render();
   });
-  map.on('moveend', () => { if (!sheet.hidden && !place) render(); });
+  map.on('moveend', () => { if (!sheet.hidden && (!place || place === 'map')) render(); });
 
-  function open() {
+  function open(at = null) {
+    near = at;
     add = 0;
     sheet.hidden = false;
     sheet.scrollTop = 0;

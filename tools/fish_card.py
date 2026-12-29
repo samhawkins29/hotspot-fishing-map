@@ -202,7 +202,7 @@ class Cards:
         f = self.food["fish"].get(sid)
         if not f or not f.get(key) or GUESS.search(f[key]):
             return []
-        src = self.usable(f["src"])
+        src = self.usable((f.get("src_for") or {}).get(key) or f["src"])
         return [sentence(text or f[key]) + self.cite(src)] if src else []
 
     def range_text(self, d):
@@ -256,7 +256,8 @@ class Cards:
             t = sp["sst_f"]
             lines = self.guide_lines(sid, "temp")
             if sp.get("uses_sst_for_scoring") is not False and t.get("opt_min") is not None:
-                lines += self.value_line(sid, "sst", f"surface water best at {t['opt_min']:g}-{t['opt_max']:g} °F, found at {t['min']:g}-{t['max']:g} °F")
+                lines += self.value_line(sid, "sst", f"surface water best at {t['opt_min']:g}-{t['opt_max']:g} °F, found at {t['min']:g}-{t['max']:g} °F"
+                                         + "".join(f"; {r} best at {b['opt_min']:g}-{b['opt_max']:g} °F" for r, b in (sp.get("offshore_sst_f_by_region") or {}).items()))
         elif part == "water":
             for key in ("front", "chlorophyll", "slope"):
                 lines += self.value_line(sid, key, why.get(key))
@@ -276,7 +277,7 @@ class Cards:
             if not lines:
                 lines = self.value_line(sid, "forage", "; ".join(", ".join(f["items"]) for f in sp.get("forage") or []))
         elif part == "moves":
-            lines = self.food_line(sid, "follows_food")
+            lines = self.food_line(sid, "follows_food") + self.guide_lines(sid, "follows")
         elif part == "look":
             lines = self.guide_lines(sid, "look")
         elif part == "tackle":

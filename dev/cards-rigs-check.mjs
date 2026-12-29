@@ -1,4 +1,4 @@
-// Cards never pile up, nothing hides under the Go To bar, and Tools > Rigs: node dev/cards-rigs-check.mjs [--root dir]
+// Cards never pile up, nothing hides under the Go To bar, and Plan > Rigs: node dev/cards-rigs-check.mjs [--root dir]
 // Needs Playwright. Rules: docs/CARDS.md. Rigs: docs/TRIP-PREP.md.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -20,9 +20,9 @@ await new Promise((r) => server.listen(0, r));
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } }); // no outside servers
 
-const SHEETS = ['btn-search', 'btn-layers', 'btn-views', 'tm-today', 'tm-spots', 'tm-tides', 'tm-fishrank', 'tm-trip', 'tm-longtrip', 'tm-rigs', 'tm-guides', 'tm-checklist', 'tm-floatplan', 'tm-ramps', 'tm-offline', 'tm-anchor', 'btn-rules'];
+const SHEETS = ['btn-search', 'btn-layers', 'btn-views', 'tm-today', 'tm-spots', 'tm-tides', 'tm-fishrank', 'tm-trip', 'tm-longtrip', 'tm-piers', 'tm-rigs', 'tm-guides', 'tm-checklist', 'tm-floatplan', 'tm-ramps', 'tm-offline', 'tm-anchor', 'btn-rules'];
 async function run(name, width, height, full) {
-  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce', geolocation: { latitude: 30.4, longitude: -81.38 }, permissions: ['geolocation'] });
+  const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, serviceWorkers: 'block', reducedMotion: 'reduce', geolocation: { latitude: 30.4, longitude: -81.38 }, permissions: ['geolocation'] });
   // no 'hotspot.today.seen': the Today card would like to open by itself
   await ctx.addInitScript(() => localStorage.setItem('hotspot.tour.v1', 'done'));
   const page = await ctx.newPage(), errors = [];
@@ -31,7 +31,9 @@ async function run(name, width, height, full) {
   await page.waitForFunction(() => window.hotspot?.map && document.getElementById('rigs-sheet'), null, { timeout: 30000 });
   await page.locator('button:has-text("I agree")').first().click();
   await page.waitForTimeout(1500);
-  const click = async (id) => { await page.evaluate((x) => document.getElementById(x).click(), id); await page.waitForTimeout(250); };
+  const click = async (id) => { await page.evaluate((x) => document.getElementById(x).click(), id); await page.waitForTimeout(250);
+    // some sheets wait for their data file: let it open before going on, or it pops up over the next step
+    if (SHEETS.includes(id)) await page.waitForFunction(() => [...document.querySelectorAll('.sheet, .panel')].some((e) => !e.hidden && e.offsetHeight), null, { timeout: 10000 }).catch(() => {}); };
   const open = () => page.evaluate(() => [...document.querySelectorAll('.sheet, .panel')].filter((e) => !e.hidden && e.offsetHeight).map((e) => e.id));
   const closeAll = async () => { await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((b) => { if (b.offsetHeight) b.click(); })); await page.waitForTimeout(150); };
 

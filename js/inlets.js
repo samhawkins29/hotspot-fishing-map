@@ -7,7 +7,7 @@
 // depth grid can't see). Any inlet still without 12 ft water out to the band: the route falls back to
 // the next inlet or says so.
 // Fishing aid only: run the inlet itself by eye and by chart.
-import { distanceNM } from './geo.js';
+import { bearingDeg, distanceNM } from './geo.js';
 
 export const INLETS = [
   // Atlantic, north to south
@@ -64,17 +64,82 @@ export const INLETS = [
 
 export const DEFAULT_INLET = 'mayport';
 
-// "Leaving from": one choice shared by Fish to target now, Best ramp and Top spots, saved on this device.
-const FROM_KEY = 'hotspot.fishrank.from.v1';
-/** The inlet picked in "Leaving from", or null for the one nearest the middle of the map. */
+// "Leaving from": one choice for the whole app, saved on this device: an inlet, or a boat ramp or marina and the inlet it goes
+// out of. js/leaving.js is the one place to change it; Plan my trip, Fish to target now, Best ramp, Long trip, Top spots, weather,
+// tides and piers all follow. Any change fires 'inletchange' on document (detail: the inlet id, '' = nearest to the map).
+const FROM_KEY = 'hotspot.fishrank.from.v1', PLACE_KEY = 'hotspot.from.place.v1';
+/** The inlet you go out of, or null for the one nearest the middle of the map. */
 export function pickedInlet() {
   try { return INLETS.find((i) => i.id === localStorage.getItem(FROM_KEY)) || null; } catch { return null; }
 }
-export function pickInlet(id) { try { localStorage.setItem(FROM_KEY, id); } catch { /* storage blocked */ } }
-export function nearestInlet(lat, lon) {
+/** The ramp or marina you leave from: { kind: 'ramp' | 'marina', id, name, lat, lon, inlet, nm (by water to the inlet) }, or null. */
+export function pickedPlace() {
+  try { const p = JSON.parse(localStorage.getItem(PLACE_KEY)); return p?.name && p.inlet === localStorage.getItem(FROM_KEY) ? p : null; } catch { return null; }
+}
+/** Leave from an inlet itself ('' = nearest to the map). */
+export function pickInlet(id) { save(id, null); }
+/** Leave from a ramp or marina (as pickedPlace() gives it). */
+export function pickPlace(p) { save(p.inlet, p); }
+function save(id, place) {
+  try {
+    localStorage.setItem(FROM_KEY, id);
+    if (place) localStorage.setItem(PLACE_KEY, JSON.stringify(place)); else localStorage.removeItem(PLACE_KEY);
+  } catch { /* storage blocked */ }
+  document.dispatchEvent(new CustomEvent('inletchange', { detail: id }));
+}
+/** What to call where you leave from: the ramp, the marina or the inlet; '' when nothing is picked. */
+export const fromLabel = () => pickedPlace()?.name || (pickedInlet() ? shortInlet(pickedInlet()) : '');
+/** The "Leaving from" button every screen uses; a tap opens js/leaving.js, which comes back to `sheet` after. */
+export function fromButtonHTML(sheet, name = '') {
+  const v = name || fromLabel();
+  return `<button type="button" class="vw-name from-pick" data-leaving="${sheet}" aria-label="Leaving from ${esc(v || 'the nearest inlet')}. Change"><span>${esc(v || 'Nearest inlet')}</span><small aria-hidden="true">Change</small></button>`;
+}
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** Where the map opens: the water off the inlet you picked, the same size as the usual start box around Mayport; null = the usual start. */
+export function startBox(usual) {
+  const i = pickedInlet();
+  return !i || i.id === DEFAULT_INLET ? null : waterOff(i, usual);
+}
+/** The water off an inlet, in a box the size of the usual start box around Mayport. */
+export function waterOff(i, [[w, s], [e, n]]) {
+  const m = INLETS.find((x) => x.id === DEFAULT_INLET);
+  const W = e - w, H = n - s;
+  // Panhandle and Keys: the water is to the south; Gulf side: to the west; Atlantic side: the same as Mayport
+  if (i.lon < -84 || i.lat < 25.2) return [[i.lon - W / 2, i.lat - H * 0.75], [i.lon + W / 2, i.lat + H * 0.25]];
+  if (i.lon < -81.6) return [[i.lon - (e - m.lon), i.lat - H / 2], [i.lon + (m.lon - w), i.lat + H / 2]];
+  return [[i.lon + (w - m.lon), i.lat - H / 2], [i.lon + (e - m.lon), i.lat + H / 2]];
+}
+/** The inlet closest to a point. Matanzas is closed to boats (docs/LEAVING.md), so no trip starts there unless you pick it yourself: any = count it too. */
+export function nearestInlet(lat, lon, { any = false } = {}) {
   let best = INLETS[0], bd = Infinity;
-  for (const it of INLETS) { const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
+  for (const it of INLETS) { if (it.id === 'matanzas' && !any) continue; const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
   return best;
 }
+/**
+ * Where "Head in" steers from `at`: the inlet you picked, never a guess. The nearest one can be another port than yours: 25 nm
+ * off Mayport it is St. Augustine. null = ask (`nearInlets`): nothing picked yet, or the pick is over FAR_INLET nm away.
+ * An inlet behind a reef or a long marked channel gives the outer end of its way in (`exit`), never a line across the reef.
+ * -> { id, name, lat, lon, nm, brg } (nm and brg null without a position)
+ */
+export const FAR_INLET = 100;
+export function wayIn(at, picked) {
+  if (!picked) return null;
+  const to = picked.exit || picked, nm = at ? distanceNM(at, to) : null;
+  if (nm > FAR_INLET) return null;
+  return { id: picked.id, name: `${shortInlet(picked)}${picked.exit ? ' (start of the way in)' : ''}`, lat: to.lat, lon: to.lon, nm, brg: at ? bearingDeg(at, to) : null };
+}
+/**
+ * True once GPS shows the boat outside the inlets, on open water. Until then (home, the trailer, the dock, a river) a trip still starts
+ * from the place you picked, also with GPS on. `depth` = ft of water under the position, null on land.
+ */
+export function outAtSea(me, depth) {
+  if (!me || depth == null) return false;
+  const i = nearestInlet(me.lat, me.lon, { any: true }), kx = 60 * Math.cos(i.lat * Math.PI / 180);
+  // which way the open water is: the same three coasts as waterOff()
+  const out = i.lon < -84 || i.lat < 25.2 ? (i.lat - me.lat) * 60 : i.lon < -81.6 ? (i.lon - me.lon) * kx : (me.lon - i.lon) * kx;
+  return out > 1;
+}
+/** The closest inlets to a position, as wayIn() gives them. Never Matanzas: it is closed to boats. */
+export const nearInlets = (at, n = 3) => (at ? INLETS.filter((it) => it.id !== 'matanzas').map((it) => wayIn(at, it)).filter(Boolean).sort((a, b) => a.nm - b.nm).slice(0, n) : []);
 /** "Mayport" for "Mayport (St. Johns River)". */
 export const shortInlet = (it) => it.name.replace(/\s*\(.*\)$/, '');

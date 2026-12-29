@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It likes rough surf, such as sandbars, where breaking waves stir food out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/) A)
+- The open surf. Waves over sandbars are thought to dig up small crabs for it. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/) A)
 
 ### Depth
 
@@ -25,7 +26,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Nov-Feb. PAN: Best now: beach anglers got them on 7% of trips, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Jun-Jul. PAN: As the surf warms toward the mid 80s, pompano taper off. Whiting and redfish may show up after the first hour or two of dark. In dirty water use brighter colors and more scent. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
+- **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN Mar-Oct.
 
 ### Spawning
 
@@ -35,7 +38,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Coquina clams, sand fleas and worms dug out of the surf sand. Bigger ones add crabs and some fish. ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A; [McMichael 1987](https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/) A; [Prestrelo 2010](https://consensus.app/papers/details/w:9530e8f7-0d15-45ff-b0db-b31d624d51ad/) B)
 - Small crabs and other crustaceans that the surf digs up, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/) A)
+- PAN: Gulf kingfish in the surf eat bottom prey: coquina clams, sand fleas and worms (Mississippi). ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
 
 ### Stays put or follows
 
@@ -51,15 +56,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Bait and lures
 
-- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### How to fish it
 
-- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- PAN: Fish close in, not past the bar. A single drop with a bare hook, or a half-ounce egg sinker when it is calm. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/) C)
+- Tip, Nov. PAN: Whiting in the surf: a bare hook close to the beach. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-16-22-2026/) C)
+- Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 
@@ -135,7 +142,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Inshore and flats (zones: nearshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 1 / 2-10 / 30; confidence medium |
 | Water temp °F (min / best / max) | 57 / 66-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.45, front 0.05, depth 0.5 |
@@ -161,10 +168,10 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | SE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.4 |
-| BIGBEND | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
-| PAN | 0.2 | 0.2 | 0.4 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
+| BIGBEND | 0.2 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
+| PAN | 0.9 | 0.9 | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 1 | 1 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak Jan, Feb, Nov, Dec; shown 5/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -193,6 +200,11 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, Ma
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: BIGBEND 0 of 2,776 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SW 1 of about 3,270 boats, against 21 of about 4,020 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Feb 0.25 -> 0.4, Mar 0.25 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle months turned around: best November-February (was summer). Why: angler interviews, 2021-2025 held back: rank 0.31 to 0.72.
 
 ## Where the data lives
 

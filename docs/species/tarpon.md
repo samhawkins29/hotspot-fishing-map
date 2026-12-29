@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It moves with warm water and goes offshore to spawn from May to July. The main Keys run is April through June. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
+- Coastal water, bays, river mouths and rivers. Off South Florida, tagged fish slowed and wandered, as if feeding, in shallow places with a lot of structure. ([Hammerschlag 2012](https://doi.org/10.1371/journal.pone.0045958) A)
 - The app: Often feeds around concrete rubble and bridge spans and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
 ### Depth
@@ -39,11 +40,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep. ECF: Best in Sep: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May, Sep. KEYS: Best in May and Sep: anglers caught them on 13% of boat trips inside 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jul. SW: Best in May-Jul: anglers caught them on 1% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
+- Jun-Jul, Sep-Nov. NE, ECF: Tagged fish mostly moved north from early June to early July and back south from mid-September to early November. ([Griffin 2023](https://consensus.app/papers/details/w:9e7d42cf-eab0-4ef8-9d90-a4a3395b4f35/) A)
+- Apr-Jun, Aug-Oct. KEYS: In the Keys most big ones arrive in April near 79°F, peak in May and leave in June. Fewest are around August to October. ([Griffin 2021](https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/) A)
+- Jun-Jul. PAN: Passing Panama City Beach from about mid-June to mid-July, a captain says. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
+- Tip, Jul. PAN: July tarpon from a kayak: second sandbar out to 20 to 25 ft, on calm days. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) B)
+- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
+- Tip, PAN: Panhandle tarpon: anchor outside the second bar and let them come. ([Frank Sargeant, Florida Sportsman (newswire tournament write-ups)](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
-- Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- Tip, Jun-Jul. PAN: Panama City Beach tarpon: passing from about mid-June to mid-July. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
 - Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
-- **Still missing:** NE Oct-Jun; ECF Oct-Aug; SE Apr-Dec; KEYS Jun-Aug, Oct-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
+- Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- Tip, Jun-Aug. KEYS: Summer tarpon at Keys bridges. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
+- **Still missing:** NE Dec-May; ECF Aug, Dec-May; SE Apr-Dec; KEYS Jul, Nov-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
 
 ### Spawning
 
@@ -53,44 +61,64 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mullet, pinfish, catfish, sardines and other fish in midwater, plus shrimp and crabs. It swallows food whole. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
 - In passes they school thick: small fish near the top, big fish near the bottom. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- It feeds in different places along its route: South Florida, the northern Gulf and the Mid-Atlantic. ([Griffin 2026](https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/) A)
 
 ## What to look for
 
 ### Signs to look for
 
+- ECF: Beach water of 75°F or more. If cold water wells up, they leave the beach for warmer water. ([Florida Sportsman](https://www.floridasportsman.com/editorial/beach-fishing-for-tarpon/396427) C)
 - Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- KEYS: With bait or lures, fish bridges, channels and passes. In clear water 5-6 ft deep the splash spooks them, a captain says. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
+- Jun-Aug. PAN: Just outside the second sandbar. Calm days, near a color change, in 20-25 ft or less. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
 - Rigs: Tarpon live-bait rig, Bucktail jig. Rods: Heavy spinning, Fly rod (optional). ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Tip, KEYS: Tarpon spinning outfit: 8 ft rod, 40 lb braid, 6500-8000 reel. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
+- Tip, SW: 8000 spinner, 40 lb braid, 7 ft MH. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) B)
 - Tip, Feb. KEYS: Big tarpon on 10-in soft plastics, 20-30 braid, 40-50 fluoro. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- Tip, SW: 8000 spinner, 40 lb braid, 7 ft MH. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
+- Tip, KEYS: 40 lb braid casts better than 50. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
+- Tip, Jun. NE: Tarpon: pogy on a circle hook under a big float, short 80-lb leader. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
 
 ### Bait and lures
 
 - Bait: Live crabs, mullet, pinfish, threadfins. Lures: Jigs, Swimbaits. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Tip, KEYS: Flarehawk jig: white or chartreuse/red. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
+- Tip, SW: Flarehawks at night for tarpon/snook. ([Badfish TV](https://www.youtube.com/watch?v=INmqUZ8Zw58) C)
 
 ### How to fish it
 
+- May-Oct. ECF: Off the beach, lob a live mullet or pogy softly to the edge of a bait pod. ([Capt. Nathaniel Lemmon](https://www.floridasportsman.com/editorial/beach-fishing-for-tarpon/396427) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/beach-fishing-for-tarpon/396427) C)
+- Jan-Apr. MIAMI: Miami bridges at night: live shrimp. Shrimp rise toward the street lights as they near a bridge. ([Capt. Dave Kostyo](https://www.floridasportsman.com/editorial/night-beat/396061) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/night-beat/396061) C; [Sport Fishing](https://www.sportfishingmag.com/miami-night-tarpon/) C)
+- MIAMI: Off Miami's beach: drift slowly, about 1 knot, in 15-20 ft along the ledges. ([Capt. Dave Kostyo](https://www.floridasportsman.com/editorial/night-beat/396061) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/night-beat/396061) C)
+- May-Jun. BIGBEND: Cast several feet ahead of the string, let the first two swim by, and show it to the third or fourth. A 10 in soft plastic on 80 lb leader. ([Capt. Dan Clymer](https://www.sportfishingmag.com/?p=45285) C)
 - Jul-Aug. NE: Drift behind a shrimp boat while it culls its catch, with a pogy out in the scraps. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B)
 - May. KEYS: Pinfish around Key West, blue crab at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Sep. SW: Threadfin herring, live mullet or ladyfish along the beach from Boca Grande to Sanibel. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Sep. SW: Cut blue crab or menhaden on the bottom at the Tampa Bay bridges in late September. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Jun-Aug. PAN: Get ahead and let them come to you: running at them spooks them. Live bait on a 7/0 hook and 60 lb leader. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/tarpon/) C)
+- If it's slow: KEYS: Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=XOiFQ1Tznm4) C)
+- If it's slow: MIAMI: Miami inlets: nothing in 15 to 20 minutes? Move, a tarpon captain says. In clear water, wait for full dark. ([Florida Sportsman](https://www.floridasportsman.com/editorial/night-beat/396061) C)
 - Tip, Jun. KEYS: Key West June tarpon: hooked 5, landed 1 in six hours. ([LSUCouyon, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/florida-keys-help/57979173/) B)
-- Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Tip: Flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande. Keep tarpon in the water: FWC rules limit taking them out (check the rules block). Circle hooks and short fights help them survive. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
-- Jun-Aug. SW: Smaller fish feed at night and until about 10 a.m. The hardest hours are 11 a.m. to 4 p.m. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- MIAMI: Miami: full dark and an outgoing tide, captains say. ([Florida Sportsman](https://www.floridasportsman.com/editorial/night-beat/396061) C; [Sport Fishing](https://www.sportfishingmag.com/miami-night-tarpon/) C)
+- Jun-Aug. SW: Smaller fish (7-30 lb) feed until about 10 a.m. in July, a captain says. In August heat, 11 a.m. to 4 p.m. was the hardest time for most fish. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Both day and night. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
+- Sep-Oct. ECF: The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
+- They roll and jump most just after sunset and sunrise. That is the time to look for them. ([Luo 2012](https://consensus.app/papers/details/w:f3b780d9-4788-43b6-85c3-92e7c458f982/) A)
+- Tip, Aug. SE, KEYS: Summer nights: snook and small tarpon at dock lights, outgoing tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A)
 
 ### Bigger fish
 
@@ -258,6 +286,9 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, depth, why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 41/42 before, 50/50 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_min 75.2->71.6F, max 93.2->95.0F (Nov-Apr 20-26C, max 35C); spawning May-Sep -> Apr-Jul, slope 100-200 m S of Keys and W of Boca Grande (luo2019, replacing press release um_tarpon2020).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Mar 0.6; SW Mar 0.4, Nov 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 238 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

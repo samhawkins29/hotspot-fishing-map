@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- Narrow tidal creeks more than wide creeks or open bays (South Carolina trawls). ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -38,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Shrimp, above all grass shrimp, with small crabs, tiny side-swimmers and a few small fish. ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B; [Livingston 1982](https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf) A)
 - Mostly grass shrimp, plus crabs and small fish. They feed mainly at night. ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B)
 
 ### Stays put or follows
@@ -167,7 +169,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
-| BIGBEND | 0.3 | 0.3 | 0.6 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.4 |
+| BIGBEND | 0.3 | 0.4 | 0.6 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.6 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.4 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; ECF: peak none; shown 7/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
@@ -199,7 +201,9 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; ECF: peak none; 
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; BIGBEND 0 of 2,776 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Feb 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

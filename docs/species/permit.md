@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes up on the flats from channels to dig for food. Big schools also hold on reefs, jetties and wrecks out to about 100 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
+- Seagrass flats to feed. Reefs and wrecks to spawn, mostly March to September in the lower Keys. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
 - The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and artificial reef modules; spots near mapped structure score higher. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 
 ### Depth
@@ -29,49 +30,58 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Oct. KEYS: Keys guides call this the prime season, on reefs and flats. They spawn over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - Sep-Nov. SW: A captain says they show up in fall. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Mar-Sep. KEYS: In the lower Keys, more permit are out on the reef line (50-130 ft of water) from March to September, most in April and May. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
-- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Mar; SW Dec-Aug.
+- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Feb; SW Dec-Aug.
 
 ### Spawning
 
-- The app: Mar-Oct. Offshore over reefs 33-100 ft; may be year-round in the Keys. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+- The app: Mar-Oct. Offshore over reefs 33-100 ft, with ready-to-spawn females found May to July; may be year-round in the Keys. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A; [Crabtree 2002](https://consensus.app/papers/details/w:bc8f1872-e13c-40db-8bab-540040eaf797/) A)
 
 ## What it's looking for
 
 ### Food
 
+- Hard-shelled food it can crush: crabs, clams, urchins and snails. ([FWC](https://myfwc.com/media/26235/status-trends-permit.pdf) A)
 - Crabs, sea urchins, snails and clams. Smaller ones eat mole crabs, clams and barnacles. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- KEYS: They stay in the area but move around: three out of four tagged fish in the Keys used both the flats and the reef. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
 
 ## What to look for
 
 ### Signs to look for
 
 - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
-- A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Free-lined crab (permit), Flats jig (bonefish, permit). Rods: Medium-heavy spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+- Rigs: Free-lined crab (permit), Flats jig (bonefish, permit). Rods: Medium-heavy spinning, Fly rod (optional). ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+- Tip, KEYS: Permit: circle hook through the corner of the crab, 3/0 to 5/0. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) B)
 
 ### Bait and lures
 
-- Bait: Live silver-dollar-size crabs, Shrimp. Lures: Permit jigs, Crab flies. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+- Bait: Live silver-dollar-size crabs, Shrimp. Lures: Permit jigs, Crab flies. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### How to fish it
 
-- Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and reefs in 35-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
-- Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+- MIAMI: Biscayne Bay flats: a live crab about the size of a silver dollar. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
+- Apr-May. SW: Wrecks off Naples: live crab on a 3/0-5/0 circle hook, 25 lb leader, 40-50 lb on big wrecks. ([Weston Bedell](https://www.tomrowlandpodcast.com/episodes/wes-weston-perry-bedell-3-generations-of-keys-charter-fishing-tom-rowland-podcas) B)
+- Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and rubble in 30-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- KEYS: On reefs to about 40 ft, let a live crab sink and feed it line. When the line speeds up, close the bail and wind. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
+- KEYS: On the flats, land the crab right in front of the fish and leave it still. Leading it by 10 ft gives it time to say no, a captain says. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
+- Mar-May. KEYS: On wrecks and reefs: a silver-dollar live crab on a 3/4 oz jighead and 20 lb line, dropped from up-current. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=Qz0ErasEuqQ) B)
+- Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### Best light, tide and moon
 
 - The incoming tide, when it moves from channels onto the flats. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
+- Tip, Jun. SE, KEYS: Bay bonefish and permit: early morning with the tide coming in. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A)
 
 ### Bigger fish
 
@@ -142,7 +152,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun's March to May for Keys wrecks holds: 1.3% of boats past 3 miles caught one then, 0.2% the rest of the year (NOAA dockside interviews 2005-2014, only 54 catches). [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app
@@ -225,6 +235,9 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; s
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 31/36 before, 36/36 after).
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning adds March. Why: Brownscombe 2023 Keys telemetry (FIU/BTT/FWRI).
+- 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 
 ## Where the data lives
 

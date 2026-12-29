@@ -1,7 +1,8 @@
-// Safety and rules note shown once a day when the app opens.
-const KEY = 'hotspot.safety.seen';
+import { REPORTS_URL } from './reports-url.js';
+// Safety and rules note: shown until you agree, then again only when the terms change (Samuel, Dec 25).
+// Raise TERMS_VERSION when terms.html changes in a way people must agree to again. Settings > Safety note opens it any time.
 const TERMS_KEY = 'hotspot.terms.accepted';
-const TERMS_VERSION = '1';
+const TERMS_VERSION = REPORTS_URL ? '2' : '1'; // 2: trip reports, once they are on (docs/TRIP-REPORTS.md)
 const LINKS = [
   ['Marine weather (NWS)', 'https://www.weather.gov/marine/'],
   ['Float plan (US Coast Guard)', 'https://uscgboating.org/recreational-boaters/floating-plan.php'],
@@ -11,10 +12,9 @@ const LINKS = [
 ];
 
 export function showSafetyNote({ force = false } = {}) {
-  const today = new Date().toLocaleDateString('en-CA');
   try {
     const t = JSON.parse(localStorage.getItem(TERMS_KEY) || 'null');
-    if (!force && localStorage.getItem(KEY) === today && t?.version === TERMS_VERSION) return false;
+    if (!force && t?.version === TERMS_VERSION) return false;
   } catch { /* private mode: show it */ }
   if (document.querySelector('.safety-wrap')) return false;
   const wrap = document.createElement('div');
@@ -28,15 +28,15 @@ export function showSafetyNote({ force = false } = {}) {
       <li>Know your boat's fuel range. Keep a third in reserve.</li>
       <li>Check current FWC rules (state waters) and NOAA Fisheries rules (federal waters). They change often.</li>
     </ul>
-    <p class="safety-links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>
-    <p class="safety-foot">Fishing aid only. Not for navigation.</p>
+    ${REPORTS_URL ? '<p class="safety-new"><b>New:</b> you can tell us how your trip went, fish or no fish. We use the reports, with help from AI, to improve the hot spots. It is off unless you say yes: <b>Tools &gt; How was the trip?</b></p>' : ''}
+    <details class="more safety-more"><summary>Forecast, float plan and rules pages</summary><div class="more-body safety-links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></details>
+    <div class="safety-end"><p class="safety-foot">Fishing aid only. Not for navigation.</p>
     <p class="safety-terms">By tapping "I agree" you accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
-    <button type="button" class="safety-ok">I agree</button>
+    <button type="button" class="safety-ok">I agree</button></div>
   </div>`;
   document.body.appendChild(wrap);
   const close = () => {
     try {
-      localStorage.setItem(KEY, today);
       localStorage.setItem(TERMS_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() }));
     } catch { /* ignore */ }
     wrap.remove();

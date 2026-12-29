@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN, BIGBEND, SW: Spawning fish came from about 275-930 ft in the northern Gulf, averaging about 640 ft. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
+- PAN, BIGBEND, SW: Try the mud beside the rock too: on one site off Texas 25 of 66 were in burrows and 39 among rocks, near 870-950 ft. Only 2 were in the open. ([Jones 1989](https://consensus.app/papers/details/w:f562fd7b-a8b5-4edd-9982-db2427dc2698/) A)
 - The app: Lives around ledges and rough bottom on the upper slope, but almost none of that is mapped, so the map scores depth only. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
 
 ### Depth
@@ -17,7 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- PAN, BIGBEND, SW: Spawning fish were caught where the bottom water was 52-68°F, about 61°F on average. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
 
 ### Breaks, color and drop-offs
 
@@ -26,7 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Mar-Sep. SW, BIGBEND, PAN: Peak spawning on shelf-edge and upper-slope reefs. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
-- **Still missing:** KEYS all year; PAN Oct-Feb.
+- **Still missing:** KEYS all year; SW Oct-Feb; PAN Oct-Feb.
 
 ### Spawning
 
@@ -52,19 +54,21 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig, Two-hook deep-drop rig for big snowies (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### How to fish it
 
-- Ledges and rough bottom on the upper slope; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- KEYS, SW: The same drops and the same two-hook rig as snowy grouper, a captain says. They come up mixed together. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- PAN: Mackerel fillet on a circle hook in 500-700 ft fed one Destin boat, at rigs about two hours out. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=47313) C)
+- Ledges and rough bottom on the upper slope; electric reels. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- PAN, BIGBEND, SW: Do not wait for the moon: Gulf commercial catch rates did not change with it. ([Pulver 2017](https://consensus.app/papers/details/w:1f46601e-ffc1-472e-8849-961715267248/) A)
 
 ### Bigger fish
 
@@ -146,7 +150,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | shelf_break weight 0.2 |
 | Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Deep-drop dropper rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Deep-drop dropper rig, Two-hook deep-drop rig for big snowies (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -154,7 +158,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| hidden (rare) | hidden (rare) | hidden (rare) | occasional | hidden (rare) | hidden (rare) | occasional |
+| hidden (rare) | hidden (rare) | hidden (rare) | occasional | occasional | hidden (rare) | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -197,6 +201,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Sep peak (Gulf Feb-Nov), shelf-edge/upper-slope (gcoos_yellowedge; profile cites no references). weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.7, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.8, 'struct': 0.0, 'slope': 0.2}; depth {'min': 400, 'opt_min': 600, 'opt_max': 900, 'max': 1200} -> {'min': 400, 'opt_min': 525, 'opt_max': 1000, 'max': 1200}; slope set
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Southwest best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: NOAA longlines (BP oil spill damage case) caught them on 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

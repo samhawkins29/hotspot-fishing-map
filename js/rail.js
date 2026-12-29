@@ -16,6 +16,7 @@
 //   coords(text)       -> { lon, lat, label } when the text is a position, else null
 //   goTo(hit)          -> fly to a place / reef / waypoint and show what's there
 //   closeAll()         -> close the rail menus and panels
+//   inSeason()         -> [ids] fish in season where the map is, for the empty search
 //   showingFish()      -> ids of the fish showing on the map now ([] when none)
 //   fishName(id)       -> common name of a fish
 //   switchFish(id)     -> show only this fish (Search: "Switch to ...")
@@ -27,6 +28,26 @@ const MAX_PINS = 8;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // names (places, reefs, waypoints, labels): every query word starts a word in the name, no synonyms
 const nameMatch = (name, words) => { const nw = queryWords(name); return words.every((w) => nw.some((x) => x.startsWith(w))); };
+// Names people use for a fish that are not in its label. Fish id -> names.
+const ALSO_CALLED = { spotted_seatrout: 'speckled trout specks', cobia: 'ling lemonfish' };
+/** Is this fish called that? Its label ("trout" finds Spotted seatrout), a synonym or another name, not just what it eats. */
+const fishNamed = (it, words) => textMatches(`${it.label} ${ALSO_CALLED[it.id] || ''}`, words);
+/** A word of a fish's name one letter away from the one typed, or the word as typed. */
+function closeFishWord(w, items) {
+  if (w.length < 5) return w;
+  for (const it of items) {
+    if (it.group !== 'fish') continue;
+    for (const n of queryWords(`${it.label} ${ALSO_CALLED[it.id] || ''}`)) if (oneOff(w, n)) return n;
+  }
+  return w;
+}
+function oneOff(a, b) {
+  if (a === b || Math.abs(a.length - b.length) > 1) return a === b;
+  let i = 0, j = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+  return Math.max(a.length, b.length) - i - j <= 1;
+}
 const short = (s, n = 22) => { const t = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 
 // Rows that left the Tools menu on Dec 24, 2026: a pin of one keeps working as the thing that replaced it.
@@ -139,6 +160,7 @@ export function initRail(actions) {
     { id: 'tool', title: 'Plan and tools', icon: '🧰', limit: 6 },
     { id: 'view', title: 'Map views', icon: '▦', limit: 6 },
     { id: 'place', title: 'Places', icon: '📍', limit: 6 },
+    { id: 'pier', title: 'Fishing piers', icon: '🌉', limit: 6 },
     { id: 'reef', title: 'Reefs and wrecks', icon: '🪸', limit: 8 },
     { id: 'wpt', title: 'My spots', icon: '📌', limit: 8 },
   ];
@@ -148,7 +170,7 @@ export function initRail(actions) {
     const out = [];
     const add = (g, arr) => { for (const h of arr) out.push({ g, ...h }); };
     const items = actions.items();
-    add('fish', items.filter((it) => it.group === 'fish' && textMatches(`${it.label} ${it.keywords || ''}`, words))
+    add('fish', items.filter((it) => it.group === 'fish' && (fishNamed(it, words) || nameMatch(it.keywords || '', words)))
       .map((it) => ({ id: it.id, label: it.label, on: it.on, pin: { kind: 'fish', id: it.id, label: it.label, icon: '🐟' } })));
     add('layer', items.filter((it) => it.group !== 'fish' && textMatches(`${it.label} ${it.keywords || ''}`, words))
       .map((it) => ({ id: it.id, label: it.label, on: it.on, pin: { kind: 'layer', id: it.id, label: it.label, icon: '◧' } })));
@@ -160,8 +182,9 @@ export function initRail(actions) {
       ...actions.presets().filter((v) => textMatches(`${v.title} ${v.id} ${v.why} view`, words))
         .map((v) => ({ id: v.id, kind: 'preset', label: v.title, sub: v.why, icon: VIEW_ICONS[v.id], on: actions.viewOn?.('preset', v.id), pin: { kind: 'preset', id: v.id, label: PRESET_SHORT[v.id] || v.title, icon: VIEW_ICONS[v.id] || '▦' } })),
     ]);
-    add('place', actions.places().filter((p) => nameMatch(p.name, words)).sort((a, b) => (b.rank || 0) - (a.rank || 0))
+    add('place', actions.places().filter((p) => nameMatch(`${p.name} ${p.kind}`, words)).sort((a, b) => (b.rank || 0) - (a.rank || 0))
       .map((p) => ({ label: p.name, sub: p.kind, lon: p.lon, lat: p.lat, zoom: p.zoom })));
+    add('pier', (actions.piers?.() || []).filter((p) => nameMatch(p.name, words)).map((p) => ({ label: p.name, sub: p.sub, lon: p.lon, lat: p.lat, pier: p.pier })));
     const reefs = actions.reefs();
     if (reefs) add('reef', reefs.filter((r) => nameMatch(r.name, words))
       .map((r) => ({ label: r.name, sub: [r.n > 1 ? `${r.n} spots` : '', r.category, r.depth ? `~${r.depth} ft` : ''].filter(Boolean).join(' · '), lon: r.lon, lat: r.lat, zoom: 12, reef: r })));
@@ -182,25 +205,37 @@ export function initRail(actions) {
     const words = queryWords(input.value);
     if (!words.length) {
       hits = [];
-      results.innerHTML = `<p class="srch-empty">Type a fish (mahi, sheepshead), a layer (water temp), a tool (measure), a view (wahoo), a town or inlet, a reef or wreck by name, one of your spots, or coordinates (30 12.5 N 80 45.0 W).</p>` +
-        (actions.reefs() ? '' : '<p class="srch-empty small">Reefs and wrecks are still loading.</p>');
+      // nothing typed yet: the fish that are around, one tap away
+      hits = (actions.inSeason?.() || []).map((id) => ({ g: 'fish', id, label: actions.fishName?.(id) || id, on: (actions.showingFish?.() || []).includes(id) }));
+      results.innerHTML = (hits.length ? `<section class="srch-group"><h3>Around here now</h3><div class="srch-fish">${hits.map((h, i) => `<button type="button" class="srch-go" data-hit="${i}" aria-pressed="${h.on}">${esc(short(h.label, 30))}</button>`).join('')}</div></section>`
+        : '<p class="srch-empty">Fish are still loading.</p>')
+        + '<help-note class="srch-empty">Or type any fish, reef, wreck, town, inlet, tool, or coordinates (30 12.5 N 80 45.0 W).</help-note>'
+        + (actions.reefs() ? '' : '<p class="srch-empty small">Reefs and wrecks are still loading.</p>');
       return;
     }
     const at = actions.coords?.(input.value); // typed coordinates: go straight there
-    hits = [...(at ? [{ g: 'coord', label: `Go to ${at.label}`, sub: 'Then tap Save spot to keep it', lon: at.lon, lat: at.lat, zoom: 11 }] : []), ...collect(words)];
-    // groups where a name itself matches come first (typing "reef" puts reefs before fish that live on reefs)
+    let found = collect(words), near = '';
+    if (!at && !found.length) { // nothing by that spelling: the fish one letter away ("snaper")
+      const fixed = words.map((w) => closeFishWord(w, actions.items()));
+      if (fixed.some((w, i) => w !== words[i])) {
+        found = collect(fixed).filter((h) => h.g === 'fish');
+        if (found.length) { words.splice(0, words.length, ...fixed); near = `<p class="srch-empty small">Showing “${esc(words.join(' '))}”.</p>`; }
+      }
+    }
+    hits = [...(at ? [{ g: 'coord', label: `Go to ${at.label}`, sub: 'Then tap Save spot to keep it', lon: at.lon, lat: at.lat, zoom: 11 }] : []), ...found];
+    // a fish by that name comes first (people come here to pick a fish), then groups where a name itself matches come first (typing "reef" puts reefs before fish that live on reefs)
     const share = (g) => { const l = hits.filter((h) => h.g === g.id); return l.length ? l.filter((h) => nameMatch(h.label, words)).length / l.length : 0; };
-    const order = GROUPS.map((g, i) => ({ g, i, s: g.id === 'coord' ? 2 : share(g) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.g);
+    const order = GROUPS.map((g, i) => ({ g, i, s: g.id === 'coord' ? 3 : g.id === 'fish' && hits.some((h) => h.g === 'fish' && fishNamed(h, words)) ? 2 : share(g) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.g);
     let html = '';
     for (const g of order) {
       const list = hits.map((h, i) => [h, i]).filter(([h]) => h.g === g.id)
-        .sort(([a], [b]) => nameMatch(b.label, words) - nameMatch(a.label, words));
+        .sort(([a], [b]) => (g.id === 'fish' ? fishNamed(b, words) - fishNamed(a, words) : nameMatch(b.label, words) - nameMatch(a.label, words)));
       if (!list.length) continue;
       const shown = list.slice(0, g.limit);
       html += `<section class="srch-group"><h3>${esc(g.title)}</h3>${shown.map(([h, i]) => rowHTML(h, i)).join('')}` +
         (list.length > shown.length ? `<p class="srch-empty small">${list.length - shown.length} more. Keep typing to narrow it down.</p>` : '') + '</section>';
     }
-    results.innerHTML = html || `<p class="srch-empty">Nothing matches “${esc(input.value)}”.</p>`;
+    results.innerHTML = near + html || `<p class="srch-empty">Nothing matches “${esc(input.value)}”.</p>`;
   }
   input.addEventListener('input', () => { askHit = null; renderResults(); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') results.querySelector('.srch-go')?.click(); });
@@ -253,6 +288,8 @@ export function initRail(actions) {
     renderPinMenu,
     isPinned,
     togglePin,
-    onSearchOpen() { renderResults(); setTimeout(() => input.focus(), 50); },
+    /** The fish list or the reefs finished loading while Search is open. */
+    refreshSearch() { if (!$('#search-panel').hidden && !askHit) renderResults(); },
+    onSearchOpen() { actions.piers?.(); renderResults(); setTimeout(() => input.focus(), 50); },
   };
 }

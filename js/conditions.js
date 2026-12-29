@@ -197,8 +197,7 @@ export async function windHTML(lon, lat) {
 export async function tideHTML(lon, lat) {
   const t = tideText(await load('tides_latest.json'), lat, lon);
   if (!t) return '';
-  return `<p class="hs-small hs-wx">${esc(t)} Times are predictions; wind can change them.</p>`
-    + '<help-note class="hs-small">Moving water around inlets, passes and creek mouths usually fishes best.</help-note>';
+  return `<p class="hs-small hs-wx">${esc(t.replace(/\.$/, ''))} (predicted).</p>`;
 }
 
 /** Wind, seas and tide at a spot right now, for the catch log: { wind, tide, tide_stage } (null when unknown). */

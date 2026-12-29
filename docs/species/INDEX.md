@@ -49,7 +49,7 @@ Project files are the project's shared folder, outside this repo.
 | Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  |  |
 | Offshore blue water | [Wahoo](wahoo.md) | low | moderate |  | yes | #21 |
 | Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes |  |
-| Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes |  |
+| Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes | #136 |
 | Nearshore (coastal pelagic) | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Banded rudderfish](banded_rudderfish.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Bar jack](bar_jack.md) | low | limited |  |  |  |
@@ -89,7 +89,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Gray triggerfish](gray_triggerfish.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Graysby](graysby.md) | low | weak |  |  |  |
 | Reef / bottom | [Greater amberjack](greater_amberjack.md) | medium | moderate |  |  | #33 |
-| Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  |  |
+| Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  | #197 |
 | Reef / bottom | [Jolthead porgy](jolthead_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Knobbed porgy](knobbed_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #75 |
@@ -100,10 +100,10 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Red grouper](red_grouper.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Red hind](red_hind.md) | low | weak |  |  |  |
 | Reef / bottom | [Red porgy](red_porgy.md) | low | moderate |  |  |  |
-| Reef / bottom | [Red snapper](red_snapper.md) | medium | strong |  |  | #22, #33 |
+| Reef / bottom | [Red snapper](red_snapper.md) | medium | strong |  |  | #197, #22, #33 |
 | Reef / bottom | [Rock hind](rock_hind.md) | low | weak |  |  |  |
 | Reef / bottom | [Sand perch](sand_perch.md) | low | limited |  |  |  |
-| Reef / bottom | [Scamp](scamp.md) | low | moderate |  |  | #22, #33 |
+| Reef / bottom | [Scamp](scamp.md) | low | moderate |  |  | #197, #22, #33 |
 | Reef / bottom | [Schoolmaster](schoolmaster.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Silk snapper](silk_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Snowy grouper](snowy_grouper.md) | low | weak |  |  |  |

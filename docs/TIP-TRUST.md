@@ -56,6 +56,7 @@ tips, so a tip can never boost itself.
 | Each independent contradiction | -20 |
 | Each logged catch that agrees, capped +20 / each that disagrees (later) | +5 / -5 |
 | First-hand (they did it or caught it) | +5 |
+| About a fish they won a tournament on, win checked in published results (`experts[].wins`) | +5 |
 | Specific and checkable (depth, temp, speed, or months plus region) | +5 |
 | Only the title of the source was read | -10 |
 | Timing, place or depth info 10+ years old | -10 |
@@ -104,6 +105,11 @@ After the same-day cross-check (links between captains, agency sources, a strict
 are usable (35 for NE Florida in December).
 On Dec 21, 541 YouTube transcript tips were added and cross-checked the same way: 359 of 1006 captain tips
 are now usable (55 for NE Florida in December). See [expert-tips-research/2026-12-21-youtube.md](expert-tips-research/2026-12-21-youtube.md).
+On Dec 24, 80 tips from nine more Capt. Mike Genoun seminars were added: 430 of 1094 captain tips were usable.
+The same day 76 tips from 18 more Florida videos were added: 462 of 1170 were usable.
+Later on Dec 24, 91 tips from 22 recorded seminars were added: 506 of 1261 were usable.
+That evening 42 tips from tournament winners and podcasts were added: 535 of 1303 were then usable (572 of 1353 since Dec 29, with the Big Bend and Southwest captains). A checked win counts for only 5 points: winning shows skill, but doesn't prove each tip.
+Also on Dec 29, 61 tips for the Southeast and Space Coast were added: 620 of 1440 are now usable.
 
 ### Grades never change scoring
 
@@ -125,6 +131,7 @@ well-graded tips disagree with `data/hotspot-rules.json`, that's a proposal for 
 | Strike-Zone Fishing (Jacksonville, Beach Blvd): how-to pages | store | ok | 8 |
 | Kingfish Zone (Strike-Zone's kingfish shop): tips page | store | ok | 4 |
 | InTheBite magazine: 2026 article quoting Strike-Zone's owner | magazine | ok | 2 |
+| Panhandle writers and one shop (Florida Sportsman, Marlin, Sport Fishing, Great Days Outdoors, Scuba Diving, BlueWater Outriggers), added Dec 29 | magazine, store | ok | 16 |
 | TigerDroppings Outdoor Board (Florida trips by visiting anglers, mostly Panhandle) | forum | ok | 36 |
 
 **"Wahoo Zone" and "Strike Zone"**: Strike-Zone Fishing is the Jacksonville tackle store at 11702 Beach Blvd

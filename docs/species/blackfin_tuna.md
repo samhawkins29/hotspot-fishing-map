@@ -34,17 +34,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May. NE: A captain lists tuna in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Dec. KEYS: A captain finds them stacked on the Marathon Humps, best at sunup and sundown. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Sep. KEYS: A captain finds them around 400 ft and deeper. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
-- Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
 - Sep-Oct. SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Jul-Aug. ECF: Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jun-Jul. SW: Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jul-Aug. PAN: Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Aug-Oct. KEYS: Best in Aug-Oct: anglers caught them on 20% of boat trips past 10 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Nov. PAN: Best now: anglers got them on 11 of 1,000 offshore trips, against 4 the rest of the year. October tops the list. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- Tip, Nov-Dec. PAN: November blackfin close to the beach: 35-60 ft, Pensacola to Navarre. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
-- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Aug, Nov-May; BIGBEND all year; PAN Sep-Jun.
+- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Aug, Nov-May; BIGBEND all year; PAN Dec-Jun.
 
 ### Spawning
 
@@ -54,7 +56,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Squid, more than half of what bigger fish eat. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+- Off southeast Florida: sardines and herrings, then flyingfish and small jacks. Off the Carolinas they ate more small shrimp-like animals and squid. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A; Poland 2014 B)
+- The ICCAT manual says squid is more than half of what bigger fish eat, but not off southeast Florida. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+- SE, KEYS: Off southeast Florida they eat mostly fish: herrings and sardines first (39% by weight), then flyingfish. Squid was only 3%. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 
 ### Stays put or follows
 
@@ -66,33 +70,53 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
+- SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
+- Nov-Dec. PAN: A fall run close to the beach: 35-60 ft from Pensacola to Navarre, many of 20 to 30 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling, Medium-heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: 30-50 lb trolling, Medium-heavy spinning. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, SE: 12-15 ft of 30-50 lb fluoro; float, egg sinker. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
-- Tip, Sep. KEYS: Start on 30-lb fluoro; add wire only if cut off. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Oct. PAN: Blackfin on fluoro; switch to wire if you lose hooks. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip: Deeper water wants thinner line, not heavier. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Live pilchards (scaled sardines), Chunks of cut fish. Lures: Small feathers and lures run far back, Bird teasers, 2-6 oz metal jigs, Small diamond jigs or Kastmasters for small fish. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Bait: Live pilchards (scaled sardines), Chunks of cut fish. Lures: Small feathers and lures run far back, Bird teasers, 2-6 oz metal jigs, Small diamond jigs or Kastmasters for small fish. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### How to fish it
 
-- Mar-Jun. ECF, SE: Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- May. MIAMI: Off Miami in May: vertical jigs over the deeper wrecks. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
+- Mar-Jun. ECF, SE: Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) B)
 - Sep. KEYS: Little squid baits in about 400 ft and deeper in September. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Jun. ECF: A 300 g slow-pitch jig on 30 lb braid hooked one 80-100 ft down. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
-- Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- SE: At midday drop a slow-pitch jig to the bottom in 400-600 ft and work it up 100-200 ft. Expect bites as it falls. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A; [Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) B)
+- KEYS: Hold just up-current of the hump, throw live pilchards and drift one back on a hook among them. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
+- Nov-Dec. PAN: Near the beach: deep-diving plugs 50-70 ft back at sunrise, each next line 20 ft farther. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- Oct-Nov. PAN: A Destin captain sets two staggered flat lines and one deeper bait, on about 40 lb fluorocarbon, with a popper ready to cast. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
+- If it's slow: SE: Gone from the edge at midday? A captain drops a jig to the bottom in 400-600 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A)
+- If it's slow: SE: From 10 to 4, look for a fuzzy layer of squid off the bottom in 350-500 ft and jig the lowest 50 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
+- Tip, SE: 10 to 4: jig the bottom 50 ft in 350-500 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) B)
+- Tip, Oct. PAN: October blackfin from a small boat: one shallow and one deep plug at sunrise. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
+- Tip, Jun-Jul. ECF, SE: 2-6 oz long metal jigs; small schoolies in 80-135 ft in summer. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Tip, KEYS: Trickle live pilchards, then toss a dozen to fire them up. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
+- Tip, KEYS: Heavy drag on the humps, or the sharks get the tuna. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
+- Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
 
 - Dec. KEYS: Sunrise and sunset on the humps. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- SE: Low light on the edge. In bright midday sun a captain finds them deep, on tiny squid near the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) A)
+- May-Jun. SE: May and June for the biggest ones. Before dawn, anchor in about 130 ft and throw live pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
+- Tip, Oct. PAN: October blackfin from a small boat: one shallow and one deep plug at sunrise. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- KEYS: On the humps the bigger ones are deeper. A captain drops a slim 150-200 g jig about 300 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=9kDHe3UfkGo) C)
 
 ### Letting it go
 
@@ -157,7 +181,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun's May and June run off southeast Florida is right about size, not numbers. Measured fish averaged 21.5 in in those months and 17.4 in the rest of the year (NOAA dockside interviews, 1,736 fish), but boats caught them no more often. [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app
@@ -177,7 +201,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.056 |
 | Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig, Slow-pitch jig rig (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -194,12 +218,12 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 0.6 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| KEYS | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 1 | 1 | 0.9 | 0.7 | 0.6 |
 | SW | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 |
-| PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 |
+| PAN | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.7 | 0.7 | 0.5 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, May, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Aug, Sep, Oct; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 8/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.
 
@@ -210,7 +234,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Most often found in about 150-1500 ft of water.
 - **structure:** Often feeds around ledges, hard bottom, sunken ships and wrecks, so nearby structure adds a little.
-- **season:** Year-round off SE Florida and the Keys with a May-Jun spawning peak; year-round at the Gulf Stream edge farther north, best spring to fall.
+- **season:** Year-round off SE Florida and the Keys: best August to October in the Keys, with bigger fish in May off SE Florida. Year-round at the Gulf Stream edge farther north, best spring to fall.
 - **slope:** Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher.
 
 **Forage:**
@@ -240,6 +264,10 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): BACKCHECK fail: pruzinsky2020 does not say where blackfin spawn (puts juveniles farther from the shelf break); removed 'offshore of the shelf break' from spawning.where and dropped pruzinsky2020 from sources. weights {'sst': 0.35, 'front': 0.25, 'chl': 0.15, 'depth': 0.15, 'struct': 0.15} -> {'sst': 0.389, 'front': 0.222, 'chl': 0.167, 'depth': 0.111, 'slope': 0.056, 'struct': 0.056}; depth {'min': 100, 'opt_min': 150, 'opt_max': 800, 'max': 6000} -> {'min': 100, 'opt_min': 150, 'opt_max': 1200, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.6, Jul 0.6. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): KEYS season: Jan 0.9 -> 0.6, Feb 0.9 -> 0.6, Mar 0.9 -> 0.65, Apr 0.9 -> 0.7, May 1 -> 0.6, Aug 0.9 -> 1, Sep 0.9 -> 1, Nov 0.9 -> 0.65, Dec 0.9 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.
 
 ## Where the data lives
 

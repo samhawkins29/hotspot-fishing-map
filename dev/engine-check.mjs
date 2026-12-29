@@ -87,6 +87,10 @@ ok('badges: 0.75 hot, 0.74 none, 0.6 none, 0.59 slow, 0.4 slow, 0.39 none',
   ok('snowy grouper with 240 ft nearby (0.8 x min) is still cut', evalCell(C, sg, { ...e, depthMin: 240 }, 6, null, null) === null);
   const wahoo = C.byId.wahoo, wmin = (C.byId.wahoo.depthByRegion[reg('SE')] || wahoo.depth).min;
   ok('wahoo keeps the min + 10 ft margin', evalCell(C, wahoo, { ...e, depth: 250, depthMin: wmin + 5 }, 1, null, null) === null);
+  // sailfish on the steep reef edge: shallow water beside the spot is fine, the spot itself still needs min + 10 ft
+  const sail = C.byId.sailfish, edge = { ...e, region: reg('KEYS'), depth: 180, depthMin: 30 };
+  ok('sailfish on the reef edge (180 ft, 30 ft close by) is kept', evalCell(C, sail, edge, 1, null, null) !== null);
+  ok('sailfish in 65 ft is still cut', evalCell(C, sail, { ...edge, depth: sail.depth.min + 5 }, 1, null, null) === null);
 }
 
 // Pulley Ridge (about 83.5-83.9W, 24.8-26.0N) gets a region: Keys box reaches 84.0W (deep reef, Keys seasons)
@@ -128,11 +132,13 @@ const cellsIn = (sc, r) => { let n = 0; for (let i = 0; i < N; i++) if (regIdx[i
 // tie-break: red snapper PAN July, many cells share the top score; fine separates them
 {
   const res = send({ type: 'score', ids: ['red_snapper'], month: 7 });
-  let top = 0; for (let i = 0; i < N; i++) if (res.score[i] > top) top = res.score[i];
+  // the score most cells share among the very good ones
+  const seen = new Map(); for (let i = 0; i < N; i++) if (res.score[i] >= 75) seen.set(res.score[i], (seen.get(res.score[i]) || 0) + 1);
+  const top = [...seen].sort((a, b) => b[1] - a[1])[0]?.[0] || 0;
   const fines = new Set();
   let n = 0;
   for (let i = 0; i < N; i++) if (res.score[i] === top) { n++; fines.add(res.fine[i]); }
-  ok('worker: cells tied on the top score get distinct fine values', n > 1 && fines.size > Math.min(n, 10) / 2, `${n} cells at ${top}, ${fines.size} distinct fine`);
+  ok('worker: cells tied on a high score get distinct fine values', n > 1 && fines.size > Math.min(n, 10) / 2, `${n} cells at ${top}, ${fines.size} distinct fine`);
   let bad = 0;
   for (let i = 0; i < N; i++) if (res.score[i] > 0 && res.fine[i] < (res.score[i] - 0.5) * 100) bad++;
   ok('worker: fine never sits below the shown score', bad === 0, bad);

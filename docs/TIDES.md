@@ -1,7 +1,7 @@
 # Tides and solunar table
 
-**Plan > Tides and solunar** (also from the Today card). High and low tides, a tide curve, solunar feeding times, sun and
-moon for one day, and a table of the next two weeks. Works offline. Display only: no hot spot score uses any of it.
+**Plan > Tides and solunar** (also from Weather and tides). High and low tides, a tide curve, solunar feeding times, sun and
+moon for one day, and a table of the next two weeks. Works offline. The table and the solunar times change no score. The inshore score reads the same tide file by itself: a rising or falling tide moves it at most 15% ([SCORING.md](SCORING.md#inshore-dec-21)).
 
 Code: `js/tidetable.js` (the sheet), `js/solunar.js` (sun, moon, solunar, tide and clock math, no DOM), `css/tides.css`.
 Check: `node dev/tides-check.mjs` (`--shots DIR` saves screenshots).
@@ -47,7 +47,7 @@ the 2 days are our pick from common practice (an estimate, not science).
 Moon position is the short series from Montenbruck and Pfleger, worked out on the device. Against the astronomy-engine library
 (`dev/samples/tides/sky-reference.json`: Mayport, Key West, Pensacola; December, March, July) every rise, set and moon pass is within a minute.
 `js/moon.js` now uses the same position, so new and full moons are within about 5 minutes (the old average-month math could be off by over half a day),
-and the Today card, trip prep, catch log and fish cards agree with this table.
+and Weather and tides, Plan my trip, catch log and fish cards agree with this table.
 
 ## Not done
 

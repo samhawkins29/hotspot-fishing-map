@@ -87,9 +87,15 @@ def ranges_in(text, year):
             if b_has_year and not a_has_year:
                 start = start.replace(year=end.year - 1) if start.replace(year=end.year) > end else start.replace(year=end.year)
             else:
-                end = end.replace(year=end.year + 1)
+                end = _shift(end, 1)
         out.append((start, end, a_has_year or b_has_year))
     return out
+
+
+def _shift(d, years):
+    """The same day in another year. The end of February stays the end of February in and out of leap years."""
+    y = d.year + years
+    return dt.date(y, d.month, _last(y, d.month) if d.month == 2 and d.day >= 28 else d.day)
 
 
 def _in_any(day, ranges):
@@ -99,10 +105,7 @@ def _in_any(day, ranges):
                 return True
         else:  # annual: try this year and last year's wrap
             for shift in (0, -1):
-                try:
-                    s2, e2 = s.replace(year=s.year + shift), e.replace(year=e.year + shift)
-                except ValueError:
-                    continue
+                s2, e2 = _shift(s, shift), _shift(e, shift)
                 if s2 <= day <= e2:
                     return True
     return False
@@ -201,3 +204,34 @@ def split_state_federal(lines):
         else:
             cur.append(ln)
     return {'state': state + both if (state or fed) else both, 'federal': fed + both if (state or fed) else both}
+
+
+def last_set_day(lines, day, yearly=False):
+    """Last day the season text speaks for, or None when it repeats every year.
+    "2026 Season: ... Jan. 1 - 4, 2027" and "September 1 - October 13, 2026" say nothing about the season after that.
+    yearly=True: the page gives plain dates, but the agency sets them again every year (fishrules_map.py)."""
+    text = ' | '.join(lines)
+    hdr = YEAR_HDR.search(text)
+    if NO_HARVEST.search(text) or UNTIL_RE.search(text):
+        return None
+    rs = [r for ln in lines for r in ranges_in(WEEKDAYS.sub('', ln), int(hdr.group(1)) if hdr else day.year)]
+    dated = [e for _, e, has_year in rs if has_year]
+    if yearly or hdr:
+        return max([dt.date(int(hdr.group(1)) if hdr else day.year, 12, 31)] + dated)
+    if rs and len(dated) == len(rs) and not CLOSED_WORD.search(text):
+        return max(dated)
+    return None
+
+
+def status_ahead(read, day, until, last=None):
+    """Days after `day` when the answer changes, up to `until`: [(date, status), ...]. read(date) -> status.
+    After `last` (last_set_day) the season has not been announced: 'unset'."""
+    out, prev = [], read(day)
+    d = day + dt.timedelta(days=1)
+    while d <= until:
+        now = 'unset' if last and d > last else read(d)
+        if now != prev:
+            out.append((d.isoformat(), now))
+            prev = now
+        d += dt.timedelta(days=1)
+    return out

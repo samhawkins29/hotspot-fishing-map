@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes into shallow water in spring and summer to mate and have pups. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/) B)
+- Reefs, mangroves, bays and river mouths, out to about 300 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -30,7 +31,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. ECF: Young sharks winter in the surf off Cape Canaveral. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
 - Mar-Apr. ECF: Young sharks leave between late February and early May. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
 - Dec-Feb. SE: Grown sharks gather off southeast Florida in winter, every year. ([Kessel 2014](https://doi.org/10.3354/meps10966) A)
-- **Still missing:** NE all year; ECF May-Nov; SE Mar-Nov; KEYS all year; SW all year.
+- Mar-Nov. NE: Tagged lemon sharks spend spring through fall along the coast from northeast Florida to the Carolinas and winter off east-central Florida. ([Ahr 2025](https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/) A)
+- **Still missing:** NE Dec-Feb; ECF May-Nov; SE Mar-Nov; KEYS all year; SW all year.
 
 ### Spawning
 
@@ -40,6 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly fish of many kinds, with jacks, grunts and snappers among those named. Octopus was the single most common prey. Small sharks and skates too. ([Fleischer 2026](https://link.springer.com/10.1007/s10641-026-01838-4) A)
 - Catfish, mullet, jacks, croakers and rays, plus crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/) B)
 
 ### Stays put or follows
@@ -207,6 +210,7 @@ NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 month
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: SE summer season 0.4 -> 0.15 (Jun-Sep); pupping May-Jun. Why: adults at Jupiter Dec-May only (Reuder 2022, Kessel 2014).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

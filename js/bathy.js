@@ -1,6 +1,7 @@
 // Finer depths near shore and across the shelf (data/bathy/, built by tools/build_bathy.py): ~0.1 nm cells out to
-// 1,200 ft, in 1 degree tiles loaded as they are needed. Two uses:
-//   depthFine(lon, lat)      tapped depths (falls back to the ~0.5 nm grid in js/depth.js)
+// 1,200 ft, in 1 degree tiles loaded as they are needed. A second set of tiles (tools/cap_depths.py) says how much to take off so
+// a depth is never more than NOAA's chart shows there. Two uses:
+//   depthFine(lon, lat)      tapped depths, held to the chart (falls back to the ~0.5 nm grid in js/depth.js)
 //   addBathyLayer(map, ...)  the Bottom depth layer: depth colors with the bottom's shape shaded in
 // Without the tiles (first visit offline, very old browser) everything falls back to the coarse grid.
 import { depthAt, loadDepthGrid } from './depth.js';
@@ -8,21 +9,23 @@ import { clipTile } from './watermask.js';
 
 const BASE = 'data/bathy/';
 const FINE_ZOOM = 9;       // below this a screen pixel is bigger than a fine cell, so the coarse grid is enough
-const MAX_TILES = 16;      // about 0.7 MB of memory each
+const MAX_TILES = 16;      // about 1.5 MB of memory each
 const SIZE = 256;
 const RETRY_MS = 20000;    // after a tile could not be loaded, wait this long before asking again
 
 let index = null, indexLoading = null;
 const failedAt = new Map(); // file -> when it last could not be loaded
 const tooSoon = (f) => Date.now() - (failedAt.get(f) ?? -Infinity) < RETRY_MS;
-const tiles = new Map();   // 'r_c' -> { p: promise, d: Uint16Array | null }, oldest use first
+const tiles = new Map();   // 'r_c' -> { p: promise, d: { avg, safe } | null }, oldest use first
+
+const byPlace = (list) => new Map(list.map((t) => [`${t.r}_${t.c}`, t.f]));
 
 function loadIndex() {
   if (!indexLoading) {
     if (tooSoon('index')) return Promise.reject(new Error('depth tiles: waiting to retry'));
     indexLoading = fetch(BASE + 'index.json')
       .then((r) => { if (!r.ok) throw new Error('depth tiles ' + r.status); return r.json(); })
-      .then((j) => { index = { ...j, files: new Map(j.tiles.map((t) => [`${t.r}_${t.c}`, t.f])) }; return index; })
+      .then((j) => { index = { ...j, files: byPlace(j.tiles), cuts: byPlace(j.safe || []) }; return index; })
       .catch((e) => { indexLoading = null; failedAt.set('index', Date.now()); throw e; });
   }
   return indexLoading;
@@ -40,17 +43,48 @@ async function unpack(res, w) {
   return v;
 }
 
+const getTile = (f, w) => fetch(BASE + f).then((res) => { if (!res.ok) throw new Error(`${f}: ${res.status}`); return unpack(res, w); });
+
+/**
+ * The cut for the chart. It gets a new name most weeks, so the one asked for can be gone from the site (the app stayed open) or not
+ * saved yet (no signal): then the one the site has now, or last time's from this device. Either is far better than the bare average.
+ */
+async function getCut(f, own, key, w) {
+  try { return await getTile(f, w); } catch { /* look for another */ }
+  try {
+    const j = await (await fetch(BASE + 'index.json')).json(), now = byPlace(j.safe || []).get(key);
+    if (now && now !== f && byPlace(j.tiles).get(key) === own) return await getTile(now, w);
+  } catch { /* no signal */ }
+  try {
+    const names = (await (await caches.open('data-v1')).keys()).map((q) => q.url.split('/').pop());
+    // a cut only fits the averages it was made for: with two sets of those saved, there is no telling which
+    if (names.some((n) => n.startsWith(`b_${key}_`) && n !== own)) return null;
+    const last = names.filter((n) => n.startsWith(`s_${key}_`)).pop();
+    if (last) return await getTile(last, w);
+  } catch { /* nothing saved */ }
+  return null;
+}
+
+/** Both sets of depths in one tile: { avg, safe }. safe is null when only the cut for the chart could not be loaded. */
+async function bothDepths(f, cut, key, w) {
+  const [avg, less] = await Promise.all([f ? getTile(f, w) : new Uint16Array(w * w).fill(index.deep), cut ? getCut(cut, f, key, w) : 0]);
+  if (!less && less !== 0) failedAt.set(cut, Date.now());
+  if (!f && !less) throw new Error(`${cut}: not loaded`);
+  return { avg, safe: less === 0 ? avg : less && avg.map((v, i) => v - less[i]) }; // wraps at 65,536, as tools/cap_depths.py packs it
+}
+
 /** Depths of tile row r, column c, or null where there is no tile. Rejects when it could not be loaded. */
 async function tile(r, c) {
   const ix = index || await loadIndex();
-  const key = `${r}_${c}`, f = ix.files.get(key);
+  const key = `${r}_${c}`, own = ix.files.get(key), cut = ix.cuts.get(key), f = own || cut;
   if (!f) return null;
   if (tooSoon(f)) throw new Error(`${f}: waiting to retry`);
   let t = tiles.get(key);
+  if (t?.d && !t.d.safe && !tooSoon(cut)) t = null; // only the average so far: ask for the cut again
   if (t) tiles.delete(key);
   else {
     t = { d: null };
-    t.p = fetch(BASE + f).then((res) => { if (!res.ok) throw new Error(`${f}: ${res.status}`); return unpack(res, ix.cells + 2); })
+    t.p = bothDepths(own, cut, key, ix.cells + 2)
       .then((d) => (t.d = d)).catch((e) => { if (tiles.get(key) === t) tiles.delete(key); failedAt.set(f, Date.now()); throw e; });
   }
   tiles.set(key, t);
@@ -72,28 +106,58 @@ function sample(d, r, c, lon, lat) {
   for (let i = 0; i < 4; i++) if (q[i]) { s += q[i] * k[i]; t += k[i]; }
   return Math.max(1, Math.round(s / t));
 }
+
+const STEEP_FT = 10, STEEP_TO_FT = 100; // chart numbers left out of the build were over 10 ft off six times as often on bottom this uneven
+/** Shallow bottom that changes by 10 ft or more within about 200 yards: a channel side, a reef edge. */
+function isSteep(d, r, c, lon, lat, ft) {
+  if (!ft || ft >= STEEP_TO_FT) return false;
+  const n = index.cells, w = n + 2, x = Math.floor((lon - index.west - c) * n) + 1, y = Math.floor((index.north - lat - r) * n) + 1;
+  let lo = Infinity, hi = 0;
+  for (let j = y - 1; j <= y + 1; j++) for (let i = x - 1; i <= x + 1; i++) {
+    const v = d[j * w + i];
+    if (v && v !== index.deep) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  }
+  return hi - lo >= STEEP_FT;
+}
+
+/** { ft, avg, held, steep } from a loaded tile, or null where it has no fine depth. */
+function read({ avg, safe }, r, c, lon, lat) {
+  const mean = sample(avg, r, c, lon, lat), ft = safe ? sample(safe, r, c, lon, lat) : mean;
+  if (ft == null) return null;
+  return { ft: ft || null, avg: (mean ?? ft) || null, held: !!safe, steep: isSteep(avg, r, c, lon, lat, ft) };
+}
 const at = (lon, lat) => [Math.floor(index.north - lat), Math.floor(lon - index.west)];
 
 const FINE_WAIT_MS = 800; // on a weak signal a tapped card opens with the coarse depth rather than wait for the tile
 
-/** { ft, fine } at a spot. ft is null on land or outside the map. */
+/**
+ * { ft, avg, fine, held, steep } at a spot. ft is what to show: never more than NOAA's chart when held is true. avg is the average over
+ * about 200 yards, the better guess for fishing. steep: channel side or reef edge, where even ft can be well off.
+ * ft is null on land or outside the map. fine is false when only the half-mile grid could answer.
+ */
 export async function depthFine(lon, lat) {
-  const load = loadIndex().then(() => { const [r, c] = at(lon, lat); return tile(r, c).then((d) => (d ? sample(d, r, c, lon, lat) : null)); })
+  const load = loadIndex().then(() => { const [r, c] = at(lon, lat); return tile(r, c).then((d) => (d ? read(d, r, c, lon, lat) : null)); })
     .catch(() => null); // not saved for offline yet
   const v = await Promise.race([load, new Promise((ok) => { setTimeout(ok, FINE_WAIT_MS, null); })]);
-  if (v != null) return { ft: v || null, fine: true };
-  return { ft: depthAt(lon, lat), fine: false };
+  if (v) return { ...v, fine: true };
+  const ft = depthAt(lon, lat);
+  return { ft, avg: ft, fine: false, held: false, steep: false };
 }
 
-/** Depth right now for the position box: the fine depth when its tile is loaded (asks for it when not), else the coarse grid. */
+/**
+ * { ft, held } right now, for the position box and My spots: the depth held to the chart when its tile is loaded (asks for it when not).
+ * held is false when ft is only an average, which can be well over the chart: say so wherever ft is shown.
+ */
 export function depthNow(lon, lat) {
   if (!index) loadIndex().catch(() => {});
   else {
     const [r, c] = at(lon, lat), t = tiles.get(`${r}_${c}`);
-    if (t?.d) { const v = sample(t.d, r, c, lon, lat); if (v != null) return v || null; }
+    if (t?.d && !t.d.safe) tile(r, c).catch(() => {}); // asks again for the cut now and then
+    if (t?.d) { const v = read(t.d, r, c, lon, lat); if (v) return { ft: v.ft, held: v.held }; }
     else if (!t) tile(r, c).catch(() => {});
   }
-  return depthAt(lon, lat);
+  const ft = depthAt(lon, lat);
+  return { ft, held: ft > 1200 }; // no fine tiles out there, and no chart depth that matters to a boat
 }
 
 // ---------------------------------------------------------------------------
@@ -109,7 +173,7 @@ async function block(x0, y0, w, h, coarse) {
   const lonOf = (x) => index.west + (x + 0.5) / n, latOf = (y) => index.north - (y + 0.5) / n;
   for (let r = Math.floor(y0 / n); r <= Math.floor((y0 + h - 1) / n); r++) {
     for (let c = Math.floor(x0 / n); c <= Math.floor((x0 + w - 1) / n); c++) {
-      const d = await tile(r, c);
+      const d = (await tile(r, c))?.avg; // the plain averages: cut to the chart, the shading would be full of pits
       for (let y = Math.max(y0, r * n); y < Math.min(y0 + h, (r + 1) * n); y++) {
         for (let x = Math.max(x0, c * n); x < Math.min(x0 + w, (c + 1) * n); x++) {
           const v = d ? d[(y - r * n + 1) * tw + x - c * n + 1] : index.deep;
@@ -152,6 +216,7 @@ async function drawTile(z, tx, ty, colorOf, onRough) {
   const canvas = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(SIZE, SIZE) : Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE });
   const ctx = canvas.getContext('2d'), img = ctx.createImageData(SIZE, SIZE), px = new Uint32Array(img.data.buffer);
   const cellFt = 364800 / q.n; // north-south size of a cell in feet
+  const relief = z >= 12 ? 1 : z === 11 ? 0.8 : z === 10 ? 0.5 : 0.3; // zoomed out, full shading only muddies the colors
   let drew = false;
   for (let py = 0; py < SIZE; py++) {
     const lat = tileLat(ty + (py + 0.5) / SIZE, z), fy = (q.nn - lat) * q.n - y0, y = Math.floor(fy), v = fy - y;
@@ -168,7 +233,7 @@ async function drawTile(z, tx, ty, colorOf, onRough) {
       const l = d[o - 1], r = d[o + 2], t = d[o - w], s = d[o + 2 * w];
       if (a && b && c && e && l && r && t && s) {
         const gx = ((b - l) * (1 - u) + (r - a) * u) / (2 * cellFt * cos), gy = ((c - t) * (1 - v) + (s - a) * v) / (2 * cellFt);
-        shade = -Math.tanh((gx + gy) * 90 * Math.min(1, 150 / ft)); // deep slopes are far steeper, so they get less
+        shade = -relief * Math.tanh((gx + gy) * 90 * Math.min(1, 150 / ft)); // deep slopes are far steeper, so they get less
       }
       px[py * SIZE + i] = colorOf(ft, shade);
       drew = true;

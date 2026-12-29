@@ -1,11 +1,13 @@
 # Best ramp for a fish (Plan > Best ramp)
 
 Pick a fish. The app finds the best water for it in Florida right now and the boat ramp to launch from.
-Works for any fish in the hot spot rules (85 species), the whole state or near where the map is, and works offline.
+Works for any fish in the hot spot rules (all 105), the whole state or near where the map is, and works offline.
 
 Code: `js/ramps.js` (sheet, map markers), `js/ramps-engine.js` (scoring, no DOM), `tools/build_ramps.py` (data).
 Data: `data/ramps.json`, `data/ramps-sea.bin`, `data/ramp-extras.json`, `data/ramp-barriers.json`.
 Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and near Mayport, plus distance checks).
+
+**Near your inlet:** when the water is about equal, ramps within 15 nm of the inlet you picked go first, and one farther off says it is a drive (`DRIVE_NM`, our choice).
 
 ## How a ramp is picked
 
@@ -22,8 +24,8 @@ your inlet is under 60, the sheet says the fish is slow there and lists what is 
    - `exits`: where it reaches open water (water at least ~1 km from land: ocean, Gulf, big bays, wide rivers),
      one per sensible way out. In the app one distance search runs across open water from all good spots at once,
      so a ramp's best spot is min over exits of (ramp to exit + exit to spot).
-3. **Best water first, close calls to the shorter run** (since 2026-12-24, see [SCORING.md](SCORING.md#close-calls)). Ramps that reach
-   water within 3 points of the best in reach come first, then the next 3 points. Inside a group the shortest run wins. A washdown or a
+3. **Best water first, about equal scores to the shorter run** (see [SCORING.md](SCORING.md#which-spot-goes-first)). Ramps that reach water
+   within 3 points of the best in reach come first, then the next 3 points. Inside a group the shortest run wins. A washdown or a
    better ramp counts as some miles off the run, never as better water.
 
 | Kind of fish | What 1 point of ramp quality is worth | Farthest run | Small-boat ramps |
@@ -64,6 +66,9 @@ your inlet is under 60, the sheet says the fish is slow there and lists what is 
   The blocked line also closes the Summer Haven breach the charts still draw as water. Without it, Bing's Landing,
   Devils Elbow and Faver-Dykes were the top wahoo/sailfish/cobia picks near Jacksonville.
 - **Nassau Sound** warning on the card (shifting unmarked bar, 15 ft bridges; FWC says get local knowledge).
+- **East Pass (Destin)** warning, from NOAA Coast Pilot 5, chapter 6 (Dec 27, 2026): not in rough weather, the channel shifts and fills in south of the bridge, buoys get moved.
+- **Liza Jackson Park** (Fort Walton Beach) is closed for work. The end date, March 2027, is our own count from the announced length, and we could not confirm the start. Read it again before then.
+- **Destin washdowns:** no official page names one at a ramp (looked Dec 29, 2026). Left unknown.
 - **Keys bay-side ramps** warning for non-inshore fish: the run passes under an Overseas Highway bridge (Toms Harbor
   Channel is 9 ft). Bridges are not modeled yet; a list of US-1 bridge clearances from the NOAA Coast Pilot would let
   the router block the low ones.

@@ -15,27 +15,6 @@
 
 export const LEDGE = Object.freeze({ minFt: 100, maxFt: 300, dropFt: 120, dropWithinNm: 3, bufferNm: 1 });
 
-/** Separable square max filter (radius in cells) on a Float32Array. */
-function maxFilter(src, w, h, r) {
-  const tmp = new Float32Array(src.length), out = new Float32Array(src.length);
-  for (let y = 0; y < h; y++) {
-    const o = y * w;
-    for (let x = 0; x < w; x++) {
-      let m = 0;
-      for (let k = Math.max(0, x - r), e = Math.min(w - 1, x + r); k <= e; k++) if (src[o + k] > m) m = src[o + k];
-      tmp[o + x] = m;
-    }
-  }
-  for (let x = 0; x < w; x++) {
-    for (let y = 0; y < h; y++) {
-      let m = 0;
-      for (let k = Math.max(0, y - r), e = Math.min(h - 1, y + r); k <= e; k++) if (tmp[k * w + x] > m) m = tmp[k * w + x];
-      out[y * w + x] = m;
-    }
-  }
-  return out;
-}
-
 /**
  * grid = { width, height, north, south, west, east, values (Uint16 ft, 0 = land) }.
  * excludeBoxes = optional [{ bbox: [west, south, east, north] }] (hotspot-rules.json
@@ -44,19 +23,25 @@ function maxFilter(src, w, h, r) {
 export function buildLedge(grid, cfg = LEDGE, excludeBoxes = null) {
   const { width: w, height: h, values } = grid;
   const cellNm = ((grid.north - grid.south) / (h - 1)) * 60;
-  const d = new Float32Array(w * h);
-  for (let i = 0; i < d.length; i++) d[i] = values[i];
-  const deep = maxFilter(d, w, h, Math.max(1, Math.round(cfg.dropWithinNm / cellNm)));
-  const core = new Uint8Array(w * h);
-  for (let i = 0; i < d.length; i++) {
-    const v = d[i];
-    if (v >= cfg.minFt && v <= cfg.maxFt && deep[i] - v >= cfg.dropFt) core[i] = 1;
-  }
+  // Runs while the app opens, so it only looks around the few cells that can count instead of filtering the whole grid.
+  const far = Math.max(1, Math.round(cfg.dropWithinNm / cellNm)), near = Math.max(1, Math.round(cfg.bufferNm / cellNm));
+  const dropsOff = (x, y, want) => {
+    for (let q = Math.max(0, y - far), qe = Math.min(h - 1, y + far); q <= qe; q++) {
+      for (let k = q * w + Math.max(0, x - far), ke = q * w + Math.min(w - 1, x + far); k <= ke; k++) if (values[k] >= want) return true;
+    }
+    return false;
+  };
+  const mask = new Uint8Array(w * h);
   // grow by bufferNm into offshore water (90 ft+) so a break just inshore of the drop counts;
   // capped at maxFt so the mask matches the "100-300 ft" the card promises
-  const grow = maxFilter(Float32Array.from(core), w, h, Math.max(1, Math.round(cfg.bufferNm / cellNm)));
-  const mask = new Uint8Array(w * h);
-  for (let i = 0; i < d.length; i++) if (core[i] || (grow[i] && d[i] >= 90 && d[i] <= cfg.maxFt)) mask[i] = 1;
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+    const v = values[i];
+    if (!(v >= cfg.minFt && v <= cfg.maxFt) || !dropsOff(x, y, v + cfg.dropFt)) continue;
+    mask[i] = 1;
+    for (let q = Math.max(0, y - near), qe = Math.min(h - 1, y + near); q <= qe; q++) {
+      for (let k = q * w + Math.max(0, x - near), ke = q * w + Math.min(w - 1, x + near); k <= ke; k++) if (values[k] >= 90 && values[k] <= cfg.maxFt) mask[k] = 1;
+    }
+  }
   const sx = (w - 1) / (grid.east - grid.west), sy = (h - 1) / (grid.north - grid.south);
   for (const b of excludeBoxes || []) {
     const bb = b?.bbox;

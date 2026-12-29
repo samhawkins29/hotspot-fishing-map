@@ -17,7 +17,8 @@ The forecast text is kept as NWS writes it; the app reads wind, gusts, seas and 
 (js/forecast.js) so the parsing is tested in one place (dev/onwater-check.mjs).
 
 Zones: a seed list of Florida zone ids below, plus any coastal zone in the AM/GM marine areas whose
-NWS name says FL or Florida (found with /zones?type=coastal&area=AM|GM). Outlines are fetched once and
+NWS name says FL or Florida or that a Florida office writes (found with /zones?type=coastal&area=AM|GM), plus the
+five offshore zones past 60 nm ("offshore": true), read from the National Hurricane Center's text. Outlines are fetched once and
 reused from the previous file. Fail soft: if NWS can't be reached the last good file is kept (from
 --out, then --cache, then the live --site) and the job only warns. Standard-library Python only.
 User-Agent is generic on purpose (no personal contact details).
@@ -31,7 +32,8 @@ API = "https://api.weather.gov"
 UA = {"User-Agent": "hotspot-fishing-map data job (github actions)", "Accept": "application/geo+json"}
 OUT_NAME = "forecast_latest.json"
 MAX_PERIODS = 14  # NWS writes through day 5 (about 10 periods); keep every one
-MAX_RING_PTS = 60
+MAX_RING_PTS = 120
+SHAPE = 2  # raise it when outlines are made differently, so saved ones are fetched again
 TIME_BUDGET_S = 210  # the workflow step stops at 5 min; past this, zones keep their last forecast
 # Florida waters box: zones whose point falls outside are dropped (Georgia, Alabama, Bahamas side)
 FL_BOX = (-88.2, 23.3, -79.0, 31.2)  # west, south, east, north
@@ -63,6 +65,10 @@ SEED = [
     ("GMZ676", "Chokoloskee to Bonita Beach, 20 to 60 nm", 25.90, -82.50),
     # Key West (KEY)
     ("GMZ031", "Florida Bay", 25.00, -80.75),
+    ("GMZ032", "Bayside and Gulfside, Craig Key to Seven Mile Bridge", 24.76, -81.02),
+    ("GMZ033", "East Cape Sable to Chokoloskee, 20 to 60 nm", 25.04, -81.99),
+    ("GMZ034", "Dry Tortugas and Rebecca Shoal Channel", 24.72, -82.90),
+    ("GMZ035", "Gulf side, Seven Mile Bridge to Halfmoon Shoal", 24.66, -81.60),
     ("GMZ042", "Hawk Channel, Ocean Reef to Craig Key", 25.00, -80.45),
     ("GMZ043", "Hawk Channel, Craig Key to Seven Mile Bridge", 24.70, -80.95),
     ("GMZ044", "Hawk Channel, Seven Mile Bridge to Halfmoon Shoal", 24.50, -81.60),
@@ -77,28 +83,47 @@ SEED = [
     # Tampa Bay (TBW)
     ("GMZ830", "Tampa Bay", 27.70, -82.55),
     ("GMZ836", "Charlotte Harbor and Pine Island Sound", 26.80, -82.15),
-    ("GMZ850", "Tarpon Springs to Englewood, out 20 nm", 27.50, -82.95),
-    ("GMZ853", "Englewood to Bonita Beach, out 20 nm", 26.60, -82.35),
-    ("GMZ856", "Suwannee River to Tarpon Springs, out 20 nm", 28.60, -82.95),
-    ("GMZ870", "Tarpon Springs to Englewood, 20 to 60 nm", 27.50, -83.60),
-    ("GMZ873", "Englewood to Bonita Beach, 20 to 60 nm", 26.50, -83.00),
-    ("GMZ876", "Suwannee River to Tarpon Springs, 20 to 60 nm", 28.60, -83.60),
+    ("GMZ850", "Tarpon Springs to Suwannee River, out 20 nm", 28.82, -82.78),
+    ("GMZ853", "Englewood to Tarpon Springs, out 20 nm", 27.46, -82.85),
+    ("GMZ856", "Bonita Beach to Englewood, out 20 nm", 26.67, -82.41),
+    ("GMZ870", "Tarpon Springs to Suwannee River, 20 to 60 nm", 28.68, -83.25),
+    ("GMZ873", "Englewood to Tarpon Springs, 20 to 60 nm", 27.45, -83.36),
+    ("GMZ876", "Bonita Beach to Englewood, 20 to 60 nm", 26.51, -82.58),
     # Tallahassee (TAE)
     ("GMZ730", "Apalachee Bay, Keaton Beach to Ochlockonee River", 29.85, -84.10),
-    ("GMZ752", "Ochlockonee River to Apalachicola, out 20 nm", 29.60, -84.75),
-    ("GMZ755", "Apalachicola to Mexico Beach, out 20 nm", 29.70, -85.25),
-    ("GMZ765", "Mexico Beach to Okaloosa-Walton line, out 20 nm", 30.00, -85.90),
-    ("GMZ770", "Suwannee River to Keaton Beach, 20 to 60 nm", 29.20, -84.00),
-    ("GMZ772", "Ochlockonee River to Apalachicola, 20 to 60 nm", 29.20, -84.90),
-    ("GMZ775", "Apalachicola to Mexico Beach, 20 to 60 nm", 29.30, -85.40),
-    # Mobile (MOB), the Florida panhandle west of Destin
-    ("GMZ634", "Pensacola Bay", 30.40, -87.15),
-    ("GMZ636", "Choctawhatchee Bay", 30.43, -86.30),
+    ("GMZ752", "Mexico Beach to Apalachicola, out 20 nm", 29.70, -85.37),
+    ("GMZ755", "Ochlockonee River to Apalachicola, out 20 nm", 29.76, -84.77),
+    ("GMZ765", "Suwannee River to Keaton Beach, out 20 nm", 29.52, -83.51),
+    ("GMZ770", "Okaloosa-Walton line to Mexico Beach, 20 to 60 nm", 29.56, -86.00),
+    ("GMZ772", "Mexico Beach to Apalachicola, 20 to 60 nm", 29.02, -85.37),
+    ("GMZ775", "Suwannee River to Apalachicola, 20 to 60 nm", 29.27, -84.26),
+    ("GMZ735", "St. Andrew Bay", 30.17, -85.70),
+    ("GMZ751", "Okaloosa-Walton line to Mexico Beach, out 20 nm", 30.12, -86.05),
+    # Mobile (MOB), the Florida panhandle from the Okaloosa-Walton line west
+    ("GMZ633", "Perdido Bay", 30.36, -87.62),
+    ("GMZ635", "Western Choctawhatchee Bay", 30.45, -86.50),
+    ("GMZ634", "Pensacola Bay and Santa Rosa Sound", 30.49, -87.14),
+    ("GMZ636", "Eastern Choctawhatchee Bay", 30.42, -86.17),
     ("GMZ650", "Pensacola to Pascagoula, out 20 nm", 30.10, -87.55),
     ("GMZ655", "Destin to Pensacola, out 20 nm", 30.20, -86.85),
     ("GMZ670", "Pensacola to Pascagoula, 20 to 60 nm", 29.70, -87.55),
     ("GMZ675", "Destin to Pensacola, 20 to 60 nm", 29.75, -86.85),
+    # New Orleans (LIX): the Ram Powell and Na Kika rigs and the water around them, run to from Pensacola and Destin
+    ("GMZ577", "Pascagoula to Stake Island, 20 to 60 nm", 29.27, -88.28),
+    ("GMZ575", "Stake Island to Southwest Pass, 20 to 60 nm", 28.70, -88.50),
 ]
+SEED_IDS = {s[0] for s in SEED}
+KEEP_ANYWAY = {"GMZ577", "GMZ575"}  # their middles are west of the Florida box
+
+# Past 60 nm there is no coastal zone. The National Hurricane Center writes those forecasts as one text for the
+# whole Gulf or Atlantic (product OFF), and api.weather.gov only gives the outlines, so the words are read from that text.
+# The point is on Florida's side of the zone: these run hundreds of miles, and the long-range outlook reads one point.
+OFFSHORE = {
+    "GMZ056": (29.00, -87.70), "GMZ057": (28.60, -86.40), "GMZ047": (25.20, -84.00),
+    "AMZ063": (30.00, -79.00), "AMZ069": (28.20, -78.90),
+    "AMZ075": (25.75, -78.95), "AMZ080": (23.90, -80.00),  # northern Bahamas and Cay Sal: often rougher than the Florida zone next door
+}
+OFFSHORE_PRODUCTS = ("NT4", "NT5", "NT3")
 
 
 def log(*a):
@@ -148,15 +173,37 @@ def in_box(lat, lon):
 
 
 def simplify(ring, max_pts=MAX_RING_PTS):
-    """Keep every k-th point (always closing the ring), rounded to ~100 m."""
-    if len(ring) <= max_pts:
-        pts = ring
-    else:
-        k = math.ceil(len(ring) / max_pts)
-        pts = ring[::k]
-        if pts[-1] != ring[-1]:
-            pts.append(ring[-1])
-    return [[round(x, 3), round(y, 3)] for x, y in pts]
+    """The ring with the fewest points that stays within about 0.3 nm of it (looser only if that is over max_pts), rounded
+    to ~100 m. Every k-th point, as before Dec 29 2026, cut corners: open water 10 to 30 nm wide fell in no zone."""
+    pts = ring[:-1] if len(ring) > 1 and ring[0] == ring[-1] else list(ring)
+    far = max(range(len(pts)), key=lambda i: math.dist(pts[i], pts[0]))
+    tol = 0.005
+    while True:
+        out = _thin(pts[:far + 1], tol)[:-1] + _thin(pts[far:] + pts[:1], tol)
+        if len(out) <= max_pts or tol > 0.2:
+            return [[round(x, 3), round(y, 3)] for x, y in out]
+        tol *= 1.5
+
+
+def _thin(pts, tol):
+    """Douglas-Peucker on an open line, without recursion."""
+    keep, todo = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while todo:
+        i, j = todo.pop()
+        (x1, y1), (x2, y2) = pts[i], pts[j]
+        dx, dy = x2 - x1, y2 - y1
+        size = dx * dx + dy * dy
+        worst, at = tol, None
+        for k in range(i + 1, j):
+            px, py = pts[k]
+            t = max(0, min(1, ((px - x1) * dx + (py - y1) * dy) / size)) if size else 0
+            d = math.hypot(px - x1 - t * dx, py - y1 - t * dy)
+            if d > worst:
+                worst, at = d, k
+        if at is not None:
+            keep.add(at)
+            todo += [(i, at), (at, j)]
+    return [pts[k] for k in sorted(keep)]
 
 
 def rings_of(geom):
@@ -205,8 +252,12 @@ def zone_id(url_or_id):
     return str(url_or_id).rstrip("/").split("/")[-1].upper()
 
 
+FL_OFFICES = {"JAX", "MLB", "MFL", "KEY", "TBW", "TAE"}
+
+
 def discover(src):
-    """Coastal zones in the Atlantic (AM) and Gulf (GM) areas whose NWS name says Florida."""
+    """Coastal zones in the Atlantic (AM) and Gulf (GM) areas whose NWS name says Florida, or that a Florida office writes.
+    The name alone left out Walton County, both ends of the Panhandle bays and four Keys zones (found Dec 29 2026)."""
     found = {}
     for area in ("AM", "GM"):
         try:
@@ -218,7 +269,8 @@ def discover(src):
             p = f.get("properties") or {}
             zid = zone_id(p.get("id") or f.get("id") or "")
             name = p.get("name") or ""
-            if re.search(r"\bFL\b|Florida", name) and re.match(r"^(AM|GM)Z\d{3}$", zid):
+            ours = re.search(r"\bFL\b|Florida", name) or FL_OFFICES & set(p.get("cwa") or [])
+            if ours and re.match(r"^(AM|GM)Z\d{3}$", zid):
                 found[zid] = name
     return found
 
@@ -276,7 +328,7 @@ def zone_forecast(src, zid):
 
 
 def zone_outline(src, zid):
-    for kind in ("coastal", "marine", "forecast"):
+    for kind in ("coastal", "marine", "offshore", "forecast"):
         try:
             d = src.get(f"/zones/{kind}/{zid}")
             rings = rings_of(d.get("geometry"))
@@ -285,6 +337,73 @@ def zone_outline(src, zid):
         except Exception:  # noqa: BLE001
             continue
     return None, None
+
+
+DAY_NAMES = {"SUN": "Sunday", "MON": "Monday", "TUE": "Tuesday", "WED": "Wednesday", "THU": "Thursday", "FRI": "Friday", "SAT": "Saturday"}
+US_ZONES = {"EST": -5, "EDT": -4, "CST": -6, "CDT": -5}
+
+
+def warned(head, name, i):
+    """Does this warning line cover the period called name (the i-th)? "TONIGHT AND WED" is the first two and
+    Wednesday; "WED THROUGH FRI" is every day between; no day named is the first two."""
+    up, order = head.upper(), list(DAY_NAMES)
+    days = {d for d in order if re.search(rf"\b{d}\w*\b", up)}
+    for a, b in re.findall(r"\b(\w{3})\w*(?: NIGHT)? (?:THROUGH|THRU|TO|INTO) (\w{3})\w*\b", up):
+        if a in DAY_NAMES and b in DAY_NAMES:
+            n = order.index(a)
+            days |= {order[(n + k) % 7] for k in range((order.index(b) - n) % 7 + 1)}
+    soon = not days or re.search(r"\b(TODAY|TONIGHT|THIS (MORNING|AFTERNOON|EVENING)|NOW|THROUGH|THRU)\b", up)
+    return name.strip().upper()[:3] in days or bool(soon and i < 2)
+
+
+def offshore_text(text):
+    """The Hurricane Center's offshore text -> {zone: (issued, periods)}, in the same shape as the coastal zones.
+    Warnings stand on their own line above the days ("...GALE WARNING FRI NIGHT..."): they go in the days they name,
+    or in the first two when they name none."""
+    out = {}
+    for part in re.split(r"\n\$\$", text or ""):
+        m = re.search(r"^((?:AM|GM)Z\d{3})-\d{6}-$", part, re.M)
+        if not m:
+            continue
+        when = re.search(r"^(\d{1,2})(\d\d) (AM|PM) (E[SD]T|C[SD]T) \w{3} (\w{3}) (\d{1,2}) (\d{4})$", part, re.M)
+        if not when:
+            continue
+        h, mi, ap, tz, mon, day, year = when.groups()
+        month = "JanFebMarAprMayJunJulAugSepOctNovDec".index(mon) // 3 + 1
+        issued = dt.datetime(int(year), month, int(day), int(h) % 12 + (12 if ap == "PM" else 0), int(mi),
+                             tzinfo=dt.timezone(dt.timedelta(hours=US_ZONES[tz]))).isoformat()
+        body = part[when.end():]
+        chunks = re.split(r"^\.(?=[A-Z][A-Z ]*\.\.\.)", body, flags=re.M)
+        heads = [re.sub(r"\s+", " ", x).strip() for x in re.findall(r"^\.\.\.(.+?)\.\.\.\s*$", chunks[0], re.M | re.S)]
+        periods = []
+        for c in chunks[1:]:
+            name, words = c.split("...", 1)
+            words = re.sub(r"\s+", " ", words).strip()
+            for h_ in heads:
+                if warned(h_, name, len(periods)):
+                    words = f"{h_}. {words}"
+            nice = " ".join(DAY_NAMES.get(w, w.capitalize()) for w in name.split())
+            if words:
+                periods.append({"name": nice, "text": words})
+        if periods:
+            out[m.group(1)] = (issued, periods[:MAX_PERIODS])
+    return out
+
+
+def offshore_forecasts(src):
+    """Newest offshore text for every zone in OFFSHORE. {} when NWS can't be reached."""
+    found = {}
+    for loc in OFFSHORE_PRODUCTS:
+        if set(OFFSHORE) <= set(found):
+            break
+        try:
+            newest = src.get(f"/products/types/OFF/locations/{loc}")["@graph"][0]["id"]
+            for zid, got in offshore_text(src.get(f"/products/{newest}")["productText"]).items():
+                if zid in OFFSHORE:
+                    found.setdefault(zid, got)
+        except Exception as e:  # noqa: BLE001
+            log("offshore text", loc, "skipped:", e)
+    return found
 
 
 MARINE_EVENTS = re.compile(r"marine|craft|gale|storm|hurricane|tropical|seas|waterspout|freezing spray|fog|surf|rip", re.I)
@@ -317,31 +436,42 @@ def alerts_for(src, ids):
 
 def build(src, previous):
     prev_zones = {z["id"]: z for z in (previous or {}).get("zones", [])}
-    zones = {zid: {"id": zid, "name": name, "lat": lat, "lon": lon} for zid, name, lat, lon in SEED}
+    # the offshore zones go first: their text is already here, so a slow day can't push them out
+    zones = {zid: {"id": zid, "name": zid, "lat": lat, "lon": lon, "offshore": True} for zid, (lat, lon) in OFFSHORE.items()}
+    zones.update({zid: {"id": zid, "name": name, "lat": lat, "lon": lon} for zid, name, lat, lon in SEED})
     for zid, name in discover(src).items():
         zones.setdefault(zid, {"id": zid, "name": name, "lat": None, "lon": None})
+    far = offshore_forecasts(src)
     got, failed, kept = [], [], []
     deadline = time.monotonic() + TIME_BUDGET_S
     for zid, z in zones.items():
         late = time.monotonic() > deadline
         old = prev_zones.get(zid) or {}
-        if old.get("rings"):
+        if old.get("rings") and (old.get("shape") == SHAPE or late):
+            z["shape"] = old.get("shape")
             z["rings"] = old["rings"]
             z["lat"], z["lon"] = old.get("lat", z["lat"]), old.get("lon", z["lon"])
             z["name"] = old.get("name") or z["name"]
         elif not late:
             name, rings = zone_outline(src, zid)
+            if not rings and old.get("rings"):  # NWS didn't answer: the old outline beats none
+                rings, name = old["rings"], old.get("name")
+            elif rings:
+                z["shape"] = SHAPE
             if rings:
                 z["rings"] = rings
-                z["lat"], z["lon"] = inside_point(rings)
+                if not z.get("offshore"):
+                    z["lat"], z["lon"] = inside_point(rings)
                 if name:
                     z["name"] = name
-        if z["lat"] is None or not in_box(z["lat"], z["lon"]):
+        if z["lat"] is None or not (in_box(z["lat"], z["lon"]) or zid in KEEP_ANYWAY or zid in OFFSHORE):
+            if zid in SEED_IDS:
+                log("WARNING:", zid, "is on our list but outside the Florida box: left out")
             continue
         try:
             if late:
                 raise TimeoutError("out of time")
-            z["updated"], z["periods"] = zone_forecast(src, zid)
+            z["updated"], z["periods"] = far[zid] if z.get("offshore") else zone_forecast(src, zid)
             got.append(z)
         except Exception as e:  # noqa: BLE001
             if old.get("periods"):

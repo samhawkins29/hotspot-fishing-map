@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It follows schools of baitfish. Grown ones are offshore in fall and winter, and fish from the northeast come down to Florida's east coast. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/) A)
+- Fish over about 18 inches spend winter offshore. In a Virginia river, more were at an oyster reef than away from it. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A; [Harding 2001](https://consensus.app/papers/details/w:5af0c084-415a-4535-b440-8267ef9c5b04/) B)
 - **Still missing:** a source for the structure value the score uses.
 
 ### Depth
@@ -18,7 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- The app: surface water best at 60.8-71.6 °F, found at 57.2-80.6 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
+- The app: surface water best at 60.8-71.6 °F, found at 57.2-92 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Breaks, color and drop-offs
 
@@ -42,12 +43,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Croaker-type fish and herrings, then jacks and mullet. In southeast Florida in spring, mullet was over half of the food. Young ones wintering off northern Florida eat mainly striped anchovy. ([Naughton 1984](https://repository.library.noaa.gov/view/noaa/5610/noaa_5610_DS1.pdf) A; [Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Off northern Florida in winter, young ones eat mainly striped anchovy. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Menhaden and other schooling fish. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF, SE: They travel with the seasons: tagged fish moved between the Mid-Atlantic and Florida. Some stay in Florida. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A)
 
 ## What to look for
 
@@ -59,16 +61,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Spoon on light wire (Spanish), Two-hook surf (pompano) rig. Rods: Surf rod, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Rigs: Spoon on light wire (Spanish), Two-hook surf (pompano) rig. Rods: Surf rod, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 - Tip, Aug. PAN: In early August the poster caught Spanish mackerel and hardtails in the Navarre surf on a 1 1/8 oz Kastmaster thrown on a light worm rod; ladyfish and bluefish were also in the surf. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
 
 ### Bait and lures
 
-- Bait: Cut mullet or menhaden. Lures: Spoons, Topwater plugs. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Bait: Cut mullet or menhaden. Lures: Spoons, Topwater plugs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Tip, Jun-Jul. PAN: Late June grass flats: free-line a live greenie in 4 to 6 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
 
 ### How to fish it
 
-- Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 
@@ -76,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: In winter look farther out for the big ones: fish over about 18 inches spend winter offshore. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A)
 
 ### Letting it go
 
@@ -149,7 +152,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Nearshore (coastal pelagic) (zones: nearshore, inshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 0-40 / 100; confidence low |
-| Water temp °F (min / best / max) | 57.2 / 60.8-71.6 / 80.6; cold kill -; confidence low |
+| Water temp °F (min / best / max) | 57.2 / 60.8-71.6 / 92; cold kill -; confidence low |
 | Weights | sst 0.35, front 0.15, depth 0.2, struct 0.05 |
 | Structure | prefers concrete, rock; reach 1 nm |
 | Temperature breaks | weight 0.15, any side |
@@ -173,13 +176,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 |
 | SE | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
 | KEYS | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
-| SW | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 | 0.2 | 0.2 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 |
+| SW | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.5 | 0.5 |
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
 
 NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: peak none; shown 5/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 12/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 
@@ -210,6 +213,9 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): NE season reshaped to Jan peak, tapering by Apr, low summer (juvenile survey abundance, stormer2018); striped anchovy added as Nov-Mar forage; spawning note on possible local winter spawning (stormer2018, inferred).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN May 0.6, Jun 0.6, Jul 0.6, Aug 0.6, Sep 0.6, Oct 0.5; ECF May 0.35; NE May 0.55, Jun 0.4, Jul 0.3. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): upper water temperature 80.6 to 92 F; upper water temperature 27 to 33.3 F. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.3 -> 0.4, Jun 0.25 -> 0.4, Jul 0.25 -> 0.4, Aug 0.25 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

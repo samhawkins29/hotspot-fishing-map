@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- SW, BIGBEND, PAN: Grown pigfish live in saltier coastal water and out to offshore reefs and platforms (Gulf). ([Sutter 1987](https://consensus.app/papers/details/w:980a1180-4b72-4e0e-9534-69c897f1a8c1/) B)
+- Sand with plants, mud, or hard places such as reefs, jetties and platforms. Grown fish keep to saltier water. ([Sutter 1987](https://consensus.app/papers/details/w:980a1180-4b72-4e0e-9534-69c897f1a8c1/) B)
 - The app: Grass flats and channel edges are not in this map; nearshore reefs are. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
 
 ### Depth
@@ -39,6 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Shrimp and worms, plus crabs and other small crustaceans picked off the bottom. ([Howe 2001](https://consensus.app/papers/details/w:98d342f3-6f9b-433b-b9cc-84426e621f14/) A; [Livingston 1982](https://scispace.com/pdf/trophic-organization-of-fishes-in-a-coastal-seagrass-system-3pxd9z5w77.pdf) A)
 - Worms, shrimp, crabs and small clams. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
 
 ### Stays put or follows
@@ -167,10 +170,10 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
-| BIGBEND | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.3 |
+| BIGBEND | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.5 |
 | PAN | 0.2 | 0.2 | 0.5 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.2 |
 
-NE: peak none; shown 5/12 months; ECF: peak none; shown 6/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
+NE: peak none; shown 5/12 months; ECF: peak none; shown 6/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
 
@@ -201,6 +204,8 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 6/12 months; SE: not sho
 ## Changes made to this fish
 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Apr 0.4, May 0.5, Jun 0.5, Jul 0.4, Aug 0.5; NE Apr 0.4, May 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Dec 0.3 -> 0.5. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

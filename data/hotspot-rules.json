@@ -183,8 +183,8 @@
     "Pinellas"
    ],
    "bbox": [
-    -85.0,
-    25.8,
+    -86.6,
+    25.0,
     -80.8,
     28.18
    ],
@@ -229,7 +229,15 @@
     -85.25,
     31.0
    ],
-   "notes": "Gulf. Shelf edge and DeSoto Canyon come relatively close to shore (summer billfish, sailfish Apr-Jun hotspot per tagging). Cobia spring run late Mar-Apr. Inshore water cold in winter (Pensacola Jan ~57 F)."
+   "notes": "Gulf. Shelf edge and DeSoto Canyon come relatively close to shore (summer billfish, sailfish Apr-Jun hotspot per tagging). Cobia spring run late Mar-Apr. Inshore water cold in winter (Pensacola Jan ~57 F).",
+   "more_boxes": [
+    [
+     -88.5,
+     28.3,
+     -87.65,
+     29.35
+    ]
+   ]
   }
  ],
  "region_assignment": {
@@ -271,6 +279,15 @@
      23.5,
      -78.5,
      24.2
+    ]
+   },
+   {
+    "name": "Far southeast Gulf, near the Cuba and Mexico lines (never scored; the lines were not checked)",
+    "bbox": [
+     -88.5,
+     23.5,
+     -85.0,
+     25.7
     ]
    }
   ],
@@ -466,13 +483,15 @@
     "foul_ground": 0.4,
     "unverified_reef_site": 0.4,
     "survey_hardbottom_station": 0.95,
-    "survey_reef_exact": 0.8
+    "survey_reef_exact": 0.8,
+    "survey_reef_camera": 0.8
    },
    "basis": "ESTIMATE. No Florida source gives a horizontal distance-decay value; red snapper show strong site fidelity (residency 0.79) and sit ~2 m off the bottom (Bacheler 2021). Calibrate with catch data.",
    "popup_text": "Use structures/structure_types.json 'about' text for the structure popup; use species why.structure for the reason.",
    "position_error_nm": {
     "survey_hardbottom_station": 0.3,
     "survey_reef_exact": 0.03,
+    "survey_reef_camera": 0.03,
     "charted_hard_bottom": 0.2,
     "charted_wreck": 0.05
    },
@@ -684,6 +703,10 @@
     {
      "min": 75,
      "label": "very good"
+    },
+    {
+     "min": 90,
+     "label": "prime"
     }
    ],
    "max_species_per_cell_in_list": 5,
@@ -882,12 +905,12 @@
      0.1,
      0.1,
      0.1,
-     0.3,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.3,
+     0.4,
      0.1,
      0.1,
      0.1
@@ -1183,11 +1206,11 @@
      0.5,
      0.5,
      0.45,
-     0.35,
-     0.3,
-     0.3,
-     0.3,
-     0.35,
+     0.4,
+     0.5,
+     0.5,
+     0.5,
+     0.4,
      0.45,
      0.5,
      0.5
@@ -1207,8 +1230,8 @@
      0.15
     ],
     "PAN": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.6,
      0.6,
      0.6,
@@ -1218,7 +1241,7 @@
      0.6,
      0.6,
      0.6,
-     0.3
+     0.4
     ]
    },
    "season_confidence": "low",
@@ -1362,6 +1385,14 @@
     "decay_nm": 1,
     "why": "Where a break runs over the drop, bait gets pinned between the edge and the ledge, and wahoo patrol right along it. NE Florida captains fish exactly this: winter breaks (like 75 to 73°F) at the Ledge in 150-300 ft.",
     "notes": "Estimate (no study sizes the interaction). Requested by Samuel 2026-12-18."
+   },
+   "why_by_region": {
+    "PAN": {
+     "season": "Off the Panhandle: spring and fall are best on the edge. In winter they are still over the deep water, but anglers rarely connect."
+    },
+    "SW": {
+     "season": "Far offshore. Longline boats had the most here June to August, and some every month."
+    }
    }
   },
   {
@@ -1452,9 +1483,9 @@
     ],
     "ECF": [
      0.9,
-     0.9,
-     0.9,
-     0.9,
+     0.7,
+     0.7,
+     0.7,
      0.6,
      0.6,
      0.6,
@@ -1485,10 +1516,10 @@
      0.9,
      0.4,
      0.4,
-     0.6,
-     0.6,
      0.4,
      0.4,
+     0.4,
+     0.5,
      0.9,
      0.9
     ],
@@ -1635,7 +1666,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Best along the edge in about 90-600 ft. Captains fish 90-250 ft; past 300 ft, observed longline sets had them more often in the shallower water.",
     "structure": "Often bites along the outer reef edge, so a nearby reef or ledge adds a little.",
-    "season": "Best along the reef edge off southeast and east-central Florida and the Keys in winter and early spring. Off northeast Florida, June to December. In the Panhandle, spring to fall.",
+    "season": "Best along the reef edge off southeast Florida and the Keys in winter and early spring, and off east-central Florida November to January. Off northeast Florida, June to December. In the Panhandle, spring to fall.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "medium",
@@ -1662,6 +1693,24 @@
     "floor": 0.6,
     "notes": "SE narrow-shelf drop-off where the Florida Current meets the reef edge (break 90-120 ft); NE/ECF break 150-300 ft.",
     "weight": 0.1
+   },
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 60,
+     "opt_min": 90,
+     "opt_max": 600,
+     "max": 1500,
+     "gate_max": false,
+     "near_shallow_ok": true
+    },
+    "SE": {
+     "min": 60,
+     "opt_min": 90,
+     "opt_max": 600,
+     "max": 1500,
+     "gate_max": false,
+     "near_shallow_ok": true
+    }
    }
   },
   {
@@ -2542,6 +2591,26 @@
     "opt_max": 6000,
     "max": 25000
    },
+   "depth_ft_by_region": {
+    "ECF": {
+     "min": 1000,
+     "opt_min": 2000,
+     "opt_max": 6000,
+     "max": 25000
+    },
+    "PAN": {
+     "min": 1000,
+     "opt_min": 2000,
+     "opt_max": 9000,
+     "max": 25000
+    },
+    "SW": {
+     "min": 1500,
+     "opt_min": 2500,
+     "opt_max": 11000,
+     "max": 25000
+    }
+   },
    "depth_confidence": "low",
    "structure": {
     "weight": 0.0,
@@ -2591,18 +2660,18 @@
      0.35
     ],
     "ECF": [
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "SE": [
      0.25,
@@ -2633,18 +2702,18 @@
      0.5
     ],
     "SW": [
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "BIGBEND": [
      0.2,
@@ -2661,18 +2730,18 @@
      0.2
     ],
     "PAN": [
-     0.3,
-     0.3,
-     0.6,
-     0.6,
-     0.6,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.3
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65
     ]
    },
    "season_confidence": "low",
@@ -2738,9 +2807,24 @@
     "season": "Best in the central and northern Gulf in winter and spring; mostly a far-offshore fish in Florida.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
+   "why_by_region": {
+    "ECF": {
+     "depth": "Far offshore: from 1992 to 2005, longline boats out here had them on about half their sets past 2,000 ft, and 1 in 6 inside 1,000 ft."
+    },
+    "PAN": {
+     "depth": "Off the Panhandle the line is about 2,000 ft: past it, longline boats had a yellowfin on 8 or 9 of 10 sets; inside 1,500 ft on 1 or 2 of 10.",
+     "sst": "Cool water does not send them away here. In winter longline boats had them just as often in 68-72°F water as in warmer water.",
+     "season": "Out here all year, winter included. It is a long run: the nearest deep rig is about 95 nautical miles from Destin Pass and 70 from Pensacola Pass. In dock interviews about 1 in 8 trips aimed at them brought one home."
+    },
+    "SW": {
+     "season": "Longline boats had them all year here, most August to December.",
+     "depth": "A very long run: from 1992 to 2005, longline boats had them on about half their sets or more past 2,500 ft, and far fewer closer in."
+    }
+   },
    "overall_confidence": "low",
    "caveats": "The temperature range is rough. Stays in the top 330 ft of water most of the day. Eddy and current maps would help, but they are not in the app.",
    "sources": [
+    "noaa_longline_log",
     "hoolihan2014",
     "utmsi_yellowfin2024",
     "aoml2016",
@@ -2754,6 +2838,24 @@
     "floor": 0.6,
     "notes": "Teo & Block 2010 (Gulf longline): bottom depth strongly kept (dAICc 49.3), slope weakly (2.8). Small weight.",
     "weight": 0.1
+   },
+   "offshore_sst_f_by_region": {
+    "PAN": {
+     "min": 63.0,
+     "opt_min": 68.0,
+     "opt_max": 84.2,
+     "max": 87.8
+    }
+   },
+   "rig_bonus": {
+    "bonus": 0.1,
+    "max_distance_nm": 3,
+    "decay_nm": 1.5,
+    "regions": [
+     "PAN"
+    ],
+    "why": "Tagged yellowfin off the Mississippi delta gathered at deep rigs like this one and moved between them.",
+    "notes": "Price et al. 2022 showed they gather at deep rigs, not by how much. The size (up to 10%) and the 3 nm reach are judgment calls. NOAA chart positions; a platform can be gone."
    }
   },
   {
@@ -2874,18 +2976,18 @@
      0.8
     ],
     "KEYS": [
-     0.9,
-     0.9,
-     0.9,
-     0.9,
+     0.6,
+     0.6,
+     0.65,
+     0.7,
+     0.6,
+     0.6,
+     0.6,
      1.0,
-     0.6,
-     0.6,
+     1.0,
      0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9
+     0.65,
+     0.6
     ],
     "SW": [
      0.25,
@@ -2916,18 +3018,18 @@
      0.45
     ],
     "PAN": [
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
+     0.4,
+     0.4,
+     0.45,
+     0.45,
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.2,
-     0.2,
-     0.2
+     0.6,
+     0.6,
+     0.7,
+     0.65,
+     0.5
     ]
    },
    "season_confidence": "medium",
@@ -3023,7 +3125,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 150-1500 ft of water.",
     "structure": "Often feeds around ledges, hard bottom, sunken ships and wrecks, so nearby structure adds a little.",
-    "season": "Year-round off SE Florida and the Keys with a May-Jun spawning peak; year-round at the Gulf Stream edge farther north, best spring to fall.",
+    "season": "Year-round off SE Florida and the Keys: best August to October in the Keys, with bigger fish in May off SE Florida. Year-round at the Gulf Stream edge farther north, best spring to fall.",
     "slope": "Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher."
    },
    "overall_confidence": "medium",
@@ -3040,6 +3142,11 @@
     "floor": 0.5,
     "notes": "Angler knowledge only (Keys humps, SE drop-off); the larval study cited earlier points the other way. Token weight.",
     "weight": 0.056
+   },
+   "why_by_region": {
+    "PAN": {
+     "season": "Caught in every month off the Panhandle, best August to November with October on top."
+    }
    }
   },
   {
@@ -3141,29 +3248,29 @@
      0.3,
      0.3,
      0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.3,
+     0.5,
      0.3
     ],
     "KEYS": [
+     0.4,
+     0.45,
+     0.5,
+     0.6,
+     0.6,
+     0.5,
+     0.5,
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6
+     0.45,
+     0.4
     ],
     "SW": [
      0.1,
@@ -3209,7 +3316,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -3271,7 +3378,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Needs open water: best over bottom deeper than about 400 ft, rarely over less than 200 ft.",
     "structure": "Not tied to bottom structure in this map.",
-    "season": "Year-round in the Keys; mostly warm months farther north.",
+    "season": "Year-round in the Keys, slower November to March; off SE Florida best September to November; mostly warm months farther north.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "low",
@@ -3601,7 +3708,7 @@
      0.1
     ],
     "ECF": [
-     0.8,
+     0.7,
      0.5,
      0.55,
      0.65,
@@ -3609,9 +3716,9 @@
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8,
+     0.7,
+     0.6,
+     0.65,
      0.8
     ],
     "SE": [
@@ -3631,15 +3738,15 @@
     "KEYS": [
      1.0,
      1.0,
-     1.0,
+     0.9,
      0.7,
      0.4,
      0.4,
      0.4,
      0.4,
      0.4,
-     0.4,
-     1.0,
+     0.5,
+     0.8,
      1.0
     ],
     "SW": [
@@ -3719,10 +3826,9 @@
      6,
      7,
      8,
-     9,
-     10
+     9
     ],
-    "where": "Outer continental shelf, 35-180 m, water above 20 C; Atlantic peak around September, highest spawning fraction May-Jun.",
+    "where": "Off the Carolinas and in the northern Gulf, mostly May through September.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -3948,15 +4054,15 @@
      0.5
     ],
     "BIGBEND": [
-     0.05,
-     0.05,
      0.4,
+     0.4,
+     0.6,
      0.8,
      0.8,
      0.5,
+     0.4,
      0.5,
-     0.5,
-     0.8,
+     0.65,
      0.8,
      0.8,
      0.5
@@ -3972,7 +4078,7 @@
      0.9,
      0.9,
      0.9,
-     0.3,
+     0.5,
      0.05
     ]
    },
@@ -4090,8 +4196,8 @@
    "uses_sst_for_scoring": true,
    "depth_ft": {
     "min": 0,
-    "opt_min": 10,
-    "opt_max": 66,
+    "opt_min": 33,
+    "opt_max": 85,
     "max": 150
    },
    "depth_confidence": "medium",
@@ -4160,14 +4266,14 @@
     ],
     "SE": [
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5
@@ -4270,7 +4376,7 @@
      11,
      12
     ],
-    "where": "Offshore, year-round off Florida.",
+    "where": "Coastal waters off south Florida, most of the year, with a peak in May.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -4302,7 +4408,7 @@
     "sst": "Best in about 75-84°F water; below about 70°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
-    "depth": "Most often found in about 10-66 ft of water.",
+    "depth": "Keys divers see them most in about 33-85 ft of water.",
     "structure": "Sticks close to bottom structure such as coral reef, patch reefs, ledges and sunken ships; spots near mapped structure score higher.",
     "season": "A tropical reef mackerel found year-round in the Keys, slow June to September, and less often in SE Florida."
    },
@@ -4422,7 +4528,7 @@
      0.5,
      0.5,
      0.5,
-     0.3,
+     0.5,
      0.2,
      0.2,
      0.4,
@@ -4445,8 +4551,8 @@
      0.6
     ],
     "SW": [
-     0.35,
-     0.35,
+     0.4,
+     0.4,
      0.4,
      0.8,
      0.75,
@@ -4461,7 +4567,7 @@
     "BIGBEND": [
      0.05,
      0.05,
-     0.25,
+     0.4,
      0.7,
      0.9,
      0.8,
@@ -4469,7 +4575,7 @@
      0.5,
      0.6,
      0.65,
-     0.25,
+     0.4,
      0.05
     ],
     "PAN": [
@@ -4480,10 +4586,10 @@
      0.8,
      0.7,
      0.6,
-     0.55,
-     0.45,
-     0.5,
-     0.15,
+     0.65,
+     0.65,
+     0.6,
+     0.4,
      0.1
     ]
    },
@@ -4515,14 +4621,14 @@
    ],
    "spawning": {
     "months": [
-     3,
      4,
      5,
      6,
      7,
-     8
+     8,
+     9
     ],
-    "where": "Inshore in spring and summer, possibly on the shelf; northern Gulf Apr-Sep.",
+    "where": "Coastal waters from the Carolinas to Cape Canaveral and in the Gulf, most from May to July.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -4658,14 +4764,14 @@
     "min": 57.2,
     "opt_min": 60.8,
     "opt_max": 71.6,
-    "max": 80.6
+    "max": 92.0
    },
    "sst_c": {
     "lethal_min": null,
     "min": 14.0,
     "opt_min": 16.0,
     "opt_max": 22.0,
-    "max": 27.0
+    "max": 33.3
    },
    "sst_confidence": "low",
    "sst_source_ids": [
@@ -4771,11 +4877,11 @@
      0.55,
      0.5,
      0.4,
-     0.3,
-     0.25,
-     0.25,
-     0.25,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.4,
      0.5,
      0.55
@@ -4898,7 +5004,12 @@
     "asmfc_bluefish",
     "fwc_gonecoastal2014",
     "stormer2018"
-   ]
+   ],
+   "why_by_region": {
+    "SW": {
+     "season": "Caught all year here, most in November and December."
+    }
+   }
   },
   {
    "id": "crevalle_jack",
@@ -4996,6 +5107,7 @@
      0.85
     ],
     "SE": [
+     0.85,
      0.7,
      0.7,
      0.7,
@@ -5003,11 +5115,10 @@
      0.7,
      0.7,
      0.7,
-     0.7,
+     0.75,
      0.9,
      0.9,
-     0.9,
-     0.7
+     0.85
     ],
     "KEYS": [
      0.7,
@@ -5040,7 +5151,7 @@
     "BIGBEND": [
      0.3,
      0.3,
-     0.3,
+     0.4,
      0.45,
      0.7,
      0.7,
@@ -5251,18 +5362,18 @@
      0.05
     ],
     "ECF": [
-     0.3,
-     0.3,
-     0.3,
+     0.7,
+     0.6,
+     0.7,
+     0.6,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.65,
      0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.3
+     0.8
     ],
     "SE": [
      0.4,
@@ -5279,23 +5390,23 @@
      0.4
     ],
     "KEYS": [
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.4,
+     0.4,
+     0.4
     ],
     "SW": [
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
      0.4,
      0.4,
      0.4,
@@ -5304,7 +5415,7 @@
      0.6,
      0.6,
      0.6,
-     0.3
+     0.5
     ],
     "BIGBEND": [
      0.1,
@@ -5317,7 +5428,7 @@
      0.8,
      0.8,
      0.8,
-     0.1,
+     0.4,
      0.1
     ],
     "PAN": [
@@ -5360,8 +5471,13 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Not sourced.",
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "where": "In Mississippi waters, late spring and summer.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -5400,7 +5516,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-40 ft of water.",
     "structure": "Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet.",
-    "season": "Mainly spring through fall; some stay through winter in the Keys and south Florida."
+    "season": "Mainly spring through fall; off Cape Canaveral best November to January in the ocean, good again in March and slow May to September. Some stay through winter in the Keys and south Florida."
    },
    "overall_confidence": "low",
    "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates. Tagged tripletail next door in Georgia left the estuary in early October when water fell to about 75°F, were gone by about 70°F, and came back from late March.",
@@ -5408,7 +5524,12 @@
     "fwc_tripletail",
     "gcfi_tripletail",
     "streich2013"
-   ]
+   ],
+   "why_by_region": {
+    "SW": {
+     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too."
+    }
+   }
   },
   {
    "id": "great_barracuda",
@@ -5512,14 +5633,14 @@
      0.6,
      0.8,
      0.8,
+     0.7,
      0.8,
      0.8,
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8
+     0.65,
+     0.65
     ],
     "KEYS": [
      1.0,
@@ -5539,15 +5660,15 @@
      0.3,
      0.3,
      0.3,
-     0.3,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.3,
-     0.3
+     0.4,
+     0.4
     ],
     "BIGBEND": [
      0.03,
@@ -5568,12 +5689,12 @@
      0.03,
      0.03,
      0.03,
-     0.03,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.03,
+     0.45,
      0.03,
      0.03
     ]
@@ -5608,11 +5729,15 @@
    ],
    "spawning": {
     "months": [
-     3,
      4,
-     5
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
     ],
-    "where": "Believed to breed in spring in the Keys, probably offshore.",
+    "where": "Around the Keys from spring through fall, probably offshore.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -5658,7 +5783,15 @@
    "sources": [
     "flmnh_barracuda",
     "nsu_barracuda"
-   ]
+   ],
+   "why_by_region": {
+    "PAN": {
+     "season": "A warm-water visitor off the Panhandle, mostly June to October."
+    },
+    "SW": {
+     "season": "April to December, best in summer and early fall."
+    }
+   }
   },
   {
    "id": "little_tunny",
@@ -5749,28 +5882,28 @@
     ],
     "ECF": [
      0.6,
+     0.45,
+     0.5,
      0.6,
      0.6,
      0.6,
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.4,
+     0.45,
      0.6
     ],
     "SE": [
      0.55,
      0.55,
-     0.6,
+     0.5,
+     0.5,
      0.65,
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
+     0.6,
      0.55,
      0.5,
      0.5
@@ -5809,10 +5942,10 @@
      0.5,
      0.5,
      0.5,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5
@@ -5868,7 +6001,7 @@
      10,
      11
     ],
-    "where": "Off the shelf in water of 25 C or more, in several batches.",
+    "where": "Off the shelf in water of 25 C or more, in several batches. Off southeast Florida, April to August.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -5907,7 +6040,7 @@
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 20-200 ft of water.",
     "structure": "Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little.",
-    "season": "Year-round in south Florida; fall and early winter off the Panhandle; fall through spring on the west coast."
+    "season": "Year-round in south Florida, best June to August off SE Florida; fall and early winter off the Panhandle; fall through spring on the west coast."
    },
    "overall_confidence": "medium",
    "caveats": "The best range (about 75-86°F) is well supported; how common it is in each region are estimates.",
@@ -5949,7 +6082,7 @@
     "min": 0,
     "opt_min": 0,
     "opt_max": 15,
-    "max": 60
+    "max": 200
    },
    "depth_confidence": "low",
    "structure": {
@@ -6040,7 +6173,7 @@
      0.2,
      0.2,
      0.2,
-     0.2,
+     0.4,
      0.7,
      0.7,
      0.7,
@@ -6156,7 +6289,7 @@
     "sst": "Comfortable in about 66-84°F water. The big SE Florida winter schools form when the surf cools below about 77-79°F and move on as it warms.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
-    "depth": "Usually in the surf and shallow water, mostly under about 15 ft.",
+    "depth": "Thickest in the surf and shallow water, mostly under about 15 ft; NOAA longlines also catch them out to about 200 ft.",
     "structure": "Not tied to bottom structure in this map.",
     "season": "Huge winter schools off Palm Beach to Jupiter Jan-Mar, peaking around mid-February; they pass Daytona heading north in Mar-Apr. In summer they are common off NE Florida beaches and along the Gulf coast."
    },
@@ -7400,10 +7533,10 @@
     ],
     "KEYS": [
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
+     0.9,
+     0.85,
+     0.85,
+     0.85,
      1.0,
      1.0,
      1.0,
@@ -7428,9 +7561,9 @@
     ],
     "BIGBEND": [
      0.65,
-     0.3,
-     0.3,
-     0.3,
+     0.55,
+     0.45,
+     0.5,
      0.7,
      0.7,
      0.7,
@@ -7442,9 +7575,9 @@
     ],
     "PAN": [
      0.2,
-     0.2,
-     0.2,
-     0.2,
+     0.4,
+     0.4,
+     0.4,
      0.6,
      0.6,
      0.6,
@@ -7452,7 +7585,7 @@
      0.6,
      0.6,
      0.45,
-     0.2
+     0.4
     ]
    },
    "season_confidence": "low",
@@ -7485,7 +7618,7 @@
      7,
      8
     ],
-    "where": "Offshore reefs; Western Dry Rocks (Keys) is a tagged aggregation site.",
+    "where": "Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September.",
     "protected_sites_note": "Western Dry Rocks (Keys) is closed part of the year; check current FWC rules."
    },
    "techniques": [
@@ -7524,7 +7657,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 5-120 ft of water.",
     "structure": "Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher.",
-    "season": "Year-round in south Florida; mostly warm months up north."
+    "season": "Year-round in south Florida and February to October off the Panhandle; mostly warm months elsewhere up north."
    },
    "overall_confidence": "low",
    "caveats": "No good source for depth; inshore mangrove and dock habitat is not on the map. Water temperature counts only a little: only a growth threshold (about 63°F) is published, adults rode out the 2010 cold event with few deaths, and surface temperature says little about the bottom. Seasons are best guesses.",
@@ -7546,9 +7679,31 @@
      ],
      "opt_min": 40,
      "opt_max": 150,
-     "note": "Adults spawn on offshore reefs and wrecks in summer."
+     "note": "Adults spawn on offshore reefs and wrecks in summer.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "PAN"
+     ]
     }
-   ]
+   ],
+   "depth_ft_by_region": {
+    "BIGBEND": {
+     "min": 0,
+     "opt_min": 80,
+     "opt_max": 150,
+     "max": 300
+    }
+   },
+   "why_by_region": {
+    "BIGBEND": {
+     "depth": "On open-water reefs off the Big Bend, survey cameras and trawls find them most in about 75-150 ft.",
+     "season": "All year. Slowest February to April, when boats still catch them on offshore reefs and in the rivers."
+    }
+   }
   },
   {
    "id": "mutton_snapper",
@@ -7668,13 +7823,13 @@
     "KEYS": [
      1.0,
      1.0,
+     0.9,
+     0.9,
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
+     0.8,
+     0.8,
      0.65,
-     1.0,
+     0.8,
      1.0,
      1.0,
      1.0
@@ -7805,11 +7960,20 @@
      "opt_min": 60,
      "opt_max": 120,
      "max": 300
+    },
+    "NE": {
+     "min": 0,
+     "opt_min": 120,
+     "opt_max": 200,
+     "max": 300
     }
    },
    "why_by_region": {
     "KEYS": {
      "depth": "In the Keys good-sized muttons are most common past about 35-60 ft."
+    },
+    "NE": {
+     "depth": "Off NE Florida survey cameras saw them mostly on reefs in about 120-200 ft."
     }
    }
   },
@@ -7853,6 +8017,18 @@
      "opt_min": 20,
      "opt_max": 120,
      "max": 230
+    },
+    "SE": {
+     "min": 12,
+     "opt_min": 20,
+     "opt_max": 120,
+     "max": 230
+    },
+    "SW": {
+     "min": 50,
+     "opt_min": 65,
+     "opt_max": 200,
+     "max": 260
     }
    },
    "depth_confidence": "high",
@@ -7948,18 +8124,18 @@
      1.0
     ],
     "SW": [
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2
+     0.5,
+     0.45,
+     0.4,
+     0.4,
+     0.45,
+     0.4,
+     0.4,
+     0.4,
+     0.45,
+     0.5,
+     0.5,
+     0.5
     ],
     "BIGBEND": [
      0.05,
@@ -7991,7 +8167,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -8074,7 +8250,15 @@
     "noaa_yellowtail",
     "keysweekly_brandenburg_yellowtail",
     "fs_keys_forecast_hawk_channel"
-   ]
+   ],
+   "why_by_region": {
+    "SE": {
+     "depth": "Off SE Florida divers count them on reefs from about 20 ft out."
+    },
+    "SW": {
+     "season": "All year off southwest Florida, though not on most trips. About 1 in 25 offshore trips NOAA interviewed had one, and nearly 1 in 5 of those back in Collier County."
+    }
+   }
   },
   {
    "id": "lane_snapper",
@@ -8168,11 +8352,11 @@
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5
@@ -8235,7 +8419,7 @@
     ],
     "PAN": [
      0.35,
-     0.35,
+     0.4,
      0.4,
      0.5,
      0.55,
@@ -8697,13 +8881,13 @@
      0.8,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
+     0.65,
+     0.6,
+     0.6,
+     0.55,
+     0.55,
+     0.6,
+     0.7,
      0.8,
      0.8
     ],
@@ -8806,7 +8990,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 60-250 ft of water.",
     "structure": "Sticks close to bottom structure such as ledges, hard bottom, rock piles and artificial reef modules; spots near mapped structure score higher.",
-    "season": "Present year-round, with females moving to the shelf edge to spawn in Feb-Mar and back to nearer reefs later."
+    "season": "Present year-round, with females moving to the shelf edge to spawn in Feb-Mar and back to nearer reefs later. Off southwest Florida anglers find the most November to March, so check that the season is open before you keep one."
    },
    "overall_confidence": "medium",
    "caveats": "Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. ECF (Volusia-St Lucie) raised from 0.5 to 0.6 all year on Dec 21, 2026, the same as NE: east Florida has by far the most Atlantic gag recreational landings (SEDAR 71-WP05) and gag spawn on the Oculina reefs from Fort Pierce to Cape Canaveral (NOAA); the month shape is an estimate.",
@@ -8923,7 +9107,9 @@
      "patch_reef",
      "survey_hardbottom_station"
     ],
-    "avoid_types": [],
+    "avoid_types": [
+     "survey_reef_camera"
+    ],
     "max_distance_nm": 0.75,
     "decay_nm": 0.3,
     "floor": 0.3,
@@ -9134,7 +9320,7 @@
     "fwc_duval_guide",
     "oe_pulley2014",
     "usgs_groupers_edge",
-    "fwc_redtide2005",
+    "sedar61_redtide",
     "crosscheck_r1",
     "sedar42_dw04"
    ],
@@ -9173,7 +9359,7 @@
     "SW": {
      "min": 20,
      "opt_min": 65,
-     "opt_max": 230,
+     "opt_max": 150,
      "max": 450
     },
     "BIGBEND": {
@@ -9191,7 +9377,7 @@
    },
    "why_by_region": {
     "SW": {
-     "depth": "Gulf surveys find adults most often in about 65-200 ft, fewer past about 260 ft."
+     "depth": "Off southwest Florida NOAA longlines and trawls caught them most in about 65-150 ft, far fewer past 200 ft. The surveys ran mostly in summer and fall; February to June is an estimate."
     },
     "BIGBEND": {
      "depth": "Gulf surveys find adults most often in about 65-200 ft, fewer past about 260 ft."
@@ -10371,18 +10557,18 @@
    },
    "season": {
     "NE": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
     ],
     "ECF": [
      0.5,
@@ -10413,18 +10599,18 @@
      0.5
     ],
     "KEYS": [
+     0.4,
+     0.5,
+     0.5,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.4,
+     0.4,
+     0.4
     ],
     "SW": [
      0.5,
@@ -10456,11 +10642,11 @@
     ],
     "PAN": [
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.45,
+     0.45,
+     0.4,
+     0.45,
+     0.5,
      0.6,
      0.6,
      0.6,
@@ -10606,18 +10792,18 @@
    },
    "season": {
     "NE": [
+     0.5,
+     0.5,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
      0.8,
      0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8
+     0.65,
+     0.55
     ],
     "ECF": [
      0.7,
@@ -10705,7 +10891,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -10741,7 +10927,7 @@
      7,
      8
     ],
-    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017).",
+    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -10779,7 +10965,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 80-200 ft of water.",
     "structure": "Sticks close to artificial reefs, ledges, hard bottom, rock piles, sunken ships and steel reefs; spots near mapped structure score higher.",
-    "season": "On offshore hard bottom year-round."
+    "season": "On offshore hard bottom year-round; off NE Florida anglers do best September and October."
    },
    "overall_confidence": "low",
    "caveats": "Only the shallow depth limit is documented; the rest are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
@@ -10803,6 +10989,24 @@
      "opt_min": 30,
      "opt_max": 220,
      "max": 400
+    },
+    "PAN": {
+     "min": 40,
+     "opt_min": 70,
+     "opt_max": 150,
+     "max": 400
+    },
+    "BIGBEND": {
+     "min": 40,
+     "opt_min": 70,
+     "opt_max": 150,
+     "max": 400
+    },
+    "SW": {
+     "min": 40,
+     "opt_min": 70,
+     "opt_max": 150,
+     "max": 400
     }
    },
    "why_by_region": {
@@ -10811,6 +11015,15 @@
     },
     "KEYS": {
      "depth": "In the Keys divers see them from shallow patch reefs out to the deep reef."
+    },
+    "PAN": {
+     "depth": "NOAA trawls catch far fewer past about 150 ft here."
+    },
+    "BIGBEND": {
+     "depth": "NOAA trawls catch far fewer past about 150 ft here."
+    },
+    "SW": {
+     "depth": "NOAA trawls catch far fewer past about 150 ft here."
     }
    }
   },
@@ -11212,15 +11425,15 @@
      1.0,
      1.0,
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.65,
+     0.85,
+     0.9
     ],
     "ECF": [
      0.6,
@@ -11280,13 +11493,13 @@
     ],
     "BIGBEND": [
      0.6,
+     0.5,
      0.6,
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.5,
+     0.5,
      0.6,
      0.6,
      0.6,
@@ -11308,7 +11521,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [],
    "spawning": {
     "months": [
@@ -11353,7 +11566,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 30-150 ft of water.",
     "structure": "Sticks close to bottom structure such as rock piles, artificial reef modules, ledges and hard bottom; spots near mapped structure score higher.",
-    "season": "Year-round; most common off NE Florida."
+    "season": "Year-round; most common off NE Florida, where November to March is best."
    },
    "overall_confidence": "low",
    "caveats": "Depth for Florida is a best guess. On the Gulf side (SW, Big Bend) sea bass run small and shallow, best 8-60 ft, after Gulf captains' reports of sea bass in 6-20 ft off Homosassa and Tampa Bay; Panhandle best 20-120 ft (estimates, Dec 2026 back-check). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
@@ -12029,18 +12242,18 @@
      0.55
     ],
     "SW": [
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "BIGBEND": [
      0.2,
@@ -12072,7 +12285,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -12114,7 +12327,7 @@
      11,
      12
     ],
-    "where": "Year-round, peak May.",
+    "where": "Year-round, peak May and June off the Southeast.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -12822,8 +13035,8 @@
      0.95,
      1.0,
      1.0,
-     1.0,
-     1.0,
+     0.9,
+     0.9,
      1.0,
      1.0,
      0.9,
@@ -12952,7 +13165,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 1-20 ft of water.",
     "structure": "Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little.",
-    "season": "Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Range is creeping north."
+    "season": "Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Southwest Florida is best April to June and in September and October. Range is creeping north."
    },
    "overall_confidence": "medium",
    "caveats": "Cold limits come from FWC and fish-research studies; the 2010 freeze killed snook mainly where water stayed at or below about 50°F for 6+ hours and cut SW Florida beach numbers by about three quarters. Satellite water temperature misses cold pockets in shallow bays (Florida Bay ran 11°F colder than Key West in 2026), so check local water temps if you can. The best-temperature range is a rough guide.",
@@ -13184,7 +13397,7 @@
      10,
      11
     ],
-    "where": "Nearshore Gulf between Tampa Bay and Charlotte Harbor (Aug-mid Nov, surface 'golden vortex'); Atlantic inlets and deep inside the Indian River Lagoon Jul-Oct.",
+    "where": "Nearshore Gulf between Tampa Bay and Charlotte Harbor (Aug-mid Nov, surface 'golden vortex'); Atlantic inlets and deep inside the Indian River Lagoon Jul-Oct. St. Marys channel at Cumberland Sound, over 45 ft deep, August to mid-October.",
     "protected_sites_note": "Big spawners; release them carefully. Check current state and federal rules."
    },
    "techniques": [
@@ -14268,7 +14481,7 @@
      9,
      10
     ],
-    "where": "Offshore over reefs 33-100 ft; may be year-round in the Keys.",
+    "where": "Offshore over reefs 33-100 ft, with ready-to-spawn females found May to July; may be year-round in the Keys.",
     "protected_sites_note": "Western Dry Rocks (multi-species aggregation site) closed Apr 1-Jul 31; info only, check current rules."
    },
    "techniques": [
@@ -14456,32 +14669,32 @@
      0.6
     ],
     "BIGBEND": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.9,
      0.9,
      0.9,
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
      0.9,
      0.9,
      0.9,
-     0.3
+     0.4
     ],
     "PAN": [
-     0.1,
-     0.1,
-     1.0,
-     1.0,
-     1.0,
+     0.4,
+     0.5,
+     1,
+     1,
+     1,
      0.5,
      0.5,
      0.5,
      0.9,
      0.9,
      0.9,
-     0.1
+     0.5
     ]
    },
    "season_confidence": "medium",
@@ -14551,6 +14764,14 @@
     "stress_c": 12.2,
     "lethal_c": 10.8,
     "rule": "Stress near 12.2 C; near-total lab mortality at ~10.8 C; juveniles leave beaches below 19 C."
+   },
+   "why_by_region": {
+    "PAN": {
+     "season": "Best in April and again in fall. Some stay on Panhandle beaches all winter; the bite falls off as the water nears 60°F."
+    },
+    "BIGBEND": {
+     "season": "Now and then all year; spring and fall are best."
+    }
    }
   },
   {
@@ -15033,14 +15254,12 @@
    ],
    "spawning": {
     "months": [
-     11,
-     12,
      1,
      2,
      3,
      4
     ],
-    "where": "Deep inshore waters (Florida), peak Feb-Mar, at 18-22 C.",
+    "where": "Deep inshore water: sounds, passes and channels. In northeast Florida January to April, strongest in March and April.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -15566,9 +15785,11 @@
      10,
      11,
      12,
-     1
+     1,
+     2,
+     3
     ],
-    "where": "Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov.",
+    "where": "Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov. Off South Carolina, January to March.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -15810,13 +16031,9 @@
     "months": [
      4,
      5,
-     6,
-     7,
-     8,
-     9,
-     10
+     6
     ],
-    "where": "Nearshore and in estuaries.",
+    "where": "In North Carolina mostly late April through June, near inlets.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16030,8 +16247,14 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Not sourced.",
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "where": "Off the Southeast, most from April to early June.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16478,14 +16701,14 @@
    ],
    "spawning": {
     "months": [
-     9,
      10,
      11,
      12,
      1,
-     2
+     2,
+     3
     ],
-    "where": "Offshore in large schools after staging in estuaries (SW Florida spawning season Sep-Feb; roe season late fall-winter).",
+    "where": "At sea. Off Georgia October through March, most in November.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16610,38 +16833,38 @@
      0.4,
      0.4,
      0.5,
-     0.7,
-     0.9,
-     1.0,
-     1.0,
-     1.0,
-     0.9,
-     0.8,
-     0.6,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
      0.4
     ],
     "ECF": [
-     0.6,
-     0.6,
-     0.7,
-     0.8,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     0.9,
-     0.8,
-     0.7,
-     0.6
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "SE": [
      0.8,
      0.8,
      0.8,
      0.9,
-     1.0,
-     1.0,
-     1.0,
+     0.8,
+     0.85,
+     0.9,
      1.0,
      0.9,
      0.9,
@@ -16663,18 +16886,18 @@
      0.9
     ],
     "SW": [
-     0.6,
-     0.6,
-     0.7,
-     1.0,
-     1.0,
+     0.8,
+     0.8,
+     0.85,
      0.9,
+     0.85,
+     0.8,
      0.9,
      0.8,
      0.8,
      0.8,
-     0.7,
-     0.6
+     0.8,
+     0.8
     ],
     "BIGBEND": [
      0.4,
@@ -16771,7 +16994,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 25-120 ft of water.",
     "structure": "Holds tight to ledges, live bottom, rock and patch reefs by day; spots near mapped structure score higher.",
-    "season": "Present statewide. Year-round in SE Florida and the Keys; strongest in spring and summer in the north, with fish moving to deeper bottom in winter."
+    "season": "Year-round in SE Florida, the Keys and off southwest Florida, spring and summer farther up the Gulf side. Uncommon from the Georgia line to Fort Pierce: few reef boats there catch one."
    },
    "overall_confidence": "low",
    "caveats": "Spawning depth and timing come from one eastern Gulf (Tampa Bay) study; general depth and habitat come from an older synopsis not re-checked. No temperature study exists; the range is a best guess. The proposed winter shift to deeper bottom in NE, BIGBEND and PAN (about 60-150 ft, Dec-Mar) is NOT encoded as seasonal_depth because seasonal_depth has no per-region option and would wrongly move Keys fish deeper. Seasons are estimates.",
@@ -16978,11 +17201,13 @@
    ],
    "spawning": {
     "months": [
-     12,
      1,
-     2
+     2,
+     3,
+     4,
+     5
     ],
-    "where": "USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81°F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar.",
+    "where": "Riley's Hump off the Dry Tortugas: their calls run January to May and peak about March, but no one has seen them spawn there. In the Virgin Islands, late December to about February 20, on shelf-edge reef at about 98-197 ft.",
     "protected_sites_note": "Spawning-season closures apply; check current rules."
    },
    "techniques": [
@@ -18939,8 +19164,12 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Unknown.",
+    "months": [
+     6,
+     7,
+     8
+    ],
+    "where": "Off Georgia and South Carolina, mostly June through August. Florida months are not known.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -19436,7 +19665,7 @@
      11,
      12
     ],
-    "where": "Year-round, every few days (morris2009, not verified).",
+    "where": "In the northern Gulf in almost any month, most from May to December.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -19515,7 +19744,8 @@
    "structure": {
     "weight": 0.05,
     "preferred_types": [
-     "wellhead"
+     "wellhead",
+     "oil_platform"
     ],
     "avoid_types": [],
     "max_distance_nm": 3.0,
@@ -19630,22 +19860,22 @@
      0.02
     ],
     "PAN": [
-     0.15,
-     0.15,
-     0.2,
-     0.25,
-     0.25,
-     0.2,
-     0.15,
-     0.15,
-     0.15,
+     0.5,
+     0.5,
+     0.5,
      0.2,
      0.2,
-     0.15
+     0.2,
+     0.2,
+     0.2,
+     0.2,
+     0.5,
+     0.5,
+     0.5
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -19710,7 +19940,12 @@
     "musyl2003",
     "hms_permit"
    ],
-   "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one. Small bigeye and yellowfin look alike."
+   "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one. Small bigeye and yellowfin look alike.",
+   "why_by_region": {
+    "PAN": {
+     "season": "Uncommon. Most turn up October to March over deep water."
+    }
+   }
   },
   {
    "id": "rainbow_runner",
@@ -20037,12 +20272,12 @@
     "SE": [
      0.4,
      0.4,
-     0.5,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.45,
      0.6,
      0.6,
      0.5,
@@ -20106,7 +20341,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -20175,7 +20410,47 @@
     "fwc_sharks",
     "backcheck2026"
    ],
-   "regulatory_note": "Not a prohibited species, but the prohibited Caribbean sharpnose looks very similar: if you cannot tell them apart, release it in the water. Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules."
+   "regulatory_note": "Not a prohibited species, but the prohibited Caribbean sharpnose looks very similar: if you cannot tell them apart, release it in the water. Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.",
+   "depth_ft_by_region": {
+    "PAN": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    },
+    "BIGBEND": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    },
+    "SW": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    },
+    "KEYS": {
+     "min": 0,
+     "opt_min": 66,
+     "opt_max": 230,
+     "max": 330
+    }
+   },
+   "why_by_region": {
+    "PAN": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    },
+    "BIGBEND": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    },
+    "SW": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    },
+    "KEYS": {
+     "depth": "NOAA longlines catch them most in about 100-230 ft here; small ones stay in the bays."
+    }
+   }
   },
   {
    "id": "bonnethead",
@@ -21401,18 +21676,18 @@
      0.4
     ],
     "SE": [
-     0.7,
+     0.8,
      0.7,
      0.8,
+     0.75,
+     0.8,
+     0.85,
      0.9,
-     1.0,
-     1.0,
-     1.0,
      1.0,
      0.9,
      0.9,
      0.8,
-     0.7
+     0.85
     ],
     "KEYS": [
      0.8,
@@ -21445,13 +21720,13 @@
     "BIGBEND": [
      0.2,
      0.2,
-     0.3,
-     0.6,
-     0.9,
+     0.45,
+     0.8,
      1.0,
      1.0,
-     1.0,
-     0.9,
+     0.8,
+     0.8,
+     0.75,
      0.7,
      0.3,
      0.2
@@ -21974,7 +22249,7 @@
      8,
      9
     ],
-    "where": "Near bay mouths and in the nearshore Gulf (not verified).",
+    "where": "Mostly in lower bays and the shallow Gulf, in about 23-49 ft.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -22149,8 +22424,8 @@
     ],
     "BIGBEND": [
      0.25,
-     0.25,
-     0.25,
+     0.4,
+     0.4,
      0.5,
      0.5,
      0.5,
@@ -22162,22 +22437,22 @@
      0.25
     ],
     "PAN": [
-     0.2,
-     0.2,
+     0.95,
+     0.95,
+     0.6,
+     0.45,
+     0.45,
      0.4,
-     0.7,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     0.8,
      0.4,
-     0.2
+     0.4,
+     0.4,
+     0.4,
+     1,
+     1
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -22248,7 +22523,12 @@
    "sources": [
     "fwc_nkingfish",
     "modde1980"
-   ]
+   ],
+   "why_by_region": {
+    "PAN": {
+     "season": "On Panhandle beaches this is a cool-weather fish: best November to February, slow in summer."
+    }
+   }
   },
   {
    "id": "northern_kingfish",
@@ -22683,10 +22963,9 @@
      11,
      12,
      1,
-     2,
-     3
+     2
     ],
-    "where": "Offshore on the shelf (not verified).",
+    "where": "Near the outer edge of the shelf, mostly south of Cape Hatteras.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -23860,7 +24139,7 @@
     "BIGBEND": [
      0.1,
      0.3,
-     0.3,
+     0.4,
      0.6,
      0.9,
      1,
@@ -24085,18 +24364,18 @@
      0.9
     ],
     "SW": [
-     0.05,
-     0.05,
-     0.05,
-     0.1,
-     0.15,
-     0.15,
-     0.15,
-     0.15,
-     0.15,
-     0.1,
-     0.05,
-     0.05
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
     ],
     "BIGBEND": [
      0.0,
@@ -24204,7 +24483,23 @@
     "sefcri_tm550",
     "noaa_fknms_reeffish",
     "bnp_creel"
-   ]
+   ],
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 5,
+     "opt_min": 60,
+     "opt_max": 110,
+     "max": 300
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "depth": "In the Keys divers count the most in about 60-110 ft."
+    },
+    "SW": {
+     "season": "A small grouper boats catch now and then here, all year."
+    }
+   }
   },
   {
    "id": "hardhead_catfish",
@@ -24814,17 +25109,17 @@
      0.9
     ],
     "KEYS": [
-     0.9,
-     0.9,
      1.0,
      1.0,
      0.9,
+     0.8,
+     0.7,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.9,
+     0.75,
      0.9
     ],
     "SW": [
@@ -25454,7 +25749,20 @@
    "sources": [
     "fishbase_margate",
     "bnp_creel"
-   ]
+   ],
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 5,
+     "opt_min": 40,
+     "opt_max": 90,
+     "max": 200
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "depth": "In the Keys divers count the most in about 40-90 ft."
+    }
+   }
   },
   {
    "id": "nurse_shark",
@@ -25590,13 +25898,13 @@
      0.05,
      0.1,
      0.1,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.1,
-     0.1,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.4,
+     0.4,
      0.05
     ],
     "BIGBEND": [
@@ -25605,10 +25913,10 @@
      0.05,
      0.1,
      0.15,
-     0.2,
-     0.2,
-     0.2,
-     0.15,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
      0.1,
      0.05,
      0.0
@@ -25629,7 +25937,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -25695,7 +26003,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Adults rest by day at about 10-250 ft and move into water shallower than about 65 ft at night.",
     "structure": "Rests in caves, under ledges and on sand next to reefs by day, often at the same spot; spots near mapped reef and rock score higher.",
-    "season": "Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in NE Florida in summer; rare in the Gulf regions here."
+    "season": "Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in summer off NE Florida, southwest Florida and the Big Bend; rare in the Panhandle."
    },
    "overall_confidence": "low",
    "caveats": "Depth, habits and diet are from the Florida Museum; mating timing from the NPS Dry Tortugas study. Temperature and seasons are estimates. The rare Gulf tiers come from the regional list; the Florida Museum calls it common in south Florida and the Keys. Not on Florida's prohibited shark list (fwc_sharks, cached copy of 2026-12-18 read this round).",
@@ -25704,7 +26012,12 @@
     "nps_drto_nurse",
     "fwc_sharks"
    ],
-   "regulatory_note": "Check the FWC shark rules (including the list of sharks you may not keep) and the federal HMS shark rules before keeping one; the rules block on this card is copied from FWC and NOAA daily. Shore-based shark fishing needs the free FWC shore-based shark fishing permit."
+   "regulatory_note": "Check the FWC shark rules (including the list of sharks you may not keep) and the federal HMS shark rules before keeping one; the rules block on this card is copied from FWC and NOAA daily. Shore-based shark fishing needs the free FWC shore-based shark fishing permit.",
+   "why_by_region": {
+    "SW": {
+     "season": "May to November here, best in summer."
+    }
+   }
   },
   {
    "id": "pigfish",
@@ -25855,7 +26168,7 @@
      0.9,
      0.8,
      0.5,
-     0.3
+     0.5
     ],
     "PAN": [
      0.2,
@@ -26320,32 +26633,32 @@
      0.2
     ],
     "SW": [
-     0.8,
-     0.8,
+     0.9,
+     1.0,
      0.9,
      1.0,
      1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     1.0,
-     0.9,
+     0.85,
+     0.8,
+     0.85,
+     0.85,
+     0.8,
+     0.7,
      0.8
     ],
     "BIGBEND": [
      0.7,
      0.7,
      0.8,
-     0.9,
-     1.0,
-     0.5,
-     0.5,
-     1.0,
-     1.0,
-     0.9,
+     0.75,
      0.8,
-     0.7
+     0.5,
+     0.5,
+     0.9,
+     0.9,
+     0.9,
+     0.95,
+     0.9
     ],
     "PAN": [
      0.6,
@@ -26842,7 +27155,7 @@
     ],
     "BIGBEND": [
      0.3,
-     0.3,
+     0.4,
      0.6,
      0.8,
      1,
@@ -27660,21 +27973,21 @@
     ],
     "PAN": [
      0.7,
-     0.7,
+     0.8,
      0.8,
      0.9,
-     1.0,
-     1.0,
-     1.0,
+     0.8,
+     0.8,
+     0.8,
      0.9,
-     0.9,
-     0.9,
+     0.8,
+     0.8,
      0.8,
      0.7
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -27847,7 +28160,6 @@
      "southern_flounder",
      "southern_kingfish",
      "striped_mullet",
-     "white_grunt",
      "atlantic_spadefish",
      "lionfish",
      "atlantic_sharpnose_shark",
@@ -27865,7 +28177,8 @@
      "silver_perch",
      "spottail_pinfish",
      "tomtate",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "almaco_jack"
     ],
     "occasional": [
      "sailfish",
@@ -27882,7 +28195,6 @@
      "lane_snapper",
      "red_grouper",
      "goliath_grouper",
-     "almaco_jack",
      "hogfish",
      "golden_tilefish",
      "blueline_tilefish",
@@ -27904,7 +28216,8 @@
      "northern_kingfish",
      "jolthead_porgy",
      "nurse_shark",
-     "pigfish"
+     "pigfish",
+     "white_grunt"
     ],
     "rare": [
      "bluefin_tuna",
@@ -27966,7 +28279,6 @@
      "southern_kingfish",
      "ladyfish",
      "striped_mullet",
-     "white_grunt",
      "atlantic_spadefish",
      "lionfish",
      "atlantic_sharpnose_shark",
@@ -28020,7 +28332,8 @@
      "pigfish",
      "silver_perch",
      "spottail_pinfish",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "white_grunt"
     ],
     "rare": [
      "bluefin_tuna",
@@ -28349,19 +28662,21 @@
      "pigfish",
      "silver_perch",
      "spottail_pinfish",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "nurse_shark",
+     "yellowedge_grouper",
+     "blueline_tilefish",
+     "yellowtail_snapper",
+     "graysby",
+     "yellowfin_tuna"
     ],
     "rare": [
-     "yellowfin_tuna",
      "skipjack_tuna",
      "bluefin_tuna",
      "cero",
-     "yellowtail_snapper",
      "cubera_snapper",
      "golden_tilefish",
-     "blueline_tilefish",
      "snowy_grouper",
-     "yellowedge_grouper",
      "bonefish",
      "weakfish",
      "red_hind",
@@ -28376,10 +28691,8 @@
      "bar_jack",
      "bluestriped_grunt",
      "french_grunt",
-     "graysby",
      "horse_eye_jack",
      "margate",
-     "nurse_shark",
      "schoolmaster"
     ]
    },
@@ -28450,7 +28763,8 @@
      "jolthead_porgy",
      "knobbed_porgy",
      "spottail_pinfish",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "nurse_shark"
     ],
     "rare": [
      "wahoo",
@@ -28492,7 +28806,6 @@
      "graysby",
      "horse_eye_jack",
      "margate",
-     "nurse_shark",
      "schoolmaster"
     ]
    },
@@ -28576,7 +28889,8 @@
      "great_hammerhead",
      "bank_sea_bass",
      "knobbed_porgy",
-     "spottail_pinfish"
+     "spottail_pinfish",
+     "bigeye_tuna"
     ],
     "rare": [
      "bluefin_tuna",
@@ -28594,7 +28908,6 @@
      "queen_snapper",
      "blackfin_snapper",
      "queen_triggerfish",
-     "bigeye_tuna",
      "shortfin_mako",
      "lemon_shark",
      "northern_kingfish",
@@ -30064,6 +30377,12 @@
    "id": "fwc_redtide2005",
    "citation": "FWC: 2005 offshore red tide associated mortalities",
    "url": "https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/",
+   "type": "agency"
+  },
+  {
+   "id": "sedar61_redtide",
+   "citation": "SEDAR61-WP-06: index of red tide mortality on red grouper in the eastern Gulf (Chagaris and Sinnickson 2018)",
+   "url": "https://sedarweb.org/documents/sedar-61-wp-06-an-index-of-red-tide-mortality-on-red-grouper-in-the-eastern-gulf-of-mexico",
    "type": "agency"
   },
   {

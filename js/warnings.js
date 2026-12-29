@@ -7,7 +7,8 @@
 //
 // parseAlerts(json, zones) -> [{ id, event, level: 2|1|0, from, until, rings, text }]   activeAt(list, lon, lat, now) (pure)
 // const w = initWarnings(map, { getMyPosition(), beforeId() }) -> { item, tapHTML(lon, lat), start() }
-import { inRing } from './forecast.js';
+import { mapChip } from './map-chips.js';
+import { inRing, pickZone, OFFSHORE_NOTE } from './forecast.js';
 
 export const URL_ALERTS = 'https://api.weather.gov/alerts/active?area=FL,AM,GM'; // Florida and the Atlantic and Gulf marine zones
 const KEY = 'hotspot.warnings.v1', MIN = 60000;
@@ -100,12 +101,10 @@ export function initWarnings(map, opts = {}) {
   }
 
   // ---- words: under the row in Layers, and on the map when it matters where you are ----
-  const chip = document.createElement('div');
-  chip.className = 'maplibregl-ctrl map-chip warn-chip'; chip.hidden = true; chip.setAttribute('role', 'alert');
-  map.addControl({ onAdd: () => chip, onRemove: () => chip.remove() }, 'bottom-left');
+  const chip = mapChip('warn-chip', 'alert');
   const el = document.createElement('div');
   el.className = 'rd-box';
-  el.innerHTML = '<p class="rd-now"></p><p class="small muted">Needs signal: without it, new warnings can\'t show here. Keep a VHF radio on a weather channel.</p>';
+  el.innerHTML = '<p class="rd-now"></p><p class="small muted">Needs signal, and can miss wind warnings past 60 nm. Keep a VHF weather channel on.</p>';
 
   const late = () => !st.checked || Date.now() - st.checked > LATE_MIN * MIN;
   function ui() {
@@ -141,10 +140,11 @@ export function initWarnings(map, opts = {}) {
     /** Tap card: every warning, advisory, watch and statement covering a spot. */
     tapHTML(lon, lat) {
       if (!st.on || !st.list) return '';
-      const now = Date.now();
+      const now = Date.now(), far = pickZone(st, lat, lon)?.zone?.offshore;
       return activeAt(st.list, lon, lat, now).map((a) => `<div class="warn wx-alert${a.level === 2 ? ' wx-storm' : ''}">⚠ <b>${esc(a.event)}</b>${begun(a, now) ? '' : ` from ${esc(until(a.from))}`}${Number.isFinite(a.until) ? ` until ${esc(until(a.until))}` : ''}
         <details><summary>What the Weather Service says</summary><p class="small wx-text">${esc(a.text)}</p></details></div>`).join('')
-        + (late() ? `<p class="small sst-warn">Storm warnings not checked since ${esc(until(st.checked))}.</p>` : '');
+        + (late() ? `<p class="small sst-warn">Storm warnings not checked since ${esc(until(st.checked))}.</p>` : '')
+        + (far ? `<p class="small muted wx-far">${esc(OFFSHORE_NOTE)}</p>` : '');
     },
   };
 }

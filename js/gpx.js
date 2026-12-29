@@ -86,43 +86,40 @@ export function parseGPX(text, fileName = '') {
 }
 
 // ---- Icons ----
+// Your own spots are purple pins; everything the app knows about is a round dot. Shape and color both differ, so they stand
+// apart in every look and for color-blind eyes. Purple is the color farthest from the other dots (docs/ON-THE-WATER.md).
+export const SPOT_COLOR = '#6a1b9a';
+export const PIN_HEAD = 22; // screen pixels from the tip to the middle of the head
 function drawIcon(kind) {
-  const S = 56; // drawn at 2x
+  const W = 56, H = 72; // drawn at 2x; the tip is the spot
   const c = document.createElement('canvas');
-  c.width = c.height = S;
+  c.width = W; c.height = H;
   const g = c.getContext('2d');
   g.lineJoin = 'round'; g.lineCap = 'round';
-  const ring = (fill) => {
-    g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 4, 0, Math.PI * 2);
-    g.fillStyle = fill; g.fill(); g.lineWidth = 4; g.strokeStyle = '#ffffff'; g.stroke();
-    g.lineWidth = 1.5; g.strokeStyle = '#000'; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 1.5, 0, Math.PI * 2); g.stroke();
+  const pin = (r) => { // a round head with its point at the bottom
+    g.beginPath(); g.arc(28, 28, r, Math.PI * 0.82, Math.PI * 0.18); g.lineTo(28, 42 + r); g.closePath();
   };
-  g.save();
+  pin(27); g.fillStyle = '#000'; g.fill();
+  pin(25.5); g.fillStyle = '#fff'; g.fill();
+  pin(21.5); g.fillStyle = SPOT_COLOR; g.fill();
+  g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 3.5;
+  g.translate(28, 28); g.scale(0.85, 0.85); g.translate(-28, -28);
   if (kind === 'gpx-fish') {
-    ring('#0277bd');
-    g.fillStyle = '#fff';
     g.beginPath(); g.ellipse(25, 28, 12, 7, 0, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.moveTo(35, 28); g.lineTo(45, 20); g.lineTo(45, 36); g.closePath(); g.fill();
-    g.fillStyle = '#0277bd'; g.beginPath(); g.arc(19, 26, 2, 0, Math.PI * 2); g.fill();
+    g.fillStyle = SPOT_COLOR; g.beginPath(); g.arc(19, 26, 2, 0, Math.PI * 2); g.fill();
   } else if (kind === 'gpx-wreck') {
-    ring('#b71c1c');
-    g.strokeStyle = '#fff'; g.lineWidth = 4;
     g.beginPath(); g.moveTo(14, 30); g.lineTo(42, 30); g.moveTo(20, 30); g.lineTo(24, 38); g.lineTo(36, 38); g.lineTo(40, 30);
     g.moveTo(28, 30); g.lineTo(28, 16); g.moveTo(22, 21); g.lineTo(34, 21); g.stroke();
   } else if (kind === 'gpx-reef') {
-    ring('#6d4c41');
-    g.fillStyle = '#fff';
     g.beginPath(); g.moveTo(13, 38); g.lineTo(21, 22); g.lineTo(28, 31); g.lineTo(34, 18); g.lineTo(43, 38); g.closePath(); g.fill();
   } else if (kind === 'gpx-flag') {
-    ring('#2e7d32');
-    g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(20, 42); g.lineTo(20, 14); g.stroke();
-    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(21, 15); g.lineTo(40, 21); g.lineTo(21, 28); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(20, 42); g.lineTo(20, 14); g.stroke();
+    g.beginPath(); g.moveTo(21, 15); g.lineTo(40, 21); g.lineTo(21, 28); g.closePath(); g.fill();
   } else {
-    ring('#6a1b9a');
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(S / 2, S / 2, 7, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(28, 28, 8, 0, Math.PI * 2); g.fill();
   }
-  g.restore();
-  return g.getImageData(0, 0, S, S);
+  return g.getImageData(0, 0, W, H);
 }
 
 export function initGPX(map, { onChange, onShow } = {}) {
@@ -139,7 +136,7 @@ export function initGPX(map, { onChange, onShow } = {}) {
     if (!map.getLayer(LAYER_ICON)) {
       map.addLayer({
         id: LAYER_ICON, type: 'symbol', source: SRC,
-        layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.75, 12, 1.05], 'icon-allow-overlap': true },
+        layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.75, 12, 1.05], 'icon-anchor': 'bottom', 'icon-allow-overlap': true },
       });
     }
     if (!map.getLayer(LAYER_LABEL)) {
@@ -147,7 +144,7 @@ export function initGPX(map, { onChange, onShow } = {}) {
         id: LAYER_LABEL, type: 'symbol', source: SRC, minzoom: 7,
         layout: {
           'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 7, 12, 12, 15],
-          'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-max-width': 12, 'text-optional': true,
+          'text-offset': [0, 0.3], 'text-anchor': 'top', 'text-max-width': 12, 'text-optional': true,
         },
         paint: { 'text-color': '#0b1f2a', 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
       });
@@ -312,7 +309,8 @@ export function initGPX(map, { onChange, onShow } = {}) {
     item: {
       id: 'gpx', label: 'My spots', keywords: ['spots', 'waypoints', 'marks', 'gpx', 'garmin', 'activecaptain'],
       on: true, opacity: 1,
-      hint: 'Your own saved spots',
+      hint: 'Your own saved spots, as purple pins',
+      swatches: [{ label: 'Your spot', color: SPOT_COLOR }],
       note: 'Tap the map and choose Save spot, or add one by coordinates in Me > My spots. Load a GPX file from Me. Saved on this device for offline use.',
       onToggle: (on) => { visible = on; apply(); },
       onOpacity: (x) => { opacity = x; apply(); },

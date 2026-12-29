@@ -14,12 +14,17 @@ seldom for storms. Neither works without signal, and both say so.
 | Words and colors | Light, moderate, heavy, hail limits, and no rain under 15 dBZ: [NWS JetStream](https://www.noaa.gov/jetstream/reflectivity) |
 | Download | 1.5 MB (quiet August evening) to 3.7 MB (stormy December day) per picture, every 5 min while on and on screen. The replay loads three more |
 
-`js/mrms.js` unzips the file, reads its GRIB2 header and its PNG row by row, and keeps only 23 to 32.5°N, 88.5 to 76.5°W, so
+`js/mrms.js` unzips the file, reads its GRIB2 header and its PNG row by row, and keeps only 23 to 32.5°N, 94 to 76.5°W, so
 the tablet never holds the whole country. It refuses any layout it doesn't know. `dev/mrms-reference.py FILE` compares
-it with a separate Python reader: all 1,140,000 Florida cells matched on two radar and two lightning files
-(Aug 15 and Dec 24, 2026).
+it with a separate Python reader: every cell matched on three radar and three lightning files
+(Aug 15, Dec 24 and Dec 29, 2026).
 
-**Old pictures.** The picture's own time is always on the map. After 15 minutes it is marked OLD in red, after 60 it comes
+**No lightning anywhere.** NOAA then sends one value for the whole country and no picture (seen Dec 29, 2026). That reads as "None seen within 100 nm", not as a failure.
+
+**Off Destin.** On Dec 29, 2026 every square from East Pass to the farthest rig on our map (Na Kika, 28.5°N 88.3°W) was in radar range. The Gulf south of about 26.5°N
+and west of about 86°W was not. The loaded area reaches 94°W, past Louisiana.
+
+**Old pictures.** The picture's own time is always on the map, top left under **Leaving from** (`js/map-chips.js`), where no card or weather line covers it. After 15 minutes it is marked OLD in red, after 60 it comes
 off. Those two limits are our choice, not NOAA's.
 
 **What it can miss.** Gray water is out of radar range; a gray frame marks the edge of what the app loads. Inside the range, the beam climbs with distance (about 11,600 ft
@@ -42,6 +47,8 @@ Not used: `LightningProbabilityNext30minGrid`. NOAA's table calls it a percent, 
   special marine warning up to 2 hours).
 - With GPS on, a banner shows when you are inside a red area, and when warnings haven't been checked for 15 minutes.
 - The end time is the event's own (`ends`), not the bulletin's (`expires`), which is often later or earlier.
+- **Past 60 nm** the zones are the National Hurricane Center's offshore ones. NWS alerts gave nothing for those when we looked (Dec 29, 2026), so a gale
+  warning out there may not be colored in. The row and the tap card say so and point to the forecast text. Special marine warnings are drawn from their own outline.
 - It never says "none" without a check in the last 15 minutes.
 
 The Today card keeps its own alert list from the data job; that one works from the last saved copy offline.

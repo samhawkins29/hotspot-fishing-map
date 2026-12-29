@@ -10,17 +10,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It holds on rocky reefs, wrecks and floating debris, mostly in 60-240 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/greater-amberjack/) B)
+- Pick the sunken ship. Tagged amberjack off North Carolina chose tall vessels over other reef pieces, and left mostly for nearby wrecks. ([Tharp 2024](https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/) A)
 - Tall wrecks, towers and ledges with bait stacked over them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - The app: Sticks close to bottom structure such as sunken ships, steel reefs, concrete rubble and bridge spans and wrecks; spots near mapped structure score higher. ([Boyle 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/12034boyle.pdf) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 
 ### Depth
 
 - The app: best in 80-250 ft, found in 30-525 ft; NE best in 100-250 ft, found in 50-500 ft; ECF best in 100-250 ft, found in 50-500 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
+- Tip, SE: Amberjack: deep wrecks from 150 ft out to 400. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Southeast reef cameras counted more amberjack where the bottom water was warmer and the bottom stood up taller. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -32,10 +35,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun. SE: A captain drifts wrecks in 200 ft or more, around the outside. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Sep-Oct. ECF: A captain finds them around the holes in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
 - Sep-Oct. SW: A captain finds them past 120 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-- Aug-Sep. PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Aug-Sep. PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Jul-Sep. NE: Best July to September: a camera on an 82 ft reef 45 miles off Georgia saw them in 15% of checks then, 1% in January to March. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Dec. NE: As water cools, bait moves offshore and holds near bottom; snapper and grouper move onto the party grounds and fish havens 10-30 miles out, with the barges at the Amberjack Hole a named option. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
-- **Still missing:** NE all year; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Nov-Aug; BIGBEND all year; PAN Oct-Jul.
+- **Still missing:** NE Oct-Jun; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Nov-Aug; BIGBEND all year; PAN Oct-Jul.
 
 ### Spawning
 
@@ -51,6 +55,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Partly. It circles big structure and hunts the bait above it, and pushes bait down to grouper. We had too few catches to test it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- NE: Find the scad, find the amberjack. On a reef camera off Georgia they were 2 to 4 times more likely to show when scad were there. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
+- NE, ECF, SE: Some pass through: tagging shows a spring move from the Carolinas toward southeast Florida, while about half of tagged fish had not moved. ([GCFI](https://proceedings.gcfi.org/proceedings/preliminary-analysis-of-tag-recapture-data-of-greater-amberjack-seriola-dumerili-in-the-southeastern-united-states/) B)
 
 ## What to look for
 
@@ -58,34 +64,43 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 - Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
-- A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- SE: Marks above the wreck, close to bait. In a strong current they may sit behind it or ahead of it. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
+- They circle wide: about 100 acres on average on North Carolina reefs. Drift the whole reef before you give up on it. ([Tharp 2025](https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/) A)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Vertical (metal) jig, Sliding-sinker grouper rig, Topwater plug. Rods: Heavy bottom conventional, Heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
+- Rigs: Vertical (metal) jig, Sliding-sinker grouper rig, Topwater plug. Rods: Heavy bottom conventional, Heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Bait and lures
 
-- Bait: Jumbo pinfish, blue runners, grunts, mullet. Lures: Butterfly and slow-pitch jigs, 4 oz jigs with big paddletails, Big poppers. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
+- Bait: Jumbo pinfish, blue runners, grunts, mullet. Lures: Butterfly and slow-pitch jigs, 4 oz jigs with big paddletails, Big poppers. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
+- Tip, Sep. PAN: Bigger amberjack: use a large live hardtail, not a small bait. ([Capt. King Marchand](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 
 ### How to fish it
 
-- Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- SW: Wrecks from about 90 ft off Fort Myers: a live blue runner or a big tomtate. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
+- Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Sep-Oct. ECF: Big bucktails or live bait in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
 - May-Jun. SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
-- Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) C)
+- SE: Live blue runner, big pinfish or small bonito on 20-30 ft of leader, held at the depth where you mark them. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C; [Florida Insider Fishing Report](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
+- Sep. PAN: Fish a lively bait up high on 8-10 ft of leader. If they show halfway down, start well above them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- If it's slow: SE: If they are there they bite right away. No bite after two or three drifts over a wreck? Go to the next one. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
+- If it's slow: PAN: Fish marked but not eating? Bring the bait up well above them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) B)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
-- Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
+- Tip, SE: Lock drag and hold on for the first 30 seconds. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida Sportsman](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Mar-May. SE: March to May, a captain says, when they gather on deep wrecks to spawn. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) A)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- PAN: One large live hardtail. Small baits and jigs on the close reefs mostly bring small ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 
 ### Letting it go
 

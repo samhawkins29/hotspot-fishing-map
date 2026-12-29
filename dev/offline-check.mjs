@@ -6,6 +6,7 @@
 // 4. The satellite file list covers every product day in a manifest.
 import { readFileSync, readdirSync } from 'node:fs';
 import { tileBBox, tilesFor, countTiles, tileURL, satFiles } from '../js/offline.js';
+import { CHART_PLAIN, CHART_SHARP } from '../js/chart-tiles.js';
 
 let fails = 0;
 const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) fails++; };
@@ -40,13 +41,15 @@ for (const dir of ['js', 'css']) {
   for (const f of readdirSync(dir)) if (/\.(js|css)$/.test(f)) ok(shell.has(`${dir}/${f}`), `${dir}/${f} in SHELL_FILES`);
 }
 
-// 3. tile addresses: a real MapLibre request (Dec 2026) and the WMS template from js/app.js
-const app = readFileSync('js/app.js', 'utf8');
-const tpl = eval(app.match(/const CHART_WMS =([\s\S]*?);\n/)[1]);
+// 3. tile addresses: a real MapLibre request (Dec 2026) and the WMS templates from js/chart-tiles.js
+const tpl = CHART_PLAIN;
 ok(tpl.includes('{bbox-epsg-3857}'), 'chart template uses {bbox-epsg-3857}');
 // MapLibre asked for this tile (z9, x 140, y 212 over Mayport) with exactly this BBOX text
 ok(tileBBox(140, 212, 9) === '-9079495.967826376,3365675.229452882,-9001224.450862356,3443946.7464169003', 'bbox text matches MapLibre to the digit');
 ok(tileURL(tpl, { x: 140, y: 212, z: 9 }).includes('BBOX=-9079495.967826376,3365675.229452882,'), 'tile URL fills the bbox');
+// areas saved before the sharp chart: sw.js turns the sharp address into the plain one to find them
+const swap = sw.match(/url\.replace\('([^']+)', '([^']+)'\)/);
+ok(swap && CHART_SHARP.includes(swap[1]) && CHART_SHARP.replace(swap[1], swap[2]) === CHART_PLAIN, 'sw.js finds areas saved with the plain chart');
 const box = [-81.639, 30.143, -80.761, 30.617]; // 45 x 28 nm off Mayport
 ok(tilesFor(box, 6, 13).length === countTiles(box, 6, 13), `tilesFor and countTiles agree (${countTiles(box, 6, 13)} tiles)`);
 const z13 = tilesFor(box, 13, 13);

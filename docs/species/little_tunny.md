@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Coastal water with fast current, near shoals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
 - The app: Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
 
 ### Depth
@@ -27,21 +28,25 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Aug-Dec. SW: Best in Aug-Dec: anglers caught them on 5% of boat trips in the open Gulf, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug. SE: A captain finds them running with kingfish. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
 - Mar-Apr. KEYS: Best in Mar-Apr: anglers caught them on 20% of boat trips past 10 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jun. NE: Best in May-Jun: anglers caught them on 8% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug. SE: Best in Jun-Aug: anglers caught them on 28% of boat trips inside 3 miles, against 14% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW all year; BIGBEND all year; PAN all year.
+- Jun-Oct. PAN: Best now: anglers got them on 6% of offshore trips, against 3.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Jan-Jul; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
 
-- The app: Apr-Nov. Off the shelf in water of 25 C or more, in several batches. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/) C)
+- The app: Apr-Nov. Off the shelf in water of 25 C or more, in several batches. Off southeast Florida, April to August. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/) C; [Ahrabi-Nejad 2014](https://consensus.app/papers/details/w:1e744e1a-50c0-4373-8a17-279af110136b/) A)
 
 ## What it's looking for
 
 ### Food
 
+- Off southeast Florida: sardines and herrings, then small jacks and scads, with some squid. Across the whole southeast, anchovies are near the top too. ([Manooch 1985](https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/) A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Mostly herrings and sardines, then squid. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- Mostly sardines and herrings, then anchovies, scads and squid, by 1,212 stomachs from the Southeast and Gulf coasts. ([Manooch 1985](https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/) A)
 
 ### Stays put or follows
 
@@ -65,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Jul. PAN: Topwater plugs took them off the beach in July, a forum report says. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
+- Jul. PAN: Topwater plugs are fun for them off the beach, a forum post from July says. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
 - Cast to surface-feeding schools; great kingfish and tuna bait. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
 
 ### Best light, tide and moon
@@ -168,14 +173,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 |
-| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
-| SE | 0.6 | 0.6 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.5 |
+| ECF | 0.6 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.4 | 0.5 | 0.6 |
+| SE | 0.6 | 0.6 | 0.5 | 0.5 | 0.7 | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.5 | 0.5 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.7 | 0.8 | 0.8 | 0.5 | 0.5 |
 | SW | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 0.7 | 0.7 |
-| BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 |
+| BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 |
 | PAN | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.6 | 0.7 | 0.7 | 0.8 | 0.8 | 0.8 | 0.5 |
 
-NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Sep, Oct; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 7/12 months.
+NE: peak none; shown 8/12 months; ECF: peak none; shown 9/12 months; SE: peak Jun, Jul, Aug; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Sep, Oct; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.4, structure 0.7, front 0.7, chlorophyll 0, slope 0.
 
@@ -186,7 +191,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak M
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Most often found in about 20-200 ft of water.
 - **structure:** Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little.
-- **season:** Year-round in south Florida; fall and early winter off the Panhandle; fall through spring on the west coast.
+- **season:** Year-round in south Florida, best June to August off SE Florida; fall and early winter off the Panhandle; fall through spring on the west coast.
 
 **Forage:**
 - all year: herrings and sardines, squid, crustaceans
@@ -208,6 +213,11 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak M
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.2, 'struct': 0.15} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'struct': 0.1}; front floor 0.4
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.6, Jul 0.55, Aug 0.65, Nov 0.5, Dec 0.5; PAN Jun 0.6, Jul 0.65, Aug 0.65; SE Jan 0.55, Feb 0.55, Mar 0.6, Apr 0.65, Oct 0.55, Nov 0.5, Dec 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SE season: Mar 0.6 -> 0.5, Apr 0.65 -> 0.5, May 0.8 -> 0.65, Sep 0.8 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
+- 2026-12-25 [#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149): No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: 1 caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.6 to 0.45, Mar 0.6 to 0.5, Oct 0.6 to 0.4, Nov 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

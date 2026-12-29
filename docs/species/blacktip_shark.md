@@ -10,10 +10,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It stays in the top 100 ft near bays and river mouths, and follows trawlers for scraps. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/) B)
+- ECF: Off Cape Canaveral, about twice as many blacktips were caught in under 20 ft as in the 20-66 ft troughs beside the shoals. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
+- SW: In summer near Tarpon Springs, blacktips (many young) favored grass beds in under about 13 ft, in water above 88°F. ([Mullins 2021](https://doi.org/10.1002/ece3.8277) A)
+- Very close to the beach off southeast Florida in winter, in big numbers only when the water is under 77°F. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 
 ### Depth
 
-- The app: best in 0-15 ft, found in 0-60 ft. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+- The app: best in 0-15 ft, found in 0-200 ft. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A; [NOAA](https://www.fisheries.noaa.gov/inport/item/29562) A)
 
 ### Water temperature
 
@@ -29,7 +32,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan-Mar. SE: The peak, in huge schools along the beach. Counts fell between 2011 and 2021. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
 - Mar-Apr. ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - Jun-Aug. SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
-- **Still missing:** NE all year; ECF May-Feb; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Dec-Feb. NE, ECF: In winter, tagged male blacktips ranged from South Carolina to southeast Florida. In summer they were off North Carolina to New Jersey. ([Bowers 2025](https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/) A)
+- Jun-Oct. PAN: Beach anglers got them on 6 of 1,000 trips in these months, 1 the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
 
@@ -39,17 +44,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Nearly all fish: croakers most, then mullet and herrings such as pogies. Grown ones also take catfish. ([Alewijnse 2020](https://consensus.app/papers/details/w:7fc94646-ffdd-4052-a7fa-3e2b60d9ab35/) A; [Bethea 2004](https://int-res.com/abstracts/meps/v268/p245-264) A; [Matich 2020](https://consensus.app/papers/details/w:096d2a20-5413-436e-b041-b583a814288b/) A)
 - Small schooling fish: sardines, menhaden, mullet, herring and anchovies. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/) B)
+- NE: In summer off North Carolina, DNA from just 6 blacktips turned up menhaden most, then shrimp. ([Ryburn 2026](https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Their trip along the East Coast lines up in time and place with bait schools that gather to spawn. That is a match, not proof. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 
 ## What to look for
 
 ### Signs to look for
 
 - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+- KEYS: Flats 3-5 ft deep beside a deep channel, while the water moves. Chum with fresh barracuda or jack and wait until you see one to cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
 
 ## How to catch it
 
@@ -63,6 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- KEYS: On the flats, hang a chum bait off the bow and drift with the wind against the tide. A captain likes 15-20 mph of wind for it. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=nR3HxnsczuA) C)
 - FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
 
 ### Best light, tide and moon
@@ -147,7 +156,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore, inshore) |
 | Overall confidence | medium; season basis: mixed |
-| Depth ft (min / core / max) | 0 / 0-15 / 60; confidence low |
+| Depth ft (min / core / max) | 0 / 0-15 / 200; confidence low |
 | Water temp °F (min / best / max) | 62.6 / 66.2-86.9 / 93.2; cold kill -; confidence medium |
 | Weights | sst 0.35, front 0.05, depth 0.2 |
 | Temperature breaks | weight 0.05, any side |
@@ -170,7 +179,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.7 | 0.7 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.4 | 0.5 |
 | SE | 1 | 1 | 1 | 0.4 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.7 |
 | KEYS | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 |
-| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.2 | 0.2 |
+| SW | 0.2 | 0.2 | 0.2 | 0.4 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.2 | 0.2 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
 
@@ -183,7 +192,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Ja
 - **sst:** Comfortable in about 66-84°F water. The big SE Florida winter schools form when the surf cools below about 77-79°F and move on as it warms.
 - **front:** Temperature breaks matter little for this fish.
 - **chlorophyll:** Water color is not used for this fish.
-- **depth:** Usually in the surf and shallow water, mostly under about 15 ft.
+- **depth:** Thickest in the surf and shallow water, mostly under about 15 ft; NOAA longlines also catch them out to about 200 ft.
 - **structure:** Not tied to bottom structure in this map.
 - **season:** Huge winter schools off Palm Beach to Jupiter Jan-Mar, peaking around mid-February; they pass Daytona heading north in Mar-Apr. In summer they are common off NE Florida beaches and along the Gulf coast.
 
@@ -206,6 +215,9 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Ja
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 6/9 before, 33/33 after).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): best depth now 0-15 ft, limits 0-200 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.2 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

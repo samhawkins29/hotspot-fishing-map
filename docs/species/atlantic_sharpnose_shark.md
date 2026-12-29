@@ -10,10 +10,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It comes inshore in spring to mate and moves to deeper water as winter comes. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/) B)
+- ECF: Off Cape Canaveral, sharpnose were about three times as common in 20-66 ft troughs as on shoals under 20 ft, most of all in summer and fall. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
+- Off Cape Canaveral they liked deeper water than the other small sharks tagged there, and did not stay long at any one spot. ([Reyier](https://consensus.app/papers/details/w:e84bc8d5-f5e4-4416-b157-f0a2d7c0fdaa/) A)
 
 ### Depth
 
-- The app: best in 10-100 ft, found in 0-330 ft. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- The app: best in 10-100 ft, found in 0-330 ft; PAN best in 66-230 ft, found in 0-330 ft; BIGBEND best in 66-230 ft, found in 0-330 ft; SW best in 66-230 ft, found in 0-330 ft; KEYS best in 66-230 ft, found in 0-330 ft. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A; [NOAA](https://www.fisheries.noaa.gov/inport/item/29562) A)
 
 ### Water temperature
 
@@ -25,7 +27,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Jun-Aug. NE, ECF: Tagged sharpnose spread out widely in winter and commonly came south into east Florida by summer. ([Ahr 2025](https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/) A)
+- Jun-Aug. NE: In summer they are one of the three most common sharks inside northeast Florida's bays and rivers, with blacktips and bonnetheads. ([McCallister 2013](https://consensus.app/papers/details/w:4e07b020-85e0-402c-9b8f-8c444de395d6/) A)
+- **Still missing:** NE Sep-May; ECF Sep-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -35,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly fish: 7 of 10 stomachs held some, and herrings were the most common kind that could be named. Crabs, shrimp and squid come next. In the Panhandle, grown ones ate mostly croaker-type fish. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0164343) A; [Bethea](https://www.fisheries.noaa.gov/inport/item/46082) A)
 - Small fish such as menhaden, eels, silversides and jacks, plus shrimp, crabs and worms. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/) B)
 
 ### Stays put or follows
@@ -45,7 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Northern Gulf surveys caught the most past 98 ft. Inside 33 ft they were mostly males. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- Northern Gulf surveys caught more in 33-98 ft than past 98 ft. Inside 33 ft males led 2 to 1. Past 98 ft it was nearly 3 females to each male. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 
 ## How to catch it
 
@@ -142,8 +147,12 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore, inshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 10-100 / 330; confidence medium |
+| Depth in PAN | 0 / 66-230 / 330 |
+| Depth in BIGBEND | 0 / 66-230 / 330 |
+| Depth in SW | 0 / 66-230 / 330 |
+| Depth in KEYS | 0 / 66-230 / 330 |
 | Water temp °F (min / best / max) | 59 / 70-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.45, front 0.05, depth 0.5 |
 | Temperature breaks | weight 0.05, any side |
@@ -165,15 +174,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
 | ECF | 0.3 | 0.3 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
-| SE | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.6 |
 | BIGBEND | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.7 | 1 | 1 | 0.9 | 0.9 | 1 | 1 | 0.7 | 0.4 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak none; shown 9/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak none; shown 3/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.9, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 
@@ -202,6 +211,8 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Ju
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 66-230 ft, limits 0-330 ft; BIGBEND best depth now 66-230 ft, limits 0-330 ft; SW best depth now 66-230 ft, limits 0-330 ft; KEYS best depth now 66-230 ft, limits 0-330 ft; SE months: Mar 0.5 to 0.4, Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

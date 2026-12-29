@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - NE: Spread over the whole shelf from about 80 ft out: survey traps caught them on 22 to 28% of sets at every depth from 80 to 400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: On artificial reefs off east-central Florida, catches were best shallower than 100 ft, and in summer. ([McCallister 2022](https://consensus.app/papers/details/w:f4d65753-a870-4349-b4c9-387b32269fe1/) A)
 - The app: Sticks close to hard bottom, ledges, rock piles, artificial reefs and wrecks; spots near mapped structure score higher. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
 ### Depth
@@ -32,12 +33,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Feb-Apr, Jun-Jul. SW: Best in Feb-Apr and Jun-Jul: anglers caught them on 5% of boat trips in the open Gulf, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug: Main spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B)
 - Sep. NE, ECF: The best survey month: 34% of trap sets caught them. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Apr-May. NE, ECF: From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Sep. NE: Best in Sep: anglers caught them on 35% of boat trips past 3 miles, against 19% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Jun-Aug. BIGBEND: Middle Grounds in summer: mangroves, yellowtail, vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW Sep-May; BIGBEND Sep-May; PAN Sep-May.
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW May, Sep-Jan; BIGBEND Sep-May; PAN Sep-May.
 
 ### Spawning
 
@@ -49,6 +52,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Squid and small fish make up most of the volume, plus lots of small drifting shrimp and plankton. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A; Our 2016 A; [Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
 - Small drifting food: shrimp, squid and plankton. They feed up off the bottom, mostly at night. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
+- PAN: In the northern Gulf they also pick food off the reef itself, such as tiny crustaceans and sea squirts. ([Johnson 2010](https://consensus.app/papers/details/w:6080707f-a605-4494-9254-c69ff836cb0f/) A)
 
 ### Stays put or follows
 
@@ -59,31 +63,40 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Big areas of hard bottom matter more than one tall piece. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-- A captain keeps one bait halfway up, not only on the bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- KEYS: Low wrecks and reef in 225-275 ft off Marathon, often on the down-current side. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=mBxaKjYw_yc) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Tip, May. PAN: May mingos: 3-hook chicken rig; go single hook and bigger bait for the big ones. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
 - Tip, NE: Use small rigs with 2/0 to 4/0 hooks for triggerfish and vermilion; not ideal if targeting bigger snapper and grouper. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 
 ### Bait and lures
 
-- Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 - Tip, PAN: Whole squid or whole ruby red on a 70 ft wreck. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
 
 ### How to fish it
 
-- NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+- SW: From about 100 ft: a small piece of squid or threadfin. ([Capt. Dylan Hubbard](https://hubbardsmarina.com/?p=21371) C)
+- NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) B)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- SE, KEYS: Thin 2/0 circle hooks and narrow strips of squid: they have small mouths. Touch bottom, then wind up about 10 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=mBxaKjYw_yc) C)
+- PAN: Three-hook rigs with bits of mackerel or squid. For bigger ones, a single hook and a larger bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
+- May-Aug. PAN: Stop the bait where you mark them, not always on the bottom. Tough bite? Drop from 40 lb leader to 25 or 30. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 - If it's slow: If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding. ([Florida](https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html) C)
+- If it's slow: SE: They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
+- If it's slow: PAN: Bite died on a big patch of natural bottom? Move 50 to 100 yards before you leave it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
+- If it's slow: PAN: Nothing in 10 to 15 minutes? Next spot. After three or four dead ones, a Destin captain runs 5 to 10 miles. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
-- Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
+- BIGBEND: The hour before daylight, a Crystal River captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - PAN, BIGBEND, SW: Night was best and evening next on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
 - Evening and night: 43% of fish with food in them were caught from 6 p.m. to midnight, off South Carolina and Georgia. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
 
@@ -236,6 +249,7 @@ NE: peak Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 mont
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.53 -> 0.62; East-central 0.55 -> 0.66; Southeast 0.65 -> 0.79. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.55; SW Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
 
 ## Where the data lives
 

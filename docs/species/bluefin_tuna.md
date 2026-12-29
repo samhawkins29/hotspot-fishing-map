@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- NE: Off Cape Hatteras in winter they hold near the sharp edge between the Gulf Stream and the colder shelf water. ([Boustany 2001](https://consensus.app/papers/details/w:04981df8-337d-44ee-bea1-e5477ef0881f/) A)
+- Not a home-reef fish. In winter off North Carolina it goes where the pogies are. ([Butler 2010](https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/) A)
 
 ### Depth
 
@@ -18,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - They spawn once the water is about 75°F and stay out of water above 86°F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+- NE, ECF: Off North Carolina in winter, tagged bluefin spent about 70% of their time in 68 to 73°F water. ([Walli 2009](https://consensus.app/papers/details/w:e7903125-6b08-4b89-91d9-559bb84e2957/) A)
 - The app: surface water best at 71.6-80.6 °F, found at 64.4-86 °F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
 
 ### Breaks, color and drop-offs
@@ -27,9 +29,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Apr-Jun. SW, BIGBEND, PAN: Spawning far offshore in the deep Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+- Apr-Jun. SW, BIGBEND, PAN: Spawning far offshore in the deep Gulf. Longline boats met the most in April and May. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A; [Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
 - Jan-Mar. SE, KEYS: Passing through the Straits of Florida into the Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
 - Mar-May. SW: Longline boats far out in the Gulf had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Nov-Feb. NE: In winter off North Carolina they feed in over the continental shelf, not only in deep blue water. ([Butler 2010](https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/) A)
+- Dec-Mar. NE: Off North Carolina they are thickest December to March and leave in spring once the water warms past about 70°F. ([Walli 2009](https://consensus.app/papers/details/w:e7903125-6b08-4b89-91d9-559bb84e2957/) A)
+- Jan-Mar. NE, ECF: In winter some young bluefin (age 2 to 5) range south to the Carolinas-to-Canaveral coast, the Gulf Stream and the northern Bahamas. ([Galuardi 2012](https://consensus.app/papers/details/w:11400d1f-7484-4854-a4a6-9003f6cb052c/) A)
 
 ### Spawning
 
@@ -39,11 +44,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Off North Carolina in winter it is mostly pogies (menhaden). Other fish, swimming crabs and squid are minor. In the Gulf: fish, squid, shrimp-like animals and drifting jelly tubes. ([Butler 2010](https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/) A; [Butler 2014](https://consensus.app/papers/details/w:502374c9-e3c4-4fcd-96d8-121816ac7f71/) A)
+- NE: Menhaden is the main winter food off North Carolina; other fish, crabs and squid are minor. ([Butler 2010](https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- NE: Follows its food. It comes to the North Carolina coast in winter for menhaden, so if the bait moves, the tuna should too. ([Butler 2010](https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/) A)
 
 ## What to look for
 
@@ -208,6 +214,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BI
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed why text, caveats, release tip, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: not in season before, not in season after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 68-78.8 -> 71.6-80.6F, max 81.0->86.0F (spawning from ~24C, larvae 25.1-26.3C, adults below ~30C; muhling2011; note this overrides the older aoml2016 81F cap); SE/KEYS Jan-Apr 0.02->0.05 (tagged fish enter Gulf via the Straits, muhling2011); spawning filled Apr-Jun, Gulf HAPC (muhling2011, hmsefh2017). PAN/SW/BIGBEND season proposals rejected (spawning timing / unverified). weights {'sst': 0.35, 'front': 0.4, 'chl': 0.1, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.35, 'chl': 0.2, 'depth': 0.1, 'struct': 0.0}; depth {'min': 600, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000} -> {'min': 330, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000}; front floor 0.3
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

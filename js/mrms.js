@@ -6,7 +6,7 @@
 export const BUCKET = 'https://noaa-mrms-pds.s3.amazonaws.com/';
 export const RADAR = 'MergedReflectivityQCComposite_00.50';  // strongest echo at any height, dBZ; -99 nothing, -999 radar can't see here
 export const LIGHTNING = 'NLDN_CG_030min_AvgDensity_00.00';  // cloud-to-ground flashes, last 30 min; -1 or -3 none
-export const WINDOW = { north: 32.5, south: 23, west: -88.5, east: -76.5 };
+export const WINDOW = { north: 32.5, south: 23, west: -94, east: -76.5 };
 
 const pad = (n) => String(n).padStart(2, '0');
 const dayOf = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
@@ -63,6 +63,10 @@ export async function decodeMRMS(gz, win = WINDOW) {
   const y0 = Math.max(0, Math.ceil((lat0 - win.north) / dy - 1e-6)), y1 = Math.min(H - 1, Math.floor((lat0 - win.south) / dy + 1e-6));
   const width = x1 - x0 + 1, height = y1 - y0 + 1, data = new Float32Array(width * height);
 
+  const grid = { time, north: lat0 - y0 * dy, south: lat0 - y1 * dy, west: lon0 + x0 * dx, east: lon0 + x1 * dx, width, height, data };
+  // 0 bits per cell: the same value everywhere, and no picture. That is what a country with no lightning at all looks like.
+  if (b[s5 + 19] === 0) { data.fill(ref); return grid; }
+
   // the PNG inside: header, then the picture in zlib pieces
   let p = sec[7] + 5;
   const end = sec[7] + dv.getUint32(sec[7]), idat = [];
@@ -100,7 +104,7 @@ export async function decodeMRMS(gz, win = WINDOW) {
     }
   }
   reader.cancel().catch(() => {});
-  return { time, north: lat0 - y0 * dy, south: lat0 - y1 * dy, west: lon0 + x0 * dx, east: lon0 + x1 * dx, width, height, data };
+  return grid;
 }
 
 /** Undo one PNG row filter in place. Byte 0 of a row is the filter type. */

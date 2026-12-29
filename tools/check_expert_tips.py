@@ -43,6 +43,9 @@ def main():
         experts[e["id"]] = e
         if e.get("city") not in enums["city"]:
             err(f"expert {e['id']}: bad city {e.get('city')}")
+        for w in e.get("wins", []):
+            if not (w.get("event") and isinstance(w.get("year"), int) and w.get("species") in species and str(w.get("url", "")).startswith("https://")):
+                err(f"expert {e['id']}: a win needs an event, a year, a fish we have and a link to the result")
         p = (e.get("permission") or {}).get("status")
         if p not in enums["permission_status"]:
             err(f"expert {e['id']}: bad permission status {p}")

@@ -34,7 +34,7 @@ function arrowImage() {
 export function initGulfStream(map, opts = {}) {
   const base = opts.base || 'data/sat/';
   const saved = (() => { try { return JSON.parse(localStorage.getItem('hotspot.gulfstream.v1')) || {}; } catch { return {}; } })();
-  const state = { on: saved.on ?? true, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, info: null };
+  const state = { on: saved.on ?? false, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, info: null };
   let arrows = true;
   const save = () => { try { localStorage.setItem('hotspot.gulfstream.v1', JSON.stringify({ on: state.on, opacity: state.opacity })); } catch { /* full */ } };
 
@@ -114,15 +114,15 @@ export function initGulfStream(map, opts = {}) {
       h = `<h3>🌊 Edge of the ${esc(name)}</h3>`;
       h += p.sharp
         ? `<p>A <strong>sharp edge</strong>: the water warms about <strong>${esc(p.dT)}°F within ~5 nm</strong> as you cross into the stream. Bait and blue-water fish often work right along a wall like this.</p>`
-        : '<p>A <strong>soft edge</strong> (dashed): there is no sharp temperature step here today, so the edge is placed from satellite current readings and is good to about 10 nm.</p>';
+        : '<p>A <strong>soft edge</strong> (dashed): there is no sharp temperature step here today, so the edge is placed from ' + (state.info?.model ? "NOAA's ocean model" : 'satellite current readings') + ' and is good to about 10 nm.</p>';
     } else {
       h = `<h3>🌊 In the ${esc(name)}</h3>`;
     }
     if (flow) h += `<p>Current here about <strong>${esc(flow.kt)} kt toward ${compass(flow.brg)}</strong> (${String(flow.brg).padStart(3, '0')}°T). Expect to drift that way and plan your troll with or against it.</p>`;
     const src = [];
     if (state.info?.sst_time) src.push(`water temp ${esc(fmtTime(state.info.sst_time, true))}`);
-    if (state.info?.time) src.push(`currents ${esc(fmtTime(state.info.time, false))}`);
-    h += `<p class="small muted">From NOAA satellite ${src.join(' and ')}.</p><help-note class="small muted">The stream shifts a few miles a day. Display only: it does not change hot spot scores.</help-note>`;
+    if (state.info?.time) src.push(`${state.info.model ? 'ocean model currents' : 'currents'} ${esc(fmtTime(state.info.time, false))}`);
+    h += `<p class="small muted">From NOAA satellite ${src.join(' and ')}${state.info?.model ? ' (the satellite currents had a gap)' : ''}.</p><help-note class="small muted">The stream shifts a few miles a day. Display only: it does not change hot spot scores.</help-note>`;
     const ageD = state.info?.time ? (Date.now() - Date.parse(state.info.time)) / 864e5 : 0;
     // NOAA's blended currents normally run 2-3 days behind, so only call it out of date past 4 days
     if (ageD > 4) h += `<p class="small"><strong>Older than usual:</strong> the newest NOAA current map is ${Math.round(ageD)} days old (it normally runs 2-3 days behind). The stream may have moved several miles since.</p>`;

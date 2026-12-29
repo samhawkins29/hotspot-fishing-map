@@ -15,7 +15,8 @@ Hot spots show **relative habitat suitability**, not guaranteed fish. Every scor
 - The schema is described in the project-files `hotspots/hotspot-rules-README.md` and in the `conventions` block of the JSON.
 
 Regions: NE, ECF, SE, KEYS, SW, BIGBEND, PAN (`regions[]`, priority in `region_assignment`; Bahamas banks, Cay Sal and
-Georgia water are excluded by `exclude_boxes`).
+Georgia water are excluded by `exclude_boxes`). Since Dec 29, 2026 the Southwest reaches 86.6 W and 25.0 N, so the swordfish and tuna water west of
+Tampa Bay and Naples gets scores. A box south of 25.7 N and west of 85.0 W stays out: the Cuba and Mexico lines there were not checked ([why](../tools/sw_bigbend_2026_12/README.md)).
 
 **Region fish lists** (`regional_species`, written by `tools/regional_lists_2026_12_21/apply.py`): every fish is
 `common`, `occasional` or `rare` in each region, from FWC guides, Biscayne NP creel data, SEFIS/headboat summaries,
@@ -52,7 +53,8 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
   use areas) close every fish all year; checked by `node dev/closed-areas-check.mjs`). Reefs and wrecks inside an area
   that closes a fish that month are not structure candidates for it, so they never lift nearby water or get a ring.
   Offshore fish with min depth ≥ 60 ft need the shallowest depth within ~0.5 nm to be at least min + 10 ft (wahoo
-  never scores shallower than 110 ft); reef fish that live on walls (`slope.target` set or `ledge` preferred) need
+  never scores shallower than 110 ft). Sailfish in the Keys and southeast need it only at the spot itself (`near_shallow_ok`, Dec 2026):
+  the steep reef edge was blank, and 45% of tagged Keys sailfish were there ([catch tests](../tools/catch_tests_2026_12/README.md)); reef fish that live on walls (`slope.target` set or `ledge` preferred) need
   only 0.85 × min, so the wall itself isn't cut off.
 - **Source ratings**: each term's weight is then multiplied by 0.5 to 1 by how good its source is
   ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)).
@@ -60,10 +62,13 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
   - SST: trapezoid on `sst_f` (min, opt_min, opt_max, max).
   - Cloud gaps: when an SST or chlorophyll image is loaded but this cell has no reading, the term is not dropped
     (that let a full gap beat measured, merely-fair water). SST uses the newest older daily blend that saw the cell
-    (`sstHist`), else a neutral 0.6; chlorophyll uses a neutral 0.7 (chl gaps cover over half the water on most days, so a lower value would dim good water everywhere; 0.7 still keeps a gap from beating measured fair water). Confidence still drops one level. With no image
-    at all (offline, first run), the term is dropped as before.
+    (`sstHist`), else a neutral 0.6; chlorophyll uses a neutral 0.7 (chl gaps cover over half the water on most days, so a lower value would dim good water everywhere; 0.7 still keeps a gap from beating measured fair water). Confidence still drops one level. The same
+    values count with no image at all (offline, first run), and the score can't pass 74 ([below](#how-high-a-score-can-go)).
   - Front: temperature break strength, warm/cold side; `front.floor` keeps a measured "no front" above a cloud gap.
   - Chlorophyll: preferred mg/m³ band plus color-edge bonus; coastal mask where satellite chl is unreliable.
+  - Temperature: `offshore_sst_f_by_region` replaces the fish's own band in one area (yellowfin, Panhandle). The inshore map has its own field, `sst_f_by_region`.
+  - Rigs: `rig_bonus` lifts a fish up to 10% beside a deep platform (`oil_platform` in the structure file), only in the areas it names. Counts inside the 30% cap on extras.
+  - Areas: `more_boxes` adds water to an area beyond its main `bbox` (the deep rigs west of Pensacola count as Panhandle). [Why](../tools/panhandle_2026_12/README.md)
   - Depth: core band `opt_min`–`opt_max`, `depth_ft_by_region`, `seasonal_depth` (with region limits).
   - Slope: steep bottom (80 ft/nm Atlantic/Keys, 40 ft/nm Gulf) and the shelf break, from the depth grid.
   - Structure: distance to reefs, wrecks, ledges, by `structure_type`, with `relief_pref` and `type_multiplier`
@@ -87,36 +92,81 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
 - Reef fish score on the grid like every fish (the structure term is part of each cell's score). Rings are display only:
   a reef or wreck gets a heat-colored ring (60+) only when it is a structure candidate for the fish that scores best on its
   cell (never a no-take reef, never a type the fish doesn't use).
-- Display classes: 40 fair, 60 good, 75 very good. Top spots lists local peaks in view, at least 3 nm apart, with a cutoff that
+- Display classes: 40 fair, 60 good, 75 very good, 90 prime. Top spots lists local peaks in view, at least 3 nm apart, with a cutoff that
   follows the best water in view (40–55). Spots that tie on the shown score are ordered by the worker's `fine` value: the
   unrounded score with the structure term uncapped, plus a tie-break under 1 point (relief past full credit on a log scale,
   depth near the middle of the core band, nearness to steep bottom, distinct reefs within 0.25 nm). The shown score stays
-  0–100. When the best fish at a listed spot scores on structure, the pin moves onto that reef or wreck (within ~0.6 nm).
+  under 96. When the best fish at a listed spot scores on structure, the pin moves onto that reef or wreck (within ~0.6 nm).
 
-## Close calls
+## How high a score can go
 
-`js/close-calls.js`, used by Top spots, Fish to target now and Best ramp. **Spots within 3 points of the best count as equal, and the
-shortest run goes first.** Then the next 3 points, and so on. The scores themselves are not touched. Each spot, fish and ramp also says
-why it goes ahead of the next one (`whyFirst`), and says "about even" when there is no real reason.
+`js/score-scale.js`, used offshore and inshore (Samuel, Dec 24, 2026: "you shouldn't be able to get that unless it's actually in the hot
+spot", and no 100s). The factors say how well the water suits the fish. On top of that, limits say how high the score may go. **The lowest
+limit wins**, so one weak point can't be averaged away and a boost can't lift a spot past it. The season weight and any penalty come off after the limit.
 
-Why: a few points of score don't mean more fish, but they used to send people much farther. Test on trap catches the score had
-not seen (SERFS 2021 and 2022, six reef fish, eight ports, `node dev/close-calls-check.mjs`):
+| Limit | Highest score |
+|---|---|
+| Anything | 95. Even the best reefs come up empty on many trips |
+| Weakest main factor (15% or more of the fish's weights), at the spot itself: a cluster of reefs nearby doesn't count | 90 needs 0.9, 74 at 0.5, 59 at 0.2 |
+| A main factor nobody could read (clouds, no image, inshore no chart depth) | 74 |
+| A main factor from an older day (image over 3 days old, or cloud gap filled from before), or water color close to the coast | 89 |
+| A smaller factor (10 to 15%) under 0.7 or unread | 89 |
+| Nothing but depth and temperature to go by (swordfish, some sharks): fits wide water, points to no spot | 89 |
+| Share of the score with good cited sources ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)) | 95 at all, 90 at three quarters, 85 at half, 74 at none |
+| Reef fish, no survey catches there or too few visits | 84 |
+| Reef fish with survey catches, next to the area's best tenth of reefs | 95 at the same rate, 90 at nine tenths, 79 at half, 59 at none |
 
-| Which spot to pick | Best tenth: caught | run | Best 10 sites: caught | run |
+Where crews really caught the fish, a weak guess from the map about the bottom counts for less, by the same share as in the score.
+Water nobody read counts as poor to middling (temperature 0.6, color 0.7, no break), also when no image is loaded at all.
+
+**The bands (fair 40, good 60, very good 75, prime 90) and every limit above are judgment calls.** No paper gives them. They were checked on
+catches the scores had not seen: 57 reef fish and areas, survey catches before 2021 in the score, crew visits from 2021 on
+(`node dev/score-scale-check.mjs`; "the usual" = that fish in that area):
+
+| Band | Before: caught | Now: caught |
+|---|---|---|
+| 60-74 good | x0.82 the usual | x0.89 |
+| 75-89 very good | x1.08 | x1.26 |
+| 90 and up | x1.63 (30% of visits) | x1.81 (53% of visits) |
+
+**What this does not do:** it does not rank spots better. Rank match was 0.663 before and is 0.660 now. The number is more honest, the order is about
+the same. Eight in ten of the 90+ test visits are divers' counts in the Keys and southeast. **Not tested here:** trolled fish and
+sharks. Inshore fish got their own test later (Inshore catches, below). Kingfish, sailfish and marlin were tested later on tagged fish ([catch tests](../tools/catch_tests_2026_12/README.md)); wahoo, mahi and tuna still can't be. About 25 fish, such as yellowfin, white marlin and scamp, can't reach "very good" in their best month
+until better sources or catches back their values.
+
+## Which spot goes first
+
+`js/close-calls.js`, used by Top spots, Fish to target now, Best ramp and the day plan. **The better score goes first, however long the run. Scores
+within 3 points are about equal, so there the shorter run goes first**, and the list says "about equal to the best". Distance never changes a
+score. Each spot, fish and ramp says why it goes ahead of the next one (`whyFirst`), and "about even" when there is no real reason. Trip range limits
+(the farthest run for each kind of fish, your boat's range) still decide what is in reach, and the fish picked for a day must leave as much
+fishing as running ([DAY-PLAN.md](DAY-PLAN.md)). `CLOSE` = 0 would always put the best score first.
+
+**Just past the screen.** Top spots ranks only the water in its view. When water up to 20 nm past the edge scores more than 3 points higher than anything in
+view, and a boat can get there, the card says how good it is, how far and which way, with **Show me** (`betterPast` in `js/topspots.js`). It never looks
+farther, and not at all when the view is more than 4 degrees tall. The 20 nm is Samuel's range (10 to 20 nm), not a measured number.
+
+**When is a longer run worth it?** SERFS traps, six reef fish, eight ports. Every spot scoring 75 or more against every lower-scored spot at least 10 nm closer,
+with survey catches from before the test years in the score. 95% ranges are from resampling six-mile squares:
+
+| The farther spot scores | 2021-22: farther caught | nearer | Difference | 2018-20: difference |
 |---|---|---|---|---|
-| Highest score | 35.3% | 36.5 nm | 41.2% | 37.2 nm |
-| **Close calls (3 points)** | 34.8% | 32.0 nm | 36.7% | 29.3 nm |
-| 1 point off per 1.5 nm (the old rule in Best ramp and Fish to target now) | 31.0% | 27.2 nm | 32.6% | 25.1 nm |
-| Nearest | 23.1% | 16.4 nm | 21.4% | 13.4 nm |
+| 1 to 3 more | 35% | 30% | +5 points (-1 to +12) | -1 (-12 to +8) |
+| 4 to 6 more | 34% | 26% | +9 (3 to 14) | +8 (0 to +18) |
+| 7 to 10 more | 34% | 20% | +14 (8 to 20) | +12 (-1 to +24) |
+| 11 to 20 more | 32% | 18% | +14 (7 to 22) | +14 (4 to 24) |
 
-So it beats the old per-mile charge on catch. Against always taking the highest score it gives up little on a long list and maybe 4 to 5
-points on a short one, for a run 12 to 21% shorter. Ten picks are few, so that gap could be from about 10 worse to 3 better. A 5 point
-margin was tried first and gave up more on short lists (32.8%).
-**Limits:** the margin was chosen on these same trap sets, all of them off northeast and east-central Florida. It is not tested on
-trolling fish or in the Gulf.
+So 1 to 3 points could be nothing, and 7 or more is worth a run. The 3 is a judgment call. **A list test leans the other way:** on the best 10 sites of 2021-22, always taking the best score
+caught 37% at 33 nm, this rule 31% at 30 nm; in 2018-20 it was 36% against 35%. Ten picks are few. A charge per mile (30%) and the nearest spot (21%) did worse.
+Check: `node dev/close-calls-check.mjs`.
 
-- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the nearest inlet.
-  The highest score always stays in the list, and the first spot says how many points it gives up and how many miles it saves.
+Example: red snapper from Mayport in December goes to a reef 54 nm out scoring 91, not to the close reefs at 84. Survey traps caught them there on 16 of 26 sets, and on 8 of 31
+within 3 nm of the closest one. In the newest years alone it is 6 of 12 against 7 of 18, too few to be sure. From St. Augustine the same reef is a 28 nm run.
+
+**Limits:** traps, not hooks; not tested on trolled fish, inshore fish (they have their own test, Inshore catches) or in the Gulf. Many reefs share a score.
+
+- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the inlet nearest the middle of the map.
+- **A slow day says so:** when the best in view is under 75, the list says nothing is very good; under 60, that it is only fair water.
 
 ## Fish to target now
 
@@ -124,9 +174,9 @@ Plan > **Fish to target now** (`js/fishrank.js`, `js/fishrank-engine.js`, `rank(
 fish in reach of one inlet for today. It adds no new science: it uses the same cell scores, season gate, caps and closed
 areas as the map.
 
-- **Best trip per fish:** the closest spot within 3 points of the best one in reach ([Close calls](#close-calls)). The longest run
+- **Best trip per fish:** the shortest run to a spot about equal to the best in reach ([Which spot goes first](#which-spot-goes-first)). The longest run
   comes from Best ramp ([RAMPS.md](RAMPS.md)).
-- **Order of the fish:** by score, with the same 3 point rule. Among fish within 3 points, those with angler numbers trade places, the
+- **Order of the fish:** by score, about equal scores by the shorter run. Among fish within 3 points, those with angler numbers trade places, the
   one caught most often first (`orderFish`). Never across groups: sorting everything by catch rate buried tarpon at Boca Grande in May
   under easy fish.
 - **Angler numbers** (`data/angler-odds.json`): on what share of boat trips after that fish did someone on the boat catch one, kept or
@@ -151,26 +201,147 @@ areas as the map.
 
 ## Inshore species
 
-`js/inshore.js` scores ~200 m cells (`data/inshore/` tiles, about 750k cells) at zoom 9+ on mapped habitat (seagrass, oysters,
+**One spot, one score.** For the 16 fish in `data/inshore-rules.json`, bays, rivers and beach water are scored by the inshore rules
+only. `js/inshore-model.js` holds that scoring, and both the inshore card (`js/inshore.js`) and the hot spot worker
+(map color, rings, Top spots, Fish to target now, day plan, Best ramp, catch log) use it. A half-mile cell whose middle is in inshore water takes
+the best ~200 m cell inside it, and the pin goes there. Offshore, the pin goes on the reef or wreck behind the score only when that
+reef is open to the fish and its own card is no more than 3 points worse (`onReef` in the worker); the list shows the reef's number.
+Until Dec 24, 2026 the worker scored that water a second time from depth, temperature and distance to a reef alone, so it missed how far up a river a spot
+is and what habitat is mapped there. George Holt Reef, 16 nm from the Mayport inlet, came out 91 for sheepshead in the list and 49 on its card. With December
+water the two were 10 or more points apart on 77-97% of inshore cells, depending on the fish. The inshore score was kept because it uses more of
+what the sources say. If the inshore files can't be read, the half-mile grid scores that water
+on both. Check: `node dev/one-score-check.mjs`.
+
+`js/inshore-model.js` scores ~200 m cells (`data/inshore/` tiles, about 805,000 cells) on mapped habitat (seagrass, oysters,
 mangrove and marsh edges, inlets, docks, bridges, jetties, seawalls, nearshore reefs, drop-offs), chart depth at low tide
 shifted by season, region season and nearest satellite SST (a cold snap switches to the winter pattern).
 
 Regional inshore keys (`data/inshore-rules.json`, added 2026-12-19 for NE Florida): `season_by_region` (inshore-only season,
 e.g. flounder mostly offshore in Jan-Feb while the offshore layer still shows them), `sst_f_by_region` (inshore comfort band in °F),
-`why_by_region` (card text per habitat), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
+`why_by_region` (card text per habitat; Northeast and, since Dec 29, Panhandle from named captains), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
 `floor` far up the river) and `replace_why` (drop the statewide wording that month). `restricted_areas` (GeoJSON, e.g. Naval Station
-Mayport, 33 CFR 334.500/505) are never scored. Tile patches that fix chart coding (Mayport and Fernandina jetties coded as piers)
+Mayport, 33 CFR 334.500/505, and Coast Guard Station Destin, 334.746) are never scored. Tile patches that fix chart coding (Mayport, Fernandina, Destin and Panama City jetties coded as piers)
 live in `tools/inshore_patches/` and are applied on a full rebuild too. Check NE output with `node dev/jax-inshore.mjs --month 12 --sst 58`.
+
+### Inshore catches
+
+Tested Dec 28, 2026 on 13,950 FWC survey nets from 2015 to 2023. Habitat and depth alone picked water inside a bay no better than a coin flip. Where FWC nets caught a fish
+in earlier years does find it again, so `data/inshore-survey.json` now takes up to half of the habitat share for ten fish: seatrout, red drum, black drum, snook, southern and
+gulf flounder, permit, pompano, mangrove snapper and ladyfish. The best-scored fifth of a bay caught 1.2 to 1.9 times the usual, against about 1.0 to 1.3 before.
+
+- **Not used** within 200 m of a bridge or past 12 ft: nets hardly work there, and photographed catches by bridges fit habitat better.
+- **No nets nearby, or a fish not on the map:** 84 at best, as for a reef nobody surveyed. Squeezed from 74 up, so the order stays.
+- **Limits:** nets, not hooks, in about 10 ft or less; one map for all months. Sheepshead, tarpon, tripletail, bonefish, jack crevalle and weakfish still rest on habitat alone.
+
+Method, what was left out and why: [tools/inshore_catch_2026_12](../tools/inshore_catch_2026_12/README.md). Check: `node dev/inshore-catch-check.mjs`.
+
+## Fresh and salt water
+
+The half-mile grid used to score sea fish on depth and temperature alone, so cobia, Spanish mackerel, bluefish and sharks came
+out as hot spots at Palatka, about 60 miles up the St. Johns. Now `tooFresh` in `js/hotspot-engine.js` gives a fish no
+score where the water is too fresh for it, or where nobody catches it, in both the grid and the inshore score. It never changes a score anywhere else.
+
+- **Where:** NOAA's salinity zones for each bay and river: fresh (under 0.5 ppt), mixed (0.5 to 25) and salty (over 25), yearly average.
+  Water up-river of a zone that NOAA didn't outline takes the zone below it. The Atlantic side's creeks,
+  lagoons and Intracoastal that NOAA didn't outline either count as salty bays, one per area: St. Marys to Flagler; the Halifax River and
+  Tomoka Basin; the Loxahatchee, Lake Worth Lagoon and the Intracoastal down to Miami. Other water with no zone nearby has no limit.
+- **Which fish:** NOAA's estuary fish tables (ELMR) say, bay by bay, whether adults or young are found in each zone. Only "not
+  present" rules a fish out; "rare" still scores. If a bay has no table for a fish, any Florida bay with that kind of water counts.
+- **What anglers caught comes first where NOAA only guessed.** Some table entries are marked "reasonable inference", and many fish
+  have none. There, mixed water goes by NOAA's dockside interviews (MRIP, 2015 to 2025, 5,000 or more bay and river trips per area):
+  a fish caught on fewer than 1 trip in 1,000 isn't scored. The 1 in 1,000 is our cut-off, not a NOAA number.
+- **Salty bay water** rules a fish out only if fewer than 1 in 3,000 of those trips caught it (our cut-off too). That takes cobia out of the whole St. Johns and the creeks:
+  0 of 14,570 trips in northeast Florida. Kingfish (3) and little tunny (1) go there too. Cobia are also out of the Halifax River
+  (2 of 20,689 trips in east central Florida) and the lagoons from Jupiter to Miami (1 of 8,887). Open Gulf shores (Big Bend, Ten Thousand Islands) are left alone.
+- **Sharks with no NOAA table, and lionfish:** none in fresh water, and none in mixed water unless the rules list them as inshore fish. Interviewers
+  often write "shark" without the kind, and lionfish are speared, so the interviews can't decide. That is our cautious reading, not a NOAA finding.
+- **Limits:** interviews are by area, not by bay, and few anglers target some of these fish inside. The tables are from the 1990s and the zones are yearly averages. In a dry spell salty water, and the fish, reach farther up.
+
+Built by `tools/salinity_2026_12/build.py` into `data/salinity-zones.json`. Check: `node dev/fresh-water-check.mjs --table`.
+
+## Bay and beach fish far offshore
+
+Each fish in the rules has words for where it lives (`zones`: inshore, nearshore, offshore), but the score never used them. It
+went by depth and temperature, so bay fish such as croaker, black drum and silver perch came out as hot spots 20 to 60 miles off southwest
+Florida. Now `wrongWater` in `js/hotspot-engine.js` gives such a fish no score past state waters in areas where boats out there
+don't catch it. Like fresh water, it is decided before anything is added up, so no bonus can bring it back. It never changes a score anywhere else.
+
+- **Where:** past NOAA's state waters line: 9 nm on the Gulf side, 3 nm on the Atlantic. Around the Keys we use 9 nm on both sides,
+  because interviewers there ask about "10 miles".
+- **Which fish:** only fish the rules call inshore or nearshore, never offshore ones. Out of an area when all of these hold: fewer than 1 in
+  1,000 boats that fished out there caught one, in 2015-2020 and again in 2021-2025; fewer than 2 in 1,000 in its best three months; under 5% of its
+  best rate anywhere in Florida; and NOAA's trawl nets there caught it in fewer than 1 haul in 100 (where there are 100 hauls). Fish written
+  down only by family ("drum family") count as the fish. All these cut-offs are ours, not NOAA's.
+- **Southern flounder off southwest Florida** goes by a published range (GSMFC No. 83: absent south of Tampa Bay except the Caloosahatchee estuary) and 1
+  caught on 12,206 trips. Unnamed flounder are too common to use the rule.
+- **Left alone on purpose:** tarpon (few boats try far out, those that do catch them about as often as close in, and FWC says adults spawn
+  offshore), goliath grouper and mullet. Sailfish, wahoo, hogfish and a few others are also rarely caught in some areas, but few boats go for them there, or they are speared.
+- **Limits:** "boats don't catch it" is not "it isn't there": most of these boats were after snapper and grouper. Croaker, spot, drum and
+  flounder go offshore to spawn in fall and winter, and the Gulf trawl hauls are from summer. The area is where the boat landed. Water inside the state line isn't judged, because the
+  cleaned interviews leave out people fishing the ocean from shore. State waters are a legal line; fish don't stop at it.
+
+Built by `tools/fish_waters_2026_12/` into `data/fish-waters.json`. Check: `node dev/fish-waters-check.mjs --table`. It goes through every fish, and
+fails if one is a hot spot far offshore where boats and nets don't catch it and nobody has written down why it stays.
+
+## Wrong water for this fish
+
+Samuel (Dec 25, 2026, voice): a wahoo search inside the ledge should say so, and a plan too short for the fish should say that. `js/fish-water.js` turns facts into one line, or nothing. It never
+changes a score. Used by Plan my trip ([DAY-PLAN](DAY-PLAN.md)) and by Top spots, when one fish is picked: the line comes first, better water just past the screen follows in
+the same line, and the reason is under See more. With nothing listed, Top spots looks at 36 points across the view. It never points to more of the same wrong water.
+
+1. **Boats on this side hardly catch it.** NOAA dock interviews 2015-2025, inside against past the state waters line (3 nm Atlantic, 9 nm Gulf and Keys). At least 300 boats on each side, 15 with
+   the fish, 5 times the rate, 2.5 times in both halves of the years. Silent in months when the poor side does at least 0.4 times as well (a single month needs 30 boats on each side), and where boats that **went for** the fish do 0.6 times as well there: gag inside
+   9 miles off the Big Bend looked poor only because trout boats fish there. Few boats go for bay fish far out, so for those
+   all of Florida counts together and 5 boats are enough: that takes out red drum, black drum, snook, seatrout, sheepshead and bluefish. Also silent when the depth points the other way.
+2. **Lines written by hand**, each with its tips or data: wahoo and the ledge off northeast Florida, cobia past 600 ft.
+3. **Far outside its usual depths:** less than half, or more than twice, when the depth has a source graded about B or better. Not for fish that also live in bays, or sharks.
+
+- **People off one boat** are interviewed one after the other. We count interviews in a row with the same dock, day, water and hours as one boat, so the counts are "about".
+- **All of what is on screen must be wrong**, and no spot in it may score 75 or more, so the screen never says two things. `--clash` lists fish that do score that high where boats rarely catch them:
+  catfish and jack crevalle past state waters are now held down (next section).
+- **Winter wahoo inside the ledge is not called wrong:** three captains put it at 100 to 130 ft, against one club newsletter for 200 to 500 ft.
+- **No message for 37 fish** (red drum, seatrout, Spanish mackerel, gray snapper, permit, croaker and most sharks among them): too little known, or no clear side.
+- **Limits:** the interviews know two sides of a line, not a depth or a reef. The cut-offs are ours. Few winter boats stay close to shore off northeast Florida.
+
+Build: `python3 -I tools/fish_waters_2026_12/best_water.py FOLDER`. Check: `node dev/fish-water-check.mjs`.
+
+## Fish boats catch closer in
+
+Hardhead catfish, jack crevalle, pompano, gafftopsail catfish and ladyfish scored 60 to 85 past state waters, where boats rarely catch them. Now such a fish is **fair at best (59)** there (`rareOut` in
+`js/hotspot-engine.js`, a limit like the others in `js/score-scale.js`). No other water changes, and the card gives the counts. Weakfish, southern kingfish, gulf kingfish, sand seatrout and bonefish fall under the
+same rule but hardly scored there anyway.
+
+- **Which fish and areas:** those marked `fair` in `data/fish-best-water.json`: the rule of the section above, with the closer side better. Same silent months.
+- **Areas beside them (`also`):** when two or more areas pass, an area where the fish is caught at least 2.5 times as often closer in, and 1.5 times in both halves of the years, is held too. No "wrong water" line there.
+- **Left alone: red drum, black drum, snook, seatrout, sheepshead and bluefish.** The few boats that went for them far out did about as well as those close in (red drum 25 of 51 boats against 2,138 of 3,975, sheepshead
+  46 of 67 against 189 of 285, bluefish only 3 of 5 against 12 of 27). So the low counts say where people fish, not where the fish are. Tarpon is left alone for the same reason.
+- **Nets:** a fish in 5 of 100 NOAA trawl hauls past the line lives there, so it is left alone (Gulf flounder off the Panhandle). Off northeast Florida every haul was in under 40 ft, so weakfish, southern kingfish
+  and hardhead catfish are left alone in under 40 ft there and held past it. East-central Florida has no hauls, so it follows the northeast.
+- **Tested on years it hadn't seen:** picked on 2015-2020, 26 of 28 fish and areas were still at least 2.5 times better closer in during 2021-2025; the other way round 29 of 30. None turned around.
+- **Limits:** "boats rarely catch it" is not "it isn't there". Hardly any boats go for catfish or jack crevalle far out (4 for jacks, none caught one; none for catfish), so those can't be tested the way red drum was.
+  The state line is a legal line, so the score steps down there, and a thin month in one area (jack crevalle off the Panhandle in June and July) leaves a step beside its neighbor. 59 is our choice.
+
+Check: `node dev/fish-water-check.mjs --held` lists before and after.
 
 ## Every card explains itself
 
 Why here, what's holding it back (weighted by importance), forage, technique for the region and month, release tip, rules
 reminder (links only), confidence. Text is plain angler language.
 
+## Before a scoring change ships
+
+A score, season, depth or habitat change is not done until all four are true ([why](LESSONS.md#fish-and-scores)):
+
+1. **Where it lives.** For every fish the change touches, compare its hot spots with fresh, brackish or salt water, depth, area and month, from a cited source. Look at the edges:
+   up the rivers, inside the lagoons, off the shelf, the slow months.
+2. **Real catches.** Compare with catches the score has not seen ([checks](CHECKS.md#scores-against-real-catches)). No records for that fish? Say so.
+3. **A guess isn't proof.** Many tables mark their own entries as inferred or estimated. Those can't be the only reason for a value.
+4. **Samuel hears it first:** which fish, which water, up or down, and what stays unproven.
+
 ## Evidence standard
 
-- Every number has a source in `sources[]` (types: peer_reviewed, agency, academic_other, magazine, forum) or is an older
-  estimate, marked in `season_basis`, `*_confidence` or `caveats`.
+- Every new number has a source in `sources[]`, with its [grade](SOURCE-RATINGS.md). Older estimates are marked in `season_basis`, `*_confidence` or `caveats` and count at half
+  weight. No new estimates.
 - Confidence: high = several agreeing agency or peer-reviewed sources; medium = one good source; low = estimate or weak source.
 - Captain and forum advice is checked against sources before it changes the model.
 
@@ -183,17 +354,23 @@ reminder (links only), confidence. Text is plain angler language.
 | 2026-12-18 | Science round: depth, weights, structure per species with independent back-check (PR #18) | `hotspots/science/` |
 | 2026-12-23 | Survey catches added to the reef fish score; food web; do reef fish follow food? | [FOOD-WEB.md](FOOD-WEB.md) |
 | 2026-12-24 | Season values against NOAA dockside interviews 2015-2025; 89 fish and areas corrected, tested on later years | [FISH-GUIDE.md](FISH-GUIDE.md#seasons-from-the-angler-survey) |
+| 2026-12-25 | Best months of seven fish, one area each, where captains beat the app; set from 2005-2025 interviews, tested on the other half of the years | [captain tests](../tools/captain_tests_2026_12/README.md#the-months-changed-samuels-pick-2026-12-25) |
+| 2026-12-25 | Stricter score scale: what each band caught on visits it never saw, re-tested by a second checker | [How high a score can go](#how-high-a-score-can-go) |
 | 2026-12-22 | Reef fish spots against real survey catches, NE and east-central Florida, the Keys, and coarsely the Gulf. First test against catch data | [tools/reef_survey_2026_12/README.md](../tools/reef_survey_2026_12/README.md) in this repo |
 
 ## Checks to run
 
 ```
 node dev/hotspot-checks.mjs                                  # engine numbers vs README sanity values
+node dev/one-score-check.mjs                                 # list, plan and card give a spot the same number (40 s)
+node dev/fresh-water-check.mjs                               # sea fish not scored in fresh water, nothing else changed (100 s)
+node dev/fish-waters-check.mjs                              # no bay or beach fish far offshore where boats do not catch it, nothing else changed (60 s)
 node dev/engine-check.mjs                                    # season gate/badges, cap, rings, tie-break, clouds (real worker)
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
 node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)
 node dev/reef-survey-check.mjs                               # reef spots vs held-back survey catches (4 s)
-node dev/close-calls-check.mjs                               # shorter run first within 3 points, on held-back trap sets
+node dev/close-calls-check.mjs                               # how big a score gap means more fish, on held-back trap sets
+node dev/score-scale-check.mjs                               # top limit, how rare the 90s are, does each band catch more
 node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal
 node dev/species-audit.mjs --month 12 --mode real --sat DIR  # with downloaded data/sat
@@ -208,11 +385,13 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Slow months now show (season weight, 2026-12-21). Season values of 0.4-0.6 that really mean "rare here" (e.g. Atlantic
   red grouper, Gulf-side mutton snapper) should be lowered under 0.4 after a back-check, or they light up wide areas.
 - Mahi December weight; NE wahoo summer weight; offshore weighting is still under review.
-- The Jacksonville Ledge in structure scoring. (Mapped reef and hard bottom areas are in since 2026-12-23: docs/ASSESSMENT-PAPERS.md.)
+- The Jacksonville Ledge is not in structure scoring: no free map of NE Florida's natural ledges was found. (Mapped reef and hard bottom areas are in since 2026-12-23: [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md).)
 - Natural bottom off Panama City: no free map found, and scores there are a coin flip against headboat stops.
 - Validation against real catch data: done for reef fish off NE and east-central Florida (April-September) and in the Keys.
-  Gulf side only coarsely, against camera counts per 10-minute square. Not done for southeast Florida, winter, gag, amberjack or any trolled or inshore fish. Red snapper spots off east Florida
-  still rank no better than a coin flip by depth; something other than depth has to separate them.
+  Gulf side only coarsely, against camera counts per 10-minute square. Swordfish and yellowfin off Canaveral are checked against longline sets, sailfish and marlin against observer sets ([SWORDFISH.md](SWORDFISH.md),
+  [yellowfin](../dev/yellowfin-catch-check.mjs), [billfish](../tools/billfish_2026_12/README.md)). Kingfish and billfish are checked against tagged fish by exact spot,
+  and every offshore fish has a line on what is tested in [FISH.md](../tools/catch_tests_2026_12/FISH.md). Where in an area to go is not tested for winter, wahoo, mahi, tuna or six inshore fish (Inshore catches, above). Red snapper spots off east Florida
+  rank little better than a coin flip by depth; the survey catches separate them.
 
 ### Dec 21 follow-up (independent back-check of PR 75)
 

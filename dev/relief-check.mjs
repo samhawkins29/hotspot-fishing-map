@@ -55,6 +55,8 @@ async function run(name, ctx) {
   ok(!(await page.evaluate(() => !!window.hotspot.map.getLayer('relief'))) && !asked.length, `${name}: off to start with, nothing downloaded`);
   await page.evaluate(() => { window.hotspot.map.jumpTo({ center: [-81.65, 24.5], zoom: 12.5 }); });
   await page.evaluate(() => { document.querySelector('#btn-layers').click(); });
+  await page.waitForSelector('.sp-section[data-sid="map"] .sp-head', { state: 'attached', timeout: 30000 });
+  await page.evaluate(() => { document.querySelector('.sp-section[data-sid="map"] .sp-head[aria-expanded="false"]')?.click(); }); // starts folded
   await page.waitForSelector('.sp-item[data-id="relief"] input[type=checkbox]', { state: 'attached', timeout: 30000 });
   await page.evaluate(() => { document.querySelector('.sp-item[data-id="relief"] input[type=checkbox]').click(); });
   await page.waitForFunction(() => window.hotspot.map.getLayer('relief'), null, { timeout: 10000 });

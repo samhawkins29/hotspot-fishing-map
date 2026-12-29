@@ -1,6 +1,6 @@
 # Currents and Sea surface height
 
-Two separate layers in Layers > Water (`js/ocean.js`), both off until switched on. Display only: they do not change hot
+Two separate layers in Layers > More about the water (`js/ocean.js`), both off until switched on. Display only: they do not change hot
 spot scores (Samuel's earlier call on the Gulf Stream, Dec 19, kept here).
 
 ## Where the numbers come from

@@ -9,7 +9,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- NE: Off North Carolina they were thickest at 125-150 ft, the deepest the divers went, and only where winter bottom water averaged about 60°F or more. ([Whitfield 2014](https://consensus.app/papers/details/w:8a8d2c1a-0748-4194-b33c-7fa56ed3270e/) A)
+- Reefs and wrecks. In the northern Gulf there were far more on artificial reefs than natural ones. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -31,17 +33,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: all year. In the northern Gulf in almost any month, most from May to December. ([Fogg 2017](https://consensus.app/papers/details/w:d12e5a0f-2619-4cfa-a0fd-82647a304b3b/) A)
 
 ## What it's looking for
 
 ### Food
 
+- Almost all small fish: little sea basses, parrotfish, grunts and small jacks, whatever is common there. Smaller lionfish eat more bottom invertebrates. On artificial reefs they feed over the open bottom nearby. ([Munoz 2011](https://consensus.app/papers/details/w:35a61a6a-821e-4308-acc2-b21319835848/) A)
 - Small reef fish on natural reef. On artificial reefs, also small bottom fish, jacks, scads, shrimp and crabs. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- No. It eats what is around. Tagged fish in the Keys moved about 80 to 380 ft a day. ([Munoz 2011](https://consensus.app/papers/details/w:35a61a6a-821e-4308-acc2-b21319835848/) A)
+- They stay put: off North Carolina tagged adults nearly always moved less than 500 ft a day. A spot that held them is worth a second look. ([Bacheler 2015](https://consensus.app/papers/details/w:212e7356-0f7f-4283-a78b-49bea9a79986/) A)
 
 ## What to look for
 
@@ -65,7 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Dawn and dusk. Tagged lionfish in the Florida Keys were most active at twilight, more than by day or night. ([McCallister 2018](https://consensus.app/papers/details/w:b4bae8c1-796c-4032-9286-17f983d857b3/) A)
 
 ### Bigger fish
 
@@ -202,6 +206,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; S
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 

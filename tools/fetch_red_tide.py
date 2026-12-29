@@ -97,6 +97,9 @@ def main():
         print("red tide fetch failed:", e)
         return 0
     out = build(attrs, a.window, now)
+    if not out["points"]:  # FWC samples somewhere every week, so an empty answer is a fault, not "no red tide"
+        print("red tide: no samples at all in the answer; keeping the last good file")
+        return 0
     os.makedirs(a.out, exist_ok=True)
     path = os.path.join(a.out, "redtide_latest.json")
     with open(path, "w") as f:

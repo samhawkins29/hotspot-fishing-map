@@ -2,9 +2,9 @@
 
 `data/fish-guide.json`, shown on the fish card by `js/fishguide.js`. All 105 fish have an entry. It does not change any score.
 
-- **In view on the card:** "June here" (up to two lines for the month and area) and "Look for" (one line).
-- **Folded under "Season, food and how to fish":** the rest, the water temperature, what it wants, and the sources with
-  their grades.
+- **In view on the card:** "Look for" (one line) and "How" (one line, only if a line names this area or month).
+  Lines for the area come first, then lines that name the month.
+- **Under "See more":** every line, the water temperature, what it wants, and the sources with their grades.
 - **Gaps are shown.** "No good source found yet for the water temperature it likes." Do not fill one with a guess.
 
 ## Format
@@ -12,22 +12,26 @@
 `why`, `catch`, `when`, `bigger` and `release` are filled where a source was found and left out where none was. See [species/GAPS.md](species/GAPS.md) for what is still missing.
 Size by depth comes from survey traps (`tools/trap_sizes_2026_12/build.py`) off northeast and east-central Florida, and from diver counts (`divers.py`, same folder) in the Keys and southeast Florida. Divers work in summer daylight down to about 100 ft and guess each length, so those lines compare depths; they don't say what you will catch. `year` lines from diver counts name the smallest fish counted.
 
-Each fish has up to nine lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
+Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
 
 | List | Meaning | Extra |
 |---|---|---|
 | `why` | Why it's there: what puts it on that spot or in that area | optional `regions` |
 | `wants` | Food and shelter. Left off the card when the food web ([FOOD-WEB.md](FOOD-WEB.md)) already covers the fish | |
 | `temp` | Water temperature it is found in | |
-| `look` | What an angler should look for | optional `regions` |
+| `look` | What an angler should look for | optional `months`, `regions` |
 | `catch` | How to catch it: bait, method, depth to fish. Replaces the older unrated line on the card | optional `months`, `regions` |
 | `when` | Best time: light, tide, moon | optional `regions` |
 | `bigger` | How to find bigger ones | optional `regions` |
 | `release` | Letting it go in good shape | optional `regions` |
 | `year` | Where it is | `months`, optional `regions` (none = all of Florida) |
+| `follows` | Whether it stays on one spot, travels, or goes where the bait goes | optional `regions` |
 
 `src` is an id from `data/source-reviews.json`, or `tip:` plus a captain or forum tip id. Only sources and tips graded C or
 better are allowed. A tip is always worded as what a captain, club or crew says, not as fact. No size, bag or season limits.
+
+**Miami and Biscayne Bay** lie across the map's Keys and Southeast areas. A line with the region `MIAMI` shows only there, on top of the lines for the area the map puts that spot in
+(`guideRegion` in `js/fishguide.js`), so nobody in Key West or Stuart gets Biscayne Bay advice. Seasons and scores don't use it.
 
 After a change: `python3 -I tools/build_fish_guide.py` (fills in names, links and grades), then `node dev/fish-guide-check.mjs`.
 
@@ -70,6 +74,7 @@ Samuel's call, Dec 24, 2026: fix the season values that were clearly off, then f
 smaller corrections (`season-changes.json`); `apply_seasons.py` sets the values and holds the 18 fish and areas checked by hand, plus cobia.
 In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` holds the values from before.
 
+- **Panhandle:** ten fish were set again on Dec 29, 2026 from Panhandle and Alabama interviews together ([evidence](../tools/panhandle_2026_12/README.md)).
 - **Scale:** a month with a quarter of the catch rate of the fish's best months is worth 0.4 (slow), half is 0.6, 70% is about 0.75 (hot), times the fish's own best value. This mapping is our judgment.
 - **When a month changes:** the app's value must fall outside the survey's 95% range counted three ways: out of trips not after a fish with a closed season (red snapper season swamps the Panhandle summer), out of trips for the same group of fish, and without the dock that saw the fish most. Odd and even years must agree too. The smallest correction wins, and a changed month can't pass an unchanged one with better catches.
 - **Tested on years it never saw:** worked out from 2015-2019 only and checked on plain 2020-2025 catch shares, the ranking of the months (1 is perfect) went from 0.49 to 0.60 on average, better for 28 of 37 fish and areas and worse for 6. Lowered months are the surer half: 96% landed closer. Raised months did so 46% of the time, partly because the app's scale starts at 0.2 and catch shares start at 0, so treat them as less certain.
@@ -77,4 +82,7 @@ In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` h
 - **Cobia** was also compared between areas, because the app leaned south in winter. November to January, anglers caught one on 3.9% of ocean trips in the northeast, 4.8% in east-central, 1.8% in the Keys and 0.7% in the southeast. The southeast is now "Uncommon here" and the northeast shows as slow in winter instead of hidden. The northeast winter figure rests on 11 trips with a cobia out of 285.
 - **Left alone:** fish marked "Uncommon here", fish with a closed season there (it changes who goes fishing; snook is only ever raised), swordfish and billfish (set from longline and observer records), and areas with under 150 catches in the survey, except those checked by hand.
 - **Dropped after checking:** lower summers for tomtate and vermilion snapper off east-central Florida (NOAA trap crews caught them as usual, and `dev/reef-survey-check.mjs` got worse), winter bonnethead in the Big Bend (one county, one year) and winter red drum in the Keys (one dock).
+- **Dec 25, 2026:** seven fish were then changed again in one area each, from 2005-2025 interviews, where captains' months beat the app's ([method and test](../tools/captain_tests_2026_12/README.md#the-months-changed-samuels-pick-2026-12-25)). `apply_seasons.py` applies those last.
+- **Dec 29, 2026:** months that were hidden (under 0.4) in the Southwest and Big Bend, where anglers do catch the fish, now show as slow or better: 20 fish. Yellowtail snapper, graysby and yellowfin
+  went from "not here" to "Uncommon here" in the Southwest ([list, method and what stayed hidden](../tools/sw_bigbend_2026_12/README.md)).
 - **Limit:** it shows what anglers caught, not how many fish were there. Weather, bait and what people were after all play a part.

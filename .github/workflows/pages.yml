@@ -96,6 +96,11 @@ jobs:
         timeout-minutes: 8
         run: python tools/fetch_ocean.py --out data/sat --cache .sat_cache
 
+      # some days the satellite currents lose the stream off north Florida: redraw it from the model fetched above
+      - name: Fill a gap in the Gulf Stream
+        continue-on-error: true
+        run: python tools/gulf_stream_gap.py --out data/sat
+
       - name: Fetch buoy wind and seas (NOAA NDBC)
         continue-on-error: true
         run: python tools/fetch_wind.py --out data/sat
@@ -134,13 +139,59 @@ jobs:
           path: .sat_cache
           key: sat-${{ github.run_id }}
 
+      # The sharp chart is built weekly by chart.yml and kept on a release. Kept in a cache too, so the chart
+      # stays on the site when the download fails.
+      - name: Restore the last sharp chart
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .chart
+          key: chart-none
+          restore-keys: chart-
+
+      - name: Get the sharp chart
+        id: chart
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p .chart
+          read -r id name <<< "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/chart-data" -q '[.assets[] | select(.state == "uploaded" and (.name | test("^chart.*[.]tar$")))] | sort_by(.created_at) | last | select(.) | "\(.id)-\(.size) \(.name)"')"
+          if [ -n "$id" ] && [ "$(cat .chart/id 2>/dev/null)" != "$id" ]; then
+            rm -rf .chart.new && mkdir .chart.new
+            gh release download chart-data -p "$name" -O - | tar -x -C .chart.new
+            python3 -I tools/chart/whole.py .chart.new/chart
+            if [ -d .chart.new/depths ]; then python3 -I tools/chart/depths.py whole .chart.new/depths; fi
+            echo "$id" > .chart.new/id
+            rm -rf .chart && mv .chart.new .chart
+            echo "new=$id" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Put the sharp chart on the site
+        run: if python3 -I tools/chart/whole.py .chart/chart; then rm -rf data/chart && cp -r .chart/chart data/chart; else echo "::warning::no sharp chart on the site"; fi
+
+      # Depth lines, tapped depths and charted dangers from the same NOAA download as the chart (docs/DEPTHS.md, "Every week")
+      - name: Put this week's depths on the site
+        run: python3 -I tools/chart/depths.py put .chart/depths data || echo "::warning::no weekly depths, the site has the repository's own"
+
+      - name: Keep the sharp chart for the next build
+        if: steps.chart.outputs.new
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .chart
+          key: chart-${{ steps.chart.outputs.new }}
+
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude 'dev' --exclude 'tools' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude '.chart' --exclude 'dev' --exclude 'tools' ./ _site/
           touch _site/.nojekyll
           echo "$GITHUB_SHA" > _site/build.txt
+          python3 -I tools/stamp_sw.py --site _site
           ls -la _site/data/sat | head -20 || true
+          python3 -I tools/data_files.py _site
 
       - uses: actions/configure-pages@v6
 

@@ -13,7 +13,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 10-66 ft, found in 0-150 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+- The app: best in 33-85 ft, found in 0-150 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B; [NOAA](https://obis-open-data.s3.amazonaws.com/index.html) A)
 
 ### Water temperature
 
@@ -25,14 +25,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Nov-Jan. KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Nov-Jan. KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - Dec-Jan. KEYS: Best in Dec-Jan: anglers caught them on 12% of boat trips past 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov. SE: Best in Nov: anglers caught them on 3% of boat trips inside 3 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** SE Dec-Oct; KEYS Feb-Oct.
 
 ### Spawning
 
-- The app: all year. Offshore, year-round off Florida. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+- The app: all year. Coastal waters off south Florida, most of the year, with a peak in May. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B; [Finucane 1984](https://consensus.app/papers/details/w:ccbc3db8-ed88-4bf3-bbbe-99b088078ce2/) A)
 
 ## What it's looking for
 
@@ -54,20 +54,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Free-line in the chum slick, Short wire drift rig, Spoon on light wire (Spanish). Rods: Light spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Rigs: Free-line in the chum slick, Short wire drift rig, Spoon on light wire (Spanish). Rods: Light spinning, Medium-heavy spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Bait and lures
 
-- Bait: Small live baits, Ballyhoo strips in the chum. Lures: Small spoons. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Bait: Small live baits, Ballyhoo strips in the chum. Lures: Small spoons. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### How to fish it
 
-- Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-- Keys reef edge in the chum slick; a short light wire trace. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Keys reef edge in the chum slick; a short light wire trace. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
-- Nov-Jan. KEYS: About 11 a.m. to 3 p.m. in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Nov-Jan. KEYS: About 11 a.m. to 3 p.m. in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 
 ### Bigger fish
 
@@ -139,7 +139,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore) |
 | Overall confidence | low; season basis: mixed |
-| Depth ft (min / core / max) | 0 / 10-66 / 150; confidence medium |
+| Depth ft (min / core / max) | 0 / 33-85 / 150; confidence medium |
 | Water temp °F (min / best / max) | 69.8 / 75.2-84.2 / 90.5; cold kill -; confidence low |
 | Weights | sst 0.35, front 0.05, depth 0.2, struct 0.45 |
 | Structure | prefers coral_reef, patch_reef, ledge, vessel, charted_wreck, reef_modules; reach 1 nm |
@@ -164,22 +164,22 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SE | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 |
 | KEYS | 1 | 1 | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 1 | 1 | 1 |
 | SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
+NE: not shown; ECF: not shown; SE: peak none; shown 4/12 months; KEYS: peak Jan, Feb, Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 
 - **sst:** Best in about 75-84°F water; below about 70°F they thin out or move on.
 - **front:** Temperature breaks matter little for this fish.
 - **chlorophyll:** Water color is not used for this fish.
-- **depth:** Most often found in about 10-66 ft of water.
+- **depth:** Keys divers see them most in about 33-85 ft of water.
 - **structure:** Sticks close to bottom structure such as coral reef, patch reefs, ledges and sunken ships; spots near mapped structure score higher.
 - **season:** A tropical reef mackerel found year-round in the Keys, slow June to September, and less often in SE Florida.
 
@@ -201,6 +201,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Jan
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.65, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): best depth now 33-85 ft, limits 0-150 ft; SE months: Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, May 0.5 to 0.4, Jun 0.5 to 0.4, Jul 0.5 to 0.4, Aug 0.5 to 0.4, Sep 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

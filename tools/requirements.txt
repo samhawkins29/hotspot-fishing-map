@@ -1,8 +1,9 @@
-numpy
-netCDF4
-scipy
-contourpy
-pillow
-scikit-image
-eccodes
-h5py
+# Exact versions, so a new release can't break the data job overnight. These ran on Dec 24 2026.
+numpy==2.5.5
+netCDF4==1.7.6
+scipy==1.18.1
+contourpy==1.4.0
+pillow==13.0.0
+scikit-image==0.26.0
+eccodes==2.51.0
+h5py==3.16.0

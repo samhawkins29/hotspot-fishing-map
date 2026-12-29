@@ -1,4 +1,4 @@
-// Tides and solunar (Tools > Tides and solunar): node dev/tides-check.mjs [--shots DIR]
+// Tides and solunar (Plan > Tides and solunar): node dev/tides-check.mjs [--shots DIR]
 // The sun and moon math against an astronomy library, tide and clock helpers, then the sheet in a browser with saved
 // NOAA tide times and the clock set to Dec 23, 2026. The browser part needs Playwright.
 import http from 'node:http';
@@ -66,7 +66,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
 const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
-  try { res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(await readFile(p)); } catch { res.writeHead(404).end(); }
+  try { const b = await readFile(p); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(b); } catch { res.writeHead(404).end(); }
 });
 await new Promise((r) => server.listen(0, r));
 const browser = await chromium.launch();
@@ -87,6 +87,7 @@ async function open(viewport, { theme, body = raw } = {}) {
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
   if (await page.locator('#today-sheet .close-btn').isVisible()) await page.click('#today-sheet .close-btn');
   await page.click('#btn-plan');
+  await page.click('#plan-more summary');
   await page.click('#tm-tides');
   await page.waitForFunction(() => /\S/.test(document.querySelector('#tides-sheet').innerText));
   return { page, errors };
@@ -108,6 +109,7 @@ const wide = (page) => page.evaluate(() => { const s = document.querySelector('#
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   ok(/^\d+:\d\d (AM|PM): about/.test(await page.locator('.tt-read').innerText()), 'touching the curve reads the height');
   if (shots) await page.screenshot({ path: `${shots}/tablet-day.png` });
+  await page.click('[data-tt-weeks] > summary');
   await page.locator('.tt-weeks [data-day="3"]').click();
   ok(/Sat, Dec 26/.test(await page.locator('.tt-day b').innerText()), 'tapping a day opens it');
   if (shots) { await page.evaluate(() => { document.querySelector('.tt-weeks').scrollIntoView(); }); await page.screenshot({ path: `${shots}/tablet-weeks.png` }); }
@@ -126,9 +128,9 @@ const wide = (page) => page.evaluate(() => { const s = document.querySelector('#
   await page.click('#tides-sheet .close-btn');
   ok(await page.locator('#tides-sheet').isHidden() && !errors.length, `X closes it, no page errors ${errors.join('; ')}`);
 }
-for (const [name, vp, o] of [['phone', { width: 390, height: 844 }], ['upright', { width: 800, height: 1280 }, { theme: 'night' }], ['sun', { width: 1280, height: 800 }, { theme: 'sun' }]]) {
+for (const [name, vp, o] of [['phone', { width: 390, height: 844 }], ['narrow phone', { width: 360, height: 740 }], ['upright', { width: 800, height: 1280 }, { theme: 'night' }], ['sun', { width: 1280, height: 800 }, { theme: 'sun' }]]) {
   const { page, errors } = await open(vp, o);
-  await page.waitForSelector('.tt-weeks');
+  await page.click('[data-tt-weeks] > summary');
   ok(!(await wide(page)) && !errors.length, `${name}: fits, nothing runs off the side`);
   if (shots) await page.screenshot({ path: `${shots}/${name}.png` });
   if (shots && name === 'phone') { await page.evaluate(() => document.querySelector('.tt-weeks').scrollIntoView()); await page.screenshot({ path: `${shots}/phone-weeks.png` }); }
@@ -140,7 +142,7 @@ for (const [name, vp, o] of [['phone', { width: 390, height: 844 }], ['upright',
   const old = structuredClone(tides);
   for (const s of old.stations) s.e = s.e.filter((e) => e[0] < 2 * 1440);
   const b = await open({ width: 1280, height: 800 }, { body: JSON.stringify(old) });
-  await b.page.waitForSelector('.tt-weeks');
+  await b.page.click('[data-tt-weeks] > summary');
   await b.page.locator('.tt-weeks [data-day="5"]').click();
   ok(/No NOAA tide times for this day yet/.test(await text(b.page)) && /Moon overhead/.test(await text(b.page)) && !b.errors.length, 'past the saved tides: says so, solunar still works');
 }

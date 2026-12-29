@@ -18,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- NE, ECF: Off the Carolinas they were most common over tall, unbroken rock in 65-200 ft where the bottom water was above about 77°F. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -29,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. SW, BIGBEND, PAN: Peak spawning on reefs in 33-82 ft, strongest at the full moon. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
 - May-Nov. KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Still missing:** NE all year; ECF all year; SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
+- all year. NE, ECF: Rare on reefs off northeast and east-central Florida. That survey's main group is off southern North Carolina and northern South Carolina. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
 
 ### Spawning
 
@@ -40,7 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Food
 
 - Crabs, worms, snails and brittle stars. (Darcy 1983 C; Our 2016 A)
-- Crabs and worms, then sea urchins and snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Crabs and worms, then sea urchins and snails (Caribbean study). ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 
 ### Stays put or follows
 
@@ -56,7 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
@@ -68,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Around dusk and dawn some leave the reef: 3 of 5 tagged off Key Largo went about 425 to 1,840 ft, mostly to feed at night. ([Tulevech 1994](https://consensus.app/papers/details/w:87a6a10c-bd8d-4a6c-8216-75d8b37e8868/) A)
 
 ### Bigger fish
 
@@ -84,7 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 
@@ -163,21 +165,21 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| common | common | common | common | common | common | occasional |
+| occasional | occasional | common | common | common | common | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.4 |
-| ECF | 0.6 | 0.6 | 0.7 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 | 0.6 |
-| SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
+| NE | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SE | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.9 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.6 | 0.9 | 0.9 |
-| SW | 0.6 | 0.6 | 0.7 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 |
+| SW | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
+NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 
@@ -188,7 +190,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 25-120 ft of water.
 - **structure:** Holds tight to ledges, live bottom, rock and patch reefs by day; spots near mapped structure score higher.
-- **season:** Present statewide. Year-round in SE Florida and the Keys; strongest in spring and summer in the north, with fish moving to deeper bottom in winter.
+- **season:** Year-round in SE Florida, the Keys and off southwest Florida, spring and summer farther up the Gulf side. Uncommon from the Georgia line to Fort Pierce: few reef boats there catch one.
 
 **Forage:**
 - all year: crabs, shrimp, worms, small molluscs, sea urchins and brittle stars
@@ -212,6 +214,8 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.47 -> 0.52. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.47 -> 0.43 (worse).
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.5, Jun 0.5, Jul 0.6, Aug 0.55, Sep 0.45, Oct 0.55. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE and ECF now "Uncommon here": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting.
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9; SW months: Jan 0.6 to 0.8, Feb 0.6 to 0.8, Mar 0.7 to 0.85, Apr 1 to 0.9, May 1 to 0.85, Jun 0.9 to 0.8, Nov 0.7 to 0.8, Dec 0.6 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 
 ## Where the data lives
 

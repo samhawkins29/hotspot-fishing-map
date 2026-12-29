@@ -24,7 +24,7 @@
   text-align: left; cursor: pointer; padding: 0 2px;
 }
 .sp-head > span:first-child { flex: 1; }
-.sp-count { font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
+.sp-count { font-size: .85rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
 .sp-chev { width: 1.2em; text-align: center; color: var(--muted); }
 
 .sp-item { border-radius: 8px; }
@@ -44,7 +44,7 @@
 .sp-opacity.sp-inline-op { padding: 0 6px 6px var(--sp-indent); }
 .sp-item:not(.on) :is(.sp-inline-op, .sp-key) { display: none; }
 .sp-swatches.sp-key { margin: 0; padding: 0 6px 6px var(--sp-indent); }
-.sp-headsub { font-size: .82rem; font-weight: 400; color: var(--muted); }
+.sp-headsub { font-size: .85rem; font-weight: 400; color: var(--muted); }
 .sp-opacity output { width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
 .sp-swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .85rem; margin-top: 4px; }
 .sp-swatch { display: inline-flex; align-items: center; gap: 5px; }
@@ -63,7 +63,7 @@
   min-height: var(--sp-chip); padding: 0 14px; border: var(--border-w) solid var(--border-strong); border-radius: 99px;
   background: transparent; color: inherit; font: inherit; font-size: 1.05rem; cursor: pointer;
 }
-.sp-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.sp-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); font-weight: 700; }
 .sp-empty { color: var(--muted); padding: 6px 2px; }
 
 
@@ -77,7 +77,7 @@
 
 .measure-box {
   position: absolute; z-index: 8; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%);
-  top: calc(var(--top-h) + 8px); width: min(560px, calc(100% - var(--rail-w) - 16px));
+  top: calc(var(--top-h) + 8px); width: min(32em, calc(100% - var(--rail-w) - 16px));
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border); padding: 10px 12px;
 }
@@ -99,7 +99,7 @@ body.any-sheet .measure-box { display: none; }
 .sp-dot.s-off { background: var(--dot-off); }
 /* slow month: hollow ring in the fair color, so it reads apart from fair (filled) and not around (gray) */
 .sp-dot.s-slow { background: transparent; border: 3px solid var(--dot-fair); }
-.sp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: .78rem; opacity: 0.85; padding: 0 0 6px; }
+.sp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: .85rem; opacity: 0.85; padding: 0 0 6px; }
 .sp-legend .sp-dot { width: 12px; height: 12px; flex-basis: 12px; margin: 0 2px 0 6px; }
 .sp-legend-where + .sp-dot { margin-left: 0; }
 .sp-legend-where { width: 100%; font-weight: 600; }
@@ -108,7 +108,7 @@ body.any-sheet .measure-box { display: none; }
 
 /* Sub-items (e.g. the trolling route under Wahoo) and always-visible hints */
 .sp-item.sp-sub { margin-left: 27px; border-left: 3px solid var(--border-strong); padding-left: 10px; }
-.sp-hint { display: block; font-size: .82rem; font-weight: var(--weight-body); color: var(--muted); line-height: 1.25; }
+.sp-hint { display: block; font-size: .85rem; font-weight: var(--weight-body); color: var(--muted); line-height: 1.25; }
 .sp-alert { color: var(--text); font-weight: 600; }
 
 /* one-of picker (base map) */
@@ -140,9 +140,10 @@ body.any-sheet .measure-box { display: none; }
 .db-step { width: var(--touch); height: var(--touch); flex: none; border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font-size: 1.6rem; font-weight: 800; cursor: pointer; }
 
 /* Rain radar and lightning (js/radar.js): how old the picture is, on the map and under the row */
-/* clear of the left rail (0 wide on a phone) */
-.maplibregl-ctrl-bottom-left { left: calc(var(--rail-w) + env(safe-area-inset-left)); }
-.map-chip { padding: 6px 10px; border-radius: var(--radius); background: var(--surface-glass); color: var(--text); font-size: .95rem; font-weight: 600; max-width: min(24em, calc(100vw - var(--rail-w) - 90px)); box-shadow: var(--shadow-1); pointer-events: none; }
+#map-chips { position: absolute; z-index: 3; left: calc(var(--rail-w) + 8px + env(safe-area-inset-left)); top: calc(var(--top-h) + 70px); max-width: min(24em, calc(100% - var(--rail-w) - 20px)); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
+/* never under the red Man overboard button */
+body:has(#mob-quick:not([hidden])) #map-chips { max-width: min(24em, calc(100% - var(--rail-w) - 5rem - 34px)); }
+.map-chip { padding: 6px 10px; border-radius: var(--radius); background: var(--surface-glass); color: var(--text); font-size: .95rem; font-weight: 600; box-shadow: var(--shadow-1); }
 .map-chip[hidden] { display: none; }
 .map-chip.bad { background: var(--danger); color: var(--danger-fg); }
 .rd-box { padding: 4px 12px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }

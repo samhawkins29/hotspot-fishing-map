@@ -1,4 +1,5 @@
 // Highlight a depth range: the range rules, then the layer in a browser. node dev/depthband-check.mjs [--shots dir]  Needs Playwright.
+import { pressMap } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -32,11 +33,13 @@ async function run(name, viewport) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`http://localhost:${server.address().port}/`);
   await page.locator('button:has-text("I agree")').first().click();
+  await page.waitForSelector('.sp-section[data-sid="map"] .sp-head', { state: 'attached', timeout: 40000 });
+  await page.evaluate(() => { document.querySelector('.sp-section[data-sid="map"] .sp-head[aria-expanded="false"]')?.click(); }); // starts folded
   await page.waitForFunction(() => window.hotspot?.getHotspots?.() && document.querySelector('.sp-item[data-id="depthband"]'), null, { timeout: 40000 });
   await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-80.5, 30.2], zoom: 9.3 }));
   const row = page.locator('#layers-panel .sp-item[data-id="depthband"]'), box = row.locator('.db-box'), now = box.locator('.db-now');
   const shown = () => page.evaluate(() => { const m = window.hotspot.map; return !!m.getLayer('depthband') && m.getLayoutProperty('depthband', 'visibility') !== 'none'; });
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   ok(!(await shown()) && !(await box.isVisible()), `${name}: off to start, no controls in the way`);
   await row.locator('input[type=checkbox]').check();
   ok(await shown() && await box.isVisible(), `${name}: on shows the layer and the controls`);
@@ -76,7 +79,7 @@ async function run(name, viewport) {
   ok(b.lit > 5 && b.bad <= 3, `${name}: the map follows (${b.good} right, ${b.bad} wrong)`);
   await box.locator('[data-fish="red_snapper"]').click();
   ok(/Red snapper/i.test(await now.innerText()), `${name}: one tap goes back to the fish`);
-  if (SHOTS) { await page.click('#layers-panel .close-btn'); await page.waitForTimeout(2000); await page.screenshot({ path: `${SHOTS}/${name}-band-map.png` }); await page.click('#btn-layers'); }
+  if (SHOTS) { await page.click('#layers-panel .close-btn'); await page.waitForTimeout(2000); await page.screenshot({ path: `${SHOTS}/${name}-band-map.png` }); await pressMap(page, 'btn-layers'); }
   await page.reload();
   await page.waitForFunction(() => window.hotspot?.map.getLayer('depthband'), null, { timeout: 30000 });
   ok(await shown(), `${name}: still on after a restart`);

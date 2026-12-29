@@ -1,19 +1,19 @@
 // Runs before the page draws (plain script in <head>) so the app opens in the right theme with no flash.
-// js/theme.js owns the switch; this only reads the saved choice. With Auto Night on (the default) and Day
+// js/theme.js owns the switch; this only reads the saved choice. With Auto Night on (off by default) and Day
 // chosen, it opens in Night after sunset (middle of Florida; js/theme.js refines it from the map center).
 (function () {
-  var t = null, auto = true, ovr = null;
+  var t = null, auto = false, ovr = null;
   try {
     t = localStorage.getItem('hotspot.theme.v1');
     if (!t) { // first run after the theme update: old Sun mode users land in Sunlight
       var s = JSON.parse(localStorage.getItem('hotspot.settings.v1') || '{}');
       if (s && s.hc) t = 'sun';
     }
-    auto = localStorage.getItem('hotspot.theme.auto.v1') !== '0';
+    auto = localStorage.getItem('hotspot.theme.auto.v1') === '1';
     ovr = JSON.parse(localStorage.getItem('hotspot.theme.override.v1') || 'null');
   } catch (e) { /* storage blocked */ }
   if (t !== 'day' && t !== 'night' && t !== 'sun') {
-    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+    t = 'day'; // not the phone's own dark mode: that would open the chart in black
   }
   if (auto && t === 'day') {
     // same sun math as js/sun.js (sunElevation), at 28.5 N 82 W

@@ -185,7 +185,7 @@ export function initChecklist({ onOpenFloatPlan } = {}) {
           <button type="button" class="cl-small ck-done-edit" data-act="edit">Done editing</button>
         </div>`
       : `
-        ${floatOpen && onOpenFloatPlan ? '<button type="button" class="wide-btn ck-float" data-act="float">📨 Send your float plan</button>' : ''}
+        ${floatOpen && onOpenFloatPlan ? '<button type="button" class="wide-btn ck-float" data-act="float">Send your float plan</button>' : ''}
         <div class="cl-row">
           <button type="button" class="cl-small" data-act="reset">Start fresh</button>
           <button type="button" class="cl-small" data-act="edit">Edit this list</button>
@@ -244,5 +244,5 @@ export function initChecklist({ onOpenFloatPlan } = {}) {
     sheet.scrollTop = 0;
   }
   function close() { sheet.hidden = true; editing = false; }
-  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; } };
+  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; }, get progress() { state = normalize(state); return progress(items(), state.checked); } };
 }

@@ -17,7 +17,7 @@ One file per fish in [species/](species/INDEX.md). **What is missing, fish by fi
 | | Where it is by month and area | `fish-guide.json` `year`; tips. Lists the areas and months nothing covers |
 | | Spawning | `hotspot-rules.json` `spawning`, if backed |
 | What it's looking for | Food | `food-web.json` `diet`; `fish-guide.json` `wants`; else the `forage` value, if backed |
-| | Stays put or follows | `food-web.json` `follows_food` |
+| | Stays put or follows | `food-web.json` `follows_food`; `fish-guide.json` `follows` |
 | What to look for | Signs to look for | `fish-guide.json` `look` |
 | How to catch it | Rigs and tackle | `tackle.json` rigs and setups; tips |
 | | Bait and lures | `tackle.json` baits and lures; tips |

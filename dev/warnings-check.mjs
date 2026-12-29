@@ -1,5 +1,6 @@
 // Storm warnings: the alert reader, then the layer in a browser: right place, GPS warning, expiry, no signal.
 // node dev/warnings-check.mjs [--shots dir]   Needs Playwright.
+import { pressMap, startGps } from './map-button.mjs';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
@@ -11,7 +12,7 @@ let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
 const MIN = 60000, H = 60 * MIN;
 const box = (w, s, e, n) => [[w, s], [e, s], [e, n], [w, n], [w, s]];
-const ZONES = [{ id: 'AMZ452', name: 'A', rings: [box(-81.4, 30, -80.9, 30.7)] }, { id: 'AMZ472', name: 'B', rings: [box(-80.9, 30, -80.3, 30.7)] }];
+const ZONES = [{ id: 'AMZ452', name: 'A', rings: [box(-81.4, 30, -80.9, 30.7)] }, { id: 'AMZ472', name: 'B', rings: [box(-80.9, 30, -80.3, 30.7)] }, { id: 'GMZ056', name: 'C', offshore: true, rings: [box(-91, 26, -87, 29.3)] }];
 // same shape as api.weather.gov on Dec 24 2026
 function alert(event, now, { ugc = [], ring = null, from = -10 * MIN, to = H, ends, status = 'Actual', messageType = 'Alert' } = {}) {
   const iso = (d) => new Date(now + d).toISOString();
@@ -66,7 +67,7 @@ async function run(name, viewport) {
   await page.waitForFunction(() => window.hotspot.map.queryRenderedFeatures({ layers: ['warnings-fill'] }).length >= 2);
   const hit = await page.evaluate(() => { const m = window.hotspot.map, at = (p) => m.queryRenderedFeatures(m.project(p), { layers: ['warnings-fill'] }).map((f) => f.properties.event).join(); return [at([-81, 30.4]), at([-81.3, 30.1]), at([-80.6, 30.3])]; });
   ok(/Special Marine/.test(hit[0]) && hit[1] === 'Gale Warning' && hit[2] === '', `${name}: drawn in the right places`);
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   ok(/^1 storm warning now, 1 wind warning\. Checked/.test(await says.innerText()), `${name}: the row counts them (${await says.innerText()})`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-warn-row.png` });
   await page.click('#layers-panel .close-btn');
@@ -78,12 +79,18 @@ async function run(name, viewport) {
   ok(await card.count() === 3 && /Special Marine Warning until/.test(await card.first().innerText()) && /<b>Special/.test(await card.first().locator('.wx-text').textContent()), `${name}: a tap lists all three, and their text is shown as text`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-warn-tap.png` });
   await page.click('#info-sheet .close-btn');
+  const far = await page.evaluate(() => [window.hotspot.warnings.tapHTML(-88, 28.6), window.hotspot.warnings.tapHTML(-81, 30.42)].map((h) => /Past 60 nm/.test(h)));
+  ok(far[0] && !far[1], `${name}: past 60 nm a tap says wind warnings may not reach the map`);
   // GPS on, inside the storm warning
-  await page.click('#gps-readout');
+  await startGps(page);
   await page.clock.fastForward(16000);
   await chip.waitFor({ state: 'visible' });
   ok(/^⚠ Special Marine Warning where you are, until/.test(await chip.innerText()), `${name}: GPS inside the warning says so on the map (${await chip.innerText()})`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-warn-gps.png` });
+  ok(await page.evaluate(() => {
+    const r = (id) => document.getElementById(id).getBoundingClientRect(), a = r('map-chips'), hits = (b) => b.width && b.left < a.right && b.right > a.left && b.top < a.bottom && b.bottom > a.top;
+    return a.height > 0 && !['mob-quick', 'btn-from', 'gps-readout'].some((id) => hits(r(id)));
+  }), `${name}: the banner is clear of Man overboard, Leaving from and the position box`);
   // no signal: it still ends on time, and silence isn't safety
   up = false;
   await page.clock.fastForward(40 * MIN);
@@ -92,7 +99,7 @@ async function run(name, viewport) {
   await page.clock.fastForward(15 * MIN);
   await page.waitForFunction(() => /not checked/.test(document.querySelector('.warn-chip').textContent));
   ok(!(await page.evaluate(() => window.hotspot.map.querySourceFeatures('warnings').some((f) => f.properties.level === 2))), `${name}: it goes when it ends, and the map says warnings aren't being checked (${await chip.innerText()})`);
-  await page.click('#btn-layers');
+  await pressMap(page, 'btn-layers');
   ok(/Not checked since .* There may be new warnings/.test(await says.innerText()), `${name}: the row never says "none" without a fresh check`);
   await page.locator('#layers-panel .sp-item[data-id="warnings"] input[type=checkbox]').uncheck();
   const n = urls.length; await page.clock.fastForward(12 * MIN);

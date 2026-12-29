@@ -10,11 +10,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lives near floating things and sargassum mats. Flyingfish are about a quarter of what grown ones eat. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/) B)
+- Not a home-reef fish. Look for floating weed: about half of stomachs held some, with small animals that live in it. ([Manooch](https://repository.library.noaa.gov/view/noaa/5537/noaa_5537_DS1.pdf) B; [Rudershausen 2010](https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf) A)
 - The app: Not tied to the bottom; floating weed and debris hold them, and the map can't see those yet. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 
 ### Depth
 
 - Tip, Sep. KEYS: Late summer: blackfin 400+ ft on small squid; mahi in a few hundred feet. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Tip, May-Aug. KEYS: Off Marathon, start looking at the 650 ft drop, about 13-15 miles out. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - **Still missing:** a source for the depth value the score uses.
 
 ### Water temperature
@@ -48,7 +50,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
-- Tip, Jul. ECF: Big-snapper spots also produce cobia and mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
+- Tip, SE, KEYS: Debris that hangs deep beats a flat pallet. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) B)
+- Tip, Jun. PAN: June mahi: big grass patches and 500 ft or deeper; chum and pitch bait. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C)
+- Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Mar-May. NE: Spring trolling for mahi, tuna, wahoo and billfish March to May. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
@@ -64,11 +68,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Flyingfish first, then small fish and crabs that live around floating weed. Also small jacks, sardines and needlefish. ([Suca](https://core.ac.uk/download/222887393.pdf) A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A; Poland 2014 B; [Manooch](https://repository.library.noaa.gov/view/noaa/5537/noaa_5537_DS1.pdf) B; [Rudershausen 2010](https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf) A)
 - Floating weed. Most fish anglers caught in one East Coast study (73%) came with Sargassum. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Travels, and roams around the western Atlantic. Much of what it eats is small life that lives around floating weed. Whether bait alone moves it has not been tested. ([Merten 2014](https://consensus.app/papers/details/w:cb9e0275-c0ac-48ab-9937-8ade64808a7f/) B)
+- NE, ECF, SE, KEYS: Keeps moving: fish tagged off Florida and caught again up toward the Carolinas had averaged about 28 miles a day. ([Merten 2013](https://consensus.app/papers/details/w:45cca2c3-e688-47b7-8114-69967ad9123b/) A)
+- ECF, SE, KEYS: Only about 3 or 4 in 100 fish tagged off Florida were caught again to the south, and most of those moves were in fall. ([Merten 2013](https://consensus.app/papers/details/w:45cca2c3-e688-47b7-8114-69967ad9123b/) A)
 
 ## What to look for
 
@@ -77,13 +84,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
 - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- SE, KEYS: One or two frigatebirds flying low mean better fish than a flock of small birds, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- Jun. PAN: Big grass patches, and 500 ft or more, a Destin captain says. Work the open sides and corners. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Rigged ballyhoo (trolling), Small trolling lures and feathers, Live bait flat line, Chunk bait. Rods: 30-50 lb trolling, Medium-heavy spinning. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
-- Tip, SE: Dolphin lures at 5-8 mph on 50-80 lb leader, long-shank 8/0. ([George Poveromo](https://georgepoveromo.com/content.php?pid=146) C)
+- Tip, SE: Dolphin lures at 5-8 mph on 50-80 lb leader, long-shank 8/0. ([George Poveromo](https://georgepoveromo.com/content.php?pid=146) B)
+- Tip, SE, KEYS: Small 4-6 in chugger on 4-5 ft of 150 lb leader, 9/0 hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 
 ### Bait and lures
 
@@ -95,20 +105,34 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - Sep-Oct. ECF: Small lures with small ballyhoo along weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) B)
+- Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) A)
 - KEYS: Troll to find them by birds and weeds, then throw live pinfish or pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
 - NE: Slowing to about 8 knots, with ballyhoo under skirts on fluorocarbon, caught 25 lb fish. ([Mark Lacovara](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
-- If it's slow: If a weed patch has no small bait under it, move on to the next one. ([Florida](https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074) C)
+- SE, KEYS: Four rods ready to pitch: a few chunks to hold the school, then a whole squid, one rod at a time. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- Jun-Jul. PAN: Too much grass to troll? Run to the big patches and pitch live bait on every side. Give it time to draw them out. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C)
+- Oct. PAN: Picky fish: 6 ft of 20 lb fluorocarbon, a small circle hook and a lively sardine. Toss a few live baits to hold the school. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-2-8-2026/) C)
+- If it's slow: If a weed patch has no small bait under it, move on to the next one. ([Florida Sportsman](https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074) C)
+- If it's slow: SE, KEYS: No bite trolling past good debris? Stop, throw chunks and give it 15 to 20 minutes. The fish may be deep under it. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
+- If it's slow: SE, KEYS: They look but won't eat? Drop the leader from 40 lb to 30, then 20. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- If it's slow: PAN: Following but not eating? Go to 20 lb fluorocarbon and a small circle hook with a lively bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-2-8-2026/) C)
+- Tip, Jun. PAN: June mahi: fish every side of the grass patch and give the bait time. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C)
+- Tip, Jun. PAN: June mahi on grass: work the open sides and corners first. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/) C)
+- Tip, SE, KEYS: No bite trolling past debris? Stop and chunk 15-20 minutes. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - Tip, ECF: Troll along a weed line for mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=0eZoBaqtCXc) C)
+- Tip, May. SE: Mid-May big dolphin: troll, then pitch a fresh squid. ([Jay Pottlitzer, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) C)
+- Tip, SE, KEYS: Keep a diamond jig or bucktail on a little wire ready. Drop it to about 300 feet under floating debris and rip it back; wahoo often hang below the dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - **Source not rated yet:** Weedlines, floating debris and birds: most catches come near Sargassum. Leave a hooked fish in the water: the school stays with it, then pitch baits. 20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
 
 ### Best light, tide and moon
 
 - Mostly daytime: it hunts by sight. It may also feed at night under a bright moon. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/) B)
+- Near the surface mostly by day; longer, deeper dives come at night. Six tagged bulls spent two thirds of all their time in the top 33 ft. ([Merten 2014](https://consensus.app/papers/details/w:34dcbe13-e6ac-496a-bf7a-47d46a35d0e2/) A)
 
 ### Bigger fish
 
 - SE, KEYS: Big lures, such as a bonito imitation, pick out bigger fish. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
+- SE, KEYS: Leave the schoolies. A captain looks for a few low frigatebirds and pulls just two rods with whole big squid or ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- The bigger ones, over about 32 inches, were caught more often away from the weed mats than on them, along the East Coast. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 
 ### Letting it go
 
@@ -217,7 +241,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.5 | 1 | 1 | 1 | 0.6 | 0.6 | 0.5 | 0.8 | 0.5 | 0.5 |
 | SE | 0.5 | 0.5 | 0.7 | 1 | 1 | 1 | 0.8 | 0.8 | 0.9 | 1 | 0.7 | 0.5 |
 | KEYS | 0.3 | 0.3 | 0.6 | 0.8 | 1 | 1 | 1 | 0.8 | 0.7 | 0.5 | 0.3 | 0.3 |
-| SW | 0.1 | 0.1 | 0.1 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.1 | 0.1 | 0.1 |
+| SW | 0.1 | 0.1 | 0.1 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.2 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.5 | 0.3 | 0.2 | 0.2 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 |
 
@@ -263,6 +287,8 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Oct; shown 1
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.25, 'chl': 0.2, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'slope': 0.1, 'struct': 0.0}; depth {'min': 60, 'opt_min': 150, 'opt_max': 20000, 'max': 25000} -> {'min': 60, 'opt_min': 150, 'opt_max': 1500, 'max': 6000, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.45, Feb 0.5, Sep 0.9, Oct 1, Nov 0.7, Dec 0.5; ECF Jan 0.45, Feb 0.5, Jul 0.6, Aug 0.6, Oct 0.8, Nov 0.5, Dec 0.5; KEYS Apr 0.8, Sep 0.7, Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

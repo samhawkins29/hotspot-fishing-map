@@ -10,15 +10,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It stays mostly in the top 330 ft of open water and gathers under drifting things such as driftwood. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
+- PAN: Deep oil rigs hold them. Off the Mississippi delta tagged fish stayed longer at rigs in deeper water and hopped between rigs. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
+- SW, BIGBEND, PAN: In the northwest Gulf, 6,000 longline sets showed no more yellowfin near surface temperature breaks than elsewhere. ([Power 1991](https://consensus.app/papers/details/w:bc5b9035-6a74-4c64-9534-c39b555b3f3e/) A)
+- NE: North of about Jacksonville, U.S. longline catches were highest in cool-core eddies, not warm ones. ([Hsu 2015](https://consensus.app/papers/details/w:940615d5-5e7e-462a-b4e4-7e672a3f3c59/) A)
+- Not a home-reef fish. Tagged Gulf fish gathered at deepwater oil platforms and moved between them. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
 
 ### Depth
 
-- The app: best in 600-6000 ft, found in 300-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+- The app: best in 600-6000 ft, found in 300-25000 ft; ECF best in 2000-6000 ft, found in 1000-25000 ft; PAN best in 2000-9000 ft, found in 1000-25000 ft; SW best in 2500-11000 ft, found in 1500-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A; [Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 ### Water temperature
 
-- In the Gulf, longline boats had them on 70 to 79% of sets when and where the surface averaged above 80°F, 57 to 64% at 72-80°F and 32% below that. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Still missing:** a source for the surface temperature value the score uses.
+- **Gap:** no source graded C or better yet.
 
 ### Breaks, color and drop-offs
 
@@ -29,9 +32,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Sep-Oct. ECF: Longline boats far offshore had them on 57 to 65% of sets in these months, 27 to 49% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- Jul-Sep. PAN: Longline boats far out in the Gulf had them on 76 to 84% of sets in these months, 23 to 63% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Aug-Nov. SW: Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year; PAN Oct-Jun.
+- all year. PAN: Here all year past 2,000 ft. Longline boats had one on 9 of 10 sets there in January and February, and on 1 or 2 of 10 inside 1,500 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Nov. PAN: Some years they also come within sight of the beach. In November 2026 a boat near Pensacola got one of about 117 lb in under 50 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year; SW Dec-Jul.
 
 ### Spawning
 
@@ -41,36 +45,46 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- It changes with the season. In the Gulf: squid in spring, young jacks and small tunas in summer, mullet and jacks in fall, small mahi, flyingfish and tiny drifting animals in winter. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A; Poland 2014 B; [Rudershausen 2010](https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf) A)
 - Whatever is there: flyingfish, sardines, anchovies, small tunas, squid and crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
+- PAN: In the northern Gulf: squid and flyingfish in spring, young jacks such as blue runner in summer, and mullet in fall for the bigger ones. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Travels between rigs and other stopping points, and eats whatever is common that season. Whether bait alone moves it has not been tested. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A)
+- SW, BIGBEND, PAN: Many stay in one part of the Gulf for weeks: most tagged fish moved under about 60 miles, though three went about 255 to 700. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 
 ## What to look for
 
 ### Signs to look for
 
+- SW: The Steps, about 120 miles southwest of Tampa Bay, where the bottom falls from 850 ft to more than 10,000 in 8 miles. ([Marlin](https://www.marlinmag.com/?p=41628) C)
 - Deep water off the shelf. In the Gulf they are widely spread and hard to predict from the surface. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
 - Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
+- PAN: The deep rigs: Petronius, Marlin, Ram Powell and Horn Mountain are the closest. They are 70 to 95 nautical miles from Pensacola Pass, farther from Destin. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A; [NOAA](https://encdirect.noaa.gov/) A)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig. Rods: 30-50 lb trolling, Big game trolling (50-130 lb), Heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- Rigs: Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig. Rods: 30-50 lb trolling, Big game trolling (50-130 lb), Heavy spinning. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### Bait and lures
 
-- Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- Tip, Nov-Dec. PAN: Late fall yellowfin at the rigs: live hardtail, poppers and soft plastics. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 
 ### How to fish it
 
-- Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+- PAN: Mark them first. At 180 ft or higher, throw live bait to bring them up, a captain says. At 250 to 300 ft they hardly move. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Nov-Feb. PAN: A live hardtail, a topwater popper or a soft plastic at the rigs. A Destin captain got four of 60 to 100 lb this way in late November. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- If it's slow: PAN: Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/?p=57030) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### Best light, tide and moon
 
 - Daylight. It hunts by sight near the surface. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
+- PAN: The last hour before dark: a captain went back then and the bite was on. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 
 ### Bigger fish
 
@@ -115,7 +129,10 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Where and when in Florida
 - PAN: the app gives a spring bump (Mar-May 0.6); the Gulf model data are from Mar-Jun [teo_block2010]. No Florida monthly data.
-- All other regions: flat low weights (0.2-0.35), estimates.
+- ECF (Ponce Inlet to Fort Pierce), 2026-12-25: shown as "Uncommon here" past 1,000 ft. In NOAA's longline logbooks 1992-2005 a yellowfin was on about half the sets past 2,000 ft and 1 in 6 inside 1,000 ft [noaa_longline_log]. The score picks the right water, not the best spot in it. No month shape: June to October looked better in some years, not enough to rank.
+- Day boats rarely get there: 8 of 9,750 offshore trips NOAA interviewed in ECF (2015-2025) caught one, and 6 of the 20 that were after them [mrip].
+- NE: tried the same way and left blank. On held-back sets the score was no better than a coin flip (0.47, 133 sets), and the 1,000 ft line is 66 nm from Mayport.
+- All other regions: flat low weights (0.2-0.5), estimates.
 
 ### Spawning
 - Not covered by any source read this round.
@@ -150,7 +167,12 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Offshore blue water (zones: offshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 300 / 600-6000 / 25000; confidence low |
+| Depth in ECF | 1000 / 2000-6000 / 25000 |
+| Depth in PAN | 1000 / 2000-9000 / 25000 |
+| Depth in SW | 1500 / 2500-11000 / 25000 |
 | Water temp °F (min / best / max) | 68 / 75.2-84.2 / 87.8; cold kill -; confidence low |
+| Water temp in PAN °F | 63 / 68-84.2 / 87.8 |
+| Deep oil and gas rigs | up to +10% within 3 nm (PAN) |
 | Weights | sst 0.25, front 0.3, chl 0.1, depth 0.25, slope 0.1 |
 | Temperature breaks | weight 0.3, warm side, floor 0.35 |
 | Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.5 |
@@ -164,23 +186,23 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| occasional | occasional | occasional | occasional | hidden (rare) | hidden (rare) | occasional |
+| occasional | occasional | occasional | occasional | occasional | hidden (rare) | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
-| PAN | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 |
+| PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 
-NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
+NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak none; shown 12/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0, front 0.95, chlorophyll 0, slope 0.9.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0, front 0.95, chlorophyll 0, slope 0.9.
 
 ### What the card says (why)
 
@@ -205,7 +227,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 
 **Rules note:** Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.
 
-**Rules-file sources:** [hoolihan2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf); [utmsi_yellowfin2024](https://utmsi.utexas.edu/following-the-flow-study-identifies-the-best-habitat-for-yellowfin-tuna/); [aoml2016](https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419)
+**Rules-file sources:** [noaa_longline_log](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40); [hoolihan2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf); [utmsi_yellowfin2024](https://utmsi.utexas.edu/following-the-flow-study-identifies-the-best-habitat-for-yellowfin-tuna/); [aoml2016](https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419)
 
 ## Changes made to this fish
 
@@ -213,6 +235,10 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 - 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Panhandle Dec-Feb season 0.6 -> 0.3. Why: it painted ~27k cells of deep Gulf; December reports show only sporadic FAD fish.
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.25, 'front': 0.3, 'chl': 0.1, 'depth': 0.25, 'slope': 0.1, 'struct': 0}; depth {'min': 600, 'opt_min': 1000, 'opt_max': 20000, 'max': 25000} -> {'min': 300, 'opt_min': 600, 'opt_max': 6000, 'max': 25000}; slope set; front floor 0.35
+- 2026-12-25 [#136](https://github.com/samhawkins29/hotspot-fishing-map/pull/136) **(PR open, not live yet)**: ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW now shown as Uncommon here, Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Apr 0.3 -> 0.4, May 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.5, Sep 0.3 -> 0.5, Oct 0.3 -> 0.5, Nov 0.3 -> 0.5, Dec 0.3 -> 0.5, depth 1500-25000 ft, best 2500-11000. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: season 0.3-0.6 -> 0.65 in every month, depth best from 2,000 ft (from 1,000), surface water best from 68°F, up to +10% beside deep rigs, and the area now reaches west to the rigs (more_boxes). Why: longline sets 1999-2005, held back: a yellowfin on 74% of sets in colored water in December to February against 7% in blank water. Turns back the December 18 cut (0.6 -> 0.3), which was made because the color covered so much deep Gulf.
 
 ## Where the data lives
 

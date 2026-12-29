@@ -8,6 +8,7 @@ import { sunElevation } from './sun.js';
 import { floridaZone, dayBounds } from './solunar.js';
 import { pickZone, datePeriods, parsePeriod, periodLine, alertsFor, goCall, outlookDays, outlookLine } from './forecast.js';
 import { check, usableNm } from './boat.js';
+import { distanceNM } from './geo.js';
 
 const MIN = 60e3, STEP = 15;
 const inList = (list, v) => !list || list.includes(v);
@@ -47,7 +48,8 @@ export function hoursFor(bite, id, region, month, sun) {
 }
 /** What to do when it's slow. own = lines about this fish here; else the ones for this kind of fishing; else none (a gap). */
 export function slowLines(bite, id, region, month, method = null) {
-  const here = (l) => (l || []).filter((e) => inList(e.regions, region) && inList(e.months, month));
+  const areas = String(region).split('+'); // 'KEYS+MIAMI': the map's region and a smaller area in it (guideRegion in fishguide.js)
+  const here = (l) => (l || []).filter((e) => areas.some((r) => inList(e.regions, r)) && inList(e.months, month));
   const own = here(bite?.slow?.[id]);
   return own.length ? { own: true, lines: own } : { own: false, lines: here(bite?.general?.[method]) };
 }
@@ -129,6 +131,29 @@ export function planDay(d) {
   return { ...best, why };
 }
 
+export const MIN_STOP = 60; // minutes: a stop we pick for you gets at least an hour (our choice, no source gives one)
+/**
+ * Which of these stops make one trip: up to three, the best fish first. d.stops is in that order, with no times set.
+ * Every stop gets MIN_STOP or more, and there is at least as much fishing as running. When even the first fish alone is
+ * mostly running (wahoo on the ledge), a stop may still join if it is on the way: no more than CLOSE_MIN of extra running.
+ * -> indexes into d.stops. keepFirst: the first fish is what the trip is for, so it always stays.
+ */
+export function fitStops(d, { keepFirst = false, most = 3 } = {}) {
+  const day = { ...d, cruiseKn: d.cruiseKn || NO_CLOCK_KN, order: null }, all = d.stops.map((_, k) => k);
+  const lay = (set) => { const p = planDay({ ...day, stops: set.map((k) => d.stops[k]), dist: (a, b) => d.dist(a < 0 ? -1 : set[a], b < 0 ? -1 : set[b]) }); return { run: p.runMin, fish: p.rows.reduce((a, r) => a + r.mins, 0), least: Math.min(...p.rows.map((r) => r.mins)) }; };
+  const alone = all.map((k) => lay([k]));
+  const base = keepFirst ? 0 : all.reduce((a, k) => (alone[k].fish - alone[k].run > alone[a].fish - alone[a].run ? k : a), 0);
+  const sets = (n, from = 0) => (n ? all.slice(from).flatMap((k) => sets(n - 1, k + 1).map((s) => [k, ...s])) : [[]]);
+  for (let n = Math.min(most, all.length); n > 0; n--) {
+    for (const set of sets(n)) {
+      if (keepFirst && set[0] !== 0) continue;
+      const p = lay(set);
+      if (p.least >= MIN_STOP && (p.fish >= p.run || (set.includes(base) && p.run <= alone[base].run + CLOSE_MIN))) return set;
+    }
+  }
+  return [base];
+}
+
 /** Which one stop to drop when the day is past the boat's range: [{ k, savesNm, fits }], the ones that fit first. */
 export function cuts(d, plan, extra = {}, boat = undefined) {
   if (plan.order.length < 2) return [];
@@ -142,13 +167,13 @@ export function cuts(d, plan, extra = {}, boat = undefined) {
 export { check as checkRange, usableNm };
 
 // ---- weather for the day ----
-const LEVEL = { go: 0, think: 1, stay: 2 };
+const callFor = (args) => ({ args, call: goCall(args) }); // dayCall() joins the args of every stop
 /**
  * The marine forecast for one spot on one date.
  * -> { from: 'nws' | 'model' | null, zone, lines, call | null, issued, ageH }. No call past the days NWS forecasts.
  */
 export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy = null, now = Date.now() }) {
-  const zone = pickZone(forecast, lat, lon)?.zone;
+  const hit = pickZone(forecast, lat, lon), zone = hit?.zone;
   if (!zone) return { from: null, zone: null, lines: [], call: null };
   const issued = zone.updated || forecast.generated || null, ageH = issued ? (now - Date.parse(issued)) / 36e5 : 0;
   const { start, end } = dayBounds(Date.parse(`${date}T12:00:00Z`), floridaZone(lat, lon));
@@ -160,17 +185,40 @@ export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy =
   const alerts = alertsFor(forecast, zone.id, Math.max(now, start)).filter((a) => a.ends || today);
   if (day.length) {
     return { from: 'nws', zone, issued, ageH, alerts, lines: day.map((p) => ({ name: p.name, text: periodLine(parsePeriod(p.text)) })),
-      call: goCall({ periods: day, n: day.length, alerts, buoy: today ? buoy : null, user, ageH, alertsKnown: forecast.alerts != null }) };
+      ...callFor({ periods: day, n: day.length, alerts, buoy: today ? buoy : null, user, ageH, alertsKnown: forecast.alerts != null, awayNm: hit.nm }) };
   }
   const x = outlookDays(outlook, zone.id, all.at(-1)?.date, now).find((q) => q.d === date);
   return x ? { from: 'model', zone, issued: outlook.cycle || null, alerts, lines: [{ name: '', text: outlookLine(x) }], call: null } : { from: null, zone, lines: [], call: null, alerts };
 }
 
-/** One call for the whole day: the worst of the inlet and every spot. A spot with no forecast can't be a "Go". */
+/**
+ * Points about every mile on the way from stop to stop and home again, for the forecast areas a run crosses without stopping in:
+ * Destin to the deep rigs passes two of them. Straight lines, so a run around land can count an area it doesn't enter. wet(p) = false leaves a point out (land).
+ */
+export function onTheWay(stops, wet = () => true) {
+  const out = [];
+  stops.forEach((a, i) => {
+    const b = stops[(i + 1) % stops.length], n = Math.floor(distanceNM(a, b));
+    for (let k = 1; k <= n; k++) {
+      const f = k / (n + 1), p = { lat: a.lat + (b.lat - a.lat) * f, lon: a.lon + (b.lon - a.lon) * f };
+      if (wet(p)) out.push(p);
+    }
+  });
+  return out;
+}
+
+/**
+ * One call for the whole day, from the inlet's and every spot's forecast together, so it gives the highest seas and
+ * wind of the day and not just the first stop's. A spot with no forecast can't be a "Go".
+ */
 export function dayCall(list) {
   const called = list.filter((w) => w.call?.level);
   if (!called.length) return null;
-  const worst = called.reduce((a, b) => (LEVEL[b.call.level] > LEVEL[a.call.level] ? b : a));
-  if (called.length < list.length && worst.call.level === 'go') return { level: 'think', label: 'Think twice', reason: 'There is no forecast for part of this day. Check it before you go.' };
-  return worst.call;
+  const all = called.map((w) => w.args), max = (k) => Math.max(...all.map((a) => a.buoy?.[k] ?? -Infinity));
+  const buoy = all.some((a) => a.buoy) ? Object.fromEntries(['windKt', 'gustKt', 'seasFt'].map((k) => [k, Number.isFinite(max(k)) ? max(k) : null])) : null;
+  const periods = all.flatMap((a) => a.periods);
+  const day = goCall({ periods, n: periods.length, alerts: all.flatMap((a) => a.alerts), buoy, user: all[0].user,
+    ageH: Math.max(...all.map((a) => a.ageH)), alertsKnown: all.every((a) => a.alertsKnown), awayNm: Math.max(...all.map((a) => a.awayNm || 0)) });
+  if (called.length < list.length && day.level === 'go') return { level: 'think', label: 'Think twice', reason: 'There is no forecast for part of this day. Check it before you go.' };
+  return day;
 }

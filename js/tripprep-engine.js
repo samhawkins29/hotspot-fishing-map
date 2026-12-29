@@ -4,6 +4,8 @@
 //
 // Size, bag and season limits never come from here; js/tripprep.js adds the daily FWC/NOAA block.
 
+import { SEASON_GATE, SEASON_HOT, SEASON_SLOW_BELOW } from './hotspot-engine.js';
+
 export const MAX_FISH = 4;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const GULF = new Set(['SW', 'BIGBEND', 'PAN']);
@@ -33,10 +35,15 @@ export function seasonOf(rulesSp, region, month) {
   return Array.isArray(arr) ? arr[month - 1] || 0 : 0;
 }
 
-export function seasonWord(v) {
-  if (v >= 0.75) return { key: 'peak', text: 'Peak time: the fish are around' };
-  if (v >= 0.4) return { key: 'fair', text: 'Fair: some fish around' };
-  return { key: 'off', text: 'Slow month: few fish around' };
+/** Season dot: the same four steps as the map's fish list (js/panel.js, js/hotspot-engine.js). */
+export const seasonKey = (v) => (v >= SEASON_HOT ? 'peak' : v >= SEASON_SLOW_BELOW ? 'fair' : v >= SEASON_GATE ? 'slow' : 'off');
+const SEASON_TEXT = { peak: 'Hot month: the fish are around', fair: 'Fair month: some fish around', slow: 'Slow month: few fish around', off: 'Not around now' };
+
+/** Season words for a fish this month, matching the map. best = its best month in the region, rare = hardly ever caught there. */
+export function seasonWord(v, best = 1, rare = false) {
+  if (rare) return { key: 'off', text: 'Rarely caught here' };
+  const key = seasonKey(v);
+  return { key, text: key !== 'off' && best < SEASON_SLOW_BELOW ? 'Uncommon here' : SEASON_TEXT[key] };
 }
 
 /** Best months in a region, like "Nov–Mar", or ''. */
@@ -78,6 +85,9 @@ export function kindOfGroup(group) {
 const cleanNote = (t) => String(t || '').replace(/\s*\((?:source\s+)?[a-z0-9]+_[a-z0-9_]+[^)]*\)/gi, '').replace(/\s+\./g, '.').trim();
 const inMonths = (months, m) => !Array.isArray(months) || !months.length || months.includes(m);
 
+// Someone who won a tournament on this fish goes ahead of the rest (Samuel, Dec 24); wins are checked in published results.
+const wonOn = (e, id) => (e.wins || []).filter((w) => w.species === id).sort((a, b) => b.year - a.year)[0] || null;
+
 // Captain tips (data/expert-tips.json, optional): rules in docs/EXPERT-TIPS.md. Hide tips under review as
 // conflicts or retired and experts whose owner review is pending. Zero trust (Samuel, Dec 20): when grades
 // (data/tip-grades.json) are loaded, only tips graded use (C or better) are shown. Tips never change limits or scores.
@@ -94,11 +104,11 @@ export function tipsFor(tips, id, region, month, max = 4, grades = tips?.grades)
     .filter((t) => { const e = experts.get(t.expert_id); return e && e.owner_review_status !== 'pending'; })
     .filter((t) => !t.regions?.length || t.regions.includes(region))
     .filter((t) => !t.months?.length || t.months.includes(month))
-    .map((t) => ({ t, rank: (t.regions?.includes(region) ? 0 : 10) + (TIP_ORDER[t.category] ?? 11) + (t.review?.status === 'agrees' ? -0.5 : 0) - (graded ? graded[t.id].score / 1000 : 0) }))
+    .map((t) => ({ t, rank: (t.regions?.includes(region) ? 0 : 10) + (TIP_ORDER[t.category] ?? 11) + (t.review?.status === 'agrees' ? -0.5 : 0) - (wonOn(experts.get(t.expert_id), id) ? 1 : 0) - (graded ? graded[t.id].score / 1000 : 0) }))
     .sort((a, b) => a.rank - b.rank)
     .slice(0, max)
     .map(({ t }) => ({
-      who: experts.get(t.expert_id).name, summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
+      who: experts.get(t.expert_id).name, won: wonOn(experts.get(t.expert_id), id), summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
       category: t.category, source: (t.source_ids || []).map((x) => sources.get(x)).find((x) => x?.url) || null,
       grade: graded ? graded[t.id].grade : null, label: graded ? graded[t.id].label : null,
     }));
@@ -253,16 +263,17 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
   const group = rs.group;
   const release = uniq([...(isShark ? kb.release.shark : kb.release[group] || [])]);
   let gearRule = '';
-  if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[coastOf(region)];
+  if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[region === 'KEYS' ? 'keys' : coastOf(region)]; // the Keys have both coasts' rules
   if (isShark) gearRule = kb.gear_rules.shark;
-  const sst = rs.sst_f && rs.uses_sst_for_scoring !== false ? { min: rs.sst_f.opt_min, max: rs.sst_f.opt_max } : null;
+  const temp = rs.offshore_sst_f_by_region?.[region] || rs.sst_f;
+  const sst = temp && rs.uses_sst_for_scoring !== false ? { min: temp.opt_min, max: temp.opt_max } : null;
   // same order as the hot spot engine: this month's depth band, then this region's, then the general one
   const band = rs.seasonal_depth?.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(region)))
     || rs.depth_ft_by_region?.[region] || rs.depth_ft;
   const depth = band ? { min: band.opt_min ?? band.min, max: band.opt_max ?? band.max } : null;
   return {
     id, name: rs.common_name, group, kind: kindOfGroup(group),
-    season, seasonWord: seasonWord(season), best: bestMonths(rs, region),
+    season, seasonWord: seasonWord(season, Math.max(0, ...(rs.season?.[region] || [])), !!rules.regional_species?.regions?.[region]?.rare?.includes(id)), best: bestMonths(rs, region),
     sst, depth,
     forage: uniq((rs.forage || []).filter((f) => inMonths(f.months, month)).flatMap((f) => f.items || [])).slice(0, 4),
     focus: uniq([...t.focus, ...techniques]).slice(0, 5),

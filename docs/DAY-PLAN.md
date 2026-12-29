@@ -1,22 +1,33 @@
-# Day planner (Plan > Trip prep, steps 1 to 4)
+# Day planner (Plan > Plan my trip, steps 1 and 2)
 
 Why: Samuel (Dec 24, 2026) asked for "a timetable": wahoo first, then work back toward the dock for snapper, grouper, beeliners,
 triggerfish or cobia, what to do when it's slow, a range check, and all of it sent with the float plan.
 
 | Step | What you do |
 |---|---|
-| 1 Fish | Day, inlet you leave from, ramp (optional), up to 4 fish or **Pick good fish for me**. Saved days are here |
-| 2 Spots | One spot per fish with why it was picked, other good spots, **Pick on the map**, or a trolling line |
-| 3 My day | Forecast and call for that date, times, order, best hours, "If it's slow", miles against the boat's range, then float plan, checklist, save, clear |
-| 4 Gear | The tackle rundown ([TRIP-PREP.md](TRIP-PREP.md)) |
+| 1 Fish | Day, inlet, how far you'll run, kind of trip. The fish are picked for you; tap to swap, up to 4. Folded: boat speed, range and ramp; saved days |
+| 2 My day | Forecast and call for that date, times, and one card per stop. **See more** on a stop: how to catch it, why this spot, "If it's slow", other good spots, **Pick on the map**, a trolling line, more or less time |
+| 3 Get ready | Float plan, checklist, maps, pack list, gear per fish ([TRIP-PREP.md](TRIP-PREP.md)) |
 
-Code: `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (steps 2 and 3), `js/tripprep.js` (steps 1 and 4, saved days), `js/boat.js` (cruising
+Code: `js/box-limits.js` and `js/yourbox.js` (Your box), `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (step 2), `js/tripprep.js` (steps 1 and 3, saved days), `js/boat.js` (cruising
 speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `data/slow-bite.json`. Check: `node dev/dayplan-check.mjs`. Works offline.
 
 ## How it decides
 
-- **Spots** use the map's own scores and closed areas for that month. Within `CLOSE` points of the best score, the shorter run wins (`js/close-calls.js`).
+- **Spots** use the map's own scores and closed areas for that month. The best score in reach wins, and within 3 points (about equal) the shorter run does (`js/close-calls.js`).
+  The map's zoom doesn't matter: it looks at all the water a boat can reach from the inlet. When our own pick scores under 75, the stop says nothing very good is in reach.
   The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
+- **How far will you run?** (step 1, any distance until you pick): miles one way from the inlet, with minutes once your cruising speed is set. It works with the range check: the shorter one
+  counts. A fish with nothing in reach "isn't realistic", one whose best spot inside scores under 60 and at least 10 below the water past it "is a long shot", with how far the better water is and up to four open
+  fish that do fit (`shortRun()`). The 60 and the 10 are our choice. The reason is under See more ([wrong water](SCORING.md#wrong-water-for-this-fish)).
+- **Fish that fit one trip**: the fish we pick are the best scores that fit together: up to three, an hour or more at each, and at least as much
+  fishing as running. On an offshore trip the big fish always stays; if it alone is mostly running, others join only when they add 15 minutes of
+  running or less. The hour and the 15 minutes are our choice, no source gives one (`fitStops()`). Fish you pick are never dropped. A day
+  that is mostly running says so.
+- **Fish we don't pick say why**: a fish that is in season and in reach but closed, or open only with terms, is never picked for you. One you can
+  keep after doing something first (Atlantic red snapper: declare the trip) says so in view with the link and an Add button, and
+  Get ready lists the step. The rest are under "Also not picked", with the day they open if one is published (`leftOutHTML()`).
+- **Go to**: every stop has its own button, and so do the numbered stops on the map. Both use the planned coordinates.
 - **Order**: a minute in a fish's best hours counts for one, a minute of running counts against one. Orders within 15 minutes of the best are
   a tie, and then the farthest spot goes first. The 15 minutes is our choice, about as fine as these times are. Working back in from the
   farthest spot is how a Louisiana captain does it (FishingBooker, graded C). You can move any stop.
@@ -24,10 +35,27 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 - **Times need your cruising speed**, asked once. Without it you get the order and miles, never made-up times.
 - **Miles** are rough distances by water on the depth grid, plus trolling at the top speed in our sourced trolling notes. Where no speed is
   sourced the card says those miles aren't counted. Ramp to inlet comes from the ramp file.
-- **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the worst one makes the call. A stop with no forecast can't be a Go.
+- **Forecast**: the NWS marine forecast for the inlet, every stop and every forecast area the run crosses on that date; the highest seas and strongest wind of them all make the call, and the line under it says who issued the forecast and when. A stop, or a stretch of the run, with no forecast of its own can't be a Go. The run is checked about every mile in straight lines, so a run around land can count an area it doesn't enter, and miss a corner of one it does.
   NOAA's model days show wind and seas but no call.
-- **Closed fish**: today's rules for today, the closed-season calendar for other dates. **Pick good fish for me** leaves out anything closed or unclear,
+- **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
+
+## Fill the box (step 1: "Fill the box", and "Your box" under your fish)
+
+Samuel (Dec 29, 2026, voice): help people "maximize the amount of fish they can get in their box", with the fish they want most, inside the limits, and tell them to check FWC.
+
+- **Your box** is one folded line for any trip: the most fish this crew may keep of the fish in the plan, in the order you fish them. Each stop in step 2 shows its own number and size.
+- **It is the legal ceiling, not a forecast**, and says so. Beside it: how many boats after that fish kept one, and how many a boat kept on average (`data/most-wanted.json`, NOAA dock interviews).
+- **Without a cruising speed** the day planner assumes a slow boat. If the trolling fish then fits with nothing else, fill the box drops it for the fish that do fit together, and says so.
+- **Shared limits:** FWC's (all flounder, all sharks) are `STATE_BAG` and NOAA's are `FEDERAL_BAG`, both in `tools/fishrules_map.py`. With one stop in federal water, every fish on board counts toward the federal ones. A limit in pounds is never added up.
+- **Fill the box** picks the fish by what people want, not by the best score: the one most boats in that area went for, then the other wanted ones by how many a boat brings home. Only fish with a spot scoring 60 or more, open to keep on that
+  day, that add to the box (a third grouper adds nothing once two use up the shared limit) and fit in one trip (`fitStops()`). An offshore trip keeps one trolled fish. The six most wanted, the 1 in 20 and the 0.1 fish a boat are our choices.
+- **Limits come only from `data/fish-rules.json`.** `js/box-limits.js` reads FWC's words. A line has to match a known pattern from start to end; if not, that fish is left out and the screen says so. The daily job lists new wordings in its issue.
+- **Shared limits** (10 snapper, 3 or 4 grouper and tilefish) are counted once. In federal water the shared federal limits count too (`FEDERAL_BAG` in `tools/fishrules_map.py`, typed in by hand with the source). Where state and federal differ, or we
+  can't tell whose water it is, the smaller one counts.
+- **Never counted:** closed fish, fish with special terms (red snapper on the Atlantic side is shown apart, "if you declare the trip"), limits in pounds, rules older than three days, a season nobody could read.
+- It plans for a **private boat**. Charter and headboat limits differ.
+- Gaps: "kept" is the whole year and past rules, so a fish that was often closed looks harder than it is. Biscayne National Park and other park limits are not in the total. Nobody has tested whether the picks fill a box faster.
 
 ## Range check (off until you turn it on)
 
@@ -46,12 +74,12 @@ After a change: `python3 -I tools/grade_sources.py`, `python3 -I tools/build_slo
 
 ## Gaps
 
-- Only 11 fish have their own slow-bite line, and 16 have best hours. Amberjack, sheepshead, blue marlin and most others say no good source yet.
+- Only 25 fish have their own slow-bite line, and 17 have best hours. Blue marlin and most others say no good source yet.
 - Most slow-bite lines are magazine articles and captains (grade C), not tests.
 - Times leave out no-wake zones, waiting at the ramp and finding the spot. Range leaves out wind, current, sea state and load.
 - Best hours come from other days and places than yours. They have not been tested against catches.
 
 ## Storage (this device only)
 
-`hotspot.tripprep.v1` (the trip; the day is its `day`), `hotspot.days.v1` (up to 20 saved days), `hotspot.boat.v1`. A planned day that has passed moves to
+`hotspot.tripprep.v1` (the trip; the day is its `day`, `goal` is 'box' when you asked to fill the box), `hotspot.crew.v1` (people fishing), `hotspot.days.v1` (up to 20 saved days), `hotspot.boat.v1`. A planned day that has passed moves to
 saved days by itself. Opening an old day moves it to tomorrow and works out weather, tides and times again.

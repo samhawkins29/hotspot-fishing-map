@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Not a home-reef fish. In the eastern Pacific, tagged ones gathered around moored buoys and a drifting boat. No Florida study found. ([Schaefer 2004](https://consensus.app/papers/details/w:35052423-53cf-4196-852b-2370ed126edc/) B)
 - The app: Not tied to bottom structure in this map. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
 
 ### Depth
@@ -39,7 +40,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
+- Mostly sardines and herrings, then small shrimp and a little squid. One fish held flyingfish. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Fish, squid and shrimp-like animals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- SE, KEYS: Off southeast Florida they eat mostly herrings and sardines; shrimp turned up in about one in five. ([Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 
 ### Stays put or follows
 
@@ -55,19 +58,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Rigs: Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling. ([Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### Bait and lures
 
-- Lures: Small feathers, Spoons, Small metal jigs. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Lures: Small feathers, Spoons, Small metal jigs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### How to fish it
 
-- Birds and breaking fish. Great bait for bigger fish: keep a few. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Birds and breaking fish. Great bait for bigger fish: keep a few. ([Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- SW, BIGBEND, PAN: A daytime fish: Gulf longline boats caught them clearly better on day sets than on night sets. ([Orbesen 2017](https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf) A)
 
 ### Bigger fish
 
@@ -143,7 +146,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Offshore blue water (zones: offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 150 / 300-20000 / 25000; confidence low |
 | Water temp °F (min / best / max) | 64.4 / 69.8-84.2 / 87.8; cold kill -; confidence medium |
 | Weights | sst 0.35, front 0.25, chl 0.25, depth 0.1, slope 0.05 |
@@ -167,13 +170,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 | ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
-| SE | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 |
-| KEYS | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| SE | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.5 | 0.3 |
+| KEYS | 0.4 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
 | SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
 
-NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
+NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak none; shown 3/12 months; KEYS: peak none; shown 8/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0.7, front 0.7, chlorophyll 0, slope 0.
 
@@ -184,7 +187,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak no
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Needs open water: best over bottom deeper than about 400 ft, rarely over less than 200 ft.
 - **structure:** Not tied to bottom structure in this map.
-- **season:** Year-round in the Keys; mostly warm months farther north.
+- **season:** Year-round in the Keys, slower November to March; off SE Florida best September to November; mostly warm months farther north.
 - **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
 
 **Forage:**
@@ -207,6 +210,8 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak no
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/29 before, 29/29 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.25, 'chl': 0.25, 'depth': 0.1, 'slope': 0.05, 'struct': 0.0}; depth {'min': 200, 'opt_min': 400, 'opt_max': 20000, 'max': 25000} -> {'min': 150, 'opt_min': 300, 'opt_max': 20000, 'max': 25000}; slope set; front floor 0.3
+- 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.4, Nov 0.3 to 0.5; KEYS months: Jan 0.6 to 0.4, Feb 0.6 to 0.45, Mar 0.6 to 0.5, Jun 0.6 to 0.5, Jul 0.6 to 0.5, Nov 0.6 to 0.45, Dec 0.6 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 
 ## Where the data lives
 
