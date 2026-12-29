@@ -71,7 +71,7 @@ function names(list) {
 /** The words under the row: every warning that is out, also one that starts later or that we can't draw. */
 export function summary(list, now = Date.now()) {
   const w = list.filter((a) => a.level && a.near && live(a, now)), on = w.filter((a) => a.rings.length && begun(a, now)), later = w.filter((a) => a.rings.length && !begun(a, now)), blind = w.filter((a) => !a.rings.length);
-  if (!w.length) return 'No storm or wind warnings now.';
+  if (!w.length) return 'No storm or wind warnings now, Louisiana to Florida.';
   return [on.length && `Out now: ${names(on)}.`, later.length && `Later: ${names(later)}, from ${until(Math.min(...later.map((a) => a.from)), now)}.`,
     blind.length && `Not on the map, no outline: ${names(blind)}${blind[0].area ? ` (${blind.map((a) => a.area).join('; ').slice(0, 160)})` : ''}.`].filter(Boolean).join(' ');
 }

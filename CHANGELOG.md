@@ -26,6 +26,26 @@ Move each one into its date below, with the merge time, when it merges.
   a second reader who found ten faults, all fixed (the worst: "No storm warnings" during a gale or hurricane warning),
   phone, upright and sideways tablet, large text. `dev/radar-check.mjs`, `dev/warnings-check.mjs`, `dev/depthband-check.mjs`. Not tested: a real phone or tablet, or on the water.
 
+### 3:38 PM — Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199))
+
+- **What:** 6,528 new places west of Pensacola on the reef and wreck dots: public reefs, wrecks, 1,092 standing oil and gas rigs, old rigs left as reefs, and natural reef where NOAA cameras saw reef fish. Tap one for what it is, how deep, and who
+  says so. Search finds them from anywhere, and they are saved for offline. Places in the Flower Garden Banks sanctuary and the no-anchor coral areas say so on the card. The nine deep rigs off the Panhandle now say they were still standing on
+  the government's list of Dec 1, 2026.
+- **Why:** Samuel (Dec 29, voice): "We need to look for offshore reefs in Mississippi and Alabama now. And Louisiana. We need to add those three states to our app." Texas was added a minute later.
+- **Good to know:** no fish scores use these places yet, and the card says so: which fish hold there, and when, still has to be tested on real catches. The card shows nothing of Florida's there, no score, season or limit, and says to check that state's rules and NOAA's. No Florida score changed. Dots thin out down to zoom 11 there, because Alabama has 1,700 reefs
+  side by side.
+- **Not on it:** rigs in state waters (the federal list leaves them out), Louisiana reefs newer than 2022, charted snags and obstructions. The cameras stopped in 2017 and cover six fish.
+- **Tested:** `dev/gulf-places-check.mjs` in Chrome at phone and tablet size, listed depths against a separate depth map (SRTM15+), rigs against the chart. Not tested: a real tablet, or any spot on the water.
+
+### 3:34 PM — Captain advice for Alabama, Mississippi, Louisiana and Texas, ready for when the map gets there ([#202](https://github.com/samhawkins29/hotspot-fishing-map/pull/202))
+
+- **What, on the boat today:** ten more Florida captain tips show in Plan my trip, such as Capt. Adam Peeples' bonito strip and Corky Decker's cobia advice. They were in the library but only one person said so. Now a captain in another state says the same.
+- **What, waiting:** 168 tips from 69 captains and anglers from Orange Beach to South Padre, 60 fish card lines, 9 slow-bite lines, why docks, jetties and reefs hold fish in those bays, and live bait at 10 ports. None of it shows until the map covers that water. 52 of the tips pass the trust grade now.
+- **What, sharing:** each new tip records what it depends on (depth, water temperature, months, bait, structure), so it can be used in another area where those match, with credit. Tips about one place only are marked and stay there.
+- **Why:** Samuel (Dec 29, voice): add captain information for those four states, salt and brackish water only, and share how-to between areas where the conditions are the same.
+- **Good to know:** no score, season or limit changed. A limit a captain states is never recorded. Mississippi is thin and mostly from 2011 to 2017.
+- **Tested:** every page read a second time, about 60 tips corrected. A new check goes through every fish, region and month and fails if a line from those states shows in Florida; it caught one, now fixed. Not tested: a real tablet, a second reader who didn't write the tips, and how the lines look on the new states' cards.
+
 ### 3:16 PM — Boat trouble: step-by-step help when the engine or boat quits ([#192](https://github.com/samhawkins29/hotspot-fishing-map/pull/192))
 
 - **What:** a new row under Man overboard, **Tools > Boat trouble**. Pick what is wrong (fire, taking on water, won't crank, quits, too hot, oil alarm, no steering, screens dead and more) and it shows one check at a time. The red bar on top says when to

@@ -32,7 +32,8 @@ import sys
 MONTHS = "J F M A M J J A S O N D".split()
 MONTH_NAMES = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 REGION_NAMES = {"NE": "Northeast (Jax to Volusia)", "ECF": "East-central", "SE": "Southeast", "KEYS": "Keys",
-                "SW": "Southwest", "BIGBEND": "Big Bend", "PAN": "Panhandle"}
+                "SW": "Southwest", "BIGBEND": "Big Bend", "PAN": "Panhandle",
+                "AL": "Alabama", "MS": "Mississippi", "LA": "Louisiana", "TX": "Texas"}  # the last four: tips on file, map not there yet
 GROUP_LABEL = {"offshore_pelagic": "Offshore blue water", "coastal_pelagic": "Nearshore (coastal pelagic)",
                "reef_bottom": "Reef / bottom", "inshore": "Inshore and flats"}
 AUDIT_GROUP = {"offshore_pelagic": "offshore", "coastal_pelagic": "coastal", "reef_bottom": "reef", "inshore": "inshore"}

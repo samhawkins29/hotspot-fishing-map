@@ -55,7 +55,7 @@ Not used: `LightningProbabilityNext30minGrid`. NOAA's table calls it a percent, 
 - The end time is the event's own (`ends`), not the bulletin's (`expires`), which is often later or earlier.
 - **Past 60 nm** the zones are the National Hurricane Center's offshore ones. NWS alerts gave nothing for those when we looked (Dec 29, 2026), so a gale
   warning out there may not be colored in. The row and the tap card say so and point to the forecast text. Special marine warnings are drawn from their own outline.
-- It never says "none" without a check in the last 15 minutes, and "No storm or wind warnings now" covers both colors. After 15 minutes the last known warnings stay named.
+- It never says "none" without a check in the last 15 minutes, and "No storm or wind warnings now, Louisiana to Florida" covers both colors. Texas is on the map but not in that line, nor in the radar picture (it ends at 94°W). After 15 minutes the last known warnings stay named.
 - **Wrong clock on the tablet:** times go by the Weather Service's own `updated` time plus the time since the check, so a wrong clock can't hide a warning. Over 5 minutes off, the row says so.
 - If warnings were never loaded, a tap says they could not be checked. The banner speaks up only with GPS on.
 
