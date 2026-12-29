@@ -203,7 +203,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Seasonal depth (Feb, Mar, Apr, May, Jun, SW/BIGBEND/PAN) | core 100-260 ft: Spring spawners use low-relief rocky bottom averaging about 230 ft, but Gulf surveys find most adults shallower, so this range is an estimate between the two; some deep areas have seasonal closures, check current rules. |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.55, struct 0.4 |
-| Structure | prefers hardbottom_polygon, ledge, rock, reef_modules, coral_reef, patch_reef, survey_hardbottom_station; reach 0.75 nm; relief none |
+| Structure | prefers hardbottom_polygon, ledge, rock, reef_modules, coral_reef, patch_reef, survey_hardbottom_station; reach 0.75 nm; relief none; avoids survey_reef_camera |
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Feb, Mar, Apr, May, Jun |
 | Trolling route | no (route hides for this fish) |
@@ -264,6 +264,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle, Big Bend and Southwest scores now use NOAA reef camera catches. Rank at hidden stations 0.66 -> 0.81, 0.58 -> 0.66, 0.48 -> 0.64.
 - 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Source for the red tide note changed to SEDAR61-WP-06. Why: the FWC page cited before names goliath grouper, not red grouper. No score change.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW best depth now 65-150 ft, limits 20-450 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187) **(PR open, not live yet)**: The 521 reef camera spots added off the Panhandle don't count for red grouper (avoid_types survey_reef_camera). Why: with them the score matched NOAA's camera counts worse, 0.34 to 0.29 in May; cameras there saw few red grouper.
 
 ## Where the data lives
 

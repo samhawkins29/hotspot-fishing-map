@@ -96,6 +96,10 @@ regulated areas. 20,096 hard bottom polygons. Survey station positions are round
 rounded. `tools/exact_reefs_2026_12/add_exact_reefs.py` matched it to the catches on FWC's server and added 884
 `survey_reef_exact` points from the Georgia line to St. Lucie Inlet. 715 list what was caught (2016, 2017, 2019, 2021 and 2022 catches are published), 96 had no reef fish in a published set, and 73 have no published catch. They replaced 457 of the 486 rounded points.
 
+**Destin places (2026-12-29).** `tools/destin_places_2026_12/` added 538 points: 16 Okaloosa County fish buoys (NOAA chart data, type `fish_buoy`, not scored: no catch data
+found), the SS United States (Okaloosa County release, Nov 12, 2026) and 521 `survey_reef_camera` points, one per natural reef where a SEAMAP camera saw one of six reef fish (Gulf of Mexico Data Atlas,
+`Occurrence_of_*` layers). Madison-Swanson is left out. FWC's reef list was compared with ours the same day: nothing missing off the Panhandle.
+
 **1963 fishing grounds (2026-12-23).** `data/old-grounds.json`: 187 grounds from Moe 1963, a Florida State Board of Conservation report (sedarweb.org, SEDAR28-RD05), typed by hand
 in `tools/old_grounds_1963/`. Map layer only, not scored. **Reef fill:** `data/reef-fill.json`, points spread over the FWC reef and hard bottom map for scoring. Both: [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md).
 

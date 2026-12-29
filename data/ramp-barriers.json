@@ -122,7 +122,16 @@
    "lon": -81.405,
    "radius_nm": 3,
    "text": "Nassau Sound has a shifting, unmarked bar and 15 ft fixed bridges. FWC says get local knowledge before running it.",
-   "source": "https://gis.myfwc.com/boating_guides/Duval/pages/boat_ramps/big_talbot_island/index.html"
+   "source": "https://gis.myfwc.com/boating_guides/Duval/pages/boat_ramps/big_talbot_island/index.html",
+   "go_last": true
+  },
+  {
+   "name": "East Pass (Destin)",
+   "lat": 30.38,
+   "lon": -86.515,
+   "radius_nm": 3,
+   "text": "NOAA's Coast Pilot says not to run East Pass in rough weather. South of the bridge the channel shifts and fills in fast, and buoys get moved. Get local knowledge.",
+   "source": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C06_WEB.pdf"
   }
  ],
  "keys_bayside_text": "Bay side of US-1: the run to the ocean side passes under an Overseas Highway bridge. Many are low fixed bridges (Toms Harbor Channel is 9 ft). Check the clearance for your boat."

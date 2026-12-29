@@ -14,7 +14,8 @@ const L = JSON.parse(await readFile('data/launches.json', 'utf8')), R = JSON.par
 const ids = new Set(INLETS.map((i) => i.id)), outs = [...L.marinas.map((m) => m.out), ...Object.values(L.rampOut)];
 ok(outs.every((o) => o.length && o.every(([id, nm]) => ids.has(id) && nm >= 0 && nm <= 40)), `${L.marinas.length} marinas and ${Object.keys(L.rampOut).length} ramps go out of an inlet we know`);
 ok(outs.every((o) => o.every(([id]) => id !== 'matanzas')), 'none goes out Matanzas Inlet (closed to boats)');
-ok(outs.every((o) => o.length === 1 || !L.caution[o[0][0]]), 'an inlet with a warning is never the first pick when there is another');
+ok(outs.every((o) => o.length === 1 || o[0][0] !== 'nassau'), 'Nassau Sound (go_last) is never the first pick when there is another');
+ok(L.caution.destin && L.caution.nassau, 'East Pass and Nassau Sound carry their warning');
 ok(Object.keys(L.rampOut).every((id) => R.some((r) => r.id === id)) && new Set(L.marinas.map((m) => m.id)).size === L.marinas.length, 'ramp ids match data/ramps.json, marina ids are unique');
 // checked by hand against the chart: a wrong side of an island or a missing canal makes these jump
 for (const [name, inlet, lo, hi] of [['Morningstar Marinas at Mayport', 'mayport', 2, 4], ['John Pennekamp Coral Reef State Park - Public Marina & Boat Ramp', 'largo', 6, 10], ['Marina Del Mar Resort and Marina', 'largo', 5, 9]]) {
