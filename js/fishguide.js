@@ -25,15 +25,21 @@ export function loadGuide(base = 'data/') {
   return guideP;
 }
 
+const SMALL = ['MIAMI', 'MIDGROUNDS']; // small areas inside the map's own, see guideRegion
 // lines for this region; one written for this region comes before one for all of Florida, then one that names its months
-const near = (e) => (e.regions ? 2 : 0) + (e.regions?.includes('MIAMI') ? 2 : 0) + (e.months ? 1 : 0);
+const near = (e) => (e.regions ? 2 : 0) + (e.regions?.some((r) => SMALL.includes(r)) ? 2 : 0) + (e.months ? 1 : 0);
 const here = (list, region) => (list || []).filter((e) => !e.regions || String(region).split('+').some((r) => e.regions.includes(r))).sort((a, b) => near(b) - near(a));
 
 /**
  * The region the guide lines are picked for. Miami and Biscayne Bay lie across the map's Keys and Southeast areas, so that water also gets the lines
- * written for MIAMI, and nobody in Key West or Stuart sees them. Seasons and scores keep the map's own region.
+ * written for MIAMI, and nobody in Key West or Stuart sees them. The same for the Florida Middle Grounds
+ * (MIDGROUNDS, a box round the outline in 50 CFR 622.74), far out in the Big Bend. Seasons and scores keep the map's own region.
  */
-export const guideRegion = (region, lon, lat) => ((region === 'KEYS' || region === 'SE') && lat > 25.2 && lat < 26 && lon > -80.45 ? `${region}+MIAMI` : region);
+export function guideRegion(region, lon, lat) {
+  if ((region === 'KEYS' || region === 'SE') && lat > 25.2 && lat < 26 && lon > -80.45) return `${region}+MIAMI`;
+  if (region === 'BIGBEND' && lat > 28.18 && lat < 28.71 && lon > -84.45 && lon < -84) return `${region}+MIDGROUNDS`;
+  return region;
+}
 
 /** Where the fish is in this region and month. */
 export function nowLines(guide, id, region, month) {

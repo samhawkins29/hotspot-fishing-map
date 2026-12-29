@@ -17,8 +17,8 @@ site's rules and they allow it, that fills the biggest gap.
 
 | Port | What is missing |
 |---|---|
-| Steinhatchee to Carrabelle | Almost everything |
-| Cedar Key, Naples, Boca Grande, Matanzas | A named bait spot |
+| St. Marks and Carrabelle | Almost everything. Steinhatchee was filled later the same day from Sea Hag Marina |
+| Cedar Key, Naples, Matanzas | A named bait spot |
 | Fort Pierce, Hillsboro, Jupiter | Where the local boats catch their own offshore bait |
 | Port St. Joe | Which buoys |
 

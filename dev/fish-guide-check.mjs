@@ -8,7 +8,7 @@ import { guideParts, nowLines, withSlow } from '../js/fishguide.js';
 const json = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)));
 const guide = json('fish-guide.json'), rules = json('hotspot-rules.json'), grades = json('source-grades.json'), reviews = json('source-reviews.json').sources;
 const tipGrades = json('tip-grades.json').tips, values = json('value-sources.json').fish;
-const ids = rules.species.map((s) => s.id), regions = [...rules.regions.map((r) => r.id), 'MIAMI'];
+const ids = rules.species.map((s) => s.id), regions = [...rules.regions.map((r) => r.id), 'MIAMI', 'MIDGROUNDS'];
 let bad = 0;
 const check = (name, problems) => { console.log(problems.length ? 'FAIL' : 'PASS', '', name, problems.slice(0, 8).join(' | ')); bad += problems.length ? 1 : 0; };
 const lines = Object.entries(guide.fish).flatMap(([id, f]) => Object.entries(f).flatMap(([part, list]) => list.map((e) => ({ id, part, ...e }))));
