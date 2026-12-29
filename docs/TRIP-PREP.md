@@ -14,6 +14,7 @@ Check: `node dev/tackle-check.mjs`.
 ## How it stays simple (Samuel, Dec 24, 2026: "it's clunky ... we need to be more streamlined")
 
 - **Fish are picked for you** (`trip.auto`), and picked again when the inlet, month or kind of trip changes, until you tap a fish. Then they are yours.
+- **Focus on** (`js/alsocaught.js`): what else boats after your first fish caught, and one way to try for both. Tap a fish to add it. [SCORING.md](SCORING.md#focus-on-what-else-one-trip-can-bring)
 - **One inlet for the whole app** (`js/inlets.js`, `inletchange` event): the trip, Fish to target now, Best ramp and Long trip never ask twice.
 - **Any screen can hand over a fish**: `new CustomEvent('plantrip', { detail: { fish: ['wahoo'], ramp } })`. It joins the fish you chose and replaces the ones we picked.
 - **Folded, never gone.** "See more" is the shared fold (`js/more.js`). What you open stays open when the sheet is drawn again. Warnings, closed fish and the go / no-go call are never folded.

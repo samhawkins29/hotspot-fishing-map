@@ -11,7 +11,20 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Plan my trip: fill the box ([#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197))
+## 2026-12-29
+
+### 3:15 PM — Drive to the ramp: gas, last ice, stores and washdown, and trips you can save and reuse ([#196](https://github.com/samhawkins29/hotspot-fishing-map/pull/196))
+
+- **What, the drive:** Plan my trip, My day, has a new fold, **Drive to the ramp**. Type your town once. It shows when to leave home, the last truck stop, travel center or Buc-ee's, a closer big station, and where to buy ice last so it doesn't melt on the road. Jacksonville to Destin: 323 miles, last truck stop at Ponce de Leon, ice 8 minutes from the ramp.
+- **What, stores:** search for trailer shops, marine stores, tires, bait and tackle, gas, ice or a wash, near the ramp or along the drive. Tap Add to put one in your trip.
+- **What, washdown:** a second fold, **Wash down and drive home**, says what is known at your ramp, then washes within 15 miles, then ones on the way home. Sutherland Bayou (Palm Harbor) is the second ramp whose official page lists a rinse area. That also lifts it a little in Best ramp.
+- **What, saved trips:** give a trip a name, use it again from the top of step 1, change it, then save over it or as a new one. Before, a reused day made a second copy.
+- **What, up to date:** the list rebuilds itself from the free Overture map, about once a month, and keeps the old one when the new one looks wrong. Works with no signal.
+- **Why:** Samuel (Dec 29, voice): big gas stops where a large boat gets in and out, fuel and ice on the way from Jacksonville to Destin without wasting ice, washdown within 10 to 15 miles or on the way home, marine and trailer stores you can search inside the plan, and plans people can save and reuse.
+- **Tested:** `dev/drive-check.mjs`: five known drives within 1%, every stop on a road, all 1,332 ramps and marinas reachable, saving and reusing, at phone, upright, sideways and large text. A second Claude that didn't build it found six faults, all fixed: a saved trip could lose its town, a full list dropped the oldest trip, and ice was sometimes picked hours from the ramp. It looked up about 20 stops: one had the wrong name and one wash was taken out.
+  Mexico Beach and Sneads now show Central time everywhere in the app. Not tested: pulling a real boat into any stop, a real tablet, whether each store is still open. Room for a trailer is what the chain says; big stations say "not checked".
+
+### 2:47 PM — Plan my trip: fill the box ([#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197))
 
 - **What:** step 1 has two ways to pick your fish, **Best scores** or **Fill the box**. Fill the box picks the fish most boats in that area go for, then the ones that bring home the most, that are open on your day and fit in one trip.
   Under your fish, one line says the most your crew may keep. Open it for each fish: how many, what size, limits that are shared, what boats here really bring home, and the sign-ups you need. Each stop in step 2 shows its number too.
@@ -32,6 +45,14 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/shared-howto-check.mjs` (every fish, area and month), every card line read by hand, phone, tablet and large text. Not tested: whether a tip from one coast catches as well on the other, or a real tablet. [SHARED-HOWTO](docs/SHARED-HOWTO.md)
 
 ## 2026-12-29
+### 3:05 PM — Focus on: what else one trip can bring, and one way to try for both ([#191](https://github.com/samhawkins29/hotspot-fishing-map/pull/191))
+
+- **What:** Fish to target now and step 1 of Plan my trip have a new card. It names the fish to focus on, how many of the boats after it caught one, what else those same boats caught, and one way of fishing that suits both when a source gives one.
+  It also says what not to count on: off Destin, blackfin on a wahoo trip. Tap a fish to add it to the trip, or to see its spot. Closed fish are never suggested. The counts, captain tips and sources are under See more. No score or order changed.
+- **Why:** Samuel (Dec 29, voice): "We should suggest that to people so they know. Like, hey, I should focus on [this], because I have a chance of catching the blackfin and the wahoo."
+- **Data:** NOAA dock interviews, 2015 to 2025, all of Florida, one count per boat. Of the pairs named from 2015-2019, 83% were still caught together that often in 2020-2025.
+- **Tested:** `dev/alsocaught-check.mjs` from all 43 inlets in February, July and December, and the app in Chrome at phone, upright and sideways tablet size and with large text. Not tested: a real tablet or on the water.
+  Not known: whether blackfin eat at high speed, and whether both fish came from the same spot.
 
 ### 2:54 PM — Live bait, port by port: where people catch it and how ([#193](https://github.com/samhawkins29/hotspot-fishing-map/pull/193))
 
