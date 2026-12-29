@@ -1,5 +1,5 @@
 // Grass, oysters and marsh in the bays, Florida to Texas (docs/GULF-BAYS.md): the files, the layer, the lines on the tap card, no signal.
-//   node dev/baybottom-check.mjs [picture folder]      Needs Playwright. About a minute.
+//   node dev/baybottom-check.mjs [picture folder]      Needs Playwright. About 3 minutes.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { readFileSync, statSync } from 'node:fs';
@@ -58,6 +58,12 @@ const start = async (page) => {
 };
 const layer = (page, on) => page.evaluate((v) => window.hotspot.applyViewState({ layers: { baybottom: { on: v } } }), on);
 const shown = (page) => page.evaluate(() => { const m = window.hotspot.map; return !!m.getLayer('bay-bottom') && m.getLayoutProperty('bay-bottom', 'visibility') !== 'none'; });
+/** Colored dots on the screen: with the layer on minus with it off. Proves the picture is of this place, not the last one. */
+const colored = async (page) => {
+  const count = async () => { const b = (await page.screenshot({ scale: 'css' })).toString('base64'); return page.evaluate(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = new OffscreenCanvas(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0); const p = x.getImageData(0, 0, i.width, i.height).data; let n = 0; for (let k = 0; k < p.length; k += 4) if (Math.max(p[k], p[k + 1], p[k + 2]) - Math.min(p[k], p[k + 1], p[k + 2]) > 70) n++; return n; }, b); };
+  await layer(page, false); await page.waitForTimeout(700); const off = await count();
+  await layer(page, true); await page.waitForTimeout(2500); return await count() - off;
+};
 const go = async (page, lon, lat, zoom) => { await page.evaluate(([c, z]) => window.hotspot.map.jumpTo({ center: c, zoom: z }), [[lon, lat], zoom]); await page.waitForTimeout(3000); if (await page.evaluate(() => !window.hotspot.map.loaded())) await page.waitForTimeout(2000); };
 /** Presses the middle of the map and gives back the lines on the card. */
 const tap = async (page, lon, lat) => {
@@ -82,7 +88,8 @@ await Promise.all(Object.entries(sizes).map(async ([size, viewport]) => {
   for (const [name, lon, lat, z] of bays) {
     if (PICS) { await layer(page, false); await go(page, lon, lat, z); await page.screenshot({ path: join(PICS, `${name}-${size}-before.png`) }); }
     await layer(page, true); await go(page, lon, lat, z);
-    ok(await shown(page), `${size}: ${name} is colored`);
+    const n = await colored(page); // switched on without moving the map
+    ok(await shown(page) && n > 1500, `${size}: ${name} is colored as soon as it is switched on (${n} dots)`);
     if (PICS) await page.screenshot({ path: join(PICS, `${name}-${size}-after.png`) });
   }
   await layer(page, true); await go(page, -94.74, 29.48, 11);

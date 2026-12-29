@@ -234,6 +234,7 @@ const LAYERS = [
     swatches: BAY_KEY,
     parts: [['bay-bottom', 'raster-opacity', 1]],
     render: () => bayBottom?.update(),
+    follows: true, // drawn for what is on screen, so switching it on draws it again
   },
   {
     id: 'hardbottom', label: 'Hard bottom and coral', on: false, opacity: 0.8,
@@ -791,7 +792,7 @@ function persistLayer(l) {
 }
 
 function applyLayer(l) {
-  if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
+  if (l.render && l.on && (l.follows || !map.getLayer(l.parts[0][0]))) { l.render(); return; }
   if (!isReady(map)) return;
   const visible = new Set();
   for (const [layerId, prop, factor] of l.parts) {

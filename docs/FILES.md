@@ -27,6 +27,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/raster.js`: draws data grids so they line up with the chart
 - `js/watermask.js`: clips color layers to the water
 - `js/west.js`: the Gulf west of Florida: loads it when the map gets there, joins the two halves
+- `js/baybottom.js`: grass, oysters, marsh edge and drop-offs in the bays: the layer and the lines on the tap card
 - `js/geo.js`: coordinates and nautical math
 - `js/satellite.js`: water temperature, water color, weed
 - `js/gapmap.js`: cloud gaps and their age
@@ -219,6 +220,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/water/`: built, water outline
 - `data/west/`: built, depths, depth lines, dangers, relief and water outline from Mississippi to Texas
 - `data/inshore/`: built, inshore habitat tiles
+- `data/west/inshore/`: built, the same for the bays from Mississippi to Texas
 - `data/cobia-run.json`: cobia band by area and month
 - `data/cobia-run.png`: built, the band
 - `data/sample-waypoints.gpx`: a GPX file to test with
@@ -311,6 +313,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/build_inshore.py`: inshore tiles
 - `tools/inshore_fetch/`: downloads for them
 - `tools/inshore_patches/`: fixes to chart coding
+- `tools/gulf_bays_2026_12/`: bays from Alabama to Texas: downloads, habitat and tiles
 - `tools/build_ramps.py`: boat ramps
 - `tools/build_launches.py`: marinas and runs to the inlets
 - `tools/build_cobia_run.py`: cobia band

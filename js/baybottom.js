@@ -86,7 +86,8 @@ export function initBayBottom(map, { beforeLayerId, getLayer }) {
     const list = inView(w, s, e, n);
     if (!list.length || list.length > MAX_TILES) { hide(); return; }
     const got = (await Promise.allSettled(list.map(({ set, t }) => tile(set, t).then((d) => ({ set, t, d }))))).filter((r) => r.status === 'fulfilled').map((r) => r.value);
-    if (my !== seq || !got.length) { if (my === seq) hide(); return; }
+    if (my !== seq || !l.on) return;
+    if (!got.length) { hide(); return; }
     // both grids have the same squares, so one picture holds the two sides of 88.5 W
     const { step, north } = got[0].set.index.grid, W0 = got[0].set.index.grid.west;
     const x0 = Math.floor((w - W0) / step), x1 = Math.ceil((e - W0) / step), y0 = Math.floor((north - n) / step), y1 = Math.ceil((north - s) / step);
