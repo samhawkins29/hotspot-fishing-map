@@ -83,7 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida Sportsman](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
-- Tip, Sep. PAN: Destin mangroves: small Carolina rig, small hook, 20 lb fluorocarbon. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Tip, Sep. PAN: Destin mangroves: small Carolina rig, small hook, 20 lb fluorocarbon. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) B)
 - Tip, ECF: Fish finder rig, shrimp, 20 lb for mangroves. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=m-mo91AcFMM) C)
 - Tip, ECF: Fish-finder rig, 6-10 ft fluoro: 20 lb clear water, up to 80 lb murky. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 
@@ -101,14 +101,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. From a boat on the Gulf side, use one with a circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Jul-Aug. PAN: Deep docks and pilings with live menhaden or shrimp. If they only nip, drop to 12 lb leader and a No. 2 circle. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 - PAN: Over wrecks in light current: chum, and let a small mackerel chunk drift back on 30-40 lb fluorocarbon. If they won't eat, go to 20 lb and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
+- Dec-Feb. LA: A lot of chum to bring them up. In clear water, 6 ft of fluorocarbon no heavier than 20-30 lb. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
+- Jun-Aug. MS: 20 lb line and a 3/0 circle hook with a live pogie or croaker. Dead pogie? Hide the hook inside. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
 - If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - If it's slow: PAN: They see the line. Go to 20 lb fluorocarbon and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
 - Tip, Aug. PAN: August mangroves: drop-offs with current, free-lined pilchards. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) B)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
+- Tip, Dec-Feb. LA: Winter mangroves: a lot of chum, light leader. ([Capt. Trampus Wagoner](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
 - Tip, ECF: Small jigs, 20-60 g, in 70-100 ft for mangrove and lane snapper and sea bass. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
-- Tip, Sep-Nov. KEYS: Jig just heavy enough to hang mid-column; cast parallel to the bridge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida Sportsman](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon

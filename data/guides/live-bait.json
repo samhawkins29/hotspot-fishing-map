@@ -530,6 +530,101 @@
    "title": "Florida Sportsman: Keys forecast, Capt. Jamie Connell",
    "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041",
    "type": "magazine"
+  },
+  "gdo_al_jun19": {
+   "title": "Great Days Outdoors: Alabama report, David Thornton at Gulf State Park Pier (June 2026)",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-june-19-25-2026/",
+   "type": "magazine"
+  },
+  "gdo_al_oct9": {
+   "title": "Great Days Outdoors: Alabama report, Capt. Richard Rutland (October 2026)",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-9-15-2026/",
+   "type": "magazine"
+  },
+  "gdo_al_oct16": {
+   "title": "Great Days Outdoors: Alabama report, Capts. Patric Garmeson and Chris Vecsey (October 2026)",
+   "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-16-22-2026/",
+   "type": "magazine"
+  },
+  "gdo_croaker": {
+   "title": "Great Days Outdoors: Bobby Abruscato on live croakers (2019)",
+   "url": "https://greatdaysoutdoors.com/summer-speckled-trout-fishing-with-live-croaker/",
+   "type": "magazine"
+  },
+  "gs_bait": {
+   "title": "Gulf Shores and Orange Beach Tourism: Where to get live bait (2023)",
+   "url": "https://www.gulfshores.com/blog/things-to-do/fishing/live-bait/",
+   "type": "guide"
+  },
+  "ms_chummy": {
+   "title": "Mississippi Sportsman: Capt. Robert Earl McDaniel, cobia (2017)",
+   "url": "https://www.ms-sportsman.com/content/getting-chummy-with-giant-cobia/",
+   "type": "magazine"
+  },
+  "msu_dealers": {
+   "title": "Mississippi State University: licensed live bait shrimp dealers, 2009-2010",
+   "url": "https://coastal.msstate.edu/sites/coastal.msstate.edu/files/files/baitdealersmap.pdf",
+   "type": "agency"
+  },
+  "ls_cold26": {
+   "title": "Louisiana Sportsman: Hunter Caballero, Venice (January 2026)",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/",
+   "type": "magazine"
+  },
+  "sfm_wells16": {
+   "title": "Sport Fishing: Capt. Wade Wells, Venice (2016)",
+   "url": "https://www.sportfishingmag.com/?p=45826",
+   "type": "magazine"
+  },
+  "ls_howard": {
+   "title": "Louisiana Sportsman: Capt. Josh Howard, Venice (2020)",
+   "url": "https://www.louisianasportsman.com/?p=87738",
+   "type": "magazine"
+  },
+  "ls_pogie": {
+   "title": "Louisiana Sportsman: Tommy Vidrine, Grand Isle pogies (2016)",
+   "url": "https://www.louisianasportsman.com/fishing/inshore-fishing/top-5-live-pogie-tips-to-catch-grand-isle-trout/",
+   "type": "magazine"
+  },
+  "ls_croaker": {
+   "title": "Louisiana Sportsman: Grand Isle croakers (2015)",
+   "url": "https://www.louisianasportsman.com/fishing/inshore-fishing/slamming-speckled-trout-with-live-croakers/",
+   "type": "magazine"
+  },
+  "ls_fourchon25": {
+   "title": "Louisiana Sportsman: Fourchon Marina (2025)",
+   "url": "https://www.louisianasportsman.com/fishing/offshore-fishing/anglers-can-find-exciting-action-out-of-fourchon-marina/",
+   "type": "magazine"
+  },
+  "tsf_natural": {
+   "title": "Texas Saltwater Fishing Magazine: Joe Richard, natural baits (2016)",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/natural-bait-options-inshore",
+   "type": "magazine"
+  },
+  "tsf_catch": {
+   "title": "Texas Saltwater Fishing Magazine: Joe Richard, catch your own bait (2019)",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/catch-your-own-bait",
+   "type": "magazine"
+  },
+  "tsf_kingfish": {
+   "title": "Texas Saltwater Fishing Magazine: state water kingfish (July 2013)",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/state-water-kingfish",
+   "type": "magazine"
+  },
+  "tsf_wtuna": {
+   "title": "Texas Saltwater Fishing Magazine: Capt. Ken Doxie, Freeport (2014)",
+   "url": "https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter",
+   "type": "magazine"
+  },
+  "sws_gulfbait": {
+   "title": "Salt Water Sportsman: Live bait in the Gulf (2021)",
+   "url": "https://www.saltwatersportsman.com/story/howto/choosing-and-fishing-live-bait-in-the-gulf-of-mexico/",
+   "type": "magazine"
+  },
+  "sws_txtarpon": {
+   "title": "Salt Water Sportsman: Capt. Brian Barrera, South Padre Island (2022)",
+   "url": "https://www.saltwatersportsman.com/travel/texas-tarpon-hotspots/",
+   "type": "magazine"
   }
  },
  "sections": [
@@ -1729,6 +1824,307 @@
           "p": "He works outside the pass all year: most days spring through fall, Thursday to Sunday in winter.",
           "src": [
            "ol_baker"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "orangebeach",
+        "state": "AL",
+        "label": "Orange Beach and Gulf Shores",
+        "near": [
+         "perdido"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Scaled sardines (LYs), sabiki or ribbon rig:** from Gulf State Park Pier. A pier regular uses a sabiki in wind and a ribbon rig when it allows.",
+           "**Small LYs and pinfish:** the beaches and the water around Perdido Pass were loaded with them in October 2026.",
+           "**Shrimp, pogies and croakers:** a small shrimp net dragged about 10 minutes gets all three."
+          ],
+          "src": [
+           "gdo_al_jun19",
+           "gdo_al_oct16",
+           "gs_bait"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "Beach Bum Outdoors and Hooked Up Bait & Tackle on Highway 59 (live shrimp, bull minnows), and J&M Tackle on Canal Road. The pier shop sells frozen only. Call first: the list is from 2023.",
+          "src": [
+           "gs_bait"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "Where the offshore boats catch their hardtails and cigar minnows on the way out."
+         }
+        ]
+       },
+       {
+        "id": "dauphin",
+        "state": "AL",
+        "label": "Dauphin Island, Fort Morgan and Mobile Bay",
+        "near": [
+         "mobilebay"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pogies, cast net:** small ones, 2 to 4 inches, were thick along the Mobile Bay Causeway and in the tidal rivers in October 2026. In summer they crowd the mouths of the passes.",
+           "**Croakers and shrimp, bait trawl:** a Mobile captain pulls a 12 ft trawl on the day of the trip. One good drag gets plenty of both.",
+           "**Offshore baits, sabiki:** a crew hunting cobia netted pogies earlier in 2026, then went to sabikis for hardtails, cigar minnows, Spanish sardines and threadfins."
+          ],
+          "src": [
+           "gdo_al_oct16",
+           "gdo_croaker",
+           "gdo_al_oct9"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Mid-summer is when Mobile Bay and Mississippi Sound hold the most bait.",
+          "src": [
+           "gdo_croaker"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "Fort Morgan Marina, on the east side of the bay mouth. Call ahead. With croakers, look at the fins and belly: red ones will die soon.",
+          "src": [
+           "gs_bait",
+           "gdo_croaker"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "mscoast",
+        "state": "MS",
+        "label": "Mississippi coast (Bay St. Louis to Pascagoula)",
+        "near": [
+         "gulfport",
+         "biloxi",
+         "pascagoula"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**White trout, ground mullet and small catfish, hook and line:** a cobia captain starts the day on a shallow shoal just north of Deer Island, with light tackle and bait shrimp, and keeps them in an aerated tank."
+          ],
+          "src": [
+           "ms_chummy"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "Bait shops and fish houses along the coast sell trash fish in frozen blocks. In 2009-2010 the state had 17 licensed live shrimp dealers from Bay St. Louis to Moss Point. That list is old, so call before you count on one.",
+          "src": [
+           "ms_chummy",
+           "msu_dealers"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "Where Biloxi and Gulfport boats net pogies, or find croakers."
+         }
+        ]
+       },
+       {
+        "id": "venice_la",
+        "state": "LA",
+        "label": "Venice",
+        "near": [
+         "venice_la"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Hardtails (blue runners), sabiki:** beside a platform on the way out. If they are there they bite fast. One tuna captain wants 50 before running to the deep rigs.",
+           "**Pogies and mullet:** in winter, schools of both are on the east side of the river."
+          ],
+          "src": [
+           "sfm_wells16",
+           "ls_cold26"
+          ]
+         },
+         {
+          "tip": "Pogies don't hold up well in blue water. One Venice crew brought pogies, then switched to trolling once they ran out.",
+          "src": [
+           "ls_howard"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "Where people buy live bait in Venice, and which platforms hold hardtails."
+         }
+        ]
+       },
+       {
+        "id": "grandisle",
+        "state": "LA",
+        "label": "Grand Isle and Fourchon",
+        "near": [
+         "grandisle",
+         "fourchon"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pogies, cast net:** some days on the beach, other days behind the island. Look for diving pelicans, then a flip on top.",
+           "**Get close quietly:** shut everything off and coast in. Use a clear or white net. They see a blue one coming and scatter.",
+           "**In the well:** keep it on fill with the aerator off. With it on, pogies spit up and foul the water."
+          ],
+          "src": [
+           "ls_pogie"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "Bridge Side Marina in Grand Isle sold live croakers in 2015, best mid-May into July. Fourchon Marina sells live bait and says it is the only place in south Louisiana with live eels (2025).",
+          "src": [
+           "ls_croaker",
+           "ls_fourchon25"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "la_other",
+        "state": "LA",
+        "label": "Rest of Louisiana (Delacroix, Cocodrie, Calcasieu)",
+        "near": [
+         "cocodrie",
+         "delacroix",
+         "calcasieu"
+        ],
+        "blocks": [
+         {
+          "h": "What we could not find",
+          "p": "Any report on where people here catch or buy live bait."
+         }
+        ]
+       },
+       {
+        "id": "galveston",
+        "state": "TX",
+        "label": "Sabine Pass and Galveston",
+        "near": [
+         "sabine",
+         "galveston"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Shad (menhaden), cast net:** big ones school off the beach in summer, mostly around High Island. Small ones are in the upper bays.",
+           "**Live shrimp, cast net:** around the jetties and bay bulkheads. Let the net sink about 15 ft. In summer, the rock groins along the Galveston seawall, about 8 ft deep.",
+           "**Fresh cull from a shrimp boat:** in July boats off Galveston trade it to anglers. Fresh beats frozen for kings.",
+           "**Hardtails (blue runners), sabiki or small jigs:** oil and gas platforms, wrecks and reefs on the way out."
+          ],
+          "src": [
+           "tsf_natural",
+           "tsf_catch",
+           "tsf_kingfish",
+           "sws_gulfbait"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "The September mullet run is the best time to stock up.",
+          "src": [
+           "tsf_catch"
+          ]
+         },
+         {
+          "h": "Buying it",
+          "p": "Galveston bait shops sell fresh shad. Marinas sell shrimp and croakers.",
+          "src": [
+           "tsf_catch"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "freeport",
+        "state": "TX",
+        "label": "Freeport and Matagorda",
+        "near": [
+         "freeport",
+         "matagorda"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Flyingfish, long dip net:** they swim up to the boat's lights at night by the deep rigs. A Freeport captain calls them the best tuna bait.",
+           "**Blue runners:** the same captain catches them on the way offshore.",
+           "**Hardtails (blue runners), sabiki or small jigs:** oil and gas platforms, wrecks and reefs on the way out."
+          ],
+          "src": [
+           "tsf_wtuna",
+           "sws_gulfbait"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "A named bait spot near the Freeport or Matagorda jetties."
+         }
+        ]
+       },
+       {
+        "id": "midtexas",
+        "state": "TX",
+        "label": "Port O'Connor to Port Aransas",
+        "near": [
+         "portoconnor",
+         "portaransas"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Pinfish, cast net:** around bulkheads at Port O'Connor, on an October trip.",
+           "**Pinfish, tiny hook or trap:** over bottom grass, or by a marina's fish-cleaning table.",
+           "**Pogies, cast net or sabiki:** near passes, bayous and points.",
+           "**Hardtails (blue runners), sabiki or small jigs:** oil and gas platforms, wrecks and reefs on the way out."
+          ],
+          "src": [
+           "tsf_natural",
+           "tsf_catch",
+           "sws_gulfbait"
+          ]
+         },
+         {
+          "h": "What we could not find",
+          "p": "Anything on Port Aransas by name."
+         }
+        ]
+       },
+       {
+        "id": "southtexas",
+        "state": "TX",
+        "label": "Port Mansfield and South Padre Island",
+        "near": [
+         "mansfield",
+         "brazos"
+        ],
+        "blocks": [
+         {
+          "h": "How and where they catch it",
+          "list": [
+           "**Mullet, cast net:** along the jetties. A South Padre guide watches for even one jumping.",
+           "**Pinfish, trap:** set around boat docks.",
+           "**Hardtails (blue runners), sabiki or small jigs:** oil and gas platforms, wrecks and reefs on the way out."
+          ],
+          "src": [
+           "sws_txtarpon",
+           "sws_gulfbait"
           ]
          }
         ]

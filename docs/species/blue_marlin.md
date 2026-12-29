@@ -82,6 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Rigged Spanish mackerel, Horse ballyhoo, Live blackfin tuna, bonito or skipjack. Lures: Large skirted marlin lures. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport Fishing](https://www.sportfishingmag.com/?p=48567) C; [Marlin Magazine](https://www.marlinmag.com/live-bait-blue-marlin) C)
+- Tip, PAN: Blue marlin: a live bonito or small blackfin beside a marked fish. ([Capt. Chase Lake](https://inthebite.com/2025/07/tales-from-the-gulf-fishing-captains/) C)
 
 ### How to fish it
 
@@ -91,6 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. SE: Troll ballyhoo on non-offset circle hooks with light tackle over 200-800 ft. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 - SW: Lures on 80 lb class tackle with 130-200 lb leader, at 8-10 knots. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
 - PAN: A Destin tournament captain marks the fish, gets close, then puts out a live bonito or small blackfin. ([InTheBite](https://inthebite.com/2025/07/tales-from-the-gulf-fishing-captains/) C)
+- Jun-Aug. TX: Live blackfin caught at a deep rig at night, bump-trolled by day: one short, one long. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/choosing-and-fishing-live-bait-in-the-gulf-of-mexico/) C)
 - Troll the 100-fathom curve, canyon edges and color changes. Release in the water; circle hooks on natural bait. Federal HMS permit needed for billfish in federal waters. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport Fishing](https://www.sportfishingmag.com/?p=48567) C; [Marlin Magazine](https://www.marlinmag.com/live-bait-blue-marlin) C)
 
 ### Best light, tide and moon

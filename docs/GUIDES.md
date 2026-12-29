@@ -81,6 +81,7 @@ keeping it alive, 14 fish, when to skip it. Edit the script, not the JSON, for t
 
 **Port by port (2026-12-29):** section `ports`, written by `tools/port_bait_2026_12/add_section.py`: 26 ports, how and where people catch bait at each, and what we could not find.
 It opens on the port you leave from. Edit the script, not the JSON. Gaps and what was left out: [README](../tools/port_bait_2026_12/README.md).
+Ten more ports, Orange Beach to South Padre (`tools/gulf_states_2026_12/add_bait_ports.py`), are in the file and stay hidden until one of the inlets in their `near` list is in `js/inlets.js`.
 
 **Gaps:** Big Bend bait notes are typical practice only (no source found yet); ECF and Keys seasons partly typical;
 no bait-catching spots on the map (the guide points to the Structures layer); Bonita Bullets (Samuel and Ben's bait

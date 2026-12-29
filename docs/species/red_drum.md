@@ -48,8 +48,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
 - Tip, Nov-Dec. PAN: Choctawhatchee Bay in late fall: docks in 7-10 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- Tip, Jan. TX: After a front, reds stack in the drains. ([Capt. Glenn Ging](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
-- Tip, Oct-Nov. PAN: Fall bull reds in Pensacola Bay: under menhaden pushed to the surface. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - Tip, Sep-Oct. ECF: The mullet run starts around September 1, on a front or storm. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, Sep-Nov. SW: Fall: big snook and reds around the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
@@ -84,6 +84,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain looks for cleaner water over oyster shell, near mullet schools, on the incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Nov-Dec. PAN: Docks in 7-10 ft around the Choctawhatchee bayous. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Dec. PAN: At dead low they stack on small drops, where inches of water turn to 3-4 ft. They go back up shallow as the tide moves. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) C)
+- Nov. AL: Bull reds at Dixie Bar, around Sand Island and on the beach from Fort Morgan to Gulf Shores. Look for birds. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-20-26-2026/) C)
+- Jan. TX: After a front drains the marsh, the drains and deeper guts around Matagorda. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
 
 ## How to catch it
 
