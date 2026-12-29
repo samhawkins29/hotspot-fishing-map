@@ -21,10 +21,10 @@ import urllib.request
 
 BASE = 'https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect'
 BATCH = 500
-FLORIDA = '-88.1,23.7,-78.8,31.3'
+COAST = '-98.5,23.7,-78.8,31.3'  # the Texas coast to the Atlantic side of Florida
 # The wide-area charts are fetched for the whole area the map can show, so zooming out never runs off the chart
-BOXES = {'overview': '-100,15,-65,40', 'general': '-91,21.5,-75,33.5', 'coastal': FLORIDA, 'approach': FLORIDA,
-         'harbour': FLORIDA, 'berthing': FLORIDA}
+BOXES = {'overview': '-104,15,-65,40', 'general': '-99.5,21.5,-75,33.5', 'coastal': COAST, 'approach': COAST,
+         'harbour': COAST, 'berthing': COAST}
 GIS_ONLY = re.compile(r'^(SHAPE.*|OBJECTID.*|FID.*|RCID|PRIM|GRUP|OBJL|RVER|AGEN|FIDN|FIDS|LNAM.*|FFPT.*)$', re.I)
 
 

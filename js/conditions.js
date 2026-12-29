@@ -6,6 +6,7 @@
 //   data/sat/wind_latest.json   tools/fetch_wind.py   (NOAA NDBC buoys and C-MAN stations)
 //   data/sat/tides_latest.json  tools/fetch_tides.py  (NOAA CO-OPS high/low predictions, ~15 days)
 import { lunarNoteText } from './moon.js';
+import { onWest, withWest } from './west.js';
 
 const NM_PER_DEG = 60;
 export const WIND_MAX_NM = 60;     // nearest buoy must be this close
@@ -35,13 +36,14 @@ function nearest(list, lat, lon, maxNM, ok = () => true) {
 // ---- loading (one shared copy, refreshed every ~20 min while the app is open) ----
 const cache = {};
 let base = 'data/';
+onWest(() => { for (const c of Object.values(cache)) c.at = 0; });
 async function load(name) {
   const c = cache[name];
   if (c && Date.now() - c.at < REFETCH_MS) return c.data;
   try {
     const r = await fetch(base + 'sat/' + name);
     if (!r.ok) throw new Error(r.status);
-    cache[name] = { at: Date.now(), data: await r.json() };
+    cache[name] = { at: Date.now(), data: await withWest(name, await r.json()) };
   } catch {
     if (!c) cache[name] = { at: Date.now() - REFETCH_MS + 60000, data: null }; // retry in a minute
     else c.at = Date.now() - REFETCH_MS + 60000;

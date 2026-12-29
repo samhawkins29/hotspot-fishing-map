@@ -7,6 +7,8 @@
 //   gs.describe(hit, at)  HTML for the tap sheet (hit = rendered feature from a gs-* layer)
 //   gs.tapLayers          layer ids to query on tap
 //   gs.setArrows(on)      hide or show the flow arrows (off while the Currents layer draws its own)
+import { onWest, westItem, westSat } from './west.js';
+
 const SRC = 'gulfstream';
 const COLOR = '#4d7cff'; // blue, kept apart from the cyan trolling route and magenta ledge
 const CASING = '#0a1a40';
@@ -78,6 +80,17 @@ export function initGulfStream(map, opts = {}) {
     }
   }
 
+  // west of Florida (js/west.js), once somebody looks there
+  let stamp = null;
+  async function widen(manifest) {
+    stamp = manifest?.generated || stamp;
+    const own = state.fc, it = await westItem(stamp, 'gulfstream'), w = it && await westSat(it.file);
+    if (!w || own !== state.fc) return;
+    state.fc = { ...own, features: [...own.features, ...w.features] };
+    map.getSource(SRC).setData(state.fc);
+  }
+  onWest(() => { if (stamp) widen(); });
+
   async function refresh(manifest, force = false) {
     const it = manifest?.products?.gulfstream?.items?.[0];
     if (!it?.file) return;
@@ -89,6 +102,7 @@ export function initGulfStream(map, opts = {}) {
       state.info = it;
       ensureLayers();
       map.getSource(SRC).setData(state.fc);
+      widen(manifest);
     } catch (e) { console.warn('gulf stream unavailable', e); }
   }
 

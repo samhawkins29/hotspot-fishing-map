@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""High and low tide predictions for Florida tide stations (NOAA CO-OPS), ~15 days ahead.
+"""High and low tide predictions for Florida and Alabama tide stations, or with AREA=west Mississippi to Texas (NOAA CO-OPS), ~15 days ahead.
 
 Runs in GitHub Actions (see .github/workflows/pages.yml). Writes data/sat/tides_latest.json:
 
@@ -34,6 +34,12 @@ MUST = ["Mayport", "Fernandina", "Dames Point", "Jacksonville", "St. Augustine",
         "Destin", "Palatka", "Tampa", "Port Manatee", "Venice", "Marco"]
 
 
+IS_WEST = os.environ.get("AREA") == "west"   # Mississippi to Texas, into a file of its own (docs/WEST.md)
+MUST_WEST = ["Biloxi", "Gulfport", "Pascagoula", "Bay Waveland", "Shell Beach", "Pilots Station", "Southwest Pass", "Grand Isle",
+             "Port Fourchon", "Cocodrie", "Eugene Island", "Freshwater Canal", "Calcasieu", "Sabine", "Galveston", "San Luis",
+             "Freeport", "Port O'Connor", "Port Aransas", "Corpus Christi", "Port Mansfield", "Port Isabel", "South Padre"]
+
+
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
@@ -57,10 +63,10 @@ def km(a, b):
     return 12742 * math.asin(math.sqrt(min(1, h)))
 
 
-def florida_stations(meta):
+def florida_stations(meta, states=("FL",)):
     out = []
     for s in meta.get("stations", []):
-        if (s.get("state") or "").upper() != "FL":
+        if (s.get("state") or "").upper() not in states:
             continue
         try:
             lat, lon = float(s["lat"]), float(s["lng"])
@@ -80,7 +86,7 @@ def pick_stations(stations, n=MAX_STATIONS):
             chosen.append(s)
             ids.add(s["id"])
 
-    for key in MUST:
+    for key in MUST_WEST if IS_WEST else MUST:
         hits = [s for s in stations if key.lower() in s["name"].lower()]
         hits.sort(key=lambda s: (not s["harmonic"], len(s["name"])))
         if hits:
@@ -120,7 +126,7 @@ def parse_predictions(js, base_min):
 def reuse(site, out):
     """Keep yesterday's file from the live site if it is fresh enough (predictions don't change)."""
     try:
-        url = site.rstrip("/") + "/data/sat/tides_latest.json"
+        url = site.rstrip("/") + ("/data/sat/w/" if IS_WEST else "/data/sat/") + "tides_latest.json"
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
             raw = r.read()
         js = json.loads(raw)
@@ -156,9 +162,11 @@ def main():
         meta = json.load(open(os.path.join(a.from_dir, "stations.json")))
     else:
         meta = http_json(META)
-    fl = florida_stations(meta)
+    fl = florida_stations(meta, ("MS", "LA", "TX") if IS_WEST else ("FL",))
     picked = pick_stations(fl, a.max)
-    log(f"{len(fl)} Florida tide-prediction stations, using {len(picked)}")
+    if not IS_WEST:  # Alabama's coast lies in Florida's half of the map
+        picked += pick_stations(florida_stations(meta, ("AL",)), 6)
+    log(f"{len(fl)} tide-prediction stations, using {len(picked)}")
 
     out = []
     for s in picked:

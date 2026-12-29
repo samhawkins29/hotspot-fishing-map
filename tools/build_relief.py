@@ -11,7 +11,7 @@ the survey has 8 m cells or finer), plus index.json and survey.bin.
   survey.bin (gzip, bytes, row 0 = north): 0 = none, 1 = ship sonar passes in ~90 m cells, else survey year - 1980 in the
   low six bits, plus 64 for 8 m cells and 128 for 16 m or larger
 """
-import argparse, glob, gzip, hashlib, io, json, math, os
+import argparse, glob, gzip, hashlib, io, json, math, os, sys
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -21,20 +21,22 @@ from rasterio.transform import from_origin
 from rasterio.warp import Resampling, reproject
 from scipy.ndimage import binary_closing, gaussian_filter, label
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves this folder out
+from area import DATA, EAST, NORTH, SOUTH, WEST  # noqa: E402
+
 R = 20037508.342789244
 UNIT_Z, BLOCK = 9, 1024
 NODATA, STEP_M = -32768, 0.05
 MARGIN = 96
 QUALITY = 60
 SHORE_M = -0.3
-WEST, EAST, SOUTH, NORTH = -88.5, -78.5, 23.5, 31.5
 SURVEY_STEP = 1 / 250   # degrees
 GAIN = {14: 16, 13: 16, 11: 30, 9: 70}   # bigger cells average the slopes away, so they need more
 HILL = {14: .4, 13: .4, 11: .3, 9: .2}   # share of "higher or lower than the bottom around it"
 
 p = argparse.ArgumentParser()
 p.add_argument('work')
-p.add_argument('--out', default='data/relief')
+p.add_argument('--out', default=f'{DATA}/relief')
 p.add_argument('--coarse', action='store_true', help='keep levels 13 and 14, draw only 9, 11 and survey.bin again')
 a = p.parse_args()
 
