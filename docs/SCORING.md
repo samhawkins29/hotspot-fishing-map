@@ -239,7 +239,7 @@ shifted by season, region season and nearest satellite SST (a cold snap switches
 
 Regional inshore keys (`data/inshore-rules.json`, added 2026-12-19 for NE Florida): `season_by_region` (inshore-only season,
 e.g. flounder mostly offshore in Jan-Feb while the offshore layer still shows them), `sst_f_by_region` (inshore comfort band in °F),
-`why_by_region` (card text per habitat), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
+`why_by_region` (card text per habitat; Northeast and, since Dec 29, Panhandle from named captains), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
 `floor` far up the river) and `replace_why` (drop the statewide wording that month). `restricted_areas` (GeoJSON, e.g. Naval Station
 Mayport, 33 CFR 334.500/505, and Coast Guard Station Destin, 334.746) are never scored. Tile patches that fix chart coding (Mayport, Fernandina, Destin and Panama City jetties coded as piers)
 live in `tools/inshore_patches/` and are applied on a full rebuild too. Check NE output with `node dev/jax-inshore.mjs --month 12 --sst 58`.

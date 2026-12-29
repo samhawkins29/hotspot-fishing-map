@@ -3,6 +3,7 @@
 // - every guide in the index has a file whose id matches, with title, summary and sections
 // - every block uses a known type; picks have options with blocks
 // - every source a block cites is in the guide's sources map, with a title, type and link
+// - a port list covers every inlet once, so it can follow "Leaving from"
 // - rig ids exist in data/tackle.json or Samuel's Rig Book (data/rigbook.json)
 // - rules ids exist in data/fish-rules.json; links to other guides point at guides in the index (warning if not)
 // - no size/bag/season limits typed into guide text (they come only from data/fish-rules.json)
@@ -10,6 +11,7 @@
 // - every guide renders to HTML with no "undefined"
 import { readFileSync, existsSync } from 'node:fs';
 import { guideHTML } from '../js/guides.js';
+import { INLETS } from '../js/inlets.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const index = read('data/guides/index.json');
@@ -49,6 +51,12 @@ function checkBlocks(blocks, where, g, seen) {
         if (optIds.has(o.id)) fail(`${at}: duplicate pick option ${o.id}`);
         optIds.add(o.id);
         checkBlocks(o.blocks, `${at}.pick.${o.id}`, g, seen);
+      }
+      // a port list follows "Leaving from", so every inlet must lead to exactly one port
+      if (b.pick.key === 'port') {
+        const near = b.pick.options.flatMap((o) => o.near || []);
+        for (const i of INLETS) if (near.filter((n) => n === i.id).length !== 1) fail(`${at}: inlet ${i.id} is in ${near.filter((n) => n === i.id).length} ports, needs 1`);
+        for (const n of near) if (!INLETS.some((i) => i.id === n)) fail(`${at}: no inlet ${n}`);
       }
     }
   });
