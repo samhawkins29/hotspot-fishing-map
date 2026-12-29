@@ -318,6 +318,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/trap_sizes_2026_12/`: fish size by depth
 - `tools/university_2026_12/`: changes from university studies
 - `tools/panhandle_2026_12/`: Panhandle fish: months, yellowfin settings, deep rigs, captain tips, with the evidence and tests
+- `tools/destin_live_bait_2026_12/`: writes the Destin section of the live bait guide, with how it was checked
 - `tools/destin_tips_2026_12/`: Destin and Panhandle captains, writers and shops: tips, card lines, how each was checked
 - `tools/destin_places_2026_12/`: Destin fish buoys, SS United States and reef camera spots: builds and applies them
 - `tools/yellowfin_2026_12/`: yellowfin catches off Canaveral

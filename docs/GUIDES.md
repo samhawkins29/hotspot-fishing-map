@@ -75,6 +75,9 @@ on live bait; gut-hooked Tampa Bay seatrout >25% vs <2% mortality (Murphy et al.
 red drum gut-hooking from 35-40% to 5-10% (SC DNR). Few true head-to-head tests exist for Florida saltwater fish;
 update the verdict if better studies turn up.
 
+**Destin (2026-12-29):** section `destin`, written by `tools/destin_live_bait_2026_12/add_section.py`: bait by month, where to catch it by East Pass and in the bay,
+keeping it alive, 14 fish, when to skip it. Edit the script, not the JSON, for that section.
+
 **Gaps:** Big Bend bait notes are typical practice only (no source found yet); ECF and Keys seasons partly typical;
 no bait-catching spots on the map (the guide points to the Structures layer); Bonita Bullets (Samuel and Ben's bait
 tube product) is not mentioned yet at Samuel's request; Keys sanctuary baitfish permits end in 2027, re-check then.
