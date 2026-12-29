@@ -20,7 +20,7 @@ Reasons and the full list: [docs/STANDARDS.md](docs/STANDARDS.md).
    divespots.com, paid spot lists, or any site whose terms forbid it. [DATA-SOURCES](docs/DATA-SOURCES.md)
 2. **Never fill in anything without a cited source.** Leave the gap and say it is unknown. Every source is rated A to F and the rating counts
    in the score. [SOURCE-RATINGS](docs/SOURCE-RATINGS.md)
-3. **Size, bag and season limits come only from `data/fish-rules.json`**, rebuilt daily from FWC and NOAA. Never type one anywhere else. Wherever
+3. **Size, bag and season limits come only from `data/fish-rules.json`** (Florida, NOAA) **and `data/state-rules.json`** (Alabama to Texas), checked daily. Never type one anywhere else. Wherever
    they show, say to confirm with FWC or NOAA. "In season" in the scoring files means *the fish are around*, not that it is legal. [FISH-RULES](docs/FISH-RULES.md)
 4. **`data/hotspot-rules.json` is the source of truth for scoring.** Edit it, never regenerate it from old scripts. [SCORING](docs/SCORING.md)
 5. **Simple screens.** Good defaults, few knobs, big buttons, new layers off. [UI-CHECK](docs/UI-CHECK.md)

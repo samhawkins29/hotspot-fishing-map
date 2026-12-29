@@ -175,6 +175,8 @@ steps, remembered) and tap **Set anchor here**. Two GPS fixes in a row outside t
 fix doesn't): beeps every 2.5 s, vibration and a flashing red banner with **Silence** and **Stop alarm**. Back inside,
 it goes quiet and re-arms. The screen is kept on while it runs; the sheet says plainly that a web app loses GPS when
 the screen sleeps or you switch apps, so keep the app open and the tablet plugged in. The anchor spot survives a reload.
+The sound does not: a browser keeps a page silent until someone touches it. So when the app opens again with an anchor set, a banner says
+"no sound yet" and asks for one tap. It then beeps once, so you know it works.
 
 ## Share by link
 
