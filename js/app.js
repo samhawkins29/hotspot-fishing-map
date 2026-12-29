@@ -695,7 +695,7 @@ function initBreaksAndRoute() {
   // over the hot spot colors, under the breaks and the route
   radar = initRadar(map, { beforeId: () => ['breaks-casing', 'breaks-ledge-glow', 'warnings-fill', 'lightning', 'tap-point'].find((id) => map.getLayer(id)), lightningBeforeId: () => 'tap-point' });
   radar.start();
-  warnings = initWarnings(map, { getMyPosition: () => myPosition, beforeId: () => (map.getLayer('lightning') ? 'lightning' : 'tap-point') });
+  warnings = initWarnings(map, { getMyPosition: () => (watchId !== null ? myPosition : null), beforeId: () => (map.getLayer('lightning') ? 'lightning' : 'tap-point') });
   warnings.start();
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
@@ -1158,7 +1158,7 @@ function buildPanel() {
   }), satItem(warnings.item, {
     attach: warnings.item.attach, swatches: warnings.swatches, keywords: 'storm warning warnings alert alerts special marine thunderstorm tornado waterspout gale small craft advisory wind weather nws',
     hint: 'Danger areas from the National Weather Service',
-    note: 'Red: a storm warning is in effect inside that outline, for danger that is short and close, usually up to 2 hours. Orange: a gale warning (34 to 47 knots of wind) or stronger for that whole stretch of water. Tap the map to read what covers a spot, including small craft advisories and watches, which are too common to color in.',
+    note: 'Red: a storm warning is in effect inside that outline, for danger that is short and close, usually up to 2 hours. Orange: a gale warning (34 to 47 knots of wind) or stronger for that whole stretch of water. One that starts later shows its time. Tap the map to read what covers a spot, including small craft advisories and watches, which are too common to color in.',
   })] });
   if (hotspots) {
     const c = map.getCenter();

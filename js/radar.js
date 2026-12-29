@@ -7,7 +7,7 @@
 import { mapChip } from './map-chips.js';
 import { cellIndex } from './raster.js';
 import { distanceNM, bearingDeg } from './geo.js';
-import { RADAR, LIGHTNING, listUrls, parseList } from './mrms.js';
+import { RADAR, LIGHTNING, listUrls, parseList, WINDOW } from './mrms.js';
 import { RADAR_SWATCHES, rainWords } from './radar-colors.js';
 
 const KEY = 'hotspot.radar.v1', MIN = 60000;
@@ -18,9 +18,10 @@ const clock = (t) => new Date(t).toLocaleTimeString([], { hour: 'numeric', minut
 const compass = (b) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(b / 45) % 8];
 
 /** Age of a picture -> { min, text, old, gone }. */
+export const AHEAD_MIN = 3; // a picture from the future: the clock on this device is behind, so its age can't be known
 export function ageOf(time, now = Date.now()) {
   const min = Math.max(0, Math.round((now - time) / MIN));
-  return { min, text: min < 1 ? 'just now' : `${min} min ago`, old: min > OLD_MIN, gone: min > HIDE_MIN };
+  return { min, text: min < 1 ? 'just now' : `${min} min ago`, old: min > OLD_MIN, gone: min > HIDE_MIN || time - now > AHEAD_MIN * MIN };
 }
 /** The files to play: the newest at or before 30, 20 and 10 minutes back, then the newest. */
 export function loopFiles(files) {
@@ -52,8 +53,15 @@ function boltImage() {
 export function initRadar(map, opts = {}) {
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
   const supported = typeof DecompressionStream === 'function' && typeof OffscreenCanvas === 'function';
-  const st = { on: !!saved.on, opacity: saved.opacity ?? 0.7, busy: false, error: '', files: [], frames: new Map(), newest: null, bolts: null, boltTime: 0, nextAt: 0, playing: false, shown: null };
+  const st = { on: !!saved.on, opacity: Math.max(0.3, saved.opacity ?? 0.7), busy: false, error: '', files: [], frames: new Map(), newest: null, bolts: null, boltTime: 0, nextAt: 0, playing: false, shown: null };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: st.on, opacity: st.opacity })); } catch { /* storage blocked */ } };
+
+  // the later of two clocks, so setting the device's clock back can't make an old picture new again
+  let wall0 = Date.now(), perf0 = performance.now();
+  const nowT = () => { const w = Date.now(), p = wall0 + performance.now() - perf0; if (w > p) { wall0 = w; perf0 = performance.now(); return w; } return p; };
+  const clockBehind = () => st.newest - Date.now() > AHEAD_MIN * MIN;
+
+  const due = () => Date.now() >= st.nextAt || st.nextAt - Date.now() > EVERY_MIN * MIN;
 
   let worker = null, turn = 0;
   const waiting = new Map();
@@ -129,7 +137,7 @@ export function initRadar(map, opts = {}) {
   }
 
   function draw() {
-    const now = Date.now(), r = st.newest && !ageOf(st.newest, now).gone, b = st.bolts && !ageOf(st.boltTime, now).gone;
+    const now = nowT(), r = st.newest && !clockBehind() && !ageOf(st.newest, now).gone, b = st.bolts && !ageOf(st.boltTime, now).gone;
     if (map.getLayer('radar')) {
       map.setLayoutProperty('radar', 'visibility', st.on && r ? 'visible' : 'none');
       map.setPaintProperty('radar', 'raster-opacity', st.opacity);
@@ -190,11 +198,12 @@ export function initRadar(map, opts = {}) {
   function status() {
     if (!supported) return { text: 'This browser can\'t show live radar. Try an up-to-date Chrome.', bad: true };
     if (!st.newest) return st.busy ? { text: 'Loading radar…' } : { text: 'No radar: no signal, or NOAA is not answering. Trying again every minute.', bad: true };
-    if (st.playing) return st.shown === st.newest || st.frames.size < 2 ? { text: `Radar ${clock(st.shown)} (newest)` } : { text: `Radar ${clock(st.shown)} (earlier)` };
-    const a = ageOf(st.newest);
+    if (clockBehind()) return { text: 'The clock on this device is wrong, so the radar\'s age can\'t be known. Set the clock.', bad: true };
+    if (st.playing && !ageOf(st.newest, nowT()).old) return st.shown === st.newest || st.frames.size < 2 ? { text: `Radar ${clock(st.shown)} (newest)` } : { text: `Radar ${clock(st.shown)} (earlier)` };
+    const a = ageOf(st.newest, nowT());
     if (a.gone) return { text: `No radar now: the last picture is from ${clock(st.newest)}, too old to show`, bad: true };
     if (a.old) return { text: `OLD radar, ${clock(st.newest)} (${a.text}). Storms have moved.`, bad: true };
-    const l = st.bolts && ageOf(st.boltTime);
+    const l = st.bolts && ageOf(st.boltTime, nowT());
     return { text: `Radar ${clock(st.newest)}, ${a.text}${!l || l.gone ? '. Lightning did not load' : l.old ? `. Lightning is OLD, ${l.text}` : ''}`, bad: !l || l.old };
   }
   function ui() {
@@ -203,17 +212,18 @@ export function initRadar(map, opts = {}) {
     if (chip.textContent !== s.text) chip.textContent = s.text;
     el.hidden = !st.on;
     now.textContent = s.text; now.classList.toggle('bad', !!s.bad);
-    btn.hidden = !st.newest || ageOf(st.newest).gone;
+    btn.hidden = !st.newest || clockBehind() || ageOf(st.newest, nowT()).old; // an old storm isn't replayed as if it were now
     btn.textContent = st.playing ? '■ Stop' : '▶ Play the last 30 minutes';
     if (st.playError) now.textContent += '. The replay did not load.';
   }
 
   setInterval(() => {
     if (!st.on) return;
-    if (!document.hidden && Date.now() >= st.nextAt) check();
+    if (!document.hidden && due()) check();
+    if (st.playing && ageOf(st.newest, nowT()).old) stop();
     if (!st.playing) draw(); // the age counts up, and an old picture comes off, with or without signal
   }, 15000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && st.on) { draw(); if (Date.now() >= st.nextAt) check(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && st.on) { draw(); if (due()) check(); } });
   window.addEventListener('online', () => { if (st.on && st.error) check(); });
   ui();
 
@@ -226,23 +236,24 @@ export function initRadar(map, opts = {}) {
       get opacity() { return st.opacity; },
       setOn(v) {
         st.on = !!v; save();
-        if (st.on) { show(st.newest); if (Date.now() >= st.nextAt) check(); } else if (st.playing) stop();
+        if (st.on) { show(st.newest); if (due()) check(); } else if (st.playing) stop();
         draw();
       },
-      setOpacity(v) { st.opacity = Math.max(0, Math.min(1, v)); save(); draw(); },
+      setOpacity(v) { st.opacity = Math.max(0.3, Math.min(1, v)); save(); draw(); },
     },
     /** Tap card rows: what the radar shows at a spot and the nearest ground strike. */
     tapRow(lon, lat) {
-      const f = st.on && st.frames.get(st.newest), a = f && ageOf(st.newest);
+      const f = st.on && !clockBehind() && st.frames.get(st.newest), a = f && ageOf(st.newest, nowT());
       let h = '';
       if (f?.grid && !a.gone) {
         const i = cellIndex(f.grid, lon, lat), v = i < 0 ? -999 : f.grid.data[i] / 10;
         h += `<dt>Radar</dt><dd class="rd-tap">${rainWords(v)} <span class="small ${a.old ? 'rd-old' : 'muted'}">(${a.old ? 'OLD, ' : ''}${a.text})</span></dd>`;
       }
-      if (st.on && st.bolts && !ageOf(st.boltTime).gone) {
+      if (st.on && st.bolts && !clockBehind() && !ageOf(st.boltTime, nowT()).gone) {
         let best = null, nm = Infinity;
+        const far = Math.min((WINDOW.north - lat) * 60, (lat - WINDOW.south) * 60, ...[lon - WINDOW.west, WINDOW.east - lon].map((d) => d * 60 * Math.cos(lat * Math.PI / 180))); // nm to the edge of what we load
         for (let i = 0; i < st.bolts.length; i += 2) { const p = { lon: st.bolts[i], lat: st.bolts[i + 1] }, d = distanceNM({ lon, lat }, p); if (d < nm) { nm = d; best = p; } }
-        h += `<dt>Lightning</dt><dd class="rd-bolt">${best && nm <= 100 ? `Nearest strike ${nm < 10 ? nm.toFixed(1) : Math.round(nm)} nm ${compass(bearingDeg({ lon, lat }, best))}` : 'None seen within 100 nm'} <span class="small muted">(30 min to ${clock(st.boltTime)}, ground strikes)</span></dd>`;
+        h += `<dt>Lightning</dt><dd class="rd-bolt">${far <= 0 ? 'No data here' : best && nm <= Math.min(100, far) ? `Nearest strike ${nm < 10 ? nm.toFixed(1) : Math.round(nm)} nm ${compass(bearingDeg({ lon, lat }, best))}` : best && nm <= 100 ? `One ${Math.round(nm)} nm ${compass(bearingDeg({ lon, lat }, best))}, maybe closer ones past the edge of the data` : `None seen within ${Math.round(Math.min(100, far))} nm`} <span class="small muted">(30 min to ${clock(st.boltTime)}, ground strikes)</span></dd>`;
       }
       return h;
     },

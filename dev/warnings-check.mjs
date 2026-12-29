@@ -5,7 +5,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
-import { parseAlerts, activeAt, shapes } from '../js/warnings.js';
+import { summary, parseAlerts, activeAt, shapes } from '../js/warnings.js';
 
 const SHOTS = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : '';
 let fails = 0;
@@ -38,6 +38,14 @@ ok(fc.features.length === 2 && fc.features.at(-1).properties.level === 2 && fc.f
 let threw = false; try { parseAlerts({ title: 'busy' }, ZONES); } catch { threw = true; }
 ok(threw, 'an error page is not read as "no warnings"');
 
+const say = (alerts, zones = ZONES) => summary(parseAlerts({ features: alerts }, zones), now), NONE = /^No storm or wind warnings/;
+ok(NONE.test(say([])) && NONE.test(say([alert('Small Craft Advisory', now, { ugc: ['AMZ452'] }), alert('Gale Warning', now, { ugc: ['AMZ182'] })])), 'says none only when no warning is out near Florida or the northern Gulf');
+for (const e of ['Hurricane Warning', 'Storm Warning', 'Tropical Storm Warning', 'Gale Warning']) ok(say([alert(e, now, { ugc: ['AMZ452'] })]) === `Out now: ${e}.`, `${e} is named, never "none"`);
+ok(/^Later: Gale Warning, from /.test(say([alert('Gale Warning', now, { ugc: ['AMZ452'], from: 3 * H, to: 9 * H })])), 'a warning that starts later is named');
+ok(/ from /.test(shapes(parseAlerts({ features: [alert('Gale Warning', now, { ugc: ['AMZ452'], from: 3 * H, to: 9 * H })] }, ZONES), now).features[0].properties.event), 'and drawn, with its time');
+ok(/^Not on the map, no outline: Gale Warning/.test(say([alert('Gale Warning', now, { ugc: ['GMZ631'] })])) && /Gale/.test(say([alert('Gale Warning', now, { ugc: ['AMZ452'] })], [])), 'one we cannot draw is still named, also without the zone file');
+ok(/Tsunami Warning/.test(say([alert('Tsunami Warning', now, { ugc: ['FLZ202'] })])) && parseAlerts({ features: [alert('Winter Storm Watch', now, { ugc: ['FLZ202'] })] }, ZONES).length === 0, 'tsunami warnings count, winter storms do not');
+
 const { chromium } = createRequire(import.meta.url)('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/json' };
 const server = http.createServer(async (req, res) => {
@@ -68,7 +76,7 @@ async function run(name, viewport) {
   const hit = await page.evaluate(() => { const m = window.hotspot.map, at = (p) => m.queryRenderedFeatures(m.project(p), { layers: ['warnings-fill'] }).map((f) => f.properties.event).join(); return [at([-81, 30.4]), at([-81.3, 30.1]), at([-80.6, 30.3])]; });
   ok(/Special Marine/.test(hit[0]) && hit[1] === 'Gale Warning' && hit[2] === '', `${name}: drawn in the right places`);
   await pressMap(page, 'btn-layers');
-  ok(/^1 storm warning now, 1 wind warning\. Checked/.test(await says.innerText()), `${name}: the row counts them (${await says.innerText()})`);
+  ok(/^Out now: Special Marine Warning, Gale Warning\. Checked/.test(await says.innerText()), `${name}: the row counts them (${await says.innerText()})`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-warn-row.png` });
   await page.click('#layers-panel .close-btn');
   // tap inside it
@@ -97,6 +105,9 @@ async function run(name, viewport) {
   await page.waitForFunction(() => /not checked since/i.test(document.querySelector('.sp-item[data-id="warnings"] .rd-now').textContent));
   ok(/where you are/.test(await chip.innerText()), `${name}: no signal, the warning stays up until it ends`);
   await page.clock.fastForward(15 * MIN);
+  await page.waitForFunction(() => /^⚠ Gale Warning where you are.* Last checked/.test(document.querySelector('.warn-chip').textContent));
+  ok(true, `${name}: a gale warning where you are is named too, with when it was last checked`);
+  await page.clock.fastForward(10 * MIN);
   await page.waitForFunction(() => /not checked/.test(document.querySelector('.warn-chip').textContent));
   ok(!(await page.evaluate(() => window.hotspot.map.querySourceFeatures('warnings').some((f) => f.properties.level === 2))), `${name}: it goes when it ends, and the map says warnings aren't being checked (${await chip.innerText()})`);
   await pressMap(page, 'btn-layers');
@@ -108,6 +119,25 @@ async function run(name, viewport) {
   await ctx.close();
 }
 await Promise.all([run('tablet', { width: 1280, height: 800 }), run('phone', { width: 390, height: 844 })]);
+// a wrong clock, and a zone file that never comes
+async function odd(name, { clock = 0, stall = false }) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block', geolocation: { latitude: 30.4, longitude: -81.0 }, permissions: ['geolocation'] });
+  await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); });
+  const t0 = Date.now();
+  await ctx.route('https://api.weather.gov/**', (rt) => rt.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { updated: new Date(t0).toISOString(), features: [alert('Special Marine Warning', t0, { ring: SMW, ugc: ['AMZ452'], from: -MIN, to: 45 * MIN })] } }));
+  await ctx.route('**/data/sat/forecast_latest.json*', (rt) => (stall ? null : rt.fulfill({ json: { zones: ZONES, alerts: [] } })));
+  const page = await ctx.newPage(); page.setDefaultTimeout(40000);
+  await page.clock.install({ time: t0 + clock });
+  await page.goto(`http://localhost:${server.address().port}/`);
+  await page.locator('button:has-text("I agree")').first().click();
+  await page.waitForFunction(() => window.hotspot?.warnings); await startGps(page);
+  const t = page.locator('.sp-item[data-id="warnings"] .rd-now');
+  for (let i = 0; i < 6 && !/Out now/.test(await t.textContent()); i++) { await page.clock.fastForward(16000); await page.waitForTimeout(700); }
+  await page.clock.fastForward(16000);
+  ok(/^Out now: Special Marine Warning/.test(await t.textContent()) && /where you are/.test(await page.locator('.warn-chip').textContent()), `${name}: the warning still shows (${await t.textContent()})`);
+  await ctx.close();
+}
+await odd('clock an hour slow', { clock: -H }); await odd('clock 70 minutes fast', { clock: 70 * MIN }); await odd('zone file never comes', { stall: true });
 await browser.close(); server.close();
 console.log(fails ? `${fails} FAILED` : 'all good');
 process.exit(fails ? 1 : 0);

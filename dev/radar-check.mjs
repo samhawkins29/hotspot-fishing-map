@@ -148,6 +148,8 @@ async function run(name, viewport) {
   ok(!(await vis('lightning')) && (await page.locator('.rd-play').textContent()).includes('Stop'), `${name}: the replay names each time and hides today's bolts (${await chip.textContent()})`);
   await page.locator('.rd-play').click();
   await says(/min ago/);
+  const edge = await page.evaluate(() => [window.hotspot.radar.tapRow(-83.9, 23.8), window.hotspot.radar.tapRow(-75, 24)]);
+  ok(/None seen within 48 nm/.test(edge[0]) && /No data here/.test(edge[1]), `${name}: near the edge of the data, a tap claims only as far as it can see`);
   // no signal: the picture ages in plain sight, then goes
   NOAA.up = false;
   await page.clock.fastForward(20 * MIN);
@@ -162,6 +164,14 @@ async function run(name, viewport) {
   const asked = NOAA.asked;
   await page.clock.fastForward(10 * MIN);
   ok(!(await chip.isVisible()) && NOAA.asked === asked, `${name}: off stops the downloads`);
+  // a clock that is behind: the age can't be known, so nothing is drawn
+  NOAA.up = true;
+  await page.evaluate(() => localStorage.setItem('hotspot.radar.v1', '{"on":true}'));
+  await page.clock.setSystemTime(start - 8 * MIN);
+  await page.reload();
+  await says(/^The clock on this device is wrong/);
+  ok(!(await vis('radar')), `${name}: a clock that runs behind never makes an old picture look new`);
+  NOAA.up = false;
   // first use with no signal
   await page.evaluate(() => localStorage.setItem('hotspot.radar.v1', '{"on":true}'));
   await page.reload();
