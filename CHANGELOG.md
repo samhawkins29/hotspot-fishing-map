@@ -35,7 +35,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 6:13 PM — Panhandle: white trout, lionfish and mullet advice, and pigfish in the right months ([#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201))
+### 6:22 PM — Panhandle: white trout, lionfish and mullet advice, and pigfish in the right months ([#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201))
 
 - **What, months (Panhandle only):** pigfish, a bait fish the map has no color for, are best October to December on the card, not May and June. Lane snapper in December and blue runner in November now show faintly instead of not at all.
 - **What, fish cards:** 12 new lines. White trout at the Pensacola Bay and Garcon Point bridges in fall and winter, how divers find and spear lionfish and what to do about a sting, when mullet leave the bays and how to hook one,
@@ -43,6 +43,25 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. These fish had no local advice, or were hidden in months people catch them.
 - **Tested:** months on 43,928 dock interviews, 2005-2025. For pigfish the old months did worse than luck; months picked from the first ten years alone did clearly better on the last eleven. Mangrove snapper in January and ladyfish in April were checked and stay hidden: too few are caught.
   Every line's page was opened and the sentence found. [What was left out](tools/panhandle_gaps_2026_12/README.md). Not tested: a real tablet, or a day on the water.
+
+### 6:30 PM — Live rain radar, lightning and storm warnings, and highlight a depth range ([#121](https://github.com/samhawkins29/hotspot-fishing-map/pull/121))
+
+- **What, radar:** **Layers > Weather now > Rain radar and lightning**, off until you turn it on. NOAA's radar about every 5 minutes, a bolt where lightning hit in the last 30, and a button to play the last 30 minutes. Tap the map for the
+  rain at a spot and the nearest strike. The picture's age is always at the top left of the map. It turns red after 15 minutes and comes off after an hour.
+- **What, warnings:** **Storm warnings**, on by default. National Weather Service storm warnings in red, gale or stronger in orange, also ones that start later, with the time. The line under the switch names every one that is out. A tap lists what covers that spot, small craft advisories and watches too. With GPS on, a red line shows when you are
+  inside a storm or gale warning, or when there is no signal to check. Past 60 nm wind warnings may not reach it, and it says so.
+- **What, depths:** **Layers > More about the bottom > Highlight a depth range** lights up only the water between two depths. It starts with the best depth for the fish on your map; + and - or typing set your own. Works offline.
+- **Why:** the biggest safety gap, and two of the three things Samuel picked (Dec 24), in the check of about 20 paid apps.
+- **Good to know:** radar and warnings need signal, and radar uses up to 4 MB every 5 minutes. Far offshore, radar looks over low showers. Bolts are ground strikes only.
+- **Tested:** every cell the same as a second reader's on six NOAA files, radar range off Destin out to the farthest rig, a real storm line off Destin (Dec 23), no signal, old pictures, a day with no lightning (it read as a failure at first, now fixed), a wrong clock on the tablet,
+  a second reader who found ten faults, all fixed (the worst: "No storm warnings" during a gale or hurricane warning),
+  phone, upright and sideways tablet, large text. `dev/radar-check.mjs`, `dev/warnings-check.mjs`, `dev/depthband-check.mjs`. Not tested: a real phone or tablet, or on the water.
+
+### 6:22 PM — Man overboard: nothing covers the instructions ([#205](https://github.com/samhawkins29/hotspot-fishing-map/pull/205))
+
+- **What:** small messages, like the East Pass caution after you pick Destin or "Link copied", stay hidden while the Man overboard or anchor alarm banner is up.
+- **Why:** they were drawn on top of the banner for 4 seconds or more, right when you need to read what to do. Found by a second reader on Dec 29.
+- **Tested:** `dev/safety-check.mjs` on five screen sizes. It failed on all five before the fix. Not tested: a real tablet.
 
 ### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 
