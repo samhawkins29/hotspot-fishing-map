@@ -90,9 +90,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - BIGBEND: Live shrimp over rock piles with very little weight: a captain uses 1/8 oz. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
 - KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. From a boat on the Gulf side, use one with a circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Jul-Aug. PAN: Deep docks and pilings with live menhaden or shrimp. If they only nip, drop to 12 lb leader and a No. 2 circle. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 - If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, KEYS: Chum 15 to 20 minutes, start with one line, move after 30 to 45. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C)
+- Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
 - Tip, ECF: Small jigs, 20-60 g, in 70-100 ft for mangrove and lane snapper and sea bass. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
 - Tip, Sep-Nov. KEYS: Jig just heavy enough to hang mid-column; cast parallel to the bridge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
@@ -229,7 +231,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | BIGBEND | 0.7 | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 |
-| PAN | 0.2 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.2 |
+| PAN | 0.2 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
 
 NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 9/12 months; PAN: peak none; shown 6/12 months.
 
@@ -274,6 +276,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-25 [#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144): Baited jighead lines now say circle hook on the Gulf side. Why: FWC reef fish hook rule.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.55 (0.5 = coin flip); the best-scored fifth of a bay caught 1.5 times the usual (was 1.1). Southwest bays, November to April: a little slower (season 0.9 to 0.72-0.79), in both NOAA interviews and FWC nets.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND best depth now 80-150 ft, limits 0-300 ft; summer depth no longer applies in BIGBEND; PAN months: Feb 0.2 to 0.4, Mar 0.2 to 0.4, Apr 0.2 to 0.4; KEYS months: Feb 1 to 0.9, Mar 1 to 0.85, Apr 1 to 0.85, May 1 to 0.85; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle December 0.2 -> 0.4 (slow month). Why: angler interviews, 37 days.
 
 ## Where the data lives
 

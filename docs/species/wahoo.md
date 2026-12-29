@@ -262,7 +262,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| PAN | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.3 |
+| PAN | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.4 |
 
 NE: peak Jan, Feb, Mar, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 9/12 months; SE: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; KEYS: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak none; shown 9/12 months.
 
@@ -318,6 +318,7 @@ Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-adv
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst max 89.6->87.8F (31C; ICCAT 20-30C preference, iccatwah2021); spawning filled Jun-Aug, Florida Atlantic/Bahamas/N Gulf (jenkins2009, iccatwah2021); caveat notes Pacific tag support (sepulveda2011). Season NE/ECF proposal rejected (spawning-only evidence); sst_confidence not raised (no new Florida data). weights {'sst': 0.3, 'front': 0.25, 'chl': 0.05, 'depth': 0.25, 'struct': 0.2} -> {'sst': 0.3, 'front': 0.2, 'chl': 0.1, 'depth': 0.1, 'slope': 0.2, 'struct': 0.1}; depth {'min': 100, 'opt_min': 150, 'opt_max': 600, 'max': 6000} -> {'min': 100, 'opt_min': 130, 'opt_max': 600, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4
 - 2026-12-18 [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) **(PR open, not live yet)**: Temperature breaks on the ledge boost wahoo there (PR open).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185) **(PR open, not live yet)**: Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.
 
 ## Where the data lives
 

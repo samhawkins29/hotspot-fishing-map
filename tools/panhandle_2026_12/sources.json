@@ -1,0 +1,23 @@
+{
+ "pan_mrip": {
+  "title": "NOAA angler survey (MRIP), Florida Panhandle and Alabama interviews 2015-2025: 85,149 trips (tools/panhandle_2026_12)",
+  "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+  "kind": "survey",
+  "read": "yes",
+  "area": "florida"
+ },
+ "pan_rodeo": {
+  "title": "Destin Fishing Rodeo: overall winners 2017, 2019, 2022 and 2023",
+  "url": "https://destinfishingrodeo.org/wp-content/uploads/2024/10/75th-Annual-Destin-Fish-Rodeo-OVERALL-WINNERS.pdf",
+  "kind": "report",
+  "read": "yes",
+  "area": "florida"
+ },
+ "pan_oisst": {
+  "title": "NOAA daily sea surface temperature (OISST v2.1), matched to 494 winter longline sets (tools/panhandle_2026_12)",
+  "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+  "kind": "survey",
+  "read": "yes",
+  "area": "florida"
+ }
+}

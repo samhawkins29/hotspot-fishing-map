@@ -23,7 +23,8 @@ ok(salt.rle.filter((_, i) => i % 2).reduce((a, b) => a + b, 0) === GRID.width * 
 ok(Object.keys(salt.species).every((id) => C.byId[id]), 'every fish in the file is in the rules');
 const inland = json('tools/salinity_2026_12/inland.json');
 const never = Object.entries(salt.species).filter(([, s]) => s.zones.some((z) => kind(z) === 'salt')).map(([id]) => id);
-ok(never.every((id) => Object.keys(inland.trips).some((r) => inland.trips[r] >= 5000 && (inland.caught[id][r] || 0) * 3000 < inland.trips[r])), `salty water only rules out a fish that next to no bay trip caught (${never.length} fish)`);
+const BEACH_ONLY = ['gulf_kingfish']; // surf fish, 12 times likelier on a Panhandle beach trip than a bay trip (BEACH_ONLY in tools/salinity_2026_12/build.py)
+ok(never.every((id) => BEACH_ONLY.includes(id) || Object.keys(inland.trips).some((r) => inland.trips[r] >= 5000 && (inland.caught[id][r] || 0) * 3000 < inland.trips[r])), `salty water only rules out a fish that next to no bay trip caught (${never.length} fish)`);
 
 // places people know
 const P = { palatka: [-81.63, 29.65], 'Lake George': [-81.6, 29.28], 'downtown Jacksonville': [-81.66, 30.32], Mayport: [-81.42, 30.395], 'Intracoastal at Palm Valley': [-81.39, 30.14], 'Nassau Sound': [-81.46, 30.52], 'ocean off Mayport': [-81.35, 30.4], 'St. Joseph Bay': [-85.36, 29.78], 'Apalachicola Bay': [-84.95, 29.68], 'Skyway bridge': [-82.65, 27.62],
@@ -38,6 +39,7 @@ for (const id of ['black_sea_bass', 'gag', 'gulf_kingfish']) ok(!out(id, 'downto
 for (const id of ['red_drum', 'spotted_seatrout', 'southern_flounder', 'atlantic_croaker', 'bull_shark']) ok(!out(id, 'palatka'), `${id}: kept at Palatka`);
 for (const id of ['cobia', 'spanish_mackerel', 'gag', 'king_mackerel']) ok(!out(id, 'St. Joseph Bay') && !out(id, 'Skyway bridge'), `${id}: kept in salty St. Joseph Bay and at the Skyway`);
 
+ok([[-86.52, 30.4], [-87.05, 30.37]].every(([x, y]) => tooFresh(C, C.byId.gulf_kingfish, x, y) && !tooFresh(C, C.byId.southern_kingfish, x, y)) && !tooFresh(C, C.byId.gulf_kingfish, -86.6, 30.39), 'gulf_kingfish: not in Choctawhatchee or Pensacola Bay, still in the surf; southern kingfish stay in the bays');
 ok(!out('tripletail', 'Apalachicola Bay'), 'tripletail: kept in Apalachicola Bay');
 
 // the worker, with and without the zones

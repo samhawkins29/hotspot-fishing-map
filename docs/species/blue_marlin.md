@@ -69,6 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Canyon edges and rises: the Nipple in about 600 ft, the Elbow, the Spur and the 131 Hole. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
 - SW: Cobalt blue water. One crew found them about 135 miles out, over 1,400 ft. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
 - SE: Blue water from 200 to 800 ft, around the 100-fathom curve. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- Jul-Aug. PAN: Current of about 1 to 1.5 knots. Above 2.5 it gets much harder, a captain says. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 
 ## How to catch it
 
