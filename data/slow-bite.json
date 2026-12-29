@@ -13,6 +13,7 @@
       {"regions": ["KEYS", "SW"], "text": "On a busy boat, do what the others are not: a captain catches more on jigs when most people have bait down.", "src": ["fsftv_grouper"]}
     ],
     "gag": [
+      {"regions": ["BIGBEND"], "text": "On shallow rocks, 30 to 40 casts with no bite means go to the next rock. When one bites, keep casting: they quit when you stop.", "src": ["swbb_branch"]},
       {"regions": ["BIGBEND", "SW"], "text": "When the bite stops, move, but not far. Swap a tired bait for a lively one.", "src": ["fs_fall_grouper"]}
     ],
     "black_sea_bass": [
@@ -27,6 +28,7 @@
       {"regions": ["BIGBEND"], "moveMin": 15, "text": "A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down.", "src": ["fs_cobia_tactics"]}
     ],
     "king_mackerel": [
+      {"regions": ["BIGBEND"], "text": "No bites at anchor? Troll two plugs at 6-7 mph, one shallow and one deep, until you find them.", "src": ["swbb_crystal_river"]},
       {"regions": ["NE", "SE"], "text": "Marking bait and know big fish are there? Stay. A tournament captain sat from 7 AM to 1 PM with nothing, then caught his big ones in the last three hours.", "src": ["pod_stuart_904"]},
       {"regions": ["SE"], "text": "Move to a different water depth, not just another spot in the same depth.", "src": ["sf_kings_12"]},
       {"regions": ["SE"], "text": "Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger.", "src": ["tip:mike_genoun_yt_deep_summer_midday"]}
@@ -74,6 +76,7 @@
       {"text": "Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth.", "src": ["fifr_sheepshead"]}
     ],
     "tripletail": [
+      {"regions": ["SW"], "text": "Buoys near the beach get fished hard. Try the ones farther out.", "src": ["tip:justin_napior_swbb_tripletail_beach_buoys_idle"]},
       {"regions": ["ECF"], "text": "It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat.", "src": ["fifr_tripletail"]}
     ],
     "tarpon": [
@@ -96,6 +99,9 @@
     ],
     "swordfish": [
       {"regions": ["SE"], "text": "Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind.", "src": ["tip:mike_genoun_yt_sem_sword_bite_drop_back"]}
+    ],
+    "hogfish": [
+      {"regions": ["SW"], "text": "Move off the ledge onto the sand beside it, and reel on any soft tap.", "src": ["tip:dustin_fishncrazy_swbb_hogfish_sand_off_ledge"]}
     ]
   },
   "general": {
@@ -216,16 +222,20 @@
     "sf_kings_12": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=47156", "grade": "C"},
     "sf_wahoo_techniques": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/wahoo-fishing-techniques/", "grade": "C"},
     "sf_winter_sails": {"label": "Sport Fishing", "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/", "grade": "C"},
+    "swbb_branch": {"label": "Flats", "url": "https://www.youtube.com/watch?v=j86RF_EfbvY", "grade": "C"},
+    "swbb_crystal_river": {"label": "Sport", "url": "https://www.sportfishingmag.com/?p=45285", "grade": "C"},
     "sws_fl_cobia": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/", "grade": "C"},
     "sws_sailfish_depths": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/", "grade": "C"},
     "tip:art_sapp_pod_sail_change_to_what_they_eat": {"label": "Capt. Art Sapp", "url": "https://www.youtube.com/watch?v=Z9dv36mesyA", "grade": "C"},
     "tip:dave_ferrell_yt_trout_midday_potholes": {"label": "Dave Ferrell", "url": "https://www.youtube.com/watch?v=bx6TUSxftuA", "grade": "B"},
+    "tip:dustin_fishncrazy_swbb_hogfish_sand_off_ledge": {"label": "Capt. Dustin (FishNCrazy Charters)", "url": "https://www.youtube.com/watch?v=gZR9aGyUtFw", "grade": "B"},
     "tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle": {"label": "Fisher Family Adventures", "url": "https://www.youtube.com/watch?v=oTKgqoBrDOA", "grade": "B"},
     "tip:frank_vining_pod_wahoo_switch_to_live_bait": {"label": "Frank Vining", "url": "https://www.youtube.com/watch?v=lZ7B6u3KS34", "grade": "B"},
     "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"},
     "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
     "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
     "tip:josfc_club_wahoo_18kt_timing": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf", "grade": "B"},
+    "tip:justin_napior_swbb_tripletail_beach_buoys_idle": {"label": "Capt. Justin Napior", "url": "https://www.youtube.com/watch?v=cRuliWWiHyU", "grade": "B"},
     "tip:kris_nowicki_pod_wahoo_back_through_the_bite": {"label": "Capt. Kris Nowicki", "url": "https://www.youtube.com/watch?v=SSeTn3DDIrM", "grade": "C"},
     "tip:mike_genoun_golden_tile_timing_bait": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "C"},
     "tip:mike_genoun_smoker_summer_heat": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html", "grade": "B"},

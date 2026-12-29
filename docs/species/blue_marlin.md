@@ -32,6 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jul-Oct. SW: Late July to early October is the best time at the Steps, about 120 miles southwest of Tampa Bay. ([Marlin](https://www.marlinmag.com/?p=41628) C)
 - May-Sep. SE, KEYS: Spawning in the Straits of Florida, with the peak in mid-July. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
 - Jun-Jul. PAN: Spawning near the Loop Current. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
 - Mar-Apr. NE: A St. Augustine club heads farther out for temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)

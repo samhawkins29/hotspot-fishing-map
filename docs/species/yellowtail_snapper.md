@@ -16,7 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft; SE best in 20-120 ft, found in 12-230 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+- The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft; SE best in 20-120 ft, found in 12-230 ft; SW best in 65-200 ft, found in 50-260 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B; [Florida](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
 
 ### Water temperature
@@ -35,9 +35,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Sep, Nov. KEYS: Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Survey divers saw one of 10 in or more on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 17% of boat trips inside 3 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Jun-Aug. BIGBEND: Middle Grounds in summer: mangroves, yellowtail, vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
 - Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tip, KEYS: Grid-search, verify marks, then anchor. ([Capt. Matt (Marathon Sport Fishing)](https://www.youtube.com/watch?v=VhIEUBWXXN0) C)
-- **Still missing:** SE Dec-Apr; KEYS Jan-Apr.
+- **Still missing:** SE Dec-Apr; KEYS Jan-Apr; SW all year.
 
 ### Spawning
 
@@ -58,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- SW: A Tampa Bay captain's boats now often catch them in as little as 60 or 70 ft, as well as farther out. ([Capt. Dylan Hubbard](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - The reef edge and the sand beside it, about 33-230 ft. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
 - A captain looks for boxy, uneven marks hanging in midwater on the sounder. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
 
@@ -73,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jun-Aug. BIGBEND: Middle Grounds, 80-100 ft: let a shrimp sink on a light jig head. A captain skips the chum there because of sharks. ([Capt. Clay Shidler](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - KEYS: Anchor up-current and chum a while first. Then let a bait drift back at the speed of the chum, with no more weight than the current needs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
 - Keep the chum steady, about a 7 lb box an hour, and let a bait drift back with it on 20 lb line. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
 - If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
@@ -166,10 +169,11 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: nearshore, offshore) |
-| Overall confidence | medium; season basis: estimate |
+| Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 33 / 40-150 / 230; confidence high |
 | Depth in KEYS | 12 / 20-120 / 230 |
 | Depth in SE | 12 / 20-120 / 230 |
+| Depth in SW | 50 / 65-200 / 260 |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, front 0.05, depth 0.4, struct 0.4 |
 | Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, survey_hardbottom_station; reach 1 nm; relief none |
@@ -184,7 +188,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| hidden (rare) | hidden (rare) | common | common | hidden (rare) | hidden (rare) | hidden (rare) |
+| hidden (rare) | hidden (rare) | common | common | occasional | hidden (rare) | hidden (rare) |
 
 Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
@@ -196,11 +200,11 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
 | SE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SW | 0.5 | 0.5 | 0.4 | 0.4 | 0.5 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: peak none; shown 4/12 months; BIGBEND: not shown; PAN: not shown.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 
@@ -234,6 +238,7 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not s
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.45 -> 0.63. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.45 -> 0.54.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE best depth now 20-120 ft, limits 12-230 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: SW now shown as Uncommon here, Jan 0.2 -> 0.5, Feb 0.2 -> 0.45, Mar 0.2 -> 0.4, Apr 0.2 -> 0.4, May 0.2 -> 0.45, Jun 0.2 -> 0.4, Jul 0.2 -> 0.4, Aug 0.2 -> 0.4, Sep 0.2 -> 0.45, Oct 0.2 -> 0.5, Nov 0.2 -> 0.5, Dec 0.2 -> 0.5, depth 50-260 ft, best 65-200. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

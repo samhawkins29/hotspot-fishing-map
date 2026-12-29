@@ -168,7 +168,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.5 |
 | SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 |
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 |
-| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.4 | 0.4 | 0.1 |
 | BIGBEND | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0 |
 | PAN | 0 | 0 | 0 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0 | 0 |
 
@@ -204,6 +204,7 @@ NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.2 to 0.6; SW: shown now, was hidden as rare; BIGBEND months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.15 to 0.6; BIGBEND: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: SW May 0.2 -> 0.4, Oct 0.1 -> 0.4, Nov 0.1 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

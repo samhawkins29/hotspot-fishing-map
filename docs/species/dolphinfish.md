@@ -237,7 +237,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.5 | 1 | 1 | 1 | 0.6 | 0.6 | 0.5 | 0.8 | 0.5 | 0.5 |
 | SE | 0.5 | 0.5 | 0.7 | 1 | 1 | 1 | 0.8 | 0.8 | 0.9 | 1 | 0.7 | 0.5 |
 | KEYS | 0.3 | 0.3 | 0.6 | 0.8 | 1 | 1 | 1 | 0.8 | 0.7 | 0.5 | 0.3 | 0.3 |
-| SW | 0.1 | 0.1 | 0.1 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.1 | 0.1 | 0.1 |
+| SW | 0.1 | 0.1 | 0.1 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.2 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.5 | 0.3 | 0.2 | 0.2 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 |
 
@@ -284,6 +284,7 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Oct; shown 1
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.25, 'chl': 0.2, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'slope': 0.1, 'struct': 0.0}; depth {'min': 60, 'opt_min': 150, 'opt_max': 20000, 'max': 25000} -> {'min': 60, 'opt_min': 150, 'opt_max': 1500, 'max': 6000, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.45, Feb 0.5, Sep 0.9, Oct 1, Nov 0.7, Dec 0.5; ECF Jan 0.45, Feb 0.5, Jul 0.6, Aug 0.6, Oct 0.8, Nov 0.5, Dec 0.5; KEYS Apr 0.8, Sep 0.7, Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184) **(PR open, not live yet)**: SW Apr 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 
 ## Where the data lives
 

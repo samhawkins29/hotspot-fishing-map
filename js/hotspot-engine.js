@@ -851,7 +851,7 @@ export function explainParts(C, sp, r) {
     weed: !!r.weedLift,
     ledgeBoost: onLedgeBreak ? Math.round(100 * (sp.ledgeBreak?.bonus || 0) * r.ledgeK) : 0,
     limiting: limits.length ? limits.join('; ') : null,
-    season: raw.why?.season || '',
+    season: raw.why_by_region?.[r.region]?.season ?? (raw.why?.season || ''),
     cold: r.gateLethal < 1,
     // written modifier notes (js/modifiers.js); the cold-kill warning already covers cold stress
     notes: [
