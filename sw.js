@@ -195,6 +195,7 @@ const CORE_DATA = [
   'data/rig-knots.json',
   'data/guides/index.json',
   'data/guides/live-bait.json',
+  'data/guides/destin-offshore.json',
   'data/guides/fishing-styles.json',
   'data/guides/slow-pitch.json',
   'data/guides/jigging-styles.json',
