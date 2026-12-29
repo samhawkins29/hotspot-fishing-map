@@ -57,7 +57,10 @@ function checkBlocks(blocks, where, g, seen) {
       if (b.pick.key === 'port') {
         const near = b.pick.options.flatMap((o) => o.near || []);
         for (const i of INLETS) if (near.filter((n) => n === i.id).length !== 1) fail(`${at}: inlet ${i.id} is in ${near.filter((n) => n === i.id).length} ports, needs 1`);
-        for (const n of near) if (!INLETS.some((i) => i.id === n)) fail(`${at}: no inlet ${n}`);
+        // a port with a `state` waits for the map to reach it: its inlets may not exist yet, and then it must not show
+        for (const o of b.pick.options) for (const n of o.near || []) if (!o.state && !INLETS.some((i) => i.id === n)) fail(`${at}: no inlet ${n}`);
+        const html = guideHTML({ ...g, sections: [{ id: 'x', title: 'x', blocks: [b] }] }, { tackle: { rigs: [] }, index, picks: {}, open: new Set(['x']) });
+        for (const o of b.pick.options) if (html.includes(`value="${o.id}"`) !== (o.near || []).some((n) => INLETS.some((i) => i.id === n))) fail(`${at}: ${o.id} shows without an inlet on the map, or is missing`);
       }
     }
   });
