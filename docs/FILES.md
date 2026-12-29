@@ -318,6 +318,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/trap_sizes_2026_12/`: fish size by depth
 - `tools/university_2026_12/`: changes from university studies
 - `tools/panhandle_2026_12/`: Panhandle fish: months, yellowfin settings, deep rigs, captain tips, with the evidence and tests
+- `tools/destin_science_2026_12/`: Destin fish science: facts from papers and surveys with their quotes, Panhandle months and depths, what was tested
 - `tools/destin_places_2026_12/`: Destin fish buoys, SS United States and reef camera spots: builds and applies them
 - `tools/yellowfin_2026_12/`: yellowfin catches off Canaveral
 - `tools/content_fixes_2026_12_21.py`: Dec 21 fixes: hides four bad structures, drops a duplicate ramp

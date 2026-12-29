@@ -15,7 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 525-1000 ft, found in 400-1200 ft; PAN best in 550-900 ft, found in 350-1150 ft; SW best in 550-900 ft, found in 350-1150 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- The app: best in 525-1000 ft, found in 400-1200 ft; PAN best in 400-900 ft, found in 240-1150 ft; SW best in 550-900 ft, found in 350-1150 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
 
 ### Water temperature
 
@@ -38,7 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- PAN: South of Alabama and Mississippi they appear to use the soft bottom beside the rock pinnacles and the patch reefs among them. Try the mud edge next to rock. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
 
 ### Stays put or follows
 
@@ -49,6 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Burrows in firm mud, rocky pinnacles and sinkholes on the upper slope, about 525-985 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- PAN: Science sets south and southeast of Destin caught a few in 650 to 880 ft, on 55 to 59°F bottom. The three biggest, 31 to 34 in., came from 810 to 880 ft. Only 6 fish. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 
 ## How to catch it
 

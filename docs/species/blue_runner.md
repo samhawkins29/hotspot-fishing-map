@@ -35,7 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Mar-Aug. ([Goodwin 1985](https://consensus.app/papers/details/w:8decc3ae-d01c-482d-9950-3a6207899e88/) A)
 
 ## What it's looking for
 

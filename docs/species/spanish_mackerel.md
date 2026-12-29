@@ -39,7 +39,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct, Dec-Jan. SE: Best in Dec-Jan and Oct: anglers caught them on 6% of boat trips inside 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-Aug. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
-- **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Nov-Apr; BIGBEND Dec-Mar; PAN Oct-Feb.
+- Mar. PAN: On charter trolling trips off Panama City in the 1970s, March was the best month for Spanish mackerel. ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
+- Apr-Oct. PAN: April is the best month in the bays from Panama City to Apalachicola: survey nets caught Spanish mackerel in 56% of sets. It stayed at 40 to 50% from May to October. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Nov-Apr; BIGBEND Dec-Mar; PAN Nov-Feb.
 
 ### Spawning
 

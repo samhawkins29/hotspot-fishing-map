@@ -37,11 +37,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-May, Sep-Nov. ECF: Longline boats off the coast had them on 30% of sets in spring and 27% in fall. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun-Nov. SW: Longline boats far offshore had them on 22 to 28% of sets from June to November, against 6% in winter. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jun. NE: A fish tagged in the Bahamas in March was caught in June about 230 miles out, east of St. Augustine. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
+- Jul-Oct. PAN: July to October, with the most in August. Of 3,683 white marlin tagged off Destin and Pensacola, 85% were in those four months and only 2% in May. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - **Still missing:** NE Jul-May; ECF Jun-Aug, Dec-Feb; SE Jun-Mar; KEYS Jun-Mar; SW Dec-May; PAN Nov-May.
 
 ### Spawning
 
-- The app: Apr-Jul. Off eastern Florida and in the Straits of Florida (larvae recorded), peak Apr-May. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B; [Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+- The app: Apr-Jul. Off eastern Florida and in the Straits of Florida (larvae recorded), peak Apr-May. Gulf: newly hatched fish in June, mostly near the Loop Current. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B; [Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
 
 ## What it's looking for
 
@@ -53,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Passes through on long yearly trips. Whether bait alone moves it has not been tested here. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+- PAN: Some come back. Of 48 white marlin tagged off Destin and the Panhandle and caught again at least a week later, 22 were in these waters again, most in a later year. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## What to look for
 
@@ -62,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Canyons, humps and steep drop-offs. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 - PAN: A temperature break near 80°F, weed lines, floating debris and frigatebirds. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with sailfish. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
+- Jul-Oct. PAN: Work the 500 to 1,900 ft water. The middle half of the white marlin tagged off the Panhandle from July to October were there, and the typical one was over about 820 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## How to catch it
 

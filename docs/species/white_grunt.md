@@ -31,7 +31,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Nov. KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - all year. NE, ECF: Rare on reefs off northeast and east-central Florida. That survey's main group is off southern North Carolina and northern South Carolina. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
-- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
+- May-Dec. PAN: The St. Andrew jetties at Panama City had a few from about April or May to December. Only one turned up at East Pass in Destin. (dive study, 1967-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jan-Mar.
 
 ### Spawning
 
@@ -53,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+- PAN: Not a fish to plan a Destin trip around. State cameras off the Panhandle saw one white grunt in 348 drops, in 33 to 121 ft. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
 
 ## How to catch it
 

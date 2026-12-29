@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Destin fish: 178 facts from papers and surveys, and better Panhandle months ([#9999](https://github.com/samhawkins29/hotspot-fishing-map/pull/9999))
+
+- **What, fish cards:** 178 new lines for 71 fish about the water Destin boats fish: which reefs, how deep, which months, how to catch them, where they go. Six come from what Destin's own docks caught, 2005-2025. 75 new sources.
+- **What, months (Panhandle only):** sailfish best July to October, not spring. Jacks best September and October. Gulf flounder is now the main flounder and southern the rare one. Pompano peak in April. Spanish mackerel dip in midsummer. Seatrout a little slower January to April. Sheepshead best February and March. White grunt is "Uncommon here".
+- **What, depth (Panhandle only):** yellowedge grouper best from 400 ft, lane snapper best from 40 ft.
+- **Why:** Samuel (Dec 29, voice): "We need to look through scholarly articles and all of the important things."
+- **Checked:** every fact was read again at its source by someone who had not found it: 60 of 270 were thrown out and most of the rest corrected. Months tested on 2015-2025 interviews, or two separate sources agree. No score moves outside the Panhandle.
+  [What was found, tested and left out](tools/destin_science_2026_12/README.md). Not tested: a real phone or tablet, or a day on the water.
+
 ### Destin on the map: fish buoys, the SS United States, 521 reef camera spots, East Pass ([#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187))
 
 - **What, new spots:** the 16 fish buoys (FADs) Okaloosa County anchored, the SS United States (sunk November 11, 2026), and 521 natural reefs where a NOAA camera filmed reef fish between 1995 and 2017.

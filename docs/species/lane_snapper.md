@@ -14,7 +14,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft; PAN best in 40-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 
 ### Water temperature
 
@@ -53,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- PAN: Try 85 to 130 ft. From Panama City to the Big Bend, survey cameras saw lane snapper more often from about 85 ft out, and none past 135 ft on 40 deeper sites. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-06-lane-snapper-lutjanus-synagris-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
 
 ## How to catch it
 

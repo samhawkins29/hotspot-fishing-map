@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Feb, Dec. NE: Best in Feb and Dec: anglers caught them on 4% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Dec. PAN: Best now: bay anglers got them on 12% of trips, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Nov. PAN: Fall was the peak for sand trout in St. Andrew Bay's deeper water, 5 to 40 ft (night trawl survey, 1972-1973). ([Ogren 1977](https://core.ac.uk/download/301290795.pdf) A)
 - **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year; PAN Jan-Jul.
 
 ### Spawning

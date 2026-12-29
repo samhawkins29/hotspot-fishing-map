@@ -29,7 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Jul. NE: Best in May-Jul: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Feb. NE, ECF: Bonnetheads that summer in South Carolina spend winter just off the beach from Georgia to central Florida. ([Keller 2024](https://consensus.app/papers/details/w:a1c3cd0c-b75e-4d51-b47b-bf54b9fa4b66/) A)
-- **Still missing:** NE Mar-Apr, Aug-Nov; ECF Mar-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- May-Oct. PAN: In bays from Panama City to Apalachicola, survey nets had bonnetheads in 32% of sets in April and 35 to 43% from May to October. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- **Still missing:** NE Mar-Apr, Aug-Nov; ECF Mar-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Nov-Apr.
 
 ### Spawning
 
@@ -44,13 +45,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: They stay home. Of 9 tagged bonnetheads caught again in the Gulf, 8 were in the same bay where they were tagged. ([Bethea 2013](https://sedarweb.org/documents/s34wp04-tag-and-recapture-data-for-atlantic-sharpnose-rhizoprionodon-terraenovae-and-bonnethead-shark-sphyrna-tiburo-in-the-gulf-of-mexico-1999-2011) A)
 
 ## What to look for
 
 ### Signs to look for
 
 - Close to shore. Surveys farther out in the northern Gulf hardly caught any. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- PAN: East of Panama City, Crooked Island Sound was best for bonnetheads: just over half of survey net sets. Indian Pass had them in 48%, St. Joseph Bay 27% and St. Andrew Bay 14%. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 
 ## How to catch it
 

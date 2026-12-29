@@ -31,6 +31,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May, Jul-Sep. NE: Best in May and Jul-Sep: anglers caught them on 7% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. PAN: Best in May-Sep: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Feb. SE: Best in Feb: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Sep. PAN: August and September are best along bay shores from Pensacola to Panama City: ladyfish were in 34% of survey hauls. In November and December they are nearly gone, 1 of 87 hauls. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - **Still missing:** NE Jun, Oct-Apr; ECF Nov-Jul; SE Mar-Jan; KEYS all year; SW all year; BIGBEND all year; PAN Oct-Apr.
 
 ### Spawning

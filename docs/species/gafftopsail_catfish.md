@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- May-Sep. PAN: Go to Apalachicola for them. Survey nets there had sailcats in 12% of hauls May to September. In Choctawhatchee, Pensacola and St. Andrew bays it was 1 haul in 407. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - The app: Often near jetties, piers and pilings; jetties are partly in this map, piers mostly not. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
 
 ### Depth

@@ -45,6 +45,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Fish first, and it changes by area. East coast: pogies made up the most by volume, but pilchards and anchovies were in far more stomachs. South Florida: pinfish, ballyhoo-type fish and Spanish sardines. Panhandle: pogies, small jacks and pinfish. Some shrimp and crabs. ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
 - Fish and shrimp. They hunt by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- Jun-Nov. PAN: Off northwest Florida they eat almost all fish. Match small herring and sardines in summer and fall, when those were about a third of the food. (1980-1981). ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
+- Mar-May. PAN: In spring, butterfish were a main food off northwest Florida, about a fifth of what they ate. (1980-1981). ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
 
 ### Stays put or follows
 

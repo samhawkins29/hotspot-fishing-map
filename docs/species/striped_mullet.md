@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN: For bigger mullet, bay shores from Destin to Pensacola beat St. Andrew Bay: 44% of survey hauls (2021-2023) against 26% (2008-2018). ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Coastal water, estuaries and rivers. It feeds inshore, then leaves in fall to spawn in the ocean. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/) B; [Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
 - **Still missing:** a source for the structure value the score uses.
 
@@ -30,11 +31,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Jan-Mar. ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Sep-Dec. ECF: Mullet leave the Indian River Lagoon for the ocean from September to December to spawn. ([Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
-- **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN all year.
+- Oct-Dec. PAN: Around Apalachicola, October to December is a little better: mullet over 10 in (not counting the tail) were in 68% of survey hauls, against 57% the rest of the year. They never leave completely. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN Jan-Sep.
 
 ### Spawning
 
-- The app: Oct-Mar. At sea. Off Georgia October through March, most in November. ([Pafford 1983](https://digitalcommons.georgiasouthern.edu/etd_legacy/1020) B)
+- The app: Oct-Mar. At sea. Off Georgia October through March, most in November. Florida: mid-October to late January, most in November and December. ([Pafford 1983](https://digitalcommons.georgiasouthern.edu/etd_legacy/1020) B; [FWC](https://myfwc.com/media/13333/stripedmullet-assessment-2014-final.pdf) A)
 
 ## What it's looking for
 

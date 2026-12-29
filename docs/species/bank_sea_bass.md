@@ -50,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Hard bottom and high relief, about 50-500 ft. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+- PAN: Natural hard bottom, not artificial reefs. State cameras off the Panhandle counted about five times more bank sea bass per drop on rock, in 33 to 121 ft. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
 
 ## How to catch it
 

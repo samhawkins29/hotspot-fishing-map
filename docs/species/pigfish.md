@@ -31,7 +31,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr: Most spawning is now, at dusk. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
 - May-Jul. ECF: In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Aug-Oct. NE: Best in Aug-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE May-Jul, Nov-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN May-Feb.
+- Jun-Sep. PAN: Pigfish over 5 in are on the grass from Pensacola to Panama City June to September (63% of survey trawls). It is 50% in October and only 7% in November. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- **Still missing:** NE May-Jul, Nov-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN May, Oct-Feb.
 
 ### Spawning
 

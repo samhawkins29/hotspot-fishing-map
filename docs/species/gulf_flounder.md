@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It lies on sand or mud inshore, often in tidal creeks, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
+- PAN: Around Destin a flounder is nearly always a Gulf flounder. Survey nets in Choctawhatchee, Pensacola and St. Andrew bays had bigger ones 343 times, and southern flounder just 4 times. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Hard or sandy bottom. Offshore they gather on natural and artificial reefs to spawn in late fall (Panhandle). ([Gulf](https://ccatexas.org/wp-content/uploads/2019/12/GSMFC-Number-247-Flounder.pdf) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - The app: Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 
@@ -28,19 +29,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Oct-Nov. BIGBEND: Peak spawning (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
-- Nov-Feb. PAN: A captain checks the sand beside wrecks 1-3 miles out. Spawning peaks in late October and November. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+- Nov-Dec. BIGBEND: Spawning offshore, mostly in these months (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+- Nov-Feb. PAN: A captain checks the sand beside wrecks 1-3 miles out. Off Panama City they spawn mostly in November and December. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Apr-May. ECF: In the Indian River Lagoon, FWC nets had them in 4 to 5% of hauls in these months, 1 to 2% in December to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jan-Mar. NE: Off South Carolina, divers found ready-to-spawn fish on artificial reefs in 59-95 ft, January to March. ([Tucker 2011](https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/) A)
+- Sep-Oct. PAN: September and October are best on the grass from Pensacola to Panama City: 32% of survey trawls had a Gulf flounder over 8 in (not counting the tail), against 21% in the other months. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Tip, Nov-Dec. PAN: Early winter flounder: reefs and wrecks in 65-70 ft. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) B)
 - Tip, Dec-Feb. PAN: Winter flounder on near reefs: late December through January. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C)
 - Tip, Oct-Nov. ECF: Fall mullet run means lots of bait options. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
-- **Still missing:** NE Apr-Dec; ECF Jun-Sep, Dec-Mar; SE all year; SW all year; BIGBEND Dec-Sep; PAN Mar-Oct.
+- **Still missing:** NE Apr-Dec; ECF Jun-Sep, Dec-Mar; SE all year; SW all year; BIGBEND Jan-Oct; PAN Mar-Aug.
 
 ### Spawning
 
-- The app: Oct-Mar. Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov. Off South Carolina, January to March. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A; [Tucker 2011](https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/) A)
+- The app: Oct-Mar. Offshore reefs and hard bottom. Off Panama City: November and December, tapering off by February. Off South Carolina, January to March. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A; [Tucker 2011](https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/) A)
 
 ## What it's looking for
 
@@ -59,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Reefs and hard bottom offshore (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- PAN: Grown Gulf flounder want hard, sandy bottom in salty water. Grass matters for young ones, not for grown ones (studies around the Gulf of Mexico). ([FWC](https://myfwc.com/media/23105/flounder-assessment.pdf) A)
 
 ## How to catch it
 
@@ -83,7 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Aug-Mar. PAN: Older flounder are offshore. On reefs within about 16 nautical miles of the Panama City pass, divers got mostly fish 2 to 8 years old. Nets in the bay got mostly 0 to 2 (1996-1999). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 
 ### Letting it go
 

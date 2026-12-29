@@ -43,7 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: May-Aug. Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017). ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [MacKichan 2007](https://consensus.app/papers/details/w:15cc1b35-38b5-442a-9736-48be0bbc421c/) A)
+- The app: May-Aug. Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017). Off Alabama: June and July, in 48 to 102 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [MacKichan 2007](https://consensus.app/papers/details/w:15cc1b35-38b5-442a-9736-48be0bbc421c/) A)
 
 ## What it's looking for
 
@@ -56,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mixed. In one small tagging study about half kept switching reefs; in another most stayed a year. In survey traps, last year's good trigger reef was a weak clue. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Herbig 2016 A; Our 2016 A)
 - A hurricane swell moves them out: off North Carolina tagged triggers left a 120 ft reef, mostly toward deeper water. ([Bacheler 2019](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6365635/) A)
+- PAN: They stay put more than red snapper do. Over half the tagged triggerfish caught again south of Pensacola were still on the same reef, against about 1 in 5 red snapper. (2005-2007). ([Addis 2013](https://sedarweb.org/documents/sedar-74-rd35-the-potential-for-unreported-artificial-reefs-to-serve-as-refuges-from-fishing-mortality-for-reef-fishes/) A)
 
 ## What to look for
 
@@ -64,6 +65,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Fish tight to the reef. Tagged fish averaged about 150 ft from theirs. (Herbig 2016 A; [Herbig 2014](https://etd.auburn.edu/handle/10415/4155) A)
 - Anchor just up-current: triggers came to bait mostly from down-current and within about 330 ft of it. ([Bacheler 2018](https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/) A)
 - PAN: Small pyramids and reef balls. A captain does better there than on big barges and tugs. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
+- PAN: On natural bottom, look for ledges over 1.5 ft high and broken patchy rock. That is where survey cameras saw triggerfish most, off Panama City and in the Big Bend. ([NMFS 2004](https://sedarweb.org/documents/sedar-62-wp-06-gray-triggerfish-balistes-capriscus-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
+- PAN: 70 to 95 ft was best off Panama City: survey cameras saw triggerfish on 7 of 10 reef sites there, and on about 6 of 10 from 95 to 130 ft. ([NMFS 2004](https://sedarweb.org/documents/sedar-62-wp-06-gray-triggerfish-balistes-capriscus-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
+- PAN: Artificial reefs first. Robot cameras from Perdido Key to Cape San Blas counted about seven times more triggerfish there than on natural bottom. (47 reefs, 2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 
 ## How to catch it
 
@@ -87,6 +91,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - Daytime. Tagged fish off North Carolina were active by day and mostly rested at night. ([Bacheler 2019](https://research-repository.st-andrews.ac.uk/handle/10023/19677) A)
+- PAN: Wait for the sun. Tagged triggerfish about 20 miles off Pensacola barely moved from about midnight to 8 a.m. ([Patterson 2022](https://sedarweb.org/documents/sedar-100-rd-02-cooperative-research-program-final-report-estimating-gulf-of-mexico-gray-triggerfish-release-mortality-and-its-mitigation-with-three-dimensional-acoustic-telemetry/) A)
 
 ### Bigger fish
 
@@ -96,6 +101,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Letting it go
 
 - Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+- Jun-Aug. PAN: Get them back fast in summer. Off Pensacola about 1 in 3 released triggerfish died within two days in summer, against 1 in 17 in winter, nearly all eaten by sharks or dolphins. ([Patterson 2022](https://sedarweb.org/documents/sedar-100-rd-02-cooperative-research-program-final-report-estimating-gulf-of-mexico-gray-triggerfish-release-mortality-and-its-mitigation-with-three-dimensional-acoustic-telemetry/) A)
 
 ## Checks
 

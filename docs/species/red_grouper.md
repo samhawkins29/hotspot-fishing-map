@@ -50,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A hole. They dig pits in low, flat limestone and live in them. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A)
 - Fish, octopus, shrimp, lobster and mantis shrimp. ([NOAA](https://www.fisheries.noaa.gov/species/red-grouper) B)
 - SW, BIGBEND, PAN: Bigger ones eat more fish; smaller ones eat more crabs and bottom animals. Try fish baits for larger red grouper. ([Vecchio 2022](https://consensus.app/papers/details/w:d854b322-7214-48ee-968a-0b45762715ef/) A)
+- PAN: At the Panhandle shelf edge, red grouper were thick in 200 to 240 ft, mostly on low bottom with sandy pits. Few or none were by the 260 to 330 ft drop-offs where gag and scamp were thick. ([USGS](https://pubs.usgs.gov/publication/70034342) B)
 
 ### Stays put or follows
 
@@ -61,6 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Low hard bottom, about 50-305 ft on the West Florida shelf. It does not need to be tall. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 - Tagged fish mostly stayed in one area, so return to a good one. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
+- PAN: Off Panama City, survey cameras saw red grouper on more than 1 in 3 reef sites from about 70 to 155 ft, with little change by depth. Search for the right bottom, not one depth. 2006 to 2017. ([Gardner 2018](https://sedarweb.org/documents/sedar-61-wp-01-red-grouper-epinephelus-morio-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
 
 ## How to catch it
 
@@ -84,6 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Around patch reefs, troll two big deep-diving plugs at 5 knots in 26-35 ft, along the edges and not over the top. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
 - KEYS, SW: Far west, near 220 ft: a 250 g leaf-shaped glow jig in the bottom 20 ft, on 30 lb braid and 50 lb leader. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
 - Jul. PAN: Knocker rig off Panama City: 30-40 lb leader, 1-3 oz, 3/0 or 4/0 circle, with a dead cigar minnow or bonito strip. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
+- PAN: Mostly loners. In the Panama City camera survey 8 of 10 sightings were a single fish, and almost none were more than three. When a spot goes quiet, move to the next. ([Gardner 2018](https://sedarweb.org/documents/sedar-61-wp-01-red-grouper-epinephelus-morio-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
 - If it's slow: SW: A captain here rarely stays on one spot more than 30 minutes. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) B)
 - If it's slow: KEYS, SW: On a busy boat, do what the others are not: a captain catches more on jigs when most people have bait down. ([Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 - If it's slow: PAN: No bite in 3 to 5 minutes? A Panama City captain moves. ([Great 2026](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
@@ -102,6 +105,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Go deeper: divers saw fish of 18.5 in on average in 60-100 ft, against 13.6 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - PAN, BIGBEND, SW: Head south: commercial fish averaged about 25 in south of Clearwater and 23.5 in north of it. Depth made no difference. ([SEDAR12-DW03 1979](https://sedarweb.org/documents/s12dw03-temporal-and-spatial-trends-in-red-grouper-epinephelus-morio-age-and-growth-from-the-northeastern-gulf-of-mexico-1979-2005) A)
 - SW, BIGBEND, PAN: Go deeper for bigger, more mature fish: they start near shore, then slowly cross the shelf to deeper water as they grow. ([Vecchio 2022](https://consensus.app/papers/details/w:d854b322-7214-48ee-968a-0b45762715ef/) A)
+- PAN: Go deeper for bigger ones. In survey traps off Panama City size rose with depth. West of Cape San Blas they averaged 20 in. to the fork, and 1 in 5 was over 23.5 in. ([DeVries 2014](https://sedarweb.org/documents/sedar-42-dw-15-red-grouper-epinephelus-morio-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
 
 ### Letting it go
 

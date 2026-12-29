@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: On artificial reefs off east-central Florida, survey hook lines did best on rubble reefs deeper than 130 ft. More fish in summer. ([McCallister 2022](https://consensus.app/papers/details/w:f4d65753-a870-4349-b4c9-387b32269fe1/) A)
+- PAN: Artificial reefs are the safe bet: state survey cameras saw red snapper on 71% of them from the Big Bend to the Alabama line, against 6% farther south. ([FWRI 2022](https://sedarweb.org/documents/sedar-74-dw-27-indices-of-abundance-for-red-snapper-lutjanus-campechanus-on-artificial-reefs-on-the-west-florida-shelf-from-stationary-video-surveys/) A)
 - Any reef, wreck or ledge with sand around it, at every shelf depth off Jacksonville. The reef's own track record says more than depth or bait. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as sunken ships, concrete rubble and bridge spans, artificial reef modules and steel reefs; spots near mapped structure score higher. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A; [Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B; [Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
 
@@ -48,7 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: May-Oct. Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84°F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m. ([NOAA](https://www.fisheries.noaa.gov/species/red-snapper) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+- The app: May-Oct. Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84°F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m. Off the Panhandle and Tampa Bay: June to September, in 36 to 253 ft. ([NOAA](https://www.fisheries.noaa.gov/species/red-snapper) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B; [Lowerre-Barbieri 2012](https://sedarweb.org/documents/sedar-74-rd77-sedar31-dw15-spatio-temporal-dynamics-in-red-snapper-reproduction-on-the-west-florida-shelf-2008-2011/) A)
 
 ## What it's looking for
 
@@ -56,11 +57,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Whatever is close: shrimp, bottom fish and crabs. Inside about 100 ft it leans on fish; past 200 ft, on shrimp. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
 - Structure to live on. Off the Southeast they eat mostly fish, crabs and shrimp from the bottom around it. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A)
+- PAN: Off the Panhandle they eat fish, crabs and shrimp, but about a third of the diet is tiny drifting animals, at every size. That may be why mid-water baits work. (2009-2010). ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report/) A)
 
 ### Stays put or follows
 
 - The reef keeps producing. Survey traps catch them on the same reefs year after year. While on a reef, tagged fish keep within about 100 ft of it from spring to fall, but single fish do move: half had left their first reef within about 6 weeks. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
 - SW: Storms move them: on very low-pressure days about 7 in 100 tagged west Florida fish left the area, against almost none on a normal day. ([Lowerre 2025](https://consensus.app/papers/details/w:68608637-1136-45ec-b707-693ae7511013/) A)
+- PAN: They roam. Red snapper tagged on artificial reefs south of Pensacola were caught an average of 20 nautical miles away, and 16 of 173 went more than 50. ([Addis 2013](https://sedarweb.org/documents/sedar-74-rd35-the-potential-for-unreported-artificial-reefs-to-serve-as-refuges-from-fishing-mortality-for-reef-fishes/) A)
+- PAN: After a hurricane, try other reefs too. Red snapper that sat through Hurricane Dennis off Pensacola in 2005 were more likely to have left the reef where they were tagged. ([Addis 2013](https://sedarweb.org/documents/sedar-74-rd35-the-potential-for-unreported-artificial-reefs-to-serve-as-refuges-from-fishing-mortality-for-reef-fishes/) A)
 
 ## What to look for
 
@@ -68,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rough natural bottom with some structure, not only the famous wrecks. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A)
 - Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
+- PAN: Any live bottom in 65 to 145 ft is worth a drop. Survey cameras off Panama City saw red snapper on 8 to 9 of every 10 reef sites at every depth in that range. ([Gardner 2017](https://sedarweb.org/documents/sedar-52-wp-10-red-snapper-lutjanus-campechanus-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2016/) A)
 
 ## How to catch it
 
@@ -97,6 +102,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. ECF: A crew uses bonito strips and chunks when big winter snapper are lazy. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
 - Jul. NE: They can ride above the bottom in July: a captain also drifts a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
 - SW: A captain uses a bonito strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
+- PAN: For numbers, pick tanks or wrecks over lone pyramids. Off Alabama, survey anglers caught 12 to 14 red snapper per half hour on them, against 4 on pyramids. On tanks, shallower was better. ([Jaxion-Harm 2015](https://sedarweb.org/documents/sedar-74-rd04-depth-and-artificial-reef-type-effects-on-size-and-distribution-of-red-snapper-in-the-northern-gulf-of-mexico/) A)
+- PAN: Big circle hooks skip the small stuff. In a northern Gulf test, 15/0 hooks caught red snapper about as fast as 9/0, but they were 89% of the catch, not 59%, and typically 19 in, not 17. ([Patterson 2012](https://sedarweb.org/documents/s31rd30-effect-of-circle-hook-size-on-reef-fish-catch-rates-species-composition-and-selectivity-in-the-northern-gulf-of-mexico-recreational-fishery/) A)
 - If it's slow: PAN: A Panhandle captain leaves the dock with a plan A, B and C, and tries nearby bottom that is a little deeper or shallower. ([Yamaha](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) B)
 - Tip, SW: Hammerhead around: reel as fast as possible. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) B)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
@@ -108,6 +115,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - PAN, BIGBEND, SW: Morning or midday on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
 - PAN: Stomachs were fuller by day than at dusk on northern Gulf artificial reefs. ([Ouzts 2003](https://consensus.app/papers/details/w:a4f4b1a6-b040-489a-8152-7656d877e9e7/) A)
+- May-Aug. PAN: From May to August, try baits well off the bottom. On a 92 ft Alabama reef, tagged red snapper averaged 46 ft down one July and 89 ft, right on the bottom, one February. ([Williams-Grove 2017](https://sedarweb.org/documents/sedar-74-rd08-depth-preferences-and-three-dimensional-movements-of-red-snapper-lutjanus-campechanus-on-an-artificial-reef-in-the-northern-gulf-of-mexico/) A)
+- PAN: Tagged red snapper on one Alabama reef ranged widest from about 10 a.m. to 3 p.m. They moved least before dawn and at dusk, so keep the bait tight to the reef then. ([Williams-Grove 2017](https://sedarweb.org/documents/sedar-74-rd08-depth-preferences-and-three-dimensional-movements-of-red-snapper-lutjanus-campechanus-on-an-artificial-reef-in-the-northern-gulf-of-mexico/) A)
 - Tip, Jun-Jul. PAN: Tarpon come through in June and July, the same window as the main red snapper trips; redfish and trout are year-round, and he reads tides, weather and structure to find feeding reds. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
 
 ### Bigger fish
@@ -116,6 +125,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - SW: Past 150-170 ft, a captain says. They start around 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - PAN: Use live grunts or pinfish: a big one's belly was full of them. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- PAN: Fish wrecks and other big reefs, and go past about 110 ft. Off Alabama, divers saw fish over 26 in four times as often out there as inside 85 ft (16% against 4%). ([Jaxion-Harm 2015](https://sedarweb.org/documents/sedar-74-rd04-depth-and-artificial-reef-type-effects-on-size-and-distribution-of-red-snapper-in-the-northern-gulf-of-mexico/) A)
+- PAN: Skip brand new reefs. Off Alabama in 2010, survey anglers caught about 20 red snapper per half hour on 4-year-old reefs, against 3 to 6 on reefs a year old or newer, and the fish were bigger. ([Syc 2012](https://sedarweb.org/documents/sedar-74-rd21-a-comparison-of-size-and-age-of-red-snapper-lutjanus-campechanus-with-the-age-of-artificial-reefs-in-the-northern-gulf-of-mexico/) A)
 
 ### Letting it go
 

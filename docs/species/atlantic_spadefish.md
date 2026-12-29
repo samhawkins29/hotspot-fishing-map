@@ -54,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Schools around wrecks, artificial reefs and piers. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- PAN: Robot cameras off northwest Florida saw spadefish only on artificial reefs, and lots of them. They saw none on natural bottom. ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report) A)
 
 ## How to catch it
 

@@ -29,7 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Sep: Peak spawning in shallow, salty parts of bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/silver-perch/) A)
 - Jun-Jul. ECF: In the Indian River Lagoon, FWC nets had them in 32% of hauls in these months, 13 to 14% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Feb-Mar. NE: Best in Feb-Mar: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Apr, Oct-Jan; ECF Oct-Apr; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
+- Jun-Oct. PAN: On grass beds from Pensacola to Panama City, June to October is the time: 28% of survey trawls had them over 4 in, 7% in November. Santa Rosa Sound and Pensacola Bay had the most. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- **Still missing:** NE Apr, Oct-Jan; ECF Oct-Apr; SW Oct-Apr; BIGBEND Oct-Apr; PAN Nov-Apr.
 
 ### Spawning
 
