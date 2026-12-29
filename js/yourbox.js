@@ -1,6 +1,6 @@
 // "Your box" in Plan my trip (js/tripprep.js): how many fish this crew may keep of the fish in the trip, what boats here really bring
 // home, and which fish to pick when you ask to fill the box. The adding up is in js/box-limits.js; docs/DAY-PLAN.md, "Fill the box".
-import { bagWords, reefAngler, termsLinks, disclaimerHTML } from './fishrules.js';
+import { bagWords, tripTodo, termsLinks, disclaimerHTML } from './fishrules.js';
 import { boxRules, crewBox, addsToBox } from './box-limits.js';
 import { watersOf } from './fishrank-engine.js';
 
@@ -84,7 +84,7 @@ const shared = (b, name) => b.groups.filter((g) => Number.isFinite(g.max)).map((
 /** Step 1's one line, with everything under it. planned: the rows are in the day plan's order. */
 export function boxHTML(b, { name, open, planned }) {
   const permit = [...new Set(b.rows.filter((r) => ['open', 'first'].includes(r.kind) && r.bag?.permit).map((r) => r.bag.permit))];
-  const reef = reefAngler(b.rows.filter((r) => ['open', 'first'].includes(r.kind)).map((r) => r.id));
+  const todo = [...new Map(b.rows.filter((r) => ['open', 'first'].includes(r.kind) && r.spot).flatMap((r) => tripTodo(r.id, { region: r.spot.region, lon: r.spot.lon, lat: r.spot.lat })).map((t) => [t.t, t])).values()];
   return `<details class="more bx" data-tp-fold="box"${open ? ' open' : ''}><summary><span>Your box: ${esc(headline(b))} <small>for ${people(b.crew)}</small></span></summary><div class="more-body">
     <div class="onw-step" role="group" aria-label="People fishing"><span>People fishing</span><button type="button" class="onw-stepbtn" data-bx-crew="-1" aria-label="One less"${b.crew > 1 ? '' : ' disabled'}>−</button><output>${b.crew}</output><button type="button" class="onw-stepbtn" data-bx-crew="1" aria-label="One more"${b.crew < MAX_CREW ? '' : ' disabled'}>+</button></div>
     <p>This is the most the rules allow on a private boat for one day, not what to expect.${b.missed ? ' Fish marked "not counted" or "not added up" are left out.' : ''}</p>
@@ -93,9 +93,9 @@ export function boxHTML(b, { name, open, planned }) {
     ${b.total && b.more ? `<p>Up to ${b.more} more if you declare the trip first.</p>` : ''}
     <p>${planned && b.rows.length > 1 ? 'That is the order to fish them. ' : ''}When one fish's limit is full, go on to the next. Step 2 has the spots and times, step 3 the rigs and bait.</p>
     ${permit.map((t) => `<p class="tp-gear">${esc(t.replace(/\.$/, ''))}.</p>`).join('')}
-    ${reef ? `<p class="tp-gear">${esc(reef.text)} <a href="${esc(reef.url)}" target="_blank" rel="noopener">Sign up with FWC</a></p>` : ''}
+    ${todo.map((t) => `<p class="tp-gear">${esc(t.t)} <a href="${esc(t.u)}" target="_blank" rel="noopener">How</a></p>`).join('')}
     <help-note class="small muted">"Boats after it" are NOAA's interviews at the dock, all year, 2015 to 2025. Some of those years had closed seasons or other limits. Where state and federal limits differ and the spot isn't clearly in state water, the smaller one counts.</help-note>
-    ${disclaimerHTML()}</div></details>`;
+    ${[...new Set(b.rows.filter((r) => r.spot).map((r) => disclaimerHTML({ region: r.spot.region, lon: r.spot.lon, lat: r.spot.lat })))].join('') || disclaimerHTML()}</div></details>`;
 }
 /** Plain lines for the sheet you print. */
 export const boxText = (b, name) => [`Your box, ${people(b.crew)}: ${headline(b)}. The most the rules allow, not what to expect.`,

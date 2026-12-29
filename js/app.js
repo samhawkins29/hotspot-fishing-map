@@ -11,6 +11,7 @@ import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, closedNow, keepAt, rulesStale, askWho, rulesFold, disclaimerHTML } from './fishrules.js';
 import { setLanding, STATES, regionFor } from './staterules.js';
 import { initRulesSheet } from './rules-sheet.js';
+import { loadNoAnchor, noAnchorNote } from './no-anchor.js';
 import { initA11y } from './a11y.js';
 import { closureFor, cardDate, keepOnDate, isoDate, opensAfter } from './closed-seasons.js';
 import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
@@ -719,6 +720,7 @@ async function showStructures() {
 const GULF_WEST = -87.3;
 let gulfJob = null;
 function showGulfPlaces(e, asked = map.getBounds().getWest() <= GULF_WEST) {
+  if (asked) loadNoAnchor(map, fetchJSON);
   if (gulfJob || !asked) return;
   gulfJob = Promise.all([loadStructures(), fetchJSON('data/gulf-places.json')]).then(([d, g]) => {
     structuresData = { ...d, features: [...d.features, ...g.features] }; // a new list: d is the one the hot spots read
@@ -2196,6 +2198,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
   }
   if (p0) html += structureWarn(p0);
+  const keepOff = p0?.regulation_note ? '' : noAnchorNote(at.lon, at.lat); // a listed reef there carries its own line
+  if (keepOff) html += `<p class="warn">${esc(keepOff)}</p>`;
   if (p0?.state) html += `<p class="small gulf-new">New water for this app: which fish hold here, and when, is not tested yet.</p>${gulfRulesHTML({ region: null, lon: at.lon, lat: at.lat })}`;
   html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
   html += '<div class="sc-fish"></div>'; // the picked fish, filled in after the card shows

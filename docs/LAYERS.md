@@ -37,7 +37,7 @@ One list, `STACK` in `js/stack.js`, bottom to top:
 | fish | hot spot colors, cobia band, weed |
 | weather | radar |
 | (sharp chart) | its lines, danger outlines and words, `encm-*`, just below the depth lines, so no color hides them |
-| lines | depth lines, area outlines, sea height, Gulf Stream edge, breaks, trolling route, warning outlines |
+| lines | depth lines, area outlines (closed areas red; banks where you may not anchor amber, only off Alabama to Texas), sea height, Gulf Stream edge, breaks, trolling route, warning outlines |
 | labels | names, depths, arrows (when two collide the higher one in the list is kept; towns give way first) |
 | marks | reef and pier dots, the sharp chart's dangers, lights and buoys (nothing of ours may cover them), hot spot rings, catches, waypoints, route stops, Top spots numbers |
 | tools | ramp pick, shared spots, day plan stops, download box, measure, the tapped spot |

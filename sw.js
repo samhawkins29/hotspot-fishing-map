@@ -98,6 +98,7 @@ const SHELL_FILES = [
   'js/conditions.js',
   'js/closed-seasons.js',
   'js/closed-areas.js',
+  'js/no-anchor.js',
   'js/fishrules.js',
   'js/staterules.js',
   'js/views.js',
