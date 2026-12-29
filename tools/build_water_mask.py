@@ -11,7 +11,7 @@ downloaded into RAW_DIR with tools/water_fetch.sh (uses tools/inshore_fetch/enc_
 
 Method: start with water everywhere (outside US chart coverage), then for each chart scale from coarse to fine
 (general, coastal, approach, harbour) paint its coverage area as land, then depth areas and
-dredged areas as water, then land areas as land, then rivers, lakes and canals as water.
+dredged areas and unsurveyed areas (the spoil banks beside a ship channel) as water, then land areas as land, then rivers, lakes and canals as water.
 A finer chart overrides a coarser one only inside its own coverage, so creeks that the
 harbour charts show stay open even where the coastal chart draws them as land.
 Drying (intertidal) depth areas count as water.
@@ -48,7 +48,7 @@ if IS_WEST:  # the overview chart has inland Texas and the Mexican coast, which 
     LAND_BOXES, SCALES = [(-98.5, 23.5, -97.75, 31.5)], ['overview', *SCALES]
 RAW, REPO = sys.argv[1], sys.argv[2]
 OUT = os.path.join(REPO, DATA, 'water')
-ENC = {'cov': 'Coverage_area', 'depare': 'Depth_Area', 'drgare': 'Dredged_Area', 'lndare': 'Land_Area', 'river': 'River_area', 'lake': 'Lake_area', 'canal': 'Canal_area'}
+ENC = {'cov': 'Coverage_area', 'depare': 'Depth_Area', 'drgare': 'Dredged_Area', 'lndare': 'Land_Area', 'river': 'River_area', 'lake': 'Lake_area', 'canal': 'Canal_area', 'unsare': 'Unsurveyed_Area'}
 RAD = math.pi / 180
 
 
@@ -84,7 +84,7 @@ def load(name):
 STEPS = []
 for s in SCALES:
     STEPS.append((load(f'{s}_cov'), 0))
-    STEPS.append((load(f'{s}_depare') + load(f'{s}_drgare'), 1))
+    STEPS.append((load(f'{s}_depare') + load(f'{s}_drgare') + load(f'{s}_unsare'), 1))
     STEPS.append((load(f'{s}_lndare'), 0))
     STEPS.append((load(f'{s}_river') + load(f'{s}_lake') + load(f'{s}_canal'), 1))
 

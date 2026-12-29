@@ -46,7 +46,6 @@ export function westManifest(stamp) {
   if (list?.stamp !== stamp) { const l = list = { stamp, p: westSat('manifest.json').then((m) => { if (!m && list === l) list = null; return m; }) }; }
   return list.p;
 }
-export const westNow = () => (list ? list.p : Promise.resolve(null));
 /** The entry of a product: of one day, or the newest without a day. */
 export async function westItem(stamp, product, date) {
   const items = (await westManifest(stamp))?.products?.[product]?.items || [];

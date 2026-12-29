@@ -64,6 +64,13 @@ jobs:
           key: sat-${{ github.run_id }}
           restore-keys: sat-
 
+      # Mississippi to Texas (docs/WEST.md) runs behind the steps below, into a folder of its own, so Florida never waits for it or fails with it
+      - name: Start the satellite data west of Florida
+        continue-on-error: true
+        run: |
+          rm -rf west_sat
+          nohup bash -c 'bash tools/west_sat.sh west_sat https://samhawkins29.github.io/hotspot-fishing-map/ .sat_cache/w; touch west_sat.done' > west_sat.log 2>&1 &
+
       # --budget-min: stop starting downloads (and cap every wait) at 20 min and write what we have; timeout-minutes is
       # the hard stop. Either way the steps below still restore missing products and deploy
       # (Dec 20 2026: a hanging NOAA server ran the whole job out of time and nothing deployed).
@@ -129,6 +136,18 @@ jobs:
         continue-on-error: true
         run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat --cache .sat_cache
 
+      - name: Add the data west of Florida
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 9
+        run: |
+          for i in $(seq 1 48); do [ -f west_sat.done ] && break; sleep 10; done
+          [ -f west_sat.done ] || { echo "::warning::the western data is not ready: taking the last good set"; pkill -f west_sat.sh || true; }
+          cat west_sat.log
+          mkdir -p data/sat/w
+          if [ -f west_sat/manifest.json ]; then cp -r west_sat/. data/sat/w/; fi
+          python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --sub w --out data/sat/w --cache .sat_cache/w
+
       - name: Keep this build's data for the next build
         run: rm -rf .sat_cache && cp -r data/sat .sat_cache
 
@@ -162,7 +181,7 @@ jobs:
             rm -rf .chart.new && mkdir .chart.new
             gh release download chart-data -p "$name" -O - | tar -x -C .chart.new
             python3 -I tools/chart/whole.py .chart.new/chart
-            if [ -d .chart.new/depths ]; then python3 -I tools/chart/depths.py whole .chart.new/depths; fi
+            for d in .chart.new/depths .chart.new/depths-west; do if [ -d "$d" ]; then python3 -I tools/chart/depths.py whole "$d"; fi; done
             echo "$id" > .chart.new/id
             rm -rf .chart && mv .chart.new .chart
             echo "new=$id" >> "$GITHUB_OUTPUT"
@@ -173,7 +192,9 @@ jobs:
 
       # Depth lines, tapped depths and charted dangers from the same NOAA download as the chart (docs/DEPTHS.md, "Every week")
       - name: Put this week's depths on the site
-        run: python3 -I tools/chart/depths.py put .chart/depths data || echo "::warning::no weekly depths, the site has the repository's own"
+        run: |
+          python3 -I tools/chart/depths.py put .chart/depths data || echo "::warning::no weekly depths, the site has the repository's own"
+          python3 -I tools/chart/depths.py put .chart/depths-west data/west || echo "::warning::no weekly depths west of Florida, the site has the repository's own"
 
       - name: Keep the sharp chart for the next build
         if: steps.chart.outputs.new
@@ -186,7 +207,7 @@ jobs:
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude '.chart' --exclude 'dev' --exclude 'tools' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude '.chart' --exclude 'west_sat*' --exclude 'dev' --exclude 'tools' ./ _site/
           touch _site/.nojekyll
           echo "$GITHUB_SHA" > _site/build.txt
           python3 -I tools/stamp_sw.py --site _site
