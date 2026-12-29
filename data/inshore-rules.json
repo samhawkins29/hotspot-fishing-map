@@ -6851,6 +6851,45 @@
     "rule": "33 CFR 334.505",
     "source": "NOAA ENC US5JAXFF RESARE (harbour layer 197)"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -86.52709,
+       30.39263
+      ],
+      [
+       -86.52703,
+       30.39324
+      ],
+      [
+       -86.52527,
+       30.39269
+      ],
+      [
+       -86.52467,
+       30.39222
+      ],
+      [
+       -86.52506,
+       30.39171
+      ],
+      [
+       -86.52709,
+       30.39263
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Coast Guard Station Destin restricted area",
+    "rule": "33 CFR 334.746",
+    "source": "33 CFR 334.746 (corner points in the rule), same shape as NOAA ENC US5FL1IN RESARE (harbour layer 197)"
+   }
   }
  ]
 }

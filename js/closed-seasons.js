@@ -1,7 +1,7 @@
 // "Closed season now" note for the hot spot card, from data/closed-seasons.json.
 // The map keeps showing where the fish live; the note says harvest is closed and
 // always points people to the FWC Fish Rules app (rules change, sometimes mid-season).
-import { keepAt, termsFor } from './fishrules.js';
+import { keepAt, privateOpen, termsFor } from './fishrules.js';
 
 let DATA = null;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -62,7 +62,7 @@ export function keepOnDate(id, water, inState, date, stateOnly = false, now = ne
   if (terms) return { state: 'check', terms, text: `Open on your date${terms.until ? ` (through ${terms.until})` : ''}${terms.short ? `, but ${terms.short[0].toLowerCase()}${terms.short.slice(1)}` : `. ${terms.text}`}` };
   if (rule === 'check') return { state: 'check', text: 'Special rules: check FWC and NOAA before you keep one.' };
   if (rule == null) return { state: null, text: 'We could not check if this fish is open. Look in the FWC Fish Rules app before you keep one.' };
-  return { state: 'open', text: '' };
+  return { state: 'open', text: privateOpen(id, water, date) ? 'Open on your date on a private boat, by FWC\'s season. Charter boats follow a different season.' : '' };
 }
 
 /** The first day after `date` that this fish may be kept there by the dates published so far ('May 1, 2027'), or '' when none is known. */

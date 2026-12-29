@@ -57,6 +57,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/fishrank.js`: Fish to target now, the sheet
 - `js/fish-water.js`: the one line that says you're in the wrong water for a fish
 - `js/fishrank-engine.js`: Fish to target now, the ranking
+- `js/box-limits.js`: Your box, reads FWC's bag limit words and adds them up for a crew (no DOM)
+- `js/yourbox.js`: Your box in Plan my trip, what it shows and which fish it picks to fill the box
 - `js/fishcard.js`: the fish part of the tap card
 - `js/fishguide.js`: where, when and what to look for on the fish card
 - `js/foodweb.js`: what fish eat, bait now
@@ -182,6 +184,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/fish-waters.json`: built, bay and beach fish not scored past state waters, by area, and why
 - `data/reef-fill.json`: built, points on mapped reef
 - `data/angler-odds.json`: built, how often boats after a fish caught one
+- `data/most-wanted.json`: built, which fish boats go for in each part of Florida and how many they keep
 - `data/expert-tips.json`: captain tips
 - `data/community-tips.json`: forum, club and store tips
 - `data/tip-grades.json`: built, a grade for every tip
@@ -297,6 +300,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 ### Research rounds: tests and builds that can be run again
 
 - `tools/angler_odds_2026_12/`: builds the angler odds
+- `tools/most_wanted_2026_12/`: builds what boats go for and how many they keep
 - `tools/angler_survey_2026_12/`: best months, sizes and seasons from dockside interviews
 - `tools/assessment_papers_2026_12/`: spawning months
 - `tools/billfish_2026_12/`: sailfish and marlin, tested on observer sets

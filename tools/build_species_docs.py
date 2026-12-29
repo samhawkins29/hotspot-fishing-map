@@ -77,9 +77,12 @@ MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR,
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
 MANUAL_CHANGES["yellowfin_tuna"].append(("2026-12-25", 136, "open", "ECF (Ponce Inlet to Fort Pierce) shown as Uncommon here: season 0.3 -> 0.5, depth from 1,000 ft, best past 2,000 ft. Why: NOAA longline sets 1999-2005, held back: a yellowfin on about 6 in 10 sets in the colored water against about 2 in 10 in the rest. Jacksonville tested the same way did not hold up and stays blank. Samuel's pick."))
 CONSENSUS_PR = 171
-MANUAL_CHANGES.setdefault("red_grouper", []).append(("2026-12-29", 187, "open", "The 521 reef camera spots added off the Panhandle don't count for red grouper (avoid_types survey_reef_camera). Why: with them the score matched NOAA's camera counts worse, 0.34 to 0.29 in May; cameras there saw few red grouper."))
+MANUAL_CHANGES.setdefault("red_grouper", []).append(("2026-12-29", 187, "merged", "The 521 reef camera spots added off the Panhandle don't count for red grouper (avoid_types survey_reef_camera). Why: with them the score matched NOAA's camera counts worse, 0.34 to 0.29 in May; cameras there saw few red grouper."))
 for _f in ("red_snapper", "vermilion_snapper", "gag", "scamp", "gray_triggerfish"):
-    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", 187, "open", "521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else."))
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", 187, "merged", "521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else."))
+MANUAL_CHANGES.setdefault("scamp", []).append(("2026-12-29", 197, "open", "The card shows the Atlantic federal limit of 1 a person (with yellowmouth grouper) since July 6, 2026, NOAA bulletin FB26-031. FWC's page still said 3."))
+MANUAL_CHANGES.setdefault("red_snapper", []).append(("2026-12-29", 197, "open", "Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules."))
+MANUAL_CHANGES.setdefault("hogfish", []).append(("2026-12-29", 197, "open", "Gulf side south of 25 09 N goes by the Atlantic season and limit (FWC hogfish page, NOAA 2017 final rule). It had shown as open in winter."))
 BAIT_PR = 181
 
 
@@ -149,7 +152,7 @@ for _sid, _txt in {
     "lane_snapper": "Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.",
     "wahoo": "Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.",
 }.items():
-    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", 185, "open", _txt))
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", 185, "merged", _txt))
 # River and bay fix, 2026-12-25: tools/salinity_2026_12/ (all 105 fish checked, reasons in its README).
 for _sid, _n in {"cobia": "none", "king_mackerel": "3", "little_tunny": "1"}.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", 149, "merged", f"No score in the St. Johns, the creeks and the Intracoastal from St. Marys to Flagler. Why: {_n} caught on 14,570 bay and river trips NOAA interviewers met in northeast Florida, 2015-2025 (docs/SCORING.md, Fresh and salt water)."))

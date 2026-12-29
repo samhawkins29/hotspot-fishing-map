@@ -9,7 +9,7 @@ triggerfish or cobia, what to do when it's slow, a range check, and all of it se
 | 2 My day | Forecast and call for that date, times, and one card per stop. **See more** on a stop: how to catch it, why this spot, "If it's slow", other good spots, **Pick on the map**, a trolling line, more or less time |
 | 3 Get ready | Float plan, checklist, maps, pack list, gear per fish ([TRIP-PREP.md](TRIP-PREP.md)) |
 
-Code: `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (step 2), `js/tripprep.js` (steps 1 and 3, saved days), `js/boat.js` (cruising
+Code: `js/box-limits.js` and `js/yourbox.js` (Your box), `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (step 2), `js/tripprep.js` (steps 1 and 3, saved days), `js/boat.js` (cruising
 speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `data/slow-bite.json`. Check: `node dev/dayplan-check.mjs`. Works offline.
 
 ## How it decides
@@ -35,10 +35,27 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 - **Times need your cruising speed**, asked once. Without it you get the order and miles, never made-up times.
 - **Miles** are rough distances by water on the depth grid, plus trolling at the top speed in our sourced trolling notes. Where no speed is
   sourced the card says those miles aren't counted. Ramp to inlet comes from the ramp file.
-- **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the highest seas and strongest wind of them all make the call, and the line under it says who issued the forecast and when. A stop with no forecast can't be a Go.
+- **Forecast**: the NWS marine forecast for the inlet, every stop and every forecast area the run crosses on that date; the highest seas and strongest wind of them all make the call, and the line under it says who issued the forecast and when. A stop, or a stretch of the run, with no forecast of its own can't be a Go. The run is checked about every mile in straight lines, so a run around land can count an area it doesn't enter, and miss a corner of one it does.
   NOAA's model days show wind and seas but no call.
 - **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
+
+## Fill the box (step 1: "Fill the box", and "Your box" under your fish)
+
+Samuel (Dec 29, 2026, voice): help people "maximize the amount of fish they can get in their box", with the fish they want most, inside the limits, and tell them to check FWC.
+
+- **Your box** is one folded line for any trip: the most fish this crew may keep of the fish in the plan, in the order you fish them. Each stop in step 2 shows its own number and size.
+- **It is the legal ceiling, not a forecast**, and says so. Beside it: how many boats after that fish kept one, and how many a boat kept on average (`data/most-wanted.json`, NOAA dock interviews).
+- **Without a cruising speed** the day planner assumes a slow boat. If the trolling fish then fits with nothing else, fill the box drops it for the fish that do fit together, and says so.
+- **Shared limits:** FWC's (all flounder, all sharks) are `STATE_BAG` and NOAA's are `FEDERAL_BAG`, both in `tools/fishrules_map.py`. With one stop in federal water, every fish on board counts toward the federal ones. A limit in pounds is never added up.
+- **Fill the box** picks the fish by what people want, not by the best score: the one most boats in that area went for, then the other wanted ones by how many a boat brings home. Only fish with a spot scoring 60 or more, open to keep on that
+  day, that add to the box (a third grouper adds nothing once two use up the shared limit) and fit in one trip (`fitStops()`). An offshore trip keeps one trolled fish. The six most wanted, the 1 in 20 and the 0.1 fish a boat are our choices.
+- **Limits come only from `data/fish-rules.json`.** `js/box-limits.js` reads FWC's words. A line has to match a known pattern from start to end; if not, that fish is left out and the screen says so. The daily job lists new wordings in its issue.
+- **Shared limits** (10 snapper, 3 or 4 grouper and tilefish) are counted once. In federal water the shared federal limits count too (`FEDERAL_BAG` in `tools/fishrules_map.py`, typed in by hand with the source). Where state and federal differ, or we
+  can't tell whose water it is, the smaller one counts.
+- **Never counted:** closed fish, fish with special terms (red snapper on the Atlantic side is shown apart, "if you declare the trip"), limits in pounds, rules older than three days, a season nobody could read.
+- It plans for a **private boat**. Charter and headboat limits differ.
+- Gaps: "kept" is the whole year and past rules, so a fish that was often closed looks harder than it is. Biscayne National Park and other park limits are not in the total. Nobody has tested whether the picks fill a box faster.
 
 ## Range check (off until you turn it on)
 
@@ -64,5 +81,5 @@ After a change: `python3 -I tools/grade_sources.py`, `python3 -I tools/build_slo
 
 ## Storage (this device only)
 
-`hotspot.tripprep.v1` (the trip; the day is its `day`), `hotspot.days.v1` (up to 20 saved days), `hotspot.boat.v1`. A planned day that has passed moves to
+`hotspot.tripprep.v1` (the trip; the day is its `day`, `goal` is 'box' when you asked to fill the box), `hotspot.crew.v1` (people fishing), `hotspot.days.v1` (up to 20 saved days), `hotspot.boat.v1`. A planned day that has passed moves to
 saved days by itself. Opening an old day moves it to tomorrow and works out weather, tides and times again.
