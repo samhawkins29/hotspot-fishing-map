@@ -46,7 +46,7 @@ import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { initPhoneScreen } from './phone-screen.js';
 import { initLeaving } from './leaving.js';
-import { INLETS, nearInlets, pickedInlet, outAtSea, pickInlet, startBox, wayIn } from './inlets.js';
+import { INLETS, nearInlets, fromLabel, pickedInlet, outAtSea, pickInlet, startBox, wayIn } from './inlets.js';
 import { initResume } from './resume.js';
 import { brg3 } from './goto.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
@@ -1712,7 +1712,11 @@ const rulesSheet = initRulesSheet({
   fetchJSON,
   species: () => (hotspots?.species || []).filter((x) => !x.infoOnly).map((x) => ({ id: x.id, name: x.common_name })).sort((x, y) => x.name.localeCompare(y.name)),
   // the point too, not just the area: redfish, snook and trout rules change along the coast
-  water: () => { const c = map.getCenter(), id = hotspots?.species?.[0]?.id, region = id && hotspots.fishSeasonAt(id, c.lng, c.lat)?.region; return region ? { region, lon: c.lng, lat: c.lat } : null; },
+  waters: () => {
+    const id = hotspots?.species?.[0]?.id, c = map.getCenter(), port = pickedInlet();
+    const at = (how, p, name = '') => { const region = id && p && hotspots.fishSeasonAt(id, p.lon, p.lat)?.region; return region ? { how, region, lon: p.lon, lat: p.lat, name } : null; };
+    return [at('gps', watchId !== null ? myPosition : null), at('port', port, fromLabel()), at('map', { lon: c.lng, lat: c.lat })].filter(Boolean);
+  },
   onMap: () => (hotspots?.item.on ? hotspots.selected : []),
 });
 $('#btn-rules').addEventListener('click', () => {

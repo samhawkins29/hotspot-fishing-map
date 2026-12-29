@@ -81,7 +81,8 @@ Something new for the map goes in one of these parts, never in a box of its own.
   it, Back works as before. The Back arrow of a browser on a computer still leaves. Tested with Escape, which Chrome treats the same way, not with a real swipe.
 - `css/screens.css`: Tools and Settings switches say OFF as well as ON.
 - `js/rules-sheet.js`: "Can I keep it?" first. The words are in `data/regulations.json` (`short`, `where`, `more`); limits come
-  only from `data/fish-rules.json`. The line that says to confirm with FWC or NOAA is never folded.
+  only from `data/fish-rules.json`. A line names the water the rules are for: your GPS spot, else where you leave from, else the middle of the map, with a
+  button for the others when their rules can differ. The line that says to confirm with FWC or NOAA is never folded.
 - `js/mob.js`: a red Man overboard button sits on the map while GPS is on. On phones it is at the top right under the bar, and cards get
   shorter rather than slide under it (`js/cards.js`). Tapping it closes every sheet and menu, and while it runs everything else leaves the screen.
 
