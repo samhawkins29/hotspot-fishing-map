@@ -52,9 +52,53 @@ async function run(name, width, height, isMobile) {
     }
     await page.evaluate(() => document.querySelectorAll('.sheet:not([hidden]) .close-btn, .panel:not([hidden]) .close-btn, .tools-menu:not([hidden]) [data-close-menu]').forEach((b) => b.click()));
     await page.waitForSelector('#mob-quick:not([hidden])', { timeout: 5000 });
+    await page.waitForSelector('#mob-shield', { state: 'detached' }); // this script presses Stop sooner than a hand can: a second tap counts again after 0.7 s
   }
   ok(!missed.length && tried.length >= 17, `${name}: a finger on Man overboard starts it over each of ${tried.length} sheets and menus ${missed}`);
   ok(!left.length, `${name}: and nothing stays open over the map ${left.join('; ')}`);
+
+  // presses the browser itself would not call a tap. down, what happens meanwhile, up
+  const odd = async (what, { during = async () => {}, slide = 0, mouse = false, twice = false, want = true }) => {
+    const [x, y] = await page.evaluate(() => { const r = document.getElementById('mob-quick').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    const touch = (type, dy = 0) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + dy }] });
+    if (mouse) { await page.mouse.move(x, y); await page.mouse.down(); } else await touch('touchStart');
+    await during();
+    for (let i = 1; slide && i <= 5; i++) { if (mouse) await page.mouse.move(x, y + slide * i / 5); else await touch('touchMove', slide * i / 5); }
+    if (mouse) await page.mouse.up(); else await touch('touchEnd');
+    if (twice) { await page.waitForTimeout(200); await press(x, y); }
+    const on = await page.waitForFunction(() => document.body.classList.contains('mob-on'), null, { timeout: want ? 2500 : 800 }).then(() => true, () => false);
+    let over = '';
+    if (on) {
+      await page.waitForSelector('#goto-bar:not([hidden]) .onw-stop', { timeout: 14000 });
+      await page.waitForTimeout(400); // a stray tap would have opened a card by now
+      over = (await page.evaluate(() => [...document.querySelectorAll('.sheet, .panel, .tools-menu')].filter((e) => !e.hidden && e.getClientRects().length).map((e) => e.id))).join();
+      await page.evaluate(() => document.querySelector('#goto-bar .onw-stop').click());
+    }
+    ok(on === want && !over, `${name}: ${what} ${on ? 'starts' : 'does not start'} Man overboard ${over}`);
+    await page.evaluate(() => document.querySelectorAll('.sheet:not([hidden]) .close-btn, .panel:not([hidden]) .close-btn').forEach((b) => b.click()));
+    await page.waitForSelector('#mob-quick:not([hidden])', { timeout: 5000 }); await page.waitForSelector('#mob-shield', { state: 'detached' }); await page.waitForTimeout(300);
+  };
+  const sheetOpens = async () => { await page.evaluate(() => document.getElementById('tm-tides').click()); await page.waitForTimeout(150); };
+  await odd('a finger down while a sheet opens and moves the button', { during: sheetOpens });
+  await odd('a mouse held down while a sheet opens and moves the button', { during: sheetOpens, mouse: true });
+  await odd('a finger held down for 1.5 seconds', { during: () => page.waitForTimeout(1500) });
+  await odd('a shaky finger that slides 30 px', { slide: 30 });
+  await odd('a finger that slides well away', { slide: 160, want: false });
+  await odd('a mouse dragged well away', { slide: 160, mouse: true, want: false });
+  await odd('a finger tapping twice', { twice: true });
+  await odd('a finger tapping while a palm rests on the button', { during: async () => {
+    const r = await page.evaluate(() => { const b = document.getElementById('mob-quick').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
+    const palm = { x: r[0], y: r[1], id: 0 }, finger = { x: r[0] + 20, y: r[1] - 10, id: 1 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [palm, finger] }); await page.waitForTimeout(80);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [palm] }); await page.waitForTimeout(100);
+    if (!(await page.evaluate(() => document.body.classList.contains('mob-on')))) ok(false, `${name}: it waited for the palm to lift`);
+  } });
+  // no sheet may wait for its text before it opens: that is how the button moved by surprise
+  await page.route('**/data/regulations.json', async (r) => { await new Promise((z) => setTimeout(z, 1500)); r.continue().catch(() => {}); });
+  const late = await page.evaluate(async () => { document.getElementById('btn-rules').click(); await new Promise((z) => setTimeout(z, 100)); return document.getElementById('rules-sheet').hidden; });
+  ok(!late, `${name}: Fishing rules opens right away on a weak signal`);
+  await page.waitForSelector('#rules-body .rl-where', { timeout: 8000 });
+  await page.evaluate(() => document.querySelector('#rules-sheet .close-btn').click());
   await page.waitForTimeout(700);
 
   // a spot, the screen turned, Go to
@@ -76,7 +120,7 @@ async function run(name, width, height, isMobile) {
 }
 
 const only = process.argv[2];
-const SIZES = [['phone', 393, 760, true], ['small phone', 375, 553, true], ['phone on its side', 780, 360, true], ['tablet upright', 800, 1280, false], ['tablet sideways', 1280, 800, false]].filter(([n]) => !only || n === only);
+const SIZES = [['phone', 393, 760, true], ['small phone', 375, 553, true], ['phone on its side', 780, 360, true], ['tablet upright', 800, 1280, false], ['tablet sideways', 1280, 800, false]].filter(([n]) => !only || only.split(',').includes(n));
 for (let i = 0; i < SIZES.length; i += 3) await Promise.all(SIZES.slice(i, i + 3).map((a) => run(...a).catch((e) => ok(false, `${a[0]}: ${e.message.split('\n')[0]}`))));
 await browser.close(); server.close();
 console.log(fails ? `${fails} failed` : 'All good');
