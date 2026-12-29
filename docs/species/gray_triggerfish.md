@@ -65,6 +65,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- SW: A St. Petersburg captain often finds them as shallow as 20 ft. In 50-80 ft they are common. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 - Fish tight to the reef. Tagged fish averaged about 150 ft from theirs. (Herbig 2016 A; [Herbig 2014](https://etd.auburn.edu/handle/10415/4155) A)
 - Anchor just up-current: triggers came to bait mostly from down-current and within about 330 ft of it. ([Bacheler 2018](https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/) A)
 - PAN: Small pyramids and reef balls. A captain does better there than on big barges and tugs. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
@@ -83,12 +84,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Pecks but no fish? The bait is too big. Use a small, narrow strip of squid or bonito. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - SW: A small circle hook and a neat, chewy strip of bait they can't steal. ([Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - NE: Small baits and small hooks: squid, and rigs with 2/0 to 4/0 hooks. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A; [Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - PAN: Frozen cigar minnows on the near reefs, from a forum report. Shrimp also works. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C; [Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
 - SE: Cast up-drift and ease the engine into reverse to slow the drift. Small chunks for triggers. ([Rich (FishAholic Fishing)](https://www.youtube.com/watch?v=zd8G-IqA890) B)
 - PAN: Hold the bait off the bottom, where the pecking starts. One captain likes 15-20 ft up for big ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
+- If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: PAN: Only small ones? Move to the next pyramid or reef ball. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - If it's slow: PAN: No bites felt in the first six seconds? Your hook is probably bare. Check it. ([Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
 - 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)

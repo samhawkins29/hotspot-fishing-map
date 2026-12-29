@@ -111,6 +111,7 @@ Later on Dec 24, 91 tips from 22 recorded seminars were added: 506 of 1261 were 
 That evening 42 tips from tournament winners and podcasts were added: 535 of 1303 were then usable (572 of 1353 since Dec 29, with the Big Bend and Southwest captains). A checked win counts for only 5 points: winning shows skill, but doesn't prove each tip.
 Also on Dec 29, 61 tips for the Southeast and Space Coast were added: 620 of 1440 are now usable.
 Later that day Destin, and then Alabama to Texas, were added: 753 of 1756 are now usable. 52 of those are for the four states and stay hidden until the map covers their water.
+A second round for the Southwest and Big Bend made it 784 of 1822.
 
 ### Grades never change scoring
 

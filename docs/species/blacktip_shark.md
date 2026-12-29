@@ -29,12 +29,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jul. SW: Tampa Bay and around Anna Maria: mostly blacktips, with some bulls and hammerheads. ([The 2018](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
 - Jan-Mar. SE: The peak, in huge schools along the beach. Counts fell between 2011 and 2021. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
 - Mar-Apr. ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - Jun-Aug. SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
 - Dec-Feb. NE, ECF: In winter, tagged male blacktips ranged from South Carolina to southeast Florida. In summer they were off North Carolina to New Jersey. ([Bowers 2025](https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/) A)
 - Jun-Oct. PAN: Beach anglers got them on 6 of 1,000 trips in these months, 1 the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Nov-May.
+- Tip, May-Jun. SW: May and June sharks in the shallow bays behind Naples. ([Capt. Todd Geroy](https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/) C)
+- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW Aug-Jun; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
 
@@ -56,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- May-Jun. SW: Shallow bays behind Naples, often only 4-5 ft deep. ([Naples 2015](https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/) C)
 - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - KEYS: Flats 3-5 ft deep beside a deep channel, while the water moves. Chum with fresh barracuda or jack and wait until you see one to cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
 
@@ -71,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- May. SW: Fresh cut bait at beaches, passes, flats and the deeper channels. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - KEYS: On the flats, hang a chum bait off the bow and drift with the wind against the tide. A captain likes 15-20 mph of wind for it. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=nR3HxnsczuA) C)
 - FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
 

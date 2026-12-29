@@ -73,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: the flat tops of the ridges, where a camera survey found grown ones. They are among the most common fish there. ([Coleman 2004](https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf) A)
 - Hard bottom with cover. They are one of the shallower offshore snappers. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - KEYS: Patch reefs with sharp ledges in 32-38 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) B)
 - Sep-Nov. PAN: The Destin and Mid-Bay bridges, the jetties and the deeper docks. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)

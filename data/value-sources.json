@@ -408,6 +408,9 @@
    ],
    "spawning": [
     "saillant2014"
+   ],
+   "sst": [
+    "oisst_mrip"
    ]
   },
   "great_barracuda": {

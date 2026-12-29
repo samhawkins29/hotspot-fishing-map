@@ -82,6 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct. SW: Color breaks well offshore of Tampa Bay. ([Florida Sportsman](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - NE: In winter, bait over live bottom in 100-130 ft, well inside the ledge, where cold water jumps to 67-69°F. That is where winners of the Wahoo Shootout have done it. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) A; [Rob Rowe](https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/) A; [Capt. Paul Dozier](https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/) B; [Capt. Kris Nowicki](https://www.youtube.com/watch?v=SSeTn3DDIrM) B)
 - SE, KEYS: Steep bottom. The named wahoo habitats off Florida are the Point off Jupiter, the Islamorada and Marathon humps, and the Wall off the Keys. (South Atlantic Council B)
 - Near the surface: tagged fish swam at about 60 ft on average, so bottom depth is only a guide. ([Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B)
@@ -115,6 +116,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Apr-May. SW: While you bottom fish, keep a flat line out and a rod ready to cast, most of all when bait or splashes show. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Nov-Mar. NE: Slow-troll live blue runners or small bonito where you mark bait. Live bait won the 2024 and 2025 Wahoo Shootouts off this coast. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) B; [Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) C; [InTheBite](https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/) C)
 - Nov-Mar. NE: Or high-speed troll at 17 to 19 knots and turn hard and often. The 2026 winner gets most bites coming out of a turn. Hooked up? Go straight and stay in gear. ([904](https://www.youtube.com/watch?v=wutusoTgwN8) C; [Capt. Kris Nowicki](https://www.youtube.com/watch?v=wutusoTgwN8) C)
 - Jan. NE: Two ways: ballyhoo at about 7 knots, or big lures with heavy weights at 15 to 18 knots. ([Scott Stanley, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=141865) B)

@@ -27,13 +27,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: In the passes near Anna Maria. Open water is fine, you don't need structure. ([The 2023](https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/) C)
 - Jan. NE: The peak for young fish off northern Florida. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Feb-Mar, Dec. NE: Young fish winter off northern Florida. Only the fall-born group is left by March. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Jan-Mar. ECF: Best in Jan-Mar: anglers caught them on 5% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-Apr. NE: Best in Mar-Apr: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Jan-Nov; BIGBEND all year; PAN Sep-Jul.
+- Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
+- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Feb-Nov; BIGBEND all year; PAN Sep-Jul.
 
 ### Spawning
 
@@ -55,7 +57,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- Oct. SW: Bait schools from the beach out to about 35 ft, Boca Grande to Sanibel. Cast or troll a small shiny spoon. ([Capt 2025](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 
 ## How to catch it
 
@@ -71,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Oct. SW: Look for them breaking on top over the deep grass flats. Add 6 in of 60 lb leader against their teeth. ([Bradenton](https://patch.com/florida/bradenton/get-jazzed-about-blues-this-month) C)
 - Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon

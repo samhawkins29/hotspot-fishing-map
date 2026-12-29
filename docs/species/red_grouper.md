@@ -63,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: scientists counted about 1,560 on one 120-acre reef in about 72-115 ft. That was in 1981, so it shows the bottom suits them, not how many are there now. ([Shipp 1986](https://core.ac.uk/download/301290916.pdf) A)
 - Low hard bottom, about 50-305 ft on the West Florida shelf. It does not need to be tall. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 - Tagged fish mostly stayed in one area, so return to a good one. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
 - May. PAN: Natural bottom in about 100 ft or less, a Pensacola captain says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)

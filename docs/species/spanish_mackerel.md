@@ -19,6 +19,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. BIGBEND: A captain says they stay until it drops below 65°F. Dock interviews agree: on 6% of cold-month Gulf trips above 66°F, 1% below 62. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A; [Fall](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
+- Nov-Mar. SW: In the cold months, 68°F and up: anglers had them on 16% of Gulf trips there, 8% at 66-68°F and 3% at 62-66. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Usually caught in about 70-81°F water. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
 - The app: surface water best at 70-84.2 °F, found at 64.4-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
 
@@ -42,8 +44,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Aug. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
 - Tip, May. PAN: May Spanish in Choctawhatchee Bay: troll the south-side drop-offs, 5 to 12 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) A)
 - Tip, Apr. PAN: April Spanish by the Destin Bridge: where shallows fall into 5 to 10 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) B)
+- Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Tip, Oct-Dec. SW: From mid October, troll the stone crab trap lines. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=XwSnV40HsgQ) C)
 - Tip, May. PAN: In early May the bait around East Pass was tinker mackerel, cigar minnows and squid. Troll tree rigs or small diving plugs for Spanish. He expects king mackerel to get reliable by the second or third week of May. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- Tip, Oct-Nov. BIGBEND: Spanish mackerel stay until the water drops below 65°F. ([Capt. Nick Warrington](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
 - **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Dec-Apr; BIGBEND Dec-Mar; PAN Oct-Feb.
 
 ### Spawning
@@ -65,6 +69,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct. SW: Bait schools from the beach out to about 35 ft, Boca Grande to Sanibel. Cast or troll a small shiny spoon. ([Capt 2025](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
+- Mar-Apr. BIGBEND: Gulls and terns wheeling over splashing fish: Seahorse Reef off Cedar Key by mid-March, then the flats and shallow reefs from Taylor to Wakulla County by April. ([Natural](https://www.naturalnorthflorida.com/blog/the-mackerel-are-coming-the-mackerel-are-coming/) C)
 - Dec-Feb. SE: Peck Lake, just south of St. Lucie Inlet, mostly in less than 15 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/peck-lake-mackerel/396985) C)
 - Schools near the surface off barrier islands and in the passes between them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/) B)
 - Apr-May. PAN: Destin Bridge and the bay's south side, where flats fall into 5-12 ft. Troll a small Clarkspoon with a little weight. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
@@ -85,6 +91,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jul. SW: Anchor over a ledge in 40-75 ft and drift live shiners on top. ([The 2018](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
 - Dec-Feb. SE: Peck Lake: cast a 3/8 oz glass minnow jig and wind fast. Slow retrieves don't catch them. ([Capt. Jonathan Earhart](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-southeast/402042) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/peck-lake-mackerel/396985) C)
 - Apr. BIGBEND: Follow the bait pods. Start with 30 lb leader, and add a foot of light wire only if you get cut off. ([Capt. Brian Smith](https://coastalanglermag.com/?p=165191) C)
 - Aug-Oct. SW: Troll a small spoon, about 3 in, on 40 lb line or a short light wire. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)

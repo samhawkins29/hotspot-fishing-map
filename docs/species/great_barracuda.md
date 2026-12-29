@@ -18,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- SW: 70°F and up, best in the mid 80s. Anglers had none on about 3,500 Gulf trips below 68°F. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -70,6 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Aug. SW: Drift live baits over reefs and wrecks 30-35 miles offshore. ([Cape 2026](https://www.capecoralbreeze.com/sports/sports-columns/2026/08/28/on-the-water-with-capt-bill-russell-it-was-another-week-of-typical-summer-fishing/) C)
 - Jul. ECF: Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - **Source not rated yet:** Reel fast; wire leader. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
 

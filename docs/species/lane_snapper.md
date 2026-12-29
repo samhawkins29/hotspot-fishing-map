@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- BIGBEND: Warm water: anglers had them on 1% of Gulf trips above 78°F and almost none below 72. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Survey traps off east Florida caught almost none below 68°F on the bottom. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 

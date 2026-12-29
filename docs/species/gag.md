@@ -63,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: where the reef stands tallest. Gag, scamp, mangrove snapper and hogfish gathered there. ([Clarke 1986](https://core.ac.uk/download/301290915.pdf) A)
 - Long ledges and unbroken hard bottom, more than small single reefs. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - Jacks chasing bait over the reef. Gag come up to feed when bait is pushed down on them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)

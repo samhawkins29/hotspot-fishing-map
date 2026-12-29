@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: Off Anna Maria on full-day trips: troll plugs over the wrecks. ([The 2023](https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/) C)
 - May-Jun. SE: Peak spawning off southeast Florida. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - Oct-Dec. NE: A captain catches 20-30 lb fish from October on. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) A)
 - Jan-Apr. NE: A captain lists tuna trolling for these months. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
@@ -46,9 +47,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
 - Tip, Dec-Feb. LA: Blackfin behind the shrimp boats. ([Capt. Trampus Wagoner](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Tip, Nov-Dec. PAN: November blackfin close to the beach: 35-60 ft, Pensacola to Navarre. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
-- Tip, Dec. PAN: December tuna: flying fish and bonita matter more than perfect blue water. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) C)
+- Tip, Oct. SW: October: color breaks well offshore for wahoo, mahi and blackfin. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
-- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Aug, Nov-May; BIGBEND all year; PAN Dec-Jun.
+- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Feb-May, Aug, Nov-Dec; BIGBEND all year; PAN Dec-Jun.
 
 ### Spawning
 
@@ -70,6 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct. SW: Color breaks well offshore of Tampa Bay. ([Florida Sportsman](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
@@ -92,6 +94,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- May. SW: Drift live shiners or cigar minnows back with no weight. ([The 2018](https://www.islander.org/2018/05/endless-fishing-possibilities-await-anglers-in-may/) C)
 - May. MIAMI: Off Miami in May: vertical jigs over the deeper wrecks. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Mar-Jun. ECF, SE: Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) B)
 - Sep. KEYS: Little squid baits in about 400 ft and deeper in September. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)

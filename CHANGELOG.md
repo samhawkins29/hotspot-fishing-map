@@ -11,6 +11,18 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Southwest and Big Bend: winter tripletail, the Middle Grounds, and gaps filled from St. Marks to Naples ([#207](https://github.com/samhawkins29/hotspot-fishing-map/pull/207))
+
+- **What, on the map:** winter tripletail now show in the Gulf off Boca Grande to Naples, in the lowest colors. Today the map shows none on that coast. It is the only score that changes.
+- **What, on the fish cards:** where to look and how to fish it, from 21 more captains, tackle shops and studies. In winter, what water temperature each fish wants, worked out from 173,941 real trips next to NOAA satellite temperature.
+  The Florida Middle Grounds get their own advice. Seventeen bay fish say why a dock, grass flat or pass holds them here.
+- **What, live bait:** where people catch it at Steinhatchee, Boca Grande and Charlotte Harbor. All three said "we could not find it" before.
+- **Why:** Samuel (Dec 29, voice): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast", and "go back and forth and fill all the gaps".
+- **Tripletail, the reason:** the app hid them under 68°F, and that number was a guess. Boats had one on 1.1% of winter trips at 64-68°F and 1.9% above 70, in both decades. Under 64 there were almost none (2 of 927 trips).
+- **Good to know:** interviews don't say where a boat fished, so the temperature is the county's water that day, not the boat's. It can't say which spot is best. 30 of the 66 new tips pass the trust grade, so only those show.
+- **Still no good source:** black grouper, spadefish, mullet, catching bait at St. Marks, Carrabelle and Cedar Key. Yellowtail stays off the map at the Middle Grounds because there are too few catches to test it.
+  [Full list](docs/expert-tips-research/2026-12-29-southwest-big-bend-gaps.md).
+
 ### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
 - **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from

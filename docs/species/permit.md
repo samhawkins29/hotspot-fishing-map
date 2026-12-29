@@ -27,12 +27,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Mar-Oct. SW: On the wrecks from the Ten Thousand Islands to Boca Grande, until the first cold fronts of late October. ([Sport Fishing](https://www.sportfishingmag.com/kayak-fish-southwest-floridas-offshore-wrecks-from-mini-mothership/) C)
 - Apr-Oct. KEYS: Keys guides call this the prime season, on reefs and flats. They spawn over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - Sep-Nov. SW: A captain says they show up in fall. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Mar-Sep. KEYS: In the lower Keys, more permit are out on the reef line (50-130 ft of water) from March to September, most in April and May. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
+- Tip, SW: Permit on southwest wrecks: black fin tips just under the top. ([Capt. Chris Argiro](https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
-- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Feb; SW Dec-Aug.
+- Tip, Mar-Oct. SW: Permit on the wrecks from March to late October. ([Capt. Ross Gallagher](https://www.sportfishingmag.com/kayak-fish-southwest-floridas-offshore-wrecks-from-mini-mothership/) C)
+- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Feb; SW Dec-Feb.
 
 ### Spawning
 
@@ -53,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- SW: Wrecks in 20-100 ft. Look for black fin tips moving just under the surface. ([Florida](https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html) C)
 - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 
@@ -69,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Drift 75-100 ft off the wreck. Cast a live crab the size of a silver dollar at least 3 ft ahead of the fish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C)
 - MIAMI: Biscayne Bay flats: a live crab about the size of a silver dollar. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Apr-May. SW: Wrecks off Naples: live crab on a 3/0-5/0 circle hook, 25 lb leader, 40-50 lb on big wrecks. ([Weston Bedell](https://www.tomrowlandpodcast.com/episodes/wes-weston-perry-bedell-3-generations-of-keys-charter-fishing-tom-rowland-podcas) B)
 - Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and rubble in 30-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
@@ -76,6 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: On reefs to about 40 ft, let a live crab sink and feed it line. When the line speeds up, close the bail and wind. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
 - KEYS: On the flats, land the crab right in front of the fish and leave it still. Leading it by 10 ft gives it time to say no, a captain says. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
 - Mar-May. KEYS: On wrecks and reefs: a silver-dollar live crab on a 3/4 oz jighead and 20 lb line, dropped from up-current. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=Qz0ErasEuqQ) B)
+- If it's slow: SW: No bites? Pinch on a small split shot, then another, until they eat. If they refuse a crab, try shrimp. Have two more wrecks to run to. ([Florida](https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html) C)
 - Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### Best light, tide and moon
@@ -85,7 +91,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SW: The deeper wrecks, some more than 100 ft down. ([Sport Fishing](https://www.sportfishingmag.com/kayak-fish-southwest-floridas-offshore-wrecks-from-mini-mothership/) C)
 
 ### Letting it go
 

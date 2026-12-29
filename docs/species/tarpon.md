@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jun-Aug. BIGBEND: Close to shore at Cedar Key on their way north, a captain says. ([Natural](https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/) C)
 - Jan-Mar. SE, KEYS: Winter home, from Fort Lauderdale to the Keys and Everglades. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
 - Apr. KEYS: Gathering in Florida Bay and the Keys. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
 - May. KEYS: A captain uses pinfish at Key West and blue crabs at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
@@ -50,8 +51,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Jun-Jul. PAN: Panama City Beach tarpon: passing from about mid-June to mid-July. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
 - Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- Tip, Mar-Aug. BIGBEND: Spring adds tripletail, tarpon and cobia; tarpon peak in summer. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) C)
 - Tip, Jun-Aug. KEYS: Summer tarpon at Keys bridges. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
-- **Still missing:** NE Dec-May; ECF Aug, Dec-May; SE Apr-Dec; KEYS Jul, Nov-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
+- **Still missing:** NE Dec-May; ECF Aug, Dec-May; SE Apr-Dec; KEYS Jul, Nov-Dec; SW Aug, Oct-Mar; BIGBEND Sep-May; PAN Aug-May.
 
 ### Spawning
 

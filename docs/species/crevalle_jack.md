@@ -17,6 +17,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: The warmer the better in winter: anglers had them on 12% of bay trips above 74°F and 4% at 62-68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - About 64-92°F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - The app: surface water best at 69.8-87.8 °F, found at 64.4-92.5 °F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 
@@ -26,6 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Dec. SW: On the flats in 4-6 ft, Tampa Bay to Sarasota Bay. Drift and jig. ([The 2025](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
+- Jan. SW: In the passes near Anna Maria. Open water is fine, you don't need structure. ([The 2023](https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/) C)
 - Mar-Aug. NE, ECF, SE: Spawning season, offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - all year. SW: Caught all year. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - Jul, Sep-Oct. BIGBEND: Best in Jul and Sep-Oct: anglers caught them on 7% of boat trips inside 10 miles, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -33,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May, Jul-Sep. NE: Best in Apr-May and Jul-Sep: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 10% of trips in bays and rivers, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Tip, Jul. PAN: Summer jacks in the Destin bayous, and at East Pass late in the incoming tide. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 - **Still missing:** NE Oct-Feb; ECF Sep, Dec-Feb; SE Sep-Feb; KEYS all year; BIGBEND Aug, Nov-Jun; PAN Nov-Aug.
 
@@ -55,6 +59,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- May. SW: Deeper grass flats around Anna Maria, mixed in with trout. ([The 2018](https://www.islander.org/2018/05/endless-fishing-possibilities-await-anglers-in-may/) C)
+- Oct. SW: Bait schools from the beach out to about 35 ft, Boca Grande to Sanibel. Cast or troll a small shiny spoon. ([Capt 2025](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Oct-Feb. MIAMI: Biscayne Bay channels in fall and winter, for jacks of 15-30 lb. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
 - From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - Jul. PAN: Rocky, Boggy and Joe's bayous, and East Pass late in the incoming tide. Fish of 15 to 25 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
@@ -73,6 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Tip, Dec. SW: Late December: drift and jig the flats in 4-6 ft. ([Capt. David White](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) B)
 - Follow the fall mullet run and busting schools; heavy leader. ([Florida Sportsman](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
 
 ### Best light, tide and moon

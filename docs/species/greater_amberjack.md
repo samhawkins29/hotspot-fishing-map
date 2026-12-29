@@ -17,7 +17,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 80-250 ft, found in 30-525 ft; NE best in 100-250 ft, found in 50-500 ft; ECF best in 100-250 ft, found in 50-500 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
+- Tip, May. SW: May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036) C)
 - Tip, SE: Amberjack: deep wrecks from 150 ft out to 400. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
+- Tip, Nov. BIGBEND: November amberjack: wrecks in 50-70 ft. ([Capt. Nick Warrington](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
 ### Water temperature
@@ -31,6 +33,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: On the offshore wrecks. They come up for poppers and other topwater plugs. ([The 2018](https://www.islander.org/2018/01/careful-timing-can-put-you-on-the-trail-of-fish/) C)
+- Nov. BIGBEND: Wrecks in 50-70 ft off Crystal River. ([Fall](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
 - Apr-May. SE, KEYS: Peak spawning near the shelf break off south Florida and the Keys. ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
 - Jun. SE: A captain drifts wrecks in 200 ft or more, around the outside. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Sep-Oct. ECF: A captain finds them around the holes in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
@@ -39,7 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Sep. NE: Best July to September: a camera on an 82 ft reef 45 miles off Georgia saw them in 15% of checks then, 1% in January to March. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Dec. NE: As water cools, bait moves offshore and holds near bottom; snapper and grouper move onto the party grounds and fish havens 10-30 miles out, with the barges at the Amberjack Hole a named option. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
-- **Still missing:** NE Oct-Jun; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Nov-Aug; BIGBEND all year; PAN Oct-Jul.
+- **Still missing:** NE Oct-Jun; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Feb-Aug, Nov-Dec; BIGBEND Dec-Oct; PAN Oct-Jul.
 
 ### Spawning
 
@@ -62,6 +66,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: ledges rise as much as 50 ft, with tops 80-100 ft down. Bait holds on the peaks, and fish in general crowd around the tops, a captain says. ([Coleman 2004](https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf) A; [Florida Sportsman](https://www.floridasportsman.com/editorial/fishing_florida_middle_ground/397090) C)
+- May. BIGBEND: Off Steinhatchee, most of the wrecks and the springs on the bottom hold them. A big topwater popper works there. ([Sea 2012](https://seahag.com/report0512.htm) C)
 - Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 - Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
@@ -84,6 +90,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Aug. SW: Drift live baits over reefs and wrecks 30-35 miles offshore. ([Cape 2026](https://www.capecoralbreeze.com/sports/sports-columns/2026/08/28/on-the-water-with-capt-bill-russell-it-was-another-week-of-typical-summer-fishing/) C)
+- BIGBEND: A bigger live bait beats a small one. ([Sea 2009](https://seahag.com/report0909.htm) C)
 - SW: Wrecks from about 90 ft off Fort Myers: a live blue runner or a big tomtate. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
 - Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Sep-Oct. ECF: Big bucktails or live bait in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)

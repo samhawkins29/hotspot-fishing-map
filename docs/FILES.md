@@ -366,7 +366,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/rig_art_2026_12/`: rig drawings
 - `tools/rig_sets_2026_12/`: the Dec 23 rigs
 - `tools/science_2026_12/`: the Dec 18 science round
-- `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines
+- `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines, water temperature on real trips (`water_temp.py`), and the second round (`gaps.py`)
 - `tools/tackle_2026_12/`: the first tackle file
 
 ## Trip report server: `server/reports/`

@@ -24,6 +24,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Dec-Mar. MIDGROUNDS: Middle Grounds: the surface averages 68-73°F from December to March, against 59-66 off Cedar Key. 68°F is about where kings turn on. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Mar. SW: In the cold months, 68°F and up: anglers had kings on 10% of Gulf trips there, 5% at 66-68°F and 1% at 64-66. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - 68°F is the line. It is the main trigger for their move north or south. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B)
 - Off west-central Florida, moving fish stay in about 68-79°F. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
 - The app: surface water best at 70-82.4 °F, found at 68-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B; [ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B; [Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)

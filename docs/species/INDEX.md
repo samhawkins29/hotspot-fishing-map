@@ -70,7 +70,7 @@ Project files are the project's shared folder, outside this repo.
 | Nearshore (coastal pelagic) | [Spanish mackerel](spanish_mackerel.md) | medium | moderate |  | yes | #33 |
 | Nearshore (coastal pelagic) | [Spinner shark](spinner_shark.md) | low | weak |  |  |  |
 | Nearshore (coastal pelagic) | [Tiger shark](tiger_shark.md) | low | moderate |  |  |  |
-| Nearshore (coastal pelagic) | [Tripletail](tripletail.md) | low | weak | yes |  | #33 |
+| Nearshore (coastal pelagic) | [Tripletail](tripletail.md) | low | weak | yes |  | #207, #33 |
 | Reef / bottom | [African pompano](african_pompano.md) | low | weak |  |  |  |
 | Reef / bottom | [Almaco jack](almaco_jack.md) | low | weak |  |  |  |
 | Reef / bottom | [Atlantic spadefish](atlantic_spadefish.md) | low | weak |  |  |  |

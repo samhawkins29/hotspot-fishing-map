@@ -83,6 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: A medium pinfish on a lighter leader. Give it time to eat. ([Hubbard's 2025](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-11-8-25/) C)
 - Sep-Nov. MIAMI: Miami to north Key Largo: after a cold front, chum a patch reef in 10-30 ft and put out live ballyhoo on 30 lb leader. ([Capt. Abie Raymond](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/) C)
 - KEYS: A long leader between the sinker and the hook. Some keep it to 20 ft of 40 lb or lighter, others use 50 ft or more. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
 - KEYS: Anchor up-current, about 50 ft off the reef. ([Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
