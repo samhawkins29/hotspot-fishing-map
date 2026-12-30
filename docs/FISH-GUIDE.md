@@ -35,6 +35,8 @@ better are allowed. A tip is always worded as what a captain, club or crew says,
 **Miami and Biscayne Bay** lie across the map's Keys and Southeast areas. A line with the region `MIAMI` shows only there, on top of the lines for the area the map puts that spot in
 (`guideRegion` in `js/fishguide.js`), so nobody in Key West or Stuart gets Biscayne Bay advice. Seasons and scores don't use it.
 
+**The Florida Middle Grounds** work the same way: a line with the region `MIDGROUNDS` shows only in a box round the federal outline (50 CFR 622.74), on top of the Big Bend's lines. Seasons and scores there are still the Big Bend's.
+
 After a change: `python3 -I tools/build_fish_guide.py` (fills in names, links and grades), then `node dev/fish-guide-check.mjs`.
 
 ## Two catch records used to fill gaps (Dec 23, 2026)

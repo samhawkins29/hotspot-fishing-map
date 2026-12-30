@@ -5036,6 +5036,166 @@
   "stanley1991": {
    "grade": "A",
    "score": 80
+  },
+  "gap2_warr_best": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_warr_fall": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_warr_mar": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_summer": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_mack": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_dog": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_reef": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_gofc": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hag_0922": {
+   "grade": "C",
+   "score": 50
+  },
+  "gap2_hag_0909": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hag_1011": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hag_0512": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_argiro": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_gallagher": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_geraghty": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_farner": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_trigger": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_1801": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_1805": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_1807": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2011": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2301": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2301b": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2512": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hub_nov": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hub_may": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_russell_oct": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_russell_feb": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_russell_aug": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_patch": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_gras": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_geroy": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_mark26": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_stam26": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_coleman2004": {
+   "grade": "A",
+   "score": 90
+  },
+  "gap2_clarke1986": {
+   "grade": "A",
+   "score": 95
+  },
+  "gap2_shipp1986": {
+   "grade": "A",
+   "score": 95
+  },
+  "gap2_fs_middle": {
+   "grade": "C",
+   "score": 55
+  },
+  "oisst_mrip": {
+   "grade": "A",
+   "score": 100
   }
  },
  "matches": {
@@ -5221,7 +5381,7 @@
    "slope": 0
   },
   "tripletail": {
-   "sst": 0,
+   "sst": 1.0,
    "depth": 0,
    "structure": 0.8,
    "front": 0,

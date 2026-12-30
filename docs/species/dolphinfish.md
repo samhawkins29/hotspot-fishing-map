@@ -83,6 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct. SW: Color breaks well offshore of Tampa Bay. ([Florida Sportsman](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
 - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
@@ -106,6 +107,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Apr-May. SW: While you bottom fish, keep a flat line out and a rod ready to cast, most of all when bait or splashes show. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Sep-Oct. ECF: Small lures with small ballyhoo along weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) A)
 - KEYS: Troll to find them by birds and weeds, then throw live pinfish or pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
@@ -122,7 +124,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, SE, KEYS: No bite trolling past debris? Stop and chunk 15-20 minutes. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - Tip, ECF: Troll along a weed line for mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=0eZoBaqtCXc) C)
 - Tip, May. SE: Mid-May big dolphin: troll, then pitch a fresh squid. ([Jay Pottlitzer, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) C)
-- Tip, SE, KEYS: Keep a diamond jig or bucktail on a little wire ready. Drop it to about 300 feet under floating debris and rip it back; wahoo often hang below the dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
+- Tip, Apr-May. SW: Keep a flat line out while you bottom fish. ([Capt. Dylan Hubbard](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - **Source not rated yet:** Weedlines, floating debris and birds: most catches come near Sargassum. Leave a hooked fish in the water: the school stays with it, then pitch baits. 20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
 
 ### Best light, tide and moon
@@ -292,6 +294,7 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Oct; shown 1
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.45, Feb 0.5, Sep 0.9, Oct 1, Nov 0.7, Dec 0.5; ECF Jan 0.45, Feb 0.5, Jul 0.6, Aug 0.6, Oct 0.8, Nov 0.5, Dec 0.5; KEYS Apr 0.8, Sep 0.7, Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

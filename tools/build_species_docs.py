@@ -89,6 +89,7 @@ MANUAL_CHANGES.setdefault("pigfish", []).append(("2026-12-29", PAN_GAPS_PR, "mer
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips."))
 MANUAL_CHANGES.setdefault("blue_runner", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years."))
 BAIT_PR = 181
+SWBB_GAPS_PR = 210
 DESTIN_PR = 190
 _destin = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "destin_science_2026_12", "changes.json"), encoding="utf-8"))
 for _c in _destin["changes"]:
@@ -115,6 +116,7 @@ ATLANTIC_PR = 183
 for _fish in ("red_drum spotted_seatrout black_drum common_snook tarpon florida_pompano spanish_mackerel bonefish permit cobia yellowtail_snapper mutton_snapper "
               "lane_snapper crevalle_jack blackfin_tuna").split():
     MANUAL_CHANGES.setdefault(_fish, []).append(("2026-12-29", ATLANTIC_PR, "merged", "Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change."))
+MANUAL_CHANGES.setdefault("tripletail", []).append(("2026-12-29", SWBB_GAPS_PR, "open", "Southwest Gulf: shows down to 62 F surface water, best from 72 (offshore_sst_f_by_region.SW), was 68 and 75.2. Why: 68 was a guess. In NOAA dock interviews matched to satellite temperature, boats had one on 1.1% of winter trips at 64-68 F and 1.9% above 70, in both decades; under 64 almost none."))
 MANUAL_CHANGES.setdefault("yellowtail_snapper", []).append(("2026-12-21", GAPS_PR, "open", "Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate."))
 MANUAL_CHANGES.setdefault("black_sea_bass", []).append(("2026-12-21", GAPS_PR, "open", "Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates."))
 MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))

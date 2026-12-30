@@ -8824,6 +8824,326 @@
    "kind": "paper",
    "read": "part",
    "area": "southeast"
+  },
+  "gap2_warr_best": {
+   "title": "Best time to fish Crystal River (Capt. Nick Warrington)",
+   "url": "https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_warr_fall": {
+   "title": "Fall fishing in Crystal River (Capt. Nick Warrington)",
+   "url": "https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_warr_mar": {
+   "title": "Crystal River fishing report, March 2024 (Capt. Nick Warrington)",
+   "url": "https://www.highoctanefishing.com/crystal-river-fishing-report-march-2024",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_tt_cobia": {
+   "title": "Natural North Florida: Big Bend cobia (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/lets-go-fishing-on-floridas-big-bend-lesson-1-cobia/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_tt_summer": {
+   "title": "Natural North Florida: summer fishing at Cedar Key (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_tt_mack": {
+   "title": "Natural North Florida: the mackerel are coming (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/the-mackerel-are-coming-the-mackerel-are-coming/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_tt_dog": {
+   "title": "Natural North Florida: the Dog Head, Taylor County (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/fish-natural-north-floridas-dog-head-in-taylor-county-gulf-waters/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_tt_reef": {
+   "title": "Natural North Florida: reef fish close in, Keaton Beach to St. Marks (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_gofc": {
+   "title": "Gainesville Offshore Fishing Club: sheepshead primer (Capt. Russ Roy)",
+   "url": "https://gofc.us/targeted-species/sheepshead/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_hag_0922": {
+   "title": "Sea Hag Marina, Steinhatchee: February 2022 report (Capt. Rick Davidson)",
+   "url": "https://seahag.com/february-2022-fishing-report-and-march-forecast/",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_hag_0909": {
+   "title": "Sea Hag Marina, Steinhatchee: captains' reports, September 2009",
+   "url": "https://seahag.com/report0909.htm",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_hag_1011": {
+   "title": "Sea Hag Marina, Steinhatchee: captains' reports, October 2011",
+   "url": "https://seahag.com/report1011.htm",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_hag_0512": {
+   "title": "Sea Hag Marina, Steinhatchee: captains' reports, May 2012",
+   "url": "https://seahag.com/report0512.htm",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_argiro": {
+   "title": "Florida Sport Fishing: permit on Florida's Gulf Coast (Capt. Chris Argiro)",
+   "url": "https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_gallagher": {
+   "title": "Sport Fishing: southwest Florida's offshore wrecks (Capt. Ross Gallagher)",
+   "url": "https://www.sportfishingmag.com/kayak-fish-southwest-floridas-offshore-wrecks-from-mini-mothership/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_geraghty": {
+   "title": "Florida Sportsman: permit on the wrecks (Capt. Will Geraghty, Naples)",
+   "url": "https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_farner": {
+   "title": "Florida Sport Fishing: Gulf Coast African pompano (Capt. Ryan Farner)",
+   "url": "https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_trigger": {
+   "title": "Florida Sportsman: triggerfish (Capts. Brent Gaskill, Dave Zalewski and Sam Maisano)",
+   "url": "https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_isl_1801": {
+   "title": "The Islander, Anna Maria: captains' reports, January 16, 2018",
+   "url": "https://www.islander.org/2018/01/careful-timing-can-put-you-on-the-trail-of-fish/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_isl_1805": {
+   "title": "The Islander, Anna Maria: captains' reports, May 2018",
+   "url": "https://www.islander.org/2018/05/endless-fishing-possibilities-await-anglers-in-may/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_isl_1807": {
+   "title": "The Islander, Anna Maria: captains' reports, July 16, 2018",
+   "url": "https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_isl_2011": {
+   "title": "The Islander, Anna Maria: captains' reports, November 10, 2020",
+   "url": "https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_isl_2301": {
+   "title": "The Islander, Anna Maria: captains' reports, January 17, 2023",
+   "url": "https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_isl_2301b": {
+   "title": "The Islander, Anna Maria: captains' reports, January 24, 2023",
+   "url": "https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_isl_2512": {
+   "title": "The Islander, Anna Maria: captains' reports, December 30, 2025",
+   "url": "https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_hub_nov": {
+   "title": "Hubbard's Marina fishing report, November 8, 2025",
+   "url": "https://www.hubbardsmarina.com/hubbards-marina-fishing-report-11-8-25/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_hub_may": {
+   "title": "Hubbard's Marina fishing report, May 9, 2026",
+   "url": "https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_russell_oct": {
+   "title": "Capt. Bill Russell: off the beaches, October 2025",
+   "url": "https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_russell_feb": {
+   "title": "Pine Island Eagle: Capt. Bill Russell, February 2025",
+   "url": "https://www.pineisland-eagle.com/sports/local-sports-recreation/2025/02/on-the-water-it-was-another-warm-week-of-fishing-across-southwest-florida/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_russell_aug": {
+   "title": "Cape Coral Breeze: Capt. Bill Russell, August 2026",
+   "url": "https://www.capecoralbreeze.com/sports/sports-columns/2026/08/28/on-the-water-with-capt-bill-russell-it-was-another-week-of-typical-summer-fishing/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_patch": {
+   "title": "Bradenton Patch: blues and pompano in October (Capt. Rick Grassett)",
+   "url": "https://patch.com/florida/bradenton/get-jazzed-about-blues-this-month",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_gras": {
+   "title": "Visit Sarasota: monthly fishing (Capt. Rick Grassett)",
+   "url": "https://www.visitsarasota.com/node/19051",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_geroy": {
+   "title": "Naples and Marco fishing reports, 2015-2018 (Capt. Todd Geroy)",
+   "url": "https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_mark26": {
+   "title": "Florida Sportsman: west central forecast (Capt. Ray Markham)",
+   "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_stam26": {
+   "title": "Florida Sportsman: southwest forecast (Capt. Greg Stamper)",
+   "url": "https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader Dec 29, 2026, and the card lines checked again by a separate reader."
+  },
+  "gap2_coleman2004": {
+   "title": "Coleman and others 2004: Florida Middle Grounds habitat mapping and characterization",
+   "url": "https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida",
+   "note": "The parts used were read twice through a page reader Dec 29, 2026."
+  },
+  "gap2_clarke1986": {
+   "title": "Clarke 1986: reef fish of the Florida Middle Ground",
+   "url": "https://core.ac.uk/download/301290915.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida",
+   "note": "The parts used were read twice through a page reader Dec 29, 2026."
+  },
+  "gap2_shipp1986": {
+   "title": "Shipp, Tyler and Jones 1986: reef fish counts by submersible on the Florida Middle Ground",
+   "url": "https://core.ac.uk/download/301290916.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida",
+   "note": "The parts used were read twice through a page reader Dec 29, 2026."
+  },
+  "gap2_fs_middle": {
+   "title": "Florida Sportsman: fishing the Florida Middle Ground (Capts. Mike Whiteman, Mark Hubbard and Angelo LoGrande)",
+   "url": "https://www.floridasportsman.com/editorial/fishing_florida_middle_ground/397090",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "The parts used were read twice through a page reader Dec 29, 2026."
+  },
+  "oisst_mrip": {
+   "title": "NOAA dockside interviews 2005-2025 next to NOAA satellite sea temperature (OISST), worked out for this app",
+   "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida",
+   "note": "tools/sw_bigbend_2026_12/water_temp.py. County and day, not the spot."
   }
  }
 }

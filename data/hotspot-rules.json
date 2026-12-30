@@ -5547,7 +5547,16 @@
    ],
    "why_by_region": {
     "SW": {
-     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too."
+     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too.",
+     "sst": "Best above about 72°F. In winter they are still caught off this coast down to about 64°F, less often (NOAA dock interviews and satellite water temperature, 2005-2025)."
+    }
+   },
+   "offshore_sst_f_by_region": {
+    "SW": {
+     "min": 62.0,
+     "opt_min": 72.0,
+     "opt_max": 86.0,
+     "max": 91.4
     }
    }
   },

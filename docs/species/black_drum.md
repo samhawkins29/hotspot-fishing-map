@@ -91,9 +91,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Bait: Halved or quartered blue crab, Shrimp with the tail clipped, Clams, oysters. Lures: Gulp shrimp on a 1/8-1/4 oz jig. ([Florida Sportsman](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
+- Tip, Jun-Aug. BIGBEND: Cedar Key black drum: dead shrimp, along bars and shorelines. ([Capt. Tommy Thompson](https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/) C)
+- Tip, Dec. SW: Late December black drum along the Gulf beaches. ([Capt. David White](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
 
 ### How to fish it
 
+- Dec. SW: Cast live shrimp along the Gulf beaches at Anna Maria. ([The 2025](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
+- Jun-Aug. BIGBEND: Big ones cruise the bars and shorelines at Cedar Key. They often take a dead shrimp over a live one. ([Natural](https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/) C)
 - Jan-Apr. ECF: Beach schools: put a heavy yellow bucktail in front of them. For bait: blue crab, clams or sand fleas. ([Capt. Jamie Glasner](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
 - SW: Tampa Bay bridges: the down-current side of the pilings, with half a live blue crab or a dark 3-4 in shad tail. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
 - May. NE: Half a large blue crab on a 6/0 to 8/0 circle hook, with 12 oz of lead or more if the current needs it. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) A)
@@ -257,6 +261,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.59 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

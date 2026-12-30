@@ -70,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- SW: A St. Petersburg captain often finds them as shallow as 20 ft. In 50-80 ft they are common. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 - Fish tight to the reef. Tagged fish averaged about 150 ft from theirs. (Herbig 2016 A; [Herbig 2014](https://etd.auburn.edu/handle/10415/4155) A)
 - Anchor just up-current: triggers came to bait mostly from down-current and within about 330 ft of it. ([Bacheler 2018](https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/) A)
 - PAN: Small pyramids and reef balls. A captain does better there than on big barges and tugs. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
@@ -93,6 +94,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Pecks but no fish? The bait is too big. Use a small, narrow strip of squid or bonito. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - SW: A small circle hook and a neat, chewy strip of bait they can't steal. ([Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
 - NE: Small baits and small hooks: squid, and rigs with 2/0 to 4/0 hooks. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A; [Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
@@ -100,6 +102,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Cast up-drift and ease the engine into reverse to slow the drift. Small chunks for triggers. ([Rich (FishAholic Fishing)](https://www.youtube.com/watch?v=zd8G-IqA890) B)
 - PAN: Hold the bait off the bottom, where the pecking starts. One captain likes 15-20 ft up for big ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
 - AL, MS, LA, TX: Want triggers, not snapper? Use smaller circle hooks. On reefs off Alabama and Destin, 4/0 and 9/0 took triggers well, while 15/0 catches were 84% red snapper. ([Garner 2014](https://sedarweb.org/documents/sedar-74-rd45-experimental-assessment-of-circle-hook-performance-and-selectivity-in-the-northern-gulf-of-mexico-recreational-reef-fish-fishery) A)
+- If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: PAN: Only small ones? Move to the next pyramid or reef ball. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - If it's slow: PAN: No bites felt in the first six seconds? Your hook is probably bare. Check it. ([Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
 - 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
@@ -266,6 +269,7 @@ NE: peak Sep, Oct; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: p
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): NE season: Jan 0.8 -> 0.5, Feb 0.8 -> 0.5, Mar 0.8 -> 0.55, Apr 0.8 -> 0.55, May 0.8 -> 0.55, Jun 0.8 -> 0.55, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Nov 0.8 -> 0.65, Dec 0.8 -> 0.55. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 70-150 ft, limits 40-400 ft; BIGBEND best depth now 70-150 ft, limits 40-400 ft; SW best depth now 70-150 ft, limits 40-400 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

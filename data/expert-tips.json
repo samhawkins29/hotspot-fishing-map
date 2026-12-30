@@ -7574,6 +7574,583 @@
     "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
    },
    "owner_review": null
+  },
+  {
+   "id": "nick_warrington",
+   "name": "Capt. Nick Warrington",
+   "role": "charter captain",
+   "home_port": "Crystal River, FL",
+   "known_for": [
+    "hogfish",
+    "sheepshead"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Runs High Octane Fishing out of Crystal River; writes its reports.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "tommy_thompson",
+   "name": "Capt. Tommy Thompson",
+   "role": "captain and writer",
+   "home_port": "Gainesville, FL",
+   "known_for": [
+    "cobia",
+    "spanish_mackerel"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.naturalnorthflorida.com/blog/lets-go-fishing-on-floridas-big-bend-lesson-1-cobia/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Licensed captain who writes the fishing column for Natural North Florida, the regional visitor group.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "russ_roy",
+   "name": "Capt. Russ Roy",
+   "role": "captain, club author",
+   "home_port": "Gainesville, FL",
+   "known_for": [
+    "sheepshead"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://gofc.us/targeted-species/sheepshead/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Wrote the Gainesville Offshore Fishing Club's sheepshead primer. License not checked.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "rick_davidson",
+   "name": "Capt. Rick Davidson",
+   "role": "charter captain",
+   "home_port": "Steinhatchee, FL",
+   "known_for": [
+    "sheepshead"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://seahag.com/february-2022-fishing-report-and-march-forecast/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named by Sea Hag Marina in its reports.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "steve_hart",
+   "name": "Capt. Steve Hart",
+   "role": "charter captain",
+   "home_port": "Steinhatchee, FL",
+   "known_for": [
+    "black_sea_bass",
+    "greater_amberjack"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://seahag.com/report1011.htm"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named by Sea Hag Marina in its reports.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "steve_rassel",
+   "name": "Capt. Steve Rassel",
+   "role": "charter captain",
+   "home_port": "Steinhatchee, FL",
+   "known_for": [
+    "black_sea_bass"
+   ],
+   "region_ids": [
+    "BIGBEND"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://seahag.com/report1011.htm"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named by Sea Hag Marina in its reports.",
+   "city": "big_bend",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "chris_argiro",
+   "name": "Capt. Chris Argiro",
+   "role": "charter captain",
+   "home_port": "Southwest Florida",
+   "known_for": [
+    "permit"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Writes in Florida Sport Fishing under his own name. The page gives no port.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "ross_gallagher",
+   "name": "Capt. Ross Gallagher",
+   "role": "charter captain",
+   "home_port": "Southwest Florida",
+   "known_for": [
+    "permit"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.sportfishingmag.com/kayak-fish-southwest-floridas-offshore-wrecks-from-mini-mothership/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Writes in Sport Fishing magazine under his own name.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "will_geraghty",
+   "name": "Capt. Will Geraghty",
+   "role": "charter captain",
+   "home_port": "Naples, FL",
+   "known_for": [
+    "permit"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Naples charter captain writing in Florida Sportsman.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "ryan_farner",
+   "name": "Capt. Ryan Farner",
+   "role": "charter captain",
+   "home_port": "Tampa Bay, FL",
+   "known_for": [
+    "african_pompano"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Writes in Florida Sport Fishing under his own name.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "brent_gaskill",
+   "name": "Capt. Brent Gaskill",
+   "role": "charter captain",
+   "home_port": "St. Petersburg, FL",
+   "known_for": [
+    "gray_triggerfish"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Quoted by Florida Sportsman.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "dave_zalewski",
+   "name": "Capt. Dave Zalewski",
+   "role": "charter captain",
+   "home_port": "Madeira Beach, FL",
+   "known_for": [
+    "gray_triggerfish"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Quoted by Florida Sportsman.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "sam_maisano",
+   "name": "Capt. Sam Maisano",
+   "role": "charter captain",
+   "home_port": "Tampa Bay, FL",
+   "known_for": [
+    "gray_triggerfish"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Quoted by Florida Sportsman.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "jason_stock",
+   "name": "Capt. Jason Stock",
+   "role": "charter captain",
+   "home_port": "Anna Maria Island, FL",
+   "known_for": [
+    "greater_amberjack",
+    "blackfin_tuna",
+    "permit"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted for years by the Anna Maria Islander.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "danny_stasny",
+   "name": "Capt. Danny Stasny",
+   "role": "charter captain",
+   "home_port": "Anna Maria Island, FL",
+   "known_for": [
+    "white_grunt",
+    "african_pompano"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted for years by the Anna Maria Islander.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "warren_girle",
+   "name": "Capt. Warren Girle",
+   "role": "inshore guide",
+   "home_port": "Anna Maria Island, FL",
+   "known_for": [
+    "crevalle_jack",
+    "spanish_mackerel"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted for years by the Anna Maria Islander.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "david_white",
+   "name": "Capt. David White",
+   "role": "inshore guide",
+   "home_port": "Anna Maria Island, FL",
+   "known_for": [
+    "florida_pompano",
+    "little_tunny"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted for years by the Anna Maria Islander.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "aaron_lowman",
+   "name": "Capt. Aaron Lowman",
+   "role": "inshore guide",
+   "home_port": "Anna Maria Island, FL",
+   "known_for": [
+    "ladyfish",
+    "florida_pompano"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.islander.org/2018/01/careful-timing-can-put-you-on-the-trail-of-fish/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted for years by the Anna Maria Islander.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "johnny_mattay",
+   "name": "Capt. Johnny Mattay",
+   "role": "charter captain",
+   "home_port": "Anna Maria Island, FL",
+   "known_for": [
+    "yellowtail_snapper"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted by the Anna Maria Islander.",
+   "city": "tampa_bay",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "bill_russell",
+   "name": "Capt. Bill Russell",
+   "role": "inshore guide",
+   "home_port": "Pine Island, FL",
+   "known_for": [
+    "spanish_mackerel",
+    "florida_pompano"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.pineisland-eagle.com/sports/local-sports-recreation/2025/02/on-the-water-it-was-another-warm-week-of-fishing-across-southwest-florida/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Writes the weekly fishing column in the Pine Island and Cape Coral papers.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "todd_geroy",
+   "name": "Capt. Todd Geroy",
+   "role": "inshore guide",
+   "home_port": "Naples, FL",
+   "known_for": [
+    "florida_pompano"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Naples guide; writes his own reports.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
   }
  ],
  "sources": [
@@ -13274,6 +13851,478 @@
    "date": "2026-07-30",
    "read": "full",
    "note": "Read by page reader, Dec 29, 2026, and each tip checked against the page a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "gap2_warr_best",
+   "expert_ids": [
+    "nick_warrington"
+   ],
+   "type": "article",
+   "title": "Best time to fish Crystal River (Capt. Nick Warrington)",
+   "url": "https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida",
+   "publisher": "High Octane Fishing",
+   "date": "2024-08-26",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_warr_fall",
+   "expert_ids": [
+    "nick_warrington"
+   ],
+   "type": "article",
+   "title": "Fall fishing in Crystal River (Capt. Nick Warrington)",
+   "url": "https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida",
+   "publisher": "High Octane Fishing",
+   "date": "2025-08-14",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_warr_mar",
+   "expert_ids": [
+    "nick_warrington"
+   ],
+   "type": "article",
+   "title": "Crystal River fishing report, March 2024 (Capt. Nick Warrington)",
+   "url": "https://www.highoctanefishing.com/crystal-river-fishing-report-march-2024",
+   "publisher": "High Octane Fishing",
+   "date": "2024-03-28",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_tt_cobia",
+   "expert_ids": [
+    "tommy_thompson"
+   ],
+   "type": "article",
+   "title": "Natural North Florida: Big Bend cobia (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/lets-go-fishing-on-floridas-big-bend-lesson-1-cobia/",
+   "publisher": "Natural North Florida",
+   "date": "2020-06-17",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_tt_summer",
+   "expert_ids": [
+    "tommy_thompson"
+   ],
+   "type": "article",
+   "title": "Natural North Florida: summer fishing at Cedar Key (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/",
+   "publisher": "Natural North Florida",
+   "date": "2016-06-28",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_tt_mack",
+   "expert_ids": [
+    "tommy_thompson"
+   ],
+   "type": "article",
+   "title": "Natural North Florida: the mackerel are coming (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/the-mackerel-are-coming-the-mackerel-are-coming/",
+   "publisher": "Natural North Florida",
+   "date": "2016-03-03",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_tt_dog",
+   "expert_ids": [
+    "tommy_thompson"
+   ],
+   "type": "article",
+   "title": "Natural North Florida: the Dog Head, Taylor County (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/fish-natural-north-floridas-dog-head-in-taylor-county-gulf-waters/",
+   "publisher": "Natural North Florida",
+   "date": "2015-10-29",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_tt_reef",
+   "expert_ids": [
+    "tommy_thompson"
+   ],
+   "type": "article",
+   "title": "Natural North Florida: reef fish close in, Keaton Beach to St. Marks (Capt. Tommy Thompson)",
+   "url": "https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/",
+   "publisher": "Natural North Florida",
+   "date": "2016-06-28",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_gofc",
+   "expert_ids": [
+    "russ_roy"
+   ],
+   "type": "article",
+   "title": "Gainesville Offshore Fishing Club: sheepshead primer (Capt. Russ Roy)",
+   "url": "https://gofc.us/targeted-species/sheepshead/",
+   "publisher": "Gainesville Offshore Fishing Club",
+   "date": "2008-04-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_hag_0922",
+   "expert_ids": [
+    "rick_davidson"
+   ],
+   "type": "article",
+   "title": "Sea Hag Marina, Steinhatchee: February 2022 report (Capt. Rick Davidson)",
+   "url": "https://seahag.com/february-2022-fishing-report-and-march-forecast/",
+   "publisher": "Sea Hag Marina",
+   "date": "2022-02-28",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_hag_0909",
+   "expert_ids": [
+    "brian_smith"
+   ],
+   "type": "article",
+   "title": "Sea Hag Marina, Steinhatchee: captains' reports, September 2009",
+   "url": "https://seahag.com/report0909.htm",
+   "publisher": "Sea Hag Marina",
+   "date": "2009-09-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_hag_1011",
+   "expert_ids": [
+    "brian_smith",
+    "steve_hart",
+    "steve_rassel"
+   ],
+   "type": "article",
+   "title": "Sea Hag Marina, Steinhatchee: captains' reports, October 2011",
+   "url": "https://seahag.com/report1011.htm",
+   "publisher": "Sea Hag Marina",
+   "date": "2011-10-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_hag_0512",
+   "expert_ids": [
+    "brian_smith",
+    "steve_hart"
+   ],
+   "type": "article",
+   "title": "Sea Hag Marina, Steinhatchee: captains' reports, May 2012",
+   "url": "https://seahag.com/report0512.htm",
+   "publisher": "Sea Hag Marina",
+   "date": "2012-05-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_argiro",
+   "expert_ids": [
+    "chris_argiro"
+   ],
+   "type": "article",
+   "title": "Florida Sport Fishing: permit on Florida's Gulf Coast (Capt. Chris Argiro)",
+   "url": "https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html",
+   "publisher": "Florida Sport Fishing",
+   "date": "2023-12-11",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_gallagher",
+   "expert_ids": [
+    "ross_gallagher"
+   ],
+   "type": "article",
+   "title": "Sport Fishing: southwest Florida's offshore wrecks (Capt. Ross Gallagher)",
+   "url": "https://www.sportfishingmag.com/kayak-fish-southwest-floridas-offshore-wrecks-from-mini-mothership/",
+   "publisher": "Sport Fishing",
+   "date": "2019-02-25",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_geraghty",
+   "expert_ids": [
+    "will_geraghty"
+   ],
+   "type": "article",
+   "title": "Florida Sportsman: permit on the wrecks (Capt. Will Geraghty, Naples)",
+   "url": "https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225",
+   "publisher": "Florida Sportsman",
+   "date": "2012-02-24",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_farner",
+   "expert_ids": [
+    "ryan_farner"
+   ],
+   "type": "article",
+   "title": "Florida Sport Fishing: Gulf Coast African pompano (Capt. Ryan Farner)",
+   "url": "https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html",
+   "publisher": "Florida Sport Fishing",
+   "date": "2024-04-23",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_trigger",
+   "expert_ids": [
+    "brent_gaskill",
+    "dave_zalewski",
+    "sam_maisano"
+   ],
+   "type": "article",
+   "title": "Florida Sportsman: triggerfish (Capts. Brent Gaskill, Dave Zalewski and Sam Maisano)",
+   "url": "https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790",
+   "publisher": "Florida Sportsman",
+   "date": "2023-03-14",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_isl_1801",
+   "expert_ids": [
+    "jason_stock",
+    "aaron_lowman",
+    "david_white",
+    "warren_girle"
+   ],
+   "type": "article",
+   "title": "The Islander, Anna Maria: captains' reports, January 16, 2018",
+   "url": "https://www.islander.org/2018/01/careful-timing-can-put-you-on-the-trail-of-fish/",
+   "publisher": "The Anna Maria Islander",
+   "date": "2018-01-16",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_isl_1805",
+   "expert_ids": [
+    "david_white",
+    "jason_stock",
+    "aaron_lowman"
+   ],
+   "type": "article",
+   "title": "The Islander, Anna Maria: captains' reports, May 2018",
+   "url": "https://www.islander.org/2018/05/endless-fishing-possibilities-await-anglers-in-may/",
+   "publisher": "The Anna Maria Islander",
+   "date": "2018-05-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_isl_1807",
+   "expert_ids": [
+    "warren_girle",
+    "danny_stasny"
+   ],
+   "type": "article",
+   "title": "The Islander, Anna Maria: captains' reports, July 16, 2018",
+   "url": "https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/",
+   "publisher": "The Anna Maria Islander",
+   "date": "2018-07-16",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_isl_2011",
+   "expert_ids": [
+    "david_white",
+    "jason_stock",
+    "aaron_lowman"
+   ],
+   "type": "article",
+   "title": "The Islander, Anna Maria: captains' reports, November 10, 2020",
+   "url": "https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/",
+   "publisher": "The Anna Maria Islander",
+   "date": "2020-11-10",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_isl_2301",
+   "expert_ids": [
+    "danny_stasny",
+    "jason_stock",
+    "warren_girle"
+   ],
+   "type": "article",
+   "title": "The Islander, Anna Maria: captains' reports, January 17, 2023",
+   "url": "https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/",
+   "publisher": "The Anna Maria Islander",
+   "date": "2023-01-17",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_isl_2301b",
+   "expert_ids": [
+    "jason_stock",
+    "warren_girle"
+   ],
+   "type": "article",
+   "title": "The Islander, Anna Maria: captains' reports, January 24, 2023",
+   "url": "https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/",
+   "publisher": "The Anna Maria Islander",
+   "date": "2023-01-24",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_isl_2512",
+   "expert_ids": [
+    "david_white",
+    "johnny_mattay"
+   ],
+   "type": "article",
+   "title": "The Islander, Anna Maria: captains' reports, December 30, 2025",
+   "url": "https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/",
+   "publisher": "The Anna Maria Islander",
+   "date": "2025-12-30",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_hub_nov",
+   "expert_ids": [
+    "dylan_hubbard"
+   ],
+   "type": "article",
+   "title": "Hubbard's Marina fishing report, November 8, 2025",
+   "url": "https://www.hubbardsmarina.com/hubbards-marina-fishing-report-11-8-25/",
+   "publisher": "Hubbard's Marina",
+   "date": "2025-11-08",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_hub_may",
+   "expert_ids": [
+    "dylan_hubbard"
+   ],
+   "type": "article",
+   "title": "Hubbard's Marina fishing report, May 9, 2026",
+   "url": "https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/",
+   "publisher": "Hubbard's Marina",
+   "date": "2026-05-09",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_russell_oct",
+   "expert_ids": [
+    "bill_russell"
+   ],
+   "type": "article",
+   "title": "Capt. Bill Russell: off the beaches, October 2025",
+   "url": "https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/",
+   "publisher": "Breeze Newspapers",
+   "date": "2025-10-28",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_russell_feb",
+   "expert_ids": [
+    "bill_russell"
+   ],
+   "type": "article",
+   "title": "Pine Island Eagle: Capt. Bill Russell, February 2025",
+   "url": "https://www.pineisland-eagle.com/sports/local-sports-recreation/2025/02/on-the-water-it-was-another-warm-week-of-fishing-across-southwest-florida/",
+   "publisher": "Pine Island Eagle",
+   "date": "2025-02-19",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_russell_aug",
+   "expert_ids": [
+    "bill_russell"
+   ],
+   "type": "article",
+   "title": "Cape Coral Breeze: Capt. Bill Russell, August 2026",
+   "url": "https://www.capecoralbreeze.com/sports/sports-columns/2026/08/28/on-the-water-with-capt-bill-russell-it-was-another-week-of-typical-summer-fishing/",
+   "publisher": "Cape Coral Breeze",
+   "date": "2026-08-28",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_patch",
+   "expert_ids": [
+    "rick_grassett"
+   ],
+   "type": "article",
+   "title": "Bradenton Patch: blues and pompano in October (Capt. Rick Grassett)",
+   "url": "https://patch.com/florida/bradenton/get-jazzed-about-blues-this-month",
+   "publisher": "Patch",
+   "date": "2011-09-30",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_gras",
+   "expert_ids": [
+    "rick_grassett"
+   ],
+   "type": "article",
+   "title": "Visit Sarasota: monthly fishing (Capt. Rick Grassett)",
+   "url": "https://www.visitsarasota.com/node/19051",
+   "publisher": "Visit Sarasota County",
+   "date": "2026-12-28",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_geroy",
+   "expert_ids": [
+    "todd_geroy"
+   ],
+   "type": "article",
+   "title": "Naples and Marco fishing reports, 2015-2018 (Capt. Todd Geroy)",
+   "url": "https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/",
+   "publisher": "Capt. Todd Geroy",
+   "date": "2018-01-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_mark26",
+   "expert_ids": [
+    "ray_markham"
+   ],
+   "type": "article",
+   "title": "Florida Sportsman: west central forecast (Capt. Ray Markham)",
+   "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040",
+   "publisher": "Florida Sportsman",
+   "date": "2026-12-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
+  },
+  {
+   "id": "gap2_stam26",
+   "expert_ids": [
+    "greg_stamper"
+   ],
+   "type": "article",
+   "title": "Florida Sportsman: southwest forecast (Capt. Greg Stamper)",
+   "url": "https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036",
+   "publisher": "Florida Sportsman",
+   "date": "2026-12-01",
+   "read": "summary",
+   "note": "Read twice through a page reader, Dec 29, 2026, the second time for the exact words."
   }
  ],
  "tips": [
@@ -86264,6 +87313,2420 @@
    "review": {
     "status": "agrees",
     "note": "Dock interviews and older Pensacola charter reports have them best in late fall too.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_red_snapper_70_ft",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_best"
+   ],
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Red snapper off Crystal River: 70 ft and deeper",
+   "claim": "Off Crystal River, live bottom, wrecks and ledges in 70 ft or more. That is a run of 50 miles or more.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 70,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_sheepshead_spawn_15_30",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_best"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Crystal River sheepshead: schooled offshore in 15-30 ft, January to March",
+   "claim": "Schooled up in the Gulf to spawn. Off Crystal River a captain fishes rock piles, wrecks and reefs in 15-30 ft; in late March 2024 they were in 30-40 ft.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 15,
+    "max": 40,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "russ_roy_gap2_sheepshead_8_50",
+   "expert_id": "russ_roy",
+   "source_ids": [
+    "gap2_gofc"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    2,
+    3
+   ],
+   "category": "timing",
+   "summary": "Suwannee sheepshead: males first, big females in March",
+   "claim": "Off Cedar Key, Suwannee and Steinhatchee they move out to about 8-50 ft. Smaller males come first, bigger females in March.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 8,
+    "max": 50,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "russ_roy_gap2_sheepshead_bare_jig",
+   "expert_id": "russ_roy",
+   "source_ids": [
+    "gap2_gofc"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    2,
+    3
+   ],
+   "category": "rig",
+   "summary": "Sheepshead: plain jighead and live shrimp, held at their depth",
+   "claim": "A live shrimp on a plain jighead and 12-20 lb leader. Let it hang in the current at the depth the fish are.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "russ_roy_gap2_sheepshead_moons",
+   "expert_id": "russ_roy",
+   "source_ids": [
+    "gap2_gofc"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Offshore sheepshead: days near the new and full moon",
+   "claim": "Offshore in late winter, days near the new and full moon, because the tide runs harder.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "rick_davidson_gap2_sheepshead_steinhatchee_reef",
+   "expert_id": "rick_davidson",
+   "source_ids": [
+    "gap2_hag_0922"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Steinhatchee sheepshead: rock past 15 ft, or the Steinhatchee Reef",
+   "claim": "The biggest sheepshead move to nearshore structure to spawn. Try rocky bottom in more than 15 ft, or the Steinhatchee Reef about 8 miles west of the river channel.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 15,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tommy_thompson_gap2_grunts_sea_bass_30_ft",
+   "expert_id": "tommy_thompson",
+   "source_ids": [
+    "gap2_tt_reef"
+   ],
+   "species": [
+    "white_grunt",
+    "black_sea_bass"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "location",
+   "summary": "Summer sea bass and grunts close in, as shallow as 30 ft",
+   "claim": "Reef fish move closer in for summer here, often as shallow as 30 ft. Sea bass and grunts are a good bet there.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 30,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_hart_gap2_sea_bass_35_ft_october",
+   "expert_id": "steve_hart",
+   "source_ids": [
+    "gap2_hag_1011"
+   ],
+   "species": [
+    "black_sea_bass"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "depth",
+   "summary": "October off Steinhatchee: sea bass from 35 ft on out",
+   "claim": "Off Steinhatchee, plenty from 35 ft on out.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 35,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_sea_bass_20_ft_winter",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_best"
+   ],
+   "species": [
+    "black_sea_bass"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "bait",
+   "summary": "Crystal River sea bass: 20 ft and deeper, December to March",
+   "claim": "Live shrimp or cut bait in 20 ft or more. A Crystal River captain does best December to March.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 20,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brian_smith_gap2_biggest_sea_bass_70_ft",
+   "expert_id": "brian_smith",
+   "source_ids": [
+    "gap2_hag_0512"
+   ],
+   "species": [
+    "black_sea_bass"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "The biggest sea bass: hard bottom in 70 ft or more",
+   "claim": "Hard bottom in 70 ft or more, on cut bait. A Steinhatchee captain saw his biggest there in May.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 70,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_rassel_gap2_sea_bass_october_channels",
+   "expert_id": "steve_rassel",
+   "source_ids": [
+    "gap2_hag_1011"
+   ],
+   "species": [
+    "black_sea_bass"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "location",
+   "summary": "October: bigger sea bass on the deeper flats and in channels",
+   "claim": "In October the bigger sea bass show up on the deeper flats and in the channels off Steinhatchee.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_hogfish_oct_dec",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_best"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "category": "timing",
+   "summary": "Crystal River hogfish: October to December, 25 ft and deeper",
+   "claim": "Very good off Crystal River, over live bottom from 25 ft out.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 25,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_hogfish_knocker_rig",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_mar"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Hogfish: a live shrimp on a knocker rig over low live bottom",
+   "claim": "A live shrimp on a knocker rig (the sinker slides down to the hook). In March, low live bottom in 40-50 ft, 35 miles out.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 40,
+    "max": 50,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_amberjack_nov_wrecks",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_fall"
+   ],
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "depth",
+   "summary": "November amberjack: wrecks in 50-70 ft",
+   "claim": "Wrecks in 50-70 ft off Crystal River.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 50,
+    "max": 70,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brian_smith_gap2_amberjack_bigger_bait",
+   "expert_id": "brian_smith",
+   "source_ids": [
+    "gap2_hag_0909"
+   ],
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Amberjack: a bigger live bait beats a small one",
+   "claim": "A bigger live bait beats a small one.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_hart_gap2_amberjack_wrecks_springs",
+   "expert_id": "steve_hart",
+   "source_ids": [
+    "gap2_hag_0512"
+   ],
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "location",
+   "summary": "May amberjack off Steinhatchee: wrecks and springs",
+   "claim": "Off Steinhatchee, most of the wrecks and the springs on the bottom hold them. A big topwater popper works there.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_cobia_may_june",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_best"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "timing",
+   "summary": "Crystal River cobia peak in May and June",
+   "claim": "The peak. Look on channel markers, wrecks and big rock piles.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tommy_thompson_gap2_cobia_check_tripods",
+   "expert_id": "tommy_thompson",
+   "source_ids": [
+    "gap2_tt_cobia"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Cobia: check every marker, the big tripods most of all",
+   "claim": "Check every marker. The big three-legged ones are few, but often hold more cobia than a single post.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tommy_thompson_gap2_cobia_two_baits",
+   "expert_id": "tommy_thompson",
+   "source_ids": [
+    "gap2_tt_cobia"
+   ],
+   "species": [
+    "cobia"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Cobia at a marker: one bait under a cork, one on the bottom",
+   "claim": "At a marker, put one bait under a cork and another on the bottom. Crabs and live pinfish are good, eels are best.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_tripletail_may_october",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_best"
+   ],
+   "species": [
+    "tripletail"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    10
+   ],
+   "category": "timing",
+   "summary": "Crystal River tripletail: May and October, by the crab trap floats",
+   "claim": "Best when stone crab trap floats are going in or coming out. Drop a live shrimp or small pinfish under a cork.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nick_warrington_gap2_macks_leave_below_65",
+   "expert_id": "nick_warrington",
+   "source_ids": [
+    "gap2_warr_fall"
+   ],
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    10,
+    11
+   ],
+   "category": "timing",
+   "summary": "Spanish mackerel stay until the water drops below 65°F",
+   "claim": "In fall, Spanish mackerel off Crystal River stay until the water drops below 65°F.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tommy_thompson_gap2_macks_birds_flats",
+   "expert_id": "tommy_thompson",
+   "source_ids": [
+    "gap2_tt_mack"
+   ],
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4
+   ],
+   "category": "location",
+   "summary": "Spring mackerel: gulls and terns over the flats",
+   "claim": "Gulls and terns wheeling over splashing fish: Seahorse Reef off Cedar Key by mid-March, then the flats and shallow reefs from Taylor to Wakulla County by April.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tommy_thompson_gap2_black_drum_dead_shrimp",
+   "expert_id": "tommy_thompson",
+   "source_ids": [
+    "gap2_tt_summer"
+   ],
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "bait",
+   "summary": "Cedar Key black drum: dead shrimp, along bars and shorelines",
+   "claim": "Big ones cruise the bars and shorelines at Cedar Key. They often take a dead shrimp over a live one.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tommy_thompson_gap2_tarpon_cedar_key_summer",
+   "expert_id": "tommy_thompson",
+   "source_ids": [
+    "gap2_tt_summer"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "timing",
+   "summary": "Tarpon come close to shore at Cedar Key in summer",
+   "claim": "Close to shore at Cedar Key on their way north, a captain says.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "tommy_thompson_gap2_trout_dog_head",
+   "expert_id": "tommy_thompson",
+   "source_ids": [
+    "gap2_tt_dog"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "BIGBEND"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "location",
+   "summary": "The Dog Head: a 4 ft hump northwest of Steinhatchee",
+   "claim": "The Dog Head, a hump of 4 ft water about 10 miles northwest of Steinhatchee. Drift across it, and start over once you are in 6-8 ft.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 4,
+    "max": 8,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "chris_argiro_gap2_permit_black_fin_tips",
+   "expert_id": "chris_argiro",
+   "source_ids": [
+    "gap2_argiro"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Permit on southwest wrecks: black fin tips just under the top",
+   "claim": "Wrecks in 20-100 ft. Look for black fin tips moving just under the surface.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 20,
+    "max": 100,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ross_gallagher_gap2_permit_march_october",
+   "expert_id": "ross_gallagher",
+   "source_ids": [
+    "gap2_gallagher"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "category": "timing",
+   "summary": "Permit on the wrecks from March to late October",
+   "claim": "On the wrecks from the Ten Thousand Islands to Boca Grande, until the first cold fronts of late October.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ross_gallagher_gap2_permit_biggest_deep",
+   "expert_id": "ross_gallagher",
+   "source_ids": [
+    "gap2_gallagher"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "The biggest permit hold on the deeper wrecks",
+   "claim": "The deeper wrecks, some more than 100 ft down.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "will_geraghty_gap2_permit_drift_cast_ahead",
+   "expert_id": "will_geraghty",
+   "source_ids": [
+    "gap2_geraghty"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Permit: drift 75-100 ft off the wreck and cast a crab ahead of them",
+   "claim": "Drift 75-100 ft off the wreck. Cast a live crab the size of a silver dollar at least 3 ft ahead of the fish.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ross_gallagher_gap2_permit_quiet",
+   "expert_id": "ross_gallagher",
+   "source_ids": [
+    "gap2_gallagher"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Permit: come in quietly",
+   "claim": "Come in quietly. Revving the engine or slamming a hatch can push permit down. If they stay deep, put the crab on a 1/4 oz jighead.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ryan_farner_gap2_african_pompano_march",
+   "expert_id": "ryan_farner",
+   "source_ids": [
+    "gap2_farner"
+   ],
+   "species": [
+    "african_pompano"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3
+   ],
+   "category": "timing",
+   "summary": "African pompano in the Gulf: March can be best",
+   "claim": "March can be the best month in the Gulf, a Tampa Bay captain says. In summer more boats make it harder.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ryan_farner_gap2_african_pompano_strip_drift",
+   "expert_id": "ryan_farner",
+   "source_ids": [
+    "gap2_farner"
+   ],
+   "species": [
+    "african_pompano"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "African pompano: drift a cut strip in sardine chum",
+   "claim": "Over a spring or wreck, chum with sardine blocks and drift a 2-4 in strip on a light jighead. Keep letting line out until one bites.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bill_russell_gap2_african_pompano_feb_wrecks",
+   "expert_id": "bill_russell",
+   "source_ids": [
+    "gap2_russell_feb"
+   ],
+   "species": [
+    "african_pompano"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    2
+   ],
+   "category": "depth",
+   "summary": "February African pompano: wrecks in 90-115 ft west of Sanibel",
+   "claim": "Wrecks in 90-115 ft west of Sanibel.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 90,
+    "max": 115,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brent_gaskill_gap2_trigger_20_ft",
+   "expert_id": "brent_gaskill",
+   "source_ids": [
+    "gap2_trigger"
+   ],
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Triggerfish as shallow as 20 ft off Pinellas",
+   "claim": "A St. Petersburg captain often finds them as shallow as 20 ft. In 50-80 ft they are common.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 20,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brent_gaskill_gap2_trigger_dont_jerk",
+   "expert_id": "brent_gaskill",
+   "source_ids": [
+    "gap2_trigger"
+   ],
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Triggerfish: anchor right on the spot, and don't jerk",
+   "claim": "Anchor exactly on the spot. When one pecks, don't jerk. Keep steady pressure on.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_trigger_bait_too_big",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_may"
+   ],
+   "species": [
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Pecks but no hook-up? The bait is too big",
+   "claim": "Pecks but no fish? The bait is too big. Use a small, narrow strip of squid or bonito.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "danny_stasny_gap2_grunts_20_45_ft",
+   "expert_id": "danny_stasny",
+   "source_ids": [
+    "gap2_isl_2301"
+   ],
+   "species": [
+    "white_grunt",
+    "hogfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "bait",
+   "summary": "January grunts and hogfish: live shrimp on ledges in 20-45 ft",
+   "claim": "Live shrimp on the bottom along ledges and reefs in 20-45 ft off Anna Maria.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 20,
+    "max": 45,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_yellowtail_go_light",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_nov"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Yellowtail: lighter tackle, small hooks, thin strips of squid",
+   "claim": "Lighter tackle, about 40 lb, with small hooks and thin strips of squid.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "johnny_mattay_gap2_yellowtail_december_45_65",
+   "expert_id": "johnny_mattay",
+   "source_ids": [
+    "gap2_isl_2512"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "depth",
+   "summary": "Late December yellowtail in 45-65 ft off Anna Maria",
+   "claim": "In 45-65 ft off Anna Maria in late December, with mangrove snapper and hogfish.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 45,
+    "max": 65,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_mutton_medium_pinfish",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_nov"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Mutton off Tampa Bay: a medium pinfish, a lighter leader and patience",
+   "claim": "A medium pinfish on a lighter leader. Give it time to eat.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_scamp_ledges_pinfish",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_may"
+   ],
+   "species": [
+    "scamp"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Scamp: a medium pinfish on ledges and hard bottom",
+   "claim": "Ledges, breaks and hard bottom with some height. A medium pinfish on 50-60 lb leader.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "greg_stamper_gap2_deep_mix_past_120",
+   "expert_id": "greg_stamper",
+   "source_ids": [
+    "gap2_stam26"
+   ],
+   "species": [
+    "greater_amberjack",
+    "african_pompano",
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "depth",
+   "summary": "May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft",
+   "claim": "In May, amberjack, African pompano and yellowtail were found past 120 ft off Bonita Springs and Fort Myers.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 120,
+    "max": null,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jason_stock_gap2_amberjack_january_poppers",
+   "expert_id": "jason_stock",
+   "source_ids": [
+    "gap2_isl_1801"
+   ],
+   "species": [
+    "greater_amberjack"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "technique",
+   "summary": "January amberjack come up for poppers at the wrecks",
+   "claim": "On the offshore wrecks. They come up for poppers and other topwater plugs.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bill_russell_gap2_barracuda_reefs_30_35",
+   "expert_id": "bill_russell",
+   "source_ids": [
+    "gap2_russell_aug"
+   ],
+   "species": [
+    "great_barracuda",
+    "greater_amberjack"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "bait",
+   "summary": "August barracuda and amberjack: drifted live baits 30-35 miles out",
+   "claim": "Drift live baits over reefs and wrecks 30-35 miles offshore.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jason_stock_gap2_blackfin_january_wrecks",
+   "expert_id": "jason_stock",
+   "source_ids": [
+    "gap2_isl_2301b"
+   ],
+   "species": [
+    "blackfin_tuna",
+    "little_tunny"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "technique",
+   "summary": "January blackfin: troll plugs over the offshore wrecks",
+   "claim": "Off Anna Maria on full-day trips: troll plugs over the wrecks.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jason_stock_gap2_blackfin_freeline_may",
+   "expert_id": "jason_stock",
+   "source_ids": [
+    "gap2_isl_1805"
+   ],
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "bait",
+   "summary": "May blackfin: freelined shiners or cigar minnows",
+   "claim": "Drift live shiners or cigar minnows back with no weight.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ray_markham_gap2_october_color_breaks",
+   "expert_id": "ray_markham",
+   "source_ids": [
+    "gap2_mark26"
+   ],
+   "species": [
+    "wahoo",
+    "dolphinfish",
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "location",
+   "summary": "October: color breaks well offshore for wahoo, mahi and blackfin",
+   "claim": "Color breaks well offshore of Tampa Bay.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_flat_line_out",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_may"
+   ],
+   "species": [
+    "sailfish",
+    "wahoo",
+    "dolphinfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    5
+   ],
+   "category": "technique",
+   "summary": "Keep a flat line out while you bottom fish",
+   "claim": "While you bottom fish, keep a flat line out and a rod ready to cast, most of all when bait or splashes show.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "david_white_gap2_bonito_november_beach",
+   "expert_id": "david_white",
+   "source_ids": [
+    "gap2_isl_2011"
+   ],
+   "species": [
+    "little_tunny"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "technique",
+   "summary": "November bonito within a mile of the beach",
+   "claim": "Within a mile of the Anna Maria beaches: a live shiner on a long-shank hook with no weight.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bill_russell_gap2_october_bait_schools_beach",
+   "expert_id": "bill_russell",
+   "source_ids": [
+    "gap2_russell_oct"
+   ],
+   "species": [
+    "spanish_mackerel",
+    "bluefish",
+    "crevalle_jack"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "location",
+   "summary": "Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel",
+   "claim": "Bait schools from the beach out to about 35 ft, Boca Grande to Sanibel. Cast or troll a small shiny spoon.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 5,
+    "max": 35,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "warren_girle_gap2_july_ledges_shiners",
+   "expert_id": "warren_girle",
+   "source_ids": [
+    "gap2_isl_1807"
+   ],
+   "species": [
+    "spanish_mackerel",
+    "little_tunny"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "technique",
+   "summary": "July mackerel and bonito: shiners on top over ledges in 40-75 ft",
+   "claim": "Anchor over a ledge in 40-75 ft and drift live shiners on top.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 40,
+    "max": 75,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "rick_grassett_gap2_blues_october_deep_grass",
+   "expert_id": "rick_grassett",
+   "source_ids": [
+    "gap2_patch"
+   ],
+   "species": [
+    "bluefish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "rig",
+   "summary": "October blues over deep grass: add 6 in of 60 lb leader",
+   "claim": "Look for them breaking on top over the deep grass flats. Add 6 in of 60 lb leader against their teeth.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "warren_girle_gap2_jacks_january_passes",
+   "expert_id": "warren_girle",
+   "source_ids": [
+    "gap2_isl_2301b"
+   ],
+   "species": [
+    "crevalle_jack",
+    "bluefish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "location",
+   "summary": "January jacks and bluefish in the passes",
+   "claim": "In the passes near Anna Maria. Open water is fine, you don't need structure.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_pompano_pass_trough",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_may"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Pompano: sandy passes, beach troughs and bridge edges",
+   "claim": "Sandy passes, troughs along the beach and bridge edges near a pass, where the water is moving and cleaner.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "todd_geroy_gap2_pompano_naples_jig",
+   "expert_id": "todd_geroy",
+   "source_ids": [
+    "gap2_geroy"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12
+   ],
+   "category": "technique",
+   "summary": "Naples pompano: bump a jig along the bottom outside the passes",
+   "claim": "Naples: bump a jig along the bottom in the channels outside the passes, on either tide as long as it runs.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "david_white_gap2_pompano_ladyfish_4_6",
+   "expert_id": "david_white",
+   "source_ids": [
+    "gap2_isl_2512"
+   ],
+   "species": [
+    "florida_pompano",
+    "ladyfish",
+    "crevalle_jack"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "technique",
+   "summary": "Late December: drift and jig the flats in 4-6 ft",
+   "claim": "On the flats in 4-6 ft, Tampa Bay to Sarasota Bay. Drift and jig.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 4,
+    "max": 6,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bill_russell_gap2_surf_october_sanibel",
+   "expert_id": "bill_russell",
+   "source_ids": [
+    "gap2_russell_oct"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish",
+    "gulf_kingfish",
+    "ladyfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    10
+   ],
+   "category": "bait",
+   "summary": "October surf at Sanibel: pompano, whiting and ladyfish on shrimp",
+   "claim": "From the sand at Sanibel, and Cayo Costa north of Captiva Pass: shrimp, or a small jig tipped with shrimp.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "aaron_lowman_gap2_whiting_january_beach",
+   "expert_id": "aaron_lowman",
+   "source_ids": [
+    "gap2_isl_1801"
+   ],
+   "species": [
+    "southern_kingfish",
+    "gulf_kingfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    1
+   ],
+   "category": "location",
+   "summary": "January beaches: plenty of whiting, with pompano",
+   "claim": "Along the Anna Maria beaches, on shrimp. Reports say \"whiting\" for both kinds.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bill_russell_gap2_ladyfish_february_matlacha",
+   "expert_id": "bill_russell",
+   "source_ids": [
+    "gap2_russell_feb"
+   ],
+   "species": [
+    "ladyfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    2
+   ],
+   "category": "location",
+   "summary": "February ladyfish schools in Matlacha Pass and Charlotte Harbor",
+   "claim": "Large schools in north Matlacha Pass and Charlotte Harbor.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "aaron_lowman_gap2_ladyfish_deep_grass_may",
+   "expert_id": "aaron_lowman",
+   "source_ids": [
+    "gap2_isl_1805"
+   ],
+   "species": [
+    "ladyfish",
+    "crevalle_jack"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "location",
+   "summary": "May jacks and ladyfish on the deeper grass",
+   "claim": "Deeper grass flats around Anna Maria, mixed in with trout.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ray_markham_gap2_flounder_passes_drag",
+   "expert_id": "ray_markham",
+   "source_ids": [
+    "gap2_mark26"
+   ],
+   "species": [
+    "gulf_flounder"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    9
+   ],
+   "category": "technique",
+   "summary": "September flounder in the passes: drag a 3/8 oz jig slowly",
+   "claim": "In the passes, drag a 3/8 oz jig with a curly tail slowly along the bottom.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_flounder_sandy_seams",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_nov"
+   ],
+   "species": [
+    "gulf_flounder"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    11
+   ],
+   "category": "location",
+   "summary": "November flounder: sandy seams beside structure",
+   "claim": "Sandy seams right beside structure. Hop a bucktail or a 3-4 in grub tight to the bottom, with long pauses.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "david_white_gap2_black_drum_beach_december",
+   "expert_id": "david_white",
+   "source_ids": [
+    "gap2_isl_2512"
+   ],
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    12
+   ],
+   "category": "bait",
+   "summary": "Late December black drum along the Gulf beaches",
+   "claim": "Cast live shrimp along the Gulf beaches at Anna Maria.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "todd_geroy_gap2_sharks_back_bays",
+   "expert_id": "todd_geroy",
+   "source_ids": [
+    "gap2_geroy"
+   ],
+   "species": [
+    "bull_shark",
+    "blacktip_shark"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "location",
+   "summary": "May and June sharks in the shallow bays behind Naples",
+   "claim": "Shallow bays behind Naples, often only 4-5 ft deep.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 4,
+    "max": 5,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "dylan_hubbard_gap2_bonnethead_beaches_may",
+   "expert_id": "dylan_hubbard",
+   "source_ids": [
+    "gap2_hub_may"
+   ],
+   "species": [
+    "bonnethead",
+    "blacktip_shark"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "bait",
+   "summary": "May bonnetheads and blacktips: fresh cut bait",
+   "claim": "Fresh cut bait at beaches, passes, flats and the deeper channels.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "danny_stasny_gap2_sharks_july",
+   "expert_id": "danny_stasny",
+   "source_ids": [
+    "gap2_isl_1807"
+   ],
+   "species": [
+    "bull_shark",
+    "blacktip_shark"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "location",
+   "summary": "July sharks around Tampa Bay: blacktips, bulls and hammerheads",
+   "claim": "Tampa Bay and around Anna Maria: mostly blacktips, with some bulls and hammerheads.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
     "last_checked": "2026-12-29"
    },
    "verification": {

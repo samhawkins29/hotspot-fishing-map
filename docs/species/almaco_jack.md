@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- MIDGROUNDS: Middle Grounds: one of the ten fish seen most on a 2003 camera survey. ([Coleman 2004](https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf) A)
 - NE: On the outer shelf: survey traps only caught them in 120-200 ft, averaging 10 lb. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Tall wrecks first: nine tagged almaco off North Carolina kept picking vessels over lower reef pieces. ([Tharp 2024](https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/) A)
 - Tall wrecks and ledges. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
@@ -220,6 +221,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak Jul, Aug, Sep, O
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jul 0.8, Aug 0.8, Sep 0.8, Oct 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE season 0.5 -> 0.8 all year, no longer "Uncommon here". Why: caught by 143 of 1,596 reef boats past 3 nm (9.0%), 2015-2025, as often as greater amberjack (9.2%). Charters catch most of them (25.7% of charters, 3.2% of private boats).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Apr 0.5 to 0.4, May 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4; PAN months: Feb 0.6 to 0.45, Mar 0.6 to 0.45, Apr 0.6 to 0.4, May 0.6 to 0.45, Jun 0.6 to 0.5; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 
