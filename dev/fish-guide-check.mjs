@@ -45,6 +45,20 @@ for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++
   if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
 }
 check('every card reads clean and shows its gaps', broken);
+// Alabama to Texas: a state's card has its own lines and general ones, never another area's. 'PAN+AL' is Alabama's water with scores
+const west = [];
+for (const id of ids) for (const st of [...WAITING, 'PAN+AL']) for (let m = 1; m <= 12; m++) {
+  const parts = guideParts(guide, id, st, m), h = parts.how + parts.where, own = st.split('+').pop();
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (/undefined|null|NaN/.test(h) || !h) west.push(`${id} ${st} ${m}`);
+  for (const [part, list] of Object.entries(guide.fish[id])) if (Array.isArray(list) && part !== 'shared') for (const e of list) {
+    if (!e.text) continue;
+    const month = !e.months || e.months.includes(m) || !['year', 'catch', 'slow'].includes(part), shown = h.includes(esc(e.text));
+    if (e.regions?.includes(own) && month && !shown) west.push(`${id} ${st} ${m} loses: ${e.text.slice(0, 50)}`);
+    if (e.regions && shown && !e.regions.some((r) => st.split('+').includes(r)) && !Object.values(guide.fish[id]).flat().some((x) => x !== e && x.text === e.text)) west.push(`${id} ${st} ${m} borrows: ${e.text.slice(0, 50)}`);
+  }
+}
+check('Alabama to Texas show their own lines and nobody else\'s', west);
 check('the card says what to do when it is slow', /If it's slow:<\/strong> If nothing bites after 15 minutes/.test(guideParts(guide, 'vermilion_snapper', 'NE', 12).how) ? [] : ['vermilion snapper line missing']);
 
 // the score: an unsourced value counts less, never more, and no trust at all leaves the rules as they are

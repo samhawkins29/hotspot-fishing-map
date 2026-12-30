@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Fish cards off Alabama, Mississippi, Louisiana and Texas
+
+- **What:** pick a fish and tap a reef, a rig or open water off one of these states, and the card now says what that state's research and captains know: what to look for, how to catch it, best months, what it eats, and that state's rules. Before, it gave only the rules.
+- **No score there yet**, and the card says so. Where we have nothing from that state on a fish, it says that too.
+- **Off Alabama inside the scored area:** Alabama's own lines come before the Panhandle's. The scores are the same as before.
+- **Florida:** no card changes.
+- **Why:** Samuel (Dec 29, voice): "Different state information should not show up when you're looking in Florida, but when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
+- **Not tested:** a real tablet, or any of it on the water.
+
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them

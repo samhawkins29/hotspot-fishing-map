@@ -21,7 +21,7 @@ import { STATES, regionFor } from './staterules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
 import { loadGuide, guideParts, guideRegion, catchLines } from './fishguide.js';
-import { fishCardHTML, loadTackle } from './fishcard.js';
+import { fishCardHTML, stateCardHTML, loadTackle } from './fishcard.js';
 import { moreHTML } from './more.js';
 import { bottomBite } from './bottomtemp.js';
 import { HEAT_STOPS } from './map-theme.js';
@@ -401,6 +401,15 @@ export async function initHotspots(map, opts = {}) {
     return h;
   }
 
+  /** The picked fish where the app has no scores (Alabama to Texas): what that state's research and captains say, and its rules. [html per fish] */
+  async function stateCards(lon, lat) {
+    const water = { region: null, lon, lat }, st = regionFor(water);
+    if (!state.on || !STATES[st]) return [];
+    const kb = await loadTackle(grades, base);
+    return C.species.filter((sp) => !sp.infoOnly && state.selected.has(sp.id)).map((sp) => stateCardHTML({ id: sp.id, name: sp.common, st, stateName: STATES[st].name, area: st, month: state.month, water,
+      ...speciesParts(sp, st, state.month) }, { guide, kb }));
+  }
+
   // ---- panel entries ----
   const species = C.species.map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, zones: sp.zones, infoOnly: sp.infoOnly }));
   const groups = Object.entries(GROUP_LABELS).map(([id, label]) => ({ id, label, species: species.filter((s) => s.group === id).map((s) => s.id) }));
@@ -483,7 +492,7 @@ export async function initHotspots(map, opts = {}) {
 
   let debounce = null, quiet = null;
   const controller = {
-    species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, reefHTML, foodHTML: foodWebHTML, seasonAt, fishSeasonAt,
+    species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, stateCards, reefHTML, foodHTML: foodWebHTML, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },
