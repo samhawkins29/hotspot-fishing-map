@@ -22,6 +22,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - About 63-90°F in Tampa Bay. Below 59°F is poor, and small ones leave the beach below 66°F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
 - Dec-Feb. PAN: A Pensacola surf guide sees the bite fall off as the water nears 60°F. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
 - Mar-Apr. PAN: The beach bite gets steady at about 68°F. Late March fish show farther east first, a 30A guide says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
+- Nov-Apr. SE: Inside the inlets, colder is better: on 13% of trips with the ocean off the beach below 72°F, 5% at 72-74°F and 1% above 76. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 68-86 °F, found at 59-95 °F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
 
 ### Breaks, color and drop-offs

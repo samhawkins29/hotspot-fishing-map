@@ -31,6 +31,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - They stop growing below about 63°F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
 - PAN: At the Destin and Panama City jetties they were common only once the water passed about 68 to 77°F. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
 - Nov-Apr. PAN: In the bays, almost none when the Gulf off the beach is below 64°F: 2 trips in 858. Above 66°F, on 2% of trips. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Apr. ECF: In the rivers and lagoon, better with the ocean off the beach 72°F or warmer: on 12% of trips, 8% at 64-72°F and 5% below 64. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Apr. SE: Inside the inlets, better with the ocean off the beach 76°F or warmer: on 13% of trips, 10% at 72-76°F and 5% below 72. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 62.6-86 °F, found at 57.2-91.4 °F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
 
 ### Breaks, color and drop-offs

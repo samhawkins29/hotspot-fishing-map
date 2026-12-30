@@ -11,6 +11,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Space Coast and Southeast: what winter water temperature each fish is caught in
+
+- **What:** 16 fish cards from Volusia to Miami-Dade now say what water temperature to look for from November to April. Space Coast kings: on 7% of ocean trips at 68°F and up, 2% when it is colder. Southeast bluefish and pompano: go on the
+  coldest water. Yellowtail, snook, trout and jacks: warmer is better. Southeast kings and sailfish: no need to wait for a certain temperature. No score changes.
+- **Why:** Samuel (Dec 29, voice) asked for the same information in every area, and the Panhandle, Southwest and Big Bend already had this.
+- **How:** 64,616 real trips from NOAA dock interviews next to NOAA satellite temperature that day. A line is there only if warm and cold days in the same month differ, in both 2005-2014 and 2015-2025.
+- **Good to know:** it is the ocean off the county, not the water under the boat, and the river lines use the ocean's temperature too. [Method and limits](tools/east_coast_temp_2026_12/README.md).
+
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them

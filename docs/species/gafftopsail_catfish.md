@@ -18,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Nov-Apr. ECF: In the rivers and lagoon, better with the ocean off the beach 72°F or warmer: on 4% of trips, 2% at 68-72°F and 1% below 68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 

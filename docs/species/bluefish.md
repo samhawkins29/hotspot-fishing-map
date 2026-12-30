@@ -19,6 +19,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Apr. ECF: In the rivers and lagoon, colder is better: on 6% of trips with the ocean off the beach below 72°F, 4% above. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Apr. SE: Inside the inlets, go on the coldest water: on 20% of trips with the ocean off the beach below 72°F, 7% at 72-74°F and 2% above 74. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 60.8-71.6 °F, found at 57.2-92 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Breaks, color and drop-offs

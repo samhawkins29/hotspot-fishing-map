@@ -23,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Tagged fish were mostly in 77-84°F water, and only 5% of readings were below 75°F. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
 - Fish tagged off Key West in May and June spent 90% of their time in 77-84°F water. ([Kerstetter 2011](https://doi.org/10.1080/19425120.2011.623990) A)
+- Nov-Apr. SE: No need to wait for a certain temperature: on 4% to 5% of ocean trips with the ocean off the beach anywhere from 72°F to above 80. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 76.1-84.2 °F, found at 69.8-89.6 °F. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B; [Kerstetter 2011](https://doi.org/10.1080/19425120.2011.623990) A)
 
 ### Breaks, color and drop-offs

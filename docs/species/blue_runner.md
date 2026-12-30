@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Nov-Apr. PAN: Want bait? Look for 72°F and up: anglers had them on 4% of Gulf trips there, 1% at 68-72°F, and just one in 1,503 trips below 68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Apr. SE: Want bait? Easiest with the ocean off the beach above 80°F: on 11% of ocean trips, against 7% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs

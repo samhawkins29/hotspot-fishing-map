@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - TX: On a rebuilt oyster reef in Matagorda Bay, about 7 ft deep, tagged trout showed up most in 59 to 77°F water, on the inner side and by the channel. ([TinHan 2018](https://www.tamug.edu/wellsfisherieslab/pdf/publications/TinHan_et_al-2018-Estuaries_and_Coasts.pdf) A)
 - Feb. TX: Hard freezes kill trout. The February 2021 freeze killed about 104,000 in the Lower Laguna Madre, about two in three of all trout lost in Texas. ([Texas Parks and Wildlife](https://tpwd.texas.gov/business/feedback/meetings/2021/0826/agenda/item.phtml?item=17) B)
 - Nov-Apr. PAN: In the bays, better when the Gulf off the beach is 66°F or warmer: on 11% of trips, against 6% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Apr. ECF: In the rivers and lagoon, best with the ocean off the beach 68°F or warmer: on 18% of trips, 15% at 64-68°F and 9% below 64. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 64.4-82.4 °F, found at 50-91.4 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
 
 ### Breaks, color and drop-offs
