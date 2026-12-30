@@ -60,7 +60,7 @@ const FLORIDA = /Florida|Keys|Gulf Stream/; // a general line that is about Flor
  */
 export function guideRegion(region, lon, lat) {
   const st = stateAt(lon, lat);
-  if (st) return region ? `${region}+${st}` : st;
+  if (st) return region && !WEST.has(region) ? `${region}+${st}` : st;
   if ((region === 'KEYS' || region === 'SE') && lat > 25.2 && lat < 26 && lon > -80.45) return `${region}+MIAMI`;
   if (region === 'BIGBEND' && lat > 28.18 && lat < 28.71 && lon > -84.45 && lon < -84) return `${region}+MIDGROUNDS`;
   return region;

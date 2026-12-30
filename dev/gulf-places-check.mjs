@@ -130,10 +130,12 @@ for (const [name, w, h] of [['phone', 412, 892], ['tablet', 1280, 800]]) {
   await page.evaluate(() => window.hotspot.getHotspots().setSelected(['red_snapper', 'king_mackerel', 'yellowfin_tuna', 'blackfin_tuna', 'red_drum']));
   for (const st of ['AL', 'MS', 'LA', 'TX']) {
     const [c] = place((p) => p.state === st && (st !== 'AL' || p.lon_dm?.startsWith('087\u00b0 3') || p.lon_dm?.startsWith('87\u00b0 3')));
-    const all = await tap(page, c), cards = await page.evaluate(() => document.querySelectorAll('#info-body .hs, #info-body .hs-card:not(.hs-state), #info-body .hs-rules').length);
+    const all = await tap(page, c), cards = await page.evaluate(() => [...document.querySelectorAll('#info-body .hs, #info-body .hs-card:not(.hs-state), #info-body .hs-rules')].filter((e) => !/^\s*Red snapper off (Mississippi|Louisiana|Texas)/.test(e.textContent)).length);
     // "See more" names its sources, and one may be a Florida agency: rules and scores are judged on the rest
     const words = await page.evaluate(() => { const x = document.getElementById('info-body').cloneNode(true); x.querySelectorAll('.hs-more-fish').forEach((e) => e.remove()); return x.textContent.replace(/\s+/g, ' '); });
-    ok((all.match(/No score here yet/g) || []).length === 5 && !/\/100/.test(all) && all.includes(`Red snapper off ${lawOf(c)}`), `${name}: ${st} place has a card for each picked fish, with no score`);
+    // red snapper is tested off these states (dev/west-scores-check.mjs); the other four picked here are not, and neither is any fish on Alabama's reefs
+    const scored = (all.match(/\d+\/100/g) || []).length;
+    ok((all.match(/No score here yet/g) || []).length === (st === 'AL' ? 5 : 4) && scored <= (st === 'AL' ? 0 : 1) && all.includes(`Red snapper off ${lawOf(c)}`), `${name}: ${st} place has a card for each picked fish, and a score for none but red snapper${scored ? ' (scored)' : ''}`);
     const full = lawOf(c), pos = await page.evaluate(() => document.querySelectorAll('#info-body [data-fr-wait]').length);
     ok(new RegExp(`${full} checked|${full}'s rules were copied`).test(words) && !pos && !cards && (!/FWC|Florida Fish/i.test(words) || /go by both states' rules/.test(words)), `${name}: ${st} place shows ${full}'s own rules for the picked fish, and no Florida score, limit or season`);
   }

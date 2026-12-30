@@ -11,6 +11,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### First fish scores off Mississippi, Louisiana and Texas
+
+- **What:** pick red snapper and look off any of the three states, and the map now shows colors and rings where the depth and the rigs, reefs or wrecks suit it. Gray triggerfish and vermilion snapper have them off Louisiana. Tap a ring for the score and why.
+- **Every other fish there still has no score**, and the app says so. Top spots says there is no list there yet, instead of leaving Florida's spots up.
+- **How sure:** red snapper scores put survey catches in the right order about 8 times in 10 on long lines and 6 or 7 in 10 in nets (5 is a coin flip). Which rig or reef is best is not tested, so no score goes over 71. The catches are from 1987 to 2013.
+- **Florida:** no score changes.
+- **Why:** Samuel (Dec 29, voice) wants Texas, Louisiana, Mississippi and Alabama to have what Florida has. [Test and limits](tools/west_scores_2026_12/README.md).
+
 ## 2026-12-30
 
 ### 12:27 PM — Space Coast and Southeast: what winter water temperature each fish is caught in ([#222](https://github.com/samhawkins29/hotspot-fishing-map/pull/222))

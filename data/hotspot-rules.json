@@ -32016,5 +32016,184 @@
  "reef_survey_round": {
   "date": "2026-12-22",
   "what": "Reef fish depth bands off NE and east-central Florida and in the Keys set from survey catches and tested on later survey years. Applied by tools/reef_survey_2026_12/apply.py."
+ },
+ "west": {
+  "about": "Scores off Mississippi, Louisiana and Texas, on a grid of their own (js/hotspots-west.js). Only fish whose depths rank real catches there and whose months are known. Written by tools/west_scores_2026_12/apply.py.",
+  "regions": [
+   {
+    "id": "MS",
+    "name": "Mississippi",
+    "bbox": [
+     -89.6,
+     29.9,
+     -88.4,
+     30.6
+    ]
+   },
+   {
+    "id": "LA",
+    "name": "Louisiana",
+    "bbox": [
+     -93.84,
+     25.95,
+     -88.4,
+     30.6
+    ]
+   },
+   {
+    "id": "TX",
+    "name": "Texas",
+    "bbox": [
+     -98.5,
+     25.95,
+     -93.84,
+     30.6
+    ]
+   }
+  ],
+  "type_quality": {
+   "oil_platform": 0.9,
+   "reefed_rig": 0.9
+  },
+  "type_quality_why": "Texas survey hook lines caught the same number of red snapper at standing rigs, sunken rigs and natural banks (streich2017size), so a rig counts like a steel reef.",
+  "species": {
+   "red_snapper": {
+    "rigs": [
+     "oil_platform",
+     "reefed_rig"
+    ],
+    "sources": [
+     "streich2017size",
+     "everett2020"
+    ],
+    "areas": {
+     "MS": {
+      "season": [
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7
+      ],
+      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known."
+     },
+     "LA": {
+      "season": [
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7
+      ],
+      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known.",
+      "depth_ft": {
+       "min": 40,
+       "opt_min": 100,
+       "opt_max": 300,
+       "max": 500
+      },
+      "depth_why": "Off Louisiana and Texas they were caught most in about 100 to 300 ft."
+     },
+     "TX": {
+      "season": [
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7
+      ],
+      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known.",
+      "depth_ft": {
+       "min": 40,
+       "opt_min": 100,
+       "opt_max": 300,
+       "max": 500
+      },
+      "depth_why": "Off Louisiana and Texas they were caught most in about 100 to 300 ft."
+     }
+    },
+    "structure_why": "Sticks close to rigs, wrecks and artificial reefs. We could not test how much each kind of reef helps here."
+   },
+   "gray_triggerfish": {
+    "rigs": [
+     "oil_platform",
+     "reefed_rig"
+    ],
+    "sources": [
+     "ajemian2015",
+     "stanley2000"
+    ],
+    "areas": {
+     "LA": {
+      "season": [
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7,
+       0.7
+      ],
+      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known."
+     }
+    },
+    "structure_why": "Sticks close to rigs, wrecks and artificial reefs. We could not test how much each kind of reef helps here."
+   },
+   "vermilion_snapper": {
+    "rigs": [
+     "oil_platform",
+     "reefed_rig"
+    ],
+    "sources": [
+     "ajemian2015"
+    ],
+    "areas": {
+     "LA": {
+      "season": [
+       0.61,
+       1.0,
+       0.93,
+       0.44,
+       0.61,
+       0.49,
+       0.46,
+       0.38,
+       0.16,
+       0.43,
+       0.47,
+       0.45
+      ],
+      "season_why": "Louisiana's docks saw them most from January to March (103 boats, a small number)."
+     }
+    },
+    "structure_why": "Sticks close to rigs, wrecks and artificial reefs. We could not test how much each kind of reef helps here."
+   }
+  }
  }
 }

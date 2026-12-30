@@ -7,7 +7,7 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 
 | West of 88.5 W now | Not yet |
 |---|---|
-| Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked. A tap still shows that state's own fish card, with no score ([FISH-GUIDE](FISH-GUIDE.md)) |
+| Sharp chart, with NOAA's zones and the plain words for them | Scores for all but three fish (below), a list of top spots, seasons, and the trolling route. A tap still shows that state's own fish card, with no score ([FISH-GUIDE](FISH-GUIDE.md)) |
 | Depths, depth lines, charted dangers on the tap card, shaded relief | Gas, ice and stores on the drive to the ramp |
 | Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Fishing piers: the list is Florida only, and says so |
 | 21 passes, 274 ramps and 137 marinas to leave from, Alabama's too ([LEAVING](LEAVING.md)) | |
@@ -19,6 +19,16 @@ The rules of each state are in the app ([FISH-RULES](FISH-RULES.md)), and so are
 **A port there never gets Florida's fish.** Picking one shows `noScores()` (`js/staterules.js`) where a list of fish, a best spot or a season would be: Fish to target now, Best ramp, Plan my trip.
 You pick the fish and the spot yourself; the trip still gives the run, the weather on the way, the gear, that state's rules and what captains there say. When a state's seasons are tested,
 take it out of `NEW_WATER` in `js/tripprep-engine.js` and out of `noScores()`.
+
+## Scores
+
+**Red snapper off all three states; gray triggerfish and vermilion snapper off Louisiana.** Map colors, rings and tap cards. They are the only fish whose depths ranked real survey catches there and whose months are known ([test and limits](../tools/west_scores_2026_12/README.md)).
+
+- **Kept apart from Florida's.** The fish, areas, months and depths are the `west` block of `data/hotspot-rules.json`, written by `tools/west_scores_2026_12/apply.py`. Florida's scoring never reads it.
+- **The same engine.** `js/hotspots-west.js` starts a second `js/hotspot-worker.js` named `west`, which scores on the western depth grid. It starts only when somebody looks there.
+- **No list of spots yet.** Top spots says so (`westNote` in `js/hotspots.js`) and points to the rings. Plan my trip, Fish to target and Best ramp still leave these ports out.
+- **The highest score there is 71.** No survey fished the reefs and rigs, and no month is known to be the best.
+- **To add a fish:** test it with `spot_test.mjs`, look at how much water it colors, add it to `apply.py`, tell Samuel what will change.
 
 ## How it is built
 

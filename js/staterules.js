@@ -8,7 +8,8 @@ export const STATES = {
   TX: { name: 'Texas', agency: 'Texas Parks and Wildlife', link: 'https://tpwd.texas.gov/regulations/outdoor-annual/fishing/saltwater-fishing/bag-length-limits/', all: 9 },
 };
 /** What a screen that ranks fish says at a port with no scores or seasons yet (js/inlets.js GULF_INLETS), or '' for a Florida one. */
-export const noScores = (port) => (port?.state ? `No fish scores or seasons off ${STATES[port.state].name} yet. They have to be tested on real catches there first, and Florida's would be wrong.` : '');
+export const noScores = (port) => (!port?.state ? '' : port.state === 'AL' ? `No fish scores or seasons off ${STATES.AL.name} yet. They have to be tested on real catches there first, and Florida's would be wrong.`
+  : `No list of best fish or spots off ${STATES[port.state].name} yet. Only a few fish are tested on real catches there so far: pick one and the map colors show where to look.`);
 // Gulf reef fish by federal rule (50 CFR 622, Appendix A) that are in the app: state water reaches 9 nautical miles for them in every state
 /** Who to confirm a rule with when you leave from this region: a state's own agency, else FWC. */
 export const askAgency = (region) => (STATES[region] ? STATES[region].agency : '');

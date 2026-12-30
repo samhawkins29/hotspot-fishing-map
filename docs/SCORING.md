@@ -256,6 +256,10 @@ gulf flounder, permit, pompano, mangrove snapper and ladyfish. The best-scored f
 
 Method, what was left out and why: [tools/inshore_catch_2026_12](../tools/inshore_catch_2026_12/README.md). Check: `node dev/inshore-catch-check.mjs`.
 
+## Off Mississippi, Louisiana and Texas
+
+Three fish have scores there, with their own months and depths, on a grid of their own: [WEST](WEST.md#scores).
+
 ## Fresh and salt water
 
 The half-mile grid used to score sea fish on depth and temperature alone, so cobia, Spanish mackerel, bluefish and sharks came
@@ -392,6 +396,7 @@ node dev/survey-history-check.mjs                            # survey catches in
 node dev/reef-survey-check.mjs                               # reef spots vs held-back survey catches (4 s)
 node dev/close-calls-check.mjs                               # how big a score gap means more fish, on held-back trap sets
 node dev/score-scale-check.mjs                               # top limit, how rare the 90s are, does each band catch more
+node dev/west-scores-check.mjs                               # scores off Mississippi to Texas, and Florida's left alone (2 s)
 node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal
 node dev/species-audit.mjs --month 12 --mode real --sat DIR  # with downloaded data/sat
