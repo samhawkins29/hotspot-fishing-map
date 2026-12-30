@@ -51,7 +51,7 @@ import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { initPhoneScreen } from './phone-screen.js';
 import { initLeaving } from './leaving.js';
-import { INLETS, nearInlets, fromLabel, pickedInlet, outAtSea, pickInlet, startBox, wayIn } from './inlets.js';
+import { PORTS, nearInlets, fromLabel, pickedInlet, outAtSea, pickInlet, startBox, wayIn } from './inlets.js';
 import { initResume } from './resume.js';
 import { brg3 } from './goto.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
@@ -1693,7 +1693,7 @@ rail = initRail({
   useView: (kind, id) => (kind === 'preset' ? views.usePreset(id) : views.useSaved(id)),
   viewOn: (kind, id) => views.isActive(kind, id),
   places: () => [
-    ...INLETS.map((i) => ({ name: i.name, lon: i.lon, lat: i.lat, kind: 'Inlet or pass', zoom: 11, rank: 1e9 })),
+    ...PORTS.map((i) => ({ name: i.name, lon: i.lon, lat: i.lat, kind: 'Inlet or pass', zoom: 11, rank: 1e9 })),
     ...(landData?.features || []).filter((f) => f.geometry.type === 'Point' && f.properties.n)
       .map((f) => ({ name: f.properties.n, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kind: 'Town', zoom: 11, rank: f.properties.p || 0 })),
   ],

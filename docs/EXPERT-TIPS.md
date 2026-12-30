@@ -63,7 +63,7 @@ On Dec 29 `tools/destin_tips_2026_12/` added Destin and the rest of the Panhandl
 by another reader ([notes](expert-tips-research/2026-12-29-destin.md)).
 On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips (37 pass) from 20 captains new to the library, 52 card lines and 4 slow-bite lines
 ([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
-On Dec 29 `tools/gulf_states_2026_12/` added Alabama, Mississippi, Louisiana and Texas: 168 tips (52 pass) from 69 captains and anglers, hidden until the map covers their water
+On Dec 29 `tools/gulf_states_2026_12/` added Alabama, Mississippi, Louisiana and Texas: 168 tips (52 pass) from 69 captains and anglers, shown since Dec 30 when you leave from a port there
 ([notes](expert-tips-research/2026-12-29-gulf-states.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
@@ -96,7 +96,7 @@ person's tips on that fish ahead of others of the same kind, and the grader adds
 |---|---|
 | `id`, `expert_id`, `source_ids` | who said it and where |
 | `species` | species ids from `data/hotspot-rules.json` (`[]` = general) |
-| `regions`, `where_note`, `months` | app region ids (NE, ECF, SE, KEYS, SW, BIGBEND, PAN, and AL, MS, LA, TX, which stay hidden until the map covers them), place in words, months 1-12 |
+| `regions`, `where_note`, `months` | app region ids (NE, ECF, SE, KEYS, SW, BIGBEND, PAN, and AL, MS, LA, TX, for ports there), place in words, months 1-12 |
 | `category` | tackle, rig, bait, depth, location, timing, technique, fight, release, safety, boat_handling |
 | `summary` | one-line headline in angler language |
 | `claim` | the tip, paraphrased, numbers kept |
@@ -191,10 +191,10 @@ Goal: the top socially active, teaching captains in each major Florida fishing c
 | Tampa Bay | Mike Anderson, Ray Markham, *Dylan Hubbard, Alex Applefield, GROUPERMVP, Randall Shaw, See Ya Dude, Badfish TV, Hog Squad* | Good |
 | Big Bend | William Toney, Greg DeVault, *Capt. Matt (GON), NickeeGee* | Thin offshore |
 | Panhandle | Schroeder, Peeples, Nelson, Lake, Robson, Jarvis, Walker, Pat and Don Dineen (Destin area), Barnes, Hotze, Hunter (30A), Massey, Barton, Reed, Kelly (Pensacola), Leake, Scruggs, Chennaux, Burkett, Nguyen (Panama City), Lanier, Mitchell, Romiti, *Southern Salt and Saltwater Mercs (Pensacola), VitaminDee TV, Otwell Outdoors, FishingBooker* | Good; thin on wahoo, boat kings and FADs |
-| Alabama (hidden for now) | Rutland, Garmeson, Kight, Annan, Deas, Rogers, Day, Knight, Broughton, Soto, Collier, Thornton and others | Good, 2026 reports |
-| Mississippi (hidden for now) | Schindler, Bellais, Moore, Brodie, Sullivan, Williams, McDonnell, Brumfield and others | Thin, mostly 2011-2017 |
-| Louisiana (hidden for now) | McKnight, Caballero, Marvel, Covington, Wanko, Wagoner, Pellegrin, Rando, Frenette and others | Good on wahoo, tuna, swordfish |
-| Texas (hidden for now) | Cardwell, Platt, Gueldner, Doxie, Jennings, Farah, Ging, Smith, Uzzle, Barrera and others | Started |
+| Alabama | Rutland, Garmeson, Kight, Annan, Deas, Rogers, Day, Knight, Broughton, Soto, Collier, Thornton and others | Good, 2026 reports |
+| Mississippi | Schindler, Bellais, Moore, Brodie, Sullivan, Williams, McDonnell, Brumfield and others | Thin, mostly 2011-2017 |
+| Louisiana | McKnight, Caballero, Marvel, Covington, Wanko, Wagoner, Pellegrin, Rando, Frenette and others | Good on wahoo, tuna, swordfish |
+| Texas | Cardwell, Platt, Gueldner, Doxie, Jennings, Farah, Ging, Smith, Uzzle, Barrera and others | Started |
 | Outside Florida | Blake Rigby (Venice, Louisiana) | Shown (Samuel decided 2026-12-20) |
 
 ## Known gaps

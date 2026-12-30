@@ -90,9 +90,10 @@
    "state": "LA",
    "lat": 28.97,
    "lon": -89.12,
-   "use": true,
+   "use": false,
    "note": "The east jetty is reported completely under water, and boats have been damaged crossing it. The west jetty can be covered in rough seas. Severe shoaling and strong river current: hard for strangers.",
-   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 8"
+   "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 8",
+   "why_not": "NOAA calls it hard for strangers, and boats have been damaged on the sunken jetty."
   },
   {
    "id": "swpass",

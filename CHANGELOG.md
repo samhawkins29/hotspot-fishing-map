@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Leave from Alabama, Mississippi, Louisiana or Texas
+
+- **What:** Leaving from now has 21 passes, 274 boat ramps and 137 marinas from Perdido Pass to the Mexican border. Pick one and the weather, tides, float plan and Plan my trip follow it, with that state's rules and what captains there say.
+  Each pass gives NOAA's own warning, and each ramp says who listed it and when.
+- **On the boat:** out of Florida nothing changes: the lists still offer Florida's places only. Typing a name finds the others.
+- **No fish scores there yet.** Fish to target now, Best ramp and Plan my trip say so instead of using Florida's. You pick the fish and the spot.
+- **Also:** 52 captain tips for those states show now. The piers list says it is Florida only so far. Fixed: with a port there saved, western water temperatures did not load when the app opened.
+- **Why:** Samuel (Dec 29, voice): "We need to add those three states to our app", then Texas, with "the same stuff we have for Jacksonville".
+- **Not tested:** any ramp or marina one by one, any pass on the water, or a real tablet.
+
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them

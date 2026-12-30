@@ -97,7 +97,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/floatplan.js`: Float plan
 - `js/checklist.js`: Boat checklist
 - `js/leaving.js`: Leaving from, the button and the list of ramps, marinas and inlets
-- `js/inlets.js`: Florida inlets, and the one you picked
+- `js/inlets.js`: Florida inlets, the passes from Alabama to Texas, and the one you picked
 - `js/tidetable.js`: Tides and solunar
 - `js/solunar.js`: sun, moon and solunar math
 - `js/moon.js`: moon phase and notes
@@ -242,6 +242,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/guides/`: one file per how-to guide, and the list
 - `data/ramps.json`: built, boat ramps
 - `data/launches.json`: built, marinas, and the run from each ramp and marina to its inlets
+- `data/gulf-launches.json`: built, ramps and marinas from Alabama to Texas, the run to each pass, and the pass's warning
 - `data/ramps-sea.bin`: built, distances by water
 - `data/ramp-extras.json`: washdowns, closures and fixes by hand
 - `data/road-stops.json`: built, gas, ice, stores and washes, and the towns people drive from
@@ -361,9 +362,9 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/port_bait_2026_12/`: writes the port by port section of the live bait guide, with sources left out and gaps
 - `tools/destin_tips_2026_12/`: Destin and Panhandle captains, writers and shops: tips, card lines, how each was checked
 - `tools/gulf_places_2026_12/`: builds the reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas, with the sources and what is left out
-- `tools/gulf_ramps_2026_12/`: boat ramps for the four western states, being built, not in the app yet
+- `tools/gulf_ramps_2026_12/`: ramps, marinas, passes and piers for Alabama to Texas (piers not in the app yet)
 - `tools/gulf_universities_2026_12/`: Alabama to Texas fish research from universities and surveys: card lines, months and depths per state, what is worth asking for
-- `tools/gulf_states_2026_12/`: Alabama, Mississippi, Louisiana and Texas captains: tips, card lines and bait ports, hidden until the map gets there
+- `tools/gulf_states_2026_12/`: Alabama, Mississippi, Louisiana and Texas captains: tips, card lines and bait ports
 - `tools/destin_places_2026_12/`: Destin fish buoys, SS United States and reef camera spots: builds and applies them
 - `tools/yellowfin_2026_12/`: yellowfin catches off Canaveral
 - `tools/content_fixes_2026_12_21.py`: Dec 21 fixes: hides four bad structures, drops a duplicate ramp
@@ -415,5 +416,6 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses
 - `dev/contours-soundings.json`: NOAA chart depths left out of the depth lines, to test them
 - `dev/contours-soundings-west.json`: the same from Mississippi to Texas
+- `dev/gulf-ports-check.mjs`: leaving from Alabama to Texas: never offered in Florida, never Florida's fish
 - `dev/west-check.mjs`: the Gulf west of Florida: nothing extra in Florida, everything there, no seam
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19

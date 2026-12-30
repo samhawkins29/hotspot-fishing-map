@@ -93,7 +93,7 @@ export function initTopSpots(map, opts) {
     if (!hotspots.runTo) return;
     const seq = ++runSeq, { me = null, inlet = null } = opts.startFrom?.() || {};
     const b = listBox || viewBoxOf(map), mid = b.n - b.s > WIDE ? null : nearestInlet((b.n + b.s) / 2, (b.w + b.e) / 2);
-    const want = [me && { name: 'you', lat: me.lat, lon: me.lon, start: me }, inlet && atInlet(inlet), mid && mid.id !== inlet?.id && atInlet(mid)].filter(Boolean);
+    const want = [me && { name: 'you', lat: me.lat, lon: me.lon, start: me }, inlet && atInlet(inlet), mid && mid.id !== inlet?.id && atInlet(mid)].filter((w) => w && w.lon > GRID.west);
     const have = want.map((w) => mine.find((m) => m.starts[0].name === w.name && near(m.starts[0], w)));
     runsBusy = !(coast && have.length === mine.length && have.every(Boolean));
     if (!runsBusy) return;

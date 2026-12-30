@@ -5,7 +5,9 @@
 // initLeaving({ map, getMe(), openSheet(sheet), backTo: { [sheet id]: () => void }, onBestRamp(), toast(text), box() }) -> { open(back), close() }
 //   getMe -> { lat, lon } with GPS on, else null: the list starts with what is nearest to you
 //   box   -> the usual start box, for moving the map when the new inlet is off the screen
-import { INLETS, fromLabel, pickedInlet, pickedPlace, pickInlet, pickPlace, shortInlet, waterOff } from './inlets.js';
+import { PORTS, fromLabel, inGulfStates, pickedInlet, pickedPlace, pickInlet, pickPlace, portById as inletOf, shortInlet, waterOff } from './inlets.js';
+import { askWest } from './west.js';
+import { STATES } from './staterules.js';
 import { distanceNM } from './geo.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -13,20 +15,21 @@ const RECENT_KEY = 'hotspot.from.recent.v1', MAX_RECENT = 5;
 const FIRST = 8;       // rows before "Show more"
 const KINDS = [['ramp', 'Ramps'], ['marina', 'Marinas'], ['inlet', 'Inlets']];
 const KIND_NAME = { ramp: 'Boat ramp', marina: 'Marina', inlet: 'Inlet' };
-const inletOf = (id) => INLETS.find((i) => i.id === id);
 const nmText = (v) => (v < 1 ? 'under 1 nm' : `${v < 10 ? Math.round(v * 10) / 10 : Math.round(v)} nm`);
 
 let job = null, lists = null;
 /** Ramps and marinas with their way out, once: { ramp: [], marina: [], inlet: [], caution }. Works offline (both files are saved). */
 export function loadPlaces() {
   const get = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
-  return (job ||= Promise.all([get('data/ramps.json'), get('data/launches.json')]).then(([r, l]) => (lists = {
-    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, wash: x.washdown === true ? x.extraSrc || true : null, shut: x.closedUntil > new Date().toLocaleDateString('en-CA') ? x.closedUntil : null, note: x.note2 })),
-    marina: l.marinas.map((x) => ({ kind: 'marina', ...x })),
-    inlet: INLETS.map((i) => ({ kind: 'inlet', id: i.id, name: i.name, lat: i.lat, lon: i.lon })),
-    caution: l.caution,
+  return (job ||= Promise.all([get('data/ramps.json'), get('data/launches.json'), get('data/gulf-launches.json')]).then(([r, l, g]) => (lists = {
+    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, wash: x.washdown === true ? x.extraSrc || true : null, shut: x.closedUntil > new Date().toLocaleDateString('en-CA') ? x.closedUntil : null, note: x.note2 })).concat(g.ramps.map(gulfRow('ramp', g))),
+    marina: l.marinas.map((x) => ({ kind: 'marina', ...x })).concat(g.marinas.map(gulfRow('marina', g))),
+    inlet: PORTS.map((i) => ({ kind: 'inlet', id: i.id, name: i.name, lat: i.lat, lon: i.lon, state: i.state })),
+    caution: { ...l.caution, ...g.caution },
   })).catch((e) => { job = null; throw e; }));
 }
+/** A ramp or marina from Alabama to Texas (data/gulf-launches.json), with what its list says about it and how old the list is. */
+const gulfRow = (kind, g) => (x) => { const [who, year] = g.sources[x.src]; return { kind, ...x, from: year ? `From ${who}, ${year}. Call or look before you go: it can be closed or changed.` : `From ${who} with no date on it. It may be gone by now, so call first.` }; };
 /** "Closed until about March 2027" for a ramp shut for work. */
 const shutText = (day) => `Closed until about ${new Date(`${day}T12:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`;
 /** A ramp or marina as the app keeps it, going out of its nearest inlet or the one named. */
@@ -65,19 +68,21 @@ export function initLeaving({ map, getMe = () => null, openSheet, backTo = {}, o
   /** What the list is sorted from: you, then where you leave from now, then the middle of the map. */
   function near() {
     const me = getMe(), p = now(), c = map.getCenter();
-    return me ? { ...me, text: 'Nearest to you' } : p ? { lat: p.lat, lon: p.lon, text: `Nearest to ${p.kind === 'inlet' ? shortInlet(p) : p.name}` } : { lat: c.lat, lon: c.lng, text: 'Nearest to the middle of the map' };
+    return me ? { ...me, text: 'Nearest to you' } : p && inGulfStates(p.lon) === inGulfStates(c.lng) ? { lat: p.lat, lon: p.lon, text: `Nearest to ${p.kind === 'inlet' ? shortInlet(p) : p.name}` } : { lat: c.lat, lon: c.lng, text: 'Nearest to the middle of the map' };
   }
   function found() {
     const at = near(), words = query.toLowerCase().split(/\s+/).filter(Boolean);
     const all = words.length ? [...lists.inlet, ...lists.marina, ...lists.ramp] : lists[kind];
-    const hit = (x) => { const t = `${x.name} ${x.city || ''} ${x.county || ''} ${x.water || ''}`.toLowerCase(); return words.every((w) => t.includes(w)); };
+    const hit = (x) => { const t = `${x.name} ${x.city || ''} ${x.county || ''} ${x.water || ''} ${STATES[x.state]?.name || ''}`.toLowerCase(); return words.every((w) => t.includes(w)); };
     // a search word in the name counts before one in the town or the water
     const inName = (x) => (words.every((w) => x.name.toLowerCase().includes(w)) ? 0 : 1);
-    return { at, rows: all.filter(hit).map((x) => ({ x, d: distanceNM(at, x), n: words.length ? inName(x) : 0 })).sort((a, b) => a.n - b.n || a.d - b.d).map((r) => r.x) };
+    // each side of the Florida line is offered its own places; a search finds them all
+    const side = inGulfStates(at.lon), mine = (x) => words.length || !!x.state === side;
+    return { at, rows: all.filter((x) => mine(x) && hit(x)).map((x) => ({ x, d: distanceNM(at, x), n: words.length ? inName(x) : 0 })).sort((a, b) => a.n - b.n || a.d - b.d).map((r) => r.x) };
   }
   function row(x) {
     const o = x.out?.[0], on = same(x, now());
-    const bits = [x.shut && shutText(x.shut), query && KIND_NAME[x.kind], x.city, o && `${nmText(o[1])} to ${inletOf(o[0]).exit ? 'open water, ' : ''}${shortInlet(inletOf(o[0]))}`, x.gas && 'gas', x.private && 'private', x.small && 'small boats'].filter(Boolean);
+    const bits = [x.shut && shutText(x.shut), query && KIND_NAME[x.kind], [x.city, x.state && STATES[x.state].name].filter(Boolean).join(', '), o && `${nmText(o[1])} to ${inletOf(o[0]).exit ? 'open water, ' : ''}${shortInlet(inletOf(o[0]))}`, x.gas && 'gas', x.private && 'private', x.small && 'small boats'].filter(Boolean);
     return `<li><button type="button" class="lv-row${on ? ' on' : ''}" data-lv="${esc(`${x.kind}|${x.id}`)}" aria-pressed="${on}"><b>${esc(x.name)}</b>${bits.length ? `<small>${esc(bits.join(' · '))}</small>` : ''}</button></li>`;
   }
   function nowHTML() {
@@ -87,6 +92,7 @@ export function initLeaving({ map, getMe = () => null, openSheet, backTo = {}, o
     const i = inletOf(p.inlet || p.id);
     return `<div class="lv-now"><b>${esc(p.name)}</b>${p.kind === 'inlet' ? '' : `<span>${esc(nmText(p.nm))} by water to ${i.exit ? 'open water off ' : ''}${esc(shortInlet(i))}</span>`}
       ${x?.out?.length > 1 ? `<div class="rp-fishes" role="group" aria-label="Which inlet do you go out of?"><span>Going out:</span>${x.out.map(([id, nm]) => `<button type="button" class="rp-fish${id === p.inlet ? ' on' : ''}" data-lv-out="${id}" aria-pressed="${id === p.inlet}">${esc(shortInlet(inletOf(id)))}, ${esc(nmText(nm))}</button>`).join('')}</div>` : ''}
+      ${x?.from ? `<span class="small">${esc(`${x.facts ? `${x.facts[0].toUpperCase()}${x.facts.slice(1)}. ` : ''}${x.from}`)}</span>` : ''}
       ${x?.shut ? `<p class="warn">${esc(`${shutText(x.shut)}. ${x.note || 'Call before you go.'}`)}</p>` : ''}
       ${warn ? `<p class="warn">${esc(warn)}</p>` : ''}</div>`;
   }
@@ -116,7 +122,7 @@ export function initLeaving({ map, getMe = () => null, openSheet, backTo = {}, o
       <div class="lv-results" aria-live="polite">${listHTML()}</div>
       <button type="button" class="dp-link" data-lv-best>Not sure? Find the best ramp for a fish</button>
       ${pickedInlet() ? '<button type="button" class="dp-link" data-lv-none>Always use the inlet nearest the map</button>' : ''}
-      <details class="more"><summary>See more: about this list</summary><div class="more-body"><p class="small">Ramps and marinas are from the state's lists (FWC). FWC last checked many marinas between 2014 and 2018, so call ahead: a name, gas or who may use it can have changed. If your own dock isn't listed, pick the inlet you go out of. Miles are rough distances by water; they don't know bridge heights or shallow spots. Lists on the map count from the inlet. Plan my trip adds the run from your ramp or marina.</p></div></details>
+      <details class="more"><summary>See more: about this list</summary><div class="more-body"><p class="small">Florida's ramps and marinas are from the state's lists (FWC). From Alabama to Texas they are from state and NOAA lists; pick one to see which, and how old it is. FWC last checked many marinas between 2014 and 2018, so call ahead: a name, gas or who may use it can have changed. If your own dock isn't listed, pick the inlet you go out of. Miles are rough distances by water; they don't know bridge heights or shallow spots. Lists on the map count from the inlet. Plan my trip adds the run from your ramp or marina.</p></div></details>
       <p class="small muted">Fishing aid only. Not for navigation.</p>`;
   }
 
@@ -129,6 +135,7 @@ export function initLeaving({ map, getMe = () => null, openSheet, backTo = {}, o
   }
   function pick(p) {
     remember(p);
+    askWest(p.lon); // its forecast, tides and depths
     if (p.kind === 'inlet') pickInlet(p.id); else pickPlace(p);
     follow();
     const warn = lists?.caution[pickedInlet().id];

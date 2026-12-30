@@ -1938,7 +1938,9 @@
         "state": "LA",
         "label": "Venice",
         "near": [
-         "venice_la"
+         "venice_la",
+         "swpass",
+         "collette"
         ],
         "blocks": [
          {
@@ -2000,6 +2002,8 @@
         "label": "Rest of Louisiana (Delacroix, Cocodrie, Calcasieu)",
         "near": [
          "cocodrie",
+         "freshwater",
+         "mermentau",
          "delacroix",
          "calcasieu"
         ],

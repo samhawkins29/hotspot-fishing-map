@@ -4,11 +4,13 @@
 //
 // Size, bag and season limits never come from here; js/tripprep.js adds the daily FWC/NOAA block.
 
+import { STATES } from './staterules.js';
 import { SEASON_GATE, SEASON_HOT, SEASON_SLOW_BELOW } from './hotspot-engine.js';
 
 export const MAX_FISH = 4;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const GULF = new Set(['SW', 'BIGBEND', 'PAN']);
+const NEW_WATER = new Set(Object.keys(STATES)); // no seasons, depths or temperatures tested there yet, so none is given
+const GULF = new Set(['SW', 'BIGBEND', 'PAN', ...NEW_WATER]);
 const uniq = (a) => [...new Set(a.filter(Boolean))];
 
 /** Coast for a region id: 'gulf' or 'atlantic'. */
@@ -270,15 +272,15 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
   let gearRule = '';
   if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[region === 'KEYS' ? 'keys' : coastOf(region)]; // the Keys have both coasts' rules
   if (isShark) gearRule = kb.gear_rules.shark;
-  const temp = rs.offshore_sst_f_by_region?.[region] || rs.sst_f;
+  const temp = NEW_WATER.has(region) ? null : rs.offshore_sst_f_by_region?.[region] || rs.sst_f;
   const sst = temp && rs.uses_sst_for_scoring !== false ? { min: temp.opt_min, max: temp.opt_max } : null;
   // same order as the hot spot engine: this month's depth band, then this region's, then the general one
-  const band = rs.seasonal_depth?.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(region)))
+  const band = NEW_WATER.has(region) ? null : rs.seasonal_depth?.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(region)))
     || rs.depth_ft_by_region?.[region] || rs.depth_ft;
   const depth = band ? { min: band.opt_min ?? band.min, max: band.opt_max ?? band.max } : null;
   return {
     id, name: rs.common_name, group, kind: kindOfGroup(group),
-    season, seasonWord: seasonWord(season, Math.max(0, ...(rs.season?.[region] || [])), !!rules.regional_species?.regions?.[region]?.rare?.includes(id)), best: bestMonths(rs, region),
+    season, seasonWord: NEW_WATER.has(region) ? { key: 'none', text: 'Season not tested here yet' } : seasonWord(season, Math.max(0, ...(rs.season?.[region] || [])), !!rules.regional_species?.regions?.[region]?.rare?.includes(id)), best: bestMonths(rs, region),
     sst, depth,
     forage: uniq((rs.forage || []).filter((f) => inMonths(f.months, month)).flatMap((f) => f.items || [])).slice(0, 4),
     focus: uniq([...t.focus, ...techniques]).slice(0, 5),
@@ -321,7 +323,7 @@ export function buildRundown(kb, rules, trip, tips = null, book = null) {
   const [y, m, d] = String(trip.date).split('-').map(Number);
   const date = new Date(y, (m || 1) - 1, d || 1);
   const month = date.getMonth() + 1;
-  const reg = (rules.regions || []).find((r) => r.id === trip.region) || { id: trip.region, name: trip.region };
+  const reg = (rules.regions || []).find((r) => r.id === trip.region) || { id: trip.region, name: STATES[trip.region]?.name || trip.region };
   const fish = (trip.fish || []).slice(0, MAX_FISH).map((id) => fishRundown(kb, rules, id, reg.id, month, tips, book, trip.sizes || {})).filter(Boolean);
   for (const f of fish) f.guides = guidesFor(f);
   // Pack list: rods, rig parts (one line per rig, deduped), bait, release gear
