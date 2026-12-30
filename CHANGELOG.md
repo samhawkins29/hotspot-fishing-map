@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Florida Bay and the Keys: where the motor stays off ([#223](https://github.com/samhawkins29/hotspot-fishing-map/pull/223))
+## 2026-12-30
+
+### 11:35 AM — Florida Bay and the Keys: where the motor stays off ([#223](https://github.com/samhawkins29/hotspot-fishing-map/pull/223))
 
 - **What:** pole-only, no-motor and idle-speed water is tinted amber on the map, with outlines and words close in. Tap there, or plan a stop there, and the card says what you may run. Marked channels through it show as open.
 - **Also:** closed keys say no landing, and the mangrove lakes where motors must come off the boat say so.
