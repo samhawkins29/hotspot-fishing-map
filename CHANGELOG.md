@@ -13,11 +13,20 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### 11:35 AM — No more gray squares in the sharp chart after you stop moving the map ([#220](https://github.com/samhawkins29/hotspot-fishing-map/pull/220))
+### 11:48 AM — No more gray squares in the sharp chart after you stop moving the map ([#220](https://github.com/samhawkins29/hotspot-fishing-map/pull/220))
 
 - **What:** with good signal, a block of the chart could go gray with "Chart did not load for this spot and zoom", mostly over busy water with big chart files. It hit Florida too, not only the new Gulf chart. Now it comes in every time.
 - **Why:** found on the live site Dec 29, off Louisiana. The app reads pieces of a chart file first and the whole file after. Chrome's own store mixed the two, and GitHub sends the whole one compressed, so the mix could not be read. The pieces no longer go in that store.
 - **Tested:** with GitHub's real answers, off Louisiana and Jacksonville: 3 of 10 pieces of chart failed before, none after. New `dev/chart-gzip-check.mjs` fails on the old code and passes on the new. Not tested: a real tablet or phone.
+
+### 11:45 AM — Florida Bay and the Keys: where the motor stays off ([#223](https://github.com/samhawkins29/hotspot-fishing-map/pull/223))
+
+- **What:** pole-only, no-motor and idle-speed water is tinted amber on the map, with outlines and words close in. Tap there, or plan a stop there, and the card says what you may run. Marked channels through it show as open.
+- **Also:** closed keys say no landing, and the mangrove lakes where motors must come off the boat say so.
+- **On the boat:** about 105,000 acres of Florida Bay are pole or electric motor only, and the app sent redfish trips there without a word. You may still fish it. No score, season or hot spot changed.
+- **Why:** it was the biggest gap left after the Keys update, under Samuel's ask (Dec 29, voice) to "fill all the gaps".
+- **Tested:** `dev/motor-zones-check.mjs`; a separate reader compared 7,712 points with the park's and NOAA's own outlines and read the rules again. It found closed keys and idle water missing, now added. Chrome at phone and tablet size, Day and Sunlight.
+- **Not tested:** on the water or a real tablet. The day plan warns about the stop, not the run to it. Gaps: [tools/keys_2026_12](tools/keys_2026_12/README.md).
 
 ### 2:00 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
 
