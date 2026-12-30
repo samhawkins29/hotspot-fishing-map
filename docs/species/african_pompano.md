@@ -15,7 +15,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- **Gap:** no source graded C or better yet.
+- Tip, May. SW: May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036) C)
+- Tip, KEYS: Keys wrecks in 80 to 220 ft: a light current is best. ([Capt. Pepe Gonzalez](https://www.floridasportsman.com/editorial/drifting_anchoring_techniques_wreck_fishing/396289) C)
+- **Still missing:** a source for the depth value the score uses.
 
 ### Water temperature
 
@@ -28,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Mar. SW: March can be the best month in the Gulf, a Tampa Bay captain says. In summer more boats make it harder. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C)
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS all year; SW Apr-Feb; PAN all year.
 
 ### Spawning
 
@@ -49,6 +52,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Feb. SW: Wrecks in 90-115 ft west of Sanibel. ([Pine 2025](https://www.pineisland-eagle.com/sports/local-sports-recreation/2025/02/on-the-water-it-was-another-warm-week-of-fishing-across-southwest-florida/) C)
 - Reefs, wrecks and ledges out to about 180 ft, often in schools. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/african-pompano/) A)
 
 ## How to catch it
@@ -63,6 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Over a spring or wreck, chum with sardine blocks and drift a 2-4 in strip on a light jighead. Keep letting line out until one bites. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C)
 - Live baits near deep wrecks and ledges, sometimes at night. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C; [Coastal](https://coastalanglermag.com/islamorada-african-pompano/) C)
 
 ### Best light, tide and moon

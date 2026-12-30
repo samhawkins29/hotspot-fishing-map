@@ -1,5 +1,7 @@
 # Currents and Sea surface height
 
+West of 88.5 W (Mississippi to Texas) the same tools fill a second set of files: [WEST.md](WEST.md).
+
 Two separate layers in Layers > More about the water (`js/ocean.js`), both off until switched on. Display only: they do not change hot
 spot scores (Samuel's earlier call on the Gulf Stream, Dec 19, kept here).
 

@@ -32,6 +32,11 @@ FILES = {  # own files: when they were built
     "data/sat/redtide_latest.json": (72, "Red tide samples"),
     "data/sat/outlook_latest.json": (48, "Long-range wind and seas"),
     "data/sat/bottom_latest.json": (48, "Bottom temperature"),
+    # the Gulf west of Florida (docs/WEST.md)
+    "data/sat/w/manifest.json": (24, "Satellite data west of Florida"),
+    "data/sat/w/wind_latest.json": (24, "Buoy wind and seas west of Florida"),
+    "data/sat/w/forecast_latest.json": (12, "Marine forecast west of Florida"),
+    "data/sat/w/tides_latest.json": (72, "Tides west of Florida"),
     "data/fish-rules.json": (72, "Fishing rules (FWC and NOAA)"),
     "data/chart/index.json": (240, "Sharp chart (weekly, see the last run of chart.yml)"),
 }

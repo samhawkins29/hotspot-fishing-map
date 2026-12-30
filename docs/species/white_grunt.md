@@ -18,6 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: Cold water helps: from November to March anglers had them on 43% of Gulf trips at 58-66°F and 27% at 70-76. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - NE, ECF: Off the Carolinas they were most common over tall, unbroken rock in 65-200 ft where the bottom water was above about 77°F. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
@@ -32,6 +33,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Nov. SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - all year. NE, ECF: Rare on reefs off northeast and east-central Florida. That survey's main group is off southern North Carolina and northern South Carolina. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
 - May-Dec. PAN: The St. Andrew jetties at Panama City had a few from about April or May to December. Only one turned up at East Pass in Destin. (dive study, 1967-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- Tip, Jun-Aug. BIGBEND: Summer sea bass and grunts close in, as shallow as 30 ft. ([Capt. Tommy Thompson](https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/) C)
 - **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jan-Mar.
 
 ### Spawning
@@ -53,6 +55,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Jun-Aug. BIGBEND: Reef fish move closer in for summer here, often as shallow as 30 ft. Sea bass and grunts are a good bet there. ([Natural](https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/) C)
 - Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
 - PAN: Not a fish to plan a Destin trip around. State cameras off the Panhandle saw one white grunt in 348 drops, in 33 to 121 ft. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
 
@@ -64,11 +67,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Gap:** no source graded C or better yet.
+- Tip, Jan. SW: January grunts and hogfish: live shrimp on ledges in 20-45 ft. ([Capt. Danny Stasny](https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/) B)
 
 ### How to fish it
 
-- Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Jan. SW: Live shrimp on the bottom along ledges and reefs in 20-45 ft off Anna Maria. ([The 2023](https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/) C)
+- Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 
 ### Best light, tide and moon
 

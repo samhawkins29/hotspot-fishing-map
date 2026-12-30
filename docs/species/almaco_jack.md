@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- MIDGROUNDS: Middle Grounds: one of the ten fish seen most on a 2003 camera survey. ([Coleman 2004](https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf) A)
 - NE: On the outer shelf: survey traps only caught them in 120-200 ft, averaging 10 lb. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Tall wrecks first: nine tagged almaco off North Carolina kept picking vessels over lower reef pieces. ([Tharp 2024](https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/) A)
 - Tall wrecks and ledges. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)

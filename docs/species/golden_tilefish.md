@@ -64,6 +64,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: South of Destin, science sets caught them on 27 of 32 tries in 950 to 1,165 ft. That beat 17 of 33 in 590 to 950 ft. Past 1,345 ft, 47 sets caught none. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 - AL, MS, LA, TX: Depth and clay on the bottom both mattered in a Gulf-wide NOAA test of where tilefish are caught. By word of mouth, they like firm mud. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
 - Jul-Sep. AL, MS, LA, TX: Go past 600 ft, and 800 is better: on 55% of longline sets in 600-800 ft and 79% in 800-1,230 ft, against 5% in 300-600 ft. The bottom was about 55°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- ECF: About 15 miles off Fort Pierce. Start on a flat area in 500-700 ft, where the depth lines are far apart. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- MIAMI: Off Miami, a flat of soft mud at 500 to 600 ft. On the sounder, mud is a thin line, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ## How to catch it
 
@@ -82,6 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE, KEYS, SW: Whole squid on flat mud in 700-1,000 ft or more, away from rocks. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - PAN: Bonito on 10/0 to 14/0 hooks. Science longlines south of Destin caught about 138 that way. The big 18/0 hooks, 1 in 10 on the line and often baited with shark, caught none. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 - If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. If the bottom has dropped away, run back up and drift it again. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- If it's slow: KEYS: Catching rosefish? You are on hard bottom. Move until the weight sticks in soft mud. ([Florida Sportsman](https://www.floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 - Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Soft mud bottom at about 500-600 ft (400-700 ft). Squid or fish strips on two 9/0 hooks; feel the lead stick in mud. Deep fish come up with barotrauma: descending device ready. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
@@ -90,6 +93,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - SE, KEYS, SW: Middle of the day: a captain finds the best bite from 10 a.m. to 4 p.m. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - PAN, BIGBEND, SW: Just before the full moon: commercial longlines caught up to about 1.4 times as many. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
+- MIAMI: Daylight only, and best from 10 a.m. to 3 p.m., says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Bigger fish
 
@@ -227,6 +231,7 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

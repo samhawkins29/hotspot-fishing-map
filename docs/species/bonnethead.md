@@ -64,9 +64,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Crab or shrimp pieces. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+- Tip, May. SW: May bonnetheads and blacktips: fresh cut bait. ([Capt. Dylan Hubbard](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 
 ### How to fish it
 
+- May. SW: Fresh cut bait at beaches, passes, flats and the deeper channels. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
 
 ### Best light, tide and moon

@@ -26,7 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-May. NE, ECF: Peak spawning, about 150-195 ft off the Carolinas and Georgia. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
-- **Still missing:** NE Jun-Mar; ECF Jun-Mar; SW all year; BIGBEND all year; PAN all year.
+- **Still missing:** NE Jun-Mar; ECF Jun-Mar; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -154,7 +154,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| common | occasional | hidden (rare) | hidden (rare) | occasional | occasional | occasional |
+| common | occasional | hidden (rare) | occasional | occasional | occasional | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -163,7 +163,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.8 | 0.8 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.8 |
 | ECF | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
-| KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| KEYS | 0.4 | 0.4 | 0.4 | 0.2 | 0.2 | 0.2 | 0.4 | 0.2 | 0.2 | 0.2 | 0.4 | 0.4 |
 | SW | 0.5 | 0.5 | 0.6 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | BIGBEND | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | PAN | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
@@ -199,6 +199,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 2-5 -> 3-7 (peak April-May). Why: Sedberry 2006.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.4, May 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218) **(PR open, not live yet)**: Keys: rare to occasional, November to March and July opened to 0.4. Why: caught then in dock interviews 2005-2014 and 2015-2025, like trips compared (tools/keys_2026_12).
 
 ## Where the data lives
 

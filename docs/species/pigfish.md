@@ -168,7 +168,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.4 | 0.4 | 0.5 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 |
-| ECF | 0.3 | 0.3 | 0.5 | 0.4 | 0.5 | 0.5 | 0.4 | 0.5 | 0.6 | 0.5 | 0.4 | 0.3 |
+| ECF | 0.4 | 0.4 | 0.5 | 0.4 | 0.5 | 0.5 | 0.4 | 0.5 | 0.6 | 0.5 | 0.4 | 0.4 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
@@ -209,6 +209,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: not sho
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Dec 0.3 -> 0.5. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle months turned around: best October to December, no longer May to June. Why: on 2015-2025 dock interviews the old months did worse than luck (0.46); months picked from 2005-2014 alone scored 0.63.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 - 2026-12-29 [#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217) **(PR open, not live yet)**: Northeast November 0.3 -> 0.5 and December 0.2 -> 0.4. Why: dock interviews 2005-2025, 49 winter catches, nearly all in bays and rivers. tools/northeast_2026_12/README.md.
 
 ## Where the data lives

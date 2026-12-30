@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- MIDGROUNDS: Middle Grounds: once a famous red snapper ground. A 2003 survey hardly saw any, and nothing newer that we could read counts them there. ([Coleman 2004](https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf) A)
 - NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: On artificial reefs off east-central Florida, survey hook lines did best on rubble reefs deeper than 130 ft. More fish in summer. ([McCallister 2022](https://consensus.app/papers/details/w:f4d65753-a870-4349-b4c9-387b32269fe1/) A)
@@ -24,6 +25,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - The app: best in 70-220 ft, found in 40-450 ft; NE best in 60-200 ft, found in 40-400 ft; ECF best in 60-200 ft, found in 40-400 ft; PAN best in 60-200 ft, found in 40-450 ft; BIGBEND best in 150-300 ft, found in 50-450 ft; SW best in 170-330 ft, found in 60-500 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [NOAA](https://www.fisheries.noaa.gov/species/red-snapper) B; [Mitchell 2014](https://doi.org/10.1080/19425120.2014.920743) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - Tip, PAN: Red snapper sweet spot 50-120 ft. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) B)
 - Tip, Sep-Oct. SW: In September and October gag were beyond 100-120 ft, red snapper and amberjack beyond 120 ft, and blackfin, dolphin and amberjack at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Tip, BIGBEND: Red snapper off Crystal River: 70 ft and deeper. ([Capt. Nick Warrington](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
 
 ### Water temperature
 
@@ -81,6 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- BIGBEND: Off Crystal River, live bottom, wrecks and ledges in 70 ft or more. That is a run of 50 miles or more. ([Best](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
 - Rough natural bottom with some structure, not only the famous wrecks. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A)
 - Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
 - Dec. PAN: Low natural bottom in 70-100 ft as the water cools. Swim a 1 oz soft-plastic jig up about 20 ft, then let it fall. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)

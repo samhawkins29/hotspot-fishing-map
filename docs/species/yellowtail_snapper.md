@@ -18,6 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft; SE best in 20-120 ft, found in 12-230 ft; SW best in 65-200 ft, found in 50-260 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
+- Tip, May. SW: May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036) C)
+- Tip, Dec. SW: Late December yellowtail in 45-65 ft off Anna Maria. ([Capt. Johnny Mattay](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
 
 ### Water temperature
 
@@ -30,15 +32,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Dec. SW: In 45-65 ft off Anna Maria in late December, with mangrove snapper and hogfish. ([The 2025](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
 - Dec. KEYS: A captain finds them on reefs and wrecks from 20 to 100 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Oct. KEYS: A captain also fishes the Hawk Channel patch reefs, about 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - May-Sep, Nov. KEYS: Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Survey divers saw one of 10 in or more on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 17% of boat trips inside 3 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Mar-Aug. KEYS: Keys fishermen see them spawn from late March to the end of August, later after a cold winter. ([South Atlantic Council](https://sedarweb.org/documents/sedar-64-rd-04-yellowtail-snapper-fishery-performance-report/) A)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - Tip, Jun-Aug. BIGBEND: Middle Grounds in summer: mangroves, yellowtail, vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
-- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tip, KEYS: Grid-search, verify marks, then anchor. ([Capt. Matt (Marathon Sport Fishing)](https://www.youtube.com/watch?v=VhIEUBWXXN0) C)
-- **Still missing:** SE Dec-Apr; KEYS Jan-Apr; SW all year.
+- Tip, Oct-Apr. KEYS: Patch reefs: scout on clear days, fish when it is stirred up. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=186282) B)
+- Tip, Nov-Dec. KEYS: Patch reefs in 10 to 30 ft, right after a strong front. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=206447) C)
+- **Still missing:** SE Dec-Apr; KEYS Jan-Feb; SW Jan-Nov.
 
 ### Spawning
 
@@ -63,6 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: A Tampa Bay captain's boats now often catch them in as little as 60 or 70 ft, as well as farther out. ([Capt. Dylan Hubbard](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - The reef edge and the sand beside it, about 33-230 ft. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
 - A captain looks for boxy, uneven marks hanging in midwater on the sounder. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+- KEYS: Slightly dirty water, where the color changes. A Keys commercial fisherman says catches slow when it is clear. ([South Atlantic Council](https://sedarweb.org/documents/sedar-64-rd-04-yellowtail-snapper-fishery-performance-report/) A)
 
 ## How to catch it
 
@@ -77,10 +84,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Lighter tackle, about 40 lb, with small hooks and thin strips of squid. ([Hubbard's 2025](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-11-8-25/) C)
 - SE: Off Boca: coarse chum, 20 lb fluorocarbon and a No. 4 hook. You need current. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
 - Jun-Aug. BIGBEND: Middle Grounds, 80-100 ft: let a shrimp sink on a light jig head. A captain skips the chum there because of sharks. ([Capt. Clay Shidler](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - KEYS: Anchor up-current and chum a while first. Then let a bait drift back at the speed of the chum, with no more weight than the current needs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
 - Keep the chum steady, about a 7 lb box an hour, and let a bait drift back with it on 20 lb line. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+- If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 - If it's slow: KEYS: Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
 - If it's slow: SE: Give the chum 10 to 15 minutes to bring them up. If there is no current, fish for something else. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
@@ -93,8 +102,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - KEYS: Dawn and daytime: tagged Dry Tortugas fish were on the reef edge most then, and least at night. ([SEDAR64-RD03](https://sedarweb.org/documents/sedar-64-rd-03-examining-movement-patterns-of-yellowtail-snapper-ocyurus-chrysurus-in-the-dry-tortugas-florida) A)
-- Dec-Feb. KEYS: Winter is the best time on patch reefs in 30-40 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
+- Dec-Feb. KEYS: Winter is the best time on patch reefs in 30-40 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) A)
 - KEYS: Tagged Dry Tortugas fish were more often away from the listening posts in summer. Only 15 fish. ([Herbig 2018](https://consensus.app/papers/details/w:d9dd78e0-349f-4941-a1fd-ca173adbe628/) A)
+- KEYS: Not on a hard east current, a lower Keys charter captain told the council. ([South Atlantic Council](https://sedarweb.org/documents/sedar-64-rd-04-yellowtail-snapper-fishery-performance-report/) A)
 
 ### Bigger fish
 
@@ -103,6 +113,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SW: Fish past 10 miles: kept ones averaged 12.4 inches to the fork there, against 11.2 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - KEYS: Flags are in 80-120 ft, where you can't see the bottom. Hide the bait in a tennis-ball lump of sand, oats and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=VH1PdUc-qgk) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
+- Oct-Feb. KEYS: October to February in a mild winter: fishermen say the fishing is very good then and most fish are extra-large. ([South Atlantic Council](https://sedarweb.org/documents/sedar-64-rd-04-yellowtail-snapper-fishery-performance-report/) A)
 
 ### Letting it go
 

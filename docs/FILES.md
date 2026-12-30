@@ -26,6 +26,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/panel.js`: the searchable list of layers and fish
 - `js/raster.js`: draws data grids so they line up with the chart
 - `js/watermask.js`: clips color layers to the water
+- `js/west.js`: the Gulf west of Florida: loads it when the map gets there, joins the two halves
+- `js/baybottom.js`: grass, oysters, marsh edge and drop-offs in the bays: the layer and the lines on the tap card
 - `js/geo.js`: coordinates and nautical math
 - `js/satellite.js`: water temperature, water color, weed
 - `js/gapmap.js`: cloud gaps and their age
@@ -47,6 +49,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/relief.js`: shaded relief
 - `js/cobia-run.js`: cobia beach run band
 - `js/closed-areas.js`: closed areas, drawn and scored zero
+- `js/no-anchor.js`: banks off Alabama to Texas where you may not anchor: outline and card line
 
 ### Scores and fish
 
@@ -83,6 +86,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/drive.js`: drive to the ramp, store search, wash down and drive home (My day)
 - `js/drive-engine.js`: road distances and which stops to name first
 - `js/dayplan-engine.js`: order, hours and miles of the day
+- `js/tripwatch.js`: what changed about a planned trip since you last looked, and its waves and wind in words
+- `js/tripbar.js`: the line on the map when a planned trip changed
 - `js/boat.js`: the boat: length, lowest side, engines, cruising speed and range check
 - `js/longtrip.js`: Long trip page
 - `js/longtrip-engine.js`: its fuel math
@@ -214,6 +219,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/structure_types.json`: names for the structure types
 - `data/hardbottom.json`: mapped reef and hard bottom
 - `data/reef_zones.json`: fish havens
+- `data/no-anchor.json`: banks off Alabama to Texas where a fishing boat may not anchor (Flower Garden Banks sanctuary, Gulf coral areas); copied from `tools/gulf_places_2026_12/areas.json`
 - `data/gulf-places.json`: built, reefs, wrecks, rigs and natural bottom off Alabama, Mississippi, Louisiana and Texas (not scored)
 - `data/old-grounds.json`: built, the 1963 fishing grounds
 - `data/depth.bin`: built, half-mile depth grid
@@ -224,7 +230,9 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/charted-dangers.json`: built, charted wrecks, rocks, obstructions and fish havens with the least depth over them
 - `data/land.json`: built, roads and towns
 - `data/water/`: built, water outline
+- `data/west/`: built, depths, depth lines, dangers, relief and water outline from Mississippi to Texas
 - `data/inshore/`: built, inshore habitat tiles
+- `data/west/inshore/`: built, the same for the bays from Mississippi to Texas
 - `data/cobia-run.json`: cobia band by area and month
 - `data/cobia-run.png`: built, the band
 - `data/sample-waypoints.gpx`: a GPX file to test with
@@ -253,6 +261,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 ### Run by GitHub
 
 - `tools/fetch_satellite.py`: water temperature and color
+- `tools/west_sat.sh`: the same satellite and forecast tools, run for the Gulf west of Florida
+- `tools/area.py`: which half of the map a tool builds (`AREA=west`)
 - `tools/sst_breaks.py`: temperature breaks
 - `tools/gulf_stream.py`: Gulf Stream band
 - `tools/gulf_stream_gap.py`: Gulf Stream from the ocean model when the satellite currents lose it
@@ -316,6 +326,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/build_inshore.py`: inshore tiles
 - `tools/inshore_fetch/`: downloads for them
 - `tools/inshore_patches/`: fixes to chart coding
+- `tools/gulf_bays_2026_12/`: bays from Alabama to Texas: downloads, habitat and tiles
 - `tools/build_ramps.py`: boat ramps
 - `tools/build_launches.py`: marinas and runs to the inlets
 - `tools/build_cobia_run.py`: cobia band
@@ -354,6 +365,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/panhandle_gaps_2026_12/`: what the Panhandle still lacked: pigfish, lane snapper and blue runner months with the test, white trout, lionfish and mullet advice
 - `tools/destin_offshore_2026_12/`: writes the Destin offshore guide (wahoo, tuna, oil rigs), with how it was checked
 - `tools/destin_live_bait_2026_12/`: writes the Destin section of the live bait guide, with how it was checked
+- `tools/fish_families_2026_12/`: writes the guide on what each fish family shares
 - `tools/port_bait_2026_12/`: writes the port by port section of the live bait guide, with sources left out and gaps
 - `tools/destin_tips_2026_12/`: Destin and Panhandle captains, writers and shops: tips, card lines, how each was checked
 - `tools/gulf_places_2026_12/`: builds the reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas, with the sources and what is left out
@@ -374,13 +386,16 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/jax_inshore_2026_12/`: northeast Florida inshore tune-up
 - `tools/consensus_2026_12/`: facts from research papers found with Consensus, the quote behind each, what was left out, score questions tested on real catches
 - `tools/atlantic_areas_2026_12/`: captain tips and fish card lines for the Southeast and Space Coast (`add_tips.py`, `add_lines.py`, safe to run again), and the test of whether Miami fishes like the Keys (`miami_check.py`)
+- `tools/keys_2026_12/`: Florida Keys, Florida Bay and Biscayne Bay: captains' tips and card lines, waters nobody may enter, ramp fees, hidden months
+- `tools/east_coast_2026_12/`: Space Coast and Southeast, round two: tips, card lines, months from dock interviews, the lane snapper count, what is still missing
+- `tools/panhandle_temp_2026_12/`: winter water temperature on real Panhandle trips, and the card lines from it
 - `tools/podcast_winners_2026_12/`: tips from tournament winners
 - `tools/rig_art_2026_12/`: rig drawings
 - `tools/rig_sets_2026_12/`: the Dec 23 rigs
 - `tools/science_2026_12/`: the Dec 18 science round
 - `tools/area_match_2026_12/`: every area next to Jacksonville: gaps, hidden months
-- `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines
 - `tools/northeast_2026_12/`: Northeast Florida: 19 month values, captain tips, card lines and winter water temperatures
+- `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines, water temperature on real trips (`water_temp.py`), and the second round (`gaps.py`)
 - `tools/tackle_2026_12/`: the first tackle file
 
 ## Trip report server: `server/reports/`
@@ -410,4 +425,6 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/reef-survey/`: survey catches packed for the checks
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses
 - `dev/contours-soundings.json`: NOAA chart depths left out of the depth lines, to test them
+- `dev/contours-soundings-west.json`: the same from Mississippi to Texas
+- `dev/west-check.mjs`: the Gulf west of Florida: nothing extra in Florida, everything there, no seam
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19

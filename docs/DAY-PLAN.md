@@ -16,7 +16,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 
 - **Spots** use the map's own scores and closed areas for that month. The best score in reach wins, and within 3 points (about equal) the shorter run does (`js/close-calls.js`).
   The map's zoom doesn't matter: it looks at all the water a boat can reach from the inlet. When our own pick scores under 75, the stop says nothing very good is in reach.
-  The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
+  The app's own pick changes when you change the inlet, month or range, and in the last week it follows the newest water ([below](#as-the-day-gets-closer)). Further out, if newer water data points elsewhere it says so and you choose.
 - **How far will you run?** (step 1, any distance until you pick): miles one way from the inlet, with minutes once your cruising speed is set. It works with the range check: the shorter one
   counts. A fish with nothing in reach "isn't realistic", one whose best spot inside scores under 60 and at least 10 below the water past it "is a long shot", with how far the better water is and up to four open
   fish that do fit (`shortRun()`). The 60 and the 10 are our choice. The reason is under See more ([wrong water](SCORING.md#wrong-water-for-this-fish)).
@@ -40,6 +40,23 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 - **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
 
+## As the day gets closer
+
+Samuel (Dec 29, 2026, voice): "if they plan it 4 days in advance, the weather changes ... as the day creeps closer, it should change dynamically to be better and better and more targeted to that day."
+
+- **When it looks:** when the app opens, when it comes back on the screen or gets signal after an hour or more, and each time you open the trip. The trip being planned gets a full look (weather, rules, spots, fish) from 7 days
+  out. Other saved trips in the coming week get their weather, and the rest when you open them.
+- **What it does with news:** one line on the map (`js/tripbar.js`) opens the trip, and My day has **Changed since** the last look, right under the call. It stays there until you tap **Got it**, so nothing is missed by a glance. With two trips, closing one line brings up the next.
+  The first look at a trip only takes the picture and moves nothing; if that first call is Stay in, the map says so.
+- **What counts as a change** (`js/tripwatch.js`): a different call, seas by 2 ft, wind by 5 knots, water by 3 °F, a score by 10 points, a fish that closed or opened. Our choices, no source gives them. Model numbers are never held
+  against forecaster numbers.
+- **Our own spots move** to better water when it beats the old spot by more than 3 points and is 3 nm or more away. **Our own fish change** when one closes, has nothing good in reach any more, or another scores 10 points more. Both say so, with the old one a tap away.
+- **Never moved:** a spot or fish you picked, a trolling line, the fish of a day where you picked a spot, and anything on the day itself, while a Go To runs, or with no satellite water loaded (then My day only offers the new spot). If your float plan was already opened to send, it says to send it again.
+- **Waves and wind for the day** are in view: height, seconds between waves and wind, lowest to highest over the run, with a second line for any part that only the model covers. From NWS up to about 5 days out, then NOAA's model (marked, no call), then "no forecast for this day yet" with the day to look again.
+- **Water temperature is a reading, never a forecast.** The page says how old it is and how many days off the trip is. NOAA's RTOFS ocean model does forecast it to 8 days, but nobody has tested here whether that beats the newest reading, so it isn't used.
+- You change the day, inlet, fish or a spot: the comparison starts over from there (`lookKey()` in `js/dayplan.js`; the last look is `look` in the saved trip).
+- Gap: it can only look while the app is open. There is no alert to a closed phone.
+
 ## Fill the box (step 1: "Fill the box", and "Your box" under your fish)
 
 Samuel (Dec 29, 2026, voice): help people "maximize the amount of fish they can get in their box", with the fish they want most, inside the limits, and tell them to check FWC.
@@ -50,7 +67,8 @@ Samuel (Dec 29, 2026, voice): help people "maximize the amount of fish they can 
 - **Shared limits:** FWC's (all flounder, all sharks) are `STATE_BAG` and NOAA's are `FEDERAL_BAG`, both in `tools/fishrules_map.py`. With one stop in federal water, every fish on board counts toward the federal ones. A limit in pounds is never added up.
 - **Fill the box** picks the fish by what people want, not by the best score: the one most boats in that area went for, then the other wanted ones by how many a boat brings home. Only fish with a spot scoring 60 or more, open to keep on that
   day, that add to the box (a third grouper adds nothing once two use up the shared limit) and fit in one trip (`fitStops()`). An offshore trip keeps one trolled fish. The six most wanted, the 1 in 20 and the 0.1 fish a boat are our choices.
-- **Limits come only from `data/fish-rules.json`.** `js/box-limits.js` reads FWC's words. A line has to match a known pattern from start to end; if not, that fish is left out and the screen says so. The daily job lists new wordings in its issue.
+- **A fish on board counts at every stop**, not only where it was caught (`aboard()` in `js/yourbox.js`). If it is closed in the water of another stop, it is not counted and the card says why; Fill the box won't pick the two together. Across a state line the smaller bag limit wins.
+- **Limits come only from `data/fish-rules.json`** (and `data/state-rules.json` off Alabama to Texas). `js/box-limits.js` reads FWC's words. A line has to match a known pattern from start to end; if not, that fish is left out and the screen says so. The daily job lists new wordings in its issue.
 - **Shared limits** (10 snapper, 3 or 4 grouper and tilefish) are counted once. In federal water the shared federal limits count too (`FEDERAL_BAG` in `tools/fishrules_map.py`, typed in by hand with the source). Where state and federal differ, or we
   can't tell whose water it is, the smaller one counts.
 - **Never counted:** closed fish, fish with special terms (red snapper on the Atlantic side is shown apart, "if you declare the trip"), limits in pounds, rules older than three days, a season nobody could read.

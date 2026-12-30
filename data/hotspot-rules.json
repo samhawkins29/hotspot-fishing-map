@@ -1715,6 +1715,9 @@
    "why_by_region": {
     "PAN": {
      "season": "Off the Panhandle: a summer and early fall fish, July to October. April and May are slow."
+    },
+    "KEYS": {
+     "season": "Northeast winds stack ballyhoo on the reef and patches from fall through winter, and sailfish follow (Captain Paul Ross, Islamorada)."
     }
    }
   },
@@ -3156,6 +3159,9 @@
    "why_by_region": {
     "PAN": {
      "season": "Caught in every month off the Panhandle, best August to November with October on top."
+    },
+    "KEYS": {
+     "structure": "Current striking a hump pushes water and bait up toward the surface, and tuna gather there."
     }
    }
   },
@@ -3255,9 +3261,9 @@
      0.15
     ],
     "SE": [
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
      0.4,
      0.4,
      0.4,
@@ -3266,7 +3272,7 @@
      0.6,
      0.6,
      0.5,
-     0.3
+     0.4
     ],
     "KEYS": [
      0.4,
@@ -3917,7 +3923,12 @@
      "opt_max": 200,
      "note": "Winter: outer shelf / reef edge where water stays >= 68 F (estimate; SST does most of the work)."
     }
-   ]
+   ],
+   "why_by_region": {
+    "KEYS": {
+     "structure": "Bait stacks where the reef ledge starts to fall away, and kings come up from below to eat it (Captain Casey Hunt, Key West)."
+    }
+   }
   },
   {
    "id": "spanish_mackerel",
@@ -4544,8 +4555,8 @@
      0.5,
      0.5,
      0.5,
-     0.2,
-     0.2,
+     0.4,
+     0.4,
      0.4,
      0.4,
      0.45,
@@ -4763,7 +4774,12 @@
      "opt_max": 150,
      "note": "Winter: deeper wrecks and reefs (telemetry mean about 105 ft, rarely below 64 F water)."
     }
-   ]
+   ],
+   "why_by_region": {
+    "KEYS": {
+     "structure": "The Gulf floor north of the Keys is mostly flat and bare, so wrecks gather passing cobia."
+    }
+   }
   },
   {
    "id": "bluefish",
@@ -4850,12 +4866,12 @@
      0.8,
      0.8,
      0.8,
-     0.35,
+     0.4,
      0.15,
      0.15,
      0.15,
      0.15,
-     0.15,
+     0.4,
      0.8,
      0.8
     ],
@@ -4863,19 +4879,20 @@
      0.6,
      0.6,
      0.6,
+     0.4,
      0.05,
      0.05,
      0.05,
      0.05,
      0.05,
-     0.05,
-     0.05,
-     0.05,
+     0.4,
+     0.4,
      0.6
     ],
     "KEYS": [
-     0.1,
-     0.1,
+     0.4,
+     0.4,
+     0.4,
      0.02,
      0.02,
      0.02,
@@ -4883,9 +4900,8 @@
      0.02,
      0.02,
      0.02,
-     0.02,
-     0.02,
-     0.1
+     0.4,
+     0.4
     ],
     "SW": [
      0.55,
@@ -5547,7 +5563,16 @@
    ],
    "why_by_region": {
     "SW": {
-     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too."
+     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too.",
+     "sst": "Best above about 72°F. In winter they are still caught off this coast down to about 64°F, less often (NOAA dock interviews and satellite water temperature, 2005-2025)."
+    }
+   },
+   "offshore_sst_f_by_region": {
+    "SW": {
+     "min": 62.0,
+     "opt_min": 72.0,
+     "opt_max": 86.0,
+     "max": 91.4
     }
    }
   },
@@ -5645,7 +5670,7 @@
      0.5,
      0.5,
      0.5,
-     0.2,
+     0.4,
      0.2
     ],
     "SE": [
@@ -6679,8 +6704,8 @@
      0.75,
      0.6,
      0.5,
-     0.35,
-     0.3,
+     0.4,
+     0.4,
      0.3,
      0.3,
      0.4,
@@ -8372,18 +8397,18 @@
      0.5
     ],
     "ECF": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
+     0.6,
+     0.7,
+     0.7,
+     0.6,
+     0.45,
      0.4,
      0.4,
      0.4,
-     0.4,
-     0.4,
-     0.5,
-     0.5,
-     0.5
+     0.55,
+     0.6,
+     0.7,
+     0.6
     ],
     "SE": [
      0.7,
@@ -8531,6 +8556,9 @@
    "why_by_region": {
     "KEYS": {
      "depth": "In the Keys good-sized lanes are most common past about 55 ft."
+    },
+    "ECF": {
+     "season": "Here all year, best September to April. Since 2015, about 1 in 4 boats that brought in reef fish here had one, leaving out red snapper trips."
     }
    }
   },
@@ -8884,12 +8912,12 @@
      0.5,
      0.45,
      0.4,
+     0.4,
+     0.4,
+     0.4,
      0.3,
      0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.35,
+     0.4,
      0.45,
      0.5
     ],
@@ -8898,7 +8926,7 @@
      0.55,
      0.5,
      0.45,
-     0.35,
+     0.4,
      0.35,
      0.35,
      0.35,
@@ -9681,7 +9709,12 @@
      "opt_max": 180,
      "note": "Winter spawning groups on the reef edge and Riley's Hump; protected areas apply."
     }
-   ]
+   ],
+   "why_by_region": {
+    "KEYS": {
+     "structure": "Big black grouper hold on the up-current side of a wreck (Captain Jamie Connell, Lower Keys), and near reefs full of yellowtail (Captain Nick Borraccino, Marathon)."
+    }
+   }
   },
   {
    "id": "scamp",
@@ -10512,7 +10545,12 @@
      "opt_max": 280,
      "note": "Winter: fish hold on deeper, warmer outer-shelf structure. Low confidence."
     }
-   ]
+   ],
+   "why_by_region": {
+    "KEYS": {
+     "structure": "In the Keys they hold on wrecks more than on natural bottom, Keys fishermen told the council."
+    }
+   }
   },
   {
    "id": "almaco_jack",
@@ -11343,6 +11381,11 @@
      "opt_min": 25,
      "opt_max": 120,
      "max": 250
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "season": "Hogfish leave Florida Bay to get away from cold water and settle in Hawk Channel to feed (Captain Chris Johnson, Marathon)."
     }
    }
   },
@@ -15959,9 +16002,9 @@
      0.6
     ],
     "ECF": [
-     0.1,
-     0.1,
-     0.1,
+     0.4,
+     0.4,
+     0.4,
      0.3,
      0.3,
      0.3,
@@ -15970,7 +16013,7 @@
      0.3,
      0.3,
      0.1,
-     0.1
+     0.4
     ],
     "SE": [
      0.0,
@@ -20092,8 +20135,8 @@
      0.1
     ],
     "SE": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.4,
      0.5,
      0.7,
@@ -20103,7 +20146,7 @@
      0.7,
      0.5,
      0.4,
-     0.3
+     0.4
     ],
     "KEYS": [
      0.4,
@@ -20163,7 +20206,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -20307,7 +20350,7 @@
     ],
     "ECF": [
      0.3,
-     0.3,
+     0.4,
      0.5,
      0.7,
      0.9,
@@ -20317,7 +20360,7 @@
      1.0,
      0.8,
      0.5,
-     0.3
+     0.4
     ],
     "SE": [
      0.4,
@@ -21962,18 +22005,18 @@
      0.5
     ],
     "SE": [
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
     ],
     "KEYS": [
      0.05,
@@ -24148,18 +24191,18 @@
      0.4
     ],
     "SE": [
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
     ],
     "KEYS": [
      0.1,
@@ -24647,7 +24690,7 @@
      0.5
     ],
     "SE": [
-     0.3,
+     0.4,
      0.4,
      0.4,
      0.5,
@@ -24658,7 +24701,7 @@
      0.6,
      0.5,
      0.4,
-     0.3
+     0.4
     ],
     "KEYS": [
      0.1,
@@ -25428,18 +25471,18 @@
      0.2
     ],
     "KEYS": [
+     0.4,
+     0.4,
+     0.4,
      0.2,
      0.2,
      0.2,
+     0.4,
      0.2,
      0.2,
      0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2
+     0.4,
+     0.4
     ],
     "SW": [
      0.5,
@@ -26154,8 +26197,8 @@
      0.4
     ],
     "ECF": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.5,
      0.4,
      0.5,
@@ -26165,7 +26208,7 @@
      0.6,
      0.5,
      0.4,
-     0.3
+     0.4
     ],
     "SE": [
      0.1,
@@ -28391,7 +28434,8 @@
      "silver_perch",
      "spottail_pinfish",
      "whitebone_porgy",
-     "white_grunt"
+     "white_grunt",
+     "weakfish"
     ],
     "rare": [
      "bluefin_tuna",
@@ -28400,7 +28444,6 @@
      "cubera_snapper",
      "yellowedge_grouper",
      "bonefish",
-     "weakfish",
      "red_hind",
      "yellowfin_grouper",
      "bigeye_tuna",
@@ -28504,7 +28547,9 @@
      "margate",
      "schoolmaster",
      "tomtate",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "atlantic_croaker",
+     "gafftopsail_catfish"
     ],
     "rare": [
      "bluefin_tuna",
@@ -28515,12 +28560,10 @@
      "weakfish",
      "yellowfin_grouper",
      "bigeye_tuna",
-     "atlantic_croaker",
      "sand_seatrout",
      "northern_kingfish",
      "spot",
      "bank_sea_bass",
-     "gafftopsail_catfish",
      "knobbed_porgy",
      "pigfish",
      "sand_perch",
@@ -28612,11 +28655,12 @@
      "rainbow_runner",
      "atlantic_sharpnose_shark",
      "tiger_shark",
-     "tomtate"
+     "tomtate",
+     "bluefish",
+     "knobbed_porgy"
     ],
     "rare": [
      "bluefin_tuna",
-     "bluefish",
      "black_sea_bass",
      "red_porgy",
      "southern_flounder",
@@ -28633,7 +28677,6 @@
      "bank_sea_bass",
      "gafftopsail_catfish",
      "hardhead_catfish",
-     "knobbed_porgy",
      "pigfish",
      "sand_perch",
      "silver_perch",

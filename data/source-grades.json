@@ -5037,13 +5037,917 @@
    "grade": "A",
    "score": 80
   },
-  "ne_fs_2026": {
+  "gap2_warr_best": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_warr_fall": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_warr_mar": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_summer": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_mack": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_dog": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_tt_reef": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_gofc": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hag_0922": {
+   "grade": "C",
+   "score": 50
+  },
+  "gap2_hag_0909": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hag_1011": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hag_0512": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_argiro": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_gallagher": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_geraghty": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_farner": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_trigger": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_1801": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_1805": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_1807": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2011": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2301": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2301b": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_isl_2512": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hub_nov": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_hub_may": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_russell_oct": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_russell_feb": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_russell_aug": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_patch": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_gras": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_geroy": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_mark26": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_stam26": {
+   "grade": "C",
+   "score": 55
+  },
+  "gap2_coleman2004": {
+   "grade": "A",
+   "score": 90
+  },
+  "gap2_clarke1986": {
+   "grade": "A",
+   "score": 95
+  },
+  "gap2_shipp1986": {
+   "grade": "A",
+   "score": 95
+  },
+  "gap2_fs_middle": {
    "grade": "C",
    "score": 55
   },
   "oisst_mrip": {
    "grade": "A",
    "score": 100
+  },
+  "oisst_mrip_pan": {
+   "grade": "A",
+   "score": 100
+  },
+  "ecse_dbnj_2023_12_29": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_dbnj_whiting_season": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_dbnj_2023_02_10": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_dock_croaker": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_2024_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_2022_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_sargeant_sebastian_1999": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_dbnj_2023_02_24": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_korczynski_2021_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_korczynski_2020_12": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_martin_surf": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_spanish_holidays": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_cs_grouper_hogfish_2024": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_bigjacks_2020": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_sws_reefwreck": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_pk_hogfish_2019": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_pk_patch_2020": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_bonito_2016": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fsf_permit_2024": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_cobia_bulls_2014": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2021_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2021_04": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2022_04": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2022_05": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2022_06": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2025_12": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_hester_2021_08": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_samuel_2026_12": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_cameron_2026_06": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_2024_02": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_late_may": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_grouper": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_mothers_day": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_montz_sword": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_jeffrey_yft": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_bolin_yft": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wickstrom_tile": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_insider_apr2025": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_tourn_sep2025": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_ifa_titusville_2020": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecs_tremain2004": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_tremain1995": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_snelson1979": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_boem2022": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_barbieri2003": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_kilfoyle2017": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_noaaocul": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_robillard2007": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_runde2019": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_boucek2022": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_johnson1991": {
+   "grade": "A",
+   "score": 85
+  },
+  "keys_fs_florida_bay_garcia": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_bellinger_backcountry": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_florida_bay_klein": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_bps_everglades_tejera": {
+   "grade": "C",
+   "score": 50
+  },
+  "keys_gf_everglades_snook": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_aol_valverde_bonefish": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_brandenburg_pompano": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_permit_ball": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_wreck_tactics": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_kw_kingfish": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_sure_thing": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_tortugas_barrios": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_tortugas_fest": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_hogfish_hook": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_drift_anchor": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_gulfside": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_kingfish_live": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_sfl_wrecks": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_wreck_smith": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_cubera": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_gf_wreck_hawkins": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_cudjoe": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_trosset_kings": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_aj_trosset": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_andersen_cools": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_andersen_livebait": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_andersen_wrecks": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_andersen_patch": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_diverse": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_black_grouper": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_grouper_tips": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_cero_spanish": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_aol_spanish": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_kw_myths": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_hump_day": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_kw_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_blackfin_blowout": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_december": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_high_hopes_humps": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_blackfin_frenzy": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_mm_kw_billfish": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_deep_drop_herum": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_hidden_gems": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_kw_opps": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_deep_basics": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_andersen_deep": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_shallow_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_milazzo_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_mm_copeland": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_gf_stanley": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_islamorada_tiles": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_mobley_humps": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_flk_kwmt_2023": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_flk_kwmt_2024": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_fs_drambuie_2012": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_bonefish_stanczyk": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_deep_bonefish": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_bonefish_howto": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_biscayne": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_cudas": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_aj_cuda_rea": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_bridge_cubera": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_bridges_giliberti": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_bridge_snapper": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_february": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_april": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_year": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_andersen_april": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_ca_poland_cooler": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_fly_shark": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_keys_inout": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_tripletail": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sfm_cape_sable": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_reds_edges": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_bps_snake_bight": {
+   "grade": "C",
+   "score": 50
+  },
+  "keys_fs_permit_moore": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_sws_permit_kw": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_cero_dark": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_kw_jan_2013": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_goliath": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_golden_cohen": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_tf_pulley_ridge": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fs_mahi_madness": {
+   "grade": "C",
+   "score": 55
+  },
+  "keys_fwc_wdr2026": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_clementi_wdr": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_schaffhauser_wdr": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_permit_residency2023": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_crabtree1997_bone": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_adams_bone_noaa": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_humston2005": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_santos2019_bone": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_santos2016_cold": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_griffin_tarpon": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_casselberry2024": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_movescapes": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_rehage2022_snook": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_massie2025_snook": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_rezek2020_snook": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_rezek2023_prey": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_enp2004": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_noaa_trout": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_rodemann2025": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_secoora_trout": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_powell2002_red": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_tti_homerange": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_rodemann2023_gg": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_koenig_diel": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_koenig2007": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_ggact2007": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_barracuda2015": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_pabon_seagrass": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_sedar6_hog": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_mcbride2008_hog": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_hogfpr2024": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_hogrelease": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_ytfpr2018": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_muttonrep2023": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_muttonfpr2021": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_larval2010": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_grassfish": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_seflreef2003": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_redgrouper_life": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_ajgrowth2004": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_ajfpr2018": {
+   "grade": "A",
+   "score": 90
+  },
+  "keys_reed2005": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_kingshape2010": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_kingtags2008": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_cobiatags2012": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_noaa_spm1980": {
+   "grade": "A",
+   "score": 80
+  },
+  "keys_hhnursery": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_matich2012": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_pratt2018": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_kerstetter_sail": {
+   "grade": "A",
+   "score": 95
+  },
+  "keys_brownscombe2020": {
+   "grade": "A",
+   "score": 95
+  },
+  "ne_fs_2026": {
+   "grade": "C",
+   "score": 55
   }
  },
  "matches": {
@@ -5229,7 +6133,7 @@
    "slope": 0
   },
   "tripletail": {
-   "sst": 0,
+   "sst": 1.0,
    "depth": 0,
    "structure": 0.8,
    "front": 0,

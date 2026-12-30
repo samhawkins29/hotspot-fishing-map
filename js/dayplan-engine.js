@@ -167,14 +167,16 @@ export function cuts(d, plan, extra = {}, boat = undefined) {
 export { check as checkRange, usableNm };
 
 // ---- weather for the day ----
+/** Every time between waves a forecast names: "3 feet at 9 seconds and east 1 foot at 5 seconds" -> [9, 5]. */
+export const waveSeconds = (text) => [...String(text || '').matchAll(/(\d+)(?: to (\d+))? seconds?\b/gi)].flatMap((m) => [m[1], m[2]].filter(Boolean).map(Number));
 const callFor = (args) => ({ args, call: goCall(args) }); // dayCall() joins the args of every stop
 /**
  * The marine forecast for one spot on one date.
- * -> { from: 'nws' | 'model' | null, zone, lines, call | null, issued, ageH }. No call past the days NWS forecasts.
+ * -> { from: 'nws' | 'model' | null, zone, lines, nums (the same in numbers, js/tripwatch.js dayNumbers), call | null, issued, ageH }. No call past the days NWS forecasts.
  */
 export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy = null, now = Date.now() }) {
   const hit = pickZone(forecast, lat, lon), zone = hit?.zone;
-  if (!zone) return { from: null, zone: null, lines: [], call: null };
+  if (!zone) return { from: null, zone: null, lines: [], nums: [], call: null };
   const issued = zone.updated || forecast.generated || null, ageH = issued ? (now - Date.parse(issued)) / 36e5 : 0;
   const { start, end } = dayBounds(Date.parse(`${date}T12:00:00Z`), floridaZone(lat, lon));
   // every period that covers part of 6 am to 6 pm: one can be a whole day and night, or run over two days
@@ -184,11 +186,11 @@ export function weatherAt({ forecast, outlook, date, lat, lon, user = {}, buoy =
   // an alert counts when it still runs on the day; one with no end time counts today only
   const alerts = alertsFor(forecast, zone.id, Math.max(now, start)).filter((a) => a.ends || today);
   if (day.length) {
-    return { from: 'nws', zone, issued, ageH, alerts, lines: day.map((p) => ({ name: p.name, text: periodLine(parsePeriod(p.text)) })),
+    return { from: 'nws', zone, issued, ageH, alerts, lines: day.map((p) => ({ name: p.name, text: periodLine(parsePeriod(p.text)) })), nums: day.map((p) => ({ ...parsePeriod(p.text), periods: waveSeconds(p.text) })),
       ...callFor({ periods: day, n: day.length, alerts, buoy: today ? buoy : null, user, ageH, alertsKnown: forecast.alerts != null, awayNm: hit.nm }) };
   }
   const x = outlookDays(outlook, zone.id, all.at(-1)?.date, now).find((q) => q.d === date);
-  return x ? { from: 'model', zone, issued: outlook.cycle || null, alerts, lines: [{ name: '', text: outlookLine(x) }], call: null } : { from: null, zone, lines: [], call: null, alerts };
+  return x ? { from: 'model', zone, issued: outlook.cycle || null, alerts, lines: [{ name: '', text: outlookLine(x) }], nums: [{ windLo: x.w[0], windHi: x.w[1], seasLo: x.s?.[0] ?? null, seasHi: x.s?.[1] ?? null, periods: x.p ? [x.p] : [] }], call: null } : { from: null, zone, lines: [], nums: [], call: null, alerts };
 }
 
 /**

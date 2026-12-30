@@ -73,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: For southern flounder go to muddy, river-fed water such as Apalachicola Bay, where survey nets had them 432 times. In the bays from Pensacola to Panama City it was 4. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - AL, MS, LA, TX: Southern flounder like mud or silt. Gulf flounder are more on firm or sandy bottom, maybe because that is where the water is saltier. ([Gulf](https://www.gsmfc.org/publications/GSMFC%20Number%20083.pdf) A)
 - Oct-Nov. AL, MS, LA, TX: In fall offshore they are spread out: trawls found them about equally from close in to past 240 ft. Mississippi and Alabama had 21% of tows with one, Texas 7%. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
+- Oct-Nov. ECF: Sebastian Inlet: drift the first and last hour of the tide, or anchor west of the bridge with a mullet or killifish on the bottom. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_se_r_9905_pair/396583) C)
 
 ## How to catch it
 
@@ -97,6 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. NE: St. Johns pilings: a white 4 in soft bait on a 1/4 oz jighead, worked slowly so it never leaves the bottom. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
 - Feb. PAN: Drag a 2-3 oz jig slowly with a strip of bonito. At the thump, reel tight and lift until you feel weight, then set. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/) C)
 - Dec. PAN: Small live herring, 1-2 oz Carolina rig, and a Kahle or J-hook. A Destin captain hooks more flounder on those than on circles. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- Jan. ECF: Fort Pierce jetty, inshore of the spur: live shrimp or mud minnows. Most are small, a writer says. ([Treasure](https://www.aol.com/news/treasure-coast-anglers-target-snapper-203333331.html) C)
 - If it's slow: PAN: Give a reef 5 to 15 minutes, then try the next one. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
@@ -282,6 +284,7 @@ NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 mont
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Southern flounder are the rare one in Destin's clear, salty bays: expect one now and then, best in October and November. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 
