@@ -69,7 +69,7 @@ import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initLongTrip } from './longtrip.js';
-import { initPiers, pierDots, PIER_COLORS } from './piers.js';
+import { initPiers, loadPiers, pierDots, PIER_COLORS } from './piers.js';
 import { longTripExtra } from './longtrip-engine.js';
 import { loadBoat, check as checkRange } from './boat.js';
 import { setLongTrip } from './dayplan.js';
@@ -244,9 +244,9 @@ const LAYERS = [
   {
     id: 'piers', label: 'Fishing piers', on: false, opacity: 1,
     hint: 'Where to fish without a boat',
-    note: 'Every public fishing pier, jetty and fishing bridge on the state list. Tap a dot to see if it is open, what it costs and what people catch there.',
+    note: 'Public fishing piers, jetties and fishing bridges from Florida to Texas. Tap a dot to see if it is open, what it costs and what people catch there.',
     swatches: [{ label: 'Salt water', color: PIER_COLORS.salt }, { label: 'Fresh water', color: PIER_COLORS.fresh }, { label: 'Closed', color: PIER_COLORS.shut }],
-    lazy: 'data/piers.json', toDots: pierDots,
+    lazy: 'data/piers.json', load: loadPiers, toDots: pierDots, // Florida's file and the other states' together
     parts: [['piers-circle', 'circle-opacity', 1], ['piers-circle', 'circle-stroke-opacity', 1], ['piers-label', 'text-opacity', 1]],
   },
   {
@@ -837,7 +837,7 @@ async function loadLazy(layer) {
   if (lazyLoaded.has(layer.id)) return;
   lazyLoaded.add(layer.id);
   try {
-    const d = await fetchJSON(layer.lazy);
+    const d = await (layer.load ? layer.load() : fetchJSON(layer.lazy));
     map.getSource(layer.id).setData(layer.toDots ? layer.toDots(d) : d);
   } catch (e) {
     lazyLoaded.delete(layer.id);

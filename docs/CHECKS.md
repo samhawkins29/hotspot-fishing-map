@@ -144,6 +144,7 @@ Run when: anything people see.
 | `dev/theme-contrast.mjs` | Text contrast in Day, Night and Sunlight. |
 | `dev/gaps-check.mjs` | Cloud gaps layer, water temp label folds / opens / X. **Browser.** |
 | `dev/relief-check.mjs` | Shaded relief: files, layer switch, tapped card. **Browser.** |
+| `dev/gulf-piers-check.mjs` | Piers from Alabama to Texas: every line sourced, storm-closed piers say so, each side of the Florida line lists its own, no Florida license, shark rule or catch number on another state's card, a failed download never hurts Florida's list. **Browser.** |
 | `dev/gulf-ports-check.mjs` | Leaving from Alabama to Texas: every place goes out of a pass we offer, Florida is never offered one, a port there never shows Florida's fish, seasons or rules, the day plan works on a spot you pick, and the app opens there next time (name `data`, `phone` or `tablet` to run one part). **Browser.** |
 | `dev/baybottom-check.mjs` | Grass, oysters and marsh in the bays: files, known places, the layer drawn where you are, card lines, large text, no signal (about 3 minutes). **Browser.** |
 | `dev/land-check.mjs` | Roads, towns and state lines: known roads reach known towns, each line is where it should be and stops at the coast, each state's name stands on its own side, one switch turns it all off, Florida doesn't wait for the west (if `data/land*.json` or `data/west/land.json` changed; about 25 s). **Browser.** |

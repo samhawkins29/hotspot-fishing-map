@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### pending merge — State lines, and roads and towns from Georgia to Texas ([#229](https://github.com/samhawkins29/hotspot-fishing-map/pull/229))
+### 6:02 PM — State lines, and roads and towns from Georgia to Texas ([#229](https://github.com/samhawkins29/hotspot-fishing-map/pull/229))
 
 - **What:** the map now shows where one state ends and the next begins, from Georgia to Texas and down to Mexico, as a dashed line with each state's name on its own side. Interstates, US highways, state roads and town names no longer stop at
   the Florida line: Georgia, Alabama, Mississippi, Louisiana and Texas have them too, and a search finds those towns. One switch in Maps turns all of it on or off ("Roads, towns, state lines"). Works with no signal.
@@ -21,6 +21,15 @@ Move each one into its date below, with the merge time, when it merges.
 - **Good to know:** state lines stop at the coast. They show where you are, not whose fishing rules count on the water. No local streets. Source: USGS The National Map (Census TIGER roads and outlines). Mississippi to Texas is read only
   once you look there, so opening in Florida costs 0.15 MB more. New check: `dev/land-check.mjs`.
 - **Also:** the red snapper rings off Mississippi to Texas (#228) now have their place in the drawing order, so your boat and the route are never under them.
+
+### 4:05 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
+
+- **What:** Plan > Fishing piers has 38 piers, jetties and fishing bridges in Alabama, Mississippi, Louisiana and Texas. Each says if a page we read calls it open, the price when we found one, that state's license, and for Alabama and
+  Mississippi what anglers catch there this month.
+- **On the boat:** nothing changes in Florida. Over there, the list is that side's own. Closed since Hurricane Ida and marked so: the St. Tammany pier in Slidell and Sunset Point in Mandeville.
+- **Left blank on purpose:** catches in Louisiana and Texas, because NOAA's angler survey does not cover them.
+- **Why:** Samuel (Dec 29, voice) wants those states to have "the same stuff we have for Jacksonville". The piers were the next piece missing.
+- **Not tested:** no pier was called or visited. About ten piers are known but not placed yet, so they are missing ([list](tools/gulf_ramps_2026_12/pier_notes.json)).
 
 ### 3:55 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
 
