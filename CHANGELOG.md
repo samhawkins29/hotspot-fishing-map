@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Open — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#NUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/NUM))
+
+- **What:** 22 new lines on 17 fish cards. Examples: a trap in a sand hole for Tampa Bay pinfish, a chicken rig in 50-70 ft for lane snapper off Stuart, live crabs at the Jensen and Stuart causeways for tarpon. Each names its source.
+  One line, on big seatrout, also shows in the Keys, Southwest and Big Bend, with the captain's name and port. No score, season or depth changes.
+- **Why:** part of giving every area the same information as Jacksonville. These fish only showed general advice there.
+- **Still missing:** how to catch barracuda in the Southeast north of Miami. No good source was found, so the card says nothing local.
+- **Tested:** every page read twice, then all 22 lines checked against their pages by a separate reader, who found 9 to fix. Fish guide, shared tips and fish file checks, and the cards on a phone and a tablet.
+- **Not tested:** none of it on the water. Several sources are old (2007 to 2016). [Sources, limits and gaps](tools/last_howto_2026_12/README.md).
+
 ## 2026-12-30
 
 ### 3:55 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))

@@ -19,7 +19,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | What to look for | Signs to look for | 103 | 0 | 0 | 2 | 0 |
 | How to catch it | Rigs and tackle | 87 | 0 | 0 | 13 | 5 |
 | How to catch it | Bait and lures | 78 | 0 | 1 | 21 | 5 |
-| How to catch it | How to fish it | 80 | 0 | 0 | 20 | 5 |
+| How to catch it | How to fish it | 81 | 0 | 0 | 19 | 5 |
 | How to catch it | Best light, tide and moon | 49 | 0 | 0 | 51 | 5 |
 | How to catch it | Bigger fish | 55 | 0 | 0 | 45 | 5 |
 | How to catch it | Letting it go | 104 | 0 | 0 | 1 | 0 |
@@ -51,7 +51,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Graysby](graysby.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | **gap** | ✓ | 6 |
 | [Gulf kingfish (whiting)](gulf_kingfish.md) | 6 | ✓ | **gap** | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 9 |
 | [Ladyfish](ladyfish.md) | 6 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 9 |
-| [Pinfish](pinfish.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Queen snapper](queen_snapper.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Sand perch](sand_perch.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Schoolmaster](schoolmaster.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
@@ -65,6 +64,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Lionfish (invasive)](lionfish.md) | 5 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Northern kingfish](northern_kingfish.md) | 5 | part | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Nurse shark](nurse_shark.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
+| [Pinfish](pinfish.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Red hind](red_hind.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
 | [Spinner shark](spinner_shark.md) | 5 | ✓ | **gap** | **gap** | ✓ | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 7 |
 | [Weakfish](weakfish.md) | 5 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |

@@ -150,6 +150,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul. AL: Light current: free-line a live croaker. Stronger current: a live shrimp under a slip cork. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
 - Jun. MS: Ship Island rock piles and wrecks: a live croaker on a Carolina rig with 3 ft of leader. ([Mississippi Sportsman](https://mississippisportsman.com/fishing/offshore-fishing/snapper/how-to-catch-big-red-snapper/) C)
 - Dec-Feb. KEYS: A 1/8-3/8 oz jig head with shrimp, low and slow. ([Keys](https://keysweekly.com/42/examining-florida-bay-backcountry) C)
+- Apr-Jun. SE: For a big one: a large topwater plug over grass with sandy potholes, 1½ to 3 ft deep. ([Capt. Ed Zyak](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C)
 - If it's slow: Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
 - If it's slow: ECF: Leave the flat for a sharp drop by a creek mouth, best with oysters, on the falling tide. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C)
 - If it's slow: PAN: Clear, shallow water and spooky fish? Go to 12 lb leader and a 2 in shrimp lure. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)

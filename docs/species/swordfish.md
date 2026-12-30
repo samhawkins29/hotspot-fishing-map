@@ -89,7 +89,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rigs: Daytime swordfish rig, Night swordfish balloon rig. Rods: Daytime swordfish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport Fishing](https://www.sportfishingmag.com/?p=45971) C; [Marlin Magazine](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 - Tip, KEYS: Concrete sled breakaway on 12 lb links, 18/0 circle, big squid. ([Capt. Bob Taute](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) B)
-- Tip, SE: Day rig: electric 80, 80 lb braid, 150 ft 250 lb wind-on, 10-12 lb lead, two strobes. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) C)
 - Tip, KEYS: 4-6 lb lead in light current; breakaway when heavier. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
 - Tip, SE: Light tackle: 6 lb lead on 30 lb braid in 4 kn; 2-3 lb in slack current. ([Capt. RJ Boyle](https://www.marlinmag.com/?p=38589) C)
 
@@ -114,6 +113,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - LA: Dead squid or eel, with the weight 100-150 ft above it. After the bite, wind hard instead of lifting the rod. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/anglers-can-find-exciting-action-out-of-fourchon-marina/) C; [Louisiana Sportsman](https://www.louisianasportsman.com/?p=56288) C)
 - Dec. AL: Ignore the first taps. Wait until the line goes slack, with 18-22 lb of drag. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - ECF: Foot-long belly strips of bonito, mahi or wahoo, 10 lb of lead and lights up the line. It can take all day to get one bite. ([Coastal](https://coastalanglermag.com/?p=137565) C)
+- SE: Day rig off Miami: a 10-12 lb lead on 5 ft of 60 lb mono, and two strobe lights 15-25 ft above the bait. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) C)
 - If it's slow: SE: Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) C)
 - Tip, SE: Let a whacking sword load up before winding. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) B)
 - Tip, KEYS: Watch the rod tips. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) B)

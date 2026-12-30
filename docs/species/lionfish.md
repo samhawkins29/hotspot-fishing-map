@@ -56,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Low artificial reefs. Robot cameras from Perdido Key to Cape San Blas counted about four times more lionfish on reefs under 6.5 ft tall than on taller ones. (2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 - PAN: Small lone reefs on sand, such as sunken chicken cages. State cameras off the Panhandle saw the most lionfish per drop there, but on only 7 drops. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
 - AL: On artificial reefs, try the low ones. In 2017 cameras from the Alabama line to Cape San Blas counted about 4 times more lionfish on low reefs than on tall ones. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- SE: Off Pompano Beach, divers search rocky and coral outcrops as deep as 100 ft. ([Central 2024](https://www.cfpublic.org/environment/2024-09-10/hunt-kill-elusive-invasive-lionfish-floridas-reef) C)
 
 ## How to catch it
 
