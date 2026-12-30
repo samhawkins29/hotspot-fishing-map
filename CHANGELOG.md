@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### 3:40 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
+### 4:05 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
 
 - **What:** the launch or parking fee is corrected on 27 ramps: Pinellas, Clearwater, Dunedin, Collier, Naples, Palm Beach County, Boynton Beach, Cape Coral, Canaveral National Seashore and Homosassa.
   Four ramps get a warning: Cedar Key's Number 4 (closed January 4 to about March 5), Fort De Soto (half the ramps shut at a time), Belleair Causeway (two docks out) and Galvez Landing (the county and FWC disagree on whether it is open).
@@ -22,10 +22,19 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** each corrected fee read twice on the page of the city, county or park, the ramp and Leaving from checks, and the ramp card on a phone and a tablet. [What was read, right and unknown](tools/ramp_fees_2026_12/README.md).
 - **Not tested:** no one stood at a pay station. State parks and private marinas were not checked, and Jacksonville, Tampa, Volusia and Escambia post no price, so FWC's "free" stays there.
 
-### 3:40 PM — Fish files say the right hiding point ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
+### 4:05 PM — Fish files say the right hiding point ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
 
 - **What:** all 105 files in `docs/species` said a month under 0.5 is hidden. The map hides under 0.4 and shows 0.4 to 0.6 as a slow month. The counts of months shown now match the map. Notes only, nothing changes in the app.
 - **Why:** anyone reading a fish file would think fish were hidden that the map shows.
+
+### 3:31 PM — Red snapper scores off Mississippi, Louisiana and Texas ([#228](https://github.com/samhawkins29/hotspot-fishing-map/pull/228))
+
+- **What:** pick red snapper and look off one of these states. The map now shows colors and rings on rigs, wrecks and reefs at the depths where they live. Tap a ring for the score, why, and that state's rules.
+- **What is tested:** the depths, on 12,995 survey sets from 1987 to 2013. Off Louisiana and Texas the best water is about 100 to 300 ft, deeper than off the Panhandle.
+- **What is not:** which rig or reef is best, and which month. Survey nets and long lines stay off rigs and reefs. The card says so, and no score there goes over 71.
+- **Every other fish there still has no score**, and the app says so. Top spots says there is no list there yet, instead of leaving Florida's spots up. If the scores can't load, the card says that too.
+- **Florida:** no score changes.
+- **Why:** Samuel (Dec 29, voice) wants Texas, Louisiana, Mississippi and Alabama to have what Florida has. [Test and limits](tools/west_scores_2026_12/README.md).
 
 ### 12:27 PM — Space Coast and Southeast: what winter water temperature each fish is caught in ([#222](https://github.com/samhawkins29/hotspot-fishing-map/pull/222))
 
