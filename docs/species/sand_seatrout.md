@@ -220,6 +220,7 @@ NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not show
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 0 of 12,206 boats; PAN 0 of 7,491 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SW 0 of about 3,270 boats, against 15 of about 4,020 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

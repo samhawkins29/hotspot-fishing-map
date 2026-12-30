@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: In a South Carolina river, trout called to spawn in 72-86°F water, mostly in deep holes with fallen trees. ([Montie 2015](https://consensus.app/papers/details/w:c7d654f2-1124-42c2-949e-a9fc2ecae838/) A)
 - TX: On a rebuilt oyster reef in Matagorda Bay, about 7 ft deep, tagged trout showed up most in 59 to 77°F water, on the inner side and by the channel. ([TinHan 2018](https://www.tamug.edu/wellsfisherieslab/pdf/publications/TinHan_et_al-2018-Estuaries_and_Coasts.pdf) A)
 - Feb. TX: Hard freezes kill trout. The February 2021 freeze killed about 104,000 in the Lower Laguna Madre, about two in three of all trout lost in Texas. ([Texas Parks and Wildlife](https://tpwd.texas.gov/business/feedback/meetings/2021/0826/agenda/item.phtml?item=17) B)
+- Nov-Apr. PAN: In the bays, better when the Gulf off the beach is 66°F or warmer: on 11% of trips, against 6% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 64.4-82.4 °F, found at 50-91.4 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -53,11 +54,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
 - Tip: Midday trout: potholes and the deeper edges of the grass. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
+- Tip, Nov. BIGBEND: The Dog Head: a 4 ft hump northwest of Steinhatchee. ([Capt. Tommy Thompson](https://www.naturalnorthflorida.com/blog/fish-natural-north-floridas-dog-head-in-taylor-county-gulf-waters/) C)
 - Tip, TX: Fish drop off with the tide and come back with it. ([Capt. Joey Farah](https://www.sportfishingmag.com/travel/texas-a-wide-variety-of-target-fish/) C)
 - Tip, Dec. LA: North wind pulls the water out: go deeper. ([Capt. Nick Rando](https://www.louisianasportsman.com/fishing/inshore-fishing/fish-in-a-barrel-top-cold-water-tactics-for-delacroix-trout-and-redfish/) C)
-- Tip, Jan. TX: Drift muddy streaks in 5 to 6 ft. ([James Plaag](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
 - Tip, Dec-Feb. PAN: Winter trout around Panama City: best in January and February. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- Tip, Mar-Aug. BIGBEND: Reds and trout run all year; spring adds tripletail, tarpon and cobia, and summer is tarpon (his favorite season) plus scallops. He launches from the Econfina River. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) C)
 - **Still missing:** NE Jan-May, Jul-Oct; ECF Mar-Jun, Dec; SE all year; KEYS Nov-Feb; SW Jan-Feb; BIGBEND May-Nov; PAN Jul, Nov-Apr.
 
 ### Spawning
@@ -84,6 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Nov. BIGBEND: The Dog Head, a hump of 4 ft water about 10 miles northwest of Steinhatchee. Drift across it, and start over once you are in 6-8 ft. ([Natural](https://www.naturalnorthflorida.com/blog/fish-natural-north-floridas-dog-head-in-taylor-county-gulf-waters/) C)
 - Dec-Mar. ECF: The lagoon's grass flats in winter and early spring, a New Smyrna captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C)
 - ECF: Falling tide: sharp drops in the channel by a creek mouth, best with oysters. In summer, the deeper water from Turtle Mound north to New Smyrna. ([Capt. Scott Tripp](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C)
 - MIAMI: Biscayne Bay: grass in 3-6 ft, early and late in the day. As it cools, the edges and tops of the deeper flats. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
@@ -153,7 +156,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- Jul-Nov. BIGBEND: The outgoing tide, over rock and grass in 3-6 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Jul-Nov. BIGBEND: The outgoing tide, over rock and grass in 3-6 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) A)
 - Often on an incoming tide, when it feeds in the shallows. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
 - SW: At a Tampa Bay spawning site, tagged trout came to spawn more often near the full moon. ([Lowerre 2013](https://consensus.app/papers/details/w:f43fb33e-1585-4f4e-90ac-24e2f6090f4a/) A)
 - May-Jun. PAN: First and last light in 0-3 ft, then 3-5 ft as it warms up. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-22-28-2026/) C)
@@ -165,7 +168,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - Apr-Jun. SE: Mid April to early June: big topwater plugs in 1 1/2 to 3 ft, over grass with sandy potholes. ([Capt. Ed Zyak](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-for-big-seatrout/398289) C)
-- Feb-Apr. BIGBEND: February to April, in 2-6 ft. Pop the cork, then wait 3 to 5 seconds before the next pop. ([Capt. Don Chancey](https://www.sportfishingmag.com/?p=45285) C; [Sport Fishing](https://www.sportfishingmag.com/?p=45285) C)
+- Feb-Apr. BIGBEND: February to April, in 2-6 ft. Pop the cork, then wait 3 to 5 seconds before the next pop. ([Capt. Don Chancey](https://www.sportfishingmag.com/?p=45285) B; [Sport Fishing](https://www.sportfishingmag.com/?p=45285) C)
 - ECF: First light, sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
 - Oct-Nov. SW: Deeper channels, to 10 ft, held fish near the top of the slot. Reel a hooked one slowly: others follow it. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Right after first light, in inches of water along the shoreline. Stay quiet and cast far. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
@@ -347,6 +350,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Trout are caught all year around Destin, a little less from January to April. Why: tools/destin_science_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

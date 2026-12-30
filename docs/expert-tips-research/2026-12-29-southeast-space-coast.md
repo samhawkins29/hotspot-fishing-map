@@ -39,6 +39,8 @@ Broward to Martin (22,391) and Monroe (17,455). For 16 of 25 fish Miami's months
 
 Miami captain tips are marked for both areas. Card lines for Miami show only on that water (`MIAMI` in [FISH-GUIDE.md](../FISH-GUIDE.md)).
 
+**Round two, later the same day, filled part of this list:** [tools/east_coast_2026_12](../../tools/east_coast_2026_12/README.md).
+
 ## Still missing
 
 - **Sheepshead**, both areas: no local captain found with a place, month and bait. Only general statewide advice.

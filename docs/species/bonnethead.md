@@ -64,9 +64,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Crab or shrimp pieces. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+- Tip, May. SW: May bonnetheads and blacktips: fresh cut bait. ([Capt. Dylan Hubbard](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 
 ### How to fish it
 
+- May. SW: Fresh cut bait at beaches, passes, flats and the deeper channels. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
 
 ### Best light, tide and moon
@@ -210,6 +212,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.3, Feb 0.3, Mar 0.5, Dec 0.3; SW Jan 0.7, Feb 0.7, Nov 0.9, Dec 0.85. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

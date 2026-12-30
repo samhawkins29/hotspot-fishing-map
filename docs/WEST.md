@@ -11,6 +11,7 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 | Depths, depth lines, charted dangers on the tap card, shaded relief | Gas, ice and stores on the drive to the ramp |
 | Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Fishing piers: the list is Florida only, and says so |
 | 21 passes, 274 ramps and 137 marinas to leave from, Alabama's too ([LEAVING](LEAVING.md)) | |
+| Grass, oysters, marsh, docks and drop-offs in the bays ([GULF-BAYS](GULF-BAYS.md)) | Scores for bay fish |
 | Marine forecast areas, storm outlook, buoys, tide stations | Roads and towns on land, except what NOAA's chart shows |
 | Offline: saved once you have looked there, or when a downloaded area reaches it | Red tide: our source is Florida's own, so it stops at Florida |
 

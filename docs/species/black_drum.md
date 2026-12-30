@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - It feeds on the bottom by oyster beds, docks and bridge pilings, and spawns near shore in winter and early spring. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - PAN: They like river-fed bays. Survey nets along the shore had black drum in 8% of hauls around Apalachicola, but in only 2% in the bays from Pensacola to Panama City. Nets skip bridges and jetties. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - TX, LA: Black drum are the stay-at-home fish of Sabine Lake. Tagged reds left in fall, but the drum mostly stayed inside. ([Movement](https://consensus.app/papers/details/w:a368c51c-3289-4da1-973f-f252ad3f66e3/) A)
+- ECF: They crush clams and mussels: every stomach checked near Merritt Island held shell. ([Snelson 1979](https://ntrs.nasa.gov/api/citations/19800020438/downloads/19800020438.pdf) A)
 - Oyster beds, docks and bridge pilings. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - The app: Not tied to bottom structure in this map. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 
@@ -76,6 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain drops just inside the ledge of the river channel they travel. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
 - Jan. PAN: In the surf: deep pockets between the first and second bars, at midday once the sun has warmed the water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
 - Jun-Jul. PAN: Bay bridges and deeper docks in 6-12 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
+- SE: Stuart: the Roosevelt Bridge. ([Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C)
 
 ## How to catch it
 
@@ -91,9 +93,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Bait: Halved or quartered blue crab, Shrimp with the tail clipped, Clams, oysters. Lures: Gulp shrimp on a 1/8-1/4 oz jig. ([Florida Sportsman](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
+- Tip, Jun-Aug. BIGBEND: Cedar Key black drum: dead shrimp, along bars and shorelines. ([Capt. Tommy Thompson](https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/) C)
+- Tip, Dec. SW: Late December black drum along the Gulf beaches. ([Capt. David White](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
 
 ### How to fish it
 
+- Dec. SW: Cast live shrimp along the Gulf beaches at Anna Maria. ([The 2025](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
+- Jun-Aug. BIGBEND: Big ones cruise the bars and shorelines at Cedar Key. They often take a dead shrimp over a live one. ([Natural](https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/) C)
 - Jan-Apr. ECF: Beach schools: put a heavy yellow bucktail in front of them. For bait: blue crab, clams or sand fleas. ([Capt. Jamie Glasner](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
 - SW: Tampa Bay bridges: the down-current side of the pilings, with half a live blue crab or a dark 3-4 in shad tail. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-black-drum/470821) C)
 - May. NE: Half a large blue crab on a 6/0 to 8/0 circle hook, with 12 oz of lead or more if the current needs it. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) A)
@@ -101,6 +107,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct. SW: A third of a blue crab, or a large shrimp on a 1/2 oz jig. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Dec-Jan. PAN: Oysters or sand fleas at bridges and jetties in early winter. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Mar-Apr. PAN: From the beach: half a crab. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
+- Dec-Feb. ECF: Ponce Inlet jetties and bridges: half a blue crab, a shrimp or sand fleas on the bottom. ([The](https://sports.yahoo.com/winter-bring-tough-days-anglers-101054239.html) C; [The](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C; [The](https://sports.yahoo.com/fishing-report-shrimp-small-size-100436245.html) C)
+- Jan. SE: A jig tipped with shrimp at Martin County docks and bridges. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
 - Soak bait on the bottom in channels, docks, jetties and oyster bars. Circle hooks; reel down before lifting. Skip the popping cork: drum feed low. ([Florida Sportsman](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 
 ### Best light, tide and moon
@@ -257,6 +265,8 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.59 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

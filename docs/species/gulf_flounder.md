@@ -23,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - NE: Off South Carolina it spawns on reefs where the bottom water is 54-59°F. ([Tucker 2011](https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/) A)
+- Nov-Apr. PAN: In the bays, rare when the Gulf off the beach is below 66°F: only 9 of 2,148 trips had one. Above 70°F, anglers had one on 2% of trips. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
@@ -39,6 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan-Mar. NE: Off South Carolina, divers found ready-to-spawn fish on artificial reefs in 59-95 ft, January to March. ([Tucker 2011](https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/) A)
 - Sep-Oct. PAN: September and October are best on the grass from Pensacola to Panama City: 32% of survey trawls had a Gulf flounder over 8 in (not counting the tail), against 21% in the other months. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Tip, Nov-Dec. PAN: Early winter flounder: reefs and wrecks in 65-70 ft. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) B)
+- Tip, Nov. SW: November flounder: sandy seams beside structure. ([Capt. Dylan Hubbard](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-11-8-25/) C)
 - Tip, Dec-Feb. PAN: Winter flounder on near reefs: late December through January. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) B)
 - Tip, Oct-Nov. ECF: Fall mullet run means lots of bait options. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - **Still missing:** NE Apr-Dec; ECF Jun-Sep, Dec-Mar; SE all year; SW all year; BIGBEND Jan-Mar, Jun-Aug; PAN Mar-Aug.
@@ -62,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Nov. SW: Sandy seams right beside structure. Hop a bucktail or a 3-4 in grub tight to the bottom, with long pauses. ([Hubbard's 2025](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-11-8-25/) C)
 - Reefs and hard bottom offshore (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 - Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - PAN: Grown Gulf flounder want hard, sandy bottom in salty water. Grass matters for young ones, not for grown ones (studies around the Gulf of Mexico). ([FWC](https://myfwc.com/media/23105/flounder-assessment.pdf) A)
@@ -81,12 +84,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Sep. SW: In the passes, drag a 3/8 oz jig with a curly tail slowly along the bottom. ([Florida Sportsman](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Oct-Nov. ECF: Finger mullet on nearshore wrecks in 55-60 ft. Let it run, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B; [Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Feb. PAN: Drag a 2-3 oz jig slowly with a strip of bonito. At the thump, reel tight and lift until you feel weight, then set. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/) C)
 - Dec. PAN: Small live herring, 1-2 oz Carolina rig, and a Kahle or J-hook. A Destin captain hooks more flounder on those than on circles. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - If it's slow: PAN: Give a reef 5 to 15 minutes, then try the next one. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Nov. PAN: Flounder jigs, Pensacola to Panama City: 20 to 70 ft, pop it twice. ([Dr. Dylan Kiene](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C)
+- Tip, Sep. SW: September flounder in the passes: drag a 3/8 oz jig slowly. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Tip, Feb. PAN: Winter flounder jigging: drag it slow, tip with bonita strip, lift before you set. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-6-12-2026/) C)
 - Saltier, clearer water than southern flounder: jetties, nearshore reefs and inlets. ([Florida Sportsman](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 
@@ -251,6 +256,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.51 to 0.62 (0.5 = coin flip); the best-scored fifth of a bay caught 1.4 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Around Destin the flounder is nearly always a Gulf flounder: good all year, best September to November. Why: tools/destin_science_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

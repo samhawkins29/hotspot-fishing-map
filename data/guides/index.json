@@ -93,6 +93,14 @@
    "group": "how"
   },
   {
+   "id": "fish-families",
+   "group": "fish",
+   "title": "What each fish family shares",
+   "icon": "🧬",
+   "kind": "fish",
+   "summary": "Which fish keep an address and which follow the water, family by family, from tagging and stomach studies"
+  },
+  {
    "id": "grouper",
    "title": "Grouper: every kind, where and how",
    "icon": "🪨",
