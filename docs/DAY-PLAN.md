@@ -40,6 +40,19 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 - **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
 
+## Every fish
+
+Samuel (Dec 30, 2026): "We need to add all the fish to the planner. I can't do swords out of Destin."
+
+- **Add any fish** (step 1) lists all the fish in the app, whatever the kind of trip, with **Find a fish** on top. Swordfish was only under Offshore trolling, and a fish of another kind couldn't be found at all.
+- Fish that can be planned come first: this kind of trip, then **Other kinds of fish**. The rest are under **Can't be planned from here on this day**, and picking one says why: hardly ever caught there, not around that month (with its best months),
+  too far for the run or the boat's range (with the miles), no water that scores right now, or a protected or bait fish with no spots (`noPlan()` in `js/tripprep.js`). You can still take its gear and rules and pick your own spot.
+- **Long runs.** The usual search stops at 70 nm for offshore fish and 55 nm for bottom fish. That left out fish people do run for: swordfish from Marco Island to Clearwater (103 to 167 nm), golden tilefish off Mayport (89 nm). When a fish is caught in the
+  area that month and nothing inside the usual run scores, the planner looks out to `LONG_RUN`, 170 nm (our choice), on the port's own coast and only at water scoring 55 or more. Poorer water that far out is not planned, and the page says so. The chip and the stop say how far, and to check the boat's range. Other tools keep the usual run, and these fish are never picked for you.
+- A fifth fish still pushes out the first one, and now says so.
+- Off Alabama to Texas every fish is listed too, but the spots are yours to pick.
+- Check: `node dev/every-fish-check.mjs`.
+
 ## As the day gets closer
 
 Samuel (Dec 29, 2026, voice): "if they plan it 4 days in advance, the weather changes ... as the day creeps closer, it should change dynamically to be better and better and more targeted to that day."

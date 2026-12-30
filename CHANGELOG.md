@@ -22,6 +22,25 @@ Move each one into its date below, with the merge time, when it merges.
   once you look there, so opening in Florida costs 0.15 MB more. New check: `dev/land-check.mjs`.
 - **Also:** the red snapper rings off Mississippi to Texas (#228) now have their place in the drawing order, so your boat and the route are never under them.
 
+### 6:15 PM — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#231](https://github.com/samhawkins29/hotspot-fishing-map/pull/231))
+
+- **What:** 22 new lines on 17 fish cards. Examples: a trap in a sand hole for Tampa Bay pinfish, a chicken rig in 50-70 ft for lane snapper off Stuart, live crabs at the Jensen and Stuart causeways for tarpon. Each names its source.
+  One line, on big seatrout, also shows in the Keys, Southwest and Big Bend, with the captain's name and port. No score, season or depth changes.
+- **Why:** part of giving every area the same information as Jacksonville. These fish only showed general advice there.
+- **Still missing:** how to catch barracuda in the Southeast north of Miami. No good source was found, so the card says nothing local.
+- **Tested:** every page read twice, then all 22 lines checked against their pages by a separate reader, who found 9 to fix. Fish guide, shared tips and fish file checks, and the cards on a phone and a tablet.
+- **Not tested:** none of it on the water. Several sources are old (2007 to 2016). [Sources, limits and gaps](tools/last_howto_2026_12/README.md).
+
+### 5:59 PM — Every fish in Plan my trip ([#230](https://github.com/samhawkins29/hotspot-fishing-map/pull/230))
+
+- **What:** **Add any fish** in Plan my trip now lists every fish in the app, whatever the kind of trip, with a **Find a fish** box. A fish that can't be planned from your port on your day says why: hardly ever caught there, not around that month, too far, or no water that scores.
+- **Long runs:** the planner used to stop at 70 nm for offshore fish and 55 nm for bottom fish. It now finds swordfish from Marco Island to Clearwater, and golden tilefish, blueline tilefish and snowy grouper off Mayport. It says how many miles, and to check your boat's range.
+- **Swordfish out of Destin:** about 56 nm out in about 970 ft, one search away.
+- **Very long runs are only planned to good water** (55 or more) on the same coast. A day that ends after midnight now says so, and the float plan gets the right date.
+- **A fifth fish** now says which one came off your trip.
+- **No score, season or limit changes.** The fish picked for you are chosen the same way.
+- **Why:** Samuel (Dec 30): "We need to add all the fish to the planner. I can't do swords out of Destin."
+
 ### 4:05 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
 
 - **What:** Plan > Fishing piers has 38 piers, jetties and fishing bridges in Alabama, Mississippi, Louisiana and Texas. Each says if a page we read calls it open, the price when we found one, that state's license, and for Alabama and

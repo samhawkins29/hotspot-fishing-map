@@ -79,6 +79,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - Nov-Feb. PAN: Near the bottom, day or night: shrimp, small strips of cut bait, or a grub on a jighead. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C; [Hot Spots Charters](https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/) C; [Hot Spots Charters](https://hotspotscharters.com/2015/12/03/hot-spots-report-pensacola-fishing-charters-december-2015/) C)
+- Jan. SW: Tampa Bay in 10-20 ft: two curly tail jigs in tandem for "silver trout", which is this fish or its smaller cousin, the silver seatrout. ([West 2023](https://www.captainraymarkham.com/about1-c1yfe) C)
+- Dec. BIGBEND: Off Steinhatchee: drift the humps by Little Bank and 9 Mile Bank in 4-9 ft, with a jig and soft bait or live shrimp close to the bottom. ([Sea 2014](https://seahag.com/november-2014-fishing-report-forecast/) C)
 
 ### Best light, tide and moon
 

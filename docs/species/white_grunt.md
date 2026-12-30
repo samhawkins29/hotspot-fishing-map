@@ -73,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jan. SW: Live shrimp on the bottom along ledges and reefs in 20-45 ft off Anna Maria. ([The 2023](https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/) C)
 - Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Jun. BIGBEND: Off Homosassa: pinch the tail off a live shrimp, thread it on a 1/8 oz jighead, and fish the shallow rocks while the tide moves. ([Florida Sportsman](https://www.floridasportsman.com/editorial/big-bend-weekend-fishing-forecast/402038) C)
 
 ### Best light, tide and moon
 

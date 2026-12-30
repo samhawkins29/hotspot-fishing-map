@@ -407,6 +407,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/rig_sets_2026_12/`: the Dec 23 rigs
 - `tools/science_2026_12/`: the Dec 18 science round
 - `tools/area_match_2026_12/`: every area next to Jacksonville: gaps, hidden months
+- `tools/last_howto_2026_12/`: local how-to lines for the last fish without any in the Southeast, Southwest and Big Bend, and the gaps left
 - `tools/northeast_2026_12/`: Northeast Florida: 19 month values, captain tips, card lines and winter water temperatures
 - `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines, water temperature on real trips (`water_temp.py`), and the second round (`gaps.py`)
 - `tools/tackle_2026_12/`: the first tackle file
