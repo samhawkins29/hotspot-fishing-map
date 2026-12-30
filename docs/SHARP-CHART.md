@@ -43,7 +43,7 @@ Check: `node dev/chart-backup-check.mjs`.
 - **Tap** anything: "On the chart here" says in plain words what it is, its least depth, and which zones you are inside.
 - **Over a satellite photo** ("Chart on top") only its lines, marks and words show.
 
-**Air Force and Coast Guard zones around Destin** (`ZONE_RULES` in `js/chart-explain.js`) say in plain words when a boat may enter, read in 33 CFR 334.700 to 334.746 on Dec 29, 2026. Read them again when a rule changes.
+**Military and Coast Guard zones around Destin and Key West** (`ZONE_RULES` in `js/chart-explain.js`) say in plain words when a boat may enter, read in 33 CFR 334.700 to 334.746 on Dec 29, 2026, and 334.610 and 165.764 on Dec 30, 2026. Read them again when a rule changes.
 
 ## Depths are rounded the safe way
 
