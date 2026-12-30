@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### (time) — Ramp fees and closures outside the Keys checked against the people who run the ramps (#NEW)
+### 12:30 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps (#NEW)
 
 - **What:** the launch or parking fee is corrected on 27 ramps: Pinellas, Clearwater, Dunedin, Collier, Naples, Palm Beach County, Boynton Beach, Cape Coral, Canaveral National Seashore and Homosassa.
   Four ramps get a warning: Cedar Key's Number 4 (closed January 4 to about March 5), Fort De Soto (half the ramps shut at a time), Belleair Causeway (two docks out) and Galvez Landing (the county and FWC disagree on whether it is open).
@@ -22,7 +22,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** each corrected fee read twice on the page of the city, county or park, the ramp and Leaving from checks, and the ramp card on a phone and a tablet. [What was read, right and unknown](tools/ramp_fees_2026_12/README.md).
 - **Not tested:** no one stood at a pay station. State parks and private marinas were not checked, and Jacksonville, Tampa, Volusia and Escambia post no price, so FWC's "free" stays there.
 
-### 2:00 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
+### 11:24 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
 
 - **What:** 85 more closed outlines from Pensacola to Miami, drawn in red with "no entry" or "no motors", and no hot spots inside while they are closed. Winter manatee zones at power plants and springs, bird islands,
   MacDill, Mayport, the Pensacola, Jacksonville and Panama City Navy bases, Patrick, Port Canaveral, Port Manatee and others. A tap says why and when.
