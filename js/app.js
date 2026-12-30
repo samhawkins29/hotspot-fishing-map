@@ -13,6 +13,7 @@ import { fishRulesReady, closedNow, keepAt, rulesStale, askWho, rulesFold, discl
 import { setLanding, STATES, regionFor } from './staterules.js';
 import { initRulesSheet } from './rules-sheet.js';
 import { loadNoAnchor, noAnchorNote } from './no-anchor.js';
+import { motorZoneNote, motorZoneNoteAt, showMotorZones } from './motor-zones.js';
 import { initA11y } from './a11y.js';
 import { closureFor, cardDate, keepOnDate, isoDate, opensAfter } from './closed-seasons.js';
 import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
@@ -778,6 +779,8 @@ function showGulfPlaces(e, asked = map.getBounds().getWest() <= GULF_WEST) {
 }
 async function loadData() {
   map.on('moveend', showGulfPlaces);
+  map.on('moveend', () => showMotorZones(map));
+  showMotorZones(map);
   showGulfPlaces();
   const info = [];
   const jobs = [
@@ -2274,6 +2277,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   if (p0) html += structureWarn(p0);
   const keepOff = p0?.regulation_note ? '' : noAnchorNote(at.lon, at.lat); // a listed reef there carries its own line
   if (keepOff) html += `<p class="warn">${esc(keepOff)}</p>`;
+  html += '<div class="sc-motor"></div>'; // may the motor run here (Florida Bay and the Keys), filled in below
+  const motorLine = (t) => (t ? `<p class="warn motor-zone">${esc(t)}</p>` : '');
   if (p0?.state) html += `<p class="small gulf-new">New water for this app: which fish hold here, and when, is not tested yet.</p>${gulfRulesHTML({ region: null, lon: at.lon, lat: at.lat })}`;
   html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
   html += '<div class="sc-bay"></div>'; // what is on the bottom of this bay (js/baybottom.js), filled in after the card shows
@@ -2314,6 +2319,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
   });
   togglePanel('info-sheet', true);
+  const motorSlot = $('#info-body .sc-motor');
+  motorSlot.innerHTML = motorLine(motorZoneNote(at.lon, at.lat)); // at once when the file is here, else as soon as it is
+  if (!motorSlot.innerHTML) motorZoneNoteAt(at.lon, at.lat).then((t) => { motorSlot.innerHTML = motorLine(t); });
   const chartHTML = await charted;
   if (tap !== infoTap) return;
   if (chartHTML) $('#info-body .sc-buoy')?.insertAdjacentHTML('afterend', chartHTML);

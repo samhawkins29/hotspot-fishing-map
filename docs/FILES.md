@@ -49,6 +49,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/relief.js`: shaded relief
 - `js/cobia-run.js`: cobia beach run band
 - `js/closed-areas.js`: closed areas, drawn and scored zero
+- `js/motor-zones.js`: Florida Bay and the Keys: where the gas motor stays off or only idles, and closed keys: tint, outline, card and day plan line
 - `js/no-anchor.js`: banks off Alabama to Texas where you may not anchor: outline and card line
 
 ### Scores and fish
@@ -219,6 +220,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/structure_types.json`: names for the structure types
 - `data/hardbottom.json`: mapped reef and hard bottom
 - `data/reef_zones.json`: fish havens
+- `data/motor-zones.json`: Florida Bay and the Keys: pole-only, no-motor, idle-speed water and closed keys, with the rule for each; built by `tools/keys_2026_12/motor_zones.py`
 - `data/no-anchor.json`: banks off Alabama to Texas where a fishing boat may not anchor (Flower Garden Banks sanctuary, Gulf coral areas); copied from `tools/gulf_places_2026_12/areas.json`
 - `data/gulf-places.json`: built, reefs, wrecks, rigs and natural bottom off Alabama, Mississippi, Louisiana and Texas (not scored)
 - `data/old-grounds.json`: built, the 1963 fishing grounds
@@ -419,6 +421,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 ## Test pages and samples: `dev/`
 
+- `dev/motor-zones-check.mjs`, `dev/motor-zones-places.json`: known places in Florida Bay and the Keys and what the app must say about the motor there
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
 - `dev/d1-stand-in.mjs`: for the checks: plays the trip report database
 - `dev/map-button.mjs`: for the checks: opens Maps, Layers or Views on any screen size
