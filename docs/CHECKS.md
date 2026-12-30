@@ -165,6 +165,7 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | `dev/chart-backup-check.mjs` | The other chart stands in when NOAA's server hangs, is gone, or a place is only saved on the other one. **Browser.** Run it alone: it goes by seconds, and fails on a busy machine. |
 | `dev/sharp-chart-check.mjs` | Sharp chart: safety rules of the drawing, switches, tap, offline. **Browser.** |
 | `dev/sharp-pieces-check.mjs` | Sharp chart files read piece by piece, on good and bad signal. No browser. |
+| `dev/chart-gzip-check.mjs` | Sharp chart pieces and whole files from a server that compresses like GitHub, with the browser's own store on. After a change to `js/chart-tilefiles.js` or how `sw.js` handles chart files. |
 | `tools/chart/check_chart.py raw data/chart` | Sharp chart against NOAA's data (if `tools/chart/` changed; the weekly chart job runs it too). |
 | `tools/chart/check_last.py data/chart --last LAST_CHART` | The new sharp chart against the last good one: nothing much missing, no jump in depths (the weekly job runs it). |
 | `tools/chart/whole.py data/chart` | Every chart file arrived undamaged (the weekly job and the deploy run it). |
