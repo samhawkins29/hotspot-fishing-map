@@ -55,6 +55,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Tall wrecks, towers, bridges and high ledges. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
+- KEYS: Young ones in Florida Bay hold mid-channel over grass in 10-13 ft, most of all at night, tags on 3 fish showed. ([Bulletin](https://par.nsf.gov/servlets/purl/10474759) A)
 
 ## How to catch it
 

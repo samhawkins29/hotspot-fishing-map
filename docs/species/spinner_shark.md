@@ -29,6 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug. PAN: Young spinners are in the bays and passes from Panama City to Apalachicola mostly in July and August: about 20% of survey net sets, against 5% in April. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Sep-Nov. AL, MS: Fall is best off Alabama and Mississippi, when survey catches of spinners peaked. ([Drymon 2010](https://www.bioone.org/journals/marine-and-coastal-fisheries/volume-2010/issue-2010/C09-061.1/) A)
 - Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Feb-Apr. KEYS: February to April sharks: channels 5 to 25 ft deep between flats and islands. ([Capt. Nate Wheeler](https://sportfishingmag.com/?p=61657) C)
 - **Still missing:** NE all year; ECF Oct-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Sep-Jun.
 
 ### Spawning

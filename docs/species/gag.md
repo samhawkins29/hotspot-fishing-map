@@ -21,8 +21,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Sep. BIGBEND: Early fall gags as shallow as 8 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Tip, May. ECF: May: amberjack on the same 160-200 ft spots as grouper. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
 - Tip, May. ECF: May gag: 160-200 ft, dead sardines. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-dolphin-tuna-cobia-090737479.html) C)
-- Tip, Sep. PAN: September gags off Pensacola: 250-290 ft on butterflied Boston mackerel. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Tip, May. SE: Gags on wrecks in 75 to 120 ft, blacks there and deeper. ([Capt. Skip Dana](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
+- Tip, Sep. PAN: September gags off Pensacola: 250-290 ft on butterflied Boston mackerel. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
 ### Water temperature
@@ -242,7 +242,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | SE | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 |
-| KEYS | 0.6 | 0.6 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 |
+| KEYS | 0.6 | 0.6 | 0.5 | 0.5 | 0.4 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 |
 | SW | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.8 | 0.8 |
 | BIGBEND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
@@ -283,6 +283,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SW season: Apr 0.8 -> 0.65, May 0.8 -> 0.6, Jun 0.8 -> 0.6, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Sep 0.8 -> 0.6, Oct 0.8 -> 0.7. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
 - 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE May 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Oct 0.35 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
+- 2026-12-29 [#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218) **(PR open, not live yet)**: Keys: May 0.35 to 0.4, so it shows faintly. Why: caught in dock interviews in both decades, on few trips (tools/keys_2026_12).
 
 ## Where the data lives
 

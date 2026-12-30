@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 327 (every Florida city has at least four) |
-| Sources | 494, each with a link (145 YouTube videos) |
-| Tips | 1895 (818 pass the zero-trust grade) |
+| Experts | 388 (every Florida city has at least four) |
+| Sources | 557, each with a link (145 YouTube videos) |
+| Tips | 2069 (873 pass the zero-trust grade) |
 
 Main groups:
 
@@ -67,6 +67,8 @@ On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips 
 ([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
 On Dec 29 `tools/gulf_states_2026_12/` added Alabama, Mississippi, Louisiana and Texas: 168 tips (52 pass) from 69 captains and anglers, hidden until the map covers their water
 ([notes](expert-tips-research/2026-12-29-gulf-states.md)).
+On Dec 29 `tools/keys_2026_12/` added the Keys, Florida Bay and Biscayne Bay: 174 tips (53 pass) from 67 captains and guides, 147 card lines and 23 slow-bite lines
+([method, limits, gaps](../tools/keys_2026_12/README.md)).
 A second round for the Southwest and Big Bend the same day: 66 tips, 30 usable, and what has no good source
 ([notes](expert-tips-research/2026-12-29-southwest-big-bend-gaps.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).

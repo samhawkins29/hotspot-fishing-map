@@ -43,6 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. AL: On Alabama's artificial reefs, divers counted more vermilion in fall, and more in 85-135 ft than closer in. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
 - Apr-Sep. AL, MS: They spawn from April through September in the north-central Gulf. ([Moncrief 2018](https://consensus.app/papers/details/w:3ba08fe6-f7a0-4004-bb9c-21c593191258/) A)
 - Tip, Jun-Aug. BIGBEND: Middle Grounds in summer: mangroves, yellowtail, vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
+- Tip, Jan-Apr. KEYS: Winter porgies, margate and vermilion: 200 to 300 ft off the wreck. ([Capt. Brice Barr](https://www.saltwatersportsman.com/story/travel/florida-keys-wreck-fishing-tactics/) C)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW May, Sep-Jan; BIGBEND Sep-May.
 

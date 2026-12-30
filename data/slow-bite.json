@@ -33,7 +33,9 @@
     "cobia": [
       {"regions": ["NE", "ECF", "SE"], "moveMin": 30, "text": "Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower.", "src": ["sws_fl_cobia"]},
       {"regions": ["BIGBEND"], "moveMin": 15, "text": "A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down.", "src": ["fs_cobia_tactics"]},
-      {"regions": ["PAN"], "text": "Won't take the eel? Show it a live pinfish or mullet.", "src": ["pan_gf_cobia"]}
+      {"regions": ["PAN"], "text": "Won't take the eel? Show it a live pinfish or mullet.", "src": ["pan_gf_cobia"]},
+      {"regions": ["KEYS"], "text": "Lulls are normal with cobia. Stay through at least one full tide change before you leave a Gulf wreck.", "src": ["keys_sws_cudjoe"]},
+      {"regions": ["KEYS"], "text": "Fussy fish? Drop a light rig with cut bait.", "src": ["keys_sws_cobia"]}
     ],
     "king_mackerel": [
       {"regions": ["BIGBEND"], "text": "No bites at anchor? Troll two plugs at 6-7 mph, one shallow and one deep, until you find them.", "src": ["swbb_crystal_river"]},
@@ -59,7 +61,9 @@
       {"regions": ["SE"], "text": "Watch which bait they pick. If they swim past goggle-eyes to eat herring or sardines, change the rest.", "src": ["tip:art_sapp_pod_sail_change_to_what_they_eat"]},
       {"regions": ["SE", "KEYS"], "text": "Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits.", "src": ["sf_winter_sails"]},
       {"regions": ["SE", "KEYS"], "text": "Add a bait set deeper.", "src": ["sws_sailfish_depths"]},
-      {"regions": ["SE"], "text": "One drift and no bites? Move. If you got bites, run back and do the same drift again.", "src": ["fsftv_sail"]}
+      {"regions": ["SE"], "text": "One drift and no bites? Move. If you got bites, run back and do the same drift again.", "src": ["fsftv_sail"]},
+      {"regions": ["KEYS"], "text": "Edge slow? Slip in to the shallow ballyhoo reefs, sit quietly and let the sails come to you (Capt. Jen Copeland).", "src": ["keys_mm_copeland"]},
+      {"regions": ["KEYS"], "text": "Sails looking but not eating in clear water: drop the leader from 30 lb to 20, then 15 (Capt. Paul Ross).", "src": ["keys_sws_shallow_sails"]}
     ],
     "dolphinfish": [
       {"text": "If a weed patch has no small bait under it, move on to the next one.", "src": ["fs_spring_dolphin"]},
@@ -69,7 +73,8 @@
     ],
     "mutton_snapper": [
       {"regions": ["SE", "KEYS"], "text": "Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once.", "src": ["fsftv_mutton"]},
-      {"regions": ["KEYS"], "text": "Change depth, not just the spot. If 225 ft is empty, try 165.", "src": ["fsftv_mutton2"]}
+      {"regions": ["KEYS"], "text": "Change depth, not just the spot. If 225 ft is empty, try 165.", "src": ["fsftv_mutton2"]},
+      {"regions": ["KEYS"], "text": "Tough bites on a wreck? Add a small swivel and 10 more feet of 50 lb fluorocarbon to your already long bottom leader.", "src": ["keys_sws_wreck_smith"]}
     ],
     "blackfin_tuna": [
       {"regions": ["SE"], "text": "Gone from the edge at midday? A captain drops a jig to the bottom in 400-600 ft.", "src": ["tip:mike_genoun_yt_jig_blackfin_midday_deep"]},
@@ -78,15 +83,19 @@
     "common_snook": [
       {"regions": ["SE"], "text": "Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide.", "src": ["fsftv_snook"]},
       {"regions": ["SE"], "text": "On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand.", "src": ["fsftv_shore"]},
-      {"regions": ["ECF"], "text": "No current, no snook. Go to a creek mouth or culvert where water is running out.", "src": ["atl_gf_snook"]}
+      {"regions": ["ECF"], "text": "No current, no snook. Go to a creek mouth or culvert where water is running out.", "src": ["atl_gf_snook"]},
+      {"regions": ["KEYS"], "text": "Cold front in Florida Bay? Leave the shallows for the deepest water you can find, such as a moat, and fish low and slow.", "src": ["keys_kw_bellinger_backcountry"]},
+      {"regions": ["KEYS"], "text": "Not on the mangroves? If the tide has dropped, move to the channels and run-outs.", "src": ["keys_gf_everglades_snook"]}
     ],
     "greater_amberjack": [
       {"regions": ["SE"], "text": "If they are there they bite right away. No bite after two or three drifts over a wreck? Go to the next one.", "src": ["fifr_amberjack"]},
-      {"regions": ["PAN"], "text": "Fish marked but not eating? Bring the bait up well above them.", "src": ["pan_gdo_sep4"]}
+      {"regions": ["PAN"], "text": "Fish marked but not eating? Bring the bait up well above them.", "src": ["pan_gdo_sep4"]},
+      {"regions": ["KEYS"], "text": "Jacks not biting? Change from 50-60 lb mono to 50 lb fluorocarbon. They also liked the bigger baits, grunts and blue runners.", "src": ["keys_fs_sure_thing"]}
     ],
     "gray_snapper": [
       {"regions": ["KEYS"], "moveMin": 30, "text": "Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef.", "src": ["fsftv_mangrove"]},
-      {"regions": ["PAN"], "text": "They see the line. Go to 20 lb fluorocarbon and a 1/0 hook.", "src": ["pan_fs_mangrove"]}
+      {"regions": ["PAN"], "text": "They see the line. Go to 20 lb fluorocarbon and a 1/0 hook.", "src": ["pan_fs_mangrove"]},
+      {"regions": ["KEYS"], "text": "At the bridges, go to a lighter jig as the current eases. When it starts again, try the other side of the pilings.", "src": ["keys_fs_bridge_snapper"]}
     ],
     "sheepshead": [
       {"regions": ["BIGBEND"], "text": "Offshore, change the depth your bait hangs at until you find them.", "src": ["gap2_gofc"]},
@@ -95,7 +104,8 @@
     "tripletail": [
       {"regions": ["SW"], "text": "Buoys near the beach get fished hard. Try the ones farther out.", "src": ["tip:justin_napior_swbb_tripletail_beach_buoys_idle"]},
       {"regions": ["ECF"], "text": "It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat.", "src": ["fifr_tripletail"]},
-      {"regions": ["AL"], "text": "Won't commit? Slide the cork so the bait swims a little deeper.", "src": ["gulf_gdo_aug7"]}
+      {"regions": ["AL"], "text": "Won't commit? Slide the cork so the bait swims a little deeper.", "src": ["gulf_gdo_aug7"]},
+      {"regions": ["KEYS"], "text": "Keep running the buoys. It takes a lot of them to find a few fish. Change areas if they are empty.", "src": ["keys_sws_tripletail"]}
     ],
     "tarpon": [
       {"regions": ["KEYS"], "text": "Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly.", "src": ["fifr_tarpon"]},
@@ -106,18 +116,22 @@
       {"regions": ["ECF"], "text": "Leave the flat for a sharp drop by a creek mouth, best with oysters, on the falling tide.", "src": ["atl_fs_bigtrout"]},
       {"regions": ["PAN"], "text": "Clear, shallow water and spooky fish? Go to 12 lb leader and a 2 in shrimp lure.", "src": ["pan_gdo_may1"]},
       {"regions": ["AL"], "text": "Good spot slowed down? Rest it 15 minutes or more, then go back.", "src": ["gulf_gdo_dec4"]},
-      {"regions": ["TX"], "text": "No fish on this reef? Hop to the next shell with mullet on it.", "src": ["gulf_tsf_five"]}
+      {"regions": ["TX"], "text": "No fish on this reef? Hop to the next shell with mullet on it.", "src": ["gulf_tsf_five"]},
+      {"regions": ["KEYS"], "text": "Cold front in Florida Bay? Leave the shallows for the deepest water you can find, such as a moat, and fish low and slow.", "src": ["keys_kw_bellinger_backcountry"]},
+      {"regions": ["KEYS"], "text": "Near Flamingo, move to a deeper flat where the tide is at an earlier stage. Trout bites came back there.", "src": ["keys_bps_snake_bight"]}
     ],
     "florida_pompano": [
       {"regions": ["SW"], "text": "Keep moving. One spot can be quiet for hours, then a school comes through.", "src": ["gap2_hub_may"]},
       {"regions": ["NE"], "text": "Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out.", "src": ["josfc_surf"]},
-      {"regions": ["PAN"], "moveMin": 30, "text": "Still water: move after 20 to 30 minutes. Current through a cut: stay an hour.", "src": ["pan_gdo_aug7"]}
+      {"regions": ["PAN"], "moveMin": 30, "text": "Still water: move after 20 to 30 minutes. Current through a cut: stay an hour.", "src": ["pan_gdo_aug7"]},
+      {"regions": ["KEYS"], "text": "Nothing at slack water? Wait for the tide to run again before you give up on the spot.", "src": ["keys_ca_brandenburg_pompano"]}
     ],
     "southern_kingfish": [
       {"regions": ["NE"], "text": "Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out.", "src": ["josfc_surf"]}
     ],
     "golden_tilefish": [
-      {"regions": ["SE", "KEYS"], "text": "No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. If the bottom has dropped away, run back up and drift it again.", "src": ["fsftv_tile"]}
+      {"regions": ["SE", "KEYS"], "text": "No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. If the bottom has dropped away, run back up and drift it again.", "src": ["fsftv_tile"]},
+      {"regions": ["KEYS"], "text": "Catching rosefish? You are on hard bottom. Move until the weight sticks in soft mud.", "src": ["keys_fs_golden_cohen"]}
     ],
     "blueline_tilefish": [
       {"regions": ["SE", "KEYS"], "text": "No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud.", "src": ["fsftv_tile"]}
@@ -148,7 +162,8 @@
     "red_drum": [
       {"regions": ["ECF"], "text": "Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel.", "src": ["atl_fs_lagoon"]},
       {"regions": ["PAN"], "moveMin": 10, "text": "School moved off? Anchor and wait 5 to 10 minutes instead of chasing it.", "src": ["pan_gdo_sep4"]},
-      {"regions": ["ECF"], "text": "Cold front and low water? Stop moving the lure. Let a soft plastic lie still beside the school.", "src": ["ecse_ifa_titusville_2020"]}
+      {"regions": ["ECF"], "text": "Cold front and low water? Stop moving the lure. Let a soft plastic lie still beside the school.", "src": ["ecse_ifa_titusville_2020"]},
+      {"regions": ["KEYS"], "text": "Cold front in Florida Bay? Leave the shallows for the deepest water you can find, such as a moat, and fish low and slow.", "src": ["keys_kw_bellinger_backcountry"]}
     ],
     "spanish_mackerel": [
       {"regions": ["PAN"], "moveMin": 5, "text": "Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next.", "src": ["pan_gdo_sep4"]}
@@ -157,10 +172,30 @@
       {"regions": ["AL"], "text": "No bite in about 45 seconds on a deep drop? One captain picks up and moves.", "src": ["gulf_gdo_dec11"]}
     ],
     "permit": [
-      {"regions": ["SW"], "text": "No bites? Pinch on a small split shot, then another, until they eat. If they refuse a crab, try shrimp. Have two more wrecks to run to.", "src": ["gap2_argiro"]}
+      {"regions": ["SW"], "text": "No bites? Pinch on a small split shot, then another, until they eat. If they refuse a crab, try shrimp. Have two more wrecks to run to.", "src": ["gap2_argiro"]},
+      {"regions": ["KEYS"], "text": "Lulls are normal on Gulf wrecks. Stay through one full tide change.", "src": ["keys_sws_cudjoe"]},
+      {"regions": ["KEYS"], "text": "Crabs not working on a wreck? Try a mantis shrimp from shrimp-boat bycatch, or a bonefish jig.", "src": ["keys_sws_permit_kw"]}
     ],
     "scamp": [
       {"regions": ["SW"], "text": "Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait.", "src": ["gap2_hub_may"]}
+    ],
+    "cero": [
+      {"regions": ["KEYS"], "text": "If the current dies on a patch reef, pick up and move, or change your weight.", "src": ["keys_fs_sure_thing"]}
+    ],
+    "cubera_snapper": [
+      {"regions": ["KEYS"], "text": "Missed bite? Stop and leave the bait near the strike zone. If nobody bites, set two baits at different depths.", "src": ["keys_sws_cubera"]}
+    ],
+    "black_grouper": [
+      {"regions": ["KEYS"], "text": "Stay anchored and keep chumming. The longer you sit, the better the chance the fish come in.", "src": ["keys_sws_black_grouper"]}
+    ],
+    "bonefish": [
+      {"regions": ["KEYS"], "text": "If hunting for them doesn't work, tie up to a push pole on a grass and sand edge and let them find your shrimp.", "src": ["keys_sfm_bonefish_stanczyk"]}
+    ],
+    "great_barracuda": [
+      {"regions": ["KEYS"], "text": "A cold front just passed? Wait for a couple of warm days, then go back to the flats.", "src": ["keys_aj_cuda_rea"]}
+    ],
+    "snowy_grouper": [
+      {"regions": ["KEYS"], "text": "No drift and no current? Put the bait away and use jigs.", "src": ["keys_tf_pulley_ridge"]}
     ]
   },
   "general": {
@@ -291,6 +326,25 @@
     "gulf_tsf_kings": {"label": "Texas Saltwater Fishing Magazine", "url": "https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish", "grade": "C"},
     "jolley1977": {"label": "Jolley 1977", "url": "https://core.ac.uk/download/11016907.pdf", "grade": "A"},
     "josfc_surf": {"label": "Jacksonville", "url": "https://www.youtube.com/watch?v=3dqhOgU1imw", "grade": "C"},
+    "keys_aj_cuda_rea": {"label": "Anglers", "url": "https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/", "grade": "C"},
+    "keys_bps_snake_bight": {"label": "Bass", "url": "https://1source.basspro.com/news-tips/saltwater/6573/travel-blog-snake-bight-everglades-national-park", "grade": "C"},
+    "keys_ca_brandenburg_pompano": {"label": "Coastal", "url": "https://coastalanglermag.com/?p=239950", "grade": "C"},
+    "keys_fs_bridge_snapper": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215", "grade": "C"},
+    "keys_fs_golden_cohen": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/targeting-golden-tilefish/401888", "grade": "C"},
+    "keys_fs_sure_thing": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/sure-thing-in-marathon/401485", "grade": "C"},
+    "keys_gf_everglades_snook": {"label": "Game & Fish", "url": "https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891", "grade": "C"},
+    "keys_kw_bellinger_backcountry": {"label": "Keys", "url": "https://keysweekly.com/42/examining-florida-bay-backcountry", "grade": "C"},
+    "keys_mm_copeland": {"label": "Marlin", "url": "https://www.marlinmag.com/florida-keys-sailfish-fishing-guide/", "grade": "C"},
+    "keys_sfm_bonefish_stanczyk": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=48895", "grade": "C"},
+    "keys_sws_black_grouper": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/", "grade": "C"},
+    "keys_sws_cobia": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/story/travel/cobia-fishing-in-the-florida-keys/", "grade": "C"},
+    "keys_sws_cubera": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=53820", "grade": "C"},
+    "keys_sws_cudjoe": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=48591", "grade": "C"},
+    "keys_sws_permit_kw": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=54944", "grade": "C"},
+    "keys_sws_shallow_sails": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=54813", "grade": "C"},
+    "keys_sws_tripletail": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=50610", "grade": "C"},
+    "keys_sws_wreck_smith": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=53324", "grade": "C"},
+    "keys_tf_pulley_ridge": {"label": "The", "url": "https://www.thefisherman.com/article/pulley-ridge-florida-keys/", "grade": "C"},
     "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
     "pan_fs_mangrove": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298", "grade": "C"},
     "pan_gdo_aug7": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/", "grade": "C"},
@@ -324,7 +378,7 @@
     "tip:frank_vining_pod_wahoo_switch_to_live_bait": {"label": "Frank Vining", "url": "https://www.youtube.com/watch?v=lZ7B6u3KS34", "grade": "B"},
     "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "B"},
     "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
-    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
+    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "A"},
     "tip:josfc_club_wahoo_18kt_timing": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf", "grade": "B"},
     "tip:justin_napior_swbb_tripletail_beach_buoys_idle": {"label": "Capt. Justin Napior", "url": "https://www.youtube.com/watch?v=cRuliWWiHyU", "grade": "B"},
     "tip:kris_nowicki_pod_wahoo_back_through_the_bite": {"label": "Capt. Kris Nowicki", "url": "https://www.youtube.com/watch?v=SSeTn3DDIrM", "grade": "C"},

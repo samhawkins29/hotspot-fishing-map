@@ -21,6 +21,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Apr-Dec. TX: Small permit show up in Texas bays from April to December, most in clearer, salty water above 77°F. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
+- KEYS: Warm water: above 80 and below 90°F is best on the Keys flats, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-fishing-in-the-keys/401411) C)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
@@ -34,10 +35,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. SW: A captain says they show up in fall. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Mar-Sep. KEYS: In the lower Keys, more permit are out on the reef line (50-130 ft of water) from March to September, most in April and May. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
+- Mar-Apr. KEYS: Some arrive in March and spawning seems to start in April at Western Dry Rocks, tags show. It closes in spring: check the dates. ([FWC](https://myfwc.com/media/iu4clem2/7b-presentation-print.pdf) A)
+- Mar-Jun. KEYS: They group on Keys reefs to spawn near the full moons, March to June. A survey found the most in March and April. ([FWC](https://conference.ifas.ufl.edu/floridakeys/documents/posters/Clementi-Gina.pdf) A)
+- Nov. KEYS: Slower: tagged Keys permit stayed around the least in late fall, and the most in spring and summer. ([Environmental](https://discovery.fiu.edu/display/pub251353) A)
+- Jun-Aug. MIAMI: Summer is best in Biscayne Bay, because they like warm water, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=46684) C)
+- May-Oct. KEYS: May to October are the hottest months on the Keys flats, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-fishing-in-the-keys/401411) C)
 - Tip, SW: Permit on southwest wrecks: black fin tips just under the top. ([Capt. Chris Argiro](https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Mar-Oct. SW: Permit on the wrecks from March to late October. ([Capt. Ross Gallagher](https://www.sportfishingmag.com/kayak-fish-southwest-floridas-offshore-wrecks-from-mini-mothership/) C)
-- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Feb; SW Dec-Feb.
+- Tip, May. KEYS: Permit on the spawning wrecks thin out after late May. ([Capt. Nick Borraccino](https://keysweekly.com/42/just-the-tips-catch-the-grouper-while-you-can/) C)
+- **Still missing:** ECF Oct-Jun; SE all year; KEYS Dec-Feb; SW Dec-Feb.
 
 ### Spawning
 
@@ -65,6 +72,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Dec. TX: Texas has permit, mostly small ones. State nets find them most around the Gulf passes of the middle and lower coast. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
 - SE, MIAMI: Wrecks that stand high off the bottom. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C)
 - Nov-Mar. MIAMI: Government Cut in the cooler months, when a strong tide sweeps crabs through. They are hard to pin down there. ([Florida](https://www.floridasportfishing.com/inshore/mastering-permit-fishing-in-florida-year-round-tips-for-inlets-keys-and-beyond/article_8e305244-ac2b-11ef-beec-373490eac9d2.html) C)
+- Feb-Mar. KEYS: Hard flats under 3 ft with strong current, a Key West guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
+- KEYS: Artificial reefs: of 12 Keys sites where tagged permit stayed longest, those held them the most over four years. ([Environmental](https://discovery.fiu.edu/display/pub251353) A)
+- MIAMI: Finger-channel edges in Biscayne Bay. They come and go there with the tide, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=46684) C)
+- May-Sep. KEYS: From late spring, as the Gulf warms, they move to wrecks in 60 ft or less until the first fall northeaster (old article). ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54944) C)
 
 ## How to catch it
 
@@ -89,11 +100,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-May. KEYS: On wrecks and reefs: a silver-dollar live crab on a 3/4 oz jighead and 20 lb line, dropped from up-current. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=Qz0ErasEuqQ) B)
 - SE, MIAMI: Live crabs. Wrecks are best in summer and fall and can still be good in winter. Florida permit wrecks are often in 20-80 ft. ([Florida](https://www.floridasportfishing.com/inshore/mastering-permit-fishing-in-florida-year-round-tips-for-inlets-keys-and-beyond/article_8e305244-ac2b-11ef-beec-373490eac9d2.html) C)
 - If it's slow: SW: No bites? Pinch on a small split shot, then another, until they eat. If they refuse a crab, try shrimp. Have two more wrecks to run to. ([Florida](https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html) C)
+- If it's slow: KEYS: Lulls are normal on Gulf wrecks. Stay through one full tide change. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48591) C)
+- If it's slow: KEYS: Crabs not working on a wreck? Try a mantis shrimp from shrimp-boat bycatch, or a bonefish jig. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54944) C)
 - Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### Best light, tide and moon
 
 - The incoming tide, when it moves from channels onto the flats. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
+- KEYS: Gulf wrecks: stay through one full change of tide. Quiet spells are normal, a captain says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48591) C)
+- KEYS: The days before a full moon: tagged permit spent more time then at their natural-reef spawning sites. ([Environmental](https://discovery.fiu.edu/display/pub251353) A)
+- May-Oct. KEYS: Late-morning rising tide with a high high, or late afternoon to sunset for tailing fish, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-fishing-in-the-keys/401411) C)
 - Tip, Jun. SE, KEYS: Bay bonefish and permit: early morning with the tide coming in. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A)
 
 ### Bigger fish

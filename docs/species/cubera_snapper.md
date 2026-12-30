@@ -29,7 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Jul. SE, KEYS: Spawning season. Spawning is usually 4 to 8 days after the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 - Aug. SE, KEYS: Anglers land the most in July and August. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
 - Aug-Oct. SE: A survey found a spawning gathering at about 200 ft off Homestead. ([Binder 2021](https://doi.org/10.3389/fmars.2021.671477) A)
-- **Still missing:** SE Nov-May; KEYS Sep-May.
+- Apr-May. KEYS: April and May are best at the Keys bridges. Smaller ones stay much of the year, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=54010) C)
+- **Still missing:** SE Nov-May; KEYS Sep-Mar.
 
 ### Spawning
 
@@ -64,6 +65,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- If it's slow: KEYS: Missed bite? Stop and leave the bait near the strike zone. If nobody bites, set two baits at different depths. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53820) C)
 - Heavy tackle near wrecks, ledges and bridges, mostly at night. Spawning sites are info only. ([Salt Water Sportsman](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon

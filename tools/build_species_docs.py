@@ -88,6 +88,10 @@ PAN_GAPS_PR = 201
 MANUAL_CHANGES.setdefault("pigfish", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle months turned around: best October to December, no longer May to June. Why: on 2015-2025 dock interviews the old months did worse than luck (0.46); months picked from 2005-2014 alone scored 0.63."))
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips."))
 MANUAL_CHANGES.setdefault("blue_runner", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years."))
+KEYS_PR = 218
+MANUAL_CHANGES.setdefault("bluefish", []).append(("2026-12-29", KEYS_PR, "open", "Keys: rare to occasional, November to March opened to 0.4. Why: on 2.0% of dock-interview trips inside 10 miles then, 0.2% otherwise, and the same in 2005-2014 (tools/keys_2026_12)."))
+MANUAL_CHANGES.setdefault("knobbed_porgy", []).append(("2026-12-29", KEYS_PR, "open", "Keys: rare to occasional, November to March and July opened to 0.4. Why: caught then in dock interviews 2005-2014 and 2015-2025, like trips compared (tools/keys_2026_12)."))
+MANUAL_CHANGES.setdefault("gag", []).append(("2026-12-29", KEYS_PR, "open", "Keys: May 0.35 to 0.4, so it shows faintly. Why: caught in dock interviews in both decades, on few trips (tools/keys_2026_12)."))
 BAIT_PR = 181
 SWBB_GAPS_PR = 210
 DESTIN_PR = 190
