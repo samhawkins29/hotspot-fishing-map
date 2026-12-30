@@ -1,0 +1,747 @@
+{
+ "about": "Months changed on the Space Coast and in the Southeast, Dec 29, 2026: what it was, what it is and the catches behind it. Made by changes.py, put in by apply.py.",
+ "changes": [
+  {
+   "fish": "bluefish",
+   "set": "season.ECF.4",
+   "old": 0.35,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 42% of the best months' catch rate in 2005-2014 and 25% in 2015-2025."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.ECF.9",
+   "old": 0.15,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 33% of the best months' catch rate in 2005-2014 and 21% in 2015-2025."
+  },
+  {
+   "fish": "great_barracuda",
+   "set": "season.ECF.10",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 41% of the best months' catch rate in 2005-2014 and 38% in 2015-2025."
+  },
+  {
+   "fish": "weakfish",
+   "set": "tier.ECF",
+   "old": "rare",
+   "new": "occasional",
+   "factor": null,
+   "sources": [
+    "mrip"
+   ],
+   "why": "Marked rare, but 98 boats interviewed 2005-2025 caught it."
+  },
+  {
+   "fish": "weakfish",
+   "set": "season.ECF.0",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 95% of the best months' catch rate in 2005-2014 and 132% in 2015-2025."
+  },
+  {
+   "fish": "weakfish",
+   "set": "season.ECF.1",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 135% of the best months' catch rate in 2005-2014 and 103% in 2015-2025."
+  },
+  {
+   "fish": "weakfish",
+   "set": "season.ECF.2",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 71% of the best months' catch rate in 2005-2014 and 31% in 2015-2025."
+  },
+  {
+   "fish": "weakfish",
+   "set": "season.ECF.11",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 19% of the best months' catch rate in 2005-2014 and 66% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_sharpnose_shark",
+   "set": "season.ECF.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 29% of the best months' catch rate in 2005-2014 and 35% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_sharpnose_shark",
+   "set": "season.ECF.11",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 22% of the best months' catch rate in 2005-2014 and 45% in 2015-2025."
+  },
+  {
+   "fish": "pigfish",
+   "set": "season.ECF.0",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 66% of the best months' catch rate in 2005-2014 and 112% in 2015-2025."
+  },
+  {
+   "fish": "pigfish",
+   "set": "season.ECF.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 56% of the best months' catch rate in 2005-2014 and 92% in 2015-2025."
+  },
+  {
+   "fish": "pigfish",
+   "set": "season.ECF.11",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 105% of the best months' catch rate in 2005-2014 and 65% in 2015-2025."
+  },
+  {
+   "fish": "skipjack_tuna",
+   "set": "season.SE.0",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 26% of the best months' catch rate in 2005-2014 and 28% in 2015-2025."
+  },
+  {
+   "fish": "skipjack_tuna",
+   "set": "season.SE.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 23% of the best months' catch rate in 2005-2014 and 31% in 2015-2025."
+  },
+  {
+   "fish": "skipjack_tuna",
+   "set": "season.SE.2",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 29% of the best months' catch rate in 2005-2014 and 35% in 2015-2025."
+  },
+  {
+   "fish": "skipjack_tuna",
+   "set": "season.SE.11",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 31% of the best months' catch rate in 2005-2014 and 38% in 2015-2025."
+  },
+  {
+   "fish": "cobia",
+   "set": "season.SE.6",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 64% of the best months' catch rate in 2005-2014 and 30% in 2015-2025."
+  },
+  {
+   "fish": "cobia",
+   "set": "season.SE.7",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 27% of the best months' catch rate in 2005-2014 and 21% in 2015-2025."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SE.3",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 41% of the best months' catch rate in 2005-2014 and 28% in 2015-2025."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SE.9",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 48% of the best months' catch rate in 2005-2014 and 81% in 2015-2025."
+  },
+  {
+   "fish": "bluefish",
+   "set": "season.SE.10",
+   "old": 0.05,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 66% of the best months' catch rate in 2005-2014 and 67% in 2015-2025."
+  },
+  {
+   "fish": "bull_shark",
+   "set": "season.SE.5",
+   "old": 0.35,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 82% of the best months' catch rate in 2005-2014 and 111% in 2015-2025."
+  },
+  {
+   "fish": "bull_shark",
+   "set": "season.SE.6",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 100% of the best months' catch rate in 2005-2014 and 117% in 2015-2025."
+  },
+  {
+   "fish": "gag",
+   "set": "season.SE.4",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 68% of the best months' catch rate in 2005-2014 and 40% in 2015-2025."
+  },
+  {
+   "fish": "gag",
+   "set": "season.SE.5",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 51% of the best months' catch rate in 2005-2014 and 62% in 2015-2025."
+  },
+  {
+   "fish": "gag",
+   "set": "season.SE.6",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 28% of the best months' catch rate in 2005-2014 and 34% in 2015-2025."
+  },
+  {
+   "fish": "gag",
+   "set": "season.SE.9",
+   "old": 0.35,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 96% of the best months' catch rate in 2005-2014 and 51% in 2015-2025."
+  },
+  {
+   "fish": "rainbow_runner",
+   "set": "season.SE.0",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 27% of the best months' catch rate in 2005-2014 and 40% in 2015-2025."
+  },
+  {
+   "fish": "rainbow_runner",
+   "set": "season.SE.1",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 29% of the best months' catch rate in 2005-2014 and 37% in 2015-2025."
+  },
+  {
+   "fish": "rainbow_runner",
+   "set": "season.SE.11",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 35% of the best months' catch rate in 2005-2014 and 87% in 2015-2025."
+  },
+  {
+   "fish": "hardhead_catfish",
+   "set": "season.SE.0",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 39% of the best months' catch rate in 2005-2014 and 63% in 2015-2025."
+  },
+  {
+   "fish": "hardhead_catfish",
+   "set": "season.SE.11",
+   "old": 0.3,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 70% of the best months' catch rate in 2005-2014 and 54% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "tier.SE",
+   "old": "rare",
+   "new": "occasional",
+   "factor": null,
+   "sources": [
+    "mrip"
+   ],
+   "why": "Marked rare, but 235 boats interviewed 2005-2025 caught it."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.0",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 88% of the best months' catch rate in 2005-2014 and 100% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.1",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 107% of the best months' catch rate in 2005-2014 and 28% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.2",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 45% of the best months' catch rate in 2005-2014 and 89% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.3",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 32% of the best months' catch rate in 2005-2014 and 74% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.4",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 43% of the best months' catch rate in 2005-2014 and 48% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.5",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 24% of the best months' catch rate in 2005-2014 and 30% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.7",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 53% of the best months' catch rate in 2005-2014 and 37% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.8",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Sep: 41% of the best months' catch rate in 2005-2014 and 47% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.9",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 55% of the best months' catch rate in 2005-2014 and 94% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.10",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 64% of the best months' catch rate in 2005-2014 and 85% in 2015-2025."
+  },
+  {
+   "fish": "atlantic_croaker",
+   "set": "season.SE.11",
+   "old": 0.2,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 105% of the best months' catch rate in 2005-2014 and 105% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "tier.SE",
+   "old": "rare",
+   "new": "occasional",
+   "factor": null,
+   "sources": [
+    "mrip"
+   ],
+   "why": "Marked rare, but 398 boats interviewed 2005-2025 caught it."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.0",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: 82% of the best months' catch rate in 2005-2014 and 66% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.1",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: 45% of the best months' catch rate in 2005-2014 and 61% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.2",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: 42% of the best months' catch rate in 2005-2014 and 61% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.3",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: 84% of the best months' catch rate in 2005-2014 and 82% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.4",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: 73% of the best months' catch rate in 2005-2014 and 88% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.5",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jun: 75% of the best months' catch rate in 2005-2014 and 81% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.6",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jul: 74% of the best months' catch rate in 2005-2014 and 66% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.7",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Aug: 60% of the best months' catch rate in 2005-2014 and 62% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.8",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Sep: 115% of the best months' catch rate in 2005-2014 and 70% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.9",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: 57% of the best months' catch rate in 2005-2014 and 129% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.10",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: 69% of the best months' catch rate in 2005-2014 and 63% in 2015-2025."
+  },
+  {
+   "fish": "gafftopsail_catfish",
+   "set": "season.SE.11",
+   "old": 0.1,
+   "new": 0.4,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: 101% of the best months' catch rate in 2005-2014 and 65% in 2015-2025."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.0",
+   "old": 0.5,
+   "new": 0.6,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Jan: on 15% of reef fish boats in 2005-2014 and 33% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.1",
+   "old": 0.5,
+   "new": 0.7,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Feb: on 23% of reef fish boats in 2005-2014 and 42% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.2",
+   "old": 0.5,
+   "new": 0.7,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Mar: on 13% of reef fish boats in 2005-2014 and 37% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.3",
+   "old": 0.5,
+   "new": 0.6,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Apr: on 17% of reef fish boats in 2005-2014 and 33% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.4",
+   "old": 0.4,
+   "new": 0.45,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "May: on 12% of reef fish boats in 2005-2014 and 23% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.8",
+   "old": 0.4,
+   "new": 0.55,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Sep: on 7% of reef fish boats in 2005-2014 and 30% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.9",
+   "old": 0.5,
+   "new": 0.6,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Oct: on 13% of reef fish boats in 2005-2014 and 32% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.10",
+   "old": 0.5,
+   "new": 0.7,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Nov: on 13% of reef fish boats in 2005-2014 and 38% in 2015-2025, leaving out red snapper trips."
+  },
+  {
+   "fish": "lane_snapper",
+   "set": "season.ECF.11",
+   "old": 0.5,
+   "new": 0.6,
+   "factor": "season",
+   "sources": [
+    "mrip"
+   ],
+   "why": "Dec: on 13% of reef fish boats in 2005-2014 and 33% in 2015-2025, leaving out red snapper trips."
+  }
+ ],
+ "card_text": {
+  "lane_snapper": {
+   "ECF.season": "Here all year, best September to April. Since 2015, about 1 in 4 boats that brought in reef fish here had one, leaving out red snapper trips."
+  }
+ }
+}

@@ -16,12 +16,12 @@ import json, math, os, sys
 from shapely import STRtree, make_valid
 from shapely.geometry import shape
 
+from area import DATA, EAST, NORTH, SOUTH, WEST
 from chart_caps import BANDS, M_TO_FT, layer
 
 RAW = sys.argv[1]
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data/charted-dangers.json')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', DATA, 'charted-dangers.json')
 KINDS = {'Wreck': 0, 'Obstruction': 1, 'Underwater_Awash_Rock': 2}
-WEST, EAST, SOUTH, NORTH = -88.5, -78.5, 23.5, 31.5
 AWASH = {1, 2, 4, 5}  # WATLEV: partly out, always dry, covers and uncovers, awash
 
 

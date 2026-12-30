@@ -55,6 +55,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Artificial reefs about 16 nautical miles south of Destin, in 95 to 135 ft. Counts there fell by about four fifths from 2016 to 2018, but young lionfish were already coming back. ([Harris 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7000744) A)
 - PAN: Low artificial reefs. Robot cameras from Perdido Key to Cape San Blas counted about four times more lionfish on reefs under 6.5 ft tall than on taller ones. (2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 - PAN: Small lone reefs on sand, such as sunken chicken cages. State cameras off the Panhandle saw the most lionfish per drop there, but on only 7 drops. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
+- AL: On artificial reefs, try the low ones. In 2017 cameras from the Alabama line to Cape San Blas counted about 4 times more lionfish on low reefs than on tall ones. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 
 ## How to catch it
 
@@ -212,6 +213,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; S
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

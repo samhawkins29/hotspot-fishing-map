@@ -11,6 +11,7 @@
 // See docs/OFFLINE.md ("Chart pictures").
 
 import { clipTile } from './watermask.js';
+import { MAP_BOUNDS } from './west.js';
 
 const WMS =
   'https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer' +
@@ -160,6 +161,6 @@ export function addChartUnder(maplibregl, map, beforeId = 'chart') {
     ctx.fillStyle = LAND; ctx.fillRect(0, 0, SIZE, SIZE);
     return { data: await createImageBitmap(canvas) };
   });
-  map.addSource('chart-under', { type: 'raster', tiles: ['under://{z}/{x}/{y}'], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: [-88.5, 23.5, -78.5, 31.5] });
+  map.addSource('chart-under', { type: 'raster', tiles: ['under://{z}/{x}/{y}'], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: MAP_BOUNDS });
   map.addLayer({ id: 'chart-under', type: 'raster', source: 'chart-under', paint: { 'raster-fade-duration': 0 } }, beforeId);
 }

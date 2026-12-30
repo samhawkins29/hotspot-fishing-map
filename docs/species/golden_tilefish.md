@@ -25,6 +25,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE, ECF: Off Georgia and South Carolina the best catches came from 55-58°F bottom water at about 635-665 ft. ([Barans 1993](https://consensus.app/papers/details/w:0863dfc4-4ff0-475d-8326-990c15d04868/) A)
 - NE, ECF: Twelve catches of spawning tilefish came from about 615-785 ft, in 50-61°F bottom water. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 - PAN: On the slope south of Destin they were on 49 to 59°F bottom, most often near 54°F. None of 39 science sets on bottom colder than 48°F caught one. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
+- AL, MS, LA, TX: NOAA longlines caught them where the bottom water was about 48-64°F, from about 400 ft to the 1,200 ft limit of the survey. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
 
 ### Breaks, color and drop-offs
 
@@ -61,6 +62,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - SE, KEYS: On the chart, look where the depth lines are far apart: that is flat mud. Off southeast Florida a captain likes 825-860 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) B)
 - PAN: South of Destin, science sets caught them on 27 of 32 tries in 950 to 1,165 ft. That beat 17 of 33 in 590 to 950 ft. Past 1,345 ft, 47 sets caught none. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
+- AL, MS, LA, TX: Depth and clay on the bottom both mattered in a Gulf-wide NOAA test of where tilefish are caught. By word of mouth, they like firm mud. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
+- Jul-Sep. AL, MS, LA, TX: Go past 600 ft, and 800 is better: on 55% of longline sets in 600-800 ft and 79% in 800-1,230 ft, against 5% in 300-600 ft. The bottom was about 55°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- ECF: About 15 miles off Fort Pierce. Start on a flat area in 500-700 ft, where the depth lines are far apart. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ## How to catch it
 
@@ -223,6 +227,8 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 36/36 after).
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 
