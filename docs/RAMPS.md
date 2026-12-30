@@ -73,7 +73,9 @@ your inlet is under 60, the sheet says the fish is slow there and lists what is 
   Channel is 9 ft). Bridges are not modeled yet; a list of US-1 bridge clearances from the NOAA Coast Pilot would let
   the router block the low ones.
 - Closures FWC hasn't caught: `closed_until` / `status_note` in `ramp-extras.json` (Oriole Beach to Feb 20 2027,
-  Joe's Bayou construction).
+  Joe's Bayou construction). `closed_from` is for a closure that hasn't started yet: Cedar Key's Number 4 ramp, January 4 to about March 5, 2027 (our count of 60 days).
+- **Fees** come from FWC, and FWC is often years behind. 29 ramps outside the Keys were corrected from city, county and park pages on Dec 30, 2026
+  ([what was read, what was right, what is unknown](../tools/ramp_fees_2026_12/README.md)). Read them again each October and January, when most cities and counties change prices.
 - Water the charts can't see, like a dam: `no_sea_route: true` in `ramp-extras.json` drops the ramp's exits to open
   water, `near_box: [west, south, east, north]` keeps only the nearby spots inside that box, and `small_boats: true`
   limits it to inshore searches. Used for the Guana Lake ramp (SJ30003RG): it launches into Guana Lake above the Guana

@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { GRID, compileRules, packStructures } from '../js/hotspot-engine.js';
 import { decodeSea, rankRamps, pickDistinct, GROUP_PARAMS, distNM } from '../js/ramps-engine.js';
+import { shutOn } from '../js/geo.js';
 import { INLETS } from '../js/inlets.js';
 
 const root = new URL('../', import.meta.url);
@@ -112,6 +113,12 @@ chk('Jim King Park', 3, 6);
   const ocean = Math.min(...r.exits.filter(([e]) => (data.blocks.west + (e % data.blocks.width) * data.blocks.step) > -81.3).map(([, d]) => d / 10));
   console.log(`Bing's Landing: ${ocean} nm by water to the ocean (Matanzas closed, expect 15+)`);
   if (!(ocean >= 15)) fail(`Bing's Landing reaches the ocean in ${ocean} nm: Matanzas leak`);
+}
+// a closure announced ahead starts on its day, not before (Cedar Key's Number 4 ramp, January 4 to March 5, 2027)
+{
+  const r = data.ramps.find((x) => x.id === 'LV00039HS');
+  const got = ['2027-01-03', '2027-01-04', '2027-03-04', '2027-03-05'].map((d) => shutOn(r, d)).join();
+  if (got !== 'false,true,true,false') fail(`Cedar Key Number 4 closed days wrong: ${got}`);
 }
 console.log(fails ? `\n${fails} FAILED` : '\nall ramp checks passed');
 process.exit(fails ? 1 : 0);

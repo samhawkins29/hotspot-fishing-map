@@ -13,6 +13,20 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
+### 3:55 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
+
+- **What:** the launch or parking fee is corrected on 27 ramps: Pinellas, Clearwater, Dunedin, Collier, Naples, Palm Beach County, Boynton Beach, Cape Coral, Canaveral National Seashore and Homosassa.
+  Four ramps get a warning: Cedar Key's Number 4 (closed January 4 to about March 5), Fort De Soto (half the ramps shut at a time), Belleair Causeway (two docks out) and Galvez Landing (the county and FWC disagree on whether it is open).
+- **Why:** the fees came from FWC's list, which is often years behind. Fort De Soto showed $6 and costs $12. Collier Boulevard showed $4 and costs $10.
+- **Also:** Best ramp and Leaving from can now hold a closure that starts later, so a ramp isn't hidden before its first closed day.
+- **Tested:** each corrected fee read twice on the page of the city, county or park, the ramp and Leaving from checks, and the ramp card on a phone and a tablet. [What was read, right and unknown](tools/ramp_fees_2026_12/README.md).
+- **Not tested:** no one stood at a pay station. State parks and private marinas were not checked, and Jacksonville, Tampa, Volusia and Escambia post no price, so FWC's "free" stays there.
+
+### 3:55 PM — Fish files say the right hiding point ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
+
+- **What:** all 105 files in `docs/species` said a month under 0.5 is hidden. The map hides under 0.4 and shows 0.4 to 0.6 as a slow month. The counts of months shown now match the map. Notes only, nothing changes in the app.
+- **Why:** anyone reading a fish file would think fish were hidden that the map shows.
+
 ### 3:45 PM — Key West: Navy and Coast Guard waters, and a tap says "no entry" even with no fish picked ([#226](https://github.com/samhawkins29/hotspot-fishing-map/pull/226))
 
 - **What:** six more red outlines at Key West and Boca Chica. Three are no entry (Truman Annex south shore, Fleming Key, the airfield danger zone). In the other three you may pass through a channel but not stop or fish (Truman Annex harbor, Trumbo Point with Fleming Key Cut, Boca Chica channel). No hot spots inside.
@@ -72,7 +86,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/motor-zones-check.mjs`; a separate reader compared 7,712 points with the park's and NOAA's own outlines and read the rules again. It found closed keys and idle water missing, now added. Chrome at phone and tablet size, Day and Sunlight.
 - **Not tested:** on the water or a real tablet. The day plan warns about the stop, not the run to it. Gaps: [tools/keys_2026_12](tools/keys_2026_12/README.md).
 
-### 2:00 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
+### 11:24 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
 
 - **What:** 85 more closed outlines from Pensacola to Miami, drawn in red with "no entry" or "no motors", and no hot spots inside while they are closed. Winter manatee zones at power plants and springs, bird islands,
   MacDill, Mayport, the Pensacola, Jacksonville and Panama City Navy bases, Patrick, Port Canaveral, Port Manatee and others. A tap says why and when.
