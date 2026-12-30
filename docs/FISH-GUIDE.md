@@ -3,7 +3,7 @@
 `data/fish-guide.json`, shown on the fish card by `js/fishguide.js`. All 105 fish have an entry. It does not change any score.
 
 - **In view on the card:** "Look for" (one line) and "How" (one line, only if a line names this area or month).
-  Lines for the area come first, then lines that name the month.
+  Lines for the area come first, then lines that name the month. With none, a captain's line from a matching area, with the port ([SHARED-HOWTO.md](SHARED-HOWTO.md)).
 - **Under "See more":** every line, the water temperature, what it wants, and the sources with their grades.
 - **Gaps are shown.** "No good source found yet for the water temperature it likes." Do not fill one with a guess.
 
@@ -30,8 +30,12 @@ Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every 
 `src` is an id from `data/source-reviews.json`, or `tip:` plus a captain or forum tip id. Only sources and tips graded C or
 better are allowed. A tip is always worded as what a captain, club or crew says, not as fact. No size, bag or season limits.
 
+**Alabama, Mississippi, Louisiana and Texas** (`AL`, `MS`, `LA`, `TX`): a line with only these regions shows only there, food and temperature lines too. Research lines: [method](../tools/gulf_universities_2026_12/README.md).
+
 **Miami and Biscayne Bay** lie across the map's Keys and Southeast areas. A line with the region `MIAMI` shows only there, on top of the lines for the area the map puts that spot in
 (`guideRegion` in `js/fishguide.js`), so nobody in Key West or Stuart gets Biscayne Bay advice. Seasons and scores don't use it.
+
+**The Florida Middle Grounds** work the same way: a line with the region `MIDGROUNDS` shows only in a box round the federal outline (50 CFR 622.74), on top of the Big Bend's lines. Seasons and scores there are still the Big Bend's.
 
 After a change: `python3 -I tools/build_fish_guide.py` (fills in names, links and grades), then `node dev/fish-guide-check.mjs`.
 
@@ -74,7 +78,7 @@ Samuel's call, Dec 24, 2026: fix the season values that were clearly off, then f
 smaller corrections (`season-changes.json`); `apply_seasons.py` sets the values and holds the 18 fish and areas checked by hand, plus cobia.
 In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` holds the values from before.
 
-- **Panhandle:** ten fish were set again on Dec 29, 2026 from Panhandle and Alabama interviews together ([evidence](../tools/panhandle_2026_12/README.md)).
+- **Panhandle:** ten fish were set again on Dec 29, 2026 from Panhandle and Alabama interviews together ([evidence](../tools/panhandle_2026_12/README.md)). Ten more the same day, two of them flounder ([evidence](../tools/destin_science_2026_12/README.md)).
 - **Scale:** a month with a quarter of the catch rate of the fish's best months is worth 0.4 (slow), half is 0.6, 70% is about 0.75 (hot), times the fish's own best value. This mapping is our judgment.
 - **When a month changes:** the app's value must fall outside the survey's 95% range counted three ways: out of trips not after a fish with a closed season (red snapper season swamps the Panhandle summer), out of trips for the same group of fish, and without the dock that saw the fish most. Odd and even years must agree too. The smallest correction wins, and a changed month can't pass an unchanged one with better catches.
 - **Tested on years it never saw:** worked out from 2015-2019 only and checked on plain 2020-2025 catch shares, the ranking of the months (1 is perfect) went from 0.49 to 0.60 on average, better for 28 of 37 fish and areas and worse for 6. Lowered months are the surer half: 96% landed closer. Raised months did so 46% of the time, partly because the app's scale starts at 0.2 and catch shares start at 0, so treat them as less certain.
@@ -85,4 +89,6 @@ In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` h
 - **Dec 25, 2026:** seven fish were then changed again in one area each, from 2005-2025 interviews, where captains' months beat the app's ([method and test](../tools/captain_tests_2026_12/README.md#the-months-changed-samuels-pick-2026-12-25)). `apply_seasons.py` applies those last.
 - **Dec 29, 2026:** months that were hidden (under 0.4) in the Southwest and Big Bend, where anglers do catch the fish, now show as slow or better: 20 fish. Yellowtail snapper, graysby and yellowfin
   went from "not here" to "Uncommon here" in the Southwest ([list, method and what stayed hidden](../tools/sw_bigbend_2026_12/README.md)).
+- **Dec 29, 2026, Space Coast and Southeast:** 13 fish now show in months that were hidden, only where anglers caught them in both 2005-2014 and 2015-2025. Lane snapper on the Space Coast is no longer "Uncommon here"
+  ([list and what stayed hidden](../tools/east_coast_2026_12/README.md)).
 - **Limit:** it shows what anglers caught, not how many fish were there. Weather, bait and what people were after all play a part.

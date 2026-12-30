@@ -23,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: Cold water helps: from November to March anglers had them on 13% of Gulf trips at 60-66°F and 4% at 70-76. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Colder bottom water, better bite: in a Carolinas to Florida trap study, how readily they went in the trap fell by about four fifths from the coldest to the warmest water. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
 - A captain goes after them off northeast Florida when the water is around 60°F. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B)
 - The southern stock does better in cooler years. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
@@ -35,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Oct. BIGBEND: Off Steinhatchee, plenty from 35 ft on out. ([Sea 2011](https://seahag.com/report1011.htm) C)
 - Dec-Mar. NE: A captain's best season. Most of their spots are in 65-90 ft. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B; [Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) A)
 - Apr-Sep. NE, ECF: Shallow reefs hold most: 53% of trap sets inside 70 ft caught them, 20% at 90-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Oct. SW: A captain finds them in 10-20 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
@@ -42,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - all year. NE, ECF: Fewer than there used to be: 26% of survey traps caught them in 2016-17, 13% in 2021-22. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
 - Oct-Nov. BIGBEND: Best in Oct-Nov: anglers caught them on 13% of boat trips inside 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
+- Tip, Jun-Aug. BIGBEND: Summer sea bass and grunts close in, as shallow as 30 ft. ([Capt. Tommy Thompson](https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/) C)
 - Tip, Mar. NE: Sheepshead can fire up in March, whiting are in the surf, pompano may show late in the month and flounder start their spring run. Closer in, the eastern end of the party grounds was best for snapper and sea bass. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
 - **Still missing:** SW Nov-Sep; BIGBEND Dec-Sep; PAN all year.
 
@@ -66,11 +69,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Jun-Aug. BIGBEND: Reef fish move closer in for summer here, often as shallow as 30 ft. Sea bass and grunts are a good bet there. ([Natural](https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/) C)
 - Hard bottom on the shallower part of the shelf. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - NE: Survey traps did best off Nassau and Duval in 60-75 ft, and off Matanzas around 90 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: Survey traps did best between New Smyrna and Cape Canaveral around 65 ft, and off Fort Pierce around 80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Spawning males turn bright blue with a hump on the head. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
 - NE: Pick ledges thick with sponge and growth. At Grays Reef off Georgia that mattered more than ledge height, and gag or scamp meant fewer sea bass. ([Kendall 2008](https://consensus.app/papers/details/w:aaa3d236-f507-4667-8d99-a3411058598a/) A)
+- PAN: Try the St. Andrew jetties at Panama City. They were there all year, and in January 1971 grown ones were numerous on the deep part in mid-pass at 55°F. (old dive study). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
 
 ## How to catch it
 
@@ -81,10 +86,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Squid strips, Scented Fishbites or Gulp! strips. ([Florida Sportsman](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, Dec-Mar. BIGBEND: Crystal River sea bass: 20 ft and deeper, December to March. ([Capt. Nick Warrington](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
 - Tip, NE: Cut squid gets bit as soon as it hits bottom. ([Freedom Fishing](https://www.youtube.com/watch?v=DsGNTtnPfpg) C)
 
 ### How to fish it
 
+- Dec-Mar. BIGBEND: Live shrimp or cut bait in 20 ft or more. A Crystal River captain does best December to March. ([Best](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
 - Drop squid, shrimp or cut bait to the bottom on a non-stainless, non-offset circle hook. Light to medium tackle is enough. A jig with a circle hook, tipped with squid, works too. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Dec-Feb. NE: A Jacksonville captain did well about 11 miles out on squid and frozen sardines. ([Capt 2017](https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm) C)
 - NE: Another uses pinfish, live or cut in chunks, and one bait can catch several. ([Capt 2016](https://fishingbooker.com/reports/view/6400) C)
@@ -100,6 +107,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
+- BIGBEND: Hard bottom in 70 ft or more, on cut bait. A Steinhatchee captain saw his biggest there in May. ([Sea 2012](https://seahag.com/report0512.htm) C)
 - NE: Go deeper. The average trapped fish was 0.4 lb in 60-80 ft, 0.6 lb in 80-100 ft and 0.7 lb in 100-120 ft. You catch fewer, but bigger. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - ECF: Past 80 ft helps a little: 0.7 lb on average in 80-100 ft against 0.5 lb in 60-80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - The biggest are mostly males. They start as females and change at about 8 to 13 inches. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B; [NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)

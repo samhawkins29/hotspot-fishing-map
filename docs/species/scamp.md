@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - PAN: It holds to shelf edge reef. One tagged male was still near the same spot about 23 months later. ([Koenig](https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf) B)
 - Feb-Jul. NE, ECF: It gathers on reef in about 100-305 ft to spawn, late February to mid-July and mostly March to May. ([SEDAR68-RD16 1979](https://sedarweb.org/documents/s68rd16-age-growth-and-reproduction-of-scamp-mycteroperca-phenax-in-the-southwestern-north-atlantic-1979-1997) A)
+- LA, TX: Go deep in the western Gulf: watchers on commercial longline boats saw high catch rates of scamp, yellowedge and tilefish in the deeper water there. ([Scott-Denton 2011](https://sedarweb.org/documents/sedar-74-rd34-descriptions-of-the-u-s-gulf-of-mexico-reef-fish-bottom-longline-and-vertical-line-fisheries-based-on-observer-data) A)
 - Shelf-edge ledges and high relief, most in about 130-260 ft. (Matheson 1986 A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - The app: Sticks close to ledges, hard bottom, rock piles, wrecks and deep artificial reefs; spots near mapped structure score higher. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
 
@@ -42,7 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Mar-Jun. Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017). ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B; [USGS](https://pubs.usgs.gov/publication/70034342) B)
+- The app: Mar-Jun. Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017). Northern Gulf: January through June, most in April. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B; [USGS](https://pubs.usgs.gov/publication/70034342) B; [Lombardi-Carlson 2012](https://sedarweb.org/documents/s68rd10-a-description-of-age-growth-and-reproductive-life-history-traits-of-scamps-from-the-northern-gulf-of-mexico/) A)
 
 ## What it's looking for
 
@@ -51,6 +52,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mostly fish, some squid and crabs. Seen hunting tomtates and scad under jacks. (Matheson 1986 A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - Mostly fish. (Matheson 1986 A)
 - Ledges where jacks drive bait down to them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- PAN: At the Panhandle shelf edge, scamp spawned on any tall, rough rock. They are less picky than gag, which want a drop-off with rock. ([USGS](https://pubs.usgs.gov/publication/70034342) B)
 
 ### Stays put or follows
 
@@ -60,9 +62,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: where the reef stands tallest. Divers in a small submarine saw far more scamp than red grouper. ([Clarke 1986](https://core.ac.uk/download/301290915.pdf) A; [Shipp 1986](https://core.ac.uk/download/301290916.pdf) A)
 - Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - May-Jul. PAN: Off Pensacola they start around 170 ft. In July, scattered limestone in 200-220 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
 - Dec-Feb. PAN: In winter some come in to 75-90 ft off Panama City. A small soft plastic on a 1/2-3/4 oz jig takes them. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
+- PAN: Panama City survey cameras saw scamp on about 1 in 4 reef sites off the Panhandle and Big Bend, all in less than 200 ft. ([Thompson 2020](https://sedarweb.org/documents/sedar-68-dw-07-indices-of-abundance-for-scamp-mycteroperca-phenax-using-combined-data-from-three-independent-video-surveys/) A)
+- AL, MS, LA, TX: At one Louisiana rig in 720 ft, scamp were commonly 200-330 ft down, up on the structure with amberjack and almaco. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- LA, TX: A camera saw the most scamp and yellowmouth grouper at 157 to 167 ft on Sonnier Bank and 220 to 262 ft on McGrail Bank. ([Rooker 2006](https://repository.library.noaa.gov/view/noaa/561/noaa_561_DS1.pdf) A)
 
 ## How to catch it
 
@@ -77,8 +83,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Ledges, breaks and hard bottom with some height. A medium pinfish on 50-60 lb leader. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - KEYS: Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Tip, Jun-Jul. SW: 160-200 ft: wind hard for the first 10 seconds. ([Capt. Chris Seager](https://www.youtube.com/watch?v=DmAkLSRvF6g) C)
 - Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
@@ -90,6 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - SW, BIGBEND, PAN: Go deeper: Gulf camera surveys found longer scamp in deeper water. How strongly varied by survey. ([Coffill 2026](https://consensus.app/papers/details/w:1ffe9166-98f7-490a-af24-3a6569a89b37/) A)
+- LA: Louisiana scamp ran longer and older than west Florida ones in 2008 commercial hand-line catches. ([Bates 2014](https://sedarweb.org/documents/s68rd05-comparison-of-scamp-grouper-mycteroperca-phenax-growth-off-of-the-west-florida-shelf-and-the-coast-of-louisiana) B)
 
 ### Letting it go
 
@@ -240,6 +249,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.65 -> 0.60 (worse).
 - 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
 - 2026-12-29 [#197](https://github.com/samhawkins29/hotspot-fishing-map/pull/197) **(PR open, not live yet)**: The card shows the Atlantic federal limit of 1 a person (with yellowmouth grouper) since July 6, 2026, NOAA bulletin FB26-031. FWC's page still said 3.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

@@ -27,7 +27,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - all year. KEYS: Grown ones that stay in the Keys all year use inshore channels in spring and summer, then reefs from summer through winter. Others migrate. ([Casselberry 2025](https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/) A)
-- **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN all year.
+- May-Sep. PAN: May to September is their time: 7 to 10 great hammerheads per 100 survey longline sets, against about 1 in April and 2 in October (Alabama to Texas, 2006-2019). ([Hoffmayer 2021](https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202) A)
+- May-Sep. AL, MS, LA, TX: May to September inside 50 ft: survey longlines caught about 1 shark for every 11 sets. In April and October it was about 1 for every 80. ([Hoffmayer 2021](https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202) A)
+- **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN Oct-Apr.
 
 ### Spawning
 
@@ -50,6 +52,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Northern Gulf surveys caught them inside 98 ft and none deeper. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 - SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) A)
+- May-Sep. PAN: Look shallow: on survey longlines from Alabama to Texas, most great hammerheads came from water under about 50 ft. ([Hoffmayer 2021](https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202) A)
+- Jul-Sep. AL, MS, LA, TX: Mostly shallow, but not only: late summer longlines caught them on 4% of sets in 60-100 ft and 2% in 100-180 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -207,6 +211,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Pupping Jun-Jul off Crystal River. Why: Guttridge 2025 satellite tracks.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

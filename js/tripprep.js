@@ -55,8 +55,8 @@ export function loadData() {
   // captain tips are optional: the rundown works without them
   // forum/club tips and their zero-trust grades ride along on the same object (docs/TIP-TRUST.md)
   const opt = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if (!tipsP) tipsP = Promise.all([opt('data/expert-tips.json'), opt('data/community-tips.json'), opt('data/tip-grades.json')])
-    .then(([e, community, grades]) => (e || community ? { ...(e || {}), community, grades } : null));
+  if (!tipsP) tipsP = Promise.all([opt('data/expert-tips.json'), opt('data/community-tips.json'), opt('data/tip-grades.json'), opt('data/shared-howto.json')])
+    .then(([e, community, grades, shared]) => (e || community ? { ...(e || {}), community, grades, shared } : null));
   // Rig Book rigs (Samuel's rig diagrams) are optional too
   if (!bookP) bookP = opt('data/rigbook.json');
   // source grades (docs/SOURCE-RATINGS.md) are optional: without them the links show with no letter
@@ -105,8 +105,8 @@ const won = (t) => (t.won ? ` (won the ${t.won.year} ${esc(t.won.event)})` : '')
 function tipsHTML(tips, printing) {
   if (!tips?.length) return '';
   const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
-  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}${won(t)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
-  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}</b>${won(t)}<b>:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${t.grade ? ` <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>` : ''}${src(t)}</li>`).join('')}</ul>
+  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}${t.from ? ` (${esc(t.from)})` : ''}${won(t)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
+  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}</b>${t.from ? ` (${esc(t.from)}: same season, depth and bait as here)` : ''}${won(t)}<b>:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${t.grade ? ` <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>` : ''}${src(t)}</li>`).join('')}</ul>
     <p class="tp-muted">Public advice in our own words, credited with a link. These captains have not reviewed or endorsed this app.</p>`;
 }
 

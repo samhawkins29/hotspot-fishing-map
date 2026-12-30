@@ -15,12 +15,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 525-1000 ft, found in 400-1200 ft; PAN best in 550-900 ft, found in 350-1150 ft; SW best in 550-900 ft, found in 350-1150 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- The app: best in 525-1000 ft, found in 400-1200 ft; PAN best in 400-900 ft, found in 240-1150 ft; SW best in 550-900 ft, found in 350-1150 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
 - Tip, Dec. AL: Deep dropping in 570 to 620 ft, 45 seconds a drop. ([Capt. King Marchand](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 
 ### Water temperature
 
 - PAN, BIGBEND, SW: Spawning fish were caught where the bottom water was 52-68°F, about 61°F on average. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
+- AL, MS, LA, TX: NOAA longlines caught them where the bottom water was about 50-72°F, in roughly 200-1,000 ft. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
+- AL: Off Alabama in about 330 ft the water stays 66-69°F all year, so season changes little that deep (30-year average). ([NOAA](https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/decav91C0/0.25/) B)
 
 ### Breaks, color and drop-offs
 
@@ -39,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- PAN: South of Alabama and Mississippi they appear to use the soft bottom beside the rock pinnacles and the patch reefs among them. Try the mud edge next to rock. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
 
 ### Stays put or follows
 
@@ -52,6 +54,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Burrows in firm mud, rocky pinnacles and sinkholes on the upper slope, about 525-985 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
 - Dec. AL: One captain's steadiest deep drops are in 570-620 ft. No bite in about 45 seconds and he often moves. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - Nov-Feb. TX: Rocks in 600-750 ft off Freeport. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
+- PAN: Science sets south and southeast of Destin caught a few in 650 to 880 ft, on 55 to 59°F bottom. The three biggest, 31 to 34 in., came from 810 to 880 ft. Only 6 fish. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
+- AL, MS, LA, TX: They can start as shallow as about 200-230 ft. NOAA longline sets inside 230 ft caught none from 2000 to 2021. ([Pollack 2022](https://sedarweb.org/documents/sedar-85-wp-09-yellowedge-grouper-abundance-indices-from-nmfs-bottom-longline-surveys-in-the-northern-gulf-of-mexico) A)
+- Jul-Sep. AL, MS, LA, TX: 400-600 ft was best: on 44% of longline sets, 27% in 300-400 ft, 33% in 600-800 ft and 3% in 180-300 ft. The bottom was about 64°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -77,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- TX: Head west: commercial fish from the western Gulf ran larger and a little older. They averaged about 29 in off south Texas and 25 in off much of west Florida. ([NOAA](https://sedarweb.org/documents/s22dw08-yellowedge-grouper-epinephelus-flavolimbatus-age-growth-and-reproduction-from-the-northern-gulf-of-mexico) A)
 
 ### Letting it go
 
@@ -148,7 +153,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 400 / 525-1000 / 1200; confidence low |
-| Depth in PAN | 350 / 550-900 / 1150 |
+| Depth in PAN | 240 / 400-900 / 1150 |
 | Depth in SW | 350 / 550-900 / 1150 |
 | Water temp | not used for scoring (deep or bottom fish) |
 | Weights | depth 0.8, slope 0.2 |
@@ -207,6 +212,8 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Sep peak (Gulf Feb-Nov), shelf-edge/upper-slope (gcoos_yellowedge; profile cites no references). weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.7, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.8, 'struct': 0.0, 'slope': 0.2}; depth {'min': 400, 'opt_min': 600, 'opt_max': 900, 'max': 1200} -> {'min': 400, 'opt_min': 525, 'opt_max': 1000, 'max': 1200}; slope set
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Southwest best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: NOAA longlines (BP oil spill damage case) caught them on 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle depth band changed. Yellowedge grouper start a bit shallower than the map said: worth a look from about 300 ft, best from 400. Why: tools/destin_science_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

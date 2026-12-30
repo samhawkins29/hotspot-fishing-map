@@ -11,22 +11,26 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Grown fish live by structure: reefs, mangroves and seagrass. They spawn from June to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 - NE, ECF: Grown fish offshore are mostly on tall hard bottom south of St. Augustine, in warm water under about 165 ft. ([Bacheler 2020](https://consensus.app/papers/details/w:adb85add-fd58-4259-b448-891b5a09799c/) A)
+- TX: Every one of 15 Texas rigs and reefs checked by camera, in 110-275 ft, held mangrove (gray) snapper. ([Ajemian 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4425496/) A)
+- LA: At one Louisiana rig in 72 ft, mangrove snapper went from about 80 around Aug 1 to 4,000 in late October, 90 in winter and 2,900 in early June. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 - Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
 ### Depth
 
 - The app: best in 5-120 ft, found in 0-300 ft; BIGBEND best in 80-150 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A; [SEDAR51-DW-05 2006](https://sedarweb.org/wp-content/uploads/document-blocks/2022/08/32ae44d3-b908-4b44-ab48-012847e5769d-S51_DW_05_PC_reef_fish_survey_findings.pdf) A)
+- Tip, Dec. ECF: December snapper: the 80 and 90 ft reefs. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) A)
+- Tip, Jan. ECF: January snapper: reefs in 85-90 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=187355) A)
 - Tip, Jun-Jul. PAN: Early summer in Choctawhatchee Bay: bridges and docks in 6 to 12 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) A)
 - Tip, Jul. SE, KEYS: July snappers off Miami: 40 to 100 ft, day and night. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B)
-- Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
-- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
-- Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
-- Tip, Mar. PAN: Mangrove snapper off Pensacola: bigger wrecks in 65 to 90 ft. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
+- Tip, Apr. ECF: April lanes and mangroves: artificial reefs in 45-75 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=214958) B)
+- Tip, Jun. ECF: In June, fish the 80 to 90 foot reefs for mutton and mangrove snapper. Light fluorocarbon and live bait get more bites. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=216674) B)
 
 ### Water temperature
 
 - They stop growing below about 63°F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
+- PAN: At the Destin and Panama City jetties they were common only once the water passed about 68 to 77°F. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- Nov-Apr. PAN: In the bays, almost none when the Gulf off the beach is below 64°F: 2 trips in 858. Above 66°F, on 2% of trips. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 62.6-86 °F, found at 57.2-91.4 °F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
 
 ### Breaks, color and drop-offs
@@ -46,16 +50,21 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Oct. NE: Best in Jul-Oct: anglers caught them on 13% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul-Sep. SW: Best in Jul-Sep: anglers caught them on 26% of trips in bays and rivers, against 15% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Nov. PAN: East Pass jetties at Destin: most numerous from about August to November, on the deeper parts of the rocks. Mostly small fish of 7 to 11 in. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- May-Jul. PAN: Destin charters: 18% of ocean trips caught mangrove snapper from May to July, best in June, against 7% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. AL, MS: Off Alabama and Mississippi most spawning is in July and August. The season runs from about May to August or September. ([Kim 2022](https://sedarweb.org/documents/sedar-75-rd01-characterizing-gray-snapper-lutjanus-griseus-life-history-in-the-northcentral-gulf-of-mexico-age-and-growth-mortality-and-reproduction) B)
+- Jul-Oct. MS: Mississippi anglers have caught them best from July to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. LA: Louisiana anglers have caught them best from June to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
 - Tip, Oct. PAN: October mangrove snapper: Destin and Mid-Bay bridges, jetties, deep docks. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 - Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
-- **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Nov-May.
+- **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Dec-Apr.
 
 ### Spawning
 
-- The app: Jun-Aug. Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September. ([Wechsler 2024](https://consensus.app/papers/details/w:a498feef-366b-4de1-a6aa-1f644093b28a/) A)
+- The app: Jun-Aug. Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September. Gulf side of Florida: May to September, most in July. ([Wechsler 2024](https://consensus.app/papers/details/w:a498feef-366b-4de1-a6aa-1f644093b28a/) A; [Fitzhugh 2017](https://sedarweb.org/documents/sedar-51-dw-06-reproductive-parameters-for-the-gulf-of-mexico-gray-snapper-lutjanus-griseus-1991-2015/) B)
 
 ## What it's looking for
 
@@ -63,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Crabs, small fish and shrimp. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - Crabs, shrimp and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
+- SE: On southeast Florida reefs they ate small fish, crabs and shrimp, taken on or close to the reef. ([Barbieri 2003](https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report) A)
 
 ### Stays put or follows
 
@@ -73,10 +83,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: the flat tops of the ridges, where a camera survey found grown ones. They are among the most common fish there. ([Coleman 2004](https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf) A)
 - Hard bottom with cover. They are one of the shallower offshore snappers. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - KEYS: Patch reefs with sharp ledges in 32-38 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) B)
 - Sep-Nov. PAN: The Destin and Mid-Bay bridges, the jetties and the deeper docks. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Mar. PAN: Bigger wrecks in 65-90 ft off Pensacola. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
+- PAN: Off Panama City, stay inside about 115 ft. Survey cameras saw gray snapper on about half the reef sites from 55 to 115 ft, and only about 1 in 5 from 115 to 150 ft. ([NMFS 2005](https://sedarweb.org/documents/sedar-51-dw-05-gray-snapper-lutjanus-griseus-findings-from-the-nmfs-panama-city-laboratory-camera-fishery-independent-survey-2005-2015/) A)
+- PAN: Old tanks and concrete modules. State cameras off the Panhandle counted about 7 per drop on tanks and 3 on modules, against about one every 3 drops on natural rock. Only 4 tank drops. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
+- AL, MS, LA, TX: Pick artificial reef, and stay inside 115 ft. From the Alabama line to Cape San Blas cameras counted 7 times more on artificial reef and 4 times more inside 115 ft. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- Jun-Aug. AL, MS, LA, TX: In summer, water near the bottom can run out of oxygen. Then fish higher: at one 72 ft Louisiana rig there were no fish at all below 50 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- Apr-Jun, Dec-Jan. ECF: Reefs in 60-90 ft off Sebastian. In April, artificial reefs from 45 ft. ([Coastal 2025](https://coastalanglermag.com/?p=244732) C; [Coastal 2022](https://coastalanglermag.com/?p=214958) C; [Coastal 2022](https://coastalanglermag.com/?p=215526) C; [Coastal 2022](https://coastalanglermag.com/?p=216674) C)
+- SE, MIAMI: Right on top of the wreck, a Miami captain says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C)
 
 ## How to catch it
 
@@ -90,6 +107,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Cut fresh ballyhoo or pilchard halves, Live shrimp inshore, Small live pilchards. Lures: Small jigs. ([Florida Sportsman](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Tip, Dec. ECF: December snapper: 90-150 ft, live shrimp or cut bait. ([Capt. Bo Samuel](https://coastalanglermag.com/st-lucie-county-offshore-december-2026/) C)
 - Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
@@ -103,6 +121,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Over wrecks in light current: chum, and let a small mackerel chunk drift back on 30-40 lb fluorocarbon. If they won't eat, go to 20 lb and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
 - Dec-Feb. LA: A lot of chum to bring them up. In clear water, 6 ft of fluorocarbon no heavier than 20-30 lb. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Jun-Aug. MS: 20 lb line and a 3/0 circle hook with a live pogie or croaker. Dead pogie? Hide the hook inside. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
+- ECF: Light fluorocarbon and live bait get more bites. Out of Fort Pierce, live shrimp or cut bait in 90-150 ft. ([Coastal 2022](https://coastalanglermag.com/?p=216674) C; [Coastal 2026](https://coastalanglermag.com/st-lucie-county-offshore-december-2026/) C)
+- Dec-Feb. SE, MIAMI: Wrecks: a live shrimp on a 6/0 circle hook with 6 ft of 30 lb leader. Use the lightest sinker that still holds bottom. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C)
 - If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - If it's slow: PAN: They see the line. Go to 20 lb fluorocarbon and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
 - Tip, Aug. PAN: August mangroves: drop-offs with current, free-lined pilchards. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) B)
@@ -292,6 +312,8 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): BIGBEND best depth now 80-150 ft, limits 0-300 ft; summer depth no longer applies in BIGBEND; PAN months: Feb 0.2 to 0.4, Mar 0.2 to 0.4, Apr 0.2 to 0.4; KEYS months: Feb 1 to 0.9, Mar 1 to 0.85, Apr 1 to 0.85, May 1 to 0.85; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Feb 0.3 -> 0.55, Mar 0.3 -> 0.45, Apr 0.3 -> 0.5. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December 0.2 -> 0.4 (slow month). Why: angler interviews, 37 days.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

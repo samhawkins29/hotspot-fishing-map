@@ -32,7 +32,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jul. ECF: In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Aug-Oct. NE: Best in Aug-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Oct-Dec. PAN: Best now in the bays: 2% of trips caught one, about twice the rate of March to August. (2015-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE May-Jul, Nov-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN Jan-Feb, May-Sep.
+- Jun-Sep. PAN: Pigfish over 5 in are on the grass from Pensacola to Panama City June to September (63% of survey trawls). It is 50% in October and only 7% in November. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- **Still missing:** NE May-Jul, Nov-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN Jan-Feb, May.
 
 ### Spawning
 
@@ -167,7 +168,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.4 | 0.4 | 0.5 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.3 | 0.2 |
-| ECF | 0.3 | 0.3 | 0.5 | 0.4 | 0.5 | 0.5 | 0.4 | 0.5 | 0.6 | 0.5 | 0.4 | 0.3 |
+| ECF | 0.4 | 0.4 | 0.5 | 0.4 | 0.5 | 0.5 | 0.4 | 0.5 | 0.6 | 0.5 | 0.4 | 0.4 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
@@ -208,6 +209,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 6/12 months; SE: not sho
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Dec 0.3 -> 0.5. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle months turned around: best October to December, no longer May to June. Why: on 2015-2025 dock interviews the old months did worse than luck (0.46); months picked from 2005-2014 alone scored 0.63.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

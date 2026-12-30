@@ -26,7 +26,8 @@
     "farrell2014"
    ],
    "spawning": [
-    "schlenker2021"
+    "schlenker2021",
+    "kitchens2014"
    ]
   },
   "wahoo": {
@@ -92,7 +93,8 @@
     "jolley1977",
     "fs_sail_north",
     "fs_out_panhandle",
-    "mrip"
+    "mrip",
+    "iccat_tags"
    ],
    "spawning": [
     "richardson2009",
@@ -207,6 +209,9 @@
    "season": [
     "noaa_longline_log",
     "pan_mrip"
+   ],
+   "spawning": [
+    "noaa_yellowfin"
    ]
   },
   "blackfin_tuna": {
@@ -408,6 +413,9 @@
    ],
    "spawning": [
     "saillant2014"
+   ],
+   "sst": [
+    "oisst_mrip"
    ]
   },
   "great_barracuda": {
@@ -476,6 +484,9 @@
    ],
    "front": [
     "kajiura2026"
+   ],
+   "spawning": [
+    "baremore2012"
    ]
   },
   "spinner_shark": {
@@ -500,7 +511,8 @@
    ],
    "season": [
     "rider2021",
-    "friess2021"
+    "friess2021",
+    "mrip"
    ],
    "spawning": [
     "simpfendorfer2005"
@@ -533,7 +545,8 @@
    ],
    "spawning": [
     "noaa_redsnapper",
-    "safmc_spawning"
+    "safmc_spawning",
+    "lowerre2012"
    ],
    "forage": [
     "noaa_redsnapper"
@@ -552,7 +565,8 @@
     "bacheler2016"
    ],
    "spawning": [
-    "noaa_vermilion"
+    "noaa_vermilion",
+    "fitzhugh2015vs"
    ],
    "forage": [
     "noaa_vermilion"
@@ -588,7 +602,8 @@
     "fwc_graysnapper"
    ],
    "spawning": [
-    "wechsler2024"
+    "wechsler2024",
+    "fitzhugh2017gs"
    ]
   },
   "mutton_snapper": {
@@ -749,7 +764,8 @@
    "spawning": [
     "gsmfc_scamp",
     "safmc_spawning",
-    "usgs_groupers_edge"
+    "usgs_groupers_edge",
+    "lombardi2012scamp"
    ]
   },
   "goliath_grouper": {
@@ -790,7 +806,8 @@
    ],
    "spawning": [
     "marmap2007_gaj",
-    "noaa_amberjack"
+    "noaa_amberjack",
+    "sedar33_aj"
    ],
    "forage": [
     "noaa_amberjack"
@@ -827,7 +844,8 @@
    ],
    "spawning": [
     "gsmfc_gtf",
-    "mackichan2007"
+    "mackichan2007",
+    "simmons2012"
    ],
    "forage": [
     "gsmfc_gtf",
@@ -907,7 +925,8 @@
     "able1993"
    ],
    "spawning": [
-    "noaa_goldentile"
+    "noaa_goldentile",
+    "sedar22_tilefish"
    ],
    "forage": [
     "noaa_goldentile"
@@ -1031,7 +1050,11 @@
    ],
    "spawning": [
     "asmfc_trout_habitat2025",
-    "fwc_sst"
+    "fwc_sst",
+    "fwc_trout2024"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "tarpon": {
@@ -1119,7 +1142,8 @@
    ],
    "spawning": [
     "fwc_sheepshead",
-    "fwc_tampa_guide"
+    "fwc_tampa_guide",
+    "fwc_sheepshead2017"
    ],
    "forage": [
     "fwc_sheepshead"
@@ -1156,7 +1180,9 @@
     "gcoos_flounder"
    ],
    "season": [
-    "fwc_tampa_guide"
+    "fwc_tampa_guide",
+    "mrip",
+    "fwc_fim"
    ],
    "structure": [
     "gcoos_flounder",
@@ -1167,12 +1193,15 @@
    ],
    "spawning": [
     "gcoos_flounder",
-    "fitzhugh2008"
+    "fitzhugh2008",
+    "corey2017"
    ]
   },
   "gulf_flounder": {
    "season": [
-    "fitzhugh2008"
+    "fitzhugh2008",
+    "mrip",
+    "fwc_fim"
    ],
    "structure": [
     "fitzhugh2008"
@@ -1186,6 +1215,9 @@
    "spawning": [
     "merriner1976",
     "luczkovich1999"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "southern_kingfish": {
@@ -1193,7 +1225,8 @@
     "clardy2014"
    ],
    "spawning": [
-    "smith1985"
+    "smith1985",
+    "clardy2012"
    ]
   },
   "ladyfish": {
@@ -1215,7 +1248,8 @@
     "fwc_mullet"
    ],
    "spawning": [
-    "pafford1983"
+    "pafford1983",
+    "fwc_mullet2014"
    ]
   },
   "white_grunt": {
@@ -1225,7 +1259,8 @@
    ],
    "season": [
     "stallings2016",
-    "mrip"
+    "mrip",
+    "keenan2018"
    ],
    "structure": [
     "stallings2016"
@@ -1343,7 +1378,11 @@
     "pan_rodeo"
    ]
   },
-  "rainbow_runner": {},
+  "rainbow_runner": {
+   "season": [
+    "mrip"
+   ]
+  },
   "atlantic_sharpnose_shark": {
    "sst": [
     "drymon2010"
@@ -1403,6 +1442,9 @@
   "blue_runner": {
    "season": [
     "mrip"
+   ],
+   "spawning": [
+    "goodwin1985"
    ]
   },
   "atlantic_croaker": {

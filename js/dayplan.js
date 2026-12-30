@@ -14,6 +14,7 @@
 // stops in order), cruiseKn, date, el }, el being
 // the empty #tp-longtrip box under the range line. setLongTrip(fn) lets a long-trip module add miles: fn(detail) ->
 // { kind, addNm, why: [] } or null (js/boat.js check()).
+import { askWest, onWest, withWest } from './west.js';
 import { CLOSE } from './close-calls.js';
 import { termsLinks } from './fishrules.js';
 import { INLETS, pickedInlet, nearestInlet } from './inlets.js';
@@ -53,10 +54,12 @@ let longTrip = null;
 export function setLongTrip(fn) { longTrip = fn; }
 
 const files = {};
+const SAT = 'data/sat/';
+onWest(() => { for (const [url, f] of Object.entries(files)) if (url.startsWith(SAT)) f.at = 0; });
 async function load(url, keepMs = 20 * 60e3) {
   const c = files[url];
   if (c?.data && Date.now() - c.at < keepMs) return c.data;
-  try { const r = await fetch(url); if (r.ok) files[url] = { at: Date.now(), data: await r.json() }; } catch { /* offline: keep what we have */ }
+  try { const r = await fetch(url); if (r.ok) files[url] = { at: Date.now(), data: url.startsWith(SAT) ? await withWest(url.slice(SAT.length), await r.json()) : await r.json() }; } catch { /* offline: keep what we have */ }
   return files[url]?.data || null;
 }
 
@@ -97,7 +100,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   const placeOf = (s) => placeName(s, inlet());
   const stops = () => getTrip().fish.map((id) => ({ id, s: day().spots[id] })).filter((x) => x.s);
 
-  async function loadWeather() {
+  async function loadWeather(from = inlet()) {
+    askWest(from.lon);
     [forecast, outlook, tides, wind] = await Promise.all(['forecast', 'outlook', 'tides', 'wind'].map((f) => load(`data/sat/${f}_latest.json`)));
   }
   async function compute() {
@@ -724,7 +728,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     get news() { return firstStay ? [STAY] : sameTrip ? [...changes.filter((c) => !day().spots[c.id]?.was), ...getTrip().fish.filter((id) => day().spots[id]?.was).map((id) => ({ kind: 'spot', tone: 'info', short: `${name(id)} spot moved` }))] : []; },
     /** A saved trip's weather against the last look at it: [{ tone, text, short }]. Spots and fish are looked at when it is opened. */
     async checkSaved(t) {
-      await loadWeather();
+      await loadWeather(INLETS.find((x) => x.id === t.day?.from));
       const now = picture(t);
       if (t.look?.key === now.key) return { items: compareTrip(t.look, now, { name }) };
       return { items: now.level === 'stay' ? [STAY] : [], look: { ...now, spots: {}, keep: {} } }; // never looked at, or your boat changed: start here

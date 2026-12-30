@@ -5,32 +5,33 @@
 // The gray pictures are 1024 px squares at tile levels 9, 11, 13 and 14; map tiles are cut from them on the device,
 // so the layer works offline.
 import { getTheme, onTheme } from './theme.js';
+import { MAP_BOUNDS, WEST_LINE } from './west.js';
 
-const BASE = 'data/relief/';
 const BLOCK = 1024;
 const MAX_BLOCKS = 20;     // 4 MB of memory each
 const MAX_Z = 14;
 const RETRY_MS = 20000;
 
-let index = null, indexLoading = null, indexFailed = -Infinity;
+const newSet = (base) => ({ base, index: null, loading: null, failed: -Infinity, survey: null, surveyLoading: null });
+const FL = newSet('data/relief/'), WE = newSet('data/west/relief/'); // Florida, and west of it (js/west.js)
 let gaps = false;          // a picture would not load, so part of the layer is missing on screen
 const blocks = new Map();  // file -> Promise<ImageBitmap>, oldest use first
 
-function loadIndex() {
-  if (!indexLoading) {
-    if (Date.now() - indexFailed < RETRY_MS) return Promise.reject(new Error('relief: waiting to retry'));
-    indexLoading = fetch(BASE + 'index.json')
+function loadIndex(set) {
+  if (!set.loading) {
+    if (Date.now() - set.failed < RETRY_MS) return Promise.reject(new Error('relief: waiting to retry'));
+    set.loading = fetch(set.base + 'index.json')
       .then((r) => { if (!r.ok) throw new Error('relief ' + r.status); return r.json(); })
-      .then((j) => { index = { ...j, names: new Map(j.files.map((f) => [f.slice(0, f.lastIndexOf('_')), f])) }; return index; })
-      .catch((e) => { indexLoading = null; indexFailed = Date.now(); throw e; });
+      .then((j) => { set.index = { ...j, names: new Map(j.files.map((f) => [f.slice(0, f.lastIndexOf('_')), set.base + f])) }; return set.index; })
+      .catch((e) => { set.loading = null; set.failed = Date.now(); throw e; });
   }
-  return indexLoading;
+  return set.loading;
 }
 
 function block(f) {
   let p = blocks.get(f);
   if (p) blocks.delete(f);
-  else p = fetch(BASE + f).then((r) => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.blob(); }).then((b) => createImageBitmap(b));
+  else p = fetch(f).then((r) => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.blob(); }).then((b) => createImageBitmap(b));
   blocks.set(f, p);
   p.catch(() => { if (blocks.get(f) === p) blocks.delete(f); });
   while (blocks.size > MAX_BLOCKS) blocks.delete(blocks.keys().next().value);
@@ -65,12 +66,14 @@ const NIGHT = look((v) => (v > -0.31 ? pack(true, 0.25 + 0.8 * v) : pack(false, 
 
 async function drawTile(z, x, y, size) {
   const LOOK = dark ? NIGHT : DAY;
-  const ix = index || await loadIndex();
+  const lon = (i) => i / 2 ** z * 360 - 180, sets = [lon(x) < WEST_LINE && WE, lon(x + 1) > WEST_LINE && FL].filter(Boolean);
   const parts = [];
-  for (const level of levelsFor(z)) {
-    for (const p of piecesFor(z, x, y, level)) {
-      const f = ix.names.get(p.name);
-      if (f) parts.push(block(f).then((img) => ({ ...p, img }), () => { gaps = true; return null; }));
+  for (const ix of await Promise.all(sets.map((s) => s.index || loadIndex(s)))) {
+    for (const level of levelsFor(z)) {
+      for (const p of piecesFor(z, x, y, level)) {
+        const f = ix.names.get(p.name);
+        if (f) parts.push(block(f).then((img) => ({ ...p, img }), () => { gaps = true; return null; }));
+      }
     }
   }
   if (!parts.length) return null;
@@ -111,7 +114,7 @@ export function addReliefLayer(maplibregl, map, id, beforeId) {
     return { data: await createImageBitmap(blank) };
   });
   const template = 'relief://{z}/{x}/{y}';
-  map.addSource(id, { type: 'raster', tiles: [template], tileSize: 256, minzoom: 5, maxzoom: MAX_Z, bounds: [-88.5, 23.5, -78.5, 31.5], attribution: 'Bottom surveys: NOAA, USGS' });
+  map.addSource(id, { type: 'raster', tiles: [template], tileSize: 256, minzoom: 5, maxzoom: MAX_Z, bounds: MAP_BOUNDS, attribution: 'Bottom surveys: NOAA, USGS' });
   map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, beforeId);
   const relook = () => { if (onDark(map) !== dark) { dark = !dark; map.getSource(id)?.setTiles([template]); } };
   onTheme(relook);
@@ -120,26 +123,26 @@ export function addReliefLayer(maplibregl, map, id, beforeId) {
   let tried = 0;
   const again = () => { if (gaps && Date.now() - tried > RETRY_MS) { tried = Date.now(); gaps = false; map.getSource(id)?.setTiles([template]); } };
   map.on('moveend', again);
-  window.addEventListener('online', () => { indexFailed = -Infinity; tried = 0; again(); });
+  window.addEventListener('online', () => { FL.failed = WE.failed = -Infinity; tried = 0; again(); });
 }
 
 // ---------------------------------------------------------------------------
 // Which survey is under a tapped spot
 // ---------------------------------------------------------------------------
-let survey = null, surveyLoading = null;
-function loadSurvey() {
-  surveyLoading ||= loadIndex().then((ix) => fetch(BASE + ix.survey.file)).then((r) => { if (!r.ok) throw new Error('relief survey ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); })
-    .then((b) => (survey = new Uint8Array(b))).catch((e) => { surveyLoading = null; throw e; });
-  return surveyLoading;
+function loadSurvey(set) {
+  set.surveyLoading ||= loadIndex(set).then((ix) => fetch(set.base + ix.survey.file)).then((r) => { if (!r.ok) throw new Error('relief survey ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); })
+    .then((b) => (set.survey = new Uint8Array(b))).catch((e) => { set.surveyLoading = null; throw e; });
+  return set.surveyLoading;
 }
 
 /** { kind: 'none' | 'ship' | 'survey', year, feet } or null when unknown (not loaded, or outside the map). */
 export async function surveyAt(lon, lat) {
-  try { if (!survey) await Promise.race([loadSurvey(), new Promise((_, no) => { setTimeout(no, 800); })]); } catch { return null; }
-  if (!survey) return null;
-  const s = index.survey, x = Math.floor((lon - s.west) / s.step), y = Math.floor((s.north - lat) / s.step);
+  const set = lon < WEST_LINE ? WE : FL;
+  try { if (!set.survey) await Promise.race([loadSurvey(set), new Promise((_, no) => { setTimeout(no, 800); })]); } catch { return null; }
+  if (!set.survey) return null;
+  const s = set.index.survey, x = Math.floor((lon - s.west) / s.step), y = Math.floor((s.north - lat) / s.step);
   if (x < 0 || y < 0 || x >= s.width || y >= s.height) return null;
-  return decodeSurvey(survey[y * s.width + x]);
+  return decodeSurvey(set.survey[y * s.width + x]);
 }
 export function decodeSurvey(v) {
   if (!v) return { kind: 'none' };

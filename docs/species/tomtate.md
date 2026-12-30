@@ -30,7 +30,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. NE, ECF: Main spawning months. Survey traps caught them on 3 sets in 4 inside 70 ft. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Jun-Sep. NE, ECF: Shallow reefs: 78% of trap sets inside 70 ft and 20% past 130 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Dec-Feb. NE, ECF: In winter look farther offshore, where they were most common off the Southeast. None were caught in water below 50°F. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
-- **Still missing:** NE Mar, Oct-Nov; ECF Mar, Oct-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Jun-Nov. PAN: Summer and fall. Divers on Alabama artificial reefs counted about 5 to 10 times more tomtate then than in winter and spring. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
+- Jun-Nov. AL: Summer and fall are thickest on Alabama's tanks and small reefs, in 60-110 ft. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
+- **Still missing:** NE Mar, Oct-Nov; ECF Mar, Oct-Nov; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Dec-May.
 
 ### Spawning
 
@@ -52,6 +54,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Live bottom with sponge and coral. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+- PAN: For bait, try reefs in under 115 ft. Robot cameras from Perdido Key to Cape San Blas counted about seven times more tomtate there than on deeper reefs. (2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- AL, MS, LA, TX: For live bait, try reefs inside 115 ft: cameras from the Alabama line to Cape San Blas counted 7 times more tomtate there than deeper. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 
 ## How to catch it
 
@@ -215,6 +219,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE + ECF best 30-180 -> 30-70 ft (10-300). Why: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.75; Southeast 0.44 -> 0.62; Keys 0.42 -> 0.54. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 3-6 -> 4-7. Why: Sedberry 2006 (May to July, none ready in April) next to an older study (April-May).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

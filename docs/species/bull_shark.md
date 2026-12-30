@@ -29,11 +29,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jul. SW: Tampa Bay and around Anna Maria: mostly blacktips, with some bulls and hammerheads. ([The 2018](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
 - Nov-Feb. SE: Tagged fish stay the most now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
 - Jun-Oct. SE: Tagged fish stay the least now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
 - Apr-Aug. KEYS, SW, BIGBEND, PAN: The spring and summer peak for tagged fish. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
 - Jun-Jul. SW: Newborns appear in the Caloosahatchee River. ([Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
 - Dec-Jan. KEYS: Around the Keys and Florida Bay, bull sharks are there all year, but survey lines caught the most in December and January. ([Hammerschlag 2012](https://doi.org/10.1371/journal.pone.0045958) A)
+- Jun, Sep. TX: In Texas bays June is the top netting month: bull sharks were in 31% of overnight nets, 25% in September and 7% in November. Many are young. No July or August nets. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- Tip, May-Jun. SW: May and June sharks in the shallow bays behind Naples. ([Capt. Todd Geroy](https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/) C)
 - **Still missing:** NE all year; ECF all year; SE Mar-May; KEYS Feb-Mar, Sep-Nov; SW Sep-Mar; BIGBEND Sep-Mar; PAN Sep-Mar.
 
 ### Spawning
@@ -46,6 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Young ones in the Indian River Lagoon ate mostly stingrays and catfish. In Texas bays it was mullet, croaker-type fish and catfish. ([Snelson 1984](https://stars.library.ucf.edu/facultybib1980/349) A; [TinHan 2021](https://www.frontiersin.org/articles/10.3389/fmars.2021.664316/full) A)
 - Mullet, tarpon, catfish, menhaden, snook, snapper, stingrays and small sharks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+- Jun-Jul, Oct-Nov. AL, MS, LA, TX: Menhaden are a close-in bait: five in six caught by survey trawls in summer and fall were inside 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -55,7 +59,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- May-Jun. SW: Shallow bays behind Naples, often only 4-5 ft deep. ([Naples 2015](https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/) C)
 - Shallow coast, under about 100 ft: bays, harbors, river mouths and even fresh water. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+- Jun-Sep. PAN: From Panama City to Apalachicola, over half the survey net sets with a bull shark (24 of 45) were at Indian Pass. St. Andrew Bay had one. Most were about 5 to 8 ft. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Jul-Sep. TX, LA: Late summer: Texas is best. Bull sharks were on 27% of survey longline sets in about 30-60 ft and 17% in 60-100 ft. Off Louisiana it was 16% and 6%. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- Apr-Jun, Sep-Nov. TX: Matagorda Bay held about twice as many bull sharks as Sabine Lake or Aransas Bay: in 25% of survey nets against 14% and 12%. Many are young. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- TX: Nearly fresh water is no problem: in Texas, bull sharks are often caught where the bay is hardly salty. ([Dominguez 2026](https://www.tamug.edu/wellsfisherieslab/pdf/publications/dominguez-lein-roring-et-al-2026.pdf) A)
+- Jun-Aug. LA: West of the Mississippi River, summer low oxygen may push menhaden schools tight to the beach. Worth a look there for the fish that eat them. ([Gulf 2015](https://sedarweb.org/documents/s63rd12-the-gulf-menhaden-fishery-of-the-gulf-of-mexico-a-regional-management-plan-2015-revision) B)
+- Jun-Jul. LA: Central Louisiana summer dead zone: 59% of bottom readings in 30-60 ft were low in oxygen, 42% in 60-90 ft, 25% in 90-120 ft, almost none past 180 ft. It varies a lot by year. ([NOAA](https://www.ncei.noaa.gov/waf/hypoxia-waf/documents/hypoxia/csv/) A)
+- Jun-Jul. TX: Off Texas the dead zone is smaller: 15% of June and July bottom readings in 30-60 ft were low in oxygen, 11% in 60-90 ft and almost none past 90 ft. ([NOAA](https://www.ncei.noaa.gov/waf/hypoxia-waf/documents/hypoxia/csv/) A)
 
 ## How to catch it
 
@@ -176,7 +188,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 | ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 |
-| SE | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.7 | 0.8 |
+| SE | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.4 | 0.4 | 0.3 | 0.3 | 0.4 | 0.7 | 0.8 |
 | KEYS | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 |
 | SW | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
@@ -216,6 +228,8 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 77-87.8 -> 73.4-86.0F (adult preference 24-26C in SE FL, Gulf use >28C); SE season Nov-Feb high/Jun-Oct low (contradicted flat 0.6); KEYS spring-summer peak; sst_confidence low->medium (Florida adult telemetry) (rider2021).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE Jun 0.35 -> 0.4, Jul 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

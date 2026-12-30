@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Most plentiful at 75-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- Nov-Apr. PAN: The warmer the better: anglers had one on 10% of Gulf trips above 72°F, 7% at 70-72 and 3% at 64-70. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 75.2-86 °F, found at 68-90.5 °F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -28,13 +29,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: Off Anna Maria on full-day trips: troll plugs over the wrecks. ([The 2023](https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/) C)
 - Aug-Dec. SW: Best in Aug-Dec: anglers caught them on 5% of boat trips in the open Gulf, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug. SE: A captain finds them running with kingfish. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
 - Mar-Apr. KEYS: Best in Mar-Apr: anglers caught them on 20% of boat trips past 10 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jun. NE: Best in May-Jun: anglers caught them on 8% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug. SE: Best in Jun-Aug: anglers caught them on 28% of boat trips inside 3 miles, against 14% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Oct. PAN: Best now: anglers got them on 6% of offshore trips, against 3.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Jan-Jul; BIGBEND all year; PAN Nov-May.
+- Jun-Jul. PAN: June and July were the best months for little tunny on Panama City charter trolling trips in the 1970s. ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
+- Jun-Oct. PAN: Destin charters: 35% of ocean trips caught one from June to October, best in July and August. It was 15% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Nov. AL: Alabama anglers have caught them best from June to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul, Sep-Oct. MS: Mississippi anglers have caught them best in July and again in September and October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Feb-Jul; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
 
@@ -70,7 +76,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jul. SW: Anchor over a ledge in 40-75 ft and drift live shiners on top. ([The 2018](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
+- Nov. SW: Within a mile of the Anna Maria beaches: a live shiner on a long-shank hook with no weight. ([The 2020](https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/) C)
 - Jul. PAN: Topwater plugs are fun for them off the beach, a forum post from July says. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
+- PAN: Troll and you will likely find them. They were the second most caught fish on northwest Florida charter trolling trips in 1984, nearly twice as many as king mackerel. ([Brusher 1987](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr492/mfr49213.pdf) A)
+- Jun-Aug. SE: Off Jupiter: chum with glass minnows, then cast a fly that looks like one. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fly-fishing-for-bonito/397473) C)
+- Tip, Jul. SW: July mackerel and bonito: shiners on top over ledges in 40-75 ft. ([Capt. Warren Girle](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
+- Tip, Nov. SW: November bonito within a mile of the beach. ([Capt. David White](https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/) C)
 - Cast to surface-feeding schools; great kingfish and tuna bait. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
 
 ### Best light, tide and moon
@@ -218,6 +230,8 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 9/12 months; SE: peak Ju
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.6 to 0.45, Mar 0.6 to 0.5, Oct 0.6 to 0.4, Nov 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

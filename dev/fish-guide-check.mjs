@@ -9,7 +9,7 @@ import { guideParts, nowLines, withSlow } from '../js/fishguide.js';
 const json = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)));
 const guide = json('fish-guide.json'), rules = json('hotspot-rules.json'), grades = json('source-grades.json'), reviews = json('source-reviews.json').sources;
 const tipGrades = json('tip-grades.json').tips, values = json('value-sources.json').fish;
-const ids = rules.species.map((s) => s.id), regions = [...rules.regions.map((r) => r.id), 'MIAMI'];
+const ids = rules.species.map((s) => s.id), regions = [...rules.regions.map((r) => r.id), 'MIAMI', 'MIDGROUNDS'];
 const WAITING = ['AL', 'MS', 'LA', 'TX']; // states the map does not cover yet: their lines are on file and must not show
 let bad = 0;
 const check = (name, problems) => { console.log(problems.length ? 'FAIL' : 'PASS', '', name, problems.slice(0, 8).join(' | ')); bad += problems.length ? 1 : 0; };
@@ -42,6 +42,9 @@ for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++
   const f = guide.fish[id], here = (l) => (l || []).filter((e) => (!e.regions || e.regions.includes(region)) && (!e.months || e.months.includes(m)));
   if ([...nowLines(guide, id, region, m), ...['look', 'why', 'follows', 'wants', 'temp', 'catch', 'slow', 'when', 'bigger', 'release'].flatMap((k) => here(f[k]))].some((e) => !h.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
   if (Object.values(f).flat().some((e) => e.regions?.every((r) => WAITING.includes(r)) && h.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} shows a line from a state off the map`);
+  const shown = new Set(Object.values(f).flat().filter((e) => !e.regions || e.regions.includes(region)).map((e) => e.text));
+  const stray = Object.values(f).flat().find((e) => e.regions && !e.regions.includes(region) && !shown.has(e.text) && ![...shown].some((t) => t.includes(e.text)) && h.includes(plainText(e.text)));
+  if (stray) broken.push(`${id} ${region} ${m} shows a ${stray.regions} line: ${stray.text.slice(0, 60)}`);
   if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
 }
 check('every card reads clean and shows its gaps', broken);

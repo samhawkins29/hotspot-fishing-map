@@ -66,8 +66,35 @@ export function readLine(line) {
   return null;
 }
 
+// Alabama, Mississippi, Louisiana, Texas and NOAA's Gulf limits are in our own short words (tools/staterules_map.py), so they get their own patterns.
+// The same promise: start to end, or the fish is left out.
+const KIND = { snapper: 'snapper', grouper: 'grouper', 'reef fish': 'reef' };
+const together = (per, kind) => ({ id: KIND[kind], per });
+const STATE_LINES = [
+  [/^(\d+) per person(?: per day)?$/, (m) => ({ per: +m[1] })],
+  [/^(\d+) per person; (?:one|two) of them may be over \d+"$/, (m) => ({ per: +m[1] })],
+  [/^(\d+) per person\. one over \d+" a year with the [a-z ]+ tag, and one more with the bonus tag$/, (m) => ({ per: +m[1] })], // the tags add to it: left out
+  [/^(\d+) per person, (?:no more than|up to) (\d+) per boat(?: per trip)?$/, (m) => ({ per: +m[1], boat: +m[2] })],
+  [/^(\d+) per boat$/, (m) => ({ boat: +m[1] })],
+  [/^(\d+) per person, counted in (\d+) (snapper|grouper|reef fish)(?: per person)? together$/, (m) => ({ per: +m[1], groups: [together(+m[2], m[3])] })],
+  [/^counted in (\d+) (reef fish) per person together$/, (m) => ({ groups: [together(+m[1], m[2])] })],
+  [/^(\d+) (snapper|grouper) per person together$/, (m) => ({ groups: [together(+m[1], m[2])] })],
+  [/^(?:(\d+) per person, counted in )?(\d+) per person, all (grouper) together \(no more than \d+ red and \d+ gag\)$/, (m) => ({ per: +(m[1] || m[2]), groups: [together(+m[2], m[3])] })],
+  [/^(\d+) per person, all reef fish with no limit of their own together$/, (m) => ({ groups: [{ id: 'reef_rest', name: 'reef fish with no limit of their own', per: +m[1] }] })],
+  [/^(\d+) per person, together with lesser amberjack$/, (m) => ({ per: +m[1] })],
+  [/^no (?:state )?limit$/, () => ({ none: true })],
+  [/^\d+ pounds per person$/, () => ({ weight: true })],
+];
+/** One of our own bag lines for a Gulf state or for federal water there -> rule, or null when we can't read it. */
+export function readStateLine(line) {
+  const t = String(line).toLowerCase().trim().replace(/\.$/, '');
+  for (const [re, make] of STATE_LINES) { const m = t.match(re); if (m) return make(m); }
+  return null;
+}
+
 /**
- * What bounds one fish at one spot. bag = bagWords() from js/fishrules.js: { places: [{ bag, federal }], hms, extra, stale, season }.
+ * What bounds one fish at one spot. bag = bagWords() from js/fishrules.js: { places: [{ bag, federal }], hms, extra, stale, season },
+ * and off Alabama to Texas also gulf: [{ bag, federal }] in our own words.
  * -> { rules: [...] } or { unread: 'why it can't be added up' }.
  */
 export function boxRules(bag, inState, month) {
@@ -87,6 +114,13 @@ export function boxRules(bag, inState, month) {
       said = true;
       rules.push(r.rule);
     }
+  }
+  for (const p of bag.gulf || []) {
+    if (p.federal && inState) continue;
+    const r = readStateLine(p.bag);
+    if (!r) return { unread: 'we could not add up its bag limit' };
+    said = true;
+    rules.push(r);
   }
   if (bag.hms) {
     const r = readLine(bag.hms);

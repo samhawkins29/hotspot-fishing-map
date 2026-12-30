@@ -89,6 +89,14 @@ MANUAL_CHANGES.setdefault("pigfish", []).append(("2026-12-29", PAN_GAPS_PR, "mer
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips."))
 MANUAL_CHANGES.setdefault("blue_runner", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years."))
 BAIT_PR = 181
+SWBB_GAPS_PR = 210
+DESTIN_PR = 190
+_destin = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "destin_science_2026_12", "changes.json"), encoding="utf-8"))
+for _c in _destin["changes"]:
+    MANUAL_CHANGES.setdefault(_c["fish"], []).append(("2026-12-29", DESTIN_PR, "open", f"Panhandle {'months' if _c['set'].startswith('season') else 'depth band'} changed. {_c['plain']} Why: tools/destin_science_2026_12/README.md."))
+GULF_UNI_PR = 213
+for _f in ("almaco_jack", "atlantic_croaker", "atlantic_sharpnose_shark", "atlantic_spadefish", "black_drum", "blackfin_tuna", "blacktip_shark", "blue_marlin", "blue_runner", "bluefin_tuna", "bluefish", "bonnethead", "bull_shark", "cobia", "common_snook", "crevalle_jack", "dolphinfish", "florida_pompano", "gafftopsail_catfish", "golden_tilefish", "gray_snapper", "gray_triggerfish", "great_barracuda", "great_hammerhead", "greater_amberjack", "gulf_flounder", "gulf_kingfish", "hardhead_catfish", "horse_eye_jack", "king_mackerel", "ladyfish", "lane_snapper", "lionfish", "little_tunny", "nurse_shark", "permit", "pinfish", "rainbow_runner", "red_drum", "red_porgy", "red_snapper", "rock_hind", "sailfish", "sand_seatrout", "scamp", "sheepshead", "shortfin_mako", "southern_flounder", "southern_kingfish", "spanish_mackerel", "spinner_shark", "spot", "spotted_seatrout", "striped_mullet", "tarpon", "tiger_shark", "tomtate", "tripletail", "vermilion_snapper", "wahoo", "white_marlin", "whitebone_porgy", "yellowedge_grouper", "yellowfin_tuna"):
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", GULF_UNI_PR, "merged", "Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change."))
 
 
 def _food_web_new():
@@ -108,6 +116,7 @@ ATLANTIC_PR = 183
 for _fish in ("red_drum spotted_seatrout black_drum common_snook tarpon florida_pompano spanish_mackerel bonefish permit cobia yellowtail_snapper mutton_snapper "
               "lane_snapper crevalle_jack blackfin_tuna").split():
     MANUAL_CHANGES.setdefault(_fish, []).append(("2026-12-29", ATLANTIC_PR, "merged", "Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change."))
+MANUAL_CHANGES.setdefault("tripletail", []).append(("2026-12-29", SWBB_GAPS_PR, "open", "Southwest Gulf: shows down to 62 F surface water, best from 72 (offshore_sst_f_by_region.SW), was 68 and 75.2. Why: 68 was a guess. In NOAA dock interviews matched to satellite temperature, boats had one on 1.1% of winter trips at 64-68 F and 1.9% above 70, in both decades; under 64 almost none."))
 MANUAL_CHANGES.setdefault("yellowtail_snapper", []).append(("2026-12-21", GAPS_PR, "open", "Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate."))
 MANUAL_CHANGES.setdefault("black_sea_bass", []).append(("2026-12-21", GAPS_PR, "open", "Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates."))
 MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))
@@ -351,6 +360,24 @@ def _swbb():
 
 for _sid, _txt in _swbb().items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", SWBB_PR, "merged", _txt + ". Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md)."))
+# East coast round two (tools/east_coast_2026_12): months from its own list, and a note for each fish that only got words
+EAST_PR = 214
+
+
+def _east():
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "east_coast_2026_12")
+    out = {}
+    for c in json.load(open(os.path.join(here, "changes.json"), encoding="utf-8"))["changes"]:
+        kind, area, *month = c["set"].split(".")
+        out.setdefault(c["fish"], {}).setdefault(area, []).append(f"{MONTH_NAMES[int(month[0])]} {c['old']:g} -> {c['new']:g}" if kind == "season" else "now shown as Uncommon here")
+    return {f: "; ".join(f"{a} " + ", ".join(v) for a, v in areas.items()) for f, areas in out.items()}
+
+
+for _sid, _txt in _east().items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", EAST_PR, "open", _txt + ". Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md)."))
+for _sid in ("sheepshead wahoo swordfish yellowfin_tuna hogfish permit gray_snapper mutton_snapper black_grouper dolphinfish southern_flounder black_drum red_drum gray_triggerfish crevalle_jack spanish_mackerel "
+             "florida_pompano southern_kingfish golden_tilefish little_tunny king_mackerel").split():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", EAST_PR, "open", "Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change."))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

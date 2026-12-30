@@ -18,6 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: Cold water helps: from November to March anglers had them on 43% of Gulf trips at 58-66°F and 27% at 70-76. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - NE, ECF: Off the Carolinas they were most common over tall, unbroken rock in 65-200 ft where the bottom water was above about 77°F. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
@@ -31,7 +32,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Nov. KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - all year. NE, ECF: Rare on reefs off northeast and east-central Florida. That survey's main group is off southern North Carolina and northern South Carolina. ([Bacheler 2025](https://doi.org/10.1093/mcfafs/vtaf019) A)
-- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
+- May-Dec. PAN: The St. Andrew jetties at Panama City had a few from about April or May to December. Only one turned up at East Pass in Destin. (dive study, 1967-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- Tip, Jun-Aug. BIGBEND: Summer sea bass and grunts close in, as shallow as 30 ft. ([Capt. Tommy Thompson](https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/) C)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jan-Mar.
 
 ### Spawning
 
@@ -52,7 +55,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Jun-Aug. BIGBEND: Reef fish move closer in for summer here, often as shallow as 30 ft. Sea bass and grunts are a good bet there. ([Natural](https://www.naturalnorthflorida.com/blog/fin-fishing-options-bay-scalloping-floridas-natural-north-florida-gulf-coast/) C)
 - Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+- PAN: Not a fish to plan a Destin trip around. State cameras off the Panhandle saw one white grunt in 348 drops, in 33 to 121 ft. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
 
 ## How to catch it
 
@@ -62,10 +67,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Gap:** no source graded C or better yet.
+- Tip, Jan. SW: January grunts and hogfish: live shrimp on ledges in 20-45 ft. ([Capt. Danny Stasny](https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/) B)
 
 ### How to fish it
 
+- Jan. SW: Live shrimp on the bottom along ledges and reefs in 20-45 ft off Anna Maria. ([The 2023](https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/) C)
 - Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 
 ### Best light, tide and moon
@@ -177,9 +183,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.6 | 0.9 | 0.9 |
 | SW | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 |
-| PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.3 |
 
-NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
+NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 
@@ -216,6 +222,7 @@ NE: peak none; shown 9/12 months; ECF: peak none; shown 12/12 months; SE: peak a
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.5, Jun 0.5, Jul 0.6, Aug 0.55, Sep 0.45, Oct 0.55. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE and ECF now "Uncommon here": season capped at 0.5 (was up to 1.0). Why: caught by 15 of 1,596 reef boats past 3 nm in northeast Florida (0.9%) and 48 of 2,729 in east central (1.8%), 2015-2025. Off Indian River and St. Lucie counties it is commoner (4.0%) but shares the same setting.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9; SW months: Jan 0.6 to 0.8, Feb 0.6 to 0.8, Mar 0.7 to 0.85, Apr 1 to 0.9, May 1 to 0.85, Jun 0.9 to 0.8, Nov 0.7 to 0.8, Dec 0.6 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. White grunt are uncommon off Destin; most are caught from Panama City east. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

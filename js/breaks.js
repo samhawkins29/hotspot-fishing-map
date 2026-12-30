@@ -11,6 +11,7 @@
 //   br.ledgeSegments      break pieces that run over the shelf-edge ledge (js/ledge.js),
 //                         drawn with a magenta glow and fed to the wahoo hot spot boost
 import { loadDepthGrid } from './depth.js';
+import { onWest, westItem, westSat } from './west.js';
 import { buildLedge, splitLedgeBreaks, LEDGE, LEDGE_BOOST_MAX_AGE_H } from './ledge.js';
 
 const SRC = 'breaks';
@@ -23,7 +24,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export function initBreaks(map, opts = {}) {
   const base = opts.base || 'data/sat/';
   const saved = (() => { try { return JSON.parse(localStorage.getItem('hotspot.breaks.v1')) || {}; } catch { return {}; } })();
-  const state = { on: saved.on ?? false, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, file: null, info: null,
+  const state = { on: saved.on ?? false, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, file: null, info: null, west: [],
     ledgeFc: { type: 'FeatureCollection', features: [] } };
   let ledge = null;
   async function getLedge() {
@@ -87,6 +88,20 @@ export function initBreaks(map, opts = {}) {
     }
   }
 
+  // west of Florida (js/west.js) the lines are only drawn: scores and the trolling route read state.fc, Florida's own
+  const draw = () => map.getSource(SRC)?.setData({ type: 'FeatureCollection', features: [...state.fc.features, ...state.west] });
+  let stamp = null;
+  async function widen(manifest) {
+    stamp = manifest?.generated || stamp;
+    const it = await westItem(stamp, 'breaks'), w = it && await westSat(it.file);
+    if (!w) return;
+    // the card counts a line's age from when Florida's file was built
+    const late = Math.max(0, (Date.parse(state.info?.time) - Date.parse(it.time)) / 36e5) || 0;
+    state.west = w.features.map((f) => (late && Number.isFinite(f.properties.age_h) ? { ...f, properties: { ...f.properties, age_h: f.properties.age_h + late } } : f));
+    draw();
+  }
+  onWest(() => { if (stamp) widen(); });
+
   async function refresh(manifest, force = false) {
     const p = manifest?.products?.breaks;
     const it = p?.items?.[0];
@@ -98,7 +113,8 @@ export function initBreaks(map, opts = {}) {
       state.fc = await res.json();
       state.file = it.file; state.info = it;
       ensureLayers();
-      map.getSource(SRC).setData(state.fc);
+      draw();
+      widen(manifest);
       try {
         state.ledgeFc = { type: 'FeatureCollection', features: splitLedgeBreaks(state.fc.features, await getLedge()) };
       } catch (e) { console.warn('ledge breaks unavailable', e); state.ledgeFc = { type: 'FeatureCollection', features: [] }; }
