@@ -48,3 +48,19 @@ the nearest inlet in a straight line; for 57 ramps that is not the nearest one b
   Best ramp gets them the next time `tools/build_ramps.py` runs; its distances have not been rebuilt.
 
 **Not checked:** each marina one by one. The ones with the longest detours were looked at. A wrong one shows as a run that is far too long.
+
+## Alabama to Texas
+
+Since 2026-12-30: 21 passes (`GULF_INLETS` in `js/inlets.js`), 274 ramps and 137 marinas (`data/gulf-launches.json`, built by `tools/gulf_ramps_2026_12/build_app.py`).
+Check: `node dev/gulf-ports-check.mjs`. What was collected, from where, and what was left out: `tools/gulf_ramps_2026_12/README.md`.
+
+- **Each side sees its own.** The line is 87.52 W. Out of Florida the lists offer Florida's places only, and out of the other states only theirs. Typing a name finds either. **Head in** is the one exception: it offers the closest
+  pass on either side, because it is about getting back.
+- **`INLETS` stays Florida only.** Scores, the trolling route and Long trip use it. Use `PORTS` or `portById` only where a place in another state is right.
+- **No fish scores there yet**, and the screens say so ([WEST](WEST.md)).
+- **The pass's warning is NOAA's Coast Pilot** (edition of Dec 27, 2026) in short. It shows when you pick the pass or a ramp behind it. Depths in passes change with every storm.
+- **Every place says who listed it and when.** Louisiana and Mississippi ramps are from NOAA's current register; Alabama's are the state's (2023); Texas is the state's list (2025), without lanes or parking.
+  The marinas come from older NOAA lists, some from before Hurricane Katrina, so their card says the list has no date and to call first.
+- The run to the pass is by water on our own outline. It knows no bridges, locks or shoals.
+
+**Not checked:** any ramp or marina one by one, or that it is open today.

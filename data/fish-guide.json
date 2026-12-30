@@ -1852,7 +1852,8 @@
       "why": [
         {"regions": ["ECF", "SE", "KEYS"], "text": "Food. Bait gathers at the color edges just off the reef, and captains find most of them in about 90 to 200 ft.", "src": ["mm_david_sails", "sf_winter_sails"]},
         {"regions": ["SE"], "text": "In summer, to spawn: they move in close to shore off southeast Florida from late May to early September.", "src": ["jolley1977"]},
-        {"regions": ["NE", "ECF"], "text": "Bait. A St. Augustine writer looks for cigar minnow schools on the sounder, and flyingfish. Sailfish mostly feed over 50 to 300 ft.", "src": ["fs_sail_north"]}
+        {"regions": ["NE", "ECF"], "text": "Bait. A St. Augustine writer looks for cigar minnow schools on the sounder, and flyingfish. Sailfish mostly feed over 50 to 300 ft.", "src": ["fs_sail_north"]},
+        {"regions": ["LA", "AL", "TX"], "text": "They spawn out here in summer: June to August, newly hatched sailfish were thickest along current fronts and warm eddies on the west edge of the Loop Current.", "src": ["simms2010"]}
       ],
       "wants": [
         {"text": "Small tunas and mackerels first, then squid, ballyhoo and other halfbeaks, jacks, needlefish and herrings (778 southeast Florida stomachs).", "src": ["jolley1977"]}
@@ -1875,7 +1876,6 @@
         {"months": [8, 9], "regions": ["PAN"], "text": "About 40 to 60 miles off Destin, mixed with white marlin.", "src": ["pan_gdo_aug28"]},
         {"months": [9, 10], "regions": ["PAN"], "text": "Look closer in come fall. In September and October 7 of 10 tagged off the Panhandle were inside the 600 ft line, half in 340 ft or less. From May to August the typical one was over 820 ft. Tags through 2004.", "src": ["iccat_tags"]},
         {"regions": ["PAN"], "text": "In a 1980 NOAA survey of big game boats from Panama City to Mobile, sailfish were raised mostly inside the 600 ft line.", "src": ["pristas1981"]},
-        {"regions": ["LA", "AL", "TX"], "text": "Newly hatched sailfish (not grown fish) were thickest along current fronts and warm eddies on the west edge of the Loop Current.", "src": ["simms2010"]},
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "About 120 ft with a hard northeast current, or a color change, an Islamorada captain says.", "src": ["keys_sfm_year"]}
       ],
       "catch": [

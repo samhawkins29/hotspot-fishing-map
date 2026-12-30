@@ -49,6 +49,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/relief.js`: shaded relief
 - `js/cobia-run.js`: cobia beach run band
 - `js/closed-areas.js`: closed areas, drawn and scored zero
+- `js/motor-zones.js`: Florida Bay and the Keys: where the gas motor stays off or only idles, and closed keys: tint, outline, card and day plan line
 - `js/no-anchor.js`: banks off Alabama to Texas where you may not anchor: outline and card line
 
 ### Scores and fish
@@ -101,7 +102,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/floatplan.js`: Float plan
 - `js/checklist.js`: Boat checklist
 - `js/leaving.js`: Leaving from, the button and the list of ramps, marinas and inlets
-- `js/inlets.js`: Florida inlets, and the one you picked
+- `js/inlets.js`: Florida inlets, the passes from Alabama to Texas, and the one you picked
 - `js/tidetable.js`: Tides and solunar
 - `js/solunar.js`: sun, moon and solunar math
 - `js/moon.js`: moon phase and notes
@@ -219,6 +220,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/structure_types.json`: names for the structure types
 - `data/hardbottom.json`: mapped reef and hard bottom
 - `data/reef_zones.json`: fish havens
+- `data/motor-zones.json`: Florida Bay and the Keys: pole-only, no-motor, idle-speed water and closed keys, with the rule for each; built by `tools/keys_2026_12/motor_zones.py`
 - `data/no-anchor.json`: banks off Alabama to Texas where a fishing boat may not anchor (Flower Garden Banks sanctuary, Gulf coral areas); copied from `tools/gulf_places_2026_12/areas.json`
 - `data/gulf-places.json`: built, reefs, wrecks, rigs and natural bottom off Alabama, Mississippi, Louisiana and Texas (not scored)
 - `data/old-grounds.json`: built, the 1963 fishing grounds
@@ -248,6 +250,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/guides/`: one file per how-to guide, and the list
 - `data/ramps.json`: built, boat ramps
 - `data/launches.json`: built, marinas, and the run from each ramp and marina to its inlets
+- `data/gulf-launches.json`: built, ramps and marinas from Alabama to Texas, the run to each pass, and the pass's warning
 - `data/ramps-sea.bin`: built, distances by water
 - `data/ramp-extras.json`: washdowns, closures and fixes by hand
 - `data/road-stops.json`: built, gas, ice, stores and washes, and the towns people drive from
@@ -369,8 +372,9 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/port_bait_2026_12/`: writes the port by port section of the live bait guide, with sources left out and gaps
 - `tools/destin_tips_2026_12/`: Destin and Panhandle captains, writers and shops: tips, card lines, how each was checked
 - `tools/gulf_places_2026_12/`: builds the reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas, with the sources and what is left out
+- `tools/gulf_ramps_2026_12/`: ramps, marinas, passes and piers for Alabama to Texas (piers not in the app yet)
 - `tools/gulf_universities_2026_12/`: Alabama to Texas fish research from universities and surveys: card lines, months and depths per state, what is worth asking for
-- `tools/gulf_states_2026_12/`: Alabama, Mississippi, Louisiana and Texas captains: tips, card lines and bait ports, hidden until the map gets there
+- `tools/gulf_states_2026_12/`: Alabama, Mississippi, Louisiana and Texas captains: tips, card lines and bait ports
 - `tools/destin_places_2026_12/`: Destin fish buoys, SS United States and reef camera spots: builds and applies them
 - `tools/yellowfin_2026_12/`: yellowfin catches off Canaveral
 - `tools/content_fixes_2026_12_21.py`: Dec 21 fixes: hides four bad structures, drops a duplicate ramp
@@ -386,6 +390,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/jax_inshore_2026_12/`: northeast Florida inshore tune-up
 - `tools/consensus_2026_12/`: facts from research papers found with Consensus, the quote behind each, what was left out, score questions tested on real catches
 - `tools/atlantic_areas_2026_12/`: captain tips and fish card lines for the Southeast and Space Coast (`add_tips.py`, `add_lines.py`, safe to run again), and the test of whether Miami fishes like the Keys (`miami_check.py`)
+- `tools/no_entry_2026_12/`: waters nobody may enter outside the Keys: manatee zones, bird islands, bases, ports and power plants
 - `tools/keys_2026_12/`: Florida Keys, Florida Bay and Biscayne Bay: captains' tips and card lines, waters nobody may enter, ramp fees, hidden months
 - `tools/east_coast_2026_12/`: Space Coast and Southeast, round two: tips, card lines, months from dock interviews, the lane snapper count, what is still missing
 - `tools/east_coast_temp_2026_12/`: winter water temperature on real Space Coast and Southeast trips, and the card lines from it
@@ -418,6 +423,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 
 ## Test pages and samples: `dev/`
 
+- `dev/motor-zones-check.mjs`, `dev/motor-zones-places.json`: known places in Florida Bay and the Keys and what the app must say about the motor there
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
 - `dev/d1-stand-in.mjs`: for the checks: plays the trip report database
 - `dev/map-button.mjs`: for the checks: opens Maps, Layers or Views on any screen size
@@ -427,5 +433,6 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/sharp-chart/`: a small chart of Mayport the sharp chart check uses
 - `dev/contours-soundings.json`: NOAA chart depths left out of the depth lines, to test them
 - `dev/contours-soundings-west.json`: the same from Mississippi to Texas
+- `dev/gulf-ports-check.mjs`: leaving from Alabama to Texas: never offered in Florida, never Florida's fish
 - `dev/west-check.mjs`: the Gulf west of Florida: nothing extra in Florida, everything there, no seam
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19

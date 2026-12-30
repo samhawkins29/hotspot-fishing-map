@@ -27,6 +27,8 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/fish-water-check.mjs` | The "wrong water for this fish" line: facts, sources, places people know, and never on a spot the map calls very good; fish boats catch closer in stay fair past state waters (about 60 s; `--clash` lists fish that score high where boats don't catch them, `--held` the ones held at fair past state waters). |
 | `dev/fish-waters-check.mjs` | No fish is a hot spot past state waters where boats and trawl nets don't catch it, unless the reason it stays is written down; nothing else changes (about 60 s; `--table` lists the squares each fish loses). Ocean water inside the state line is not covered. |
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
+| `dev/motor-zones-check.mjs` | Pole-only, no-motor and idle-speed water in Florida Bay and the Keys: 50-odd known places say the right thing, marked channels are open, rules cited, saved for no signal. |
+| `dev/no-entry-check.mjs` | Manatee, bird, base and port waters nobody may enter: no bay hot spot inside while closed, scores again when open, no ramp inside, a tap says closed (about 40 s). |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
 | `dev/alsocaught-check.mjs` | "Focus on" card: only fish in reach, in season and really caught are named, closed ones never, every way to fish is sourced (about 50 s; `--show destin --month 12 --fish wahoo` prints a card). |
@@ -142,6 +144,7 @@ Run when: anything people see.
 | `dev/theme-contrast.mjs` | Text contrast in Day, Night and Sunlight. |
 | `dev/gaps-check.mjs` | Cloud gaps layer, water temp label folds / opens / X. **Browser.** |
 | `dev/relief-check.mjs` | Shaded relief: files, layer switch, tapped card. **Browser.** |
+| `dev/gulf-ports-check.mjs` | Leaving from Alabama to Texas: every place goes out of a pass we offer, Florida is never offered one, a port there never shows Florida's fish, seasons or rules, the day plan works on a spot you pick, and the app opens there next time (name `data`, `phone` or `tablet` to run one part). **Browser.** |
 | `dev/baybottom-check.mjs` | Grass, oysters and marsh in the bays: files, known places, the layer drawn where you are, card lines, large text, no signal (about 3 minutes). **Browser.** |
 | `dev/west-check.mjs` | The Gulf west of Florida: opening in Florida reads none of it, it all comes once you look there, the two halves meet. Needs `data/sat/` and `data/sat/w/` for the full picture. **Browser.** |
 | `dev/bottomtemp-check.mjs` | Bottom temperature: file, layer switch, tap and reef card. **Browser.** |
@@ -163,6 +166,7 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | `dev/chart-backup-check.mjs` | The other chart stands in when NOAA's server hangs, is gone, or a place is only saved on the other one. **Browser.** Run it alone: it goes by seconds, and fails on a busy machine. |
 | `dev/sharp-chart-check.mjs` | Sharp chart: safety rules of the drawing, switches, tap, offline. **Browser.** |
 | `dev/sharp-pieces-check.mjs` | Sharp chart files read piece by piece, on good and bad signal. No browser. |
+| `dev/chart-gzip-check.mjs` | Sharp chart pieces and whole files from a server that compresses like GitHub, with the browser's own store on. After a change to `js/chart-tilefiles.js` or how `sw.js` handles chart files. |
 | `tools/chart/check_chart.py raw data/chart` | Sharp chart against NOAA's data (if `tools/chart/` changed; the weekly chart job runs it too). |
 | `tools/chart/check_last.py data/chart --last LAST_CHART` | The new sharp chart against the last good one: nothing much missing, no jump in depths (the weekly job runs it). |
 | `tools/chart/whole.py data/chart` | Every chart file arrived undamaged (the weekly job and the deploy run it). |

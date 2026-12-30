@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF, SE, KEYS: Food. Bait gathers at the color edges just off the reef, and captains find most of them in about 90 to 200 ft. ([Marlin Magazine](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
 - SE: In summer, to spawn: they move in close to shore off southeast Florida from late May to early September. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
 - NE, ECF: Bait. A St. Augustine writer looks for cigar minnow schools on the sounder, and flyingfish. Sailfish mostly feed over 50 to 300 ft. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- LA, AL, TX: They spawn out here in summer: June to August, newly hatched sailfish were thickest along current fronts and warm eddies on the west edge of the Loop Current. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
 - Not a home-reef fish. It works the edge where the current meets the reef drop-off. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
 - **Still missing:** a source for the structure value the score uses.
 
@@ -102,7 +103,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with white marlin. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 - Sep-Oct. PAN: Look closer in come fall. In September and October 7 of 10 tagged off the Panhandle were inside the 600 ft line, half in 340 ft or less. From May to August the typical one was over 820 ft. Tags through 2004. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - PAN: In a 1980 NOAA survey of big game boats from Panama City to Mobile, sailfish were raised mostly inside the 600 ft line. ([Pristas 1981](https://repository.library.noaa.gov/view/noaa/5464/noaa_5464_DS1.pdf) A)
-- LA, AL, TX: Newly hatched sailfish (not grown fish) were thickest along current fronts and warm eddies on the west edge of the Loop Current. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
 - Nov-Jan. KEYS: About 120 ft with a hard northeast current, or a color change, an Islamorada captain says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 
 ## How to catch it
