@@ -3,7 +3,7 @@
 // two FWC seasonal closures (Western Dry Rocks, Biscayne NP bonefish area), and the
 // Florida Keys sanctuary no-take zones (SPAs, Ecological Reserves, Conservation/Restoration/Special Use Areas),
 // Everglades and Keys wildlife waters nobody may enter or that are for paddling only, and state manatee
-// zones and bird closures elsewhere in Florida (tools/no_entry_2026_12).
+// zones and bird closures elsewhere in Florida (tools/no_entry_2026_12), and Navy and Coast Guard waters at Key West.
 // Hot spots score zero inside an area for the fish it closes (the law, not fish behavior),
 // and the map draws the outlines. Pure functions here are shared by the page and the worker.
 
@@ -14,7 +14,7 @@ export function compileClosedAreas(data, rules) {
   const sets = {};
   for (const [key, r] of Object.entries(data.rules || {})) {
     if (key === 'all_but_hms') { sets[key] = (id) => !hms.has(id); continue; }
-    if (['all_fish', 'all_fish_seasonal', 'no_entry', 'paddle_only', 'no_motorboats'].includes(key)) { sets[key] = () => true; continue; } // no-take zones, FWC seasonal closures, waters nobody may enter, waters closed to motors
+    if (['all_fish', 'all_fish_seasonal', 'no_entry', 'paddle_only', 'no_motorboats', 'no_stopping'].includes(key)) { sets[key] = () => true; continue; } // no-take zones, FWC seasonal closures, waters nobody may enter, waters closed to motors
     const ids = new Set(r.also || []);
     for (const sp of rules?.species || []) if ((r.groups || []).includes(sp.group) && !(r.except || []).includes(sp.id)) ids.add(sp.id);
     sets[key] = (id) => ids.has(id);
@@ -44,6 +44,17 @@ export function areaIndexAt(CA, lon, lat) {
     if (lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && inRing(CA.areas[k].ring, lon, lat) && !(CA.areas[k].holes || []).some((h) => inRing(h, lon, lat))) return k;
   }
   return -1;
+}
+
+const STAY_OUT = { no_entry: 'no entry', paddle_only: 'paddling only', no_motorboats: 'no motors', no_stopping: 'no stopping' };
+/** Water a boat may not enter, or not stop in, at this point today: { name, tag, text } or null. Fishing closures don't count. */
+export function stayOutAt(CA, lon, lat, date = new Date()) {
+  for (const a of CA?.areas || []) {
+    const b = a.bbox;
+    if (!STAY_OUT[a.rule] || (a.months && !a.months.includes(date.getMonth() + 1)) || lon < b[0] || lon > b[2] || lat < b[1] || lat > b[3]) continue;
+    if (inRing(a.ring, lon, lat) && !(a.holes || []).some((h) => inRing(h, lon, lat))) return { name: a.name, tag: a.tag || STAY_OUT[a.rule], text: a.text || '' };
+  }
+  return null;
 }
 
 /** Label for the map: the area's name plus its closed months, e.g. "The Edges (Jan-Apr)". */

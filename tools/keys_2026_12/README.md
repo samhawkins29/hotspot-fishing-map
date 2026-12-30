@@ -9,6 +9,7 @@ This folder is the Keys part. Next to Jacksonville, the Keys were strong on yell
 |---|---|
 | `add_tips.py`, `tips.json`, `lines.json` | 174 tips from 67 captains and guides, 147 card lines, 23 slow-bite lines, 24 "why this spot" notes. Only adds, safe to run again |
 | `closed_areas.py` | Waters nobody may enter, two paddle-only bays and the January 2027 anchoring ban, into `data/closed-areas.json`. Needs shapely and the internet |
+| `key_west_bases.py` | Navy and Coast Guard waters at Key West and Boca Chica, into `data/closed-areas.json`. Needs shapely and the internet |
 | `ramps.py` | Fees, hours and warnings at 13 ramps |
 | `seasons.py` | Opens the months in which the app hid bluefish, knobbed porgy and gag although anglers catch them. `--undo` puts them back |
 | `best_months.py` | The "best months" test. Needs the project files |
@@ -54,5 +55,10 @@ After a conflict: take main's copy of every shared data file, run these five aga
   - On the park's map as idle speed but not found in its written rules, so left out: Long Sound, Trout Cove, East Cape shore, Alligator Bay. Also the Marquesas turtle zone, which NOAA maps but Appendix III does not list.
   - No outline found: East Creek (no motors), West Lake (6 hp or less), Coot Bay Pond, Homestead Canal, the canoe trails, the closed part around Dove Key, posted water around Duck, Sandy, Porjoe and Tern Keys.
   - The day plan checks the stop, not the water on the way there.
+- Key West bases (`key_west_bases.py`, Dec 30): stopping is banned in all six, so no hot spots there. Limits:
+  - Three let boats pass through a channel. The outline covers the channel, and the card names it. "Only there" is our reading: the rule lists the ways through and bans stopping everywhere.
+  - NOAA draws Navy areas 3 (Trumbo Point) and 4 (Fleming Key) as one shape. Boats may pass through part of area 3, so it is cut in two: the rule's area 3 corners, the Coast Guard zone and Fleming Key Cut on one side, Fleming Key on the other. The first try had one "no entry" card over Fleming Key Cut; a second reader caught it.
+  - The rule's older corner points (areas 1, 2 and 5) sit about 175 ft off NOAA's outlines, the size and direction of the change from the 1927 map datum to today's. The rule doesn't name its datum. We follow NOAA, and move the area 3 corners by the same amount.
+  - Not drawn: the moving 100-yard zones around cruise ships and hazardous cargo ships (33 CFR 165.761).
 - Ramps: no official page lists a boat rinse. Key West ramp fees and the state of White Street Pier were not found. Pelican Harbor's page gives no fee amount.
 - NOAA's own pages disagree on whether Rock Key is still a no-fishing zone. It stays closed here.
