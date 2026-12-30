@@ -48,6 +48,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Schools near offshore reefs, mostly inside 66 ft. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A; [FishBase](https://fishbase.net.br/summary/1935) C)
+- LA: Horse-eye jack were among the most common fish at one Louisiana rig in about 200 ft, with the most in fall and winter. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it
 

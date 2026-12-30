@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- LA: At two Louisiana rigs, in 200 and 720 ft, barracuda were more common in the cooler months. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- TX: Common at Texas rigs and reefs: cameras saw them at more than 8 in 10 of the 15 sites checked, in 110-275 ft. ([Ajemian 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4425496/) A)
 - Grown ones live by offshore reefs and structure. ([Hansen 2015](https://nsuworks.nova.edu/cgi/viewcontent.cgi?article=1361&context=occ_stuetd) B)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and wrecks; spots near mapped structure score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
 
@@ -33,6 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 11% of boat trips inside 3 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. SW: Best in Aug: anglers caught them on 9% of boat trips past 10 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Dec. PAN: Best now: anglers got them on 1% of offshore trips, against 0.2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Oct. AL: Alabama anglers have caught them best from August to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS all year; SW Nov-Apr; BIGBEND all year; PAN Jan-Jul.
 
 ### Spawning
@@ -57,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Reefs, seagrass and mangroves near shore, and near the surface in open water. At times as deep as 325 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
 - PAN: Artificial reefs. Robot cameras off the Panhandle saw barracuda only there, never on natural bottom, in about 60 to 235 ft. (2009-2010). ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report/) A)
+- AL, MS, LA, TX: At one Louisiana rig in 720 ft, barracuda stayed mostly in the top 130 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it
 

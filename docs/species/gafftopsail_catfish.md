@@ -32,6 +32,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Oct. NE: Best in Jun-Oct: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. SW: Best in May-Sep: anglers caught them on 6% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug. PAN, BIGBEND: Both sea catfish are most common in Apalachicola Bay before and during spawning, May to August. ([Walton 2022](https://consensus.app/papers/details/w:cdfdf57d-ffee-41dc-9fc2-db66c623e018/) A)
+- Apr-Jun, Sep. TX: April to September, then they leave. Matagorda Bay was best: in 60 to 73% of nets, down to 37% in October and 17% in November. Upper Laguna Madre had almost none. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- May, Jul-Oct. AL: Alabama anglers have caught them best in May and again from July to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. MS: Mississippi anglers have caught them best from May to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. LA: Louisiana anglers have caught them best from May to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Nov-Feb; ECF Sep-Feb; SW Oct-Feb; BIGBEND Nov-Feb; PAN Sep-Feb.
 
 ### Spawning
@@ -55,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Near the bottom around jetties, piers and pilings. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+- Jul-Sep. LA, TX: In the open Gulf stay inside 60 ft in late summer: gafftops were on 24% of longline sets there, 10% in 60-100 ft and under 1% deeper. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 
