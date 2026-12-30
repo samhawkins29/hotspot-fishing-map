@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### 12:30 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps (#NEW)
+### 12:30 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
 
 - **What:** the launch or parking fee is corrected on 27 ramps: Pinellas, Clearwater, Dunedin, Collier, Naples, Palm Beach County, Boynton Beach, Cape Coral, Canaveral National Seashore and Homosassa.
   Four ramps get a warning: Cedar Key's Number 4 (closed January 4 to about March 5), Fort De Soto (half the ramps shut at a time), Belleair Causeway (two docks out) and Galvez Landing (the county and FWC disagree on whether it is open).
