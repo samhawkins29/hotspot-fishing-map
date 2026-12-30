@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun-Aug. SW, BIGBEND, PAN: More are on the shelf in summer. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
 - Dec-Feb. SW, BIGBEND, PAN: They move offshore in winter. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- May-Sep. AL, MS, LA, TX: Tagged big tiger sharks, over about 8 ft to the fork, used the shelf mostly May to September. Only 5 or 6 were that big. Smaller ones were on it all year. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
 - **Still missing:** NE all year; ECF all year; SE all year; KEYS all year; SW Mar-May, Sep-Nov; BIGBEND Mar-May, Sep-Nov; PAN Mar-May, Sep-Nov.
 
 ### Spawning
@@ -50,6 +51,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Banks on the shelf edge (Gulf tags). ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- Aug-Sep. PAN: On NOAA survey longlines off the Panhandle in late summer, tiger sharks were on 29% of sets at 60-100 ft and 23% at 100-160 ft. Past 240 ft they were rare. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0147683) A)
+- Jul-Sep. AL, MS, LA, TX: Late summer: 60-180 ft. Tigers were on 10% of longline sets there and 4% in 30-60 ft or 180-300 ft. Off Alabama 100-180 ft did best, 18%. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 

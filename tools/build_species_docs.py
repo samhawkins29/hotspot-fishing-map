@@ -84,7 +84,18 @@ for _f in ("red_snapper", "vermilion_snapper", "gag", "scamp", "gray_triggerfish
 MANUAL_CHANGES.setdefault("scamp", []).append(("2026-12-29", 197, "open", "The card shows the Atlantic federal limit of 1 a person (with yellowmouth grouper) since July 6, 2026, NOAA bulletin FB26-031. FWC's page still said 3."))
 MANUAL_CHANGES.setdefault("red_snapper", []).append(("2026-12-29", 197, "open", "Gulf: counts as open on days FWC's private boat season is open, in state and federal water. NOAA's Gulf table row is the charter season, so the app had skipped it as special rules."))
 MANUAL_CHANGES.setdefault("hogfish", []).append(("2026-12-29", 197, "open", "Gulf side south of 25 09 N goes by the Atlantic season and limit (FWC hogfish page, NOAA 2017 final rule). It had shown as open in winter."))
+PAN_GAPS_PR = 201
+MANUAL_CHANGES.setdefault("pigfish", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle months turned around: best October to December, no longer May to June. Why: on 2015-2025 dock interviews the old months did worse than luck (0.46); months picked from 2005-2014 alone scored 0.63."))
+MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips."))
+MANUAL_CHANGES.setdefault("blue_runner", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years."))
 BAIT_PR = 181
+DESTIN_PR = 190
+_destin = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "destin_science_2026_12", "changes.json"), encoding="utf-8"))
+for _c in _destin["changes"]:
+    MANUAL_CHANGES.setdefault(_c["fish"], []).append(("2026-12-29", DESTIN_PR, "open", f"Panhandle {'months' if _c['set'].startswith('season') else 'depth band'} changed. {_c['plain']} Why: tools/destin_science_2026_12/README.md."))
+GULF_UNI_PR = 213
+for _f in ("almaco_jack", "atlantic_croaker", "atlantic_sharpnose_shark", "atlantic_spadefish", "black_drum", "blackfin_tuna", "blacktip_shark", "blue_marlin", "blue_runner", "bluefin_tuna", "bluefish", "bonnethead", "bull_shark", "cobia", "common_snook", "crevalle_jack", "dolphinfish", "florida_pompano", "gafftopsail_catfish", "golden_tilefish", "gray_snapper", "gray_triggerfish", "great_barracuda", "great_hammerhead", "greater_amberjack", "gulf_flounder", "gulf_kingfish", "hardhead_catfish", "horse_eye_jack", "king_mackerel", "ladyfish", "lane_snapper", "lionfish", "little_tunny", "nurse_shark", "permit", "pinfish", "rainbow_runner", "red_drum", "red_porgy", "red_snapper", "rock_hind", "sailfish", "sand_seatrout", "scamp", "sheepshead", "shortfin_mako", "southern_flounder", "southern_kingfish", "spanish_mackerel", "spinner_shark", "spot", "spotted_seatrout", "striped_mullet", "tarpon", "tiger_shark", "tomtate", "tripletail", "vermilion_snapper", "wahoo", "white_marlin", "whitebone_porgy", "yellowedge_grouper", "yellowfin_tuna"):
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", GULF_UNI_PR, "merged", "Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change."))
 
 
 def _food_web_new():

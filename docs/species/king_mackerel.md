@@ -57,6 +57,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May, Dec-Feb. ECF, SE: Kings tagged off southeast Florida were caught most from Cape Canaveral to Fort Pierce in winter, and one year from Jupiter to Palm Beach in May. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - Jun-Aug. NE: By summer, about half the tag returns from kings tagged off southeast Florida came from north of the Flagler-Volusia line. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - Apr-May. PAN: First ones at the piers in April, a pier regular says. A Destin captain counts on boat kings by mid to late May. ([Florida Sportsman](https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
+- Apr, Jun-Nov. PAN: Off Panama City, kings show up in April, are thick from June to November and peak about September. (charter trolling logs, 1970s). ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
+- May-Oct. PAN: Destin charters: 42% of ocean trips caught one from May to October, best in July. From December to March almost none did. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Mar. LA: Big kings may stay: large ones tagged off south Louisiana in summer tended to be in the northern Gulf in winter too. Smaller ones went to south Florida or Mexico. ([SEDAR 2014](https://sedarweb.org/documents/sedar-38-final-stock-assessment-report-gulf-of-mexico-king-mackerel/) A; [Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/kingmackerel.htm) B)
+- Dec-Apr. LA: Kings over about 31 lb are caught off Louisiana in every month. Reports from the 1970s put December through April as best for them. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385/noaa_5385_DS1.pdf) B)
+- May-Nov. AL: Alabama anglers have caught them best from May to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
@@ -67,7 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Jun-Aug. ECF: Cool 74F summer water scatters the bait. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
 - Tip, Feb-Apr, Jun-Aug. ECF: Numbers late Feb-spring; giants in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
 - Tip, May-Jun, Dec-Jan. ECF: Peak early summer and winter; slower late July-August. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) C)
-- **Still missing:** NE Oct-Apr; ECF Apr, Sep-Nov; SE Apr, Sep, Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Feb; BIGBEND Sep, Nov-Mar; PAN Nov-Mar.
+- **Still missing:** NE Oct-Apr; ECF Apr, Sep-Nov; SE Apr, Sep, Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Feb; BIGBEND Sep, Nov-Mar; PAN Dec-Mar.
 
 ### Spawning
 
@@ -79,12 +84,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Schooling bait, and it differs by coast. Spanish sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle. Newer southeast Florida fish held mostly small jacks and scads. (Saloman 1983 A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Schooling bait 4-6 in long. The top fish changes by coast: sardines off the east-central coast, ballyhoo in south Florida, cigar minnows in northwest Florida. (Saloman 1983 A)
+- AL, MS, LA, TX: Pogies make up about a quarter of what grown Gulf kings eat, and other small schooling fish about another fifth. ([Woodstock 2026](https://sedarweb.org/documents/sedar-99-wp-05-evaluating-environmental-and-trophic-drivers-of-gulf-of-america-king-mackerel-using-a-spatially-explicit-ecosystem-model/) A)
+- AL, MS, LA, TX: Match the coast: round scad off Alabama and Mississippi, sand trout, croaker and menhaden off west Louisiana, ribbonfish off Texas. ([NOAA](https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/FoodHabits_KingMackerelLayerGuidance.htm) B)
 
 ### Stays put or follows
 
 - Travels along the coast, and some may stay off east Florida all year. In 19 west-central Florida tournaments, anglers caught clearly better where they saw bait than where they saw none. (Saloman 1983 A; [Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 - ECF, SE: Most move with the seasons, but tagging suggests some kings stay off east Florida all year. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - SW: Find the bait first: off west-central Florida, tournament boats caught clearly more kings where they saw baitfish. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
+- Apr-Aug. TX, LA, MS, AL: Kings from two winter homes meet here. Fish from Mexico come up the Texas coast in spring and early summer, others come from south Florida, and they mix from Texas to northwest Florida. ([Johnson 1994](https://consensus.app/papers/details/w:f79a10ca-9332-4177-95ef-a8c10fba09eb/) A)
+- AL, MS, LA, TX: Tagged Gulf kings, Florida fish included: half were caught again within about 70 miles and three of four within about 190. The farthest went 1,127. ([NMFS 2008](https://sedarweb.org/documents/s16dw10-update-analysis-of-king-mackerel-mark-and-recapture-data-from-the-nmfs-sefsc-cooperative-tagging-center/) A)
 
 ## What to look for
 
@@ -99,6 +108,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: Off west-central Florida, kings were caught best in middling-clear water, with baitfish around, on the cleaner side of a color change. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 - Sep. PAN: Live bottom in 100-120 ft off Pensacola in mid September, before the run near the beach. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Jun-Aug. TX: Try both sides of the rig. It can be up-current today and down-current tomorrow. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish) C)
+- AL, MS, LA, TX: Work the edges of the rigs: kings are very common around offshore oil and gas platforms in the northern Gulf. ([Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/kingmackerel.htm) B)
+- AL, MS, LA, TX: Close to shore they come only as far in as the water is clear. ([Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/kingmackerel.htm) B)
+- AL, MS, LA, TX: Find the bait pods. Some Gulf fishermen told the Council in 2026 that kings are tougher to find, but easy to catch once you find the bait. ([Gulf Council](https://sedarweb.org/documents/sedar-99-wp-21-fisherman-feedback-king-mackerel-response-summary/) A)
 
 ## How to catch it
 
@@ -163,6 +175,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr, Oct-Nov. SW: Live ladyfish or blue runner a foot long or more, trolled with the current as slowly as the boat goes. ([Capt. Randy Keys](https://www.youtube.com/watch?v=aWVyUbPWDNc) B)
 - SE: Big live baits in 80-180 ft of green water, best around 130. Put two of six lines on downriggers at 40 and 60 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=R85vxlWIm80) C)
 - PAN: Live runners hung from a kite are one Panama City captain's pick for big kings. ([Sport Fishing](https://www.sportfishingmag.com/gulf-mexico-fishing-excitement-at-panama-city/) C)
+- Apr-May, Sep-Nov. PAN: Bigger kings come in spring and fall. Off northwest Florida the average fish was smallest in July or August. (1970s). ([Trent 1983](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1983/814/trent.pdf) A)
 
 ### Letting it go
 

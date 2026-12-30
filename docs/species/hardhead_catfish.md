@@ -32,6 +32,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Oct. NE: Best in Jun-Oct: anglers caught them on 15% of trips in bays and rivers, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. PAN: Best in May-Sep: anglers caught them on 14% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug. SW: Best in May-Aug: anglers caught them on 15% of trips in bays and rivers, against 8% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. AL: Alabama anglers have caught them best from May to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. MS: Mississippi anglers have caught them best from May to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. LA: Louisiana anglers have caught them best from May to October (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Nov-Apr; ECF Nov-Apr; SE Oct-Apr; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
 
 ### Spawning
@@ -55,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Murky water in bays and creeks. ([Florida Museum](https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish) B)
+- Jun-Dec. PAN: In Choctawhatchee Bay sea catfish are thickest at the far east end by the river: 8 of 17 survey hauls, against 14 of 92 elsewhere. Move west to get away from them. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 
 ## How to catch it
 

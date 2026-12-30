@@ -85,6 +85,7 @@ Read the one for what you are changing.
 | [FISH-FILES.md](docs/FISH-FILES.md) | The shared sections of every fish file, where each is filled from, how to fill a gap |
 | [species/GAPS.md](docs/species/GAPS.md) | Built: what is still missing, fish by fish |
 | [FISH-GUIDE.md](docs/FISH-GUIDE.md) | The sourced lines on each fish card, and how seasons were set from real catches |
+| [SHARED-HOWTO.md](docs/SHARED-HOWTO.md) | How-to tips shown in other areas: what has to match, what never travels |
 | [SOURCE-RATINGS.md](docs/SOURCE-RATINGS.md) | How every source is graded A to F and how the grade counts in the score |
 | [FOOD-WEB.md](docs/FOOD-WEB.md) | Survey catches in the reef fish score, the food web (who eats what, where, when), test results and limits |
 | [ASSESSMENT-PAPERS.md](docs/ASSESSMENT-PAPERS.md) | What the red snapper assessment papers say next to our settings, the 1963 fishing grounds layer, mapped reef fill in the score |

@@ -31,6 +31,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May, Jul-Sep. NE: Best in May and Jul-Sep: anglers caught them on 7% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. PAN: Best in May-Sep: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Feb. SE: Best in Feb: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Sep. PAN: August and September are best along bay shores from Pensacola to Panama City: ladyfish were in 34% of survey hauls. In November and December they are nearly gone, 1 of 87 hauls. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- May-Jun, Sep. TX: Go south: in 58 to 60% of Upper Laguna Madre nets in May, June and September. Up the coast September is the month: 45 to 54% in Matagorda and Aransas bays. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- May, Aug-Sep. AL: Alabama anglers have caught them best in May and again in August and September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Sep. LA: Louisiana anglers have caught them best in August and September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Jun, Oct-Apr; ECF Nov-Jul; SE Mar-Jan; KEYS all year; SW all year; BIGBEND all year; PAN Oct-Apr.
 
 ### Spawning

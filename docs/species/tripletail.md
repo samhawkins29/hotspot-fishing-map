@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It gathers at buoys, markers, pilings and wrecks, and in summer moves into bays and near inlets. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 - In Texas bays they bunch up near the inlets and along shores the wind blows onto. ([Ushakow 2024](https://consensus.app/papers/details/w:f0963930-ebf5-48c1-9c8b-bbbe751304b6/) A)
+- AL: They come into Mobile Bay to fatten up on menhaden and other bait, the Alabama scientist who studies them thinks. ([Rainer 2026](https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf) B)
 - Things that float or stand up in open water: channel markers, wrecks, drifting debris and Sargassum. ([Franks 2003](https://core.ac.uk/download/301286439.pdf) A)
 - The app: Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 
@@ -21,6 +22,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - NE: In a Georgia sound, tagged fish were around only from March to November, in water that stayed above about 70°F. ([Streich 2013](https://doi.org/10.1080/19425120.2013.829144) C)
+- TX: State net surveys in Texas bays rarely find them in water below about 68°F. ([Ushakow 2024](https://consensus.app/papers/details/w:f0963930-ebf5-48c1-9c8b-bbbe751304b6/) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
@@ -36,6 +38,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - May-Sep. PAN: Nearly all are caught now. Bay anglers got them on 7 of 1,000 trips in these months and almost none in the others. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-Oct. MS: Inshore from April, once the water is 70°F, until the first strong cold front. One captain likes July best. ([Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C; [Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C)
+- Apr-Oct. AL: In Alabama and nearby states people catch them from April to October, often in bays. ([Strelcheck 2004](https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Tip, Oct. AL: Calm water brings tripletail up. ([Capt. Richard Rutland](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
 - Tip, SW: Switch to markers for tripletail. ([Randall Shaw](https://www.youtube.com/watch?v=EmtPHCmeaQU) C)
@@ -56,10 +60,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Shrimp, crabs and small fish such as pogies and bumpers, in about equal shares. It eats what drifts by. ([Franks 2003](https://core.ac.uk/download/301286439.pdf) A)
 - Small fish such as menhaden and anchovies, plus crabs and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 - PAN: Off Alabama they ate mostly shrimp, small fish and swimming crabs. The bigger the fish, the more fish it ate. ([Strelcheck 2004](https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/) A)
+- Apr-Sep. AL, MS, LA, TX: Mississippi tripletail ate shrimp, crabs and fish in about equal amounts, with fish mattering most. Top items: brown shrimp, blue crab, menhaden (pogies) and Atlantic bumper. ([Franks 2003](https://consensus.app/papers/details/w:2f19df6b-3161-4d68-80f0-5341316fdf4e/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: They tend to stay put. Of tagged tripletail caught again in the Gulf and Florida, 62% were within 10 miles, so check the same buoys on your next trip. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- AL, MS: Most tripletail caught again had not gone far: 62% within 10 miles and 88% within 50, mostly fish tagged in Florida and Alabama. A buoy line that held them is worth another look. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- Jun-Aug. MS, LA: One tagged at a Biloxi channel marker in June was in Lake Borgne, Louisiana, by August 1, about 55 miles in all. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
 
 ## What to look for
 
@@ -71,6 +78,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Oct. PAN: Around Apalachicola Bay: buoys, bridge pilings and crab trap floats. Come in quietly from upwind. ([Sport Fishing](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
 - Jul, Oct. AL: Tide lines with logs, sticks and grass, on calm water. Run with the sun behind you. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-3-9-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
 - May-Oct. MS: Buoys, channel markers and floating debris. In hard current, behind the piling. ([Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C)
+- May-Aug. AL: All 23 tripletail tagged in and around Mobile Bay from May to August, 2007 to 2009, and caught again were still in the bay or nearby Mississippi Sound, up to about 10 weeks later. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- May-Aug. AL: Around Mobile Bay, tagged tripletail were let go or caught at the Dauphin Island bridge, ship channel and waterway markers, Bon Secour, Bayou La Batre channel and Portersville Bay. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- AL, MS, LA, TX: In Alabama: buoys and channel markers in the bays, and floating sargassum offshore. In the colder months they are out in the sargassum. ([Rainer 2026](https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf) B)
 
 ## How to catch it
 

@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - They spawn once the water is about 75°F and stay out of water above 86°F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
 - NE, ECF: Off North Carolina in winter, tagged bluefin spent about 70% of their time in 68 to 73°F water. ([Walli 2009](https://consensus.app/papers/details/w:e7903125-6b08-4b89-91d9-559bb84e2957/) A)
+- PAN: In the Gulf, tagged bluefin were where the surface averaged about 80°F. ([Teo 2006](https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/) A)
 - The app: surface water best at 71.6-80.6 °F, found at 64.4-86 °F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
 
 ### Breaks, color and drop-offs
@@ -35,6 +36,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Feb. NE: In winter off North Carolina they feed in over the continental shelf, not only in deep blue water. ([Butler 2010](https://consensus.app/papers/details/w:9045b146-a9ed-4b79-83ea-2e839036b99d/) A)
 - Dec-Mar. NE: Off North Carolina they are thickest December to March and leave in spring once the water warms past about 70°F. ([Walli 2009](https://consensus.app/papers/details/w:e7903125-6b08-4b89-91d9-559bb84e2957/) A)
 - Jan-Mar. NE, ECF: In winter some young bluefin (age 2 to 5) range south to the Carolinas-to-Canaveral coast, the Gulf Stream and the northern Bahamas. ([Galuardi 2012](https://consensus.app/papers/details/w:11400d1f-7484-4854-a4a6-9003f6cb052c/) A)
+- Feb-Jun. PAN: Grown bluefin are in the Gulf from February to June to spawn. Tagged fish stayed about 39 days on average. ([Teo 2006](https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/) A)
+- Apr-Jun. LA, AL, TX: Tagged bluefin thought to be spawning here kept mainly over the continental slope of the northern Gulf. ([Teo 2006](https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/) A)
 
 ### Spawning
 
@@ -73,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- May-Jun. LA, AL, TX: Tagged bluefin rode shallower at night: about 130 ft in May and 95 ft in June, against 200 to 250 ft by day (11 fish). ([Teo 2006](https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/) A)
 
 ### Bigger fish
 
