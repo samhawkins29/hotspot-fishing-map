@@ -25,6 +25,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Not fussy. Survey traps caught them on 15% of sets below 64°F on the bottom and 17-25% in everything warmer. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - In bottom water near 57°F they hardly enter traps, so a slow bite does not mean an empty reef. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
+- Nov-Apr. PAN: Cold surface water is no reason to skip them: anglers had them on 22% of Gulf trips at 62-66°F and 26% above 70. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 60.8-86 °F, found at 53.6-91.4 °F. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
 
 ### Breaks, color and drop-offs

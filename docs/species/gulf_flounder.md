@@ -23,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - NE: Off South Carolina it spawns on reefs where the bottom water is 54-59°F. ([Tucker 2011](https://consensus.app/papers/details/w:fa0f92a7-0f65-4d59-91e0-0c7002a220e4/) A)
+- Nov-Apr. PAN: In the bays, rare when the Gulf off the beach is below 66°F: only 9 of 2,148 trips had one. Above 70°F, anglers had one on 2% of trips. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs

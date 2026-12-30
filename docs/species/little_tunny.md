@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Most plentiful at 75-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- Nov-Apr. PAN: The warmer the better: anglers had one on 10% of Gulf trips above 72°F, 7% at 70-72 and 3% at 64-70. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 75.2-86 °F, found at 68-90.5 °F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
 
 ### Breaks, color and drop-offs

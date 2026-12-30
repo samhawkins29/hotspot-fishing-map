@@ -9144,6 +9144,14 @@
    "read": "yes",
    "area": "florida",
    "note": "tools/sw_bigbend_2026_12/water_temp.py. County and day, not the spot."
+  },
+  "oisst_mrip_pan": {
+   "title": "NOAA dockside interviews 2005-2025 next to NOAA satellite sea temperature (OISST), Panhandle, worked out for this app",
+   "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida",
+   "note": "tools/panhandle_temp_2026_12/water_temp.py. County and day, not the spot. Bay trips get the Gulf's temperature, not the bay's."
   }
  }
 }
