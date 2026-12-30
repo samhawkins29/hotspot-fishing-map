@@ -10,9 +10,10 @@
 //
 // Outline data: data/water/index.json, z_<tx>_<ty>.png (1 degree, ~50 m) and coarse.png,
 // built by tools/build_water_mask.py from NOAA ENC chart land and water areas. Rows are evenly
-// spaced in Web Mercator, so a plain drawImage lines them up with the map.
+// spaced in Web Mercator, so a plain drawImage lines them up with the map. The same files for the Gulf
+// west of Florida are in data/west/water/ (js/west.js).
+import { WEST_LINE, onWest, westOn } from './west.js';
 
-const BASE = 'data/water/';
 const FINE_ZOOM = 9.7;    // use the ~50 m tiles from this zoom in, coarse.png further out
 const PAD = 0.3;          // extra view drawn on each side, as a share of the view size
 const MAX_PX = 4096;
@@ -23,12 +24,10 @@ const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(8
 const invMercY = (y) => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) / RAD;
 
 let map = null;
-let index = null;
-let indexLoading = null;
-let failed = false;
+const newSet = (base) => ({ base, index: null, loading: null, failed: false, coarse: null }); // coarse: { img, ready }
+const FL = newSet('data/water/'), WE = newSet('data/west/water/');
 const layers = new Map(); // id -> { src: {canvas, coordinates}, beforeId, paint, out, added }
 const tiles = new Map();  // file -> { img, ready, used }
-let coarse = null;        // { img, ready }
 let scheduled = false;
 
 function loadImage(url, onload) {
@@ -40,20 +39,20 @@ function loadImage(url, onload) {
   return rec;
 }
 
-function loadIndex() {
-  if (!indexLoading) {
-    indexLoading = fetch(BASE + 'index.json')
+function loadIndex(set) {
+  if (!set.loading) {
+    set.loading = fetch(set.base + 'index.json')
       .then((r) => { if (!r.ok) throw new Error('water outline ' + r.status); return r.json(); })
-      .then((j) => { index = j; schedule(); })
-      .catch((e) => { failed = true; console.warn('Water outline not available; color layers are not clipped.', e); schedule(); });
+      .then((j) => { set.index = j; schedule(); })
+      .catch((e) => { set.failed = true; console.warn('Water outline not available; color layers are not clipped.', e); schedule(); });
   }
-  return indexLoading;
+  return set.loading;
 }
 
 function getTile(f) {
   let t = tiles.get(f);
   if (!t) {
-    t = loadImage(BASE + f, schedule);
+    t = loadImage(f, schedule);
     tiles.set(f, t);
     if (tiles.size > MAX_TILE_CACHE) {
       // drop the least recently used tile
@@ -100,30 +99,34 @@ function drawMask(ctx, a) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.imageSmoothingEnabled = true;
   ctx.fillStyle = '#fff';
-  const [bw, bs, be, bn] = index.bbox;
   // outside the outline's area there is no land data: leave it open
   ctx.fillRect(0, 0, W, H);
-  ctx.clearRect(Math.floor(X(bw)), Math.floor(Y(bn)), Math.ceil(X(be) - X(bw)), Math.ceil(Y(bs) - Y(bn)));
   let complete = true;
-  if (map.getZoom() >= FINE_ZOOM) {
-    for (const t of index.tiles) {
-      const [tw, ts, te, tn] = t.bbox;
-      if (te <= w || tw >= e || tn <= invMercY(s) || ts >= invMercY(n)) continue;
-      const x0 = X(tw), y0 = Y(tn), x1 = X(te), y1 = Y(ts);
-      if (t.f) {
-        const rec = getTile(t.f);
-        if (rec.ready) ctx.drawImage(rec.img, x0, y0, x1 - x0, y1 - y0);
-        else if (!rec.error) complete = false;
-        else ctx.fillRect(x0, y0, x1 - x0, y1 - y0); // missing tile: don't hide the layer
-      } else if (t.water >= 0.5) {
-        ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  for (const set of w < WEST_LINE && westOn() ? [FL, WE] : [FL]) {
+    if (!set.index) { if (!set.failed) { loadIndex(set); complete = false; } continue; }
+    const { index } = set, [bw, bs, be, bn] = index.bbox;
+    const x0 = Math.round(X(bw)), x1 = Math.round(X(be));
+    ctx.clearRect(x0, Math.floor(Y(bn)), x1 - x0, Math.ceil(Y(bs) - Y(bn)));
+    if (map.getZoom() >= FINE_ZOOM) {
+      for (const t of index.tiles) {
+        const [tw, ts, te, tn] = t.bbox;
+        if (te <= w || tw >= e || tn <= invMercY(s) || ts >= invMercY(n)) continue;
+        const x0 = X(tw), y0 = Y(tn), x1 = X(te), y1 = Y(ts);
+        if (t.f) {
+          const rec = getTile(set.base + t.f);
+          if (rec.ready) ctx.drawImage(rec.img, x0, y0, x1 - x0, y1 - y0);
+          else if (!rec.error) complete = false;
+          else ctx.fillRect(x0, y0, x1 - x0, y1 - y0); // missing tile: don't hide the layer
+        } else if (t.water >= 0.5) {
+          ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+        }
       }
+    } else {
+      const coarse = set.coarse ||= loadImage(set.base + index.coarse.f, schedule);
+      if (coarse.ready) ctx.drawImage(coarse.img, X(bw), Y(bn), X(be) - X(bw), Y(bs) - Y(bn));
+      else if (coarse.error) ctx.fillRect(X(bw), Y(bn), X(be) - X(bw), Y(bs) - Y(bn));
+      else complete = false;
     }
-  } else {
-    if (!coarse) coarse = loadImage(BASE + index.coarse.f, schedule);
-    if (coarse.ready) ctx.drawImage(coarse.img, X(bw), Y(bn), X(be) - X(bw), Y(bs) - Y(bn));
-    else if (coarse.error) ctx.fillRect(X(bw), Y(bn), X(be) - X(bw), Y(bs) - Y(bn));
-    else complete = false;
   }
   return complete;
 }
@@ -132,11 +135,11 @@ function redraw(id) {
   const L = layers.get(id);
   if (!L || !map) return;
   if (L.added && !map.getSource(id)) { layers.delete(id); return; } // removed by its owner
-  if (!index && !failed) { loadIndex(); return; }
+  if (!FL.index && !FL.failed) { loadIndex(FL); return; }
   if (L.drawn && !visible(id)) { L.stale = true; return; } // redraw when shown again
   L.stale = false;
   const out = L.out;
-  if (failed) { // no outline: show the layer as it is
+  if (FL.failed) { // no outline: show the layer as it is
     out.width = L.src.canvas.width; out.height = L.src.canvas.height;
     const c = out.getContext('2d');
     c.clearRect(0, 0, out.width, out.height);
@@ -201,8 +204,9 @@ function afterRender() {
  * Where the outline can't load, the tile is left as it is.
  */
 export async function clipTile(ctx, size, z, west, south, east, north) {
-  try { await loadIndex(); } catch { return; }
-  if (!index) return;
+  const sets = [west < WEST_LINE && WE, east > WEST_LINE && FL].filter(Boolean);
+  await Promise.all(sets.map(loadIndex));
+  if (sets.some((set) => !set.index)) return;
   const yN = mercY(north), yS = mercY(south);
   const cut = document.createElement('canvas');
   cut.width = cut.height = size;
@@ -211,16 +215,19 @@ export async function clipTile(ctx, size, z, west, south, east, north) {
   const put = async (rec, [w, s, e, n]) => {
     try { await rec.img.decode(); c.drawImage(rec.img, X(w), Y(n), X(e) - X(w), Y(s) - Y(n)); } catch { c.fillRect(X(w), Y(n), X(e) - X(w), Y(s) - Y(n)); }
   };
-  if (z >= FINE_ZOOM - 1) { // 256 px tiles are drawn at half size, so tile zoom 9 is on screen from about zoom 8.5
-    for (const t of index.tiles) {
-      const [w, s, e, n] = t.bbox;
-      if (e <= west || w >= east || n <= south || s >= north) continue;
-      if (t.f) await put(getTile(t.f), t.bbox);
-      else if (t.water >= 0.5) c.fillRect(X(w), Y(n), X(e) - X(w), Y(s) - Y(n));
+  for (const set of sets) {
+    const { index } = set;
+    if (z >= FINE_ZOOM - 1) { // 256 px tiles are drawn at half size, so tile zoom 9 is on screen from about zoom 8.5
+      for (const t of index.tiles) {
+        const [w, s, e, n] = t.bbox;
+        if (e <= west || w >= east || n <= south || s >= north) continue;
+        if (t.f) await put(getTile(set.base + t.f), t.bbox);
+        else if (t.water >= 0.5) c.fillRect(X(w), Y(n), X(e) - X(w), Y(s) - Y(n));
+      }
+    } else {
+      set.coarse ||= loadImage(set.base + index.coarse.f, schedule);
+      await put(set.coarse, index.bbox);
     }
-  } else {
-    if (!coarse) coarse = loadImage(BASE + index.coarse.f, schedule);
-    await put(coarse, index.bbox);
   }
   ctx.globalCompositeOperation = 'destination-in';
   ctx.drawImage(cut, 0, 0);
@@ -231,7 +238,8 @@ export async function clipTile(ctx, size, z, west, south, east, north) {
 export function initWaterMask(m) {
   if (map) return;
   map = m;
-  loadIndex();
+  loadIndex(FL);
+  onWest(() => loadIndex(WE));
   map.on('moveend', schedule);
   map.on('resize', schedule);
   map.on('render', () => { if (pending.size) afterRender(); });

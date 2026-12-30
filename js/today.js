@@ -7,6 +7,7 @@
 // all it says plainly that the forecast needs a signal.
 //
 // const today = initToday({ map, getManifest });  today.open(); today.dailyBar(); today.close()
+import { askWest, onWest, withWest } from './west.js';
 import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sourceLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS, OFFSHORE_NOTE, feet } from './forecast.js';
 import { windText, tideText, distNM } from './conditions.js';
 import { moonPhase, nextMoon } from './moon.js';
@@ -20,13 +21,14 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const NO_SIGNAL = "This needs a signal; it doesn't work offline.";
 
 const files = {};
+onWest(() => { for (const f of Object.values(files)) f.at = 0; });
 async function load(name) {
   const c = files[name];
   if (c && c.data && Date.now() - c.at < REFETCH_MS) return c.data;
   try {
     const r = await fetch('data/sat/' + name);
     if (!r.ok) throw new Error(r.status);
-    files[name] = { at: Date.now(), data: await r.json() };
+    files[name] = { at: Date.now(), data: await withWest(name, await r.json()) };
   } catch {
     if (!c) files[name] = { at: 0, data: null };
   }
@@ -69,6 +71,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const c = map.getCenter();
     const port = useMe || atMap ? null : pickedInlet();
     const lat = useMe ? me.lat : port ? port.lat : c.lat, lon = useMe ? me.lon : port ? port.lon : c.lng;
+    askWest(lon);
     const [fc, wind, tides, outlook] = await Promise.all([load('forecast_latest.json'), load('wind_latest.json'), load('tides_latest.json'), load('outlook_latest.json')]);
     const L = limits(userLimits());
     const hit = pickZone(fc, lat, lon);

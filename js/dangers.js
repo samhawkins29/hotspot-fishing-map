@@ -1,6 +1,7 @@
 // Charted wrecks, rocks, obstructions and fish havens near a tapped spot, with the least depth over them (data/charted-dangers.json, built by
 // tools/build_dangers.py from NOAA's chart). The depths in the app are of the bottom; these can stand far higher.
 import { distanceNM } from './geo.js';
+import { WEST_LINE } from './west.js';
 
 const NEAR_NM = 0.1;      // about 200 yards, like the squares the depths are averaged over
 const YD = 2025.4;        // yards in a nautical mile
@@ -8,14 +9,19 @@ const RISE_FT = 3;        // less than this above the depth shown is not worth a
 const SHALLOW_FT = 6;     // a mark with no charted depth comes before those deeper than this
 const KINDS = ['wreck', 'obstruction', 'rock', 'fish haven'];
 
-let marks = null, loading = null, failed = 0;
-function load() {
-  loading ||= fetch('data/charted-dangers.json')
+// Florida's list and the one west of it (js/west.js). Which one is asked goes by the spot, near the line both.
+const newSet = (file) => ({ file, marks: null, loading: null, failed: 0 });
+const FL = newSet('data/charted-dangers.json'), WE = newSet('data/west/charted-dangers.json'), EDGE = 0.6;
+const setsAt = (lon) => [lon > WEST_LINE - EDGE && FL, lon < WEST_LINE + EDGE && WE].filter(Boolean);
+function loadSet(set) {
+  set.loading ||= fetch(set.file)
     .then((r) => { if (!r.ok) throw new Error('charted dangers ' + r.status); return r.json(); })
-    .then((j) => { marks = j.marks; })
-    .catch((e) => { loading = null; failed = Date.now(); throw e; }); // the next tap asks again
-  return loading;
+    .then((j) => { set.marks = j.marks; })
+    .catch((e) => { set.loading = null; set.failed = Date.now(); throw e; }); // the next tap asks again
+  return set.loading;
 }
+const load = (lon) => Promise.all(setsAt(lon).map(loadSet));
+const marksAt = (lon) => setsAt(lon).flatMap((set) => set.marks);
 
 /** Nautical miles from a spot to a mark: 0 inside its outline. */
 function distTo(at, [lon, lat, , , ring]) {
@@ -55,12 +61,13 @@ export function dangersToName(near) {
 
 /** Short lines for the position box, one or two, none when nothing stands up near you. accuracyM: how sure the GPS is. */
 export function dangerNow(at, depthFt, accuracyM = 0) {
-  if (!marks) {
-    if (!loading && Date.now() - failed > 30000) load().catch(() => {});
-    return failed ? ['Charted wrecks not loaded'] : [];
+  const missing = setsAt(at.lon).filter((set) => !set.marks);
+  if (missing.length) {
+    for (const set of missing) if (!set.loading && Date.now() - set.failed > 30000) loadSet(set).catch(() => {});
+    return missing.some((set) => set.failed) ? ['Charted wrecks not loaded'] : [];
   }
   const rough = accuracyM > 50;
-  return dangersToName(dangersNear(marks, at, depthFt, rough ? Math.min(accuracyM, 1000) / 1852 : 0)).map(({ kind, ft, yards }) => {
+  return dangersToName(dangersNear(marksAt(at.lon), at, depthFt, rough ? Math.min(accuracyM, 1000) / 1852 : 0)).map(({ kind, ft, yards }) => {
     const where = rough ? 'near' : yards < 30 ? 'here' : `${yards} yd`;
     const over = ft == null ? 'depth unknown' : ft === 0 ? 'at the surface' : kind === 'fish haven' ? `${ft} ft minimum` : `${ft} ft over it`;
     return `${kind[0].toUpperCase() + kind.slice(1)} ${where} · ${over}`;
@@ -77,8 +84,8 @@ function sentence({ kind, ft, yards }) {
 
 /** One plain line for the card, '' when nothing stands up near the spot. Safety text: never a help note. */
 export async function dangerHTML(at, depthFt) {
-  await load();
-  const near = dangersNear(marks, at, depthFt), named = dangersToName(near), more = near.length - named.length;
+  await load(at.lon);
+  const near = dangersNear(marksAt(at.lon), at, depthFt), named = dangersToName(near), more = near.length - named.length;
   if (!named.length) return '';
   return `<p class="hs-small depth-danger">${named.map(sentence).join(' ')}${more ? ` ${more} more within 200 yards.` : ''}</p>`;
 }
