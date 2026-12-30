@@ -15,7 +15,7 @@ license, what anglers catch there this month, how to fish it, and the pier rules
 | `tools/piers/notes.json` | **Hand-kept.** Checked status, prices, hours, how-to lines, rules, sources, small fixes to FWC's list |
 | `tools/piers/catches.py` + `catches.json` | What anglers caught on piers, jetties and bridges, from NOAA interviews |
 | `tools/piers/build.py` | Puts them together. `--check` says if `data/piers.json` is out of date |
-| `dev/piers-check.mjs` | The checks |
+| `dev/piers-check.mjs`, `dev/gulf-piers-check.mjs` | The checks |
 
 ## Is it open?
 
@@ -61,6 +61,20 @@ or brackish. Where that is clearly wrong, `fix.salt` in `notes.json` sets it by 
 From Capt. Mike Genoun's seminars on Florida Sport Fishing TV, in our own words and linked: the pier, bridge and surf one, and the snook one for big snook at
 Juno and Sebastian. One captain's word, graded C. His prices and limits are out of date and were left out. Limits come only from
 `data/fish-rules.json`. Bird, shark and license lines are from FWC.
+
+## Alabama to Texas
+
+Since 2026-12-30: 38 more (Alabama 5, Mississippi 15, Louisiana 8, Texas 10) in their own file, `data/gulf-piers.json`, built by
+`tools/gulf_ramps_2026_12/build_piers.py`. `joinPiers()` puts the two together. If that file fails, Florida's list still works.
+
+- **Which list you see:** the side of the Florida line that you, your picked port or the map is on. Typing a name finds both.
+- **Is it open:** `pier_notes.json` in that folder, hand-kept, read Dec 29 and 30, 2026. A page that gives prices or hours but no word on today says **Call first**, not Open.
+  It goes stale the same way: read them all again after a hurricane.
+- **License:** the state's own line from `data/state-rules.json`, and the pier's own line when it has one. Florida's license, shark and feeding rules are left off those cards.
+- **Catches:** 15,335 anglers in Alabama and Mississippi, the same method (`catches.py FOLDER --gulf`). Tested the same way on 12 area-seasons: median rank correlation 0.91, lowest 0.77.
+  NOAA's survey stopped in Louisiana after 2013 and never ran in Texas, so those cards leave it blank. No Florida number stands in.
+- **Five piers have a rough place only** (`rough`): no dot, and Drive there searches by name.
+- **Not in it:** piers we know of but could not place are listed under `gaps` in `pier_notes.json`: Jim Simpson in Long Beach, Libby Milner Roland in Gulfport, five in Biloxi, two at Grand Isle, Leeville.
 
 ## Rebuild
 
