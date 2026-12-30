@@ -14,7 +14,8 @@ because Android closes web apps to free memory. A new day opens calm on your inl
 choice. A shared link or a newly picked inlet wins over the saved map.
 
 - **A new layer is off by default**, and goes in a folded group unless most people need it on most trips.
-- **Never turn off or fold away** closed areas, storm warnings or safety alerts to tidy up.
+- **Never turn off or fold away** closed areas, storm warnings or safety alerts to tidy up. The amber no-motor and pole-only water in Florida Bay
+  and the Keys is one of these: a tint from zoom 9.5, outlines and words from 11 (`js/motor-zones.js`).
 - People who already had the app get this once (`js/calm.js`, key `hotspot.calm.v1`): layers they had on go off. Their
   waypoints, saved views, fish, see-through settings and catches stay.
 - **A switch that is on always shows something.** Reef and wreck dots thin out as you zoom out, they never all vanish
