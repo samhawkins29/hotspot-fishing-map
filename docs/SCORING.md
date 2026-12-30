@@ -50,7 +50,7 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
   all year (the old May-Oct trolling window ended Aug 20, 2021, 86 FR 38418), The Edges Jan-Apr; two FWC seasonal
   closures close every fish: Western Dry Rocks Apr-Jul and the Biscayne NP bonefish area Mar-May; 35 Florida Keys
   sanctuary no-take zones (SPAs, Western Sambo and Tortugas ecological reserves, conservation, restoration and special
-  use areas) close every fish all year; checked by `node dev/closed-areas-check.mjs`). Reefs and wrecks inside an area
+  use areas) close every fish all year; checked by `node dev/closed-areas-check.mjs`; waters nobody may enter in the rest of Florida, by `node dev/no-entry-check.mjs`). Reefs and wrecks inside an area
   that closes a fish that month are not structure candidates for it, so they never lift nearby water or get a ring.
   Offshore fish with min depth ≥ 60 ft need the shallowest depth within ~0.5 nm to be at least min + 10 ft (wahoo
   never scores shallower than 110 ft). Sailfish in the Keys and southeast need it only at the spot itself (`near_shallow_ok`, Dec 2026):
