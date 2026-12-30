@@ -112,6 +112,11 @@ if (only !== 'data') {
     ok(/\d+ nm run · \d+ ft/.test(t) && !/of 100|MyFWC|FWC Fish Rules/.test(t), `${name}: a spot you pick makes a day plan, with no score and not Florida's rules`);
     if (process.env.SHOW) console.log(t);
     await snap('6b-day');
+    // looked at again later, as the day comes nearer (js/tripwatch.js)
+    await press('#trip-sheet [data-tp-close]'); await page.waitForTimeout(500);
+    const checked = await page.evaluate(() => window.hotspot.tripPrep.check().then(() => window.hotspot.tripPrep.trip.day.spots.greater_amberjack, (e) => ({ err: e.message })));
+    ok(checked && !checked.err && !checked.score && checked.auto === false, `${name}: looked at again, your spot stays put and still has no score${checked?.err ? `: ${checked.err}` : ''}`);
+    await page.evaluate(() => document.querySelector('#tm-trip').click()); await page.waitForTimeout(2000);
     await press('#trip-sheet [data-tp-tab="ready"]'); await page.waitForTimeout(800);
     await page.evaluate(() => { for (const d of document.querySelectorAll('#trip-sheet .tp-gearfold')) if (!d.open) d.querySelector('summary').click(); }); await page.waitForTimeout(1200);
     t = await text('#trip-sheet');

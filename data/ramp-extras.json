@@ -93,6 +93,151 @@
    ],
    "source": "https://floridadep.gov/rcp/nerr-gtm/content/visit-us",
    "note": "River side of the Guana River dam: Guana Lake (north of the dam) can't be reached by boat from here, so lake spots are left out of this ramp's nearby water."
+  },
+  {
+   "fwc_id": "MO00019ZQ",
+   "name": "City of Marathon 33rd Street Boat Ramp",
+   "washdown": null,
+   "fish_cleaning": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 60,
+    "Rate": "round trip, plus $25 a day to park. Free for Marathon and Key Colony Beach residents"
+   },
+   "source": "https://www.ci.marathon.fl.us/departments/marina/public_boat_ramps.php",
+   "note": "City of Marathon (read 2026-12-29): $30 to launch and $30 to retrieve, trailer parking $25 a day, open 24/7, no overnight parking. FWC lists no fee."
+  },
+  {
+   "fwc_id": "MO00008UN",
+   "name": "Crawl Key (Mile Marker 54) Public Boat Ramp",
+   "washdown": null,
+   "fish_cleaning": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 60,
+    "Rate": "round trip, plus $25 a day to park. Free for Marathon and Key Colony Beach residents"
+   },
+   "source": "https://www.ci.marathon.fl.us/departments/marina/public_boat_ramps.php",
+   "note": "The city calls it The Quay, mile marker 54; matched by mile marker. Same fees as 33rd Street (read 2026-12-29)."
+  },
+  {
+   "fwc_id": "MO00455TF",
+   "name": "North Marathon Shores (Dodge Lake)",
+   "washdown": null,
+   "fish_cleaning": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 60,
+    "Rate": "round trip, plus $25 a day to park. Free for Marathon and Key Colony Beach residents"
+   },
+   "source": "https://www.ci.marathon.fl.us/departments/marina/public_boat_ramps.php",
+   "note": "The city calls it Harbor Drive, behind the airport; matched by place. Same fees as 33rd Street (read 2026-12-29)."
+  },
+  {
+   "fwc_id": "MO00466NC",
+   "name": "Plantation Yacht Harbor Marina at Founders Park",
+   "washdown": null,
+   "fish_cleaning": null,
+   "fix": {
+    "FeeAmount": 60,
+    "Rate": "round trip ($30 each way). Free for Islamorada residents"
+   },
+   "source": "https://www.islamorada.fl.us/286/Plantation-Yacht-Harbor-Marina",
+   "note": "Village of Islamorada (read 2026-12-29). FWC still lists $40."
+  },
+  {
+   "fwc_id": "MO00350CA",
+   "name": "Harry Harris County Park",
+   "washdown": null,
+   "fish_cleaning": null,
+   "fix": {
+    "FeeAmount": 40,
+    "Rate": "on weekends, $60 on holiday weekends and mini-season, plus $15 a vehicle. Free for county residents"
+   },
+   "source": "https://www.monroecounty-fl.gov/1366/Tavernier-Harry-Harris-Park",
+   "note": "Monroe County (read 2026-12-29)."
+  },
+  {
+   "fwc_id": "MI00141FL",
+   "name": "Herbert Hoover Homestead Bayfront Park",
+   "washdown": null,
+   "fish_cleaning": null,
+   "fix": {
+    "FeeAmount": 20,
+    "Rate": "on weekdays, $30 Friday to Sunday and holidays"
+   },
+   "source": "https://www.miamidade.gov/parks/homestead-bayfront.asp",
+   "note": "Miami-Dade Parks (read 2026-12-29). The same page also shows older $17 and $24 rates lower down."
+  },
+  {
+   "fwc_id": "MI00034XS",
+   "name": "Matheson Hammock County Park",
+   "washdown": null,
+   "fish_cleaning": null,
+   "fix": {
+    "FeeAmount": 20,
+    "Rate": "plus tax Monday to Thursday, $30 Friday to Sunday and holidays"
+   },
+   "source": "https://www.miamidade.gov/parks/matheson-marina.asp",
+   "note": "Miami-Dade Parks (read 2026-12-29)."
+  },
+  {
+   "fwc_id": "MI00090QV",
+   "name": "Bill Bird Marina - Haulover",
+   "washdown": null,
+   "fish_cleaning": true,
+   "fix": {
+    "FeeAmount": 20,
+    "Rate": "plus tax on weekdays, $30 Friday to Sunday and holidays",
+    "Hours": "24 Hours"
+   },
+   "status_note": "The gate can close on weekends and holidays when the lot is full. Go early.",
+   "source": "https://www.miamidade.gov/parks/haulover.asp",
+   "note": "Miami-Dade Parks (read 2026-12-29): ramps open 24 hours, fish cleaning area. FWC lists $17 and 6 AM to 10 PM."
+  },
+  {
+   "fwc_id": "MI00170NU",
+   "name": "Pelican Harbor Park",
+   "washdown": null,
+   "fish_cleaning": true,
+   "source": "https://www.miamidade.gov/parks/pelican-harbor.asp",
+   "note": "Miami-Dade Parks lists a fish cleaning area (read 2026-12-29). The page says a fee applies but not how much; the $17 is FWC's and may be old."
+  },
+  {
+   "fwc_id": "MO00651GV",
+   "name": "Everglades National Park - Flamingo Marina - Bay Side",
+   "washdown": null,
+   "fish_cleaning": null,
+   "status_note": "Before you launch: everyone running a motor boat in the park must carry the free Everglades boater course certificate. Snake Bight is push pole, paddle or electric motor only, outside its marked channels.",
+   "source": "https://www.nps.gov/ever/learn/management/compendium.htm",
+   "note": "Everglades Superintendent's Compendium 2026 (read 2026-12-29)."
+  },
+  {
+   "fwc_id": "MO00516SB",
+   "name": "Cudjoe Key / Blimp Road",
+   "washdown": null,
+   "fish_cleaning": null,
+   "status_note": "FWC says it can't be used at every tide. Go near high tide.",
+   "source": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/boat_ramps/blimp_road/index.html",
+   "note": "FWC boating guide, surveyed about 2010."
+  },
+  {
+   "fwc_id": "MO00541NE",
+   "name": "Koehn Avenue",
+   "washdown": null,
+   "fish_cleaning": null,
+   "status_note": "FWC says it can't be used at every tide. Go near high tide.",
+   "source": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/boat_ramps/koehn_ave/index.html",
+   "note": "FWC boating guide, surveyed about 2010."
+  },
+  {
+   "fwc_id": "MO00218IV",
+   "name": "Shark Key Wayside Park",
+   "washdown": null,
+   "fish_cleaning": null,
+   "status_note": "FWC calls it a hard ramp if you are new to backing a trailer.",
+   "source": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/boat_ramps/shark_key_wayside/index.html",
+   "note": "FWC boating guide, surveyed about 2010."
   }
  ]
 }

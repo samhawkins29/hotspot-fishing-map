@@ -31,6 +31,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May: Peak spawning. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
 - Apr, Jun-Sep. NE, ECF: Past 200 ft: survey traps caught them on 17% of sets there and none inside 160 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - all year. KEYS: A captain finds them around 650 ft, and names no season. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+- Tip, Jun-Aug. KEYS: Summer is his time to deep-drop, 300-1,000 ft. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=217382) C)
 - **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Jun-Apr; SW Jun-Apr; PAN Jun-Apr.
 
 ### Spawning
@@ -56,6 +57,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Rough bottom with ledges, boulders or rubble. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
 - SE: Mud in 400-600 ft. They stay within about 10 ft of the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 - PAN: In Gulf camera surveys from 2020 to 2024, blueline and goldface tilefish, counted together, showed up only in deep water, most at 395 to 525 ft. ([Overly 2026](https://sedarweb.org/documents/sefsc01-wp-07-indices-of-abundance-for-the-gulf-tilefish-complex-caulolatilus-chrysops-caulolatilus-microps-from-the-gulf-fishery-independent-survey-of-habitat-and-ecosystem-resources/) A)
+- KEYS: Holes in the rocky slopes of the deep mounds south of the Keys, 565-650 ft. Seen from a research sub. ([Bulletin](https://sedarweb.org/documents/s22rd11-deep-water-sinkholes-and-biotherms-of-south-florida-and-the-pourtales-terrace-habitat-and-fauna/) A)
 
 ## How to catch it
 
@@ -72,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: A captain jigs them on the mud in 375-425 ft with a slow-pitch jig on 10 ft of 30 lb fluorocarbon. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - SE, KEYS: Squid on small circle hooks. Feed line so the rig sits still on the mud. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 - If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- Tip, KEYS: Deep drop: keep re-finding bottom, bait a foot or two above it. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-deep-dropping-basics/) C)
 - Ledges and rubble in about 250-700 ft. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon

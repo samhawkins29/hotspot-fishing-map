@@ -1,7 +1,8 @@
 // Federal and state fishing closed areas (data/closed-areas.json): North Florida MPA, Oculina Bank,
 // St. Lucie Hump, East Hump, Warsaw Hole, Madison-Swanson, Steamboat Lumps, The Edges,
 // two FWC seasonal closures (Western Dry Rocks, Biscayne NP bonefish area), and the
-// Florida Keys sanctuary no-take zones (SPAs, Ecological Reserves, Conservation/Restoration/Special Use Areas).
+// Florida Keys sanctuary no-take zones (SPAs, Ecological Reserves, Conservation/Restoration/Special Use Areas),
+// and Everglades and Keys wildlife waters nobody may enter or that are for paddling only.
 // Hot spots score zero inside an area for the fish it closes (the law, not fish behavior),
 // and the map draws the outlines. Pure functions here are shared by the page and the worker.
 
@@ -12,7 +13,7 @@ export function compileClosedAreas(data, rules) {
   const sets = {};
   for (const [key, r] of Object.entries(data.rules || {})) {
     if (key === 'all_but_hms') { sets[key] = (id) => !hms.has(id); continue; }
-    if (key === 'all_fish' || key === 'all_fish_seasonal') { sets[key] = () => true; continue; } // no-take zones, FWC seasonal closures
+    if (['all_fish', 'all_fish_seasonal', 'no_entry', 'paddle_only'].includes(key)) { sets[key] = () => true; continue; } // no-take zones, FWC seasonal closures, waters nobody may enter, waters closed to motors
     const ids = new Set(r.also || []);
     for (const sp of rules?.species || []) if ((r.groups || []).includes(sp.group) && !(r.except || []).includes(sp.id)) ids.add(sp.id);
     sets[key] = (id) => ids.has(id);

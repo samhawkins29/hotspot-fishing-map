@@ -63,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Lures: Small feathers, Spoons, Small metal jigs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Tip, KEYS: He runs up-current until he marks fish, then about 2,000 ft more, and drifts back. He tosses about five live pilchards at a time, then a big scoop once tuna show. Both blackfin and skipjack came up. ([Capt. Brian Cone](https://www.saltwatersportsman.com/?p=53662) C)
 
 ### How to fish it
 

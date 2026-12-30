@@ -18,6 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 90-600 ft, found in 60-1500 ft; KEYS best in 90-600 ft, found in 60-1500 ft; SE best in 90-600 ft, found in 60-1500 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Marlin Magazine](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- Tip, Dec-Feb. KEYS: Winter live-baiting: just past the reef edge in 60 to 200 ft. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=208452) A)
+- Tip, Nov-Jan. KEYS: November to January sails: about 120 ft with hard northeast current. ([Capt. Ross Early](https://www.sportfishingmag.com/?p=46607) B)
 
 ### Water temperature
 
@@ -37,7 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. SE: A captain says this can be as good as winter. ([Capt. Jimbo Thomas](https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810) A)
 - Dec. SE: Cold fronts bring them, and captains fly kites. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B; [Capt. Carlos Rodriguez](https://www.floridasportfishing.com/offshore/downsizing-your-tackle-for-sailfish/article_9581a5c6-af28-11ee-a260-a3a84074f6c0.html) B)
 - Jul-Aug. SE: Spawning. A captain gets a good bite about 6 miles out on calm days off Martin County. ([Capt. Scott Fawcett](https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605) B; [Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
-- Nov-Feb. KEYS: A captain looks in 25-225 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Nov-Feb. KEYS: A captain looks in 25-225 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) A)
 - Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
 - Jul-Aug. KEYS, SW: A hot spot for tagged fish in summer. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
 - Sep-Oct. ECF: A Port Canaveral captain caught some while trolling. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
@@ -57,8 +59,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Sep. LA, AL, TX: NOAA longline logs show boats caught sailfish in the Gulf at about twice the rate of the rest of the North Atlantic from May to September. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jan. ECF: In January, run north of Sebastian Inlet and work current edges in 120 to 180 feet for blackfin, mahi and sailfish. Look for a color change or a small temperature change. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) B)
+- Tip, Oct-Feb. KEYS: Wait in 60 ft; between feeds the sails drop back to 110-120 ft. ([Capt. Paul Ross](https://www.saltwatersportsman.com/?p=54813) C)
+- Tip, KEYS: A sunken submarine in 238 ft holds blackfin to about 30 lb nearly all year. He chums with about 60 lb of live pilchards, which also brings wahoo and sailfish. ([Capt. Robert 'R.T.' Trosset](https://anglersjournal.com/saltwater/key-west-fishing-trosset/) C)
 - Tip, Jan-Feb. SE: Stuart sailfishing is best January-February; seas can be rough. ([Rounder1, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) B)
 - Tip, Jul-Aug. SE: Summer sailfish off Stuart, in flat calm. ([Capt. Art Sapp](https://www.youtube.com/watch?v=GkiArhfmhUM) C)
+- Tip, Dec. KEYS: December sails on the reef line: early morning and late afternoon. ([Capt. Greg Poland](https://www.coastalanglermag.com/?p=245048) C)
+- Tip, Oct-Feb. KEYS: Shallow sails start with the first hard northeast wind, around Halloween. ([Capt. Paul Ross](https://www.saltwatersportsman.com/?p=54813) C)
+- Tip, Feb-Mar. KEYS: Tailing sails: strong east wind with the current running into it. ([Capt. Brandon Simmons](https://www.youtube.com/watch?v=awVKeEcDgAA) C)
+- Tip, Dec-Mar. KEYS: A north wind brings in new sailfish. ([Capt. Skye Stanley](https://www.gameandfishmag.com/editorial/come-sail-away/349509) C)
 - **Still missing:** NE Jan-Feb; SE Sep-Nov; KEYS May-Jun, Sep-Oct; SW Jun, Sep-Feb; PAN Nov-Mar.
 
 ### Spawning
@@ -87,13 +95,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Near the top: tagged fish spent about 75% of their time in the upper 66 ft. ([Kerstetter 2011](https://doi.org/10.1080/19425120.2011.623990) A)
 - SE: The powder-blue edge. A captain says the fish swim into the current, so get ahead of the ones you see. ([Marlin Magazine](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C)
 - SE: A captain searches where green water turns blue, out to about 100-120 ft, and watches for flying fish. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B)
-- KEYS: Frigate birds and showering bait along the reef line, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- KEYS: Frigate birds and showering bait along the reef line, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - NE: Cigar minnow schools on the sounder, and flyingfish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
 - Dec-Apr. SE: Clean blue water in 80-180 ft with the current running north. Free-jumping sails are a good sign. Dark green water: leave. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=uXxEjsIHKSI) A)
 - Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with white marlin. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 - Sep-Oct. PAN: Look closer in come fall. In September and October 7 of 10 tagged off the Panhandle were inside the 600 ft line, half in 340 ft or less. From May to August the typical one was over 820 ft. Tags through 2004. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - PAN: In a 1980 NOAA survey of big game boats from Panama City to Mobile, sailfish were raised mostly inside the 600 ft line. ([Pristas 1981](https://repository.library.noaa.gov/view/noaa/5464/noaa_5464_DS1.pdf) A)
 - LA, AL, TX: Newly hatched sailfish (not grown fish) were thickest along current fronts and warm eddies on the west edge of the Loop Current. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
+- Nov-Jan. KEYS: About 120 ft with a hard northeast current, or a color change, an Islamorada captain says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 
 ## How to catch it
 
@@ -128,6 +137,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - If it's slow: SE, KEYS: Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits. ([Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
 - If it's slow: SE, KEYS: Add a bait set deeper. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/) C)
 - If it's slow: SE: One drift and no bites? Move. If you got bites, run back and do the same drift again. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=uXxEjsIHKSI) C)
+- If it's slow: KEYS: Edge slow? Slip in to the shallow ballyhoo reefs, sit quietly and let the sails come to you (Capt. Jen Copeland). ([Marlin](https://www.marlinmag.com/florida-keys-sailfish-fishing-guide/) C)
+- If it's slow: KEYS: Sails looking but not eating in clear water: drop the leader from 30 lb to 20, then 15 (Capt. Paul Ross). ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54813) C)
 - Tip, Jan. SE: January sails: kite live baits on the narrow shelf depths, drift anchor. ([Tom Twyford, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) A)
 - Tip, Apr-May. SW: Keep a flat line out while you bottom fish. ([Capt. Dylan Hubbard](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Best on the reef edge after a winter cold front, with a north wind against the current. Circle hooks only with bait; reel tight, don't jerk. Bridle baits so the hook point stays free. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida Sportsman](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
@@ -137,6 +148,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - They feed by day. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
 - SE: A captain likes cold-front days with a northwest wind. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
 - Mar-May. SE: North-running current is what a captain wants for the spring run off Miami. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54631) C)
+- Oct-Feb. KEYS: The first hard northeast winds: they stack ballyhoo on the patches, and 4 to 5 p.m. is often best, a captain says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54813) C)
 
 ### Bigger fish
 
