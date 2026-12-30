@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Nov-Mar. SW: The warmer the better in winter: anglers had them on 12% of bay trips above 74°F and 4% at 62-68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - About 64-92°F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- Nov-Apr. ECF: In the rivers and lagoon, the warmer the better: on 16% of trips with the ocean off the beach above 74°F, 7% at 68-72°F and 3% below 68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 69.8-87.8 °F, found at 64.4-92.5 °F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 
 ### Breaks, color and drop-offs

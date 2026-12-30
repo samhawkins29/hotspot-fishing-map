@@ -31,6 +31,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Off west-central Florida, moving fish stay in about 68-79°F. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
 - Nov-Apr. PAN: 70°F and up: anglers had kings on 9% of Gulf trips there, 2% at 66-70°F, and none on 635 trips below 66. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Dec-Feb. KEYS: Reef edges with water of 72-76°F, December to February, says a Sport Fishing Keys guide. ([Sport Fishing](https://www.sportfishingmag.com/?p=48572) C)
+- Nov-Apr. ECF: 68°F and up: anglers had kings on 7% of ocean trips with the ocean off the beach that warm, and 2% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Apr. SE: No need to wait for a certain temperature: on 8% to 9% of ocean trips with the ocean off the beach anywhere from 74°F to above 80. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 70-82.4 °F, found at 68-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B; [ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B; [Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
 
 ### Breaks, color and drop-offs

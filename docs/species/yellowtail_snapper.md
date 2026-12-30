@@ -24,6 +24,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - They spawn all year, most when the water is warmest. No temperature limit is known. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+- Nov-Apr. SE: The warmer the better: on 10% of ocean trips with the ocean off the beach above 80°F, 7% at 76-80, 4% at 74-76 and 1% below 74. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs

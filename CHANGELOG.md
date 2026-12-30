@@ -13,6 +13,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
+### 12:27 PM — Space Coast and Southeast: what winter water temperature each fish is caught in ([#222](https://github.com/samhawkins29/hotspot-fishing-map/pull/222))
+
+- **What:** 16 fish cards from Volusia to Miami-Dade now say what water temperature to look for from November to April. Space Coast kings: on 7% of ocean trips at 68°F and up, 2% when it is colder. Southeast bluefish and pompano: go on the
+  coldest water. Yellowtail, snook, trout and jacks: warmer is better. Southeast kings and sailfish: no need to wait for a certain temperature. No score changes.
+- **Why:** Samuel (Dec 29, voice) asked for the same information in every area, and the Panhandle, Southwest and Big Bend already had this.
+- **How:** 64,616 real trips from NOAA dock interviews next to NOAA satellite temperature that day. A line is there only if warm and cold days in the same month differ, in both 2005-2014 and 2015-2025.
+- **Good to know:** it is the ocean off the county, not the water under the boat, and the river lines use the ocean's temperature too. [Method and limits](tools/east_coast_temp_2026_12/README.md).
+
 ### 12:19 PM — Fish cards off Alabama, Mississippi, Louisiana and Texas ([#219](https://github.com/samhawkins29/hotspot-fishing-map/pull/219))
 
 - **What:** pick a fish and tap a reef, a rig or open water off one of these states, and the card now says what that state's research and captains know: what to look for, how to catch it, best months, what it eats, and that state's rules. Before, it gave only the rules.
