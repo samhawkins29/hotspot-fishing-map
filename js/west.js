@@ -1,6 +1,6 @@
 // The Gulf west of Florida: Alabama, Mississippi, Louisiana and Texas (docs/WEST.md). Florida's data ends at 88.5 W; what lies west
 // of it is in files of its own, read only once somebody looks there, so nobody in Florida waits for it.
-//   onWest(fn)      fn() once, when the map first shows water west of the line (at once when it already has)
+//   onWest(fn)      fn() once, when the map first shows water west of the line (right after your own code when it already has)
 //   askWest(lon)    the same for a spot that isn't on screen (a saved spot, a trip): true when lon is west of the line
 //   joinWest(f, w)  one grid from Florida's and the western one
 //   westSat(file)   a western satellite, current or forecast file (data/sat/w/), or null when there is none or nobody looked there
@@ -20,7 +20,7 @@ function start() {
 }
 
 export const westOn = () => on;
-export function onWest(fn) { if (on) run(fn); else waiting.push(fn); }
+export function onWest(fn) { if (on) Promise.resolve().then(() => run(fn)); else waiting.push(fn); } // never inside the caller: with a port there saved, it is on before the caller is ready
 export function askWest(lon) { if (lon < WEST_LINE) start(); return lon < WEST_LINE; }
 
 /** Watch the map. Call once, when it is made. */

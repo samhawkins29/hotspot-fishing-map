@@ -62,6 +62,40 @@ export const INLETS = [
   { id: 'pensacola', name: 'Pensacola Pass', lat: 30.310, lon: -87.310 },
 ];
 
+// Alabama to Texas (docs/WEST.md): outside each pass, on water our depth maps read deep enough, with NOAA Coast Pilot 5 read for each one. Passes it warns
+// strangers off are left out (tools/gulf_ramps_2026_12/passes.json says why). sea: which way open water is, in degrees (180 when not said).
+// Kept apart from INLETS on purpose: that list is Florida's and feeds the scores. `state` = no fish scores or seasons from here yet, so every
+// screen that ranks fish says so instead of using Florida's.
+export const GULF_INLETS = [
+  { id: 'perdido', name: 'Perdido Pass', lat: 30.258, lon: -87.556, state: 'AL' },
+  { id: 'mobilebay', name: 'Mobile Bay entrance', lat: 30.13, lon: -88.07, state: 'AL' },
+  { id: 'pascagoula', name: 'Horn Island Pass (Pascagoula)', lat: 30.19, lon: -88.52, state: 'MS' },
+  { id: 'biloxi', name: 'Little Dog Keys Pass (Biloxi)', lat: 30.21, lon: -88.84, state: 'MS' },
+  { id: 'gulfport', name: 'Ship Island Pass (Gulfport)', lat: 30.19, lon: -88.97, state: 'MS' },
+  { id: 'collette', name: 'Baptiste Collette (Venice, Louisiana, east side)', lat: 29.46, lon: -89.27, state: 'LA', sea: 90 },
+  { id: 'swpass', name: 'Southwest Pass (Mississippi River)', lat: 28.88, lon: -89.43, state: 'LA', sea: 225 },
+  { id: 'venice_la', name: 'Tiger Pass (Venice, Louisiana, west side)', lat: 29.11, lon: -89.46, state: 'LA', sea: 225 },
+  { id: 'grandisle', name: 'Barataria Pass (Grand Isle)', lat: 29.235, lon: -89.9, state: 'LA' },
+  { id: 'fourchon', name: 'Belle Pass (Port Fourchon)', lat: 29.07, lon: -90.23, state: 'LA' },
+  { id: 'cocodrie', name: 'Cat Island Pass (Cocodrie)', lat: 29.04, lon: -90.57, state: 'LA' },
+  { id: 'freshwater', name: 'Freshwater Bayou', lat: 29.52, lon: -92.31, state: 'LA' },
+  { id: 'mermentau', name: 'Mermentau River Channel', lat: 29.72, lon: -93.1, state: 'LA' },
+  { id: 'calcasieu', name: 'Calcasieu Pass (Cameron)', lat: 29.74, lon: -93.343, state: 'LA' },
+  { id: 'sabine', name: 'Sabine Pass', lat: 29.63, lon: -93.82, state: 'TX', sea: 170 },
+  { id: 'galveston', name: 'Galveston Entrance', lat: 29.32, lon: -94.68, state: 'TX', sea: 140 },
+  { id: 'freeport', name: 'Freeport Harbor', lat: 28.92, lon: -95.28, state: 'TX', sea: 145 },
+  { id: 'portoconnor', name: 'Matagorda Ship Channel (Port O\'Connor)', lat: 28.4, lon: -96.3, state: 'TX', sea: 150 },
+  { id: 'portaransas', name: 'Aransas Pass (Port Aransas)', lat: 27.82, lon: -97.03, state: 'TX', sea: 120 },
+  { id: 'mansfield', name: 'Port Mansfield Channel', lat: 26.56, lon: -97.26, state: 'TX', sea: 90 },
+  { id: 'brazos', name: 'Brazos Santiago Pass (South Padre)', lat: 26.065, lon: -97.13, state: 'TX', sea: 90 },
+];
+export const PORTS = [...INLETS, ...GULF_INLETS];
+export const portById = (id) => PORTS.find((i) => i.id === id);
+const AL_FL = -87.52;
+/** Is this spot off Alabama, Mississippi, Louisiana or Texas? Each side is offered its own ports only. */
+export const inGulfStates = (lon) => lon < AL_FL;
+export const portsFor = (lon) => (inGulfStates(lon) ? GULF_INLETS : INLETS);
+
 export const DEFAULT_INLET = 'mayport';
 
 // "Leaving from": one choice for the whole app, saved on this device: an inlet, or a boat ramp or marina and the inlet it goes
@@ -70,7 +104,7 @@ export const DEFAULT_INLET = 'mayport';
 const FROM_KEY = 'hotspot.fishrank.from.v1', PLACE_KEY = 'hotspot.from.place.v1';
 /** The inlet you go out of, or null for the one nearest the middle of the map. */
 export function pickedInlet() {
-  try { return INLETS.find((i) => i.id === localStorage.getItem(FROM_KEY)) || null; } catch { return null; }
+  try { return portById(localStorage.getItem(FROM_KEY)) || null; } catch { return null; }
 }
 /** The ramp or marina you leave from: { kind: 'ramp' | 'marina', id, name, lat, lon, inlet, nm (by water to the inlet) }, or null. */
 export function pickedPlace() {
@@ -104,6 +138,10 @@ export function startBox(usual) {
 export function waterOff(i, [[w, s], [e, n]]) {
   const m = INLETS.find((x) => x.id === DEFAULT_INLET);
   const W = e - w, H = n - s;
+  if (i.state) { // the port a quarter of the box in from the land side
+    const a = (i.sea ?? 180) * Math.PI / 180, lon = i.lon + (W / 4) * Math.sin(a), lat = i.lat + (H / 4) * Math.cos(a);
+    return [[lon - W / 2, lat - H / 2], [lon + W / 2, lat + H / 2]];
+  }
   // Panhandle and Keys: the water is to the south; Gulf side: to the west; Atlantic side: the same as Mayport
   if (i.lon < -84 || i.lat < 25.2) return [[i.lon - W / 2, i.lat - H * 0.75], [i.lon + W / 2, i.lat + H * 0.25]];
   if (i.lon < -81.6) return [[i.lon - (e - m.lon), i.lat - H / 2], [i.lon + (m.lon - w), i.lat + H / 2]];
@@ -111,8 +149,9 @@ export function waterOff(i, [[w, s], [e, n]]) {
 }
 /** The inlet closest to a point. Matanzas is closed to boats (docs/LEAVING.md), so no trip starts there unless you pick it yourself: any = count it too. */
 export function nearestInlet(lat, lon, { any = false } = {}) {
-  let best = INLETS[0], bd = Infinity;
-  for (const it of INLETS) { if (it.id === 'matanzas' && !any) continue; const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
+  const list = portsFor(lon);
+  let best = list[0], bd = Infinity;
+  for (const it of list) { if (it.id === 'matanzas' && !any) continue; const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
   return best;
 }
 /**
@@ -136,10 +175,11 @@ export function outAtSea(me, depth) {
   if (!me || depth == null) return false;
   const i = nearestInlet(me.lat, me.lon, { any: true }), kx = 60 * Math.cos(i.lat * Math.PI / 180);
   // which way the open water is: the same three coasts as waterOff()
+  if (i.state) { const a = (i.sea ?? 180) * Math.PI / 180; return (me.lon - i.lon) * kx * Math.sin(a) + (me.lat - i.lat) * 60 * Math.cos(a) > 1; }
   const out = i.lon < -84 || i.lat < 25.2 ? (i.lat - me.lat) * 60 : i.lon < -81.6 ? (i.lon - me.lon) * kx : (me.lon - i.lon) * kx;
   return out > 1;
 }
 /** The closest inlets to a position, as wayIn() gives them. Never Matanzas: it is closed to boats. */
-export const nearInlets = (at, n = 3) => (at ? INLETS.filter((it) => it.id !== 'matanzas').map((it) => wayIn(at, it)).filter(Boolean).sort((a, b) => a.nm - b.nm).slice(0, n) : []);
+export const nearInlets = (at, n = 3) => (at ? PORTS.filter((it) => it.id !== 'matanzas').map((it) => wayIn(at, it)).filter(Boolean).sort((a, b) => a.nm - b.nm).slice(0, n) : []);
 /** "Mayport" for "Mayport (St. Johns River)". */
 export const shortInlet = (it) => it.name.replace(/\s*\(.*\)$/, '');

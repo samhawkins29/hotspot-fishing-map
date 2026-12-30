@@ -13,6 +13,16 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
+### 12:10 PM — Leave from Alabama, Mississippi, Louisiana or Texas ([#221](https://github.com/samhawkins29/hotspot-fishing-map/pull/221))
+
+- **What:** Leaving from now has 21 passes, 274 boat ramps and 137 marinas from Perdido Pass to the Mexican border. Pick one and the weather, tides, float plan and Plan my trip follow it, with that state's rules and what captains there say.
+  Each pass gives NOAA's own warning, and each ramp says who listed it and when.
+- **On the boat:** out of Florida nothing changes: the lists still offer Florida's places only. Typing a name finds the others.
+- **No fish scores there yet.** Fish to target now, Best ramp and Plan my trip say so instead of using Florida's. You pick the fish and the spot.
+- **Also:** 52 captain tips for those states show now. The piers list says it is Florida only so far. Fixed: with a port there saved, western water temperatures did not load when the app opened.
+- **Why:** Samuel (Dec 29, voice): "We need to add those three states to our app", then Texas, with "the same stuff we have for Jacksonville".
+- **Not tested:** any ramp or marina one by one, any pass on the water, or a real tablet.
+
 ### 11:48 AM — No more gray squares in the sharp chart after you stop moving the map ([#220](https://github.com/samhawkins29/hotspot-fishing-map/pull/220))
 
 - **What:** with good signal, a block of the chart could go gray with "Chart did not load for this spot and zoom", mostly over busy water with big chart files. It hit Florida too, not only the new Gulf chart. Now it comes in every time.

@@ -12,7 +12,8 @@
 import { GRID } from './hotspot-engine.js';
 import { rankRamps, pickDistinct, decodeSea, distNM } from './ramps-engine.js';
 import { CLOSE, whyFirst } from './close-calls.js';
-import { INLETS, fromButtonHTML, pickedInlet, nearestInlet, shortInlet } from './inlets.js';
+import { fromButtonHTML, pickedInlet, nearestInlet, portsFor, shortInlet } from './inlets.js';
+import { noScores } from './staterules.js';
 import { bearingDeg, formatLatLon } from './geo.js';
 import { closedSeasonHTML } from './closed-seasons.js';
 
@@ -32,7 +33,7 @@ export function saveMarks(s) { try { localStorage.setItem(WASH_KEY, JSON.stringi
 /** "about 40 nm east of Mayport": from the nearest inlet, or from the one you name. */
 export function placeName(pt, from = null) {
   let best = null, bd = Infinity;
-  for (const it of from ? [from] : INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
+  for (const it of from ? [from] : portsFor(pt.lon)) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
   if (!best) return formatLatLon(pt.lat, pt.lon);
   const name = best.name.replace(/\s*\(.*\)$/, '');
   if (bd < 3) return `near ${name}`;
@@ -41,7 +42,7 @@ export function placeName(pt, from = null) {
 function inletAt(pt) {
   if (!pt) return '';
   let best = null, bd = 6;
-  for (const it of INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
+  for (const it of portsFor(pt.lon)) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
   return best ? best.name.replace(/\s*\(.*\)$/, '') : '';
 }
 
@@ -217,7 +218,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
       <input type="search" class="vw-name rp-search" placeholder="Search fish (cobia, grouper, tuna…)" value="${esc(query)}" aria-label="Search fish">
       <div class="rp-fishes">${now.map(chip).join('') || (query ? '' : '<span class="small muted">Loading fish…</span>')}</div>
       ${rest.length ? `<details class="more" data-rp-fold="fish"${query || folds.has('fish') ? ' open' : ''}><summary>${now.length ? 'More fish' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
-      <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
+      <div class="rp-results" aria-live="polite">${scope === 'near' && noScores(start()) ? `<p class="rp-none no-scores">${esc(noScores(start()))} Every ramp we know there is under Leaving from.</p>` : resultsHTML()}</div>
       <help-note class="small muted rp-foot">Ramp details are from the FWC Florida Boat Ramp Inventory (FWC inspections). No free public ramp ratings allow reuse, so there are no star ratings. Washdown is listed for only a few ramps: tap "It has a washdown" for ones you know (saved on this device). Runs are rough distances by water.</help-note>
       <p class="small muted">Fishing aid only. Not for navigation. Check the FWC Fish Rules app for seasons and limits.</p>`;
     sheet.scrollTop = scroll;
@@ -226,6 +227,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
   async function run() {
     const hs = hotspots();
     if (!hs || !fish) return;
+    if (scope === 'near' && noScores(start())) { busy = false; result = null; render(); return; }
     busy = true; err = ''; render();
     try {
       await load();
