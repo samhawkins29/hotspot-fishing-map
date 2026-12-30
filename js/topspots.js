@@ -335,7 +335,7 @@ export function initTopSpots(map, opts) {
     const first = west ? null : shown[0];
     const special = opts.specialNote?.(hotspots.selected, first?.lon ?? c1.lng, first?.lat ?? c1.lat) || [];
     line = { title, badge: special.length ? '<i class="hs-season ts-special">Special rules</i>' : same ? pills[0] : '', closed: !!opts.closedNote?.(hotspots.selected, c1.lng, c1.lat),
-      text: busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1: ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
+      text: west ? west.line : busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1: ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
     let rest = '', h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}" aria-label="Top spots: ${esc(title)}"><b>${esc(title)}</b>${sub.startsWith('<') ? sub : `<small>${sub}</small>`}</button>
       ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
       <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>`;

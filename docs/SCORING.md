@@ -258,7 +258,7 @@ Method, what was left out and why: [tools/inshore_catch_2026_12](../tools/inshor
 
 ## Off Mississippi, Louisiana and Texas
 
-Three fish have scores there, with their own months and depths, on a grid of their own: [WEST](WEST.md#scores).
+Only red snapper has a score there, with its own months and depths, on a grid of their own: [WEST](WEST.md#scores).
 
 ## Fresh and salt water
 

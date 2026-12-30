@@ -32,12 +32,17 @@ export function westRules(rules) {
  * hs: { rules, base, beforeLayerId, picked() -> ids, month(), on(), opacity(), color(score, conf) -> fn(i), ringLayer(id, features) }
  * -> { C, scored(id, lon, lat), explain(lon, lat, ids), update(), paint() }, or null when the rules have no western fish.
  */
+const SLOW_MS = 4000;
 export function initWestScores(map, hs) {
   if (!hs.rules.west) return null;
   const LAYER = 'hotspots-west', RINGS = 'hotspot-structs-west';
   const rules = westRules(hs.rules), C = compileRules(rules);
   let ready = null, worker = null, S = null, seq = 0, last = null, job = 0;
   const waiting = new Map();
+  let failed = false, late = false; // late: still coming, but too slow for a card to wait for
+  /** Start over the next time it is asked for: a download or the worker did not come. */
+  function drop(e) { worker?.terminate(); worker = null; ready = null; failed = true; late = false; for (const p of waiting.values()) p.reject(e); waiting.clear(); }
+  const inTime = (p) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => { late = true; no(new Error('took too long')); }, SLOW_MS); })]).finally(() => clearTimeout(t)); };
   const call = (msg) => new Promise((resolve, reject) => { const reqId = msg.type === 'init' ? 'ready' : ++seq; waiting.set(reqId, { resolve, reject }); worker.postMessage({ ...msg, reqId }); });
 
   function start() {
@@ -48,13 +53,15 @@ export function initWestScores(map, hs) {
       for (let i = 0; i < data.length; i++) data[i] = view.getUint16(i * 2, true);
       S = packStructures(places);
       worker = new Worker(new URL('./hotspot-worker.js', import.meta.url), { type: 'module', name: 'west' });
+      worker.onerror = (e) => { e.preventDefault?.(); drop(new Error('the scoring file did not load')); };
       worker.onmessage = ({ data: m }) => {
         const k = m.reqId ?? m.type, p = waiting.get(k);
         waiting.delete(k);
         if (m.type === 'error') { console.error('western scores:', m.message); p?.reject(new Error(m.message)); } else p?.resolve(m);
       };
       await call({ type: 'init', rules, depth: { hdr, data }, structures: S, closedAreas: null, survey: null, inshore: null });
-    })().catch((e) => { ready = null; throw e; });
+      failed = late = false;
+    })().catch((e) => { drop(e); throw e; });
     return ready;
   }
 
@@ -70,7 +77,7 @@ export function initWestScores(map, hs) {
   }
   function paint() {
     const show = !!last && hs.on();
-    hs.ringLayer(RINGS, show ? [...last.ring].flatMap((s, k) => (s ? [{ lon: S.lon[k], lat: S.lat[k], s }] : [])) : []);
+    hs.ringLayer(RINGS, show ? [...last.ring].flatMap((s, k) => (s && S.lon[k] < WEST_GRID.east ? [{ lon: S.lon[k], lat: S.lat[k], s }] : [])) : []);
     if (last) showCanvas(map, LAYER, renderMercator(WEST_GRID, hs.color(last.score, last.conf)), hs.beforeLayerId, { 'raster-opacity': hs.opacity(), 'raster-resampling': 'linear' });
     if (!map.getLayer(LAYER)) return;
     map.setLayoutProperty(LAYER, 'visibility', show ? 'visible' : 'none');
@@ -80,16 +87,18 @@ export function initWestScores(map, hs) {
   let on = false;
   const safe = () => { if (on) update().catch((e) => console.warn('western scores unavailable', e)); };
   onWest(() => { on = true; safe(); });
+  map.on('moveend', () => { if (failed && on && hs.on()) { failed = false; safe(); } }); // no signal then may be signal now
   return {
     C, update: safe, paint,
+    get failed() { return failed || late; },
     /** Does this fish get a score in this water at all? */
     scored: (id, lon, lat) => { const r = area(lon, lat); return r >= 0 && !!C.byId[id]?.season[r].some((v) => v > 0); },
-    /** Map id -> what evalCell says there; a fish that has no score there is missing. */
+    /** Map id -> what evalCell says there; a fish that has no score there is missing. Fails when the files don't come in time: a card must not wait for them. */
     async explain(lon, lat, ids) {
       const mine = ids.filter((id) => C.byId[id]);
       if (!mine.length || area(lon, lat) < 0) return new Map();
-      await start();
-      const r = await call({ type: 'explain', lon, lat, ids: mine, month: hs.month() });
+      if (late) throw new Error('still loading');
+      const r = await inTime(start().then(() => call({ type: 'explain', lon, lat, ids: mine, month: hs.month() })));
       return new Map(r.results.map((x) => [x.id, x]));
     },
   };

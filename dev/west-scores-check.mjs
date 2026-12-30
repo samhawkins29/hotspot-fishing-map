@@ -25,7 +25,7 @@ const ask = (m) => { got.length = 0; globalThis.onmessage({ data: m }); const e 
 ask({ type: 'init', rules: W, depth: { hdr, data }, structures: S, closedAreas: null, survey: null, inshore: null });
 const out = {};
 for (const sp of C.species) {
-  for (const month of [1, 7, 10]) {
+  for (const month of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
     const r = ask({ type: 'score', ids: [sp.id], month }), seen = { MS: 0, LA: 0, TX: 0 };
     let top = 0, outside = 0, wrongDepth = 0, bay = 0;
     for (let i = 0; i < r.score.length; i++) {
@@ -43,7 +43,8 @@ for (const sp of C.species) {
     ok(!outside && !wrongDepth && !bay, `${sp.id} month ${month}: only in its own states and depths, none in under 20 ft (top ${top}, squares MS ${seen.MS} LA ${seen.LA} TX ${seen.TX}, ${out[`${sp.id} ${month}`].rings} rings)`);
   }
 }
-ok(Object.values(out).every((o) => o.top <= 84), 'no reef fish passes 84, the limit without catches on the reef itself');
+ok(Object.keys(rules.west.species).join() === 'red_snapper', 'only red snapper: the only fish that passed the test');
+ok(Object.values(out).every((o) => o.top <= 71 && o.LA), 'no score passes 71, and no month is blank');
 ok(out['red_snapper 7'].MS && out['red_snapper 7'].LA && out['red_snapper 7'].TX, 'red snapper shows off all three states');
 const at = (lon, lat, id) => ask({ type: 'explain', lon, lat, ids: [id], month: 7 }).results[0];
 const rig = S.lon.findIndex((x, i) => S.typeNames[S.type[i]] === 'oil_platform' && x < -89 && at(x, S.lat[i], 'red_snapper')?.depth > 120 && at(x, S.lat[i], 'red_snapper')?.depth < 280);

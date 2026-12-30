@@ -11,11 +11,12 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### First fish scores off Mississippi, Louisiana and Texas
+### Red snapper scores off Mississippi, Louisiana and Texas
 
-- **What:** pick red snapper and look off any of the three states, and the map now shows colors and rings where the depth and the rigs, reefs or wrecks suit it. Gray triggerfish and vermilion snapper have them off Louisiana. Tap a ring for the score and why.
-- **Every other fish there still has no score**, and the app says so. Top spots says there is no list there yet, instead of leaving Florida's spots up.
-- **How sure:** red snapper scores put survey catches in the right order about 8 times in 10 on long lines and 6 or 7 in 10 in nets (5 is a coin flip). Which rig or reef is best is not tested, so no score goes over 71. The catches are from 1987 to 2013.
+- **What:** pick red snapper and look off one of these states. The map now shows colors and rings on rigs, wrecks and reefs at the depths where they live. Tap a ring for the score, why, and that state's rules.
+- **What is tested:** the depths, on 12,995 survey sets from 1987 to 2013. Off Louisiana and Texas the best water is about 100 to 300 ft, deeper than off the Panhandle.
+- **What is not:** which rig or reef is best, and which month. Survey nets and long lines stay off rigs and reefs. The card says so, and no score there goes over 71.
+- **Every other fish there still has no score**, and the app says so. Top spots says there is no list there yet, instead of leaving Florida's spots up. If the scores can't load, the card says that too.
 - **Florida:** no score changes.
 - **Why:** Samuel (Dec 29, voice) wants Texas, Louisiana, Mississippi and Alabama to have what Florida has. [Test and limits](tools/west_scores_2026_12/README.md).
 

@@ -285,7 +285,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
   function whyHTML(id, s) {
     if (s.line) return 'You picked the trolling line on the map.';
-    if (!s.auto && s.score == null) return noScores(inlet()) ? 'You picked this spot. There are no scores there yet.' : 'You picked this spot. It has no score: nothing we track points to this fish here this month.';
+    if (!s.auto && s.score == null) return noScores(inlet()) ? 'You picked this spot. This plan has no scores there yet.' : 'You picked this spot. It has no score: nothing we track points to this fish here this month.';
     const bits = [];
     if (s.auto) {
       // the reef under the pin can score a little under the water around it, and an older saved day may hold another pick
@@ -346,7 +346,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
   /** A fish with no good spot in reach: why, and a way to pick one yourself. */
   function noSpotHTML(id) {
-    if (noScores(inlet())) return `<section class="tp-fish"><h3>${esc(name(id))}</h3><p>Pick a spot on the map: a reef, a rig or a place you know. We have no scores there yet to pick one for you.</p><div class="tp-actions">${pickBtn(id)}</div></section>`;
+    if (noScores(inlet())) return `<section class="tp-fish"><h3>${esc(name(id))}</h3><p>Pick a spot on the map: a reef, a rig or a place you know. This plan has no scores there yet to pick one for you.</p><div class="tp-actions">${pickBtn(id)}</div></section>`;
     const r = rows.get(id), port = plain(inlet().name), short = shortRun(id);
     const why = short ? esc(short.text) : r?.pastNm != null ? `The nearest good spot is about ${nm(r.pastNm)} out, too far for your boat's range from ${esc(port)}.` : `No good spot in reach of ${esc(port)} this month.`;
     return `<section class="tp-fish"><h3>${esc(name(id))}</h3><p>${why} Try another fish, or pick a spot yourself.</p><div class="tp-actions">${pickBtn(id)}</div></section>`;

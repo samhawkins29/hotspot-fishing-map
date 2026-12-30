@@ -57,7 +57,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/hotspot-engine.js`: the scoring math, no page
 - `js/hotspot-worker.js`: runs the scoring over Florida in the background
 - `js/hotspots.js`: draws the hot spots and their reasons
-- `js/hotspots-west.js`: the same off Mississippi, Louisiana and Texas, for the fish tested there
+- `js/hotspots-west.js`: the same off Mississippi, Louisiana and Texas (red snapper)
 - `js/inshore-model.js`: inshore scoring, shared by the card and the worker
 - `js/inshore-survey.js`: where FWC nets caught each inshore fish, in the score and on the card
 - `js/inshore.js`: inshore layer and card

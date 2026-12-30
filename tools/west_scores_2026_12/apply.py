@@ -4,8 +4,7 @@
     python3 -I tools/west_scores_2026_12/apply.py            write it (safe to run again)
     python3 -I tools/west_scores_2026_12/apply.py --check    exit 1 if a run would change anything
 
-Months: data tested in tools/gulf_universities_2026_12/state-values.json, or 0.7 every month where surveys caught the fish in every season
-they worked and nothing says which month is best. Florida's scores never read this block.
+Months: 0.7 every month, because surveys caught the fish in every season they worked and nothing says which month is best. Florida's scores never read this block.
 """
 import json
 import pathlib
@@ -26,16 +25,11 @@ def proposed(fish, st):
     return next(band(p["depth_ft"]) for p in SV["depth_proposals"] if p["fish"] == fish and st in p["regions"])
 
 
-def tested_months(fish, st):
-    m = SV["months"][fish][st]
-    assert m["months"], f"{fish} {st}: no tested months"
-    return m["months"]
-
-
 def block():
-    all_year = "Survey crews caught them here in every season they worked. Which month is best is not known."
+    la = "Survey crews off Louisiana caught them in winter, spring, summer and fall. Which month is best is not known."
+    other = "Survey crews caught them here from summer to fall. Off Louisiana, next door, they caught them in winter and spring too. Which month is best is not known."
     snapper = "Off Louisiana and Texas they were caught most in about 100 to 300 ft."
-    holds = "Sticks close to rigs, wrecks and artificial reefs. We could not test how much each kind of reef helps here."
+    holds = "A rig, wreck or reef at a depth where they live: the depth is tested on real catches here, the spot is not."
     return {
         "about": "Scores off Mississippi, Louisiana and Texas, on a grid of their own (js/hotspots-west.js). Only fish whose depths rank real catches there and whose months are known. Written by tools/west_scores_2026_12/apply.py.",
         "regions": [
@@ -47,14 +41,10 @@ def block():
         "type_quality_why": "Texas survey hook lines caught the same number of red snapper at standing rigs, sunken rigs and natural banks (streich2017size), so a rig counts like a steel reef.",
         "species": {
             "red_snapper": {"rigs": RIGS, "sources": ["streich2017size", "everett2020"], "areas": {
-                "MS": {"season": ALL_YEAR, "season_why": all_year},
-                "LA": {"season": ALL_YEAR, "season_why": all_year, "depth_ft": proposed("red_snapper", "LA"), "depth_why": snapper},
-                "TX": {"season": ALL_YEAR, "season_why": all_year, "depth_ft": proposed("red_snapper", "TX"), "depth_why": snapper}},
+                "MS": {"season": ALL_YEAR, "season_why": other},
+                "LA": {"season": ALL_YEAR, "season_why": la, "depth_ft": proposed("red_snapper", "LA"), "depth_why": snapper},
+                "TX": {"season": ALL_YEAR, "season_why": other, "depth_ft": proposed("red_snapper", "TX"), "depth_why": snapper}},
                 "structure_why": holds},
-            "gray_triggerfish": {"rigs": RIGS, "sources": ["ajemian2015", "stanley2000"], "areas": {
-                "LA": {"season": ALL_YEAR, "season_why": all_year}}, "structure_why": holds},
-            "vermilion_snapper": {"rigs": RIGS, "sources": ["ajemian2015"], "areas": {
-                "LA": {"season": tested_months("vermilion_snapper", "LA"), "season_why": "Louisiana's docks saw them most from January to March (103 boats, a small number)."}}, "structure_why": holds},
         },
     }
 

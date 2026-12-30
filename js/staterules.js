@@ -9,7 +9,7 @@ export const STATES = {
 };
 /** What a screen that ranks fish says at a port with no scores or seasons yet (js/inlets.js GULF_INLETS), or '' for a Florida one. */
 export const noScores = (port) => (!port?.state ? '' : port.state === 'AL' ? `No fish scores or seasons off ${STATES.AL.name} yet. They have to be tested on real catches there first, and Florida's would be wrong.`
-  : `No list of best fish or spots off ${STATES[port.state].name} yet. Only a few fish are tested on real catches there so far: pick one and the map colors show where to look.`);
+  : `No list of best fish or spots off ${STATES[port.state].name} yet. Only red snapper has a score there so far, tested on real catches by depth: pick it and the map shows where to look.`);
 // Gulf reef fish by federal rule (50 CFR 622, Appendix A) that are in the app: state water reaches 9 nautical miles for them in every state
 /** Who to confirm a rule with when you leave from this region: a state's own agency, else FWC. */
 export const askAgency = (region) => (STATES[region] ? STATES[region].agency : '');

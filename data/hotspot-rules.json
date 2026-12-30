@@ -32082,7 +32082,7 @@
        0.7,
        0.7
       ],
-      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known."
+      "season_why": "Survey crews caught them here from summer to fall. Off Louisiana, next door, they caught them in winter and spring too. Which month is best is not known."
      },
      "LA": {
       "season": [
@@ -32099,7 +32099,7 @@
        0.7,
        0.7
       ],
-      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known.",
+      "season_why": "Survey crews off Louisiana caught them in winter, spring, summer and fall. Which month is best is not known.",
       "depth_ft": {
        "min": 40,
        "opt_min": 100,
@@ -32123,7 +32123,7 @@
        0.7,
        0.7
       ],
-      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known.",
+      "season_why": "Survey crews caught them here from summer to fall. Off Louisiana, next door, they caught them in winter and spring too. Which month is best is not known.",
       "depth_ft": {
        "min": 40,
        "opt_min": 100,
@@ -32133,66 +32133,7 @@
       "depth_why": "Off Louisiana and Texas they were caught most in about 100 to 300 ft."
      }
     },
-    "structure_why": "Sticks close to rigs, wrecks and artificial reefs. We could not test how much each kind of reef helps here."
-   },
-   "gray_triggerfish": {
-    "rigs": [
-     "oil_platform",
-     "reefed_rig"
-    ],
-    "sources": [
-     "ajemian2015",
-     "stanley2000"
-    ],
-    "areas": {
-     "LA": {
-      "season": [
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7,
-       0.7
-      ],
-      "season_why": "Survey crews caught them here in every season they worked. Which month is best is not known."
-     }
-    },
-    "structure_why": "Sticks close to rigs, wrecks and artificial reefs. We could not test how much each kind of reef helps here."
-   },
-   "vermilion_snapper": {
-    "rigs": [
-     "oil_platform",
-     "reefed_rig"
-    ],
-    "sources": [
-     "ajemian2015"
-    ],
-    "areas": {
-     "LA": {
-      "season": [
-       0.61,
-       1.0,
-       0.93,
-       0.44,
-       0.61,
-       0.49,
-       0.46,
-       0.38,
-       0.16,
-       0.43,
-       0.47,
-       0.45
-      ],
-      "season_why": "Louisiana's docks saw them most from January to March (103 boats, a small number)."
-     }
-    },
-    "structure_why": "Sticks close to rigs, wrecks and artificial reefs. We could not test how much each kind of reef helps here."
+    "structure_why": "A rig, wreck or reef at a depth where they live: the depth is tested on real catches here, the spot is not."
    }
   }
  }

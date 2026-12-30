@@ -410,14 +410,15 @@ export async function initHotspots(map, opts = {}) {
     return h;
   }
 
-  /** What to say instead of a list of spots off Mississippi, Louisiana and Texas: { text, agency }, or null anywhere else. */
+  /** What to say instead of a list of spots off Mississippi, Louisiana and Texas: { text, line (one line, for the phone), agency }, or null anywhere else. */
   function westNote(lon, lat) {
     const s = lon < WEST_GRID.east && STATES[regionFor({ region: null, lon, lat })];
     if (!s) return null;
     const list = (a) => a.join(', ').replace(/, ([^,]*)$/, ' and $1');
     const names = (yes) => list(C.species.filter((sp) => state.selected.has(sp.id) && !!west?.scored(sp.id, lon, lat) === yes).map((sp) => sp.common.toLowerCase()));
     const yes = names(true), no = names(false);
-    return { agency: s.agency, text: [yes && `The colors and rings on the map show where to look for ${yes} off ${s.name}. There is no list of spots here yet: tap a ring to see why it is there.`,
+    return { agency: s.agency, line: !yes ? 'No score here yet' : west.failed ? 'Scores did not load' : 'No list here yet: tap a ring', text: [yes && west.failed && `The scores for ${yes} off ${s.name} did not load. They try again when you move the map with signal.`,
+      yes && !west.failed && `The colors and rings on the map show where to look for ${yes} off ${s.name}. There is no list of spots here yet: tap a ring to see why it is there.`,
       no && `No scores off ${s.name} yet for ${no}: not tested on enough real catches there. Tap the map for what we know.`].filter(Boolean).join(' ') };
   }
 
@@ -426,10 +427,11 @@ export async function initHotspots(map, opts = {}) {
     const water = { region: null, lon, lat }, st = regionFor(water);
     if (!state.on || !STATES[st]) return [];
     const kb = await loadTackle(grades, base), ids = [...state.selected];
-    const got = await west?.explain(lon, lat, ids).catch((e) => { console.warn('western scores unavailable', e); return null; }) || new Map();
+    let lost = false;
+    const got = await west?.explain(lon, lat, ids).catch((e) => { console.warn('western scores unavailable', e); lost = true; return null; }) || new Map();
     return C.species.filter((sp) => !sp.infoOnly && state.selected.has(sp.id)).map((sp) => {
       const r = got.get(sp.id), parts = speciesParts(sp, st, state.month);
-      if (!(r?.score >= C.minScore)) return stateCardHTML({ id: sp.id, name: sp.common, st, stateName: STATES[st].name, area: st, month: state.month, water, low: !!west?.scored(sp.id, lon, lat), ...parts }, { guide, kb });
+      if (!(r?.score >= C.minScore)) return stateCardHTML({ id: sp.id, name: sp.common, st, stateName: STATES[st].name, area: st, month: state.month, water, low: !!west?.scored(sp.id, lon, lat), lost, ...parts }, { guide, kb });
       const p = explainParts(west.C, west.C.byId[sp.id], r);
       const spot = (r.structName && r.structDist < 1 ? `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>` : '')
         + '<p class="hs-small">Depths were tested on real survey catches off this coast. Which rig or reef is best was not: survey nets and long lines stay off them.</p>';

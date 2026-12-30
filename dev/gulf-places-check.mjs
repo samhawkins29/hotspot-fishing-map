@@ -133,13 +133,14 @@ for (const [name, w, h] of [['phone', 412, 892], ['tablet', 1280, 800]]) {
     const all = await tap(page, c), cards = await page.evaluate(() => [...document.querySelectorAll('#info-body .hs, #info-body .hs-card:not(.hs-state), #info-body .hs-rules')].filter((e) => !/^\s*Red snapper off (Mississippi|Louisiana|Texas)/.test(e.textContent)).length);
     // "See more" names its sources, and one may be a Florida agency: rules and scores are judged on the rest
     const words = await page.evaluate(() => { const x = document.getElementById('info-body').cloneNode(true); x.querySelectorAll('.hs-more-fish').forEach((e) => e.remove()); return x.textContent.replace(/\s+/g, ' '); });
-    // red snapper is tested off these states (dev/west-scores-check.mjs); the other four picked here are not, and neither is any fish on Alabama's reefs
-    const scored = (all.match(/\d+\/100/g) || []).length;
-    ok((all.match(/No score here yet/g) || []).length === (st === 'AL' ? 5 : 4) && scored <= (st === 'AL' ? 0 : 1) && all.includes(`Red snapper off ${lawOf(c)}`), `${name}: ${st} place has a card for each picked fish, and a score for none but red snapper${scored ? ' (scored)' : ''}`);
+    // red snapper is tested off these states (dev/west-scores-check.mjs); the other four picked here are not, and neither is any fish on reefs east of 88.5 W
+    const west = c[0] < -88.5; // the scores there start at the seam
+    const scored = await page.evaluate(() => [...document.querySelectorAll('#info-body .hs-card')].filter((e) => /\d+\/100/.test(e.textContent)).length);
+    ok((all.match(/No score here yet/g) || []).length === (west ? 4 : 5) && scored <= (west ? 1 : 0) && all.includes(`Red snapper off ${lawOf(c)}`), `${name}: ${st} place has a card for each picked fish, and a score for none but red snapper${scored ? ' (scored)' : ''}: ${(all.match(/No score here yet/g) || []).length} without`);
     const full = lawOf(c), pos = await page.evaluate(() => document.querySelectorAll('#info-body [data-fr-wait]').length);
     ok(new RegExp(`${full} checked|${full}'s rules were copied`).test(words) && !pos && !cards && (!/FWC|Florida Fish/i.test(words) || /go by both states' rules/.test(words)), `${name}: ${st} place shows ${full}'s own rules for the picked fish, and no Florida score, limit or season`);
   }
-  ok(t.includes(ap.name) && /not tested yet/.test(t) && /Red snapper/i.test(t) && /Alabama checked/.test(t) && !/This reef in/.test(t), `${name}: an Alabama reef opens its card, says it is untested, and gives no fish list made for Florida`);
+  ok(t.includes(ap.name) && /not tested here yet/.test(t) && /Red snapper/i.test(t) && /Alabama checked/.test(t) && !/This reef in/.test(t), `${name}: an Alabama reef opens its card, says it is untested, and gives no fish list made for Florida`);
   ok(!errors.length, `${name}: no errors ${errors.join('; ')}`);
   await ctx.close();
 }
