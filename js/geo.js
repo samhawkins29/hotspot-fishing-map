@@ -66,3 +66,6 @@ export function viewMoved(a, b) {
   const big = Math.max((a.e - a.w) * (a.n - a.s), (b.e - b.w) * (b.n - b.s));
   return big > 0 && (ow * oh) / big < 0.6;
 }
+
+/** Shut for work on that day ('2027-01-15')? closedFrom is only there for a closure announced ahead. */
+export const shutOn = (r, day) => !!r.closedUntil && day < r.closedUntil && day >= (r.closedFrom || '');

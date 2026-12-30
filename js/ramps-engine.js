@@ -12,6 +12,7 @@
 // Across open water we run one distance search from all good spots at once (Dijkstra), so a ramp's
 // closest good spot is: min over its exits of (ramp->exit + field).
 import { CLOSE, callGroup } from './close-calls.js';
+import { shutOn } from './geo.js';
 
 export const GROUP_PARAMS = {
   // maxRun = farthest run considered (nm); k = nm of run one point of ramp quality or washdown is worth
@@ -182,7 +183,7 @@ export function rankRamps(data, sea, score, GRID, opts) {
   const { bs, at } = blockScores(score, GRID, B);
   const marks = opts.washMarks || new Set();
   const today = opts.today || new Date().toISOString().slice(0, 10);
-  const ramps = data.ramps.filter((r) => !r.closed && !(r.closedUntil && today < r.closedUntil) && (p.allowSmall || !r.small)
+  const ramps = data.ramps.filter((r) => !r.closed && !shutOn(r, today) && (p.allowSmall || !r.small)
     && (!opts.center || distNM(opts.center.lat, opts.center.lon, r.lat, r.lon) <= (opts.nearHereNm ?? NEAR_HERE_NM)));
   // best water anywhere in Florida (whole-state search)
   let topCell = -1;

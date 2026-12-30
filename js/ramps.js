@@ -57,7 +57,7 @@ export function rampFacts(r) {
   else if (r.restroom && /no/i.test(r.restroom)) f.push('no restrooms');
   if (r.lights) f.push('lights');
   if (r.fee === 'No') f.push('free');
-  else if (r.fee === 'Yes') f.push(r.feeAmt ? `fee $${r.feeAmt}${r.rate ? ' ' + r.rate.toLowerCase() : ''}` : 'fee');
+  else if (r.fee === 'Yes') f.push(/^\$/.test(r.rate || '') ? `fee ${r.rate}` : r.feeAmt ? `fee $${Number.isInteger(r.feeAmt) ? r.feeAmt : r.feeAmt.toFixed(2)}${r.rate ? ' ' + (r.rate.length > 20 ? r.rate : r.rate.toLowerCase()) : ''}` : 'fee');
   if (r.hours && !/unknown/i.test(r.hours)) f.push(/24/.test(r.hours) ? 'open 24 h' : r.hours);
   if (r.marina) f.push('in a marina');
   return f;
