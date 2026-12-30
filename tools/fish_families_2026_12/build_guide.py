@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Writes data/guides/fish-families.json. Edit the text here, not the JSON. Run: python3 -I tools/fish_families_2026_12/build_guide.py"""
+import json, os
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+P = 'https://consensus.app/papers/details/w:'
+def A(t, i): return {'title': t, 'url': P + i + '/', 'type': 'academic'}
+S = {
+ 'dock': {'title': 'NOAA dock interviews (MRIP), Florida 2015 to 2025, worked out for this app', 'url': 'https://www.fisheries.noaa.gov/recreational-fishing-data/about-marine-recreational-information-program', 'type': 'agency'},
+ 'school': A('Schoolmaster day and night areas, Virgin Islands', '273c6a24-8978-4946-8338-11f53ea1cde5'),
+ 'gray': A('Gray snapper day and night, South Florida', '2048e0d8-6576-4354-a6e7-6721ca6b900a'),
+ 'graymove': A('Gray snapper move offshore as they grow, West Florida Shelf', 'cc22a9db-7204-45fc-a996-0963257dc6bb'),
+ 'mutton': A('Mutton snapper home areas, St. Thomas', '8dfe5abf-1e38-4cdf-8da4-23c3e342eeb6'),
+ 'redsnap': A('Red snapper height and speed, North Carolina', 'cee66203-9b96-46e5-96cc-4d8aa6912426'),
+ 'snapdiet': A('What red snapper eat, northern Gulf', '7be35209-bf21-49fd-a24b-e9ec075d795e'),
+ 'lanediet': A('What lane and yellowtail snapper eat, Yucatan', 'cb8b4c40-5c8a-4fd8-a89c-3686d30cacb6'),
+ 'vermdiet': A('What vermilion snapper eat, northern Gulf', '6080707f-a605-4494-9254-c69ff836cb0f'),
+ 'ajdiet': A('Red snapper and amberjack food at Gulf platforms', '11807bdc-9326-4d77-98c8-c03a9c73c7e3'),
+ 'crevalle': A('Crevalle jack food, Gulf', 'fb406474-102e-4802-a2d9-85d7c478a6ce'),
+ 'runner': A('Brown 2010: blue runner home areas at a Gulf platform', '9b8ce759-5d73-4173-8957-5737fa4d3449'),
+ 'runnerdiet': A('Blue runner eat plankton at Gulf platforms', '6d4b4841-9864-4461-b446-4615e801849c'),
+ 'pompano': A('What pompano eat, east central Florida', '9bdbe73b-c3ca-499f-830b-d58f3eb0d5a6'),
+ 'permit': A('Brownscombe: permit on the flats and the reef, lower Keys', 'fb6a2183-cd36-4b20-b113-4e1cf3c9ceed'),
+ 'king': A('King mackerel tagging, Southeast Florida, Keys, South Carolina', '620bbbdd-8002-43dc-8997-b8bb55465068'),
+ 'kingbait': A('Wall 2009: king mackerel, bait and clear-water edges, west central Florida', '9bac7706-3d42-4361-a1c2-8f77b63f8d69'),
+ 'wahoo': A('Sepulveda: wahoo depth, Pacific coast of Mexico', '9e061f41-af2b-40f0-85d2-c561f19385b0'),
+ 'wahoodeep': A('Gao 2020: wahoo depth and food, western and central Pacific', 'dd977827-c7ad-4b0b-99fc-465d676018cc'),
+ 'blackfin': A('Fenton 2014: blackfin tuna depth, northern Gulf', 'fe099e0d-1ee4-46d7-ab7d-9642c05ada76'),
+ 'tunny': A('Manooch: what little tunny eat, Southeast and Gulf', '8e611c4a-9169-415f-8d2e-0f0927397fd4'),
+ 'bigrock': A('Rudershausen: marlin, mahi, yellowfin and wahoo food, North Carolina', '39311b65-8222-4846-8a10-f4fb2bc49330'),
+ 'redlagoon': A('Reyier 2010: adult redfish in the Indian River Lagoon', '7d9d2da8-3758-4145-9c55-6303b4ca075a'),
+ 'redtide': A('Dresser: young redfish and the tide, Georgia', 'a59c1c59-1628-4507-9a53-ebead46774b5'),
+ 'reddiet': A('What young redfish eat and when, North Carolina', 'cf445a01-26a4-4ee2-ade6-ec1c38e1c57c'),
+ 'trout': A('Callihan: trout that stay in a Louisiana bay', '8f10dc54-97ec-418d-add6-19c7d8b6db0a'),
+ 'troutreef': A('Trout on a rebuilt oyster reef, Texas', '904a77b3-4a61-4d45-9eaa-430423ce561c'),
+ 'blackdrum': A('What black drum eat, Texas', '520ca39f-7643-40b3-a1b9-969dfe2d032f'),
+ 'drumcalls': A('Locascio 2011: when black drum call, Southwest Florida', '298478c1-1f19-4f4c-a755-778e8f827ebe'),
+ 'trigger': A('Herbig: gray triggerfish around Gulf reefs', '9776651f-65f6-409c-a747-554abdbf7b9a'),
+ 'triggerday': A('Bacheler: gray triggerfish rest at night, North Carolina', '13994eae-a556-4368-9064-551ef3786ed5'),
+ 'triggermove': A('Red snapper and triggerfish among Gulf artificial reefs', 'dced97ee-1a40-4b1e-b7fd-8e4bfa2be022'),
+ 'triggerlive': A('Runde: released triggerfish that live, North Carolina and Florida', 'b0334195-5d7c-48cc-b587-fdd31d690ba8'),
+ 'grunt': A('Tulevech 1994: adult white grunt, Puerto Rico and Key Largo', '87a6a10c-bd8d-4a6c-8216-75d8b37e8868'),
+ 'sheeps': A('Sedberry 1987: what sheepshead eat on offshore reefs', 'd6afdca3-964a-4d20-94a4-c701213ea03d'),
+ 'porgy': A('Goldman: what red porgy and triggerfish eat, Southeast', '9ccfafe0-afb8-489c-83b6-b6ded520fd36'),
+ 'sailtemp': A('Pratt 2021: sailfish and water temperature, east Florida', '603ad0dd-5cf4-4263-8c53-c1e977b6608e'),
+ 'saildepth': A('Kerstetter: sailfish depth, southern Gulf and Florida Straits', '154c9033-6f5f-442a-8644-359da7cb079d'),
+ 'cobia': A('Jensen: cobia tagged in Virginia', 'c42c27b6-2e2f-428f-b9db-e0470a46966f'),
+ 'cobiadiet': A('What cobia eat, northern Gulf', '214a5771-fbfd-4ceb-a02f-65dcd0c9cdb0'),
+ 'mahifloat': A('Taquet 2007: mahi around drifting objects, Indian Ocean', '9d30e46d-df0e-49a1-b976-7fc17804e373'),
+ 'sword': A('Lerner: swordfish depth and the moon, western North Atlantic', '05a745d3-8a9b-4e8b-a9a9-4d0ab58f59cb'),
+ 'snookinlet': A('Young 2016: snook that return to an inlet, east Florida', '56591b13-a62c-4e59-9ca5-7bdd8f751933'),
+ 'snookdiet': A('Blewett: what snook eat, Charlotte Harbor', 'ef4121d9-5a34-4be2-9865-3bda0062ecf3'),
+ 'flounder': A('Craig 2015: southern flounder leave in fall, North Carolina', '5717874f-c4d7-420b-bb87-962d6d799a43'),
+ 'tarpon': A('Griffin: when tarpon are in the Keys', 'e422de45-e848-436d-a11b-a483e2e995cb'),
+ 'bonefish': A('Murchie: bonefish and the tide, Bahamas', 'eab26291-844d-42e1-b45d-405fdec860df'),
+ 'hammer': A('Casselberry: sharks and hooked tarpon, Bahia Honda', 'a2df4e1f-4390-4a07-a8b5-df81e5cb64f7'),
+}
+def b(t, *s): return {'p': t, 'src': list(s)} if s else {'p': t}
+def li(*x, src=()): return {'list': list(x), 'src': list(src)}
+def boat(t): return {'tip': 'On the boat: ' + t}
+def opt(i, l, *bl): return {'id': i, 'label': l, 'blocks': list(bl)}
+
+fam = [
+ opt('snapper', 'Snappers',
+  boat('for mangrove snapper, fish the cover by day and try the grass beside it after dark. For red snapper by day, try a bait above the reef too.'),
+  b('**Several shelter by day and roam at night.** Schoolmaster used about 0.3 acre by day and 2.5 at night. Gray (mangrove) snapper feed over seagrass at night.', 'school', 'gray'),
+  b('**Not all of them.** Mutton used less area at night, and red snapper sit higher off the bottom by day.', 'mutton', 'redsnap'),
+  b('**Small ones inshore, bigger ones out.** Gray snapper on the Gulf side move offshore as they grow.', 'graymove'),
+  b('**Food:** red snapper eat fish, crab and shrimp, lane and yellowtail mostly crab and shrimp, vermilion tiny reef animals.', 'snapdiet', 'lanediet', 'vermdiet')),
+ opt('jack', 'Jacks, pompano and permit',
+  boat('if one side of a wreck or tower is dead, try the others before you leave.'),
+  b('**Blue runner kept to one part of a platform,** a few acres a day or less.', 'runner'),
+  b('**Food splits them.** Amberjack and crevalle eat mainly fish. Blue runner eat plankton, so use tiny baits. Pompano eat sand fleas and small clams.', 'ajdiet', 'crevalle', 'runnerdiet', 'pompano'),
+  b('**Permit use both the flats and the reef.** 3 in 4 tagged in the lower Keys did.', 'permit')),
+ opt('mackerel', 'Mackerels, wahoo and tunas',
+  boat('go back to the same area in the same season, but let today\'s bait pick the exact spot. Start in the top 100 ft and put one line deeper.'),
+  b('**They travel, but often come back.** Some king mackerel may return to the same area years later. About 1 in 4 tagged wahoo off Mexico were caught again within 12 miles.', 'king', 'wahoo'),
+  b('**Bait beside a clear-water edge** went with more king mackerel off west central Florida.', 'kingbait'),
+  b('**Depth:** blackfin spent 90% of their time in the top 190 ft. Wahoo averaged about 60 ft off Mexico, but another Pacific study put them at 230 to 360 ft.', 'blackfin', 'wahoo', 'wahoodeep'),
+  b('**Food:** mostly small fish. Little tunny eat herrings and anchovies first. Wahoo, yellowfin and blue marlin also eat other mackerels and small tunas.', 'tunny', 'bigrock')),
+ opt('drum', 'Redfish, trout and black drum',
+  boat('save redfish spots with the tide stage, and go back at that stage. Try your sheepshead spots for black drum.'),
+  b('**Most stay in their home bay.** Adult redfish mostly stayed in the Indian River Lagoon all year, and most trout stayed in a Louisiana bay.', 'redlagoon', 'trout'),
+  b('**Young redfish keep a low-tide spot,** then spread out on the rising tide in daylight. In North Carolina they fed most just after dark.', 'redtide', 'reddiet'),
+  b('**Trout move around inside the bay.** They were on one Texas oyster reef only 24% of days.', 'troutreef'),
+  b('**Black drum eat small clams,** and drum loudest from late afternoon into the night, January to March, in Southwest Florida. That is spawning, so handle big ones gently.', 'blackdrum', 'drumcalls'),
+  b('Trips with a black drum caught a sheepshead 3 to 4 times as often as similar trips.', 'dock')),
+ opt('reef', 'Triggerfish, porgies, grunts',
+  boat('be exact, because 200 ft off can miss them. Hold with the motor, or anchor in sand up-current. Never drop an anchor on coral.'),
+  b('**They eat what lives on the bottom,** so start with shrimp or crab. Sheepshead pick animals off the structure.', 'porgy', 'sheeps'),
+  b('**Triggerfish are day fish that stay close,** about 120 ft from the reef on average. How long they stay on one reef is not settled.', 'triggerday', 'trigger', 'triggermove'),
+  b('**Some adult white grunt leave the reef near dusk,** at uneven times.', 'grunt'),
+  b('**Only about 1 in 3 released triggerfish lived.** Once you have yours, move.', 'triggerlive')),
+ opt('blue', 'Billfish, mahi and cobia',
+  boat('when the first school of mahi quits, work the water around the float before you run. On a bright moon, try swordfish baits deeper at night.'),
+  b('**Water temperature goes with where they are.** East coast sailfish were caught at 79 F on average. Cobia tagged in Virginia strongly favored 68 F or warmer.', 'sailtemp', 'cobia'),
+  b('**Sailfish are near the top by day:** 76% of the day in the top 65 ft, but only 47% of the night.', 'saildepth'),
+  b('**Mahi stay with a floating object about 5 to 6 days,** in several small schools. Measured in the Indian Ocean.', 'mahifloat'),
+  b('**Swordfish are the opposite:** below about 1,300 ft by day, above 330 ft at night, deeper on a bright moon.', 'sword'),
+  b('**Cobia eat crab,** and the biggest ones eat more fish.', 'cobiadiet')),
+ opt('shallow', 'Snook, tarpon, flounder',
+  {'warn': 'Tarpon and bonefish are catch and release in Florida, and snook and flounder close for part of their spawning time. Check Rules below for that day first.'},
+  b('**They feed shallow, then leave to spawn, on a calendar.** Southern flounder in North Carolina usually stayed within about 0.6 mile in spring and summer, then the bigger ones left in fall. A dead summer spot in fall may just mean they are gone.', 'flounder'),
+  b('**About half of tagged snook came back to the same inlet** the next season. Snook in Charlotte Harbor ate mostly fish, pinfish high on the list.', 'snookinlet', 'snookdiet'),
+  b('**Tarpon reach the Keys in April,** peak in May and leave in June. Sharks took 15% of those fought longer than 5 minutes at Bahia Honda, so use heavy gear and break the fish off if a big shark shows.', 'tarpon', 'hammer'),
+  b('**Bonefish tend to enter creeks on the rising tide** and leave on the falling tide.', 'bonefish')),
+]
+g = {
+ 'id': 'fish-families', 'title': 'What each fish family shares', 'icon': '🧬', 'kind': 'fish',
+ 'summary': 'Which fish keep an address and which follow the water, family by family, from tagging and stomach studies', 'updated': '2026-12-29',
+ 'sources': S,
+ 'sections': [
+  {'id': 'short', 'title': 'The short version', 'short': 'Start here', 'blocks': [
+   {'verdict': {'title': 'Does this fish have an address, or does it follow the water?', 'text': 'Go back to a spot that gave you an address fish. For a traveler, look for today\'s bait, color edge and temperature.'}},
+   {'table': {'head': ['Family', 'Address or traveler', 'Start with'], 'rows': [
+    ['Groupers', 'Address', 'Live or cut fish on the bottom'],
+    ['Snappers', 'Mostly address', 'Shrimp, crab, small fish'],
+    ['Jacks', 'Some stay, some roam', 'Live baitfish. Sand fleas for pompano'],
+    ['Mackerels, tunas', 'Traveler, often back in season', 'Small fish'],
+    ['Redfish, trout, drum', 'Home bay', 'Shrimp, crab, small fish. Clams for black drum'],
+    ['Triggerfish, porgies, grunts', 'Mostly address', 'Shrimp or crab'],
+    ['Billfish, mahi', 'Traveler', 'Small fish'],
+    ['Snook, tarpon, flounder', 'Shallows, then out to spawn', 'Small fish for snook']]}},
+   b('The bait column follows what was in their stomachs. It is not a test of which bait catches more.')]},
+  {'id': 'family', 'title': 'Pick a family', 'short': 'Families', 'blocks': [
+   {'pick': {'key': 'family', 'label': 'Fish family', 'options': fam}},
+   {'guide': {'id': 'grouper', 'label': 'Groupers have their own guide'}}]},
+  {'id': 'sure', 'title': 'What nobody knows yet', 'short': 'Not sure', 'blocks': [
+   li('We found no count of the hours when king mackerel, wahoo, blackfin or yellowfin feed off Florida. "First light" is captain experience.',
+      'Many of the tracking studies are from other places. The habit probably carries over. The exact months, depths and temperatures may not.',
+      'Most studies were read as summaries, not in full. None of this changes a hot spot score.')]},
+  {'id': 'rules', 'title': 'Rules', 'short': 'Rules', 'blocks': [
+   {'fwc': 'A spot that is good for a fish is not always open for it.'},
+   {'rules': ['common_snook', 'southern_flounder', 'gulf_flounder', 'tarpon', 'bonefish', 'permit']}]},
+ ]}
+if __name__ == '__main__':
+    with open(os.path.join(ROOT, 'data/guides/fish-families.json'), 'w', encoding='utf-8') as f:
+        json.dump(g, f, ensure_ascii=False, indent=1); f.write('\n')
