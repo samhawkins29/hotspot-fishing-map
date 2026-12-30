@@ -39,6 +39,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. NE, ECF: From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Sep. NE: Best in Sep: anglers caught them on 35% of boat trips past 3 miles, against 19% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-May. PAN: Still here: charters past 10 miles caught them on 77% of trips September to May, against 64% in summer. Fish let go count too. Few boats were asked in midwinter. (2015-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Nov. AL: On Alabama's artificial reefs, divers counted more vermilion in fall, and more in 85-135 ft than closer in. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
+- Apr-Sep. AL, MS: They spawn from April through September in the north-central Gulf. ([Moncrief 2018](https://consensus.app/papers/details/w:3ba08fe6-f7a0-4004-bb9c-21c593191258/) A)
 - Tip, Jun-Aug. BIGBEND: Middle Grounds in summer: mangroves, yellowtail, vermilion. ([Capt. Blake Shadley](https://www.youtube.com/watch?v=fjlfbvrweCU) C)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Sep-May; KEYS Sep-May; SW May, Sep-Jan; BIGBEND Sep-May.
@@ -54,6 +56,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Squid and small fish make up most of the volume, plus lots of small drifting shrimp and plankton. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A; Our 2016 A; [Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
 - Small drifting food: shrimp, squid and plankton. They feed up off the bottom, mostly at night. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
 - PAN: In the northern Gulf they also pick food off the reef itself, such as tiny crustaceans and sea squirts. ([Johnson 2010](https://consensus.app/papers/details/w:6080707f-a605-4494-9254-c69ff836cb0f/) A)
+- AL, MS, LA, TX: Think small baits: tiny shrimp-like animals were the top food of vermilion from Mobile Bay east. Red snapper there ate mostly fish. ([Davis 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667897) A)
+- Jun-Jul. AL, MS, LA, TX: Squid is a safe bait choice past 60 ft in summer: on 84 to 95% of daytime trawls there and 64 to 75% at night, against 44% inside 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -67,6 +71,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Low wrecks and reef in 225-275 ft off Marathon, often on the down-current side. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=mBxaKjYw_yc) C)
 - PAN: Start at about 90 ft. From Panama City to the Big Bend, survey cameras saw them on about half the reefs in 90 to 135 ft and almost none in under 70 ft. ([NMFS 2004](https://sedarweb.org/documents/sedar-67-wp-10-vermilion-snapper-rhomboplites-aurorubens-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
 - PAN: Tall open pyramids. South of Pensacola, 10 ft pyramids held more vermilion snapper than 5 to 6 ft concrete modules, and more mackerel scad and tomtate for bait. (robot cameras, 2004-2007). ([Dance 2011](https://sedarweb.org/documents/s31rd34-fish-community-and-trophic-structure-at-artificial-reef-sites-in-the-northeastern-gulf-of-mexico/) A)
+- AL, MS, LA, TX: Start at about 65 ft. NOAA cameras on natural reefs across the Gulf never saw one shallower. ([Campbell 2015](https://sedarweb.org/documents/sedar45-wp-11-seamap-reef-fish-video-survey-relative-indices-of-abundance-of-vermilion-snapper) A)
+- AL: On natural reef from the Alabama line to Cape San Blas, look past 115 ft on tall, broken bottom. That is where cameras saw the thickest schools. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- TX: Off Texas look at the deeper rigs, in about 200-275 ft. That is where cameras saw more vermilion and amberjack. ([Ajemian 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4425496/) A)
 
 ## How to catch it
 
@@ -259,6 +266,7 @@ NE: peak Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 mont
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.55; SW Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

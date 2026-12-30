@@ -45,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Crabs and shrimp off the bottom. (Brulé 2023 B; Our 2016 A)
 - Mostly crabs, shrimp and small fish (Yucatan study). (Brulé 2023 B)
+- Oct-Nov. AL, MS, LA, TX: Shrimp in fall: white shrimp on 75% of trawls inside 60 ft, 39% in 60-120 ft and few deeper. Brown shrimp on 82 to 94% everywhere past 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -234,6 +235,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 7/12 months; SE: peak n
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle depth band changed. Lane snapper: start at about 40 ft; closer in than that is thin. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

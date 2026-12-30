@@ -19,7 +19,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Apr-Dec. TX: Small permit show up in Texas bays from April to December, most in clearer, salty water above 77°F. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -55,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Apr-Dec. TX: Texas has permit, mostly small ones. State nets find them most around the Gulf passes of the middle and lower coast. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
 
 ## How to catch it
 
@@ -238,6 +240,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; s
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

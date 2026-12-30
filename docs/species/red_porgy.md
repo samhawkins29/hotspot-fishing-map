@@ -32,6 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Feb. NE, ECF: Peak spawning on outer live bottom, about 85-190 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
 - Apr-Sep. NE, ECF: Past 130 ft. Survey traps caught none inside 110 ft and 1 set in 5 at 160-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Jan-Mar. PAN: Destin charters: 63% of ocean trips caught one from January to March, against 35% the rest of the year. More winter trips are bottom trips, which is part of it. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Apr. AL: Alabama anglers have caught them best from December to April (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Mar, Oct; ECF Mar, Oct; SW all year; BIGBEND all year; PAN Apr-Dec.
 
 ### Spawning
@@ -55,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Deeper live bottom: rocky outcrops and ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [South Atlantic Council](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf) B)
 - PAN: Natural rock, and not only deep. In 33 to 121 ft off the Panhandle, state cameras saw about four times more red porgy per drop on natural rock than on artificial reefs, and bigger ones. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
+- AL: In the northern Gulf they are not only deep: from the Alabama line to Cape San Blas cameras counted about as many inside 115 ft as deeper, on artificial and natural reef. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 
 ## How to catch it
 
@@ -218,6 +220,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.69 -> 0.80. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 3-4 -> 11-3 (peak November to February). Why: Sedberry 2006, 10,870 females checked.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): NE: survey catches no longer count, the score does as well without. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

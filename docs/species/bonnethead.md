@@ -53,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Close to shore. Surveys farther out in the northern Gulf hardly caught any. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 - PAN: East of Panama City, Crooked Island Sound was best for bonnetheads: just over half of survey net sets. Indian Pass had them in 48%, St. Joseph Bay 27% and St. Andrew Bay 14%. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- TX: In Texas try the middle of the coast, mostly around Matagorda Bay, near the passes to the Gulf. ([Dominguez 2026](https://www.tamug.edu/wellsfisherieslab/pdf/publications/dominguez-lein-roring-et-al-2026.pdf) A)
 
 ## How to catch it
 
@@ -209,6 +210,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.3, Feb 0.3, Mar 0.5, Dec 0.3; SW Jan 0.7, Feb 0.7, Nov 0.9, Dec 0.85. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

@@ -36,6 +36,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Oct. PAN: Best now: anglers got them on 6% of offshore trips, against 3.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Jul. PAN: June and July were the best months for little tunny on Panama City charter trolling trips in the 1970s. ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
 - Jun-Oct. PAN: Destin charters: 35% of ocean trips caught one from June to October, best in July and August. It was 15% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Nov. AL: Alabama anglers have caught them best from June to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul, Sep-Oct. MS: Mississippi anglers have caught them best in July and again in September and October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Jan-Jul; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
@@ -221,6 +223,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 9/12 months; SE: peak Ju
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.6 to 0.45, Mar 0.6 to 0.5, Oct 0.6 to 0.4, Nov 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

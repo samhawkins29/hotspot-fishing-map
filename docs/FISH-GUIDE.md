@@ -30,6 +30,8 @@ Each fish has up to ten lists, the hows, whats and whys (Samuel, Dec 23). Every 
 `src` is an id from `data/source-reviews.json`, or `tip:` plus a captain or forum tip id. Only sources and tips graded C or
 better are allowed. A tip is always worded as what a captain, club or crew says, not as fact. No size, bag or season limits.
 
+**Alabama, Mississippi, Louisiana and Texas** (`AL`, `MS`, `LA`, `TX`): a line with only these regions shows only there, food and temperature lines too. Research lines: [method](../tools/gulf_universities_2026_12/README.md).
+
 **Miami and Biscayne Bay** lie across the map's Keys and Southeast areas. A line with the region `MIAMI` shows only there, on top of the lines for the area the map puts that spot in
 (`guideRegion` in `js/fishguide.js`), so nobody in Key West or Stuart gets Biscayne Bay advice. Seasons and scores don't use it.
 

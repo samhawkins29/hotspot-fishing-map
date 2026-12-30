@@ -7978,6 +7978,853 @@
    "read": "yes",
    "area": "florida"
   },
+  "froehlich2019": {
+   "title": "Froehlich, Garcia & Kline 2019. Daily movement patterns of red snapper on a large artificial reef. Fisheries Research 209 (Univ. of Texas Rio Grande Valley)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd26-daily-movement-patterns-of-red-snapper-lutjanus-campechanus-on-a-large-artificial-reef",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "everett2020": {
+   "title": "Everett, Szedlmayer & Gallaway 2020. Movement patterns of red snapper based on acoustic telemetry around oil and gas platforms in the northern Gulf of Mexico. Marine Ecology Progress Series 649 (Auburn University)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd11-movement-patterns-of-red-snapper-lutjanus-campechanus-based-on-acoustic-telemetry-around-oil-and-gas-platforms-in-the-northern-gulf-of-mexico",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "powers2018": {
+   "title": "Powers et al. 2018. Distribution and Age Composition of Red Snapper across the Inner Continental Shelf of the North-Central Gulf of Mexico. Transactions of the American Fisheries Society (Univ. of South Alabama / Dauphin Island Sea Lab)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd14-distribution-and-age-composition-of-red-snapper-across-the-inner-continental-shelf-of-the-north-central-gulf-of-mexico",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "streich2017size": {
+   "title": "Streich et al. 2017. A Comparison of Size Structure, Age, and Growth of Red Snapper from Artificial and Natural Habitats in the Western Gulf of Mexico. Transactions of the American Fisheries Society (Harte Research Institute)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd20-a-comparison-of-size-structure-age-and-growth-of-red-snapper-from-artificial-and-natural-habitats-in-the-western-gulf-of-mexico",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sackett2018": {
+   "title": "Sackett et al. 2018. Estimating Exploitation Rates in the Alabama Red Snapper Fishery Using a High-Reward Tag-Recapture Approach. Marine and Coastal Fisheries (Univ. of South Alabama / Dauphin Island Sea Lab)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd31-estimating-exploitation-rates-in-the-alabama-red-snapper-fishery-using-a-high-reward-tag-recapture-approach",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "riedel2026": {
+   "title": "Riedel et al. 2026. Factors influencing catch per unit effort of Red Snapper in Mississippi waters. Marine and Coastal Fisheries (Univ. of Southern Mississippi)",
+   "url": "https://consensus.app/papers/details/w:e8adc2e9-34c2-42d5-9631-58388e6545ef/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "msdmr_sid04": {
+   "title": "Moncrief 2020-21. Mississippi Red Snapper Data Summary, SEDAR74-SID-04. Mississippi Department of Marine Resources",
+   "url": "https://sedarweb.org/documents/sedar-74-sid-04-mississippi-red-snapper-data-summary",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "brownpeterson2022": {
+   "title": "Brown-Peterson, Leontiou & Millender 2022. The Reproductive Biology of Red Snapper in Mississippi Waters, SEDAR74-DW-09. Univ. of Southern Mississippi",
+   "url": "https://sedarweb.org/documents/sedar-74-dw-09-the-reproductive-biology-of-red-snapper-in-mississippi-waters",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ajemian2015": {
+   "title": "Ajemian et al. 2015. An Analysis of Artificial Reef Fish Community Structure along the Northwestern Gulf of Mexico Shelf. PLoS ONE (Harte Research Institute)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4425496/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "alexander2015": {
+   "title": "Alexander 2015. Comparing reproductive capacity of nearshore and offshore red snapper on artificial reefs in the western Gulf of Mexico. Thesis, University of Texas",
+   "url": "https://sedarweb.org/documents/sedar-74-rd80-comparing-reproductive-capacity-of-nearshore-and-offshore-red-snapper-lutjanus-campechanus-on-artificial-reefs-in-the-western-gulf-of-mexico",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "simonsen2014": {
+   "title": "Simonsen et al. 2014. Habitat differences in the feeding ecology of red snapper: a comparison between artificial and natural reefs in the northern Gulf of Mexico. Environmental Biology of Fishes (LSU)",
+   "url": "https://consensus.app/papers/details/w:f04015d0-eb44-4574-8a4a-e06cc712d169/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "render1995": {
+   "title": "Render 1995. The Life History of Red Snapper and Its Affinity for Oil and Gas Platforms. Dissertation, LSU",
+   "url": "https://consensus.app/papers/details/w:a7b32f6f-0963-46f6-a3ff-ae8f7bf05668/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "stanley2000": {
+   "title": "Stanley & Wilson 2000. Seasonal and Spatial Variation in the Biomass and Size Frequency Distribution of the Fish Associated with Oil and Gas Platforms in the Northern Gulf of Mexico, OCS Study MMS 2000-005. LSU Coastal Marine Institute",
+   "url": "https://espis.boem.gov/final%20reports/3156.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "curtis2015": {
+   "title": "Curtis et al. 2015. Quantifying Delayed Mortality from Barotrauma Impairment in Discarded Red Snapper Using Acoustic Telemetry. Marine and Coastal Fisheries (Harte Research Institute)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd96-quantifying-delayed-mortality-from-barotrauma-impairment-in-discarded-red-snapper-using-acoustic-telemetry",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "serafy2026": {
+   "title": "Serafy et al. 2026. Adult red snapper in the northern Gulf: variation in distribution, abundance, and biology from 2001 through 2023. Fishery Bulletin (NOAA)",
+   "url": "https://consensus.app/papers/details/w:0ade1d14-3667-4009-8a8b-cfd9fb76122d/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "campbell_vs": {
+   "title": "Campbell et al. 2015. SEAMAP Reef Fish Video Survey: Relative Indices of Abundance of Vermilion Snapper, SEDAR45-WP-11. NOAA",
+   "url": "https://sedarweb.org/documents/sedar45-wp-11-seamap-reef-fish-video-survey-relative-indices-of-abundance-of-vermilion-snapper",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "davis2015": {
+   "title": "Davis, Drymon & Powers 2015. Spatial and Dietary Overlap Creates Potential for Competition between Red Snapper and Vermilion Snapper. PLoS ONE (Univ. of South Alabama / Dauphin Island Sea Lab)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4667897",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "moncrief2018": {
+   "title": "Moncrief et al. 2018. Age, Growth, and Reproduction of Vermilion Snapper in the North-Central Gulf of Mexico. Transactions of the American Fisheries Society (Univ. of Southern Mississippi)",
+   "url": "https://consensus.app/papers/details/w:3ba08fe6-f7a0-4004-bb9c-21c593191258/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "kim2022": {
+   "title": "Kim 2022. Characterizing Gray Snapper Life History in the Northcentral Gulf of Mexico: Age and Growth, Mortality, and Reproduction, SEDAR75-RD01. Thesis, Univ. of South Alabama",
+   "url": "https://sedarweb.org/documents/sedar-75-rd01-characterizing-gray-snapper-lutjanus-griseus-life-history-in-the-northcentral-gulf-of-mexico-age-and-growth-mortality-and-reproduction",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "jackson2018": {
+   "title": "Jackson et al. 2018. Biotelemetry based estimates of greater amberjack post-release mortality in the northern Gulf of Mexico. Fisheries Research 208 (Univ. of South Alabama / Mississippi State)",
+   "url": "https://coastal.msstate.edu/sites/coastal.msstate.edu/files/files/drymon/20.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "boyle2022diel": {
+   "title": "Boyle et al. 2022. Diel patterns of depth use and swimming activity of post-release greater amberjack in the northern Gulf of Mexico. Environmental Biology of Fishes (Univ. of South Alabama / Dauphin Island Sea Lab)",
+   "url": "https://consensus.app/papers/details/w:43dd425e-7628-464a-8398-e30567fc1516/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gallaway2021": {
+   "title": "Gallaway et al. 2021. Absolute Abundance Estimates for Red Snapper, Greater Amberjack, and Other Federally Managed Fish on Offshore Petroleum Platforms in the Gulf of Mexico. North American Journal of Fisheries Management",
+   "url": "https://consensus.app/papers/details/w:76316b53-8e9d-4604-8a7a-0b572dccfbb8/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "foss2016": {
+   "title": "Foss 2016. Feeding Ecology of Red Snapper and Greater Amberjack at Standing Platforms in the Northern Gulf of Mexico. Thesis, LSU",
+   "url": "https://consensus.app/papers/details/w:11807bdc-9326-4d77-98c8-c03a9c73c7e3/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gu_herbig2016": {
+   "title": "Herbig & Szedlmayer 2016. Movement patterns of gray triggerfish around artificial reefs in the northern Gulf of Mexico. Fisheries Management and Ecology (Auburn University)",
+   "url": "https://sedarweb.org/documents/sedar-62-rd-08-movement-patterns-of-gray-triggerfish-balistes-capriscus-around-artificial-reefs-in-the-northern-gulf-of-mexico",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gu_simmons2012": {
+   "title": "Simmons & Szedlmayer 2012. Territoriality, Reproductive Behavior, and Parental Care in Gray Triggerfish from the Northern Gulf of Mexico. Bulletin of Marine Science (Auburn University)",
+   "url": "https://consensus.app/papers/details/w:29fe1efe-ed74-45b1-a5f2-9b620a25599d/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "lee2019trigger": {
+   "title": "Lee 2019. A Snapshot of the Age, Growth, and Reproductive Status of Gray Triggerfish on Three Artificial Reefs in the Northwest Gulf of Mexico. Thesis, Univ. of Texas Rio Grande Valley",
+   "url": "https://sedarweb.org/documents/sedar-82-rd29-a-snapshot-of-the-age-growth-and-reproductive-status-of-gray-triggerfish-balistes-capriscus-gmelin-1789-on-three-artificial-reefs-in-the-northwest-gulf-of-mexico",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "danceK2018": {
+   "title": "Dance et al. 2018. Feeding ecology of fishes associated with artificial reefs in the northwest Gulf of Mexico. PLoS ONE (Texas A&M Galveston)",
+   "url": "https://consensus.app/papers/details/w:85bfca8b-7482-43f3-aec5-fb1e43f1d0c0/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "garner2014": {
+   "title": "Garner et al. 2014. Experimental Assessment of Circle Hook Performance and Selectivity in the Northern Gulf of Mexico Recreational Reef Fish Fishery (Dauphin Island Sea Lab / Univ. of South Alabama)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd45-experimental-assessment-of-circle-hook-performance-and-selectivity-in-the-northern-gulf-of-mexico-recreational-reef-fish-fishery",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bates2014": {
+   "title": "Bates (about 2014). Comparison of scamp grouper growth off of the West Florida shelf and the coast of Louisiana, SEDAR68-RD05. Student study with NOAA port samples",
+   "url": "https://sedarweb.org/documents/s68rd05-comparison-of-scamp-grouper-mycteroperca-phenax-growth-off-of-the-west-florida-shelf-and-the-coast-of-louisiana",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "scottdenton2011": {
+   "title": "Scott-Denton et al. 2011. Descriptions of the U.S. Gulf of Mexico Reef Fish Bottom Longline and Vertical Line Fisheries Based on Observer Data. Marine Fisheries Review (NOAA)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd34-descriptions-of-the-u-s-gulf-of-mexico-reef-fish-bottom-longline-and-vertical-line-fisheries-based-on-observer-data",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "hanisko2022ye": {
+   "title": "Pollack & Hanisko 2022. Yellowedge Grouper Abundance Indices from NMFS Bottom Longline Surveys in the Northern Gulf of Mexico, SEDAR85-WP-09. NOAA",
+   "url": "https://sedarweb.org/documents/sedar-85-wp-09-yellowedge-grouper-abundance-indices-from-nmfs-bottom-longline-surveys-in-the-northern-gulf-of-mexico",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "walter2010": {
+   "title": "Walter et al. 2010. Explorations of habitat associations of yellowedge grouper and golden tilefish, SEDAR22-DW-05. NOAA (draft)",
+   "url": "https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "cook_ye_age": {
+   "title": "NOAA Panama City Laboratory 2010. Yellowedge grouper age, growth and reproduction from the northern Gulf of Mexico, SEDAR22-DW-08",
+   "url": "https://sedarweb.org/documents/s22dw08-yellowedge-grouper-epinephelus-flavolimbatus-age-growth-and-reproduction-from-the-northern-gulf-of-mexico",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "munnelly2020": {
+   "title": "Munnelly et al. 2020. Spatial and Temporal Influences of Nearshore Hydrography on Fish Assemblages Associated with Energy Platforms in the Northern Gulf of Mexico. Estuaries and Coasts (LSU / LUMCON)",
+   "url": "https://sedarweb.org/documents/sedar-74-rd91-spatial-and-temporal-influences-of-nearshore-hydrography-on-fish-assemblages-associated-with-energy-platforms-in-the-northern-gulf-of-mexico",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "stanley1998": {
+   "title": "Stanley & Wilson 1998. Spatial variation in fish density at three petroleum platforms as measured with dual-beam hydroacoustics. Gulf of Mexico Science 16 (LSU)",
+   "url": "https://platformresearch.msi.ucsb.edu/node/368",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "barker2016": {
+   "title": "Barker 2016. The Effect of Artificial Light on the Community Structure and Distribution of Reef-Associated Fishes at Oil and Gas Platforms in the Northern Gulf of Mexico. Thesis, LSU",
+   "url": "https://consensus.app/papers/details/w:ca2b1a97-dcdb-4104-ada9-5aaebdbfd248/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "perkinson2018_sid05": {
+   "title": "Perkinson, Denson, Franks, Musick, Poland, Orbesen 2018. Evaluation of cobia movements using tag-recapture data from the Gulf of Mexico and South Atlantic coast. SEDAR58-SID-05",
+   "url": "https://sedarweb.org/documents/s58-sid05-evaluation-of-cobia-movements-using-tag-recapture-data-from-the-gulf-of-mexico-and-south-atlantic-coast-of-the-united-states/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "dippold2017": {
+   "title": "Dippold and others 2017. Growth, mortality, and movement of cobia (Rachycentron canadum). Fishery Bulletin 115",
+   "url": "https://sedarweb.org/documents/s58rd09-growth-mortality-and-movement-of-cobia-rachycentron-canadum/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "aldnr_cobia": {
+   "title": "Rainer, Alabama Department of Conservation and Natural Resources 2026. Powers leads study on cobia and tripletail in the Gulf",
+   "url": "https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "lotz1996": {
+   "title": "Lotz, Overstreet, Franks 1996. Gonadal maturation in the cobia from the northcentral Gulf of Mexico. Gulf Research Reports 9(3)",
+   "url": "https://sedarweb.org/documents/s28rd27-gonadal-maturation-in-the-cobia-rachycentron-canadum-from-the-northcentral-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "lsu_cobia": {
+   "title": "Louisiana Sea Grant / LSU AgCenter. Louisiana Fisheries: Cobia",
+   "url": "https://www.lsu.edu/departments/seagrantfish/biological/dolphins/cobia.htm",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "cummings2012c": {
+   "title": "Cummings, Isely 2012. Texas Parks and Wildlife catch per unit of effort abundance information for cobia. SEDAR28-DW10",
+   "url": "https://sedarweb.org/documents/s28dw10-texas-parks-and-wildlife-catch-per-unit-of-effort-abundance-information-for-cobia/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "thompson1992": {
+   "title": "Thompson, Wilson, Render, Beasley, Cauthron 1992. Age, growth, and reproductive biology of greater amberjack and cobia from Louisiana waters. LSU Coastal Fisheries Institute",
+   "url": "https://sedarweb.org/documents/s28rd26-age-growth-and-reproductive-biology-of-greater-amberjack-and-cobia-from-louisiana-waters/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "franks2003tt": {
+   "title": "Franks and others 2003. Diet of tripletail from Mississippi coastal waters. Gulf and Caribbean Research",
+   "url": "https://consensus.app/papers/details/w:2f19df6b-3161-4d68-80f0-5341316fdf4e/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "sedar38": {
+   "title": "SEDAR 38, 2014. Gulf of Mexico king mackerel stock assessment report (data workshop section)",
+   "url": "https://sedarweb.org/documents/sedar-38-final-stock-assessment-report-gulf-of-mexico-king-mackerel/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "lsu_king": {
+   "title": "Louisiana Sea Grant / LSU AgCenter. Louisiana Fisheries: King Mackerel",
+   "url": "https://www.seagrantfish.lsu.edu/biological/mackerels/kingmackerel.htm",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sutherland1980tm": {
+   "title": "Sutherland, Fable 1980. Results of a king mackerel and Atlantic Spanish mackerel migration study, 1975-79. NOAA Technical Memorandum NMFS-SEFC-12",
+   "url": "https://repository.library.noaa.gov/view/noaa/5385/noaa_5385_DS1.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "johnson1994": {
+   "title": "Johnson and others 1994. Evidence for distinct stocks of king mackerel in the Gulf of Mexico. Fishery Bulletin 92",
+   "url": "https://consensus.app/papers/details/w:f79a10ca-9332-4177-95ef-a8c10fba09eb/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "s16dw10": {
+   "title": "NMFS SEFSC 2008. Update analysis of king mackerel mark and recapture data from the Cooperative Tagging Center. SEDAR16-DW-10",
+   "url": "https://sedarweb.org/documents/s16dw10-update-analysis-of-king-mackerel-mark-and-recapture-data-from-the-nmfs-sefsc-cooperative-tagging-center/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "schrandt2015": {
+   "title": "Schrandt and others 2015. Habitat use and fishery dynamics of a heavily exploited coastal migrant, Spanish mackerel. North American Journal of Fisheries Management (Univ. South Alabama, Dauphin Island Sea Lab)",
+   "url": "https://consensus.app/papers/details/w:950f06c8-0712-41a8-9ebb-f991aa2ef940/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "s28dw03": {
+   "title": "NMFS Mississippi Laboratories 2012. Spanish mackerel and cobia abundance indices from SEAMAP groundfish surveys in the northern Gulf of Mexico. SEDAR28-DW03",
+   "url": "https://sedarweb.org/documents/s28dw03-spanish-mackerel-and-cobia-abundance-indices-from-seamap-groundfish-surveys-in-the-northern-gulf-of-mexico/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "cummings2012s": {
+   "title": "Cummings, Isely 2012. Texas Parks and Wildlife catch per unit of effort abundance information for Spanish mackerel. SEDAR28-DW09",
+   "url": "https://sedarweb.org/documents/s28dw09-texas-parks-and-wildlife-catch-per-unit-of-effort-abundance-information-for-spanish-mackerel/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gu_price2022": {
+   "title": "Price and others 2022. Temporal and spatial relationships of yellowfin tuna to deepwater petroleum platforms in the northern Gulf of Mexico. Marine and Coastal Fisheries",
+   "url": "https://pubs.usgs.gov/publication/70234139",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "lovell2021": {
+   "title": "Lovell 2021. Seasonal variation in the feeding ecology of yellowfin tuna from the northern Gulf of Mexico. LSU master's thesis",
+   "url": "https://repository.lsu.edu/gradschool_theses/5398",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "pacicco2023": {
+   "title": "Pacicco and others 2023. Reproductive biology of yellowfin tuna in the northcentral U.S. Gulf of Mexico. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:101d4758-7a0e-47f7-bb18-6216894825a9/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "lsu_yft": {
+   "title": "Louisiana Sea Grant / LSU AgCenter. Louisiana Fisheries: Yellowfin Tuna",
+   "url": "https://www.seagrantfish.lsu.edu/biological/mackerels/yellowfintuna.htm",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "fenton2014": {
+   "title": "Fenton and others 2014. Habitat utilization of blackfin tuna in the north-central Gulf of Mexico. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:fe099e0d-1ee4-46d7-ab7d-9642c05ada76/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brown2009": {
+   "title": "Brown 2009. Assessing linkages between petroleum platforms and pelagic fishes using telemetry with emphasis on blue runner. LSU master's thesis",
+   "url": "https://consensus.app/papers/details/w:ec0704c6-e84b-43b8-a76b-acd4c0290f4c/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "lsu_platforms": {
+   "title": "Louisiana Sea Grant / LSU AgCenter. Fish and platforms fact sheet",
+   "url": "https://www.seagrantfish.lsu.edu/pdfs/factsheets/fishplatforms.pdf",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brewton2016": {
+   "title": "Brewton and others 2016. Feeding ecology of dolphinfish in the western Gulf of Mexico. Transactions of the American Fisheries Society (Harte Research Institute)",
+   "url": "https://consensus.app/papers/details/w:9b794f27-5be6-4f90-9615-739d3fdc0b98/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "churnside2016": {
+   "title": "Churnside and others 2016. Surveying the distribution and abundance of flying fishes and other epipelagics in the northern Gulf of Mexico using airborne lidar. Bulletin of Marine Science",
+   "url": "https://consensus.app/papers/details/w:f22e8017-dbb8-4ee7-9073-fcead9025ab1/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gu_kraus2011": {
+   "title": "Kraus and others 2011. Horizontal movements of Atlantic blue marlin in the Gulf of Mexico. Marine Biology",
+   "url": "https://consensus.app/papers/details/w:7b7d8916-d1ce-46da-892e-b8a71762a35f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gcfi_bum2008": {
+   "title": "Brown-Peterson, Franks, Comyns, McDowell 2008. Do blue marlin spawn in the northern Gulf of Mexico? Proceedings of the Gulf and Caribbean Fisheries Institute 60",
+   "url": "https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-56.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "woodstock2026": {
+   "title": "Woodstock, Sagarese 2026. Evaluating environmental and trophic drivers of Gulf of America king mackerel using a spatially explicit ecosystem model. SEDAR99-WP-05",
+   "url": "https://sedarweb.org/documents/sedar-99-wp-05-evaluating-environmental-and-trophic-drivers-of-gulf-of-america-king-mackerel-using-a-spatially-explicit-ecosystem-model/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "council2026": {
+   "title": "Gulf Council staff 2026. Fisherman feedback: king mackerel response summary. SEDAR99-WP-21",
+   "url": "https://sedarweb.org/documents/sedar-99-wp-21-fisherman-feedback-king-mackerel-response-summary/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gu_getz2024": {
+   "title": "Getz and others 2024. Seasonality, distribution, and harvest trends of crevalle jack in Texas. Marine and Coastal Fisheries (Texas Parks and Wildlife). Read as the author's summary in Responsible Seafood Advocate",
+   "url": "https://www.globalseafood.org/advocate/seasonality-distribution-and-harvest-trends-of-crevalle-jack-in-the-gulf-of-mexico/",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bennetts2019": {
+   "title": "Bennetts et al. 2019. Sex-specific growth and reproductive dynamics of red drum in the northern Gulf of Mexico. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:3f920d8a-f581-4256-9d0d-bf54b6d6db72/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "overstreet1983_reddrum": {
+   "title": "Overstreet 1983. Aspects of the biology of the red drum in Mississippi. Gulf Research Reports",
+   "url": "https://consensus.app/papers/details/w:a4bc7844-213e-4d6d-a698-c6779cde77fd/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "holt2008": {
+   "title": "Holt 2008. Distribution of red drum spawning sites identified by a towed hydrophone array. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:37b2332b-f4bc-4d40-b20c-6399088a8aff/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hall2018": {
+   "title": "Hall et al. 2018. The importance of newly-opened tidal inlets as spawning corridors for adult red drum. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:d7c979f7-51d8-4cef-8a4b-d62e8c6af5b4/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gibson_gcrl": {
+   "title": "Gibson (about 2022). Tagging red drum and spotted seatrout in Mississippi coastal waters, 2019-2021: overview. Gulf Coast Research Laboratory",
+   "url": "https://wusm.usm.edu/gulf-coast-research-laboratory/_files/gibson.pdf",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hoffmayer2011": {
+   "title": "Hoffmayer et al. 2011. Use of passive acoustics to identify and characterize spotted seatrout spawning habitat in two Mississippi estuaries. Mississippi-Alabama Sea Grant R/SP-18",
+   "url": "https://repository.library.noaa.gov/view/noaa/38152/noaa_38152_DS1.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gu_brownpeterson2001": {
+   "title": "Brown-Peterson et al. 2001. The reproductive biology of spotted seatrout along the Mississippi Gulf Coast. Gulf of Mexico Science",
+   "url": "https://consensus.app/papers/details/w:301ce652-436f-45cf-bbe3-1b9cdc5fc579/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "aces_seatrout": {
+   "title": "Waters and Wallace 2021 (reviewed 2025). Spotted seatrout in Alabama. Alabama Cooperative Extension System, Auburn University",
+   "url": "https://www.aces.edu/blog/topics/fish-water/spotted-seatrout-in-alabama/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bramer2015": {
+   "title": "Bramer 2015. Habitat preferences of adult spotted seatrout in Lake Pontchartrain, Louisiana. Louisiana State University",
+   "url": "https://consensus.app/papers/details/w:5c3bc307-1ed4-4ec1-8b61-b3ddb4d5a8ba/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "russell2004": {
+   "title": "Russell 2004. Spotted sea trout and pinfish dietary analysis according to habitat type. Louisiana State University",
+   "url": "https://consensus.app/papers/details/w:df2710b0-1c41-452c-b002-2722f5e8b4e1/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "eckert2025": {
+   "title": "Eckert et al. 2025. Trophy-class spotted seatrout: spatial patterns, environmental predictors and species associations. Fishes",
+   "url": "https://consensus.app/papers/details/w:90fbef1f-c52b-466e-b007-78b33c1c0129/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tinhan2018": {
+   "title": "TinHan et al. 2018. Linking habitat use and trophic ecology of spotted seatrout on a restored oyster reef. Estuaries and Coasts",
+   "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/TinHan_et_al-2018-Estuaries_and_Coasts.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "lsu_sandseatrout": {
+   "title": "Louisiana Sea Grant / LSU AgCenter. Louisiana fisheries: sand seatrout",
+   "url": "https://lsu.edu/seagrantfish/biological/drum/sandseatrout.htm",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gsmfc_sandseatrout": {
+   "title": "Gulf States Marine Fisheries Commission 2011. The sand and silver seatrout fishery of the Gulf of Mexico. GSMFC 197",
+   "url": "https://www.gsmfc.org/publications/GSMFC%20Number%20197.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "mcdonald2009": {
+   "title": "McDonald et al. 2009. Spatial and seasonal abundance of sand seatrout and silver seatrout off the coast of Texas, 1987-2006. Gulf and Caribbean Research",
+   "url": "https://consensus.app/papers/details/w:e993e1bf-24fe-4124-a6ab-cea66f63ea37/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "chee2025": {
+   "title": "Chee et al. 2025. Spatiotemporally integrated per-recruit model for southern flounder. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:5447b10a-0288-4096-b5a5-9b288f9c2444/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "anderson2023": {
+   "title": "Anderson et al. 2023. Long-term climate impacts on the phenology of southern flounder spawning migrations. Estuaries and Coasts",
+   "url": "https://consensus.app/papers/details/w:9c51d5fd-3fa1-4187-96ef-98adcf08e11a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "adcnr_sheepshead2023": {
+   "title": "Rainer 2023. Now is the time to target sheepshead in coastal waters (interview with C. Newton, Marine Resources Division). Alabama Department of Conservation and Natural Resources",
+   "url": "https://www.outdooralabama.com/articles/now-time-target-sheepshead-coastal-waters",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gu_render1992": {
+   "title": "Render and Wilson 1992. Reproductive biology of sheepshead in the northern Gulf of Mexico. Transactions of the American Fisheries Society",
+   "url": "https://consensus.app/papers/details/w:713b5b13-e7a6-41d8-bb37-4332c044c5a0/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "getz2026": {
+   "title": "Getz et al. 2026. A coastwide sheepshead fishery and fishing pressure during spawning in Texas. Gulf and Caribbean Research",
+   "url": "https://consensus.app/papers/details/w:c63cdccd-ee16-437b-9c5e-14b3f1c694e9/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gu_gutierrez2023": {
+   "title": "Gutierrez et al. 2023. Regional variation in feeding patterns of sheepshead in the northwest Gulf of Mexico. Fishes",
+   "url": "https://consensus.app/papers/details/w:3964641d-fc0b-466d-9e40-0eb75dd21bac/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "ajemian2015_reefs": {
+   "title": "Ajemian et al. 2015. An analysis of artificial reef fish community structure along the northwestern Gulf of Mexico shelf. PLoS ONE 10(5)",
+   "url": "https://dx.doi.org/10.1371/journal.pone.0126354",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "anderson2018": {
+   "title": "Anderson et al. 2018. Patterns of maturity, seasonal migration, and spawning of Atlantic croaker in the western Gulf of Mexico. Gulf of Mexico Science",
+   "url": "https://consensus.app/papers/details/w:026c3c2b-780e-48d6-bd36-93abd40ea527/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "crowe1984": {
+   "title": "Crowe 1984. Distribution, length-weight relationship, and length-frequency data of southern kingfish in Mississippi. Fishery Bulletin 82(2)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/crowe.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "ldwf_mullet1998": {
+   "title": "Louisiana Department of Wildlife and Fisheries 1998. Striped mullet biological and fisheries profile",
+   "url": "https://www.wlf.louisiana.gov/assets/Resources/Publications/Marine_Fishery_Management_Plans/1998_striped_mullet_biological_and_fisheries_profile.pdf",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "drymon2020": {
+   "title": "Drymon et al. 2020. Atlantic tarpon space use and move persistence in the northern Gulf of Mexico facilitated by angler advocates. Conservation Science and Practice",
+   "url": "https://consensus.app/papers/details/w:f6764a7e-2024-4c58-bdb9-4295921f5645/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "stephens2024": {
+   "title": "Stephens et al. 2024. Spatial distribution and movement of Atlantic tarpon in the northern Gulf of Mexico. PLoS ONE",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10919723",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "stein2013": {
+   "title": "Stein 2013. Fish and decapod community structure in estuarine habitats of the New Orleans Land Bridge, including the life cycle of tarpon in southeastern Louisiana. University of New Orleans",
+   "url": "https://core.ac.uk/download/216839914.pdf",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "getz2025_snook": {
+   "title": "Getz et al. 2025. Season and red tide influence common snook movement and residency in a channelized estuary. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:a1b792dc-288d-4a8b-96e7-84532930ce30/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "getz2021_snook": {
+   "title": "Getz et al. 2021. Ecology and life history of snook species in Texas. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:3c80630e-2e5b-48a7-8108-9eaa82116fc6/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "garza2025": {
+   "title": "Garza 2025. Seagrass preference among pinfish in the lower Laguna Madre. Theses and dissertations",
+   "url": "https://consensus.app/papers/details/w:bbc821c0-1762-4287-8e9b-863152298a48/",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "beadle2026": {
+   "title": "Beadle et al. 2026. Seasonal occupancy and population trends of juvenile permit in Texas estuaries. Environmental Biology of Fishes",
+   "url": "https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tpwd_flounder": {
+   "title": "Texas Parks and Wildlife Department. Flounder fishing in Texas",
+   "url": "https://tpwd.texas.gov/fishboat/fish/didyouknow/coastal/flounderfishing.phtml",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "nmfs_bll": {
+   "title": "NOAA NMFS Southeast Fisheries Science Center. Bottom longline survey data 1995-2013. NCEI Accession 0147683",
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "rein2026": {
+   "title": "Dominguez Rein-Loring et al. 2026. Shark distribution off Texas from TPWD surveys, 1983-2024",
+   "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/dominguez-lein-roring-et-al-2026.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gu_drymon2010": {
+   "title": "Drymon et al. 2010. Distribution of coastal sharks in the northern Gulf of Mexico. Marine and Coastal Fisheries 2",
+   "url": "https://www.bioone.org/journals/marine-and-coastal-fisheries/volume-2010/issue-2010/C09-061.1/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "tpwd_gillnet": {
+   "title": "Texas Parks and Wildlife Department, Coastal Fisheries. Spring and fall gill net surveys 1976-2008 (Sabine, Matagorda, Aransas, Upper Laguna Madre). OBIS open data, CC0",
+   "url": "https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sedar77_sid04": {
+   "title": "SEDAR77-SID04. Great hammerheads in the Texas Shark Rodeo tagging program, 2014-2021. Harte Research Institute",
+   "url": "https://sedarweb.org/documents/sedar-77-sid04-tag-and-recapture-data-for-great-hammerhead-sphyrna-mokarran-and-scalloped-hammerhead-sphyrna-lewini-sharks-caught-in-the-western-gulf-of-mexico-from-2014-2021/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gu_seamap_trawl": {
+   "title": "SEAMAP groundfish trawl survey data 1987-2010. NCEI Accession 0150631",
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "atlas_croaker": {
+   "title": "NOAA NCEI Gulf Data Atlas. Atlantic croaker",
+   "url": "https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/AtlanticCroakerLayerGuidance.htm",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "menhaden_fmp2015": {
+   "title": "Gulf States Marine Fisheries Commission 2015. The Gulf menhaden fishery of the Gulf of Mexico: a regional management plan",
+   "url": "https://sedarweb.org/documents/s63rd12-the-gulf-menhaden-fishery-of-the-gulf-of-mexico-a-regional-management-plan-2015-revision",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "tpwd_seine": {
+   "title": "Texas Parks and Wildlife Department, Coastal Fisheries. Matagorda Bay bag seine survey 1977-2008. OBIS open data, CC0",
+   "url": "https://obis-open-data.s3.amazonaws.com/occurrence/dcb057b5-c33a-4289-b709-2fc75555fcb0.parquet",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "atlas_kingfood": {
+   "title": "NOAA NCEI Gulf Data Atlas. King mackerel food habits",
+   "url": "https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/FoodHabits_KingMackerelLayerGuidance.htm",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "hypoxia_watch": {
+   "title": "NOAA NCEI Hypoxia Watch. Bottom dissolved oxygen casts, summers 2001-2026",
+   "url": "https://www.ncei.noaa.gov/waf/hypoxia-waf/documents/hypoxia/csv/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ngi_hypoxia2012": {
+   "title": "Northern Gulf Institute 2012. Hypoxia effects on living resources, workshop synthesis",
+   "url": "https://www.ngi.msstate.edu/gulf-hypoxia/workshops/2012/products/HypoxiaWorkshopReassessmentofAction5.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "stanley_wilson2004": {
+   "title": "Stanley and Wilson 2004. Effect of hypoxia on the distribution of fishes associated with a petroleum platform off coastal Louisiana. North American Journal of Fisheries Management 24:662",
+   "url": "https://platformresearch.msi.ucsb.edu/node/232",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "atlas_hypoxia": {
+   "title": "NOAA NCEI Gulf Data Atlas. Hypoxia occurrence",
+   "url": "https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/physicalPlates/HypoxiaOccurrenceLayerGuidanceFinal.htm",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "aces_jubilee": {
+   "title": "Alabama Cooperative Extension System. The jubilee phenomenon",
+   "url": "https://www.aces.edu/blog/topics/coastal-programs/the-jubilee-phenomenon/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gu_woa23": {
+   "title": "NOAA NCEI World Ocean Atlas 2023. Monthly temperature by depth, 1991-2020 average, quarter degree",
+   "url": "https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/decav91C0/0.25/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "tpwd_freeze2021": {
+   "title": "Texas Parks and Wildlife Commission, August 2021 agenda item on the February 2021 freeze",
+   "url": "https://tpwd.texas.gov/business/feedback/meetings/2021/0826/agenda/item.phtml?item=17",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gu_lsu_wahoo": {
+   "title": "Louisiana Sea Grant / LSU AgCenter. Biological Info: Wahoo",
+   "url": "https://www.seagrantfish.lsu.edu/biological/mackerels/wahoo.htm",
+   "kind": "university",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gu_mrip_west": {
+   "title": "NOAA angler survey (MRIP), dock interviews in Alabama and Mississippi 2000-2025 and Louisiana 2000-2013: 221,877 interviews (tools/gulf_universities_2026_12)",
+   "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "simms2010": {
+   "title": "Simms, Rooker and others 2010. Distribution, growth, and mortality of sailfish larvae in the northern Gulf of Mexico. Fishery Bulletin",
+   "url": "https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "rooker2006banks": {
+   "title": "Rooker, Hill, Dellapenna and Kraus 2006. Assessment of mid and outer shelf banks as essential fish habitat. Texas A&M at Galveston, final report to the Gulf Council",
+   "url": "https://repository.library.noaa.gov/view/noaa/561/noaa_561_DS1.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "stanley1991": {
+   "title": "Stanley and Wilson 1991. Factors affecting the abundance of selected fishes near oil and gas platforms in the northern Gulf of Mexico. Fishery Bulletin 89 (abstract)",
+   "url": "https://platformresearch.msi.ucsb.edu/node/365",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
   "ne_fs_2026": {
    "title": "Florida Sportsman: Northeast Florida Fishing Forecast (Capt. Roger Bump)",
    "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043",
