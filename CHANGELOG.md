@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### pending merge — State lines, and roads and towns from Georgia to Texas ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+### pending merge — State lines, and roads and towns from Georgia to Texas ([#229](https://github.com/samhawkins29/hotspot-fishing-map/pull/229))
 
 - **What:** the map now shows where one state ends and the next begins, from Georgia to Texas and down to Mexico, as a dashed line with each state's name on its own side. Interstates, US highways, state roads and town names no longer stop at
   the Florida line: Georgia, Alabama, Mississippi, Louisiana and Texas have them too, and a search finds those towns. One switch in Maps turns all of it on or off ("Roads, towns, state lines"). Works with no signal.
