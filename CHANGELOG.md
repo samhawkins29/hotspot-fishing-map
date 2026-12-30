@@ -11,6 +11,12 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Pending merge — No more gray squares in the sharp chart after you stop moving the map
+
+- **What:** with good signal, a block of the chart could go gray with "Chart did not load for this spot and zoom", mostly over busy water with big chart files. It hit Florida too, not only the new Gulf chart. Now it comes in every time.
+- **Why:** found on the live site Dec 29, off Louisiana. The app reads pieces of a chart file first and the whole file after. Chrome's own store mixed the two, and GitHub sends the whole one compressed, so the mix could not be read. The pieces no longer go in that store.
+- **Tested:** with GitHub's real answers, off Louisiana and Jacksonville: 3 of 10 pieces of chart failed before, none after. New `dev/chart-gzip-check.mjs` fails on the old code and passes on the new. Not tested: a real tablet or phone.
+
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
