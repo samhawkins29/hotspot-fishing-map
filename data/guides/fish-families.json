@@ -1,0 +1,632 @@
+{
+ "id": "fish-families",
+ "title": "What each fish family shares",
+ "icon": "🧬",
+ "kind": "fish",
+ "summary": "Which fish keep an address and which follow the water, family by family, from tagging and stomach studies",
+ "updated": "2026-12-29",
+ "sources": {
+  "dock": {
+   "title": "NOAA dock interviews (MRIP), Florida 2015 to 2025, worked out for this app",
+   "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/about-marine-recreational-information-program",
+   "type": "agency"
+  },
+  "school": {
+   "title": "Schoolmaster day and night areas, Virgin Islands",
+   "url": "https://consensus.app/papers/details/w:273c6a24-8978-4946-8338-11f53ea1cde5/",
+   "type": "academic"
+  },
+  "gray": {
+   "title": "Gray snapper day and night, South Florida",
+   "url": "https://consensus.app/papers/details/w:2048e0d8-6576-4354-a6e7-6721ca6b900a/",
+   "type": "academic"
+  },
+  "graymove": {
+   "title": "Gray snapper move offshore as they grow, West Florida Shelf",
+   "url": "https://consensus.app/papers/details/w:cc22a9db-7204-45fc-a996-0963257dc6bb/",
+   "type": "academic"
+  },
+  "mutton": {
+   "title": "Mutton snapper home areas, St. Thomas",
+   "url": "https://consensus.app/papers/details/w:8dfe5abf-1e38-4cdf-8da4-23c3e342eeb6/",
+   "type": "academic"
+  },
+  "redsnap": {
+   "title": "Red snapper height and speed, North Carolina",
+   "url": "https://consensus.app/papers/details/w:cee66203-9b96-46e5-96cc-4d8aa6912426/",
+   "type": "academic"
+  },
+  "snapdiet": {
+   "title": "What red snapper eat, northern Gulf",
+   "url": "https://consensus.app/papers/details/w:7be35209-bf21-49fd-a24b-e9ec075d795e/",
+   "type": "academic"
+  },
+  "lanediet": {
+   "title": "What lane and yellowtail snapper eat, Yucatan",
+   "url": "https://consensus.app/papers/details/w:cb8b4c40-5c8a-4fd8-a89c-3686d30cacb6/",
+   "type": "academic"
+  },
+  "vermdiet": {
+   "title": "What vermilion snapper eat, northern Gulf",
+   "url": "https://consensus.app/papers/details/w:6080707f-a605-4494-9254-c69ff836cb0f/",
+   "type": "academic"
+  },
+  "ajdiet": {
+   "title": "Red snapper and amberjack food at Gulf platforms",
+   "url": "https://consensus.app/papers/details/w:11807bdc-9326-4d77-98c8-c03a9c73c7e3/",
+   "type": "academic"
+  },
+  "crevalle": {
+   "title": "Crevalle jack food, Gulf",
+   "url": "https://consensus.app/papers/details/w:fb406474-102e-4802-a2d9-85d7c478a6ce/",
+   "type": "academic"
+  },
+  "runner": {
+   "title": "Brown 2010: blue runner home areas at a Gulf platform",
+   "url": "https://consensus.app/papers/details/w:9b8ce759-5d73-4173-8957-5737fa4d3449/",
+   "type": "academic"
+  },
+  "runnerdiet": {
+   "title": "Blue runner eat plankton at Gulf platforms",
+   "url": "https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/",
+   "type": "academic"
+  },
+  "pompano": {
+   "title": "What pompano eat, east central Florida",
+   "url": "https://consensus.app/papers/details/w:9bdbe73b-c3ca-499f-830b-d58f3eb0d5a6/",
+   "type": "academic"
+  },
+  "permit": {
+   "title": "Brownscombe: permit on the flats and the reef, lower Keys",
+   "url": "https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/",
+   "type": "academic"
+  },
+  "king": {
+   "title": "King mackerel tagging, Southeast Florida, Keys, South Carolina",
+   "url": "https://consensus.app/papers/details/w:620bbbdd-8002-43dc-8997-b8bb55465068/",
+   "type": "academic"
+  },
+  "kingbait": {
+   "title": "Wall 2009: king mackerel, bait and clear-water edges, west central Florida",
+   "url": "https://consensus.app/papers/details/w:9bac7706-3d42-4361-a1c2-8f77b63f8d69/",
+   "type": "academic"
+  },
+  "wahoo": {
+   "title": "Sepulveda: wahoo depth, Pacific coast of Mexico",
+   "url": "https://consensus.app/papers/details/w:9e061f41-af2b-40f0-85d2-c561f19385b0/",
+   "type": "academic"
+  },
+  "wahoodeep": {
+   "title": "Gao 2020: wahoo depth and food, western and central Pacific",
+   "url": "https://consensus.app/papers/details/w:dd977827-c7ad-4b0b-99fc-465d676018cc/",
+   "type": "academic"
+  },
+  "blackfin": {
+   "title": "Fenton 2014: blackfin tuna depth, northern Gulf",
+   "url": "https://consensus.app/papers/details/w:fe099e0d-1ee4-46d7-ab7d-9642c05ada76/",
+   "type": "academic"
+  },
+  "tunny": {
+   "title": "Manooch: what little tunny eat, Southeast and Gulf",
+   "url": "https://consensus.app/papers/details/w:8e611c4a-9169-415f-8d2e-0f0927397fd4/",
+   "type": "academic"
+  },
+  "bigrock": {
+   "title": "Rudershausen: marlin, mahi, yellowfin and wahoo food, North Carolina",
+   "url": "https://consensus.app/papers/details/w:39311b65-8222-4846-8a10-f4fb2bc49330/",
+   "type": "academic"
+  },
+  "redlagoon": {
+   "title": "Reyier 2010: adult redfish in the Indian River Lagoon",
+   "url": "https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/",
+   "type": "academic"
+  },
+  "redtide": {
+   "title": "Dresser: young redfish and the tide, Georgia",
+   "url": "https://consensus.app/papers/details/w:a59c1c59-1628-4507-9a53-ebead46774b5/",
+   "type": "academic"
+  },
+  "reddiet": {
+   "title": "What young redfish eat and when, North Carolina",
+   "url": "https://consensus.app/papers/details/w:cf445a01-26a4-4ee2-ade6-ec1c38e1c57c/",
+   "type": "academic"
+  },
+  "trout": {
+   "title": "Callihan: trout that stay in a Louisiana bay",
+   "url": "https://consensus.app/papers/details/w:8f10dc54-97ec-418d-add6-19c7d8b6db0a/",
+   "type": "academic"
+  },
+  "troutreef": {
+   "title": "Trout on a rebuilt oyster reef, Texas",
+   "url": "https://consensus.app/papers/details/w:904a77b3-4a61-4d45-9eaa-430423ce561c/",
+   "type": "academic"
+  },
+  "blackdrum": {
+   "title": "What black drum eat, Texas",
+   "url": "https://consensus.app/papers/details/w:520ca39f-7643-40b3-a1b9-969dfe2d032f/",
+   "type": "academic"
+  },
+  "drumcalls": {
+   "title": "Locascio 2011: when black drum call, Southwest Florida",
+   "url": "https://consensus.app/papers/details/w:298478c1-1f19-4f4c-a755-778e8f827ebe/",
+   "type": "academic"
+  },
+  "trigger": {
+   "title": "Herbig: gray triggerfish around Gulf reefs",
+   "url": "https://consensus.app/papers/details/w:9776651f-65f6-409c-a747-554abdbf7b9a/",
+   "type": "academic"
+  },
+  "triggerday": {
+   "title": "Bacheler: gray triggerfish rest at night, North Carolina",
+   "url": "https://consensus.app/papers/details/w:13994eae-a556-4368-9064-551ef3786ed5/",
+   "type": "academic"
+  },
+  "triggermove": {
+   "title": "Red snapper and triggerfish among Gulf artificial reefs",
+   "url": "https://consensus.app/papers/details/w:dced97ee-1a40-4b1e-b7fd-8e4bfa2be022/",
+   "type": "academic"
+  },
+  "triggerlive": {
+   "title": "Runde: released triggerfish that live, North Carolina and Florida",
+   "url": "https://consensus.app/papers/details/w:b0334195-5d7c-48cc-b587-fdd31d690ba8/",
+   "type": "academic"
+  },
+  "grunt": {
+   "title": "Tulevech 1994: adult white grunt, Puerto Rico and Key Largo",
+   "url": "https://consensus.app/papers/details/w:87a6a10c-bd8d-4a6c-8216-75d8b37e8868/",
+   "type": "academic"
+  },
+  "sheeps": {
+   "title": "Sedberry 1987: what sheepshead eat on offshore reefs",
+   "url": "https://consensus.app/papers/details/w:d6afdca3-964a-4d20-94a4-c701213ea03d/",
+   "type": "academic"
+  },
+  "porgy": {
+   "title": "Goldman: what red porgy and triggerfish eat, Southeast",
+   "url": "https://consensus.app/papers/details/w:9ccfafe0-afb8-489c-83b6-b6ded520fd36/",
+   "type": "academic"
+  },
+  "sailtemp": {
+   "title": "Pratt 2021: sailfish and water temperature, east Florida",
+   "url": "https://consensus.app/papers/details/w:603ad0dd-5cf4-4263-8c53-c1e977b6608e/",
+   "type": "academic"
+  },
+  "saildepth": {
+   "title": "Kerstetter: sailfish depth, southern Gulf and Florida Straits",
+   "url": "https://consensus.app/papers/details/w:154c9033-6f5f-442a-8644-359da7cb079d/",
+   "type": "academic"
+  },
+  "cobia": {
+   "title": "Jensen: cobia tagged in Virginia",
+   "url": "https://consensus.app/papers/details/w:c42c27b6-2e2f-428f-b9db-e0470a46966f/",
+   "type": "academic"
+  },
+  "cobiadiet": {
+   "title": "What cobia eat, northern Gulf",
+   "url": "https://consensus.app/papers/details/w:214a5771-fbfd-4ceb-a02f-65dcd0c9cdb0/",
+   "type": "academic"
+  },
+  "mahifloat": {
+   "title": "Taquet 2007: mahi around drifting objects, Indian Ocean",
+   "url": "https://consensus.app/papers/details/w:9d30e46d-df0e-49a1-b976-7fc17804e373/",
+   "type": "academic"
+  },
+  "sword": {
+   "title": "Lerner: swordfish depth and the moon, western North Atlantic",
+   "url": "https://consensus.app/papers/details/w:05a745d3-8a9b-4e8b-a9a9-4d0ab58f59cb/",
+   "type": "academic"
+  },
+  "snookinlet": {
+   "title": "Young 2016: snook that return to an inlet, east Florida",
+   "url": "https://consensus.app/papers/details/w:56591b13-a62c-4e59-9ca5-7bdd8f751933/",
+   "type": "academic"
+  },
+  "snookdiet": {
+   "title": "Blewett: what snook eat, Charlotte Harbor",
+   "url": "https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/",
+   "type": "academic"
+  },
+  "flounder": {
+   "title": "Craig 2015: southern flounder leave in fall, North Carolina",
+   "url": "https://consensus.app/papers/details/w:5717874f-c4d7-420b-bb87-962d6d799a43/",
+   "type": "academic"
+  },
+  "tarpon": {
+   "title": "Griffin: when tarpon are in the Keys",
+   "url": "https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/",
+   "type": "academic"
+  },
+  "bonefish": {
+   "title": "Murchie: bonefish and the tide, Bahamas",
+   "url": "https://consensus.app/papers/details/w:eab26291-844d-42e1-b45d-405fdec860df/",
+   "type": "academic"
+  },
+  "hammer": {
+   "title": "Casselberry: sharks and hooked tarpon, Bahia Honda",
+   "url": "https://consensus.app/papers/details/w:a2df4e1f-4390-4a07-a8b5-df81e5cb64f7/",
+   "type": "academic"
+  }
+ },
+ "sections": [
+  {
+   "id": "short",
+   "title": "The short version",
+   "short": "Start here",
+   "blocks": [
+    {
+     "verdict": {
+      "title": "Does this fish have an address, or does it follow the water?",
+      "text": "Go back to a spot that gave you an address fish. For a traveler, look for today's bait, color edge and temperature."
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Family",
+       "Address or traveler",
+       "Start with"
+      ],
+      "rows": [
+       [
+        "Groupers",
+        "Address",
+        "Live or cut fish on the bottom"
+       ],
+       [
+        "Snappers",
+        "Mostly address",
+        "Shrimp, crab, small fish"
+       ],
+       [
+        "Jacks",
+        "Some stay, some roam",
+        "Live baitfish. Sand fleas for pompano"
+       ],
+       [
+        "Mackerels, tunas",
+        "Traveler, often back in season",
+        "Small fish"
+       ],
+       [
+        "Redfish, trout, drum",
+        "Home bay",
+        "Shrimp, crab, small fish. Clams for black drum"
+       ],
+       [
+        "Triggerfish, porgies, grunts",
+        "Mostly address",
+        "Shrimp or crab"
+       ],
+       [
+        "Billfish, mahi",
+        "Traveler",
+        "Small fish"
+       ],
+       [
+        "Snook, tarpon, flounder",
+        "Shallows, then out to spawn",
+        "Small fish for snook"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The bait column follows what was in their stomachs. It is not a test of which bait catches more."
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "title": "Pick a family",
+   "short": "Families",
+   "blocks": [
+    {
+     "pick": {
+      "key": "family",
+      "label": "Fish family",
+      "options": [
+       {
+        "id": "snapper",
+        "label": "Snappers",
+        "blocks": [
+         {
+          "tip": "On the boat: for mangrove snapper, fish the cover by day and try the grass beside it after dark. For red snapper by day, try a bait above the reef too."
+         },
+         {
+          "p": "**Several shelter by day and roam at night.** Schoolmaster used about 0.3 acre by day and 2.5 at night. Gray (mangrove) snapper feed over seagrass at night.",
+          "src": [
+           "school",
+           "gray"
+          ]
+         },
+         {
+          "p": "**Not all of them.** Mutton used less area at night, and red snapper sit higher off the bottom by day.",
+          "src": [
+           "mutton",
+           "redsnap"
+          ]
+         },
+         {
+          "p": "**Small ones inshore, bigger ones out.** Gray snapper on the Gulf side move offshore as they grow.",
+          "src": [
+           "graymove"
+          ]
+         },
+         {
+          "p": "**Food:** red snapper eat fish, crab and shrimp, lane and yellowtail mostly crab and shrimp, vermilion tiny reef animals.",
+          "src": [
+           "snapdiet",
+           "lanediet",
+           "vermdiet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "jack",
+        "label": "Jacks, pompano and permit",
+        "blocks": [
+         {
+          "tip": "On the boat: if one side of a wreck or tower is dead, try the others before you leave."
+         },
+         {
+          "p": "**Blue runner kept to one part of a platform,** a few acres a day or less.",
+          "src": [
+           "runner"
+          ]
+         },
+         {
+          "p": "**Food splits them.** Amberjack and crevalle eat mainly fish. Blue runner eat plankton, so use tiny baits. Pompano eat sand fleas and small clams.",
+          "src": [
+           "ajdiet",
+           "crevalle",
+           "runnerdiet",
+           "pompano"
+          ]
+         },
+         {
+          "p": "**Permit use both the flats and the reef.** 3 in 4 tagged in the lower Keys did.",
+          "src": [
+           "permit"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "mackerel",
+        "label": "Mackerels, wahoo and tunas",
+        "blocks": [
+         {
+          "tip": "On the boat: go back to the same area in the same season, but let today's bait pick the exact spot. Start in the top 100 ft and put one line deeper."
+         },
+         {
+          "p": "**They travel, but often come back.** Some king mackerel may return to the same area years later. About 1 in 4 tagged wahoo off Mexico were caught again within 12 miles.",
+          "src": [
+           "king",
+           "wahoo"
+          ]
+         },
+         {
+          "p": "**Bait beside a clear-water edge** went with more king mackerel off west central Florida.",
+          "src": [
+           "kingbait"
+          ]
+         },
+         {
+          "p": "**Depth:** blackfin spent 90% of their time in the top 190 ft. Wahoo averaged about 60 ft off Mexico, but another Pacific study put them at 230 to 360 ft.",
+          "src": [
+           "blackfin",
+           "wahoo",
+           "wahoodeep"
+          ]
+         },
+         {
+          "p": "**Food:** mostly small fish. Little tunny eat herrings and anchovies first. Wahoo, yellowfin and blue marlin also eat other mackerels and small tunas.",
+          "src": [
+           "tunny",
+           "bigrock"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "drum",
+        "label": "Redfish, trout and black drum",
+        "blocks": [
+         {
+          "tip": "On the boat: save redfish spots with the tide stage, and go back at that stage. Try your sheepshead spots for black drum."
+         },
+         {
+          "p": "**Most stay in their home bay.** Adult redfish mostly stayed in the Indian River Lagoon all year, and most trout stayed in a Louisiana bay.",
+          "src": [
+           "redlagoon",
+           "trout"
+          ]
+         },
+         {
+          "p": "**Young redfish keep a low-tide spot,** then spread out on the rising tide in daylight. In North Carolina they fed most just after dark.",
+          "src": [
+           "redtide",
+           "reddiet"
+          ]
+         },
+         {
+          "p": "**Trout move around inside the bay.** They were on one Texas oyster reef only 24% of days.",
+          "src": [
+           "troutreef"
+          ]
+         },
+         {
+          "p": "**Black drum eat small clams,** and drum loudest from late afternoon into the night, January to March, in Southwest Florida. That is spawning, so handle big ones gently.",
+          "src": [
+           "blackdrum",
+           "drumcalls"
+          ]
+         },
+         {
+          "p": "Trips with a black drum caught a sheepshead 3 to 4 times as often as similar trips.",
+          "src": [
+           "dock"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "reef",
+        "label": "Triggerfish, porgies, grunts",
+        "blocks": [
+         {
+          "tip": "On the boat: be exact, because 200 ft off can miss them. Hold with the motor, or anchor in sand up-current. Never drop an anchor on coral."
+         },
+         {
+          "p": "**They eat what lives on the bottom,** so start with shrimp or crab. Sheepshead pick animals off the structure.",
+          "src": [
+           "porgy",
+           "sheeps"
+          ]
+         },
+         {
+          "p": "**Triggerfish are day fish that stay close,** about 120 ft from the reef on average. How long they stay on one reef is not settled.",
+          "src": [
+           "triggerday",
+           "trigger",
+           "triggermove"
+          ]
+         },
+         {
+          "p": "**Some adult white grunt leave the reef near dusk,** at uneven times.",
+          "src": [
+           "grunt"
+          ]
+         },
+         {
+          "p": "**Only about 1 in 3 released triggerfish lived.** Once you have yours, move.",
+          "src": [
+           "triggerlive"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "blue",
+        "label": "Billfish, mahi and cobia",
+        "blocks": [
+         {
+          "tip": "On the boat: when the first school of mahi quits, work the water around the float before you run. On a bright moon, try swordfish baits deeper at night."
+         },
+         {
+          "p": "**Water temperature goes with where they are.** East coast sailfish were caught at 79 F on average. Cobia tagged in Virginia strongly favored 68 F or warmer.",
+          "src": [
+           "sailtemp",
+           "cobia"
+          ]
+         },
+         {
+          "p": "**Sailfish are near the top by day:** 76% of the day in the top 65 ft, but only 47% of the night.",
+          "src": [
+           "saildepth"
+          ]
+         },
+         {
+          "p": "**Mahi stay with a floating object about 5 to 6 days,** in several small schools. Measured in the Indian Ocean.",
+          "src": [
+           "mahifloat"
+          ]
+         },
+         {
+          "p": "**Swordfish are the opposite:** below about 1,300 ft by day, above 330 ft at night, deeper on a bright moon.",
+          "src": [
+           "sword"
+          ]
+         },
+         {
+          "p": "**Cobia eat crab,** and the biggest ones eat more fish.",
+          "src": [
+           "cobiadiet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "shallow",
+        "label": "Snook, tarpon, flounder",
+        "blocks": [
+         {
+          "warn": "Tarpon and bonefish are catch and release in Florida, and snook and flounder close for part of their spawning time. Check Rules below for that day first."
+         },
+         {
+          "p": "**They feed shallow, then leave to spawn, on a calendar.** Southern flounder in North Carolina usually stayed within about 0.6 mile in spring and summer, then the bigger ones left in fall. A dead summer spot in fall may just mean they are gone.",
+          "src": [
+           "flounder"
+          ]
+         },
+         {
+          "p": "**About half of tagged snook came back to the same inlet** the next season. Snook in Charlotte Harbor ate mostly fish, pinfish high on the list.",
+          "src": [
+           "snookinlet",
+           "snookdiet"
+          ]
+         },
+         {
+          "p": "**Tarpon reach the Keys in April,** peak in May and leave in June. Sharks took 15% of those fought longer than 5 minutes at Bahia Honda, so use heavy gear and break the fish off if a big shark shows.",
+          "src": [
+           "tarpon",
+           "hammer"
+          ]
+         },
+         {
+          "p": "**Bonefish tend to enter creeks on the rising tide** and leave on the falling tide.",
+          "src": [
+           "bonefish"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "guide": {
+      "id": "grouper",
+      "label": "Groupers have their own guide"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sure",
+   "title": "What nobody knows yet",
+   "short": "Not sure",
+   "blocks": [
+    {
+     "list": [
+      "We found no count of the hours when king mackerel, wahoo, blackfin or yellowfin feed off Florida. \"First light\" is captain experience.",
+      "Many of the tracking studies are from other places. The habit probably carries over. The exact months, depths and temperatures may not.",
+      "Most studies were read as summaries, not in full. None of this changes a hot spot score."
+     ],
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules",
+   "short": "Rules",
+   "blocks": [
+    {
+     "fwc": "A spot that is good for a fish is not always open for it."
+    },
+    {
+     "rules": [
+      "common_snook",
+      "southern_flounder",
+      "gulf_flounder",
+      "tarpon",
+      "bonefish",
+      "permit"
+     ]
+    }
+   ]
+  }
+ ]
+}

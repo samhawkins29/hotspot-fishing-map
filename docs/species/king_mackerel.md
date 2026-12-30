@@ -17,15 +17,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 30-150 ft, found in 10-650 ft. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B)
 - Tip, Sep. PAN: September kings off Pensacola: live bottom in 100 to 120 ft. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) B)
-- Tip, Jun-Jul. ECF: Summer kings bite in 20-50 ft; then stay at that depth. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) C)
+- Tip, Jun-Jul. ECF: Summer kings bite in 20-50 ft; then stay at that depth. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) B)
 - Tip, Jun-Aug. NE: Raise the deep downrigger if sharks hit it. ([Reel Hazardous](https://www.youtube.com/watch?v=nNbJehGhfus) C)
 - Tip, ECF: Kings typically about 80 ft; 10 ft off the beach in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
 - Tip, SE: Work the edge from 75 to 300 ft until you find the day's depth. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) C)
 
 ### Water temperature
 
+- Dec-Mar. MIDGROUNDS: Middle Grounds: the surface averages 68-73°F from December to March, against 59-66 off Cedar Key. 68°F is about where kings turn on. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Mar. SW: In the cold months, 68°F and up: anglers had kings on 10% of Gulf trips there, 5% at 66-68°F and 1% at 64-66. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - 68°F is the line. It is the main trigger for their move north or south. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B)
 - Off west-central Florida, moving fish stay in about 68-79°F. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
+- Nov-Apr. PAN: 70°F and up: anglers had kings on 9% of Gulf trips there, 2% at 66-70°F, and none on 635 trips below 66. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 70-82.4 °F, found at 68-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B; [ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B; [Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
 
 ### Breaks, color and drop-offs
@@ -176,6 +179,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Big live baits in 80-180 ft of green water, best around 130. Put two of six lines on downriggers at 40 and 60 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=R85vxlWIm80) C)
 - PAN: Live runners hung from a kite are one Panama City captain's pick for big kings. ([Sport Fishing](https://www.sportfishingmag.com/gulf-mexico-fishing-excitement-at-panama-city/) C)
 - Apr-May, Sep-Nov. PAN: Bigger kings come in spring and fall. Off northwest Florida the average fish was smallest in July or August. (1970s). ([Trent 1983](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1983/814/trent.pdf) A)
+- Apr. ECF: Big fish eat big bait: the 60 lb winner at Fort Pierce in 2025 took a bait on the long kite line. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-fishing-tournament-insider/530528) C)
 
 ### Letting it go
 
@@ -332,6 +336,8 @@ NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Jan 0.8 to 0.7, Sep 0.8 to 0.7, Oct 0.8 to 0.6, Nov 0.8 to 0.65; KEYS months: Mar 1 to 0.9, Oct 0.4 to 0.5, Nov 1 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

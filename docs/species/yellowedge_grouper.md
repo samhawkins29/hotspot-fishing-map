@@ -213,6 +213,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Southwest best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: NOAA longlines (BP oil spill damage case) caught them on 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle depth band changed. Yellowedge grouper start a bit shallower than the map said: worth a look from about 300 ft, best from 400. Why: tools/destin_science_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

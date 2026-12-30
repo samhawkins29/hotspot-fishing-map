@@ -34,8 +34,9 @@ export function loadGuide(base = 'data/') {
   return guideP;
 }
 
+const SMALL = ['MIAMI', 'MIDGROUNDS']; // small areas inside the map's own, see guideRegion
 // lines for this region; one written for this region comes before one for all of Florida, then one that names its months
-const near = (e) => (e.regions ? 2 : 0) + (e.regions?.includes('MIAMI') ? 2 : 0) + (e.months ? 1 : 0);
+const near = (e) => (e.regions ? 2 : 0) + (e.regions?.some((r) => SMALL.includes(r)) ? 2 : 0) + (e.months ? 1 : 0);
 const inArea = (e, region) => String(region).split('+').some((r) => e.regions.includes(r));
 const here = (list, region) => (list || []).filter((e) => !e.regions || inArea(e, region)).sort((a, b) => near(b) - near(a));
 
@@ -51,17 +52,18 @@ const place = (list, region) => {
     .sort((a, b) => !!b.regions?.includes(st) - !!a.regions?.includes(st));
 };
 const FLORIDA = /Florida|Keys|Gulf Stream/; // a general line that is about Florida's water says nothing off Texas
-// Food and temperature lines show all over Florida, wherever in Florida they come from. One from another state shows only there.
-const local = (list, region) => (stateOf(region) ? place(list, region) : (list || []).filter((e) => !e.regions || e.regions.some((r) => !WEST.has(r))));
 
 /**
  * The region the guide lines are picked for. Miami and Biscayne Bay lie across the map's Keys and Southeast areas, so that water also gets the lines
- * written for MIAMI, and nobody in Key West or Stuart sees them. Off Alabama to Texas the state's own lines come in. Seasons and scores keep the map's own region.
+ * written for MIAMI, and nobody in Key West or Stuart sees them. The same for the Florida Middle Grounds
+ * (MIDGROUNDS, a box round the outline in 50 CFR 622.74), far out in the Big Bend. Off Alabama to Texas the state's own lines come in. Seasons and scores keep the map's own region.
  */
 export function guideRegion(region, lon, lat) {
   const st = stateAt(lon, lat);
   if (st) return region ? `${region}+${st}` : st;
-  return (region === 'KEYS' || region === 'SE') && lat > 25.2 && lat < 26 && lon > -80.45 ? `${region}+MIAMI` : region;
+  if ((region === 'KEYS' || region === 'SE') && lat > 25.2 && lat < 26 && lon > -80.45) return `${region}+MIAMI`;
+  if (region === 'BIGBEND' && lat > 28.18 && lat < 28.71 && lon > -84.45 && lon < -84) return `${region}+MIDGROUNDS`;
+  return region;
 }
 
 /** Where the fish is in this region and month. */
@@ -98,18 +100,30 @@ export const lookFor = (guide, id, region, month) => place((guide?.fish[id]?.loo
 /** Is any line about this fish in this state? (data for a card without a score) */
 export const hasState = (guide, id, st) => Object.values(guide?.fish[id] || {}).some((l) => Array.isArray(l) && l.some((e) => e.regions?.includes(st)));
 
+const SAYS_WHEN = new RegExp(`${MONTHS.map((m) => `\\b${m}`).join('|')}|[Ww]inter|[Ss]pring|[Ss]ummer|\\b[Ff]all\\b|[Cc]old`);
+/** "October: " in front of a line for other months than this one, unless its own words say when. */
+const otherMonths = (e, month) => {
+  if (!e.months || e.months.includes(month) || SAYS_WHEN.test(e.text)) return '';
+  const m = e.months, ends = (step) => m.filter((x) => !m.includes((x + step + 11) % 12 + 1)); // where each run of months starts and stops
+  const stops = ends(1), next = (x) => { while (!stops.includes(x)) x = x % 12 + 1; return x; };
+  return `${ends(-1).map((a) => (next(a) === a ? MONTHS[a - 1] : `${MONTHS[a - 1]} to ${MONTHS[next(a) - 1]}`)).join(' and ')}: `;
+};
+
+/** The water temperatures it likes here. */
+export const tempLines = (guide, id, region) => place(guide?.fish[id]?.temp, region);
+
 /** Every line, sorted by question, each part with its sources and their grades: { how, where } (HTML, '' when empty).
  *  `skipWants`: the food block already says what it eats in general, so only what is true of this area is added. */
 export function guideParts(guide, id, region, month, { skipWants = false } = {}) {
   const f = guide?.fish[id];
   if (!f) return { how: '', where: '' };
-  const now = nowLines(guide, id, region, month), look = place(f.look, region), temp = local(f.temp, region), missing = [];
+  const now = nowLines(guide, id, region, month), look = place(f.look, region), temp = place(f.temp, region), missing = [];
   const other = sharedLines(guide, id, region, month).map((e) => ({ ...e, text: `${e.text} (${e.who}, home port ${e.port}, fishing ${e.area}.)` }));
   const part = (rows) => {
     const used = [], h = rows.map(([label, list]) => {
       if (!list?.length) return '';
       used.push(...list.flatMap((e) => e.src));
-      return `<p><strong>${label}:</strong> ${esc(list.map((e) => e.text).join(' '))}</p>`;
+      return `<p><strong>${label}:</strong> ${esc(list.map((e) => otherMonths(e, month) + e.text).join(' '))}</p>`;
     }).join('');
     const src = [...new Set(used)].map((s) => guide.sources[s]).filter(Boolean)
       .map((s) => `${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)} (${esc(s.grade)})`);
@@ -120,7 +134,7 @@ export function guideParts(guide, id, region, month, { skipWants = false } = {})
   const how = part([['How to catch it', catchLines(guide, id, region, month)], ['From other ports, same season, depth and bait', other], ['If it\'s slow', slow], ['Best time', place(f.when, region)],
     ['Bigger ones', place(f.bigger, region)], ['Letting it go', here(f.release, region)]]);
   const where = part([[`${MONTHS[month - 1]} here`, now], ['Look for', look], ['Why it\'s there', place(f.why, region)], ['Does it stay or move', place(f.follows, region)],
-    ['What it wants', skipWants && !stateOf(region) ? null : local(f.wants, region).filter((e) => !skipWants || e.regions)], ['Water temperature', temp]]);
+    ['What it wants', skipWants && !stateOf(region) ? null : place(f.wants, region).filter((e) => !skipWants || e.regions)], ['Water temperature', temp]]);
   if (!now.length) missing.push(`where it is here in ${MONTHS[month - 1]}`);
   if (!look.length) missing.push('what to look for');
   if (!temp.length) missing.push('the water temperature it likes');

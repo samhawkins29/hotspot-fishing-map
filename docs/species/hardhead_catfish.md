@@ -175,7 +175,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.3 | 0.3 | 0.5 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.6 | 0.4 |
 | ECF | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
-| SE | 0.3 | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 |
+| SE | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.4 | 0.4 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
 | BIGBEND | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
@@ -212,6 +212,8 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, Ma
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE May 0.8; PAN Sep 0.8, Oct 0.6; SE Feb 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 5 of about 1,310 boats, against 32 of about 540 closer in; ECF 30 of about 3,190 boats, against 87 of about 1,170 closer in; KEYS 10 of about 3,440 boats, against 115 of about 4,250 closer in; SW 19 of about 3,270 boats, against 297 of about 4,020 closer in; BIGBEND 21 of about 980 boats, against 1428 of about 7,010 closer in; PAN 4 of about 2,150 boats, against 61 of about 3,000 closer in; SE 6 of about 4,790 boats, against 26 of about 5,560 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE Jan 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

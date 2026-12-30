@@ -19,7 +19,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Nov-Apr. PAN: Want bait? Look for 72°F and up: anglers had them on 4% of Gulf trips there, 1% at 68-72°F, and just one in 1,503 trips below 68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -212,6 +213,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Jan 0.7 to 0.8, Apr 0.9 to 0.75, May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9, Dec 0.7 to 0.85; BIGBEND months: Mar 0.3 to 0.45, Apr 0.6 to 0.8, May 0.9 to 1, Jul 1 to 0.8, Aug 1 to 0.8, Sep 0.9 to 0.75. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

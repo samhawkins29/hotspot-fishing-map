@@ -57,6 +57,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Oct. PAN: Mostly July to October. Of 868 sailfish tagged off Destin and the Panhandle from 1962 to 2004, 90% were in those months, with the most in September. April and May had 3%. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - May-Sep. LA, AL, TX: NOAA longline logs show boats caught sailfish in the Gulf at about twice the rate of the rest of the North Atlantic from May to September. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, Jan. ECF: In January, run north of Sebastian Inlet and work current edges in 120 to 180 feet for blackfin, mahi and sailfish. Look for a color change or a small temperature change. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) B)
 - Tip, Jan-Feb. SE: Stuart sailfishing is best January-February; seas can be rough. ([Rounder1, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) B)
 - Tip, Jul-Aug. SE: Summer sailfish off Stuart, in flat calm. ([Capt. Art Sapp](https://www.youtube.com/watch?v=GkiArhfmhUM) C)
 - **Still missing:** NE Jan-Feb; SE Sep-Nov; KEYS May-Jun, Sep-Oct; SW Jun, Sep-Feb; PAN Nov-Mar.
@@ -109,11 +110,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live goggle-eyes, sardines, threadfin herring, pilchards or blue runners. Lures: Dredges and teasers when trolling. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida Sportsman](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
-- Tip, SE: Watch which bait they pick, then change the rest. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C)
 - Tip, Dec-Feb. SE: Goggle-eyes long, herring middle, sardines short. ([Capt. Skip Dana](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
+- Tip, SE: Watch which bait they pick, then change the rest. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C)
 
 ### How to fish it
 
+- Apr-May. SW: While you bottom fish, keep a flat line out and a rod ready to cast, most of all when bait or splashes show. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - SE, KEYS: Fly live baits from a kite so they splash on top, on the edge in 100-200 ft of clean blue water, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B; [George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) B)
 - SE: See one jump? Run over and set baits down in front of it. There are often more with it, two tournament-winning captains say. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C; [Capt. Ray Rosher](https://www.youtube.com/watch?v=3PQ9kuE-MZ8) B)
 - SE, KEYS, ECF: Live goggle-eyes, herring or sardines on 20 lb line, 30-50 lb leader and a 5/0-7/0 circle hook. ([Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
@@ -127,6 +129,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - If it's slow: SE, KEYS: Add a bait set deeper. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/) C)
 - If it's slow: SE: One drift and no bites? Move. If you got bites, run back and do the same drift again. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=uXxEjsIHKSI) C)
 - Tip, Jan. SE: January sails: kite live baits on the narrow shelf depths, drift anchor. ([Tom Twyford, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) A)
+- Tip, Apr-May. SW: Keep a flat line out while you bottom fish. ([Capt. Dylan Hubbard](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Best on the reef edge after a winter cold front, with a north wind against the current. Circle hooks only with bait; reel tight, don't jerk. Bridle baits so the hook point stays free. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida Sportsman](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
@@ -300,6 +303,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Nov, Dec; shown 12/12 months; S
 - 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.9 to 0.7, Mar 0.9 to 0.7, Apr 0.9 to 0.7; KEYS months: Jul 0.6 to 0.4, Aug 0.6 to 0.4, Oct 0.4 to 0.5; KEYS: steep reef edge no longer hidden; SE: steep reef edge no longer hidden. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Sailfish off Destin are a summer and early fall fish, July to October; April and May are slow. Why: tools/destin_science_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

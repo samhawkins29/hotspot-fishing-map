@@ -29,6 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jun-Aug. BIGBEND: Close to shore at Cedar Key on their way north, a captain says. ([Natural](https://www.naturalnorthflorida.com/blog/sizzlin-summertime-fishing-cedar-key-levy-county-florida/) C)
 - Jan-Mar. SE, KEYS: Winter home, from Fort Lauderdale to the Keys and Everglades. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
 - Apr. KEYS: Gathering in Florida Bay and the Keys. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
 - May. KEYS: A captain uses pinfish at Key West and blue crabs at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
@@ -55,8 +56,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Jun-Jul. PAN: Panama City Beach tarpon: passing from about mid-June to mid-July. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
 - Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- Tip, Mar-Aug. BIGBEND: Spring adds tripletail, tarpon and cobia; tarpon peak in summer. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) C)
 - Tip, Jun-Aug. KEYS: Summer tarpon at Keys bridges. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
-- **Still missing:** NE Dec-May; ECF Aug, Dec-May; SE Apr-Dec; KEYS Jul, Nov-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
+- **Still missing:** NE Dec-May; ECF Aug, Dec-May; SE Apr-Dec; KEYS Jul, Nov-Dec; SW Aug, Oct-Mar; BIGBEND Sep-May; PAN Aug-May.
 
 ### Spawning
 
@@ -83,6 +85,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: With bait or lures, fish bridges, channels and passes. In clear water 5-6 ft deep the splash spooks them, a captain says. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
 - Jun-Aug. PAN: Just outside the second sandbar. Calm days, near a color change, in 20-25 ft or less. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
 - LA, AL, MS: Tarpon: of 23 fish tagged between Alabama and Louisiana, most time was spent around the Mississippi River Delta. In Alabama and Mississippi they mostly kept moving. ([Drymon 2020](https://consensus.app/papers/details/w:f6764a7e-2024-4c58-bdb9-4295921f5645/) A)
+- ECF: Tagged tarpon ranged all over the Canaveral shoals, from the beach to the offshore reefs. ([BOEM 2022](https://espis.boem.gov/final%20reports/BOEM_2022-018.pdf) A)
 
 ## How to catch it
 
@@ -296,6 +299,7 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 238 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

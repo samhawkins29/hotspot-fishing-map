@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: They stay in the cold: anglers had them on 15% of bay trips at 60-66°F and 20% above 68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 71.6-87.8 °F, found at 60.8-93.2 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Breaks, color and drop-offs
@@ -27,6 +28,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Feb. SW: Large schools in north Matlacha Pass and Charlotte Harbor. ([Pine 2025](https://www.pineisland-eagle.com/sports/local-sports-recreation/2025/02/on-the-water-it-was-another-warm-week-of-fishing-across-southwest-florida/) C)
+- Dec. SW: On the flats in 4-6 ft, Tampa Bay to Sarasota Bay. Drift and jig. ([The 2025](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
 - Aug-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - May, Jul-Sep. NE: Best in May and Jul-Sep: anglers caught them on 7% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. PAN: Best in May-Sep: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -36,7 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May, Aug-Sep. AL: Alabama anglers have caught them best in May and again in August and September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Sep. LA: Louisiana anglers have caught them best in August and September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jun, Oct-Apr; ECF Nov-Jul; SE Mar-Jan; KEYS all year; SW all year; BIGBEND all year; PAN Oct-Apr.
+- **Still missing:** NE Jun, Oct-Apr; ECF Nov-Jul; SE Mar-Jan; KEYS all year; SW Jan, Mar-Nov; BIGBEND all year; PAN Oct-Apr.
 
 ### Spawning
 
@@ -57,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- May. SW: Deeper grass flats around Anna Maria, mixed in with trout. ([The 2018](https://www.islander.org/2018/05/endless-fishing-possibilities-await-anglers-in-may/) C)
 - Beaches, bays and estuaries. ([Levesque 2015](https://doi.org/10.7717/peerj.1392) A)
 
 ## How to catch it
@@ -71,7 +75,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Oct. SW: From the sand at Sanibel, and Cayo Costa north of Captiva Pass: shrimp, or a small jig tipped with shrimp. ([Capt 2025](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
+- Tip, Dec. SW: Late December: drift and jig the flats in 4-6 ft. ([Capt. David White](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) B)
 
 ### Best light, tide and moon
 
@@ -225,6 +230,7 @@ NE: peak none; shown 6/12 months; ECF: peak Apr, May, Jun, Aug, Sep, Oct, Nov, D
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: ECF 7 of about 3,190 boats, against 58 of about 1,170 closer in; KEYS 27 of about 3,440 boats, against 363 of about 4,250 closer in; SW 40 of about 3,270 boats, against 371 of about 4,020 closer in; BIGBEND 25 of about 980 boats, against 1228 of about 7,010 closer in; PAN 6 of about 2,150 boats, against 66 of about 3,000 closer in; SE 6 of about 4,790 boats, against 31 of about 5,560 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.56 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

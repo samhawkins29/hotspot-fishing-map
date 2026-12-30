@@ -37,9 +37,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - all year. PAN: Here all year past 2,000 ft. Longline boats had one on 9 of 10 sets there in January and February, and on 1 or 2 of 10 inside 1,500 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Nov. PAN: Some years they also come within sight of the beach. In November 2026 a boat near Pensacola got one of about 117 lb in under 50 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-6-12-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - May-Aug. LA: They spawn off the Mississippi River from May to August, most of all in May. ([Pacicco 2023](https://consensus.app/papers/details/w:101d4758-7a0e-47f7-bb18-6216894825a9/) A)
+- Mar-Apr. ECF: A Canaveral captain says the bite starts in March, in the warmer water on the Stream's east edge, 76-81°F. ([Sport Fishing](https://sportfishingmag.com/?p=61947) C)
+- Jul-Aug. ECF: In 2000 a captain called mid-July to mid-August the best shot at big ones, 60 to 90 lb. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_tuna_canaveral/401414) C)
 - Tip, Dec-Feb. LA: Winter yellowfin: 80 miles out, or behind a shrimp boat. ([Capt. Trey Wanko](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
+- Tip, Mar-Jun. ECF: Yellowfin: 66 miles is close, most days it's more. ([Capt. Adam Jeffrey](https://sportfishingmag.com/?p=61947) C)
 - Tip, Dec. PAN: December tuna: flying fish and bonita matter more than perfect blue water. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) C)
-- **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year; SW Dec-Jul.
+- Tip, Mar-Apr. ECF: Yellowfin start in March on the Stream's east edge, 76-81 F. ([Capt. Adam Jeffrey](https://sportfishingmag.com/?p=61947) C)
+- **Still missing:** NE all year; ECF May-Jun, Nov-Feb; SE all year; KEYS all year; SW Dec-Jul.
 
 ### Spawning
 
@@ -80,6 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - AL, MS, LA, TX: By day they go deeper, but seldom past about 330 ft: tracked yellowfin spent 90% of the day above that. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 - LA: In some seasons they gather at the lumps, the underwater hills over salt domes in the northern Gulf. ([Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/yellowfintuna.htm) B)
 - Sep-Oct. AL, MS, LA, TX: In early fall most flyingfish schools are past the shelf edge, in warm, clear water. Patches seen from a plane averaged nearly 4 miles long. ([Churnside 2016](https://consensus.app/papers/details/w:f22e8017-dbb8-4ee7-9073-fcead9025ab1/) A)
+- Mar-Jun. ECF: East side of the Gulf Stream, 66 to 80 miles out of Port Canaveral. Find the temperature change, then birds packed low on the radar. ([Sport Fishing](https://sportfishingmag.com/?p=61947) C)
 
 ## How to catch it
 
@@ -102,8 +107,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. LA: On the rips: 10-14 inch hardtails hooked through the lips, bumped along in and out of gear. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=50897) C)
 - AL: Four or five live hardtails at different depths. If they feed but ignore heavy leader, drop to 40 or 50 lb or fly a kite. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/kite-fishing/) C)
 - Nov-Feb. TX: Flyingfish scooped at the boat's lights with a long dip net are the best bait. Bring blue runners too. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
+- ECF: Put lures out a quarter mile before the birds. Work the front edge of the school and never troll through it. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_tuna_canaveral/401414) C)
 - If it's slow: PAN: Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - If it's slow: AL: Feeding behind the boat but not eating? Go to 40 or 50 lb leader or fly a kite. They may turn on later in the day. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
+- If it's slow: ECF: No birds on the radar? Move on. No birds, no tuna, a Canaveral captain says. ([Sport Fishing](https://sportfishingmag.com/?p=61947) C)
 - Tip, Oct. MS: Read the order behind a shrimp boat. ([Capt. Scott Sullivan](https://mississippisportsman.com/fishing/pompano-cobia-tuna-show-up/) B)
 - Tip, Jul. AL: Four or five live hardtails at different depths. ([Capt. King Marchand](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-17-23-2026/) C)
 - Tip, May-Jun. LA: Bump-troll live baits: in and out of gear. ([Capt. Peace Marvel](https://www.saltwatersportsman.com/?p=50897) C)
@@ -118,6 +125,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Feb. TX: At the deep rigs: dark to 10 pm, then better from 4 am to first light, under the platform's lights. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
 - PAN: After dark keep baits in the top 330 ft: tagged Gulf yellowfin spent nearly all night there. By day they were deeper about a tenth of the time. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 - AL, MS, LA, TX: At night they come up. Yellowfin caught by Gulf rigs and tracked spent 52% of the night in the top 66 ft, but only 21% of the day. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
+- ECF: The schools bunch tighter later in the day, so don't go home early. ([Sport Fishing](https://sportfishingmag.com/?p=61947) C)
+- Tip, Mar-Jun. ECF: Don't rush past fish at first light, and don't go home early. The schools bunch tighter later in the day. ([Capt. Adam Jeffrey](https://sportfishingmag.com/?p=61947) C)
 
 ### Bigger fish
 
@@ -273,6 +282,8 @@ NE: not shown; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: peak non
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW now shown as Uncommon here, Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Apr 0.3 -> 0.4, May 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.5, Sep 0.3 -> 0.5, Oct 0.3 -> 0.5, Nov 0.3 -> 0.5, Dec 0.3 -> 0.5, depth 1500-25000 ft, best 2500-11000. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: season 0.3-0.6 -> 0.65 in every month, depth best from 2,000 ft (from 1,000), surface water best from 68°F, up to +10% beside deep rigs, and the area now reaches west to the rigs (more_boxes). Why: longline sets 1999-2005, held back: a yellowfin on 74% of sets in colored water in December to February against 7% in blank water. Turns back the December 18 cut (0.6 -> 0.3), which was made because the color covered so much deep Gulf.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

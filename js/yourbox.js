@@ -1,8 +1,10 @@
 // "Your box" in Plan my trip (js/tripprep.js): how many fish this crew may keep of the fish in the trip, what boats here really bring
 // home, and which fish to pick when you ask to fill the box. The adding up is in js/box-limits.js; docs/DAY-PLAN.md, "Fill the box".
-import { bagWords, reefAngler, termsLinks, disclaimerHTML } from './fishrules.js';
+import { bagWords, tripTodo, termsLinks, disclaimerHTML } from './fishrules.js';
 import { boxRules, crewBox, addsToBox } from './box-limits.js';
-import { watersOf } from './fishrank-engine.js';
+import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
+import { keepOnDate } from './closed-seasons.js';
+import { STATES, gulf, regionFor } from './staterules.js';
 
 const CREW_KEY = 'hotspot.crew.v1', MAX_CREW = 20;
 const WANT = 6;        // the most wanted fish we choose among
@@ -32,6 +34,28 @@ export function rulesAt(id, spot, date, outside = false) {
 }
 
 /**
+ * A fish on board has to be legal at every stop of the trip, not only where it was caught. stops: the other fish's spots.
+ * -> { clash: 'why it can't be counted' } or { rules: the other stops' limits, where another state's count }.
+ */
+function aboard(id, spot, stops, date, outside) {
+  const rules = [], seen = new Set([`${spot.lon},${spot.lat}`]), mine = gulf(id, spot);
+  for (const s of stops) {
+    if (seen.has(`${s.lon},${s.lat}`)) continue;
+    seen.add(`${s.lon},${s.lat}`);
+    const w = watersOf({ id, region: s.region, lon: s.lon, lat: s.lat, shore: s.shore ?? Infinity }), at = { region: w.region, lon: s.lon, lat: s.lat }, theirs = gulf(id, s);
+    const k = keepOnDate(id, at, w.inState, date, STATE_WATERS_ONLY.has(id)), st = STATES[regionFor(at)]?.name;
+    const where = `${w.inState ? `in ${st || 'Florida'} state water` : 'in federal water'}, at another of your stops`;
+    if (k.state === 'closed' || (k.state === 'check' && STATE_WATERS_ONLY.has(id) && !w.inState)) return { clash: `You may not have one on board ${where}. Leave it out, or fish that stop before you catch one.` };
+    if (!mine && !theirs) continue; // two stops in Florida: its bag limits are the same rule read twice
+    if (k.state !== 'open' && !k.terms) return { clash: `We can't tell if you may have one on board ${where}. ${k.text}` };
+    const r = rulesAt(id, s, date, outside);
+    if (r.unread) return { clash: `We can't tell how many you may have on board ${where}: ${r.unread}.` };
+    rules.push(...r.rules);
+  }
+  return { rules };
+}
+
+/**
  * Fish to fill the box, best first. rows: fish in reach that are open to keep and in season (js/tripprep.js filters them).
  * The one most boats here go for comes first, then the other wanted ones by how many a boat brings home, minus any that add nothing
  * because they share a used-up limit. All of them with good water.
@@ -40,13 +64,22 @@ export function pickBox(rows, crew, date) {
   const list = rows.map((r) => ({ r, w: wantedOf(r.region, r.id) })).filter(({ r, w }) => w && w.avg >= MIN_AVG && r.score >= GOOD)
     .sort((a, b) => b.w.boats - a.w.boats).slice(0, WANT).filter((x, _, a) => x.w.boats >= SHARE * a[0].w.boats);
   const [first, ...rest] = list, order = first ? [first, ...rest.sort((a, b) => b.w.avg - a.w.avg || b.w.boats - a.w.boats)] : [];
-  return addsToBox(order.map(({ r }) => rulesAt(r.id, r, date, order.some((x) => !inStateAt(x.r)))).filter((x) => !x.unread), crew).map((x) => x.id);
+  // one that can't be on board with those before it is no help
+  const fits = [];
+  for (const x of order) if (fits.every((y) => !aboard(x.r.id, x.r, [y.r], date, false).clash && !aboard(y.r.id, y.r, [x.r], date, false).clash)) fits.push(x);
+  return addsToBox(fits.map(({ r }) => rulesAt(r.id, r, date, fits.some((x) => !inStateAt(x.r)))).filter((x) => !x.unread), crew).map((x) => x.id);
 }
 
 /** Add up the trip. fish: [{ id, spot, keep }] in fishing order, keep = keepOnDate()'s answer. */
 export function yourBox(fish, crew, date) {
   const outside = fish.some((f) => f.spot && !inStateAt(f.spot));
-  const at = fish.map((f) => ({ ...f, ...(f.spot ? rulesAt(f.id, f.spot, date, outside) : { unread: 'no spot for it in reach' }) }));
+  const at = fish.map((f) => {
+    if (!f.spot) return { ...f, unread: 'no spot for it in reach' };
+    const r = { ...f, ...rulesAt(f.id, f.spot, date, outside) };
+    if (r.unread || !['open', 'check'].includes(f.keep?.state)) return r;
+    const o = aboard(f.id, f.spot, fish.filter((x) => x !== f && x.spot).map((x) => x.spot), date, outside);
+    return o.clash ? { ...r, clash: o.clash, keep: { state: 'check', text: o.clash } } : { ...r, rules: [...r.rules, ...o.rules] };
+  });
   // open ones first, so a fish that needs a declared trip never takes from them
   const open = at.filter((f) => f.keep?.state === 'open'), first = at.filter((f) => f.keep?.state === 'check' && f.keep.terms?.links);
   const base = crewBox(open, crew), all = crewBox([...open, ...first], crew);
@@ -65,6 +98,7 @@ const sizeText = (r) => {
 };
 /** One line for a stop card: how many, and how big. '' when it is closed or we can't tell (the card already says why). */
 export function boxLine(r, crew) {
+  if (r?.clash) return `Not counted. ${r.clash}`;
   if (!r || !['open', 'first'].includes(r.kind)) return '';
   return `${r.unread ? `Not added up: ${r.unread}. Read the rule before you keep one.` : `Up to ${r.max}${crew > 1 && r.boat === r.max && r.per * crew !== r.max ? ' for the whole boat' : ` for ${people(crew)}${each(r, crew)}`}.`} ${sizeText(r)}`.trim();
 }
@@ -84,7 +118,7 @@ const shared = (b, name) => b.groups.filter((g) => Number.isFinite(g.max)).map((
 /** Step 1's one line, with everything under it. planned: the rows are in the day plan's order. */
 export function boxHTML(b, { name, open, planned }) {
   const permit = [...new Set(b.rows.filter((r) => ['open', 'first'].includes(r.kind) && r.bag?.permit).map((r) => r.bag.permit))];
-  const reef = reefAngler(b.rows.filter((r) => ['open', 'first'].includes(r.kind)).map((r) => r.id));
+  const todo = [...new Map(b.rows.filter((r) => ['open', 'first'].includes(r.kind) && r.spot).flatMap((r) => tripTodo(r.id, { region: r.spot.region, lon: r.spot.lon, lat: r.spot.lat })).map((t) => [t.t, t])).values()];
   return `<details class="more bx" data-tp-fold="box"${open ? ' open' : ''}><summary><span>Your box: ${esc(headline(b))} <small>for ${people(b.crew)}</small></span></summary><div class="more-body">
     <div class="onw-step" role="group" aria-label="People fishing"><span>People fishing</span><button type="button" class="onw-stepbtn" data-bx-crew="-1" aria-label="One less"${b.crew > 1 ? '' : ' disabled'}>−</button><output>${b.crew}</output><button type="button" class="onw-stepbtn" data-bx-crew="1" aria-label="One more"${b.crew < MAX_CREW ? '' : ' disabled'}>+</button></div>
     <p>This is the most the rules allow on a private boat for one day, not what to expect.${b.missed ? ' Fish marked "not counted" or "not added up" are left out.' : ''}</p>
@@ -93,9 +127,9 @@ export function boxHTML(b, { name, open, planned }) {
     ${b.total && b.more ? `<p>Up to ${b.more} more if you declare the trip first.</p>` : ''}
     <p>${planned && b.rows.length > 1 ? 'That is the order to fish them. ' : ''}When one fish's limit is full, go on to the next. Step 2 has the spots and times, step 3 the rigs and bait.</p>
     ${permit.map((t) => `<p class="tp-gear">${esc(t.replace(/\.$/, ''))}.</p>`).join('')}
-    ${reef ? `<p class="tp-gear">${esc(reef.text)} <a href="${esc(reef.url)}" target="_blank" rel="noopener">Sign up with FWC</a></p>` : ''}
+    ${todo.map((t) => `<p class="tp-gear">${esc(t.t)} <a href="${esc(t.u)}" target="_blank" rel="noopener">How</a></p>`).join('')}
     <p class="small muted">"Boats after it" are NOAA's interviews at the dock, all year, 2015 to 2025. Some of those years had closed seasons or other limits. Where state and federal limits differ and the spot isn't clearly in state water, the smaller one counts.</p>
-    ${disclaimerHTML()}</div></details>`;
+    ${[...new Set(b.rows.filter((r) => r.spot).map((r) => disclaimerHTML({ region: r.spot.region, lon: r.spot.lon, lat: r.spot.lat })))].join('') || disclaimerHTML()}</div></details>`;
 }
 /** Plain lines for the sheet you print. */
 export const boxText = (b, name) => [`Your box, ${people(b.crew)}: ${headline(b)}. The most the rules allow, not what to expect.`,
