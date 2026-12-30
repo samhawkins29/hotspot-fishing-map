@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Young ones live in mangroves near oyster bars. Grown ones hold their own spot by a wreck, ledge or cave. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/goliath-grouper/) B)
+- PAN: The Panhandle is likely the edge of their Gulf range, a 2006 federal report says. Expect fewer than in southwest Florida. ([NMFS 2006](https://sedarweb.org/documents/s23rd11-status-report-on-the-continental-united-states-distinct-population-segment-of-the-goliath-grouper-epinephelus-itajara/) A)
 - Wrecks, bridges and caves. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and ledges; spots near mapped structure score higher. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
 
@@ -43,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Lobster and crabs first, then slow fish. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B)
 - Mostly crabs and other slow bottom animals, and fish. ([FWC](https://www.myfwc.com/Goliath) A)
+- PAN: Wrecks and artificial reefs first. Off central west Florida, survey divers found them at 37 of 39 of those and 17 of 43 natural reefs, with the most past 66 ft. ([Collins 2010](https://sedarweb.org/documents/s23dw03-goliath-grouper-surveys-and-samples-a-summary-of-recent-work-by-the-fish-and-wildlife-research-institute-2006-2010/) A)
 
 ### Stays put or follows
 

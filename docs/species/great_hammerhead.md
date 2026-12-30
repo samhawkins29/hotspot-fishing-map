@@ -27,7 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - all year. KEYS: Grown ones that stay in the Keys all year use inshore channels in spring and summer, then reefs from summer through winter. Others migrate. ([Casselberry 2025](https://consensus.app/papers/details/w:79204dce-6d28-4f87-a804-64cc0055f1e0/) A)
-- **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN all year.
+- May-Sep. PAN: May to September is their time: 7 to 10 great hammerheads per 100 survey longline sets, against about 1 in April and 2 in October (Alabama to Texas, 2006-2019). ([Hoffmayer 2021](https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202) A)
+- **Still missing:** NE all year; ECF all year; SE all year; SW all year; BIGBEND all year; PAN Oct-Apr.
 
 ### Spawning
 
@@ -50,6 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Northern Gulf surveys caught them inside 98 ft and none deeper. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 - SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) A)
+- May-Sep. PAN: Look shallow: on survey longlines from Alabama to Texas, most great hammerheads came from water under about 50 ft. ([Hoffmayer 2021](https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202) A)
 
 ## How to catch it
 
