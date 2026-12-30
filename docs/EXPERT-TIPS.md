@@ -65,6 +65,7 @@ On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips 
 ([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
 On Dec 29 `tools/gulf_states_2026_12/` added Alabama, Mississippi, Louisiana and Texas: 168 tips (52 pass) from 69 captains and anglers, hidden until the map covers their water
 ([notes](expert-tips-research/2026-12-29-gulf-states.md)).
+The same day `tools/northeast_2026_12/` added seven for Northeast Florida, one captain new to the library (Flagler Beach) ([method](../tools/northeast_2026_12/README.md)).
 Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
 To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.

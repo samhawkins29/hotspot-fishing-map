@@ -37,7 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Dec-Mar. NE: A captain's best season. Most of their spots are in 65-90 ft. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B; [Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) A)
 - Apr-Sep. NE, ECF: Shallow reefs hold most: 53% of trap sets inside 70 ft caught them, 20% at 90-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- Oct. SW: A captain finds them in 10-20 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Oct. SW: A captain finds them in 10-20 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - Jan-May. NE, ECF: They gather to spawn from about January to May. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A; [SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
 - all year. NE, ECF: Fewer than there used to be: 26% of survey traps caught them in 2016-17, 13% in 2021-22. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
 - Oct-Nov. BIGBEND: Best in Oct-Nov: anglers caught them on 13% of boat trips inside 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)

@@ -93,6 +93,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr. PAN: Cast small spoons with a 1/4 to 1/2 oz weight ahead of them. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - Sep-Oct. PAN: Toss live bait where grass meets sand and give it 10-15 minutes. One guide uses 3 ft of 40 lb fluorocarbon, not wire. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- Apr. NE: At the Mayport jetties, troll a small Clark spoon behind a No. 1 planer. Keep it closer than 100 ft back. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/april-19-weekend-fishing-report) C)
+- May. NE: Schools just outside the inlets take Clark spoons, cast or trolled. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - If it's slow: PAN: Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - Tip, Apr. PAN: April Spanish near Panama City: troll Clarkspoons at 5 to 6 mph. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-17-23-2026/) B)
 - Tip, Oct. PAN: October Spanish: zigzag the edge where 3 ft falls to 6, 10 or 15 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) B)

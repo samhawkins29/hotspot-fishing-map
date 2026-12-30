@@ -96,6 +96,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Big live bait on the bottom, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - KEYS: A live pinfish on the bottom off the bow while the crew chums yellowtail from the stern. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
 - Sep. PAN: A Destin captain's rig: 6-8 oz Carolina rig, 5-6 ft of 60 lb leader and a medium live pinfish, right on the bottom. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Jul. NE: Live pogies, croakers or mullet are best for grouper in July, a captain says. He doesn't name the kind. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - If it's slow: BIGBEND: On shallow rocks, 30 to 40 casts with no bite means go to the next rock. When one bites, keep casting: they quit when you stop. ([Flats](https://www.youtube.com/watch?v=j86RF_EfbvY) C)
 - If it's slow: BIGBEND, SW: When the bite stops, move, but not far. Swap a tired bait for a lively one. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-fall-fishing-for-shallow-water-grouper/396971) C)
 - Tip, KEYS: Troll two big plugs at 5 knots around Keys patch reefs. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)

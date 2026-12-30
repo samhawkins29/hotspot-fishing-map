@@ -94,6 +94,17 @@ _destin = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.ab
 for _c in _destin["changes"]:
     MANUAL_CHANGES.setdefault(_c["fish"], []).append(("2026-12-29", DESTIN_PR, "open", f"Panhandle {'months' if _c['set'].startswith('season') else 'depth band'} changed. {_c['plain']} Why: tools/destin_science_2026_12/README.md."))
 
+NE_PR = 0
+for _f, _t in {
+    "weakfish": "Northeast months turned around: December to March 0.3 -> 0.6, the best stretch, May to October 0.6 -> 0.4, still shown. Why: anglers caught them on 1.7% of bay trips December to March and 0.5% the rest of the year, 2005-2025, in both halves.",
+    "great_barracuda": "Northeast May 0.05 -> 0.4, so it shows faintly. Why: 0.4 of its best months in dock interviews, 27 catches, nearly all more than 3 miles out.",
+    "gray_snapper": "Northeast December 0.3 -> 0.4, so it shows faintly. Why: 0.27 of its best months in dock interviews, 54 catches, nearly all in bays and rivers.",
+    "ladyfish": "Northeast April and November 0.05 -> 0.4, so they show faintly. Why: about half of its best months in dock interviews, in both halves of 2005-2025.",
+    "pigfish": "Northeast November 0.3 -> 0.5 and December 0.2 -> 0.4. Why: dock interviews 2005-2025, 49 winter catches, nearly all in bays and rivers.",
+    "gulf_kingfish": "Northeast December and January 0.3 -> 0.6, February 0.3 -> 0.5. Why: anglers caught them in winter as often as the rest of the year, dock interviews 2005-2025.",
+}.items():
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", NE_PR, "open", _t + " tools/northeast_2026_12/README.md."))
+
 
 def _food_web_new():
     """Fish whose food web entry came with the Dec 28 bait work: everything the readers' files hold."""

@@ -7574,6 +7574,32 @@
     "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
    },
    "owner_review": null
+  },
+  {
+   "id": "rob_ottlein",
+   "name": "Capt. Rob Ottlein",
+   "role": "inshore charter captain",
+   "home_port": "Flagler Beach, FL",
+   "known_for": [
+    "common_snook"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "blog",
+     "url": "https://flaglerfishing.blogspot.com/2007"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "His own charter blog, 2007.",
+   "city": "flagler",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
   }
  ],
  "sources": [
@@ -13274,6 +13300,32 @@
    "date": "2026-07-30",
    "read": "full",
    "note": "Read by page reader, Dec 29, 2026, and each tip checked against the page a second time. Limits stated there were not copied."
+  },
+  {
+   "id": "src_jbc_sipler_20190419",
+   "expert_ids": [
+    "dave_sipler"
+   ],
+   "type": "article",
+   "title": "April 19 Weekend Fishing Report",
+   "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/april-19-weekend-fishing-report",
+   "publisher": "Jacksonville Boat Club (Weekend Fishing Report)",
+   "date": "2019-04-19",
+   "read": "full",
+   "note": "Read through a page reader twice, Dec 29, 2026, the lines used as quotes."
+  },
+  {
+   "id": "src_flagler_ottlein_20070822",
+   "expert_ids": [
+    "rob_ottlein"
+   ],
+   "type": "article",
+   "title": "Snook season reopens (Flagler Fishing Charters blog)",
+   "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html",
+   "publisher": "Flagler Fishing Charters",
+   "date": "2007-08-22",
+   "read": "full",
+   "note": "Read through a page reader twice, Dec 29, 2026. Old: 2007. Season dates there were not copied."
   }
  ],
  "tips": [
@@ -86269,6 +86321,323 @@
    "verification": {
     "science_support": [],
     "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "sipler_spanish_planer_spoon",
+   "expert_id": "dave_sipler",
+   "source_ids": [
+    "src_jbc_sipler_20190419"
+   ],
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    4
+   ],
+   "category": "technique",
+   "summary": "Spanish mackerel: a No. 1 planer and a small Clark spoon",
+   "claim": "At the Mayport jetties he trolls a small Clark spoon behind a No. 1 planer, which digs deep. Don't troll the jetties with a spoon 100 ft back.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Small Clark spoon",
+    "other": "No. 1 planer"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Another captain trolls small spoons for them too.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_spanish_clark_spoon"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bump_spanish_clark_spoon",
+   "expert_id": "roger_bump",
+   "source_ids": [
+    "src_fs_ne_forecast_2026"
+   ],
+   "species": [
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    5
+   ],
+   "category": "technique",
+   "summary": "May Spanish mackerel: Clark spoons just outside the inlets",
+   "claim": "In mid May they school just outside the inlet mouths and take Clark spoons, cast or trolled.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Clark spoon",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Another captain trolls the same spoon at the jetties.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "sipler_spanish_planer_spoon"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "bump_croaker_deep_edges_shrimp",
+   "expert_id": "roger_bump",
+   "source_ids": [
+    "src_fs_ne_forecast_2026"
+   ],
+   "species": [
+    "atlantic_croaker"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    8,
+    9
+   ],
+   "category": "location",
+   "summary": "Croaker: shrimp on the bottom at the river's deep edges",
+   "claim": "In August and September croaker are on the deeper drop-offs in the main river. Shrimp on the bottom is the main bait.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Shrimp, dead or alive",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "One captain, in several weekly reports in 2026.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ottlein_snook_topwater_then_deep",
+   "expert_id": "rob_ottlein",
+   "source_ids": [
+    "src_flagler_ottlein_20070822"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    8,
+    9
+   ],
+   "category": "timing",
+   "summary": "Flagler snook: topwater at daybreak, deeper plugs from about 9",
+   "claim": "Around Flagler he starts at daybreak with topwater plugs, while snook feed near the surface, and changes to deeper plugs around 9 a.m.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Topwater plug, then a deeper plug",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A Homosassa captain also fishes topwater at first light.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "william_toney_snook_creek_mouths"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ottlein_snook_live_shrimp_leader",
+   "expert_id": "rob_ottlein",
+   "source_ids": [
+    "src_flagler_ottlein_20070822"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    8,
+    9
+   ],
+   "category": "bait",
+   "summary": "Flagler snook by day: a large live shrimp",
+   "claim": "In daylight nothing beats a large live shrimp. He uses 30 lb leader by day and 40 to 50 lb at night by docks and bridges, fluorocarbon if possible.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "30 lb by day, 40-50 lb at night",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Large live shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A Miami captain also uses live shrimp for snook.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "abie_raymond_atl_snook_haulover_moving_tide"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ottlein_snook_palm_coast_docks",
+   "expert_id": "rob_ottlein",
+   "source_ids": [
+    "src_flagler_ottlein_20070822"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    8,
+    9
+   ],
+   "category": "location",
+   "summary": "Flagler snook: Palm Coast canals, and lit docks at night",
+   "claim": "Look under docks, along sea walls and near spillways in the Palm Coast canals. At night, lit docks and bridges, best where the light is closest to the water.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Captains elsewhere fish snook under dock lights at night.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_night_snook_lights",
+     "alan_sherman_atl_snook_tarpon_docklights"
+    ],
+    "contradicted_by": []
+   },
+   "place_bound": true
+  },
+  {
+   "id": "bump_grouper_live_bait",
+   "expert_id": "roger_bump",
+   "source_ids": [
+    "src_fs_ne_forecast_2026"
+   ],
+   "species": [
+    "gag"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    7
+   ],
+   "category": "bait",
+   "summary": "July grouper: live pogies, croakers or mullet",
+   "claim": "Live bait is best for grouper: pogies, croakers or mullet. He says grouper, not which kind.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live pogy, croaker or mullet",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A Destin captain also uses live bait for gag.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "kevin_lanier_gag_long_heavy_leader"
+    ],
     "contradicted_by": []
    }
   }

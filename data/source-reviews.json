@@ -7977,6 +7977,22 @@
    "kind": "survey",
    "read": "yes",
    "area": "florida"
+  },
+  "ne_fs_2026": {
+   "title": "Florida Sportsman: Northeast Florida Fishing Forecast (Capt. Roger Bump)",
+   "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page reader twice, Dec 29, 2026, the sentences used as quotes. Weekly reports; the page changes. Reports used: Aug 21-23, Aug 27-30 and Sept 24-28, 2026."
+  },
+  "oisst_mrip": {
+   "title": "NOAA dockside interviews 2005-2025 next to NOAA satellite sea temperature (OISST), worked out for this app",
+   "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida",
+   "note": "tools/sw_bigbend_2026_12/water_temp.py. County and day, not the spot."
   }
  }
 }

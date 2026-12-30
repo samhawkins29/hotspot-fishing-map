@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - NE: Croaker were caught in 48-89°F bottom water, and most above 75°F (South Carolina bays). ([Miglarese 1982](https://consensus.app/papers/details/w:c59491bb-74bd-4d26-9f30-769d6959b0a0/) A)
+- Dec-Feb. NE: December to February: anglers had them on 4% of bay and river trips with the ocean at 64°F or more, and 1% below 60. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
@@ -69,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Aug-Sep. NE: Shrimp on the bottom at the deep edges of the main river. ([Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - Piers, channels and muddy bottom; small hooks. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon

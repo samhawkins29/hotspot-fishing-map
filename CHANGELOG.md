@@ -11,6 +11,17 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Northeast Florida: weakfish in winter, five more fish in months they are caught, and local how-to (PRNUM)
+
+- **What, months (Fernandina to Flagler only):** weakfish now best December to March and slow May to October. It was the other way round. Showing where they were hidden: Gulf whiting
+  December to February, pigfish November and December, ladyfish April and November, barracuda May, mangrove snapper December. Most of these show as slow.
+- **What, fish cards:** Spanish mackerel with a No. 1 planer and a small spoon at the Mayport jetties (Capt. Dave Sipler), croaker on the river's deep edges and July grouper on live bait
+  (Capt. Roger Bump), snook around Flagler and Palm Coast (Capt. Rob Ottlein, 2007). How warm the ocean was when anglers caught bluefish, mangrove snapper and croaker in winter.
+- **Why:** Samuel (Dec 29, voice) wants the same information in every area. Jacksonville was the model but had gaps of its own. 33,074 NOAA dock interviews, 2005 to 2025: weakfish on 1.7% of
+  bay trips December to March, 0.5% the rest of the year.
+- **Tested:** each month had to hold in 2005-2014 and again in 2015-2025; every captain's page read twice; the map looked at before and after for each fish.
+  [Method and limits](tools/northeast_2026_12/README.md). Not tested: on the water, or by spot, since interviews have no positions.
+
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them

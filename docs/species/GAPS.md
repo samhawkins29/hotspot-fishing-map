@@ -12,7 +12,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | Why it's there | Depth | 75 | 3 | 0 | 27 | 0 |
 | Why it's there | Water temperature | 44 | 19 | 0 | 42 | 0 |
 | Why it's there | Breaks, color and drop-offs | 22 | 10 | 0 | 73 | 0 |
-| Why it's there | Where it is by month and area | 2 | 96 | 0 | 7 | 0 |
+| Why it's there | Where it is by month and area | 3 | 95 | 0 | 7 | 0 |
 | Why it's there | Spawning | 84 | 0 | 0 | 21 | 0 |
 | What it's looking for | Food | 105 | 0 | 0 | 0 | 0 |
 | What it's looking for | Stays put or follows | 66 | 0 | 0 | 39 | 0 |
@@ -71,7 +71,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Red hind](red_hind.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
 | [Sand seatrout (white trout)](sand_seatrout.md) | 5 | ✓ | **gap** | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 10 |
 | [Spinner shark](spinner_shark.md) | 5 | ✓ | **gap** | **gap** | ✓ | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 7 |
-| [Weakfish](weakfish.md) | 5 | part | **gap** | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
+| [Weakfish](weakfish.md) | 5 | part | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [White margate](margate.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Atlantic croaker](atlantic_croaker.md) | 4 | part | **gap** | part | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 7 |
 | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | 4 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |

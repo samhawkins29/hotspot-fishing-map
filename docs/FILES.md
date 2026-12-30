@@ -379,6 +379,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/science_2026_12/`: the Dec 18 science round
 - `tools/area_match_2026_12/`: every area next to Jacksonville: gaps, hidden months
 - `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines
+- `tools/northeast_2026_12/`: Northeast Florida: 19 month values, captain tips, card lines and winter water temperatures
 - `tools/tackle_2026_12/`: the first tackle file
 
 ## Trip report server: `server/reports/`
