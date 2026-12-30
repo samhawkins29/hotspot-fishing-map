@@ -485,7 +485,7 @@ async function sharpFile(req, event) {
   const hit = await caches.match(req.url);
   if (hit) return hit;
   // the area download (js/offline.js) saves it itself and has its own time limit
-  if (req.cache === 'no-store') return fetch(req.url, { cache: 'no-store', signal: req.signal }).catch(() => new Response('', { status: 504 }));
+  if (req.cache === 'no-store' && !req.headers.has('range')) return fetch(req.url, { cache: 'no-store', signal: req.signal }).catch(() => new Response('', { status: 504 }));
   const older = await olderPiece(chartPlace(req.url));
   if (req.headers.has('range')) { // js/chart-tilefiles.js wants only the pieces on screen, and asks for the whole file afterwards
     const stop = new AbortController(), wait = setTimeout(() => stop.abort(), older ? NET_WAIT_MS : NET_GIVE_UP_MS);
