@@ -86,6 +86,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/drive.js`: drive to the ramp, store search, wash down and drive home (My day)
 - `js/drive-engine.js`: road distances and which stops to name first
 - `js/dayplan-engine.js`: order, hours and miles of the day
+- `js/tripwatch.js`: what changed about a planned trip since you last looked, and its waves and wind in words
+- `js/tripbar.js`: the line on the map when a planned trip changed
 - `js/boat.js`: the boat: length, lowest side, engines, cruising speed and range check
 - `js/longtrip.js`: Long trip page
 - `js/longtrip-engine.js`: its fuel math

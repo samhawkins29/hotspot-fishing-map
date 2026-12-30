@@ -13,6 +13,16 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 11:25 PM — Planned trips keep up with the day ([#212](https://github.com/samhawkins29/hotspot-fishing-map/pull/212))
+
+- **What:** open the app and every trip you planned for the coming week is looked at again: the forecast and Go / Think twice / Stay in call, fishing rules, the newest water and your spots and fish. If something changed, one line on the map says so
+  ("Your trip Sat, Jan 2: Think twice now, was Go"). My day lists what changed since you last looked, until you tap Got it.
+- **Spots and fish the app picked** move to better water by themselves in the last week, with the old one a tap away. Ones you picked never move, and nothing moves on the day itself.
+- **Waves for your day:** height, seconds between waves and wind are now in view, or it says the forecast isn't out yet and when to look again.
+- **Why:** Samuel (Dec 29, voice): "as the day creeps closer, it should change dynamically to be better and better and more targeted to that day."
+- **Good to know:** water temperature is a satellite reading, not a forecast, and the page says how old it is. The app looks only while it is open; it can't alert a closed phone.
+- **Tested:** `dev/tripwatch-check.mjs` and `dev/tripwatch-app-check.mjs` with made-up forecasts, and today's real forecast and satellite data, at phone and tablet size. A separate reviewer found 10 faults (a dismissed line could hide another trip's Stay in, a spot could move after leaving before dawn), all fixed. Not tested: a real tablet, or a real trip followed day by day.
+
 ### 10:50 PM — Test only: the "pick a fish" check taps the button you can see ([#216](https://github.com/samhawkins29/hotspot-fishing-map/pull/216))
 
 - **What:** `dev/pick-check.mjs` opened Fish to target now and tapped the first triggerfish button, which since [#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203) sits inside the closed Focus on line. It now taps the one in view. Nothing changes in the app.
