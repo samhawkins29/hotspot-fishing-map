@@ -13,6 +13,12 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 10:50 PM — Test only: the "pick a fish" check taps the button you can see ([#216](https://github.com/samhawkins29/hotspot-fishing-map/pull/216))
+
+- **What:** `dev/pick-check.mjs` opened Fish to target now and tapped the first triggerfish button, which since [#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203) sits inside the closed Focus on line. It now taps the one in view. Nothing changes in the app.
+- **Why:** the check timed out on main. It was not run on #203.
+- **Tested:** the whole check passes.
+
 ### 10:45 PM — What each fish family shares, a new guide ([#209](https://github.com/samhawkins29/hotspot-fishing-map/pull/209))
 
 - **What:** a short guide in Plan > Guides. It sorts fish into those with an address, where you go back to the spot, and those that follow the water, where you look for today's bait. Pick a family (snappers, jacks, mackerels and tunas, drums, bottom fish, billfish and mahi, snook and tarpon)
