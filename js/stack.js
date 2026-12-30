@@ -11,7 +11,7 @@ export const STACK = [
   // shading with no color of its own, so it can lie over any picture
   ['relief', ['relief', 'depthband']],
   // see-through areas
-  ['areas', ['hardbottom-fill', 'reefzones-fill', 'oldgrounds-fill', 'gs-fill', 'closed-areas-fill']],
+  ['areas', ['bay-bottom', 'hardbottom-fill', 'reefzones-fill', 'oldgrounds-fill', 'gs-fill', 'closed-areas-fill']],
   // where the fish should be
   ['fish', ['hotspots', 'inshore', 'cobia-run', 'sat-sarg']],
   // weather goes over the fish colors, so a storm is never hidden under them

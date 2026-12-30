@@ -10,6 +10,7 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 | Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked |
 | Depths, depth lines, charted dangers on the tap card, shaded relief | Weather windows for ports there, since there are none to pick yet |
 | Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Ports, ramps and passes to leave from (Alabama's too) |
+| Grass, oysters, marsh, docks and drop-offs in the bays ([GULF-BAYS](GULF-BAYS.md)) | Scores for bay fish |
 | Marine forecast areas, storm outlook, buoys, tide stations | Roads and towns on land, except what NOAA's chart shows |
 | Offline: saved once you have looked there, or when a downloaded area reaches it | Red tide: our source is Florida's own, so it stops at Florida |
 

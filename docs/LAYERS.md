@@ -64,7 +64,7 @@ A tap still reads the water temperature and the bottom temperature, whichever pi
 `PANEL_GROUPS` in `js/app.js`. First, always: **Weather now** (rain radar and storm warnings). Open: **Most used** (water temperature, depth lines, reefs and wrecks, waypoints) and
 **Fish hot spots** (the first five fish, the rest behind a button). Folded: **More about the water** (water color, breaks,
 Gulf Stream, weed, bottom temperature, currents, sea height) and **More about the bottom, and piers** (Bottom depth, shaded
-relief, highlight a depth range, hard bottom, piers, fish havens, 1963 grounds). Search finds a layer in any group. Rows stay where they are when
+relief, highlight a depth range, grass, oysters and marsh, hard bottom, piers, fish havens, 1963 grounds). Search finds a layer in any group. Rows stay where they are when
 you switch them, and a group you opened stays open. A row's explanation is behind its ⋯. A picture that is on shows its
 color key under its row; satellite dates and colors are in the **Colors and dates** fold.
 
@@ -72,6 +72,7 @@ color key under its row; satellite dates and colors are in the **Colors and date
 
 1. Put its map layer id in the right group of `STACK`. Until you do, it is drawn on top of everything but your boat.
 2. If it colors the whole map, add its row id to `PICTURES` too.
+   If it is drawn for what is on screen, not as map tiles, give it `follows: true`, or switching it on shows the last place it drew.
 3. Leave it off by default and put its row id in one of the two folded `PANEL_GROUPS`.
 4. If a map view should use it, or should turn it off, add it to `MANAGED` and `LABELS` in `js/views.js` ([VIEWS.md](VIEWS.md)).
 5. `node dev/layers-check.mjs` turns every layer on and fails if one has no place.
