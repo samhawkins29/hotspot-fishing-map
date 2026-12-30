@@ -10,7 +10,7 @@
 //       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
-import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, SURVEY_CARD_NM, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
+import { GRID, WEST_GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, SURVEY_CARD_NM, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
 import { areaLabel, compileClosedAreas, stayOutAt } from './closed-areas.js';
 import { loadDepthGrid } from './depth.js';
 import { readTwice, renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
@@ -22,6 +22,7 @@ import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
 import { loadGuide, guideParts, guideRegion, catchLines, tempLines } from './fishguide.js';
 import { fishCardHTML, stateCardHTML, loadTackle } from './fishcard.js';
+import { initWestScores } from './hotspots-west.js';
 import { moreHTML } from './more.js';
 import { bottomBite } from './bottomtemp.js';
 import { HEAT_STOPS } from './map-theme.js';
@@ -159,17 +160,20 @@ export async function initHotspots(map, opts = {}) {
         if (sc >= STRUCT_MIN) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [S.lon[k], S.lat[k]] }, properties: { s: sc } });
       }
     }
+    ringLayer(STRUCT_ID, feats);
+  }
+  function ringLayer(id, feats) {
     const data = { type: 'FeatureCollection', features: feats };
-    if (map.getSource(STRUCT_ID)) map.getSource(STRUCT_ID).setData(data);
+    if (map.getSource(id)) map.getSource(id).setData(data);
     else {
-      map.addSource(STRUCT_ID, { type: 'geojson', data });
-      map.addLayer({ id: STRUCT_ID, type: 'circle', source: STRUCT_ID, layout: { 'circle-sort-key': ['get', 's'] }, paint: {
+      map.addSource(id, { type: 'geojson', data });
+      map.addLayer({ id, type: 'circle', source: id, layout: { 'circle-sort-key': ['get', 's'] }, paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 5, 9, 9, 12, 13],
         'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': heatExpr,
         'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 10, 4],
       } });
     }
-    map.setLayoutProperty(STRUCT_ID, 'visibility', feats.length ? 'visible' : 'none');
+    map.setLayoutProperty(id, 'visibility', feats.length ? 'visible' : 'none');
   }
 
   function draw() {
@@ -179,9 +183,14 @@ export async function initHotspots(map, opts = {}) {
       if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', 'none');
       return;
     }
-    const { score, conf } = r;
+    const rendered = renderMercator(gridDef, heatColor(r.score, r.conf));
+    showCanvas(map, LAYER_ID, rendered, opts.beforeLayerId, { 'raster-opacity': state.opacity, 'raster-resampling': 'linear' });
+    map.setLayoutProperty(LAYER_ID, 'visibility', state.on ? 'visible' : 'none');
+    map.setPaintProperty(LAYER_ID, 'raster-opacity', state.opacity);
+  }
+  function heatColor(score, conf) {
     const W = GRID.width;
-    const color = (i) => {
+    return (i) => {
       const s = score[i];
       if (!s) return 0;
       const t = Math.max(0, Math.min(1, (s - C.minScore) / (TOP_SCORE - C.minScore)));
@@ -194,11 +203,10 @@ export async function initHotspots(map, opts = {}) {
       const x = i % W, y = (i / W) | 0;
       return (((c & 0x00ffffff) | (((x + y) % 6 < 3 ? 150 : 90) << 24)) >>> 0);
     };
-    const rendered = renderMercator(gridDef, color);
-    showCanvas(map, LAYER_ID, rendered, opts.beforeLayerId, { 'raster-opacity': state.opacity, 'raster-resampling': 'linear' });
-    map.setLayoutProperty(LAYER_ID, 'visibility', state.on ? 'visible' : 'none');
-    map.setPaintProperty(LAYER_ID, 'raster-opacity', state.opacity);
   }
+  // the same map off Mississippi, Louisiana and Texas, for the fish tested there: starts when somebody looks that far west
+  const west = initWestScores(map, { rules, base, beforeLayerId: opts.beforeLayerId, picked: () => [...state.selected], month: () => state.month, on: () => state.on, opacity: () => state.opacity, color: heatColor,
+    ringLayer: (id, spots) => ringLayer(id, spots.filter((p) => p.s >= STRUCT_MIN).map((p) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] }, properties: { s: p.s } }))) });
 
   async function readInputs() {
     try { return (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); return {}; }
@@ -250,6 +258,7 @@ export async function initHotspots(map, opts = {}) {
   let scoring = null, again = false;
   const wanted = () => `${[...state.selected].sort().join()}|${state.month}`;
   async function recompute() {
+    west?.update();
     if (scoring) { again = true; return scoring; }
     scoring = (async () => {
       do {
@@ -401,13 +410,34 @@ export async function initHotspots(map, opts = {}) {
     return h;
   }
 
-  /** The picked fish where the app has no scores (Alabama to Texas): what that state's research and captains say, and its rules. [html per fish] */
+  /** What to say instead of a list of spots off Mississippi, Louisiana and Texas: { text, line (one line, for the phone), agency }, or null anywhere else. */
+  function westNote(lon, lat) {
+    const s = lon < WEST_GRID.east && STATES[regionFor({ region: null, lon, lat })];
+    if (!s) return null;
+    const list = (a) => a.join(', ').replace(/, ([^,]*)$/, ' and $1');
+    const names = (yes) => list(C.species.filter((sp) => state.selected.has(sp.id) && !!west?.scored(sp.id, lon, lat) === yes).map((sp) => sp.common.toLowerCase()));
+    const yes = names(true), no = names(false);
+    return { agency: s.agency, line: !yes ? 'No score here yet' : west.failed ? 'Scores did not load' : 'No list here yet: tap a ring', text: [yes && west.failed && `The scores for ${yes} off ${s.name} did not load. They try again when you move the map with signal.`,
+      yes && !west.failed && `The colors and rings on the map show where to look for ${yes} off ${s.name}. There is no list of spots here yet: tap a ring to see why it is there.`,
+      no && `No scores off ${s.name} yet for ${no}: not tested on enough real catches there. Tap the map for what we know.`].filter(Boolean).join(' ') };
+  }
+
+  /** The picked fish off Alabama to Texas: what that state's research and captains say, its rules, and a score for the few fish tested there. [html per fish] */
   async function stateCards(lon, lat) {
     const water = { region: null, lon, lat }, st = regionFor(water);
     if (!state.on || !STATES[st]) return [];
-    const kb = await loadTackle(grades, base);
-    return C.species.filter((sp) => !sp.infoOnly && state.selected.has(sp.id)).map((sp) => stateCardHTML({ id: sp.id, name: sp.common, st, stateName: STATES[st].name, area: st, month: state.month, water,
-      ...speciesParts(sp, st, state.month) }, { guide, kb }));
+    const kb = await loadTackle(grades, base), ids = [...state.selected];
+    let lost = false;
+    const got = await west?.explain(lon, lat, ids).catch((e) => { console.warn('western scores unavailable', e); lost = true; return null; }) || new Map();
+    return C.species.filter((sp) => !sp.infoOnly && state.selected.has(sp.id)).map((sp) => {
+      const r = got.get(sp.id), parts = speciesParts(sp, st, state.month);
+      if (!(r?.score >= C.minScore)) return stateCardHTML({ id: sp.id, name: sp.common, st, stateName: STATES[st].name, area: st, month: state.month, water, low: !!west?.scored(sp.id, lon, lat), lost, ...parts }, { guide, kb });
+      const p = explainParts(west.C, west.C.byId[sp.id], r);
+      const spot = (r.structName && r.structDist < 1 ? `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>` : '')
+        + '<p class="hs-small">Depths were tested on real survey catches off this coast. Which rig or reef is best was not: survey nets and long lines stay off them.</p>';
+      return fishCardHTML({ id: sp.id, name: `${sp.common} off ${STATES[st].name}`, score: p.score, cls: p.cls || 'low', pill: seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1), conf: p.confidence, region: st, lon, lat, month: state.month,
+        warn: '', why: p.why.join(' '), limiting: p.limiting, spot, ...parts, where: `<p>${esc(p.season)}</p>${parts.where}` }, { guide, kb });
+    }).sort((a, b) => b.includes('/100') - a.includes('/100')); // the ones with a score first
   }
 
   // ---- panel entries ----
@@ -418,8 +448,8 @@ export async function initHotspots(map, opts = {}) {
     id: 'hotspots', label: 'Fish hot spots',
     get on() { return state.on; },
     get opacity() { return state.opacity; },
-    setOn(v) { state.on = !!v; if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', state.on && state.selected.size ? 'visible' : 'none'); drawStructs(state.last); emit(); },
-    setOpacity(v) { state.opacity = v; if (map.getLayer(LAYER_ID)) map.setPaintProperty(LAYER_ID, 'raster-opacity', v); },
+    setOn(v) { state.on = !!v; if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', state.on && state.selected.size ? 'visible' : 'none'); drawStructs(state.last); west?.paint(); emit(); },
+    setOpacity(v) { state.opacity = v; if (map.getLayer(LAYER_ID)) map.setPaintProperty(LAYER_ID, 'raster-opacity', v); west?.paint(); },
   };
 
   function speciesItems() {
@@ -493,7 +523,7 @@ export async function initHotspots(map, opts = {}) {
   let debounce = null, quiet = null;
   let shut = null; // closed areas, compiled on the first tap
   const controller = {
-    species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, stateCards, reefHTML, foodHTML: foodWebHTML, seasonAt, fishSeasonAt,
+    species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, stateCards, westNote, reefHTML, foodHTML: foodWebHTML, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },
