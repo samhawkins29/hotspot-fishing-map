@@ -193,7 +193,7 @@ const LAYERS = [
   },
   {
     id: 'land', label: 'Roads, towns, state lines', on: true, opacity: 1,
-    hint: 'Highways, city names and where one state ends, to see where you are. Not a guide to whose fishing rules count on the water',
+    hint: 'To see where you are. Not whose fishing rules count on the water',
     get swatches() { const c = { day: ROAD_COLORS, night: ROAD_COLORS_NIGHT, sun: ROAD_COLORS_HC }[getTheme()];
       return [{ label: 'Interstate, toll road', color: c.i, line: true }, { label: 'US highway', color: c.u, line: true }, { label: 'State road', color: c.s, line: true }, { label: 'State line', color: { day: STATE_COLOR, night: STATE_COLOR_NIGHT, sun: '#000000' }[getTheme()], line: true }]; },
     parts: [['land-road-casing', 'line-opacity', 0.9], ['land-road', 'line-opacity', 1],
@@ -333,7 +333,7 @@ const map = new maplibregl.Map({
     sources: {
       chart: { type: 'raster', tiles: [BLANK_TILE], tileSize: 256, minzoom: 3, maxzoom: 17, attribution: 'NOAA Office of Coast Survey' },
       contours: { type: 'geojson', data: emptyFC },
-      land: { type: 'geojson', data: emptyFC, attribution: 'Roads, towns, state lines: FDOT, USGS, Census' },
+      land: { type: 'geojson', data: emptyFC, attribution: 'Land: FDOT, USGS, Census' },
       structures: { type: 'geojson', data: emptyFC },
       hardbottom: { type: 'geojson', data: emptyFC },
       reefzones: { type: 'geojson', data: emptyFC },
