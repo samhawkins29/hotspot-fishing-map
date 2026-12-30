@@ -625,6 +625,31 @@
    "title": "Salt Water Sportsman: Capt. Brian Barrera, South Padre Island (2022)",
    "url": "https://www.saltwatersportsman.com/travel/texas-tarpon-hotspots/",
    "type": "magazine"
+  },
+  "seahag_off": {
+   "title": "Sea Hag Marina, Steinhatchee: offshore fishing (no date)",
+   "url": "https://seahag.com/offshorefish.htm",
+   "type": "guide"
+  },
+  "seahag_dec": {
+   "title": "Sea Hag Marina, Steinhatchee (December 2023)",
+   "url": "https://seahag.com/december-2023-fishing-report-and-january-2024-forecast/",
+   "type": "guide"
+  },
+  "seahag_feb": {
+   "title": "Sea Hag Marina, Steinhatchee (February 2022)",
+   "url": "https://seahag.com/february-2022-fishing-report-and-march-forecast/",
+   "type": "guide"
+  },
+  "nnf_dog": {
+   "title": "Natural North Florida: Capt. Tommy Thompson, the Dog Head (2015)",
+   "url": "https://www.naturalnorthflorida.com/blog/fish-natural-north-floridas-dog-head-in-taylor-county-gulf-waters/",
+   "type": "magazine"
+  },
+  "franks": {
+   "title": "Fishin' Frank's, Port Charlotte: bait report (2015 to 2025)",
+   "url": "https://fishinfranks.com/zz40_bait_report.htm",
+   "type": "guide"
   }
  },
  "sections": [
@@ -1566,17 +1591,23 @@
          {
           "h": "How and where they catch it",
           "list": [
+           "**Whitebait, cast net:** Markers 1 and 2, Bokeelia and Jug Creek Shoal, Devilfish Key, and south of Pirate Harbor. A Port Charlotte tackle shop named these again and again from 2022 to 2025.",
+           "**Pinfish:** Whidden Bay in June 2023, the back side of Cayo Costa in October 2023.",
            "**Sardines, cast net:** they ran very small in July 2026, so a local captain used 1/4 in mesh.",
            "**Threadfins:** on calm days in May, schools show on top in open water."
           ],
           "src": [
+           "franks",
            "reel_jul",
            "pi_eagle"
           ]
          },
          {
-          "h": "What we could not find",
-          "p": "A named flat or marker for bait here."
+          "h": "When",
+          "p": "The shop has whitebait from May to July and October to December. It comes and goes week to week, so read their newest report.",
+          "src": [
+           "franks"
+          ]
          },
          {
           "warn": "Parts of Charlotte County close to mullet netting at night in some seasons. Check FWC first.",
@@ -1717,15 +1748,29 @@
         ],
         "blocks": [
          {
-          "h": "What we know",
-          "p": "Pinfish leave for their winter spots by late November, and live shrimp take over. Call the marina in Steinhatchee: it has had live pinfish for sale.",
+          "h": "How and where they catch it",
+          "list": [
+           "**Pinfish and pigfish, cast net or sabiki:** on the nearshore grass flats off Steinhatchee, any time but winter.",
+           "**Trout bait:** at the Dog Head, about 10 miles northwest of Steinhatchee, locals use live shrimp or small pinfish.",
+           "**Buying it:** the Sea Hag in Steinhatchee keeps a tank for pinfish and shrimp. It had live pinfish in February 2022 and December 2023. Call first."
+          ],
+          "src": [
+           "seahag_off",
+           "nnf_dog",
+           "seahag_dec",
+           "seahag_feb"
+          ]
+         },
+         {
+          "h": "When",
+          "p": "Pinfish leave for their winter spots by late November, and live shrimp take over.",
           "src": [
            "seahag"
           ]
          },
          {
           "h": "What we could not find",
-          "p": "A source we may use on where people here catch bait. A local forum has good threads, but we could not confirm it allows reading by computer, so nothing here comes from it. If you fish here, ask at the dock."
+          "p": "Where boats from St. Marks and Carrabelle catch their bait. A local forum has good threads, but we could not confirm it allows reading by computer. If you fish there, ask at the dock."
          }
         ]
        },

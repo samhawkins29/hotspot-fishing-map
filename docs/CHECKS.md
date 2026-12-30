@@ -22,6 +22,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/one-score-check.mjs` | Map, Top spots, Plan and card give a spot the same score. |
 | `dev/species-audit.mjs` | Prints each fish's heat-map water and Top spots by region (`--month 12 --mode ideal`). **It never fails: read the table.** A fish that lost its water shows up only there. |
 | `dev/contours-check.mjs` | Depth lines don't claim more water than NOAA's chart near the inlets (if `data/contours.json` changed; `--inlets` lists each inlet). |
+| `dev/contours-check.mjs --west` | The same from Mississippi to Texas (if `data/west/contours.json` changed). |
 | `dev/fresh-water-check.mjs` | Sea fish get no score where the water is too fresh, and keep it where NOAA has them (about 100 s; `--table` lists the water each fish loses). |
 | `dev/fish-water-check.mjs` | The "wrong water for this fish" line: facts, sources, places people know, and never on a spot the map calls very good; fish boats catch closer in stay fair past state waters (about 60 s; `--clash` lists fish that score high where boats don't catch them, `--held` the ones held at fair past state waters). |
 | `dev/fish-waters-check.mjs` | No fish is a hot spot past state waters where boats and trawl nets don't catch it, unless the reason it stays is written down; nothing else changes (about 60 s; `--table` lists the squares each fish loses). Ocean water inside the state line is not covered. |
@@ -57,6 +58,7 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | Check | What it proves |
 |---|---|
 | `dev/fish-guide-check.mjs` | Fish guide lines and source grades: every line has a usable source. |
+| `dev/shared-howto-check.mjs` | How-to shared between areas: the fish is there that month, own-area lines come first, the port is named, no rules travel. |
 | `dev/food-web-check.mjs` | Food web: sources, months, depths. |
 | `tools/check_fish_files.py` | Every fish file has the same sections and says what the data says. |
 | `tools/grade_tips.py` | Grades every tip again. Run it before the two tip checks. |
@@ -138,6 +140,8 @@ Run when: anything people see.
 | `dev/theme-contrast.mjs` | Text contrast in Day, Night and Sunlight. |
 | `dev/gaps-check.mjs` | Cloud gaps layer, water temp label folds / opens / X. **Browser.** |
 | `dev/relief-check.mjs` | Shaded relief: files, layer switch, tapped card. **Browser.** |
+| `dev/baybottom-check.mjs` | Grass, oysters and marsh in the bays: files, known places, the layer drawn where you are, card lines, large text, no signal (about 3 minutes). **Browser.** |
+| `dev/west-check.mjs` | The Gulf west of Florida: opening in Florida reads none of it, it all comes once you look there, the two halves meet. Needs `data/sat/` and `data/sat/w/` for the full picture. **Browser.** |
 | `dev/bottomtemp-check.mjs` | Bottom temperature: file, layer switch, tap and reef card. **Browser.** |
 | `dev/ocean-check.mjs` | Currents and Sea surface height: math, separate switches, day buttons, old data. **Browser.** |
 | `dev/depthband-check.mjs` | Highlight a depth range: right water lit, follows the fish, own range. **Browser.** |

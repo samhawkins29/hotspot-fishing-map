@@ -37,6 +37,7 @@ SHAPE = 2  # raise it when outlines are made differently, so saved ones are fetc
 TIME_BUDGET_S = 210  # the workflow step stops at 5 min; past this, zones keep their last forecast
 # Florida waters box: zones whose point falls outside are dropped (Georgia, Alabama, Bahamas side)
 FL_BOX = (-88.2, 23.3, -79.0, 31.2)  # west, south, east, north
+IS_WEST = os.environ.get("AREA") == "west"  # Mississippi to Texas, into a file of its own (tools/area.py)
 
 # Seed zones (id, short name, a point inside the zone). The points are rough; a fetched outline wins.
 SEED = [
@@ -108,12 +109,17 @@ SEED = [
     ("GMZ655", "Destin to Pensacola, out 20 nm", 30.20, -86.85),
     ("GMZ670", "Pensacola to Pascagoula, 20 to 60 nm", 29.70, -87.55),
     ("GMZ675", "Destin to Pensacola, 20 to 60 nm", 29.75, -86.85),
+    # Alabama's water lies in Florida's half of the map (docs/WEST.md)
+    ("GMZ630", "North Mobile Bay", 30.55, -88.00),
+    ("GMZ631", "South Mobile Bay", 30.35, -88.00),
+    ("GMZ632", "Mississippi Sound, Alabama side", 30.33, -88.25),
     # New Orleans (LIX): the Ram Powell and Na Kika rigs and the water around them, run to from Pensacola and Destin
     ("GMZ577", "Pascagoula to Stake Island, 20 to 60 nm", 29.27, -88.28),
     ("GMZ575", "Stake Island to Southwest Pass, 20 to 60 nm", 28.70, -88.50),
+    ("GMZ557", "Pascagoula to Stake Island, out 20 nm", 29.80, -88.60),
 ]
 SEED_IDS = {s[0] for s in SEED}
-KEEP_ANYWAY = {"GMZ577", "GMZ575"}  # their middles are west of the Florida box
+KEEP_ANYWAY = {"GMZ577", "GMZ575", "GMZ557", "GMZ632"}  # their middles are west of the Florida box
 
 # Past 60 nm there is no coastal zone. The National Hurricane Center writes those forecasts as one text for the
 # whole Gulf or Atlantic (product OFF), and api.weather.gov only gives the outlines, so the words are read from that text.
@@ -123,6 +129,9 @@ OFFSHORE = {
     "AMZ063": (30.00, -79.00), "AMZ069": (28.20, -78.90),
     "AMZ075": (25.75, -78.95), "AMZ080": (23.90, -80.00),  # northern Bahamas and Cay Sal: often rougher than the Florida zone next door
 }
+if IS_WEST:
+    OFFSHORE = {"GMZ040": (27.80, -95.00), "GMZ041": (27.80, -92.50), "GMZ045": (25.00, -92.50), "GMZ046": (25.00, -89.50),
+                "GMZ058": (25.00, -95.50)}
 OFFSHORE_PRODUCTS = ("NT4", "NT5", "NT3")
 
 
@@ -255,11 +264,14 @@ def zone_id(url_or_id):
 FL_OFFICES = {"JAX", "MLB", "MFL", "KEY", "TBW", "TAE"}
 
 
+WEST_OFFICES = {"LIX", "LCH", "HGX", "CRP", "BRO"}  # every coastal zone they write, less those in Florida's file
+
+
 def discover(src):
     """Coastal zones in the Atlantic (AM) and Gulf (GM) areas whose NWS name says Florida, or that a Florida office writes.
     The name alone left out Walton County, both ends of the Panhandle bays and four Keys zones (found Dec 29 2026)."""
     found = {}
-    for area in ("AM", "GM"):
+    for area in ("GM",) if IS_WEST else ("AM", "GM"):
         try:
             fc = src.get(f"/zones?type=coastal&area={area}")
         except Exception as e:  # noqa: BLE001
@@ -269,7 +281,7 @@ def discover(src):
             p = f.get("properties") or {}
             zid = zone_id(p.get("id") or f.get("id") or "")
             name = p.get("name") or ""
-            ours = re.search(r"\bFL\b|Florida", name) or FL_OFFICES & set(p.get("cwa") or [])
+            ours = WEST_OFFICES & set(p.get("cwa") or []) if IS_WEST else re.search(r"\bFL\b|Florida", name) or FL_OFFICES & set(p.get("cwa") or [])
             if ours and re.match(r"^(AM|GM)Z\d{3}$", zid):
                 found[zid] = name
     return found
@@ -289,7 +301,7 @@ def load_previous(paths):
 
 def fetch_site_copy(site):
     try:
-        url = site.rstrip("/") + "/data/sat/" + OUT_NAME
+        url = site.rstrip("/") + ("/data/sat/w/" if IS_WEST else "/data/sat/") + OUT_NAME
         req = urllib.request.Request(url, headers={"User-Agent": UA["User-Agent"]})
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode("utf-8"))
@@ -438,9 +450,11 @@ def build(src, previous):
     prev_zones = {z["id"]: z for z in (previous or {}).get("zones", [])}
     # the offshore zones go first: their text is already here, so a slow day can't push them out
     zones = {zid: {"id": zid, "name": zid, "lat": lat, "lon": lon, "offshore": True} for zid, (lat, lon) in OFFSHORE.items()}
-    zones.update({zid: {"id": zid, "name": name, "lat": lat, "lon": lon} for zid, name, lat, lon in SEED})
+    if not IS_WEST:
+        zones.update({zid: {"id": zid, "name": name, "lat": lat, "lon": lon} for zid, name, lat, lon in SEED})
     for zid, name in discover(src).items():
-        zones.setdefault(zid, {"id": zid, "name": name, "lat": None, "lon": None})
+        if not (IS_WEST and zid in SEED_IDS):
+            zones.setdefault(zid, {"id": zid, "name": name, "lat": None, "lon": None})
     far = offshore_forecasts(src)
     got, failed, kept = [], [], []
     deadline = time.monotonic() + TIME_BUDGET_S
@@ -464,7 +478,7 @@ def build(src, previous):
                     z["lat"], z["lon"] = inside_point(rings)
                 if name:
                     z["name"] = name
-        if z["lat"] is None or not (in_box(z["lat"], z["lon"]) or zid in KEEP_ANYWAY or zid in OFFSHORE):
+        if z["lat"] is None or not (IS_WEST or in_box(z["lat"], z["lon"]) or zid in KEEP_ANYWAY or zid in OFFSHORE):
             if zid in SEED_IDS:
                 log("WARNING:", zid, "is on our list but outside the Florida box: left out")
             continue

@@ -28,15 +28,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: Along the Anna Maria beaches, on shrimp. Reports say "whiting" for both kinds. ([The 2018](https://www.islander.org/2018/01/careful-timing-can-put-you-on-the-trail-of-fish/) C)
 - Mar. NE: A club column says they are in the surf. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
 - Sep-Nov. ECF: In the Indian River Lagoon, FWC nets had them in 12 to 14% of hauls in these months, 4 to 6% in January to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Dec-Feb. PAN: In winter, whiting leave the shallows of St. Andrew Bay for its deeper channels. Trawls in 5 to 40 ft had the most then (1972-1973). ([Ogren 1977](https://core.ac.uk/download/301290795.pdf) A)
+- Apr-Sep. MS: Southern kingfish in Mississippi Sound spawn from April through September, most often in June and July. ([Clardy 2012](https://consensus.app/papers/details/w:b4b96d88-ab92-4613-9e7c-513874435048/) A)
+- May-Sep. MS: In Mississippi grown fish are in the bays and Sound in summer and go offshore in winter. ([Crowe 1984](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/crowe.pdf) A)
+- May-Aug. LA: Louisiana anglers have caught them best from May to August (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Mar. ECF: In a 1970s count near Merritt Island, grown fish were more numerous in winter and early spring. ([Snelson 1979](https://ntrs.nasa.gov/api/citations/19800020438/downloads/19800020438.pdf) A)
 - Tip, Dec. ECF: Whiting from a boat: reefs close to the beach. ([Capt. Jeff Patterson](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C)
-- **Still missing:** NE Apr-Feb; ECF Apr-Aug; SE all year; SW all year; BIGBEND all year; PAN all year.
+- **Still missing:** NE Apr-Feb; ECF Apr-Aug; SE all year; SW Feb-Dec; BIGBEND all year; PAN Mar-Nov.
 
 ### Spawning
 
-- The app: Apr-Aug. Off the Southeast, most from April to early June. ([Smith 1985](https://consensus.app/papers/details/w:59df451c-973d-4030-8d41-121352a3a39f/) A)
+- The app: Apr-Aug. Off the Southeast, most from April to early June. Mississippi: April through September, most in June and July. ([Smith 1985](https://consensus.app/papers/details/w:59df451c-973d-4030-8d41-121352a3a39f/) A; [Clardy 2012](https://consensus.app/papers/details/w:b4b96d88-ab92-4613-9e7c-513874435048/) A)
 
 ## What it's looking for
 
@@ -54,6 +59,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Shallow water along sandy beaches. ([FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
+- AL, MS, LA, TX: In Mississippi trawls, southern kingfish were mostly in saltier water (above about 20 parts per thousand), in areas that also held many shrimp. ([Crowe 1984](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/crowe.pdf) A)
+- Oct-Nov. AL, MS, LA, TX: Stay close: in fall they were on 34% of trawls inside 60 ft, 11% in 60-120 ft and almost none deeper. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 - Dec. ECF: From a boat off Ponce Inlet: the reefs close to the beach, more than the river. ([The](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C)
 
 ## How to catch it
@@ -68,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Oct. SW: From the sand at Sanibel, and Cayo Costa north of Captiva Pass: shrimp, or a small jig tipped with shrimp. ([Capt 2025](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Dec. NE: Live or dead shrimp in the river and at the jetties in December. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 - NE: Small sand fleas or fresh ghost shrimp in the sloughs and run-outs close to the beach. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - SE: Martin County surf: a two-hook rig with small baits, such as clam strips, shrimp pieces or sand fleas. ([Martin](https://discovermartin.com/surfs-up-for-pompano/) C)
@@ -211,6 +219,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 1 of about 1,310 boats, against 31 of about 540 closer in; ECF 8 of about 3,190 boats, against 17 of about 1,170 closer in; BIGBEND 1 of about 980 boats, against 36 of about 7,010 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 - 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives

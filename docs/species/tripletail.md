@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It gathers at buoys, markers, pilings and wrecks, and in summer moves into bays and near inlets. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 - In Texas bays they bunch up near the inlets and along shores the wind blows onto. ([Ushakow 2024](https://consensus.app/papers/details/w:f0963930-ebf5-48c1-9c8b-bbbe751304b6/) A)
+- AL: They come into Mobile Bay to fatten up on menhaden and other bait, the Alabama scientist who studies them thinks. ([Rainer 2026](https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf) B)
 - Things that float or stand up in open water: channel markers, wrecks, drifting debris and Sargassum. ([Franks 2003](https://core.ac.uk/download/301286439.pdf) A)
 - The app: Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 
@@ -20,8 +21,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: Down to about 64°F in winter: anglers had one on 1.1% of Gulf trips at 64-68°F and 1.9% above 70. Under 64, almost none. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - NE: In a Georgia sound, tagged fish were around only from March to November, in water that stayed above about 70°F. ([Streich 2013](https://doi.org/10.1080/19425120.2013.829144) C)
-- **Still missing:** a source for the surface temperature value the score uses.
+- TX: State net surveys in Texas bays rarely find them in water below about 68°F. ([Ushakow 2024](https://consensus.app/papers/details/w:f0963930-ebf5-48c1-9c8b-bbbe751304b6/) A)
+- The app: surface water best at 75.2-86 °F, found at 68-91.4 °F; SW best at 72-86 °F. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 
 ### Breaks, color and drop-offs
 
@@ -36,12 +39,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - May-Sep. PAN: Nearly all are caught now. Bay anglers got them on 7 of 1,000 trips in these months and almost none in the others. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-Oct. MS: Inshore from April, once the water is 70°F, until the first strong cold front. One captain likes July best. ([Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C; [Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C)
+- Apr-Oct. AL: In Alabama and nearby states people catch them from April to October, often in bays. ([Strelcheck 2004](https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Feb. ECF: A federal study calls Cape Canaveral an important winter home for them. ([BOEM 2022](https://espis.boem.gov/final%20reports/BOEM_2022-018.pdf) A)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Tip, Oct. AL: Calm water brings tripletail up. ([Capt. Richard Rutland](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
 - Tip, SW: Switch to markers for tripletail. ([Randall Shaw](https://www.youtube.com/watch?v=EmtPHCmeaQU) C)
 - Tip, Sep. MS: Check every channel buoy for tripletail. ([Capt. Kenny Bellais](https://www.ms-sportsman.com/fishing/inshore-fishing/mississippis-gulf-coast/) C)
 - Tip, Dec-Feb. ECF: Canaveral tripletail in winter, on white shrimp. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
+- Tip, May, Oct. BIGBEND: Crystal River tripletail: May and October, by the crab trap floats. ([Capt. Nick Warrington](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
+- Tip, Mar-Aug. BIGBEND: Spring adds tripletail, tarpon and cobia; tarpon peak in summer. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) C)
 - Tip, Dec-Feb. ECF: Bight tripletail Dec-Feb at 68-70 F; hits at 6-12 ft. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 - Tip, Mar-Jun, Oct, Dec. SW: Sarasota tripletail: March to June, October and December. ([Capt. Rick Grassett](https://www.visitsarasota.com/article/monthly-fishing-reports-sarasota-area) C)
 - **Still missing:** NE Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Jan-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
@@ -57,21 +64,29 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Shrimp, crabs and small fish such as pogies and bumpers, in about equal shares. It eats what drifts by. ([Franks 2003](https://core.ac.uk/download/301286439.pdf) A)
 - Small fish such as menhaden and anchovies, plus crabs and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 - PAN: Off Alabama they ate mostly shrimp, small fish and swimming crabs. The bigger the fish, the more fish it ate. ([Strelcheck 2004](https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/) A)
+- Apr-Sep. AL, MS, LA, TX: Mississippi tripletail ate shrimp, crabs and fish in about equal amounts, with fish mattering most. Top items: brown shrimp, blue crab, menhaden (pogies) and Atlantic bumper. ([Franks 2003](https://consensus.app/papers/details/w:2f19df6b-3161-4d68-80f0-5341316fdf4e/) A)
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: They tend to stay put. Of tagged tripletail caught again in the Gulf and Florida, 62% were within 10 miles, so check the same buoys on your next trip. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- AL, MS: Most tripletail caught again had not gone far: 62% within 10 miles and 88% within 50, mostly fish tagged in Florida and Alabama. A buoy line that held them is worth another look. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- Jun-Aug. MS, LA: One tagged at a Biloxi channel marker in June was in Lake Borgne, Louisiana, by August 1, about 55 miles in all. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
 
 ## What to look for
 
 ### Signs to look for
 
+- May-Oct. BIGBEND: The thin stakes that mark the clam beds south of Cedar Key. ([Sport Fishing](https://www.sportfishingmag.com/?p=47632) C)
+- May, Oct. BIGBEND: Best when stone crab trap floats are going in or coming out. Drop a live shrimp or small pinfish under a cork. ([Best](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
 - Oct-Dec. SW: Idle along the crab trap buoys, from a quarter mile to a mile off the beach. Calm days suit small boats. ([Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) B)
 - Anything floating: buoys, channel markers and debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 - A captain picks the buoys with the most growth and bait. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Apr-Oct. PAN: Around Apalachicola Bay: buoys, bridge pilings and crab trap floats. Come in quietly from upwind. ([Sport Fishing](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
 - Jul, Oct. AL: Tide lines with logs, sticks and grass, on calm water. Run with the sun behind you. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-3-9-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
 - May-Oct. MS: Buoys, channel markers and floating debris. In hard current, behind the piling. ([Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C)
+- May-Aug. AL: All 23 tripletail tagged in and around Mobile Bay from May to August, 2007 to 2009, and caught again were still in the bay or nearby Mississippi Sound, up to about 10 weeks later. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- May-Aug. AL: Around Mobile Bay, tagged tripletail were let go or caught at the Dauphin Island bridge, ship channel and waterway markers, Bon Secour, Bayou La Batre channel and Portersville Bay. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- AL, MS, LA, TX: In Alabama: buoys and channel markers in the bays, and floating sargassum offshore. In the colder months they are out in the sargassum. ([Rainer 2026](https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf) B)
 
 ## How to catch it
 
@@ -181,6 +196,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 3-40 / 100; confidence low |
 | Water temp °F (min / best / max) | 68 / 75.2-86 / 91.4; cold kill -; confidence low |
+| Water temp in SW °F | 62 / 72-86 / 91.4 |
 | Weights | sst 0.35, front 0.1, depth 0.2, struct 0.1 |
 | Structure | prefers wellhead, obstruction; reach 0.5 nm |
 | Temperature breaks | weight 0.1, any side |
@@ -210,7 +226,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 5/12 months; SW: peak none; shown 6/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.8, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0, structure 0.8, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 
@@ -252,6 +268,8 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Nov, Dec; shown 1
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Feb 0.5 to 0.4, Mar 0.5 to 0.4, Apr 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Dec 0.3 -> 0.5; BIGBEND Nov 0.1 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#210](https://github.com/samhawkins29/hotspot-fishing-map/pull/210) **(PR open, not live yet)**: Southwest Gulf: shows down to 62 F surface water, best from 72 (offshore_sst_f_by_region.SW), was 68 and 75.2. Why: 68 was a guess. In NOAA dock interviews matched to satellite temperature, boats had one on 1.1% of winter trips at 64-68 F and 1.9% above 70, in both decades; under 64 almost none.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

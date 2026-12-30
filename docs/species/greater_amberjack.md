@@ -11,6 +11,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It holds on rocky reefs, wrecks and floating debris, mostly in 60-240 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/greater-amberjack/) B)
 - Pick the sunken ship. Tagged amberjack off North Carolina chose tall vessels over other reef pieces, and left mostly for nearby wrecks. ([Tharp 2024](https://consensus.app/papers/details/w:dae86b53-4809-4ebe-b22c-10736bed82f0/) A)
+- LA: The season flips with depth: at one Louisiana rig in 720 ft amberjack and almaco peaked in fall and winter, at one in 200 ft in spring and summer. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- AL, MS, LA, TX: Try the oil rigs: of five Gulf fish checked, amberjack leaned on them most. Rigs may hold up to about 45% of the known stock. ([Gallaway 2021](https://consensus.app/papers/details/w:76316b53-8e9d-4604-8a7a-0b572dccfbb8/) A)
 - Tall wrecks, towers and ledges with bait stacked over them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - The app: Sticks close to bottom structure such as sunken ships, steel reefs, concrete rubble and bridge spans and wrecks; spots near mapped structure score higher. ([Boyle 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/12034boyle.pdf) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 
@@ -18,7 +20,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 80-250 ft, found in 30-525 ft; NE best in 100-250 ft, found in 50-500 ft; ECF best in 100-250 ft, found in 50-500 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
 - Tip, May. ECF: May: amberjack on the same 160-200 ft spots as grouper. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
+- Tip, May. SW: May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036) C)
 - Tip, SE: Amberjack: deep wrecks from 150 ft out to 400. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
+- Tip, Nov. BIGBEND: November amberjack: wrecks in 50-70 ft. ([Capt. Nick Warrington](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
 ### Water temperature
@@ -32,19 +36,23 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: On the offshore wrecks. They come up for poppers and other topwater plugs. ([The 2018](https://www.islander.org/2018/01/careful-timing-can-put-you-on-the-trail-of-fish/) C)
+- Nov. BIGBEND: Wrecks in 50-70 ft off Crystal River. ([Fall](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
 - Apr-May. SE, KEYS: Peak spawning near the shelf break off south Florida and the Keys. ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
 - Jun. SE: A captain drifts wrecks in 200 ft or more, around the outside. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Sep-Oct. ECF: A captain finds them around the holes in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
 - Sep-Oct. SW: A captain finds them past 120 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Aug-Sep. PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Jul-Sep. NE: Best July to September: a camera on an 82 ft reef 45 miles off Georgia saw them in 15% of checks then, 1% in January to March. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
+- Sep-Nov. PAN: Fall for numbers. Divers counted over twice as many amberjack on Alabama artificial reefs in fall as in summer, but they averaged only about 18 in. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
+- Mar-May, Sep-Nov. AL: On Alabama's artificial reefs divers counted the most amberjack in fall. On big wrecks they were largest in spring and fall, smallest in summer. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Dec. NE: As water cools, bait moves offshore and holds near bottom; snapper and grouper move onto the party grounds and fish havens 10-30 miles out, with the barges at the Amberjack Hole a named option. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
-- **Still missing:** NE Oct-Jun; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Nov-Aug; BIGBEND all year; PAN Oct-Jul.
+- **Still missing:** NE Oct-Jun; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Feb-Aug, Nov-Dec; BIGBEND Dec-Oct; PAN Dec-Jul.
 
 ### Spawning
 
-- The app: Jan-Jun. On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report). ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
+- The app: Jan-Jun. On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report). Gulf: late February to early May, most in March and April. ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [SEDAR 2014](https://sedarweb.org/documents/sedar-33-stock-assessment-report-gulf-of-mexico-greater-amberjack/) B)
 
 ## What it's looking for
 
@@ -52,23 +60,36 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mostly fish such as scad and sardines, then squid. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - Fish, squid and crabs. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
+- AL, MS, LA, TX: Fish, lights or no lights: amberjack at Louisiana rigs ate mostly fish at both lit and dark platforms. ([Foss 2016](https://consensus.app/papers/details/w:11807bdc-9326-4d77-98c8-c03a9c73c7e3/) B)
+- Jun-Jul. AL, MS, LA, TX: Squid is a safe bait choice past 60 ft in summer: on 84 to 95% of daytime trawls there and 64 to 75% at night, against 44% inside 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
 - Partly. It circles big structure and hunts the bait above it, and pushes bait down to grouper. We had too few catches to test it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - NE: Find the scad, find the amberjack. On a reef camera off Georgia they were 2 to 4 times more likely to show when scad were there. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
 - NE, ECF, SE: Some pass through: tagging shows a spring move from the Carolinas toward southeast Florida, while about half of tagged fish had not moved. ([GCFI](https://proceedings.gcfi.org/proceedings/preliminary-analysis-of-tag-recapture-data-of-greater-amberjack-seriola-dumerili-in-the-southeastern-united-states/) B)
+- PAN: Most stay close to home. Half the amberjack tagged from west Florida to Louisiana were caught again within about 4 nautical miles, though a few went as far as Mexico and Jamaica. ([SEDAR 2014](https://sedarweb.org/documents/sedar-33-stock-assessment-report-gulf-of-mexico-greater-amberjack/) B)
 
 ## What to look for
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: ledges rise as much as 50 ft, with tops 80-100 ft down. Bait holds on the peaks, and fish in general crowd around the tops, a captain says. ([Coleman 2004](https://repository.library.noaa.gov/view/noaa/13168/noaa_13168_DS1.pdf) A; [Florida Sportsman](https://www.floridasportsman.com/editorial/fishing_florida_middle_ground/397090) C)
+- May. BIGBEND: Off Steinhatchee, most of the wrecks and the springs on the bottom hold them. A big topwater popper works there. ([Sea 2012](https://seahag.com/report0512.htm) C)
 - Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 - Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - SE: Marks above the wreck, close to bait. In a strong current they may sit behind it or ahead of it. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - They circle wide: about 100 acres on average on North Carolina reefs. Drift the whole reef before you give up on it. ([Tharp 2025](https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/) A)
 - MS: At least 50 miles south of Biloxi, in 200 ft or more, where the rigs start. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/amberjack-fishing-is-not-for-the-faint-of-heart/) C)
+- PAN: Find height. Robot cameras from Perdido Key to Cape San Blas counted about three times more amberjack on reefs standing over 6.5 ft than on lower ones, though counts varied a lot. (2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- PAN: Off Panama City, survey cameras saw amberjack on about 1 in 3 reef sites, at one depth as often as another. Nearly all were young fish under 30 in. ([NMFS 2004](https://sedarweb.org/documents/s33aw05-greater-amberjack-seriola-dumerili-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2012/) A)
+- AL, MS, LA, TX: Drop past the top 65 ft. On Alabama reefs in 165 and 230 ft, 36 tagged amberjack spent most of their time 100-165 ft down and under 1% in the top 65 ft. ([Jackson 2018](https://coastal.msstate.edu/sites/coastal.msstate.edu/files/files/drymon/20.pdf) A)
+- AL, MS, LA, TX: Check halfway down as well as the bottom: some tagged Alabama amberjack held in midwater, others moved between midwater and the bottom. ([Boyle 2022](https://consensus.app/papers/details/w:43dd425e-7628-464a-8398-e30567fc1516/) A)
+- AL, MS, LA, TX: At one Louisiana rig in 720 ft, amberjack were almost all 130-330 ft down, far above the bottom. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- AL, MS, LA, TX: Pick the tall stuff: from the Alabama line to Cape San Blas, cameras counted about 3 times more amberjack on reefs standing over 6.5 ft than on lower ones. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- AL, MS, LA, TX: Fish tight to the rig: at three Louisiana rigs in the 1990s the crowd ended about 60 ft out on the shelf and about 33 ft out at a deepwater one. ([Stanley 1998](https://platformresearch.msi.ucsb.edu/node/368) A)
+- AL, MS, LA, TX: At one Louisiana rig in 720 ft, nearly 9 in 10 fish were in the top 200 ft. Below about 380 ft there was almost nothing. ([Stanley 1998](https://platformresearch.msi.ucsb.edu/node/368) A)
 - May. ECF: The same 160-200 ft spots that hold grouper off Indian River County. ([TCPalm](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) C)
 
 ## How to catch it
@@ -86,6 +107,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Aug. SW: Drift live baits over reefs and wrecks 30-35 miles offshore. ([Cape 2026](https://www.capecoralbreeze.com/sports/sports-columns/2026/08/28/on-the-water-with-capt-bill-russell-it-was-another-week-of-typical-summer-fishing/) C)
+- BIGBEND: A bigger live bait beats a small one. ([Sea 2009](https://seahag.com/report0909.htm) C)
 - SW: Wrecks from about 90 ft off Fort Myers: a live blue runner or a big tomtate. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
 - Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Sep-Oct. ECF: Big bucktails or live bait in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
@@ -108,10 +131,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - PAN: One large live hardtail. Small baits and jigs on the close reefs mostly bring small ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- PAN: Big reefs in 110 to 135 ft. Divers off Alabama saw amberjack averaging 32 in on ships and other big reefs out there, against 11 in on big reefs in 60 to 85 ft. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
+- PAN: For bigger ones, try artificial reefs. Off the Panhandle amberjack there ran nearly 20% longer than on natural bottom. (robot cameras, 2009-2010). ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report/) A)
+- PAN: Skip small concrete reefs for a big one. On 27 of them 15 to 20 miles off Pensacola, robot cameras saw almost only young amberjack, mostly 10 to 14 in. (2004-2007). ([Dance 2011](https://sedarweb.org/documents/s31rd34-fish-community-and-trophic-structure-at-artificial-reef-sites-in-the-northeastern-gulf-of-mexico/) A)
+- AL: Big wrecks in 110-135 ft off Alabama: amberjack there averaged 32 in, against 11 in on big wrecks in 60-85 ft. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
 
 ### Letting it go
 
 - Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+- AL, MS, LA, TX: About 1 in 5 tagged Alabama amberjack died after release. Shape at release was the best sign of which would live, so handle them fast and gently. ([Jackson 2018](https://coastal.msstate.edu/sites/coastal.msstate.edu/files/files/drymon/20.pdf) A)
 
 ## Checks
 
@@ -250,6 +278,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 84/84 before, 84/84 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5} -> {'sst': 0.05, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5}; depth {'min': 30, 'opt_min': 60, 'opt_max': 240, 'max': 525} -> {'min': 30, 'opt_min': 80, 'opt_max': 250, 'max': 525}; depth_ft_by_region set; seasonal_depth set
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF depth 50 / 100-250 ft (was 40 / 90-250); spawning Jan-Jun. Why: FWC observers put east-Florida headboat catches at 89-108 ft and charter catches at 114-227 ft; MARMAP tagging (Atlantic spawning Jan-Jun). Off Jax the share of bright heat under 80 ft fell from 53% to about 30%.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

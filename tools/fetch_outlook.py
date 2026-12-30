@@ -32,7 +32,10 @@ MAX_CELL_NM = 15            # no model cell inside the zone: the nearest sea cel
 MIN_STEPS = 4               # a day needs this many of its 5 three-hour steps
 FIELDS = ("WIND", "WDIR", "HTSGW", "PERPW")
 # sheltered water the model can't see: bays, Florida Bay and Hawk Channel inside the reef
-WIND_ONLY = {"AMZ630", "GMZ031", "GMZ042", "GMZ043", "GMZ044", "GMZ634", "GMZ636", "GMZ830", "GMZ836"}
+WIND_ONLY = {"AMZ630", "GMZ031", "GMZ042", "GMZ043", "GMZ044", "GMZ634", "GMZ636", "GMZ830", "GMZ836",
+             # Mobile Bay to the Laguna Madre
+             "GMZ630", "GMZ631", "GMZ632", "GMZ529", "GMZ531", "GMZ532", "GMZ533", "GMZ534", "GMZ535", "GMZ536", "GMZ541", "GMZ543", "GMZ430", "GMZ432", "GMZ435", "GMZ436",
+             "GMZ330", "GMZ335", "GMZ231", "GMZ232", "GMZ236", "GMZ237", "GMZ130", "GMZ132", "GMZ135"}
 COMPASS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
 KT, FT = 1.943844, 3.28084
 
@@ -122,7 +125,7 @@ def in_ring(x, y, ring):
 def pick_cell(zone, lats, lons, sea):
     """Index of the sea cell nearest the middle of the zone's own sea cells, else the nearest one close by, else None."""
     import numpy as np
-    rings = [] if zone.get("offshore") else zone.get("rings") or []  # offshore zones run hundreds of miles: their own point, on Florida's side
+    rings = [] if zone.get("offshore") else zone.get("rings") or []  # offshore zones run hundreds of miles: their own point, on our side of it
     idx = np.empty(0, int)
     if rings:
         xs = [p[0] for r in rings for p in r]
@@ -141,7 +144,7 @@ def pick_cell(zone, lats, lons, sea):
 
 def zone_tz(zone):
     """NWS Mobile and the Panhandle west of the Apalachicola River are on Central time."""
-    return ZoneInfo("America/Chicago" if zone["lon"] < -85.1 and zone["lat"] > 28.5 else "America/New_York")
+    return ZoneInfo("America/Chicago" if zone["lon"] < -88 or (zone["lon"] < -85.1 and zone["lat"] > 28.5) else "America/New_York")
 
 
 def main_direction(dirs, speeds):

@@ -14,7 +14,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft; PAN best in 40-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 - Tip, Dec. ECF: December snapper: the 80 and 90 ft reefs. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) A)
 - Tip, Jan. ECF: January snapper: reefs in 85-90 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=187355) A)
 - Tip, Apr. ECF: April lanes and mangroves: artificial reefs in 45-75 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=214958) B)
@@ -23,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- BIGBEND: Warm water: anglers had them on 1% of Gulf trips above 78°F and almost none below 72. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Survey traps off east Florida caught almost none below 68°F on the bottom. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
@@ -49,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Crabs and shrimp off the bottom. (Brulé 2023 B; Our 2016 A)
 - Mostly crabs, shrimp and small fish (Yucatan study). (Brulé 2023 B)
+- Oct-Nov. AL, MS, LA, TX: Shrimp in fall: white shrimp on 75% of trawls inside 60 ft, 39% in 60-120 ft and few deeper. Brown shrimp on 82 to 94% everywhere past 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -60,6 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- PAN: Try 85 to 130 ft. From Panama City to the Big Bend, survey cameras saw lane snapper more often from about 85 ft out, and none past 135 ft on 40 deeper sites. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-06-lane-snapper-lutjanus-synagris-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
 - Apr-May, Dec-Jan. ECF: The 80 and 90 ft reefs. In April, artificial reefs in 45-75 ft too. ([Coastal 2025](https://coastalanglermag.com/?p=244732) C; [Coastal 2021](https://coastalanglermag.com/?p=187355) C; [Coastal 2022](https://coastalanglermag.com/?p=214958) C; [Coastal 2022](https://coastalanglermag.com/?p=215526) C)
 - SE: Try the sand beside the reef as well as the reef. Lanes fed there more than mangrove snapper did. ([Barbieri 2003](https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report) A)
 
@@ -170,6 +173,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 20-130 / 400; confidence low |
 | Depth in KEYS | 0 / 60-130 / 400 |
+| Depth in PAN | 0 / 40-130 / 400 |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, depth 0.5, struct 0.35 |
 | Structure | prefers hardbottom_polygon, ledge, rock, reef_modules, coral_reef, patch_reef, survey_hardbottom_station; reach 1 nm; relief none |
@@ -236,7 +240,9 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 8/12 months; SE: peak n
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: May 0.5 to 0.4, Jun 0.5 to 0.4, Jul 0.5 to 0.4, Aug 0.5 to 0.4, Sep 0.5 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle February 0.35 -> 0.4 (slow month). Why: angler interviews, 9 days.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle depth band changed. Lane snapper: start at about 40 ft; closer in than that is thin. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 - 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF Jan 0.5 -> 0.6, Feb 0.5 -> 0.7, Mar 0.5 -> 0.7, Apr 0.5 -> 0.6, May 0.4 -> 0.45, Sep 0.4 -> 0.55, Oct 0.5 -> 0.6, Nov 0.5 -> 0.7, Dec 0.5 -> 0.6. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives

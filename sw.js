@@ -100,6 +100,7 @@ const SHELL_FILES = [
   'js/conditions.js',
   'js/closed-seasons.js',
   'js/closed-areas.js',
+  'js/no-anchor.js',
   'js/fishrules.js',
   'js/staterules.js',
   'js/views.js',
@@ -140,7 +141,7 @@ const SHELL_FILES = [
   'css/guides.css',
   'js/boathelp.js', 'css/boathelp.css',
   'css/rig-art.css',
-  'js/watermask.js',
+  'js/watermask.js', 'js/west.js', 'js/baybottom.js',
   'js/offline.js',
   'js/install.js',
   'css/offline.css',
@@ -187,6 +188,7 @@ const CORE_DATA = [
   'data/reef-fill.json',
   'data/food-web.json',
   'data/fish-guide.json',
+  'data/shared-howto.json',
   'data/source-grades.json',
   'data/inshore/index.json',
   'data/ramps.json', 'data/launches.json',
@@ -342,7 +344,7 @@ async function savedFirst(req, cacheName, event) {
 // Closed areas and size, bag and season rules never take the short way.
 const ALWAYS_ASK = /\/data\/(fish-rules|state-rules|closed-seasons|closed-areas|regulations|files|chart\/index)\.json$/;
 // Relief pictures and depth tiles have a fingerprint in the name: a saved one is always right.
-const NAMED = /\/data\/(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
+const NAMED = /\/data\/(west\/)?(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
 const LIST = new URL('data/files.json', self.location.href).href;
 const SITE = new URL('./', self.location.href).href;
 const MARK = 'X-Fingerprint';

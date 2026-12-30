@@ -66,7 +66,7 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
     values count with no image at all (offline, first run), and the score can't pass 74 ([below](#how-high-a-score-can-go)).
   - Front: temperature break strength, warm/cold side; `front.floor` keeps a measured "no front" above a cloud gap.
   - Chlorophyll: preferred mg/m³ band plus color-edge bonus; coastal mask where satellite chl is unreliable.
-  - Temperature: `offshore_sst_f_by_region` replaces the fish's own band in one area (yellowfin, Panhandle). The inshore map has its own field, `sst_f_by_region`.
+  - Temperature: `offshore_sst_f_by_region` replaces the fish's own band in one area (yellowfin, Panhandle; tripletail, Southwest). The inshore map has its own field, `sst_f_by_region`.
   - Rigs: `rig_bonus` lifts a fish up to 10% beside a deep platform (`oil_platform` in the structure file), only in the areas it names. Counts inside the 30% cap on extras.
   - Areas: `more_boxes` adds water to an area beyond its main `bbox` (the deep rigs west of Pensacola count as Panhandle). [Why](../tools/panhandle_2026_12/README.md)
   - Depth: core band `opt_min`–`opt_max`, `depth_ft_by_region`, `seasonal_depth` (with region limits).
@@ -239,7 +239,7 @@ shifted by season, region season and nearest satellite SST (a cold snap switches
 
 Regional inshore keys (`data/inshore-rules.json`, added 2026-12-19 for NE Florida): `season_by_region` (inshore-only season,
 e.g. flounder mostly offshore in Jan-Feb while the offshore layer still shows them), `sst_f_by_region` (inshore comfort band in °F),
-`why_by_region` (card text per habitat; Northeast and, since Dec 29, Panhandle from named captains), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
+`why_by_region` (card text per habitat; Northeast and, since Dec 29, Panhandle, Southwest and Big Bend, from named captains), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
 `floor` far up the river) and `replace_why` (drop the statewide wording that month). `restricted_areas` (GeoJSON, e.g. Naval Station
 Mayport, 33 CFR 334.500/505, and Coast Guard Station Destin, 334.746) are never scored. Tile patches that fix chart coding (Mayport, Fernandina, Destin and Panama City jetties coded as piers)
 live in `tools/inshore_patches/` and are applied on a full rebuild too. Check NE output with `node dev/jax-inshore.mjs --month 12 --sst 58`.

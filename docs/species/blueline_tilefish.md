@@ -55,6 +55,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rough bottom with ledges, boulders or rubble. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
 - SE: Mud in 400-600 ft. They stay within about 10 ft of the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- PAN: In Gulf camera surveys from 2020 to 2024, blueline and goldface tilefish, counted together, showed up only in deep water, most at 395 to 525 ft. ([Overly 2026](https://sedarweb.org/documents/sefsc01-wp-07-indices-of-abundance-for-the-gulf-tilefish-complex-caulolatilus-chrysops-caulolatilus-microps-from-the-gulf-fishery-independent-survey-of-habitat-and-ecosystem-resources/) A)
 
 ## How to catch it
 

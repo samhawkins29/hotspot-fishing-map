@@ -2,6 +2,7 @@
   "about": "What to do when the bite is slow, by fish (slow) and by kind of fishing (general); the hours a fish bites best as clock times for the day planner (hours: HH:MM, sunrise, sunset, or sunset-120 for minutes; day = it feeds by day, no sharper time known); and the order of the day (day). moveMin = minutes on a spot with no bite before the source moves. Every line has a graded source. No source, no line. Used by js/dayplan.js, js/fishguide.js and tools/fish_card.py. Never a size, bag or season limit here.",
   "slow": {
     "vermilion_snapper": [
+      {"regions": ["SW"], "text": "Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait.", "src": ["gap2_hub_may"]},
       {"moveMin": 15, "text": "If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding.", "src": ["fsf_beeliner"]},
       {"regions": ["SE"], "text": "They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave.", "src": ["fsftv_snapper"]},
       {"regions": ["PAN"], "text": "Bite died on a big patch of natural bottom? Move 50 to 100 yards before you leave it.", "src": ["pan_gdo_jul17"]},
@@ -24,6 +25,7 @@
       {"regions": ["NE"], "text": "Move once you have caught the biggest ones on a spot. If they won't hit a jig, drop it back a foot or two.", "src": ["fs_seabass"]}
     ],
     "yellowtail_snapper": [
+      {"regions": ["SW"], "text": "Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait.", "src": ["gap2_hub_may"]},
       {"regions": ["KEYS"], "text": "Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum.", "src": ["fs_yellowtail"]},
       {"regions": ["KEYS"], "moveMin": 45, "text": "Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef.", "src": ["tip:mike_genoun_yt_sem_patch_reefs_move_after_45", "fsftv_yellowtail"]},
       {"regions": ["SE"], "text": "Give the chum 10 to 15 minutes to bring them up. If there is no current, fish for something else.", "src": ["atl_fs_bocatail"]}
@@ -87,6 +89,7 @@
       {"regions": ["PAN"], "text": "They see the line. Go to 20 lb fluorocarbon and a 1/0 hook.", "src": ["pan_fs_mangrove"]}
     ],
     "sheepshead": [
+      {"regions": ["BIGBEND"], "text": "Offshore, change the depth your bait hangs at until you find them.", "src": ["gap2_gofc"]},
       {"text": "Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth.", "src": ["fifr_sheepshead"]}
     ],
     "tripletail": [
@@ -106,6 +109,7 @@
       {"regions": ["TX"], "text": "No fish on this reef? Hop to the next shell with mullet on it.", "src": ["gulf_tsf_five"]}
     ],
     "florida_pompano": [
+      {"regions": ["SW"], "text": "Keep moving. One spot can be quiet for hours, then a school comes through.", "src": ["gap2_hub_may"]},
       {"regions": ["NE"], "text": "Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out.", "src": ["josfc_surf"]},
       {"regions": ["PAN"], "moveMin": 30, "text": "Still water: move after 20 to 30 minutes. Current through a cut: stay an hour.", "src": ["pan_gdo_aug7"]}
     ],
@@ -127,6 +131,7 @@
       {"regions": ["ECF"], "text": "No birds on the radar? Move on. No birds, no tuna, a Canaveral captain says.", "src": ["ecse_jeffrey_yft"]}
     ],
     "gray_triggerfish": [
+      {"regions": ["SW"], "text": "Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait.", "src": ["gap2_hub_may"]},
       {"regions": ["PAN"], "text": "Only small ones? Move to the next pyramid or reef ball.", "src": ["pan_gdo_nov13"]},
       {"regions": ["PAN"], "text": "No bites felt in the first six seconds? Your hook is probably bare. Check it.", "src": ["pan_gdo_trigger"]},
       {"regions": ["ECF"], "text": "Mahi haven't shown up yet in April? Drop to the bottom in 85-90 ft for triggerfish until they do.", "src": ["ecse_wildey_2021_04"]}
@@ -150,6 +155,12 @@
     ],
     "yellowedge_grouper": [
       {"regions": ["AL"], "text": "No bite in about 45 seconds on a deep drop? One captain picks up and moves.", "src": ["gulf_gdo_dec11"]}
+    ],
+    "permit": [
+      {"regions": ["SW"], "text": "No bites? Pinch on a small split shot, then another, until they eat. If they refuse a crab, try shrimp. Have two more wrecks to run to.", "src": ["gap2_argiro"]}
+    ],
+    "scamp": [
+      {"regions": ["SW"], "text": "Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait.", "src": ["gap2_hub_may"]}
     ]
   },
   "general": {
@@ -267,6 +278,9 @@
     "fsftv_tile": {"label": "Florida Sport Fishing TV", "url": "https://www.youtube.com/watch?v=__COXZkLwuU", "grade": "C"},
     "fsftv_wahoo": {"label": "Florida Sport Fishing TV", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
     "fsftv_yellowtail": {"label": "Florida Sport Fishing TV", "url": "https://www.youtube.com/watch?v=VH1PdUc-qgk", "grade": "C"},
+    "gap2_argiro": {"label": "Florida", "url": "https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html", "grade": "C"},
+    "gap2_gofc": {"label": "Gainesville", "url": "https://gofc.us/targeted-species/sheepshead/", "grade": "C"},
+    "gap2_hub_may": {"label": "Hubbard's 2026", "url": "https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/", "grade": "C"},
     "gulf_gdo_aug7": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/", "grade": "C"},
     "gulf_gdo_dec11": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/", "grade": "C"},
     "gulf_gdo_dec4": {"label": "Great Days Outdoors", "url": "https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/", "grade": "C"},

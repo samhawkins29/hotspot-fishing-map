@@ -26,7 +26,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Jul-Dec. PAN: Jetties. At East Pass in Destin they were common from July to December 1970. At the St. Andrew jetties they were common May to December, with big ones to about 10 in. ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- **Still missing:** NE all year; ECF all year; SW all year; BIGBEND all year; PAN Jan-Jun.
 
 ### Spawning
 

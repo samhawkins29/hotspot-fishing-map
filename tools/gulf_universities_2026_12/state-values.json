@@ -1,0 +1,8232 @@
+{
+ "about": "Months and depths per fish for AL, MS, LA and TX, for the step that turns scoring on there. NOT used by the app yet. basis own = that state's own dock interviews; panhandle = the Panhandle months held up there; none = leave a gap. Texas has no months: NOAA does not interview there. See README.md.",
+ "regions": {
+  "AL": "87.52W to 88.4W",
+  "MS": "88.4W to 89.6W north of 29.9N",
+  "LA": "88.4W to 93.84W south of 29.9N, plus its bays",
+  "TX": "west of 93.84W"
+ },
+ "depth_order": [
+  "min",
+  "opt_min",
+  "opt_max",
+  "max"
+ ],
+ "months": {
+  "african_pompano": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.19,
+    "parties": 22,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.19,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.39,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "almaco_jack": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 7.77,
+    "parties": 370,
+    "months": [
+     0.6,
+     0.45,
+     0.45,
+     0.4,
+     0.45,
+     0.5,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 259,
+     "own": [
+      0.551,
+      0.504,
+      0.593
+     ],
+     "panhandle": [
+      0.567,
+      0.524,
+      0.603
+     ],
+     "gain": [
+      -0.016,
+      -0.053,
+      0.018
+     ]
+    }
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.14,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 12.24,
+    "parties": 91,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 42,
+     "own": [
+      0.571,
+      0.436,
+      0.69
+     ],
+     "panhandle": [
+      0.465,
+      0.354,
+      0.58
+     ],
+     "gain": [
+      0.106,
+      -0.111,
+      0.302
+     ]
+    }
+   }
+  },
+  "atlantic_croaker": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 28.59,
+    "parties": 6031,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 3284,
+     "own": [
+      0.519,
+      0.492,
+      0.549
+     ],
+     "panhandle": [
+      0.526,
+      0.5,
+      0.55
+     ],
+     "gain": [
+      -0.008,
+      -0.026,
+      0.01
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 24.21,
+    "parties": 4831,
+    "months": [
+     0.4,
+     0.4,
+     0.6,
+     0.8,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     1.0,
+     1.0,
+     0.8,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 2127,
+     "own": [
+      0.595,
+      0.568,
+      0.625
+     ],
+     "panhandle": [
+      0.593,
+      0.565,
+      0.624
+     ],
+     "gain": [
+      0.002,
+      -0.013,
+      0.016
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 18.37,
+    "parties": 5300,
+    "months": [
+     0.08,
+     0.09,
+     0.28,
+     0.48,
+     0.78,
+     0.93,
+     0.97,
+     0.99,
+     1.0,
+     0.59,
+     0.34,
+     0.18
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 2596,
+     "own": [
+      0.708,
+      0.672,
+      0.739
+     ],
+     "panhandle": [
+      0.671,
+      0.624,
+      0.717
+     ],
+     "gain": [
+      0.037,
+      0.017,
+      0.058
+     ]
+    }
+   }
+  },
+  "atlantic_sharpnose_shark": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 2.05,
+    "parties": 149,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 66,
+     "own": [
+      0.561,
+      0.476,
+      0.668
+     ],
+     "panhandle": [
+      0.532,
+      0.451,
+      0.622
+     ],
+     "gain": [
+      0.028,
+      -0.014,
+      0.075
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 10.82,
+    "parties": 425,
+    "months": [
+     0.0,
+     0.07,
+     0.6,
+     1.0,
+     1.0,
+     0.76,
+     0.44,
+     0.41,
+     0.52,
+     0.51,
+     0.36,
+     0.0
+    ],
+    "basis": "own",
+    "why": "own months fit later years; Panhandle ones are no better than luck",
+    "test": {
+     "later_catches": 130,
+     "own": [
+      0.667,
+      0.576,
+      0.736
+     ],
+     "panhandle": [
+      0.588,
+      0.489,
+      0.651
+     ],
+     "gain": [
+      0.08,
+      -0.011,
+      0.19
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.39,
+    "parties": 40,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "atlantic_spadefish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 3.39,
+    "parties": 1072,
+    "months": [
+     0.1,
+     0.1,
+     0.2,
+     0.5,
+     0.9,
+     1.0,
+     1.0,
+     1.0,
+     0.8,
+     0.5,
+     0.2,
+     0.1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 501,
+     "own": [
+      0.604,
+      0.528,
+      0.658
+     ],
+     "panhandle": [
+      0.62,
+      0.569,
+      0.672
+     ],
+     "gain": [
+      -0.016,
+      -0.089,
+      0.034
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 1.43,
+    "parties": 123,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 36,
+     "own": [
+      0.55,
+      0.442,
+      0.668
+     ],
+     "panhandle": [
+      0.481,
+      0.4,
+      0.579
+     ],
+     "gain": [
+      0.07,
+      -0.029,
+      0.167
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 3.14,
+    "parties": 107,
+    "months": [
+     0.1,
+     0.1,
+     0.2,
+     0.5,
+     0.9,
+     1.0,
+     1.0,
+     1.0,
+     0.8,
+     0.5,
+     0.2,
+     0.1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 40,
+     "own": [
+      0.651,
+      0.514,
+      0.775
+     ],
+     "panhandle": [
+      0.596,
+      0.516,
+      0.695
+     ],
+     "gain": [
+      0.055,
+      -0.131,
+      0.212
+     ]
+    }
+   }
+  },
+  "banded_rudderfish": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.49,
+    "parties": 49,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 21,
+     "own": [
+      0.523,
+      0.377,
+      0.645
+     ],
+     "panhandle": [
+      0.518,
+      0.43,
+      0.591
+     ],
+     "gain": [
+      0.005,
+      -0.193,
+      0.199
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "bank_sea_bass": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.26,
+    "parties": 64,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "bar_jack": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.1,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "bigeye_tuna": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.07,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.34,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "black_drum": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 15.15,
+    "parties": 968,
+    "months": [
+     0.95,
+     0.67,
+     0.93,
+     0.71,
+     0.82,
+     0.64,
+     0.57,
+     0.54,
+     0.87,
+     0.88,
+     1.0,
+     0.8
+    ],
+    "basis": "own",
+    "why": "own months fit later years; Panhandle ones are no better than luck",
+    "test": {
+     "later_catches": 334,
+     "own": [
+      0.557,
+      0.52,
+      0.596
+     ],
+     "panhandle": [
+      0.522,
+      0.492,
+      0.552
+     ],
+     "gain": [
+      0.035,
+      -0.002,
+      0.07
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 26.28,
+    "parties": 1394,
+    "months": [
+     0.8,
+     0.8,
+     0.8,
+     0.6,
+     0.6,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.8
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 757,
+     "own": [
+      0.565,
+      0.533,
+      0.591
+     ],
+     "panhandle": [
+      0.558,
+      0.534,
+      0.584
+     ],
+     "gain": [
+      0.007,
+      -0.03,
+      0.043
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 29.79,
+    "parties": 6646,
+    "months": [
+     0.71,
+     0.69,
+     0.74,
+     0.65,
+     0.67,
+     0.67,
+     0.65,
+     0.67,
+     0.88,
+     1.0,
+     1.0,
+     0.78
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 2935,
+     "own": [
+      0.559,
+      0.537,
+      0.582
+     ],
+     "panhandle": [
+      0.488,
+      0.471,
+      0.503
+     ],
+     "gain": [
+      0.071,
+      0.044,
+      0.1
+     ]
+    }
+   }
+  },
+  "black_grouper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.1,
+    "parties": 6,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 2,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "black_sea_bass": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.11,
+    "parties": 11,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "blackfin_tuna": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.78,
+    "parties": 166,
+    "months": [
+     0.4,
+     0.4,
+     0.45,
+     0.45,
+     0.5,
+     0.5,
+     0.5,
+     0.6,
+     0.6,
+     0.7,
+     0.65,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 116,
+     "own": [
+      0.535,
+      0.464,
+      0.593
+     ],
+     "panhandle": [
+      0.613,
+      0.555,
+      0.68
+     ],
+     "gain": [
+      -0.078,
+      -0.178,
+      0.002
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 1.0,
+    "parties": 11,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 32.65,
+    "parties": 279,
+    "months": [
+     1.0,
+     1.0,
+     0.82,
+     0.55,
+     0.27,
+     0.27,
+     0.34,
+     0.43,
+     0.54,
+     0.59,
+     0.45,
+     0.93
+    ],
+    "basis": "own",
+    "why": "own months fit later years; Panhandle ones are no better than luck",
+    "test": {
+     "later_catches": 99,
+     "own": [
+      0.624,
+      0.526,
+      0.707
+     ],
+     "panhandle": [
+      0.436,
+      0.346,
+      0.549
+     ],
+     "gain": [
+      0.189,
+      -0.017,
+      0.338
+     ]
+    }
+   }
+  },
+  "blacktip_shark": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 3.21,
+    "parties": 342,
+    "months": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.1,
+     0.1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 158,
+     "own": [
+      0.616,
+      0.568,
+      0.661
+     ],
+     "panhandle": [
+      0.605,
+      0.577,
+      0.637
+     ],
+     "gain": [
+      0.01,
+      -0.028,
+      0.05
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 25.25,
+    "parties": 484,
+    "months": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.1,
+     0.1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 260,
+     "own": [
+      0.608,
+      0.562,
+      0.651
+     ],
+     "panhandle": [
+      0.604,
+      0.575,
+      0.636
+     ],
+     "gain": [
+      0.004,
+      -0.033,
+      0.041
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 9.02,
+    "parties": 236,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 78,
+     "own": [
+      0.554,
+      0.44,
+      0.646
+     ],
+     "panhandle": [
+      0.553,
+      0.497,
+      0.607
+     ],
+     "gain": [
+      0.002,
+      -0.089,
+      0.068
+     ]
+    }
+   }
+  },
+  "blue_marlin": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.07,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.78,
+    "parties": 4,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "blue_runner": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 7.36,
+    "parties": 1717,
+    "months": [
+     0.0,
+     0.0,
+     0.02,
+     0.18,
+     0.73,
+     1.0,
+     0.65,
+     0.94,
+     0.93,
+     0.63,
+     0.29,
+     0.09
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 907,
+     "own": [
+      0.717,
+      0.675,
+      0.757
+     ],
+     "panhandle": [
+      0.693,
+      0.65,
+      0.738
+     ],
+     "gain": [
+      0.023,
+      0.002,
+      0.047
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 5.25,
+    "parties": 200,
+    "months": [
+     0.1,
+     0.1,
+     0.3,
+     0.6,
+     0.9,
+     1.0,
+     1.0,
+     1.0,
+     0.9,
+     0.7,
+     0.3,
+     0.1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 77,
+     "own": [
+      0.544,
+      0.485,
+      0.618
+     ],
+     "panhandle": [
+      0.574,
+      0.515,
+      0.64
+     ],
+     "gain": [
+      -0.03,
+      -0.082,
+      0.025
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 8.24,
+    "parties": 189,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 42,
+     "own": [
+      0.55,
+      0.431,
+      0.684
+     ],
+     "panhandle": [
+      0.572,
+      0.488,
+      0.661
+     ],
+     "gain": [
+      -0.023,
+      -0.12,
+      0.068
+     ]
+    }
+   }
+  },
+  "bluefish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 12.27,
+    "parties": 1750,
+    "months": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 515,
+     "own": [
+      0.663,
+      0.615,
+      0.71
+     ],
+     "panhandle": [
+      0.643,
+      0.603,
+      0.681
+     ],
+     "gain": [
+      0.02,
+      -0.019,
+      0.053
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 2.87,
+    "parties": 196,
+    "months": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 75,
+     "own": [
+      0.6,
+      0.547,
+      0.66
+     ],
+     "panhandle": [
+      0.602,
+      0.562,
+      0.64
+     ],
+     "gain": [
+      -0.002,
+      -0.052,
+      0.054
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 5.49,
+    "parties": 149,
+    "months": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 47,
+     "own": [
+      0.594,
+      0.516,
+      0.659
+     ],
+     "panhandle": [
+      0.604,
+      0.547,
+      0.657
+     ],
+     "gain": [
+      -0.01,
+      -0.086,
+      0.061
+     ]
+    }
+   }
+  },
+  "blueline_tilefish": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.1,
+    "parties": 7,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "bonnethead": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.3,
+    "parties": 32,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.98,
+    "parties": 64,
+    "months": [
+     0.1,
+     0.1,
+     0.3,
+     0.6,
+     0.9,
+     1.0,
+     1.0,
+     1.0,
+     0.9,
+     0.7,
+     0.3,
+     0.1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 16,
+     "own": [
+      0.614,
+      0.445,
+      0.757
+     ],
+     "panhandle": [
+      0.714,
+      0.595,
+      0.799
+     ],
+     "gain": [
+      -0.099,
+      -0.227,
+      0.028
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "bull_shark": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.65,
+    "parties": 110,
+    "months": [
+     0.05,
+     0.05,
+     0.05,
+     0.05,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.05,
+     0.05
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 44,
+     "own": [
+      0.569,
+      0.512,
+      0.638
+     ],
+     "panhandle": [
+      0.538,
+      0.51,
+      0.565
+     ],
+     "gain": [
+      0.031,
+      -0.025,
+      0.097
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 1.31,
+    "parties": 41,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.39,
+    "parties": 55,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "cobia": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 3.53,
+    "parties": 506,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 225,
+     "own": [
+      0.529,
+      0.488,
+      0.572
+     ],
+     "panhandle": [
+      0.53,
+      0.486,
+      0.574
+     ],
+     "gain": [
+      -0.0,
+      -0.03,
+      0.03
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 9.72,
+    "parties": 256,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 116,
+     "own": [
+      0.55,
+      0.464,
+      0.632
+     ],
+     "panhandle": [
+      0.526,
+      0.476,
+      0.58
+     ],
+     "gain": [
+      0.024,
+      -0.089,
+      0.118
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 20.0,
+    "parties": 310,
+    "months": [
+     0.1,
+     0.1,
+     0.4,
+     0.7,
+     0.8,
+     0.7,
+     0.6,
+     0.65,
+     0.65,
+     0.6,
+     0.4,
+     0.1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 106,
+     "own": [
+      0.653,
+      0.561,
+      0.713
+     ],
+     "panhandle": [
+      0.677,
+      0.599,
+      0.733
+     ],
+     "gain": [
+      -0.024,
+      -0.08,
+      0.031
+     ]
+    }
+   }
+  },
+  "common_snook": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.06,
+    "parties": 2,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "crevalle_jack": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 3.98,
+    "parties": 695,
+    "months": [
+     0.06,
+     0.0,
+     0.05,
+     0.06,
+     0.15,
+     0.58,
+     0.55,
+     0.81,
+     1.0,
+     0.64,
+     0.19,
+     0.09
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 224,
+     "own": [
+      0.775,
+      0.721,
+      0.821
+     ],
+     "panhandle": [
+      0.641,
+      0.604,
+      0.68
+     ],
+     "gain": [
+      0.134,
+      0.095,
+      0.174
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 53.77,
+    "parties": 726,
+    "months": [
+     0.0,
+     0.0,
+     0.03,
+     0.24,
+     0.4,
+     0.83,
+     1.0,
+     1.0,
+     0.92,
+     0.74,
+     0.18,
+     0.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 395,
+     "own": [
+      0.692,
+      0.633,
+      0.746
+     ],
+     "panhandle": [
+      0.59,
+      0.564,
+      0.629
+     ],
+     "gain": [
+      0.102,
+      0.048,
+      0.146
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 8.84,
+    "parties": 288,
+    "months": [
+     0.3,
+     0.3,
+     0.3,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.3,
+     0.3
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 81,
+     "own": [
+      0.666,
+      0.601,
+      0.738
+     ],
+     "panhandle": [
+      0.622,
+      0.577,
+      0.68
+     ],
+     "gain": [
+      0.044,
+      -0.006,
+      0.091
+     ]
+    }
+   }
+  },
+  "cubera_snapper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.07,
+    "parties": 6,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.02,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "dolphinfish": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 2.53,
+    "parties": 275,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 155,
+     "own": [
+      0.497,
+      0.442,
+      0.554
+     ],
+     "panhandle": [
+      0.519,
+      0.478,
+      0.554
+     ],
+     "gain": [
+      -0.022,
+      -0.062,
+      0.022
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 1.29,
+    "parties": 16,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 7.48,
+    "parties": 93,
+    "months": [
+     0.05,
+     0.05,
+     0.05,
+     0.4,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.4,
+     0.05,
+     0.05
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 34,
+     "own": [
+      0.667,
+      0.533,
+      0.749
+     ],
+     "panhandle": [
+      0.609,
+      0.533,
+      0.681
+     ],
+     "gain": [
+      0.059,
+      -0.057,
+      0.126
+     ]
+    }
+   }
+  },
+  "florida_pompano": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 5.0,
+    "parties": 731,
+    "months": [
+     0.4,
+     0.5,
+     1,
+     1,
+     1,
+     0.5,
+     0.5,
+     0.5,
+     0.9,
+     0.9,
+     0.9,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 416,
+     "own": [
+      0.544,
+      0.497,
+      0.584
+     ],
+     "panhandle": [
+      0.573,
+      0.529,
+      0.609
+     ],
+     "gain": [
+      -0.029,
+      -0.066,
+      0.004
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.75,
+    "parties": 66,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 31,
+     "own": [
+      0.596,
+      0.491,
+      0.699
+     ],
+     "panhandle": [
+      0.59,
+      0.483,
+      0.685
+     ],
+     "gain": [
+      0.007,
+      -0.115,
+      0.122
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 1.7,
+    "parties": 53,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "gafftopsail_catfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 10.61,
+    "parties": 1416,
+    "months": [
+     0.3,
+     0.3,
+     0.3,
+     0.6,
+     0.9,
+     1,
+     1,
+     1,
+     0.9,
+     0.7,
+     0.6,
+     0.3
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 891,
+     "own": [
+      0.623,
+      0.588,
+      0.649
+     ],
+     "panhandle": [
+      0.603,
+      0.562,
+      0.636
+     ],
+     "gain": [
+      0.02,
+      -0.005,
+      0.048
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 12.12,
+    "parties": 1318,
+    "months": [
+     0.3,
+     0.3,
+     0.3,
+     0.6,
+     0.9,
+     1,
+     1,
+     1,
+     0.9,
+     0.7,
+     0.6,
+     0.3
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 687,
+     "own": [
+      0.664,
+      0.627,
+      0.703
+     ],
+     "panhandle": [
+      0.639,
+      0.6,
+      0.677
+     ],
+     "gain": [
+      0.025,
+      -0.002,
+      0.056
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 15.99,
+    "parties": 2523,
+    "months": [
+     0.3,
+     0.3,
+     0.3,
+     0.6,
+     0.9,
+     1,
+     1,
+     1,
+     0.9,
+     0.7,
+     0.6,
+     0.3
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 1173,
+     "own": [
+      0.729,
+      0.675,
+      0.784
+     ],
+     "panhandle": [
+      0.721,
+      0.668,
+      0.773
+     ],
+     "gain": [
+      0.008,
+      -0.016,
+      0.029
+     ]
+    }
+   }
+  },
+  "gag": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.36,
+    "parties": 824,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.57,
+    "parties": 55,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 6.12,
+    "parties": 149,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "golden_tilefish": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.29,
+    "parties": 21,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.14,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "goliath_grouper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 4,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "gray_snapper": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 29.39,
+    "parties": 2130,
+    "months": [
+     0.2,
+     0.4,
+     0.4,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.45,
+     0.4
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 802,
+     "own": [
+      0.537,
+      0.495,
+      0.576
+     ],
+     "panhandle": [
+      0.538,
+      0.52,
+      0.561
+     ],
+     "gain": [
+      -0.001,
+      -0.043,
+      0.036
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 7.75,
+    "parties": 440,
+    "months": [
+     0.2,
+     0.4,
+     0.4,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.45,
+     0.4
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 242,
+     "own": [
+      0.64,
+      0.594,
+      0.683
+     ],
+     "panhandle": [
+      0.604,
+      0.575,
+      0.641
+     ],
+     "gain": [
+      0.035,
+      -0.0,
+      0.068
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 26.27,
+    "parties": 668,
+    "months": [
+     0.2,
+     0.4,
+     0.4,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.45,
+     0.4
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 222,
+     "own": [
+      0.637,
+      0.573,
+      0.708
+     ],
+     "panhandle": [
+      0.635,
+      0.592,
+      0.702
+     ],
+     "gain": [
+      0.001,
+      -0.034,
+      0.034
+     ]
+    }
+   }
+  },
+  "gray_triggerfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 54.05,
+    "parties": 3639,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 5.26,
+    "parties": 76,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 9.41,
+    "parties": 225,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "graysby": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.52,
+    "parties": 21,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "great_barracuda": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.65,
+    "parties": 122,
+    "months": [
+     0.49,
+     0.52,
+     0.15,
+     0.11,
+     0.42,
+     0.38,
+     0.43,
+     0.95,
+     0.97,
+     1.0,
+     0.51,
+     0.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 89,
+     "own": [
+      0.673,
+      0.608,
+      0.728
+     ],
+     "panhandle": [
+      0.488,
+      0.426,
+      0.54
+     ],
+     "gain": [
+      0.185,
+      0.107,
+      0.263
+     ]
+    }
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.29,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 2.35,
+    "parties": 48,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "great_hammerhead": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.11,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.34,
+    "parties": 4,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "greater_amberjack": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 17.29,
+    "parties": 1410,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 2.58,
+    "parties": 28,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 38.1,
+    "parties": 315,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "gulf_flounder": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 4.39,
+    "parties": 506,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.09,
+    "parties": 11,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "gulf_kingfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 5.46,
+    "parties": 968,
+    "months": [
+     0.95,
+     0.95,
+     0.6,
+     0.45,
+     0.45,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     1,
+     1
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 643,
+     "own": [
+      0.648,
+      0.596,
+      0.698
+     ],
+     "panhandle": [
+      0.693,
+      0.64,
+      0.746
+     ],
+     "gain": [
+      -0.046,
+      -0.085,
+      -0.004
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.75,
+    "parties": 50,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.71,
+    "parties": 95,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 19,
+     "own": [
+      0.485,
+      0.342,
+      0.712
+     ],
+     "panhandle": [
+      0.483,
+      0.35,
+      0.701
+     ],
+     "gain": [
+      0.002,
+      -0.108,
+      0.141
+     ]
+    }
+   }
+  },
+  "hardhead_catfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 23.48,
+    "parties": 5342,
+    "months": [
+     0.3,
+     0.3,
+     0.5,
+     0.8,
+     1,
+     1,
+     1,
+     1,
+     0.8,
+     0.6,
+     0.5,
+     0.3
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 2785,
+     "own": [
+      0.639,
+      0.61,
+      0.666
+     ],
+     "panhandle": [
+      0.626,
+      0.594,
+      0.654
+     ],
+     "gain": [
+      0.013,
+      -0.005,
+      0.031
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 35.91,
+    "parties": 5832,
+    "months": [
+     0.15,
+     0.2,
+     0.52,
+     0.68,
+     0.88,
+     0.89,
+     0.9,
+     1.0,
+     1.0,
+     0.79,
+     0.35,
+     0.14
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 2698,
+     "own": [
+      0.674,
+      0.639,
+      0.709
+     ],
+     "panhandle": [
+      0.644,
+      0.606,
+      0.677
+     ],
+     "gain": [
+      0.03,
+      0.009,
+      0.054
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 49.32,
+    "parties": 10430,
+    "months": [
+     0.08,
+     0.15,
+     0.51,
+     0.68,
+     0.89,
+     0.97,
+     0.98,
+     1.0,
+     0.94,
+     0.76,
+     0.34,
+     0.09
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 4600,
+     "own": [
+      0.714,
+      0.667,
+      0.754
+     ],
+     "panhandle": [
+      0.702,
+      0.651,
+      0.741
+     ],
+     "gain": [
+      0.012,
+      0.007,
+      0.019
+     ]
+    }
+   }
+  },
+  "horse_eye_jack": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "jolthead_porgy": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.1,
+    "parties": 10,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "king_mackerel": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 19.92,
+    "parties": 2599,
+    "months": [
+     0.05,
+     0.05,
+     0.05,
+     0.5,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.5,
+     0.05
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 1053,
+     "own": [
+      0.565,
+      0.525,
+      0.616
+     ],
+     "panhandle": [
+      0.545,
+      0.525,
+      0.57
+     ],
+     "gain": [
+      0.02,
+      -0.014,
+      0.058
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 7.87,
+    "parties": 251,
+    "months": [
+     0.05,
+     0.05,
+     0.05,
+     0.5,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.5,
+     0.05
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 69,
+     "own": [
+      0.567,
+      0.475,
+      0.652
+     ],
+     "panhandle": [
+      0.544,
+      0.517,
+      0.574
+     ],
+     "gain": [
+      0.024,
+      -0.061,
+      0.099
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 12.93,
+    "parties": 158,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 45,
+     "own": [
+      0.558,
+      0.476,
+      0.654
+     ],
+     "panhandle": [
+      0.535,
+      0.47,
+      0.599
+     ],
+     "gain": [
+      0.023,
+      -0.061,
+      0.126
+     ]
+    }
+   }
+  },
+  "knobbed_porgy": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.13,
+    "parties": 11,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "ladyfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 13.18,
+    "parties": 1923,
+    "months": [
+     0.02,
+     0.01,
+     0.0,
+     0.01,
+     0.78,
+     0.61,
+     0.51,
+     1.0,
+     1.0,
+     0.43,
+     0.04,
+     0.02
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 1017,
+     "own": [
+      0.753,
+      0.702,
+      0.805
+     ],
+     "panhandle": [
+      0.7,
+      0.657,
+      0.752
+     ],
+     "gain": [
+      0.053,
+      0.02,
+      0.081
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 16.64,
+    "parties": 1172,
+    "months": [
+     0.02,
+     0.0,
+     0.0,
+     0.01,
+     0.54,
+     0.8,
+     0.99,
+     1.0,
+     0.86,
+     0.28,
+     0.01,
+     0.02
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 616,
+     "own": [
+      0.752,
+      0.713,
+      0.786
+     ],
+     "panhandle": [
+      0.685,
+      0.649,
+      0.726
+     ],
+     "gain": [
+      0.067,
+      0.042,
+      0.088
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 7.82,
+    "parties": 1068,
+    "months": [
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.07,
+     0.29,
+     0.7,
+     1.0,
+     0.77,
+     0.11,
+     0.02,
+     0.01
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 334,
+     "own": [
+      0.86,
+      0.813,
+      0.888
+     ],
+     "panhandle": [
+      0.711,
+      0.662,
+      0.768
+     ],
+     "gain": [
+      0.15,
+      0.102,
+      0.186
+     ]
+    }
+   }
+  },
+  "lane_snapper": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 11.01,
+    "parties": 789,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 431,
+     "own": [
+      0.534,
+      0.472,
+      0.593
+     ],
+     "panhandle": [
+      0.426,
+      0.389,
+      0.465
+     ],
+     "gain": [
+      0.108,
+      0.028,
+      0.19
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 2.3,
+    "parties": 36,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 3.4,
+    "parties": 115,
+    "months": [
+     0.35,
+     0.4,
+     0.4,
+     0.5,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.55,
+     0.5,
+     0.4,
+     0.35
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 25,
+     "own": [
+      0.605,
+      0.483,
+      0.703
+     ],
+     "panhandle": [
+      0.626,
+      0.529,
+      0.706
+     ],
+     "gain": [
+      -0.022,
+      -0.149,
+      0.082
+     ]
+    }
+   }
+  },
+  "lemon_shark": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "lionfish": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.51,
+    "parties": 21,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.19,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "little_tunny": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 19.33,
+    "parties": 1439,
+    "months": [
+     0.3,
+     0.3,
+     0.3,
+     0.4,
+     0.4,
+     0.6,
+     0.65,
+     0.65,
+     0.8,
+     0.8,
+     0.8,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 859,
+     "own": [
+      0.555,
+      0.516,
+      0.587
+     ],
+     "panhandle": [
+      0.564,
+      0.533,
+      0.597
+     ],
+     "gain": [
+      -0.009,
+      -0.044,
+      0.019
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 5.9,
+    "parties": 187,
+    "months": [
+     0.3,
+     0.3,
+     0.3,
+     0.4,
+     0.4,
+     0.6,
+     0.65,
+     0.65,
+     0.8,
+     0.8,
+     0.8,
+     0.5
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 62,
+     "own": [
+      0.598,
+      0.508,
+      0.676
+     ],
+     "panhandle": [
+      0.589,
+      0.527,
+      0.641
+     ],
+     "gain": [
+      0.009,
+      -0.081,
+      0.098
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 8.16,
+    "parties": 125,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 28,
+     "own": [
+      0.577,
+      0.44,
+      0.697
+     ],
+     "panhandle": [
+      0.488,
+      0.366,
+      0.62
+     ],
+     "gain": [
+      0.089,
+      -0.155,
+      0.303
+     ]
+    }
+   }
+  },
+  "mutton_snapper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.07,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.15,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "northern_kingfish": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "nurse_shark": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.14,
+    "parties": 8,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "permit": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.23,
+    "parties": 12,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "pigfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 3.41,
+    "parties": 522,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 176,
+     "own": [
+      0.555,
+      0.499,
+      0.624
+     ],
+     "panhandle": [
+      0.483,
+      0.428,
+      0.539
+     ],
+     "gain": [
+      0.072,
+      0.01,
+      0.144
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.37,
+    "parties": 86,
+    "months": [
+     0.36,
+     0.0,
+     0.0,
+     0.17,
+     0.16,
+     0.32,
+     0.78,
+     0.53,
+     0.75,
+     1.0,
+     0.99,
+     0.45
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 24,
+     "own": [
+      0.689,
+      0.583,
+      0.786
+     ],
+     "panhandle": [
+      0.466,
+      0.398,
+      0.548
+     ],
+     "gain": [
+      0.223,
+      0.094,
+      0.333
+     ]
+    }
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0.05,
+    "parties": 9,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "pinfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 11.97,
+    "parties": 3430,
+    "months": [
+     0.25,
+     0.25,
+     0.4,
+     0.57,
+     0.63,
+     0.64,
+     0.77,
+     0.84,
+     0.99,
+     1.0,
+     0.95,
+     0.55
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 1524,
+     "own": [
+      0.599,
+      0.562,
+      0.63
+     ],
+     "panhandle": [
+      0.526,
+      0.488,
+      0.561
+     ],
+     "gain": [
+      0.073,
+      0.035,
+      0.116
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 4.81,
+    "parties": 1000,
+    "months": [
+     0.16,
+     0.15,
+     0.2,
+     0.22,
+     0.32,
+     0.47,
+     0.59,
+     0.72,
+     0.92,
+     1.0,
+     0.71,
+     0.2
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 376,
+     "own": [
+      0.728,
+      0.687,
+      0.769
+     ],
+     "panhandle": [
+      0.558,
+      0.512,
+      0.609
+     ],
+     "gain": [
+      0.17,
+      0.103,
+      0.236
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 2.04,
+    "parties": 620,
+    "months": [
+     0.09,
+     0.08,
+     0.17,
+     0.2,
+     0.34,
+     0.45,
+     0.49,
+     0.77,
+     0.88,
+     1.0,
+     0.64,
+     0.32
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 177,
+     "own": [
+      0.727,
+      0.674,
+      0.768
+     ],
+     "panhandle": [
+      0.569,
+      0.505,
+      0.625
+     ],
+     "gain": [
+      0.158,
+      0.082,
+      0.225
+     ]
+    }
+   }
+  },
+  "queen_snapper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "queen_triggerfish": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "rainbow_runner": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.74,
+    "parties": 45,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 1.36,
+    "parties": 32,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "red_drum": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 47.73,
+    "parties": 4293,
+    "months": [
+     0.8,
+     0.8,
+     0.65,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     1.0,
+     1.0,
+     1.0,
+     0.8
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 1274,
+     "own": [
+      0.572,
+      0.546,
+      0.595
+     ],
+     "panhandle": [
+      0.555,
+      0.534,
+      0.574
+     ],
+     "gain": [
+      0.017,
+      -0.002,
+      0.034
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 60.98,
+    "parties": 4582,
+    "months": [
+     0.8,
+     0.8,
+     0.65,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     1.0,
+     1.0,
+     1.0,
+     0.8
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 1756,
+     "own": [
+      0.55,
+      0.528,
+      0.567
+     ],
+     "panhandle": [
+      0.547,
+      0.53,
+      0.563
+     ],
+     "gain": [
+      0.003,
+      -0.009,
+      0.014
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 87.05,
+    "parties": 18729,
+    "months": [
+     0.8,
+     0.8,
+     0.65,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     1.0,
+     1.0,
+     1.0,
+     0.8
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 6777,
+     "own": [
+      0.575,
+      0.549,
+      0.597
+     ],
+     "panhandle": [
+      0.564,
+      0.538,
+      0.586
+     ],
+     "gain": [
+      0.011,
+      -0.004,
+      0.029
+     ]
+    }
+   }
+  },
+  "red_grouper": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.62,
+    "parties": 279,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 3,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "red_hind": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.07,
+    "parties": 5,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 5,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "red_porgy": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 11.17,
+    "parties": 768,
+    "months": [
+     0.78,
+     1.0,
+     0.8,
+     0.81,
+     0.68,
+     0.39,
+     0.4,
+     0.57,
+     0.47,
+     0.45,
+     0.66,
+     1.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 400,
+     "own": [
+      0.579,
+      0.531,
+      0.626
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.079,
+      0.031,
+      0.126
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 1.36,
+    "parties": 7,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "red_snapper": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 89.28,
+    "parties": 8424,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 65.18,
+    "parties": 868,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 52.16,
+    "parties": 673,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "rock_hind": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.36,
+    "parties": 15,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 10,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "sailfish": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 4,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "sand_perch": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 3.95,
+    "parties": 168,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "sand_seatrout": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 21.08,
+    "parties": 4147,
+    "months": [
+     0.6,
+     0.6,
+     0.45,
+     0.45,
+     0.5,
+     0.45,
+     0.4,
+     0.45,
+     0.9,
+     1.0,
+     0.9,
+     0.7
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 1545,
+     "own": [
+      0.573,
+      0.538,
+      0.606
+     ],
+     "panhandle": [
+      0.585,
+      0.554,
+      0.608
+     ],
+     "gain": [
+      -0.011,
+      -0.043,
+      0.021
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 30.8,
+    "parties": 4598,
+    "months": [
+     0.26,
+     0.27,
+     0.52,
+     0.7,
+     0.72,
+     0.77,
+     0.82,
+     0.84,
+     0.94,
+     1.0,
+     0.93,
+     0.5
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 1982,
+     "own": [
+      0.626,
+      0.596,
+      0.652
+     ],
+     "panhandle": [
+      0.538,
+      0.499,
+      0.57
+     ],
+     "gain": [
+      0.088,
+      0.057,
+      0.125
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 19.39,
+    "parties": 3148,
+    "months": [
+     0.17,
+     0.18,
+     0.21,
+     0.38,
+     0.57,
+     0.79,
+     0.88,
+     0.95,
+     0.96,
+     1.0,
+     0.81,
+     0.4
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 1436,
+     "own": [
+      0.677,
+      0.642,
+      0.707
+     ],
+     "panhandle": [
+      0.52,
+      0.463,
+      0.587
+     ],
+     "gain": [
+      0.156,
+      0.093,
+      0.22
+     ]
+    }
+   }
+  },
+  "scamp": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 5.34,
+    "parties": 399,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.43,
+    "parties": 6,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 9.52,
+    "parties": 59,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "sheepshead": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 21.59,
+    "parties": 2504,
+    "months": [
+     0.91,
+     0.93,
+     1.0,
+     0.66,
+     0.23,
+     0.2,
+     0.14,
+     0.13,
+     0.11,
+     0.23,
+     0.52,
+     0.68
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 767,
+     "own": [
+      0.783,
+      0.745,
+      0.811
+     ],
+     "panhandle": [
+      0.74,
+      0.698,
+      0.772
+     ],
+     "gain": [
+      0.043,
+      0.024,
+      0.064
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 24.67,
+    "parties": 1339,
+    "months": [
+     0.99,
+     1.0,
+     0.9,
+     0.58,
+     0.48,
+     0.41,
+     0.35,
+     0.28,
+     0.38,
+     0.6,
+     0.9,
+     0.95
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 622,
+     "own": [
+      0.688,
+      0.655,
+      0.719
+     ],
+     "panhandle": [
+      0.63,
+      0.6,
+      0.662
+     ],
+     "gain": [
+      0.059,
+      0.025,
+      0.091
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 17.27,
+    "parties": 4504,
+    "months": [
+     0.84,
+     0.73,
+     0.7,
+     0.53,
+     0.56,
+     0.65,
+     0.59,
+     0.53,
+     0.58,
+     0.84,
+     1.0,
+     1.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 1787,
+     "own": [
+      0.605,
+      0.577,
+      0.628
+     ],
+     "panhandle": [
+      0.525,
+      0.496,
+      0.551
+     ],
+     "gain": [
+      0.08,
+      0.037,
+      0.117
+     ]
+    }
+   }
+  },
+  "shortfin_mako": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "silk_snapper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "silver_perch": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.61,
+    "parties": 119,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 37,
+     "own": [
+      0.569,
+      0.487,
+      0.655
+     ],
+     "panhandle": [
+      0.448,
+      0.369,
+      0.535
+     ],
+     "gain": [
+      0.12,
+      -0.001,
+      0.237
+     ]
+    }
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.27,
+    "parties": 92,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 22,
+     "own": [
+      0.501,
+      0.359,
+      0.662
+     ],
+     "panhandle": [
+      0.511,
+      0.351,
+      0.654
+     ],
+     "gain": [
+      -0.01,
+      -0.294,
+      0.295
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.35,
+    "parties": 50,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 20,
+     "own": [
+      0.571,
+      0.348,
+      0.727
+     ],
+     "panhandle": [
+      0.624,
+      0.447,
+      0.759
+     ],
+     "gain": [
+      -0.054,
+      -0.162,
+      0.061
+     ]
+    }
+   }
+  },
+  "skipjack_tuna": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.16,
+    "parties": 17,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.14,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 12,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "snowy_grouper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.27,
+    "parties": 32,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 1.36,
+    "parties": 4,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "southern_flounder": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 6.6,
+    "parties": 1694,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 12.36,
+    "parties": 2418,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 19.34,
+    "parties": 4346,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "southern_kingfish": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 7.95,
+    "parties": 2469,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 842,
+     "own": [
+      0.523,
+      0.484,
+      0.559
+     ],
+     "panhandle": [
+      0.452,
+      0.424,
+      0.482
+     ],
+     "gain": [
+      0.071,
+      0.005,
+      0.13
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 15.62,
+    "parties": 2301,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 844,
+     "own": [
+      0.532,
+      0.491,
+      0.574
+     ],
+     "panhandle": [
+      0.425,
+      0.399,
+      0.452
+     ],
+     "gain": [
+      0.107,
+      0.048,
+      0.167
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 7.07,
+    "parties": 834,
+    "months": [
+     0.15,
+     0.13,
+     0.45,
+     0.64,
+     0.91,
+     1.0,
+     1.0,
+     0.96,
+     0.58,
+     0.61,
+     0.51,
+     0.36
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 236,
+     "own": [
+      0.606,
+      0.552,
+      0.647
+     ],
+     "panhandle": [
+      0.416,
+      0.374,
+      0.464
+     ],
+     "gain": [
+      0.19,
+      0.097,
+      0.265
+     ]
+    }
+   }
+  },
+  "spanish_mackerel": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 37.5,
+    "parties": 4736,
+    "months": [
+     0.05,
+     0.05,
+     0.49,
+     0.73,
+     0.84,
+     0.76,
+     0.63,
+     1.0,
+     1.0,
+     0.84,
+     0.53,
+     0.16
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 2323,
+     "own": [
+      0.619,
+      0.578,
+      0.659
+     ],
+     "panhandle": [
+      0.584,
+      0.555,
+      0.617
+     ],
+     "gain": [
+      0.035,
+      0.008,
+      0.062
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 69.84,
+    "parties": 1419,
+    "months": [
+     0.0,
+     0.0,
+     0.35,
+     0.62,
+     0.82,
+     0.91,
+     1.0,
+     1.0,
+     0.94,
+     0.64,
+     0.2,
+     0.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 693,
+     "own": [
+      0.651,
+      0.613,
+      0.688
+     ],
+     "panhandle": [
+      0.595,
+      0.571,
+      0.623
+     ],
+     "gain": [
+      0.056,
+      0.025,
+      0.087
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 11.56,
+    "parties": 375,
+    "months": [
+     0.05,
+     0.05,
+     0.6,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.5,
+     0.05
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 165,
+     "own": [
+      0.619,
+      0.545,
+      0.698
+     ],
+     "panhandle": [
+      0.619,
+      0.58,
+      0.666
+     ],
+     "gain": [
+      -0.0,
+      -0.075,
+      0.063
+     ]
+    }
+   }
+  },
+  "spinner_shark": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.63,
+    "parties": 45,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 7.87,
+    "parties": 140,
+    "months": [
+     0.0,
+     0.0,
+     0.16,
+     0.18,
+     0.47,
+     1.0,
+     0.9,
+     1.0,
+     0.96,
+     0.38,
+     0.0,
+     0.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 74,
+     "own": [
+      0.661,
+      0.569,
+      0.722
+     ],
+     "panhandle": [
+      0.556,
+      0.534,
+      0.579
+     ],
+     "gain": [
+      0.105,
+      0.026,
+      0.164
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.39,
+    "parties": 19,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "spot": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.63,
+    "parties": 102,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 42,
+     "own": [
+      0.538,
+      0.461,
+      0.612
+     ],
+     "panhandle": [
+      0.56,
+      0.476,
+      0.648
+     ],
+     "gain": [
+      -0.022,
+      -0.173,
+      0.1
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.4,
+    "parties": 47,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 18,
+     "own": [
+      0.462,
+      0.329,
+      0.559
+     ],
+     "panhandle": [
+      0.497,
+      0.383,
+      0.629
+     ],
+     "gain": [
+      -0.035,
+      -0.151,
+      0.073
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.35,
+    "parties": 25,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "spottail_pinfish": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.23,
+    "parties": 9,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "spotted_seatrout": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 49.55,
+    "parties": 4663,
+    "months": [
+     0.72,
+     0.62,
+     0.5,
+     0.63,
+     0.77,
+     0.79,
+     0.7,
+     0.65,
+     0.62,
+     0.84,
+     1.0,
+     1.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 1738,
+     "own": [
+      0.572,
+      0.543,
+      0.596
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.072,
+      0.043,
+      0.096
+     ]
+    }
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 42.09,
+    "parties": 6375,
+    "months": [
+     0.81,
+     0.73,
+     0.75,
+     0.82,
+     0.93,
+     0.94,
+     0.86,
+     0.85,
+     0.75,
+     0.82,
+     1.0,
+     0.98
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 2834,
+     "own": [
+      0.527,
+      0.504,
+      0.55
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.027,
+      0.004,
+      0.05
+     ]
+    }
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 65.72,
+    "parties": 18738,
+    "months": [
+     0.69,
+     0.6,
+     0.69,
+     0.71,
+     0.85,
+     0.95,
+     0.9,
+     0.85,
+     0.83,
+     1.0,
+     1.0,
+     0.97
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 7136,
+     "own": [
+      0.614,
+      0.583,
+      0.642
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.114,
+      0.083,
+      0.142
+     ]
+    }
+   }
+  },
+  "striped_mullet": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 2.62,
+    "parties": 473,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 214,
+     "own": [
+      0.518,
+      0.46,
+      0.569
+     ],
+     "panhandle": [
+      0.512,
+      0.474,
+      0.554
+     ],
+     "gain": [
+      0.005,
+      -0.058,
+      0.058
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 2.45,
+    "parties": 447,
+    "months": [
+     0.3,
+     0.52,
+     0.63,
+     0.63,
+     0.88,
+     0.83,
+     1.0,
+     0.75,
+     1.0,
+     0.91,
+     0.77,
+     0.44
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 222,
+     "own": [
+      0.56,
+      0.521,
+      0.607
+     ],
+     "panhandle": [
+      0.498,
+      0.469,
+      0.531
+     ],
+     "gain": [
+      0.062,
+      0.019,
+      0.115
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 1.06,
+    "parties": 179,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 55,
+     "own": [
+      0.491,
+      0.417,
+      0.554
+     ],
+     "panhandle": [
+      0.5,
+      0.426,
+      0.573
+     ],
+     "gain": [
+      -0.009,
+      -0.118,
+      0.097
+     ]
+    }
+   }
+  },
+  "swordfish": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.21,
+    "parties": 12,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "tarpon": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.19,
+    "parties": 10,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.86,
+    "parties": 12,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 3,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "tiger_shark": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 0.45,
+    "parties": 9,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.33,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "tomtate": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 12.14,
+    "parties": 666,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 510,
+     "own": [
+      0.458,
+      0.395,
+      0.53
+     ],
+     "panhandle": [
+      0.331,
+      0.287,
+      0.376
+     ],
+     "gain": [
+      0.127,
+      0.057,
+      0.215
+     ]
+    }
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.14,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "tripletail": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.59,
+    "parties": 141,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "common",
+    "best_share_pct": 3.93,
+    "parties": 210,
+    "months": [
+     0.0,
+     0.0,
+     0.0,
+     0.16,
+     0.64,
+     1.0,
+     0.94,
+     0.96,
+     0.98,
+     0.54,
+     0.0,
+     0.0
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 119,
+     "own": [
+      0.697,
+      0.638,
+      0.742
+     ],
+     "panhandle": [
+      0.632,
+      0.601,
+      0.666
+     ],
+     "gain": [
+      0.065,
+      0.015,
+      0.108
+     ]
+    }
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 1.96,
+    "parties": 28,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "vermilion_snapper": {
+   "AL": {
+    "tier": "common",
+    "best_share_pct": 48.61,
+    "parties": 2785,
+    "months": [
+     0.69,
+     0.91,
+     1.0,
+     0.81,
+     0.88,
+     0.57,
+     0.61,
+     0.85,
+     0.95,
+     0.88,
+     0.93,
+     0.97
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 1999,
+     "own": [
+      0.659,
+      0.628,
+      0.678
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.159,
+      0.128,
+      0.178
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 1.58,
+    "parties": 24,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 5.44,
+    "parties": 103,
+    "months": [
+     0.61,
+     1.0,
+     0.93,
+     0.44,
+     0.61,
+     0.49,
+     0.46,
+     0.38,
+     0.16,
+     0.43,
+     0.47,
+     0.45
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 28,
+     "own": [
+      0.744,
+      0.519,
+      0.847
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.244,
+      0.019,
+      0.347
+     ]
+    }
+   }
+  },
+  "wahoo": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.81,
+    "parties": 100,
+    "months": [
+     0.4,
+     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.5,
+     0.5,
+     0.5,
+     0.6,
+     0.6,
+     0.6,
+     0.4
+    ],
+    "basis": "panhandle",
+    "why": "Panhandle months fit later years here, own months no better",
+    "test": {
+     "later_catches": 74,
+     "own": [
+      0.514,
+      0.436,
+      0.595
+     ],
+     "panhandle": [
+      0.568,
+      0.509,
+      0.646
+     ],
+     "gain": [
+      -0.055,
+      -0.174,
+      0.037
+     ]
+    }
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 10.2,
+    "parties": 68,
+    "months": [
+     1.0,
+     0.99,
+     0.58,
+     1.0,
+     0.4,
+     0.28,
+     0.0,
+     0.11,
+     0.36,
+     0.17,
+     0.51,
+     0.48
+    ],
+    "basis": "own",
+    "why": "beat the Panhandle months on 22 later catches, and Venice captains say winter too; thin",
+    "test": {
+     "later_catches": 22,
+     "own": [
+      0.778,
+      0.685,
+      0.887
+     ],
+     "panhandle": [
+      0.416,
+      0.267,
+      0.585
+     ],
+     "gain": [
+      0.362,
+      0.168,
+      0.548
+     ]
+    }
+   }
+  },
+  "white_grunt": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "white_marlin": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "whitebone_porgy": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.98,
+    "parties": 223,
+    "months": [
+     0.76,
+     1.0,
+     1.0,
+     0.49,
+     0.42,
+     0.18,
+     0.09,
+     0.29,
+     0.1,
+     0.25,
+     0.45,
+     0.41
+    ],
+    "basis": "own",
+    "why": "own months beat the Panhandle ones on later years",
+    "test": {
+     "later_catches": 86,
+     "own": [
+      0.69,
+      0.603,
+      0.763
+     ],
+     "panhandle": [
+      0.511,
+      0.455,
+      0.571
+     ],
+     "gain": [
+      0.179,
+      0.084,
+      0.26
+     ]
+    }
+   },
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 2,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "yellowedge_grouper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.17,
+    "parties": 14,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.14,
+    "parties": 1,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 1.36,
+    "parties": 7,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "yellowfin_grouper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0.03,
+    "parties": 1,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "yellowfin_tuna": {
+   "AL": {
+    "tier": "occasional",
+    "best_share_pct": 1.13,
+    "parties": 99,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 70,
+     "own": [
+      0.593,
+      0.5,
+      0.674
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.093,
+      0.0,
+      0.174
+     ]
+    }
+   },
+   "MS": {
+    "tier": "occasional",
+    "best_share_pct": 0.72,
+    "parties": 7,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "common",
+    "best_share_pct": 35.37,
+    "parties": 282,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up",
+    "test": {
+     "later_catches": 101,
+     "own": [
+      0.596,
+      0.458,
+      0.703
+     ],
+     "panhandle": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "gain": [
+      0.096,
+      -0.042,
+      0.203
+     ]
+    }
+   }
+  },
+  "yellowtail_snapper": {
+   "AL": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0.02,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   },
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.68,
+    "parties": 6,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "hogfish": {
+   "MS": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "closed seasons decide when it is kept, so docks cannot show its months"
+   }
+  },
+  "bluefin_tuna": {
+   "LA": {
+    "tier": "occasional",
+    "best_share_pct": 0.39,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  },
+  "schoolmaster": {
+   "LA": {
+    "tier": "rare",
+    "best_share_pct": 0,
+    "parties": 1,
+    "months": null,
+    "basis": "none: too few catches, or no month pattern that held up"
+   }
+  }
+ },
+ "depth_proposals": [
+  {
+   "fish": "red_snapper",
+   "regions": [
+    "LA",
+    "TX"
+   ],
+   "depth_ft": [
+    40,
+    100,
+    300,
+    500
+   ],
+   "now": {
+    "min": 40,
+    "opt_min": 60,
+    "opt_max": 200,
+    "max": 450
+   },
+   "why": "Longline sets rank 0.77 with it, 0.54 with today's Panhandle band. A separate 2011 survey map puts the most in about 165-295 ft off Texas and Louisiana. Open bottom, not rigs, so 40-100 ft is not closed off.",
+   "confidence": "medium"
+  },
+  {
+   "fish": "spinner_shark",
+   "regions": [
+    "AL",
+    "MS",
+    "LA",
+    "TX"
+   ],
+   "depth_ft": [
+    0,
+    0,
+    80,
+    330
+   ],
+   "now": [
+    0,
+    0,
+    20,
+    80
+   ],
+   "why": "43% of longline catches were deeper than today's limit. Held-back years 0.73 against 0.69.",
+   "confidence": "good"
+  },
+  {
+   "fish": "bull_shark",
+   "regions": [
+    "AL",
+    "MS",
+    "LA",
+    "TX"
+   ],
+   "depth_ft": [
+    0,
+    3,
+    40,
+    275
+   ],
+   "now": [
+    0,
+    3,
+    40,
+    150
+   ],
+   "why": "23% of longline catches were deeper than today's limit. Ranking about the same, only the limit moves.",
+   "confidence": "medium"
+  },
+  {
+   "fish": "yellowedge_grouper",
+   "regions": [
+    "AL",
+    "LA",
+    "TX"
+   ],
+   "depth_ft": [
+    225,
+    400,
+    800,
+    1100
+   ],
+   "now": [
+    350,
+    550,
+    900,
+    1150
+   ],
+   "why": "A fifth of longline catches were shallower than today's limit; 400-600 ft had most. Pull request 190 finds the same off the Panhandle.",
+   "confidence": "good"
+  },
+  {
+   "fish": "southern_kingfish",
+   "regions": [
+    "AL",
+    "MS",
+    "LA",
+    "TX"
+   ],
+   "depth_ft": [
+    0,
+    2,
+    60,
+    130
+   ],
+   "now": [
+    0,
+    2,
+    15,
+    40
+   ],
+   "why": "67% of trawl catches were deeper than today's limit. Held-back years 0.78 against 0.62. Trawls start at 9 ft.",
+   "confidence": "medium"
+  },
+  {
+   "fish": "lane_snapper",
+   "regions": [
+    "AL",
+    "MS",
+    "LA",
+    "TX"
+   ],
+   "depth_ft": [
+    0,
+    60,
+    200,
+    300
+   ],
+   "now": [
+    0,
+    20,
+    130,
+    400
+   ],
+   "why": "Held-back trawls 0.68 against 0.51. The trawled fish were small, so check against rods first.",
+   "confidence": "low"
+  }
+ ],
+ "depth_tests": [
+  {
+   "survey": "longline",
+   "fish": "atlantic_sharpnose_shark",
+   "n": 911,
+   "sets": 1529,
+   "app_band": [
+    0,
+    66,
+    230,
+    330
+   ],
+   "app": 0.73,
+   "app_ci": [
+    0.69,
+    0.76
+   ],
+   "fit_all": [
+    18,
+    20,
+    300,
+    440
+   ],
+   "held": 0.7,
+   "held_ci": [
+    0.66,
+    0.73
+   ],
+   "gain": [
+    -0.06,
+    -0.01
+   ],
+   "hidden": 1,
+   "by_state": {
+    "AL": [
+     51,
+     143
+    ],
+    "MS": [
+     5,
+     11
+    ],
+    "LA": [
+     520,
+     824
+    ],
+    "TX": [
+     335,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     63.6,
+     33
+    ],
+    "40": [
+     66.9,
+     163
+    ],
+    "60": [
+     67.7,
+     192
+    ],
+    "80": [
+     68.7,
+     147
+    ],
+    "100": [
+     71.0,
+     155
+    ],
+    "125": [
+     77.2,
+     114
+    ],
+    "150": [
+     82.3,
+     226
+    ],
+    "200": [
+     72.8,
+     125
+    ],
+    "250": [
+     58.1,
+     93
+    ],
+    "300": [
+     20.0,
+     85
+    ],
+    "400": [
+     7.5,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "blacktip_shark",
+   "n": 402,
+   "sets": 1529,
+   "app_band": [
+    0,
+    0,
+    15,
+    200
+   ],
+   "app": 0.78,
+   "app_ci": [
+    0.74,
+    0.81
+   ],
+   "fit_all": [
+    18,
+    20,
+    150,
+    275
+   ],
+   "held": 0.76,
+   "held_ci": [
+    0.72,
+    0.79
+   ],
+   "gain": [
+    -0.04,
+    -0.01
+   ],
+   "hidden": 4,
+   "by_state": {
+    "AL": [
+     16,
+     143
+    ],
+    "MS": [
+     4,
+     11
+    ],
+    "LA": [
+     246,
+     824
+    ],
+    "TX": [
+     136,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     57.6,
+     33
+    ],
+    "40": [
+     57.1,
+     163
+    ],
+    "60": [
+     45.3,
+     192
+    ],
+    "80": [
+     37.4,
+     147
+    ],
+    "100": [
+     37.4,
+     155
+    ],
+    "125": [
+     28.9,
+     114
+    ],
+    "150": [
+     17.7,
+     226
+    ],
+    "200": [
+     8.8,
+     125
+    ],
+    "250": [
+     4.3,
+     93
+    ],
+    "300": [
+     1.2,
+     85
+    ],
+    "400": [
+     1.9,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "bull_shark",
+   "n": 125,
+   "sets": 1529,
+   "app_band": [
+    0,
+    3,
+    40,
+    150
+   ],
+   "app": 0.67,
+   "app_ci": [
+    0.61,
+    0.74
+   ],
+   "fit_all": [
+    18,
+    20,
+    40,
+    275
+   ],
+   "held": 0.69,
+   "held_ci": [
+    0.62,
+    0.75
+   ],
+   "gain": [
+    -0.0,
+    0.03
+   ],
+   "hidden": 23,
+   "by_state": {
+    "AL": [
+     8,
+     143
+    ],
+    "MS": [
+     0,
+     11
+    ],
+    "LA": [
+     56,
+     824
+    ],
+    "TX": [
+     61,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     36.4,
+     33
+    ],
+    "40": [
+     15.3,
+     163
+    ],
+    "60": [
+     10.9,
+     192
+    ],
+    "80": [
+     7.5,
+     147
+    ],
+    "100": [
+     10.3,
+     155
+    ],
+    "125": [
+     9.6,
+     114
+    ],
+    "150": [
+     8.8,
+     226
+    ],
+    "200": [
+     5.6,
+     125
+    ],
+    "250": [
+     2.2,
+     93
+    ],
+    "300": [
+     0.0,
+     85
+    ],
+    "400": [
+     0.0,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "gafftopsail_catfish",
+   "n": 84,
+   "sets": 1529,
+   "app_band": [
+    1,
+    4,
+    40,
+    150
+   ],
+   "app": 0.88,
+   "app_ci": [
+    0.84,
+    0.91
+   ],
+   "fit_all": [
+    18,
+    20,
+    60,
+    110
+   ],
+   "held": 0.83,
+   "held_ci": [
+    0.79,
+    0.87
+   ],
+   "gain": [
+    -0.07,
+    -0.03
+   ],
+   "hidden": 1,
+   "by_state": {
+    "AL": [
+     0,
+     143
+    ],
+    "MS": [
+     0,
+     11
+    ],
+    "LA": [
+     54,
+     824
+    ],
+    "TX": [
+     30,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     24.2,
+     33
+    ],
+    "40": [
+     24.5,
+     163
+    ],
+    "60": [
+     9.9,
+     192
+    ],
+    "80": [
+     8.8,
+     147
+    ],
+    "100": [
+     1.9,
+     155
+    ],
+    "125": [
+     0.0,
+     114
+    ],
+    "150": [
+     0.0,
+     226
+    ],
+    "200": [
+     0.0,
+     125
+    ],
+    "250": [
+     1.1,
+     93
+    ],
+    "300": [
+     0.0,
+     85
+    ],
+    "400": [
+     0.0,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "golden_tilefish",
+   "n": 86,
+   "sets": 1529,
+   "app_band": [
+    300,
+    680,
+    1250,
+    1600
+   ],
+   "app": 0.99,
+   "app_ci": [
+    0.98,
+    0.99
+   ],
+   "fit_all": [
+    540,
+    600,
+    1300,
+    1430
+   ],
+   "held": 0.93,
+   "held_ci": [
+    0.9,
+    0.96
+   ],
+   "gain": [
+    -0.09,
+    -0.03
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     5,
+     143
+    ],
+    "MS": [
+     0,
+     11
+    ],
+    "LA": [
+     50,
+     824
+    ],
+    "TX": [
+     31,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     0.0,
+     33
+    ],
+    "40": [
+     0.0,
+     163
+    ],
+    "60": [
+     0.0,
+     192
+    ],
+    "80": [
+     0.0,
+     147
+    ],
+    "100": [
+     0.0,
+     155
+    ],
+    "125": [
+     0.0,
+     114
+    ],
+    "150": [
+     0.0,
+     226
+    ],
+    "200": [
+     0.0,
+     125
+    ],
+    "250": [
+     0.0,
+     93
+    ],
+    "300": [
+     0.0,
+     85
+    ],
+    "400": [
+     9.4,
+     53
+    ],
+    "500": [
+     4.5,
+     22
+    ],
+    "600": [
+     55.4,
+     65
+    ],
+    "800": [
+     76.9,
+     39
+    ],
+    "1000": [
+     82.4,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "great_hammerhead",
+   "n": 29,
+   "sets": 1529,
+   "app_band": [
+    3,
+    10,
+    100,
+    260
+   ],
+   "app": 0.73,
+   "app_ci": [
+    0.66,
+    0.79
+   ],
+   "fit_all": [
+    36,
+    40,
+    125,
+    165
+   ],
+   "held": 0.73,
+   "held_ci": [
+    0.66,
+    0.79
+   ],
+   "gain": [
+    -0.02,
+    0.03
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     1,
+     143
+    ],
+    "MS": [
+     0,
+     11
+    ],
+    "LA": [
+     17,
+     824
+    ],
+    "TX": [
+     11,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     0.0,
+     33
+    ],
+    "40": [
+     3.1,
+     163
+    ],
+    "60": [
+     3.6,
+     192
+    ],
+    "80": [
+     5.4,
+     147
+    ],
+    "100": [
+     3.9,
+     155
+    ],
+    "125": [
+     0.9,
+     114
+    ],
+    "150": [
+     0.0,
+     226
+    ],
+    "200": [
+     1.6,
+     125
+    ],
+    "250": [
+     0.0,
+     93
+    ],
+    "300": [
+     0.0,
+     85
+    ],
+    "400": [
+     0.0,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "hardhead_catfish",
+   "n": 27,
+   "sets": 1529,
+   "app_band": [
+    1,
+    3,
+    30,
+    120
+   ],
+   "app": 0.83,
+   "app_ci": [
+    0.77,
+    0.89
+   ],
+   "fit_all": [
+    18,
+    20,
+    40,
+    110
+   ],
+   "held": 0.76,
+   "held_ci": [
+    0.67,
+    0.83
+   ],
+   "gain": [
+    -0.15,
+    -0.02
+   ],
+   "hidden": 7,
+   "by_state": {
+    "AL": [
+     2,
+     143
+    ],
+    "MS": [
+     0,
+     11
+    ],
+    "LA": [
+     16,
+     824
+    ],
+    "TX": [
+     9,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     12.1,
+     33
+    ],
+    "40": [
+     5.5,
+     163
+    ],
+    "60": [
+     4.2,
+     192
+    ],
+    "80": [
+     2.0,
+     147
+    ],
+    "100": [
+     0.6,
+     155
+    ],
+    "125": [
+     0.9,
+     114
+    ],
+    "150": [
+     0.0,
+     226
+    ],
+    "200": [
+     0.0,
+     125
+    ],
+    "250": [
+     1.1,
+     93
+    ],
+    "300": [
+     0.0,
+     85
+    ],
+    "400": [
+     0.0,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "red_snapper",
+   "n": 242,
+   "sets": 1529,
+   "app_band": [
+    40,
+    60,
+    200,
+    450
+   ],
+   "app": 0.54,
+   "app_ci": [
+    0.49,
+    0.58
+   ],
+   "fit_all": [
+    90,
+    150,
+    400,
+    550
+   ],
+   "held": 0.83,
+   "held_ci": [
+    0.8,
+    0.86
+   ],
+   "gain": [
+    0.24,
+    0.36
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     15,
+     143
+    ],
+    "MS": [
+     0,
+     11
+    ],
+    "LA": [
+     119,
+     824
+    ],
+    "TX": [
+     108,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     0.0,
+     33
+    ],
+    "40": [
+     0.0,
+     163
+    ],
+    "60": [
+     0.0,
+     192
+    ],
+    "80": [
+     2.7,
+     147
+    ],
+    "100": [
+     9.0,
+     155
+    ],
+    "125": [
+     19.3,
+     114
+    ],
+    "150": [
+     36.7,
+     226
+    ],
+    "200": [
+     41.6,
+     125
+    ],
+    "250": [
+     41.9,
+     93
+    ],
+    "300": [
+     28.2,
+     85
+    ],
+    "400": [
+     7.5,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "spinner_shark",
+   "n": 195,
+   "sets": 1529,
+   "app_band": [
+    0,
+    0,
+    20,
+    80
+   ],
+   "app": 0.69,
+   "app_ci": [
+    0.64,
+    0.74
+   ],
+   "fit_all": [
+    18,
+    20,
+    80,
+    330
+   ],
+   "held": 0.73,
+   "held_ci": [
+    0.68,
+    0.78
+   ],
+   "gain": [
+    0.01,
+    0.07
+   ],
+   "hidden": 43,
+   "by_state": {
+    "AL": [
+     6,
+     143
+    ],
+    "MS": [
+     4,
+     11
+    ],
+    "LA": [
+     149,
+     824
+    ],
+    "TX": [
+     36,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     21.2,
+     33
+    ],
+    "40": [
+     38.0,
+     163
+    ],
+    "60": [
+     22.4,
+     192
+    ],
+    "80": [
+     17.7,
+     147
+    ],
+    "100": [
+     11.0,
+     155
+    ],
+    "125": [
+     11.4,
+     114
+    ],
+    "150": [
+     5.8,
+     226
+    ],
+    "200": [
+     4.8,
+     125
+    ],
+    "250": [
+     7.5,
+     93
+    ],
+    "300": [
+     1.2,
+     85
+    ],
+    "400": [
+     0.0,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     0.0,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "tiger_shark",
+   "n": 94,
+   "sets": 1529,
+   "app_band": [
+    5,
+    20,
+    330,
+    3000
+   ],
+   "app": 0.57,
+   "app_ci": [
+    0.54,
+    0.6
+   ],
+   "fit_all": [
+    18,
+    60,
+    200,
+    275
+   ],
+   "held": 0.63,
+   "held_ci": [
+    0.58,
+    0.68
+   ],
+   "gain": [
+    0.02,
+    0.1
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     13,
+     143
+    ],
+    "MS": [
+     1,
+     11
+    ],
+    "LA": [
+     42,
+     824
+    ],
+    "TX": [
+     38,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     9.1,
+     33
+    ],
+    "40": [
+     3.1,
+     163
+    ],
+    "60": [
+     11.5,
+     192
+    ],
+    "80": [
+     8.2,
+     147
+    ],
+    "100": [
+     10.3,
+     155
+    ],
+    "125": [
+     8.8,
+     114
+    ],
+    "150": [
+     6.6,
+     226
+    ],
+    "200": [
+     5.6,
+     125
+    ],
+    "250": [
+     1.1,
+     93
+    ],
+    "300": [
+     1.2,
+     85
+    ],
+    "400": [
+     1.9,
+     53
+    ],
+    "500": [
+     0.0,
+     22
+    ],
+    "600": [
+     0.0,
+     65
+    ],
+    "800": [
+     2.6,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "longline",
+   "fish": "yellowedge_grouper",
+   "n": 81,
+   "sets": 1529,
+   "app_band": [
+    350,
+    550,
+    900,
+    1150
+   ],
+   "app": 0.84,
+   "app_ci": [
+    0.79,
+    0.89
+   ],
+   "fit_all": [
+    225,
+    300,
+    800,
+    1100
+   ],
+   "held": 0.86,
+   "held_ci": [
+    0.82,
+    0.91
+   ],
+   "gain": [
+    -0.04,
+    0.09
+   ],
+   "hidden": 20,
+   "by_state": {
+    "AL": [
+     4,
+     143
+    ],
+    "MS": [
+     0,
+     11
+    ],
+    "LA": [
+     49,
+     824
+    ],
+    "TX": [
+     28,
+     551
+    ]
+   },
+   "table": {
+    "20": [
+     0.0,
+     33
+    ],
+    "40": [
+     0.0,
+     163
+    ],
+    "60": [
+     0.0,
+     192
+    ],
+    "80": [
+     0.0,
+     147
+    ],
+    "100": [
+     0.0,
+     155
+    ],
+    "125": [
+     0.0,
+     114
+    ],
+    "150": [
+     0.0,
+     226
+    ],
+    "200": [
+     0.8,
+     125
+    ],
+    "250": [
+     7.5,
+     93
+    ],
+    "300": [
+     23.5,
+     85
+    ],
+    "400": [
+     41.5,
+     53
+    ],
+    "500": [
+     40.9,
+     22
+    ],
+    "600": [
+     24.6,
+     65
+    ],
+    "800": [
+     15.4,
+     39
+    ],
+    "1000": [
+     0.0,
+     17
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "blacktip_shark",
+   "n": 39,
+   "sets": 12943,
+   "app_band": [
+    0,
+    0,
+    15,
+    200
+   ],
+   "app": 0.69,
+   "app_ci": [
+    0.58,
+    0.77
+   ],
+   "fit_all": [
+    18,
+    20,
+    60,
+    220
+   ],
+   "held": 0.69,
+   "held_ci": [
+    0.59,
+    0.77
+   ],
+   "gain": [
+    -0.02,
+    0.03
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     1,
+     1047
+    ],
+    "MS": [
+     1,
+     424
+    ],
+    "LA": [
+     19,
+     7030
+    ],
+    "TX": [
+     18,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     0.0,
+     103
+    ],
+    "20": [
+     0.9,
+     1499
+    ],
+    "40": [
+     0.5,
+     1905
+    ],
+    "60": [
+     0.3,
+     1803
+    ],
+    "80": [
+     0.1,
+     2334
+    ],
+    "100": [
+     0.1,
+     1706
+    ],
+    "125": [
+     0.2,
+     966
+    ],
+    "150": [
+     0.4,
+     1013
+    ],
+    "200": [
+     0.0,
+     449
+    ],
+    "250": [
+     0.0,
+     830
+    ],
+    "300": [
+     0.0,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "atlantic_sharpnose_shark",
+   "n": 838,
+   "sets": 12943,
+   "app_band": [
+    0,
+    66,
+    230,
+    330
+   ],
+   "app": 0.51,
+   "app_ci": [
+    0.48,
+    0.54
+   ],
+   "fit_all": [
+    0,
+    125,
+    250,
+    440
+   ],
+   "held": 0.55,
+   "held_ci": [
+    0.5,
+    0.58
+   ],
+   "gain": [
+    0.01,
+    0.06
+   ],
+   "hidden": 1,
+   "by_state": {
+    "AL": [
+     31,
+     1047
+    ],
+    "MS": [
+     19,
+     424
+    ],
+    "LA": [
+     504,
+     7030
+    ],
+    "TX": [
+     284,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     8.7,
+     103
+    ],
+    "20": [
+     7.9,
+     1499
+    ],
+    "40": [
+     5.7,
+     1905
+    ],
+    "60": [
+     5.2,
+     1803
+    ],
+    "80": [
+     4.6,
+     2334
+    ],
+    "100": [
+     4.7,
+     1706
+    ],
+    "125": [
+     7.6,
+     966
+    ],
+    "150": [
+     15.1,
+     1013
+    ],
+    "200": [
+     9.4,
+     449
+    ],
+    "250": [
+     5.2,
+     830
+    ],
+    "300": [
+     3.0,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "bonnethead",
+   "n": 273,
+   "sets": 12943,
+   "app_band": [
+    1,
+    2,
+    15,
+    60
+   ],
+   "app": 0.48,
+   "app_ci": [
+    0.44,
+    0.51
+   ],
+   "fit_all": [
+    0,
+    40,
+    150,
+    220
+   ],
+   "held": 0.59,
+   "held_ci": [
+    0.55,
+    0.63
+   ],
+   "gain": [
+    0.07,
+    0.15
+   ],
+   "hidden": 76,
+   "by_state": {
+    "AL": [
+     9,
+     1047
+    ],
+    "MS": [
+     3,
+     424
+    ],
+    "LA": [
+     120,
+     7030
+    ],
+    "TX": [
+     141,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     2.9,
+     103
+    ],
+    "20": [
+     1.3,
+     1499
+    ],
+    "40": [
+     2.2,
+     1905
+    ],
+    "60": [
+     3.1,
+     1803
+    ],
+    "80": [
+     3.1,
+     2334
+    ],
+    "100": [
+     2.2,
+     1706
+    ],
+    "125": [
+     3.0,
+     966
+    ],
+    "150": [
+     1.3,
+     1013
+    ],
+    "200": [
+     0.0,
+     449
+    ],
+    "250": [
+     0.1,
+     830
+    ],
+    "300": [
+     0.0,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "hardhead_catfish",
+   "n": 2604,
+   "sets": 12943,
+   "app_band": [
+    1,
+    3,
+    30,
+    120
+   ],
+   "app": 0.83,
+   "app_ci": [
+    0.8,
+    0.85
+   ],
+   "fit_all": [
+    0,
+    0,
+    60,
+    110
+   ],
+   "held": 0.82,
+   "held_ci": [
+    0.79,
+    0.84
+   ],
+   "gain": [
+    -0.02,
+    -0.01
+   ],
+   "hidden": 1,
+   "by_state": {
+    "AL": [
+     177,
+     1047
+    ],
+    "MS": [
+     103,
+     424
+    ],
+    "LA": [
+     1574,
+     7030
+    ],
+    "TX": [
+     750,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     68.0,
+     103
+    ],
+    "20": [
+     53.8,
+     1499
+    ],
+    "40": [
+     40.8,
+     1905
+    ],
+    "60": [
+     28.1,
+     1803
+    ],
+    "80": [
+     13.7,
+     2334
+    ],
+    "100": [
+     5.7,
+     1706
+    ],
+    "125": [
+     2.2,
+     966
+    ],
+    "150": [
+     0.4,
+     1013
+    ],
+    "200": [
+     0.0,
+     449
+    ],
+    "250": [
+     0.2,
+     830
+    ],
+    "300": [
+     0.0,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "gafftopsail_catfish",
+   "n": 645,
+   "sets": 12943,
+   "app_band": [
+    1,
+    4,
+    40,
+    150
+   ],
+   "app": 0.81,
+   "app_ci": [
+    0.78,
+    0.84
+   ],
+   "fit_all": [
+    0,
+    0,
+    20,
+    88
+   ],
+   "held": 0.8,
+   "held_ci": [
+    0.77,
+    0.83
+   ],
+   "gain": [
+    -0.02,
+    -0.01
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     29,
+     1047
+    ],
+    "MS": [
+     18,
+     424
+    ],
+    "LA": [
+     407,
+     7030
+    ],
+    "TX": [
+     191,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     32.0,
+     103
+    ],
+    "20": [
+     14.9,
+     1499
+    ],
+    "40": [
+     10.9,
+     1905
+    ],
+    "60": [
+     5.9,
+     1803
+    ],
+    "80": [
+     2.3,
+     2334
+    ],
+    "100": [
+     0.9,
+     1706
+    ],
+    "125": [
+     0.4,
+     966
+    ],
+    "150": [
+     0.0,
+     1013
+    ],
+    "200": [
+     0.0,
+     449
+    ],
+    "250": [
+     0.0,
+     830
+    ],
+    "300": [
+     0.0,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "snowy_grouper",
+   "n": 31,
+   "sets": 12943,
+   "app_band": [
+    300,
+    450,
+    800,
+    1000
+   ],
+   "app": 0.5,
+   "app_ci": [
+    0.49,
+    0.54
+   ],
+   "fit_all": [
+    135,
+    200,
+    300,
+    440
+   ],
+   "held": 0.7,
+   "held_ci": [
+    0.6,
+    0.79
+   ],
+   "gain": [
+    0.08,
+    0.29
+   ],
+   "hidden": 97,
+   "by_state": {
+    "AL": [
+     3,
+     1047
+    ],
+    "MS": [
+     0,
+     424
+    ],
+    "LA": [
+     11,
+     7030
+    ],
+    "TX": [
+     17,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     0.0,
+     103
+    ],
+    "20": [
+     0.0,
+     1499
+    ],
+    "40": [
+     0.1,
+     1905
+    ],
+    "60": [
+     0.1,
+     1803
+    ],
+    "80": [
+     0.3,
+     2334
+    ],
+    "100": [
+     0.1,
+     1706
+    ],
+    "125": [
+     0.1,
+     966
+    ],
+    "150": [
+     0.4,
+     1013
+    ],
+    "200": [
+     0.9,
+     449
+    ],
+    "250": [
+     1.1,
+     830
+    ],
+    "300": [
+     0.3,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "yellowedge_grouper",
+   "n": 136,
+   "sets": 12943,
+   "app_band": [
+    350,
+    550,
+    900,
+    1150
+   ],
+   "app": 0.5,
+   "app_ci": [
+    0.5,
+    0.5
+   ],
+   "fit_all": [
+    135,
+    200,
+    400,
+    440
+   ],
+   "held": 0.89,
+   "held_ci": [
+    0.86,
+    0.91
+   ],
+   "gain": [
+    0.36,
+    0.41
+   ],
+   "hidden": 100,
+   "by_state": {
+    "AL": [
+     6,
+     1047
+    ],
+    "MS": [
+     0,
+     424
+    ],
+    "LA": [
+     64,
+     7030
+    ],
+    "TX": [
+     66,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     0.0,
+     103
+    ],
+    "20": [
+     0.1,
+     1499
+    ],
+    "40": [
+     0.1,
+     1905
+    ],
+    "60": [
+     0.0,
+     1803
+    ],
+    "80": [
+     0.0,
+     2334
+    ],
+    "100": [
+     0.1,
+     1706
+    ],
+    "125": [
+     0.5,
+     966
+    ],
+    "150": [
+     3.6,
+     1013
+    ],
+    "200": [
+     3.8,
+     449
+    ],
+    "250": [
+     5.8,
+     830
+    ],
+    "300": [
+     7.5,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "red_snapper",
+   "n": 5730,
+   "sets": 12943,
+   "app_band": [
+    40,
+    60,
+    200,
+    450
+   ],
+   "app": 0.69,
+   "app_ci": [
+    0.65,
+    0.71
+   ],
+   "fit_all": [
+    18,
+    60,
+    250,
+    440
+   ],
+   "held": 0.68,
+   "held_ci": [
+    0.65,
+    0.71
+   ],
+   "gain": [
+    -0.01,
+    0.0
+   ],
+   "hidden": 3,
+   "by_state": {
+    "AL": [
+     422,
+     1047
+    ],
+    "MS": [
+     130,
+     424
+    ],
+    "LA": [
+     2617,
+     7030
+    ],
+    "TX": [
+     2561,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     1.9,
+     103
+    ],
+    "20": [
+     11.2,
+     1499
+    ],
+    "40": [
+     29.3,
+     1905
+    ],
+    "60": [
+     47.1,
+     1803
+    ],
+    "80": [
+     55.7,
+     2334
+    ],
+    "100": [
+     56.3,
+     1706
+    ],
+    "125": [
+     72.6,
+     966
+    ],
+    "150": [
+     70.2,
+     1013
+    ],
+    "200": [
+     50.3,
+     449
+    ],
+    "250": [
+     25.9,
+     830
+    ],
+    "300": [
+     11.6,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "lane_snapper",
+   "n": 2446,
+   "sets": 12943,
+   "app_band": [
+    0,
+    20,
+    130,
+    400
+   ],
+   "app": 0.51,
+   "app_ci": [
+    0.49,
+    0.54
+   ],
+   "fit_all": [
+    0,
+    80,
+    200,
+    275
+   ],
+   "held": 0.68,
+   "held_ci": [
+    0.65,
+    0.71
+   ],
+   "gain": [
+    0.13,
+    0.21
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     183,
+     1047
+    ],
+    "MS": [
+     48,
+     424
+    ],
+    "LA": [
+     1269,
+     7030
+    ],
+    "TX": [
+     946,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     5.8,
+     103
+    ],
+    "20": [
+     6.0,
+     1499
+    ],
+    "40": [
+     10.5,
+     1905
+    ],
+    "60": [
+     16.4,
+     1803
+    ],
+    "80": [
+     23.0,
+     2334
+    ],
+    "100": [
+     28.5,
+     1706
+    ],
+    "125": [
+     42.1,
+     966
+    ],
+    "150": [
+     32.1,
+     1013
+    ],
+    "200": [
+     14.9,
+     449
+    ],
+    "250": [
+     3.9,
+     830
+    ],
+    "300": [
+     0.0,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "vermilion_snapper",
+   "n": 460,
+   "sets": 12943,
+   "app_band": [
+    50,
+    90,
+    250,
+    450
+   ],
+   "app": 0.74,
+   "app_ci": [
+    0.71,
+    0.78
+   ],
+   "fit_all": [
+    90,
+    125,
+    250,
+    440
+   ],
+   "held": 0.82,
+   "held_ci": [
+    0.8,
+    0.85
+   ],
+   "gain": [
+    0.06,
+    0.11
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     67,
+     1047
+    ],
+    "MS": [
+     3,
+     424
+    ],
+    "LA": [
+     139,
+     7030
+    ],
+    "TX": [
+     251,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     0.0,
+     103
+    ],
+    "20": [
+     0.0,
+     1499
+    ],
+    "40": [
+     0.2,
+     1905
+    ],
+    "60": [
+     0.4,
+     1803
+    ],
+    "80": [
+     0.8,
+     2334
+    ],
+    "100": [
+     3.4,
+     1706
+    ],
+    "125": [
+     8.7,
+     966
+    ],
+    "150": [
+     15.6,
+     1013
+    ],
+    "200": [
+     12.0,
+     449
+    ],
+    "250": [
+     7.0,
+     830
+    ],
+    "300": [
+     5.4,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "sand_seatrout",
+   "n": 5942,
+   "sets": 12943,
+   "app_band": [
+    3,
+    8,
+    40,
+    70
+   ],
+   "app": 0.5,
+   "app_ci": [
+    0.48,
+    0.53
+   ],
+   "fit_all": [
+    0,
+    0,
+    400,
+    440
+   ],
+   "held": 0.5,
+   "held_ci": [
+    0.5,
+    0.5
+   ],
+   "gain": [
+    -0.03,
+    0.02
+   ],
+   "hidden": 63,
+   "by_state": {
+    "AL": [
+     365,
+     1047
+    ],
+    "MS": [
+     161,
+     424
+    ],
+    "LA": [
+     3898,
+     7030
+    ],
+    "TX": [
+     1518,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     64.1,
+     103
+    ],
+    "20": [
+     47.0,
+     1499
+    ],
+    "40": [
+     45.0,
+     1905
+    ],
+    "60": [
+     45.9,
+     1803
+    ],
+    "80": [
+     46.8,
+     2334
+    ],
+    "100": [
+     43.3,
+     1706
+    ],
+    "125": [
+     44.5,
+     966
+    ],
+    "150": [
+     50.1,
+     1013
+    ],
+    "200": [
+     42.3,
+     449
+    ],
+    "250": [
+     44.3,
+     830
+    ],
+    "300": [
+     48.1,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "spot",
+   "n": 5280,
+   "sets": 12943,
+   "app_band": [
+    2,
+    4,
+    30,
+    200
+   ],
+   "app": 0.53,
+   "app_ci": [
+    0.5,
+    0.55
+   ],
+   "fit_all": [
+    0,
+    0,
+    250,
+    440
+   ],
+   "held": 0.53,
+   "held_ci": [
+    0.52,
+    0.55
+   ],
+   "gain": [
+    -0.01,
+    0.03
+   ],
+   "hidden": 8,
+   "by_state": {
+    "AL": [
+     424,
+     1047
+    ],
+    "MS": [
+     143,
+     424
+    ],
+    "LA": [
+     3226,
+     7030
+    ],
+    "TX": [
+     1487,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     69.9,
+     103
+    ],
+    "20": [
+     43.0,
+     1499
+    ],
+    "40": [
+     39.9,
+     1905
+    ],
+    "60": [
+     42.1,
+     1803
+    ],
+    "80": [
+     42.1,
+     2334
+    ],
+    "100": [
+     40.3,
+     1706
+    ],
+    "125": [
+     46.5,
+     966
+    ],
+    "150": [
+     48.6,
+     1013
+    ],
+    "200": [
+     38.5,
+     449
+    ],
+    "250": [
+     25.3,
+     830
+    ],
+    "300": [
+     14.9,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "southern_kingfish",
+   "n": 1623,
+   "sets": 12943,
+   "app_band": [
+    0,
+    2,
+    15,
+    40
+   ],
+   "app": 0.62,
+   "app_ci": [
+    0.6,
+    0.64
+   ],
+   "fit_all": [
+    0,
+    0,
+    60,
+    137
+   ],
+   "held": 0.78,
+   "held_ci": [
+    0.75,
+    0.8
+   ],
+   "gain": [
+    0.13,
+    0.19
+   ],
+   "hidden": 67,
+   "by_state": {
+    "AL": [
+     112,
+     1047
+    ],
+    "MS": [
+     59,
+     424
+    ],
+    "LA": [
+     644,
+     7030
+    ],
+    "TX": [
+     808,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     38.8,
+     103
+    ],
+    "20": [
+     33.3,
+     1499
+    ],
+    "40": [
+     25.5,
+     1905
+    ],
+    "60": [
+     15.3,
+     1803
+    ],
+    "80": [
+     8.7,
+     2334
+    ],
+    "100": [
+     4.8,
+     1706
+    ],
+    "125": [
+     2.5,
+     966
+    ],
+    "150": [
+     0.9,
+     1013
+    ],
+    "200": [
+     0.0,
+     449
+    ],
+    "250": [
+     0.6,
+     830
+    ],
+    "300": [
+     0.0,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "atlantic_croaker",
+   "n": 8331,
+   "sets": 12943,
+   "app_band": [
+    2,
+    5,
+    40,
+    200
+   ],
+   "app": 0.56,
+   "app_ci": [
+    0.52,
+    0.59
+   ],
+   "fit_all": [
+    0,
+    0,
+    250,
+    440
+   ],
+   "held": 0.53,
+   "held_ci": [
+    0.52,
+    0.55
+   ],
+   "gain": [
+    -0.05,
+    0.0
+   ],
+   "hidden": 8,
+   "by_state": {
+    "AL": [
+     617,
+     1047
+    ],
+    "MS": [
+     265,
+     424
+    ],
+    "LA": [
+     4954,
+     7030
+    ],
+    "TX": [
+     2495,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     84.5,
+     103
+    ],
+    "20": [
+     67.7,
+     1499
+    ],
+    "40": [
+     64.8,
+     1905
+    ],
+    "60": [
+     68.0,
+     1803
+    ],
+    "80": [
+     68.7,
+     2334
+    ],
+    "100": [
+     65.2,
+     1706
+    ],
+    "125": [
+     67.1,
+     966
+    ],
+    "150": [
+     69.0,
+     1013
+    ],
+    "200": [
+     59.9,
+     449
+    ],
+    "250": [
+     41.1,
+     830
+    ],
+    "300": [
+     28.4,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "red_porgy",
+   "n": 83,
+   "sets": 12943,
+   "app_band": [
+    60,
+    100,
+    300,
+    500
+   ],
+   "app": 0.77,
+   "app_ci": [
+    0.74,
+    0.81
+   ],
+   "fit_all": [
+    90,
+    150,
+    400,
+    440
+   ],
+   "held": 0.81,
+   "held_ci": [
+    0.75,
+    0.86
+   ],
+   "gain": [
+    -0.01,
+    0.08
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     41,
+     1047
+    ],
+    "MS": [
+     0,
+     424
+    ],
+    "LA": [
+     28,
+     7030
+    ],
+    "TX": [
+     14,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     0.0,
+     103
+    ],
+    "20": [
+     0.0,
+     1499
+    ],
+    "40": [
+     0.0,
+     1905
+    ],
+    "60": [
+     0.1,
+     1803
+    ],
+    "80": [
+     0.2,
+     2334
+    ],
+    "100": [
+     0.4,
+     1706
+    ],
+    "125": [
+     1.0,
+     966
+    ],
+    "150": [
+     2.0,
+     1013
+    ],
+    "200": [
+     3.1,
+     449
+    ],
+    "250": [
+     2.7,
+     830
+    ],
+    "300": [
+     1.8,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "king_mackerel",
+   "n": 613,
+   "sets": 12943,
+   "app_band": [
+    10,
+    30,
+    150,
+    650
+   ],
+   "app": 0.54,
+   "app_ci": [
+    0.52,
+    0.56
+   ],
+   "fit_all": [
+    0,
+    0,
+    20,
+    330
+   ],
+   "held": 0.54,
+   "held_ci": [
+    0.52,
+    0.57
+   ],
+   "gain": [
+    -0.02,
+    0.02
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     27,
+     1047
+    ],
+    "MS": [
+     27,
+     424
+    ],
+    "LA": [
+     217,
+     7030
+    ],
+    "TX": [
+     342,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     9.7,
+     103
+    ],
+    "20": [
+     4.5,
+     1499
+    ],
+    "40": [
+     5.5,
+     1905
+    ],
+    "60": [
+     6.8,
+     1803
+    ],
+    "80": [
+     5.5,
+     2334
+    ],
+    "100": [
+     3.9,
+     1706
+    ],
+    "125": [
+     3.7,
+     966
+    ],
+    "150": [
+     4.4,
+     1013
+    ],
+    "200": [
+     3.3,
+     449
+    ],
+    "250": [
+     1.7,
+     830
+    ],
+    "300": [
+     0.9,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "spanish_mackerel",
+   "n": 869,
+   "sets": 12943,
+   "app_band": [
+    0,
+    5,
+    40,
+    150
+   ],
+   "app": 0.71,
+   "app_ci": [
+    0.68,
+    0.73
+   ],
+   "fit_all": [
+    0,
+    0,
+    20,
+    110
+   ],
+   "held": 0.71,
+   "held_ci": [
+    0.68,
+    0.73
+   ],
+   "gain": [
+    -0.01,
+    -0.0
+   ],
+   "hidden": 4,
+   "by_state": {
+    "AL": [
+     36,
+     1047
+    ],
+    "MS": [
+     40,
+     424
+    ],
+    "LA": [
+     454,
+     7030
+    ],
+    "TX": [
+     339,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     44.7,
+     103
+    ],
+    "20": [
+     13.9,
+     1499
+    ],
+    "40": [
+     10.8,
+     1905
+    ],
+    "60": [
+     9.3,
+     1803
+    ],
+    "80": [
+     5.1,
+     2334
+    ],
+    "100": [
+     3.6,
+     1706
+    ],
+    "125": [
+     2.5,
+     966
+    ],
+    "150": [
+     2.4,
+     1013
+    ],
+    "200": [
+     1.3,
+     449
+    ],
+    "250": [
+     0.4,
+     830
+    ],
+    "300": [
+     0.9,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "southern_flounder",
+   "n": 1340,
+   "sets": 12943,
+   "app_band": [
+    0,
+    2,
+    30,
+    230
+   ],
+   "app": 0.47,
+   "app_ci": [
+    0.44,
+    0.51
+   ],
+   "fit_all": [
+    0,
+    20,
+    400,
+    440
+   ],
+   "held": 0.5,
+   "held_ci": [
+    0.5,
+    0.5
+   ],
+   "gain": [
+    -0.01,
+    0.06
+   ],
+   "hidden": 10,
+   "by_state": {
+    "AL": [
+     126,
+     1047
+    ],
+    "MS": [
+     37,
+     424
+    ],
+    "LA": [
+     876,
+     7030
+    ],
+    "TX": [
+     301,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     5.8,
+     103
+    ],
+    "20": [
+     9.9,
+     1499
+    ],
+    "40": [
+     9.9,
+     1905
+    ],
+    "60": [
+     10.4,
+     1803
+    ],
+    "80": [
+     8.2,
+     2334
+    ],
+    "100": [
+     9.1,
+     1706
+    ],
+    "125": [
+     13.3,
+     966
+    ],
+    "150": [
+     14.2,
+     1013
+    ],
+    "200": [
+     13.6,
+     449
+    ],
+    "250": [
+     9.8,
+     830
+    ],
+    "300": [
+     14.6,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "gray_triggerfish",
+   "n": 2124,
+   "sets": 12943,
+   "app_band": [
+    40,
+    70,
+    150,
+    400
+   ],
+   "app": 0.65,
+   "app_ci": [
+    0.61,
+    0.69
+   ],
+   "fit_all": [
+    18,
+    60,
+    200,
+    330
+   ],
+   "held": 0.65,
+   "held_ci": [
+    0.62,
+    0.69
+   ],
+   "gain": [
+    -0.0,
+    0.02
+   ],
+   "hidden": 3,
+   "by_state": {
+    "AL": [
+     94,
+     1047
+    ],
+    "MS": [
+     5,
+     424
+    ],
+    "LA": [
+     1099,
+     7030
+    ],
+    "TX": [
+     926,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     0.0,
+     103
+    ],
+    "20": [
+     4.3,
+     1499
+    ],
+    "40": [
+     10.1,
+     1905
+    ],
+    "60": [
+     17.5,
+     1803
+    ],
+    "80": [
+     20.0,
+     2334
+    ],
+    "100": [
+     21.6,
+     1706
+    ],
+    "125": [
+     32.0,
+     966
+    ],
+    "150": [
+     30.4,
+     1013
+    ],
+    "200": [
+     13.6,
+     449
+    ],
+    "250": [
+     4.5,
+     830
+    ],
+    "300": [
+     0.9,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "pinfish",
+   "n": 5176,
+   "sets": 12943,
+   "app_band": [
+    1,
+    2,
+    15,
+    100
+   ],
+   "app": 0.36,
+   "app_ci": [
+    0.33,
+    0.38
+   ],
+   "fit_all": [
+    0,
+    100,
+    300,
+    440
+   ],
+   "held": 0.65,
+   "held_ci": [
+    0.62,
+    0.67
+   ],
+   "gain": [
+    0.24,
+    0.34
+   ],
+   "hidden": 56,
+   "by_state": {
+    "AL": [
+     414,
+     1047
+    ],
+    "MS": [
+     109,
+     424
+    ],
+    "LA": [
+     2306,
+     7030
+    ],
+    "TX": [
+     2347,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     27.2,
+     103
+    ],
+    "20": [
+     23.5,
+     1499
+    ],
+    "40": [
+     27.9,
+     1905
+    ],
+    "60": [
+     31.6,
+     1803
+    ],
+    "80": [
+     34.2,
+     2334
+    ],
+    "100": [
+     41.9,
+     1706
+    ],
+    "125": [
+     63.8,
+     966
+    ],
+    "150": [
+     76.7,
+     1013
+    ],
+    "200": [
+     66.1,
+     449
+    ],
+    "250": [
+     47.7,
+     830
+    ],
+    "300": [
+     28.4,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "greater_amberjack",
+   "n": 167,
+   "sets": 12943,
+   "app_band": [
+    30,
+    80,
+    250,
+    525
+   ],
+   "app": 0.58,
+   "app_ci": [
+    0.52,
+    0.64
+   ],
+   "fit_all": [
+    18,
+    125,
+    200,
+    440
+   ],
+   "held": 0.61,
+   "held_ci": [
+    0.55,
+    0.67
+   ],
+   "gain": [
+    0.01,
+    0.05
+   ],
+   "hidden": 0,
+   "by_state": {
+    "AL": [
+     3,
+     1047
+    ],
+    "MS": [
+     0,
+     424
+    ],
+    "LA": [
+     92,
+     7030
+    ],
+    "TX": [
+     72,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     0.0,
+     103
+    ],
+    "20": [
+     0.8,
+     1499
+    ],
+    "40": [
+     1.1,
+     1905
+    ],
+    "60": [
+     0.8,
+     1803
+    ],
+    "80": [
+     1.5,
+     2334
+    ],
+    "100": [
+     1.2,
+     1706
+    ],
+    "125": [
+     2.8,
+     966
+    ],
+    "150": [
+     2.4,
+     1013
+    ],
+    "200": [
+     1.1,
+     449
+    ],
+    "250": [
+     0.8,
+     830
+    ],
+    "300": [
+     0.3,
+     335
+    ]
+   }
+  },
+  {
+   "survey": "trawl",
+   "fish": "red_drum",
+   "n": 120,
+   "sets": 12943,
+   "app_band": [
+    0,
+    1,
+    30,
+    90
+   ],
+   "app": 0.73,
+   "app_ci": [
+    0.68,
+    0.78
+   ],
+   "fit_all": [
+    0,
+    20,
+    80,
+    137
+   ],
+   "held": 0.73,
+   "held_ci": [
+    0.69,
+    0.76
+   ],
+   "gain": [
+    -0.03,
+    0.02
+   ],
+   "hidden": 12,
+   "by_state": {
+    "AL": [
+     2,
+     1047
+    ],
+    "MS": [
+     9,
+     424
+    ],
+    "LA": [
+     78,
+     7030
+    ],
+    "TX": [
+     31,
+     4442
+    ]
+   },
+   "table": {
+    "0": [
+     1.0,
+     103
+    ],
+    "20": [
+     2.2,
+     1499
+    ],
+    "40": [
+     2.1,
+     1905
+    ],
+    "60": [
+     1.3,
+     1803
+    ],
+    "80": [
+     0.6,
+     2334
+    ],
+    "100": [
+     0.3,
+     1706
+    ],
+    "125": [
+     0.2,
+     966
+    ],
+    "150": [
+     0.0,
+     1013
+    ],
+    "200": [
+     0.0,
+     449
+    ],
+    "250": [
+     0.0,
+     830
+    ],
+    "300": [
+     0.0,
+     335
+    ]
+   }
+  }
+ ]
+}

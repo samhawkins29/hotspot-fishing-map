@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Oct-Dec. BIGBEND: Very good off Crystal River, over live bottom from 25 ft out. ([Best](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
 - Nov-Feb. SW: Best in Nov-Feb: anglers caught them on 8% of boat trips in the open Gulf, against 2% the rest of the year. A captain says they stay bunched up until about late April. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A; [Capt. Dylan Hubbard](https://www.youtube.com/watch?v=nliTGCAaln4) A)
 - Mar-Apr: Peak spawning, late in the afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
 - Sep-Oct. BIGBEND: A captain finds them in 18-25 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
@@ -37,7 +38,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip: Hogfish sit on sand next to reefs, digging for crustaceans. ([DownSouthDave, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
 - Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tip, May. SE: Divers: work the west face of the third reef. ([Jim "Chiefy" Mathie](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
-- **Still missing:** NE May-Feb; ECF May-Feb; SE Dec-Feb; KEYS Dec-Feb; SW May-Sep; BIGBEND May-Aug, Nov-Feb; PAN May-Feb.
+- Tip, Oct-Dec. BIGBEND: Crystal River hogfish: October to December, 25 ft and deeper. ([Capt. Nick Warrington](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
+- **Still missing:** NE May-Feb; ECF May-Feb; SE Dec-Feb; KEYS Dec-Feb; SW May-Sep; BIGBEND Jan-Feb, May-Aug; PAN May-Feb.
 
 ### Spawning
 
@@ -58,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- MIDGROUNDS: Middle Grounds: where the reef stands tallest. ([Clarke 1986](https://core.ac.uk/download/301290915.pdf) A)
 - SW: The sand right beside a ledge, not on top of it, in 30-80 ft. The bite is a soft tap. ([Capt. Dustin (FishNCrazy Charters)](https://www.youtube.com/watch?v=gZR9aGyUtFw) B)
 - Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
 - May. SE: Off Boca and Deerfield, divers work the shore side of the third reef, 50-65 ft, and wrecks in about 65 ft. ([The](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
@@ -68,14 +71,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Knocker rig (light), Jig head and shrimp (reef). Rods: Light spinning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Tip, BIGBEND: Hogfish: a live shrimp on a knocker rig over low live bottom. ([Capt. Nick Warrington](https://www.highoctanefishing.com/crystal-river-fishing-report-march-2024) C)
 - Tip, SW: Hogfish rig: 2 oz knocker with beads, and a shrimp. ([Capt. Dustin (FishNCrazy Charters)](https://www.youtube.com/watch?v=gZR9aGyUtFw) C)
 
 ### Bait and lures
 
 - Bait: Fresh shrimp tails, Live shrimp, Small crabs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
+- Tip, Jan. SW: January grunts and hogfish: live shrimp on ledges in 20-45 ft. ([Capt. Danny Stasny](https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/) B)
 
 ### How to fish it
 
+- Jan. SW: Live shrimp on the bottom along ledges and reefs in 20-45 ft off Anna Maria. ([The 2023](https://www.islander.org/2023/01/seize-the-moment-head-to-the-gulf-for-a-variety-of-species/) C)
+- BIGBEND: A live shrimp on a knocker rig (the sinker slides down to the hook). In March, low live bottom in 40-50 ft, 35 miles out. ([Crystal 2024](https://www.highoctanefishing.com/crystal-river-fishing-report-march-2024) C)
 - Sep-Oct. BIGBEND: Live shrimp on the sand around rock, in 18-25 ft in fall. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
 - Dec-Mar. KEYS: Chum with shrimp over sea fans and sand in 25-35 ft, wait 15 minutes, then drop a fresh shrimp tail on a non-stainless circle hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)

@@ -9,7 +9,7 @@ let asked = 0;
 globalThis.fetch = async () => { asked++; return { ok: false }; };
 const json = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url)));
 const F = await import('../js/fishrules.js'), S = await import('../js/staterules.js'), C = await import('../js/closed-seasons.js'), E = await import('../js/fishrank-engine.js');
-const { boxRules } = await import('../js/box-limits.js');
+const { boxRules, crewBox, readStateLine } = await import('../js/box-limits.js');
 let n = 0;
 const ok = (c, m) => { assert.ok(c, m); console.log('ok   ' + m); n++; };
 const eq = (a, b, m) => { assert.equal(a, b, `${m}: got ${a}, want ${b}`); console.log('ok   ' + m); n++; };
@@ -86,8 +86,54 @@ delete rules.states.AL.species.sheepshead.changed;
 now = '2027-01-05T09:00:00'; eq(F.keepAt('sheepshead', bay, true), 'check', 'a week without a check: no longer says open'); now = '2026-12-29T09:00:00';
 // ---- the rest of the app ----
 from(DESTIN);
-ok(boxRules(F.bagWords('red_snapper', deep), false, 12).rules && /don't add up Alabama/.test(boxRules(F.bagWords('red_snapper', gs), true, 12).unread), 'Fill the box: Florida limits out in federal water, says it can\'t add up in Alabama water');
-from(ORANGE); ok(/Alabama/.test(boxRules(F.bagWords('red_snapper', deep), false, 12).unread), 'and not when landing in Alabama'); from(null);
+// Fill the box: every state that counts, the smaller number wins, words we don't know leave the fish out
+const box = (ids, w, inState, crew) => crewBox(ids.map((id) => ({ id, ...boxRules(F.bagWords(id, w), inState, 12) })), crew);
+const one = (id, w, inState, crew = 3) => box([id], w, inState, crew).fish[0];
+const AL = rules.states.AL.species, num = (t) => Number(t.match(/\d+/)[0]);
+from(null);
+eq(one('sheepshead', bay, true).max, 3 * num(AL.sheepshead.bag), 'Fill the box: 3 people, Alabama sheepshead');
+eq(one('cobia', bay, true, 4).max, 2, 'cobia: the boat limit holds for 4 people');
+eq(box(['gag', 'red_grouper', 'scamp'], gs, true, 1).total, 4, 'Alabama grouper: 4 a person together'); eq(box(['white_grunt', 'red_porgy'], bay, true, 1).total, 20, 'Alabama grunts and porgies share 20');
+eq(box(['southern_flounder', 'gulf_flounder'], bay, true, 1).total, num(AL.southern_flounder.bag), 'both flounders share one limit');
+eq(one('red_snapper', p(-93.6, 29.0), false, 1).max, 2, 'red snapper off western Louisiana in federal water: NOAA\'s 2, not the state\'s 4');
+ok(/no federal limit/.test(one('sheepshead', deep, false).unread), 'no federal limit written down: left out, not guessed');
+ok(/gives no limit/.test(one('wahoo', deep, false).unread), 'a fish Alabama does not list is left out'); ok(one('striped_mullet', p(-90, 29.2), true).unread, 'pounds are not fish');
+{ const both = one('spotted_seatrout', p(-87.46, 30.40), true, 1); ok(both.max === Math.min(num(AL.spotted_seatrout.bag), one('spotted_seatrout', p(-87.2, 30.38), true, 1).max), 'on the Perdido Bay line the smaller of Alabama\'s and Florida\'s counts'); }
+AL.sheepshead.changed = '2026-12-29'; ok(/changed its page/.test(one('sheepshead', bay, true).unread), 'a changed page is not added up'); delete AL.sheepshead.changed;
+now = '2027-01-05T09:00:00'; ok(one('sheepshead', bay, true).unread, 'nor a copy a week old'); now = '2026-12-29T09:00:00';
+for (const odd of ['5 per person except Sundays', '5 per person, counted in 9 mystery fish together', 'None may be kept', '5']) eq(readStateLine(odd), null, `"${odd}" is not read`);
+{ // which lines are left out today: sharks, tarpon tags, bluefin, seasons by gear, and fish nobody may keep
+  const left = Object.entries(rules.states).flatMap(([st, b]) => Object.entries(b.species).filter(([, r]) => r.bag && !readStateLine(r.bag)).map(([id]) => id));
+  const SIDE = /shark|bonnethead|hammerhead|mako|tarpon|bluefin|goliath|striped_mullet|swordfish/; eq(left.filter((id) => !SIDE.test(id)).join(), '', 'every other fish\'s bag limit can be added up');
+  eq(Object.entries(rules.federal).filter(([, r]) => !readStateLine(r.bag)).map(([id]) => id).join(), 'goliath_grouper,red_drum', 'and NOAA\'s, but for the two nobody may keep');
+}
+{ const Y = await import('../js/yourbox.js'), show = (id, w, shore) => { const spot = { ...w, shore }; return text(Y.boxHTML(Y.yourBox([{ id, spot, keep: C.keepOnDate(id, spot, true, '2026-12-29') }], 3, '2026-12-29'), { name: (x) => x, open: true })); };
+  from(null); let h = show('gray_triggerfish', gs, 5); ok(/up to 3 fish/.test(h) && !/FWC|State Reef Fish Angler/.test(h) && /Alabama Marine Resources/.test(h), 'Your box in Alabama water: its number, who to ask, and no Florida sign-up');
+  h = show('sheepshead', p(-90, 29.2), 1); ok(/Not counted/.test(h) && /Louisiana/.test(h), 'and Louisiana fish are not counted');
+  from(DESTIN); ok(/State Reef Fish Angler/.test(show('vermilion_snapper', deep, 40)), 'home to Destin: Florida\'s sign-up shows'); }
+// ---- more than one stop: a fish on board has to be legal at every stop (found by a second reader, Dec 29) ----
+{ const Y = await import('../js/yourbox.js'), PCOLA = { lon: -87.21, lat: 30.33 }, GALV = { lon: -94.72, lat: 29.34 };
+  const trip = (land, date, ...stops) => { from(land); const f = stops.map(([id, lon, lat, shore]) => { const spot = { ...p(lon, lat), shore }, w = E.watersOf({ id, ...spot });
+    return { id, spot, keep: C.keepOnDate(id, { ...spot, region: w.region }, w.inState, date, E.STATE_WATERS_ONLY.has(id)) }; }); return Y.yourBox(f, 3, date); };
+  const D = '2026-12-29', J = '2027-01-10';
+  for (const [name, want, ...t] of [
+    ['red snapper off Pensacola, then trout in Mobile Bay', 9, PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['spotted_seatrout', -88.0, 30.45, 0.5]],
+    ['red snapper, then triggerfish in Alabama water', 3, PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['gray_triggerfish', -87.7, 30.15, 5]],
+    ['red snapper, then gray snapper in Mobile Bay', 15, PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['gray_snapper', -88.0, 30.45, 0.5]],
+    ['red snapper, then kingfish where Alabama\'s water still counts for snapper', 9, DESTIN, D, ['red_snapper', -87.3, 30.0, 22], ['king_mackerel', -87.7, 30.15, 5]],
+    ['black grouper in January, then kingfish in federal water', 9, PCOLA, J, ['black_grouper', -87.2, 30.28, 3], ['king_mackerel', -87.3, 30.0, 22]],
+    ['yellowfin grouper in January, then vermilion in federal water', 30, DESTIN, J, ['yellowfin_grouper', -86.6, 30.3, 5], ['vermilion_snapper', -86.6, 30.0, 24]],
+    ['Texas red snapper, then kingfish in federal water', 9, GALV, D, ['red_snapper', -94.7, 29.2, 6], ['king_mackerel', -94.6, 29.0, 18]],
+    ['redfish in Pensacola Bay, then kingfish in federal water', 9, PCOLA, D, ['red_drum', -87.27, 30.38, 0.5], ['king_mackerel', -87.3, 30.0, 22]],
+    ['trout in Mississippi, sheepshead in Mobile Bay', 42, null, D, ['spotted_seatrout', -88.9, 30.33, 0.5], ['sheepshead', -88.0, 30.45, 0.5]],
+    ['cobia in Mississippi, sheepshead in Mobile Bay', 26, null, D, ['cobia', -88.9, 30.33, 0.5], ['sheepshead', -88.0, 30.45, 0.5]],
+    ['pompano off Pensacola, trout in Mobile Bay', 18, PCOLA, D, ['florida_pompano', -87.2, 30.28, 3], ['spotted_seatrout', -88.0, 30.45, 0.5]],
+    ['gray snapper in Mobile Bay, mutton and yellowtail in Pensacola Bay', 30, null, D, ['gray_snapper', -88.0, 30.45, 0.5], ['mutton_snapper', -87.27, 30.38, 0.5], ['yellowtail_snapper', -87.27, 30.38, 0.5]],
+  ]) { const b = trip(...t); ok(b.total <= want, `${name}: ${b.total}, the law allows ${want}`); ok(b.total > 0 || /snapper|cobia/.test(name), `${name}: and something is counted`); }
+  const b = trip(PCOLA, D, ['red_snapper', -87.3, 30.0, 22], ['spotted_seatrout', -88.0, 30.45, 0.5]); ok(/You may not have one on board in Alabama state water/.test(Y.boxLine(b.rows[0], 3)), 'and the stop card says why');
+  eq(trip(DESTIN, D, ['red_snapper', -86.6, 30.0, 24], ['vermilion_snapper', -86.7, 30.0, 24]).total, 36, 'two stops off Destin still add up as before'); from(ORANGE); }
+from(DESTIN); ok(one('red_snapper', deep, false).max > 0, 'home to Destin from federal water: Florida\'s and NOAA\'s limits');
+from(ORANGE); eq(one('red_snapper', deep, false, 2).max, 2 * num(AL.red_snapper.bag), 'and home to Alabama, Alabama\'s');
 eq(E.watersOf({ ...gs, shore: 5, id: 'red_drum' }).inState, false, '5 miles off Alabama is not state water for red drum'); eq(E.watersOf({ ...gs, shore: 5, id: 'gag' }).inState, true, 'and is for gag');
 eq(E.watersOf({ region: 'PAN', lon: -86.5, lat: 30.3, shore: 5, id: 'red_drum' }).inState, true, 'Florida keeps its 9 miles');
 ok(/Alabama Marine Resources/.test(C.keepOnDate('red_snapper', deep, false, '2026-12-30').text) && !/FWC/.test(C.keepOnDate('red_snapper', deep, false, '2026-12-30').text), 'the day plan names Alabama, not FWC');

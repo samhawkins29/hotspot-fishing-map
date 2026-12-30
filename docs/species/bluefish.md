@@ -27,15 +27,21 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: In the passes near Anna Maria. Open water is fine, you don't need structure. ([The 2023](https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/) C)
 - Jan. NE: The peak for young fish off northern Florida. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Feb-Mar, Dec. NE: Young fish winter off northern Florida. Only the fall-born group is left by March. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Jan-Mar. ECF: Best in Jan-Mar: anglers caught them on 5% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-Apr. NE: Best in Mar-Apr: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-Oct. PAN: Small ones are in the bays from Panama City to Apalachicola from April to October. Survey nets had them in 9 to 16% of sets, most in April. Half were under 14 in. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Dec-Feb. LA: Winter is bluefish time at a shallow Louisiana rig: in 72 ft of water they were thick at mid-depth in winter and gone the rest of the year. One rig, 1995 to 1997. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- May-Sep. AL: Alabama anglers have caught them best from May to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-Apr. ECF, SE: Females ready to spawn were found off Florida in these months. ([Robillard 2007](https://consensus.app/papers/details/w:bd16b0ec-452c-4c9f-8147-a1fc8510dcd9/) A)
+- Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Tip, Dec. SE: Jupiter bluefish: flats and channel edges, under birds or bait. ([Capt. Craig Korczynski](https://coastalanglermag.com/?p=185312) C)
-- **Still missing:** NE May-Nov; ECF May-Dec; SE May-Feb; SW Jan-Nov; BIGBEND all year; PAN Sep-Jul.
+- **Still missing:** NE May-Nov; ECF May-Dec; SE May-Feb; SW Feb-Nov; BIGBEND all year; PAN Nov-Mar.
 
 ### Spawning
 
@@ -57,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct. SW: Bait schools from the beach out to about 35 ft, Boca Grande to Sanibel. Cast or troll a small shiny spoon. ([Capt 2025](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Dec. SE: Jupiter flats and channel edges. Find birds or a school of bait first, then free-line a live shrimp. ([Coastal 2020](https://coastalanglermag.com/?p=185312) C)
 
 ## How to catch it
@@ -73,6 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Oct. SW: Look for them breaking on top over the deep grass flats. Add 6 in of 60 lb leader against their teeth. ([Bradenton](https://patch.com/florida/bradenton/get-jazzed-about-blues-this-month) C)
 - Jan. ECF: From the end of a jetty: a shiny jig, wound back fast. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
 - Nov-Mar. SE: From Martin County beaches: a large spoon, a topwater plug or a fast jig. ([Martin](https://discovermartin.com/surfs-up-for-pompano/) C)
 - Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
@@ -84,6 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - NE, ECF: In winter look farther out for the big ones: fish over about 18 inches spend winter offshore. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A)
+- Mar-May. PAN: Big ones can turn up. In spring 1978, bluefish averaging about 30 in came through Panama City along with the usual small ones. ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
 
 ### Letting it go
 
@@ -220,6 +229,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): upper water temperature 80.6 to 92 F; upper water temperature 27 to 33.3 F. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.3 -> 0.4, Jun 0.25 -> 0.4, Jul 0.25 -> 0.4, Aug 0.25 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 - 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF May 0.35 -> 0.4, Oct 0.15 -> 0.4; SE Apr 0.05 -> 0.4, Oct 0.05 -> 0.4, Nov 0.05 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
