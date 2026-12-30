@@ -2,52 +2,774 @@
  "checked": "2026-12-30",
  "about": "Hand-kept: what a page says about a pier on NOAA's register (shore.json, by id) or in texas_piers.json. is: open = a page says so, listed = a page has its prices or hours but does not say it is open today, call = could not tell, closed. Anything not here says Not checked. Read them all again when you change `checked`.",
  "sources": {
-  "noaa_register": {"title": "NOAA Fisheries: public fishing access site register, 2026", "url": "https://apps-st.fisheries.noaa.gov/msd/html/siteRegister.jsp", "kind": "agency", "read": "yes", "area": "southeast"},
-  "noaa_anglers_gulf": {"title": "NOAA angler survey (MRIP): dockside interviews in Alabama and Mississippi, 2015-2025", "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/", "kind": "survey", "read": "yes", "area": "southeast"},
-  "alapark": {"title": "Alabama State Parks: Gulf State Park pier", "url": "https://www.alapark.com/parks/gulf-state-park/fishing-and-education-pier", "kind": "agency", "read": "yes", "area": "southeast"},
-  "cedar": {"title": "Mobile County Parks: Cedar Point Pier", "url": "https://www.mobilecountyparks.com/cedar-point-pier/", "kind": "agency", "read": "yes", "area": "southeast"},
-  "wlox_urie": {"title": "WLOX: Fred Urie Pier reopens, Feb 5, 2026", "url": "https://www.wlox.com/2026/02/05/fred-urie-pier-reopens-after-renovations/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "wlox_combs": {"title": "WLOX: Ken Combs Pier reopens, Feb 25, 2026", "url": "https://www.wlox.com/2026/02/25/ken-combs-pier-gulfport-reopens-nearly-six-years-after-storm-damage/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "wlox_pasc": {"title": "WLOX: Pascagoula Beach Pier reopens, May 22, 2026", "url": "https://www.wlox.com/2026/05/22/pascagoula-beach-pier-reopens-with-new-upgrades/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "nps_ms": {"title": "National Park Service: fishing in Mississippi", "url": "https://www.nps.gov/guis/planyourvisit/fishing-in-mississippi.htm", "kind": "agency", "read": "yes", "area": "southeast"},
-  "biloxi": {"title": "City of Biloxi: harbors, marinas and piers", "url": "https://biloxi.ms.us/harbors-marinas-and-piers/", "kind": "agency", "read": "yes", "area": "southeast"},
-  "stp": {"title": "St. Tammany Parish: fishing pier", "url": "https://www.stpgov.org/visitors/st_tammany_fishing_pier/index.php", "kind": "agency", "read": "yes", "area": "southeast"},
-  "northshore": {"title": "Visit the Northshore: Sunset Point pier", "url": "https://www.visitthenorthshore.com/listing/sunset-point-%26-fishing-pier/520/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "vencil": {"title": "Vencil Group: Sunset Point rebuild, 2026", "url": "https://vencilgroup.com/blog/sunset-point-isnt-one-construction-project-its-two-running-on-different-clocks", "kind": "store", "read": "yes", "area": "southeast"},
-  "cameronpj": {"title": "Cameron Parish: jetty pier", "url": "https://cameronpj.org/cameron-jetty-pier-facility/", "kind": "agency", "read": "yes", "area": "southeast"},
-  "grandisle": {"title": "Town of Grand Isle: new fishing pier, Dec 9, 2024", "url": "https://townofgrandisle.com/new-fishing-pier-is-open-in-grand-isle/", "kind": "agency", "read": "yes", "area": "southeast"},
-  "la_park": {"title": "Explore Louisiana: Grand Isle State Park", "url": "https://www.explorelouisiana.com/state-parks/grand-isle-state-park", "kind": "agency", "read": "yes", "area": "southeast"},
-  "la_sportsman": {"title": "Louisiana Sportsman: Grand Isle, June 23, 2023", "url": "https://www.louisianasportsman.com/fishing/inshore-fishing/grand-isles-grand-return/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "laporte": {"title": "Yahoo News: Sylvan Beach Pier reopens, Aug 24, 2026", "url": "https://www.yahoo.com/news/articles/la-porte-celebrates-reopening-repaired-230457044.html", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "tpwd_bobhall": {"title": "Texas Parks and Wildlife: Bob Hall Pier, April 2026", "url": "https://tpwd.texas.gov/newsmedia/releases/?req=20260410b", "kind": "agency", "read": "yes", "area": "southeast"},
-  "bobhall_fee": {"title": "Yahoo News: Bob Hall Pier to begin charging", "url": "https://www.yahoo.com/news/us/articles/bob-hall-pier-begin-charging-233533797.html", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "portaransas": {"title": "Visit Port Aransas: piers", "url": "https://www.portaransas.org/blog/stories/post/port-aransas-piers/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "p61": {"title": "61st Street Fishing Pier: its own site", "url": "https://www.61stpier.com/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "p61_prices": {"title": "61st Street Fishing Pier: prices", "url": "https://www.61stpier.com/prices", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "p90": {"title": "Galveston Fishing Pier: its own site", "url": "https://galvestonfishingpier.com/pier-info", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "seawolf": {"title": "Visit Galveston: Seawolf Park", "url": "https://visitgalveston.com/directory/seawolf-park-fishing-piers", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "fulton": {"title": "Visit Rockport-Fulton: Fulton Fishing Pier", "url": "https://www.rockportfulton.com/fulton-fishing-pier", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "goose": {"title": "Texas Parks and Wildlife: Goose Island pier, Nov 2020", "url": "https://tpwd.texas.gov/newsmedia/releases/?req=20201116b", "kind": "agency", "read": "yes", "area": "southeast"},
-  "tx_parks": {"title": "Texas Parks and Wildlife: fishing in state parks", "url": "https://tpwd.texas.gov/publications/pwdpubs/media/pwd_lf_p4502_0064i.pdf", "kind": "agency", "read": "yes", "area": "southeast"},
-  "pirates": {"title": "Pirate's Landing Fishing Pier: its own site", "url": "https://piratespier.com/", "kind": "magazine", "read": "yes", "area": "southeast"},
-  "glo_lavaca": {"title": "Texas General Land Office: Port Lavaca pier", "url": "https://glo.texas.gov/coastal/coastal-projects/port-lavaca-causeway-fishing-pier-improvements-2", "kind": "agency", "read": "yes", "area": "southeast"}
+  "noaa_register": {
+   "title": "NOAA Fisheries: public fishing access site register, 2026",
+   "url": "https://apps-st.fisheries.noaa.gov/msd/html/siteRegister.jsp",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_anglers_gulf": {
+   "title": "NOAA angler survey (MRIP): dockside interviews in Alabama and Mississippi, 2015-2025",
+   "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "alapark": {
+   "title": "Alabama State Parks: Gulf State Park pier",
+   "url": "https://www.alapark.com/parks/gulf-state-park/fishing-and-education-pier",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "cedar": {
+   "title": "Mobile County Parks: Cedar Point Pier",
+   "url": "https://www.mobilecountyparks.com/cedar-point-pier/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "wlox_urie": {
+   "title": "WLOX: Fred Urie Pier reopens, Feb 5, 2026",
+   "url": "https://www.wlox.com/2026/02/05/fred-urie-pier-reopens-after-renovations/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "wlox_combs": {
+   "title": "WLOX: Ken Combs Pier reopens, Feb 25, 2026",
+   "url": "https://www.wlox.com/2026/02/25/ken-combs-pier-gulfport-reopens-nearly-six-years-after-storm-damage/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "wlox_pasc": {
+   "title": "WLOX: Pascagoula Beach Pier reopens, May 22, 2026",
+   "url": "https://www.wlox.com/2026/05/22/pascagoula-beach-pier-reopens-with-new-upgrades/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "nps_ms": {
+   "title": "National Park Service: fishing in Mississippi",
+   "url": "https://www.nps.gov/guis/planyourvisit/fishing-in-mississippi.htm",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "biloxi": {
+   "title": "City of Biloxi: harbors, marinas and piers",
+   "url": "https://biloxi.ms.us/harbors-marinas-and-piers/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "stp": {
+   "title": "St. Tammany Parish: fishing pier",
+   "url": "https://www.stpgov.org/visitors/st_tammany_fishing_pier/index.php",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "northshore": {
+   "title": "Visit the Northshore: Sunset Point pier",
+   "url": "https://www.visitthenorthshore.com/listing/sunset-point-%26-fishing-pier/520/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "vencil": {
+   "title": "Vencil Group: Sunset Point rebuild, 2026",
+   "url": "https://vencilgroup.com/blog/sunset-point-isnt-one-construction-project-its-two-running-on-different-clocks",
+   "kind": "store",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "cameronpj": {
+   "title": "Cameron Parish: jetty pier",
+   "url": "https://cameronpj.org/cameron-jetty-pier-facility/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "grandisle": {
+   "title": "Town of Grand Isle: new fishing pier, Dec 9, 2024",
+   "url": "https://townofgrandisle.com/new-fishing-pier-is-open-in-grand-isle/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "la_park": {
+   "title": "Explore Louisiana: Grand Isle State Park",
+   "url": "https://www.explorelouisiana.com/state-parks/grand-isle-state-park",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "laporte": {
+   "title": "Yahoo News: Sylvan Beach Pier reopens, Aug 24, 2026",
+   "url": "https://www.yahoo.com/news/articles/la-porte-celebrates-reopening-repaired-230457044.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "tpwd_bobhall": {
+   "title": "Texas Parks and Wildlife: Bob Hall Pier, April 2026",
+   "url": "https://tpwd.texas.gov/newsmedia/releases/?req=20260410b",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bobhall_fee": {
+   "title": "Yahoo News: Bob Hall Pier to begin charging",
+   "url": "https://www.yahoo.com/news/us/articles/bob-hall-pier-begin-charging-233533797.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "portaransas": {
+   "title": "Visit Port Aransas: piers",
+   "url": "https://www.portaransas.org/blog/stories/post/port-aransas-piers/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "p61": {
+   "title": "61st Street Fishing Pier: its own site",
+   "url": "https://www.61stpier.com/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "p61_prices": {
+   "title": "61st Street Fishing Pier: prices",
+   "url": "https://www.61stpier.com/prices",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "p90": {
+   "title": "Galveston Fishing Pier: its own site",
+   "url": "https://galvestonfishingpier.com/pier-info",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "seawolf": {
+   "title": "Visit Galveston: Seawolf Park",
+   "url": "https://visitgalveston.com/directory/seawolf-park-fishing-piers",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fulton": {
+   "title": "Visit Rockport-Fulton: Fulton Fishing Pier",
+   "url": "https://www.rockportfulton.com/fulton-fishing-pier",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "goose": {
+   "title": "Texas Parks and Wildlife: Goose Island pier, Nov 2020",
+   "url": "https://tpwd.texas.gov/newsmedia/releases/?req=20201116b",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "tx_parks": {
+   "title": "Texas Parks and Wildlife: fishing in state parks",
+   "url": "https://tpwd.texas.gov/publications/pwdpubs/media/pwd_lf_p4502_0064i.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "pirates": {
+   "title": "Pirate's Landing Fishing Pier: its own site",
+   "url": "https://piratespier.com/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "glo_lavaca": {
+   "title": "Texas General Land Office: Port Lavaca pier",
+   "url": "https://glo.texas.gov/coastal/coastal-projects/port-lavaca-causeway-fishing-pier-improvements-2",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "wlox_libby": {
+   "title": "WLOX: Libby Milner Roland Pier reopens, March 19, 2026",
+   "url": "https://www.wlox.com/2026/03/19/gulfport-celebrates-reopening-libby-milner-roland-pier/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "wlox_simpson": {
+   "title": "WLOX: Jim Simpson Pier reopens, Sept 30, 2026",
+   "url": "https://www.wlox.com/2026/09/30/jim-simpson-pier-reopens-six-years-after-hurricane-zeta/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "biloxi_2026": {
+   "title": "City of Biloxi: State of the City, 2026",
+   "url": "https://biloxi.ms.us/2026-state-of-the-city-biloxi-is-real/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "wlox_biloxi": {
+   "title": "WLOX: Biloxi opens piers damaged by Zeta, Dec 2021",
+   "url": "https://www.wlox.com/2021/12/10/biloxi-opening-piers-damaged-by-hurricane-zeta/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gi_fishing": {
+   "title": "Town of Grand Isle: fishing piers",
+   "url": "https://townofgrandisle.com/fishing/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gi_ada": {
+   "title": "Lafourche Gazette: Grand Isle ADA pier reopens, Oct 28, 2026",
+   "url": "https://www.lafourchegazette.com/announcements/grand-isle-ada-fishing-pier-reopens-following-completion-of-repairs/article_5ca000b7-556c-4a61-8ed1-a74958fbe1f4.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "leeville": {
+   "title": "Louisiana's Cajun Bayou: Leeville Fishing Pier",
+   "url": "https://www.lacajunbayou.com/things-to-see-and-do/outdoor-sports-and-recreation/leeville-fishing-pier",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "porta_fishing": {
+   "title": "Visit Port Aransas: fishing",
+   "url": "https://www.portaransas.org/things-to-do/fishing/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  }
  },
  "piers": {
-  "AL-0010": {"is": "open", "text": "Open day and night, every day, unless weather or repairs close it.", "src": ["alapark"], "facts": [["$10 to fish, free under 12. $3 to walk. Parking is $15 a day.", ["alapark"]]], "license": ["You need an Alabama saltwater license. The pier fee does not include it.", ["alapark"]]},
-  "AL-0114": {"is": "open", "fee": false, "text": "Open day and night, every day but Christmas.", "src": ["cedar"], "facts": [["Free to fish, and free parking.", ["cedar"]]], "license": ["Alabama residents don't need a saltwater license here. The page does not say what visitors need, so ask.", ["cedar"]]},
-  "MS-0107": {"is": "open", "name": "Fred Urie Pier", "text": "Rebuilt and open again since February 2026.", "src": ["wlox_urie"]},
-  "MS-0275": {"is": "open", "name": "Ken Combs Pier (Courthouse Road)", "text": "Rebuilt and open again since February 2026.", "src": ["wlox_combs"], "facts": [["850 feet long, with a 290-foot jetty.", ["wlox_combs"]]]},
-  "MS-4297": {"is": "open", "name": "Pascagoula Beach Pier", "text": "Open again since May 22, 2026.", "src": ["wlox_pasc"], "facts": [["Lights on the deck, green fish lights and a cleaning station.", ["wlox_pasc"]]]},
-  "MS-4310": {"is": "listed", "name": "Davis Bayou Pier (Gulf Islands National Seashore)", "text": "The park's page recommends it. It does not say if it is open today.", "src": ["nps_ms"]},
-  "MS-0035": {"is": "listed", "text": "On the city's list of piers. It does not say if it is open today.", "src": ["biloxi"], "facts": [["You can drive onto it. 4,700 feet long.", ["biloxi"]]]},
-  "MS-4425": {"is": "listed", "kind": "pier", "name": "Forrest Avenue Pier", "text": "On the city's list of piers. It does not say if it is open today.", "src": ["biloxi"], "facts": [["400 feet long, on the Back Bay.", ["biloxi"]]]},
-  "LA-3504": {"is": "closed", "text": "Closed since Hurricane Ida. A new pier is being built and should be done in early 2027.", "src": ["stp"]},
-  "LA-3325": {"is": "closed", "text": "Closed since Hurricane Ida. The city hired a builder in March 2026. No opening date yet.", "src": ["northshore", "vencil"]},
-  "LA-0050": {"is": "call", "text": "It may be closed. The parish shut the jetty pier and the road to it in March 2019, and we found no word that it opened again. NOAA still lists it.", "src": ["cameronpj"]},
-  "LA-0150": {"is": "call", "text": "We could not tell if you can still fish here. In December 2024 the town opened a new free 960-foot pier just before you reach the island. It may be the better choice.", "src": ["grandisle"]},
-  "LA-0151": {"is": "call", "text": "We could not tell if you can still fish here. In December 2024 the town opened a new free 960-foot pier just before you reach the island. It may be the better choice.", "src": ["grandisle"]},
-  "LA-0256": {"is": "call", "text": "The state's visitor page lists a 900-foot pier. In June 2023 it was still being rebuilt, and we found no page that says it is open.", "src": ["la_park", "la_sportsman"]},
-  "TX-sylvan": {"is": "open", "text": "Repaired and open again since August 2026.", "src": ["laporte"], "facts": [["1,100 feet long.", ["laporte"]]]}
+  "AL-0010": {
+   "is": "open",
+   "text": "Open day and night, every day, unless weather or repairs close it.",
+   "src": [
+    "alapark"
+   ],
+   "facts": [
+    [
+     "$10 to fish, free under 12. $3 to walk. Parking is $15 a day.",
+     [
+      "alapark"
+     ]
+    ]
+   ],
+   "license": [
+    "You need an Alabama saltwater license. The pier fee does not include it.",
+    [
+     "alapark"
+    ]
+   ]
+  },
+  "AL-0114": {
+   "is": "open",
+   "fee": false,
+   "text": "Open day and night, every day but Christmas.",
+   "src": [
+    "cedar"
+   ],
+   "facts": [
+    [
+     "Free to fish, and free parking.",
+     [
+      "cedar"
+     ]
+    ]
+   ],
+   "license": [
+    "Alabama residents don't need a saltwater license here. The page does not say what visitors need, so ask.",
+    [
+     "cedar"
+    ]
+   ]
+  },
+  "MS-0107": {
+   "is": "open",
+   "name": "Fred Urie Pier",
+   "text": "Rebuilt and open again since February 2026.",
+   "src": [
+    "wlox_urie"
+   ]
+  },
+  "MS-0275": {
+   "is": "open",
+   "name": "Ken Combs Pier (Courthouse Road)",
+   "text": "Rebuilt and open again since February 2026.",
+   "src": [
+    "wlox_combs"
+   ],
+   "facts": [
+    [
+     "850 feet long, with a 290-foot jetty.",
+     [
+      "wlox_combs"
+     ]
+    ]
+   ]
+  },
+  "MS-4297": {
+   "is": "open",
+   "name": "Pascagoula Beach Pier",
+   "text": "Open again since May 22, 2026.",
+   "src": [
+    "wlox_pasc"
+   ],
+   "facts": [
+    [
+     "Lights on the deck, green fish lights and a cleaning station.",
+     [
+      "wlox_pasc"
+     ]
+    ]
+   ]
+  },
+  "MS-4310": {
+   "is": "listed",
+   "name": "Davis Bayou Pier (Gulf Islands National Seashore)",
+   "text": "The park's page recommends it. It does not say if it is open today.",
+   "src": [
+    "nps_ms"
+   ]
+  },
+  "MS-0035": {
+   "is": "listed",
+   "text": "On the city's list of piers. It does not say if it is open today.",
+   "src": [
+    "biloxi"
+   ],
+   "facts": [
+    [
+     "You can drive onto it. 4,700 feet long.",
+     [
+      "biloxi"
+     ]
+    ]
+   ]
+  },
+  "MS-4425": {
+   "is": "listed",
+   "kind": "pier",
+   "name": "Forrest Avenue Pier",
+   "text": "On the city's list of piers. It does not say if it is open today.",
+   "src": [
+    "biloxi"
+   ],
+   "facts": [
+    [
+     "400 feet long, on the Back Bay.",
+     [
+      "biloxi"
+     ]
+    ]
+   ]
+  },
+  "LA-3504": {
+   "is": "closed",
+   "text": "Closed since Hurricane Ida. A new pier is being built and should be done in early 2027.",
+   "src": [
+    "stp"
+   ]
+  },
+  "LA-3325": {
+   "is": "closed",
+   "text": "Closed since Hurricane Ida. The city hired a builder in March 2026. No opening date yet.",
+   "src": [
+    "northshore",
+    "vencil"
+   ]
+  },
+  "LA-0050": {
+   "is": "call",
+   "text": "It may be closed. The parish shut the jetty pier and the road to it in March 2019, and we found no word that it opened again. NOAA still lists it.",
+   "src": [
+    "cameronpj"
+   ]
+  },
+  "LA-0150": {
+   "is": "open",
+   "kind": "pier",
+   "name": "Caminada Fishing Pier",
+   "text": "The town's page says it is open. This is the new pier from December 2024, on the Caminada side just before the bridge to Grand Isle.",
+   "src": [
+    "gi_fishing",
+    "grandisle"
+   ],
+   "facts": [
+    [
+     "Free. 960 feet long.",
+     [
+      "grandisle"
+     ]
+    ],
+    [
+     "Lights that draw fish.",
+     [
+      "gi_fishing"
+     ]
+    ]
+   ],
+   "has": []
+  },
+  "LA-0151": {
+   "is": "listed",
+   "kind": "pier",
+   "name": "Grand Isle Fishing Pier (Bridge Side Marina)",
+   "text": "The town's page says it was repaired. It does not say if it is open today.",
+   "src": [
+    "gi_fishing"
+   ],
+   "facts": [
+    [
+     "Get to it by the Bridge Side Marina. Lights that draw fish.",
+     [
+      "gi_fishing"
+     ]
+    ]
+   ]
+  },
+  "LA-0256": {
+   "is": "call",
+   "text": "We could not tell if it is open. The town's page says it was to be under construction in the fall of 2025.",
+   "src": [
+    "gi_fishing"
+   ],
+   "facts": [
+    [
+     "In the state park. The state's visitor page lists a 900-foot pier.",
+     [
+      "la_park"
+     ]
+    ]
+   ]
+  },
+  "TX-sylvan": {
+   "is": "open",
+   "text": "Repaired and open again since August 2026.",
+   "src": [
+    "laporte"
+   ],
+   "facts": [
+    [
+     "1,100 feet long.",
+     [
+      "laporte"
+     ]
+    ]
+   ]
+  }
  },
- "gaps": ["Jim Simpson Pier, Long Beach MS: reopened September 2026 (wlox.com), exact place not found", "Libby Milner Roland Pier, Gulfport MS: reopened March 19, 2026, may be the register's Moses Pier, not stated", "Biloxi: Coliseum, Porter Avenue, Oak Street and Old Ice Wharf piers are on the city's page without a position; Lighthouse Pier is closed", "Grand Isle: the new 960-foot pier and the ADA pier on Smith Lane (reopened October 2026) have no position", "Leeville Fishing Pier LA: free, reopened 2024, no position", "Fairhope AL: no official page that says it is open"]
+ "gaps": [
+  "Fulton Fishing Pier TX: near its address only",
+  "Rockport Beach, its breakwater, Rockport and Holiday Beach piers, and the Texas City Dike accessible pier: no page and place we could match",
+  "James Hill Park Pier (Gulfport), Washington Street Pier (Bay St. Louis) and the Pass Christian harbor pier MS: seen while looking for others, not read",
+  "Ocean Springs Fishing Pier just north of Highway 90 (opened March 2023, WXXV) is probably the register's Old Highway 90 Fishing Bridge: not stated, so that one still says Not checked",
+  "Fairhope AL: no official page that says it is open"
+ ],
+ "places_about": "Where a pier really is, when the register or an address only gets close. how: what puts it there. Overture = Overture Maps, release read Dec 30, 2026 (its pier outlines come from OpenStreetMap). chart = a pier drawn on the NOAA harbor chart.",
+ "places": {
+  "LA-0256": {
+   "lat": 29.26007,
+   "lon": -89.95043,
+   "how": "Overture: a pier 1,000 ft long at the state park, the only one near that size on the beach there"
+  },
+  "TX-seawolf": {
+   "lat": 29.33793,
+   "lon": -94.77797,
+   "how": "Overture: outline named Seawolf Park Fishing Pier"
+  },
+  "TX-goose": {
+   "lat": 28.12442,
+   "lon": -96.97796,
+   "how": "Overture: a pier 1,630 ft long at the park; the state says 1,620"
+  },
+  "MS-4425": {
+   "lat": 30.41228,
+   "lon": -88.90376,
+   "how": "chart: 401 ft; the city says 400"
+  }
+ },
+ "more_about": "Piers that are not on NOAA's register or in texas_piers.json. rough = near it only, so no dot.",
+ "more": [
+  {
+   "id": "MS-libby",
+   "state": "MS",
+   "name": "Libby Milner Roland Pier (West Side Pier)",
+   "city": "Gulfport",
+   "county": "Harrison",
+   "lat": 30.3584,
+   "lon": -89.10833,
+   "is": "open",
+   "text": "Rebuilt and open again since March 2026.",
+   "src": [
+    "wlox_libby"
+   ],
+   "facts": null,
+   "how": "Overture: outline named West Side Pier. WXXV (2014) says the Westside Pier was named for Libby Milner Roland"
+  },
+  {
+   "id": "MS-simpson",
+   "state": "MS",
+   "name": "Jim Simpson Pier",
+   "city": "Long Beach",
+   "county": "Harrison",
+   "lat": 30.34332,
+   "lon": -89.14673,
+   "is": "open",
+   "text": "Open again since September 2026, after six years.",
+   "src": [
+    "wlox_simpson"
+   ],
+   "facts": null,
+   "how": "chart and Overture: the only long pier on the west side of Long Beach Harbor, where wheresthefish.us puts it"
+  },
+  {
+   "id": "MS-coliseum",
+   "state": "MS",
+   "name": "Coliseum Pier",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "lat": 30.3896,
+   "lon": -88.97496,
+   "is": "open",
+   "text": "The city says it was restored in 2025.",
+   "src": [
+    "biloxi_2026"
+   ],
+   "facts": [
+    [
+     "908 feet long, across from the Mississippi Coast Coliseum. Restroom next to it.",
+     [
+      "biloxi"
+     ]
+    ]
+   ],
+   "how": "Overture: a pier about 855 ft long across from the Coliseum; the city says 908"
+  },
+  {
+   "id": "MS-oakn",
+   "state": "MS",
+   "name": "Oak Street North Pier",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "lat": 30.4092,
+   "lon": -88.86777,
+   "is": "listed",
+   "text": "Back Bay pier. The city's list has it, and it reopened in December 2021. No page says if it is open today.",
+   "src": [
+    "biloxi",
+    "wlox_biloxi"
+   ],
+   "facts": null,
+   "how": "Overture: the pier at the north end of Oak Street"
+  },
+  {
+   "id": "MS-oaks",
+   "state": "MS",
+   "name": "Oak Street South Pier",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "lat": 30.39114,
+   "lon": -88.86766,
+   "is": "listed",
+   "text": "On the city's list of piers. It does not say if it is open today.",
+   "src": [
+    "biloxi"
+   ],
+   "facts": null,
+   "how": "chart: the pier at the south end of Oak Street"
+  },
+  {
+   "id": "MS-porter",
+   "state": "MS",
+   "name": "Porter Avenue North Pier",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "lat": 30.4118,
+   "lon": -88.9021,
+   "is": "listed",
+   "text": "Back Bay pier. The city's list has it, and it reopened in December 2021. No page says if it is open today.",
+   "src": [
+    "biloxi",
+    "wlox_biloxi"
+   ],
+   "facts": [
+    [
+     "105 feet long, with a pavilion at the end.",
+     [
+      "biloxi"
+     ]
+    ]
+   ],
+   "how": "Overture: the corner of Porter and Bayview avenues. The chart draws a pier on each side of it, so we can't say which",
+   "rough": true
+  },
+  {
+   "id": "MS-icewharf",
+   "state": "MS",
+   "name": "Old Ice Wharf",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "lat": 30.41172,
+   "lon": -88.88872,
+   "is": "listed",
+   "text": "Back Bay pier. The city's list has it, and it reopened in December 2021. No page says if it is open today.",
+   "src": [
+    "biloxi",
+    "wlox_biloxi"
+   ],
+   "facts": [
+    [
+     "300 feet long, with a pavilion and public parking.",
+     [
+      "biloxi"
+     ]
+    ]
+   ],
+   "how": "chart: 273 ft at the foot of Parker Street; the city says 300"
+  },
+  {
+   "id": "MS-lighthouse",
+   "state": "MS",
+   "name": "Lighthouse Pier",
+   "city": "Biloxi",
+   "county": "Harrison",
+   "lat": 30.39256,
+   "lon": -88.9016,
+   "is": "closed",
+   "text": "Closed since Hurricane Zeta. The city wants to rebuild it.",
+   "src": [
+    "biloxi",
+    "biloxi_2026"
+   ],
+   "facts": null,
+   "how": "Overture: the 875 ft pier at the south end of Porter Avenue; the city says Porter Avenue at Highway 90"
+  },
+  {
+   "id": "LA-ada",
+   "state": "LA",
+   "name": "Grand Isle ADA Pier (Smith Lane)",
+   "city": "Grand Isle",
+   "county": "Jefferson",
+   "lat": 29.24258,
+   "lon": -89.99195,
+   "is": "open",
+   "text": "Repaired and open again since October 2026, day and night.",
+   "src": [
+    "gi_ada"
+   ],
+   "facts": null,
+   "how": "Overture: the bay end of Smith Lane"
+  },
+  {
+   "id": "LA-leeville",
+   "state": "LA",
+   "name": "Leeville Fishing Pier",
+   "city": "Leeville",
+   "county": "Lafourche",
+   "lat": 29.24702,
+   "lon": -90.20967,
+   "is": "open",
+   "text": "Its page says it is open to the public and reopened in 2024.",
+   "src": [
+    "leeville"
+   ],
+   "facts": [
+    [
+     "Free. Under the bridge, across from the public boat launch.",
+     [
+      "leeville"
+     ]
+    ]
+   ],
+   "how": "NOAA's register: the public launch it is across from",
+   "rough": true
+  },
+  {
+   "id": "TX-station",
+   "state": "TX",
+   "name": "Station Street Pier (Ancel Brundrett Pier)",
+   "city": "Port Aransas",
+   "county": "",
+   "lat": 27.84177,
+   "lon": -97.05831,
+   "is": "listed",
+   "text": "It has a page, but the page does not say if it is open today.",
+   "src": [
+    "porta_fishing"
+   ],
+   "facts": [
+    [
+     "Free.",
+     [
+      "porta_fishing"
+     ]
+    ]
+   ],
+   "how": "chart: the pier at the north end of Station Street, survey of January 2024"
+  },
+  {
+   "id": "TX-roberts",
+   "state": "TX",
+   "name": "Roberts Point Park Pier",
+   "city": "Port Aransas",
+   "county": "",
+   "lat": 27.84145,
+   "lon": -97.0645,
+   "is": "listed",
+   "text": "It has a page, but the page does not say if it is open today.",
+   "src": [
+    "porta_fishing"
+   ],
+   "facts": [
+    [
+     "Free.",
+     [
+      "porta_fishing"
+     ]
+    ]
+   ],
+   "how": "Overture place, no outline",
+   "rough": true
+  },
+  {
+   "id": "TX-charlies",
+   "state": "TX",
+   "name": "Charlie's Pasture Fishing Pier",
+   "city": "Port Aransas",
+   "county": "",
+   "lat": 27.83859,
+   "lon": -97.07646,
+   "is": "listed",
+   "text": "It has a page, but the page does not say if it is open today.",
+   "src": [
+    "porta_fishing"
+   ],
+   "facts": [
+    [
+     "Free. On the ship channel, in the nature preserve.",
+     [
+      "porta_fishing"
+     ]
+    ]
+   ],
+   "how": "Overture place, no outline",
+   "rough": true
+  }
+ ]
 }

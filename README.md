@@ -76,7 +76,7 @@ stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).
 
 ## Fishing piers
 
-Plan > **Fishing piers**: every public pier, jetty and fishing bridge in Florida (640, from FWC), nearest first, and 38 from Alabama to Texas when you are over there. Each one says if it is open and
+Plan > **Fishing piers**: every public pier, jetty and fishing bridge in Florida (640, from FWC), nearest first, and 51 from Alabama to Texas when you are over there. Each one says if it is open and
 when that was checked, what it costs, what anglers catch there this month, how to fish it and the pier rules. Details: [docs/PIERS.md](docs/PIERS.md).
 
 ## Best ramp for a fish

@@ -35,7 +35,7 @@ def load(p):
 def main():
     title, g = module(HERE / "build_app.py").title, module(REPO / "tools" / "grade_sources.py")
     notes, catches = load(HERE / "pier_notes.json"), load(REPO / "tools" / "piers" / "catches_gulf.json")
-    left, piers = dict(notes["piers"]), []
+    left, places, piers = dict(notes["piers"]), dict(notes["places"]), []
 
     def clean(s):
         for a, b in FIX.items():
@@ -43,7 +43,10 @@ def main():
         return title(s)
 
     def put(p, n):
-        """Add what a page says about the pier."""
+        """Add what a page says about the pier, and its exact place when we have one."""
+        at = places.pop(p["id"], None)
+        if at:
+            p.update(lat=at["lat"], lon=at["lon"], rough=None)
         if n.get("is"):
             p["status"] = {"is": n["is"], "text": n["text"], "src": n["src"]}
         if n.get("facts"):
@@ -59,7 +62,7 @@ def main():
             continue
         put({"id": x["id"], "state": x["state"], "region": x["state"], "name": n.get("name") or clean(x["name"]), "city": clean(x["city"]), "county": x["county"],
              "lat": x["lat"], "lon": x["lon"], "rough": x.get("rough") or None, "kind": kind, "salt": True, "on": "", "water": "bay" if x["on"] == "inland" else "sea",
-             "has": [w for k, w in HAS if x.get(k)], "pay": ["place"] if x.get("fee") and n.get("fee") is not False and not n.get("facts") else []}, n)
+             "has": n.get("has", [w for k, w in HAS if x.get(k)]), "pay": ["place"] if x.get("fee") and n.get("fee") is not False and not n.get("facts") else []}, n)
 
     tx = load(HERE / "texas_piers.json")
     by_url = {s["url"]: i for i, s in notes["sources"].items()}
@@ -75,6 +78,10 @@ def main():
                  "license": [lic, ["tx_parks"] if "tx_parks" in src else page[:1]] if lic else None}
         put({"id": x["id"], "state": "TX", "region": "TX", "name": x["name"], "city": x["city"], "lat": x["lat"], "lon": x["lon"], "rough": x["pos"] == "rough" or None,
              "kind": "pier", "salt": True, "on": "", "water": "sea" if x["id"] in ("TX-bobhall", "TX-caldwell", "TX-61st", "TX-galveston90") else "bay", "checked": tx["checked"] if x["id"] != "TX-sylvan" else None}, n)
+    for x in notes["more"]:
+        put({"id": x["id"], "state": x["state"], "region": x["state"], "name": x["name"], "city": x["city"], "county": x["county"], "lat": x["lat"], "lon": x["lon"], "rough": x.get("rough"),
+             "kind": "pier", "salt": True, "on": "", "water": "bay"}, x)
+    left.update(places)
     if left:
         sys.exit(f"pier_notes.json names piers that are not in the lists: {', '.join(left)}")
     piers.sort(key=lambda p: (p["state"], p["name"]))
