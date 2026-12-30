@@ -94,6 +94,7 @@
   },
   {
    "id": "fish-families",
+   "group": "fish",
    "title": "What each fish family shares",
    "icon": "🧬",
    "kind": "fish",
