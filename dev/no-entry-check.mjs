@@ -55,7 +55,7 @@ for (const [k, a] of only.areas.entries()) {
   h.hs.month = shut[0]; h.view.zoom = 11;
   const card = await h.ins.explainAt(cells[0].lon, cells[0].lat);
   h.view.zoom = 0; tapped++;
-  if (/Closed area/.test(card?.html || '') && card.html.includes(a.name.replace(/'/g, '&#39;').slice(0, 5))) tapOk++;
+  if (/Closed area|Restricted area/.test(card?.html || '') && card.html.includes(a.name.replace(/'/g, '&#39;').slice(0, 5))) tapOk++;
 }
 check('no hot spot inside while closed', leaks === 0, `${leaks} leaks`);
 check('closed part of the year: scores again when open', seasonal > 0 && reopened === seasonal, `${reopened} of ${seasonal}`);

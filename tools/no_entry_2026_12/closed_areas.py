@@ -57,13 +57,16 @@ ZONES = {
     "68C-22.011(1)(l)2.": ("homosassa_blue_waters_2", "Homosassa Blue Waters"),
 }
 # bird closures whose outline covers water a boat could enter; the README lists the ones left out
-CWA = ["ABC Islands", "Alafia Banks", "BC49", "Big Carlos Pass", "Big Marco Pass", "Bill Sadowski", "Bird Island", "Broken Islands", "Caxambas Pass", "Coconut Point", "Dot Dash Dit", "Flag Island",
+CWA = ["Alafia Banks", "BC49", "Big Carlos Pass", "Big Marco Pass", "Bill Sadowski", "Bird Island", "Broken Islands", "Coconut Point", "Dot Dash Dit", "Flag Island",
        "Fort George Inlet", "Hemp Key", "Lanark Reef", "Matanzas Pass Island", "Myakka River", "Nassau Sound Islands", "Port Orange", "Roberts Bay", "Rookery Islands"]
 # closed for certain by FWC's own words; for the rest FWC says the water "may be posted closed"
-SURE = {"ABC Islands", "Bill Sadowski", "Bird Island", "Caxambas Pass", "Fort George Inlet", "Flag Island", "Lanark Reef", "Nassau Sound Islands", "Rookery Islands"}
+SURE = {"Bill Sadowski", "Bird Island", "Fort George Inlet"}
 # Federal rules that close water at all times, each read on ecfr.gov (title 33, current to 2026-12-28). Rules that close it only when a flag flies, a launch is on or a zone is
 # switched on are NOT here (README). One entry: rule -> [(id, name, box west south east north or None)]
 FED = {
+    "334.500": [("mayport", "Naval Station Mayport", None)],
+    "334.505": [("coast_guard_mayport", "Coast Guard Station Mayport", None)],
+    "334.746": [("coast_guard_destin", "Coast Guard Station Destin", None)],
     "334.510": [("navy_fuel_depot", "Navy Fuel Depot, Jacksonville", None)],
     "334.515": [("blount_island", "Blount Island Marine base", None)],
     "165.722": [("nas_jacksonville", "Naval Air Station Jacksonville", None)],
@@ -73,7 +76,7 @@ FED = {
     "334.635": [("macdill", "MacDill Air Force Base", None)],
     "165.703": [("old_port_tampa", "Old Port Tampa", (-82.57, 27.855, -82.53, 27.87)),
                 ("big_bend_power", "Big Bend power plant", (-82.43, 27.78, -82.39, 27.81)), ("st_petersburg_harbor", "St. Petersburg Harbor security zone", (-82.65, 27.74, -82.60, 27.775)),
-                ("port_manatee", "Port Manatee and Manbirtee Key", (-82.60, 27.61, -82.54, 27.66)), ("crystal_river_plant", "Crystal River power plant", (-82.80, 28.93, -82.68, 28.98))],
+                ("port_tampa", "Port of Tampa docks", (-82.45, 27.90, -82.40, 27.96)), ("port_manatee", "Port Manatee and Manbirtee Key", (-82.60, 27.61, -82.54, 27.66)), ("crystal_river_plant", "Crystal River power plant", (-82.80, 28.93, -82.68, 28.98))],
     "334.760": [("nsa_panama_city", "Navy base, Panama City", None)],
     "334.778": [("nas_pensacola", "Naval Air Station Pensacola", None)],
     "334.780": [("pensacola_seaplane", "Pensacola Navy boat training area", None)],
@@ -119,7 +122,7 @@ def main():
         for n, p in enumerate(parts):
             holes = [r(h) for h in p.interiors if h.length > .005]
             out.append({"id": f"{prefix}{i}" + (f"_{n + 1}" if len(parts) > 1 else ""), "name": name, "rule": rule, "months": months, "until": None, "ring": r(p.exterior), **({"holes": holes} if holes else {}),
-                        **({"tag": "no motors"} if rule == "no_motorboats" else {}), "text": text, "cite": cite, "source": source})
+                        **({"tag": "no motors"} if rule == "no_motorboats" else {"tag": "no entry except Navy Channel"} if i == "nas_pensacola" else {}), "text": text, "cite": cite, "source": source})
 
     for f in get(MANATEE):
         p = f["properties"]
@@ -130,7 +133,7 @@ def main():
         seen.add(sect)
         months, when = span(p["DATE1_68C"])
         ne = p["MASTER_CL"].strip() == "NE"
-        text = (f"State manatee zone: nobody may enter, {when}. " if ne else f"State manatee zone: no motorboats, {when}. Shown as closed because the app plans trips for motor boats. ") + "Signs on the water win over this outline."
+        text = (f"State manatee zone: nobody may enter without a state permit, {when}. " if ne else f"State manatee zone: no motorboats, {when}. Shown as closed because the app plans trips for motor boats. ") + "Signs on the water win over this outline."
         add(i, name, "no_entry" if ne else "no_motorboats", months, text, shape(f["geometry"]).buffer(0), f"Florida Administrative Code {sect}; outline from FWC, State Manatee Protection Zones, downloaded {DAY}", f"{MANATEE} (OBJECTID {p['OBJECTID']})")
     assert seen == set(ZONES), f"gone from FWC's layer: {set(ZONES) - seen}"
 
@@ -155,7 +158,7 @@ def main():
     for sect, places in FED.items():
         for i, name, bx in places:
             for (chart, n), fs in zip(CHARTS, charts):
-                hit = [f for f in fs if f["geometry"] and re.search(re.escape(sect) + r"(?!\d)", f["properties"]["INFORM"] or "")]
+                hit = [f for f in fs if f["geometry"] and not (f["properties"]["INFORM"] or "").startswith("Danger area") and re.search(re.escape(sect) + r"(?!\d)", f["properties"]["INFORM"] or "")]
                 parts = [shape(f["geometry"]).buffer(0) for f in hit]
                 if bx:
                     parts = [p for p in parts if bx[0] < p.representative_point().x < bx[2] and bx[1] < p.representative_point().y < bx[3]]
@@ -163,8 +166,14 @@ def main():
                     break
             else:
                 raise SystemExit(f"33 CFR {sect} {name}: not on NOAA's charts any more")
-            add(i, name, "no_entry", None, "Federal rule: no person or boat may enter, day or night, without permission from the base or the Coast Guard. Stay outside the signs.",
-                unary_union(parts).buffer(.00002).buffer(-.00002), f"33 CFR {sect}, read on ecfr.gov {DAY}; outline from NOAA chart data, downloaded {DAY}", f"{ENC}{chart}/MapServer/{n}", "fed_")
+            geom = unary_union(parts).buffer(.00002).buffer(-.00002)
+            text = "Federal rule: no person or boat may enter, day or night, without permission from the base or the Coast Guard. Stay outside the signs."
+            if i == "nas_pensacola":  # 334.778(b)(2)
+                text += " One way through: the Navy Channel along the north side of Magazine Point, in and out of Bayou Grande and Bayou Davenport, is normally open to all boats."
+                pensacola = geom
+            if i == "pensacola_seaplane":
+                geom = geom.difference(pensacola)  # the base's own rule decides at the mouth of Bayou Grande
+            add(i, name, "no_entry", None, text, geom, f"33 CFR {sect}, read on ecfr.gov {DAY}; outline from NOAA chart data, downloaded {DAY}", f"{ENC}{chart}/MapServer/{n}", "fed_")
     d["rules"].setdefault("no_entry", {"label": "everyone (no entry)"})
     d["rules"]["no_motorboats"] = {"label": "motorboats"}
     d["areas"] = [a for a in d["areas"] if not a["id"].startswith(("fwc_", "fed_"))] + out
