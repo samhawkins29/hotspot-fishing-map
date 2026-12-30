@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun-Sep. ECF: Off Cape Canaveral, survey lines caught spinner sharks mostly in the warm season, and about 3 in 4 were newborns. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
 - Jul-Aug. PAN: Young spinners are in the bays and passes from Panama City to Apalachicola mostly in July and August: about 20% of survey net sets, against 5% in April. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Tip, Feb-Apr. KEYS: February to April sharks: channels 5 to 25 ft deep between flats and islands. ([Capt. Nate Wheeler](https://sportfishingmag.com/?p=61657) C)
 - **Still missing:** NE all year; ECF Oct-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Sep-Jun.
 
 ### Spawning

@@ -34,7 +34,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-Oct. PAN: Small ones are in the bays from Panama City to Apalachicola from April to October. Survey nets had them in 9 to 16% of sets, most in April. Half were under 14 in. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
-- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Jan-Nov; BIGBEND all year; PAN Nov-Mar.
+- Nov-Mar. KEYS: Never many. On 2% of trips inside 10 miles from Nov to Mar, and hardly any the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; KEYS Apr-Oct; SW Jan-Nov; BIGBEND all year; PAN Nov-Mar.
 
 ### Spawning
 
@@ -168,7 +169,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| common | common | occasional | hidden (rare) | occasional | occasional | occasional |
+| common | common | occasional | occasional | occasional | occasional | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -177,7 +178,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 1 | 0.9 | 0.8 | 0.8 | 0.6 | 0.4 | 0.3 | 0.1 | 0.1 | 0.3 | 0.7 | 0.9 |
 | ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 |
 | SE | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
-| KEYS | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
+| KEYS | 0.4 | 0.4 | 0.4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.4 | 0.4 |
 | SW | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.5 | 0.5 |
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
@@ -218,6 +219,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): upper water temperature 80.6 to 92 F; upper water temperature 27 to 33.3 F. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.3 -> 0.4, Jun 0.25 -> 0.4, Jul 0.25 -> 0.4, Aug 0.25 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218) **(PR open, not live yet)**: Keys: rare to occasional, November to March opened to 0.4. Why: on 2.0% of dock-interview trips inside 10 miles then, 0.2% otherwise, and the same in 2005-2014 (tools/keys_2026_12).
 
 ## Where the data lives
 

@@ -68,7 +68,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 
 ### Best light, tide and moon
 

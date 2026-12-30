@@ -76,6 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oyster bars, seawalls and creeks. In late winter, rocks, artificial reefs and channel markers. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - Jan-Mar. SW: Tampa Bay: small rock piles and old bridge rubble in the middle of the bay, as well as the bridges. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) A)
 - Dec-Mar. PAN: The down-current side of bridge pilings on calm, foggy mornings. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- Dec-Feb. KEYS: Near Flamingo: feeder creeks along the mangroves, on the last of the falling tide. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
 
 ## How to catch it
 
@@ -100,6 +101,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. PAN: Fiddler crab, oyster or ghost shrimp right beside the piling. Lift the rod slowly; set the hook only if it stays loaded. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Mar-Apr. PAN: At the jetties: shrimp or fiddler crab on a No. 2 circle hook with only a split shot. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 - Dec. AL: Perdido Pass bridge: 1/2-1 1/2 oz Carolina rig, small hook, live shrimp or a fiddler crab. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/) C)
+- Dec-Feb. KEYS: A live shrimp on a jig head, dragged slowly along the bottom. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
 - If it's slow: Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=AV3jpZfd6Qk) C)
 - Tip, Dec. PAN: Destin Bridge sheepshead: sit down-current of the concrete pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 

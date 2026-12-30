@@ -49,9 +49,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Sep. SW: Best in Jul-Sep: anglers caught them on 26% of trips in bays and rivers, against 15% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Nov. PAN: East Pass jetties at Destin: most numerous from about August to November, on the deeper parts of the rocks. Mostly small fish of 7 to 11 in. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
 - May-Jul. PAN: Destin charters: 18% of ocean trips caught mangrove snapper from May to July, best in June, against 7% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
+- Jul-Aug. KEYS: Tagged fish use the Western Dry Rocks spawning area most now, FWC says. Check the closure dates first. ([FWC](https://myfwc.com/media/iu4clem2/7b-presentation-print.pdf) A)
+- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) A)
+- Tip, Jul. KEYS: July mangroves: reef edges with 5 to 10 ft of relief, 30 to 100 ft deep. ([Capt. Beau Woods](https://www.saltwatersportsman.com/?p=48591) B)
 - Tip, Oct. PAN: October mangrove snapper: Destin and Mid-Bay bridges, jetties, deep docks. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
+- Tip, KEYS: Bahia Honda: the 25 ft holes between the two bridges. ([Capt. Bill Giliberti](https://www.keysweekly.com/?p=76006) C)
 - Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Dec-Apr.
@@ -71,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - KEYS: Tagged Keys fish moved from bay to ocean in spawning season. At night they used shallow grass, by day mangroves and other cover. ([Luo 2009](https://doi.org/10.3354/meps07911) A)
+- Aug-Nov. KEYS, SW: Tagged ones in two Ten Thousand Islands bays mostly shifted seaward, a bit more in late summer and fall, often by day. ([Hydrobiologia](https://link.springer.com/10.1007/s10750-023-05330-3) A)
 
 ## What to look for
 
@@ -82,6 +86,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar. PAN: Bigger wrecks in 65-90 ft off Pensacola. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 - PAN: Off Panama City, stay inside about 115 ft. Survey cameras saw gray snapper on about half the reef sites from 55 to 115 ft, and only about 1 in 5 from 115 to 150 ft. ([NMFS 2005](https://sedarweb.org/documents/sedar-51-dw-05-gray-snapper-lutjanus-griseus-findings-from-the-nmfs-panama-city-laboratory-camera-fishery-independent-survey-2005-2015/) A)
 - PAN: Old tanks and concrete modules. State cameras off the Panhandle counted about 7 per drop on tanks and 3 on modules, against about one every 3 drops on natural rock. Only 4 tank drops. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
+- Jul. KEYS: Out of the canals and on ocean reefs with 5-10 ft of relief, in 30-100 ft. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48591) C)
+- Dec-Feb. KEYS: Everglades river mouths. Drag a live shrimp slowly on a jig head. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
+- KEYS: Tight to bridge pilings in strong current. As it slows they spread out to feed, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215) C)
 
 ## How to catch it
 
@@ -108,8 +115,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Over wrecks in light current: chum, and let a small mackerel chunk drift back on 30-40 lb fluorocarbon. If they won't eat, go to 20 lb and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
 - Dec-Feb. LA: A lot of chum to bring them up. In clear water, 6 ft of fluorocarbon no heavier than 20-30 lb. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Jun-Aug. MS: 20 lb line and a 3/0 circle hook with a live pogie or croaker. Dead pogie? Hide the hook inside. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
+- KEYS: Bridges: bounce a 3/8 to 3/4 oz jig with a small live pilchard on the bottom, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215) C)
 - If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - If it's slow: PAN: They see the line. Go to 20 lb fluorocarbon and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
+- If it's slow: KEYS: At the bridges, go to a lighter jig as the current eases. When it starts again, try the other side of the pilings. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215) C)
 - Tip, Aug. PAN: August mangroves: drop-offs with current, free-lined pilchards. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) B)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
@@ -124,6 +133,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Around the July and August full moons, during the summer spawn. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
 - Jul-Aug. KEYS: A couple of days before and after the July and August full moons, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) A)
 - KEYS: Night is best. By day the bigger ones bite from first light until 9 or 10 a.m. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
+- Jul-Sep. KEYS: Baby-snapper dates in the Straits of Florida point to spawning just after the new moon, mostly July to September. ([Marine](https://sedarweb.org/documents/sedar-51-rd-21-larval-ecology-of-a-suite-of-snappers-family-lutjanidae-in-the-straits-of-florida-western-atlantic-ocean/) A)
 - Tip, ECF: Big offshore mangroves bite at night on ledges and wrecks. ([Dave Ferrell](https://www.youtube.com/watch?v=AzMdm_dCbGw) C)
 
 ### Bigger fish

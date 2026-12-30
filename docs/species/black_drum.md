@@ -71,6 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - A captain drops just inside the ledge of the river channel they travel. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
 - Jan. PAN: In the surf: deep pockets between the first and second bars, at midday once the sun has warmed the water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
 - Jun-Jul. PAN: Bay bridges and deeper docks in 6-12 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
+- Dec-Feb. KEYS: Near Flamingo: feeder creeks along the mangroves, on the last of the falling tide. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
 
 ## How to catch it
 

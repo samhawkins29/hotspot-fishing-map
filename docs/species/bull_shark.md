@@ -34,6 +34,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Aug. KEYS, SW, BIGBEND, PAN: The spring and summer peak for tagged fish. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
 - Jun-Jul. SW: Newborns appear in the Caloosahatchee River. ([Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
 - Dec-Jan. KEYS: Around the Keys and Florida Bay, bull sharks are there all year, but survey lines caught the most in December and January. ([Hammerschlag 2012](https://doi.org/10.1371/journal.pone.0045958) A)
+- Tip, Feb-Apr. KEYS: February to April sharks: channels 5 to 25 ft deep between flats and islands. ([Capt. Nate Wheeler](https://sportfishingmag.com/?p=61657) C)
 - **Still missing:** NE all year; ECF all year; SE Mar-May; KEYS Feb-Mar, Sep-Nov; SW Sep-Mar; BIGBEND Sep-Mar; PAN Sep-Mar.
 
 ### Spawning

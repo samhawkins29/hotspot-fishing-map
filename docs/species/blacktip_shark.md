@@ -36,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Oct. PAN: Beach anglers got them on 6 of 1,000 trips in these months, 1 the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jul. PAN: In the bays from Panama City to Apalachicola, survey nets had blacktips in 34 to 41% of sets from May to July, 22% in April and 16% in October. Most were young. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Dec-Feb. PAN: In winter they move deeper. Survey boats off Alabama found some in about 165-330 ft, where the water was 64-68°F. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
+- Tip, Feb-Apr. KEYS: February to April sharks: channels 5 to 25 ft deep between flats and islands. ([Capt. Nate Wheeler](https://sportfishingmag.com/?p=61657) C)
 - **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Mar-Apr, Nov.
 
 ### Spawning
@@ -75,6 +76,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - KEYS: On the flats, hang a chum bait off the bow and drift with the wind against the tide. A captain likes 15-20 mph of wind for it. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=nR3HxnsczuA) C)
+- KEYS: They cruise the flats and edges. Hang a cut-open barracuda off the boat and wait for the smell to work, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=13235) C)
+- KEYS: Fly: orange or red with flash, on about 50 lb wire. Land it beside the eye; they see poorly, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=13463) C)
 - FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
 
 ### Best light, tide and moon

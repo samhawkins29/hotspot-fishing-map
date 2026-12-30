@@ -18,7 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Dec-Feb. KEYS: When the air is cold they won't come as shallow. Surface lures did better as the day warmed, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=46553) C)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -33,7 +34,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 11% of boat trips inside 3 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. SW: Best in Aug: anglers caught them on 9% of boat trips past 10 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Dec. PAN: Best now: anglers got them on 1% of offshore trips, against 0.2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS all year; SW Nov-Apr; BIGBEND all year; PAN Jan-Jul.
+- Dec-Feb. KEYS: On the flats all year, but winter is best, says Anglers Journal. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
+- **Still missing:** NE all year; ECF Oct-May; SE Nov-Aug; KEYS Mar-Nov; SW Nov-Apr; BIGBEND all year; PAN Jan-Jul.
 
 ### Spawning
 
@@ -57,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Reefs, seagrass and mangroves near shore, and near the surface in open water. At times as deep as 325 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
 - PAN: Artificial reefs. Robot cameras off the Panhandle saw barracuda only there, never on natural bottom, in about 60 to 235 ft. (2009-2010). ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report/) A)
+- KEYS: Grass beds too: baited cameras over Keys seagrass saw one at 60% of 102 spots. ([Florida](https://conference.ifas.ufl.edu/floridakeys/documents/presentations/Pabon-Quintera-Paula.pdf) A)
 
 ## How to catch it
 
@@ -72,11 +75,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - Jul. ECF: Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
+- KEYS: Quiet flat: leave the loud popper in the box. Crank a plug or tube lure fast across the top. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
+- KEYS: Rip a tube lure fast past them on 12-20 lb braid, says Anglers Journal. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
+- If it's slow: KEYS: A cold front just passed? Wait for a couple of warm days, then go back to the flats. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
 - **Source not rated yet:** Reel fast; wire leader. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Dec-Feb. KEYS: A hard front shuts the flats down. Go back after two warm days, a Key West guide says. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
+- SE, KEYS: High in the water by day (14-23 ft on average), a bit deeper at night (21-51 ft). Tags on two fish off Miami. ([GCFI 2007](https://core.ac.uk/download/51094283.pdf) A)
+- KEYS: A backcountry moat at Man o' War held plenty on the incoming tide, says Salt Water Sportsman. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54767) C)
 
 ### Bigger fish
 

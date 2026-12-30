@@ -95,6 +95,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - If it's slow: SW: Buoys near the beach get fished hard. Try the ones farther out. ([Capt. Justin Napior](https://www.youtube.com/watch?v=cRuliWWiHyU) B)
 - If it's slow: ECF: It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - If it's slow: AL: Won't commit? Slide the cork so the bait swims a little deeper. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/) C)
+- If it's slow: KEYS: Keep running the buoys. It takes a lot of them to find a few fish. Change areas if they are empty. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=50610) C)
 - Tip, Apr-Oct. PAN: Tripletail around Apalachicola Bay: check buoys and trap floats, April to October. ([John N. Felsher, Sport Fishing magazine](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
 - Tip, ECF: Put the bait right in a tripletail's face. ([Dave Ferrell](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Tip, Dec-Feb. ECF: Two laps per buoy; reel 3 ft, pause, tap. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)

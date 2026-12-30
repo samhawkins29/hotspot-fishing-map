@@ -15,7 +15,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- **Gap:** no source graded C or better yet.
+- Tip, KEYS: Keys wrecks in 80 to 220 ft: a light current is best. ([Capt. Pepe Gonzalez](https://www.floridasportsman.com/editorial/drifting_anchoring_techniques_wreck_fishing/396289) C)
+- **Still missing:** a source for the depth value the score uses.
 
 ### Water temperature
 

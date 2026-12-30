@@ -38,10 +38,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Mar. KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) B)
 - Aug-Sep. NE: A captain lists late summer for them. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
 - May-Nov. SE: Deeper reef first: survey divers saw one of 16 in or more on 22% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
-- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- May-Jun. KEYS: Peak spawning: about 60% of Keys females checked were ready then. Tags show them at Western Dry Rocks, which is closed then. ([SEDAR](https://sedarweb.org/documents/sedar-79-dw-12-mutton-snapper-reproduction/) A)
+- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) A)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Tip, Jan-Apr. KEYS: He fishes wrecks in 160 to 250 ft. From January to April he drops 200 to 300 ft away from the main structure for muttons, jolthead porgies, margate and vermilion snapper. ([Capt. Brice Barr](https://www.saltwatersportsman.com/story/travel/florida-keys-wreck-fishing-tactics/) C)
+- Tip, KEYS: Grouper up-current of the wreck, muttons down-current. ([Capt. Jamie Connell](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
 - Tip, KEYS: Big muttons: the sand around the wreck, not the wreck. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
+- Tip, Nov-Dec. KEYS: Patch reefs in 10 to 30 ft, right after a strong front. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=206447) C)
+- Tip, Oct-May. KEYS: Tortugas: grouper and muttons move shallower when it cools. ([Capt. DJ Barrios](https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/) C)
 - **Still missing:** NE Oct-Jul; ECF all year; SE Dec-Apr; KEYS Apr, Aug-Oct; SW all year.
 
 ### Spawning
@@ -67,6 +72,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
 - SE, KEYS: The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
 - KEYS: In the upper Keys their gathering sites sit by drowned rock ridges just seaward of the reef, beside a steep slope. ([Gleason 2011](https://consensus.app/papers/details/w:92964a9c-fc9a-4af1-8d50-e500f8af3d1a/) A)
+- Dec-Feb. KEYS: Smaller ones sit shallow in winter, in 15-40 ft off the Keys, a council panel says. ([South Atlantic Council](https://sedarweb.org/documents/sedar-79-dw-01-mutton-snapper-fishery-performance-report/) A)
+- Mar-May. SE, KEYS: In spring they also come up on amberjack and grouper trips in 100-350 ft, Florida fishermen told the council. ([South Atlantic Council](https://sedarweb.org/documents/sedar-79-dw-01-mutton-snapper-fishery-performance-report/) A)
+- Jan. KEYS: Patch reefs in 20-40 ft with a live pilchard on a jig head gave keeper muttons, says a January Keys Weekly report. ([Keys](https://www.keysweekly.com/?p=12291) C)
 
 ## How to catch it
 
@@ -89,8 +97,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - KEYS: Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
 - KEYS: Drifting slower than 1 mph, 6-8 oz is enough. Faster than that, back into the current to slow the boat, with only two baits out. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
+- KEYS: Pulley Ridge, 200-250 ft: keep the sinker off the bottom. Banging it can scare them, says The Fisherman. ([The](https://www.thefisherman.com/article/pulley-ridge-florida-keys/) C)
 - If it's slow: SE, KEYS: Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - If it's slow: KEYS: Change depth, not just the spot. If 225 ft is empty, try 165. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=WORnhYZ4ej0) C)
+- If it's slow: KEYS: Tough bites on a wreck? Add a small swivel and 10 more feet of 50 lb fluorocarbon to your already long bottom leader. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C)
 - Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip, SE, KEYS: Work a 250 g slow-pitch jig while the bait rod soaks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 - Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)

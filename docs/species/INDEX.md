@@ -55,7 +55,7 @@ Project files are the project's shared folder, outside this repo.
 | Nearshore (coastal pelagic) | [Bar jack](bar_jack.md) | low | limited |  |  |  |
 | Nearshore (coastal pelagic) | [Blacktip shark](blacktip_shark.md) | medium | strong |  |  |  |
 | Nearshore (coastal pelagic) | [Blue runner](blue_runner.md) | low | weak |  |  |  |
-| Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes |  |
+| Nearshore (coastal pelagic) | [Bluefish](bluefish.md) | low | moderate |  | yes | #218 |
 | Nearshore (coastal pelagic) | [Bull shark](bull_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Cero](cero.md) | low | weak |  | yes |  |
 | Nearshore (coastal pelagic) | [Cobia](cobia.md) | medium | strong |  |  |  |
@@ -82,7 +82,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Bluestriped grunt](bluestriped_grunt.md) | low | moderate |  |  |  |
 | Reef / bottom | [Cubera snapper](cubera_snapper.md) | low | weak |  |  | #33 |
 | Reef / bottom | [French grunt](french_grunt.md) | low | weak |  |  |  |
-| Reef / bottom | [Gag grouper](gag.md) | medium | strong |  |  | #33, #75 |
+| Reef / bottom | [Gag grouper](gag.md) | medium | strong |  |  | #218, #33, #75 |
 | Reef / bottom | [Golden tilefish](golden_tilefish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Goliath grouper](goliath_grouper.md) | low | strong |  |  |  |
 | Reef / bottom | [Gray (mangrove) snapper](gray_snapper.md) | low | moderate | yes |  |  |
@@ -91,7 +91,7 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Greater amberjack](greater_amberjack.md) | medium | moderate |  |  | #33 |
 | Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  | #197 |
 | Reef / bottom | [Jolthead porgy](jolthead_porgy.md) | low | limited |  |  |  |
-| Reef / bottom | [Knobbed porgy](knobbed_porgy.md) | low | limited |  |  |  |
+| Reef / bottom | [Knobbed porgy](knobbed_porgy.md) | low | limited |  |  | #218 |
 | Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #190, #75 |
 | Reef / bottom | [Lionfish (invasive)](lionfish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #33 |

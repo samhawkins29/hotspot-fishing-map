@@ -18,6 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 400-4000 ft, found in 250-15000 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C; [Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
+- Tip, Jul. KEYS: Winning blue marlin: about 1,000 ft and 750 ft on west Wood's Wall. ([Capt. Billy Currie](https://fla-keys.com/news/article/11745/team-dont-blink-releases-two-blue-marlin-to-win-key-west-marlin-tournament) C)
 
 ### Water temperature
 

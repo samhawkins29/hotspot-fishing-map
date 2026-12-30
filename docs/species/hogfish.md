@@ -33,9 +33,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct. SW: A captain finds them in 60-90 ft, with smaller fish shallower. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - May-Nov. KEYS: Past 40 ft: survey divers saw one of 14 in or more on 1 dive in 4 there and 9% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Survey divers saw one of 14 in or more on 6-8% of dives at any depth. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Sep-Apr. KEYS: Spawning season in the Keys, with the peak in February and March, a study of their eggs found. ([SEDAR 1976](https://sedarweb.org/documents/sedar-6-sar2-hogfish-stock-assessment-report/) A)
+- Tip, Dec-Mar. KEYS: Hogfish: 25 to 35 ft in Hawk Channel, from the third cold front to late March. ([Capt. Chris Johnson](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) B)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - Tip: Hogfish sit on sand next to reefs, digging for crustaceans. ([DownSouthDave, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
-- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-- **Still missing:** NE May-Feb; ECF May-Feb; SE Dec-Feb; KEYS Dec-Feb; SW May-Sep; BIGBEND May-Aug, Nov-Feb; PAN May-Feb.
+- Tip, Oct-Apr. KEYS: Patch reefs: scout on clear days, fish when it is stirred up. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=186282) B)
+- **Still missing:** NE May-Feb; ECF May-Feb; SE Dec-Feb; SW May-Sep; BIGBEND May-Aug, Nov-Feb; PAN May-Feb.
 
 ### Spawning
 
@@ -58,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - SW: The sand right beside a ledge, not on top of it, in 30-80 ft. The bite is a soft tap. ([Capt. Dustin (FishNCrazy Charters)](https://www.youtube.com/watch?v=gZR9aGyUtFw) B)
 - Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
+- Dec-Mar. KEYS: Hawk Channel, 25-35 ft: sea fans and sponges with sand between them, a Marathon captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C)
 
 ## How to catch it
 
@@ -76,6 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
 - Dec-Mar. KEYS: Chum with shrimp over sea fans and sand in 25-35 ft, wait 15 minutes, then drop a fresh shrimp tail on a non-stainless circle hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - KEYS: Most here are speared, a forum diver says, so expect few on a hook. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
+- Dec-Mar. KEYS: A 1/2 oz jig head covered by a fresh shrimp tail, with shrimp and shellfish in the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C)
 - If it's slow: SW: Move off the ledge onto the sand beside it, and reel on any soft tap. ([Capt. Dustin (FishNCrazy Charters)](https://www.youtube.com/watch?v=gZR9aGyUtFw) B)
 - Tip, SW: Troll deep plugs 5-6 mph in 50-60 ft. ([GROUPERMVP](https://www.youtube.com/watch?v=Bppww3AXaIA) C)
 - Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Circle hook with shrimp: required on the Gulf side and north of 28° N, and the safe choice everywhere. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
@@ -89,10 +94,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: Fish 60-90 ft. A captain finds more small ones on shallower spots. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - KEYS: Go deeper: divers saw fish of 11.8 in on average in 60-100 ft, against 9.4 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SW, BIGBEND: Go farther off for size: on the west Florida shelf, offshore females were bigger than nearshore ones, and hogfish move out as they grow. ([Collins 2014](https://consensus.app/papers/details/w:775f8e32-aaf4-4d79-b568-db1eada43b7b/) A)
+- KEYS: Go deeper while it is cold. Fishermen on a Keys and east Florida panel say big ones stay deep until the water warms. ([South Atlantic Council](https://sedarweb.org/documents/sedar-94-dw-03-florida-keys-and-east-florida-hogfish-fishery-performance-report-march-2024/) A)
 
 ### Letting it go
 
 - Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+- KEYS, SW: About 84% lived from 50 ft or less and 70% from deeper, off Tampa Bay. The heat makes it worse. ([SEDAR](https://sedarweb.org/documents/sedar-94-dw-12-hogfish-discard-mortality-and-habitat-ecology-on-the-west-florida-shelf/) A)
 
 ## Checks
 

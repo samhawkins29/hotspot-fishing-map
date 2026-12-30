@@ -16,6 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft; PAN best in 40-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 - Tip, Mar. PAN: For mangrove snapper, try bigger wrecks and structure, often in about 65 to 90 ft. Put a live shrimp on the bottom hook of a two-drop rig to pick off mangroves and lanes. Carry 6, 8, 12 and 16 oz sinkers so you are ready when wind and current change. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
+- Tip, KEYS: Keys wrecks in 80 to 220 ft: a light current is best. ([Capt. Pepe Gonzalez](https://www.floridasportsman.com/editorial/drifting_anchoring_techniques_wreck_fishing/396289) C)
 
 ### Water temperature
 
@@ -33,7 +34,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr, Sep. NE, ECF: Reefs of 60-90 ft: survey traps caught few deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. KEYS: Survey divers saw one of 8 in or more on 8-9% of dives past 60 ft and 2-3% shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Feb, Dec. KEYS: Best in Feb and Dec: anglers caught them on 16% of boat trips inside 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE May-Aug, Oct-Mar; ECF May-Aug, Oct-Mar; SE all year; KEYS Jan, Mar-Apr; SW Sep-Apr; BIGBEND Sep-Apr; PAN Sep-Apr.
+- Mar-Sep. KEYS: Spawning runs spring to early fall, mostly in summer. Keys fish were riper than those off Palm Beach. ([FWC](https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report/) A)
+- **Still missing:** NE May-Aug, Oct-Mar; ECF May-Aug, Oct-Mar; SE all year; KEYS Jan; SW Sep-Apr; BIGBEND Sep-Apr; PAN Sep-Apr.
 
 ### Spawning
 
@@ -57,6 +59,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 - PAN: Try 85 to 130 ft. From Panama City to the Big Bend, survey cameras saw lane snapper more often from about 85 ft out, and none past 135 ft on 40 deeper sites. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-06-lane-snapper-lutjanus-synagris-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
+- Sep-Feb. KEYS: Keys grass beds hold more of them in fall and winter, two years of net surveys found. Mostly small ones. ([SEDAR](https://sedarweb.org/documents/sedar-64-rd-11-fish-assemblages-in-seagrass-habitats-of-the-florida-keys-florida-spatial-and-temporal-characteristics/) A)
+- SE: Sandy drops right beside big rock ledges, where southeast Florida divers saw large schools at likely spawning spots. ([FWC](https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report/) A)
 
 ## How to catch it
 
@@ -72,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - BIGBEND: Trout tackle: a 2 oz sinker sliding down to a circle hook, on light braid. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SW: From about 60 ft: a live shrimp or a small piece of threadfin. When they get picky, use a smaller bait and a lighter leader. ([Capt. Dylan Hubbard](https://hubbardsmarina.com/?p=21371) C; [Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C; [Hubbard's 2026](https://hubbardsmarina.com/?p=21371) C)
-- Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Nov-Jan. KEYS: Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - ECF: Small 20-60 g jigs on light spinning tackle in 70-100 ft. ([Justin Ritchey](https://www.youtube.com/watch?v=HamiqfZ1RCc) C)
 - Small hooks over patch reefs and hard bottom, often in the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 

@@ -58,12 +58,12 @@ export function seasonPillHTML(season, peak = 1) {
 // Outlines of the federal closed areas and Keys sanctuary no-take zones, always shown: red dashed line + name.
 function drawClosedAreas(map, data) {
   if (!data?.areas || map.getSource('closed-areas')) return;
-  const features = data.areas.map((a) => ({ type: 'Feature', properties: { name: areaLabel(a) }, geometry: { type: 'Polygon', coordinates: [a.ring, ...(a.holes || [])] } }));
+  const features = data.areas.map((a) => ({ type: 'Feature', properties: { name: areaLabel(a), tag: a.tag || (a.rule === 'no_entry' ? 'no entry' : 'closed area') }, geometry: { type: 'Polygon', coordinates: [a.ring, ...(a.holes || [])] } }));
   map.addSource('closed-areas', { type: 'geojson', data: { type: 'FeatureCollection', features } });
   const before = map.getLayer('tap-point') ? 'tap-point' : undefined;
   map.addLayer({ id: 'closed-areas-fill', type: 'fill', source: 'closed-areas', minzoom: 6, paint: { 'fill-color': '#c62828', 'fill-opacity': 0.06 } }, before);
   map.addLayer({ id: 'closed-areas-line', type: 'line', source: 'closed-areas', minzoom: 6, paint: { 'line-color': '#c62828', 'line-width': 2, 'line-dasharray': [4, 2] } }, before);
-  map.addLayer({ id: 'closed-areas-label', type: 'symbol', source: 'closed-areas', minzoom: 8, layout: { 'text-field': ['concat', ['get', 'name'], '\nclosed area'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'symbol-placement': 'point' },
+  map.addLayer({ id: 'closed-areas-label', type: 'symbol', source: 'closed-areas', minzoom: 8, layout: { 'text-field': ['concat', ['get', 'name'], '\n', ['get', 'tag']], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'symbol-placement': 'point' },
     paint: { 'text-color': '#b71c1c', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } }, before);
 }
 

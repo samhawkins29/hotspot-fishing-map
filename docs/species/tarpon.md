@@ -43,6 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Jul, Sep-Nov. NE, ECF: Tagged fish mostly moved north from early June to early July and back south from mid-September to early November. ([Griffin 2023](https://consensus.app/papers/details/w:9e7d42cf-eab0-4ef8-9d90-a4a3395b4f35/) A)
 - Apr-Jun, Aug-Oct. KEYS: In the Keys most big ones arrive in April near 79°F, peak in May and leave in June. Fewest are around August to October. ([Griffin 2021](https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/) A)
 - Jun-Jul. PAN: Passing Panama City Beach from about mid-June to mid-July, a captain says. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
+- Apr-Jun. KEYS: Grown fish stay about 40 to 60 days in the Keys, 47 tagged ones showed, and each comes back at much the same time each year. ([Marine](https://discovery.fiu.edu/display/pub248730) A)
 - Tip, Jul. PAN: July tarpon from a kayak: second sandbar out to 20 to 25 ft, on calm days. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, PAN: Panhandle tarpon: anchor outside the second bar and let them come. ([Frank Sargeant, Florida Sportsman (newswire tournament write-ups)](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C)
@@ -77,6 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - KEYS: With bait or lures, fish bridges, channels and passes. In clear water 5-6 ft deep the splash spooks them, a captain says. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
 - Jun-Aug. PAN: Just outside the second sandbar. Calm days, near a color change, in 20-25 ft or less. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
+- MIAMI: Bridges, flats, finger channels and Government Cut, says a Sport Fishing article on Biscayne Bay. ([Sport Fishing](https://www.sportfishingmag.com/?p=46684) C)
 
 ## How to catch it
 
@@ -119,16 +121,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Both day and night. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
 - Sep-Oct. ECF: The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - They roll and jump most just after sunset and sunrise. That is the time to look for them. ([Luo 2012](https://consensus.app/papers/details/w:f3b780d9-4788-43b6-85c3-92e7c458f982/) A)
+- Apr-Jun. KEYS: Around the new moon, a Key West guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
+- Apr-May. KEYS: Shark attacks on hooked fish at Bahia Honda were most likely on the outgoing current, tags and 394 hookups showed. ([Marine](https://repository.library.noaa.gov/view/noaa/64374/noaa_64374_DS1.pdf) A)
 - Tip, Aug. SE, KEYS: Summer nights: snook and small tarpon at dock lights, outgoing tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Feb-Mar. KEYS: For the big ones, around 80 lb, plan on February and March, says a Sport Fishing Keys guide. ([Sport Fishing](https://www.sportfishingmag.com/?p=44468) C)
 
 ### Letting it go
 
 - 26 of 27 lived in Boca Grande Pass. The one that died had been lifted out for a photo, so keep it in the water. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 - Have it beside the boat within 20 minutes. If they keep coming up worn out, use heavier tackle. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+- Apr-May. KEYS: At Bahia Honda sharks got 15% of tarpon fought over 5 minutes. Use heavy tackle; let go at once if a shark shows. ([Marine](https://repository.library.noaa.gov/view/noaa/64374/noaa_64374_DS1.pdf) A)
 - Tip, SW: Revive tarpon by moving water over gills. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
 
 ## Checks

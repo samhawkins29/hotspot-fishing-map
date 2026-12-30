@@ -11,6 +11,19 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Florida Keys: local how-to for the bay and the flats, and waters you may not enter ([#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218))
+
+- **What, fish cards:** redfish, snook, trout, bonefish, permit, tarpon and barracuda in the Keys now say where to look, which tide and how to catch them, from local captains and tag studies. 147 new lines for 40-odd fish, 24 local "Why this spot" notes, 23 lines for
+  when it is slow. Biscayne Bay has its own lines.
+- **What, closed water:** Little Madeira Bay, Cuthbert Lake, the crocodile sanctuary and 12 bird and turtle areas are now closed on the map: nobody may enter. Joe Bay and Snag Bay say paddle only. No hot spots show in any of them.
+  Before, the app could send a snook or tarpon trip there.
+- **What, anchoring:** 12 reef zones say no anchoring from January 19, 2027. Seven others no longer say their rules are tightening, because NOAA leaves them out.
+- **What, ramps:** Marathon's three city ramps said no fee; visitors pay $60 round trip plus parking. New fees at Founders Park, Harry Harris, Homestead Bayfront, Matheson and Haulover. Flamingo says you need the Everglades boater certificate.
+- **Scores:** bluefish and knobbed porgy show faintly from November to March (knobbed porgy in July too), and gag in May. Nothing else changed.
+- **Why:** Samuel (Dec 29, voice): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast." The Keys had no local how-to for redfish, bonefish, snook or barracuda.
+- **Tested:** every fact read on its page twice; months on 21 years of NOAA dock interviews; the checks for scores, closed areas, fish cards and ramps; Chrome at phone and tablet size.
+- **Not tested:** any spot or closed line on the water, or a real tablet. What is still missing: [tools/keys_2026_12](tools/keys_2026_12/README.md).
+
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them

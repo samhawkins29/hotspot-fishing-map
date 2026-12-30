@@ -14,6 +14,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
+- Tip, Dec-Feb. KEYS: Winter live-baiting: just past the reef edge in 60 to 200 ft. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=208452) A)
 - Tip, Jan. KEYS: January mahi and wahoo in 250 ft and in. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Tip, SE: Work the edge from 75 to 300 ft until you find the day's depth. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) C)
 - Tip, Dec-Feb. LA: Winter wahoo: platforms in 175 to 500 ft. ([Hunter Caballero](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C)
@@ -156,6 +157,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Be on the edge before 7 a.m. A captain finds the best of it is over by 9 or 10. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3CJIeIJvSdc) B)
 - SW, BIGBEND, PAN: Day or night made little difference on Gulf longlines. Catches were best when the moon was more than three-quarters lit. ([Orbesen 2017](https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf) A)
 - Jan-Feb. TX: The first two hours after sunrise, a Freeport captain says. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/winter-wahoo-smackdown) C)
+- Dec-Jan. KEYS: The five days before and after the full moon, on the outside reef edge, a Key West captain says. ([Sport Fishing](https://www.sportfishingmag.com/?p=47945) C)
 - Tip, Jun-Sep. SE: Summer or midday: get baits deep once the sun is up. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B)
 - Tip, Nov-Mar. NE: He likes the back side of a front: the day that starts rough at dawn and calms down later. He says one of his wins came that way. Water and bait matter more to him than the moon. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) C)
 - Tip, Jan-Feb. TX: Wahoo: the first two hours after sunrise. ([Capt. Bryan Cardwell](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/winter-wahoo-smackdown) C)

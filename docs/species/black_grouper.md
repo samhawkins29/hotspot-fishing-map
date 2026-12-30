@@ -18,6 +18,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 60-220 ft, found in 10-500 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A)
 - Tip, Dec. KEYS: In December yellowtail school on reefs and wrecks from 20 to 100 ft in good numbers and size, and mutton and black grouper show up on the reef around slack or slack-ish tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- Tip, May. KEYS: May black grouper: 50 to 120 ft, on any reef full of yellowtail. ([Capt. Nick Borraccino](https://keysweekly.com/42/just-the-tips-catch-the-grouper-while-you-can/) B)
+- Tip, KEYS: Black grouper off Islamorada: about 80 ft on the roll-off. ([Ryan Wenzel](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) B)
+- Tip, Oct. KEYS: Tortugas plan: anchor in 50-80 ft, then drift ledges at 180-250 ft. ([Capt. DJ Barrios](https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/) C)
 
 ### Water temperature
 
@@ -32,8 +35,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan-Apr. SE, KEYS: Spawning peak, in large groups. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B)
 - May-Nov. KEYS: Survey divers saw one of 24 in or more on about 1 dive in 10 past 60 ft and 1 in 50 inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Dec-Feb. KEYS: Off Key West (Western Dry Rocks) tagged grouper, 10 of 18 of them black grouper, were around more in winter, though some stayed all year. ([Keller 2020](https://consensus.app/papers/details/w:ff34bdc9-088f-427d-a1c2-e5a8d9c4c147/) A)
-- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Dec-Apr. KEYS: Spawning time, peaking in January and February. Tags suggest they gather at Western Dry Rocks. Check the rules first. ([FWC](https://myfwc.com/media/iu4clem2/7b-presentation-print.pdf) A)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, KEYS: Grouper up-current of the wreck, muttons down-current. ([Capt. Jamie Connell](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
+- Tip, Nov-Dec. KEYS: Patch reefs in 10 to 30 ft, right after a strong front. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=206447) C)
+- Tip, Oct-May. KEYS: Tortugas: grouper and muttons move shallower when it cools. ([Capt. DJ Barrios](https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/) C)
 - **Still missing:** ECF all year; SE May-Dec; SW all year.
 
 ### Spawning
@@ -58,6 +65,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Drop-offs, walls, ledges and rocky bottom deeper than about 60 ft. Bigger fish are deeper. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A)
 - Tagged Dry Tortugas fish kept to a home area, so a reef that held one is worth another try. ([Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A)
 - PAN: A black grouper off Destin is almost surely a gag. Of about 16,700 of the two checked from commercial catches between Cape San Blas and Mobile Bay, only 32 were black grouper. ([Chih 2013](https://sedarweb.org/documents/s33dw17-update-concerning-species-misidentifications-in-the-commercial-landing-data-of-gag-groupers-and-black-groupers-in-the-gulf-of-mexico/) A)
+- May. KEYS: Any reef in 50-120 ft full of lively yellowtail usually has one or two, a Marathon captain says. ([Keys](https://keysweekly.com/42/just-the-tips-catch-the-grouper-while-you-can/) C)
+- KEYS: The up-current side of a wreck. Muttons sit on the other side, a Lower Keys captain says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
 
 ## How to catch it
 
@@ -68,13 +77,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, Dec-Feb. KEYS, SE: Winter wrecks off Miami: grouper want a live pinfish. ([Capt. Dennis Forgione](https://floridasportsman.com/editorial/features_south_florida_wrecks/402007) C)
+- Tip, Dec-Feb. KEYS: Winter black grouper in 20 ft: a big chunk of ballyhoo. ([Capt. Lee Lucas](https://www.floridasportsman.com/editorial/sure-thing-in-marathon/401485) C)
 - Tip, Sep-Nov. KEYS: Live shrimp is the number one bridge bait. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 
 ### How to fish it
 
 - KEYS: Troll two big deep-diving plugs at 5 knots along the edges of patch reefs in 26-35 ft. They sit under the ledges, not on top. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
 - KEYS: While you chum yellowtail, soak a live pinfish on the bottom off the bow: 6-10 oz of lead and a 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
+- If it's slow: KEYS: Stay anchored and keep chumming. The longer you sit, the better the chance the fish come in. ([Salt Water Sportsman](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
 - Tip, SE, KEYS: Drift for muttons, anchor for grouper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
+- Tip, KEYS: West of Key West: drift live bottom in about 200 ft to dodge sharks. ([Capt. Jamie Connell](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
 - Live bait along the reef drop-off; very strong first run. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon

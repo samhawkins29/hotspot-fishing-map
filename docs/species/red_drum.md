@@ -46,6 +46,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 17% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Jun. ECF: In the northern Indian River Lagoon most big reds stay all year and hold one area from winter to early summer. ([Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
 - Sep-Oct. PAN: September and October are best along bay shores from Destin to Pensacola: survey nets had reds over 10 in (not counting the tail) in 70% of hauls, against 44% in summer and early winter. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Sep-Feb. KEYS: Spawning in the Gulf near Florida Bay, from mid-September to mid-February with the peak in October (NOAA study). ([NOAA](https://core.ac.uk/download/11017884.pdf) A)
+- Aug-Sep. KEYS: Best in Aug and Sep: anglers caught them on 17% of trips inside 10 miles, against 5% the rest of the year. Most came from one dock. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
 - Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
@@ -56,7 +58,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, Sep-Nov. SW: Fall: big snook and reds around the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Tip, Jun-Jul. PAN: As the surf warms toward the mid 80s, pompano taper off. Whiting and redfish may show up after the first hour or two of dark. In dirty water use brighter colors and more scent. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
-- **Still missing:** NE Dec-Jul; ECF Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Aug; PAN Feb-Jul.
+- Tip, Jan. KEYS: Hard north wind: redfish pack into the channels. ([Capt. Rick Stanczyk](https://www.sportfishingmag.com/?p=46607) C)
+- **Still missing:** NE Dec-Jul; ECF Jul; SE all year; KEYS Mar-Jul; SW Dec-Jul; BIGBEND Mar-Aug; PAN Feb-Jul.
 
 ### Spawning
 
@@ -93,6 +96,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Dec. PAN: Try Choctawhatchee Bay's south shore from about 86°24'W east past Hogtown Bayou. Survey nets had reds over 10 in (not counting the tail) in 76% of hauls there, 35% elsewhere in the bay. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - PAN: When the water is cold, try the fresher parts of the bay. In coastal Alabama survey nets (2001-2015), reds and trout went with low salt, most of all in the cold. ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
 - PAN: Work big grass beds, in salty or fresher water. Where there is a lot of marsh edge, reds use the grass less (coastal Alabama survey nets, 2001-2015). ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
+- KEYS: Bare holes in Florida Bay's grass, and shorelines, a guide says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54535) C)
+- Oct-May. KEYS: From October to May the big ones are in the creeks north of Cape Sable, an Islamorada guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=48575) C)
+- Jan. KEYS: Creeks near Northwest Cape, 2-10 ft. After a hard north wind, the channels that drain the flats, an Islamorada guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
+- MIAMI: A few big ones cruise the mangroves in the southwest corners of Biscayne Bay, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=46684) C)
+- Nov-Feb. KEYS: In cooler water, the edges of flats and channels, not the top of the shallow grass, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=13235) C)
+- Mar-May. KEYS: Snake Bight, near Flamingo: pole the thin water in spring for cruising and tailing fish, says Bass Pro. ([Bass](https://1source.basspro.com/news-tips/saltwater/6573/travel-blog-snake-bight-everglades-national-park) C)
 
 ## How to catch it
 
@@ -127,8 +136,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. NE: Bull reds: three-way rig with a 7/0 circle hook on 60 lb leader, cut mullet or half a blue crab, on heavy tackle. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B)
 - Sep-Oct. PAN: Bull reds: anchor up-current of a bridge on the outgoing tide, with a live croaker on 40-60 lb leader and about 6 oz. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - May-Oct. PAN: Thick grass: weedless paddle tail. Thinner grass: gold spoon. Mud: jig head. Spooky fish on a flat: topwater. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
+- KEYS: A small jig tipped with shrimp, dropped in the holes in the grass. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54535) C)
+- Jan. KEYS: Pitch a live shrimp or pilchard to the shoreline on 20 lb braid and 30 lb leader, an Islamorada guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 - If it's slow: ECF: Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726) C)
 - If it's slow: PAN: School moved off? Anchor and wait 5 to 10 minutes instead of chasing it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
+- If it's slow: KEYS: Cold front in Florida Bay? Leave the shallows for the deepest water you can find, such as a moat, and fish low and slow. ([Keys](https://keysweekly.com/42/examining-florida-bay-backcountry) C)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
 - Tip, Feb-Mar. BIGBEND: Winter: 1/8-oz jig worked in short 5-10 in hops. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
@@ -142,6 +154,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: At that St. Marys channel site the spawning noise mostly peaked from 4 to 7 p.m. ([Lowerre 2008](https://consensus.app/papers/details/w:db8adb5a-e3cf-4b1b-85ff-8d0e342ad33e/) A)
 - Aug-Nov. PAN: Bridges and passes on an outgoing tide, three captains and guides say. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
 - Jan. PAN: Bull reds under the Three Mile Bridge lights on a falling tide. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
+- KEYS: Flamingo: the falling tide at the run-outs, then the first of the rise on the edge of the flat, an Islamorada guide says. ([Keys](https://keysweekly.com/42/examining-florida-bay-backcountry) C)
 - Tip, Aug. PAN: August bull reds: bridges, last half of a strong outgoing tide. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) B)
 - Tip, Dec. PAN: December reds: at dead low they sit on small drops; tailing resumes as tide moves. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) B)
 - Tip, Jan. PAN: January bull reds: Three Mile Bridge lights on a falling tide. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
