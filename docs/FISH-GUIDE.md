@@ -3,7 +3,7 @@
 `data/fish-guide.json`, shown on the fish card by `js/fishguide.js`. All 105 fish have an entry. It does not change any score.
 
 - **In view on the card:** "Look for" (one line) and "How" (one line, only if a line names this area or month).
-  Lines for the area come first, then lines that name the month.
+  Lines for the area come first, then lines that name the month. With none, a captain's line from a matching area, with the port ([SHARED-HOWTO.md](SHARED-HOWTO.md)).
 - **Under "See more":** every line, the water temperature, what it wants, and the sources with their grades.
 - **Gaps are shown.** "No good source found yet for the water temperature it likes." Do not fill one with a guess.
 
