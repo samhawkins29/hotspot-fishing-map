@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Pending merge — No more gray squares in the sharp chart after you stop moving the map
+### Pending merge — No more gray squares in the sharp chart after you stop moving the map ([#220](https://github.com/samhawkins29/hotspot-fishing-map/pull/220))
 
 - **What:** with good signal, a block of the chart could go gray with "Chart did not load for this spot and zoom", mostly over busy water with big chart files. It hit Florida too, not only the new Gulf chart. Now it comes in every time.
 - **Why:** found on the live site Dec 29, off Louisiana. The app reads pieces of a chart file first and the whole file after. Chrome's own store mixed the two, and GitHub sends the whole one compressed, so the mix could not be read. The pieces no longer go in that store.
