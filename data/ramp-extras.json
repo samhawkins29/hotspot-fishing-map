@@ -15,7 +15,12 @@
    "name": "Sutherland Bayou Public Boat Ramp",
    "washdown": true,
    "source": "https://pinellas.gov/sutherland-bayou-boat-ramp/",
-   "note": "Pinellas County lists 'a designated boat and motor rinse area' (read 2026-12-29)."
+   "note": "Pinellas County lists 'a designated boat and motor rinse area' (read 2026-12-29).",
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 12,
+    "Rate": "per day"
+   }
   },
   {
    "fwc_id": "BV00709HY",
@@ -238,6 +243,339 @@
    "status_note": "FWC calls it a hard ramp if you are new to backing a trailer.",
    "source": "https://gis.myfwc.com/boating_guides/Florida_Keys/pages/boat_ramps/shark_key_wayside/index.html",
    "note": "FWC boating guide, surveyed about 2010."
+  },
+  {
+   "fwc_id": "PI101003GF",
+   "name": "Belleair Causeway Public Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 12,
+    "Rate": "per day"
+   },
+   "status_note": "Pinellas County says floating docks 2 and 3 are out of service (read 2026-12-30).",
+   "source": "https://pinellas.gov/boat-ramp-parking",
+   "note": "Pinellas County (read 2026-12-30): $12 a day since December 1, 2026."
+  },
+  {
+   "fwc_id": "PI101005FD",
+   "name": "Fort Desoto Park Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 12,
+    "Rate": "per day"
+   },
+   "status_note": "Dock work closes about half the ramps at a time, a month each, and few docks are in use. Pinellas County expects all of it open by early 2027 (read 2026-12-30). Allow extra time.",
+   "source": "https://pinellas.gov/boat-ramp-parking",
+   "note": "Pinellas County (read 2026-12-30): $12 a day since December 1, 2026. Work: https://pinellas.gov/county-parks-know-before-you-go/"
+  },
+  {
+   "fwc_id": "PI101011MN",
+   "name": "Park Boulevard Public Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 12,
+    "Rate": "per day"
+   },
+   "source": "https://pinellas.gov/boat-ramp-parking",
+   "note": "Pinellas County (read 2026-12-30): $12 a day since December 1, 2026."
+  },
+  {
+   "fwc_id": "PI101000JK",
+   "name": "Philippe Park - Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 12,
+    "Rate": "per day"
+   },
+   "source": "https://pinellas.gov/boat-ramp-parking",
+   "note": "Pinellas County (read 2026-12-30): $12 a day since December 1, 2026."
+  },
+  {
+   "fwc_id": "PI101021EK",
+   "name": "Pinellas War Veterans Memorial Park - Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 12,
+    "Rate": "per day"
+   },
+   "source": "https://pinellas.gov/boat-ramp-parking",
+   "note": "Pinellas County (read 2026-12-30): $12 a day since December 1, 2026. Closed for repairs, county expects it open in early 2027."
+  },
+  {
+   "fwc_id": "PI00944RV",
+   "name": "Dunedin Municipal Marina Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 60,
+    "Rate": "per launch day from January 1, 2027. Yearly pass for Dunedin residents only"
+   },
+   "source": "https://www.dunedin.gov/News-articles/2026/City-Commission-Meeting-Recap-December-17-2026",
+   "note": "City of Dunedin (read 2026-12-30). Still closed since the 2024 hurricanes, no reopening date."
+  },
+  {
+   "fwc_id": "PI00662HL",
+   "name": "Seminole Street Boat Launch - Clearwater",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 20,
+    "Rate": "per day for truck and trailer"
+   },
+   "source": "https://myclearwater.com/Parking-Transportation/Seminole-Boat-Ramp-Parking",
+   "note": "City of Clearwater (read 2026-12-30)."
+  },
+  {
+   "fwc_id": "CO00212ZA",
+   "name": "Bayview Park Public Boat Ramp (Naples)",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 10,
+    "Rate": "per day to launch"
+   },
+   "source": "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+   "note": "Collier County (read 2026-12-30): $10 a day to launch a motor boat, all county boat parks."
+  },
+  {
+   "fwc_id": "CO00340ZM",
+   "name": "Caxambas Park And Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 10,
+    "Rate": "per day to launch"
+   },
+   "source": "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+   "note": "Collier County (read 2026-12-30): $10 a day to launch a motor boat, all county boat parks."
+  },
+  {
+   "fwc_id": "CO00240SB",
+   "name": "Cocohatchee River Park Marina",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 10,
+    "Rate": "per day to launch"
+   },
+   "source": "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+   "note": "Collier County (read 2026-12-30): $10 a day to launch a motor boat, all county boat parks."
+  },
+  {
+   "fwc_id": "CO70001AB",
+   "name": "Collier Boulevard Boating Park",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 10,
+    "Rate": "per day to launch"
+   },
+   "source": "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+   "note": "Collier County (read 2026-12-30): $10 a day to launch a motor boat, all county boat parks."
+  },
+  {
+   "fwc_id": "CO75812RP",
+   "name": "Goodland Boating Park",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 10,
+    "Rate": "per day to launch"
+   },
+   "source": "https://www.collierparks.com/Parks-and-Beaches/Boat-Parks/Boat-Ramp-Permits",
+   "note": "Collier County (read 2026-12-30): $10 a day to launch a motor boat, all county boat parks."
+  },
+  {
+   "fwc_id": "CO00646SJ",
+   "name": "Naples Landing Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 5,
+    "Rate": "per hour at the meter, 8 AM to 6 PM"
+   },
+   "source": "https://naplesgov.com/cdw/page/naples-landings-park-and-boat-launch",
+   "note": "City of Naples (read 2026-12-30). The page doesn't say if trailers pay a different rate."
+  },
+  {
+   "fwc_id": "PB00766HK",
+   "name": "Bert Winters Park Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "plus tax per day for the trailer"
+   },
+   "source": "https://discover.pbc.gov/parks/Amenities/Boat-trailer-parking-permit.aspx",
+   "note": "Palm Beach County (read 2026-12-30): $15 plus tax a day since October 1, 2025."
+  },
+  {
+   "fwc_id": "PB00685ZW",
+   "name": "Burt Reynolds Park East Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "plus tax per day for the trailer"
+   },
+   "source": "https://discover.pbc.gov/parks/Amenities/Boat-trailer-parking-permit.aspx",
+   "note": "Palm Beach County (read 2026-12-30): $15 plus tax a day since October 1, 2025."
+  },
+  {
+   "fwc_id": "PB00549VG",
+   "name": "Burt Reynolds Park West Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "plus tax per day for the trailer"
+   },
+   "source": "https://discover.pbc.gov/parks/Amenities/Boat-trailer-parking-permit.aspx",
+   "note": "Palm Beach County (read 2026-12-30): $15 plus tax a day since October 1, 2025."
+  },
+  {
+   "fwc_id": "BW57038RB",
+   "name": "Jim Barry Light Harbor Park",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "plus tax per day for the trailer"
+   },
+   "source": "https://discover.pbc.gov/parks/Amenities/Boat-trailer-parking-permit.aspx",
+   "note": "Palm Beach County (read 2026-12-30): $15 plus tax a day since October 1, 2025."
+  },
+  {
+   "fwc_id": "PB00241QA",
+   "name": "Juno Park Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "plus tax per day for the trailer"
+   },
+   "source": "https://discover.pbc.gov/parks/Amenities/Boat-trailer-parking-permit.aspx",
+   "note": "Palm Beach County (read 2026-12-30): $15 plus tax a day since October 1, 2025."
+  },
+  {
+   "fwc_id": "PB64244UY",
+   "name": "Palm Beach County Waterway Park",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "plus tax per day for the trailer"
+   },
+   "source": "https://discover.pbc.gov/parks/Amenities/Boat-trailer-parking-permit.aspx",
+   "note": "Palm Beach County (read 2026-12-30): $15 plus tax a day since October 1, 2025."
+  },
+  {
+   "fwc_id": "PB00277MU",
+   "name": "Phil Foster Park Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "plus tax per day for the trailer"
+   },
+   "source": "https://discover.pbc.gov/parks/Locations/Phil-Foster.aspx",
+   "note": "Palm Beach County (read 2026-12-30): $15 plus tax a day since October 1, 2025. Four fish cleaning stations.",
+   "fish_cleaning": true
+  },
+  {
+   "fwc_id": "PB00386OM",
+   "name": "Harvey E. Oyer Park Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 3.5,
+    "Rate": "per hour for the trailer space, $35 a day at most"
+   },
+   "source": "https://boynton-beach.org/378/Locations-Fees",
+   "note": "City of Boynton Beach (read 2026-12-30)."
+  },
+  {
+   "fwc_id": "LE0041",
+   "name": "City of Cape Coral - Burnt Store Public Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 15,
+    "Rate": "per day for the trailer"
+   },
+   "source": "https://www.capecoral.gov/departments/parks_recreation/park_services/boat_ramps_parking.php",
+   "note": "City of Cape Coral (read 2026-12-30)."
+  },
+  {
+   "fwc_id": "VO00414CL",
+   "name": "Canaveral National Seashore - North Apollo Beach Paved Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 25,
+    "Rate": "per vehicle, good for 7 days"
+   },
+   "source": "https://www.nps.gov/cana/planyourvisit/fees.htm",
+   "note": "Canaveral National Seashore (read 2026-12-30)."
+  },
+  {
+   "fwc_id": "VO00099CU",
+   "name": "Canaveral National Seashore - South Apollo Beach Primitive Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 25,
+    "Rate": "per vehicle, good for 7 days"
+   },
+   "source": "https://www.nps.gov/cana/planyourvisit/fees.htm",
+   "note": "Canaveral National Seashore (read 2026-12-30)."
+  },
+  {
+   "fwc_id": "BV70004SD",
+   "name": "Canaveral National Seashore - Playalinda Beach - Eddy Creek Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 25,
+    "Rate": "per vehicle, good for 7 days"
+   },
+   "source": "https://www.nps.gov/cana/planyourvisit/fees.htm",
+   "note": "Canaveral National Seashore (read 2026-12-30)."
+  },
+  {
+   "fwc_id": "CI30003RG",
+   "name": "Homosassa Duncan J. MacRae Public Boat Ramp",
+   "washdown": null,
+   "fix": {
+    "isFeeRequired": "Yes",
+    "FeeAmount": 10,
+    "Rate": "per day to launch"
+   },
+   "source": "https://www.citruscounty.gov/departments/community_services/parks_recreation/boat_ramps_piers/boat_ramp_launch_fees/index.php",
+   "note": "Citrus County (read 2026-12-30). FWC lists the $10 but says no fee."
+  },
+  {
+   "fwc_id": "ES00296RU",
+   "name": "Galvez Landing Public Boat Ramp",
+   "washdown": null,
+   "status_note": "Escambia County's page says this ramp is closed for repairs until further notice, FWC lists it as open (read 2026-12-30). Check with the county before you tow.",
+   "source": "https://myescambia.com/our-services/natural-resources-management/marine-resources/boating-information",
+   "note": "The county page has no date. A one-week closure in March 2026 was reported, so the notice may be old."
+  },
+  {
+   "fwc_id": "LV00039HS",
+   "name": "Cedar Key Number 4 Bridge Boat Ramp",
+   "washdown": null,
+   "closed_from": "2027-01-04",
+   "closed_until": "2027-03-05",
+   "status_note": "Levy County closes this ramp and its parking on January 4, 2027 for about 60 days, reopening in early March if the work goes to plan. Call 352-486-5127 before you go.",
+   "source": "https://www.chronicleonline.com/weeklies/levy_county_citizen/lifestyles/cedar-key-s-number-4-boat-ramp-to-temporarily-close-for-repairs/article_12145cc8-66c2-5c50-8975-1c44b9994898.html",
+   "note": "County announcement of December 16, 2026 in the Citrus County Chronicle (read 2026-12-30). The end date is our count of 60 days."
   }
  ]
 }

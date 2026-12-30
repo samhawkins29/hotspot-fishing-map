@@ -188,7 +188,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 Sub-areas: Martin and Palm Beach (SE): hidden (rare); Broward and Miami-Dade (SE): common.
 
-### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+### Season by region (0-1, biology not legal season; under 0.4 is hidden, under 0.6 shows as a slow month)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

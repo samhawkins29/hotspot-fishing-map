@@ -8,7 +8,7 @@
 import { PORTS, fromLabel, inGulfStates, pickedInlet, pickedPlace, pickInlet, pickPlace, portById as inletOf, shortInlet, waterOff } from './inlets.js';
 import { askWest } from './west.js';
 import { STATES } from './staterules.js';
-import { distanceNM } from './geo.js';
+import { distanceNM, shutOn } from './geo.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const RECENT_KEY = 'hotspot.from.recent.v1', MAX_RECENT = 5;
@@ -23,7 +23,7 @@ const NO_GULF = { ramps: [], marinas: [], caution: {}, sources: {} }; // Florida
 export function loadPlaces() {
   const get = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
   return (job ||= Promise.all([get('data/ramps.json'), get('data/launches.json'), get('data/gulf-launches.json').catch((e) => { console.warn('ramps west of Florida', e); setTimeout(() => { job = null; }); return NO_GULF; })]).then(([r, l, g]) => (lists = {
-    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, wash: x.washdown === true ? x.extraSrc || true : null, shut: x.closedUntil > new Date().toLocaleDateString('en-CA') ? x.closedUntil : null, note: x.note2 })).concat(g.ramps.map(gulfRow('ramp', g))),
+    ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, wash: x.washdown === true ? x.extraSrc || true : null, shut: shutOn(x, new Date().toLocaleDateString('en-CA')) ? x.closedUntil : null, note: x.note2 })).concat(g.ramps.map(gulfRow('ramp', g))),
     marina: l.marinas.map((x) => ({ kind: 'marina', ...x })).concat(g.marinas.map(gulfRow('marina', g))),
     inlet: PORTS.map((i) => ({ kind: 'inlet', id: i.id, name: i.name, lat: i.lat, lon: i.lon, state: i.state })),
     caution: { ...l.caution, ...g.caution },

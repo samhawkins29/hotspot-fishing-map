@@ -30,7 +30,7 @@ Before, 31 of these places showed a bay hot spot of 40 or more for some fish whi
 - Sunshine Skyway: boats may pass but not stop.
 - Bird areas that are mostly beach or a wide outline with only small posted parts: ABC Islands and Caxambas Pass (FWC closes the islands, not the water in the outline), Alligator Point, Amelia Island, Second Chance, Little Estero Island, Matanzas Inlet, St. George Causeway, Tyndall, and the outer boundaries of Flag Island, Rookery Islands and Nassau Sound.
   Deerfield Island (tortoises), Withlacoochee Caves (bats) and Stick Marsh (fresh water).
-- Key West bases and Pelican Shoal: the Keys part.
+- Key West bases (`tools/keys_2026_12/key_west_bases.py`) and Pelican Shoal: the Keys part.
 
 ## Still missing: no free outline found
 

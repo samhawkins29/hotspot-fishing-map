@@ -58,7 +58,7 @@ export function rampFacts(r) {
   else if (r.restroom && /no/i.test(r.restroom)) f.push('no restrooms');
   if (r.lights) f.push('lights');
   if (r.fee === 'No') f.push('free');
-  else if (r.fee === 'Yes') f.push(r.feeAmt ? `fee $${r.feeAmt}${r.rate ? ' ' + r.rate.toLowerCase() : ''}` : 'fee');
+  else if (r.fee === 'Yes') f.push(/^\$/.test(r.rate || '') ? `fee ${r.rate}` : r.feeAmt ? `fee $${Number.isInteger(r.feeAmt) ? r.feeAmt : r.feeAmt.toFixed(2)}${r.rate ? ' ' + (r.rate.length > 20 ? r.rate : r.rate.toLowerCase()) : ''}` : 'fee');
   if (r.hours && !/unknown/i.test(r.hours)) f.push(/24/.test(r.hours) ? 'open 24 h' : r.hours);
   if (r.marina) f.push('in a marina');
   return f;
@@ -149,7 +149,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
         ${cautionAt(c) ? `<li class="rp-warn">⚠ ${esc(cautionAt(c))}</li>` : ''}
         ${r.keysBay && sp.group !== 'inshore' && data?.keys_bayside_text ? `<li class="rp-warn">⚠ ${esc(data.keys_bayside_text)}</li>` : ''}
         ${r.note2 ? `<li class="rp-warn">⚠ ${esc(r.note2)}</li>` : ''}
-        ${r.statusNote ? `<li class="rp-muted">FWC note: ${esc(r.statusNote)}</li>` : ''}
+        ${r.statusNote ? `<li class="rp-muted">FWC note: ${esc(r.statusNote)}${r.statusNote.length > 197 ? '…' : ''}</li>` : ''}
       </ul>
       ${closed}
       <div class="rp-btns">
@@ -219,7 +219,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
       <div class="rp-fishes">${now.map(chip).join('') || (query ? '' : '<span class="small muted">Loading fish…</span>')}</div>
       ${rest.length ? `<details class="more" data-rp-fold="fish"${query || folds.has('fish') ? ' open' : ''}><summary>${now.length ? 'More fish' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
       <div class="rp-results" aria-live="polite">${scope === 'near' && noScores(start()) ? `<p class="rp-none no-scores">${esc(noScores(start()))} Every ramp we know there is under Leaving from.</p>` : resultsHTML()}</div>
-      <help-note class="small muted rp-foot">Ramp details are from the FWC Florida Boat Ramp Inventory (FWC inspections). No free public ramp ratings allow reuse, so there are no star ratings. Washdown is listed for only a few ramps: tap "It has a washdown" for ones you know (saved on this device). Runs are rough distances by water.</help-note>
+      <help-note class="small muted rp-foot">Ramp details are from the FWC Florida Boat Ramp Inventory (FWC inspections). Some fees and closures are from the city, county or park that runs the ramp and can change, so check before you tow. No free public ramp ratings allow reuse, so there are no star ratings. Washdown is listed for only a few ramps: tap "It has a washdown" for ones you know (saved on this device). Runs are rough distances by water.</help-note>
       <p class="small muted">Fishing aid only. Not for navigation. Check the FWC Fish Rules app for seasons and limits.</p>`;
     sheet.scrollTop = scroll;
   }

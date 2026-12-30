@@ -11,7 +11,7 @@
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
 import { GRID, WEST_GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, SURVEY_CARD_NM, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
-import { areaLabel } from './closed-areas.js';
+import { areaLabel, compileClosedAreas, stayOutAt } from './closed-areas.js';
 import { loadDepthGrid } from './depth.js';
 import { readTwice, renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML } from './conditions.js';
@@ -521,6 +521,7 @@ export async function initHotspots(map, opts = {}) {
   }
 
   let debounce = null, quiet = null;
+  let shut = null; // closed areas, compiled on the first tap
   const controller = {
     species, ruleSpecies: C.species.map((sp) => sp.raw), groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, stateCards, westNote, reefHTML, foodHTML: foodWebHTML, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
@@ -609,6 +610,8 @@ export async function initHotspots(map, opts = {}) {
     async legs(nodes) { return (await call({ type: 'legs', nodes: nodes.map(({ lat, lon }) => ({ lat, lon })) })).nm; },
     /** Run by water in nm to every hot spot cell from a point, or from the closest of several: { D, from } (Top spots). */
     runTo(starts, capNm) { return call({ type: 'run', starts: starts.map((s) => ({ lat: s.lat, lon: s.lon })), capNm }); },
+    /** Water a boat may not enter or stop in at this point today: { name, tag, text } or null (tap card). */
+    stayOutAt: (lon, lat) => stayOutAt(shut ||= compileClosedAreas(closedAreas, rules), lon, lat),
     /** Fish group id (offshore_pelagic, coastal_pelagic, reef_bottom, inshore). */
     groupOf(id) { return C.byId[id]?.group || null; },
     setSelected(ids) { state.selected = new Set(ids.filter((id) => C.byId[id])); if (state.selected.size) state.on = true; return recompute(); },
