@@ -1,5 +1,7 @@
 # Bottom temperature
 
+West of 88.5 W (Mississippi to Texas) the same tools fill a second set of files: [WEST.md](WEST.md).
+
 How warm the water is at the sea floor, 40 to 600 ft deep. On the tap card, on the reef card, and as its own layer (Layers >
 Bottom temperature, off by default). Built 2026-12-23. **A model estimate, not a reading. It never changes a hot spot score.**
 

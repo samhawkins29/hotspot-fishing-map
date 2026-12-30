@@ -19,8 +19,8 @@ from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rtofs  # noqa: E402
+from area import DATA, EAST, NORTH, SOUTH, WEST  # noqa: E402
 
-SOUTH, NORTH, WEST, EAST = 23.5, 31.5, -88.5, -78.5
 STEP = 0.08           # the model's own spacing (about 5 nm)
 DAYS = 3
 MIN_DEPTH_CUR_FT = 40    # closer in, tide and shoreline run the current and a 5 nm model can't see them
@@ -155,7 +155,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/sat")
     ap.add_argument("--cache", default="", help="folder with the last build's data/sat")
-    ap.add_argument("--depth", default="data")
+    ap.add_argument("--depth", default=DATA)
     ap.add_argument("--today", help="YYYY-MM-DD (testing)")
     a = ap.parse_args()
     mpath = os.path.join(a.out, "manifest.json")
