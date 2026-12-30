@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### 2:00 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports (#PR)
+### 2:00 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
 
 - **What:** 77 more closed outlines from Pensacola to Miami, drawn in red with "no entry" or "no motors", and no hot spots inside while they are closed. Winter manatee zones at power plants and springs, bird islands,
   MacDill, the Pensacola, Jacksonville and Panama City Navy bases, Patrick, Port Canaveral, Port Manatee and others. A tap says why and when.
