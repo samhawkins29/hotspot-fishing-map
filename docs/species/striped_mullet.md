@@ -33,6 +33,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Dec. ECF: Mullet leave the Indian River Lagoon for the ocean from September to December to spawn. ([Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
 - Oct-Dec. PAN: The main spawning months. They school up and leave the bays for the open Gulf. ([UF 2019](https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet) B)
 - Oct-Dec. PAN: Around Apalachicola, October to December is a little better: mullet over 10 in (not counting the tail) were in 68% of survey hauls, against 57% the rest of the year. They never leave completely. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Oct-Mar. LA: Northern Gulf mullet spawn from October to February or March. Grown fish leave the bays for the Gulf in fall and winter. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/assets/Resources/Publications/Marine_Fishery_Management_Plans/1998_striped_mullet_biological_and_fisheries_profile.pdf) B)
+- Nov. TX: The fall run shows in November: mullet were in 87% of Sabine Lake nets, up from about 32% in spring, and in 84 to 92% in Matagorda and Aransas bays. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- May-Nov. MS: Mississippi anglers have caught them best from May to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN Jan-Sep.
 
 ### Spawning

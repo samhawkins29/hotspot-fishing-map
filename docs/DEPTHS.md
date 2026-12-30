@@ -1,5 +1,7 @@
 # Depths
 
+West of 88.5 W (Mississippi to Texas) the same tools fill a second set of files: [WEST.md](WEST.md).
+
 Where the app's depths come from, how good they are, and what uses them. Fishing aid only. Not for navigation.
 
 ## Two sets of depths

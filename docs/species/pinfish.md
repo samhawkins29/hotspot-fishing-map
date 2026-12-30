@@ -55,6 +55,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Grass, mangroves and jetties for small ones. Deeper channels and offshore reefs for grown fish. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
+- AL, MS, LA, TX: For bait in the Lower Laguna Madre, try thick shoal grass. It held more pinfish than turtle or manatee grass, and denser grass held more of any kind. ([Garza 2025](https://consensus.app/papers/details/w:bbc821c0-1762-4287-8e9b-863152298a48/) B)
+- Jun-Jul, Oct-Nov. AL, MS, LA, TX: Need pinfish offshore in fall? Look in 120-240 ft: on nearly 80% of trawls there, against 23% inside 60 ft. Summer was best there too. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ## How to catch it
 

@@ -15,9 +15,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--site", required=True)
 ap.add_argument("--out", default="data/sat")
 ap.add_argument("--cache", default="", help="folder with an earlier build's data/sat (optional)")
+ap.add_argument("--sub", default="", help="w = the files west of Florida (data/sat/w/, docs/WEST.md)")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
-base = a.site.rstrip("/") + "/data/sat/"
+base = a.site.rstrip("/") + "/data/sat/" + (a.sub.strip("/") + "/" if a.sub else "")
 
 
 def live_get(name):

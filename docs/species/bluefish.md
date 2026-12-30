@@ -34,6 +34,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-Oct. PAN: Small ones are in the bays from Panama City to Apalachicola from April to October. Survey nets had them in 9 to 16% of sets, most in April. Half were under 14 in. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Dec-Feb. LA: Winter is bluefish time at a shallow Louisiana rig: in 72 ft of water they were thick at mid-depth in winter and gone the rest of the year. One rig, 1995 to 1997. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- May-Sep. AL: Alabama anglers have caught them best from May to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Jan-Nov; BIGBEND all year; PAN Nov-Mar.
 
 ### Spawning

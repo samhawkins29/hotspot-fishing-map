@@ -11,6 +11,9 @@ Runs in GitHub Actions (see .github/workflows/pages.yml). Writes data/sat/wind_l
 Wind fields are left out when a station has no recent wind (wave-only CDIP buoys), and
 wave fields when it has no recent waves (C-MAN land stations). Only standard-library Python.
 
+Florida's stations are listed below. Alabama's, and with AREA=west those from Mississippi to Texas, are every station NDBC
+lists there as reporting weather (docs/WEST.md): a buoy that is pulled out or added needs no change here.
+
 Usage: python tools/fetch_wind.py --out data/sat
        python tools/fetch_wind.py --out /tmp/x --from-dir dev/ndbc   (parse local STATION.txt files)
 """
@@ -65,6 +68,11 @@ STATIONS = [
     ("PCLF1", "Pensacola", 30.404, -87.211),                   # NOS, wind only
     ("42012", "Orange Beach", 30.065, -87.555),
 ]
+
+
+IS_WEST = os.environ.get("AREA") == "west"
+BOX = (-98.5, 25.5, -88.5, 31.0) if IS_WEST else (-88.5, 28.5, -87.6, 31.0)  # west, south, east, north: Mississippi to Texas, or Alabama
+MAX_FOUND = 90                                                                 # about 1 minute
 
 
 def log(*a):
@@ -159,10 +167,25 @@ def active_positions():
     for m in re.finditer(r"<station\s([^>]*)/?>", xml):
         a = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
         try:
-            out[a["id"].upper()] = (a.get("name", ""), float(a["lat"]), float(a["lon"]))
+            out[a["id"].upper()] = (a.get("name", ""), float(a["lat"]), float(a["lon"]), a.get("met") == "y")
         except (KeyError, ValueError):
             pass
     return out
+
+
+def found(pos, listed=()):
+    """Stations in BOX that report weather, in the shape of STATIONS. 'Grand Isle, LA - 8761724' -> 'Grand Isle, LA'."""
+    w, s, e, n = BOX
+    out = []
+    for sid, (name, lat, lon, met) in sorted(pos.items()):
+        if met and sid not in listed and w <= lon < e and s <= lat < n:
+            short = re.split(r"\s+-\s+|\s*\(", name)[0].strip()
+            if re.sub(r", [A-Z]{2}$", "", short).isupper():
+                short = re.sub(r"^[^,]+", lambda m: m[0].title(), short)
+            out.append((sid, short or sid, lat, lon))
+    if len(out) > MAX_FOUND:
+        log(f"{len(out)} stations in the box: only the first {MAX_FOUND} are read")
+    return out[:MAX_FOUND]
 
 
 def main():
@@ -173,8 +196,9 @@ def main():
     a = ap.parse_args()
     now = dt.datetime.fromisoformat(a.now.replace("Z", "+00:00")) if a.now else dt.datetime.now(dt.timezone.utc)
     pos = {} if a.from_dir else active_positions()
+    wanted = ([] if IS_WEST else STATIONS) + found(pos, {x[0] for x in STATIONS})
     stations = []
-    for sid, name, lat, lon in STATIONS:
+    for sid, name, lat, lon in wanted:
         try:
             if a.from_dir:
                 p = os.path.join(a.from_dir, sid + ".txt")
@@ -195,7 +219,7 @@ def main():
         stations.append({"id": sid, "name": name, "lat": round(lat, 3), "lon": round(lon, 3), **r})
         if not a.from_dir:
             time.sleep(0.3)
-    log(f"{len(stations)} of {len(STATIONS)} stations have a recent reading")
+    log(f"{len(stations)} of {len(wanted)} stations have a recent reading")
     if not stations:
         log("nothing to write; keeping the previous file")
         sys.exit(1)

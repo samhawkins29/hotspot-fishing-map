@@ -18,6 +18,7 @@ import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
 import { buoyNow, userLimits } from './today.js';
 import { makeLUT, readTwice, rgba } from './raster.js';
 import { initWaterMask } from './watermask.js';
+import { initWest, onWest } from './west.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
@@ -509,6 +510,7 @@ function rescore() { if (hotspots) hotspots.refresh(); else rescoreLate = true; 
 map.on('load', async () => {
   neverStretch(map);
   addChartUnder(maplibregl, map);
+  initWest(map); // the Gulf west of Florida is only read once it is on screen
   const noaa = initChartRetry(map, tileURL); // chart pieces that don't come are asked for again
   chartBackup = initChartBackup({ // and when they still don't, the other chart stands in
     map, noaaLate: noaa.late, sharpHole: () => sharpChart?.hole() || 0, noaaURLs: (t) => [chartTemplate(), CHART_PLAIN].map((u) => tileURL(u, t)),
@@ -743,6 +745,11 @@ async function showStructures() {
   if (!structuresData) { structuresData = d; map.getSource('structures').setData(structureDots(d)); }
   return d;
 }
+/** Florida's depth lines and those west of it in one layer. */
+async function westLines(d) {
+  const w = await fetchJSON('data/west/contours.json').catch((e) => { console.warn('western depth lines', e); });
+  if (w) map.getSource('contours').setData({ type: 'FeatureCollection', features: [...d.features, ...w.features] });
+}
 // Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas (data/gulf-places.json): read once the map shows water that far west, or on the first search.
 // Dots, taps and search only: the hot spot math never gets them, because scores there are not tested yet.
 const GULF_WEST = -87.3;
@@ -760,7 +767,7 @@ async function loadData() {
   showGulfPlaces();
   const info = [];
   const jobs = [
-    fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
+    fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); onWest(() => westLines(d)); if (d.source) info.push(`Contours: ${d.source}`); }),
     showStructures().then((d) => { info.push(`${d.features.length.toLocaleString()} structure points`); }),
     fetchJSON('data/land.json').then((d) => { landData = d; map.getSource('land').setData(d); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),

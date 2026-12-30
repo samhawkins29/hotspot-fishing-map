@@ -18,6 +18,7 @@ and writes nothing.
 import glob, hashlib, json, os, sys
 
 import numpy as np
+from scipy.ndimage import maximum_filter
 
 from bathy import Bathy, pack
 from chart_caps import NORTH, WEST, read
@@ -34,6 +35,9 @@ h = app.h
 row = np.round((h['north'] - (NORTH - (np.arange(SIZE[0]) + .5) / n)) / (h['north'] - h['south']) * (h['height'] - 1)).astype(int)
 col = np.round((WEST + (np.arange(SIZE[1]) + .5) / n - h['west']) / (h['east'] - h['west']) * (h['width'] - 1)).astype(int)
 base = np.where(avg == DEEP, app.coarse[np.ix_(row, col)], avg)
+# a square the half-mile grid calls land can still read its deep neighbor on a tap (a river bank): cut those by the deepest one around
+bank = (avg == DEEP) & (base == 0)
+base[bank] = maximum_filter(app.coarse, 3)[np.ix_(row, col)][bank]
 
 cap, q, y, x = read(RAW, 2 * n, (2 * SIZE[0], 2 * SIZE[1]))
 cap = cap.reshape(SIZE[0], 2, SIZE[1], 2).min((1, 3))
@@ -46,17 +50,29 @@ for dy in (0, 1):
         np.minimum.at(cap, (y0[~held] + dy, x0[~held] + dx), ft[~held].astype('f4'))
 safe = np.where(np.isfinite(cap) & (base > 0), np.minimum(base, whole(cap)), avg).astype('i4')
 safe[(avg == DEEP) & ((safe > DEEP_FT) | (safe == 0))] = DEEP
+del bank
 
 
 def tapped(grid):
     """What the app reads at the chart's depth numbers (sample() in js/bathy.js): 0 on land, nan where there is no fine depth."""
     tx, ty = (lon - WEST) * n - .5 - x0, (NORTH - lat) * n - .5 - y0
     g = np.stack([grid[y0, x0], grid[y0, x0 + 1], grid[y0 + 1, x0], grid[y0 + 1, x0 + 1]])
-    k = np.stack([(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty]) * (g > 0)
+    k = np.stack([(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty]) * ((g > 0) & (g != DEEP))
     v = np.maximum(np.round((g * k).sum(0) / np.maximum(k.sum(0), 1e-9)), 1)
     v[g[(ty >= .5) * 2 + (tx >= .5), np.arange(len(tx))] == 0] = 0
-    v[(g == DEEP).any(0)] = np.nan
+    v[(g == DEEP).all(0) if grid is safe else (g == DEEP).any(0)] = np.nan
     return v
+
+
+def half_mile():
+    """What the app reads there from the half-mile grid (depthAt() in js/depth.js): 0 on land."""
+    fx = (lon - h['west']) / (h['east'] - h['west']) * (h['width'] - 1)
+    fy = (h['north'] - lat) / (h['north'] - h['south']) * (h['height'] - 1)
+    a, b = np.floor(fx).astype(int), np.floor(fy).astype(int)
+    a1, b1, tx, ty = np.minimum(a + 1, h['width'] - 1), np.minimum(b + 1, h['height'] - 1), fx - a, fy - b
+    g = np.stack([app.coarse[b, a], app.coarse[b, a1], app.coarse[b1, a], app.coarse[b1, a1]]).astype('f8')
+    v = (g * np.stack([(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty])).sum(0)
+    return np.where((g == 0).any(0), app.coarse[np.floor(fy + .5).astype(int), np.floor(fx + .5).astype(int)], v)
 
 
 for name, grid in (('average', avg), ('safe', safe)):
@@ -70,6 +86,11 @@ for name, grid in (('average', avg), ('safe', safe)):
             sys.exit('NOT RIGHT: a tap would say more water than the chart')
 if HOLDOUT:
     raise SystemExit
+m = np.isnan(tapped(safe)) & (ft < 600)  # no fine depth and no cut: the half-mile grid answers, and nothing holds it to the chart
+over = half_mile()[m] - ft[m]
+print(f'half-mile grid alone, under 600 ft: {m.sum()} chart depths, over by more than 3 ft at {(over > 3).sum()}')
+if (over > 3).sum() > .001 * len(ft):
+    sys.exit('NOT RIGHT: the half-mile grid says more water than the chart where no cut holds it')
 
 for old in glob.glob(str(app.dir / 'bathy/s_*.bin')):
     os.remove(old)

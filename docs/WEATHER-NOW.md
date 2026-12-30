@@ -39,7 +39,7 @@ Not used: `LightningProbabilityNext30minGrid`. NOAA's table calls it a percent, 
 
 ## Storm warnings (`js/warnings.js`, on by default)
 
-- Source: `https://api.weather.gov/alerts/active?area=FL,AM,GM` (NWS; allows web pages), about 60 KB, every 5 min while on
+- Source: `https://api.weather.gov/alerts/active?area=FL,AL,MS,LA,TX,AM,GM` (NWS; allows web pages), about 60 KB, every 5 min while on
   screen. The request is the same for everyone: your position is never in it.
 - **Red:** special marine, severe thunderstorm, tornado and extreme wind warnings, in the exact outline NWS drew. Tsunami warnings count as red too, but they are for land zones, so they are named and not drawn.
 - **Orange:** gale, storm, tropical storm, hurricane and heavy freezing spray warnings, which NWS gives by marine zone. Zone
