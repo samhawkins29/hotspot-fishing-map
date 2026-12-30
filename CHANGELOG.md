@@ -20,6 +20,26 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice): "Different state information should not show up when you're looking in Florida, but when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
 - **Not tested:** a real tablet, or any of it on the water.
 
+## 2026-12-30
+
+### 11:45 AM — Florida Bay and the Keys: where the motor stays off ([#223](https://github.com/samhawkins29/hotspot-fishing-map/pull/223))
+
+- **What:** pole-only, no-motor and idle-speed water is tinted amber on the map, with outlines and words close in. Tap there, or plan a stop there, and the card says what you may run. Marked channels through it show as open.
+- **Also:** closed keys say no landing, and the mangrove lakes where motors must come off the boat say so.
+- **On the boat:** about 105,000 acres of Florida Bay are pole or electric motor only, and the app sent redfish trips there without a word. You may still fish it. No score, season or hot spot changed.
+- **Why:** it was the biggest gap left after the Keys update, under Samuel's ask (Dec 29, voice) to "fill all the gaps".
+- **Tested:** `dev/motor-zones-check.mjs`; a separate reader compared 7,712 points with the park's and NOAA's own outlines and read the rules again. It found closed keys and idle water missing, now added. Chrome at phone and tablet size, Day and Sunlight.
+- **Not tested:** on the water or a real tablet. The day plan warns about the stop, not the run to it. Gaps: [tools/keys_2026_12](tools/keys_2026_12/README.md).
+
+### 2:00 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
+
+- **What:** 85 more closed outlines from Pensacola to Miami, drawn in red with "no entry" or "no motors", and no hot spots inside while they are closed. Winter manatee zones at power plants and springs, bird islands,
+  MacDill, Mayport, the Pensacola, Jacksonville and Panama City Navy bases, Patrick, Port Canaveral, Port Manatee and others. A tap says why and when.
+- **Why:** the Keys turned up places the app sent people that nobody may enter. The rest of Florida had them too: 31 places showed a hot spot, and in Pensacola Bay the No. 1 December redfish spot was in the Navy's closed water.
+- **Also fixed:** the app could only keep track of 127 closed areas. With more, the last ones would have been ignored.
+- **Tested:** `dev/no-entry-check.mjs`, a second reader who compared the outlines with the rules, the closed area, bay and scoring checks, and the map before and after on a phone and a tablet. [Method and choices](tools/no_entry_2026_12/README.md).
+- **Not tested:** any line on the water. Still missing: the Crystal River manatee sanctuaries, the Banana River no-motor zone, and when rocket launch areas are closed.
+
 ## 2026-12-29
 
 ### 11:55 PM — Northeast Florida: weakfish in winter, five more fish in months they are caught, and local how-to ([#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217))
