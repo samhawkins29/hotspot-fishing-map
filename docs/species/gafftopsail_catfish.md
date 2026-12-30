@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- May-Sep. PAN: Go to Apalachicola for them. Survey nets there had sailcats in 12% of hauls May to September. In Choctawhatchee, Pensacola and St. Andrew bays it was 1 haul in 407. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - The app: Often near jetties, piers and pilings; jetties are partly in this map, piers mostly not. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
 
 ### Depth
@@ -174,7 +175,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.3 | 0.4 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.3 | 0.4 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 | 0.1 |
-| PAN | 0.3 | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.5 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 | 0.3 |
 
 NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; SE: not shown; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 8/12 months.
 
@@ -208,6 +209,7 @@ NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Se
 - 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 4 of about 1,310 boats, against 30 of about 540 closer in; ECF 10 of about 3,190 boats, against 38 of about 1,170 closer in; SW 10 of about 3,270 boats, against 109 of about 4,020 closer in; BIGBEND 10 of about 980 boats, against 494 of about 7,010 closer in; KEYS 13 of about 3,440 boats, against 76 of about 4,250 closer in; PAN 2 of about 2,150 boats, against 16 of about 3,000 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Mar 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Gafftopsail catfish start showing in March, slowly. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

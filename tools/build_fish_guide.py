@@ -31,7 +31,7 @@ ORGS = [("Angler survey 2015-2025", r"NOAA angler survey"), ("Longline logbooks 
         ("NOAA", r"NOAA"), ("National Park Service", r"National Park"), ("USGS", r"USGS"), ("Trap survey 2016-2022", r"SERFS"), ("Texas Parks and Wildlife", r"Texas Parks"),
         ("Louisiana Sea Grant", r"Louisiana Sea"), ("Louisiana Wildlife and Fisheries", r"Louisiana Dep"), ("Bonefish & Tarpon Trust", r"Bonefish &"),
         ("Dry Tortugas tagging", r"Tagged groupers"), ("Aquaculture center pinfish profile", r"Southern Regional"), ("MARMAP 2007", r"MARMAP"),
-        *((m, m) for m in ("Great Days Outdoors", "Florida Sportsman", "Florida Sport Fishing TV", "Florida Insider Fishing Report", "Sport Fishing", "Salt Water Sportsman", "Marlin Magazine", "Visit Panama City Beach", "Louisiana Sportsman", "Mississippi Sportsman", "Texas Saltwater Fishing Magazine",
+        *((m, m) for m in ("Great Days Outdoors", "Hot Spots Charters", "Outdoor Life", "Florida Sportsman", "Florida Sport Fishing TV", "Florida Insider Fishing Report", "Sport Fishing", "Salt Water Sportsman", "Marlin Magazine", "Visit Panama City Beach", "Louisiana Sportsman", "Mississippi Sportsman", "Texas Saltwater Fishing Magazine",
                           "Game & Fish", "Night Hawk Publications", "Destin Fishing Rodeo"))]
 
 

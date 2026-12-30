@@ -33,7 +33,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May, Jul-Sep. NE: Best in Apr-May and Jul-Sep: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 10% of trips in bays and rivers, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Tip, Jul. PAN: Summer jacks in the Destin bayous, and at East Pass late in the incoming tide. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 - **Still missing:** NE Oct-Feb; ECF Sep, Dec-Feb; SE Sep-Feb; KEYS all year; BIGBEND Aug, Nov-Jun; PAN Nov-Aug.
 
 ### Spawning
@@ -46,6 +45,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Fish first, and it changes by area. East coast: pogies made up the most by volume, but pilchards and anchovies were in far more stomachs. South Florida: pinfish, ballyhoo-type fish and Spanish sardines. Panhandle: pogies, small jacks and pinfish. Some shrimp and crabs. ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
 - Fish and shrimp. They hunt by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- Jun-Nov. PAN: Off northwest Florida they eat almost all fish. Match small herring and sardines in summer and fall, when those were about a third of the food. (1980-1981). ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
+- Mar-May. PAN: In spring, butterfish were a main food off northwest Florida, about a fifth of what they ate. (1980-1981). ([Saloman 1984](https://repository.library.noaa.gov/view/noaa/5561/noaa_5561_DS1.pdf) A)
 
 ### Stays put or follows
 
@@ -179,9 +180,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 0.3 | 0.3 | 0.4 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.3 |
-| PAN | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.5 | 0.3 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Jan, Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Jan, Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 3/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0.75, chlorophyll 0, slope 0.
 
@@ -227,6 +228,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oc
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Mar 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Jacks show best in September and October; from April to July they are still there but slow. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

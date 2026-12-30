@@ -128,7 +128,7 @@ export function boxHTML(b, { name, open, planned }) {
     <p>${planned && b.rows.length > 1 ? 'That is the order to fish them. ' : ''}When one fish's limit is full, go on to the next. Step 2 has the spots and times, step 3 the rigs and bait.</p>
     ${permit.map((t) => `<p class="tp-gear">${esc(t.replace(/\.$/, ''))}.</p>`).join('')}
     ${todo.map((t) => `<p class="tp-gear">${esc(t.t)} <a href="${esc(t.u)}" target="_blank" rel="noopener">How</a></p>`).join('')}
-    <help-note class="small muted">"Boats after it" are NOAA's interviews at the dock, all year, 2015 to 2025. Some of those years had closed seasons or other limits. Where state and federal limits differ and the spot isn't clearly in state water, the smaller one counts.</help-note>
+    <p class="small muted">"Boats after it" are NOAA's interviews at the dock, all year, 2015 to 2025. Some of those years had closed seasons or other limits. Where state and federal limits differ and the spot isn't clearly in state water, the smaller one counts.</p>
     ${[...new Set(b.rows.filter((r) => r.spot).map((r) => disclaimerHTML({ region: r.spot.region, lon: r.spot.lon, lat: r.spot.lat })))].join('') || disclaimerHTML()}</div></details>`;
 }
 /** Plain lines for the sheet you print. */

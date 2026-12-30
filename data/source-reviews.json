@@ -7410,6 +7410,573 @@
    "kind": "magazine",
    "read": "yes",
    "area": "southeast"
+  },
+  "pan_hotspots_dec17": {
+   "title": "Hot Spots Charters, Pensacola: fishing report, December 2017",
+   "url": "https://hotspotscharters.com/2017/12/05/hot-spots-report-pensacola-fishing-charters-december-2017/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pan_hotspots_dec15": {
+   "title": "Hot Spots Charters, Pensacola: fishing report, December 2015",
+   "url": "https://hotspotscharters.com/2015/12/03/hot-spots-report-pensacola-fishing-charters-december-2015/",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ol_lionfish_derby": {
+   "title": "Outdoor Life: lionfish divers at the Emerald Coast Open, Destin",
+   "url": "https://www.outdoorlife.com/conservation/photos-lionfish-divers/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_lionfish_rec": {
+   "title": "FWC: recreational lionfish harvest",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/lionfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ifas_mullet_escambia": {
+   "title": "UF/IFAS Extension Escambia County: The Magnificent Mullet (2019)",
+   "url": "https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_mullet_rod": {
+   "title": "Florida Sportsman: mullet fishing (2015)",
+   "url": "https://www.floridasportsman.com/editorial/mullet-fishing/401913",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "hms_a15_deis2023": {
+   "title": "NOAA Fisheries 2023. Draft Environmental Impact Statement, Amendment 15 to the 2006 Consolidated Atlantic HMS Fishery Management Plan (longline closed areas, De Soto Canyon)",
+   "url": "https://www.fisheries.noaa.gov/s3/2023-04/Draft-EIS-Amendment-15-4-28-2023.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "pristas1981": {
+   "title": "Pristas PJ. 1981. Big Game Fishing in the Northern Gulf of Mexico During 1980. NOAA Technical Memorandum NMFS-SEFC-77",
+   "url": "https://repository.library.noaa.gov/view/noaa/5464/noaa_5464_DS1.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "ramirez2024": {
+   "title": "Ramirez-Mendoza Z et al. 2024. Mesoscale activity drives the habitat suitability of yellowfin tuna in the Gulf of Mexico. Scientific Reports",
+   "url": "https://consensus.app/papers/details/w:1e7a85bb-1676-46ff-b954-0d0a487eca07/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "noaa_yellowfin": {
+   "title": "NOAA Fisheries species page: Atlantic yellowfin tuna",
+   "url": "https://www.fisheries.noaa.gov/species/atlantic-yellowfin-tuna",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "cornic2018": {
+   "title": "Cornic et al. 2018. Influence of oceanographic conditions on the distribution and abundance of blackfin tuna larvae in the Gulf of Mexico. Fisheries Research",
+   "url": "https://consensus.app/papers/details/w:a79d4556-1536-4a1f-a826-5d51e8c17388/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "kitchens2014": {
+   "title": "Kitchens and Rooker 2014. Habitat associations of dolphinfish larvae in the Gulf of Mexico. Fisheries Oceanography",
+   "url": "https://consensus.app/papers/details/w:4ebf3ec5-bfb7-4bbf-843e-4f49353b6975/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "teo2006": {
+   "title": "Teo et al. 2006. Annual migrations, diving behavior, and thermal biology of Atlantic bluefin tuna on their Gulf of Mexico breeding grounds. Marine Biology",
+   "url": "https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "koenig2013_s33dw02": {
+   "title": "Koenig CC, Coleman FC. 2013. Protection of grouper and red snapper spawning in shelf-edge marine reserves of the NE Gulf: demographics, movements, survival and spillover. SEDAR33-DW02",
+   "url": "https://sedarweb.org/documents/s33dw02-protection-of-grouper-and-red-snapper-spawning-in-shelf-edge-marine-reserves-of-the-northeastern-gulf-of-mexico-demographics-movements-survival-and-spillover-effects/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "devries2013gag": {
+   "title": "DeVries DA et al. 2013. Gag findings from the NMFS Panama City Laboratory trap and camera survey, 2004-2012. SEDAR33-DW28",
+   "url": "https://sedarweb.org/documents/s33dw28-gag-mycteroperca-microlepis-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2012/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gardner2018rg": {
+   "title": "Gardner CL, Overly KE. 2018. Red grouper findings from the NMFS Panama City Laboratory camera and trap survey, 2004-2017. SEDAR61-WP-01",
+   "url": "https://sedarweb.org/documents/sedar-61-wp-01-red-grouper-epinephelus-morio-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "devries2014rg": {
+   "title": "DeVries DA et al. 2014. Red grouper findings from the NMFS Panama City Laboratory trap and camera survey, 2004-2014. SEDAR42-DW-15",
+   "url": "https://sedarweb.org/documents/sedar-42-dw-15-red-grouper-epinephelus-morio-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "addis2008": {
+   "title": "Addis DT, Patterson WF, Dance MA. 2008. Site fidelity and movement of reef fishes tagged at unreported artificial reef sites off NW Florida (SEDAR68-RD03)",
+   "url": "https://sedarweb.org/documents/s68rd03-site-fidelity-and-movement-of-reef-fishes-tagged-at-unreported-artificial-reef-sites-off-nw-florida/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "thompson2020scamp": {
+   "title": "Thompson KA et al. 2020. Scamp abundance from three combined video surveys. SEDAR68-DW-07",
+   "url": "https://sedarweb.org/documents/sedar-68-dw-07-indices-of-abundance-for-scamp-mycteroperca-phenax-using-combined-data-from-three-independent-video-surveys/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "lombardi2012scamp": {
+   "title": "Lombardi-Carlson LA et al. 2012. Age, growth and reproductive life history of scamps from the northern Gulf. Marine and Coastal Fisheries (SEDAR68-RD10)",
+   "url": "https://sedarweb.org/documents/s68rd10-a-description-of-age-growth-and-reproductive-life-history-traits-of-scamps-from-the-northern-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "chih2013": {
+   "title": "Chih CP. 2013. Species misidentification of gag and black grouper in Gulf commercial landings. SEDAR33-DW17",
+   "url": "https://sedarweb.org/documents/s33dw17-update-concerning-species-misidentifications-in-the-commercial-landing-data-of-gag-groupers-and-black-groupers-in-the-gulf-of-mexico/",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "campbell2016snowy": {
+   "title": "Campbell MD et al. 2016. SEAMAP reef fish video survey: snowy grouper. SEDAR49-DW-12",
+   "url": "https://sedarweb.org/documents/sedar-49-dw-12-seamap-reef-fish-video-survey-relative-indices-of-abundance-of-snowy-grouper/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "overly2026tile": {
+   "title": "Overly KE et al. 2026. Gulf tilefish complex (goldface and blueline) from the G-FISHER video survey, 2020-2024. SEFSC01-WP-07",
+   "url": "https://sedarweb.org/documents/sefsc01-wp-07-indices-of-abundance-for-the-gulf-tilefish-complex-caulolatilus-chrysops-caulolatilus-microps-from-the-gulf-fishery-independent-survey-of-habitat-and-ecosystem-resources/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "nmfs2006goliath": {
+   "title": "NMFS. 2006. Status report on the continental US goliath grouper (SEDAR23-RD11)",
+   "url": "https://sedarweb.org/documents/s23rd11-status-report-on-the-continental-united-states-distinct-population-segment-of-the-goliath-grouper-epinephelus-itajara/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "collins2010goliath": {
+   "title": "Collins AB, Barbieri LR. 2010. Goliath grouper surveys and samples: recent work by FWRI, 2006-2010. SEDAR23-DW03",
+   "url": "https://sedarweb.org/documents/s23dw03-goliath-grouper-surveys-and-samples-a-summary-of-recent-work-by-the-fish-and-wildlife-research-institute-2006-2010/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "standrew_gag1999": {
+   "title": "Movement of gag, Mycteroperca microlepis, in and from St. Andrew Bay, Florida. 1999. Bulletin of Marine Science",
+   "url": "https://consensus.app/papers/details/w:959b7473-4c7c-41f4-a003-036e7ee92457/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "deepc_grubbs": {
+   "title": "Grubbs RD (Florida State University). Deep-C longline and trap catch data, De Soto Canyon walls and slope, R/V Apalachee, Jul 2013 to Nov 2015. NCEI accessions 0171494, 0171495, 0172589, 0172860, 0173132, 0173472, 0173473, 0173498, 0173499, 0174624, 0174625",
+   "url": "https://www.ncei.noaa.gov/archive/accession/0171494",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gardner2017rs": {
+   "title": "Gardner CL, Overly KE. 2017. Red snapper findings from the NMFS Panama City Laboratory camera and trap survey, 2004-2016. SEDAR52-WP-10",
+   "url": "https://sedarweb.org/documents/sedar-52-wp-10-red-snapper-lutjanus-campechanus-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2016/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pclab2019gt": {
+   "title": "NMFS Panama City Laboratory. Gray triggerfish findings from the camera and trap survey, 2004-2017. SEDAR62-WP-06",
+   "url": "https://sedarweb.org/documents/sedar-62-wp-06-gray-triggerfish-balistes-capriscus-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pclab2019vs": {
+   "title": "NMFS Panama City Laboratory. Vermilion snapper findings from the camera and trap survey, 2004-2017. SEDAR67-WP-10",
+   "url": "https://sedarweb.org/documents/sedar-67-wp-10-vermilion-snapper-rhomboplites-aurorubens-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pclab2017gs": {
+   "title": "NMFS Panama City Laboratory. Gray snapper findings from the camera survey, 2005-2015. SEDAR51-DW-05",
+   "url": "https://sedarweb.org/documents/sedar-51-dw-05-gray-snapper-lutjanus-griseus-findings-from-the-nmfs-panama-city-laboratory-camera-fishery-independent-survey-2005-2015/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pclab2016ln": {
+   "title": "NMFS Panama City Laboratory. Lane snapper findings from the trap and camera survey, 2004-2014. SEDAR49-DW-06",
+   "url": "https://sedarweb.org/documents/sedar-49-dw-06-lane-snapper-lutjanus-synagris-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pclab2016al": {
+   "title": "NMFS Panama City Laboratory. Almaco jack findings from the trap and camera survey, 2004-2014. SEDAR49-DW-15",
+   "url": "https://sedarweb.org/documents/sedar-49-dw-15-almaco-jack-seriola-rivoliana-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "pclab2013aj": {
+   "title": "NMFS Panama City Laboratory. Greater amberjack findings from the trap and camera survey, 2004-2012. SEDAR33-AW05",
+   "url": "https://sedarweb.org/documents/s33aw05-greater-amberjack-seriola-dumerili-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2012/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "patterson2010nwfl": {
+   "title": "Patterson WF III, Tarnecki JH, Neese JT. 2010. Examination of red snapper fisheries ecology on the northwest Florida shelf (FWC-08304), final report. SEDAR31-RD27",
+   "url": "https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "dance2011": {
+   "title": "Dance MA, Patterson WF III, Addis DT. 2011. Fish community and trophic structure at artificial reef sites in the northeastern Gulf of Mexico. Bull Mar Sci 87(3). SEDAR31-RD34",
+   "url": "https://sedarweb.org/documents/s31rd34-fish-community-and-trophic-structure-at-artificial-reef-sites-in-the-northeastern-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "addis2013": {
+   "title": "Addis DT, Patterson WF III, Dance MA, Ingram GW Jr. 2013. Implications of reef fish movement from unreported artificial reef sites in the northern Gulf of Mexico. Fisheries Research 147:349-358. SEDAR74-RD35",
+   "url": "https://sedarweb.org/documents/sedar-74-rd35-the-potential-for-unreported-artificial-reefs-to-serve-as-refuges-from-fishing-mortality-for-reef-fishes/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "garner2019": {
+   "title": "Garner SB, Boswell KM, Lewis JP, Tarnecki JH, Patterson WF III. 2019. Effect of reef morphology and depth on fish community and trophic structure in the northcentral Gulf of Mexico. Estuarine, Coastal and Shelf Science 230:106423. SEDAR74-RD47",
+   "url": "https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "garner2015": {
+   "title": "Garner SB, Patterson WF III. 2015. Direct observation of fishing effort, catch, and discard rates of charter boats targeting reef fishes in the northern Gulf of Mexico. Fishery Bulletin 113(2). SEDAR45-RD08",
+   "url": "https://sedarweb.org/documents/sedar45-rd08-direct-observation-of-fishing-effort-catch-and-discard-rates-of-charter-boats-targeting-reef-fishes-in-the-northern-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "keenan2018": {
+   "title": "Keenan SF, Switzer TS, Thompson KA, Tyler-Jedlund AJ, Knapp AR. 2018. Comparison of reef-fish assemblages between artificial and geologic habitats in the northeastern Gulf of Mexico. AFS Symposium 86:141-163. SEDAR74-RD30",
+   "url": "https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "fwri2022rsar": {
+   "title": "FWRI. 2022. Indices of abundance for red snapper on artificial reefs on the West Florida Shelf from stationary video surveys. SEDAR74-DW27",
+   "url": "https://sedarweb.org/documents/sedar-74-dw-27-indices-of-abundance-for-red-snapper-lutjanus-campechanus-on-artificial-reefs-on-the-west-florida-shelf-from-stationary-video-surveys/",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "jaxionharm2015": {
+   "title": "Jaxion-Harm J, Szedlmayer ST. 2015. Depth and artificial reef type effects on size and distribution of red snapper in the northern Gulf of Mexico. SEDAR74-RD04",
+   "url": "https://sedarweb.org/documents/sedar-74-rd04-depth-and-artificial-reef-type-effects-on-size-and-distribution-of-red-snapper-in-the-northern-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "jaxionharm2018": {
+   "title": "Jaxion-Harm J, Szedlmayer ST, Mudrak PA. 2018. A comparison of fish assemblages according to artificial reef attributes and seasons in the northern Gulf of Mexico. SEDAR74-RD09",
+   "url": "https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "syc2012": {
+   "title": "Syc TS, Szedlmayer ST. 2012. A comparison of size and age of red snapper with the age of artificial reefs in the northern Gulf of Mexico. Fishery Bulletin 110:458-469. SEDAR74-RD21",
+   "url": "https://sedarweb.org/documents/sedar-74-rd21-a-comparison-of-size-and-age-of-red-snapper-lutjanus-campechanus-with-the-age-of-artificial-reefs-in-the-northern-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "grove2017": {
+   "title": "Williams-Grove LJ, Szedlmayer ST. 2017. Depth preferences and three-dimensional movements of red snapper on an artificial reef in the northern Gulf of Mexico. Fisheries Research. SEDAR74-RD08",
+   "url": "https://sedarweb.org/documents/sedar-74-rd08-depth-preferences-and-three-dimensional-movements-of-red-snapper-lutjanus-campechanus-on-an-artificial-reef-in-the-northern-gulf-of-mexico/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "patterson2012hooks": {
+   "title": "Patterson WF III, Porch CE, Tarnecki JH, Strelcheck AJ. 2012. Effect of circle hook size on reef fish catch rates, species composition, and selectivity in the northern Gulf of Mexico recreational fishery. Bull Mar Sci. SEDAR31-RD30",
+   "url": "https://sedarweb.org/documents/s31rd30-effect-of-circle-hook-size-on-reef-fish-catch-rates-species-composition-and-selectivity-in-the-northern-gulf-of-mexico-recreational-fishery/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "patterson2022gt": {
+   "title": "Patterson WF III, Chamberlin DW, Taylor M. 2022. Estimating Gulf of Mexico gray triggerfish release mortality and its mitigation with three-dimensional acoustic telemetry. Cooperative Research Program final report. SEDAR100-RD02",
+   "url": "https://sedarweb.org/documents/sedar-100-rd-02-cooperative-research-program-final-report-estimating-gulf-of-mexico-gray-triggerfish-release-mortality-and-its-mitigation-with-three-dimensional-acoustic-telemetry/",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "fitzhugh2015vs": {
+   "title": "Fitzhugh GR, Lyon HM, Barnett BK. 2015. Reproductive parameters for Gulf of Mexico vermilion snapper, 1991-2014. SEDAR45-WP-02",
+   "url": "https://sedarweb.org/documents/sedar45-wp-02-reproductive-parameters-for-gulf-of-mexico-vermilion-snapper-rhomboplites-aurorubens-1991%e2%80%902014/",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "fitzhugh2017gs": {
+   "title": "Fitzhugh GR, Beech VC, Lyon HM, Colson P. 2017. Reproductive parameters for the Gulf of Mexico gray snapper, 1991-2015. SEDAR51-DW-06",
+   "url": "https://sedarweb.org/documents/sedar-51-dw-06-reproductive-parameters-for-the-gulf-of-mexico-gray-snapper-lutjanus-griseus-1991-2015/",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "sedar33_aj": {
+   "title": "SEDAR 33 stock assessment report: Gulf of Mexico greater amberjack (2014)",
+   "url": "https://sedarweb.org/documents/sedar-33-stock-assessment-report-gulf-of-mexico-greater-amberjack/",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "lowerre2012": {
+   "title": "Lowerre-Barbieri S, Crabtree L, Switzer TS, McMichael RH Jr. 2012. Spatio-temporal dynamics in red snapper reproduction on the West Florida Shelf, 2008-2011. SEDAR31-DW15",
+   "url": "https://sedarweb.org/documents/sedar-74-rd77-sedar31-dw15-spatio-temporal-dynamics-in-red-snapper-reproduction-on-the-west-florida-shelf-2008-2011/",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "hastings1979": {
+   "title": "Hastings RW. 1979. The origin and seasonality of the fish fauna on a new jetty in the northeastern Gulf of Mexico (East Pass, Destin). Bulletin of the Florida State Museum 24(1)",
+   "url": "https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "harris2020ulcer": {
+   "title": "Harris HE et al. 2020. Precipitous declines in northern Gulf of Mexico invasive lionfish populations following the emergence of an ulcerative skin disease. Scientific Reports 10:1934",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000744",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "fable1981": {
+   "title": "Fable, Brusher, Trent & Finnegan 1981. Charter boat trolling catches off Panama City and nearby ports in the 1970s. Marine Fisheries Review 43(8):21-26",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "trent1983": {
+   "title": "Trent, Williams, Taylor, Saloman & Manooch 1983. Size and sex of king mackerel in the southeastern United States. Fishery Bulletin 81(4)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1983/814/trent.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brusher1987": {
+   "title": "Brusher & Palko 1987. Charter boat catch and effort, southeastern United States, 1984. Marine Fisheries Review 49(2)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr492/mfr49213.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hendon2010": {
+   "title": "Hendon & Franks 2010. Sport fish tag and release in Mississippi coastal water and the adjacent Gulf (SEDAR28-RD23)",
+   "url": "https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "franks1999": {
+   "title": "Franks, Warren & Buchanan 1999. Age and growth of cobia from the northeastern Gulf (SEDAR28-RD15)",
+   "url": "https://sedarweb.org/documents/s28rd15-age-and-growth-of-cobia-rachycentron-canadum-from-the-northeastern-gulf-of-mexico",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hightower2022": {
+   "title": "Hightower et al. 2022. Population dynamics, relative abundance, and habitat suitability for adult red drum (Sciaenops ocellatus) in nearshore waters of the north-central Gulf of Mexico. Fishery Bulletin 120(2)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "hightower_sedar49rd02": {
+   "title": "Hightower CL 2013 (thesis, University of South Alabama), SEDAR49-RD-02. Evaluating the current status of red drum in offshore waters of the north central Gulf of Mexico: age and growth, abundance, and mercury concentration",
+   "url": "https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "adcnr_inshore2025": {
+   "title": "Rainer D, Alabama DCNR, Feb 13, 2025. Research on Inshore Species Yields Interesting Revelations (Dr. Sean Powers, University of South Alabama)",
+   "url": "https://outdooralabama.com/articles/research-inshore-species-yields-interesting-revelations",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "livernois2020": {
+   "title": "Livernois MC et al. 2020. Habitat Associations and Co-Occurrence Patterns of Two Estuarine-Dependent Predatory Fishes (red drum and spotted seatrout, coastal Alabama). Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "fwc_trout2024": {
+   "title": "FWC-FWRI. The 2024 Spotted Seatrout Stock Assessment",
+   "url": "https://myfwc.com/media/egkmi3c5/seatrout-assessment-2024.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "simm_choctaw": {
+   "title": "FWC Seagrass Integrated Mapping and Monitoring, report no. 3: Choctawhatchee Bay",
+   "url": "https://archive.myfwc.com/archive/Research/Habitat/Seagrass/simm/simm3-choctawhatcheebay.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "callihan2013": {
+   "title": "Callihan JL et al. 2013. Sex Differences in Residency of Adult Spotted Seatrout in a Louisiana Estuary. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:8f10dc54-97ec-418d-add6-19c7d8b6db0a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "fwc_flounder_assess": {
+   "title": "FWC-FWRI. Flounder stock assessment (gulf and southern flounder, Florida)",
+   "url": "https://myfwc.com/media/23105/flounder-assessment.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "corey2017": {
+   "title": "Corey MM et al. 2017. Growth and Spawning Dynamics of Southern Flounder in the North-Central Gulf of Mexico. Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:251f4b99-3558-4280-b644-24f847c8b6ad/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "fwc_sheepshead2017": {
+   "title": "FWC-FWRI. 2017 Sheepshead Assessment (Florida)",
+   "url": "https://myfwc.com/media/13330/sh17-update-final.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "fwc_mullet2014": {
+   "title": "FWC-FWRI 2014. Stock assessment of striped mullet in Florida",
+   "url": "https://myfwc.com/media/13333/stripedmullet-assessment-2014-final.pdf",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "clardy2012": {
+   "title": "Clardy SD 2012. Life History of the Southern Kingfish, Menticirrhus americanus, from the North-Central Gulf of Mexico. Master's thesis",
+   "url": "https://consensus.app/papers/details/w:b4b96d88-ab92-4613-9e7c-513874435048/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "ogren1977": {
+   "title": "Ogren LH, Brusher HA 1977. The Distribution and Abundance of Fishes Caught with a Trawl in the St. Andrew Bay System, Florida. Northeast Gulf Science 1(2)",
+   "url": "https://core.ac.uk/download/301290795.pdf",
+   "kind": "survey",
+   "read": "part",
+   "area": "florida"
+  },
+  "hendrickson2026": {
+   "title": "Hendrickson Z et al. 2026. Common Snook Centropomus undecimalis in Coastal Alabama: Climate-Driven Expansion of a Tropical Sportfish in the Northern Gulf of Mexico. Estuaries and Coasts",
+   "url": "https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "noaa_bll": {
+   "title": "NOAA bottom longline survey, Gulf (NCEI Accession 0147683), sets between 85W and 88W, 1995-2013",
+   "url": "https://www.ncei.noaa.gov/archive/accession/0147683",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "hoffmayer2021": {
+   "title": "Hoffmayer et al. 2021. Great hammerhead catch rates on bottom longline surveys, northern Gulf, 2006-2019 (SEDAR77-DW25)",
+   "url": "https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "drymon2012": {
+   "title": "Drymon et al. 2012. Catch rates and size of blacktip shark in the northern Gulf, 2006-2010 (SEDAR29-WP11)",
+   "url": "https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "baremore2012": {
+   "title": "Baremore & Passerotti 2012. Reproduction of the blacktip shark in the Gulf (SEDAR29-WP09)",
+   "url": "https://sedarweb.org/documents/s29wp09-reproduction-of-the-blacktip-shark-carcharhinus-limbatus-in-the-gulf-of-mexico",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "bethea2013": {
+   "title": "Bethea & Grace 2013. Tag and recapture of Atlantic sharpnose and bonnethead in the Gulf, 1999-2011 (SEDAR34-WP04)",
+   "url": "https://sedarweb.org/documents/s34wp04-tag-and-recapture-data-for-atlantic-sharpnose-rhizoprionodon-terraenovae-and-bonnethead-shark-sphyrna-tiburo-in-the-gulf-of-mexico-1999-2011",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "patterson2010": {
+   "title": "Patterson et al. 2010. Red snapper fisheries ecology on the northwest Florida shelf, FWC-08304 final report (SEDAR31-RD27)",
+   "url": "https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
+  },
+  "masgc_tarpon": {
+   "title": "Mississippi-Alabama Sea Grant (Drymon): the cryptic habitat use of tarpon in the northern Gulf",
+   "url": "https://masgc.org/article/the-cryptic-habitat-use-of-tarpon-in-the-northern-gulf-of-mexico",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "goodwin1985": {
+   "title": "Goodwin & Finucane 1985. Reproductive biology of blue runner from the eastern Gulf. Northeast Gulf Science",
+   "url": "https://consensus.app/papers/details/w:8decc3ae-d01c-482d-9950-3a6207899e88/",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "destin_docks": {
+   "title": "NOAA angler survey (MRIP), Okaloosa County dock interviews 2005-2025: 12,837 boat, beach and pier parties (tools/destin_science_2026_12)",
+   "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
   }
  }
 }

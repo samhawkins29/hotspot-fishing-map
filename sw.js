@@ -188,6 +188,7 @@ const CORE_DATA = [
   'data/reef-fill.json',
   'data/food-web.json',
   'data/fish-guide.json',
+  'data/shared-howto.json',
   'data/source-grades.json',
   'data/inshore/index.json',
   'data/ramps.json', 'data/launches.json',

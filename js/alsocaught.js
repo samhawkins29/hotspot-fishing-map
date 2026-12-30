@@ -61,9 +61,10 @@ export function suggest(d, { id, rows, month, keep = () => 'open', trolled = () 
 export const worthSaying = (s) => !!s && s.same.length + s.stop.length > 0;
 
 /**
- * The card. name(id) -> plain name; trolls: this fish is trolled; act(id) -> { attr, on } for the button on each fish (add it to the trip, or show it on the map); open: fold ids.
+ * The card. name(id) -> plain name; trolls: this fish is trolled; act(id) -> { attr, on } for the button on each fish (add it to the trip, or show it on the map).
+ * One line until you open it: the fish and what else those boats caught. fold, open: [the card, its See more], the attribute and whether it is open.
  */
-export function alsoHTML(s, d, { name, act, month, trolls = false, fold = '', open = false }) {
+export function alsoHTML(s, d, { name, act, month, trolls = false, fold = [], open = [] }) {
   if (!worthSaying(s)) return '';
   const n = (id) => esc(name(id)), low = (id) => (/^(Spanish|Atlantic|Florida|African|Gulf) /.test(name(id)) ? n(id) : n(id)[0].toLowerCase() + n(id).slice(1));
   const tipBy = (t) => `${esc(t.who)} (${esc(t.grade)})`;
@@ -90,11 +91,12 @@ export function alsoHTML(s, d, { name, act, month, trolls = false, fold = '', op
     `<p class="small muted">Sources, graded A to C: ${src(['mrip', ...s.ways.flatMap((e) => e.src), ...s.trade.flatMap((e) => e.src)])}${s.tips.length || said.length ? '; each captain\'s tip has its grade beside the name' : ''}.</p>`,
   ].join('');
   const other = trolls ? 'If you also stop and drop a bait:' : 'If you also troll:';
-  return `<section class="ac-card"><h3>Focus on ${low(s.id)}</h3>
+  const top = [...s.same, ...stop].slice(0, 3).map((o) => low(o.id));
+  return `<details class="more ac-card" ${fold[0] || ''}${open[0] ? ' open' : ''}><summary><span>Focus on ${low(s.id)} <small>What else you may catch: ${list(top)}</small></span></summary><div class="more-body">
     <p>Of the boats after ${low(s.id)} here, ${s.pct}% caught one. They also caught:</p>
     ${row(stop.length ? 'Fishing the same way:' : '', s.same).replace('<p></p>', '')}
     ${row(other, stop)}
     ${s.hardly.length ? `<p><b>Don't count on ${list(s.hardly.map(low))}.</b> Around, but fewer than 1 in 20 of these boats had one.</p>` : ''}
     ${way || tip ? `<p><b>How:</b> ${way ? esc(way.text) : `${tipBy(tip)}: ${esc(tip.claim)}`}</p>` : ''}
-    <details class="more"${fold ? ` ${fold}` : ''}${open ? ' open' : ''}><summary>See more</summary><div class="more-body">${more}</div></details></section>`;
+    <details class="more more-sub" ${fold[1] || ''}${open[1] ? ' open' : ''}><summary>See more</summary><div class="more-body">${more}</div></details></div></details>`;
 }

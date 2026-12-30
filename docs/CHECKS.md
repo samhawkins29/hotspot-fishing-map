@@ -57,6 +57,7 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | Check | What it proves |
 |---|---|
 | `dev/fish-guide-check.mjs` | Fish guide lines and source grades: every line has a usable source. |
+| `dev/shared-howto-check.mjs` | How-to shared between areas: the fish is there that month, own-area lines come first, the port is named, no rules travel. |
 | `dev/food-web-check.mjs` | Food web: sources, months, depths. |
 | `tools/check_fish_files.py` | Every fish file has the same sections and says what the data says. |
 | `tools/grade_tips.py` | Grades every tip again. Run it before the two tip checks. |
@@ -128,6 +129,7 @@ Run when: anything people see.
 | `dev/layouts-check.mjs` | Phone, phone sideways, tablet, laptop and desktop each get their own arrangement; every sheet fits, no card touches Man overboard, also with large text. **Browser.** |
 | `dev/pickup-check.mjs` | Reopening brings back the fish and map, Back closes one card at a time, the position box saves, follows and heads in, Top spots clears the Go To bar. **Browser.** |
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |
+| `dev/folds-check.mjs` | Everything that opens also shuts: every menu, sheet and fold, on phone, upright tablet and laptop (about 80 s a size; `phone`, `tablet` or `laptop` runs one). **Browser.** |
 | `dev/menus-check.mjs` | Left bar: every row in one home, menus fit the tablet, old pins still work. **Browser.** |
 | `dev/layers-check.mjs` | Every layer has its place, one picture at a time, map views, old saved views. **Browser.** |
 | `dev/dots-check.mjs` | Reef and wreck dots: some at every zoom, never crowded, all of them close in, your own spots are the only pins. |
