@@ -64,8 +64,19 @@ ok(result === 'redundant', `an update that can't get every file is thrown away (
 signal = 'none';
 await page.close();
 page = await ctx.newPage();
-await page.goto(URL0).catch(() => {});
-ok(await started(page) === 1, 'with no signal after that, the app still opens, on release 1');
+const heard = []; // what went wrong, said only when it fails
+page.on('pageerror', (e) => heard.push(`error: ${e.message}`));
+page.on('requestfailed', (q) => { if (/\/(js|css|vendor)\/|\/$/.test(q.url())) heard.push(`not loaded: ${q.url()} ${q.failure()?.errorText}`); });
+await page.goto(URL0).catch((e) => heard.push(`opening: ${e.message.split('\n')[0]}`));
+const first = await started(page);
+ok(first === 1, 'with no signal after that, the app still opens, on release 1');
+if (first !== 1) {
+  heard.push(JSON.stringify(await Promise.race([new Promise((r) => setTimeout(r, 5000, 'the page does not answer')), page.evaluate(async () => {
+    const reg = await navigator.serviceWorker.getRegistration();
+    return { at: location.href, state: document.readyState, release: self.RELEASE, hotspot: !!window.hotspot, controlled: !!navigator.serviceWorker.controller, active: reg?.active?.state, waiting: reg?.waiting?.state, caches: await caches.keys(), text: document.body?.innerText.slice(0, 150) };
+  }).catch((e) => e.message)])));
+  console.log(`     ${first}\n     ${heard.slice(0, 25).join('\n     ')}`);
+}
 
 signal = 'good';
 await page.close();
