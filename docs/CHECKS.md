@@ -146,6 +146,7 @@ Run when: anything people see.
 | `dev/relief-check.mjs` | Shaded relief: files, layer switch, tapped card. **Browser.** |
 | `dev/gulf-ports-check.mjs` | Leaving from Alabama to Texas: every place goes out of a pass we offer, Florida is never offered one, a port there never shows Florida's fish, seasons or rules, the day plan works on a spot you pick, and the app opens there next time (name `data`, `phone` or `tablet` to run one part). **Browser.** |
 | `dev/baybottom-check.mjs` | Grass, oysters and marsh in the bays: files, known places, the layer drawn where you are, card lines, large text, no signal (about 3 minutes). **Browser.** |
+| `dev/land-check.mjs` | Roads, towns and state lines: known roads reach known towns, each line is where it should be and stops at the coast, each state's name stands on its own side, one switch turns it all off, Florida doesn't wait for the west (if `data/land*.json` or `data/west/land.json` changed; about 25 s). **Browser.** |
 | `dev/west-check.mjs` | The Gulf west of Florida: opening in Florida reads none of it, it all comes once you look there, the two halves meet. Needs `data/sat/` and `data/sat/w/` for the full picture. **Browser.** |
 | `dev/bottomtemp-check.mjs` | Bottom temperature: file, layer switch, tap and reef card. **Browser.** |
 | `dev/ocean-check.mjs` | Currents and Sea surface height: math, separate switches, day buttons, old data. **Browser.** |

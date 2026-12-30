@@ -55,4 +55,4 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 - **Collecting catches from other users**: built, switched off until its server exists: [TRIP-REPORTS.md](TRIP-REPORTS.md).
 - Single-pass water temperature (ACSPO) has been gone since the S-NPP satellite retired. Latest and Cloud-free still work.
 - Wreck names and history from AWOIS were not obtained.
-- Roads and towns: state roads and up only. Rebuild `data/land.json` once or twice a year.
+- Roads and towns: state roads and up only (in Texas also the farm roads within about 30 miles of the water). State lines stop at the coast. Rebuild the three land files once or twice a year (`tools/build_land.py`, `tools/build_land_states.py`).

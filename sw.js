@@ -172,7 +172,7 @@ const SHELL_FILES = [
 const CORE_DATA = [
   'data/slow-bite.json',
   'data/contours.json',
-  'data/land.json',
+  'data/land.json', 'data/land-near.json',
   'data/structures.json',
   'data/structure_types.json',
   'data/depth.json',
