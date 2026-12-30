@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Red snapper scores off Mississippi, Louisiana and Texas
+### Red snapper scores off Mississippi, Louisiana and Texas ([#228](https://github.com/samhawkins29/hotspot-fishing-map/pull/228))
 
 - **What:** pick red snapper and look off one of these states. The map now shows colors and rings on rigs, wrecks and reefs at the depths where they live. Tap a ring for the score, why, and that state's rules.
 - **What is tested:** the depths, on 12,995 survey sets from 1987 to 2013. Off Louisiana and Texas the best water is about 100 to 300 ft, deeper than off the Panhandle.
