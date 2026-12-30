@@ -59,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Jun. SW: Shallow bays behind Naples, often only 4-5 ft deep. ([Naples 2015](https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/) C)
 - Shallow coast, under about 100 ft: bays, harbors, river mouths and even fresh water. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+- Jun-Sep. PAN: From Panama City to Apalachicola, over half the survey net sets with a bull shark (24 of 45) were at Indian Pass. St. Andrew Bay had one. Most were about 5 to 8 ft. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 
 ## How to catch it
 

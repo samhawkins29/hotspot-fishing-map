@@ -48,6 +48,31 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 7:04 PM — How-to tips shared between ports ([#200](https://github.com/samhawkins29/hotspot-fishing-map/pull/200))
+
+- **What:** when nobody in your area has said how to catch a fish this month, its card now shows how a captain does it in another area: "How they do it in Big Bend: ...". The captain and home port are under **See more**. Plan my trip fills its captain tips the same way, after the local ones.
+  166 card lines for 31 fish and 150 captain tips can now travel. No score, season, rule or spot changes.
+- **When it shows:** only where the fish is caught at the docks that month in both areas, and the depth, the bait and, for a tip tied to certain months, the water temperature match on file. If we can't show the match, the tip stays home. Tips about one place, a local hazard or a hook rule never travel.
+- **Why:** Samuel (Dec 29, voice): "if the environments or the conditions are the same and the bait fish and whatever is the same, then we should be able to share that information on how to catch those fish". Alabama to Texas can use it once their data is in.
+- **Tested:** `dev/shared-howto-check.mjs` (every fish, area and month), every card line read by hand, phone, tablet and large text. Not tested: whether a tip from one coast catches as well on the other, or a real tablet. [SHARED-HOWTO](docs/SHARED-HOWTO.md)
+
+### 6:54 PM — Destin fish: 178 facts from papers and surveys, and better Panhandle months ([#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190))
+
+- **What, fish cards:** 178 new lines for 71 fish about the water Destin boats fish: which reefs, how deep, which months, how to catch them, where they go. Six come from what Destin's own docks caught, 2005-2025. 75 new sources.
+- **What, months (Panhandle only):** sailfish best July to October, not spring. Jacks best September and October. Gulf flounder is now the main flounder and southern the rare one. Pompano peak in April. Spanish mackerel dip in midsummer. Seatrout a little slower January to April. Sheepshead best February and March. White grunt is "Uncommon here".
+- **What, depth (Panhandle only):** yellowedge grouper best from 400 ft, lane snapper best from 40 ft.
+- **Why:** Samuel (Dec 29, voice): "We need to look through scholarly articles and all of the important things."
+- **Checked:** every fact was read again at its source by someone who had not found it: 60 of 270 were thrown out and most of the rest corrected. Months tested on 2015-2025 interviews, or two separate sources agree. No score moves outside the Panhandle.
+  [What was found, tested and left out](tools/destin_science_2026_12/README.md). Not tested: a real phone or tablet, or a day on the water.
+
+### 6:38 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
+
+- **What, Plan my trip:** step 1 shows where, when, what kind of trip and your fish. Everything else is one line that says what is inside: Add other fish, Focus on, Your box, Fish we left out, My boat. My day keeps the go / no-go call, who issued the forecast and when, and your stops in view; Miles and Save this trip are now one line each, and "See the stops on the map" sits right under the stops. Get ready folds the pack list. A fish you picked has an ✕ to take it off.
+- **What, elsewhere:** Focus on is one line above the list in Fish to target now, so the ranking shows sooner. Guides has two to start with, then By fish, By area and Ways to fish. Fishing rules moved up in Tools, next to Fish on!. Fishing piers no longer shows two arrows on top of each other.
+- **Not changed:** nothing was taken out. Warnings, closures, a Stay in or Think twice call, and a day too long for your boat's range stay in view.
+- **Why:** Samuel (Dec 29, voice): check the menus after everything added that day, make them user friendly, make sure things open, close and can be hidden, "not overload people".
+- **Tested:** the new `dev/folds-check.mjs` opened and shut every menu, sheet and fold at phone, upright tablet and laptop size. On a phone, step 1 went from 3.4 screens to 1.8, My day from 4.1 to 3.3, Get ready from 2.6 to 1.6, Guides from 2.5 to 1. Not tested: a real phone or tablet, a moving boat.
+
 ### 6:22 PM — Panhandle: white trout, lionfish and mullet advice, and pigfish in the right months ([#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201))
 
 - **What, months (Panhandle only):** pigfish, a bait fish the map has no color for, are best October to December on the card, not May and June. Lane snapper in December and blue runner in November now show faintly instead of not at all.

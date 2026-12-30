@@ -44,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr. BIGBEND: Best in Apr: anglers caught them on 51% of boat trips inside 10 miles, against 40% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov-Dec. NE: Best in Nov-Dec: anglers caught them on 29% of trips in bays and rivers, against 17% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jun. PAN: Best in May-Jun: anglers caught them on 18% of trips in bays and rivers, against 12% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Oct. PAN: August to October beat the other months for trout along bay shores from Pensacola to Panama City: over 10 in (not counting the tail) in 18% of survey hauls, against 10%. No nets January to April. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
 - Tip: Midday trout: potholes and the deeper edges of the grass. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
@@ -53,11 +54,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec-Feb. PAN: Winter trout around Panama City: best in January and February. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, Mar-Aug. BIGBEND: Reds and trout run all year; spring adds tripletail, tarpon and cobia, and summer is tarpon (his favorite season) plus scallops. He launches from the Econfina River. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) C)
-- **Still missing:** NE Jan-May, Jul-Oct; ECF Mar-Jun, Dec; SE all year; KEYS Nov-Feb; SW Jan-Feb; BIGBEND May-Nov; PAN Jul-Apr.
+- **Still missing:** NE Jan-May, Jul-Oct; ECF Mar-Jun, Dec; SE all year; KEYS Nov-Feb; SW Jan-Feb; BIGBEND May-Nov; PAN Jul, Nov-Apr.
 
 ### Spawning
 
-- The app: Mar-Oct. Lower estuary or just outside inlets; Florida Bay Mar-Oct, SW/west-central from Mar-Apr, northern IRL from Apr-May. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/) C)
+- The app: Mar-Oct. Lower estuary or just outside inlets; Florida Bay Mar-Oct, SW/west-central from Mar-Apr, northern IRL from Apr-May. Apalachicola Bay: March through September, most in May. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/) C; [FWC](https://myfwc.com/media/egkmi3c5/seatrout-assessment-2024.pdf) A)
 
 ## What it's looking for
 
@@ -69,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Tagged trout at a Texas bay used grass by day, then moved onto bare bottom and roamed more at night. ([Moulton 2016](https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/) A)
+- May-Aug. PAN: Some trout leave the bay for the Gulf in late spring and summer, once the water passes about 75°F. Most stay, females above all (tagged fish, Louisiana). ([Callihan 2013](https://consensus.app/papers/details/w:8f10dc54-97ec-418d-add6-19c7d8b6db0a/) A)
 
 ## What to look for
 
@@ -87,6 +89,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. AL: 6-15 ft around the Causeway and up in the Delta. Use a 3/8 oz jighead on the deeper ledges. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - Sep. MS: Gulf side of Cat Island in 5-6 ft, just off the beach. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/inshore-fishing/mississippis-gulf-coast/) C)
 - Jan. TX: Upper Laguna Madre below 55°F: channel edges over mud. Lower Laguna Madre: grass with sandy potholes. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
+- PAN: Trout favor the saltier grass beds and long stretches of marsh edge. Shallow edges with bait also hold reds (coastal Alabama survey nets, 2001-2015). ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
+- PAN: In Choctawhatchee Bay the grass is on the shallow edges of the middle and west bay, with almost none in the east. Some was lost after 2015 (state seagrass report). ([FWC](https://archive.myfwc.com/archive/Research/Habitat/Seagrass/simm/simm3-choctawhatcheebay.pdf) A)
 
 ## How to catch it
 
@@ -150,6 +154,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. SW: Deeper channels, to 10 ft, held fish near the top of the slot. Reel a hooked one slowly: others follow it. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Right after first light, in inches of water along the shoreline. Stay quiet and cast far. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) B)
 - SW: In lower Tampa Bay, bigger, older trout were more common at the inlet spawning site than inside. Fish moved in late in the day. ([Lowerre 2009](https://consensus.app/papers/details/w:6e7fd3c9-0fd5-49d6-bbb1-d3c4b45d02b4/) A)
+- Dec-Jan. PAN: Around Apalachicola, trout of about 16 in and up were along the shore most in December and January: 13% of survey hauls, against 6% in May to July. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 
 ### Letting it go
 
@@ -264,9 +269,9 @@ Sub-areas: Martin and Palm Beach (SE): common; Broward and Miami-Dade (SE): hidd
 | KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | SW | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | BIGBEND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| PAN | 0.8 | 0.7 | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 
-NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
+NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak all year; BIGBEND: peak all year; PAN: peak Jan, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.85, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -323,6 +328,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.50 to 0.57 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0). Northeast Florida bays, June to September: slower than the rest of the year (season 0.9 to 0.62-0.69), in both NOAA interviews and FWC nets.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Trout are caught all year around Destin, a little less from January to April. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

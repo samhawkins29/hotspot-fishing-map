@@ -109,6 +109,7 @@ async function run(name, width, height, { full = false, zoom = 1 } = {}) {
     ok(/You marked a washdown/.test(await text()), `${name}: your own washdown mark shows`);
     const days = () => page.evaluate(() => JSON.parse(localStorage.getItem('hotspot.days.v1')) || []);
     const trip = () => page.evaluate(() => JSON.parse(localStorage.getItem('hotspot.tripprep.v1')));
+    await page.click(`${S} [data-tp-fold="save"] > summary`);
     await page.fill(`${S} .tp-savename`, 'Destin weekend'); await page.click(`${S} [data-tp-save="new"]`);
     let list = await days();
     ok(list.length === 1 && list[0].name === 'Destin weekend' && list[0].trip.drive.stops.length === 1 && list[0].trip.drive.home === 'Jacksonville', `${name}: saved with its name, town and stop`);
@@ -135,7 +136,7 @@ async function run(name, width, height, { full = false, zoom = 1 } = {}) {
     // start over keeps only the remembered town: saving puts it in the trip. A full list says so and drops nothing
     await page.evaluate(() => { const l = JSON.parse(localStorage.getItem('hotspot.days.v1')); while (l.length < 39) l.push({ ...l[0], key: `x${l.length}` }); localStorage.setItem('hotspot.days.v1', JSON.stringify(l)); });
     await page.click(`${S} [data-tp-clear]`); await ready();
-    await page.click(`${S} .dp-tabs [data-tp-tab="day"]`); await page.waitForSelector(`${S} [data-tp-save="new"]`, { timeout: 40000 });
+    await page.click(`${S} .dp-tabs [data-tp-tab="day"]`); await page.waitForSelector(`${S} [data-tp-fold="save"]`, { timeout: 40000 }); await page.click(`${S} [data-tp-fold="save"] > summary`);
     await page.click(`${S} [data-tp-save="new"]`);
     list = await days();
     ok(list.length === 40 && list[0].trip.drive.home === 'Jacksonville', `${name}: a remembered town is saved with the trip`);

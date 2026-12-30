@@ -35,6 +35,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. NE: Best in May-Jun: anglers caught them on 8% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Aug. SE: Best in Jun-Aug: anglers caught them on 28% of boat trips inside 3 miles, against 14% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Oct. PAN: Best now: anglers got them on 6% of offshore trips, against 3.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Jul. PAN: June and July were the best months for little tunny on Panama City charter trolling trips in the 1970s. ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
+- Jun-Oct. PAN: Destin charters: 35% of ocean trips caught one from June to October, best in July and August. It was 15% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Feb-Jul; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
@@ -74,6 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul. SW: Anchor over a ledge in 40-75 ft and drift live shiners on top. ([The 2018](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
 - Nov. SW: Within a mile of the Anna Maria beaches: a live shiner on a long-shank hook with no weight. ([The 2020](https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/) C)
 - Jul. PAN: Topwater plugs are fun for them off the beach, a forum post from July says. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
+- PAN: Troll and you will likely find them. They were the second most caught fish on northwest Florida charter trolling trips in 1984, nearly twice as many as king mackerel. ([Brusher 1987](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr492/mfr49213.pdf) A)
 - Tip, Jul. SW: July mackerel and bonito: shiners on top over ledges in 40-75 ft. ([Capt. Warren Girle](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
 - Tip, Nov. SW: November bonito within a mile of the beach. ([Capt. David White](https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/) C)
 - Cast to surface-feeding schools; great kingfish and tuna bait. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)

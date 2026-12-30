@@ -10,6 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Young fish stay in estuaries and river mouths until age 3 or 4, then move to open coast. Grown ones come back in to spawn. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/) B)
+- PAN: For reds, Choctawhatchee Bay looks better than St. Andrew Bay: 49% of survey net hauls had them (2021-2023), against 13% (2008-2018). The years differ, so the real gap may be smaller. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Seagrass, oyster reef and the edges where one bottom meets another (Texas tracking). ([Moulton 2016](https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/) A)
 - The app: Often feeds around artificial reef modules, concrete rubble and bridge spans, rock piles and hard bottom, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 
@@ -44,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Nov. PAN: Best in Aug-Nov: anglers caught them on 16% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 17% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Jun. ECF: In the northern Indian River Lagoon most big reds stay all year and hold one area from winter to early summer. ([Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
+- Sep-Oct. PAN: September and October are best along bay shores from Destin to Pensacola: survey nets had reds over 10 in (not counting the tail) in 70% of hauls, against 44% in summer and early winter. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
 - Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
@@ -74,6 +76,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Most tagged adults stayed in the northern Indian River Lagoon all year. They held to one area from winter to early summer and moved most in fall, when they spawn. ([Reyier 2011](https://link.springer.com/doi/10.1007/s10641-010-9745-3) A)
 - NE: Young reds (10-15 in) in a Georgia marsh came back to the same spot at low tide and spread out on the rising tide by day. ([Dresser 2007](https://consensus.app/papers/details/w:a59c1c59-1628-4507-9a53-ebead46774b5/) A)
 - North Carolina's big reds winter in the ocean, come in through the inlets in spring and summer, and leave in fall. ([Bacheler 2009](https://consensus.app/papers/details/w:c8200ec2-3b86-4d06-87e6-53b81bda808a/) A)
+- Mar-Nov. PAN: Big reds favor under about 33 ft in spring and fall, and water past about 100 ft in summer, a model built on Alabama and Mississippi longline surveys suggests. ([Hightower 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf) A)
+- PAN: Bull reds come back to the same place. About 90% of those tagged one year at Dixey Bar, at the mouth of Mobile Bay, returned there, an Alabama scientist says. ([Rainer 2025](https://outdooralabama.com/articles/research-inshore-species-yields-interesting-revelations) B)
 
 ## What to look for
 
@@ -87,6 +91,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. PAN: At dead low they stack on small drops, where inches of water turn to 3-4 ft. They go back up shallow as the tide moves. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/) C)
 - Nov. AL: Bull reds at Dixie Bar, around Sand Island and on the beach from Fort Morgan to Gulf Shores. Look for birds. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-20-26-2026/) C)
 - Jan. TX: After a front drains the marsh, the drains and deeper guts around Matagorda. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/reports-forecasts-january-2026) C)
+- Jun-Dec. PAN: Try Choctawhatchee Bay's south shore from about 86°24'W east past Hogtown Bayou. Survey nets had reds over 10 in (not counting the tail) in 76% of hauls there, 35% elsewhere in the bay. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- PAN: When the water is cold, try the fresher parts of the bay. In coastal Alabama survey nets (2001-2015), reds and trout went with low salt, most of all in the cold. ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
+- PAN: Work big grass beds, in salty or fresher water. Where there is a lot of marsh edge, reds use the grass less (coastal Alabama survey nets, 2001-2015). ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
 
 ## How to catch it
 
@@ -146,6 +153,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Dec. NE: Blue crab on the bottom along river drop-offs, with 6-20 oz of lead to hold. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) A)
 - Nov. PAN: Find the menhaden schools in November. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Sep-Nov. NE: Fall bull reds: the edge of the river channel inside Mayport in 30-50 ft, best as the tide slacks. Mark them first. Don't anchor in the channel. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B; [Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
+- PAN: Big reds stay near the beach: survey longlines off Alabama and Mississippi did best within 3 nautical miles of shore and caught hardly any past 9. ([Hightower 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf) A)
+- PAN: Bigger, older reds are the ones near shore: about 37 in on average in state water off Alabama and Mississippi, against 34 in farther out (survey longlines, 2006-2012). ([Hightower 2013](https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/) A)
 
 ### Letting it go
 

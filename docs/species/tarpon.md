@@ -69,6 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - It feeds in different places along its route: South Florida, the northern Gulf and the Mid-Atlantic. ([Griffin 2026](https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/) A)
+- Jun-Aug. PAN: Summer tarpon keep moving. All 10 tagged off Orange Beach in summer 2018 went west toward Louisiana, some as far as 70 miles in a day. ([Mississippi-Alabama](https://masgc.org/article/the-cryptic-habitat-use-of-tarpon-in-the-northern-gulf-of-mexico) B)
 
 ## What to look for
 

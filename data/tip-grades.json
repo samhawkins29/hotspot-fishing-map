@@ -221,7 +221,7 @@
   "blake_hunter": {
    "file": "expert",
    "name": "Blake Hunter",
-   "score": 23,
+   "score": 22,
    "grade": "D",
    "tips": 7,
    "usable_tips": 2
@@ -229,10 +229,10 @@
   "blake_nelson": {
    "file": "expert",
    "name": "Capt. Blake Nelson",
-   "score": 43,
+   "score": 42,
    "grade": "C",
    "tips": 15,
-   "usable_tips": 11
+   "usable_tips": 10
   },
   "blake_rigby": {
    "file": "expert",
@@ -3308,7 +3308,7 @@
    "use": true,
    "label": "checked: some support",
    "why": [
-    "months match app season for southern_flounder +10",
+    "months match app season for gulf_flounder +10",
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
@@ -4825,7 +4825,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.3"
+    "poster's grade from their other tips carries +5.1"
    ]
   },
   "blake_hunter_dst_august_pompano_a_beach_that_drops": {
@@ -4841,19 +4841,18 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.4"
+    "poster's grade from their other tips carries +5.1"
    ]
   },
   "blake_hunter_dst_july_pompano_wade_to_the_first": {
    "file": "expert",
    "poster": "blake_hunter",
-   "own": 20,
-   "score": 26,
-   "grade": "D",
+   "own": 10,
+   "score": 16,
+   "grade": "F",
    "use": false,
-   "label": "unverified: one angler's report",
+   "label": "don't use: not verified",
    "why": [
-    "months match app season for florida_pompano +10",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +5.8"
@@ -4871,7 +4870,7 @@
     "months match app season for florida_pompano +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +5.5"
    ]
   },
   "blake_hunter_dst_may_pompano_rig_5_oz_and": {
@@ -4886,7 +4885,7 @@
     "months match app season for florida_pompano +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +5.5"
    ]
   },
   "blake_hunter_dst_spring_pompano_run_wait_for_68f": {
@@ -4902,7 +4901,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.3"
+    "poster's grade from their other tips carries +5.1"
    ]
   },
   "blake_hunter_dst_spring_surf_bait_by_fish_half": {
@@ -4917,7 +4916,7 @@
     "months match app season for black_drum +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +5.5"
    ]
   },
   "blake_nelson_dst_april_spanish_by_the_destin_bridge": {
@@ -4935,7 +4934,7 @@
     "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.5"
+    "poster's grade from their other tips carries +10.4"
    ]
   },
   "blake_nelson_dst_december_reds_at_dead_low_they": {
@@ -4953,7 +4952,7 @@
     "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.6"
+    "poster's grade from their other tips carries +10.5"
    ]
   },
   "blake_nelson_dst_early_summer_in_choctawhatchee_bay_bridges": {
@@ -4972,7 +4971,7 @@
     "2 independent poster(s) give matching numbers (depth) +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.2"
+    "poster's grade from their other tips carries +10.1"
    ]
   },
   "blake_nelson_dst_late_june_grass_flats_free_line": {
@@ -4991,7 +4990,7 @@
     "2 independent poster(s) give matching numbers (depth) +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.2"
+    "poster's grade from their other tips carries +10.1"
    ]
   },
   "blake_nelson_dst_march_flats_by_the_creeks_popping": {
@@ -5006,7 +5005,7 @@
     "months match app season for spotted_seatrout +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.0"
+    "poster's grade from their other tips carries +10.9"
    ]
   },
   "blake_nelson_dst_march_trout_in_the_destin_bayous": {
@@ -5024,7 +5023,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.4"
+    "poster's grade from their other tips carries +10.3"
    ]
   },
   "blake_nelson_dst_may_reds_and_trout_from_four": {
@@ -5039,7 +5038,7 @@
     "months match app season for red_drum +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.0"
+    "poster's grade from their other tips carries +10.9"
    ]
   },
   "blake_nelson_dst_may_spanish_in_choctawhatchee_bay_troll": {
@@ -5057,7 +5056,7 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.2"
+    "poster's grade from their other tips carries +10.1"
    ]
   },
   "blake_nelson_dst_october_flats_reds_14_oz_paddle": {
@@ -5072,7 +5071,7 @@
     "months match app season for red_drum +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.0"
+    "poster's grade from their other tips carries +10.9"
    ]
   },
   "blake_nelson_dst_october_mangrove_snapper_destin_and_mid": {
@@ -5089,14 +5088,14 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.6"
+    "poster's grade from their other tips carries +10.5"
    ]
   },
   "blake_nelson_dst_october_spanish_zigzag_the_edge_where": {
    "file": "expert",
    "poster": "blake_nelson",
    "own": 55,
-   "score": 66,
+   "score": 65,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -5107,7 +5106,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.5"
+    "poster's grade from their other tips carries +10.4"
    ]
   },
   "blake_nelson_dst_redfish_lure_by_bottom_weedless_in": {
@@ -5123,7 +5122,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.9"
+    "poster's grade from their other tips carries +10.7"
    ]
   },
   "blake_nelson_dst_redfish_school_moving_stop_and_wait": {
@@ -5138,7 +5137,7 @@
     "months match app season for red_drum +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.0"
+    "poster's grade from their other tips carries +10.9"
    ]
   },
   "blake_nelson_pan_docks_winter_reds": {
@@ -5155,19 +5154,18 @@
     "2 independent poster(s) give matching numbers (depth) +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.6"
+    "poster's grade from their other tips carries +10.5"
    ]
   },
   "blake_nelson_pan_jacks_east_pass_incoming": {
    "file": "expert",
    "poster": "blake_nelson",
-   "own": 35,
-   "score": 46,
-   "grade": "C",
-   "use": true,
-   "label": "checked: some support",
+   "own": 25,
+   "score": 36,
+   "grade": "D",
+   "use": false,
+   "label": "unverified: one angler's report",
    "why": [
-    "months match app season for crevalle_jack +10",
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
@@ -5923,8 +5921,8 @@
    "use": true,
    "label": "checked",
    "why": [
-    "depth 60-65 ft inside app range for southern_flounder +8",
-    "months match app season for southern_flounder +10",
+    "depth 60-65 ft inside app range for gulf_flounder +8",
+    "months match app season for gulf_flounder +10",
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
@@ -17960,7 +17958,7 @@
    "use": true,
    "label": "checked: some support",
    "why": [
-    "months match app season for florida_pompano +10",
+    "months match app season for red_drum +10",
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",

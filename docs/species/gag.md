@@ -54,10 +54,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Almost all fish. Sardines off west-central Florida, pinfish in the Panhandle and south Florida, sardines and cigar minnows off the Carolinas. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A; [Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; [McGovern 2005](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
 - Cover first. In an experiment on the Suwannee artificial reefs they picked shelter even though they grew slower for it. ([Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A)
 - Mostly fish: sardines, scad and other schooling bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A)
+- PAN: At the Panhandle shelf edge, gag chose steep drop-offs with rock on them, the spots fishermen call breaks. A drop-off with ridges or boulders beats a bare one. ([USGS](https://pubs.usgs.gov/publication/70034342) B)
 
 ### Stays put or follows
 
 - The reef keeps producing. In a Florida reef experiment gag picked better shelter over better food and stayed about 10 months. Some travel far later: about a quarter of fish caught again in one Atlantic study had gone over 100 nautical miles. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A; [Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; [McGovern 2005](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
+- Apr-May. PAN: After spawning, most females leave the shelf edge in April and spread back over the shelf. The big males stay at the edge all year. ([Koenig 2013](https://sedarweb.org/documents/s33dw02-protection-of-grouper-and-red-snapper-spawning-in-shelf-edge-marine-reserves-of-the-northeastern-gulf-of-mexico-demographics-movements-survival-and-spillover-effects/) A)
+- PAN: In St. Andrew Bay, young gag stayed put: only about 1 in 7 tagged fish had moved when caught again, by about 1.3 nautical miles. Go back to bay spots that held them. Tagged 1994 to 1996. ([Movement 1999](https://consensus.app/papers/details/w:959b7473-4c7c-41f4-a003-036e7ee92457/) A)
+- PAN: They can move off small reefs. Of 18 gag tagged on artificial reefs off Pensacola in 92 to 125 ft and caught again, 13 were somewhere else. 2005 to 2007. ([Addis 2008](https://sedarweb.org/documents/s68rd03-site-fidelity-and-movement-of-reef-fishes-tagged-at-unreported-artificial-reef-sites-off-nw-florida/) A)
 
 ## What to look for
 
@@ -69,6 +73,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
 - Fish close to the reef, not just on top: tagged Gulf gag spent most time about 33 ft off it, within 8 ft of the bottom (winter study). ([Biesinger 2013](https://consensus.app/papers/details/w:6949992f-7168-4769-acb0-d792c72b1a25/) A)
 - Sep. PAN: 250-290 ft off Pensacola, mostly 20 to 30 lb, a captain says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- May-Oct. PAN: Off Panama City, survey cameras saw gag on 28 to 43% of reef sites from 2006 to 2011 and 12% in 2012. They were at every depth from 26 to 112 ft, a bit more at 72 to 79 ft. Most were young. ([DeVries 2013](https://sedarweb.org/documents/s33dw28-gag-mycteroperca-microlepis-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2012/) A)
+- Feb-Mar. PAN: Look above the rock too. At the Panhandle shelf edge, big gag in spawning groups sat up to 33 ft off the bottom, while the smaller scamp stayed close to it. ([USGS](https://pubs.usgs.gov/publication/70034342) B)
 
 ## How to catch it
 

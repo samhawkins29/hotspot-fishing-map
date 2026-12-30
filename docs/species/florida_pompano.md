@@ -38,6 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. SE: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-May. PAN: In the surf from Mississippi to Pensacola, net catches were best in spring. In hot summer the fish seem to leave the beach by day. ([Schrandt 2016](https://consensus.app/papers/details/w:38ea88ba-d848-4a83-88af-d239371f6ef0/) A)
 - Dec-Feb. PAN: Fewer, but some stay: beach anglers got them on 2% of trips, against 6% in April. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-Jul. PAN: In the bays from Panama City to Apalachicola, survey nets had pompano in 8 to 11% of sets from April to July and 4% in August. The open beach is different: spring is best there. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Tip, Mar. PAN: March pompano: spread baits from the wash to past the bar; use live fleas. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 - Tip, Apr. PAN: Spring pompano: where the jetty rocks meet the beach. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 - Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
@@ -219,9 +220,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 |
 | SW | 0.6 | 0.6 | 1 | 1 | 0.7 | 0.6 | 0.4 | 0.4 | 0.6 | 1 | 1 | 0.6 |
 | BIGBEND | 0.4 | 0.4 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.4 | 0.9 | 0.9 | 0.9 | 0.4 |
-| PAN | 0.4 | 0.5 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.5 |
+| PAN | 0.4 | 0.5 | 0.8 | 1 | 0.9 | 0.5 | 0.4 | 0.5 | 0.9 | 0.9 | 0.9 | 0.5 |
 
-NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak none; shown 5/12 months; SW: peak Mar, Apr, Oct, Nov; shown 10/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 11/12 months.
+NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak none; shown 5/12 months; SW: peak Mar, Apr, Oct, Nov; shown 10/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 10/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 0.85, structure 0, front 0.85, chlorophyll 0, slope 0.
 
@@ -268,6 +269,7 @@ NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, No
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Pompano peak in April in the surf; March and May are good, July is the slowest summer month. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

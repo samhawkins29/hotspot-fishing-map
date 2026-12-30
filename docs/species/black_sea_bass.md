@@ -75,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Survey traps did best between New Smyrna and Cape Canaveral around 65 ft, and off Fort Pierce around 80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Spawning males turn bright blue with a hump on the head. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
 - NE: Pick ledges thick with sponge and growth. At Grays Reef off Georgia that mattered more than ledge height, and gag or scamp meant fewer sea bass. ([Kendall 2008](https://consensus.app/papers/details/w:aaa3d236-f507-4667-8d99-a3411058598a/) A)
+- PAN: Try the St. Andrew jetties at Panama City. They were there all year, and in January 1971 grown ones were numerous on the deep part in mid-pass at 55°F. (old dive study). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
 
 ## How to catch it
 

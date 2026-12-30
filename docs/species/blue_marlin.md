@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Edges and food. 24 of 29 tagged blue marlin spent over 60% of their time at breaks and eddy edges. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
 - PAN: Tagged fish were along the Gulf shelf edge from Florida to Texas in May and June, and in the northeast Gulf in September and October. ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
 - SE, KEYS: They spawn in the Straits from May to September. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
+- PAN: Find the edge first. NOAA says tunas, billfish and swordfish mostly go by water features such as fronts and floating weed, and that fronts set up over the De Soto Canyon. ([NOAA](https://www.fisheries.noaa.gov/s3/2023-04/Draft-EIS-Amendment-15-4-28-2023.pdf) B)
 - Not a home-reef fish. Look over deep water along the shelf edge and canyons. ([ICCAT manual](https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf) B)
 
 ### Depth
@@ -43,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. SE: The best window for a light-tackle try, one writer says, in 200-800 ft. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 - Aug-Sep. SW: Longline boats far offshore had them on 37% of sets in August and 48% in September. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jul-Oct. SW: Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current. ([Marlin Magazine](https://www.marlinmag.com/florida-west-coast-marlin-fishing/) C)
+- May-Sep. PAN: June to August is the heart of it. Of 2,447 blue marlin tagged off Destin and Pensacola, 64% were in those months, with 10% in May and 14% in September. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - **Still missing:** NE May, Sep-Feb; SE Oct-Apr; KEYS Oct-Apr; SW Nov-Jun; PAN Nov-Apr.
 
 ### Spawning
@@ -59,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Travels far, and spends most of its time along breaks and eddy edges. Whether bait alone moves it has not been tested here. ([ICCAT manual](https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf) B)
+- PAN: They roam. Of 18 tagged off Destin and the Panhandle and caught again, 6 were off northwest Cuba, two of them within a month. Four were caught here again 10 months to 11 years later. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## What to look for
 
@@ -72,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Blue water from 200 to 800 ft, around the 100-fathom curve. ([Florida Sportsman](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
 - Jul-Aug. PAN: Current of about 1 to 1.5 knots. Above 2.5 it gets much harder, a captain says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 - PAN: The thickest weed line you can find near a break around 80°F. A Destin angler finds the best water often starts about 40 miles out. ([Florida Sportsman](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
+- May-Oct. PAN: Go well past the 600 ft line. Half of the tagged blue marlin off the Panhandle were over 1,700 ft or more from May to August, and about 1,200 ft or more in September and October. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## How to catch it
 

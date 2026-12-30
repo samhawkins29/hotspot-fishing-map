@@ -62,7 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: They tend to stay put. Of tagged tripletail caught again in the Gulf and Florida, 62% were within 10 miles, so check the same buoys on your next trip. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
 
 ## What to look for
 

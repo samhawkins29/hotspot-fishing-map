@@ -34,8 +34,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr. NE: Best in Mar-Apr: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-Oct. PAN: Small ones are in the bays from Panama City to Apalachicola from April to October. Survey nets had them in 9 to 16% of sets, most in April. Half were under 14 in. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
-- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Feb-Nov; BIGBEND all year; PAN Sep-Jul.
+- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Feb-Nov; BIGBEND all year; PAN Nov-Mar.
 
 ### Spawning
 
@@ -83,6 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - NE, ECF: In winter look farther out for the big ones: fish over about 18 inches spend winter offshore. ([Shepherd 2006](https://spo.nmfs.noaa.gov/content/migration-patterns-bluefish-pomatomus-saltatrix-along-atlantic-coast-determined-tag) A)
+- Mar-May. PAN: Big ones can turn up. In spring 1978, bluefish averaging about 30 in came through Panama City along with the usual small ones. ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
 
 ### Letting it go
 

@@ -144,7 +144,7 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
     }
     await page.click('#btn-plan'); await page.click('#tm-trip'); await settled();
     await page.click('.dp-tabs [data-tp-tab="fish"]');
-    await page.click('[data-tp-rank]');
+    await page.click('[data-tp-fold="add"] > summary'); await page.click('[data-tp-rank]');
     await page.waitForSelector('.fk-row', { timeout: 40000 });
     ok(/Destin/.test(await page.innerText('#fishrank-sheet .from-pick')), 'Fish to target now leaves from the same inlet');
     await leave(page, 'fishrank-sheet', 'mayport');

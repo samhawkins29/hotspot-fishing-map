@@ -90,6 +90,10 @@ MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-29", PAN_GAPS_PR,
 MANUAL_CHANGES.setdefault("blue_runner", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years."))
 BAIT_PR = 181
 SWBB_GAPS_PR = 210
+DESTIN_PR = 190
+_destin = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "destin_science_2026_12", "changes.json"), encoding="utf-8"))
+for _c in _destin["changes"]:
+    MANUAL_CHANGES.setdefault(_c["fish"], []).append(("2026-12-29", DESTIN_PR, "open", f"Panhandle {'months' if _c['set'].startswith('season') else 'depth band'} changed. {_c['plain']} Why: tools/destin_science_2026_12/README.md."))
 
 
 def _food_web_new():

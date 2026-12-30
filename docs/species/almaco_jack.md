@@ -51,12 +51,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Partly. In southeast Florida dives it was seen more often on reefs with a history of holding bait. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
 - NE: Almaco show up with scad too: 1.2 to 2.6 times more likely on a Georgia reef camera when scad were there. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
+- PAN: Look among the amberjack. Off Panama City the survey crew often saw almaco swimming with greater amberjack schools, usually just one or two. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-15-almaco-jack-seriola-rivoliana-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
 
 ## What to look for
 
 ### Signs to look for
 
 - Hard bottom on the outer shelf. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- PAN: Artificial reefs. Robot cameras from Perdido Key to Cape San Blas counted far more almaco jack there than on natural bottom. (47 reefs, 2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- PAN: Not only deep water. Off Panama City, survey cameras saw almaco jack on about 1 in 10 reef sites, in 60 to 170 ft. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-15-almaco-jack-seriola-rivoliana-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
 
 ## How to catch it
 

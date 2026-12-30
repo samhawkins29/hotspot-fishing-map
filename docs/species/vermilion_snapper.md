@@ -45,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Apr-Sep. Mostly June-August; most likely on high-relief ridges at 170-205 ft (Atlantic, Farmer 2017). ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B)
+- The app: Apr-Sep. Mostly June-August; most likely on high-relief ridges at 170-205 ft (Atlantic, Farmer 2017). Gulf: end of March to end of October, most from May to August. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B; [Fitzhugh 2015](https://sedarweb.org/documents/sedar45-wp-02-reproductive-parameters-for-gulf-of-mexico-vermilion-snapper-rhomboplites-aurorubens-1991%e2%80%902014/) B)
 
 ## What it's looking for
 
@@ -65,6 +65,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Big areas of hard bottom matter more than one tall piece. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - KEYS: Low wrecks and reef in 225-275 ft off Marathon, often on the down-current side. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=mBxaKjYw_yc) C)
+- PAN: Start at about 90 ft. From Panama City to the Big Bend, survey cameras saw them on about half the reefs in 90 to 135 ft and almost none in under 70 ft. ([NMFS 2004](https://sedarweb.org/documents/sedar-67-wp-10-vermilion-snapper-rhomboplites-aurorubens-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
+- PAN: Tall open pyramids. South of Pensacola, 10 ft pyramids held more vermilion snapper than 5 to 6 ft concrete modules, and more mackerel scad and tomtate for bait. (robot cameras, 2004-2007). ([Dance 2011](https://sedarweb.org/documents/s31rd34-fish-community-and-trophic-structure-at-artificial-reef-sites-in-the-northeastern-gulf-of-mexico/) A)
 
 ## How to catch it
 
@@ -89,6 +91,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Three-hook rigs with bits of mackerel or squid. For bigger ones, a single hook and a larger bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
 - May-Aug. PAN: Stop the bait where you mark them, not always on the bottom. Tough bite? Drop from 40 lb leader to 25 or 30. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
 - Dec. AL: At night: few lights, squid on a two-hook rig, 20 to 30 minutes on a good spot. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
+- PAN: Go small. In a northern Gulf hook test, vermilion snapper were 9% of the catch on 9/0 circle hooks and only 1% on 15/0. Bigger hooks caught mostly red snapper. ([Patterson 2012](https://sedarweb.org/documents/s31rd30-effect-of-circle-hook-size-on-reef-fish-catch-rates-species-composition-and-selectivity-in-the-northern-gulf-of-mexico-recreational-fishery/) A)
+- PAN: Small hooks, cut bait, deeper natural bottom. Charter crews from Destin to Orange Beach who switched to that when red snapper was closed went from 12% to 34% vermilion snapper. ([Garner 2015](https://sedarweb.org/documents/sedar45-rd08-direct-observation-of-fishing-effort-catch-and-discard-rates-of-charter-boats-targeting-reef-fishes-in-the-northern-gulf-of-mexico/) A)
 - If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding. ([Florida](https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html) C)
 - If it's slow: SE: They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
@@ -109,6 +113,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Offer squid or small fish. They made up most of what fish over 6 in had eaten, off South Carolina and Georgia. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
 - PAN: Fish past 10 miles: kept ones averaged 11.4 inches to the fork there, against 10.4 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- PAN: Going deeper will not get you bigger ones by itself. In survey traps from Panama City to the Big Bend, depth explained under 3% of the size difference. If they run small, try another school. ([NMFS 2004](https://sedarweb.org/documents/sedar-67-wp-10-vermilion-snapper-rhomboplites-aurorubens-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
+- Mar-May. PAN: Spring for size. Divers on Alabama artificial reefs saw vermilion snapper averaging about 12 in then, against 4 to 5 in in summer and fall, when swarms of tiny ones move in. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
 
 ### Letting it go
 
