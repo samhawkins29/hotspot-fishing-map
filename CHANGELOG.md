@@ -13,6 +13,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
+### 3:45 PM — Key West: Navy and Coast Guard waters, and a tap says "no entry" even with no fish picked ([#226](https://github.com/samhawkins29/hotspot-fishing-map/pull/226))
+
+- **What:** six more red outlines at Key West and Boca Chica. Three are no entry (Truman Annex south shore, Fleming Key, the airfield danger zone). In the other three you may pass through a channel but not stop or fish (Truman Annex harbor, Trumbo Point with Fleming Key Cut, Boca Chica channel). No hot spots inside.
+- **Also, all over Florida:** tapping water you may not enter now says so at the top of the card. Before, the card said nothing about it unless a fish was picked, and on a phone you had to scroll.
+- **Why:** the app showed hot spots up to 66 in these Navy waters. Part of Samuel's ask (Dec 29, voice) to "fill all the gaps" in every area.
+- **Tested:** `dev/no-entry-check.mjs`, all script checks, and phone and tablet pictures. A second reader compared the outlines and words with the rules and found Fleming Key Cut wrongly shown as no entry; fixed. That fix was checked by script, not by a second person.
+- **Not tested:** any line on the water. The moving zones around cruise ships are not drawn. [Limits](tools/keys_2026_12/README.md).
+
 ### 3:31 PM — Red snapper scores off Mississippi, Louisiana and Texas ([#228](https://github.com/samhawkins29/hotspot-fishing-map/pull/228))
 
 - **What:** pick red snapper and look off one of these states. The map now shows colors and rings on rigs, wrecks and reefs at the depths where they live. Tap a ring for the score, why, and that state's rules.
