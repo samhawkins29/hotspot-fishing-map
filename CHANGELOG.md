@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### 2:00 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
+### 3:40 PM — Ramp fees and closures outside the Keys checked against the people who run the ramps ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
 
 - **What:** the launch or parking fee is corrected on 27 ramps: Pinellas, Clearwater, Dunedin, Collier, Naples, Palm Beach County, Boynton Beach, Cape Coral, Canaveral National Seashore and Homosassa.
   Four ramps get a warning: Cedar Key's Number 4 (closed January 4 to about March 5), Fort De Soto (half the ramps shut at a time), Belleair Causeway (two docks out) and Galvez Landing (the county and FWC disagree on whether it is open).
@@ -22,7 +22,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** each corrected fee read twice on the page of the city, county or park, the ramp and Leaving from checks, and the ramp card on a phone and a tablet. [What was read, right and unknown](tools/ramp_fees_2026_12/README.md).
 - **Not tested:** no one stood at a pay station. State parks and private marinas were not checked, and Jacksonville, Tampa, Volusia and Escambia post no price, so FWC's "free" stays there.
 
-### 2:00 PM — Fish files say the right hiding point ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
+### 3:40 PM — Fish files say the right hiding point ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
 
 - **What:** all 105 files in `docs/species` said a month under 0.5 is hidden. The map hides under 0.4 and shows 0.4 to 0.6 as a slow month. The counts of months shown now match the map. Notes only, nothing changes in the app.
 - **Why:** anyone reading a fish file would think fish were hidden that the map shows.
