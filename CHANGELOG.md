@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Every fish in Plan my trip (PR_LINK)
+### Every fish in Plan my trip ([#230](https://github.com/samhawkins29/hotspot-fishing-map/pull/230))
 
 - **What:** **Add any fish** in Plan my trip now lists every fish in the app, whatever the kind of trip, with a **Find a fish** box. A fish that can't be planned from your port on your day says why: hardly ever caught there, not around that month, too far, or no water that scores.
 - **Long runs:** the planner used to stop at 70 nm for offshore fish and 55 nm for bottom fish. It now finds swordfish from Marco Island to Clearwater, and golden tilefish, blueline tilefish and snowy grouper off Mayport. It says how many miles, and to check your boat's range.
