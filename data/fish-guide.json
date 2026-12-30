@@ -101,7 +101,8 @@
         {"months": [1], "regions": ["PAN"], "text": "In winter a captain trolls the shallows for grouper with big diving plugs, 100 ft back and bumping bottom.", "src": ["tip:kevin_lanier_winter_troll_diving_plugs"]},
         {"regions": ["ECF"], "text": "Big live bait on the bottom, a captain says.", "src": ["tip:chris_cameron_bottom_bait_size"]},
         {"regions": ["KEYS"], "text": "A live pinfish on the bottom off the bow while the crew chums yellowtail from the stern.", "src": ["tip:mike_genoun_yt_grouper_bow_rod_live_pinfish"]},
-        {"months": [9], "regions": ["PAN"], "text": "A Destin captain's rig: 6-8 oz Carolina rig, 5-6 ft of 60 lb leader and a medium live pinfish, right on the bottom.", "src": ["pan_gdo_sep18"]}
+        {"months": [9], "regions": ["PAN"], "text": "A Destin captain's rig: 6-8 oz Carolina rig, 5-6 ft of 60 lb leader and a medium live pinfish, right on the bottom.", "src": ["pan_gdo_sep18"]},
+        {"months": [7], "regions": ["NE"], "text": "Live pogies, croakers or mullet are best for grouper in July, a captain says. He doesn't name the kind.", "src": ["tip:bump_grouper_live_bait"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]},
@@ -153,7 +154,8 @@
         {"months": [5, 6], "regions": ["KEYS"], "text": "A captain finds them around 30 ft in May.", "src": ["tip:jamie_connell_red_grouper_30ft"]},
         {"months": [7, 8, 11, 12], "regions": ["SW", "BIGBEND", "PAN"], "text": "Their calls peak now. They are heard on the shelf in every month.", "src": ["wall2014"]},
         {"months": [4, 5, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Scarce. Survey traps caught them on about 1 set in 100.", "src": ["serfs"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft.", "src": ["ncrmp"]},
+        {"months": [1, 2, 3, 4, 5], "regions": ["SE", "KEYS"], "text": "Spawning season off east Florida and the Keys, mostly in more than 130 ft, from checks of fish eggs.", "src": ["keys_redgrouper_life"]}
       ],
       "catch": [
         {"regions": ["BIGBEND"], "text": "Limestone in 50-60 ft, about 34 miles off Crystal River, with a heavy bucktail and a big soft plastic.", "src": ["swbb_crystal_river"]},
@@ -193,12 +195,15 @@
         {"text": "Drop-offs, walls, ledges and rocky bottom deeper than about 60 ft. Bigger fish are deeper.", "src": ["noaa_blackgrouper", "fwc_keys_guide"]},
         {"text": "Tagged Dry Tortugas fish kept to a home area, so a reef that held one is worth another try.", "src": ["farmer_tortugas"]},
         {"regions": ["PAN"], "text": "A black grouper off Destin is almost surely a gag. Of about 16,700 of the two checked from commercial catches between Cape San Blas and Mobile Bay, only 32 were black grouper.", "src": ["chih2013"]},
-        {"months": [5], "regions": ["SE"], "text": "Wrecks in 75-120 ft off Pompano Beach, and deeper ones out to 240 ft.", "src": ["ecse_cs_grouper_hogfish_2024"]}
+        {"months": [5], "regions": ["SE"], "text": "Wrecks in 75-120 ft off Pompano Beach, and deeper ones out to 240 ft.", "src": ["ecse_cs_grouper_hogfish_2024"]},
+        {"months": [5], "regions": ["KEYS"], "text": "Any reef in 50-120 ft full of lively yellowtail usually has one or two, a Marathon captain says.", "src": ["keys_kw_grouper_tips"]},
+        {"regions": ["KEYS"], "text": "The up-current side of a wreck. Muttons sit on the other side, a Lower Keys captain says.", "src": ["keys_sws_black_grouper"]}
       ],
       "year": [
         {"months": [1, 2, 3, 4], "regions": ["SE", "KEYS"], "text": "Spawning peak, in large groups.", "src": ["noaa_blackgrouper"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Survey divers saw one of 24 in or more on about 1 dive in 10 past 60 ft and 1 in 50 inside 20 ft.", "src": ["ncrmp"]},
-        {"months": [1, 2, 12], "regions": ["KEYS"], "text": "Off Key West (Western Dry Rocks) tagged grouper, 10 of 18 of them black grouper, were around more in winter, though some stayed all year.", "src": ["keller2020"]}
+        {"months": [1, 2, 12], "regions": ["KEYS"], "text": "Off Key West (Western Dry Rocks) tagged grouper, 10 of 18 of them black grouper, were around more in winter, though some stayed all year.", "src": ["keller2020"]},
+        {"months": [12, 1, 2, 3, 4], "regions": ["KEYS"], "text": "Spawning time, peaking in January and February. Tags suggest they gather at Western Dry Rocks. Check the rules first.", "src": ["keys_fwc_wdr2026"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -276,7 +281,9 @@
       ],
       "look": [
         {"text": "A captain fishes low, rough bottom at about 500-800 ft.", "src": ["tip:mike_genoun_yt_snowy_grouper_500_800_ft_over_low_relief"]},
-        {"regions": ["PAN"], "text": "Rare in reef camera surveys, but nearly all the ones seen in the Gulf were around the pinnacles south of Mobile. The cameras do not reach the deeper water they like.", "src": ["campbell2016snowy"]}
+        {"regions": ["PAN"], "text": "Rare in reef camera surveys, but nearly all the ones seen in the Gulf were around the pinnacles south of Mobile. The cameras do not reach the deeper water they like.", "src": ["campbell2016snowy"]},
+        {"regions": ["KEYS"], "text": "The sharp upper east edge of The Humps, south of Alligator Reef, in about 540-600 ft. Seen from a research sub.", "src": ["keys_reed2005"]},
+        {"regions": ["KEYS"], "text": "Pulley Ridge, west of Key West: 400 to 600 ft, with blueline tilefish. Drift only, no anchoring, says The Fisherman.", "src": ["keys_tf_pulley_ridge"]}
       ],
       "year": [
         {"months": [7], "regions": ["NE", "ECF", "SE"], "text": "Peak spawning. Spawning females were found at about 575-730 ft.", "src": ["safmc_spawning"]},
@@ -287,7 +294,8 @@
       ],
       "catch": [
         {"regions": ["KEYS", "SW"], "text": "Two 9/0 circle hooks on 3-4 ft branches: one near the lead, one 10 ft higher. A captain gets most of his snowies on the high one.", "src": ["fsftv_grouper"]},
-        {"regions": ["SE", "KEYS"], "text": "Clean squid with fresh fish: a captain uses bonito, or kingfish where sharks are bad.", "src": ["tip:mike_genoun_yt_clean_squid_plus_fresh_meat_kingfish_ove"]}
+        {"regions": ["SE", "KEYS"], "text": "Clean squid with fresh fish: a captain uses bonito, or kingfish where sharks are bad.", "src": ["tip:mike_genoun_yt_clean_squid_plus_fresh_meat_kingfish_ove"]},
+        {"regions": ["KEYS"], "text": "Deep dropping: lift the bait 1-2 ft off bottom now and then. It got more bites than sitting still, says The Fisherman.", "src": ["keys_tf_pulley_ridge"]}
       ],
       "why": [
         {"regions": ["NE", "ECF"], "text": "Lone wrecks, artificial reefs and boulders on open sand can hold far more deep grouper than the bottom around them (six spots, NC to Canaveral).", "src": ["paxton2021"]}
@@ -346,7 +354,8 @@
         {"text": "Hard cold snaps and red tide kill them. No exact temperature is known.", "src": ["fwc_goliath"]}
       ],
       "look": [
-        {"text": "Tall wrecks, towers, bridges and high ledges.", "src": ["koenig2017", "fwc_goliath"]}
+        {"text": "Tall wrecks, towers, bridges and high ledges.", "src": ["koenig2017", "fwc_goliath"]},
+        {"regions": ["KEYS"], "text": "Young ones in Florida Bay hold mid-channel over grass in 10-13 ft, most of all at night, tags on 3 fish showed.", "src": ["keys_rodemann2023_gg"]}
       ],
       "year": [
         {"months": [8, 9, 10], "regions": ["SE", "SW"], "text": "Spawning groups on high wrecks and reefs, about 50-165 ft, at night near the new moon. Leave them alone.", "src": ["koenig2017"]},
@@ -359,6 +368,12 @@
       "why": [
         {"text": "Young ones live in mangroves near oyster bars. Grown ones hold their own spot by a wreck, ledge or cave.", "src": ["flmnh_goliath_grouper"]},
         {"regions": ["PAN"], "text": "The Panhandle is likely the edge of their Gulf range, a 2006 federal report says. Expect fewer than in southwest Florida.", "src": ["nmfs2006goliath"]}
+      ],
+      "when": [
+        {"regions": ["KEYS"], "text": "Shark River: they fed as the tide slowed and turned, over low rock in 12 ft, says Florida Sportsman.", "src": ["keys_fs_goliath"]}
+      ],
+      "catch": [
+        {"regions": ["KEYS"], "text": "Shark River: they liked live finger mullet on a knocker rig, with a big circle hook, says Florida Sportsman.", "src": ["keys_fs_goliath"]}
       ]
     },
     "red_snapper": {
@@ -542,7 +557,8 @@
       "temp": [
         {"text": "They stop growing below about 63°F.", "src": ["hare2012"]},
         {"regions": ["PAN"], "text": "At the Destin and Panama City jetties they were common only once the water passed about 68 to 77°F. (dive study, 1968-1971)", "src": ["hastings1979"]},
-        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "In the bays, almost none when the Gulf off the beach is below 64°F: 2 trips in 858. Above 66°F, on 2% of trips.", "src": ["oisst_mrip_pan"]}
+        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "In the bays, almost none when the Gulf off the beach is below 64°F: 2 trips in 858. Above 66°F, on 2% of trips.", "src": ["oisst_mrip_pan"]},
+        {"months": [12, 1, 2], "regions": ["NE"], "text": "December to February: anglers had them on 5% of bay and river trips with the ocean at 68°F or more, and under 1% below 60.", "src": ["oisst_mrip"]}
       ],
       "look": [
         {"regions": ["MIDGROUNDS"], "text": "Middle Grounds: the flat tops of the ridges, where a camera survey found grown ones. They are among the most common fish there.", "src": ["gap2_coleman2004"]},
@@ -555,7 +571,10 @@
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Pick artificial reef, and stay inside 115 ft. From the Alabama line to Cape San Blas cameras counted 7 times more on artificial reef and 4 times more inside 115 ft.", "src": ["garner2019"]},
         {"months": [6, 7, 8], "regions": ["AL", "MS", "LA", "TX"], "text": "In summer, water near the bottom can run out of oxygen. Then fish higher: at one 72 ft Louisiana rig there were no fish at all below 50 ft.", "src": ["stanley2000"]},
         {"months": [12, 1, 4, 5, 6], "regions": ["ECF"], "text": "Reefs in 60-90 ft off Sebastian. In April, artificial reefs from 45 ft.", "src": ["ecse_wildey_2025_12", "ecse_wildey_2022_04", "ecse_wildey_2022_05", "ecse_wildey_2022_06"]},
-        {"regions": ["SE", "MIAMI"], "text": "Right on top of the wreck, a Miami captain says.", "src": ["ecse_sws_reefwreck"]}
+        {"regions": ["SE", "MIAMI"], "text": "Right on top of the wreck, a Miami captain says.", "src": ["ecse_sws_reefwreck"]},
+        {"months": [7], "regions": ["KEYS"], "text": "Out of the canals and on ocean reefs with 5-10 ft of relief, in 30-100 ft.", "src": ["keys_sws_cudjoe"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Everglades river mouths. Drag a live shrimp slowly on a jig head.", "src": ["keys_bps_everglades_tejera"]},
+        {"regions": ["KEYS"], "text": "Tight to bridge pilings in strong current. As it slows they spread out to feed, says Florida Sportsman.", "src": ["keys_fs_bridge_snapper"]}
       ],
       "year": [
         {"months": [6, 7, 8], "regions": ["BIGBEND"], "text": "Summer trips to the Middle Grounds bring mangrove snapper with yellowtail and vermilion.", "src": ["tip:blake_shadley_swbb_middle_grounds_mix"]},
@@ -573,7 +592,8 @@
         {"months": [5, 6, 7], "regions": ["PAN"], "text": "Destin charters: 18% of ocean trips caught mangrove snapper from May to July, best in June, against 7% in the other months.", "src": ["destin_docks"]},
         {"months": [5, 6, 7, 8, 9], "regions": ["AL", "MS"], "text": "Off Alabama and Mississippi most spawning is in July and August. The season runs from about May to August or September.", "src": ["kim2022"]},
         {"months": [7, 8, 9, 10], "regions": ["MS"], "text": "Mississippi anglers have caught them best from July to October (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
-        {"months": [6, 7, 8, 9], "regions": ["LA"], "text": "Louisiana anglers have caught them best from June to September (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]}
+        {"months": [6, 7, 8, 9], "regions": ["LA"], "text": "Louisiana anglers have caught them best from June to September (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]},
+        {"months": [7, 8], "regions": ["KEYS"], "text": "Tagged fish use the Western Dry Rocks spawning area most now, FWC says. Check the closure dates first.", "src": ["keys_fwc_wdr2026"]}
       ],
       "catch": [
         {"months": [3, 4, 5, 6, 7, 8, 9], "regions": ["SW"], "text": "At night in 95-120 ft: a chunk of threadfin on 30 lb leader, with the head, tail and belly cut off so the scent gets out.", "src": ["tip:dylan_hubbard_swbb_mangrove_night_95_120"]},
@@ -586,13 +606,15 @@
         {"months": [12, 1, 2], "regions": ["LA"], "text": "A lot of chum to bring them up. In clear water, 6 ft of fluorocarbon no heavier than 20-30 lb.", "src": ["gulf_ls_grandisle"]},
         {"months": [6, 7, 8], "regions": ["MS"], "text": "20 lb line and a 3/0 circle hook with a live pogie or croaker. Dead pogie? Hide the hook inside.", "src": ["gulf_ms_summer"]},
         {"regions": ["ECF"], "text": "Light fluorocarbon and live bait get more bites. Out of Fort Pierce, live shrimp or cut bait in 90-150 ft.", "src": ["ecse_wildey_2022_06", "ecse_samuel_2026_12"]},
-        {"months": [12, 1, 2], "regions": ["SE", "MIAMI"], "text": "Wrecks: a live shrimp on a 6/0 circle hook with 6 ft of 30 lb leader. Use the lightest sinker that still holds bottom.", "src": ["ecse_sws_reefwreck"]}
+        {"months": [12, 1, 2], "regions": ["SE", "MIAMI"], "text": "Wrecks: a live shrimp on a 6/0 circle hook with 6 ft of 30 lb leader. Use the lightest sinker that still holds bottom.", "src": ["ecse_sws_reefwreck"]},
+        {"regions": ["KEYS"], "text": "Bridges: bounce a 3/8 to 3/4 oz jig with a small live pilchard on the bottom, says Florida Sportsman.", "src": ["keys_fs_bridge_snapper"]}
       ],
       "when": [
         {"regions": ["SW"], "text": "At night, after about an hour of chum, for the big ones.", "src": ["tip:greg_stamper_mangrove_night_chum", "tip:ray_markham_hogfish_mangroves_deep"]},
         {"regions": ["ECF"], "text": "Around the July and August full moons, during the summer spawn.", "src": ["tip:genoun_mango_summer"]},
         {"months": [7, 8], "regions": ["KEYS"], "text": "A couple of days before and after the July and August full moons, a captain says.", "src": ["tip:mike_genoun_yt_mangrove_july_august_moons"]},
-        {"regions": ["KEYS"], "text": "Night is best. By day the bigger ones bite from first light until 9 or 10 a.m.", "src": ["tip:mike_genoun_yt_mangrove_dawn_window"]}
+        {"regions": ["KEYS"], "text": "Night is best. By day the bigger ones bite from first light until 9 or 10 a.m.", "src": ["tip:mike_genoun_yt_mangrove_dawn_window"]},
+        {"months": [7, 8, 9], "regions": ["KEYS"], "text": "Baby-snapper dates in the Straits of Florida point to spawning just after the new moon, mostly July to September.", "src": ["keys_larval2010"]}
       ],
       "bigger": [
         {"regions": ["ECF"], "text": "Fish the June to August spawn. Off Daytona, grown ones still top 10 lb.", "src": ["tip:john_ellis_big_mangroves", "tip:genoun_mango_summer"]},
@@ -618,7 +640,8 @@
         {"regions": ["LA"], "text": "At one Louisiana rig in 72 ft, mangrove snapper went from about 80 around Aug 1 to 4,000 in late October, 90 in winter and 2,900 in early June.", "src": ["stanley2000"]}
       ],
       "follows": [
-        {"regions": ["KEYS"], "text": "Tagged Keys fish moved from bay to ocean in spawning season. At night they used shallow grass, by day mangroves and other cover.", "src": ["luo2009"]}
+        {"regions": ["KEYS"], "text": "Tagged Keys fish moved from bay to ocean in spawning season. At night they used shallow grass, by day mangroves and other cover.", "src": ["luo2009"]},
+        {"months": [8, 9, 10, 11], "regions": ["KEYS", "SW"], "text": "Tagged ones in two Ten Thousand Islands bays mostly shifted seaward, a bit more in late summer and fall, often by day.", "src": ["keys_tti_homerange"]}
       ]
     },
     "mutton_snapper": {
@@ -635,13 +658,17 @@
         {"regions": ["SE", "KEYS"], "text": "The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks.", "src": ["tip:mike_genoun_yt_mutton_sand_away_from_wreck"]},
         {"regions": ["KEYS"], "text": "In the upper Keys their gathering sites sit by drowned rock ridges just seaward of the reef, beside a steep slope.", "src": ["gleason2011"]},
         {"months": [12, 1, 6], "regions": ["ECF"], "text": "Reefs in 80-90 ft off Sebastian, and 90-150 ft out of Fort Pierce in December.", "src": ["ecse_wildey_2021_01", "ecse_wildey_2022_06", "ecse_samuel_2026_12"]},
-        {"regions": ["SE"], "text": "Of the reefs divers checked from Miami to Stuart, those past about 33 ft off northern Palm Beach County had the most.", "src": ["ecs_kilfoyle2017"]}
+        {"regions": ["SE"], "text": "Of the reefs divers checked from Miami to Stuart, those past about 33 ft off northern Palm Beach County had the most.", "src": ["ecs_kilfoyle2017"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Smaller ones sit shallow in winter, in 15-40 ft off the Keys, a council panel says.", "src": ["keys_muttonfpr2021"]},
+        {"months": [3, 4, 5], "regions": ["SE", "KEYS"], "text": "In spring they also come up on amberjack and grouper trips in 100-350 ft, Florida fishermen told the council.", "src": ["keys_muttonfpr2021"]},
+        {"months": [1], "regions": ["KEYS"], "text": "Patch reefs in 20-40 ft with a live pilchard on a jig head gave keeper muttons, says a January Keys Weekly report.", "src": ["keys_kw_jan_2013"]}
       ],
       "year": [
         {"months": [5, 6, 7], "regions": ["SE", "KEYS"], "text": "Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first.", "src": ["gcoos_mutton"]},
         {"months": [11, 12, 1, 2, 3], "regions": ["KEYS"], "text": "A captain finds them inside 150 ft as the water cools.", "src": ["tip:joel_brandenburg_mutton_cool_shallow"]},
         {"months": [8, 9], "regions": ["NE"], "text": "A captain lists late summer for them.", "src": ["tip:jimmy_laidler_summer_bottom_calendar"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef first: survey divers saw one of 16 in or more on 22% of dives past 80 ft and 1% inside 20 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef first: survey divers saw one of 16 in or more on 22% of dives past 80 ft and 1% inside 20 ft.", "src": ["ncrmp"]},
+        {"months": [5, 6], "regions": ["KEYS"], "text": "Peak spawning: about 60% of Keys females checked were ready then. Tags show them at Western Dry Rocks, which is closed then.", "src": ["keys_muttonrep2023"]}
       ],
       "catch": [
         {"regions": ["SW"], "text": "A medium pinfish on a lighter leader. Give it time to eat.", "src": ["gap2_hub_nov"]},
@@ -651,7 +678,8 @@
         {"regions": ["SE", "KEYS"], "text": "Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom.", "src": ["tip:mike_genoun_yt_mutton_long_leader_removable_lead", "tip:mike_genoun_yt_mutton_drift_grouper_anchor", "fsftv_mutton"]},
         {"regions": ["KEYS"], "text": "Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo.", "src": ["tip:mike_genoun_yt_mutton_patch_reef_rough_day"]},
         {"regions": ["KEYS"], "text": "Drifting slower than 1 mph, 6-8 oz is enough. Faster than that, back into the current to slow the boat, with only two baits out.", "src": ["fsftv_mutton2"]},
-        {"regions": ["ECF"], "text": "Live bait and light fluorocarbon get more bites. Out of Fort Pierce, live shrimp or cut bait.", "src": ["ecse_wildey_2022_06", "ecse_samuel_2026_12"]}
+        {"regions": ["ECF"], "text": "Live bait and light fluorocarbon get more bites. Out of Fort Pierce, live shrimp or cut bait.", "src": ["ecse_wildey_2022_06", "ecse_samuel_2026_12"]},
+        {"regions": ["KEYS"], "text": "Pulley Ridge, 200-250 ft: keep the sinker off the bottom. Banging it can scare them, says The Fisherman.", "src": ["keys_tf_pulley_ridge"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -680,7 +708,8 @@
         {"months": [7], "regions": ["MIAMI"], "text": "Off Miami: reefs in 40-100 ft, day or night. Muttons and mangroves bite there too.", "src": ["tip:alan_sherman_atl_yellowtail_40_100_day_night", "atl_fs_s2026"]},
         {"regions": ["SW"], "text": "A Tampa Bay captain's boats now often catch them in as little as 60 or 70 ft, as well as farther out.", "src": ["tip:dylan_hubbard_swbb_yellowtail_60_70_ft"]},
         {"text": "The reef edge and the sand beside it, about 33-230 ft.", "src": ["noaa_yellowtail"]},
-        {"text": "A captain looks for boxy, uneven marks hanging in midwater on the sounder.", "src": ["tip:genoun_ytail_depth"]}
+        {"text": "A captain looks for boxy, uneven marks hanging in midwater on the sounder.", "src": ["tip:genoun_ytail_depth"]},
+        {"regions": ["KEYS"], "text": "Slightly dirty water, where the color changes. A Keys commercial fisherman says catches slow when it is clear.", "src": ["keys_ytfpr2018"]}
       ],
       "year": [
         {"months": [12], "regions": ["SW"], "text": "In 45-65 ft off Anna Maria in late December, with mangrove snapper and hogfish.", "src": ["gap2_isl_2512"]},
@@ -688,7 +717,8 @@
         {"months": [10], "regions": ["KEYS"], "text": "A captain also fishes the Hawk Channel patch reefs, about 15-35 ft.", "src": ["tip:jamie_connell_hawk_channel_patches"]},
         {"months": [5, 6, 7, 8, 9, 11], "regions": ["KEYS"], "text": "Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft.", "src": ["ncrmp"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw one of 10 in or more on 8-17% of dives.", "src": ["ncrmp"]},
-        {"months": [9, 10], "regions": ["SE"], "text": "Best in Sep-Oct: anglers caught them on 17% of boat trips inside 3 miles, against 9% the rest of the year.", "src": ["mrip"]}
+        {"months": [9, 10], "regions": ["SE"], "text": "Best in Sep-Oct: anglers caught them on 17% of boat trips inside 3 miles, against 9% the rest of the year.", "src": ["mrip"]},
+        {"months": [3, 4, 5, 6, 7, 8], "regions": ["KEYS"], "text": "Keys fishermen see them spawn from late March to the end of August, later after a cold winter.", "src": ["keys_ytfpr2018"]}
       ],
       "catch": [
         {"regions": ["SW"], "text": "Lighter tackle, about 40 lb, with small hooks and thin strips of squid.", "src": ["gap2_hub_nov"]},
@@ -705,7 +735,8 @@
         {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 8.2 in on average in 60-100 ft, against 6.5 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
         {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
         {"regions": ["SW"], "text": "Fish past 10 miles: kept ones averaged 12.4 inches to the fork there, against 11.2 inches inside 10 miles.", "src": ["mrip"]},
-        {"regions": ["KEYS"], "text": "Flags are in 80-120 ft, where you can't see the bottom. Hide the bait in a tennis-ball lump of sand, oats and chum.", "src": ["tip:mike_genoun_yt_sem_yellowtail_big_80_120", "tip:mike_genoun_yt_sem_yellowtail_sand_ball"]}
+        {"regions": ["KEYS"], "text": "Flags are in 80-120 ft, where you can't see the bottom. Hide the bait in a tennis-ball lump of sand, oats and chum.", "src": ["tip:mike_genoun_yt_sem_yellowtail_big_80_120", "tip:mike_genoun_yt_sem_yellowtail_sand_ball"]},
+        {"months": [10, 11, 12, 1, 2], "regions": ["KEYS"], "text": "October to February in a mild winter: fishermen say the fishing is very good then and most fish are extra-large.", "src": ["keys_ytfpr2018"]}
       ],
       "why": [
         {"regions": ["SE"], "text": "Most common on the shallower reef: divers saw one of any size on 59% of dives in 15-30 ft and 18% in 60-100 ft.", "src": ["ncrmp"]},
@@ -714,7 +745,8 @@
       "when": [
         {"regions": ["KEYS"], "text": "Dawn and daytime: tagged Dry Tortugas fish were on the reef edge most then, and least at night.", "src": ["herbig2019_yellowtail"]},
         {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Winter is the best time on patch reefs in 30-40 ft.", "src": ["tip:mike_genoun_yt_sem_patch_reefs_winter_30_40"]},
-        {"regions": ["KEYS"], "text": "Tagged Dry Tortugas fish were more often away from the listening posts in summer. Only 15 fish.", "src": ["herbig2018"]}
+        {"regions": ["KEYS"], "text": "Tagged Dry Tortugas fish were more often away from the listening posts in summer. Only 15 fish.", "src": ["herbig2018"]},
+        {"regions": ["KEYS"], "text": "Not on a hard east current, a lower Keys charter captain told the council.", "src": ["keys_ytfpr2018"]}
       ]
     },
     "lane_snapper": {
@@ -731,14 +763,17 @@
         {"text": "Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft.", "src": ["trejo2021"]},
         {"regions": ["PAN"], "text": "Try 85 to 130 ft. From Panama City to the Big Bend, survey cameras saw lane snapper more often from about 85 ft out, and none past 135 ft on 40 deeper sites.", "src": ["pclab2016ln"]},
         {"months": [12, 1, 4, 5], "regions": ["ECF"], "text": "The 80 and 90 ft reefs. In April, artificial reefs in 45-75 ft too.", "src": ["ecse_wildey_2025_12", "ecse_wildey_2021_01", "ecse_wildey_2022_04", "ecse_wildey_2022_05"]},
-        {"regions": ["SE"], "text": "Try the sand beside the reef as well as the reef. Lanes fed there more than mangrove snapper did.", "src": ["ecs_barbieri2003"]}
+        {"regions": ["SE"], "text": "Try the sand beside the reef as well as the reef. Lanes fed there more than mangrove snapper did.", "src": ["ecs_barbieri2003"]},
+        {"months": [9, 10, 11, 12, 1, 2], "regions": ["KEYS"], "text": "Keys grass beds hold more of them in fall and winter, two years of net surveys found. Mostly small ones.", "src": ["keys_grassfish"]},
+        {"regions": ["SE"], "text": "Sandy drops right beside big rock ledges, where southeast Florida divers saw large schools at likely spawning spots.", "src": ["keys_seflreef2003"]}
       ],
       "year": [
         {"months": [6, 7], "regions": ["BIGBEND"], "text": "Best in Jun-Jul: anglers caught them on 3% of boat trips in the open Gulf, against under 1% the rest of the year.", "src": ["mrip"]},
         {"months": [5, 6, 7, 8], "regions": ["SW", "BIGBEND", "PAN"], "text": "Most Gulf lane snapper are landed now.", "src": ["gmfmc_lane_2023"]},
         {"months": [4, 9], "regions": ["NE", "ECF"], "text": "Reefs of 60-90 ft: survey traps caught few deeper.", "src": ["serfs"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Survey divers saw one of 8 in or more on 8-9% of dives past 60 ft and 2-3% shallower.", "src": ["ncrmp"]},
-        {"months": [2, 12], "regions": ["KEYS"], "text": "Best in Feb and Dec: anglers caught them on 16% of boat trips inside 10 miles, against 7% the rest of the year.", "src": ["mrip"]}
+        {"months": [2, 12], "regions": ["KEYS"], "text": "Best in Feb and Dec: anglers caught them on 16% of boat trips inside 10 miles, against 7% the rest of the year.", "src": ["mrip"]},
+        {"months": [3, 4, 5, 6, 7, 8, 9], "regions": ["KEYS"], "text": "Spawning runs spring to early fall, mostly in summer. Keys fish were riper than those off Palm Beach.", "src": ["keys_seflreef2003"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -769,7 +804,8 @@
       "year": [
         {"months": [6, 7], "regions": ["SE", "KEYS"], "text": "Spawning season. Spawning is usually 4 to 8 days after the full moon.", "src": ["gcoos_cubera"]},
         {"months": [8], "regions": ["SE", "KEYS"], "text": "Anglers land the most in July and August.", "src": ["gcoos_cubera"]},
-        {"months": [8, 9, 10], "regions": ["SE"], "text": "A survey found a spawning gathering at about 200 ft off Homestead.", "src": ["binder2021"]}
+        {"months": [8, 9, 10], "regions": ["SE"], "text": "A survey found a spawning gathering at about 200 ft off Homestead.", "src": ["binder2021"]},
+        {"months": [4, 5], "regions": ["KEYS"], "text": "April and May are best at the Keys bridges. Smaller ones stay much of the year, says Sport Fishing.", "src": ["keys_sfm_bridge_cubera"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -798,7 +834,9 @@
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Pick the tall stuff: from the Alabama line to Cape San Blas, cameras counted about 3 times more amberjack on reefs standing over 6.5 ft than on lower ones.", "src": ["garner2019"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Fish tight to the rig: at three Louisiana rigs in the 1990s the crowd ended about 60 ft out on the shelf and about 33 ft out at a deepwater one.", "src": ["stanley1998"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "At one Louisiana rig in 720 ft, nearly 9 in 10 fish were in the top 200 ft. Below about 380 ft there was almost nothing.", "src": ["stanley1998"]},
-        {"months": [5], "regions": ["ECF"], "text": "The same 160-200 ft spots that hold grouper off Indian River County.", "src": ["ecse_killer_grouper"]}
+        {"months": [5], "regions": ["ECF"], "text": "The same 160-200 ft spots that hold grouper off Indian River County.", "src": ["ecse_killer_grouper"]},
+        {"months": [3, 4, 5], "regions": ["KEYS"], "text": "Deep wrecks and rock piles in 150-300 ft, an Islamorada captain says.", "src": ["keys_ca_andersen_wrecks"]},
+        {"regions": ["KEYS"], "text": "Wrecks. Keys fishermen on a council panel say that is where they are here, not on natural bottom.", "src": ["keys_ajfpr2018"]}
       ],
       "year": [
         {"months": [1], "regions": ["SW"], "text": "On the offshore wrecks. They come up for poppers and other topwater plugs.", "src": ["gap2_isl_1801"]},
@@ -810,7 +848,8 @@
         {"months": [8, 9], "regions": ["PAN"], "text": "A captain fishes live hardtails for them now.", "src": ["tip:mark_hotza_aj_live_hardtails"]},
         {"months": [7, 8, 9], "regions": ["NE"], "text": "Best July to September: a camera on an 82 ft reef 45 miles off Georgia saw them in 15% of checks then, 1% in January to March.", "src": ["robinson2018"]},
         {"months": [9, 10, 11], "regions": ["PAN"], "text": "Fall for numbers. Divers counted over twice as many amberjack on Alabama artificial reefs in fall as in summer, but they averaged only about 18 in.", "src": ["jaxionharm2018"]},
-        {"months": [9, 10, 11, 3, 4, 5], "regions": ["AL"], "text": "On Alabama's artificial reefs divers counted the most amberjack in fall. On big wrecks they were largest in spring and fall, smallest in summer.", "src": ["jaxionharm2018"]}
+        {"months": [9, 10, 11, 3, 4, 5], "regions": ["AL"], "text": "On Alabama's artificial reefs divers counted the most amberjack in fall. On big wrecks they were largest in spring and fall, smallest in summer.", "src": ["jaxionharm2018"]},
+        {"months": [2, 3, 4], "regions": ["KEYS"], "text": "When some lower Keys charters target them: drop a live bait on a wreck.", "src": ["keys_ajfpr2018"]}
       ],
       "catch": [
         {"months": [8], "regions": ["SW"], "text": "Drift live baits over reefs and wrecks 30-35 miles offshore.", "src": ["gap2_russell_aug"]},
@@ -832,7 +871,8 @@
         {"text": "It holds on rocky reefs, wrecks and floating debris, mostly in 60-240 ft.", "src": ["flmnh_greater_amberjack"]},
         {"text": "Pick the sunken ship. Tagged amberjack off North Carolina chose tall vessels over other reef pieces, and left mostly for nearby wrecks.", "src": ["tharp2024"]},
         {"regions": ["LA"], "text": "The season flips with depth: at one Louisiana rig in 720 ft amberjack and almaco peaked in fall and winter, at one in 200 ft in spring and summer.", "src": ["stanley2000"]},
-        {"regions": ["AL", "MS", "LA", "TX"], "text": "Try the oil rigs: of five Gulf fish checked, amberjack leaned on them most. Rigs may hold up to about 45% of the known stock.", "src": ["gallaway2021"]}
+        {"regions": ["AL", "MS", "LA", "TX"], "text": "Try the oil rigs: of five Gulf fish checked, amberjack leaned on them most. Rigs may hold up to about 45% of the known stock.", "src": ["gallaway2021"]},
+        {"months": [3, 4, 5], "regions": ["SE", "KEYS"], "text": "They come to spawn. Fish ready to spawn turned up mostly off south Florida and the Keys, at the shelf edge.", "src": ["keys_ajgrowth2004"]}
       ],
       "when": [
         {"months": [3, 4, 5], "regions": ["SE"], "text": "March to May, a captain says, when they gather on deep wrecks to spawn.", "src": ["tip:jimbo_thomas_yt_aj_march_to_may"]}
@@ -900,7 +940,8 @@
         {"regions": ["SW"], "text": "The sand right beside a ledge, not on top of it, in 30-80 ft. The bite is a soft tap.", "src": ["tip:dustin_fishncrazy_swbb_hogfish_sand_off_ledge"]},
         {"text": "Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges.", "src": ["bacheler2016", "fwc_hogfish"]},
         {"months": [5], "regions": ["SE"], "text": "Off Boca and Deerfield, divers work the shore side of the third reef, 50-65 ft, and wrecks in about 65 ft.", "src": ["ecse_cs_grouper_hogfish_2024"]},
-        {"regions": ["SE"], "text": "Divers: check behind sea fans. A hogfish tries to hide there when you come close.", "src": ["ecse_cs_grouper_hogfish_2024"]}
+        {"regions": ["SE"], "text": "Divers: check behind sea fans. A hogfish tries to hide there when you come close.", "src": ["ecse_cs_grouper_hogfish_2024"]},
+        {"months": [12, 1, 2, 3], "regions": ["KEYS"], "text": "Hawk Channel, 25-35 ft: sea fans and sponges with sand between them, a Marathon captain says.", "src": ["keys_fs_hogfish_hook"]}
       ],
       "year": [
         {"months": [10, 11, 12], "regions": ["BIGBEND"], "text": "Very good off Crystal River, over live bottom from 25 ft out.", "src": ["gap2_warr_best"]},
@@ -909,7 +950,8 @@
         {"months": [9, 10], "regions": ["BIGBEND"], "text": "A captain finds them in 18-25 ft.", "src": ["tip:william_toney_hogfish_18_25"]},
         {"months": [10], "regions": ["SW"], "text": "A captain finds them in 60-90 ft, with smaller fish shallower.", "src": ["tip:ray_markham_hogfish_mangroves_deep"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Past 40 ft: survey divers saw one of 14 in or more on 1 dive in 4 there and 9% inside 20 ft.", "src": ["ncrmp"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw one of 14 in or more on 6-8% of dives at any depth.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw one of 14 in or more on 6-8% of dives at any depth.", "src": ["ncrmp"]},
+        {"months": [9, 10, 11, 12, 1, 2, 3, 4], "regions": ["KEYS"], "text": "Spawning season in the Keys, with the peak in February and March, a study of their eggs found.", "src": ["keys_sedar6_hog"]}
       ],
       "catch": [
         {"months": [1], "regions": ["SW"], "text": "Live shrimp on the bottom along ledges and reefs in 20-45 ft off Anna Maria.", "src": ["gap2_isl_2301"]},
@@ -918,15 +960,18 @@
         {"regions": ["SW"], "text": "Shrimp on a knocker or hog-ball rig.", "src": ["tip:td_lanierspots_sarasota_hog_ball"]},
         {"months": [12, 1, 2, 3], "regions": ["KEYS"], "text": "Chum with shrimp over sea fans and sand in 25-35 ft, wait 15 minutes, then drop a fresh shrimp tail on a non-stainless circle hook.", "src": ["fs_hogfish", "fwc_gear"]},
         {"regions": ["KEYS"], "text": "Most here are speared, a forum diver says, so expect few on a hook.", "src": ["tip:td_beerthirty_keys_hogfish_spear"]},
-        {"regions": ["SE"], "text": "They do bite: live shrimp on the wrecks in winter, or dead sardines and squid. Other fish usually get there first, so few are caught on a hook.", "src": ["ecse_sws_reefwreck", "ecse_pk_hogfish_2019", "ecse_cs_grouper_hogfish_2024"]}
+        {"regions": ["SE"], "text": "They do bite: live shrimp on the wrecks in winter, or dead sardines and squid. Other fish usually get there first, so few are caught on a hook.", "src": ["ecse_sws_reefwreck", "ecse_pk_hogfish_2019", "ecse_cs_grouper_hogfish_2024"]},
+        {"months": [12, 1, 2, 3], "regions": ["KEYS"], "text": "A 1/2 oz jig head covered by a fresh shrimp tail, with shrimp and shellfish in the chum.", "src": ["keys_fs_hogfish_hook"]}
       ],
       "bigger": [
         {"regions": ["SW"], "text": "Fish 60-90 ft. A captain finds more small ones on shallower spots.", "src": ["tip:ray_markham_hogfish_mangroves_deep"]},
         {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 11.8 in on average in 60-100 ft, against 9.4 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
-        {"regions": ["SW", "BIGBEND"], "text": "Go farther off for size: on the west Florida shelf, offshore females were bigger than nearshore ones, and hogfish move out as they grow.", "src": ["collins2014"]}
+        {"regions": ["SW", "BIGBEND"], "text": "Go farther off for size: on the west Florida shelf, offshore females were bigger than nearshore ones, and hogfish move out as they grow.", "src": ["collins2014"]},
+        {"regions": ["KEYS"], "text": "Go deeper while it is cold. Fishermen on a Keys and east Florida panel say big ones stay deep until the water warms.", "src": ["keys_hogfpr2024"]}
       ],
       "release": [
-        {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
+        {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]},
+        {"regions": ["KEYS", "SW"], "text": "About 84% lived from 50 ft or less and 70% from deeper, off Tampa Bay. The heat makes it worse.", "src": ["keys_hogrelease"]}
       ],
       "why": [
         {"text": "It roots in the sand near patch reefs for clams, snails and crabs.", "src": ["flmnh_hogfish"]}
@@ -1050,7 +1095,8 @@
         {"regions": ["PAN"], "text": "South of Destin, science sets caught them on 27 of 32 tries in 950 to 1,165 ft. That beat 17 of 33 in 590 to 950 ft. Past 1,345 ft, 47 sets caught none.", "src": ["deepc_grubbs"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Depth and clay on the bottom both mattered in a Gulf-wide NOAA test of where tilefish are caught. By word of mouth, they like firm mud.", "src": ["walter2010"]},
         {"months": [7, 8, 9], "regions": ["AL", "MS", "LA", "TX"], "text": "Go past 600 ft, and 800 is better: on 55% of longline sets in 600-800 ft and 79% in 800-1,230 ft, against 5% in 300-600 ft. The bottom was about 55°F.", "src": ["nmfs_bll"]},
-        {"regions": ["ECF"], "text": "About 15 miles off Fort Pierce. Start on a flat area in 500-700 ft, where the depth lines are far apart.", "src": ["ecse_wickstrom_tile"]}
+        {"regions": ["ECF"], "text": "About 15 miles off Fort Pierce. Start on a flat area in 500-700 ft, where the depth lines are far apart.", "src": ["ecse_wickstrom_tile"]},
+        {"regions": ["MIAMI"], "text": "Off Miami, a flat of soft mud at 500 to 600 ft. On the sounder, mud is a thin line, says Florida Sportsman.", "src": ["keys_fs_golden_cohen"]}
       ],
       "year": [
         {"months": [4, 5, 6], "text": "Peak spawning months.", "src": ["noaa_goldentile"]},
@@ -1063,7 +1109,8 @@
       ],
       "when": [
         {"regions": ["SE", "KEYS", "SW"], "text": "Middle of the day: a captain finds the best bite from 10 a.m. to 4 p.m.", "src": ["tip:mike_genoun_golden_tile_timing_bait"]},
-        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Just before the full moon: commercial longlines caught up to about 1.4 times as many.", "src": ["noaa_lunar_observer"]}
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Just before the full moon: commercial longlines caught up to about 1.4 times as many.", "src": ["noaa_lunar_observer"]},
+        {"regions": ["MIAMI"], "text": "Daylight only, and best from 10 a.m. to 3 p.m., says Florida Sportsman.", "src": ["keys_fs_golden_cohen"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1089,7 +1136,8 @@
       "look": [
         {"text": "Rough bottom with ledges, boulders or rubble.", "src": ["noaa_bluelinetile"]},
         {"regions": ["SE"], "text": "Mud in 400-600 ft. They stay within about 10 ft of the bottom.", "src": ["tip:mike_genoun_yt_sem_blueline_se_400_600"]},
-        {"regions": ["PAN"], "text": "In Gulf camera surveys from 2020 to 2024, blueline and goldface tilefish, counted together, showed up only in deep water, most at 395 to 525 ft.", "src": ["overly2026tile"]}
+        {"regions": ["PAN"], "text": "In Gulf camera surveys from 2020 to 2024, blueline and goldface tilefish, counted together, showed up only in deep water, most at 395 to 525 ft.", "src": ["overly2026tile"]},
+        {"regions": ["KEYS"], "text": "Holes in the rocky slopes of the deep mounds south of the Keys, 565-650 ft. Seen from a research sub.", "src": ["keys_reed2005"]}
       ],
       "year": [
         {"months": [5], "text": "Peak spawning.", "src": ["noaa_bluelinetile"]},
@@ -1613,7 +1661,8 @@
         {"months": [11, 12, 1, 2], "regions": ["KEYS"], "text": "Early or late in the day.", "src": ["tip:joel_brandenburg_wahoo_live_bonita_and_troll"]},
         {"regions": ["KEYS"], "text": "Be on the edge before 7 a.m. A captain finds the best of it is over by 9 or 10.", "src": ["tip:mike_genoun_yt_wahoo_on_edge_before_7"]},
         {"regions": ["SW", "BIGBEND", "PAN"], "text": "Day or night made little difference on Gulf longlines. Catches were best when the moon was more than three-quarters lit.", "src": ["orbesen2017"]},
-        {"months": [1, 2], "regions": ["TX"], "text": "The first two hours after sunrise, a Freeport captain says.", "src": ["gulf_tsf_smack"]}
+        {"months": [1, 2], "regions": ["TX"], "text": "The first two hours after sunrise, a Freeport captain says.", "src": ["gulf_tsf_smack"]},
+        {"months": [12, 1], "regions": ["KEYS"], "text": "The five days before and after the full moon, on the outside reef edge, a Key West captain says.", "src": ["keys_sfm_december"]}
       ],
       "bigger": [
         {"months": [3], "regions": ["NE"], "text": "The biggest tend to come around the March full moon.", "src": ["tip:tim_altman_wahoo_season"]},
@@ -1634,7 +1683,8 @@
         {"months": [11, 12, 1, 2, 3], "regions": ["SW"], "text": "In the cold months, 68°F and up: anglers had kings on 10% of Gulf trips there, 5% at 66-68°F and 1% at 64-66.", "src": ["oisst_mrip"]},
         {"text": "68°F is the line. It is the main trigger for their move north or south.", "src": ["gsmfc_kgm"]},
         {"text": "Off west-central Florida, moving fish stay in about 68-79°F.", "src": ["iccat_kgm"]},
-        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "70°F and up: anglers had kings on 9% of Gulf trips there, 2% at 66-70°F, and none on 635 trips below 66.", "src": ["oisst_mrip_pan"]}
+        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "70°F and up: anglers had kings on 9% of Gulf trips there, 2% at 66-70°F, and none on 635 trips below 66.", "src": ["oisst_mrip_pan"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Reef edges with water of 72-76°F, December to February, says a Sport Fishing Keys guide.", "src": ["keys_sfm_february"]}
       ],
       "look": [
         {"regions": ["BIGBEND"], "text": "Ledges and wrecks. A 3 ft change in depth is enough. To find fish, troll two big plugs at 6-7 mph, one shallow and one deep.", "src": ["swbb_crystal_river"]},
@@ -1648,7 +1698,9 @@
         {"months": [6, 7, 8], "regions": ["TX"], "text": "Try both sides of the rig. It can be up-current today and down-current tomorrow.", "src": ["gulf_tsf_kings"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Work the edges of the rigs: kings are very common around offshore oil and gas platforms in the northern Gulf.", "src": ["lsu_king"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Close to shore they come only as far in as the water is clear.", "src": ["lsu_king"]},
-        {"regions": ["AL", "MS", "LA", "TX"], "text": "Find the bait pods. Some Gulf fishermen told the Council in 2026 that kings are tougher to find, but easy to catch once you find the bait.", "src": ["council2026"]}
+        {"regions": ["AL", "MS", "LA", "TX"], "text": "Find the bait pods. Some Gulf fishermen told the Council in 2026 that kings are tougher to find, but easy to catch once you find the bait.", "src": ["council2026"]},
+        {"months": [1, 2], "regions": ["KEYS"], "text": "The ledge that falls from 60 to 120 ft: bait holds where the drop starts, a Key West captain says.", "src": ["keys_sfm_kw_kingfish"]},
+        {"months": [2], "regions": ["KEYS"], "text": "Key West: 45-52 ft on the Gulf side, or the inside reef edge in 75-120 ft.", "src": ["keys_sfm_year"]}
       ],
       "year": [
         {"months": [4, 5, 10], "regions": ["BIGBEND"], "text": "Off Crystal River, best from mid April to May and in October, 30-60 miles out, in 68-69°F water, a captain says.", "src": ["swbb_crystal_river"]},
@@ -1718,7 +1770,9 @@
         {"regions": ["ECF", "SE"], "text": "Most move with the seasons, but tagging suggests some kings stay off east Florida all year.", "src": ["schaefer1994"]},
         {"regions": ["SW"], "text": "Find the bait first: off west-central Florida, tournament boats caught clearly more kings where they saw baitfish.", "src": ["wall2006"]},
         {"months": [4, 5, 6, 7, 8], "regions": ["TX", "LA", "MS", "AL"], "text": "Kings from two winter homes meet here. Fish from Mexico come up the Texas coast in spring and early summer, others come from south Florida, and they mix from Texas to northwest Florida.", "src": ["johnson1994"]},
-        {"regions": ["AL", "MS", "LA", "TX"], "text": "Tagged Gulf kings, Florida fish included: half were caught again within about 70 miles and three of four within about 190. The farthest went 1,127.", "src": ["s16dw10"]}
+        {"regions": ["AL", "MS", "LA", "TX"], "text": "Tagged Gulf kings, Florida fish included: half were caught again within about 70 miles and three of four within about 190. The farthest went 1,127.", "src": ["s16dw10"]},
+        {"months": [1], "regions": ["KEYS"], "text": "Two groups winter together: ear-bone shape puts about 40-50% of females off Islamorada from the Atlantic in most years.", "src": ["keys_kingshape2010"]},
+        {"regions": ["SE", "KEYS", "SW"], "text": "Most Gulf fish tagged in the south Florida winter zone were caught there again (79%); 17% went up the Atlantic side.", "src": ["keys_kingtags2008"]}
       ]
     },
     "dolphinfish": {
@@ -1815,7 +1869,8 @@
         {"months": [12, 1, 2, 3, 4], "regions": ["SE"], "text": "Clean blue water in 80-180 ft with the current running north. Free-jumping sails are a good sign. Dark green water: leave.", "src": ["tip:mike_genoun_yt_sem_sail_80_180_blue"]},
         {"months": [8, 9], "regions": ["PAN"], "text": "About 40 to 60 miles off Destin, mixed with white marlin.", "src": ["pan_gdo_aug28"]},
         {"months": [9, 10], "regions": ["PAN"], "text": "Look closer in come fall. In September and October 7 of 10 tagged off the Panhandle were inside the 600 ft line, half in 340 ft or less. From May to August the typical one was over 820 ft. Tags through 2004.", "src": ["iccat_tags"]},
-        {"regions": ["PAN"], "text": "In a 1980 NOAA survey of big game boats from Panama City to Mobile, sailfish were raised mostly inside the 600 ft line.", "src": ["pristas1981"]}
+        {"regions": ["PAN"], "text": "In a 1980 NOAA survey of big game boats from Panama City to Mobile, sailfish were raised mostly inside the 600 ft line.", "src": ["pristas1981"]},
+        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "About 120 ft with a hard northeast current, or a color change, an Islamorada captain says.", "src": ["keys_sfm_year"]}
       ],
       "catch": [
         {"months": [4, 5], "regions": ["SW"], "text": "While you bottom fish, keep a flat line out and a rod ready to cast, most of all when bait or splashes show.", "src": ["gap2_hub_may"]},
@@ -1831,7 +1886,8 @@
       "when": [
         {"text": "They feed by day.", "src": ["jolley1977"]},
         {"regions": ["SE"], "text": "A captain likes cold-front days with a northwest wind.", "src": ["tip:mark_lamb_sail_cold_front"]},
-        {"months": [3, 4, 5], "regions": ["SE"], "text": "North-running current is what a captain wants for the spring run off Miami.", "src": ["sws_spring_sails"]}
+        {"months": [3, 4, 5], "regions": ["SE"], "text": "North-running current is what a captain wants for the spring run off Miami.", "src": ["sws_spring_sails"]},
+        {"months": [10, 11, 12, 1, 2], "regions": ["KEYS"], "text": "The first hard northeast winds: they stack ballyhoo on the patches, and 4 to 5 p.m. is often best, a captain says.", "src": ["keys_sws_shallow_sails"]}
       ],
       "bigger": [
         {"regions": ["SE", "ECF"], "text": "The biggest ones are females: past about 50 lb there were almost 8 females for every male.", "src": ["jolley1977"]},
@@ -2001,7 +2057,8 @@
         {"regions": ["SE"], "text": "By day off Miami: 1,600-2,000 ft, on bumps and holes just east of the steep drop. Start south and drift north.", "src": ["tip:mike_genoun_yt_sem_sword_1600_2000"]},
         {"months": [6, 7, 8], "regions": ["LA"], "text": "Ledge drops in 1,100-1,600 ft, with the bait about 200 ft off the bottom.", "src": ["gulf_ms_summer"]},
         {"regions": ["PAN"], "text": "Bottom of 1,000 to 2,500 ft. About 6 in 10 of the 188 swordfish tagged off the Panhandle with a good position were there. The typical one was over 1,700 ft.", "src": ["iccat_tags"]},
-        {"months": [8], "regions": ["ECF"], "text": "One Sebastian crew runs about 40 miles to the middle of the Gulf Stream and drops in 1,500 ft.", "src": ["ecse_montz_sword"]}
+        {"months": [8], "regions": ["ECF"], "text": "One Sebastian crew runs about 40 miles to the middle of the Gulf Stream and drops in 1,500 ft.", "src": ["ecse_montz_sword"]},
+        {"regions": ["KEYS"], "text": "Off Islamorada, 1,400-1,900 ft: hills, holes and walls that hold bait.", "src": ["keys_sfm_year"]}
       ],
       "catch": [
         {"text": "Day: one bait to the bottom in 1,600-1,800 ft, then up 50-100 ft. Watch the rod tip for a small tap.", "src": ["tip:panos_sword_day_depth", "tip:cody_real_guides_yt_watch_the_rod_tip_for_a_subtle_whack"]},
@@ -2125,7 +2182,8 @@
         {"months": [12, 1, 2], "regions": ["LA"], "text": "Around shrimp boats off Grand Isle, 10 to 20 lb fish. A bigger yellowfin shows up now and then.", "src": ["gulf_ls_grandisle"]},
         {"months": [4, 5], "regions": ["AL", "MS", "LA", "TX"], "text": "Start around 90 ft down, shallower at night. Nine blackfin tagged at the Midnight Lump off Louisiana averaged that depth and spent 90% of their time above 190 ft.", "src": ["fenton2014"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "At a deep Louisiana rig (720 ft of water), blackfin were common 65 to 200 ft down.", "src": ["stanley2000"]},
-        {"months": [1], "regions": ["ECF"], "text": "North of Sebastian Inlet: current edges in 120-180 ft.", "src": ["ecse_killer_2024_01"]}
+        {"months": [1], "regions": ["ECF"], "text": "North of Sebastian Inlet: current edges in 120-180 ft.", "src": ["ecse_killer_2024_01"]},
+        {"regions": ["KEYS"], "text": "Keep light-tackle baits above 250 ft on the humps. Below that it is amberjack.", "src": ["keys_sfm_blackfin_blowout"]}
       ],
       "year": [
         {"months": [1], "regions": ["SW"], "text": "Off Anna Maria on full-day trips: troll plugs over the wrecks.", "src": ["gap2_isl_2301b"]},
@@ -2142,7 +2200,8 @@
         {"months": [7, 8], "regions": ["PAN"], "text": "Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year.", "src": ["noaa_longline_log"]},
         {"months": [8, 9, 10], "regions": ["KEYS"], "text": "Best in Aug-Oct: anglers caught them on 20% of boat trips past 10 miles, against 9% the rest of the year.", "src": ["mrip"]},
         {"months": [8, 9, 10, 11], "regions": ["PAN"], "text": "Best now: anglers got them on 11 of 1,000 offshore trips, against 4 the rest of the year. October tops the list.", "src": ["pan_mrip"]},
-        {"months": [1, 2, 3, 12], "regions": ["LA"], "text": "Louisiana anglers have caught them best from December to March (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]}
+        {"months": [1, 2, 3, 12], "regions": ["LA"], "text": "Louisiana anglers have caught them best from December to March (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]},
+        {"months": [8, 9, 10, 11], "regions": ["KEYS"], "text": "Steady on the Islamorada and Marathon humps, a captain says. In winter they move in to the reef edge.", "src": ["keys_sfm_year"]}
       ],
       "catch": [
         {"months": [5], "regions": ["SW"], "text": "Drift live shiners or cigar minnows back with no weight.", "src": ["gap2_isl_1805"]},
@@ -2158,7 +2217,8 @@
       "when": [
         {"months": [12], "regions": ["KEYS"], "text": "Sunrise and sunset on the humps.", "src": ["tip:joel_brandenburg_december_blackfin_humps_floaters"]},
         {"regions": ["SE"], "text": "Low light on the edge. In bright midday sun a captain finds them deep, on tiny squid near the bottom.", "src": ["tip:mike_genoun_yt_jig_blackfin_midday_deep"]},
-        {"months": [5, 6], "regions": ["SE"], "text": "May and June for the biggest ones. Before dawn, anchor in about 130 ft and throw live pilchards.", "src": ["tip:mike_genoun_yt_sem_blackfin_may_june", "tip:mike_genoun_yt_sem_blackfin_predawn_chum"]}
+        {"months": [5, 6], "regions": ["SE"], "text": "May and June for the biggest ones. Before dawn, anchor in about 130 ft and throw live pilchards.", "src": ["tip:mike_genoun_yt_sem_blackfin_may_june", "tip:mike_genoun_yt_sem_blackfin_predawn_chum"]},
+        {"regions": ["KEYS"], "text": "Marathon Hump: first and last light, a captain says.", "src": ["keys_sfm_blackfin_blowout"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2307,7 +2367,8 @@
         {"months": [4, 5, 6, 7, 8, 9, 10], "regions": ["PAN"], "text": "April is the best month in the bays from Panama City to Apalachicola: survey nets caught Spanish mackerel in 56% of sets. It stayed at 40 to 50% from May to October.", "src": ["gulfspan"]},
         {"months": [5, 6, 8, 9, 10], "regions": ["AL"], "text": "Alabama anglers have caught them best in May and June and again from August to October (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
         {"months": [5, 6, 7, 8, 9], "regions": ["MS"], "text": "Mississippi anglers have caught them best from May to September (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
-        {"months": [5, 6, 7, 8, 10], "regions": ["LA"], "text": "Louisiana anglers have caught them best from May to August and again in October (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]}
+        {"months": [5, 6, 7, 8, 10], "regions": ["LA"], "text": "Louisiana anglers have caught them best from May to August and again in October (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]},
+        {"months": [11], "regions": ["KEYS"], "text": "The first ones were on Gulf side banks north of Marathon and Big Pine in early November 2013, said Keys Weekly.", "src": ["keys_kw_reds_edges"]}
       ],
       "catch": [
         {"months": [7], "regions": ["SW"], "text": "Anchor over a ledge in 40-75 ft and drift live shiners on top.", "src": ["gap2_isl_1807"]},
@@ -2317,7 +2378,10 @@
         {"months": [3, 4], "regions": ["PAN"], "text": "Cast small spoons with a 1/4 to 1/2 oz weight ahead of them.", "src": ["tip:kevin_lanier_spanish_coho_spoon"]},
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]},
         {"months": [9, 10], "regions": ["PAN"], "text": "Toss live bait where grass meets sand and give it 10-15 minutes. One guide uses 3 ft of 40 lb fluorocarbon, not wire.", "src": ["pan_gdo_sep4"]},
-        {"months": [1], "regions": ["ECF"], "text": "From the end of a jetty: a shiny jig, wound back fast. The writer says only mackerel.", "src": ["ecse_killer_2024_01"]}
+        {"months": [1], "regions": ["ECF"], "text": "From the end of a jetty: a shiny jig, wound back fast. The writer says only mackerel.", "src": ["ecse_killer_2024_01"]},
+        {"regions": ["KEYS"], "text": "Use single-strand wire. If they get picky, 30 lb fluorocarbon gets more bites but more cut-offs, says Keys Weekly.", "src": ["keys_kw_reds_edges"]},
+        {"months": [4], "regions": ["NE"], "text": "At the Mayport jetties, troll a small Clark spoon behind a No. 1 planer. Keep it closer than 100 ft back.", "src": ["tip:sipler_spanish_planer_spoon"]},
+        {"months": [5], "regions": ["NE"], "text": "Schools just outside the inlets take Clark spoons, cast or trolled.", "src": ["tip:bump_spanish_clark_spoon"]}
       ],
       "when": [
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "About 11 a.m. to 3 p.m. in winter.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
@@ -2353,15 +2417,19 @@
         {"text": "Mainly herrings and silversides, plus squid and shrimp.", "src": ["flmnh_cero"]}
       ],
       "look": [
-        {"text": "Coral reefs, wrecks and ledges in 3-66 ft, from midwater to the top.", "src": ["flmnh_cero"]}
+        {"text": "Coral reefs, wrecks and ledges in 3-66 ft, from midwater to the top.", "src": ["flmnh_cero"]},
+        {"months": [11, 12, 1, 2, 3, 4], "regions": ["KEYS"], "text": "Coral reef with schools of ballyhoo, along the ocean side reef line off Key West, says Florida Sportsman.", "src": ["keys_fs_cero_dark"]},
+        {"months": [1], "regions": ["KEYS"], "text": "All over the reef, from about 15 ft out to the deep edge, says a January Keys Weekly report.", "src": ["keys_kw_jan_2013"]}
       ],
       "year": [
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "A captain finds them on Gulf-side hard bottom in 10-12 ft.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]},
         {"months": [1, 12], "regions": ["KEYS"], "text": "Best in Dec-Jan: anglers caught them on 12% of boat trips past 10 miles, against 6% the rest of the year.", "src": ["mrip"]},
-        {"months": [11], "regions": ["SE"], "text": "Best in Nov: anglers caught them on 3% of boat trips inside 3 miles, against 1% the rest of the year.", "src": ["mrip"]}
+        {"months": [11], "regions": ["SE"], "text": "Best in Nov: anglers caught them on 3% of boat trips inside 3 miles, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [11, 12, 1, 2, 3, 4], "regions": ["KEYS"], "text": "They usually show off Key West in November and stay through April, says Florida Sportsman.", "src": ["keys_fs_cero_dark"]}
       ],
       "catch": [
-        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
+        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]},
+        {"regions": ["KEYS"], "text": "Light rod, 8 lb line and a little light wire. Live pilchard, shrimp, spoon or surface plug, says Keys Weekly.", "src": ["keys_kw_jan_2013"]}
       ],
       "when": [
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "About 11 a.m. to 3 p.m. in winter.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
@@ -2391,7 +2459,8 @@
         {"months": [12, 1, 2], "regions": ["AL", "MS", "LA", "TX"], "text": "In winter try deeper than 100 ft. Most of 21 cobia caught again in the northern Gulf in winter came from there.", "src": ["lsu_cobia"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Anglers from southeast Louisiana to northwest Florida caught study cobia by beaches and islands, in ship channels, over shallow wrecks, and at oil rigs within 25 miles of shore.", "src": ["lotz1996"]},
         {"regions": ["TX"], "text": "Texas dock surveys (1983 to 2010): 75% of the 798 Gulf trips that landed a cobia were fishing past 10 miles.", "src": ["cummings2012c"]},
-        {"months": [3], "regions": ["SE"], "text": "Off Lake Worth Inlet, divers drifting 100-120 ft saw a bull shark 65 ft down with 30 cobia behind it.", "src": ["ecse_fs_cobia_bulls_2014"]}
+        {"months": [3], "regions": ["SE"], "text": "Off Lake Worth Inlet, divers drifting 100-120 ft saw a bull shark 65 ft down with 30 cobia behind it.", "src": ["ecse_fs_cobia_bulls_2014"]},
+        {"months": [1, 2, 3], "regions": ["KEYS"], "text": "Gulf wrecks in 25-120 ft. The harder the current, the closer they hold to the bottom.", "src": ["keys_sws_cobia"]}
       ],
       "year": [
         {"months": [5, 6], "regions": ["BIGBEND"], "text": "The peak. Look on channel markers, wrecks and big rock piles.", "src": ["gap2_warr_best"]},
@@ -2421,7 +2490,8 @@
         {"months": [6, 7, 8], "regions": ["LA"], "text": "At a Louisiana rig in 72 ft of water, cobia and tarpon showed up in summer and were seen from top to bottom.", "src": ["stanley2000"]},
         {"months": [4], "regions": ["AL"], "text": "The spring run past the Alabama beaches is a trickle of what it was, the state says. Have a second plan if you go for cobia in April.", "src": ["aldnr_cobia"]},
         {"months": [5, 6, 7, 8, 10], "regions": ["LA"], "text": "Louisiana anglers have caught them best from May to August and again in October (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]},
-        {"months": [7, 8], "regions": ["LA"], "text": "Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft.", "src": ["stanley2000"]}
+        {"months": [7, 8], "regions": ["LA"], "text": "Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft.", "src": ["stanley2000"]},
+        {"months": [2], "regions": ["KEYS"], "text": "The top month: of 275 cobia anglers tagged around the Keys, more were tagged in February than in any other month.", "src": ["keys_cobiatags2012"]}
       ],
       "catch": [
         {"regions": ["BIGBEND"], "text": "At a marker, put one bait under a cork and another on the bottom. Crabs and live pinfish are good, eels are best.", "src": ["gap2_tt_cobia"]},
@@ -2464,7 +2534,8 @@
         {"months": [6, 7, 8], "regions": ["PAN"], "text": "By summer most have moved west. Of 21 cobia tagged off the Panhandle and caught again in June to August, at least 10 were off Louisiana and only one was still here. (2007-2009)", "src": ["hendon2010"]},
         {"months": [4, 5], "regions": ["PAN"], "text": "Some come back each spring. At least four cobia tagged off the Panhandle in April or May were caught there again in April or May of a later year, one of them at East Pass. (2005-2009)", "src": ["hendon2010"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Cobia tagged off the Florida Panhandle spread west: of 365 caught again, 21% were from Alabama to east Louisiana, 19% off west Louisiana and 5% off Texas. 31% were still off the Panhandle.", "src": ["perkinson2018_sid05"]},
-        {"regions": ["AL", "MS", "LA"], "text": "About half of tagged cobia (51%) were caught again within 100 miles and 65% within 200. Those were 106 fish from 2007 to 2009, most tagged off northwest Florida.", "src": ["hendon2010"]}
+        {"regions": ["AL", "MS", "LA"], "text": "About half of tagged cobia (51%) were caught again within 100 miles and 65% within 200. Those were 106 fish from 2007 to 2009, most tagged off northwest Florida.", "src": ["hendon2010"]},
+        {"regions": ["KEYS"], "text": "Of 35 fish tagged in the Keys and caught again, about 7 in 10 were still there and 3 in 10 were in the Gulf.", "src": ["keys_cobiatags2012"]}
       ]
     },
     "bluefish": {
@@ -2484,7 +2555,8 @@
         {"months": [12, 1, 2], "regions": ["LA"], "text": "Winter is bluefish time at a shallow Louisiana rig: in 72 ft of water they were thick at mid-depth in winter and gone the rest of the year. One rig, 1995 to 1997.", "src": ["stanley2000"]},
         {"months": [5, 6, 7, 8, 9], "regions": ["AL"], "text": "Alabama anglers have caught them best from May to September (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
         {"months": [6, 7, 8, 9], "regions": ["MS"], "text": "Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
-        {"months": [3, 4], "regions": ["ECF", "SE"], "text": "Females ready to spawn were found off Florida in these months.", "src": ["ecs_robillard2007"]}
+        {"months": [3, 4], "regions": ["ECF", "SE"], "text": "Females ready to spawn were found off Florida in these months.", "src": ["ecs_robillard2007"]},
+        {"months": [11, 12, 1, 2, 3], "regions": ["KEYS"], "text": "Never many. On 2% of trips inside 10 miles from Nov to Mar, and hardly any the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2507,6 +2579,9 @@
         {"months": [10], "regions": ["SW"], "text": "Look for them breaking on top over the deep grass flats. Add 6 in of 60 lb leader against their teeth.", "src": ["gap2_patch"]},
         {"months": [1], "regions": ["ECF"], "text": "From the end of a jetty: a shiny jig, wound back fast.", "src": ["ecse_killer_2024_01"]},
         {"months": [11, 12, 1, 2, 3], "regions": ["SE"], "text": "From Martin County beaches: a large spoon, a topwater plug or a fast jig.", "src": ["ecse_killer_martin_surf"]}
+      ],
+      "temp": [
+        {"months": [12, 1, 2], "regions": ["NE"], "text": "December to February: anglers had them on 9% of bay and river trips with the ocean at 64-68°F, and 3% below 60.", "src": ["oisst_mrip"]}
       ]
     },
     "crevalle_jack": {
@@ -2630,7 +2705,8 @@
       "look": [
         {"text": "Reefs, seagrass and mangroves near shore, and near the surface in open water. At times as deep as 325 ft.", "src": ["flmnh_barracuda"]},
         {"regions": ["PAN"], "text": "Artificial reefs. Robot cameras off the Panhandle saw barracuda only there, never on natural bottom, in about 60 to 235 ft. (2009-2010)", "src": ["patterson2010nwfl"]},
-        {"regions": ["AL", "MS", "LA", "TX"], "text": "At one Louisiana rig in 720 ft, barracuda stayed mostly in the top 130 ft.", "src": ["stanley2000"]}
+        {"regions": ["AL", "MS", "LA", "TX"], "text": "At one Louisiana rig in 720 ft, barracuda stayed mostly in the top 130 ft.", "src": ["stanley2000"]},
+        {"regions": ["KEYS"], "text": "Grass beds too: baited cameras over Keys seagrass saw one at 60% of 102 spots.", "src": ["keys_pabon_seagrass"]}
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9, 10], "regions": ["SW"], "text": "Best in May-Oct: anglers caught them on 3% of boat trips in the open Gulf, against under 1% the rest of the year.", "src": ["mrip"]},
@@ -2640,11 +2716,14 @@
         {"months": [9, 10], "regions": ["SE"], "text": "Best in Sep-Oct: anglers caught them on 11% of boat trips inside 3 miles, against 6% the rest of the year.", "src": ["mrip"]},
         {"months": [8], "regions": ["SW"], "text": "Best in Aug: anglers caught them on 9% of boat trips past 10 miles, against 4% the rest of the year.", "src": ["mrip"]},
         {"months": [8, 9, 10, 11, 12], "regions": ["PAN"], "text": "Best now: anglers got them on 1% of offshore trips, against 0.2% the rest of the year.", "src": ["pan_mrip"]},
-        {"months": [8, 9, 10], "regions": ["AL"], "text": "Alabama anglers have caught them best from August to October (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]}
+        {"months": [8, 9, 10], "regions": ["AL"], "text": "Alabama anglers have caught them best from August to October (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "On the flats all year, but winter is best, says Anglers Journal.", "src": ["keys_aj_cuda_rea"]}
       ],
       "catch": [
         {"months": [8], "regions": ["SW"], "text": "Drift live baits over reefs and wrecks 30-35 miles offshore.", "src": ["gap2_russell_aug"]},
-        {"months": [7], "regions": ["ECF"], "text": "Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July.", "src": ["tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j"]}
+        {"months": [7], "regions": ["ECF"], "text": "Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July.", "src": ["tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j"]},
+        {"regions": ["KEYS"], "text": "Quiet flat: leave the loud popper in the box. Crank a plug or tube lure fast across the top.", "src": ["keys_aj_cuda_rea"]},
+        {"regions": ["KEYS"], "text": "Rip a tube lure fast past them on 12-20 lb braid, says Anglers Journal.", "src": ["keys_aj_cuda_rea"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2658,7 +2737,13 @@
         {"regions": ["TX"], "text": "Common at Texas rigs and reefs: cameras saw them at more than 8 in 10 of the 15 sites checked, in 110-275 ft.", "src": ["ajemian2015"]}
       ],
       "temp": [
-        {"regions": ["SW"], "text": "70°F and up, best in the mid 80s. Anglers had none on about 3,500 Gulf trips below 68°F.", "src": ["oisst_mrip"]}
+        {"regions": ["SW"], "text": "70°F and up, best in the mid 80s. Anglers had none on about 3,500 Gulf trips below 68°F.", "src": ["oisst_mrip"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "When the air is cold they won't come as shallow. Surface lures did better as the day warmed, says Sport Fishing.", "src": ["keys_sfm_cudas"]}
+      ],
+      "when": [
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "A hard front shuts the flats down. Go back after two warm days, a Key West guide says.", "src": ["keys_aj_cuda_rea"]},
+        {"regions": ["SE", "KEYS"], "text": "High in the water by day (14-23 ft on average), a bit deeper at night (21-51 ft). Tags on two fish off Miami.", "src": ["keys_barracuda2015"]},
+        {"regions": ["KEYS"], "text": "A backcountry moat at Man o' War held plenty on the incoming tide, says Salt Water Sportsman.", "src": ["keys_sws_keys_inout"]}
       ]
     },
     "little_tunny": {
@@ -2747,7 +2832,9 @@
       ],
       "catch": [
         {"months": [5], "regions": ["SW"], "text": "Fresh cut bait at beaches, passes, flats and the deeper channels.", "src": ["gap2_hub_may"]},
-        {"regions": ["KEYS"], "text": "On the flats, hang a chum bait off the bow and drift with the wind against the tide. A captain likes 15-20 mph of wind for it.", "src": ["fifr_shark"]}
+        {"regions": ["KEYS"], "text": "On the flats, hang a chum bait off the bow and drift with the wind against the tide. A captain likes 15-20 mph of wind for it.", "src": ["fifr_shark"]},
+        {"regions": ["KEYS"], "text": "They cruise the flats and edges. Hang a cut-open barracuda off the boat and wait for the smell to work, says Keys Weekly.", "src": ["keys_kw_reds_edges"]},
+        {"regions": ["KEYS"], "text": "Fly: orange or red with flash, on about 50 lb wire. Land it beside the eye; they see poorly, says Keys Weekly.", "src": ["keys_kw_fly_shark"]}
       ]
     },
     "spinner_shark": {
@@ -2891,7 +2978,8 @@
         {"text": "Northern Gulf surveys caught them inside 98 ft and none deeper.", "src": ["drymon2010"]},
         {"text": "The same sharks come back to Jupiter each year.", "src": ["guttridge2017"], "regions": ["SE"]},
         {"months": [5, 6, 7, 8, 9], "regions": ["PAN"], "text": "Look shallow: on survey longlines from Alabama to Texas, most great hammerheads came from water under about 50 ft.", "src": ["hoffmayer2021"]},
-        {"months": [7, 8, 9], "regions": ["AL", "MS", "LA", "TX"], "text": "Mostly shallow, but not only: late summer longlines caught them on 4% of sets in 60-100 ft and 2% in 100-180 ft.", "src": ["nmfs_bll"]}
+        {"months": [7, 8, 9], "regions": ["AL", "MS", "LA", "TX"], "text": "Mostly shallow, but not only: late summer longlines caught them on 4% of sets in 60-100 ft and 2% in 100-180 ft.", "src": ["nmfs_bll"]},
+        {"regions": ["KEYS", "SE"], "text": "Young ones live in north Biscayne Bay in all four seasons, a Miami survey found. Handle fast and let go.", "src": ["keys_hhnursery"]}
       ],
       "release": [
         {"text": "Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it.", "src": ["fwc_handling"]}
@@ -2909,6 +2997,9 @@
       ],
       "catch": [
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Texas surf shark anglers use big pieces of stingray or jack crevalle for all large sharks, cast from the beach or taken out by kayak.", "src": ["sedar77_sid04"]}
+      ],
+      "when": [
+        {"months": [4, 5], "regions": ["KEYS"], "text": "The outgoing current at Bahia Honda. Tagged ones packed into a smaller area then, and hooked tarpon were most at risk.", "src": ["keys_casselberry2024"]}
       ]
     },
     "lemon_shark": {
@@ -3024,13 +3115,20 @@
     },
     "common_snook": {
       "temp": [
-        {"text": "Cold is the danger. In January 2010 about 479 died at one Charlotte Harbor site that stayed below 50°F most of the day.", "src": ["blewett2014"]}
+        {"text": "Cold is the danger. In January 2010 about 479 died at one Charlotte Harbor site that stayed below 50°F most of the day.", "src": ["blewett2014"]},
+        {"regions": ["KEYS"], "text": "They like about 79-84°F. In the Everglades study, below 50°F can kill; three such days in January 2010 cut numbers sharply.", "src": ["keys_massie2025_snook"]}
       ],
       "look": [
         {"regions": ["ECF"], "text": "Creek mouths and culverts with water running out. Around spoil islands, the deeper water and sandy holes.", "src": ["tip:eric_davis_irl_atl_outgoing_creek_mouths", "atl_gf_snook", "atl_sf_sebastian"]},
         {"text": "Passes and mangrove edges at high tide. In cool months, canals, creeks and deep warm water.", "src": ["fwc_tampa_guide"]},
         {"text": "A captain fishes creek mouths at first light and on the outgoing tide.", "src": ["tip:william_toney_snook_creek_mouths"]},
-        {"months": [5, 6, 7, 8, 9], "regions": ["SE"], "text": "Along the beach they cruise the trough a few feet from the sand. Walk and look before you cast.", "src": ["tip:mike_genoun_yt_snook_beach_trough"]}
+        {"months": [5, 6, 7, 8, 9], "regions": ["SE"], "text": "Along the beach they cruise the trough a few feet from the sand. Walk and look before you cast.", "src": ["tip:mike_genoun_yt_snook_beach_trough"]},
+        {"regions": ["KEYS"], "text": "Everglades: mangrove shorelines on high water, channels and run-outs on low, a Flamingo angler says.", "src": ["keys_gf_everglades_snook"]},
+        {"months": [3], "regions": ["KEYS"], "text": "On the move from the backcountry to the outside shorelines. Try both, and the moats around Florida Bay islands.", "src": ["keys_gf_everglades_snook"]},
+        {"regions": ["KEYS", "SW"], "text": "The Everglades City side: guided trips there caught 1.09 an hour, against 0.35 in Florida Bay (park survey, 2004).", "src": ["keys_enp2004"]},
+        {"regions": ["MIAMI"], "text": "Potholes in the turtle grass, where they wait to ambush food, says a Sport Fishing article on Biscayne Bay.", "src": ["keys_sfm_biscayne"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Winter: Everglades creeks and bays, tight to thick mangrove shorelines, says Keys Weekly.", "src": ["keys_kw_reds_edges"]},
+        {"months": [8, 9], "regions": ["NE"], "text": "Palm Coast canals: under docks, along sea walls and by spillways. At night, docks with the light close to the water.", "src": ["tip:ottlein_snook_palm_coast_docks"]}
       ],
       "year": [
         {"months": [9, 10, 11], "regions": ["SW"], "text": "A captain says big ones work the mullet run.", "src": ["tip:garrett_drogue_fall_mullet_run_snook_reds"]},
@@ -3039,7 +3137,9 @@
         {"months": [8], "regions": ["SE"], "text": "One Stuart Inlet trip caught 35-40 on live sardines in strong tides.", "src": ["tip:td_boodreaux_stuart_inlet_sardines"]},
         {"months": [9, 10], "regions": ["BIGBEND"], "text": "A captain finds them at creek mouths south of Homosassa.", "src": ["tip:william_toney_snook_creek_mouths"]},
         {"months": [6, 7, 8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
-        {"months": [4, 5, 6, 7, 8, 11, 12, 1], "regions": ["TX"], "text": "In the Brownsville ship channel they head for the pass from April, most by August, and go back to the deep port from November, most in January.", "src": ["getz2025_snook"]}
+        {"months": [4, 5, 6, 7, 8, 11, 12, 1], "regions": ["TX"], "text": "In the Brownsville ship channel they head for the pass from April, most by August, and go back to the deep port from November, most in January.", "src": ["getz2025_snook"]},
+        {"months": [3, 4, 5], "regions": ["KEYS"], "text": "Best in the rivers at the end of the dry season: Shark River surveys found about 6 times more at the lowest water.", "src": ["keys_rehage2022_snook"]},
+        {"months": [4, 5, 6, 7, 8, 9], "regions": ["KEYS"], "text": "To the coast: snook typically spend about 40 to 70 days there between April and September, then go back inland.", "src": ["keys_rezek2020_snook"]}
       ],
       "catch": [
         {"months": [5], "regions": ["ECF"], "text": "Live mojarra or croaker. That is what they eat most in May, a lagoon captain says.", "src": ["tip:eric_davis_irl_atl_may_mojarra_croaker", "atl_gf_snook", "atl_sf_sebastian"]},
@@ -3051,7 +3151,10 @@
         {"regions": ["SE"], "text": "Inlets in summer: live bait on the bottom while the water moves, on a sliding 2-4 oz sinker and a 5/0 circle hook.", "src": ["tip:mike_genoun_yt_snook_inlets_moving_water", "fsftv_snook"]},
         {"regions": ["SE"], "text": "Bridges at night: cast a 1-2 oz bucktail up-current and reel just faster than the water. White in clear water, chartreuse or red in dark.", "src": ["tip:mike_genoun_yt_snook_flarehawk_with_current"]},
         {"months": [9, 10], "regions": ["ECF"], "text": "Under the mullet schools: a bucktail jig with a finger mullet on it, on the bottom. Set up south of the birds; the schools move south.", "src": ["obs_ross_mullet"]},
-        {"regions": ["SE"], "text": "Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line.", "src": ["tip:mike_genoun_yt_sem_bridge_live_mullet"]}
+        {"regions": ["SE"], "text": "Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line.", "src": ["tip:mike_genoun_yt_sem_bridge_live_mullet"]},
+        {"regions": ["KEYS"], "text": "Surface plugs only in 2-3 ft, up to about 5. Deeper than that they may not come up.", "src": ["keys_gf_everglades_snook"]},
+        {"regions": ["KEYS"], "text": "Creeks north of Cape Sable: cast a shrimp right up under the fallen trees, a guide says.", "src": ["keys_sfm_cape_sable"]},
+        {"months": [8, 9], "regions": ["NE"], "text": "Around Flagler: topwater at daybreak, deeper plugs from about 9 a.m., or a large live shrimp in daylight.", "src": ["tip:ottlein_snook_topwater_then_deep", "tip:ottlein_snook_live_shrimp_leader"]}
       ],
       "when": [
         {"months": [6, 7, 8, 9], "regions": ["MIAMI"], "text": "Miami: at night by dock lights and bridge shadow lines, best on the outgoing tide.", "src": ["tip:alan_sherman_atl_snook_tarpon_docklights", "atl_fs_s2026"]},
@@ -3060,7 +3163,9 @@
         {"regions": ["SE"], "text": "Bridges: about 2 to 5 a.m., when boats are few. Spillways: only while the gates are open, a captain says.", "src": ["fsftv_snook"]},
         {"months": [9, 10], "regions": ["ECF"], "text": "The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks.", "src": ["tip:jim_ross_yt_mullet_run_after_first_front"]},
         {"regions": ["ECF", "SE"], "text": "They pack six inlets from Port Canaveral to Palm Beach once the water tops 73°F. July and August are the peak.", "src": ["young2014"]},
-        {"regions": ["SW"], "text": "At a Tampa Bay spawning inlet, more tagged fish showed up in June and July and around the new and full moons.", "src": ["lowerrebarbieri2014"]}
+        {"regions": ["SW"], "text": "At a Tampa Bay spawning inlet, more tagged fish showed up in June and July and around the new and full moons.", "src": ["lowerrebarbieri2014"]},
+        {"regions": ["KEYS"], "text": "Low tide packs them into channels and run-outs, so they are easier to find.", "src": ["keys_gf_everglades_snook"]},
+        {"months": [3, 4, 5], "regions": ["KEYS"], "text": "Snake Bight: a strong falling tide cuts choppy lanes over potholes that hold fish, says Bass Pro.", "src": ["keys_bps_snake_bight"]}
       ],
       "bigger": [
         {"months": [6], "regions": ["SW"], "text": "Nearshore reefs held fish of 30-40 in in June.", "src": ["tip:greg_stamper_reef_snook_sabiki_threadfin"]}
@@ -3080,7 +3185,11 @@
         {"regions": ["SE"], "text": "On southeast Florida dives, snook were on artificial reefs 79% of the time but on natural reefs only 18%.", "src": ["ault2021"]},
         {"regions": ["PAN"], "text": "Snook now live all year in coastal Alabama and came through the January 2025 freeze. Up to 147 were reported there from 2012 to 2025, the most in 2024.", "src": ["hendrickson2026"]},
         {"regions": ["AL"], "text": "Alabama has snook now, all year. Of 100 dated reports, 35 were in spring, 32 in fall, 29 in winter and 4 in summer.", "src": ["hendrickson2026"]},
-        {"months": [1], "regions": ["AL"], "text": "Some snook in Alabama lived through the January 2025 freeze.", "src": ["hendrickson2026"]}
+        {"months": [1], "regions": ["AL"], "text": "Some snook in Alabama lived through the January 2025 freeze.", "src": ["hendrickson2026"]},
+        {"months": [1, 2, 3, 4, 5], "regions": ["KEYS"], "text": "Food. As the marsh drains, sunfish pour into upper Shark River creeks: 80% of the prey weight in snook stomachs then.", "src": ["keys_rezek2023_prey"]}
+      ],
+      "follows": [
+        {"months": [3, 4, 5], "regions": ["KEYS"], "text": "Low water pulls them upriver: up to 70% of tagged Everglades snook were upstream then, under 30% at high water.", "src": ["keys_rehage2022_snook"]}
       ]
     },
     "red_drum": {
@@ -3107,7 +3216,13 @@
         {"regions": ["AL", "MS", "LA", "TX"], "text": "In Alabama bays, in water of 10 ft or less, reds were caught more in the shallower part and around underwater grass, salty or not.", "src": ["livernois2020"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "Spawning reds are not only at the passes. Off central Texas, listening gear heard them calling all along the nearshore Gulf, mostly spread out in ones and twos.", "src": ["holt2008"]},
         {"months": [7, 8, 9], "regions": ["TX", "LA"], "text": "Late summer in the open Gulf: big reds were on 14% of longline sets in about 30-60 ft and 3% in 60-100 ft. Texas did best, 19%.", "src": ["nmfs_bll"]},
-        {"months": [6, 7, 8], "regions": ["LA"], "text": "West of the Mississippi River, summer low oxygen may push menhaden schools tight to the beach. Worth a look there for the fish that eat them.", "src": ["menhaden_fmp2015"]}
+        {"months": [6, 7, 8], "regions": ["LA"], "text": "West of the Mississippi River, summer low oxygen may push menhaden schools tight to the beach. Worth a look there for the fish that eat them.", "src": ["menhaden_fmp2015"]},
+        {"regions": ["KEYS"], "text": "Bare holes in Florida Bay's grass, and shorelines, a guide says.", "src": ["keys_sws_florida_bay_klein"]},
+        {"months": [10, 11, 12, 1, 2, 3, 4, 5], "regions": ["KEYS"], "text": "From October to May the big ones are in the creeks north of Cape Sable, an Islamorada guide says.", "src": ["keys_sfm_cape_sable"]},
+        {"months": [1], "regions": ["KEYS"], "text": "Creeks near Northwest Cape, 2-10 ft. After a hard north wind, the channels that drain the flats, an Islamorada guide says.", "src": ["keys_sfm_year"]},
+        {"regions": ["MIAMI"], "text": "A few big ones cruise the mangroves in the southwest corners of Biscayne Bay, says Sport Fishing.", "src": ["keys_sfm_biscayne"]},
+        {"months": [11, 12, 1, 2], "regions": ["KEYS"], "text": "In cooler water, the edges of flats and channels, not the top of the shallow grass, says Keys Weekly.", "src": ["keys_kw_reds_edges"]},
+        {"months": [3, 4, 5], "regions": ["KEYS"], "text": "Snake Bight, near Flamingo: pole the thin water in spring for cruising and tailing fish, says Bass Pro.", "src": ["keys_bps_snake_bight"]}
       ],
       "year": [
         {"months": [9], "regions": ["BIGBEND"], "text": "Big schools. A Crystal River captain has seen 150 to 200 together, and throws a weedless gold spoon.", "src": ["swbb_crystal_river"]},
@@ -3131,7 +3246,9 @@
         {"months": [4, 5, 6, 9, 10, 11], "regions": ["TX"], "text": "Month hardly matters in Texas bays: reds were in 90 to 96% of overnight survey nets in every spring and fall month (1976-2008).", "src": ["tpwd_gillnet"]},
         {"months": [1, 3, 4, 8, 9, 10, 11, 12], "regions": ["AL"], "text": "Alabama anglers have caught them best in March and April and again from August to January (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
         {"months": [2, 4, 8, 9, 10, 11, 12], "regions": ["MS"], "text": "Mississippi anglers have caught them best in February, in April, and from August to December (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
-        {"months": [1, 3, 7, 8, 9, 10, 11, 12], "regions": ["LA"], "text": "Louisiana anglers have caught them best in March and again from July to January (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]}
+        {"months": [1, 3, 7, 8, 9, 10, 11, 12], "regions": ["LA"], "text": "Louisiana anglers have caught them best in March and again from July to January (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]},
+        {"months": [9, 10, 11, 12, 1, 2], "regions": ["KEYS"], "text": "Spawning in the Gulf near Florida Bay, from mid-September to mid-February with the peak in October (NOAA study).", "src": ["keys_powell2002_red"]},
+        {"months": [8, 9], "regions": ["KEYS"], "text": "Best in Aug and Sep: anglers caught them on 17% of trips inside 10 miles, against 5% the rest of the year. Most came from one dock.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [12, 1, 2], "regions": ["ECF"], "text": "Mosquito Lagoon: when the sun is high, look in 6-12 in of water. After cold nights, fish the edges of deeper water. A 3 in soft shrimp on a 1/16-1/8 oz jighead.", "src": ["tip:michael_bales_atl_lagoon_winter_sun", "tip:michael_bales_atl_lagoon_shrimp_jighead", "atl_sws_bales"]},
@@ -3148,7 +3265,9 @@
         {"months": [9, 10], "regions": ["PAN"], "text": "Bull reds: anchor up-current of a bridge on the outgoing tide, with a live croaker on 40-60 lb leader and about 6 oz.", "src": ["pan_gdo_sep18"]},
         {"months": [5, 6, 7, 8, 9, 10], "regions": ["PAN"], "text": "Thick grass: weedless paddle tail. Thinner grass: gold spoon. Mud: jig head. Spooky fish on a flat: topwater.", "src": ["pan_gdo_may15"]},
         {"regions": ["AL", "MS", "LA", "TX"], "text": "For bull reds try live croaker. On longlines at the Mobile Bay and Mississippi Sound inlets it caught almost twice as many as dead mackerel.", "src": ["hightower_sedar49rd02"]},
-        {"months": [12, 1, 2], "regions": ["ECF"], "text": "Cold front and low water: find the school and let a soft plastic shrimp or crab lie still. It won at Titusville in February 2020.", "src": ["ecse_ifa_titusville_2020"]}
+        {"months": [12, 1, 2], "regions": ["ECF"], "text": "Cold front and low water: find the school and let a soft plastic shrimp or crab lie still. It won at Titusville in February 2020.", "src": ["ecse_ifa_titusville_2020"]},
+        {"regions": ["KEYS"], "text": "A small jig tipped with shrimp, dropped in the holes in the grass.", "src": ["keys_sws_florida_bay_klein"]},
+        {"months": [1], "regions": ["KEYS"], "text": "Pitch a live shrimp or pilchard to the shoreline on 20 lb braid and 30 lb leader, an Islamorada guide says.", "src": ["keys_sfm_year"]}
       ],
       "when": [
         {"months": [8], "regions": ["NE"], "text": "The incoming tide.", "src": ["tip:cockerham_summer_reds_incoming"]},
@@ -3156,7 +3275,8 @@
         {"regions": ["NE"], "text": "At that St. Marys channel site the spawning noise mostly peaked from 4 to 7 p.m.", "src": ["lowerrebarbieri2008"]},
         {"months": [8, 9, 10, 11], "regions": ["PAN"], "text": "Bridges and passes on an outgoing tide, three captains and guides say.", "src": ["pan_vpcb_aug26", "pan_gdo_oct23", "pan_gdo_oct30"]},
         {"months": [1], "regions": ["PAN"], "text": "Bull reds under the Three Mile Bridge lights on a falling tide.", "src": ["pan_gdo_jan9"]},
-        {"months": [9, 10, 11], "regions": ["ECF"], "text": "Try the inlets. Catches of tagged reds there peaked in these months.", "src": ["ecs_tremain2004"]}
+        {"months": [9, 10, 11], "regions": ["ECF"], "text": "Try the inlets. Catches of tagged reds there peaked in these months.", "src": ["ecs_tremain2004"]},
+        {"regions": ["KEYS"], "text": "Flamingo: the falling tide at the run-outs, then the first of the rise on the edge of the flat, an Islamorada guide says.", "src": ["keys_kw_bellinger_backcountry"]}
       ],
       "bigger": [
         {"months": [9, 10, 11, 12], "regions": ["NE"], "text": "Blue crab on the bottom along river drop-offs, with 6-20 oz of lead to hold.", "src": ["tip:starling_bull_reds_river"]},
@@ -3197,7 +3317,8 @@
         {"regions": ["NE"], "text": "In a South Carolina river, trout called to spawn in 72-86°F water, mostly in deep holes with fallen trees.", "src": ["montie2015"]},
         {"regions": ["TX"], "text": "On a rebuilt oyster reef in Matagorda Bay, about 7 ft deep, tagged trout showed up most in 59 to 77°F water, on the inner side and by the channel.", "src": ["tinhan2018"]},
         {"months": [2], "regions": ["TX"], "text": "Hard freezes kill trout. The February 2021 freeze killed about 104,000 in the Lower Laguna Madre, about two in three of all trout lost in Texas.", "src": ["tpwd_freeze2021"]},
-        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "In the bays, better when the Gulf off the beach is 66°F or warmer: on 11% of trips, against 6% when it is colder.", "src": ["oisst_mrip_pan"]}
+        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "In the bays, better when the Gulf off the beach is 66°F or warmer: on 11% of trips, against 6% when it is colder.", "src": ["oisst_mrip_pan"]},
+        {"regions": ["KEYS"], "text": "Look for water under 86°F. Early tag results in Florida Bay's Rankin basin show trout spend more time in the cooler water.", "src": ["keys_secoora_trout"]}
       ],
       "look": [
         {"months": [11], "regions": ["BIGBEND"], "text": "The Dog Head, a hump of 4 ft water about 10 miles northwest of Steinhatchee. Drift across it, and start over once you are in 6-8 ft.", "src": ["gap2_tt_dog"]},
@@ -3222,7 +3343,10 @@
         {"regions": ["LA"], "text": "In Barataria Bay go toward the salt. Survey nets caught the fewest trout at the freshest site.", "src": ["macrae2024"]},
         {"months": [4, 5, 6], "regions": ["TX"], "text": "In the Upper Laguna Madre, trout of 12 to 28 in were most common in more than about 6.5 ft of water and from April to June.", "src": ["eckert2025"]},
         {"months": [4, 5, 6, 9, 10, 11], "regions": ["TX"], "text": "Trout were common in every Texas bay checked, but least in Sabine Lake: in 71% of survey nets against 83 to 88% in the others.", "src": ["tpwd_gillnet"]},
-        {"regions": ["LA"], "text": "Around Louisiana rigs, anglers' logs showed the most speckled trout at small, unmanned rigs in shallow water.", "src": ["stanley1991"]}
+        {"regions": ["LA"], "text": "Around Louisiana rigs, anglers' logs showed the most speckled trout at small, unmanned rigs in shallow water.", "src": ["stanley1991"]},
+        {"regions": ["KEYS"], "text": "Florida Bay: 4-6 ft in the lakes between the banks, with tall healthy grass and good current, a guide says.", "src": ["keys_fs_florida_bay_garcia"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "After a cold front, the deepest water in the bay, such as the 8-9 ft moats around the islands.", "src": ["keys_kw_bellinger_backcountry"]},
+        {"regions": ["KEYS"], "text": "Broken, patchy grass. 58 tagged Florida Bay trout picked spots with many patches and thin shoal grass.", "src": ["keys_rodemann2025"]}
       ],
       "year": [
         {"months": [11], "regions": ["NE"], "text": "A captain works creek mouths on the ICW.", "src": ["tip:bump_trout_creek_mouths"]},
@@ -3239,7 +3363,8 @@
         {"months": [8, 9, 10], "regions": ["PAN"], "text": "August to October beat the other months for trout along bay shores from Pensacola to Panama City: over 10 in (not counting the tail) in 18% of survey hauls, against 10%. No nets January to April.", "src": ["fwc_fim"]},
         {"months": [4, 5, 6, 7, 8, 9], "regions": ["MS"], "text": "Mississippi trout spawn from about mid-April to mid-September. The start shifts from year to year with the water temperature.", "src": ["gu_brownpeterson2001"]},
         {"months": [5, 6, 10, 11, 12], "regions": ["AL"], "text": "Alabama anglers have caught them best in May and June and again from October to December (NOAA dock interviews, 2000-2025).", "src": ["gu_mrip_west"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11, 12], "regions": ["LA"], "text": "Louisiana anglers have caught them best from May to December (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11, 12], "regions": ["LA"], "text": "Louisiana anglers have caught them best from May to December (NOAA dock interviews, 2000-2013).", "src": ["gu_mrip_west"]},
+        {"months": [3, 4, 5, 6, 7, 8, 9, 10], "regions": ["KEYS"], "text": "They spawn right in Florida Bay, over and over, while the water is about 81-95°F, says a NOAA report.", "src": ["keys_noaa_trout"]}
       ],
       "catch": [
         {"regions": ["ECF"], "text": "Live shrimp or a soft plastic under a popping cork.", "src": ["tip:jon_lulay_atl_trout_popping_cork", "atl_fs_ec2026"]},
@@ -3254,7 +3379,8 @@
         {"regions": ["PAN"], "text": "Drift Choctawhatchee Bay grass with the motor off and let 2 in live menhaden swim free. Aim for holes and points in the grass.", "src": ["pan_nh_walker"]},
         {"months": [12, 1, 2], "regions": ["LA"], "text": "A shrimp left on the bottom, moved about an inch every 5 to 10 seconds.", "src": ["gulf_ls_grandisle"]},
         {"months": [7], "regions": ["AL"], "text": "Light current: free-line a live croaker. Stronger current: a live shrimp under a slip cork.", "src": ["gulf_gdo_jul17"]},
-        {"months": [6], "regions": ["MS"], "text": "Ship Island rock piles and wrecks: a live croaker on a Carolina rig with 3 ft of leader.", "src": ["gulf_ms_snapper"]}
+        {"months": [6], "regions": ["MS"], "text": "Ship Island rock piles and wrecks: a live croaker on a Carolina rig with 3 ft of leader.", "src": ["gulf_ms_snapper"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "A 1/8-3/8 oz jig head with shrimp, low and slow.", "src": ["keys_kw_bellinger_backcountry"]}
       ],
       "when": [
         {"months": [7, 8, 9, 10, 11], "regions": ["BIGBEND"], "text": "The outgoing tide, over rock and grass in 3-6 ft.", "src": ["tip:william_toney_trout_rock_grass_jighead"]},
@@ -3263,7 +3389,9 @@
         {"months": [5, 6], "regions": ["PAN"], "text": "First and last light in 0-3 ft, then 3-5 ft as it warms up.", "src": ["pan_gdo_may22"]},
         {"months": [12, 1, 2], "regions": ["LA"], "text": "They won't bite much until the water moves. The bite may last a steady hour, then stop.", "src": ["gulf_ls_grandisle"]},
         {"months": [1], "regions": ["TX"], "text": "Midday on. The afternoon sun warms the shallows, a Port O'Connor guide says.", "src": ["gulf_tsf_jan26"]},
-        {"months": [5, 6, 7, 8, 9, 10], "regions": ["LA"], "text": "Louisiana trout gather to spawn from about 6 p.m. to midnight, late May to early October, in water of 76 to 92°F, often in deep moving water between islands.", "src": ["saucier1993"]}
+        {"months": [5, 6, 7, 8, 9, 10], "regions": ["LA"], "text": "Louisiana trout gather to spawn from about 6 p.m. to midnight, late May to early October, in water of 76 to 92°F, often in deep moving water between islands.", "src": ["saucier1993"]},
+        {"regions": ["KEYS"], "text": "While the Gulf tide runs in or out and squeezes bait together.", "src": ["keys_fs_florida_bay_garcia"]},
+        {"regions": ["KEYS"], "text": "Dawn, about 6 to 7 a.m., looked like the best feeding time in early tag results from Florida Bay.", "src": ["keys_secoora_trout"]}
       ],
       "bigger": [
         {"months": [4, 5, 6], "regions": ["SE"], "text": "Mid April to early June: big topwater plugs in 1 1/2 to 3 ft, over grass with sandy potholes.", "src": ["tip:ed_zyak_atl_trout_big_mid_april_june", "atl_fs_bigtrout"]},
@@ -3274,7 +3402,8 @@
         {"regions": ["SW"], "text": "In lower Tampa Bay, bigger, older trout were more common at the inlet spawning site than inside. Fish moved in late in the day.", "src": ["lowerrebarbieri2009"]},
         {"months": [1, 12], "regions": ["PAN"], "text": "Around Apalachicola, trout of about 16 in and up were along the shore most in December and January: 13% of survey hauls, against 6% in May to July.", "src": ["fwc_fim"]},
         {"months": [3, 4, 5, 6, 7, 8], "regions": ["AL", "MS", "LA", "TX"], "text": "In Calcasieu Lake, trout over about 16 in stuck to reefs. Trout of all sizes used the artificial reefs most in spring and summer.", "src": ["la_trout_habitat"]},
-        {"regions": ["TX"], "text": "For a trout over 28 in, try Baffin Bay. Texas survey nets found them bunched along certain shorelines there, most in 77 to 86°F water.", "src": ["eckert2025"]}
+        {"regions": ["TX"], "text": "For a trout over 28 in, try Baffin Bay. Texas survey nets found them bunched along certain shorelines there, most in 77 to 86°F water.", "src": ["eckert2025"]},
+        {"months": [4, 5, 6, 7, 8, 9], "regions": ["KEYS"], "text": "Fish kept in Florida Bay were longer from April to September than the rest of the year (park survey, 2004).", "src": ["keys_enp2004"]}
       ],
       "release": [
         {"text": "95% lived in a Tampa Bay study. Fish hooked in the gut or gills did worse, so set the hook early with bait.", "src": ["fwc_snook_release"]}
@@ -3308,7 +3437,8 @@
         {"regions": ["KEYS"], "text": "With bait or lures, fish bridges, channels and passes. In clear water 5-6 ft deep the splash spooks them, a captain says.", "src": ["tip:rick_murphy_yt_tarpon_fish_deeper_water_with_bait"]},
         {"months": [6, 7, 8], "regions": ["PAN"], "text": "Just outside the second sandbar. Calm days, near a color change, in 20-25 ft or less.", "src": ["pan_fs_tarpon", "pan_gdo_jul3"]},
         {"regions": ["LA", "AL", "MS"], "text": "Tarpon: of 23 fish tagged between Alabama and Louisiana, most time was spent around the Mississippi River Delta. In Alabama and Mississippi they mostly kept moving.", "src": ["drymon2020"]},
-        {"regions": ["ECF"], "text": "Tagged tarpon ranged all over the Canaveral shoals, from the beach to the offshore reefs.", "src": ["ecs_boem2022"]}
+        {"regions": ["ECF"], "text": "Tagged tarpon ranged all over the Canaveral shoals, from the beach to the offshore reefs.", "src": ["ecs_boem2022"]},
+        {"regions": ["MIAMI"], "text": "Bridges, flats, finger channels and Government Cut, says a Sport Fishing article on Biscayne Bay.", "src": ["keys_sfm_biscayne"]}
       ],
       "year": [
         {"months": [6, 7, 8], "regions": ["BIGBEND"], "text": "Close to shore at Cedar Key on their way north, a captain says.", "src": ["gap2_tt_summer"]},
@@ -3330,7 +3460,8 @@
         {"months": [4, 5, 6, 7, 8, 9, 10, 11], "regions": ["TX"], "text": "Texas tarpon travel north from April to August, fastest in June, and south from September to March, fastest in November.", "src": ["stephens2024"]},
         {"months": [6, 7, 8, 9, 10], "regions": ["LA"], "text": "Big tarpon are very common on the Louisiana coast from June through October, a New Orleans study says.", "src": ["stein2013"]},
         {"months": [9, 10], "regions": ["TX"], "text": "In the Upper Laguna Madre, tarpon were in about 1 survey net in 30 in September and October, and in none from April to June.", "src": ["tpwd_gillnet"]},
-        {"months": [7, 8], "regions": ["LA"], "text": "Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft.", "src": ["stanley2000"]}
+        {"months": [7, 8], "regions": ["LA"], "text": "Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft.", "src": ["stanley2000"]},
+        {"months": [4, 5, 6], "regions": ["KEYS"], "text": "Grown fish stay about 40 to 60 days in the Keys, 47 tagged ones showed, and each comes back at much the same time each year.", "src": ["keys_griffin_tarpon"]}
       ],
       "catch": [
         {"months": [5, 6, 7, 8, 9, 10], "regions": ["ECF"], "text": "Off the beach, lob a live mullet or pogy softly to the edge of a bait pod.", "src": ["tip:nathaniel_lemmon_atl_tarpon_beach_bait_pods", "atl_fs_tarponbeach"]},
@@ -3348,28 +3479,39 @@
         {"months": [6, 7, 8], "regions": ["SW"], "text": "Smaller fish (7-30 lb) feed until about 10 a.m. in July, a captain says. In August heat, 11 a.m. to 4 p.m. was the hardest time for most fish.", "src": ["tip:greg_stamper_juvenile_tarpon_early"]},
         {"text": "Both day and night.", "src": ["flmnh_tarpon"]},
         {"months": [9, 10], "regions": ["ECF"], "text": "The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks.", "src": ["tip:jim_ross_yt_mullet_run_after_first_front"]},
-        {"text": "They roll and jump most just after sunset and sunrise. That is the time to look for them.", "src": ["luo2012"]}
+        {"text": "They roll and jump most just after sunset and sunrise. That is the time to look for them.", "src": ["luo2012"]},
+        {"months": [4, 5, 6], "regions": ["KEYS"], "text": "Around the new moon, a Key West guide says.", "src": ["keys_sfm_year"]},
+        {"months": [4, 5], "regions": ["KEYS"], "text": "Shark attacks on hooked fish at Bahia Honda were most likely on the outgoing current, tags and 394 hookups showed.", "src": ["keys_casselberry2024"]}
       ],
       "release": [
         {"text": "26 of 27 lived in Boca Grande Pass. The one that died had been lifted out for a photo, so keep it in the water.", "src": ["fwc_snook_release"]},
-        {"text": "Have it beside the boat within 20 minutes. If they keep coming up worn out, use heavier tackle.", "src": ["fwc_handling"]}
+        {"text": "Have it beside the boat within 20 minutes. If they keep coming up worn out, use heavier tackle.", "src": ["fwc_handling"]},
+        {"months": [4, 5], "regions": ["KEYS"], "text": "At Bahia Honda sharks got 15% of tarpon fought over 5 minutes. Use heavy tackle; let go at once if a shark shows.", "src": ["keys_casselberry2024"]}
       ],
       "why": [
         {"text": "It moves with warm water and goes offshore to spawn from May to July. The main Keys run is April through June.", "src": ["flmnh_tarpon"]}
       ],
       "follows": [
         {"months": [6, 7, 8], "regions": ["PAN"], "text": "Summer tarpon keep moving. All 10 tagged off Orange Beach in summer 2018 went west toward Louisiana, some as far as 70 miles in a day.", "src": ["masgc_tarpon"]}
+      ],
+      "bigger": [
+        {"months": [2, 3], "regions": ["KEYS"], "text": "For the big ones, around 80 lb, plan on February and March, says a Sport Fishing Keys guide.", "src": ["keys_sfm_april"]}
       ]
     },
     "bonefish": {
       "temp": [
         {"text": "Cold snaps kill them in shallow Florida Bay. In the 2010 freeze, water under 60°F was stressful, and four days at 52°F killed many warm-water fish.", "src": ["btt2026"]},
-        {"text": "In the Bahamas tagged fish still used creeks at 93°F, and others were caught there above 95°F.", "src": ["murchie2011"]}
+        {"text": "In the Bahamas tagged fish still used creeks at 93°F, and others were caught there above 95°F.", "src": ["murchie2011"]},
+        {"regions": ["KEYS"], "text": "Harder to catch on the flats once the water drops below 72°F, says a Sport Fishing article on Islamorada.", "src": ["keys_sfm_bonefish_stanczyk"]}
       ],
       "look": [
         {"months": [6, 7, 8], "regions": ["MIAMI"], "text": "Biscayne Bay in summer: small flats and strip banks where the tide moves well and the water is cooler.", "src": ["atl_sws_bonefish"]},
         {"text": "In cold spells they shelter in the warmer water of canals.", "src": ["btt2026"]},
-        {"text": "Flats under about 6 ft deep (Bahamas study).", "src": ["lombardo2020"]}
+        {"text": "Flats under about 6 ft deep (Bahamas study).", "src": ["lombardo2020"]},
+        {"regions": ["KEYS"], "text": "Green grass mixed with sand and gravel. Skip flats with brown, matted algae, an Islamorada captain says.", "src": ["keys_sfm_bonefish_stanczyk"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "New cold sends them to deeper water at first. Once used to it, they come back to the flats, a guide says.", "src": ["keys_aol_valverde_bonefish"]},
+        {"regions": ["KEYS"], "text": "Flats beside a deep channel. An upper Keys tag study says channels may be their refuge when the flats heat or cool fast.", "src": ["keys_humston2005"]},
+        {"regions": ["KEYS"], "text": "After a cold front, try the ocean side. They leave Florida Bay for deeper, warmer water there, says Sport Fishing.", "src": ["keys_sfm_bonefish_stanczyk"]}
       ],
       "release": [
         {"text": "96% lived in a Keys study. The ones that died had often been caught 5 to 10 times.", "src": ["fwc_snook_release"]}
@@ -3382,16 +3524,26 @@
       ],
       "when": [
         {"regions": ["MIAMI"], "text": "Biscayne Bay: a morning incoming tide.", "src": ["tip:alan_sherman_atl_bonefish_morning_incoming", "tip:bob_branham_atl_bonefish_morning_incoming", "atl_fs_s2026", "atl_sws_bonefish"]},
-        {"text": "The rising tide, often in water less than a foot deep.", "src": ["flmnh_bonefish"]}
+        {"text": "The rising tide, often in water less than a foot deep.", "src": ["flmnh_bonefish"]},
+        {"regions": ["KEYS"], "text": "Low water coming in lets you see them; on higher water they feel safer, a guide says.", "src": ["keys_sfm_april"]},
+        {"months": [9], "regions": ["KEYS"], "text": "The end of the rise and the start of the fall. Puffs of mud in about 2 ft mean a school is feeding.", "src": ["keys_sfm_year"]},
+        {"regions": ["KEYS"], "text": "Slack water is slow. They feed best with at least a moderate current, says Salt Water Sportsman.", "src": ["keys_sws_bonefish_howto"]}
       ],
       "bigger": [
-        {"months": [9, 10, 11], "text": "Fall: the big ones spend summer in deep water and come back to the flats as it cools.", "src": ["flmnh_bonefish"]}
+        {"months": [9, 10, 11], "text": "Fall: the big ones spend summer in deep water and come back to the flats as it cools.", "src": ["flmnh_bonefish"]},
+        {"regions": ["KEYS"], "text": "Deeper flats, 5 to 6 ft, and windy, cloudy days, says big-bonefish angler Mitch Howell (general advice, not only the Keys).", "src": ["keys_sws_bonefish_howto"]},
+        {"months": [12, 1, 2], "regions": ["MIAMI"], "text": "Some bigger fish stay on the west side of Biscayne Bay in winter, where dark bottom keeps the water warmer.", "src": ["keys_sfm_biscayne"]}
       ],
       "follows": [
         {"regions": ["KEYS"], "text": "In the upper Keys, few tagged fish kept to one flat. They used the study area for anywhere from 3 days to 2 months.", "src": ["humston2005"]}
       ],
       "catch": [
-        {"regions": ["MIAMI"], "text": "Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot.", "src": ["tip:alan_sherman_atl_bonefish_anchor_chum_edge", "atl_fs_s2026", "atl_sws_bonefish"]}
+        {"regions": ["MIAMI"], "text": "Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot.", "src": ["tip:alan_sherman_atl_bonefish_anchor_chum_edge", "atl_fs_s2026", "atl_sws_bonefish"]},
+        {"regions": ["KEYS"], "text": "Stake out where wind and current run the same way, with a live shrimp on a grass and sand edge. Let them find you.", "src": ["keys_sfm_bonefish_stanczyk"]},
+        {"regions": ["KEYS"], "text": "When it takes the shrimp, just reel. Missed? Stop: it often picks the bait up again.", "src": ["keys_sfm_bonefish_stanczyk"]}
+      ],
+      "year": [
+        {"months": [11, 12, 1, 2, 3, 4, 5], "regions": ["KEYS"], "text": "Spawning peaks November to May in the Keys, from egg checks. The study thinks they leave the shallow flats to do it.", "src": ["keys_crabtree1997_bone"]}
       ]
     },
     "permit": {
@@ -3401,14 +3553,23 @@
         {"text": "A captain uses live crabs.", "src": ["tip:jamie_connell_red_grouper_30ft"]},
         {"months": [4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["TX"], "text": "Texas has permit, mostly small ones. State nets find them most around the Gulf passes of the middle and lower coast.", "src": ["beadle2026"]},
         {"regions": ["SE", "MIAMI"], "text": "Wrecks that stand high off the bottom.", "src": ["ecse_sws_reefwreck"]},
-        {"months": [11, 12, 1, 2, 3], "regions": ["MIAMI"], "text": "Government Cut in the cooler months, when a strong tide sweeps crabs through. They are hard to pin down there.", "src": ["ecse_fsf_permit_2024"]}
+        {"months": [11, 12, 1, 2, 3], "regions": ["MIAMI"], "text": "Government Cut in the cooler months, when a strong tide sweeps crabs through. They are hard to pin down there.", "src": ["ecse_fsf_permit_2024"]},
+        {"months": [2, 3], "regions": ["KEYS"], "text": "Hard flats under 3 ft with strong current, a Key West guide says.", "src": ["keys_sfm_year"]},
+        {"regions": ["KEYS"], "text": "Artificial reefs: of 12 Keys sites where tagged permit stayed longest, those held them the most over four years.", "src": ["keys_permit_residency2023"]},
+        {"regions": ["MIAMI"], "text": "Finger-channel edges in Biscayne Bay. They come and go there with the tide, says Sport Fishing.", "src": ["keys_sfm_biscayne"]},
+        {"months": [5, 6, 7, 8, 9], "regions": ["KEYS"], "text": "From late spring, as the Gulf warms, they move to wrecks in 60 ft or less until the first fall northeaster (old article).", "src": ["keys_sws_permit_kw"]}
       ],
       "year": [
         {"months": [3, 4, 5, 6, 7, 8, 9, 10], "regions": ["SW"], "text": "On the wrecks from the Ten Thousand Islands to Boca Grande, until the first cold fronts of late October.", "src": ["gap2_gallagher"]},
         {"months": [4, 5, 6, 7, 8, 9, 10], "regions": ["KEYS"], "text": "Keys guides call this the prime season, on reefs and flats. They spawn over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks.", "src": ["fwc_permit"]},
         {"months": [9, 10, 11], "regions": ["SW"], "text": "A captain says they show up in fall.", "src": ["tip:garrett_drogue_fall_mullet_run_snook_reds"]},
         {"months": [7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
-        {"months": [3, 4, 5, 6, 7, 8, 9], "regions": ["KEYS"], "text": "In the lower Keys, more permit are out on the reef line (50-130 ft of water) from March to September, most in April and May.", "src": ["brownscombe2020"]}
+        {"months": [3, 4, 5, 6, 7, 8, 9], "regions": ["KEYS"], "text": "In the lower Keys, more permit are out on the reef line (50-130 ft of water) from March to September, most in April and May.", "src": ["brownscombe2020"]},
+        {"months": [3, 4], "regions": ["KEYS"], "text": "Some arrive in March and spawning seems to start in April at Western Dry Rocks, tags show. It closes in spring: check the dates.", "src": ["keys_fwc_wdr2026"]},
+        {"months": [3, 4, 5, 6], "regions": ["KEYS"], "text": "They group on Keys reefs to spawn near the full moons, March to June. A survey found the most in March and April.", "src": ["keys_clementi_wdr"]},
+        {"months": [11], "regions": ["KEYS"], "text": "Slower: tagged Keys permit stayed around the least in late fall, and the most in spring and summer.", "src": ["keys_permit_residency2023"]},
+        {"months": [6, 7, 8], "regions": ["MIAMI"], "text": "Summer is best in Biscayne Bay, because they like warm water, says Sport Fishing.", "src": ["keys_sfm_biscayne"]},
+        {"months": [5, 6, 7, 8, 9, 10], "regions": ["KEYS"], "text": "May to October are the hottest months on the Keys flats, says Florida Sportsman.", "src": ["keys_fs_permit_moore"]}
       ],
       "catch": [
         {"regions": ["SW"], "text": "Drift 75-100 ft off the wreck. Cast a live crab the size of a silver dollar at least 3 ft ahead of the fish.", "src": ["gap2_geraghty"]},
@@ -3431,14 +3592,18 @@
         {"text": "It comes up on the flats from channels to dig for food. Big schools also hold on reefs, jetties and wrecks out to about 100 ft.", "src": ["flmnh_permit"]}
       ],
       "when": [
-        {"text": "The incoming tide, when it moves from channels onto the flats.", "src": ["flmnh_permit"]}
+        {"text": "The incoming tide, when it moves from channels onto the flats.", "src": ["flmnh_permit"]},
+        {"regions": ["KEYS"], "text": "Gulf wrecks: stay through one full change of tide. Quiet spells are normal, a captain says.", "src": ["keys_sws_cudjoe"]},
+        {"regions": ["KEYS"], "text": "The days before a full moon: tagged permit spent more time then at their natural-reef spawning sites.", "src": ["keys_permit_residency2023"]},
+        {"months": [5, 6, 7, 8, 9, 10], "regions": ["KEYS"], "text": "Late-morning rising tide with a high high, or late afternoon to sunset for tailing fish, says Florida Sportsman.", "src": ["keys_fs_permit_moore"]}
       ],
       "follows": [
         {"regions": ["KEYS"], "text": "They stay in the area but move around: three out of four tagged fish in the Keys used both the flats and the reef.", "src": ["brownscombe2020"]},
         {"regions": ["ECF", "SE"], "text": "They seldom go to the Keys: of 28 tagged fish caught again, only two had crossed between the two areas.", "src": ["ecs_boucek2022"]}
       ],
       "temp": [
-        {"months": [4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["TX"], "text": "Small permit show up in Texas bays from April to December, most in clearer, salty water above 77°F.", "src": ["beadle2026"]}
+        {"months": [4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["TX"], "text": "Small permit show up in Texas bays from April to December, most in clearer, salty water above 77°F.", "src": ["beadle2026"]},
+        {"regions": ["KEYS"], "text": "Warm water: above 80 and below 90°F is best on the Keys flats, says Florida Sportsman.", "src": ["keys_fs_permit_moore"]}
       ],
       "bigger": [
         {"regions": ["SW"], "text": "The deeper wrecks, some more than 100 ft down.", "src": ["gap2_gallagher"]}
@@ -3482,7 +3647,8 @@
         {"regions": ["ECF"], "text": "From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom.", "src": ["fifr_surf"]},
         {"regions": ["PAN"], "text": "Ghost shrimp on a single drop with 20 lb leader. Check it every 15 minutes.", "src": ["pan_gdo_dec4"]},
         {"months": [10, 11], "regions": ["PAN"], "text": "In the bay and pass: hop a 3/8 oz pink and chartreuse jig about a foot off the bottom, with a small teaser fly above it.", "src": ["pan_gdo_oct30"]},
-        {"regions": ["SE"], "text": "Martin County surf: a two-hook rig with small baits, such as clam strips, shrimp pieces or sand fleas.", "src": ["ecse_killer_martin_surf"]}
+        {"regions": ["SE"], "text": "Martin County surf: a two-hook rig with small baits, such as clam strips, shrimp pieces or sand fleas.", "src": ["ecse_killer_martin_surf"]},
+        {"regions": ["KEYS"], "text": "A 1/16 oz pink feather jig with a small live shrimp, on 12 lb fluorocarbon. Most bites come as it drops.", "src": ["keys_ca_brandenburg_pompano"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -3502,7 +3668,8 @@
         {"months": [9], "regions": ["PAN"], "text": "7:00 to 8:30 am, mostly outside the bar in darker blue water.", "src": ["pan_gdo_sep4"]},
         {"months": [5], "regions": ["PAN"], "text": "South or southeast wind brings them close to the beach. After a front they go deeper.", "src": ["pan_gdo_may1"]},
         {"months": [3, 4, 5], "regions": ["AL", "MS", "LA", "TX"], "text": "Fish for them by day. In the Horn Island surf they fed mainly in daylight.", "src": ["modde1983"]},
-        {"regions": ["SE"], "text": "Martin County surf: the incoming tide and the start of the outgoing.", "src": ["ecse_killer_martin_surf"]}
+        {"regions": ["SE"], "text": "Martin County surf: the incoming tide and the start of the outgoing.", "src": ["ecse_killer_martin_surf"]},
+        {"regions": ["KEYS"], "text": "Only while the tide moves, a Marathon captain says. His fish quit at slack water.", "src": ["keys_ca_brandenburg_pompano"]}
       ]
     },
     "sheepshead": {
@@ -3524,7 +3691,8 @@
         {"regions": ["AL", "MS", "LA", "TX"], "text": "On Texas artificial reefs, cameras saw sheepshead on the ones in about 110 to 200 ft, not the deeper ones, and more on sunken ships.", "src": ["ajemian2015_reefs"]},
         {"months": [12, 1], "regions": ["ECF"], "text": "Ponce Inlet jetties, and docks and bridges on the Halifax and Indian River.", "src": ["ecse_dbnj_whiting_season"]},
         {"months": [1], "regions": ["ECF"], "text": "The ends of the inlet jetties, and the ends of docks on a cool day.", "src": ["ecse_killer_2024_01", "ecse_killer_dock_croaker"]},
-        {"regions": ["SE"], "text": "Stuart: the Roosevelt Bridge, and docks and bridges in Martin County.", "src": ["ecse_killer_dock_croaker", "ecse_killer_2024_01"]}
+        {"regions": ["SE"], "text": "Stuart: the Roosevelt Bridge, and docks and bridges in Martin County.", "src": ["ecse_killer_dock_croaker", "ecse_killer_2024_01"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Near Flamingo: feeder creeks along the mangroves, on the last of the falling tide.", "src": ["keys_bps_everglades_tejera"]}
       ],
       "year": [
         {"months": [1, 2, 3], "regions": ["BIGBEND"], "text": "Schooled up in the Gulf to spawn. Off Crystal River a captain fishes rock piles, wrecks and reefs in 15-30 ft; in late March 2024 they were in 30-40 ft.", "src": ["gap2_warr_best"]},
@@ -3565,7 +3733,8 @@
         {"months": [3, 4], "regions": ["PAN"], "text": "At the jetties: shrimp or fiddler crab on a No. 2 circle hook with only a split shot.", "src": ["pan_vpcb_apr26"]},
         {"months": [12], "regions": ["AL"], "text": "Perdido Pass bridge: 1/2-1 1/2 oz Carolina rig, small hook, live shrimp or a fiddler crab.", "src": ["gulf_gdo_dec4"]},
         {"months": [12, 1, 2], "regions": ["ECF"], "text": "A fiddler crab on a jig head, or fresh shrimp on a sliding sinker rig. At the jetties, sand fleas and small shrimp work too.", "src": ["ecse_dbnj_2023_02_10", "ecse_dbnj_2023_12_29"]},
-        {"months": [1], "regions": ["SE"], "text": "A jig tipped with shrimp, at docks and bridges or over Jupiter's grass flats in 2-7 ft. Look for bait first.", "src": ["ecse_killer_2024_01", "ecse_korczynski_2021_01"]}
+        {"months": [1], "regions": ["SE"], "text": "A jig tipped with shrimp, at docks and bridges or over Jupiter's grass flats in 2-7 ft. Look for bait first.", "src": ["ecse_killer_2024_01", "ecse_korczynski_2021_01"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "A live shrimp on a jig head, dragged slowly along the bottom.", "src": ["keys_bps_everglades_tejera"]}
       ],
       "bigger": [
         {"months": [3, 4], "regions": ["NE"], "text": "Offshore in 45-60 ft. Once they bite, stay put: big and small school together.", "src": ["tip:josfc_club_offshore_sheepshead_45_60ft"]},
@@ -3605,7 +3774,8 @@
         {"text": "A captain drops just inside the ledge of the river channel they travel.", "src": ["tip:cockerham_black_drum_ledge"]},
         {"months": [1], "regions": ["PAN"], "text": "In the surf: deep pockets between the first and second bars, at midday once the sun has warmed the water.", "src": ["pan_gdo_jan23"]},
         {"months": [6, 7], "regions": ["PAN"], "text": "Bay bridges and deeper docks in 6-12 ft.", "src": ["pan_gdo_jun26"]},
-        {"regions": ["SE"], "text": "Stuart: the Roosevelt Bridge.", "src": ["ecse_killer_dock_croaker"]}
+        {"regions": ["SE"], "text": "Stuart: the Roosevelt Bridge.", "src": ["ecse_killer_dock_croaker"]},
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Near Flamingo: feeder creeks along the mangroves, on the last of the falling tide.", "src": ["keys_bps_everglades_tejera"]}
       ],
       "year": [
         {"months": [11, 12, 1, 2], "regions": ["SW"], "text": "Best in Nov-Feb: anglers caught them on 1.1% of trips in bays and rivers, against 0.6% the rest of the year.", "src": ["mrip"]},
@@ -3775,8 +3945,8 @@
       ],
       "year": [
         {"months": [4, 5, 6, 7, 8, 9, 10], "regions": ["NE"], "text": "Spawning, nearshore or in the bays.", "src": ["fwc_weakfish"]},
-        {"months": [12, 1, 2], "regions": ["NE"], "text": "Offshore and south for the cold months.", "src": ["fwc_weakfish"]},
-        {"months": [11], "regions": ["NE"], "text": "In North Carolina, weakfish leaving the bays for the ocean peak in the first week of November.", "src": ["krause2020"]}
+        {"months": [11], "regions": ["NE"], "text": "In North Carolina, weakfish leaving the bays for the ocean peak in the first week of November.", "src": ["krause2020"]},
+        {"months": [12, 1, 2, 3], "regions": ["NE"], "text": "Best in Dec-Mar: anglers caught them on about 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [12], "regions": ["NE"], "text": "Live or dead shrimp in the river and at the jetties in December.", "src": ["tip:sipler_inshore_winter_shrimp"]}
@@ -3953,7 +4123,8 @@
         {"regions": ["LA"], "text": "Around Louisiana rigs, anglers' logs showed the most croaker and sand or silver trout at big, complex rigs in deeper water.", "src": ["stanley1991"]}
       ],
       "temp": [
-        {"regions": ["NE"], "text": "Croaker were caught in 48-89°F bottom water, and most above 75°F (South Carolina bays).", "src": ["miglarese1982"]}
+        {"regions": ["NE"], "text": "Croaker were caught in 48-89°F bottom water, and most above 75°F (South Carolina bays).", "src": ["miglarese1982"]},
+        {"months": [12, 1, 2], "regions": ["NE"], "text": "December to February: anglers had them on 4% of bay and river trips with the ocean at 64°F or more, and 1% below 60.", "src": ["oisst_mrip"]}
       ],
       "bigger": [
         {"regions": ["PAN"], "text": "In the northern Gulf, big croaker are found in water deeper than about 130 ft, near platforms or the Mississippi mouth.", "src": ["gsmfc_croaker"]}
@@ -3963,6 +4134,9 @@
       ],
       "when": [
         {"months": [6, 7, 10, 11], "regions": ["AL", "MS", "LA", "TX"], "text": "Brown shrimp come out at night: on 87% of night trawls and 72% of day trawls. A reason to try shrimp after dark.", "src": ["gu_seamap_trawl"]}
+      ],
+      "catch": [
+        {"months": [8, 9], "regions": ["NE"], "text": "Shrimp on the bottom at the deep edges of the main river.", "src": ["ne_fs_2026"]}
       ]
     },
     "sand_seatrout": {
@@ -4707,6 +4881,82 @@
     "kendall2008": {"label": "Kendall 2008", "url": "https://consensus.app/papers/details/w:aaa3d236-f507-4667-8d99-a3411058598a/", "grade": "A"},
     "kerstetter2011": {"label": "Kerstetter 2011", "url": "https://doi.org/10.1080/19425120.2011.623990", "grade": "A"},
     "kessel2014": {"label": "Kessel 2014", "url": "https://doi.org/10.3354/meps10966", "grade": "A"},
+    "keys_aj_cuda_rea": {"label": "Anglers", "url": "https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/", "grade": "C"},
+    "keys_ajfpr2018": {"label": "South Atlantic Council", "url": "https://sedarweb.org/documents/s59rd06-snapper-grouper-advisory-panel-greater-amberjack-fishery-performance-report-april-2018/", "grade": "A"},
+    "keys_ajgrowth2004": {"label": "SEDAR", "url": "https://sedarweb.org/documents/s9rd16-age-growth-and-reproduction-of-greater-amberjack-in-the-southwestern-north-atlantic-december-2004-analytical-report/", "grade": "A"},
+    "keys_aol_valverde_bonefish": {"label": "AOL", "url": "https://www.aol.com/guide-says-cool-weather-shouldn-205401032.html", "grade": "C"},
+    "keys_barracuda2015": {"label": "GCFI 2007", "url": "https://core.ac.uk/download/51094283.pdf", "grade": "A"},
+    "keys_bps_everglades_tejera": {"label": "Bass", "url": "https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies", "grade": "C"},
+    "keys_bps_snake_bight": {"label": "Bass", "url": "https://1source.basspro.com/news-tips/saltwater/6573/travel-blog-snake-bight-everglades-national-park", "grade": "C"},
+    "keys_ca_andersen_wrecks": {"label": "Coastal", "url": "https://coastalanglermag.com/?p=210570", "grade": "C"},
+    "keys_ca_brandenburg_pompano": {"label": "Coastal", "url": "https://coastalanglermag.com/?p=239950", "grade": "C"},
+    "keys_casselberry2024": {"label": "Marine", "url": "https://repository.library.noaa.gov/view/noaa/64374/noaa_64374_DS1.pdf", "grade": "A"},
+    "keys_clementi_wdr": {"label": "FWC", "url": "https://conference.ifas.ufl.edu/floridakeys/documents/posters/Clementi-Gina.pdf", "grade": "A"},
+    "keys_cobiatags2012": {"label": "NOAA", "url": "https://sedarweb.org/documents/s28dw13-constituent-based-tagging-of-cobia-in-the-atlantic-and-gulf-of-mexico-waters/", "grade": "A"},
+    "keys_crabtree1997_bone": {"label": "Fishery", "url": "https://marineinfo.org/id/publication/143938", "grade": "A"},
+    "keys_enp2004": {"label": "National Park Service", "url": "https://corpora.tika.apache.org/base/docs/govdocs1/120/120205.pdf", "grade": "A"},
+    "keys_fs_bridge_snapper": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215", "grade": "C"},
+    "keys_fs_cero_dark": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/cero-dark-thirty/397919", "grade": "C"},
+    "keys_fs_florida_bay_garcia": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/fishing-florida-bay/399489", "grade": "C"},
+    "keys_fs_golden_cohen": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/targeting-golden-tilefish/401888", "grade": "C"},
+    "keys_fs_goliath": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/features_0610_goliath_grouper/401527", "grade": "C"},
+    "keys_fs_hogfish_hook": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597", "grade": "C"},
+    "keys_fs_permit_moore": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/permit-fishing-in-the-keys/401411", "grade": "C"},
+    "keys_fwc_wdr2026": {"label": "FWC", "url": "https://myfwc.com/media/iu4clem2/7b-presentation-print.pdf", "grade": "A"},
+    "keys_gf_everglades_snook": {"label": "Game & Fish", "url": "https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891", "grade": "C"},
+    "keys_grassfish": {"label": "SEDAR", "url": "https://sedarweb.org/documents/sedar-64-rd-11-fish-assemblages-in-seagrass-habitats-of-the-florida-keys-florida-spatial-and-temporal-characteristics/", "grade": "A"},
+    "keys_griffin_tarpon": {"label": "Marine", "url": "https://discovery.fiu.edu/display/pub248730", "grade": "A"},
+    "keys_hhnursery": {"label": "Conservation", "url": "https://sedarweb.org/documents/sedar-77-rd24-first-identification-of-probable-nursery-habitat-for-critically-endangered-great-hammerhead-sphyrna-mokarran-on-the-atlantic-coast-of-the-united-states/", "grade": "A"},
+    "keys_hogfpr2024": {"label": "South Atlantic Council", "url": "https://sedarweb.org/documents/sedar-94-dw-03-florida-keys-and-east-florida-hogfish-fishery-performance-report-march-2024/", "grade": "A"},
+    "keys_hogrelease": {"label": "SEDAR", "url": "https://sedarweb.org/documents/sedar-94-dw-12-hogfish-discard-mortality-and-habitat-ecology-on-the-west-florida-shelf/", "grade": "A"},
+    "keys_humston2005": {"label": "Marine", "url": "https://int-res.com/abstracts/meps/v291/p237-248", "grade": "A"},
+    "keys_kingshape2010": {"label": "Marine", "url": "https://sedarweb.org/documents/s38rd05-trends-in-atlantic-contribution-to-mixed-stock-king-mackerel-landings-in-south-florida-inferred-from-otolith-shape-analysis", "grade": "A"},
+    "keys_kingtags2008": {"label": "SEDAR", "url": "https://sedarweb.org/documents/s16dw10-update-analysis-of-king-mackerel-mark-and-recapture-data-from-the-nmfs-sefsc-cooperative-tagging-center/", "grade": "A"},
+    "keys_kw_bellinger_backcountry": {"label": "Keys", "url": "https://keysweekly.com/42/examining-florida-bay-backcountry", "grade": "C"},
+    "keys_kw_fly_shark": {"label": "Keys", "url": "https://www.keysweekly.com/?p=13463", "grade": "C"},
+    "keys_kw_grouper_tips": {"label": "Keys", "url": "https://keysweekly.com/42/just-the-tips-catch-the-grouper-while-you-can/", "grade": "C"},
+    "keys_kw_jan_2013": {"label": "Keys", "url": "https://www.keysweekly.com/?p=12291", "grade": "C"},
+    "keys_kw_reds_edges": {"label": "Keys", "url": "https://www.keysweekly.com/?p=13235", "grade": "C"},
+    "keys_larval2010": {"label": "Marine", "url": "https://sedarweb.org/documents/sedar-51-rd-21-larval-ecology-of-a-suite-of-snappers-family-lutjanidae-in-the-straits-of-florida-western-atlantic-ocean/", "grade": "A"},
+    "keys_massie2025_snook": {"label": "Marine", "url": "https://par.nsf.gov/servlets/purl/10643734", "grade": "A"},
+    "keys_muttonfpr2021": {"label": "South Atlantic Council", "url": "https://sedarweb.org/documents/sedar-79-dw-01-mutton-snapper-fishery-performance-report/", "grade": "A"},
+    "keys_muttonrep2023": {"label": "SEDAR", "url": "https://sedarweb.org/documents/sedar-79-dw-12-mutton-snapper-reproduction/", "grade": "A"},
+    "keys_noaa_trout": {"label": "NOAA", "url": "https://repository.library.noaa.gov/view/noaa/28764/noaa_28764_DS1.pdf", "grade": "A"},
+    "keys_pabon_seagrass": {"label": "Florida", "url": "https://conference.ifas.ufl.edu/floridakeys/documents/presentations/Pabon-Quintera-Paula.pdf", "grade": "A"},
+    "keys_permit_residency2023": {"label": "Environmental", "url": "https://discovery.fiu.edu/display/pub251353", "grade": "A"},
+    "keys_powell2002_red": {"label": "NOAA", "url": "https://core.ac.uk/download/11017884.pdf", "grade": "A"},
+    "keys_redgrouper_life": {"label": "SEDAR", "url": "https://sedarweb.org/documents/s19rd33-aspects-of-the-life-history-of-red-grouper-epinephelus-morio-along-the-southeastern-united-states/", "grade": "A"},
+    "keys_reed2005": {"label": "Bulletin", "url": "https://sedarweb.org/documents/s22rd11-deep-water-sinkholes-and-biotherms-of-south-florida-and-the-pourtales-terrace-habitat-and-fauna/", "grade": "A"},
+    "keys_rehage2022_snook": {"label": "Estuaries", "url": "https://par.nsf.gov/servlets/purl/10318506", "grade": "A"},
+    "keys_rezek2020_snook": {"label": "Ecosphere", "url": "https://par.nsf.gov/servlets/purl/10205730", "grade": "A"},
+    "keys_rezek2023_prey": {"label": "Freshwater", "url": "https://par.nsf.gov/servlets/purl/10468733", "grade": "A"},
+    "keys_rodemann2023_gg": {"label": "Bulletin", "url": "https://par.nsf.gov/servlets/purl/10474759", "grade": "A"},
+    "keys_rodemann2025": {"label": "Scientific", "url": "https://par.nsf.gov/servlets/purl/10662506", "grade": "A"},
+    "keys_secoora_trout": {"label": "SECOORA", "url": "https://secoora.org/its-hot-how-temperature-is-impacting-spotted-seatrout-and-seagrass-in-florida-bay/", "grade": "A"},
+    "keys_sedar6_hog": {"label": "SEDAR 1976", "url": "https://sedarweb.org/documents/sedar-6-sar2-hogfish-stock-assessment-report/", "grade": "A"},
+    "keys_seflreef2003": {"label": "FWC", "url": "https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report/", "grade": "A"},
+    "keys_sfm_april": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=44468", "grade": "C"},
+    "keys_sfm_biscayne": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=46684", "grade": "C"},
+    "keys_sfm_blackfin_blowout": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=47772", "grade": "C"},
+    "keys_sfm_bonefish_stanczyk": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=48895", "grade": "C"},
+    "keys_sfm_bridge_cubera": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=54010", "grade": "C"},
+    "keys_sfm_cape_sable": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=48575", "grade": "C"},
+    "keys_sfm_cudas": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=46553", "grade": "C"},
+    "keys_sfm_december": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=47945", "grade": "C"},
+    "keys_sfm_february": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=48572", "grade": "C"},
+    "keys_sfm_kw_kingfish": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=50148", "grade": "C"},
+    "keys_sfm_year": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=46607", "grade": "C"},
+    "keys_sws_black_grouper": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/", "grade": "C"},
+    "keys_sws_bonefish_howto": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=48857", "grade": "C"},
+    "keys_sws_cobia": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/story/travel/cobia-fishing-in-the-florida-keys/", "grade": "C"},
+    "keys_sws_cudjoe": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=48591", "grade": "C"},
+    "keys_sws_florida_bay_klein": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=54535", "grade": "C"},
+    "keys_sws_keys_inout": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=54767", "grade": "C"},
+    "keys_sws_permit_kw": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=54944", "grade": "C"},
+    "keys_sws_shallow_sails": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/?p=54813", "grade": "C"},
+    "keys_tf_pulley_ridge": {"label": "The", "url": "https://www.thefisherman.com/article/pulley-ridge-florida-keys/", "grade": "C"},
+    "keys_tti_homerange": {"label": "Hydrobiologia", "url": "https://link.springer.com/10.1007/s10750-023-05330-3", "grade": "A"},
+    "keys_ytfpr2018": {"label": "South Atlantic Council", "url": "https://sedarweb.org/documents/sedar-64-rd-04-yellowtail-snapper-fishery-performance-report/", "grade": "A"},
     "kim2022": {"label": "Kim 2022", "url": "https://sedarweb.org/documents/sedar-75-rd01-characterizing-gray-snapper-lutjanus-griseus-life-history-in-the-northcentral-gulf-of-mexico-age-and-growth-mortality-and-reproduction", "grade": "B"},
     "kimball2004": {"label": "Kimball 2004", "url": "https://doi.org/10.3354/meps283269", "grade": "A"},
     "knapp2008": {"label": "Knapp 2008", "url": "https://consensus.app/papers/details/w:3e448cac-834d-4bc7-90f3-bed0aa4c4d55/", "grade": "A"},
@@ -4787,6 +5037,7 @@
     "naughton1985": {"label": "Naughton 1985", "url": "https://repository.library.noaa.gov/view/noaa/9139", "grade": "A"},
     "ncdmf_flounder_tags2024": {"label": "White 2020", "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open", "grade": "B"},
     "ncrmp": {"label": "Diver counts 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida", "grade": "A"},
+    "ne_fs_2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
     "nelson2002": {"label": "Nelson 2002", "url": "https://consensus.app/papers/details/w:c682b79b-5a93-44ac-b573-2b22f117d0ba/", "grade": "A"},
     "nemeth2007": {"label": "Nemeth 2007", "url": "https://doi.org/10.1007/s10641-006-9161-x", "grade": "B"},
     "ngi_hypoxia2012": {"label": "Northern 2012", "url": "https://www.ngi.msstate.edu/gulf-hypoxia/workshops/2012/products/HypoxiaWorkshopReassessmentofAction5.pdf", "grade": "B"},
@@ -5017,7 +5268,7 @@
     "tinhan2018": {"label": "TinHan 2018", "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/TinHan_et_al-2018-Estuaries_and_Coasts.pdf", "grade": "A"},
     "tip:abie_raymond_atl_big_jacks_fall_winter": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "C"},
     "tip:abie_raymond_atl_mutton_patch_reefs_fall": {"label": "Capt. Abie Raymond", "url": "https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/", "grade": "C"},
-    "tip:abie_raymond_atl_snook_haulover_moving_tide": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "C"},
+    "tip:abie_raymond_atl_snook_haulover_moving_tide": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "B"},
     "tip:abie_raymond_atl_trout_cork_shrimp": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "C"},
     "tip:alan_sherman_atl_blackfin_wreck_vertical_jig": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "B"},
     "tip:alan_sherman_atl_bonefish_anchor_chum_edge": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "C"},
@@ -5025,7 +5276,7 @@
     "tip:alan_sherman_atl_bonefish_shrimp_permit_crab": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "B"},
     "tip:alan_sherman_atl_mutton_100_200_may": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "B"},
     "tip:alan_sherman_atl_snook_tarpon_docklights": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "A"},
-    "tip:alan_sherman_atl_trout_3_6_ft_early_late": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "B"},
+    "tip:alan_sherman_atl_trout_3_6_ft_early_late": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "A"},
     "tip:alan_sherman_atl_trout_live_shrimp_fall": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "C"},
     "tip:alan_sherman_atl_yellowtail_40_100_day_night": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "B"},
     "tip:alex_applefield_yt_knocker_rig_4_oz_60_lb_7_0_circle": {"label": "Alex Applefield", "url": "https://www.youtube.com/watch?v=ErqDBcOZalE", "grade": "B"},
@@ -5051,7 +5302,9 @@
     "tip:bump_bottom_120ft": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "A"},
     "tip:bump_cobia_spoon": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "B"},
     "tip:bump_fiddler_flip": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "A"},
-    "tip:bump_shrimp_flip": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "B"},
+    "tip:bump_grouper_live_bait": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
+    "tip:bump_shrimp_flip": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
+    "tip:bump_spanish_clark_spoon": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
     "tip:bump_tripletail_buoys": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "A"},
     "tip:bump_trout_creek_mouths": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
     "tip:capt_matt_gon_yt_trough_pattern_works_winter_into_april": {"label": "Capt. Matt (Georgia Outdoor News)", "url": "https://www.youtube.com/watch?v=pxPh0xUlJPQ", "grade": "C"},
@@ -5156,11 +5409,11 @@
     "tip:hog_squad_fishing_yt_bump_troll_live_bait_around_1_5_mph": {"label": "Hog Squad Fishing", "url": "https://www.youtube.com/watch?v=8i6DfxvYQX8", "grade": "B"},
     "tip:hog_squad_fishing_yt_troll_crab_trap_lines_and_reefs_at_1_5_2": {"label": "Hog Squad Fishing", "url": "https://www.youtube.com/watch?v=8i6DfxvYQX8", "grade": "C"},
     "tip:jamie_connell_blackfin_deep_squid": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "B"},
-    "tip:jamie_connell_gulf_wreck_chum": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "C"},
+    "tip:jamie_connell_gulf_wreck_chum": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "B"},
     "tip:jamie_connell_hawk_channel_patches": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "B"},
     "tip:jamie_connell_mahi_300ft_weedlines": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "A"},
     "tip:jamie_connell_red_grouper_30ft": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "B"},
-    "tip:jamie_connell_reefline_birds_slow_troll": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "C"},
+    "tip:jamie_connell_reefline_birds_slow_troll": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "B"},
     "tip:jamie_connell_sabiki_goggle_eyes_sails": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "A"},
     "tip:jamie_connell_tarpon_baits_keywest_bahia": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "C"},
     "tip:jamie_connell_winter_mahi_wahoo_250": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "B"},
@@ -5179,15 +5432,15 @@
     "tip:jimmy_laidler_winter_wahoo_tuna": {"label": "Capt. Jimmy Laidler", "url": "https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html", "grade": "B"},
     "tip:joe_palermo_kings_slow_troll": {"label": "Capt. Joe Palermo", "url": "https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary", "grade": "B"},
     "tip:joe_palermo_kings_structure_depth": {"label": "Capt. Joe Palermo", "url": "https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary", "grade": "A"},
-    "tip:joel_brandenburg_atlantic_mound_ledges": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "C"},
-    "tip:joel_brandenburg_cobia_gulf_wrecks": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "C"},
+    "tip:joel_brandenburg_atlantic_mound_ledges": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
+    "tip:joel_brandenburg_cobia_gulf_wrecks": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "A"},
     "tip:joel_brandenburg_december_blackfin_humps_floaters": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/", "grade": "A"},
     "tip:joel_brandenburg_december_yellowtail_depth": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/", "grade": "A"},
     "tip:joel_brandenburg_deep_drop_tilefish_queen": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/", "grade": "B"},
     "tip:joel_brandenburg_mutton_cool_shallow": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/?p=84856", "grade": "B"},
     "tip:joel_brandenburg_mutton_long_leader": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/?p=84856", "grade": "C"},
-    "tip:joel_brandenburg_sailfish_kite_or_bump": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
-    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
+    "tip:joel_brandenburg_sailfish_kite_or_bump": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "A"},
+    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "A"},
     "tip:joel_brandenburg_wahoo_live_bonita_and_troll": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "A"},
     "tip:joel_brandenburg_winter_mangrove_backcountry": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/", "grade": "C"},
     "tip:joel_brandenburg_yellowtail_flatline_current_speed": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/", "grade": "C"},
@@ -5248,7 +5501,7 @@
     "tip:mike_genoun_yt_aj_rig_60_lb_braid_100_lb_fluoro_9_0_cir": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qjil9X_Y3Y4", "grade": "C"},
     "tip:mike_genoun_yt_big_spring_ajs_on_wrecks_200_ft_drift_do": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qjil9X_Y3Y4", "grade": "C"},
     "tip:mike_genoun_yt_blackfin_bigger_ones_deeper": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=9kDHe3UfkGo", "grade": "C"},
-    "tip:mike_genoun_yt_blackfin_live_pilchards_humps": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=9kDHe3UfkGo", "grade": "C"},
+    "tip:mike_genoun_yt_blackfin_live_pilchards_humps": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=9kDHe3UfkGo", "grade": "B"},
     "tip:mike_genoun_yt_clean_squid_plus_fresh_meat_kingfish_ove": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "C"},
     "tip:mike_genoun_yt_deep_downrigger_live": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc", "grade": "B"},
     "tip:mike_genoun_yt_deep_summer_midday": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc", "grade": "B"},
@@ -5281,7 +5534,7 @@
     "tip:mike_genoun_yt_peak_in_fall_winter_74_80_f_water": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "C"},
     "tip:mike_genoun_yt_queens_500_1_500_ft_keys_bahamas_not_se": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "A"},
     "tip:mike_genoun_yt_red_grouper_250g_leaf_jig": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "C"},
-    "tip:mike_genoun_yt_red_grouper_pulley_ridge": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "B"},
+    "tip:mike_genoun_yt_red_grouper_pulley_ridge": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "A"},
     "tip:mike_genoun_yt_sem_blackfin_low_light_edge": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=QIi8yTqk_Yo", "grade": "C"},
     "tip:mike_genoun_yt_sem_blackfin_may_june": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=QIi8yTqk_Yo", "grade": "C"},
     "tip:mike_genoun_yt_sem_blackfin_predawn_chum": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=QIi8yTqk_Yo", "grade": "C"},
@@ -5290,7 +5543,7 @@
     "tip:mike_genoun_yt_sem_flats_sharks_wait": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=FummKqprg1w", "grade": "C"},
     "tip:mike_genoun_yt_sem_golden_flat_contours": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=__COXZkLwuU", "grade": "B"},
     "tip:mike_genoun_yt_sem_keys_bridge_shrimp": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=0VlYi1rXeR4", "grade": "C"},
-    "tip:mike_genoun_yt_sem_patch_reefs_winter_30_40": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=QWG7PzH52Tc", "grade": "B"},
+    "tip:mike_genoun_yt_sem_patch_reefs_winter_30_40": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=QWG7PzH52Tc", "grade": "A"},
     "tip:mike_genoun_yt_sem_permit_crab_on_jig": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=Qz0ErasEuqQ", "grade": "B"},
     "tip:mike_genoun_yt_sem_sail_80_180_blue": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=uXxEjsIHKSI", "grade": "A"},
     "tip:mike_genoun_yt_sem_smoker_two_downriggers": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=R85vxlWIm80", "grade": "C"},
@@ -5307,7 +5560,7 @@
     "tip:mike_genoun_yt_snook_beach_trough": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "B"},
     "tip:mike_genoun_yt_snook_flarehawk_with_current": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "C"},
     "tip:mike_genoun_yt_snook_inlets_moving_water": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "B"},
-    "tip:mike_genoun_yt_snowy_grouper_500_800_ft_over_low_relief": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "C"},
+    "tip:mike_genoun_yt_snowy_grouper_500_800_ft_over_low_relief": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "B"},
     "tip:mike_genoun_yt_troll_to_find_then_live_bait_and_poppers": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kfEKvLN1ViA", "grade": "C"},
     "tip:mike_genoun_yt_wahoo_key_depth_by_area": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "B"},
     "tip:mike_genoun_yt_wahoo_loose_s_connect_wrecks": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "B"},
@@ -5319,6 +5572,9 @@
     "tip:nefma_scott_stanley_wahoo_slow_vs_fast": {"label": "Scott Stanley, Northeast Florida Marlin Association (NEFMA)", "url": "https://coastalanglermag.com/?p=141865", "grade": "B"},
     "tip:nick_spot_on_yt_try_1_000_ft_canyons_for_barrelfish_quee": {"label": "Nick (Spot On)", "url": "https://www.youtube.com/watch?v=wOpeoz6uttI", "grade": "B"},
     "tip:nickeegee_yt_frozen_squid_on_circle_hook_fish_finder": {"label": "NickeeGee", "url": "https://www.youtube.com/watch?v=hU3KRQ9zQoI", "grade": "C"},
+    "tip:ottlein_snook_live_shrimp_leader": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
+    "tip:ottlein_snook_palm_coast_docks": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
+    "tip:ottlein_snook_topwater_then_deep": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
     "tip:panos_sword_day_depth": {"label": "Capt. Dean Panos", "url": "https://www.sportfishingmag.com/?p=45971", "grade": "A"},
     "tip:paul_dozier_pod_wahoo_winter_100_125_ft": {"label": "Capt. Paul Dozier", "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/", "grade": "B"},
     "tip:peeples_sword_control_weight": {"label": "Capt. Adam Peeples", "url": "https://www.saltwatersportsman.com/?p=69333", "grade": "C"},
@@ -5344,7 +5600,7 @@
     "tip:rick_ryals_bsb_season_temp": {"label": "Rick Ryals", "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977", "grade": "B"},
     "tip:ridge_murphy_yt_permit_reef_feed_it_back": {"label": "Capt. Ridge Murphy", "url": "https://www.youtube.com/watch?v=0Mt1_5ZqzX4", "grade": "C"},
     "tip:rob_rowe_pod_wahoo_130_ft_live_bottom": {"label": "Rob Rowe", "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/", "grade": "A"},
-    "tip:roger_bump_yt_flounder_one_slow_hookset": {"label": "Capt. Roger Bump", "url": "https://www.youtube.com/watch?v=cHhyWSyqpA4", "grade": "B"},
+    "tip:roger_bump_yt_flounder_one_slow_hookset": {"label": "Capt. Roger Bump", "url": "https://www.youtube.com/watch?v=cHhyWSyqpA4", "grade": "C"},
     "tip:roger_bump_yt_flounder_quarter_ounce_jighead": {"label": "Capt. Roger Bump", "url": "https://www.youtube.com/watch?v=cHhyWSyqpA4", "grade": "B"},
     "tip:ryan_accursio_swbb_reds_crab_potholes_rising": {"label": "Capt. Ryan Accursio", "url": "https://www.youtube.com/watch?v=ToBJ7y-if8E", "grade": "C"},
     "tip:salt_strong_yt_troll_circles_around_hard_structure_not": {"label": "Salt Strong", "url": "https://www.youtube.com/watch?v=eKHDB95QbAY", "grade": "B"},
@@ -5359,6 +5615,7 @@
     "tip:shannon_attales_blackfin_humps": {"label": "Capt. Shannon Attales", "url": "https://floridasportfishing.com/tuna-bite-doesnt-lie", "grade": "C"},
     "tip:sipler_float_rig_shrimp": {"label": "Capt. Dave Sipler", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l", "grade": "B"},
     "tip:sipler_inshore_winter_shrimp": {"label": "Capt. Dave Sipler", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report", "grade": "C"},
+    "tip:sipler_spanish_planer_spoon": {"label": "Capt. Dave Sipler", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/april-19-weekend-fishing-report", "grade": "C"},
     "tip:stanczyk_sword_baits": {"label": "Capt. Nick Stanczyk", "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/", "grade": "C"},
     "tip:starling_bull_reds_river": {"label": "Capt. Chad Starling", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report", "grade": "A"},
     "tip:starling_kings_slow_troll": {"label": "Capt. Chad Starling", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report", "grade": "A"},
@@ -5392,7 +5649,7 @@
     "tip:william_toney_mangrove_snapper_30_40": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "B"},
     "tip:william_toney_redfish_cut_pinfish_no_cork": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "B"},
     "tip:william_toney_rockpiles_live_shrimp": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "C"},
-    "tip:william_toney_snook_creek_mouths": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "C"},
+    "tip:william_toney_snook_creek_mouths": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "B"},
     "tip:william_toney_trout_popping_cork": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "A"},
     "tip:william_toney_trout_rock_grass_jighead": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "A"},
     "tip:williams_sword_pensacola_spots": {"label": "Capt. Jeremy Williams", "url": "https://www.floridasportsman.com/editorial/regions_ph_050258/401594", "grade": "B"},

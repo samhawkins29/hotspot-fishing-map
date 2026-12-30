@@ -88,6 +88,10 @@ PAN_GAPS_PR = 201
 MANUAL_CHANGES.setdefault("pigfish", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle months turned around: best October to December, no longer May to June. Why: on 2015-2025 dock interviews the old months did worse than luck (0.46); months picked from 2005-2014 alone scored 0.63."))
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips."))
 MANUAL_CHANGES.setdefault("blue_runner", []).append(("2026-12-29", PAN_GAPS_PR, "merged", "Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years."))
+KEYS_PR = 218
+MANUAL_CHANGES.setdefault("bluefish", []).append(("2026-12-29", KEYS_PR, "open", "Keys: rare to occasional, November to March opened to 0.4. Why: on 2.0% of dock-interview trips inside 10 miles then, 0.2% otherwise, and the same in 2005-2014 (tools/keys_2026_12)."))
+MANUAL_CHANGES.setdefault("knobbed_porgy", []).append(("2026-12-29", KEYS_PR, "open", "Keys: rare to occasional, November to March and July opened to 0.4. Why: caught then in dock interviews 2005-2014 and 2015-2025, like trips compared (tools/keys_2026_12)."))
+MANUAL_CHANGES.setdefault("gag", []).append(("2026-12-29", KEYS_PR, "open", "Keys: May 0.35 to 0.4, so it shows faintly. Why: caught in dock interviews in both decades, on few trips (tools/keys_2026_12)."))
 BAIT_PR = 181
 SWBB_GAPS_PR = 210
 DESTIN_PR = 190
@@ -97,6 +101,17 @@ for _c in _destin["changes"]:
 GULF_UNI_PR = 213
 for _f in ("almaco_jack", "atlantic_croaker", "atlantic_sharpnose_shark", "atlantic_spadefish", "black_drum", "blackfin_tuna", "blacktip_shark", "blue_marlin", "blue_runner", "bluefin_tuna", "bluefish", "bonnethead", "bull_shark", "cobia", "common_snook", "crevalle_jack", "dolphinfish", "florida_pompano", "gafftopsail_catfish", "golden_tilefish", "gray_snapper", "gray_triggerfish", "great_barracuda", "great_hammerhead", "greater_amberjack", "gulf_flounder", "gulf_kingfish", "hardhead_catfish", "horse_eye_jack", "king_mackerel", "ladyfish", "lane_snapper", "lionfish", "little_tunny", "nurse_shark", "permit", "pinfish", "rainbow_runner", "red_drum", "red_porgy", "red_snapper", "rock_hind", "sailfish", "sand_seatrout", "scamp", "sheepshead", "shortfin_mako", "southern_flounder", "southern_kingfish", "spanish_mackerel", "spinner_shark", "spot", "spotted_seatrout", "striped_mullet", "tarpon", "tiger_shark", "tomtate", "tripletail", "vermilion_snapper", "wahoo", "white_marlin", "whitebone_porgy", "yellowedge_grouper", "yellowfin_tuna"):
     MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", GULF_UNI_PR, "merged", "Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change."))
+
+NE_PR = 217
+for _f, _t in {
+    "weakfish": "Northeast months turned around: December to March 0.3 -> 0.6, the best stretch, May to October 0.6 -> 0.4, still shown. Why: anglers caught them on 1.7% of bay trips December to March and 0.5% the rest of the year, 2005-2025, in both halves.",
+    "great_barracuda": "Northeast May 0.05 -> 0.4, so it shows faintly. Why: 0.4 of its best months in dock interviews, 27 catches, nearly all more than 3 miles out.",
+    "gray_snapper": "Northeast December 0.3 -> 0.4, so it shows faintly. Why: 0.27 of its best months in dock interviews, 54 catches, nearly all in bays and rivers.",
+    "ladyfish": "Northeast April and November 0.05 -> 0.4, so they show faintly. Why: about half of its best months in dock interviews, in both halves of 2005-2025.",
+    "pigfish": "Northeast November 0.3 -> 0.5 and December 0.2 -> 0.4. Why: dock interviews 2005-2025, 49 winter catches, nearly all in bays and rivers.",
+    "gulf_kingfish": "Northeast December and January 0.3 -> 0.6, February 0.3 -> 0.5. Why: anglers caught them in winter as often as the rest of the year, dock interviews 2005-2025.",
+}.items():
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", NE_PR, "open", _t + " tools/northeast_2026_12/README.md."))
 
 
 def _food_web_new():

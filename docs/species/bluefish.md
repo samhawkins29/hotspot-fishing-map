@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Dec-Feb. NE: December to February: anglers had them on 9% of bay and river trips with the ocean at 64-68°F, and 3% below 60. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 60.8-71.6 °F, found at 57.2-92 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Breaks, color and drop-offs
@@ -39,9 +40,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Sep. AL: Alabama anglers have caught them best from May to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Mar-Apr. ECF, SE: Females ready to spawn were found off Florida in these months. ([Robillard 2007](https://consensus.app/papers/details/w:bd16b0ec-452c-4c9f-8147-a1fc8510dcd9/) A)
+- Nov-Mar. KEYS: Never many. On 2% of trips inside 10 miles from Nov to Mar, and hardly any the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Tip, Dec. SE: Jupiter bluefish: flats and channel edges, under birds or bait. ([Capt. Craig Korczynski](https://coastalanglermag.com/?p=185312) C)
-- **Still missing:** NE May-Nov; ECF May-Dec; SE May-Feb; SW Feb-Nov; BIGBEND all year; PAN Nov-Mar.
+- **Still missing:** NE May-Nov; ECF May-Dec; SE May-Feb; KEYS Apr-Oct; SW Feb-Nov; BIGBEND all year; PAN Nov-Mar.
 
 ### Spawning
 
@@ -179,7 +181,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| common | common | occasional | hidden (rare) | occasional | occasional | occasional |
+| common | common | occasional | occasional | occasional | occasional | occasional |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -188,7 +190,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 1 | 0.9 | 0.8 | 0.8 | 0.6 | 0.4 | 0.3 | 0.1 | 0.1 | 0.3 | 0.7 | 0.9 |
 | ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 |
 | SE | 0.6 | 0.6 | 0.6 | 0.4 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.4 | 0.6 |
-| KEYS | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
+| KEYS | 0.4 | 0.4 | 0.4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.4 | 0.4 |
 | SW | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.5 | 0.5 |
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
@@ -231,6 +233,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.3 -> 0.4, Jun 0.25 -> 0.4, Jul 0.25 -> 0.4, Aug 0.25 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 - 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF May 0.35 -> 0.4, Oct 0.15 -> 0.4; SE Apr 0.05 -> 0.4, Oct 0.05 -> 0.4, Nov 0.05 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
+- 2026-12-29 [#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218) **(PR open, not live yet)**: Keys: rare to occasional, November to March opened to 0.4. Why: on 2.0% of dock-interview trips inside 10 miles then, 0.2% otherwise, and the same in 2005-2014 (tools/keys_2026_12).
 
 ## Where the data lives
 

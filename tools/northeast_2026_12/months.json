@@ -1,0 +1,211 @@
+[
+ {
+  "fish": "great_barracuda",
+  "month": "May",
+  "old": 0.05,
+  "new": 0.4,
+  "caught": 27,
+  "index": 0.4,
+  "total": 353,
+  "index_2005_2014": 0.5,
+  "index_2015_2025": 0.34
+ },
+ {
+  "fish": "gray_snapper",
+  "month": "Dec",
+  "old": 0.3,
+  "new": 0.4,
+  "caught": 56,
+  "index": 0.27,
+  "total": 1901,
+  "index_2005_2014": 0.24,
+  "index_2015_2025": 0.28
+ },
+ {
+  "fish": "weakfish",
+  "month": "Jan",
+  "old": 0.3,
+  "new": 0.6,
+  "caught": 29,
+  "index": 0.88,
+  "total": 274,
+  "index_2005_2014": 0.73,
+  "index_2015_2025": 0.78
+ },
+ {
+  "fish": "weakfish",
+  "month": "Feb",
+  "old": 0.3,
+  "new": 0.6,
+  "caught": 31,
+  "index": 0.84,
+  "total": 274,
+  "index_2005_2014": 0.41,
+  "index_2015_2025": 1.45
+ },
+ {
+  "fish": "weakfish",
+  "month": "Mar",
+  "old": 0.3,
+  "new": 0.6,
+  "caught": 55,
+  "index": 1.14,
+  "total": 274,
+  "index_2005_2014": 1.18,
+  "index_2015_2025": 0.77
+ },
+ {
+  "fish": "weakfish",
+  "month": "May",
+  "old": 0.6,
+  "new": 0.4,
+  "caught": 16,
+  "index": 0.25,
+  "total": 274,
+  "index_2005_2014": 0.2,
+  "index_2015_2025": 0.26
+ },
+ {
+  "fish": "weakfish",
+  "month": "Jun",
+  "old": 0.6,
+  "new": 0.4,
+  "caught": 5,
+  "index": 0.08,
+  "total": 274,
+  "index_2005_2014": 0.11,
+  "index_2015_2025": 0.03
+ },
+ {
+  "fish": "weakfish",
+  "month": "Jul",
+  "old": 0.6,
+  "new": 0.4,
+  "caught": 9,
+  "index": 0.15,
+  "total": 274,
+  "index_2005_2014": 0.13,
+  "index_2015_2025": 0.12
+ },
+ {
+  "fish": "weakfish",
+  "month": "Aug",
+  "old": 0.6,
+  "new": 0.4,
+  "caught": 15,
+  "index": 0.26,
+  "total": 274,
+  "index_2005_2014": 0.37,
+  "index_2015_2025": 0.0
+ },
+ {
+  "fish": "weakfish",
+  "month": "Sep",
+  "old": 0.6,
+  "new": 0.4,
+  "caught": 20,
+  "index": 0.38,
+  "total": 274,
+  "index_2005_2014": 0.5,
+  "index_2015_2025": 0.05
+ },
+ {
+  "fish": "weakfish",
+  "month": "Oct",
+  "old": 0.6,
+  "new": 0.4,
+  "caught": 11,
+  "index": 0.22,
+  "total": 274,
+  "index_2005_2014": 0.24,
+  "index_2015_2025": 0.14
+ },
+ {
+  "fish": "weakfish",
+  "month": "Dec",
+  "old": 0.3,
+  "new": 0.6,
+  "caught": 35,
+  "index": 0.98,
+  "total": 274,
+  "index_2005_2014": 1.05,
+  "index_2015_2025": 0.6
+ },
+ {
+  "fish": "ladyfish",
+  "month": "Apr",
+  "old": 0.05,
+  "new": 0.4,
+  "caught": 93,
+  "index": 0.56,
+  "total": 1124,
+  "index_2005_2014": 0.62,
+  "index_2015_2025": 0.5
+ },
+ {
+  "fish": "ladyfish",
+  "month": "Nov",
+  "old": 0.05,
+  "new": 0.4,
+  "caught": 54,
+  "index": 0.4,
+  "total": 1124,
+  "index_2005_2014": 0.2,
+  "index_2015_2025": 0.56
+ },
+ {
+  "fish": "gulf_kingfish",
+  "month": "Jan",
+  "old": 0.3,
+  "new": 0.6,
+  "caught": 19,
+  "index": 1.06,
+  "total": 201,
+  "index_2005_2014": 0.97,
+  "index_2015_2025": 0.91
+ },
+ {
+  "fish": "gulf_kingfish",
+  "month": "Feb",
+  "old": 0.3,
+  "new": 0.5,
+  "caught": 11,
+  "index": 0.55,
+  "total": 201,
+  "index_2005_2014": 0.2,
+  "index_2015_2025": 1.12
+ },
+ {
+  "fish": "gulf_kingfish",
+  "month": "Dec",
+  "old": 0.3,
+  "new": 0.6,
+  "caught": 13,
+  "index": 0.72,
+  "total": 201,
+  "index_2005_2014": 0.48,
+  "index_2015_2025": 0.97
+ },
+ {
+  "fish": "pigfish",
+  "month": "Nov",
+  "old": 0.3,
+  "new": 0.5,
+  "caught": 39,
+  "index": 0.89,
+  "total": 342,
+  "index_2005_2014": 0.92,
+  "index_2015_2025": 0.82
+ },
+ {
+  "fish": "pigfish",
+  "month": "Dec",
+  "old": 0.2,
+  "new": 0.4,
+  "caught": 12,
+  "index": 0.27,
+  "total": 342,
+  "index_2005_2014": 0.23,
+  "index_2015_2025": 0.3
+ }
+]

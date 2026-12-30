@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - all year. KEYS: Captains fish 500-1,000 ft and deeper, and name no season. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
 - all year. SE: A captain says strong Gulf Stream current keeps anglers off them here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A)
+- Tip, KEYS: Snowy grouper and queen snapper: ledges near 700 ft off Islamorada. ([Capt. Zane Albury](https://www.floridasportsman.com/editorial/deep-drop-grouper-keys/396799) C)
 - **Still missing:** ECF all year.
 
 ### Spawning

@@ -45,7 +45,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - all year. PAN, SW: No clear best month over the 900-1,800 ft slope. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Tip, KEYS: 1,400-1,800 ft along steep canyons and shelf flats. ([Capt. Nick Stanczyk](https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/) A)
 - Tip, SE: Night: rips and weedlines over 1,200-1,800 ft, baits around the thermocline. ([Capt. Pat Price](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) B)
+- Tip, KEYS: Swordfish: hills, holes, mounds and walls that hold bait. ([Capt. Nick Stanczyk](https://www.sportfishingmag.com/?p=46607) C)
 - Tip, Aug. ECF: Swordfish off Sebastian: 1,500 ft, 40 miles out. ([Capt. Roger Montz](https://coastalanglermag.com/?p=137565) C)
+- Tip, May, Oct-Nov. KEYS: Daytime swordfish: May, October and November are his picks. ([Capt. Nick Stanczyk](https://www.sportfishingmag.com/?p=46607) B)
 
 ### Spawning
 
@@ -79,6 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. LA: Ledge drops in 1,100-1,600 ft, with the bait about 200 ft off the bottom. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
 - PAN: Bottom of 1,000 to 2,500 ft. About 6 in 10 of the 188 swordfish tagged off the Panhandle with a good position were there. The typical one was over 1,700 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - Aug. ECF: One Sebastian crew runs about 40 miles to the middle of the Gulf Stream and drops in 1,500 ft. ([Coastal](https://coastalanglermag.com/?p=137565) C)
+- KEYS: Off Islamorada, 1,400-1,900 ft: hills, holes and walls that hold bait. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 
 ## How to catch it
 
