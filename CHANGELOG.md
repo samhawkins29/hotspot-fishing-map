@@ -11,6 +11,13 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### The app gets over a dropped file when it opens
+
+- **What:** if Chrome loses one of the app's files while opening, the app now opens again by itself, in a second or two. If that keeps failing it says "The app did not open", with a big **Try again** button. The same goes for the file that
+  draws the map: losing it used to leave an empty chart.
+- **Why:** offshore with no signal, an app that doesn't open means no chart and no Man overboard. It happened about once in a few hundred opens on test computers, even though the files were saved. Not seen on a real tablet.
+- **Good to know:** what sets Chrome off is not known, so this gets the app past it and doesn't stop Chrome doing it. New check: `dev/open-check.mjs`, also run on GitHub. More: [docs/OFFLINE.md](docs/OFFLINE.md), "When a file is dropped".
+
 ## 2026-12-30
 
 ### 6:32 PM — State lines, and roads and towns from Georgia to Texas ([#229](https://github.com/samhawkins29/hotspot-fishing-map/pull/229))

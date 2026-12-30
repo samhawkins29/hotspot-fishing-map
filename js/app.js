@@ -491,6 +491,8 @@ const map = new maplibregl.Map({
     ],
   },
 });
+// the file that draws the map was dropped on the way: without it the screen stays empty (index.html, docs/OFFLINE.md)
+map.on('error', (e) => { if (/Worker failed to load/.test(e.error?.message)) window.helperMissing?.('The map'); });
 watchReady(map);
 // Highlight a depth range (Layers): follows the fish on the map, or a range you set (js/depthband.js)
 depthBand = initDepthBand({

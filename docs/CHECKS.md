@@ -5,7 +5,7 @@ What each check proves and when to run it. Run the group for what you changed.
 - **Run on GitHub by themselves** on every pull request (`.github/workflows/checks.yml`): every `dev/*.mjs` that needs no browser, except the two `jax-` ones, plus
   `update-check.mjs`, `backend-check.py`, `data-clock-check.py`, `outlook-check.py`, `season-reader-check.py`, `check_fish_files.py`, `check_expert_tips.py` and `check_community_tips.py`. A new
   `dev/*.mjs` is picked up by itself. Red doesn't stop a merge, so look.
-- **Browser** means it opens the app in headless Chrome (Playwright). Except for `update-check.mjs`, GitHub does not run these: run them yourself. Run
+- **Browser** means it opens the app in headless Chrome (Playwright). Except for `update-check.mjs` and `open-check.mjs`, GitHub does not run these: run them yourself. Run
   `plan-check.mjs` alone, because it fails when other browser checks run beside it.
 - How to run: `node dev/<name>.mjs`, or `python3 -I <path>.py`. Needs `pip install -r tools/requirements.txt`.
 - A passing check only proves what its line says. For a score change the [rest of the rule](../CLAUDE.md#before-you-call-it-done) still counts.
@@ -164,6 +164,7 @@ Run when: `sw.js`, how data loads, the chart, the data jobs.
 | Check | What it proves |
 |---|---|
 | `dev/offline-check.mjs` | Every data file saved for offline, area download tile addresses. |
+| `dev/open-check.mjs` | The app opens with no signal when Chrome drops one of its files, or a file hangs (if `index.html`, `sw.js` or how the app starts changed). **Browser.** |
 | `dev/update-check.mjs` | App updates on weak signal, opening offline after one (if sw.js changed). **Browser.** |
 | `dev/freshness-check.mjs` | New satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu. **Browser.** |
 | `dev/chart-text-check.mjs` | Chart text keeps its size at every zoom (`--part zooms`), a slow or dead chart server (`--part slow`), and the map keeps drawing while a failed piece comes again (`--part retry`). **Browser.** |
