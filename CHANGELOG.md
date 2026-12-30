@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### 3:40 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
+### 4:05 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
 
 - **What:** Plan > Fishing piers has 38 piers, jetties and fishing bridges in Alabama, Mississippi, Louisiana and Texas. Each says if a page we read calls it open, the price when we found one, that state's license, and for Alabama and
   Mississippi what anglers catch there this month.
@@ -21,6 +21,14 @@ Move each one into its date below, with the merge time, when it merges.
 - **Left blank on purpose:** catches in Louisiana and Texas, because NOAA's angler survey does not cover them.
 - **Why:** Samuel (Dec 29, voice) wants those states to have "the same stuff we have for Jacksonville". The piers were the next piece missing.
 - **Not tested:** no pier was called or visited. About ten piers are known but not placed yet, so they are missing ([list](tools/gulf_ramps_2026_12/pier_notes.json)).
+
+### 3:45 PM — Key West: Navy and Coast Guard waters, and a tap says "no entry" even with no fish picked ([#226](https://github.com/samhawkins29/hotspot-fishing-map/pull/226))
+
+- **What:** six more red outlines at Key West and Boca Chica. Three are no entry (Truman Annex south shore, Fleming Key, the airfield danger zone). In the other three you may pass through a channel but not stop or fish (Truman Annex harbor, Trumbo Point with Fleming Key Cut, Boca Chica channel). No hot spots inside.
+- **Also, all over Florida:** tapping water you may not enter now says so at the top of the card. Before, the card said nothing about it unless a fish was picked, and on a phone you had to scroll.
+- **Why:** the app showed hot spots up to 66 in these Navy waters. Part of Samuel's ask (Dec 29, voice) to "fill all the gaps" in every area.
+- **Tested:** `dev/no-entry-check.mjs`, all script checks, and phone and tablet pictures. A second reader compared the outlines and words with the rules and found Fleming Key Cut wrongly shown as no entry; fixed. That fix was checked by script, not by a second person.
+- **Not tested:** any line on the water. The moving zones around cruise ships are not drawn. [Limits](tools/keys_2026_12/README.md).
 
 ### 3:31 PM — Red snapper scores off Mississippi, Louisiana and Texas ([#228](https://github.com/samhawkins29/hotspot-fishing-map/pull/228))
 

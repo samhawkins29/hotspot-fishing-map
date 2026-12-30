@@ -284,6 +284,7 @@ body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--botto
 .tm-title h2 { font-size: 1.2rem; }
 
 /* ---- The spot card on a phone: which fish, how good, and may you keep it. Then the numbers ---- */
+.stay-out ~ .sc-fish .hs-shut-why { display: none; } /* already said at the top of the card */
 .sc-now { display: none; }
 :root[data-layout^="phone"] .sc-now:not(:empty) { display: grid; gap: 6px; margin: 2px 0 8px; }
 .sc-now .hs-chips { margin: 0; }

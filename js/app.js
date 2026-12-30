@@ -2266,6 +2266,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     ${warnings?.tapHTML(at.lon, at.lat) || ''}
     ${layerRows ? `<dl class="kv">${layerRows}</dl>` : ''}${bottom.notes}`;
   // safety lines, so they are not help notes that can be switched off
+  const shut = hotspots?.stayOutAt(at.lon, at.lat); // a base, a manatee zone, a bird island: said first, fish picked or not
+  if (shut) html = html.replace('<dl class="kv sc-facts">', `<p class="warn stay-out"><strong>${esc(shut.name)}: ${esc(shut.tag)}.</strong> ${esc(shut.text)}</p>$&`);
   html = html.replace('<dl class="kv sc-facts">', '<div class="sc-now"></div>$&'); // phones: the fish, its score and any closure come first (css/layouts.css)
   html += '<div class="sc-danger"></div>'; // a charted wreck or rock standing above this depth, filled in after the card shows
   if (steep && !useChart) html += '<p class="hs-small depth-steep">Steep bottom here, like a channel side or reef edge. This depth and the depth lines can be 10 to 20 ft off. Go by your sounder.</p>';
@@ -2278,7 +2280,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const keepOff = p0?.regulation_note ? '' : noAnchorNote(at.lon, at.lat); // a listed reef there carries its own line
   if (keepOff) html += `<p class="warn">${esc(keepOff)}</p>`;
   html += '<div class="sc-motor"></div>'; // may the motor run here (Florida Bay and the Keys), filled in below
-  const motorLine = (t) => (t ? `<p class="warn motor-zone">${esc(t)}</p>` : '');
+  const motorLine = (t) => (t && !shut ? `<p class="warn motor-zone">${esc(t)}</p>` : '');
   html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
   html += '<div class="sc-bay"></div>'; // what is on the bottom of this bay (js/baybottom.js), filled in after the card shows
   html += '<div class="sc-fish"></div>'; // the picked fish, filled in after the card shows
