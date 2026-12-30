@@ -599,10 +599,11 @@ export async function initHotspots(map, opts = {}) {
       return (await call({ type: 'rank', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
     },
     /** Day planner: spots to choose from for each fish, [{ id, top, pastNm, far, spots: [{ score, run, lat, lon, name, ... }] }], best pick first.
-     *  limitNm: farthest run to consider (the boat's range or the run you picked), or null. far: { score, run } of the best past it. */
-    async daySpots(start, ids, month, limitNm = null) {
+     *  limitNm: farthest run to consider (the boat's range or the run you picked), or null. far: { score, run } of the best past it.
+     *  long: look past the usual run for a fish caught in this area that has nothing closer (Plan my trip). */
+    async daySpots(start, ids, month, limitNm = null, long = false) {
       await inputsReady();
-      return (await call({ type: 'dayspots', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
+      return (await call({ type: 'dayspots', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity, long })).rows;
     },
     /** Rough miles by water between points: nm[i][j], null where no water route is found. */
     async legs(nodes) { return (await call({ type: 'legs', nodes: nodes.map(({ lat, lon }) => ({ lat, lon })) })).nm; },

@@ -11,6 +11,10 @@ import { GROUP_PARAMS } from './ramps-engine.js';
 
 export const runParams = (group) => GROUP_PARAMS[group] || GROUP_PARAMS.coastal_pelagic;
 export const MAX_RUN = Math.max(...Object.values(GROUP_PARAMS).map((p) => p.maxRun));
+// Plan my trip looks this far for a fish that is caught in an area but has no good water inside the usual run: swordfish from
+// Marco Island to Clearwater, golden tilefish off Mayport (docs/DAY-PLAN.md, "Every fish"). Our choice: it takes in the deep Gulf from every southwest port.
+export const LONG_RUN = 170;
+export const LONG_GROUPS = new Set(['offshore_pelagic', 'reef_bottom']);
 
 /**
  * Run in nm by water from a start point to every grid cell within capNm (Infinity elsewhere).
