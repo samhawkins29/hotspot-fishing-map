@@ -13,6 +13,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
+### 12:19 PM — Fish cards off Alabama, Mississippi, Louisiana and Texas ([#219](https://github.com/samhawkins29/hotspot-fishing-map/pull/219))
+
+- **What:** pick a fish and tap a reef, a rig or open water off one of these states, and the card now says what that state's research and captains know: what to look for, how to catch it, best months, what it eats, and that state's rules. Before, it gave only the rules.
+- **No score there yet**, and the card says so. Where we have nothing from that state on a fish, it says that too.
+- **Off Alabama inside the scored area:** Alabama's own lines come before the Panhandle's. The scores are the same as before.
+- **Florida:** no card says anything different. The colored label on the Rules row ("Open now", "Closed now") is now only as wide as its words, on every card, instead of stretching across a tablet or breaking into three lines on a phone.
+- **Why:** Samuel (Dec 29, voice): "Different state information should not show up when you're looking in Florida, but when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
+- **Not tested:** a real tablet, or any of it on the water.
+
 ### 12:10 PM — Leave from Alabama, Mississippi, Louisiana or Texas ([#221](https://github.com/samhawkins29/hotspot-fishing-map/pull/221))
 
 - **What:** Leaving from now has 21 passes, 274 boat ramps and 137 marinas from Perdido Pass to the Mexican border. Pick one and the weather, tides, float plan and Plan my trip follow it, with that state's rules and what captains there say.
