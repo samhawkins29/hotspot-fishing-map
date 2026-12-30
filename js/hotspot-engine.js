@@ -11,7 +11,10 @@ import { compileModifiers, modMult, capExtras } from './modifiers.js';
 import { surveyTerm, surveyNear, blendSurvey } from './survey.js';
 import { TOP_SCORE, MAIN_SHARE, MINOR_SHARE, MINOR_MIN, PLACE_FACTORS, WIDE_MAX, OLD_DAYS, UNSEEN_MAX, OLD_MAX, UNPROVEN_MAX, RARE_MAX, weakestMax, sourceMax, catchMax, holdScore, holdFine } from './score-scale.js';
 
-export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 });
+const FLORIDA_GRID = { north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 };
+export const WEST_GRID = Object.freeze({ ...FLORIDA_GRID, west: -98.5, east: -88.5 });
+// a worker started with the name 'west' (js/hotspots-west.js) scores the Gulf west of Florida: same code, its own water
+export const GRID = Object.freeze(globalThis.name === 'west' && typeof document === 'undefined' ? WEST_GRID : FLORIDA_GRID);
 
 const CONF_NAMES = ['low', 'medium', 'high'];
 const CONF_LEVEL = { low: 0, medium: 1, high: 2 };

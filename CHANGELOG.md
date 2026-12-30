@@ -21,6 +21,23 @@ Move each one into its date below, with the merge time, when it merges.
 - **Good to know:** state lines stop at the coast. They show where you are, not whose fishing rules count on the water. No local streets. Source: USGS The National Map (Census TIGER roads and outlines). Mississippi to Texas is read only
   once you look there, so opening in Florida costs 0.15 MB more. New check: `dev/land-check.mjs`.
 
+### 3:45 PM — Key West: Navy and Coast Guard waters, and a tap says "no entry" even with no fish picked ([#226](https://github.com/samhawkins29/hotspot-fishing-map/pull/226))
+
+- **What:** six more red outlines at Key West and Boca Chica. Three are no entry (Truman Annex south shore, Fleming Key, the airfield danger zone). In the other three you may pass through a channel but not stop or fish (Truman Annex harbor, Trumbo Point with Fleming Key Cut, Boca Chica channel). No hot spots inside.
+- **Also, all over Florida:** tapping water you may not enter now says so at the top of the card. Before, the card said nothing about it unless a fish was picked, and on a phone you had to scroll.
+- **Why:** the app showed hot spots up to 66 in these Navy waters. Part of Samuel's ask (Dec 29, voice) to "fill all the gaps" in every area.
+- **Tested:** `dev/no-entry-check.mjs`, all script checks, and phone and tablet pictures. A second reader compared the outlines and words with the rules and found Fleming Key Cut wrongly shown as no entry; fixed. That fix was checked by script, not by a second person.
+- **Not tested:** any line on the water. The moving zones around cruise ships are not drawn. [Limits](tools/keys_2026_12/README.md).
+
+### 3:31 PM — Red snapper scores off Mississippi, Louisiana and Texas ([#228](https://github.com/samhawkins29/hotspot-fishing-map/pull/228))
+
+- **What:** pick red snapper and look off one of these states. The map now shows colors and rings on rigs, wrecks and reefs at the depths where they live. Tap a ring for the score, why, and that state's rules.
+- **What is tested:** the depths, on 12,995 survey sets from 1987 to 2013. Off Louisiana and Texas the best water is about 100 to 300 ft, deeper than off the Panhandle.
+- **What is not:** which rig or reef is best, and which month. Survey nets and long lines stay off rigs and reefs. The card says so, and no score there goes over 71.
+- **Every other fish there still has no score**, and the app says so. Top spots says there is no list there yet, instead of leaving Florida's spots up. If the scores can't load, the card says that too.
+- **Florida:** no score changes.
+- **Why:** Samuel (Dec 29, voice) wants Texas, Louisiana, Mississippi and Alabama to have what Florida has. [Test and limits](tools/west_scores_2026_12/README.md).
+
 ### 12:27 PM — Space Coast and Southeast: what winter water temperature each fish is caught in ([#222](https://github.com/samhawkins29/hotspot-fishing-map/pull/222))
 
 - **What:** 16 fish cards from Volusia to Miami-Dade now say what water temperature to look for from November to April. Space Coast kings: on 7% of ocean trips at 68°F and up, 2% when it is colder. Southeast bluefish and pompano: go on the

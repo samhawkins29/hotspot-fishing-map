@@ -61,7 +61,7 @@ const CATREA = {
   'minefield': ['Old minefield', 'Historic minefield area. Do not anchor or trawl.'],
 };
 
-// Air Force and Coast Guard waters around Destin, read in 33 CFR part 334 on Dec 29, 2026: what the rule lets a private boat do.
+// Military and Coast Guard waters, read in 33 CFR parts 334 and 165 (around Destin on Dec 29, 2026): what the rule lets a private boat do.
 const OPEN_BUT = 'Boats may enter. Air Force patrol boats can check who you are, and during a high security threat you need permission to enter, pass, anchor or drift.';
 const ZONE_RULES = {
   '334.700': 'Air Force gunnery ranges in Choctawhatchee Bay. Open to boats except while firing is on; then stay out. Eglin announces it ahead of time.',
@@ -70,6 +70,9 @@ const ZONE_RULES = {
   '334.730': 'Air Force waters around Santa Rosa Island. The danger zone, 1 nm around the test site, is closed to everyone during a test (usually under an hour, at most twice a week). In the wider restricted areas boats may enter, but patrol boats can check who you are, and a high security threat can close them.',
   '334.740': OPEN_BUT, '334.742': OPEN_BUT, '334.744': OPEN_BUT,
   '334.746': 'Coast Guard Station Destin. Closed to everyone at all times without permission from the station.',
+  // Key West, read Dec 30, 2026
+  '334.610': 'Navy waters at Key West and Boca Chica. No boat may enter or cross Truman Annex south shore (area 1), Fleming Key (area 4) or the Boca Chica airfield danger zone, day or night. At Truman Annex harbor (2), Trumbo Point (3) and Boca Chica (5) registered boats may pass through the channels at minimum wake, but not stop, anchor, fish or land. Fleming Key Cut is one of those channels.',
+  '165.764': 'Coast Guard waters at Trumbo Point, Key West. No entry without permission. Boats may pass through Fleming Key Cut and the Key West Bight channel at safe speed, but not anchor, loiter or fish.',
 };
 const WHALE_NOTE = 'Right whales: it is illegal to come within 500 yards of a North Atlantic right whale anywhere (50 CFR 224.103). From Nov 15 to Apr 15, boats 65 ft and longer must keep to 10 knots or less in the Southeast slow zone (about Brunswick, GA to just south of St. Augustine). Smaller boats are asked to slow down too. Calving mothers rest near the surface and are hard to see.';
 
@@ -262,7 +265,7 @@ export function describe(cls, p = {}) {
     if (/Ship Reporting/i.test(p.OBJNAM || '')) { title = 'Ship reporting area (right whales)'; name = ''; what = 'Ships 300 gross tons and up must report in by radio when entering, Nov 15 to Apr 15, so they can be told where whales are.'; angler = 'Does not apply to recreational boats.'; }
   }
   if (cls === 'resare' || cls === 'mipare' || cls === 'ctnare') {
-    const zone = ZONE_RULES[String(p.INFORM || '').match(/33 ?CFR ?(334\.\d+)/)?.[1]];
+    const zone = ZONE_RULES[String(p.INFORM || '').match(/33 ?CFR ?((?:Part )?(?:334|165)\.\d+)/)?.[1].replace('Part ', '')];
     if (zone) { what = zone; angler = 'Read the full rule before you go.'; }
   }
   if (cls === 'prcare' || cls === 'twrtpt') { if (/whale/i.test(p.INFORM || '')) warn = WHALE_NOTE; }

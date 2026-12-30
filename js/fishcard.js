@@ -36,12 +36,13 @@ function rigHTML(kb, id) {
     <button type="button" class="hs-rig-btn" data-rigs-for="${esc(id)}">Rigs ›</button></p>`;
 }
 
-/** The same card where the app has no scores: off Mississippi, Louisiana and Texas, and on Alabama's reefs. f: { id, name, st, stateName, month, reg } and { how, where, food }. */
+/** The same card where the app has no scores: off Mississippi, Louisiana and Texas, and on Alabama's reefs. f: { id, name, st, stateName, month, low } and { how, where, food }.
+ *  low: it does have scores in this water, but not on this spot. lost: the scores could not be had, so nothing is known about the spot. */
 export function stateCardHTML(f, { guide, kb }) {
   const look = firstLine(lookFor(guide, f.id, f.area, f.month)), tip = topTip(guide, f.id, f.area, f.month);
   return `<div class="hs-card hs-info hs-state">
     <h3>${esc(f.name)} off ${esc(f.stateName)}</h3>
-    <p class="small">No score here yet: this water is not tested yet.${hasState(guide, f.id, f.st) ? '' : ` We have no research or captain tip on this fish from ${esc(f.stateName)}, so these lines come from elsewhere.`}</p>
+    <p class="small">${f.low && f.lost ? 'The score did not load. Tap again when you have signal.' : f.low ? 'Scores too low to show: not the right depth, or no rig, wreck or reef we know of here.' : 'No score here yet: this fish is not tested here yet.'}${hasState(guide, f.id, f.st) ? '' : ` We have no research or captain tip on this fish from ${esc(f.stateName)}, so these lines come from elsewhere.`}</p>
     ${look ? `<p><strong>Look for:</strong> ${esc(look)}</p>` : ''}${tip ? `<p><strong>${tip.from ? `How they do it in ${esc(tip.from)}` : 'How'}:</strong> ${esc(firstLine(tip.text))}</p>` : ''}
     ${tip && !tip.from ? '' : rigHTML(kb, f.id) /* our usual rig could argue with that captain */}
     ${rulesFold(f.id, f.water)}

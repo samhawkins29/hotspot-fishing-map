@@ -87,17 +87,17 @@ if (only !== 'data') {
     await page.waitForTimeout(4000); // the scores load
     await page.evaluate(() => window.hotspot.fishRank.open()); await page.waitForTimeout(1500);
     let t = await text('#fishrank-sheet');
-    ok(/No fish scores or seasons off Mississippi yet/.test(t) && !/\/100/.test(t), `${name}: Fish to target now says there are no scores there`);
+    ok(/No list of best fish or spots off Mississippi yet/.test(t) && !/\/100/.test(t), `${name}: Fish to target now says there are no scores there`);
     await snap('4-target'); await press('#fishrank-sheet [data-fk-close]');
     await page.evaluate(() => window.hotspot.ramps.open()); await page.waitForTimeout(800);
     t = await text('#ramps-sheet');
-    ok(/No fish scores or seasons off Mississippi yet/.test(t), `${name}: Best ramp says so too`);
+    ok(/No list of best fish or spots off Mississippi yet/.test(t), `${name}: Best ramp says so too`);
     await press('#ramps-sheet [data-rp-close]');
 
     await page.evaluate(() => (document.querySelector('#tm-trip') || document.querySelector('#btn-trip')).click()); await page.waitForTimeout(2500); await snap('5-trip'); await page.waitForSelector('#trip-sheet .tp-fish-chip');
     await page.waitForTimeout(1000);
     t = await text('#trip-sheet');
-    ok(/No fish scores or seasons off Mississippi yet/.test(t) && !/peak|slow this month|Best scores/.test(t) && !(await page.$('#trip-sheet .tp-fish-chip.on')), `${name}: Plan my trip picks nothing and calls no month good or slow`);
+    ok(/No list of best fish or spots off Mississippi yet/.test(t) && !/peak|slow this month|Best scores/.test(t) && !(await page.$('#trip-sheet .tp-fish-chip.on')), `${name}: Plan my trip picks nothing and calls no month good or slow`);
     await snap('5-trip');
     await press('#trip-sheet [data-tp-kind="reef_bottom"], #trip-sheet [data-tp-kind="reef"]'); await page.waitForTimeout(600); await press('#trip-sheet [data-tp-fish="greater_amberjack"]'); await page.waitForTimeout(600);
     await press('#trip-sheet [data-tp-tab="day"]'); await page.waitForTimeout(2500);

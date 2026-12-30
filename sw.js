@@ -55,7 +55,7 @@ const SHELL_FILES = [
   'js/basemap.js',
   'js/satellite.js',
   'js/gapmap.js',
-  'js/hotspots.js',
+  'js/hotspots.js', 'js/hotspots-west.js',
   'js/hotspot-worker.js',
   'js/panel.js',
   'js/gpx.js',
