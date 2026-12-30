@@ -82,6 +82,8 @@ export const MAP_THEME = {
   // MPA / closed areas: brighter red and a dark halo at night
   'no-anchor-line': { 'line-color': T('#b26a00', '#ffb74d', '#7a4300') },
   'no-anchor-label': { 'text-color': T('#8a5000', '#ffcc80', '#6b3a00'), 'text-halo-color': HALO },
+  'motor-zones-line': { 'line-color': T('#b26a00', '#ffb74d', '#7a4300') },
+  'motor-zones-label': { 'text-color': T('#8a5000', '#ffcc80', '#6b3a00'), 'text-halo-color': HALO },
   'closed-areas-line': { 'line-color': T('#c62828', '#ff6b5f', '#b00000') },
   'closed-areas-label': { 'text-color': T('#b71c1c', '#ff8a80', '#b00000'), 'text-halo-color': HALO },
 

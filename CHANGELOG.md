@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Florida Bay and the Keys: where the motor stays off ([#223](https://github.com/samhawkins29/hotspot-fishing-map/pull/223))
+
+- **What:** pole-only, no-motor and idle-speed water is tinted amber on the map, with outlines and words close in. Tap there, or plan a stop there, and the card says what you may run. Marked channels through it show as open.
+- **Also:** closed keys say no landing, and the mangrove lakes where motors must come off the boat say so.
+- **On the boat:** about 105,000 acres of Florida Bay are pole or electric motor only, and the app sent redfish trips there without a word. You may still fish it. No score, season or hot spot changed.
+- **Why:** it was the biggest gap left after the Keys update, under Samuel's ask (Dec 29, voice) to "fill all the gaps".
+- **Tested:** `dev/motor-zones-check.mjs`; a separate reader compared 7,712 points with the park's and NOAA's own outlines and read the rules again. It found closed keys and idle water missing, now added. Chrome at phone and tablet size, Day and Sunlight.
+- **Not tested:** on the water or a real tablet. The day plan warns about the stop, not the run to it. Gaps: [tools/keys_2026_12](tools/keys_2026_12/README.md).
+
 ## 2026-12-29
 
 ### 11:50 PM — Florida Keys: local how-to for the bay and the flats, and waters you may not enter ([#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218))

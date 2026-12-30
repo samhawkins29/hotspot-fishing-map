@@ -27,6 +27,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/fish-water-check.mjs` | The "wrong water for this fish" line: facts, sources, places people know, and never on a spot the map calls very good; fish boats catch closer in stay fair past state waters (about 60 s; `--clash` lists fish that score high where boats don't catch them, `--held` the ones held at fair past state waters). |
 | `dev/fish-waters-check.mjs` | No fish is a hot spot past state waters where boats and trawl nets don't catch it, unless the reason it stays is written down; nothing else changes (about 60 s; `--table` lists the squares each fish loses). Ocean water inside the state line is not covered. |
 | `dev/closed-areas-check.mjs` | Closed areas and Keys no-take zones score zero for the fish they close. |
+| `dev/motor-zones-check.mjs` | Pole-only, no-motor and idle-speed water in Florida Bay and the Keys: 50-odd known places say the right thing, marked channels are open, rules cited, saved for no signal. |
 | `dev/inshore-check.mjs` | Inshore scoring: tide, cold snap, ties, tiles in view. |
 | `dev/fishrank-check.mjs` | Fish to target now: every inlet, known seasons, runs by water. |
 | `dev/alsocaught-check.mjs` | "Focus on" card: only fish in reach, in season and really caught are named, closed ones never, every way to fish is sourced (about 50 s; `--show destin --month 12 --fish wahoo` prints a card). |

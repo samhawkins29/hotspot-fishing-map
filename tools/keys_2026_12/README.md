@@ -48,6 +48,11 @@ After a conflict: take main's copy of every shared data file, run these five aga
 
 - No good source: a named Keys captain for cero, almaco, triggerfish, grunts, yellowfin, yellowedge grouper, silk and blackfin snapper; barracuda tides; sheepshead on Gulf wrecks; bonefish best months from catches.
 - Biscayne Bay rests mostly on one magazine article.
-- Not in the app: the sanctuary's no-motor and idle-speed wildlife zones, and Everglades pole-and-troll zones (about 100,000 acres). You may fish them, but not under power. The outlines are public.
+- Motor rules (`motor_zones.py`, `data/motor-zones.json`, Dec 30): pole-only, pole or idle, no-motor, idle-speed and motors-off water, and closed keys, from the park's and NOAA's outlines. No score changes. Limits:
+  - The park's outlines are its 2015 plan. In 2019 the park said the old channels at Dump Key, North Jimmy, Pollock Key and Bob Allen South Cut would become pole/troll; whether they did was not found. Signs win.
+  - A few channel lines graze a zone and Terrapin Bay West runs through one. The gap drawn there is 30 m wide, our number.
+  - On the park's map as idle speed but not found in its written rules, so left out: Long Sound, Trout Cove, East Cape shore, Alligator Bay. Also the Marquesas turtle zone, which NOAA maps but Appendix III does not list.
+  - No outline found: East Creek (no motors), West Lake (6 hp or less), Coot Bay Pond, Homestead Canal, the canoe trails, the closed part around Dove Key, posted water around Duck, Sandy, Porjoe and Tern Keys.
+  - The day plan checks the stop, not the water on the way there.
 - Ramps: no official page lists a boat rinse. Key West ramp fees and the state of White Street Pier were not found. Pelican Harbor's page gives no fee amount.
 - NOAA's own pages disagree on whether Rock Key is still a no-fishing zone. It stays closed here.
