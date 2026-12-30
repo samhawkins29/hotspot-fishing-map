@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- SW: 70°F and up, best in the mid 80s. Anglers had none on about 3,500 Gulf trips below 68°F. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Dec-Feb. KEYS: When the air is cold they won't come as shallow. Surface lures did better as the day warmed, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=46553) C)
 - **Still missing:** a source for the surface temperature value the score uses.
 
@@ -78,6 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Aug. SW: Drift live baits over reefs and wrecks 30-35 miles offshore. ([Cape 2026](https://www.capecoralbreeze.com/sports/sports-columns/2026/08/28/on-the-water-with-capt-bill-russell-it-was-another-week-of-typical-summer-fishing/) C)
 - Jul. ECF: Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - KEYS: Quiet flat: leave the loud popper in the box. Crank a plug or tube lure fast across the top. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
 - KEYS: Rip a tube lure fast past them on 12-20 lb braid, says Anglers Journal. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
@@ -186,7 +188,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
-| ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
+| ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.2 |
 | SE | 0.6 | 0.6 | 0.8 | 0.8 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.7 |
 | KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 |
@@ -230,6 +232,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Ma
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Nov 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle May 0.03 -> 0.4, October 0.03 -> 0.45. Why: angler interviews, both halves of the years agree.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF Nov 0.2 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

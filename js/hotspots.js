@@ -20,7 +20,7 @@ import { rulesBlock, rulesFold, keepAt, checkLabel, askWho } from './fishrules.j
 import { STATES, regionFor } from './staterules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
-import { loadGuide, guideParts, guideRegion, catchLines } from './fishguide.js';
+import { loadGuide, guideParts, guideRegion, catchLines, tempLines } from './fishguide.js';
 import { fishCardHTML, loadTackle } from './fishcard.js';
 import { moreHTML } from './more.js';
 import { bottomBite } from './bottomtemp.js';
@@ -277,7 +277,7 @@ export async function initHotspots(map, opts = {}) {
   const clean = (t) => String(t || '').replace(TAG_RE, '').trim();
   // The fish card's folded parts, by question: how to catch it, season and where to look, what it eats (HTML)
   function speciesParts(sp, region, month, { cold = false, depth = null, area = region } = {}) {
-    const raw = sp.raw, web1 = foodWebHTML(sp.id, region, month, depth);
+    const raw = sp.raw, web1 = foodWebHTML(sp.id, region, month, depth, area);
     const g = guideParts(guide, sp.id, area, month, { skipWants: !!web1 });
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
       .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
@@ -293,7 +293,7 @@ export async function initHotspots(map, opts = {}) {
     };
   }
   // what it eats, which of that is around here now, does it follow its food, how it picks a reef
-  function foodWebHTML(id, region, month, depth) {
+  function foodWebHTML(id, region, month, depth, area = region) {
     const f = web?.fish[id];
     if (!f) return '';
     const now = foodNow(web, id, region, month, depth), baits = baitsNow(web, id, region, month, depth, 3);
@@ -301,7 +301,7 @@ export async function initHotspots(map, opts = {}) {
     if (now.length) h += `<p><strong>Food around here in ${MONTHS_LONG[month - 1]}:</strong> ${esc(now.slice(0, 5).map((x) => x.name).join(', '))}.${baits.length ? ` <strong>Bait that copies it:</strong> ${esc(baits.join('; '))}.` : ''}</p>`;
     h += `<p><strong>Does it follow its food?</strong> ${esc(f.follows_food || 'Not known. We found no study that says.')}</p>`;
     if (f.finds_its_rock) h += `<p><strong>How it picks a spot:</strong> ${esc(f.finds_its_rock)}</p>`;
-    if (f.bottom_temp && !guide?.fish[id]?.temp?.some((e) => !e.regions || e.regions.some((r) => !['AL', 'MS', 'LA', 'TX'].includes(r)))) h += `<p><strong>Bottom temperature:</strong> ${esc(f.bottom_temp)}</p>`;
+    if (f.bottom_temp && !tempLines(guide, id, area).length) h += `<p><strong>Bottom temperature:</strong> ${esc(f.bottom_temp)}</p>`;
     if (f.feeds) h += `<p><strong>When and where it feeds:</strong> ${esc(f.feeds)}</p>`;
     const src = sourcesOf(web, id).map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.label)}</a>` : esc(s.label)));
     // whose stomachs: said last, in small print, so the food and the bait stay in view

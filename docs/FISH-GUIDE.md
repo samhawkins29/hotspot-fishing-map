@@ -35,6 +35,8 @@ better are allowed. A tip is always worded as what a captain, club or crew says,
 **Miami and Biscayne Bay** lie across the map's Keys and Southeast areas. A line with the region `MIAMI` shows only there, on top of the lines for the area the map puts that spot in
 (`guideRegion` in `js/fishguide.js`), so nobody in Key West or Stuart gets Biscayne Bay advice. Seasons and scores don't use it.
 
+**The Florida Middle Grounds** work the same way: a line with the region `MIDGROUNDS` shows only in a box round the federal outline (50 CFR 622.74), on top of the Big Bend's lines. Seasons and scores there are still the Big Bend's.
+
 After a change: `python3 -I tools/build_fish_guide.py` (fills in names, links and grades), then `node dev/fish-guide-check.mjs`.
 
 ## Two catch records used to fill gaps (Dec 23, 2026)
@@ -87,4 +89,6 @@ In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` h
 - **Dec 25, 2026:** seven fish were then changed again in one area each, from 2005-2025 interviews, where captains' months beat the app's ([method and test](../tools/captain_tests_2026_12/README.md#the-months-changed-samuels-pick-2026-12-25)). `apply_seasons.py` applies those last.
 - **Dec 29, 2026:** months that were hidden (under 0.4) in the Southwest and Big Bend, where anglers do catch the fish, now show as slow or better: 20 fish. Yellowtail snapper, graysby and yellowfin
   went from "not here" to "Uncommon here" in the Southwest ([list, method and what stayed hidden](../tools/sw_bigbend_2026_12/README.md)).
+- **Dec 29, 2026, Space Coast and Southeast:** 13 fish now show in months that were hidden, only where anglers caught them in both 2005-2014 and 2015-2025. Lane snapper on the Space Coast is no longer "Uncommon here"
+  ([list and what stayed hidden](../tools/east_coast_2026_12/README.md)).
 - **Limit:** it shows what anglers caught, not how many fish were there. Weather, bait and what people were after all play a part.

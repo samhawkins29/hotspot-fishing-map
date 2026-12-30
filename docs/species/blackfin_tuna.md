@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan. SW: Off Anna Maria on full-day trips: troll plugs over the wrecks. ([The 2023](https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/) C)
 - May-Jun. SE: Peak spawning off southeast Florida. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - Oct-Dec. NE: A captain catches 20-30 lb fish from October on. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) A)
 - Jan-Apr. NE: A captain lists tuna trolling for these months. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
@@ -45,15 +46,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Nov. KEYS: Steady on the Islamorada and Marathon humps, a captain says. In winter they move in to the reef edge. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, Jan. ECF: January blackfin: current edges in 120-180 ft. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) B)
+- Tip, Dec. ECF: Best edge: color change plus 1-2 degrees. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) C)
+- Tip, Dec. ECF: December: ballyhoo down the green-to-blue edge. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) C)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
-- Tip, KEYS: Key West's submarine wreck: blackfin almost all year in 238 ft. ([Capt. Robert 'R.T.' Trosset](https://anglersjournal.com/saltwater/key-west-fishing-trosset/) C)
-- Tip, Dec-Feb. LA: Blackfin behind the shrimp boats. ([Capt. Trampus Wagoner](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
-- Tip, Nov-Dec. PAN: November blackfin close to the beach: 35-60 ft, Pensacola to Navarre. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
+- Tip, Jun. ECF: June wahoo and blackfin off the Port. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=249105) C)
 - Tip, Sep. KEYS: September: big blackfin on the humps take live bait and feathers. ([Kit Mobley](https://keysweekly.com/?p=98948) C)
 - Tip, Aug-Nov. KEYS: Hump blackfin: steady from August to mid-November. ([Capt. James Chappell](https://www.sportfishingmag.com/?p=46607) C)
 - Tip, Feb-Jun, Sep-Oct. KEYS: Big blackfin on the Islamorada Hump: February through June. ([Capt. Skip Nielsen](https://www.saltwatersportsman.com/?p=52488) C)
-- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul; SW Aug, Nov-May; BIGBEND all year; PAN Dec-Jun.
+- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul; SW Feb-May, Aug, Nov-Dec; BIGBEND all year; PAN Dec-Jun.
 
 ### Spawning
 
@@ -75,6 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct. SW: Color breaks well offshore of Tampa Bay. ([Florida Sportsman](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
 - SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
@@ -82,6 +85,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. LA: Around shrimp boats off Grand Isle, 10 to 20 lb fish. A bigger yellowfin shows up now and then. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Apr-May. AL, MS, LA, TX: Start around 90 ft down, shallower at night. Nine blackfin tagged at the Midnight Lump off Louisiana averaged that depth and spent 90% of their time above 190 ft. ([Fenton 2014](https://consensus.app/papers/details/w:fe099e0d-1ee4-46d7-ab7d-9642c05ada76/) A)
 - AL, MS, LA, TX: At a deep Louisiana rig (720 ft of water), blackfin were common 65 to 200 ft down. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- Jan. ECF: North of Sebastian Inlet: current edges in 120-180 ft. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
 - KEYS: Keep light-tackle baits above 250 ft on the humps. Below that it is amberjack. ([Sport Fishing](https://www.sportfishingmag.com/?p=47772) C)
 
 ## How to catch it
@@ -101,6 +105,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- May. SW: Drift live shiners or cigar minnows back with no weight. ([The 2018](https://www.islander.org/2018/05/endless-fishing-possibilities-await-anglers-in-may/) C)
 - May. MIAMI: Off Miami in May: vertical jigs over the deeper wrecks. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Mar-Jun. ECF, SE: Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) B)
 - Sep. KEYS: Little squid baits in about 400 ft and deeper in September. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)

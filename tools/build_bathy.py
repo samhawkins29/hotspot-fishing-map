@@ -22,10 +22,10 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves this folder out
+from area import DATA, EAST, IS_WEST, NORTH, SOUTH, WEST  # noqa: E402
 from bathy import pack  # noqa: E402
 
 M_TO_FT = 3.28084
-WEST, EAST, SOUTH, NORTH = -88.5, -78.5, 23.5, 31.5
 STEP = 3 / 3600                  # source cells
 FINE, COARSE = 2, 10             # source cells per fine and coarse cell
 DEEP_FT = 1200                   # fine tiles stop here
@@ -41,7 +41,7 @@ SRTM_EAST, SRTM_SOUTH = -79.7, 24.2
 
 p = argparse.ArgumentParser()
 p.add_argument('work')
-p.add_argument('--out', default='data')
+p.add_argument('--out', default=DATA)
 p.add_argument('--holdout', action='store_true', help='only report the error on soundings left out')
 a = p.parse_args()
 load = lambda f: np.load(os.path.join(a.work, f))
@@ -56,33 +56,38 @@ w, s, e, n = BAHAMAS
 box = np.ix_((lat > s) & (lat < n), (lon > w) & (lon < e))
 blue[box] = unc[box] = np.nan
 fine_src = np.isfinite(blue)
-w, s, e, n = TORTUGAS
-box = np.ix_((lat > s) & (lat < n), (lon > w) & (lon < e))
-q = np.vstack([read_points('soundings.json'), read_points('soundings_approach.json')])
-if a.holdout:
-    q = q[np.arange(len(q)) % 5 != 0]
-q = q[(q[:, 0] > w) & (q[:, 0] < e) & (q[:, 1] > s) & (q[:, 1] < n)]
-qy, qx = np.searchsorted(-lat[box[0][:, 0]], -q[:, 1] - STEP / 2), np.searchsorted(lon[box[1][0]], q[:, 0] - STEP / 2)
-ok = (qy < box[0].size) & (qx < box[1].size)
-qy, qx, q = qy[ok], qx[ok], q[ok]
-miss = []
-for source in (blue[box], crm[box]):  # how far off each one is nearby, squared: soundings within about half a mile count most
-    off = np.zeros(source.shape)
-    np.add.at(off, (qy, qx), np.minimum(np.abs(np.nan_to_num(source[qy, qx] + TORTUGAS_DATUM, nan=99) - q[:, 2]), 40))
-    miss.append((gaussian_filter(off, 10, truncate=8) + 1e-9) ** 2)
-ramp = np.minimum(1, np.minimum.reduce(np.broadcast_arrays((lat[box[0]] - s), (n - lat[box[0]]), (lon[box[1]] - w), (e - lon[box[1]]))) / .02)
-share = np.where(np.isfinite(crm[box]), miss[0] / (miss[0] + miss[1]) * ramp, 0)  # of the relief model, fading out at the edges
-blue[box] = np.where(share > 0, blue[box] * (1 - share) + np.nan_to_num(crm[box]) * share, blue[box])
-unc[box] = 0
-nc = netCDF4.Dataset(os.path.join(a.work, 'srtm15.nc'))
-z = -np.ma.filled(nc['z'][:].astype('f4'), np.nan) * M_TO_FT
-slat, slon = np.asarray(nc['latitude'][:]), np.asarray(nc['longitude'][:])
-srtm = z[np.ix_(np.abs(lat[:, None] - slat).argmin(1), np.abs(lon[:, None] - slon).argmin(1))]
-crm[(lat < SRTM_SOUTH), :] = np.nan
-crm[:, lon > SRTM_EAST] = np.nan
-depth = np.where(np.isfinite(blue), blue, np.where(np.isfinite(crm), crm, srtm))
+if not IS_WEST:
+    w, s, e, n = TORTUGAS
+    box = np.ix_((lat > s) & (lat < n), (lon > w) & (lon < e))
+    q = np.vstack([read_points('soundings.json'), read_points('soundings_approach.json')])
+    if a.holdout:
+        q = q[np.arange(len(q)) % 5 != 0]
+    q = q[(q[:, 0] > w) & (q[:, 0] < e) & (q[:, 1] > s) & (q[:, 1] < n)]
+    qy, qx = np.searchsorted(-lat[box[0][:, 0]], -q[:, 1] - STEP / 2), np.searchsorted(lon[box[1][0]], q[:, 0] - STEP / 2)
+    ok = (qy < box[0].size) & (qx < box[1].size)
+    qy, qx, q = qy[ok], qx[ok], q[ok]
+    miss = []
+    for source in (blue[box], crm[box]):  # how far off each one is nearby, squared: soundings within about half a mile count most
+        off = np.zeros(source.shape)
+        np.add.at(off, (qy, qx), np.minimum(np.abs(np.nan_to_num(source[qy, qx] + TORTUGAS_DATUM, nan=99) - q[:, 2]), 40))
+        miss.append((gaussian_filter(off, 10, truncate=8) + 1e-9) ** 2)
+    ramp = np.minimum(1, np.minimum.reduce(np.broadcast_arrays((lat[box[0]] - s), (n - lat[box[0]]), (lon[box[1]] - w), (e - lon[box[1]]))) / .02)
+    share = np.where(np.isfinite(crm[box]), miss[0] / (miss[0] + miss[1]) * ramp, 0)  # of the relief model, fading out at the edges
+    blue[box] = np.where(share > 0, blue[box] * (1 - share) + np.nan_to_num(crm[box]) * share, blue[box])
+    unc[box] = 0
+if IS_WEST:  # nothing of SRTM15+: what the first two don't cover stays blank
+    depth = np.where(np.isfinite(blue), blue, crm)
+else:
+    nc = netCDF4.Dataset(os.path.join(a.work, 'srtm15.nc'))
+    z = -np.ma.filled(nc['z'][:].astype('f4'), np.nan) * M_TO_FT
+    slat, slon = np.asarray(nc['latitude'][:]), np.asarray(nc['longitude'][:])
+    srtm = z[np.ix_(np.abs(lat[:, None] - slat).argmin(1), np.abs(lon[:, None] - slon).argmin(1))]
+    crm[(lat < SRTM_SOUTH), :] = np.nan
+    crm[:, lon > SRTM_EAST] = np.nan
+    depth = np.where(np.isfinite(blue), blue, np.where(np.isfinite(crm), crm, srtm))
+    del srtm
 water = depth > 0
-del blue, crm, srtm
+del blue, crm
 
 # ---- chart soundings ----
 def soundings(f):
@@ -127,7 +132,8 @@ shift = (g[np.ix_(iy, ix)] * (1 - tx) + g[np.ix_(iy, ix + 1)] * tx) * (1 - ty) +
 depth = np.where(water, np.maximum(depth + shift, 1), 0).astype('f4')
 del shift
 print('datum shift, ft:', ', '.join(f'{nm} {gap[int((NORTH - la) / sq), int((lo - WEST) / sq)]:.1f}' for nm, lo, la in
-      (('Mayport', -81.2, 30.4), ('Canaveral', -80.3, 28.4), ('Miami', -80.1, 25.7), ('Key West', -81.8, 24.5), ('Tampa', -83, 27.6), ('Destin', -86.4, 30.2))))
+      (('Mayport', -81.2, 30.4), ('Canaveral', -80.3, 28.4), ('Miami', -80.1, 25.7), ('Key West', -81.8, 24.5), ('Tampa', -83, 27.6), ('Destin', -86.4, 30.2),
+      ('Dauphin Island', -88.6, 30.0), ('Grand Isle', -90, 29), ('Galveston', -94.6, 29.1), ('Port Isabel', -97, 26)) if WEST < lo < EAST))
 report('datum')
 
 # 2. Where NOAA itself is unsure (5 m or more, mostly past the shelf), lean on nearby soundings: about 1 nm around each

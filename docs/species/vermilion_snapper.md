@@ -25,6 +25,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Not fussy. Survey traps caught them on 15% of sets below 64°F on the bottom and 17-25% in everything warmer. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - In bottom water near 57°F they hardly enter traps, so a slow bite does not mean an empty reef. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
+- Nov-Apr. PAN: Cold surface water is no reason to skip them: anglers had them on 22% of Gulf trips at 62-66°F and 26% above 70. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 60.8-86 °F, found at 53.6-91.4 °F. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
 
 ### Breaks, color and drop-offs
@@ -87,6 +88,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Tip, Dec. ECF: December snapper: 90-150 ft, live shrimp or cut bait. ([Capt. Bo Samuel](https://coastalanglermag.com/st-lucie-county-offshore-december-2026/) C)
 - Tip, PAN: Whole squid or whole ruby red on a 70 ft wreck. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
 
 ### How to fish it
@@ -101,6 +103,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. AL: At night: few lights, squid on a two-hook rig, 20 to 30 minutes on a good spot. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - PAN: Go small. In a northern Gulf hook test, vermilion snapper were 9% of the catch on 9/0 circle hooks and only 1% on 15/0. Bigger hooks caught mostly red snapper. ([Patterson 2012](https://sedarweb.org/documents/s31rd30-effect-of-circle-hook-size-on-reef-fish-catch-rates-species-composition-and-selectivity-in-the-northern-gulf-of-mexico-recreational-fishery/) A)
 - PAN: Small hooks, cut bait, deeper natural bottom. Charter crews from Destin to Orange Beach who switched to that when red snapper was closed went from 12% to 34% vermilion snapper. ([Garner 2015](https://sedarweb.org/documents/sedar45-rd08-direct-observation-of-fishing-effort-catch-and-discard-rates-of-charter-boats-targeting-reef-fishes-in-the-northern-gulf-of-mexico/) A)
+- If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding. ([Florida](https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html) C)
 - If it's slow: SE: They may all sit on one corner of the wreck. Drift every side, two or three times each, before you leave. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=gXe_1fNz4ZE) C)
 - If it's slow: PAN: Bite died on a big patch of natural bottom? Move 50 to 100 yards before you leave it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)

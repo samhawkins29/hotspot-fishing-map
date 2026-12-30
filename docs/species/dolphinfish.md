@@ -16,6 +16,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - Tip, Sep. KEYS: Late summer: blackfin 400+ ft on small squid; mahi in a few hundred feet. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Tip, May. ECF: May mahi: current lines in 180-300 ft. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
+- Tip, May. ECF: In May, amberjack and mahi came off the same 160 to 200 foot spots as the grouper. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
+- Tip, Jun. ECF: June mahi: 140-180 ft, some days past 500. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=249105) B)
 - Tip, May-Aug. KEYS: Off Marathon, start looking at the 650 ft drop, about 13-15 miles out. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - **Still missing:** a source for the depth value the score uses.
 
@@ -51,9 +54,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, Jan. ECF: In January, run north of Sebastian Inlet and work current edges in 120 to 180 feet for blackfin, mahi and sailfish. Look for a color change or a small temperature change. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) B)
 - Tip, Jun. PAN: June mahi: big grass patches and 500 ft or deeper; chum and pitch bait. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) B)
-- Tip, SE, KEYS: Debris that hangs deep beats a flat pallet. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) B)
-- Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- Tip, Apr. ECF: April mahi: first color and temp change past 120 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=214958) B)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Mar-May. NE: Spring trolling for mahi, tuna, wahoo and billfish March to May. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
@@ -84,11 +87,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Oct. SW: Color breaks well offshore of Tampa Bay. ([Florida Sportsman](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
 - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
 - SE, KEYS: One or two frigatebirds flying low mean better fish than a flock of small birds, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - Jun. PAN: Big grass patches, and 500 ft or more, a Destin captain says. Work the open sides and corners. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-12-18-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/) C)
+- Apr-May. ECF: The first color and temperature change past 120 ft. Where two currents meet is best. ([Coastal 2022](https://coastalanglermag.com/?p=214958) C)
+- Jun. ECF: Many came from 140-180 ft off Port Canaveral in June 2026. Some school fish come in to the 80-90 ft reefs. ([Coastal 2026](https://coastalanglermag.com/?p=249105) C; [Coastal 2022](https://coastalanglermag.com/?p=216674) C)
+- Jan. ECF: Off Sebastian, the peaks in 240-260 ft and wherever blue water meets green. ([Coastal 2021](https://coastalanglermag.com/?p=187355) C)
 
 ## How to catch it
 
@@ -107,6 +114,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Apr-May. SW: While you bottom fish, keep a flat line out and a rod ready to cast, most of all when bait or splashes show. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Sep-Oct. ECF: Small lures with small ballyhoo along weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) A)
 - KEYS: Troll to find them by birds and weeds, then throw live pinfish or pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
@@ -294,6 +302,7 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Oct; shown 1
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

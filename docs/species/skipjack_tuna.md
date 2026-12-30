@@ -171,7 +171,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 | ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
-| SE | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.5 | 0.3 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.5 | 0.4 |
 | KEYS | 0.4 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
 | SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
@@ -213,6 +213,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak no
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.25, 'chl': 0.25, 'depth': 0.1, 'slope': 0.05, 'struct': 0.0}; depth {'min': 200, 'opt_min': 400, 'opt_max': 20000, 'max': 25000} -> {'min': 150, 'opt_min': 300, 'opt_max': 20000, 'max': 25000}; slope set; front floor 0.3
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.4, Nov 0.3 to 0.5; KEYS months: Jan 0.6 to 0.4, Feb 0.6 to 0.45, Mar 0.6 to 0.5, Jun 0.6 to 0.5, Jul 0.6 to 0.5, Nov 0.6 to 0.45, Dec 0.6 to 0.4. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE Jan 0.3 -> 0.4, Feb 0.3 -> 0.4, Mar 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

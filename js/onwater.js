@@ -87,12 +87,15 @@ export function initOnWater(ctx) {
   // first-run tips for the next open, so cards never stack on top of each other.
   const sharedOnOpen = /share=/.test(location.hash);
   const afterSafety = (fn) => (ctx.safetyShown ? document.addEventListener('safetyclosed', fn, { once: true }) : fn());
+  let calm;
+  const opened = new Promise((r) => { calm = r; }); // the start screen and tips are done; never after a shared link
   afterSafety(async () => {
     if (sharedOnOpen) { share.openFromHash(); return; }
     // after the tips on the first open too: someone new must not pick a far spot without seeing that today is a day to stay in
     await showTour();
-    if (!goTo.active) today.dailyBar();
+    if (!goTo.active) await today.dailyBar();
+    calm();
   });
 
-  return { goTo, mob, share, today, toast, getFreshPosition, cardButtonsHTML, wireCardButtons };
+  return { opened, goTo, mob, share, today, toast, getFreshPosition, cardButtonsHTML, wireCardButtons };
 }

@@ -23,6 +23,8 @@ on:
       - "tools/build_dangers.py"
       - "tools/bathy.py"
       - "data/bathy/b_*"
+      - "data/west/bathy/b_*"
+      - "tools/area.py"
   pull_request:            # builds and checks, publishes nothing
     paths: *paths
 
@@ -40,7 +42,7 @@ env:
 jobs:
   chart:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -116,6 +118,18 @@ jobs:
           node dev/contours-check.mjs
           python3 -I tools/chart/depths.py pack data depths
 
+      # The same for Mississippi to Texas (docs/WEST.md)
+      - name: Build the depths west of Florida and check them
+        env:
+          AREA: west
+        run: |
+          python3 -I tools/chart/depths.py pack data/west repo-depths-west
+          python tools/build_contours.py raw
+          python tools/cap_depths.py raw
+          python tools/build_dangers.py raw
+          node dev/contours-check.mjs --west
+          python3 -I tools/chart/depths.py pack data/west depths-west
+
       # check_chart.py can't see what NOAA's service left out or renamed: the download lacks it too. So compare with last time.
       # Not reaching GitHub stops the job, and so does having no last chart (then look at the new one and run this by hand with "accept").
       - name: Get the last good chart
@@ -147,6 +161,9 @@ jobs:
           last=repo-depths
           if [ -d last/depths ]; then python3 -I tools/chart/depths.py whole last/depths; last=last/depths; fi
           python tools/chart/check_depths.py depths --last "$last" $ACCEPT || { echo "::error::the depths were refused, not the chart: read the list above"; exit 1; }
+          last=repo-depths-west
+          if [ -d last/depths-west ]; then python3 -I tools/chart/depths.py whole last/depths-west; last=last/depths-west; fi
+          python tools/chart/check_depths.py depths-west --last "$last" $ACCEPT || { echo "::error::the depths west of Florida were refused, not the chart: read the list above"; exit 1; }
 
       # Under a new name, so the last chart is there until the new one is up. Three are kept: deleting the newest one goes back.
       - name: Publish
@@ -156,7 +173,7 @@ jobs:
         run: |
           set -o pipefail
           new="chart-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.tar"
-          tar -cf "$new" -C data chart -C "$PWD" depths
+          tar -cf "$new" -C data chart -C "$PWD" depths depths-west
           gh release view chart-data >/dev/null 2>&1 || gh release create chart-data --title "Sharp chart data" --latest=false \
             --notes "Built from NOAA's public chart data by .github/workflows/chart.yml. Not for navigation."
           gh release upload chart-data "$new"

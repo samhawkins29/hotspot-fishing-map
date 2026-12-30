@@ -3261,9 +3261,9 @@
      0.15
     ],
     "SE": [
-     0.3,
-     0.3,
-     0.3,
+     0.4,
+     0.4,
+     0.4,
      0.4,
      0.4,
      0.4,
@@ -3272,7 +3272,7 @@
      0.6,
      0.6,
      0.5,
-     0.3
+     0.4
     ],
     "KEYS": [
      0.4,
@@ -4555,8 +4555,8 @@
      0.5,
      0.5,
      0.5,
-     0.2,
-     0.2,
+     0.4,
+     0.4,
      0.4,
      0.4,
      0.45,
@@ -4866,12 +4866,12 @@
      0.8,
      0.8,
      0.8,
-     0.35,
+     0.4,
      0.15,
      0.15,
      0.15,
      0.15,
-     0.15,
+     0.4,
      0.8,
      0.8
     ],
@@ -4879,14 +4879,14 @@
      0.6,
      0.6,
      0.6,
+     0.4,
      0.05,
      0.05,
      0.05,
      0.05,
      0.05,
-     0.05,
-     0.05,
-     0.05,
+     0.4,
+     0.4,
      0.6
     ],
     "KEYS": [
@@ -5563,7 +5563,16 @@
    ],
    "why_by_region": {
     "SW": {
-     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too."
+     "season": "Here all year. October to December is the best stretch in NOAA's dock interviews, and winter fish are caught too.",
+     "sst": "Best above about 72°F. In winter they are still caught off this coast down to about 64°F, less often (NOAA dock interviews and satellite water temperature, 2005-2025)."
+    }
+   },
+   "offshore_sst_f_by_region": {
+    "SW": {
+     "min": 62.0,
+     "opt_min": 72.0,
+     "opt_max": 86.0,
+     "max": 91.4
     }
    }
   },
@@ -5661,7 +5670,7 @@
      0.5,
      0.5,
      0.5,
-     0.2,
+     0.4,
      0.2
     ],
     "SE": [
@@ -6695,8 +6704,8 @@
      0.75,
      0.6,
      0.5,
-     0.35,
-     0.3,
+     0.4,
+     0.4,
      0.3,
      0.3,
      0.4,
@@ -8388,18 +8397,18 @@
      0.5
     ],
     "ECF": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
+     0.6,
+     0.7,
+     0.7,
+     0.6,
+     0.45,
      0.4,
      0.4,
      0.4,
-     0.4,
-     0.4,
-     0.5,
-     0.5,
-     0.5
+     0.55,
+     0.6,
+     0.7,
+     0.6
     ],
     "SE": [
      0.7,
@@ -8547,6 +8556,9 @@
    "why_by_region": {
     "KEYS": {
      "depth": "In the Keys good-sized lanes are most common past about 55 ft."
+    },
+    "ECF": {
+     "season": "Here all year, best September to April. Since 2015, about 1 in 4 boats that brought in reef fish here had one, leaving out red snapper trips."
     }
    }
   },
@@ -8900,12 +8912,12 @@
      0.5,
      0.45,
      0.4,
+     0.4,
+     0.4,
+     0.4,
      0.3,
      0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.35,
+     0.4,
      0.45,
      0.5
     ],
@@ -15990,9 +16002,9 @@
      0.3
     ],
     "ECF": [
-     0.1,
-     0.1,
-     0.1,
+     0.4,
+     0.4,
+     0.4,
      0.3,
      0.3,
      0.3,
@@ -16001,7 +16013,7 @@
      0.3,
      0.3,
      0.1,
-     0.1
+     0.4
     ],
     "SE": [
      0.0,
@@ -20118,8 +20130,8 @@
      0.1
     ],
     "SE": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.4,
      0.5,
      0.7,
@@ -20129,7 +20141,7 @@
      0.7,
      0.5,
      0.4,
-     0.3
+     0.4
     ],
     "KEYS": [
      0.4,
@@ -20189,7 +20201,7 @@
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -20333,7 +20345,7 @@
     ],
     "ECF": [
      0.3,
-     0.3,
+     0.4,
      0.5,
      0.7,
      0.9,
@@ -20343,7 +20355,7 @@
      1.0,
      0.8,
      0.5,
-     0.3
+     0.4
     ],
     "SE": [
      0.4,
@@ -21988,18 +22000,18 @@
      0.5
     ],
     "SE": [
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2,
-     0.2
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
     ],
     "KEYS": [
      0.05,
@@ -24171,18 +24183,18 @@
      0.4
     ],
     "SE": [
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4
     ],
     "KEYS": [
      0.1,
@@ -24670,7 +24682,7 @@
      0.5
     ],
     "SE": [
-     0.3,
+     0.4,
      0.4,
      0.4,
      0.5,
@@ -24681,7 +24693,7 @@
      0.6,
      0.5,
      0.4,
-     0.3
+     0.4
     ],
     "KEYS": [
      0.1,
@@ -26177,8 +26189,8 @@
      0.2
     ],
     "ECF": [
-     0.3,
-     0.3,
+     0.4,
+     0.4,
      0.5,
      0.4,
      0.5,
@@ -26188,7 +26200,7 @@
      0.6,
      0.5,
      0.4,
-     0.3
+     0.4
     ],
     "SE": [
      0.1,
@@ -28414,7 +28426,8 @@
      "silver_perch",
      "spottail_pinfish",
      "whitebone_porgy",
-     "white_grunt"
+     "white_grunt",
+     "weakfish"
     ],
     "rare": [
      "bluefin_tuna",
@@ -28423,7 +28436,6 @@
      "cubera_snapper",
      "yellowedge_grouper",
      "bonefish",
-     "weakfish",
      "red_hind",
      "yellowfin_grouper",
      "bigeye_tuna",
@@ -28527,7 +28539,9 @@
      "margate",
      "schoolmaster",
      "tomtate",
-     "whitebone_porgy"
+     "whitebone_porgy",
+     "atlantic_croaker",
+     "gafftopsail_catfish"
     ],
     "rare": [
      "bluefin_tuna",
@@ -28538,12 +28552,10 @@
      "weakfish",
      "yellowfin_grouper",
      "bigeye_tuna",
-     "atlantic_croaker",
      "sand_seatrout",
      "northern_kingfish",
      "spot",
      "bank_sea_bass",
-     "gafftopsail_catfish",
      "knobbed_porgy",
      "pigfish",
      "sand_perch",

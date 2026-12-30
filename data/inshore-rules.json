@@ -357,6 +357,14 @@
      "seagrass": "Grass with bright sandy potholes holds most of the winter trout in the Lower Laguna Madre (Aaron Cisneros, Port Isabel).",
      "oyster": "Mullet gather on the shell reefs in winter. Hop from reef to reef until you find solid fish (Captain Lynn Smith, Port O'Connor)."
     },
+    "SW": {
+     "seagrass": "Around Bonita Springs, trout take a live shrimp under a popping cork over grass in 2 to 4 ft as the water cools in November and December (Captain Greg Stamper).",
+     "channel_edge": "In fall, big trout around Tampa Bay were in channels as deep as 10 ft (Captain Ray Markham)."
+    },
+    "BIGBEND": {
+     "seagrass": "Off Homosassa from July into early November, trout feed over rock and grass in 3 to 6 ft on the outgoing tide (Captain William Toney).",
+     "channel_edge": "In winter, extreme low tides pile trout into the deep pools (Captain Greg DeVault, Econfina)."
+    },
     "KEYS": {
      "channel_edge": "Where the Gulf tide runs in or out it squeezes bait together, and trout wait for it (Captain Juan Garcia, Islamorada).",
      "seagrass": "Tagged Florida Bay trout picked grass broken into many patches (58 fish).",
@@ -551,6 +559,16 @@
     "TX": {
      "marsh_edge": "When a front drains the marsh, reds stack up in the drains and the deeper guts (Captain Glenn Ging, Matagorda, January).",
      "hard_structure": "Clear, saltier Gulf water brings reds to the Galveston jetties (Captain Sharky Marquez)."
+    },
+    "SW": {
+     "oyster": "In October and November, work a live bait near the oyster bars on the lower tides (Captain Greg Stamper, Bonita Springs).",
+     "marsh_edge": "On high tides in October and November, reds move up along the mangroves (Captain Greg Stamper, Bonita Springs).",
+     "seagrass": "On the flats near Pine Island in early October, reds fed on the first part of the incoming tide (Captain Greg Stamper)."
+    },
+    "BIGBEND": {
+     "marsh_edge": "Around St. Marks, look where a small creek runs into deeper water, and at points (Captain Leif Lundquist).",
+     "seagrass": "At Steinhatchee in May and June, reds feed over grass beside sandy potholes on rising water (Captain Ryan Accursio).",
+     "channel_edge": "In winter, extreme low tides pile reds into the deep pools (Captain Greg DeVault, Econfina)."
     },
     "KEYS": {
      "channel_edge": "A cold front pushes redfish off the thin flats and into the channels that drain them (Captain Rick Stanczyk, Islamorada).",
@@ -753,6 +771,13 @@
     "TX": {
      "hard_structure": "Clear, saltier Gulf water brings sheepshead to the Galveston jetties (Captain Sharky Marquez)."
     },
+    "SW": {
+     "hard_structure": "In Tampa Bay, small rock piles and old bridge rubble in the middle of the bay hold sheepshead in late winter, not only the bridges (Captain Mike Genoun).",
+     "docks": "In a Tampa Bay winter, look for dock pilings with oysters on them and let a fiddler crab sink beside them (Hog Squad Fishing)."
+    },
+    "BIGBEND": {
+     "hard_structure": "In February and March the biggest sheepshead gather on nearshore rock to spawn, off Steinhatchee in more than 15 ft (Captain Rick Davidson)."
+    },
     "KEYS": {
      "marsh_edge": "The end of the falling tide packs fish together where small creeks meet the mangroves (Captain Steven Tejera's winter trip near Flamingo)."
     }
@@ -849,6 +874,13 @@
     "patchy": 1.0
    },
    "why_by_region": {
+    "SW": {
+     "bridges": "At the Tampa Bay bridges, fish the down-current side of the pilings (Captain Eli Rico).",
+     "docks": "In January, black drum are caught around docks and seawalls in the canals near Anna Maria and Sarasota Bay (Captain Warren Girle)."
+    },
+    "BIGBEND": {
+     "marsh_edge": "In summer, big black drum cruise the bars and shorelines at Cedar Key (Captain Tommy Thompson)."
+    },
     "KEYS": {
      "marsh_edge": "The end of the falling tide packs fish together where small creeks meet the mangroves (Captain Steven Tejera's winter trip near Flamingo)."
     }
@@ -1002,6 +1034,13 @@
     "patchy": 1.0
    },
    "why_by_region": {
+    "SW": {
+     "docks": "At night, fish the lights with a 3 inch shad or a small plug (Captain Ray Markham, Tampa Bay, August).",
+     "marsh_edge": "In winter, snook move deep into the backcountry (Captain Garrett Drogue)."
+    },
+    "BIGBEND": {
+     "marsh_edge": "In September and October, fish the creek mouths south of the Homosassa River at first light and on the high outgoing tide (Captain William Toney)."
+    },
     "KEYS": {
      "channel_edge": "A cold north wind sends snook to the deepest water, such as the moats around the islands. On an afternoon falling tide, water warmed on the flats drains past the channel edges (Captain Matt Bellinger, Florida Bay).",
      "seagrass": "Snook hide in the bare holes in the grass and ambush bait that swims over (Captain Robert Klein, Florida Bay).",
@@ -1225,6 +1264,9 @@
     },
     "AL": {
      "docks": "When the water falls to a foot or two, flounder slide into pockets 4 to 8 ft deep by docks, rocks and seawalls (Captain Tanner Deas, October)."
+    },
+    "BIGBEND": {
+     "marsh_edge": "Around St. Marks, flounder wait on the bottom at creek mouths at high tide and as it turns, when bait comes out (Captain Leif Lundquist)."
     }
    }
   },
@@ -1335,6 +1377,10 @@
    "why_by_region": {
     "PAN": {
      "hard_structure": "Let the current carry a bait along the jetty rocks. In December flounder are moving off the Destin jetties toward the reefs outside (Captain Adam Schroeder, Destin)."
+    },
+    "SW": {
+     "inlet": "In September, passes around Tampa Bay hold flounder. Drag a jig slowly along the bottom (Captain Ray Markham).",
+     "hard_structure": "In November, look on the sandy seams right beside structure (Captain Dylan Hubbard, Pinellas)."
     }
    }
   },
@@ -1475,6 +1521,9 @@
     "patchy": 1.0
    },
    "why_by_region": {
+    "SW": {
+     "bridges": "In late September, tarpon are caught on the bottom at the Howard Frankland and Gandy bridges (Captain Ray Markham)."
+    },
     "KEYS": {
      "bridges": "Grown tarpon come for the spawning season and stay about 40 to 60 days, while the water is about 79-84°F (47 tagged fish)."
     }
@@ -1771,6 +1820,11 @@
    "why_by_region": {
     "AL": {
      "inlet": "An incoming tide brings clean Gulf water into Perdido Pass. Pompano feed along the current seams (Captain Ben Knight, December)."
+    },
+    "SW": {
+     "inlet": "Look for pompano in sandy passes with clean, moving water (Captain Dylan Hubbard, Pinellas). Around Naples, November and December are good (Captain Todd Geroy).",
+     "bridges": "Pompano hold along bridge edges near the passes (Captain Dylan Hubbard, Pinellas).",
+     "seagrass": "Around Sarasota, pompano mix with trout on the deep grass flats in January and April (Captain Rick Grassett)."
     }
    }
   },
@@ -1949,6 +2003,10 @@
     "patchy": 1.0
    },
    "why_by_region": {
+    "SW": {
+     "inlet": "In January, jacks are in the passes near Anna Maria, out in open water too (Captain Warren Girle).",
+     "seagrass": "In May, jacks run with trout over the deeper grass of Tampa Bay (Captain Aaron Lowman)."
+    },
     "KEYS": {
      "seagrass": "Jacks use the bare holes in the grass to ambush bait (Captain Robert Klein, Florida Bay)."
     }
@@ -2041,6 +2099,12 @@
    "seagrass_inside": {
     "dense": 1.0,
     "patchy": 1.0
+   },
+   "why_by_region": {
+    "SW": {
+     "seagrass": "In May, ladyfish are over the deeper grass flats of Tampa Bay with trout and jacks (Captain Aaron Lowman).",
+     "channel_edge": "In early December around Bonita Springs, low tide put ladyfish and jacks in the channels (Captain Greg Stamper)."
+    }
    }
   },
   "weakfish": {
@@ -2200,6 +2264,9 @@
    "why_by_region": {
     "MS": {
      "docks": "In hard current tripletail sit on the back side of a piling (Craig Brumfield, Mississippi Sound)."
+    },
+    "SW": {
+     "channel_edge": "Check channel markers, buoys and trap floats from August to October. The Egmont Key ship channel was good (Captain Ray Markham)."
     }
    }
   }

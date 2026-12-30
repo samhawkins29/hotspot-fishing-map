@@ -2,7 +2,7 @@
 
 RAW is the folder tools/chart/fetch_enc.py fills. The most detailed chart at a spot wins, for areas and for depth numbers.
 """
-import json, os
+import json, os, sys
 
 import numpy as np
 from rasterio.features import rasterize
@@ -10,8 +10,10 @@ from rasterio.transform import from_origin
 from shapely import make_valid
 from shapely.geometry import shape
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from area import NORTH, WEST  # noqa: E402
+
 M_TO_FT = 3.28084
-WEST, NORTH = -88.5, 31.5
 BANDS = ['general', 'coastal', 'approach', 'harbour']  # the more detailed chart wins
 
 

@@ -17,6 +17,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: The warmer the better in winter: anglers had them on 12% of bay trips above 74°F and 4% at 62-68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - About 64-92°F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - The app: surface water best at 69.8-87.8 °F, found at 64.4-92.5 °F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 
@@ -26,6 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Dec. SW: On the flats in 4-6 ft, Tampa Bay to Sarasota Bay. Drift and jig. ([The 2025](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
+- Jan. SW: In the passes near Anna Maria. Open water is fine, you don't need structure. ([The 2023](https://www.islander.org/2023/01/venture-into-the-gulf-for-pelagic-consistency-variety/) C)
 - Mar-Aug. NE, ECF, SE: Spawning season, offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - all year. SW: Caught all year. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - Jul, Sep-Oct. BIGBEND: Best in Jul and Sep-Oct: anglers caught them on 7% of boat trips inside 10 miles, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -36,7 +39,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Sep. AL: Alabama anglers have caught them best in August and September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul-Sep. LA: Louisiana anglers have caught them best from July to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Oct-Feb; ECF Sep, Dec-Feb; SE Sep-Feb; KEYS all year; BIGBEND Aug, Nov-Jun; PAN Nov-Aug.
+- Jun-Nov. ECF: Net catches in the northern Indian River Lagoon peaked in summer or fall. There were often none in winter and spring. ([Tremain 1995](https://www.vliz.be/imisdocs/publications/ocrd/299044.pdf) A)
+- Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
+- Tip, Dec-Mar. SE: Big jacks off Palm Beach, December to March. ([Capt. Mike Holliday](https://www.floridasportsman.com/editorial/how-to-catch-big-jacks/401954) C)
+- **Still missing:** NE Oct-Feb; ECF Dec-Feb; SE Sep-Feb; KEYS all year; BIGBEND Aug, Nov-Jun; PAN Nov-Aug.
 
 ### Spawning
 
@@ -59,11 +65,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- May. SW: Deeper grass flats around Anna Maria, mixed in with trout. ([The 2018](https://www.islander.org/2018/05/endless-fishing-possibilities-await-anglers-in-may/) C)
+- Oct. SW: Bait schools from the beach out to about 35 ft, Boca Grande to Sanibel. Cast or troll a small shiny spoon. ([Capt 2025](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - Oct-Feb. MIAMI: Biscayne Bay channels in fall and winter, for jacks of 15-30 lb. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
 - From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - Jul. PAN: Rocky, Boggy and Joe's bayous, and East Pass late in the incoming tide. Fish of 15 to 25 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 - AL, MS, LA, TX: Around Louisiana rigs in 72 and 200 ft of water, jack crevalle were seen from top to bottom. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 - AL, MS, LA, TX: Look near the passes. In Texas bay net surveys, grown jacks turned up along the whole coast but generally near passes. ([Getz 2024](https://www.globalseafood.org/advocate/seasonality-distribution-and-harvest-trends-of-crevalle-jack-in-the-gulf-of-mexico/) B)
+- Dec-Mar. SE: Schools of 15-40 lb fish pass Palm Beach, sometimes within 1,000 yards of the sand. ([Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-catch-big-jacks/401954) C)
 
 ## How to catch it
 
@@ -79,6 +88,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SE: A big one is too strong to stop at first. Let it run and tire, then put the pressure on. ([Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-catch-big-jacks/401954) C)
+- Tip, Dec. SW: Late December: drift and jig the flats in 4-6 ft. ([Capt. David White](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) B)
 - Follow the fall mullet run and busting schools; heavy leader. ([Florida Sportsman](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
 
 ### Best light, tide and moon
@@ -235,6 +246,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oc
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Mar 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Jacks show best in September and October; from April to July they are still there but slow. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

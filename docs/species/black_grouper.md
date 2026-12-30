@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec. KEYS: In December yellowtail school on reefs and wrecks from 20 to 100 ft in good numbers and size, and mutton and black grouper show up on the reef around slack or slack-ish tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, May. KEYS: May black grouper: 50 to 120 ft, on any reef full of yellowtail. ([Capt. Nick Borraccino](https://keysweekly.com/42/just-the-tips-catch-the-grouper-while-you-can/) B)
 - Tip, KEYS: Black grouper off Islamorada: about 80 ft on the roll-off. ([Ryan Wenzel](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) B)
+- Tip, May. SE: Off Pompano Beach, wrecks in 75 to 120 ft are good for gag grouper. Black grouper use the same wrecks and deeper ones, out to 240 ft. ([Capt. Skip Dana](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
 - Tip, Oct. KEYS: Tortugas plan: anchor in 50-80 ft, then drift ledges at 180-250 ft. ([Capt. DJ Barrios](https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/) C)
 
 ### Water temperature
@@ -65,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Drop-offs, walls, ledges and rocky bottom deeper than about 60 ft. Bigger fish are deeper. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A)
 - Tagged Dry Tortugas fish kept to a home area, so a reef that held one is worth another try. ([Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A)
 - PAN: A black grouper off Destin is almost surely a gag. Of about 16,700 of the two checked from commercial catches between Cape San Blas and Mobile Bay, only 32 were black grouper. ([Chih 2013](https://sedarweb.org/documents/s33dw17-update-concerning-species-misidentifications-in-the-commercial-landing-data-of-gag-groupers-and-black-groupers-in-the-gulf-of-mexico/) A)
+- May. SE: Wrecks in 75-120 ft off Pompano Beach, and deeper ones out to 240 ft. ([The](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
 - May. KEYS: Any reef in 50-120 ft full of lively yellowtail usually has one or two, a Marathon captain says. ([Keys](https://keysweekly.com/42/just-the-tips-catch-the-grouper-while-you-can/) C)
 - KEYS: The up-current side of a wreck. Muttons sit on the other side, a Lower Keys captain says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
 
@@ -85,6 +87,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - KEYS: Troll two big deep-diving plugs at 5 knots along the edges of patch reefs in 26-35 ft. They sit under the ledges, not on top. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
 - KEYS: While you chum yellowtail, soak a live pinfish on the bottom off the bow: 6-10 oz of lead and a 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
+- SE, MIAMI: Set up so the bait lands on the side of the wreck the current hits first. On a bite, give no line. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C; [The](https://theparklander.com/2019/05/01/diving-in-as-grouper-hogfish-seasons-open/) C)
 - If it's slow: KEYS: Stay anchored and keep chumming. The longer you sit, the better the chance the fish come in. ([Salt Water Sportsman](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
 - Tip, SE, KEYS: Drift for muttons, anchor for grouper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
 - Tip, KEYS: West of Key West: drift live bottom in about 200 ft to dodge sharks. ([Capt. Jamie Connell](https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/) C)
@@ -236,6 +239,7 @@ NE: not shown; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning Dec-May, peak April. Why: Sanchez 2017 courtship-sound recordings at Riley's Hump.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.51 -> 0.62. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.51 -> 0.64.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

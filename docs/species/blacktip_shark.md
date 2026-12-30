@@ -30,6 +30,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jul. SW: Tampa Bay and around Anna Maria: mostly blacktips, with some bulls and hammerheads. ([The 2018](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
 - Jan-Mar. SE: The peak, in huge schools along the beach. Counts fell between 2011 and 2021. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
 - Mar-Apr. ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - Jun-Aug. SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
@@ -41,8 +42,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. AL: In winter blacktips move deeper off Alabama. Winter survey trips found some in about 165-330 ft, in 64-68°F water. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
 - Jun-Sep. AL: Alabama anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug. MS: Mississippi anglers have caught them best from May to August (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, May-Jun. SW: May and June sharks in the shallow bays behind Naples. ([Capt. Todd Geroy](https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/) C)
 - Tip, Feb-Apr. KEYS: February to April sharks: channels 5 to 25 ft deep between flats and islands. ([Capt. Nate Wheeler](https://sportfishingmag.com/?p=61657) C)
-- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Mar-Apr, Nov.
+- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW Aug-Jun; BIGBEND all year; PAN Mar-Apr, Nov.
 
 ### Spawning
 
@@ -65,6 +67,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- May-Jun. SW: Shallow bays behind Naples, often only 4-5 ft deep. ([Naples 2015](https://naplesfishing.com/naples-fishing-report-marco-island-fishing-report/) C)
 - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - KEYS: Flats 3-5 ft deep beside a deep channel, while the water moves. Chum with fresh barracuda or jack and wait until you see one to cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
 - PAN: East of Panama City, Indian Pass was best: 69% of survey net sets had blacktips, mostly young. Crooked Island Sound had 29%, St. Joseph Bay 17% and St. Andrew Bay 6%. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
@@ -88,6 +91,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- May. SW: Fresh cut bait at beaches, passes, flats and the deeper channels. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - KEYS: On the flats, hang a chum bait off the bow and drift with the wind against the tide. A captain likes 15-20 mph of wind for it. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=nR3HxnsczuA) C)
 - KEYS: They cruise the flats and edges. Hang a cut-open barracuda off the boat and wait for the smell to work, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=13235) C)
 - KEYS: Fly: orange or red with flash, on about 50 lb wire. Land it beside the eye; they see poorly, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=13463) C)

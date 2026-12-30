@@ -5,6 +5,7 @@
 //
 // Works offline: data/sat/tides_latest.json holds about 15 days of NOAA predictions and is saved on the device by the
 // service worker; sun, moon and solunar times are worked out here (js/solunar.js). Display only: no hot spot score uses it.
+import { onWest, withWest } from './west.js';
 import { skyEvents, solunarPeriods, solunarStrength, tideHeight, tidesBetween, floridaZone, dayBounds } from './solunar.js';
 import { moonPhase, nextMoon } from './moon.js';
 import { distNM, TIDE_MAX_NM } from './conditions.js';
@@ -60,12 +61,13 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
   sheet.setAttribute('aria-label', 'Tides and solunar');
   document.body.appendChild(sheet);
 
+  onWest(() => { loadedAt = 0; });
   async function load() {
     if (data && Date.now() - loadedAt < REFETCH_MS) return;
     try {
       const r = await fetch('data/sat/tides_latest.json');
       if (!r.ok) throw new Error(r.status);
-      const js = await r.json();
+      const js = await withWest('tides_latest.json', await r.json());
       if (js?.stations?.length && Number.isFinite(js.base)) { data = js; loadedAt = Date.now(); }
     } catch { /* keep the copy we have; render() says so when there is none */ }
   }

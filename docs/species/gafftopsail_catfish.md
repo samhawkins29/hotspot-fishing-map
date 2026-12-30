@@ -36,7 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May, Jul-Oct. AL: Alabama anglers have caught them best in May and again from July to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. MS: Mississippi anglers have caught them best from May to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. LA: Louisiana anglers have caught them best from May to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Nov-Feb; ECF Sep-Feb; SW Oct-Feb; BIGBEND Nov-Feb; PAN Sep-Feb.
+- **Still missing:** NE Nov-Feb; ECF Sep-Feb; SE Jun-Feb; SW Oct-Feb; BIGBEND Nov-Feb; PAN Sep-Feb.
 
 ### Spawning
 
@@ -168,7 +168,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| common | common | hidden (rare) | hidden (rare) | common | common | common |
+| common | common | occasional | hidden (rare) | common | common | common |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -176,7 +176,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.3 | 0.1 | 0.3 | 0.6 | 0.7 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 | 0.4 |
 | ECF | 0.4 | 0.4 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.4 |
-| SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.3 | 0.4 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.3 | 0.4 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 | 0.1 |
@@ -216,6 +216,7 @@ NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Se
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Mar 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Gafftopsail catfish start showing in March, slowly. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE now shown as Uncommon here, Jan 0.1 -> 0.4, Feb 0.1 -> 0.4, Mar 0.1 -> 0.4, Apr 0.1 -> 0.4, May 0.1 -> 0.4, Jun 0.1 -> 0.4, Jul 0.1 -> 0.4, Aug 0.1 -> 0.4, Sep 0.1 -> 0.4, Oct 0.1 -> 0.4, Nov 0.1 -> 0.4, Dec 0.1 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

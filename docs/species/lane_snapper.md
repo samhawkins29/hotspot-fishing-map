@@ -15,11 +15,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 20-130 ft, found in 0-400 ft; KEYS best in 60-130 ft, found in 0-400 ft; PAN best in 40-130 ft, found in 0-400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
+- Tip, Dec. ECF: December snapper: the 80 and 90 ft reefs. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) A)
+- Tip, Jan. ECF: January snapper: reefs in 85-90 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=187355) A)
+- Tip, Apr. ECF: April lanes and mangroves: artificial reefs in 45-75 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=214958) B)
+- Tip, May. ECF: In May, the 60 and 90 foot reefs hold mangroves, triggerfish and lanes. Sharks will try to take them from you. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=215526) B)
 - Tip, Mar. PAN: For mangrove snapper, try bigger wrecks and structure, often in about 65 to 90 ft. Put a live shrimp on the bottom hook of a two-drop rig to pick off mangroves and lanes. Carry 6, 8, 12 and 16 oz sinkers so you are ready when wind and current change. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
 - Tip, KEYS: Keys wrecks in 80 to 220 ft: a light current is best. ([Capt. Pepe Gonzalez](https://www.floridasportsman.com/editorial/drifting_anchoring_techniques_wreck_fishing/396289) C)
 
 ### Water temperature
 
+- BIGBEND: Warm water: anglers had them on 1% of Gulf trips above 78°F and almost none below 72. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Survey traps off east Florida caught almost none below 68°F on the bottom. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
@@ -60,6 +65,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. SE: Off Stuart: reefs out to about 80 ft. Summer is best, a captain says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Shallow hard bottom. Spawning fish off Mexico were in 23-85 ft. ([Trejo-Martinez 2021](https://doi.org/10.1002/mcf2.10142) A)
 - PAN: Try 85 to 130 ft. From Panama City to the Big Bend, survey cameras saw lane snapper more often from about 85 ft out, and none past 135 ft on 40 deeper sites. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-06-lane-snapper-lutjanus-synagris-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
+- Apr-May, Dec-Jan. ECF: The 80 and 90 ft reefs. In April, artificial reefs in 45-75 ft too. ([Coastal 2025](https://coastalanglermag.com/?p=244732) C; [Coastal 2021](https://coastalanglermag.com/?p=187355) C; [Coastal 2022](https://coastalanglermag.com/?p=214958) C; [Coastal 2022](https://coastalanglermag.com/?p=215526) C)
+- SE: Try the sand beside the reef as well as the reef. Lanes fed there more than mangrove snapper did. ([Barbieri 2003](https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report) A)
 - Sep-Feb. KEYS: Keys grass beds hold more of them in fall and winter, two years of net surveys found. Mostly small ones. ([SEDAR](https://sedarweb.org/documents/sedar-64-rd-11-fish-assemblages-in-seagrass-habitats-of-the-florida-keys-florida-spatial-and-temporal-characteristics/) A)
 - SE: Sandy drops right beside big rock ledges, where southeast Florida divers saw large schools at likely spawning spots. ([FWC](https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report/) A)
 
@@ -87,7 +94,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- ECF: Go past the 70-90 ft reefs. A Canaveral captain gets two-pounders on deeper ones. ([Capt. Joey Spoerle](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
+- ECF: Go past the 70-90 ft reefs. A Canaveral captain gets two-pounders on deeper ones. ([Capt. Joey Spoerle](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) A; [Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SW: Farther out, in 120-200 ft. ([Capt. Dylan Hubbard](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - SE: Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - KEYS: Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
@@ -194,14 +201,14 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 |
+| ECF | 0.6 | 0.7 | 0.7 | 0.6 | 0.5 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.7 | 0.6 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.8 | 0.8 | 0.5 | 0.8 | 0.8 | 0.8 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.4 |
 | PAN | 0.3 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Jul, Aug, Oct, Nov, Dec; shown 11/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 8/12 months; SE: peak none; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Jul, Aug, Oct, Nov, Dec; shown 11/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.8, front 0, chlorophyll 0, slope 0.
 
@@ -240,6 +247,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 7/12 months; SE: peak n
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle depth band changed. Lane snapper: start at about 40 ft; closer in than that is thin. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle December 0.35 -> 0.4, so it shows faintly. Why: 0.41 of its best months in 21 years of dock interviews, on only 9 trips.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF Jan 0.5 -> 0.6, Feb 0.5 -> 0.7, Mar 0.5 -> 0.7, Apr 0.5 -> 0.6, May 0.4 -> 0.45, Sep 0.4 -> 0.55, Oct 0.5 -> 0.6, Nov 0.5 -> 0.7, Dec 0.5 -> 0.6. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

@@ -19,7 +19,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Nov-Apr. PAN: Want bait? Look for 72°F and up: anglers had them on 4% of Gulf trips there, 1% at 68-72°F, and just one in 1,503 trips below 68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 

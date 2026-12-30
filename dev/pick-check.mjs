@@ -164,7 +164,7 @@ jobs.push(async () => { // Fish to target now, leaving from Destin with the map 
   await pick(page, 'gray_triggerfish'); await settled(page);
   await page.evaluate(() => document.querySelector('#tm-fishrank, [id*=fishrank]')?.click());
   await page.waitForSelector('[data-fr-show], .fr-row, #fishrank-sheet li button', { timeout: 60000 }).catch(() => {});
-  await page.locator('#fishrank-sheet button:has-text("triggerfish"), .sheet:not([hidden]) button:has-text("Gray triggerfish")').first().click({ timeout: 60000 });
+  await page.locator('#fishrank-sheet button:has-text("triggerfish"):visible').first().click({ timeout: 60000 });
   await page.waitForTimeout(3000);
   const l = await settled(page), c = await page.evaluate(() => hotspot.map?.getCenter?.().lng);
   ok(l.length && l.every((z) => /Destin/.test(z.where)), `Fish to target now from Destin lists Destin's water (${l.map((z) => z.where).join(' | ')}; map at ${c})`);

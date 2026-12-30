@@ -11,6 +11,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - It scrapes barnacles off rocks and pilings, so it lives on structure. It goes offshore to spawn in late winter and early spring. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sheepshead/) B)
 - NE: On natural reefs from South Carolina to Jacksonville, net tows caught few, but more in 52-72 ft than in 75-121 ft. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A)
+- ECF: Winter and early spring are when tagged fish from the Kennedy Space Center lagoon turned up at the inlets. Only 8 fish. ([Tremain 2004](https://corpora.tika.apache.org/base/docs/govdocs1/490/490190.pdf) A)
 - Oyster bars, seawalls and tidal creeks inshore. Live bottom, rigs and other hard things covered in growth offshore. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A; [Reeves 2018](https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - The app: Sticks close to bottom structure such as artificial reef modules, concrete rubble and bridge spans, rock piles and bottom snags; spots near mapped structure score higher. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 
@@ -20,7 +21,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Nov-Mar. SW: Best below about 68°F: anglers had them on 16% of cold-month bay trips at 60-68°F and 8% above 70. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - In winter it looks for warmer spots, such as spring outlets and river discharges. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sheepshead/) B)
+- Nov-Apr. PAN: In the bays, colder is better: on 9% of trips when the Gulf off the beach is below 68°F, 5% at 68-72°F and 2% above. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
@@ -29,6 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Jan-Mar. BIGBEND: Schooled up in the Gulf to spawn. Off Crystal River a captain fishes rock piles, wrecks and reefs in 15-30 ft; in late March 2024 they were in 30-40 ft. ([Best](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
 - Nov-Feb. BIGBEND: Best in Nov-Feb: anglers caught them on 6% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. NE: A club column says they move in now: jetties, bridges and the ICW. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
 - Mar-Apr. NE: Two top club anglers target big ones offshore in 45-60 ft. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
@@ -53,10 +57,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan-Mar. AL: Alabama anglers have caught them best from January to March (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov-Mar. MS: Mississippi anglers have caught them best from November to March (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Oct-Jan. LA: Louisiana anglers have caught them best from October to January (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Dec. ECF: Volusia sheepshead: jetties, docks and bridges. ([Capt. Jeff Patterson](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) B)
+- Tip, Jan-Mar. BIGBEND: Crystal River sheepshead: schooled offshore in 15-30 ft, January to March. ([Capt. Nick Warrington](https://www.highoctanefishing.com/best-time-to-fish-crystal-river-florida) C)
+- Tip, Feb-Mar. BIGBEND: Steinhatchee sheepshead: rock past 15 ft, or the Steinhatchee Reef. ([Capt. Rick Davidson](https://seahag.com/february-2022-fishing-report-and-march-forecast/) C)
 - Tip, Dec-Mar. PAN: Winter sheepshead: the down-current side of bridge pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Tip, Feb. AL: February: wood and seawalls in 5 to 6 ft. ([Capt. Tanner Deas](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-february-20-26-2026/) C)
 - Tip, Feb-Mar: Sheepshead pile up to spawn in February and March. ([Dave Ferrell](https://www.youtube.com/watch?v=AV3jpZfd6Qk) A)
 - Tip, Mar. NE: March: sheepshead fire up, whiting in surf, pompano and flounder follow. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
+- Tip, Feb-Mar. BIGBEND: Suwannee sheepshead: males first, big females in March. ([Capt. Russ Roy](https://gofc.us/targeted-species/sheepshead/) C)
 - **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Dec; KEYS May-Feb; SW May-Aug; BIGBEND May-Oct; PAN Jun-Nov.
 
 ### Spawning
@@ -83,6 +91,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
+- Feb-Mar. BIGBEND: Off Cedar Key, Suwannee and Steinhatchee they move out to about 8-50 ft. Smaller males come first, bigger females in March. ([Gainesville](https://gofc.us/targeted-species/sheepshead/) C)
 - Oyster bars, seawalls and creeks. In late winter, rocks, artificial reefs and channel markers. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - Jan-Mar. SW: Tampa Bay: small rock piles and old bridge rubble in the middle of the bay, as well as the bridges. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) A)
 - Dec-Mar. PAN: The down-current side of bridge pilings on calm, foggy mornings. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
@@ -90,6 +99,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan-Mar. AL: For sheepshead, an Alabama state biologist points to the Perdido Pass jetties and the gas rigs. ([Rainer 2023](https://www.outdooralabama.com/articles/now-time-target-sheepshead-coastal-waters) B)
 - Jun-Aug. AL, MS, LA, TX: At small Louisiana rigs in 18 to 55 ft in summer, the ones with more legs tended to hold more sheepshead. ([Munnelly 2020](https://sedarweb.org/documents/sedar-74-rd91-spatial-and-temporal-influences-of-nearshore-hydrography-on-fish-assemblages-associated-with-energy-platforms-in-the-northern-gulf-of-mexico) A)
 - AL, MS, LA, TX: On Texas artificial reefs, cameras saw sheepshead on the ones in about 110 to 200 ft, not the deeper ones, and more on sunken ships. ([Ajemian 2015](https://dx.doi.org/10.1371/journal.pone.0126354) A)
+- Dec-Jan. ECF: Ponce Inlet jetties, and docks and bridges on the Halifax and Indian River. ([The](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C)
+- Jan. ECF: The ends of the inlet jetties, and the ends of docks on a cool day. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C; [Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C)
+- SE: Stuart: the Roosevelt Bridge, and docks and bridges in Martin County. ([Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C; [Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
 - Dec-Feb. KEYS: Near Flamingo: feeder creeks along the mangroves, on the last of the falling tide. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
 
 ## How to catch it
@@ -106,6 +118,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Feb-Mar. BIGBEND: A live shrimp on a plain jighead and 12-20 lb leader. Let it hang in the current at the depth the fish are. ([Gainesville](https://gofc.us/targeted-species/sheepshead/) C)
 - Jan-Mar. SW: Let a fiddler crab sink with no weight between dock pilings that have oysters on them. Watch the line for a jump. ([Hog Squad Fishing](https://www.youtube.com/watch?v=cVUlq_DuSaA) B)
 - Dec. NE: Live shrimp, fiddler crab or a chunk of blue crab at jetties and bridges. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
 - Nov. NE: Fiddler crab on a size 2 hook with 1/8 oz or less. Let it pause on the bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
@@ -115,12 +128,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. PAN: Fiddler crab, oyster or ghost shrimp right beside the piling. Lift the rod slowly; set the hook only if it stays loaded. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Mar-Apr. PAN: At the jetties: shrimp or fiddler crab on a No. 2 circle hook with only a split shot. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 - Dec. AL: Perdido Pass bridge: 1/2-1 1/2 oz Carolina rig, small hook, live shrimp or a fiddler crab. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/) C)
+- Dec-Feb. ECF: A fiddler crab on a jig head, or fresh shrimp on a sliding sinker rig. At the jetties, sand fleas and small shrimp work too. ([The](https://sports.yahoo.com/want-guess-fish-marco-pompano-100328622.html) C; [The](https://sports.yahoo.com/winter-bring-tough-days-anglers-101054239.html) C)
+- Jan. SE: A jig tipped with shrimp, at docks and bridges or over Jupiter's grass flats in 2-7 ft. Look for bait first. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C; [Coastal 2021](https://coastalanglermag.com/?p=187281) C)
 - Dec-Feb. KEYS: A live shrimp on a jig head, dragged slowly along the bottom. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
+- If it's slow: BIGBEND: Offshore, change the depth your bait hangs at until you find them. ([Gainesville](https://gofc.us/targeted-species/sheepshead/) C)
 - If it's slow: Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=AV3jpZfd6Qk) C)
 - Tip, Dec. PAN: Destin Bridge sheepshead: sit down-current of the concrete pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 
 ### Best light, tide and moon
 
+- BIGBEND: Offshore in late winter, days near the new and full moon, because the tide runs harder. ([Gainesville](https://gofc.us/targeted-species/sheepshead/) C)
 - At Gulf rigs it fed more often, and longer, the further the tide was from slack. ([Reeves 2018](https://consensus.app/papers/details/w:664724ee-407c-45d1-96d5-305c47edc401/) A)
 - Dec-Apr. PAN: Around the change of tide, two captains say: the end of one tide into the start of the next. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C; [Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/) C)
 - Feb. LA: They start to spawn at the Grand Isle rocks. Fiddler crabs, small crabs or shrimp. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
@@ -291,6 +308,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Ma
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Sheepshead peak in February and March; November is a bit better, December and January a bit slower, than the map said. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

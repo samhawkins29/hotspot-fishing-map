@@ -18,6 +18,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft; SE best in 20-120 ft, found in 12-230 ft; SW best in 65-200 ft, found in 50-260 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B; [Florida Sportsman](https://www.floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
+- Tip, May. SW: May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036) C)
+- Tip, Dec. SW: Late December yellowtail in 45-65 ft off Anna Maria. ([Capt. Johnny Mattay](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
 
 ### Water temperature
 
@@ -30,6 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
+- Dec. SW: In 45-65 ft off Anna Maria in late December, with mangrove snapper and hogfish. ([The 2025](https://www.islander.org/2025/12/changes-in-fishing-tactics-temps-ring-in-the-new-year/) C)
 - Dec. KEYS: A captain finds them on reefs and wrecks from 20 to 100 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Oct. KEYS: A captain also fishes the Hawk Channel patch reefs, about 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - May-Sep, Nov. KEYS: Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
@@ -41,7 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, KEYS: Grid-search, verify marks, then anchor. ([Capt. Matt (Marathon Sport Fishing)](https://www.youtube.com/watch?v=VhIEUBWXXN0) C)
 - Tip, Oct-Apr. KEYS: Patch reefs: scout on clear days, fish when it is stirred up. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=186282) B)
 - Tip, Nov-Dec. KEYS: Patch reefs in 10 to 30 ft, right after a strong front. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=206447) C)
-- **Still missing:** SE Dec-Apr; KEYS Jan-Feb; SW all year.
+- **Still missing:** SE Dec-Apr; KEYS Jan-Feb; SW Jan-Nov.
 
 ### Spawning
 
@@ -81,10 +84,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SW: Lighter tackle, about 40 lb, with small hooks and thin strips of squid. ([Hubbard's 2025](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-11-8-25/) C)
 - SE: Off Boca: coarse chum, 20 lb fluorocarbon and a No. 4 hook. You need current. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
 - Jun-Aug. BIGBEND: Middle Grounds, 80-100 ft: let a shrimp sink on a light jig head. A captain skips the chum there because of sharks. ([Capt. Clay Shidler](https://floridasportsman.com/editorial/offshore-fishing-snapper-species/526885) C)
 - KEYS: Anchor up-current and chum a while first. Then let a bait drift back at the speed of the chum, with no more weight than the current needs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
 - Keep the chum steady, about a 7 lb box an hour, and let a bait drift back with it on 20 lb line. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+- If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: KEYS: Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 - If it's slow: KEYS: Nothing after 30 to 45 minutes of chum? Move. If the wind is against the current, go 2 or 3 miles along the reef. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=VH1PdUc-qgk) C)
 - If it's slow: SE: Give the chum 10 to 15 minutes to bring them up. If there is no current, fish for something else. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_yellowtail/396030) C)
