@@ -20,6 +20,7 @@
 .tp-dot-fair { background: var(--dot-fair); }
 .tp-dot-slow { background: transparent; border: 3px solid var(--dot-fair); box-sizing: border-box; }
 .tp-dot-off { background: var(--dot-off); }
+.tp-dot-none { display: none; }
 .tp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .tp-btn {
   min-height: var(--touch); padding: 0 16px; border: 2px solid var(--border-strong); border-radius: var(--radius);

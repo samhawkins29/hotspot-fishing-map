@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Key West: Navy and Coast Guard waters, and a tap says "no entry" even with no fish picked ([#226](https://github.com/samhawkins29/hotspot-fishing-map/pull/226))
+## 2026-12-30
+
+### 3:45 PM — Key West: Navy and Coast Guard waters, and a tap says "no entry" even with no fish picked ([#226](https://github.com/samhawkins29/hotspot-fishing-map/pull/226))
 
 - **What:** six more red outlines at Key West and Boca Chica. Three are no entry (Truman Annex south shore, Fleming Key, the airfield danger zone). In the other three you may pass through a channel but not stop or fish (Truman Annex harbor, Trumbo Point with Fleming Key Cut, Boca Chica channel). No hot spots inside.
 - **Also, all over Florida:** tapping water you may not enter now says so at the top of the card. Before, the card said nothing about it unless a fish was picked, and on a phone you had to scroll.
@@ -19,7 +21,32 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** `dev/no-entry-check.mjs`, all script checks, and phone and tablet pictures. A second reader compared the outlines and words with the rules and found Fleming Key Cut wrongly shown as no entry; fixed. That fix was checked by script, not by a second person.
 - **Not tested:** any line on the water. The moving zones around cruise ships are not drawn. [Limits](tools/keys_2026_12/README.md).
 
-## 2026-12-30
+### 12:27 PM — Space Coast and Southeast: what winter water temperature each fish is caught in ([#222](https://github.com/samhawkins29/hotspot-fishing-map/pull/222))
+
+- **What:** 16 fish cards from Volusia to Miami-Dade now say what water temperature to look for from November to April. Space Coast kings: on 7% of ocean trips at 68°F and up, 2% when it is colder. Southeast bluefish and pompano: go on the
+  coldest water. Yellowtail, snook, trout and jacks: warmer is better. Southeast kings and sailfish: no need to wait for a certain temperature. No score changes.
+- **Why:** Samuel (Dec 29, voice) asked for the same information in every area, and the Panhandle, Southwest and Big Bend already had this.
+- **How:** 64,616 real trips from NOAA dock interviews next to NOAA satellite temperature that day. A line is there only if warm and cold days in the same month differ, in both 2005-2014 and 2015-2025.
+- **Good to know:** it is the ocean off the county, not the water under the boat, and the river lines use the ocean's temperature too. [Method and limits](tools/east_coast_temp_2026_12/README.md).
+
+### 12:19 PM — Fish cards off Alabama, Mississippi, Louisiana and Texas ([#219](https://github.com/samhawkins29/hotspot-fishing-map/pull/219))
+
+- **What:** pick a fish and tap a reef, a rig or open water off one of these states, and the card now says what that state's research and captains know: what to look for, how to catch it, best months, what it eats, and that state's rules. Before, it gave only the rules.
+- **No score there yet**, and the card says so. Where we have nothing from that state on a fish, it says that too.
+- **Off Alabama inside the scored area:** Alabama's own lines come before the Panhandle's. The scores are the same as before.
+- **Florida:** no card says anything different. The colored label on the Rules row ("Open now", "Closed now") is now only as wide as its words, on every card, instead of stretching across a tablet or breaking into three lines on a phone.
+- **Why:** Samuel (Dec 29, voice): "Different state information should not show up when you're looking in Florida, but when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
+- **Not tested:** a real tablet, or any of it on the water.
+
+### 12:10 PM — Leave from Alabama, Mississippi, Louisiana or Texas ([#221](https://github.com/samhawkins29/hotspot-fishing-map/pull/221))
+
+- **What:** Leaving from now has 21 passes, 274 boat ramps and 137 marinas from Perdido Pass to the Mexican border. Pick one and the weather, tides, float plan and Plan my trip follow it, with that state's rules and what captains there say.
+  Each pass gives NOAA's own warning, and each ramp says who listed it and when.
+- **On the boat:** out of Florida nothing changes: the lists still offer Florida's places only. Typing a name finds the others.
+- **No fish scores there yet.** Fish to target now, Best ramp and Plan my trip say so instead of using Florida's. You pick the fish and the spot.
+- **Also:** 52 captain tips for those states show now. The piers list says it is Florida only so far. Fixed: with a port there saved, western water temperatures did not load when the app opened.
+- **Why:** Samuel (Dec 29, voice): "We need to add those three states to our app", then Texas, with "the same stuff we have for Jacksonville".
+- **Not tested:** any ramp or marina one by one, any pass on the water, or a real tablet.
 
 ### 11:48 AM — No more gray squares in the sharp chart after you stop moving the map ([#220](https://github.com/samhawkins29/hotspot-fishing-map/pull/220))
 

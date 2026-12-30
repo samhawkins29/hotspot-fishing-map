@@ -16,7 +16,7 @@
 // where and when, what to do if overdue). Privacy: nothing leaves the device unless you send it.
 import { formatLatLon } from './geo.js';
 import { placeName } from './ramps.js';
-import { INLETS, DEFAULT_INLET, fromLabel, pickedInlet } from './inlets.js';
+import { INLETS, DEFAULT_INLET, fromLabel, pickedInlet, portById, portsFor } from './inlets.js';
 import { floridaZone } from './solunar.js';
 import { distNM } from './ramps-engine.js';
 
@@ -118,7 +118,7 @@ export function describeWhere({ route, center }) {
 /** Nearest inlet name to a point (for "leaving from"), or the home inlet. */
 export function inletNear(pt) {
   let best = INLETS.find((i) => i.id === DEFAULT_INLET) || INLETS[0], bd = Infinity;
-  if (pt) for (const it of INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
+  if (pt) for (const it of portsFor(pt.lon)) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
   return best ? best.name.replace(/\s*\(.*\)$/, '') : '';
 }
 
@@ -162,7 +162,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
   // Where you leave from, and its clock. What the app filled in itself (p.auto) follows when you pick another place; what you typed or sent stays.
   function whereFrom(day) {
     if (p.sentAt) return;
-    const c = map?.getCenter(), at = INLETS.find((i) => i.id === day?.from) || pickedInlet() || getMyPosition?.() || (c && { lat: c.lat, lon: c.lng });
+    const c = map?.getCenter(), at = portById(day?.from) || pickedInlet() || getMyPosition?.() || (c && { lat: c.lat, lon: c.lng });
     const tz = at ? floridaZone(at.lat, at.lon) : '', picked = fromLabel(), a = p.auto || {};
     if ((!p.leave && !p.back) || (a.tz !== tz && a.leave && p.leave === a.leave && p.back === a.back)) {
       const t = tripDefaults(wallNow(tz));

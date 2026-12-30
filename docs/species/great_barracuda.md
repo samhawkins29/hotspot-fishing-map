@@ -22,6 +22,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - SW: 70°F and up, best in the mid 80s. Anglers had none on about 3,500 Gulf trips below 68°F. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Dec-Feb. KEYS: When the air is cold they won't come as shallow. Surface lures did better as the day warmed, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=46553) C)
+- Nov-Apr. SE: Inside the inlets, better with the ocean off the beach 76°F or warmer: on 4% of trips, against 1% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs

@@ -16,7 +16,7 @@ import { placeName } from './ramps.js';
 import { whyFirst } from './close-calls.js';
 import { usableNm } from './boat.js';
 import { checkLabel } from './fishrules.js';
-import { STATES, regionFor } from './staterules.js';
+import { STATES, askAgency, regionFor, noScores } from './staterules.js';
 import { loadAlso, suggest, worthSaying, alsoHTML } from './alsocaught.js';
 
 const FIRST = 5; // fish shown before "Show more"
@@ -57,6 +57,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     ? `<details class="rp-more"><summary>${esc(title)} (${rows.length})</summary><p class="small muted">${esc(note)}</p>${list(rows)}</details>` : '');
 
   function resultsHTML() {
+    if (noScores(inlet())) return `<p class="rp-none no-scores">${esc(noScores(inlet()))} For what you may keep there, open Tools &gt; Fishing rules.</p>`;
     if (busy) return '<p class="rp-busy">Checking every fish against today\'s water…</p>';
     if (err) return `<p class="warn">${esc(err)}</p>`;
     if (!result) return '';
@@ -82,17 +83,17 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
 
   function render() {
     const scroll = sheet.scrollTop;
-    const img = imageLine(), lim = reach();
+    const west = noScores(inlet()) && askAgency(inlet().state), img = west ? '' : imageLine(), lim = west ? null : reach(); // no list there, so nothing about one
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-fk-close aria-label="Close">✕</button>
       <h2>Fish to target now</h2>
-      <help-note class="small muted vw-intro">Best first. Scores within 3 points count as equal, so the fish caught more often or the shorter run goes first. Tap one to see its spot.</help-note>
+      ${west ? '' : `<help-note class="small muted vw-intro">Best first. Scores within 3 points count as equal, so the fish caught more often or the shorter run goes first. Tap one to see its spot.</help-note>`}
       <div class="fk-from"><span>Leaving from</span>${fromButtonHTML('fishrank-sheet', pickedInlet() ? '' : `Nearest: ${short(near())}`)}</div>
-      <div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>
+      ${west ? '' : `<div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>`}
       ${lim == null ? '' : `<p class="small muted">Only spots within ${Math.floor(lim)} nm: your boat's range out and back with a third kept in reserve. It leaves out wind, seas and current. Change it in Plan my trip.</p>`}
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
-      <details class="more"${about ? ' open' : ''} data-fk-about><summary>See more: how the scores work</summary><div class="more-body"><p class="small">The better score goes first, however long the run. Scores within 3 points are about equal, so the fish boats really catch more often goes first, or the shorter run. The score is how well the water suits the fish, not a promise of a bite. The trip numbers are from NOAA dockside interviews, 2015 to 2025: private and charter boats in this part of Florida at this time of year that said they were after that fish, counting fish let go. No number means too few trips to say. Runs are rough distances by water.</p></div></details>
-      <p class="small muted">${img ? `${esc(img)} ` : ''}Scores leave out wind and seas: check Plan &gt; Weather and tides. Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA. Fishing aid only. Not for navigation.</p>`;
+      ${west ? '' : `<details class="more"${about ? ' open' : ''} data-fk-about><summary>See more: how the scores work</summary><div class="more-body"><p class="small">The better score goes first, however long the run. Scores within 3 points are about equal, so the fish boats really catch more often goes first, or the shorter run. The score is how well the water suits the fish, not a promise of a bite. The trip numbers are from NOAA dockside interviews, 2015 to 2025: private and charter boats in this part of Florida at this time of year that said they were after that fish, counting fish let go. No number means too few trips to say. Runs are rough distances by water.</p></div></details>`}
+      <p class="small muted">${img ? `${esc(img)} ` : ''}${west ? '' : 'Scores leave out wind and seas: check Plan &gt; Weather and tides. '}Confirm seasons and limits ${west ? `with ${west}` : 'in the FWC Fish Rules app or with FWC'} and NOAA. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = scroll;
   }
 
@@ -109,6 +110,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
   }
   /** The best open fish from an inlet with good water (60 or more), for Best ramp when the picked fish is slow there. */
   async function goodFrom(start, month, n = 5) {
+    if (noScores(start)) return [];
     const { rows, keep: k } = await rankFrom(start, month);
     return orderFish(rows.filter((r) => r.score >= 60 && !SIDE_FISH.has(r.id)), (id) => k.get(id) !== 'open').open.slice(0, n);
   }
@@ -116,6 +118,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
   async function run() {
     const my = ++seq;
     busy = true; err = ''; render();
+    if (noScores(inlet())) { busy = false; result = null; render(); return; }
     const start = inlet(), month = new Date().getMonth() + 1; // always today, whatever month the map shows
     // opened before the scores are in: wait for them while the sheet is open
     for (let n = 0; !hotspots() && n < 60; n++) { await new Promise((r) => setTimeout(r, 500)); if (my !== seq || sheet.hidden) return; }

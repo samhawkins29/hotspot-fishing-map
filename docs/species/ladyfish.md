@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Nov-Mar. SW: They stay in the cold: anglers had them on 15% of bay trips at 60-66°F and 20% above 68. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Nov-Apr. ECF: In the rivers and lagoon, better with the ocean off the beach 72°F or warmer: on 10% of trips, against 4% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 71.6-87.8 °F, found at 60.8-93.2 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Breaks, color and drop-offs

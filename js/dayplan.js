@@ -17,7 +17,8 @@
 import { askWest, onWest, withWest } from './west.js';
 import { CLOSE } from './close-calls.js';
 import { termsLinks } from './fishrules.js';
-import { INLETS, pickedInlet, nearestInlet } from './inlets.js';
+import { pickedInlet, nearestInlet, portById } from './inlets.js';
+import { askAgency, noScores, stateAt } from './staterules.js';
 import { loadBite, guideRegion } from './fishguide.js';
 import { placeName } from './ramps.js';
 import { distNM } from './ramps-engine.js';
@@ -73,7 +74,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
 
   const day = () => { const t = getTrip(); t.day ||= {}; t.day.mins ||= {}; t.day.spots ||= {}; return t.day; };
   const month = () => Number(getTrip().date.split('-')[1]);
-  const inlet = () => INLETS.find((i) => i.id === day().from) || pickedInlet() || (() => { const c = map.getCenter(); return nearestInlet(c.lat, c.lng); })();
+  const inlet = () => portById(day().from) || pickedInlet() || (() => { const c = map.getCenter(); return nearestInlet(c.lat, c.lng); })();
   const start = () => { const i = inlet(); return i.exit || i; };
   const name = (id) => plain(data().rules?.species.find((s) => s.id === id)?.common_name || id);
   const fish = (id) => data().rundown?.fish.find((f) => f.id === id);
@@ -120,7 +121,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     busy = true; err = ''; redraw();
     try {
       const key = spotKey(), all = `${key}|${t.fish.join(',')}`;
-      const got = await hs.daySpots(start(), t.fish, month(), limitNm());
+      const got = noScores(inlet()) ? [] : await hs.daySpots(start(), t.fish, month(), limitNm()); // no scores there: the spots are yours to pick
       if (my !== seq) return;
       rows = new Map(got.map((r) => [r.id, r]));
       computed = all;
@@ -151,8 +152,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
   /** The newest water at one place: { lat, lon, region, shore, sst, score }. score 0: nothing points to this fish there now. */
   async function reading(id, { lat, lon, region, shore }) {
-    const got = await hotspots().scoreAt(lon, lat, [id], month());
-    return { lat, lon, region: region || got.region, shore: shore ?? null, sst: got.env?.sstF ?? null, score: got.scores.find((x) => x.id === id)?.score ?? 0 };
+    const west = noScores(inlet()), got = await hotspots().scoreAt(lon, lat, [id], month()).catch(() => null); // Florida's scores stop at the line
+    return { lat, lon, region: region || got?.region, shore: shore ?? null, sst: got?.env?.sstF ?? null, score: (!west && got?.scores.find((x) => x.id === id)?.score) || 0 };
   }
   /** Our own spots follow the newest water: in the last days before the trip, not while a Go To runs, and only with water readings on hand. */
   const following = () => follows(getTrip().date) && !heading() && !!waterAge();
@@ -284,7 +285,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
   function whyHTML(id, s) {
     if (s.line) return 'You picked the trolling line on the map.';
-    if (!s.auto && s.score == null) return 'You picked this spot. It has no score: nothing we track points to this fish here this month.';
+    if (!s.auto && s.score == null) return noScores(inlet()) ? 'You picked this spot. There are no scores there yet.' : 'You picked this spot. It has no score: nothing we track points to this fish here this month.';
     const bits = [];
     if (s.auto) {
       // the reef under the pin can score a little under the water around it, and an older saved day may hold another pick
@@ -345,6 +346,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   }
   /** A fish with no good spot in reach: why, and a way to pick one yourself. */
   function noSpotHTML(id) {
+    if (noScores(inlet())) return `<section class="tp-fish"><h3>${esc(name(id))}</h3><p>Pick a spot on the map: a reef, a rig or a place you know. We have no scores there yet to pick one for you.</p><div class="tp-actions">${pickBtn(id)}</div></section>`;
     const r = rows.get(id), port = plain(inlet().name), short = shortRun(id);
     const why = short ? esc(short.text) : r?.pastNm != null ? `The nearest good spot is about ${nm(r.pastNm)} out, too far for your boat's range from ${esc(port)}.` : `No good spot in reach of ${esc(port)} this month.`;
     return `<section class="tp-fish"><h3>${esc(name(id))}</h3><p>${why} Try another fish, or pick a spot yourself.</p><div class="tp-actions">${pickBtn(id)}</div></section>`;
@@ -371,7 +373,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
 
   // ---- step 2: my day ----
   function weather(date, t = getTrip()) {
-    const i = INLETS.find((x) => x.id === t.day?.from) || inlet(), pts = [i, ...t.fish.map((id) => t.day?.spots?.[id]).filter(Boolean)];
+    const i = portById(t.day?.from) || inlet(), pts = [i, ...t.fish.map((id) => t.day?.spots?.[id]).filter(Boolean)];
     const at = (p) => weatherAt({ forecast, outlook, date, lat: p.lat, lon: p.lon, user: limits(), buoy: buoyAt(wind, p.lat, p.lon) });
     return [...pts, ...crossed(pts)].map(at);
   }
@@ -576,7 +578,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         <button type="button" class="tp-btn" data-tp-clear>Start over</button>
       </div>
       ${used.length ? `<details class="more" data-tp-fold="src"${isOpen('src') ? ' open' : ''}><summary>Where this advice comes from</summary><div class="more-body"><p class="tp-src">${srcHTML(used)}</p><p class="small muted">Graded A to F by how far we trust each source. Nothing graded under C is used.</p></div></details>` : ''}
-      <p class="tp-foot">Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. <b>Fishing aid only. Not for navigation.</b></p>`;
+      <p class="tp-foot">Confirm seasons and limits ${askAgency(inlet()?.state) ? `with ${askAgency(inlet().state)}` : 'in the FWC Fish Rules app or with FWC'} and NOAA before you keep a fish. <b>Fishing aid only. Not for navigation.</b></p>`;
   }
 
   // ---- taps ----
@@ -657,13 +659,15 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       show();
       if (ok) {
         const c = map.getCenter(), got = await hotspots()?.scoreAt(c.lng, c.lat, [id], month()).catch(() => null);
+        const ft = got?.env?.depth || (noScores(inlet()) ? depthAt(c.lng, c.lat) : null); // west of our scores the depth map still knows
         const x = got?.scores.find((q) => q.id === id), shut = got?.closed?.ids.includes(id);
-        if (!(got?.env?.depth > 0)) note = 'That point is on land or off our depth map. Your old spot is still there.';
+        if (!(ft > 0)) note = 'That point is on land or off our depth map. Your old spot is still there.';
         else if (shut) note = `${got.closed.name} is closed to ${name(id).toLowerCase()}, so that spot was not used.`;
         else {
           note = '';
-          day().spots[id] = { lat: c.lat, lon: c.lng, name: '', region: got.region, depth: got.env.depth, score: x?.score || null, top: rows?.get(id)?.top || null, auto: false,
-            shore: null, season: got.region ? hotspots().seasonOf(id, c.lng, c.lat, month()) : null };
+          const west = noScores(inlet()); // Florida's scores and seasons stop at the line
+          day().spots[id] = { lat: c.lat, lon: c.lng, name: '', region: (west && stateAt(c.lng, c.lat, id)) || got?.region, depth: ft, score: (!west && x?.score) || null, top: rows?.get(id)?.top || null, auto: false,
+            shore: null, season: got?.region && !west ? hotspots().seasonOf(id, c.lng, c.lat, month()) : null };
           await remeasure();
           return;
         }
@@ -731,7 +735,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     get news() { return firstStay ? [STAY] : sameTrip ? [...changes.filter((c) => !day().spots[c.id]?.was), ...getTrip().fish.filter((id) => day().spots[id]?.was).map((id) => ({ kind: 'spot', tone: 'info', short: `${name(id)} spot moved` }))] : []; },
     /** A saved trip's weather against the last look at it: [{ tone, text, short }]. Spots and fish are looked at when it is opened. */
     async checkSaved(t) {
-      await loadWeather(INLETS.find((x) => x.id === t.day?.from));
+      await loadWeather(portById(t.day?.from));
       const now = picture(t);
       if (t.look?.key === now.key) return { items: compareTrip(t.look, now, { name }) };
       return { items: now.level === 'stay' ? [STAY] : [], look: { ...now, spots: {}, keep: {} } }; // never looked at, or your boat changed: start here

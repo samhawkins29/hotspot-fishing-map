@@ -16,12 +16,13 @@
 // { key, name, saved, trip }; the trip being planned knows which one it came from (trip.plan = { key, name }), so you can save changes to it.
 import { buildRundown, fishForKind, seasonKey, MAX_FISH } from './tripprep-engine.js';
 import { rulesBlock, fishRulesReady, termsLinks } from './fishrules.js';
+import { STATES, askAgency, noScores } from './staterules.js';
 import { moonPhase } from './moon.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
 import { loadPremium, buildView, swapLine } from './rig-premium.js';
 import { openGuide } from './guides.js';
 import { compileRules, regionOf } from './hotspot-engine.js';
-import { INLETS, fromButtonHTML, nearestInlet, pickedPlace, pickInlet, pickPlace } from './inlets.js';
+import { fromButtonHTML, nearestInlet, pickedPlace, pickInlet, pickPlace, portById } from './inlets.js';
 import { placeOfRamp } from './leaving.js';
 import { loadBoat } from './boat.js';
 import { loadOdds } from './fishrank.js';
@@ -45,7 +46,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
 // the group we pick from for each kind of trip (offshore adds one trolled fish)
 const MAIN_GROUP = { offshore: 'reef_bottom', reef: 'reef_bottom', nearshore: 'coastal_pelagic', inshore: 'inshore' };
-const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', slow: 'tp-dot-slow', off: 'tp-dot-off' };
+const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', slow: 'tp-dot-slow', off: 'tp-dot-off', none: 'tp-dot-none' };
 
 let kbP = null, rulesP = null, tipsP = null, bookP = null, gradesP = null;
 /** The tackle knowledge base, fish rules, tips, Rig Book rigs and the premium parts. Shared with Plan > Rigs (js/rigs.js). */
@@ -229,7 +230,7 @@ function fishHTML(f, region, printing, showCompare = true, open = true) {
     ${tipsHTML(f.tips, printing)}
     ${anglersHTML(f.anglers, printing)}
     ${printing ? '' : '<h4>Release and gear rules</h4>'}
-    ${f.gearRule ? `<p class="tp-gear">${esc(f.gearRule)} <span class="tp-muted">Copied 2026-12-20; confirm with FWC.</span></p>` : ''}
+    ${f.gearRule && !STATES[region] ? `<p class="tp-gear">${esc(f.gearRule)} <span class="tp-muted">Copied 2026-12-20; confirm with FWC.</span></p>` : ''}
     ${printing ? '' : list(f.release)}
     ${f.releaseTip ? `<p${printing ? ' class="tp-inline"' : ''}>${printing ? '<b>Release:</b> ' : ''}${esc(f.releaseTip)}</p>` : ''}
     <div class="tp-rules">${rulesBlock(f.id, region)}</div>
@@ -263,18 +264,19 @@ export function rundownHTML(r, { printing = false, isOpen = () => false } = {}) 
     ${packEnd}`;
   const before = printing ? `<section class="tp-night"><h3>The night before</h3>${list(r.nightBefore)}</section>`
     : `<details class="more" data-tp-fold="night"${isOpen('night') ? ' open' : ''}><summary>The night before</summary>${list(r.nightBefore)}</details>`;
-  const foot = `<p class="tp-foot">Tackle advice is a starting point from FWC, Florida Sportsman and other public sources, not a guarantee. Limits are copied daily from FWC and NOAA and can be wrong or out of date: confirm in the FWC Fish Rules app before you keep a fish. <b>Fishing aid only. Not for navigation.</b></p>`;
+  const west = askAgency(r.region); // Alabama to Texas
+  const foot = `<p class="tp-foot">Tackle advice is a starting point from FWC, Florida Sportsman and other public sources, not a guarantee. Limits are copied daily from ${west || 'FWC'} and NOAA and can be wrong or out of date: confirm ${west ? `with ${west}` : 'in the FWC Fish Rules app'} before you keep a fish. <b>Fishing aid only. Not for navigation.</b></p>`;
   if (!printing) {
     return `<div class="tp-doc">${pack}
       <h3 class="tp-h">Rigs, bait and rules for each fish</h3>${fish}
-      <p class="tp-muted">"Hot month" and "slow month" mean when the fish are around, not legal seasons. Open a fish to check its rules.</p>
+      <p class="tp-muted">${west ? '' : '"Hot month" and "slow month" mean when the fish are around, not legal seasons. '}Open a fish to check its rules.</p>
       ${before}${foot}</div>`;
   }
   return `<div class="tp-doc">
     <header class="tp-head">
       <h2 class="tp-title">Trip plan: ${esc(day)}</h2>
       <p class="tp-sub">${esc(r.regionName)} · ${esc(r.fish.map((f) => f.name.replace(/\s*\(.*\)$/, '')).join(', '))} · Moon: ${esc(moon.name)}, ${Math.round(moon.lit * 100)}% lit</p>
-      <p class="tp-muted">"Hot month" and "slow month" mean when the fish are around, not legal seasons. Check the rules block for each fish.</p>
+      <p class="tp-muted">${west ? '' : '"Hot month" and "slow month" mean when the fish are around, not legal seasons. '}Check the rules block for each fish.</p>
     </header>
     ${fish}${pack}${before}${foot}
   </div>`;
@@ -312,14 +314,15 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   /** The part of the state whose seasons this trip uses. An inlet can be picked before the rules have loaded, so opening the trip asks again. */
   function setRegion() {
     const i = planner.inlet(), r = C ? regionOf(C, i.lon, i.lat) : -1;
-    if (r >= 0) trip.region = C.regions[r].id;
+    if (i.state) trip.region = i.state; // its own tips and rules; Florida's seasons stay out
+    else if (r >= 0) trip.region = C.regions[r].id;
   }
 
   const savedTrip = () => { save(); try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || trip; } catch { return trip; } };
   function save() {
     const names = trip.fish.map((id) => (rules?.species.find((s) => s.id === id)?.common_name || id).replace(/\s*\(.*\)$/, ''));
     const reg = rules?.regions.find((r) => r.id === trip.region);
-    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, auto: trip.auto, goal: trip.goal, crew: loadCrew(), picked: trip.picked, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, day: trip.day, drive: trip.drive, plan: trip.plan, look: trip.look, swapped: trip.swapped, saved: new Date().toISOString() };
+    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || STATES[trip.region]?.name || trip.region, fish: trip.fish, auto: trip.auto, goal: trip.goal, crew: loadCrew(), picked: trip.picked, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, day: trip.day, drive: trip.drive, plan: trip.plan, look: trip.look, swapped: trip.swapped, saved: new Date().toISOString() };
     try { localStorage.setItem(TRIP_KEY, JSON.stringify(rec)); localStorage.setItem(SIZES_KEY, JSON.stringify(trip.sizes || {})); } catch { /* storage blocked */ }
     keepLookSaved();
     document.dispatchEvent(new CustomEvent('tripprep', { detail: rec }));
@@ -335,7 +338,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
 
   function chip(s) {
     const on = trip.fish.includes(s.id);
-    const key = seasonKey(s.season);
+    const key = untested() ? 'none' : seasonKey(s.season);
     return `<button type="button" class="rp-fish tp-fish-chip${on ? ' on' : ''}" data-tp-fish="${esc(s.id)}" aria-pressed="${on}"><span class="tp-dot ${DOT[key]}" aria-hidden="true"></span>${esc(s.name)}${on ? '<span class="tp-off" aria-hidden="true">✕</span>' : ''}</button>`;
   }
 
@@ -347,6 +350,8 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       ${planner.boatHTML()}</details>`;
   }
 
+  /** Off Alabama to Texas: no scores or seasons yet, so nothing is picked for you and no month is called good or slow. */
+  const untested = () => noScores(planner.inlet());
   function pickerHTML() {
     const kinds = Object.entries(kb.kinds);
     const fish = fishForKind(kb, rules, trip.kind, trip.region, month()).filter((s) => !trip.fish.includes(s.id));
@@ -363,7 +368,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       </div>
       <div class="rp-scope tp-kinds" role="group" aria-label="Kind of trip">${kinds.map(([id, k]) => `<button type="button" data-tp-kind="${esc(id)}" aria-pressed="${trip.kind === id}">${esc(k.label)}</button>`).join('')}</div>
       <h3 class="tp-h">Your fish</h3>
-      <div class="rp-scope tp-goal" role="group" aria-label="Pick fish for me by">${[['score', 'Best scores'], ['box', 'Fill the box']].map(([id, l]) => `<button type="button" data-tp-pick="${id}" aria-pressed="${trip.auto && (trip.goal || 'score') === id}">${l}</button>`).join('')}</div>
+      ${untested() ? `<p class="small no-scores">${esc(untested())} Pick your fish. You get the gear, the rules and what captains there say.</p>` : `<div class="rp-scope tp-goal" role="group" aria-label="Pick fish for me by">${[['score', 'Best scores'], ['box', 'Fill the box']].map(([id, l]) => `<button type="button" data-tp-pick="${id}" aria-pressed="${trip.auto && (trip.goal || 'score') === id}">${l}</button>`).join('')}</div>`}
       ${picking ? '<p class="rp-busy">Checking the water for the best fish…</p>' : mine ? `<div class="rp-fishes tp-mine">${mine}</div>` : ''}
       ${pickNote && !picking ? `<p class="small tp-picknote" role="status">${esc(pickNote)}</p>` : ''}
       ${picking ? '' : planner.shortRunHTML(fitsRun()) + firstHTML()}
@@ -373,6 +378,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   }
   /** Every other fish, one tap away; in view while the trip has none. */
   function addHTML(now, rest) {
+    if (untested()) return `<details class="more" data-tp-fold="add"${isOpen('add') || !trip.fish.length ? ' open' : ''}><summary><span>Add fish</span></summary><p class="small muted tp-hint">Tap to add or take off, up to ${MAX_FISH}. In order of name.</p><div class="rp-fishes">${[...now, ...rest].sort((a, b) => a.name.localeCompare(b.name)).map(chip).join('')}</div></details>`;
     const some = [...now, ...rest], names = some.slice(0, 3).map((s) => s.name.toLowerCase()).join(', ');
     return `<details class="more" data-tp-fold="add"${isOpen('add') || (!trip.fish.length && !picking) ? ' open' : ''}><summary><span>Add other fish <small>${esc(names)}${some.length > 3 ? ` and ${some.length - 3} more` : ''}</small></span></summary><div class="more-body">
       <p class="small muted tp-hint">Tap to add or take off, up to ${MAX_FISH}. <span class="tp-dot tp-dot-peak"></span> peak <span class="tp-dot tp-dot-fair"></span> fair <span class="tp-dot tp-dot-slow"></span> slow this month here.</p>
@@ -410,13 +416,13 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   /** Your trip was picked earlier: look again so step 1 can still say which fish were left out. */
   function findLeftOut() {
     const hs = hotspots?.();
-    if (near.key === nearKey() || sheet.hidden) return;
+    if (near.key === nearKey() || sheet.hidden || untested()) return;
     if (!hs) { setTimeout(findLeftOut, 1000); return; }
     rankHere(hs).then(() => { if (!sheet.hidden && tab === 'fish' && !picking) render(); }).catch((e) => console.warn('fish left out', e));
   }
   /** Good fish inside the run you picked, any kind, open to keep as far as we know: up to four to tap. */
   function fitsRun() {
-    if (near.key !== nearKey() || !kb) return [];
+    if (near.key !== nearKey() || !kb || untested()) return [];
     const rows = near.rows.filter((r) => r.season >= 0.4 && kb.species[r.id] && !trip.fish.includes(r.id) && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id]
       && !planner.wrongFor(r.id, r) && !['closed', 'check'].includes(keepOn(r.id, r, trip.date).state));
     return orderFish(rows).open.slice(0, 4).map((r) => chip({ id: r.id, name: fishName(r.id), season: r.season }));
@@ -479,6 +485,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   async function pickForMe() {
     const my = ++pickSeq, hs = hotspots?.();
     delete trip.swapped;
+    if (untested()) { trip.auto = false; pickNote = ''; picking = false; changedFish(); return; }
     if (!hs) { // the scores are still loading: keep asking while the sheet is open
       picking = true; render();
       setTimeout(() => { if (my !== pickSeq) return; if (sheet.hidden) picking = false; else pickForMe(); }, 1000);
@@ -526,7 +533,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
    */
   async function refreshFish() {
     const hs = hotspots?.();
-    if (!hs || !trip.auto || !trip.fish.length || picking || !planner.following()) return false;
+    if (!hs || untested() || !trip.auto || !trip.fish.length || picking || !planner.following()) return false;
     if (trip.fish.some((id) => { const s = trip.day?.spots?.[id]; return s && (s.auto === false || s.line); })) return false; // you picked a spot for one: this day is yours
     const my = ++pickSeq, mine = trip, cur = [...trip.fish], got = await bestFish(hs, my);
     if (!got?.fits.length || trip !== mine || !trip.auto) return false;
@@ -601,7 +608,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       [kb, rules, tips, book] = await loadData();
       err = '';
       C ??= compileRules(rules);
-      if (!INLETS.some((i) => i.id === trip.day?.from)) setFrom(planner.inlet().id); else setRegion();
+      if (!portById(trip.day?.from)) setFrom(planner.inlet().id); else setRegion();
       if (!trip.kind || !kb.kinds[trip.kind]) trip.kind = 'offshore';
     } catch (e) {
       console.error(e);
