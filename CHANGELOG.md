@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Open — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#NUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/NUM))
+### Open — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#230](https://github.com/samhawkins29/hotspot-fishing-map/pull/230))
 
 - **What:** 22 new lines on 17 fish cards. Examples: a trap in a sand hole for Tampa Bay pinfish, a chicken rig in 50-70 ft for lane snapper off Stuart, live crabs at the Jensen and Stuart causeways for tarpon. Each names its source.
   One line, on big seatrout, also shows in the Keys, Southwest and Big Bend, with the captain's name and port. No score, season or depth changes.
