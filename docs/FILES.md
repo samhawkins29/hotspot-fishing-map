@@ -57,6 +57,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/hotspot-engine.js`: the scoring math, no page
 - `js/hotspot-worker.js`: runs the scoring over Florida in the background
 - `js/hotspots.js`: draws the hot spots and their reasons
+- `js/hotspots-west.js`: the same off Mississippi, Louisiana and Texas (red snapper)
 - `js/inshore-model.js`: inshore scoring, shared by the card and the worker
 - `js/inshore-survey.js`: where FWC nets caught each inshore fish, in the score and on the card
 - `js/inshore.js`: inshore layer and card
@@ -374,6 +375,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/destin_tips_2026_12/`: Destin and Panhandle captains, writers and shops: tips, card lines, how each was checked
 - `tools/gulf_places_2026_12/`: builds the reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas, with the sources and what is left out
 - `tools/gulf_ramps_2026_12/`: ramps, marinas, passes and piers for Alabama to Texas (`pier_notes.json` there is kept by hand)
+- `tools/west_scores_2026_12/`: which fish get a score off Mississippi, Louisiana and Texas, and the test on real catches
 - `tools/gulf_universities_2026_12/`: Alabama to Texas fish research from universities and surveys: card lines, months and depths per state, what is worth asking for
 - `tools/gulf_states_2026_12/`: Alabama, Mississippi, Louisiana and Texas captains: tips, card lines and bait ports
 - `tools/destin_places_2026_12/`: Destin fish buoys, SS United States and reef camera spots: builds and applies them
@@ -436,5 +438,6 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/contours-soundings-west.json`: the same from Mississippi to Texas
 - `dev/gulf-piers-check.mjs`: piers from Alabama to Texas: sourced, closed ones say so, nothing made for Florida
 - `dev/gulf-ports-check.mjs`: leaving from Alabama to Texas: never offered in Florida, never Florida's fish
+- `dev/west-scores-check.mjs`: fish scores off Mississippi, Louisiana and Texas
 - `dev/west-check.mjs`: the Gulf west of Florida: nothing extra in Florida, everything there, no seam
 - `dev/backcheck-2026-12-19-season-changes.json`: season values changed on Dec 19

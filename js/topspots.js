@@ -327,12 +327,15 @@ export function initTopSpots(map, opts) {
     const busy = finding();
     const season = (z) => { const id = z.fishId || (fishNames.length === 1 ? hotspots.selected[0] : null); return id && !z.inshore && hotspots.seasonOf ? seasonPillHTML(hotspots.seasonOf(id, z.lon, z.lat), hotspots.peakOf ? hotspots.peakOf(id, z.lon, z.lat) : 1) : ''; };
     // the same season badge on every spot is said once, in the title
-    const pills = busy ? [] : shown.map(season), same = pills.length && pills.every((p) => p === pills[0]);
-    const sub = same && pills[0] ? pills[0] : shown.length && !busy ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
-    const c1 = map.getCenter(), first = shown[0];
+    // looking off Mississippi to Texas, where there is no list: Florida's spots and badge would only mislead
+    const c1 = map.getCenter(), now = viewBoxOf(map), inView = shown.some((z) => z.lon >= now.w && z.lon <= now.e && z.lat >= now.s && z.lat <= now.n);
+    const west = inView ? null : hotspots.westNote?.(c1.lng, c1.lat);
+    const pills = busy || west ? [] : shown.map(season), same = pills.length && pills.every((p) => p === pills[0]);
+    const sub = same && pills[0] ? pills[0] : shown.length && !busy && !west ? `${shown.length} top spot${shown.length === 1 ? '' : 's'}` : 'Top spots';
+    const first = west ? null : shown[0];
     const special = opts.specialNote?.(hotspots.selected, first?.lon ?? c1.lng, first?.lat ?? c1.lat) || [];
     line = { title, badge: special.length ? '<i class="hs-season ts-special">Special rules</i>' : same ? pills[0] : '', closed: !!opts.closedNote?.(hotspots.selected, c1.lng, c1.lat),
-      text: busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1: ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
+      text: west ? west.line : busy ? 'Finding spots…' : !first ? 'No spots in view' : `No. 1: ${first.peak}${first.inshore || !(first.run < Infinity) ? '' : ` · ${Math.round(first.run)} nm run`}` };
     let rest = '', h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}" aria-label="Top spots: ${esc(title)}"><b>${esc(title)}</b>${sub.startsWith('<') ? sub : `<small>${sub}</small>`}</button>
       ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
       <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>`;
@@ -342,8 +345,9 @@ export function initTopSpots(map, opts) {
       const c0 = map.getCenter();
       const closed = opts.closedNote?.(hotspots.selected, c0.lng, c0.lat);
       if (closed) h += `<p class="ts-note ts-closed">${esc(closed)}</p>`;
-      if (special.length) h += `<p class="ts-note ts-special">${esc(special.join(', '))}: special rules. Check FWC and NOAA before you keep one. Tap a spot to read them.</p>`;
-      if (busy) h += '<p class="ts-note ts-finding" role="status">Finding spots…</p>';
+      if (special.length) h += `<p class="ts-note ts-special">${esc(special.join(', '))}: special rules. Check ${esc(west?.agency || 'FWC')} and NOAA before you keep one. Tap a spot to read them.</p>`;
+      if (west) h += `<p class="ts-note ts-west">${esc(west.text)}</p>`;
+      else if (busy) h += '<p class="ts-note ts-finding" role="status">Finding spots…</p>';
       else if (!shown.length && hint) { /* the zoom-in hint says it all */ }
       else if (!shown.length) {
         const c = map.getCenter();
