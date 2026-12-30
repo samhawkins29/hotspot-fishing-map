@@ -348,7 +348,7 @@ def main():
             'closed': p['Status'] != 'Open for Business', 'status': clean(p['Status']),
             'statusNote': clean(p['RampStatusComments'] or p['OperationalComments'])[:200] or None,
             'small': small_boats_only(p) or bool(e.get('small_boats')), 'approx': round(gap, 1) or None, 'url': clean(p['URL']) or None,
-            'closedUntil': e.get('closed_until'), 'note2': e.get('status_note'),
+            'closedUntil': e.get('closed_until'), **({'closedFrom': e['closed_from']} if e.get('closed_from') else {}), 'note2': e.get('status_note'),
             'keysBay': clean(p['County']).upper() == 'MONROE' and bool(re.search(r'florida bay|gulf|bay ?side|buttonwood|blackwater sound|barnes sound|card sound', clean(p['WaterBodyName']).lower()))
                        and not re.search(r'hawk channel|atlantic|ocean', clean(p['WaterBodyName']).lower()),
             'washdown': e.get('washdown'), 'fishClean': e.get('fish_cleaning'), 'extraSrc': e.get('source'),

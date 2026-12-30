@@ -499,7 +499,7 @@ def peak_summary(season):
     out = []
     for rid, vals in season.items():
         peak = [MONTH_NAMES[i] for i, v in enumerate(vals) if v >= 0.75]
-        shown = sum(1 for v in vals if v >= 0.5)
+        shown = sum(1 for v in vals if v >= 0.4)
         if not shown:
             out.append(f"{rid}: not shown")
         elif len(peak) == 12:
@@ -668,7 +668,7 @@ def live_block(sp, ctx):
     L.append("")
     L += caught_lines(sid, ctx)
     if sp.get("season"):
-        L.append("### Season by region (0-1, biology not legal season; under 0.5 is hidden)")
+        L.append("### Season by region (0-1, biology not legal season; under 0.4 is hidden, under 0.6 shows as a slow month)")
         L.append("")
         L.append(season_table(sp["season"]))
         L.append("")
