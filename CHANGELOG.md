@@ -11,14 +11,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### 13 more fishing piers in Mississippi, Louisiana and Texas
+## 2026-12-30
+
+### 6:12 PM — 13 more fishing piers in Mississippi, Louisiana and Texas ([#232](https://github.com/samhawkins29/hotspot-fishing-map/pull/232))
 
 - **What:** the piers we knew of but had not placed. Jim Simpson in Long Beach, Libby Milner Roland in Gulfport, six in Biloxi, the ADA pier at Grand Isle, Leeville, and three in Port Aransas. 51 in all.
 - **Also:** exact spots for Seawolf Park, Goose Island, Forrest Avenue and Grand Isle State Park. The new free 960-foot pier just before Grand Isle now has its own name and says Open. Biloxi's Lighthouse Pier says Closed.
 - **Why:** Samuel (Dec 29, voice) wants the same information in every Gulf area, and these were the gaps left in the pier list.
 - **Not tested:** no pier was called or visited. Six have only a rough place, so they get no dot. A few near Rockport and Texas City are still missing.
-
-## 2026-12-30
 
 ### 4:42 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
 
