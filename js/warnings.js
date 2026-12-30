@@ -10,9 +10,10 @@
 // parseAlerts(json, zones) -> [{ id, event, level: 2|1|0, from, until, rings, text }]   activeAt(list, lon, lat, now) (pure)
 // const w = initWarnings(map, { getMyPosition(), beforeId() }) -> { item, tapHTML(lon, lat), start() }
 import { mapChip } from './map-chips.js';
+import { onWest, westOn, withWest } from './west.js';
 import { inRing, pickZone, OFFSHORE_NOTE } from './forecast.js';
 
-export const URL_ALERTS = 'https://api.weather.gov/alerts/active?area=FL,AM,GM'; // Florida and the Atlantic and Gulf marine zones
+export const URL_ALERTS = 'https://api.weather.gov/alerts/active?area=FL,AL,MS,LA,TX,AM,GM'; // Florida to Texas and the Atlantic and Gulf marine zones
 const KEY = 'hotspot.warnings.v1', MIN = 60000;
 const EVERY_MIN = 5, RETRY_MIN = 1, LATE_MIN = 15;
 const STORM = /^(special marine|severe thunderstorm|tornado|extreme wind|tsunami) warning$/i;
@@ -24,8 +25,9 @@ const until = (t, now = Date.now()) => (new Date(t).toDateString() === new Date(
 
 // wind warnings by strength, for the words, the color of a zone and the line on the map
 const rank = (a) => (a.level === 2 ? 5 : !a.level ? 0 : /hurricane/i.test(a.event) ? 4 : /tropical|^storm/i.test(a.event) ? 3 : /gale/i.test(a.event) ? 2 : 1);
-// zones worth naming when we have no outline to draw: the Gulf from Louisiana east, and the Atlantic off Florida and Georgia (not Texas, the Carolinas, Puerto Rico)
-const NEAR = /^(GMZ[03-9]|AMZ[04-6]|FL)/;
+// zones worth naming in the words under the row: the Gulf from Louisiana east, and the Atlantic off Florida and Georgia (not the Carolinas, Puerto Rico).
+// Once the map has been west of Florida (js/west.js), all of the Gulf and the states on it
+const NEAR = /^(GMZ[03-9]|AMZ[04-6]|FL)/, NEAR_WEST = /^(GMZ|AMZ[04-6]|FL|AL|MS|LA|TX)/;
 const levelOf = (event) => (STORM.test(event) ? 2 : WIND.test(event) ? 1 : OTHER.test(event) ? 0 : -1);
 
 /** NWS alerts -> the ones a boat cares about, each with its outline (its own, or its marine zones'). Throws if it isn't an alert list. */
@@ -38,7 +40,7 @@ export function parseAlerts(json, zones = []) {
     const g = f.geometry, own = g?.type === 'Polygon' ? [g.coordinates[0]] : g?.type === 'MultiPolygon' ? g.coordinates.map((c) => c[0]) : null;
     const rings = own || (p.geocode?.UGC || []).flatMap((id) => byId.get(id) || []);
     const end = Date.parse(p.ends || p.expires);
-    out.push({ id: p.id || f.id, event: p.event, level, from: Date.parse(p.onset || p.effective || p.sent) || 0, until: Number.isFinite(end) ? end : Infinity, rings, area: String(p.areaDesc || ''), near: !(p.geocode?.UGC || []).length || p.geocode.UGC.some((id) => NEAR.test(id)), text: [p.description, p.instruction].filter(Boolean).join('\n\n') });
+    out.push({ id: p.id || f.id, event: p.event, level, from: Date.parse(p.onset || p.effective || p.sent) || 0, until: Number.isFinite(end) ? end : Infinity, rings, area: String(p.areaDesc || ''), near: !(p.geocode?.UGC || []).length || p.geocode.UGC.some((id) => (westOn() ? NEAR_WEST : NEAR).test(id)), text: [p.description, p.instruction].filter(Boolean).join('\n\n') });
   }
   return out;
 }
@@ -71,7 +73,7 @@ function names(list) {
 /** The words under the row: every warning that is out, also one that starts later or that we can't draw. */
 export function summary(list, now = Date.now()) {
   const w = list.filter((a) => a.level && a.near && live(a, now)), on = w.filter((a) => a.rings.length && begun(a, now)), later = w.filter((a) => a.rings.length && !begun(a, now)), blind = w.filter((a) => !a.rings.length);
-  if (!w.length) return 'No storm or wind warnings now, Louisiana to Florida.';
+  if (!w.length) return `No storm or wind warnings now, ${westOn() ? 'Texas' : 'Louisiana'} to Florida.`;
   return [on.length && `Out now: ${names(on)}.`, later.length && `Later: ${names(later)}, from ${until(Math.min(...later.map((a) => a.from)), now)}.`,
     blind.length && `Not on the map, no outline: ${names(blind)}${blind[0].area ? ` (${blind.map((a) => a.area).join('; ').slice(0, 160)})` : ''}.`].filter(Boolean).join(' ');
 }
@@ -92,7 +94,7 @@ export function initWarnings(map, opts = {}) {
     if (!st.on || st.busy) return;
     st.busy = true;
     try {
-      const zones = st.zones.length ? st.zones : fetch('data/sat/forecast_latest.json', { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.json() : null)).then((d) => d?.zones || [], () => []);
+      const zones = st.zones.length ? st.zones : fetch('data/sat/forecast_latest.json', { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.json() : null)).then((d) => withWest('forecast_latest.json', d)).then((d) => d?.zones || [], () => []);
       const r = await fetch(URL_ALERTS, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const json = await r.json(), at = Date.now(), perf = performance.now();
@@ -103,6 +105,7 @@ export function initWarnings(map, opts = {}) {
       st.checked = at; st.perf = perf; st.failed = false;
     } catch (e) { st.failed = true; console.warn('storm warnings unavailable:', e?.message); }
     st.busy = false;
+    if (st.again) { st.again = false; st.zones = []; check(); return; }
     st.nextAt = Date.now() + (st.failed ? RETRY_MIN : EVERY_MIN) * MIN;
     draw();
   }
@@ -149,6 +152,7 @@ export function initWarnings(map, opts = {}) {
     if (chip.textContent !== text) chip.textContent = text;
   }
 
+  onWest(() => { st.zones = []; if (!st.on) return; if (st.busy) st.again = true; else if (st.checked || st.failed) check(); }); // now with the outlines of the western zones
   setInterval(() => { if (st.on) { if (!document.hidden && due()) check(); else draw(); } }, 15000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && st.on) { draw(); if (due()) check(); } });
   window.addEventListener('online', () => { if (st.on && st.failed) check(); });
