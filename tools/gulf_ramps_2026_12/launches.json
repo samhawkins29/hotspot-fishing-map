@@ -1,0 +1,8541 @@
+{
+"built": "2026-12-29",
+"sources": {
+"adcnr": "Alabama Department of Conservation and Natural Resources, Coastal Alabama Boating Access (Feb 2023)",
+"tpwd": "Texas Parks and Wildlife, public boat ramps (last edited July 2025); names from NOAA",
+"noaa_rec": "NOAA, US Recreational Facilities (loaded 2023, visited years earlier): marinas only",
+"noaa_register": "NOAA Fisheries, MRIP Public Fishing Access Site Register, read Dec 29, 2026"
+},
+"places": [
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Little Billy Goat Hole Public Boat Launch",
+"lat": 30.25128,
+"lon": -88.0765,
+"state": "AL",
+"county": "Mobile",
+"where": "Bienville boulevard across from Ft. Gaines and next to the DISL Estuarium",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 30,
+"parking_words": "30 parking spots",
+"dock": true,
+"lights": false,
+"restroom": false,
+"out": [
+[
+"mobile",
+7.5
+],
+[
+"hornisland",
+25.0
+],
+[
+"perdido",
+28.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Billy Goat Hole Public Boat Launch",
+"lat": 30.25157,
+"lon": -88.08168,
+"state": "AL",
+"county": "Mobile",
+"where": "Bienville Boulevard next to the Mobile Bay Ferry landing",
+"ramps": 4,
+"ramps_words": "4",
+"parking": 45,
+"parking_words": "45 parking spots",
+"dock": true,
+"lights": false,
+"restroom": true,
+"out": [
+[
+"mobile",
+7.7
+],
+[
+"hornisland",
+25.0
+],
+[
+"perdido",
+28.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Jemison's Boat Launch-Coden",
+"lat": 30.34125,
+"lon": -88.1268,
+"state": "AL",
+"county": "Mobile",
+"where": "16871 Dauphin Island Parkway just north of Heron Bay. Ramps are on the west side of the road and bait shop is on the east side.",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 30,
+"parking_words": "30 parking spots",
+"dock": true,
+"lights": false,
+"restroom": true,
+"out": [
+[
+"mobile",
+13.8
+],
+[
+"hornisland",
+24.6
+],
+[
+"perdido",
+34.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Delta Port Marina",
+"lat": 30.36853,
+"lon": -88.1603,
+"state": "AL",
+"county": "Mobile",
+"where": "5080 Green Drive, Coden, AL off State Hwy 188",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 40,
+"parking_words": "40 unmarked and 2 van handicap",
+"dock": true,
+"lights": true,
+"restroom": true,
+"out": [
+[
+"mobile",
+19.8
+],
+[
+"hornisland",
+23.5
+],
+[
+"dogkeys",
+39.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Bayou La Batre Public Boat Launch",
+"lat": 30.38228,
+"lon": -88.26852,
+"state": "AL",
+"county": "Mobile",
+"where": "End of Shellbelt Road at the mouth of the Bayou La Batre Channel",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 40,
+"parking_words": "40 parking spots",
+"dock": true,
+"lights": false,
+"restroom": false,
+"out": [
+[
+"hornisland",
+18.7
+],
+[
+"mobile",
+19.9
+],
+[
+"dogkeys",
+34.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Fowl River Marina",
+"lat": 30.44488,
+"lon": -88.11402,
+"state": "AL",
+"county": "Mobile",
+"where": "State Highway 193 on north side of the Fowl River Bridge",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 40,
+"parking_words": "40 parking spots",
+"dock": true,
+"lights": true,
+"restroom": true,
+"fee_usd": 5.0,
+"out": [
+[
+"mobile",
+20.4
+],
+[
+"hornisland",
+32.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Memories Fishing Camp",
+"lat": 30.46235,
+"lon": -88.15473,
+"state": "AL",
+"county": "Mobile",
+"where": "4901 Fowl River Road",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 15,
+"parking_words": "15 parking spots",
+"dock": false,
+"lights": false,
+"restroom": false,
+"fee_usd": 3.0,
+"out": [
+[
+"mobile",
+24.4
+],
+[
+"hornisland",
+36.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Schwartz Boat Launch",
+"lat": 30.57615,
+"lon": -88.1299,
+"state": "AL",
+"county": "Mobile",
+"where": "3810 Schwartz Lane on Rabbit Creek ( a tributary to Dog River)",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 25,
+"parking_words": "25 parking spots",
+"dock": true,
+"lights": true,
+"restroom": false,
+"fee_usd": 5.0,
+"out": [
+[
+"mobile",
+29.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "C&S Bait and Tackle",
+"lat": 30.53445,
+"lon": -88.1057,
+"state": "AL",
+"county": "Mobile",
+"where": "7554 Deer River Road",
+"ramps": 1,
+"ramps_words": "1 (double ramp)",
+"parking": 60,
+"parking_words": "60 parking spots",
+"dock": true,
+"lights": true,
+"restroom": true,
+"fee_usd": 5.0,
+"out": [
+[
+"mobile",
+25.0
+],
+[
+"hornisland",
+37.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Deer River Bait & Tackle",
+"lat": 30.53363,
+"lon": -88.10543,
+"state": "AL",
+"county": "Mobile",
+"where": "7560 Deer River Road",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 40,
+"parking_words": "40 parking spots",
+"dock": true,
+"lights": false,
+"restroom": true,
+"fee_usd": 5.0,
+"out": [
+[
+"mobile",
+25.0
+],
+[
+"hornisland",
+37.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "The River Shack Boat Launch",
+"lat": 30.56432,
+"lon": -88.08893,
+"state": "AL",
+"county": "Mobile",
+"where": "6152 Marina Drive South (under the dog River Bridge on the south side)",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 15,
+"parking_words": "15 parking spots",
+"dock": true,
+"lights": false,
+"restroom": true,
+"fee_usd": 5.0,
+"out": [
+[
+"mobile",
+26.5
+],
+[
+"hornisland",
+39.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "McNally Park",
+"lat": 30.58255,
+"lon": -88.07305,
+"state": "AL",
+"county": "Mobile",
+"where": "4380 Park Road",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 15,
+"parking_words": "15 parking spots",
+"dock": true,
+"lights": false,
+"restroom": false,
+"out": [
+[
+"mobile",
+27.1
+],
+[
+"hornisland",
+39.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Dog River Park",
+"lat": 30.6285,
+"lon": -88.10205,
+"state": "AL",
+"county": "Mobile",
+"where": "2459 North Dog River Drive (locally known also as Navco Park and Luscher Park",
+"ramps": 4,
+"ramps_words": "4",
+"parking": 30,
+"parking_words": "30 parking spots",
+"dock": true,
+"lights": true,
+"restroom": false,
+"out": [
+[
+"mobile",
+32.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Boggy Point Public Boat Launch",
+"lat": 30.28402,
+"lon": -87.55473,
+"state": "AL",
+"county": "Baldwin",
+"where": "From HWY 59 in Gulf Shores, turn east onto HWY 182 and enter Orange Beach. In Orange Beach, turn north onto HWY 161 then right onto Marina Road. Launch is at end of road",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 30,
+"parking_words": "30 parking spots",
+"dock": true,
+"lights": true,
+"restroom": true,
+"out": [
+[
+"perdido",
+1.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Cotton Bayou Public Boat Launch",
+"lat": 30.2718,
+"lon": -87.58307,
+"state": "AL",
+"county": "Baldwin",
+"where": "25808 Perdido Beach BLVD",
+"ramps": 2,
+"ramps_words": "2(4 lanes)",
+"parking": 30,
+"parking_words": "30 parking spots",
+"dock": true,
+"lights": true,
+"restroom": true,
+"out": [
+[
+"perdido",
+3.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Fort Morgan Public Boat Launch",
+"lat": 30.23155,
+"lon": -88.01762,
+"state": "AL",
+"county": "Baldwin",
+"where": "From HWy 59 in Gulf Shores, turn west onto HWY 180. Go to end of the road and enter Ft. Morgan Historical Park. Boat ramp is on right just past ferry landing.",
+"ramps": 2,
+"ramps_words": "2 (double ramps)",
+"parking": 10,
+"parking_words": "10 parking spots",
+"dock": true,
+"lights": false,
+"restroom": true,
+"out": [
+[
+"mobile",
+7.3
+],
+[
+"perdido",
+26.2
+],
+[
+"hornisland",
+27.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "The Pines Boat Launch",
+"lat": 30.23923,
+"lon": -87.89012,
+"state": "AL",
+"county": "Baldwin",
+"where": "From HWY 59 in Gulf Shores, turn west on HWY 180. Ramp is approximately 12 miles down highway.",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 4,
+"parking_words": "4 street parking only",
+"dock": true,
+"lights": false,
+"restroom": false,
+"out": [
+[
+"mobile",
+15.3
+],
+[
+"perdido",
+34.2
+],
+[
+"hornisland",
+35.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Josephine Park",
+"lat": 30.32655,
+"lon": -87.53317,
+"state": "AL",
+"county": "Baldwin",
+"where": "Josephine Drive off Old County Road 95",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 10,
+"parking_words": "10 parking spots",
+"dock": true,
+"lights": false,
+"restroom": false,
+"out": [
+[
+"perdido",
+5.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Palmetto Creek Boat Ramp",
+"lat": 30.34368,
+"lon": -87.50668,
+"state": "AL",
+"county": "Baldwin",
+"where": "8223 Escambia AVE (Ramp is in poor condition and very shallow water)",
+"ramps": 1,
+"ramps_words": "1",
+"parking_words": "Unknown/No marked spaces",
+"dock": false,
+"lights": false,
+"restroom": false,
+"out": [
+[
+"perdido",
+6.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Pirate's Cove",
+"lat": 30.3217,
+"lon": -87.53432,
+"state": "AL",
+"county": "Baldwin",
+"where": "6664 County Road 95",
+"ramps": 1,
+"ramps_words": "1",
+"parking_words": "Unknown/No marked spaces",
+"dock": true,
+"lights": true,
+"restroom": true,
+"fee_usd": 5.0,
+"out": [
+[
+"perdido",
+5.8
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "View Point Launch",
+"lat": 30.37653,
+"lon": -87.83727,
+"state": "AL",
+"county": "Baldwin",
+"where": "10471 County Road 1",
+"ramps": 2,
+"ramps_words": "2",
+"parking_words": "Unknown/No marked spaces",
+"dock": true,
+"lights": false,
+"restroom": true,
+"out": [
+[
+"mobile",
+20.7
+],
+[
+"perdido",
+39.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Bay Watch Boat Ramp",
+"lat": 30.41598,
+"lon": -87.82568,
+"state": "AL",
+"county": "Baldwin",
+"where": "11470 US highway 98",
+"ramps": 2,
+"ramps_words": "2",
+"parking_words": "Unknown/No marked spaces",
+"dock": true,
+"lights": false,
+"restroom": true,
+"out": [
+[
+"mobile",
+23.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Mullet Point Boat Ramp",
+"lat": 30.41649,
+"lon": -87.90887,
+"state": "AL",
+"county": "Baldwin",
+"where": "13203 County Road 1",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 25,
+"parking_words": "25 parking spots",
+"dock": true,
+"lights": true,
+"restroom": true,
+"out": [
+[
+"mobile",
+20.3
+],
+[
+"hornisland",
+37.8
+],
+[
+"perdido",
+39.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Pier Street Ramp",
+"lat": 30.51783,
+"lon": -87.91587,
+"state": "AL",
+"county": "Baldwin",
+"where": "1 Pier AVE (1/4 mile south of Fairhope Pier)",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 8,
+"parking_words": "8 parking spots",
+"dock": true,
+"lights": true,
+"restroom": true,
+"out": [
+[
+"mobile",
+26.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Chocalotta Ramp",
+"lat": 30.67937,
+"lon": -87.99258,
+"state": "AL",
+"county": "Baldwin",
+"where": "3101 Battleship Pkwy, Spanish Fort, AL 36527",
+"ramps": 4,
+"ramps_words": "4",
+"parking": 50,
+"parking_words": "50 parking spots",
+"lights": false,
+"out": [
+[
+"mobile",
+34.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Scott's Landing",
+"lat": 30.66788,
+"lon": -87.92277,
+"state": "AL",
+"county": "Baldwin",
+"where": "5901 Battleship Pkwy, Spanish Fort, AL 36527",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 4,
+"parking_words": "4 parking spots",
+"lights": true,
+"out": [
+[
+"mobile",
+35.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Tenesaw Public Boat Ramp",
+"lat": 30.68114,
+"lon": -87.99822,
+"state": "AL",
+"county": "Baldwin",
+"where": "1401 BATTLESHIP PKWY, Spanish Fort, AL 36527",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 35,
+"parking_words": "35 parking spots",
+"lights": false,
+"closed": true,
+"out": [
+[
+"mobile",
+35.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Lillian Boat Launch and Park",
+"lat": 30.40612,
+"lon": -87.43727,
+"state": "AL",
+"county": "Baldwin",
+"where": "12408 7TH STREET, LILLIAN, AL 36549",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 50,
+"parking_words": "50 parking spots",
+"lights": true,
+"out": [
+[
+"perdido",
+11.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "D'Olive Bay Ramp",
+"lat": 30.63827,
+"lon": -87.91622,
+"state": "AL",
+"county": "Baldwin",
+"where": "1 Yacht Club Dr., Daphne, AL 36526",
+"ramps": 2,
+"ramps_words": "2",
+"parking": 20,
+"parking_words": "20 parking spots",
+"lights": true,
+"out": [
+[
+"mobile",
+33.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Ted Middleton Jr. Landing",
+"lat": 30.68711,
+"lon": -88.0143,
+"state": "AL",
+"county": "Mobile",
+"out": [
+[
+"mobile",
+34.8
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "The Launch",
+"lat": 30.29484,
+"lon": -87.63507,
+"state": "AL",
+"county": "Baldwin",
+"where": "11830 Brown Lane, Orange Beach, AL 36561",
+"ramps": 3,
+"ramps_words": "3 double ramps, 2 that are 40' wide and, 1 ramp that is 60' wide.",
+"parking": 84,
+"parking_words": "84 parking spots",
+"dock": false,
+"lights": true,
+"restroom": false,
+"out": [
+[
+"perdido",
+11.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "adcnr",
+"year": "2023",
+"name": "Ladnier Landing",
+"lat": 30.25772,
+"lon": -88.11665,
+"state": "AL",
+"county": "Mobile",
+"ramps": 1,
+"ramps_words": "1",
+"parking": 35,
+"parking_words": "35 spaces",
+"lights": false,
+"restroom": true,
+"out": [
+[
+"mobile",
+9.9
+],
+[
+"hornisland",
+22.8
+],
+[
+"perdido",
+31.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "BAYOU CADDY LAUNCHING RAMP",
+"city": "WAVELAND BEACH",
+"county": "Hancock",
+"lat": 30.23987,
+"lon": -89.43237,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 1,
+"trailers": 70,
+"out": [
+[
+"shipisland",
+24.9
+],
+[
+"dogkeys",
+31.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "WASHINGTON ST BEACH PARK",
+"city": "BAY ST LOUIS",
+"county": "Hancock",
+"lat": 30.3022,
+"lon": -89.32747,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 20,
+"out": [
+[
+"shipisland",
+21.6
+],
+[
+"dogkeys",
+28.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "PEARLINGTON PUBLIC BOAT RAMP",
+"city": "PEARLINGTON",
+"county": "Hancock",
+"lat": 30.24797,
+"lon": -89.6156,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 5,
+"out": [
+[
+"shipisland",
+37.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "PASS HARBOR WEST",
+"city": "PASS CHRISTIAN",
+"county": "Harrison",
+"lat": 30.3128,
+"lon": -89.24943,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 4,
+"trailers": 42,
+"out": [
+[
+"shipisland",
+17.8
+],
+[
+"dogkeys",
+24.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "GULFPORT SMALL CRAFT HARBOR",
+"city": "GULFPORT",
+"county": "Harrison",
+"lat": 30.36525,
+"lon": -89.08892,
+"fee": false,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 8,
+"trailers": 60,
+"out": [
+[
+"shipisland",
+12.8
+],
+[
+"dogkeys",
+17.3
+],
+[
+"hornisland",
+34.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "BILOXI SMALL CRAFT HARBOR",
+"city": "BILOXI",
+"county": "Harrison",
+"lat": 30.39223,
+"lon": -88.8837,
+"fee": false,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 45,
+"out": [
+[
+"dogkeys",
+11.8
+],
+[
+"shipisland",
+14.3
+],
+[
+"hornisland",
+24.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "LONG BEACH HARBOR",
+"city": "LONG BEACH",
+"county": "Harrison",
+"lat": 30.34532,
+"lon": -89.1421,
+"fee": false,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 6,
+"trailers": 32,
+"out": [
+[
+"shipisland",
+13.2
+],
+[
+"dogkeys",
+19.6
+],
+[
+"hornisland",
+36.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "POPPS FERRY",
+"city": "BILOXI",
+"county": "Harrison",
+"lat": 30.41667,
+"lon": -88.975,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 4,
+"trailers": 10,
+"out": [
+[
+"dogkeys",
+19.0
+],
+[
+"shipisland",
+22.2
+],
+[
+"hornisland",
+30.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "KUHN ST BOAT RAMP & PIER",
+"city": "BILOXI",
+"county": "Harrison",
+"lat": 30.3923,
+"lon": -88.87243,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 10,
+"out": [
+[
+"dogkeys",
+11.6
+],
+[
+"shipisland",
+14.7
+],
+[
+"hornisland",
+23.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "D'IBERVILLE RAMP",
+"city": "D'IBERVILLE",
+"county": "Harrison",
+"lat": 30.42467,
+"lon": -88.8947,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 6,
+"trailers": 40,
+"out": [
+[
+"dogkeys",
+14.8
+],
+[
+"shipisland",
+18.0
+],
+[
+"hornisland",
+25.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "COURTHOUSE PIER",
+"city": "GULFPORT",
+"county": "Harrison",
+"lat": 30.37695,
+"lon": -89.04403,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 49,
+"out": [
+[
+"shipisland",
+12.6
+],
+[
+"dogkeys",
+15.4
+],
+[
+"hornisland",
+32.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "GULFPORT LAKE",
+"city": "GULFPORT",
+"county": "Harrison",
+"lat": 30.42417,
+"lon": -89.0605,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 3,
+"trailers": 30,
+"out": [
+[
+"dogkeys",
+23.7
+],
+[
+"shipisland",
+26.9
+],
+[
+"hornisland",
+34.8
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "OCEAN SPRINGS HARBOR",
+"city": "OCEAN SPRINGS",
+"county": "Jackson",
+"lat": 30.40315,
+"lon": -88.8242,
+"fee": false,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 3,
+"trailers": 42,
+"out": [
+[
+"dogkeys",
+12.1
+],
+[
+"shipisland",
+16.7
+],
+[
+"hornisland",
+21.8
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Point Park",
+"city": "PASCAGOULA",
+"county": "Jackson",
+"lat": 30.34543,
+"lon": -88.5615,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 8,
+"trailers": 50,
+"out": [
+[
+"hornisland",
+10.0
+],
+[
+"dogkeys",
+18.1
+],
+[
+"shipisland",
+25.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "RIVER PARK FISHING PIER & BOAT RAMP",
+"city": "PASCAGOULA",
+"county": "Jackson",
+"lat": 30.37492,
+"lon": -88.56483,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 20,
+"out": [
+[
+"hornisland",
+12.1
+],
+[
+"dogkeys",
+19.7
+],
+[
+"shipisland",
+27.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "LAKE MARS PIER",
+"city": "FOUNTAINBLEAU",
+"county": "Jackson",
+"lat": 30.35633,
+"lon": -88.75867,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 10,
+"out": [
+[
+"dogkeys",
+10.3
+],
+[
+"shipisland",
+15.5
+],
+[
+"hornisland",
+17.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "GULF ISLANDS NATIONAL SEASHORE (Ramp)",
+"city": "OCEAN SPRINGS",
+"county": "Jackson",
+"lat": 30.39,
+"lon": -88.78933,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": true,
+"ramps": 1,
+"trailers": 12,
+"out": [
+[
+"dogkeys",
+12.2
+],
+[
+"shipisland",
+16.8
+],
+[
+"hornisland",
+21.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "F0RT BAYOU PUBLIC FISHING PIER & RAMP",
+"city": "OCEAN SPRINGS",
+"county": "Jackson",
+"lat": 30.42033,
+"lon": -88.82783,
+"fee": false,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 20,
+"out": [
+[
+"dogkeys",
+15.1
+],
+[
+"shipisland",
+18.3
+],
+[
+"hornisland",
+25.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "BAYOU CASSOTTE RAMP",
+"city": "PASCAGOULA",
+"county": "Jackson",
+"lat": 30.35245,
+"lon": -88.50872,
+"fee": false,
+"lights": false,
+"bait": true,
+"cleaning": false,
+"ramps": 2,
+"trailers": 15,
+"out": [
+[
+"hornisland",
+10.0
+],
+[
+"dogkeys",
+21.6
+],
+[
+"shipisland",
+28.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "McInnis Bayou",
+"city": "Moss Point",
+"county": "Jackson",
+"lat": 30.4,
+"lon": -88.55,
+"rough": true,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 10,
+"out": [
+[
+"hornisland",
+13.5
+],
+[
+"dogkeys",
+21.2
+],
+[
+"shipisland",
+28.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "GRAVELINE",
+"city": "ST. ANDREWS",
+"county": "Jackson",
+"lat": 30.36278,
+"lon": -88.69468,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 1,
+"trailers": 15,
+"out": [
+[
+"dogkeys",
+15.0
+],
+[
+"hornisland",
+15.1
+],
+[
+"shipisland",
+22.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Gautier City Park",
+"city": "Gautier",
+"county": "Jackson",
+"lat": 30.39132,
+"lon": -88.62407,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 11,
+"out": [
+[
+"hornisland",
+15.3
+],
+[
+"dogkeys",
+19.1
+],
+[
+"shipisland",
+26.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Pascagoula Lighthouse Park",
+"city": "Pascagoula",
+"county": "Jackson",
+"lat": 30.37128,
+"lon": -88.56037,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 40,
+"out": [
+[
+"hornisland",
+11.8
+],
+[
+"dogkeys",
+19.5
+],
+[
+"shipisland",
+26.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Brittany Ave. Ramp",
+"city": "St. martin",
+"county": "Jackson",
+"lat": 30.43365,
+"lon": -88.88067,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 30,
+"out": [
+[
+"dogkeys",
+14.6
+],
+[
+"shipisland",
+17.8
+],
+[
+"hornisland",
+25.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Pass Christian Harbor-East",
+"city": "Pass Christian",
+"county": "Harrison",
+"lat": 30.31412,
+"lon": -89.24337,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 4,
+"trailers": 96,
+"out": [
+[
+"shipisland",
+17.6
+],
+[
+"dogkeys",
+23.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Bristol Ramp",
+"city": "Ocean Springs",
+"county": "Jackson",
+"lat": 30.41938,
+"lon": -88.7925,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 1,
+"trailers": 5,
+"out": [
+[
+"dogkeys",
+17.2
+],
+[
+"shipisland",
+20.4
+],
+[
+"hornisland",
+27.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Bayou Cumbest Boat Launch",
+"city": "Moss Point",
+"county": "Jackson",
+"lat": 30.39048,
+"lon": -88.44365,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 30,
+"out": [
+[
+"hornisland",
+14.3
+],
+[
+"dogkeys",
+28.0
+],
+[
+"mobile",
+28.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Hiller Park",
+"city": "Biloxi",
+"county": "Harrison",
+"lat": 30.41037,
+"lon": -88.95407,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"dogkeys",
+18.0
+],
+[
+"shipisland",
+21.2
+],
+[
+"hornisland",
+29.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Simmons Bayou",
+"city": "Ocean Springs",
+"county": "Jackson",
+"lat": 30.37448,
+"lon": -88.76007,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 5,
+"out": [
+[
+"dogkeys",
+14.3
+],
+[
+"shipisland",
+18.9
+],
+[
+"hornisland",
+23.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Forrest Ave",
+"city": "Biloxi",
+"county": "Harrison",
+"lat": 30.41162,
+"lon": -88.90348,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 7,
+"out": [
+[
+"dogkeys",
+15.1
+],
+[
+"shipisland",
+18.3
+],
+[
+"hornisland",
+26.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Henderson Point",
+"city": "Pass Christian",
+"county": "Harrison",
+"lat": 30.31227,
+"lon": -89.29017,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 12,
+"out": [
+[
+"shipisland",
+20.5
+],
+[
+"dogkeys",
+26.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Cedar Point",
+"city": "Bay St Louis",
+"county": "Hancock",
+"lat": 30.3389,
+"lon": -89.35453,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 11,
+"out": [
+[
+"shipisland",
+24.3
+],
+[
+"dogkeys",
+30.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "Marlin Necaise",
+"city": "Pass Christian",
+"county": "Harrison",
+"lat": 30.35685,
+"lon": -89.27304,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 20,
+"out": [
+[
+"shipisland",
+23.8
+],
+[
+"dogkeys",
+30.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "MS",
+"name": "West Biloxi Boat Launch",
+"city": "Biloxi",
+"county": "Harrison",
+"lat": 30.39097,
+"lon": -88.95333,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 40,
+"out": [
+[
+"shipisland",
+12.8
+],
+[
+"dogkeys",
+13.0
+],
+[
+"hornisland",
+28.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "PRIEN LAKE PARK",
+"city": "LAKE CHARLES",
+"county": "Calcasieu",
+"lat": 30.18833,
+"lon": -93.27167,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 12,
+"out": [
+[
+"calcasieu",
+30.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "INTERCOASTAL WATERWAY PARK",
+"city": "Sulphur",
+"county": "Calcasieu",
+"lat": 30.05,
+"lon": -93.36667,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 12,
+"out": [
+[
+"calcasieu",
+23.9
+],
+[
+"mermentau",
+36.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "INTERSTATE 210 BEACH LAUNCH",
+"city": "LAKE CHARLES",
+"county": "Calcasieu",
+"lat": 30.1961,
+"lon": -93.27118,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 15,
+"out": [
+[
+"calcasieu",
+30.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "I-10 BRIDGE LAUNCH",
+"city": "LAKE CHARLES",
+"county": "Calcasieu",
+"lat": 30.2375,
+"lon": -93.23882,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"calcasieu",
+33.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "CALCASIEU POINT",
+"city": "LAKE CHARLES",
+"county": "Calcasieu",
+"lat": 30.10303,
+"lon": -93.30768,
+"fee": false,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 30,
+"out": [
+[
+"calcasieu",
+22.8
+],
+[
+"mermentau",
+35.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SABINE LAKE, BETWEEN TEXAS & LA LINE",
+"city": "JOHNSONS BAYOU",
+"county": "Cameron",
+"lat": 29.7678,
+"lon": -93.8919,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"sabine",
+9.7
+],
+[
+"calcasieu",
+32.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "GRAND CHENIER PARK",
+"city": "GRAND CHENIER",
+"county": "Cameron",
+"lat": 29.77,
+"lon": -92.99167,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 12,
+"out": [
+[
+"mermentau",
+9.1
+],
+[
+"calcasieu",
+21.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "CAMERON JETTIES & RAMP",
+"city": "CAMERON",
+"county": "Cameron",
+"lat": 29.76167,
+"lon": -93.345,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": true,
+"ramps": 1,
+"trailers": 6,
+"out": [
+[
+"calcasieu",
+1.3
+],
+[
+"mermentau",
+13.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "HWY 27 ROADSIDE (HOG ISLAND GULLY)",
+"city": "HACKBERRY",
+"county": "Cameron",
+"lat": 29.90942,
+"lon": -93.38328,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 4,
+"out": [
+[
+"calcasieu",
+11.4
+],
+[
+"mermentau",
+23.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "CAMERON SHIP CHANNEL",
+"city": "CAMERON",
+"county": "Cameron",
+"lat": 29.8,
+"lon": -93.35,
+"rough": true,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"calcasieu",
+3.8
+],
+[
+"mermentau",
+16.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "HACKBERRY SHELL PILE AREA & BOAT RAMP",
+"city": "HACKBERRY",
+"county": "Cameron",
+"lat": 29.98763,
+"lon": -93.3375,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"calcasieu",
+15.2
+],
+[
+"mermentau",
+27.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "HEBERT'S LANDING",
+"city": "GRAND LAKE",
+"county": "Cameron",
+"lat": 30.02938,
+"lon": -93.27493,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 20,
+"out": [
+[
+"calcasieu",
+18.9
+],
+[
+"mermentau",
+31.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "WEST COVE CANAL",
+"city": "HACKBERRY",
+"county": "Cameron",
+"lat": 29.86633,
+"lon": -93.45317,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 3,
+"trailers": 30,
+"out": [
+[
+"calcasieu",
+16.0
+],
+[
+"mermentau",
+28.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SPICER'S BAIT AND TACKLE",
+"city": "HACKBERRY",
+"county": "Cameron",
+"lat": 30.00367,
+"lon": -93.34167,
+"fee": false,
+"lights": false,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 18,
+"out": [
+[
+"calcasieu",
+16.2
+],
+[
+"mermentau",
+28.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "DAVIS SEAFOOD",
+"city": "HACKBERRY",
+"county": "Cameron",
+"lat": 30.00567,
+"lon": -93.33417,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 4,
+"out": [
+[
+"calcasieu",
+16.4
+],
+[
+"mermentau",
+28.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "NORTHLINE",
+"city": "HACKBERRY",
+"county": "Cameron",
+"lat": 29.9209,
+"lon": -93.3813,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 4,
+"out": [
+[
+"calcasieu",
+12.1
+],
+[
+"mermentau",
+24.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "BAYOU PATOUT",
+"city": "WEEKS ISLAND",
+"county": "Iberia",
+"lat": 29.83517,
+"lon": -91.78733,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 30,
+"out": [
+[
+"freshwater",
+37.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SEAWAY MARINA",
+"city": "LAFITTE",
+"county": "Jefferson",
+"lat": 29.65625,
+"lon": -90.10882,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 15,
+"out": [
+[
+"barataria",
+29.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "BRIDGE SIDE MARINA",
+"city": "GRAND ISLE",
+"county": "Jefferson",
+"lat": 29.20332,
+"lon": -90.04,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 100,
+"out": [
+[
+"barataria",
+8.9
+],
+[
+"bellepass",
+13.9
+],
+[
+"catisland",
+32.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "COCHIARAS MARINA",
+"city": "LAFITTE",
+"county": "Jefferson",
+"lat": 29.69167,
+"lon": -90.09667,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 13,
+"out": [
+[
+"barataria",
+31.8
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SAND DOLLAR MARINA",
+"city": "GRANDE ISLE",
+"county": "Jefferson",
+"lat": 29.26167,
+"lon": -89.96167,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 50,
+"out": [
+[
+"barataria",
+4.5
+],
+[
+"bellepass",
+19.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "LAFITTE HARBOR",
+"city": "LAFITTE",
+"county": "Jefferson",
+"lat": 29.65378,
+"lon": -90.10598,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 25,
+"out": [
+[
+"barataria",
+29.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "JOES LANDING",
+"city": "LAFITTE",
+"county": "Jefferson",
+"lat": 29.68542,
+"lon": -90.10132,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 60,
+"out": [
+[
+"barataria",
+31.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "MELANCON'S LAUNCH",
+"city": "PORT FOURCHON",
+"county": "Lafourche",
+"lat": 29.115,
+"lon": -90.19167,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 25,
+"out": [
+[
+"bellepass",
+9.6
+],
+[
+"catisland",
+26.6
+],
+[
+"barataria",
+29.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "BOUDREAUX'S WATERFRONT MOTEL",
+"city": "LEEVILLE",
+"county": "Lafourche",
+"lat": 29.25638,
+"lon": -90.21612,
+"fee": true,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 1,
+"trailers": 30,
+"out": [
+[
+"bellepass",
+12.9
+],
+[
+"barataria",
+19.3
+],
+[
+"catisland",
+25.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Port Fourchon Marina",
+"city": "PORT FOURCHON",
+"county": "Lafourche",
+"lat": 29.15332,
+"lon": -90.185,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 175,
+"out": [
+[
+"bellepass",
+7.0
+],
+[
+"catisland",
+24.0
+],
+[
+"barataria",
+26.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Top Water Marina",
+"city": "LEEVILLE",
+"county": "Lafourche",
+"lat": 29.26667,
+"lon": -90.21833,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 20,
+"out": [
+[
+"bellepass",
+13.5
+],
+[
+"barataria",
+19.9
+],
+[
+"catisland",
+26.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Oakridge Public Ramp",
+"city": "GOLDEN MEADOW",
+"county": "Lafourche",
+"lat": 29.3905,
+"lon": -90.2778,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 3,
+"trailers": 50,
+"out": [
+[
+"bellepass",
+24.2
+],
+[
+"barataria",
+26.9
+],
+[
+"catisland",
+28.6
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "BASON'S MARINA",
+"city": "CUT OFF",
+"county": "Lafourche",
+"lat": 29.47005,
+"lon": -90.34225,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": false,
+"ramps": 1,
+"trailers": 25,
+"out": [
+[
+"bellepass",
+29.3
+],
+[
+"catisland",
+32.6
+],
+[
+"barataria",
+33.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "GRAND BAYOU UNIT PUBLIC LAUNCH",
+"city": "POINT AU CHENES",
+"county": "Lafourche",
+"lat": 29.45215,
+"lon": -90.46628,
+"fee": false,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 4,
+"trailers": 113,
+"out": [
+[
+"catisland",
+27.1
+],
+[
+"bellepass",
+29.1
+],
+[
+"barataria",
+38.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "VENICE MARINA",
+"city": "VENICE",
+"county": "Plaquemines",
+"lat": 29.23982,
+"lon": -89.36445,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 3,
+"trailers": 33,
+"out": [
+[
+"tiger",
+11.0
+],
+[
+"collette",
+15.9
+],
+[
+"swpass",
+23.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "MYRTLE GROVE MARINA",
+"city": "MYRTLE GROVE",
+"county": "Plaquemines",
+"lat": 29.6319,
+"lon": -89.95157,
+"fee": true,
+"lights": false,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 18,
+"out": [
+[
+"barataria",
+29.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "PT LA HACHE MARINA, BESHEL BT LNCH",
+"city": "POINT A LA HACHE",
+"county": "Plaquemines",
+"lat": 29.56875,
+"lon": -89.76458,
+"fee": true,
+"lights": false,
+"bait": true,
+"cleaning": false,
+"ramps": 2,
+"trailers": 40,
+"out": [
+[
+"collette",
+32.8
+],
+[
+"barataria",
+36.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "HAPPY JACK'S MARINA",
+"city": "PORT SULPHUR",
+"county": "Plaquemines",
+"lat": 29.51777,
+"lon": -89.73672,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"barataria",
+21.7
+],
+[
+"collette",
+29.6
+],
+[
+"tiger",
+29.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "JOSHUA MARINA",
+"city": "BURAS",
+"county": "Plaquemines",
+"lat": 29.34948,
+"lon": -89.5388,
+"fee": true,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 12,
+"out": [
+[
+"tiger",
+16.0
+],
+[
+"barataria",
+22.1
+],
+[
+"collette",
+26.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "DELTA MARINA",
+"city": "EMPIRE",
+"county": "Plaquemines",
+"lat": 29.38497,
+"lon": -89.60208,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 30,
+"out": [
+[
+"tiger",
+19.4
+],
+[
+"barataria",
+19.5
+],
+[
+"collette",
+31.8
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "FORT JACKSON",
+"city": "VENICE",
+"county": "Plaquemines",
+"lat": 29.353,
+"lon": -89.45833,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 5,
+"out": [
+[
+"collette",
+12.8
+],
+[
+"tiger",
+21.6
+],
+[
+"southpass",
+31.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "CYPRESS COVE MARINA",
+"city": "VENICE",
+"county": "Plaquemines",
+"lat": 29.25065,
+"lon": -89.36165,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 50,
+"out": [
+[
+"tiger",
+11.5
+],
+[
+"collette",
+14.9
+],
+[
+"swpass",
+24.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "RIVERSIDE MARINA",
+"city": "BURAS",
+"county": "Plaquemines",
+"lat": 29.35612,
+"lon": -89.52233,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"collette",
+16.6
+],
+[
+"tiger",
+25.4
+],
+[
+"southpass",
+35.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "YELLOW COTTON MARINA",
+"city": "YELLOW COTTON",
+"county": "Plaquemines",
+"lat": 29.31315,
+"lon": -89.389,
+"fee": true,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 8,
+"out": [
+[
+"tiger",
+16.3
+],
+[
+"collette",
+18.8
+],
+[
+"southpass",
+28.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "CAMPO'S MARINA",
+"city": "SHELL BEACH",
+"county": "St. Bernard",
+"lat": 29.85378,
+"lon": -89.67903,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 90,
+"out": [
+[
+"collette",
+35.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "BRETON SOUND MARINA",
+"city": "HOPEDALE",
+"county": "St. Bernard",
+"lat": 29.81872,
+"lon": -89.61175,
+"fee": true,
+"lights": false,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 150,
+"out": [
+[
+"collette",
+30.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SERIGNE'S BOAT LAUNCH",
+"city": "DELACROIX",
+"county": "St. Bernard",
+"lat": 29.76458,
+"lon": -89.7918,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 75,
+"out": [
+[
+"collette",
+38.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SWEETWATER LODGE",
+"city": "DELACROIX",
+"county": "St. Bernard",
+"lat": 29.76153,
+"lon": -89.7905,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 45,
+"out": [
+[
+"collette",
+38.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "QUINTANA PUBLIC LAUNCH",
+"city": "CYPREMORT POINT",
+"county": "St. Mary",
+"lat": 29.7233,
+"lon": -91.8632,
+"fee": true,
+"lights": false,
+"bait": true,
+"cleaning": false,
+"ramps": 4,
+"trailers": 65,
+"out": [
+[
+"freshwater",
+28.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "ISLE DE JEAN CHARLES MARINA",
+"city": "MONTEGUT",
+"county": "Terrebonne",
+"lat": 29.38828,
+"lon": -90.48287,
+"fee": true,
+"lights": false,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 20,
+"out": [
+[
+"catisland",
+23.7
+],
+[
+"bellepass",
+25.7
+],
+[
+"barataria",
+36.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "CO CO MARINA",
+"city": "COCODRIE",
+"county": "Terrebonne",
+"lat": 29.25065,
+"lon": -90.66212,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 46,
+"out": [
+[
+"catisland",
+14.8
+],
+[
+"bellepass",
+28.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "T-IRV'S MARINA",
+"city": "DULAC",
+"county": "Terrebonne",
+"lat": 29.3414,
+"lon": -90.72995,
+"fee": true,
+"lights": false,
+"bait": true,
+"cleaning": false,
+"ramps": 2,
+"trailers": 100,
+"out": [
+[
+"catisland",
+21.3
+],
+[
+"bellepass",
+35.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "FOUR POINT LANDING",
+"city": "DULAC",
+"county": "Terrebonne",
+"lat": 29.30795,
+"lon": -90.71537,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 75,
+"out": [
+[
+"catisland",
+19.0
+],
+[
+"bellepass",
+32.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "POINTE AUX CHENES MARINA",
+"city": "POINT AU CHENES",
+"county": "Terrebonne",
+"lat": 29.41602,
+"lon": -90.44765,
+"fee": false,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 2,
+"trailers": 56,
+"out": [
+[
+"catisland",
+25.1
+],
+[
+"bellepass",
+26.5
+],
+[
+"barataria",
+35.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "ISLE JEAN CHARLES RD",
+"city": "POINTE AU CHENES",
+"county": "Terrebonne",
+"lat": 29.42012,
+"lon": -90.47402,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 6,
+"out": [
+[
+"catisland",
+25.0
+],
+[
+"bellepass",
+27.0
+],
+[
+"barataria",
+36.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "POINT BARRE RAMP",
+"city": "MONTEGUT",
+"county": "Terrebonne",
+"lat": 29.41862,
+"lon": -90.55443,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 1,
+"out": [
+[
+"catisland",
+23.2
+],
+[
+"bellepass",
+28.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "HARBOR LIGHT MARINA",
+"city": "COCODRIE",
+"county": "Terrebonne",
+"lat": 29.2461,
+"lon": -90.66158,
+"fee": true,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 2,
+"trailers": 10,
+"out": [
+[
+"catisland",
+14.1
+],
+[
+"bellepass",
+27.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SEABREEZE MARINA",
+"city": "MONTEGUT",
+"county": "Terrebonne",
+"lat": 29.38152,
+"lon": -90.59453,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 20,
+"out": [
+[
+"catisland",
+21.2
+],
+[
+"bellepass",
+28.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "MONTEGUT MARINA, LLC",
+"city": "MONTEGUT",
+"county": "Terrebonne",
+"lat": 29.39492,
+"lon": -90.58737,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"catisland",
+21.8
+],
+[
+"bellepass",
+28.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "SUNSHINE ACRES MARINA",
+"city": "DULAC",
+"county": "Terrebonne",
+"lat": 29.31452,
+"lon": -90.7142,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 30,
+"out": [
+[
+"catisland",
+19.3
+],
+[
+"bellepass",
+32.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "WINE ISLAND PASS MARINA",
+"city": "COCODRIE",
+"county": "Terrebonne",
+"lat": 29.24918,
+"lon": -90.66015,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 14,
+"out": [
+[
+"catisland",
+14.2
+],
+[
+"bellepass",
+27.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "TOPWATER CHARTERS",
+"city": "COCODRIE",
+"county": "Terrebonne",
+"lat": 29.27572,
+"lon": -90.6444,
+"fee": true,
+"lights": true,
+"bait": false,
+"cleaning": true,
+"ramps": 1,
+"trailers": 6,
+"out": [
+[
+"catisland",
+15.8
+],
+[
+"bellepass",
+27.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "INTRACSTL CITY PUB LNCH ON HWY 333",
+"city": "INTERCOASTAL CITY",
+"county": "Vermilion",
+"lat": 29.78527,
+"lon": -92.15361,
+"fee": true,
+"lights": false,
+"bait": true,
+"cleaning": false,
+"ramps": 4,
+"trailers": 80,
+"out": [
+[
+"freshwater",
+20.1
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "FRESHWATER CITY PUBLIC LAUNCH",
+"city": "FRESHWATER CITY",
+"county": "Vermilion",
+"lat": 29.55087,
+"lon": -92.30912,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 6,
+"out": [
+[
+"freshwater",
+2.0
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Burned-Out Bridge Launch",
+"city": "Vinton",
+"county": "Calcasieu",
+"lat": 30.10255,
+"lon": -93.69327,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 8,
+"out": [
+[
+"sabine",
+36.2
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Bayou Log Cabins",
+"city": "Lake Hermitage",
+"county": "Plaquemines",
+"lat": 29.55865,
+"lon": -89.88458,
+"fee": true,
+"lights": true,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"barataria",
+29.3
+],
+[
+"tiger",
+39.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Trade Winds Marina & Lodging",
+"city": "Chauvin",
+"county": "Terrebonne",
+"lat": 29.27888,
+"lon": -90.64362,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": true,
+"ramps": 1,
+"trailers": 8,
+"out": [
+[
+"catisland",
+15.9
+],
+[
+"bellepass",
+27.4
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Saltwater Barrier",
+"city": "Westlake",
+"county": "Calcasieu",
+"lat": 30.2543,
+"lon": -93.21803,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 14,
+"out": [
+[
+"calcasieu",
+35.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Westlake Riverside Park",
+"city": "Westlake",
+"county": "Calcasieu",
+"lat": 30.25288,
+"lon": -93.24498,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 3,
+"out": [
+[
+"calcasieu",
+34.3
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Choupique Bayou",
+"city": "Carlyss",
+"county": "Calcasieu",
+"lat": 30.09725,
+"lon": -93.36037,
+"fee": true,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 10,
+"out": [
+[
+"calcasieu",
+23.0
+],
+[
+"mermentau",
+35.5
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Wakeside Marina",
+"city": "Grand Isle",
+"county": "Jefferson",
+"lat": 29.20548,
+"lon": -90.03898,
+"fee": true,
+"lights": true,
+"bait": true,
+"cleaning": false,
+"ramps": 2,
+"trailers": 50,
+"out": [
+[
+"barataria",
+9.0
+],
+[
+"bellepass",
+14.0
+],
+[
+"catisland",
+32.7
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Grand Isle Kayak Launch",
+"city": "Grand Isle",
+"county": "Jefferson",
+"lat": 29.23843,
+"lon": -90.00295,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 1,
+"trailers": 0,
+"out": [
+[
+"barataria",
+7.2
+],
+[
+"bellepass",
+16.9
+]
+]
+},
+{
+"kind": "ramp",
+"src": "noaa_register",
+"year": "2026",
+"state": "LA",
+"name": "Leeville Public Launch",
+"city": "Leeville",
+"county": "Lafourche",
+"lat": 29.24702,
+"lon": -90.20967,
+"fee": false,
+"lights": false,
+"bait": false,
+"cleaning": false,
+"ramps": 2,
+"trailers": 100,
+"out": [
+[
+"bellepass",
+12.2
+],
+[
+"barataria",
+18.7
+],
+[
+"catisland",
+24.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.2172,
+"lon": -96.9878,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+27.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.1516,
+"lon": -96.9737,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+22.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.142,
+"lon": -96.9765,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+21.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Goose Island State Park",
+"lat": 28.1286,
+"lon": -96.9857,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+20.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "South Copano Causeway",
+"lat": 28.1135,
+"lon": -97.0254,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+18.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.0955,
+"lon": -97.0519,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+21.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Fulton Harbor",
+"lat": 28.0603,
+"lon": -97.0337,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+15.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Rockport Beach Park",
+"lat": 28.031,
+"lon": -97.0389,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+13.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.0267,
+"lon": -97.1387,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+28.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Cove Harbor North",
+"lat": 27.9923,
+"lon": -97.0729,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+11.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "South Cove Harbor Bait Stand",
+"lat": 27.98969,
+"lon": -97.07922,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+11.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.9133,
+"lon": -97.133,
+"src": "tpwd",
+"year": "2025",
+"water": "Aransas Bay",
+"out": [
+[
+"aransas",
+8.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.9468,
+"lon": -95.3809,
+"src": "tpwd",
+"year": "2025",
+"water": "Brazos River",
+"out": [
+[
+"freeport",
+10.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.9016,
+"lon": -95.3844,
+"src": "tpwd",
+"year": "2025",
+"water": "Brazos River",
+"out": [
+[
+"freeport",
+7.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.2118,
+"lon": -95.2083,
+"src": "tpwd",
+"year": "2025",
+"water": "Chocolate Bayou and Bay",
+"out": [
+[
+"freeport",
+23.7
+],
+[
+"galveston",
+33.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Swan Lake",
+"lat": 28.9798,
+"lon": -95.2684,
+"src": "tpwd",
+"year": "2025",
+"water": "Intracoastal Canal",
+"out": [
+[
+"freeport",
+5.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "San Luis Pass Public Boat Laun",
+"lat": 29.0789,
+"lon": -95.1304,
+"src": "tpwd",
+"year": "2025",
+"water": "Cold Pass",
+"out": [
+[
+"freeport",
+13.5
+],
+[
+"galveston",
+30.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Point Comfort",
+"lat": 28.6815,
+"lon": -96.5628,
+"src": "tpwd",
+"year": "2025",
+"water": "Guadalupe",
+"out": [
+[
+"matagorda",
+23.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.1951,
+"lon": -97.6014,
+"src": "tpwd",
+"year": "2025",
+"water": "Arroyo Colorado",
+"out": [
+[
+"mansfield",
+38.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.2355,
+"lon": -97.5854,
+"src": "tpwd",
+"year": "2025",
+"water": "Arroyo Colorado",
+"out": [
+[
+"mansfield",
+36.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.2393,
+"lon": -97.5861,
+"src": "tpwd",
+"year": "2025",
+"water": "Arroyo Colorado",
+"out": [
+[
+"mansfield",
+36.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.3497,
+"lon": -97.391,
+"src": "tpwd",
+"year": "2025",
+"water": "Arroyo Colorado",
+"out": [
+[
+"mansfield",
+20.2
+],
+[
+"brazos",
+26.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.1374,
+"lon": -97.2928,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+10.7
+],
+[
+"mansfield",
+27.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.0782,
+"lon": -97.2296,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+5.8
+],
+[
+"mansfield",
+30.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.0789,
+"lon": -97.2251,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+5.5
+],
+[
+"mansfield",
+30.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Port Isabel City",
+"lat": 26.0753,
+"lon": -97.2157,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+5.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "The Traveler Trailer Park",
+"lat": 26.0744,
+"lon": -97.2143,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+5.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "South Padre Island State",
+"lat": 26.0786,
+"lon": -97.1692,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+2.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.1038,
+"lon": -97.1694,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+4.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.1228,
+"lon": -97.1724,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+5.4
+],
+[
+"mansfield",
+28.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.1292,
+"lon": -97.1714,
+"src": "tpwd",
+"year": "2025",
+"water": "South Padre Island",
+"out": [
+[
+"brazos",
+5.8
+],
+[
+"mansfield",
+27.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.1466,
+"lon": -97.1788,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+6.9
+],
+[
+"mansfield",
+26.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Highway 48 (San Martin)",
+"lat": 26.0019,
+"lon": -97.2983,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"brazos",
+22.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 25.9942,
+"lon": -97.1831,
+"src": "tpwd",
+"year": "2025",
+"water": "South Bay",
+"out": [
+[
+"brazos",
+7.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 25.9978,
+"lon": -97.1528,
+"src": "tpwd",
+"year": "2025",
+"water": "South Bay",
+"out": [
+[
+"brazos",
+4.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Gabbys Boat Ramp",
+"lat": 26.3244,
+"lon": -97.4556,
+"src": "tpwd",
+"year": "2025",
+"water": "Del Rey Boat Ramp",
+"out": [
+[
+"mansfield",
+24.3
+],
+[
+"brazos",
+30.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.1041,
+"lon": -97.1701,
+"src": "tpwd",
+"year": "2025",
+"water": "Jim's Pier Marina and Ramp",
+"out": [
+[
+"brazos",
+4.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.3494,
+"lon": -97.3927,
+"src": "tpwd",
+"year": "2025",
+"water": "Adolph Thomae County Park West",
+"out": [
+[
+"mansfield",
+20.2
+],
+[
+"brazos",
+26.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.7452,
+"lon": -94.8282,
+"src": "tpwd",
+"year": "2025",
+"water": "Trinity Bay",
+"out": [
+[
+"galveston",
+30.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Crawley's Bait Camp",
+"lat": 29.6792,
+"lon": -94.9258,
+"src": "tpwd",
+"year": "2025",
+"water": "Galveston Bay",
+"out": [
+[
+"galveston",
+28.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.7747,
+"lon": -94.6865,
+"src": "tpwd",
+"year": "2025",
+"water": "Lake Anahuac",
+"out": [
+[
+"galveston",
+33.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Fort Anahuac Park",
+"lat": 29.7551,
+"lon": -94.692,
+"src": "tpwd",
+"year": "2025",
+"water": "Trinity Bay",
+"out": [
+[
+"galveston",
+32.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.7319,
+"lon": -94.6971,
+"src": "tpwd",
+"year": "2025",
+"water": "Trinity Bay",
+"out": [
+[
+"galveston",
+30.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.6545,
+"lon": -94.6922,
+"src": "tpwd",
+"year": "2025",
+"water": "Double Bayou",
+"out": [
+[
+"galveston",
+26.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "James H. Robbins Memorial Park",
+"lat": 29.5466,
+"lon": -94.7874,
+"src": "tpwd",
+"year": "2025",
+"water": "East Bay and Galveston Bay",
+"out": [
+[
+"galveston",
+17.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Anahuac Nat'l Wildlife Refuge",
+"lat": 29.5758,
+"lon": -94.5559,
+"src": "tpwd",
+"year": "2025",
+"water": "East Bay",
+"out": [
+[
+"galveston",
+24.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.5576,
+"lon": -94.5308,
+"src": "tpwd",
+"year": "2025",
+"water": "East Bay",
+"out": [
+[
+"galveston",
+25.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Kemah Bridge",
+"lat": 29.5479,
+"lon": -95.0225,
+"src": "tpwd",
+"year": "2025",
+"water": "Galveston Bay",
+"out": [
+[
+"galveston",
+24.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "HL&P Galveston County Park",
+"lat": 29.5063,
+"lon": -94.9576,
+"src": "tpwd",
+"year": "2025",
+"water": "West Shoreline Galveston Bay",
+"out": [
+[
+"galveston",
+19.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Eagle Point Camp & Lift",
+"lat": 29.4963,
+"lon": -94.9108,
+"src": "tpwd",
+"year": "2025",
+"water": "West Shoreline Galveston Bay",
+"out": [
+[
+"galveston",
+17.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.4718,
+"lon": -94.9261,
+"src": "tpwd",
+"year": "2025",
+"water": "April Fools Point",
+"out": [
+[
+"galveston",
+17.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.4631,
+"lon": -94.9736,
+"src": "tpwd",
+"year": "2025",
+"water": "Dickinson Bayou/ Galveston Bay",
+"out": [
+[
+"galveston",
+19.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.4223,
+"lon": -94.8897,
+"src": "tpwd",
+"year": "2025",
+"water": "Dollar Point/ Galveston Bay",
+"out": [
+[
+"galveston",
+13.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.3742,
+"lon": -94.8367,
+"src": "tpwd",
+"year": "2025",
+"water": "Texas City Dike",
+"out": [
+[
+"galveston",
+9.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.3663,
+"lon": -94.8153,
+"src": "tpwd",
+"year": "2025",
+"water": "Texas City Dike",
+"out": [
+[
+"galveston",
+8.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Louis's",
+"lat": 29.3322,
+"lon": -94.9463,
+"src": "tpwd",
+"year": "2025",
+"water": "Highland Bayou",
+"out": [
+[
+"galveston",
+17.4
+],
+[
+"freeport",
+32.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Jones Lake State",
+"lat": 29.3068,
+"lon": -94.9065,
+"src": "tpwd",
+"year": "2025",
+"water": "Jones Bay",
+"out": [
+[
+"galveston",
+16.3
+],
+[
+"freeport",
+31.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Pleasure Island",
+"lat": 29.2889,
+"lon": -94.8739,
+"src": "tpwd",
+"year": "2025",
+"water": "West Bay",
+"out": [
+[
+"galveston",
+12.3
+],
+[
+"freeport",
+32.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Sea Isle",
+"lat": 29.1451,
+"lon": -95.0468,
+"src": "tpwd",
+"year": "2025",
+"water": "West Bay",
+"out": [
+[
+"freeport",
+19.4
+],
+[
+"galveston",
+25.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.1888,
+"lon": -94.9799,
+"src": "tpwd",
+"year": "2025",
+"water": "West Galveston Bay",
+"out": [
+[
+"galveston",
+20.5
+],
+[
+"freeport",
+24.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.2075,
+"lon": -94.9491,
+"src": "tpwd",
+"year": "2025",
+"water": "West Galveston Bay",
+"out": [
+[
+"galveston",
+19.1
+],
+[
+"freeport",
+26.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.2854,
+"lon": -94.8365,
+"src": "tpwd",
+"year": "2025",
+"water": "West Galveston Bay",
+"out": [
+[
+"galveston",
+15.4
+],
+[
+"freeport",
+34.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.4305,
+"lon": -94.7097,
+"src": "tpwd",
+"year": "2025",
+"water": "East Galveston Bay",
+"out": [
+[
+"galveston",
+12.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.4819,
+"lon": -94.6046,
+"src": "tpwd",
+"year": "2025",
+"water": "East Galveston Bay",
+"out": [
+[
+"galveston",
+19.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Charles W. Lauderdale County",
+"lat": 29.5151,
+"lon": -94.5124,
+"src": "tpwd",
+"year": "2025",
+"water": "East Galveston Bay",
+"out": [
+[
+"galveston",
+25.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "High Island State",
+"lat": 29.5947,
+"lon": -94.3905,
+"src": "tpwd",
+"year": "2025",
+"water": "East Galveston Bay",
+"out": [
+[
+"galveston",
+34.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Rilat's and Gastian's",
+"lat": 29.3904,
+"lon": -94.8848,
+"src": "tpwd",
+"year": "2025",
+"water": "Texas City Dike 1",
+"out": [
+[
+"galveston",
+12.6
+],
+[
+"freeport",
+37.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.3866,
+"lon": -94.8748,
+"src": "tpwd",
+"year": "2025",
+"water": "Texas City Dike 2",
+"out": [
+[
+"galveston",
+12.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.1974,
+"lon": -94.9662,
+"src": "tpwd",
+"year": "2025",
+"water": "Galveston Island State Park - Dana Cove",
+"out": [
+[
+"galveston",
+19.8
+],
+[
+"freeport",
+25.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.2048,
+"lon": -94.9571,
+"src": "tpwd",
+"year": "2025",
+"water": "Galveston Island State Park - Oak Bayou",
+"out": [
+[
+"galveston",
+19.4
+],
+[
+"freeport",
+26.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.213,
+"lon": -94.9534,
+"src": "tpwd",
+"year": "2025",
+"water": "Galveston Island State Park - Jenkins Bayou",
+"out": [
+[
+"galveston",
+18.7
+],
+[
+"freeport",
+26.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.7986,
+"lon": -95.0797,
+"src": "tpwd",
+"year": "2025",
+"water": "San Jacinto River",
+"out": [
+[
+"galveston",
+39.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "River Terrace Park",
+"lat": 29.7815,
+"lon": -95.1012,
+"src": "tpwd",
+"year": "2025",
+"water": "San Jacinto River",
+"out": [
+[
+"galveston",
+38.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.7595,
+"lon": -95.0558,
+"src": "tpwd",
+"year": "2025",
+"water": "Burnett Bay",
+"out": [
+[
+"galveston",
+35.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Roseland Park",
+"lat": 29.7231,
+"lon": -94.9429,
+"src": "tpwd",
+"year": "2025",
+"water": "Cedar Bayou",
+"out": [
+[
+"galveston",
+31.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Thompson's",
+"lat": 29.6816,
+"lon": -94.9366,
+"src": "tpwd",
+"year": "2025",
+"water": "Tabbs Bay",
+"out": [
+[
+"galveston",
+28.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Bayland Park",
+"lat": 29.7129,
+"lon": -94.9935,
+"src": "tpwd",
+"year": "2025",
+"water": "Tabbs Bay",
+"out": [
+[
+"galveston",
+31.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Sylvan Beach",
+"lat": 29.65,
+"lon": -95.0113,
+"src": "tpwd",
+"year": "2025",
+"water": "Galveston Bay",
+"out": [
+[
+"galveston",
+28.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.5909,
+"lon": -94.993,
+"src": "tpwd",
+"year": "2025",
+"water": "Galveston Bay",
+"out": [
+[
+"galveston",
+24.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.5957,
+"lon": -95.0896,
+"src": "tpwd",
+"year": "2025",
+"water": "Armand Bayou",
+"out": [
+[
+"galveston",
+29.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.5513,
+"lon": -95.0237,
+"src": "tpwd",
+"year": "2025",
+"water": "Kemah Channel",
+"out": [
+[
+"galveston",
+24.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.5636,
+"lon": -95.0697,
+"src": "tpwd",
+"year": "2025",
+"water": "Clear Lake",
+"out": [
+[
+"galveston",
+27.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.7331,
+"lon": -94.9855,
+"src": "tpwd",
+"year": "2025",
+"water": "San Jacinto River",
+"out": [
+[
+"galveston",
+33.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Crescent V",
+"lat": 28.7379,
+"lon": -96.4018,
+"src": "tpwd",
+"year": "2025",
+"water": "Carancahua",
+"out": [
+[
+"matagorda",
+22.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.97031,
+"lon": -93.87419,
+"src": "tpwd",
+"year": "2025",
+"water": "Neches River",
+"out": [
+[
+"sabine",
+24.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Port Neches Park",
+"lat": 29.9971,
+"lon": -93.9518,
+"src": "tpwd",
+"year": "2025",
+"water": "Neches River",
+"out": [
+[
+"sabine",
+28.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.8673,
+"lon": -93.9221,
+"src": "tpwd",
+"year": "2025",
+"water": "Sabine Lake",
+"out": [
+[
+"sabine",
+16.3
+],
+[
+"calcasieu",
+39.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.8599,
+"lon": -93.9303,
+"src": "tpwd",
+"year": "2025",
+"water": "Sabine Lake",
+"out": [
+[
+"sabine",
+15.9
+],
+[
+"calcasieu",
+38.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Lake Sabine Causeway",
+"lat": 29.7643,
+"lon": -93.8982,
+"src": "tpwd",
+"year": "2025",
+"water": "Sabine Lake",
+"out": [
+[
+"sabine",
+9.7
+],
+[
+"calcasieu",
+32.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Public Ramp",
+"lat": 29.8242,
+"lon": -93.9645,
+"src": "tpwd",
+"year": "2025",
+"water": "Intracoastal Waterway",
+"out": [
+[
+"sabine",
+15.3
+],
+[
+"calcasieu",
+38.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Broadway",
+"lat": 29.7396,
+"lon": -93.8902,
+"src": "tpwd",
+"year": "2025",
+"water": "Sabine Pass",
+"out": [
+[
+"sabine",
+8.4
+],
+[
+"calcasieu",
+31.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.7339,
+"lon": -93.8752,
+"src": "tpwd",
+"year": "2025",
+"water": "Sabine Pass",
+"out": [
+[
+"sabine",
+7.5
+],
+[
+"calcasieu",
+30.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 29.6734,
+"lon": -94.0469,
+"src": "tpwd",
+"year": "2025",
+"water": "Gulf of Mexico",
+"out": [
+[
+"sabine",
+13.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.2738,
+"lon": -97.3489,
+"src": "tpwd",
+"year": "2025",
+"water": "Gulf of Mexico",
+"out": [
+[
+"aransas",
+39.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.5611,
+"lon": -97.231,
+"src": "tpwd",
+"year": "2025",
+"water": "Gulf of Mexico",
+"out": [
+[
+"aransas",
+19.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.54828,
+"lon": -97.23769,
+"src": "tpwd",
+"year": "2025",
+"water": "Gulf of Mexico",
+"out": [
+[
+"aransas",
+20.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Bird Island Basin",
+"lat": 27.4732,
+"lon": -97.3091,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+31.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.4685,
+"lon": -97.3131,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+31.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.4139,
+"lon": -97.3019,
+"src": "tpwd",
+"year": "2025",
+"water": "Gulf of Mexico",
+"out": [
+[
+"aransas",
+29.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "River Bend",
+"lat": 28.6703,
+"lon": -95.9648,
+"src": "tpwd",
+"year": "2025",
+"water": "Colorado",
+"out": [
+[
+"matagorda",
+27.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.7722,
+"lon": -95.6341,
+"src": "tpwd",
+"year": "2025",
+"water": "Caney Creek",
+"out": [
+[
+"freeport",
+23.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.7684,
+"lon": -95.6404,
+"src": "tpwd",
+"year": "2025",
+"water": "Caney Creek",
+"out": [
+[
+"freeport",
+23.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "East Bay",
+"lat": 28.7045,
+"lon": -96.2093,
+"src": "tpwd",
+"year": "2025",
+"water": "Tres Palacios Bay",
+"out": [
+[
+"matagorda",
+21.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Port of Palacios Turning Basin",
+"lat": 28.6966,
+"lon": -96.2307,
+"src": "tpwd",
+"year": "2025",
+"water": "Tres Palacios Bay",
+"out": [
+[
+"matagorda",
+20.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Railroad Park",
+"lat": 28.6987,
+"lon": -96.2184,
+"src": "tpwd",
+"year": "2025",
+"water": "West Matagorda Bay",
+"out": [
+[
+"matagorda",
+20.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Turtle Bridge",
+"lat": 28.7206,
+"lon": -96.2737,
+"src": "tpwd",
+"year": "2025",
+"water": "Turtle Bay",
+"out": [
+[
+"matagorda",
+21.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.6929,
+"lon": -95.9579,
+"src": "tpwd",
+"year": "2025",
+"water": "East Matagorda",
+"out": [
+[
+"matagorda",
+27.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 28.7634,
+"lon": -95.6319,
+"src": "tpwd",
+"year": "2025",
+"water": "Intracoastal Canal",
+"out": [
+[
+"freeport",
+22.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "South Nueces Causeway Public",
+"lat": 27.8373,
+"lon": -97.3812,
+"src": "tpwd",
+"year": "2025",
+"water": "Nueces Bay",
+"out": [
+[
+"aransas",
+20.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "L-Head Public",
+"lat": 27.7915,
+"lon": -97.3893,
+"src": "tpwd",
+"year": "2025",
+"water": "Corpus Christi Bay",
+"out": [
+[
+"aransas",
+21.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.7114,
+"lon": -97.3121,
+"src": "tpwd",
+"year": "2025",
+"water": "Corpus Christi Bay",
+"out": [
+[
+"aransas",
+19.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.6119,
+"lon": -97.298,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+22.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Land & Sea Marina",
+"lat": 27.6362,
+"lon": -97.2412,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+20.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.6314,
+"lon": -97.2392,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+20.3
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.6349,
+"lon": -97.2381,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+20.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Billing's Public",
+"lat": 27.6341,
+"lon": -97.2362,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+20.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Padre Isle Investment Ramp IV",
+"lat": 27.59983,
+"lon": -97.23003,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+21.9
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Wilson's Cut",
+"lat": 27.7376,
+"lon": -97.1367,
+"src": "tpwd",
+"year": "2025",
+"water": "Upper Laguna Madre",
+"out": [
+[
+"aransas",
+11.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.8391,
+"lon": -97.0681,
+"src": "tpwd",
+"year": "2025",
+"water": "Corpus Christi Ship Channel",
+"out": [
+[
+"aransas",
+2.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.6183,
+"lon": -97.2124,
+"src": "tpwd",
+"year": "2025",
+"water": "Packery Channel Boat Ramp",
+"out": [
+[
+"aransas",
+16.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Bailey's Fish Camp",
+"lat": 29.9849,
+"lon": -93.84,
+"src": "tpwd",
+"year": "2025",
+"water": "Sabine Lake",
+"out": [
+[
+"sabine",
+24.1
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 30.0468,
+"lon": -93.8201,
+"src": "tpwd",
+"year": "2025",
+"water": "Cow Bayou",
+"out": [
+[
+"sabine",
+32.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Firestone Club",
+"lat": 30.0381,
+"lon": -93.7952,
+"src": "tpwd",
+"year": "2025",
+"water": "Cow Bayou",
+"out": [
+[
+"sabine",
+30.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Lottie's Landing",
+"lat": 30.066,
+"lon": -93.7474,
+"src": "tpwd",
+"year": "2025",
+"water": "Adams Bayou",
+"out": [
+[
+"sabine",
+31.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 30.1116,
+"lon": -93.7272,
+"src": "tpwd",
+"year": "2025",
+"water": "Sabine River",
+"out": [
+[
+"sabine",
+35.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 30.0958,
+"lon": -93.725,
+"src": "tpwd",
+"year": "2025",
+"water": "City of Orange Boat Ramp",
+"out": [
+[
+"sabine",
+33.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.858,
+"lon": -97.3528,
+"src": "tpwd",
+"year": "2025",
+"water": "Nueces Bay",
+"out": [
+[
+"aransas",
+19.7
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Ingleside Cove Public",
+"lat": 27.83764,
+"lon": -97.22025,
+"src": "tpwd",
+"year": "2025",
+"water": "Corpus Christi Bay",
+"out": [
+[
+"aransas",
+12.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 27.8312,
+"lon": -97.2249,
+"src": "tpwd",
+"year": "2025",
+"water": "Corpus Christi Bay",
+"out": [
+[
+"aransas",
+12.2
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Harbor East Docks",
+"lat": 27.8889,
+"lon": -97.1467,
+"src": "tpwd",
+"year": "2025",
+"water": "Redfish Bay",
+"out": [
+[
+"aransas",
+8.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Harbor West Docks",
+"lat": 27.89006,
+"lon": -97.14883,
+"src": "tpwd",
+"year": "2025",
+"water": "Redfish Bay",
+"out": [
+[
+"aransas",
+8.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "South Conn Brown Harbor",
+"lat": 27.8999,
+"lon": -97.1366,
+"src": "tpwd",
+"year": "2025",
+"water": "Redfish Bay",
+"out": [
+[
+"aransas",
+7.8
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.5698,
+"lon": -97.429,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"mansfield",
+9.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": "Port Mansfield State",
+"lat": 26.5564,
+"lon": -97.4291,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"mansfield",
+9.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.5525,
+"lon": -97.428,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"mansfield",
+9.5
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.5468,
+"lon": -97.4177,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"mansfield",
+9.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.5374,
+"lon": -97.4207,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"mansfield",
+9.4
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.5623,
+"lon": -97.2706,
+"src": "tpwd",
+"year": "2025",
+"water": "Gulf of Mexico",
+"out": [
+[
+"mansfield",
+0.6
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.5628,
+"lon": -97.2788,
+"src": "tpwd",
+"year": "2025",
+"water": "Lower Laguna Madre",
+"out": [
+[
+"mansfield",
+1.0
+]
+]
+},
+{
+"kind": "ramp",
+"state": "TX",
+"name": null,
+"lat": 26.565,
+"lon": -97.2766,
+"src": "tpwd",
+"year": "2025",
+"water": "Gulf of Mexico",
+"out": [
+[
+"mansfield",
+1.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Dauphin Island Marina",
+"lat": 30.263,
+"lon": -88.11397,
+"src": "noaa_rec",
+"city": "Dauphin Island, AL",
+"out": [
+[
+"mobile",
+9.7
+],
+[
+"hornisland",
+23.1
+],
+[
+"perdido",
+30.9
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Gulf Shores Marina",
+"lat": 30.23249,
+"lon": -87.99417,
+"src": "noaa_rec",
+"city": "Gulf Shores, AL",
+"out": [
+[
+"mobile",
+8.6
+],
+[
+"perdido",
+27.5
+],
+[
+"hornisland",
+28.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Grand Mariner Marina",
+"lat": 30.56652,
+"lon": -88.09328,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+26.8
+],
+[
+"hornisland",
+39.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Mobile Yacht Club",
+"lat": 30.56882,
+"lon": -88.08633,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+26.6
+],
+[
+"hornisland",
+39.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Dog River Marina",
+"lat": 30.56669,
+"lon": -88.08769,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+26.6
+],
+[
+"hornisland",
+39.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Sundowner Marina",
+"lat": 30.56899,
+"lon": -88.08842,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+26.6
+],
+[
+"hornisland",
+39.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Buccaneer Yacht Club",
+"lat": 30.58169,
+"lon": -88.07193,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+27.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Beachcomber Marina",
+"lat": 30.56272,
+"lon": -88.09081,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+26.6
+],
+[
+"hornisland",
+39.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Mobile Bay Marina",
+"lat": 30.57363,
+"lon": -88.08657,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+27.3
+],
+[
+"hornisland",
+39.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Southern Marina & Harbor",
+"lat": 30.57718,
+"lon": -88.08481,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+27.3
+],
+[
+"hornisland",
+39.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Lake Forest Yacht Club",
+"lat": 30.63762,
+"lon": -87.91697,
+"src": "noaa_rec",
+"city": "Daphne, AL",
+"out": [
+[
+"mobile",
+33.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Fairhope Yacht Club",
+"lat": 30.54174,
+"lon": -87.90362,
+"src": "noaa_rec",
+"city": "Fairhope, AL",
+"out": [
+[
+"mobile",
+28.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Eastern Shore Marine",
+"lat": 30.54317,
+"lon": -87.90171,
+"src": "noaa_rec",
+"city": "Fairhope, AL",
+"out": [
+[
+"mobile",
+28.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Yardarm Restaurant & Marina",
+"lat": 30.5249,
+"lon": -87.91441,
+"src": "noaa_rec",
+"city": "Fairhope, AL",
+"out": [
+[
+"mobile",
+26.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Nelson Boat Yard",
+"lat": 30.29039,
+"lon": -87.73751,
+"src": "noaa_rec",
+"city": "Gulf Shores, AL",
+"out": [
+[
+"mobile",
+23.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Homeport Marina",
+"lat": 30.28175,
+"lon": -87.68442,
+"src": "noaa_rec",
+"city": "Gulf Shores, AL",
+"out": [
+[
+"mobile",
+26.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Wharf Marina",
+"lat": 30.29574,
+"lon": -87.62807,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+10.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Orange Beach Marina",
+"lat": 30.28306,
+"lon": -87.56281,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+2.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Zeke's Landing Marina",
+"lat": 30.27556,
+"lon": -87.56939,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+2.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Romar Marina",
+"lat": 30.2771,
+"lon": -87.57461,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+2.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "SanRoc Cay Marina",
+"lat": 30.2768,
+"lon": -87.56095,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+1.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Walker's Cove Marina",
+"lat": 30.29088,
+"lon": -87.56182,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+2.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Sportsman Marina & Dry Dock",
+"lat": 30.29308,
+"lon": -87.54996,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+2.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Mess About Marina",
+"lat": 30.29311,
+"lon": -87.5482,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+2.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Bear Point Marina",
+"lat": 30.30957,
+"lon": -87.52558,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+5.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Flora Bama Marina",
+"lat": 30.28276,
+"lon": -87.51851,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+3.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Pirate's Cove Marina",
+"lat": 30.32181,
+"lon": -87.53393,
+"src": "noaa_rec",
+"city": "Elberta, AL",
+"out": [
+[
+"perdido",
+5.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Barber Marina",
+"lat": 30.31414,
+"lon": -87.56928,
+"src": "noaa_rec",
+"city": "Elberta, AL",
+"out": [
+[
+"perdido",
+7.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Fowl River Marina",
+"lat": 30.44499,
+"lon": -88.11382,
+"src": "noaa_rec",
+"city": "Theodore, AL",
+"out": [
+[
+"mobile",
+20.4
+],
+[
+"hornisland",
+32.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Fly Creek Marina",
+"lat": 30.54237,
+"lon": -87.89983,
+"src": "noaa_rec",
+"city": "Fairhope, AL",
+"out": [
+[
+"mobile",
+28.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Scenic Yacht Basin",
+"lat": 30.59754,
+"lon": -88.11217,
+"src": "noaa_rec",
+"city": "Mobile, AL",
+"out": [
+[
+"mobile",
+29.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "AL",
+"name": "Hudson Marina",
+"lat": 30.29192,
+"lon": -87.5589,
+"src": "noaa_rec",
+"city": "Orange Beach, AL",
+"out": [
+[
+"perdido",
+2.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "BAYVIEW MARINA",
+"lat": 29.71297,
+"lon": -91.87742,
+"src": "noaa_rec",
+"city": "Franklin, LA 70538",
+"out": [
+[
+"freshwater",
+27.9
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "BOBBY LYNN'S MARINA",
+"lat": 29.26612,
+"lon": -90.2184,
+"src": "noaa_rec",
+"city": "Golden Meadow, LA 70357",
+"out": [
+[
+"bellepass",
+13.5
+],
+[
+"barataria",
+19.9
+],
+[
+"catisland",
+26.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "BORD DU LAC MARINA",
+"lat": 30.22471,
+"lon": -93.22279,
+"src": "noaa_rec",
+"city": "Lake Charles, LA 70601",
+"out": [
+[
+"calcasieu",
+33.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "BOUDREAUX'S MARINA",
+"lat": 29.24552,
+"lon": -90.66296,
+"src": "noaa_rec",
+"city": "Chauvin, LA 70344",
+"out": [
+[
+"catisland",
+14.2
+],
+[
+"bellepass",
+27.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "BOWTIE MARINA",
+"lat": 30.20375,
+"lon": -93.23905,
+"src": "noaa_rec",
+"city": "Lake Charles, LA 70601",
+"out": [
+[
+"calcasieu",
+32.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "BURAS BOAT HARBOR",
+"lat": 29.35209,
+"lon": -89.53668,
+"src": "noaa_rec",
+"city": "Buras, LA 70041",
+"out": [
+[
+"tiger",
+16.2
+],
+[
+"barataria",
+22.3
+],
+[
+"collette",
+26.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "BRIDGE SIDE MARINA",
+"lat": 29.2042,
+"lon": -90.04055,
+"src": "noaa_rec",
+"city": "Grand Isle, LA 70358",
+"out": [
+[
+"barataria",
+8.9
+],
+[
+"bellepass",
+13.9
+],
+[
+"catisland",
+32.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "COCHIARA MARINA",
+"lat": 29.69244,
+"lon": -90.0965,
+"src": "noaa_rec",
+"city": "Lafitte, LA 70067",
+"out": [
+[
+"barataria",
+31.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "COCO MARINA",
+"lat": 29.25083,
+"lon": -90.6619,
+"src": "noaa_rec",
+"city": "Chauvin, LA 70344",
+"out": [
+[
+"catisland",
+14.8
+],
+[
+"bellepass",
+28.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "CYPRESS COVE MARINA",
+"lat": 29.25064,
+"lon": -89.36061,
+"src": "noaa_rec",
+"city": "Venice, LA 70091",
+"out": [
+[
+"tiger",
+11.4
+],
+[
+"collette",
+14.8
+],
+[
+"swpass",
+24.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "DANNY RICHARD MARINA",
+"lat": 29.79877,
+"lon": -92.1396,
+"src": "noaa_rec",
+"city": "Abbeville, LA 70510",
+"out": [
+[
+"freshwater",
+21.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "DELTA MARINA",
+"lat": 29.38625,
+"lon": -89.60179,
+"src": "noaa_rec",
+"city": "Empire, LA 70050",
+"out": [
+[
+"tiger",
+19.4
+],
+[
+"barataria",
+19.5
+],
+[
+"collette",
+31.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "FOUR POINT LANDING",
+"lat": 29.30852,
+"lon": -90.71509,
+"src": "noaa_rec",
+"city": "Dulac, LA 70353",
+"out": [
+[
+"catisland",
+19.0
+],
+[
+"bellepass",
+32.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "GRIFFIN'S STATION MARINA",
+"lat": 29.25707,
+"lon": -90.21392,
+"src": "noaa_rec",
+"city": "Golden Meadow, LA 70357",
+"out": [
+[
+"bellepass",
+12.8
+],
+[
+"barataria",
+19.2
+],
+[
+"catisland",
+25.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "GULF STREAM MARINA",
+"lat": 29.2105,
+"lon": -90.03402,
+"src": "noaa_rec",
+"city": "Grand Isle, LA 70358",
+"out": [
+[
+"barataria",
+9.4
+],
+[
+"bellepass",
+14.4
+],
+[
+"catisland",
+33.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "HOUMA DOWNTOWN MARINA",
+"lat": 29.59902,
+"lon": -90.71232,
+"src": "noaa_rec",
+"city": "Houma, LA 70360",
+"out": [
+[
+"catisland",
+37.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "JOSHUA'S MARINA",
+"lat": 29.35022,
+"lon": -89.53739,
+"src": "noaa_rec",
+"city": "Buras, LA 70041",
+"out": [
+[
+"tiger",
+16.1
+],
+[
+"barataria",
+22.2
+],
+[
+"collette",
+26.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "JOE'S LANDING",
+"lat": 29.68518,
+"lon": -90.10157,
+"src": "noaa_rec",
+"city": "Barataria, LA 70036",
+"out": [
+[
+"barataria",
+31.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "MORAN'S MARINA",
+"lat": 29.15803,
+"lon": -90.17918,
+"src": "noaa_rec",
+"city": "Golden Meadow, LA 70357",
+"out": [
+[
+"bellepass",
+16.9
+],
+[
+"barataria",
+18.2
+],
+[
+"catisland",
+30.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "MYRTLE GROVE MARINA",
+"lat": 29.63367,
+"lon": -89.95231,
+"src": "noaa_rec",
+"city": "Port Sulphur, LA 70083",
+"out": [
+[
+"barataria",
+29.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "NALMAR LANDING",
+"lat": 30.22262,
+"lon": -93.25092,
+"src": "noaa_rec",
+"city": "Westlake, LA 70669",
+"out": [
+[
+"calcasieu",
+31.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "OLMSTEAD SHIPYARD, INC.",
+"lat": 30.19895,
+"lon": -93.23557,
+"src": "noaa_rec",
+"city": "Lake Charles, LA 70601",
+"out": [
+[
+"calcasieu",
+32.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "PIRATE'S COVE",
+"lat": 29.26436,
+"lon": -89.95477,
+"src": "noaa_rec",
+"city": "Grand Isle, LA",
+"out": [
+[
+"barataria",
+4.1
+],
+[
+"bellepass",
+20.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "POINTE-AUX-CHENE MARINA",
+"lat": 29.41695,
+"lon": -90.44798,
+"src": "noaa_rec",
+"city": "Montegut, LA 70377",
+"out": [
+[
+"catisland",
+25.1
+],
+[
+"bellepass",
+26.5
+],
+[
+"barataria",
+35.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "PORT FOURCHON MARINA",
+"lat": 29.15228,
+"lon": -90.18164,
+"src": "noaa_rec",
+"city": "Golden Meadow, LA 70357",
+"out": [
+[
+"bellepass",
+7.6
+],
+[
+"catisland",
+24.6
+],
+[
+"barataria",
+27.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "SAND DOLLAR MOTEL & MARINA",
+"lat": 29.2622,
+"lon": -89.96148,
+"src": "noaa_rec",
+"city": "Grand Isle, LA 70358",
+"out": [
+[
+"barataria",
+4.4
+],
+[
+"bellepass",
+19.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "SEA WAY MARINA",
+"lat": 29.65683,
+"lon": -90.10893,
+"src": "noaa_rec",
+"city": "Lafitte, LA 70067",
+"out": [
+[
+"barataria",
+29.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "SHELL MORGAN'S LANDING",
+"lat": 29.78385,
+"lon": -92.15555,
+"src": "noaa_rec",
+"city": "Abbeville, LA 70510",
+"out": [
+[
+"freshwater",
+20.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "SPICER HUGHES MARINA & MOTEL",
+"lat": 30.00376,
+"lon": -93.34258,
+"src": "noaa_rec",
+"city": "Hackberry, LA 70645",
+"out": [
+[
+"calcasieu",
+16.2
+],
+[
+"mermentau",
+28.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "T-IRVS MARINA",
+"lat": 29.34121,
+"lon": -90.72982,
+"src": "noaa_rec",
+"city": "Dulac, LA 70353",
+"out": [
+[
+"catisland",
+21.3
+],
+[
+"bellepass",
+35.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "TRADEWINDS MARINA AND LODGING",
+"lat": 29.27898,
+"lon": -90.64392,
+"src": "noaa_rec",
+"city": "Chauvin, LA 70344",
+"out": [
+[
+"catisland",
+15.9
+],
+[
+"bellepass",
+27.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "LA",
+"name": "VENICE MARINA",
+"lat": 29.24206,
+"lon": -89.36128,
+"src": "noaa_rec",
+"city": "Venice, LA 70091",
+"out": [
+[
+"tiger",
+11.0
+],
+[
+"collette",
+16.0
+],
+[
+"swpass",
+23.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Bayou Caddy Marina",
+"lat": 30.23977,
+"lon": -89.43227,
+"src": "noaa_rec",
+"city": "Bay St. Louis, MS",
+"out": [
+[
+"shipisland",
+24.9
+],
+[
+"dogkeys",
+31.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Bay-Waveland Yacht Club",
+"lat": 30.32395,
+"lon": -89.32696,
+"src": "noaa_rec",
+"city": "Bay St. Louis, MS",
+"out": [
+[
+"shipisland",
+22.1
+],
+[
+"dogkeys",
+28.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Hollywood Casino Marina",
+"lat": 30.33596,
+"lon": -89.35265,
+"src": "noaa_rec",
+"city": "Bay St. Louis, MS",
+"out": [
+[
+"shipisland",
+24.3
+],
+[
+"dogkeys",
+30.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "LaFrance Fish Camp",
+"lat": 30.20796,
+"lon": -89.49987,
+"src": "noaa_rec",
+"city": "Bay St. Louis, MS",
+"out": [
+[
+"shipisland",
+29.4
+],
+[
+"dogkeys",
+36.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Biloxi Harbor",
+"lat": 30.39238,
+"lon": -88.88361,
+"src": "noaa_rec",
+"city": "Biloxi, MS",
+"out": [
+[
+"dogkeys",
+11.8
+],
+[
+"shipisland",
+14.3
+],
+[
+"hornisland",
+24.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Biloxi Yacht Club",
+"lat": 30.39342,
+"lon": -88.87358,
+"src": "noaa_rec",
+"city": "Biloxi, MS",
+"out": [
+[
+"dogkeys",
+11.6
+],
+[
+"shipisland",
+14.7
+],
+[
+"hornisland",
+23.9
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Palace Casino Marina",
+"lat": 30.39757,
+"lon": -88.86024,
+"src": "noaa_rec",
+"city": "Biloxi, MS",
+"out": [
+[
+"dogkeys",
+12.0
+],
+[
+"shipisland",
+15.2
+],
+[
+"hornisland",
+23.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Point Cadet Marina",
+"lat": 30.39003,
+"lon": -88.85834,
+"src": "noaa_rec",
+"city": "Biloxi, MS",
+"out": [
+[
+"dogkeys",
+11.4
+],
+[
+"shipisland",
+14.6
+],
+[
+"hornisland",
+23.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "D' Iberville Marina",
+"lat": 30.42488,
+"lon": -88.89432,
+"src": "noaa_rec",
+"city": "D' Iberville, MS",
+"out": [
+[
+"dogkeys",
+14.8
+],
+[
+"shipisland",
+18.0
+],
+[
+"hornisland",
+25.9
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Gulfport Small Craft Harbor",
+"lat": 30.36535,
+"lon": -89.08877,
+"src": "noaa_rec",
+"city": "Gulfport, MS",
+"out": [
+[
+"shipisland",
+12.8
+],
+[
+"dogkeys",
+17.3
+],
+[
+"hornisland",
+34.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Gulfport Yacht Club",
+"lat": 30.3611,
+"lon": -89.08898,
+"src": "noaa_rec",
+"city": "Gulfport, MS",
+"out": [
+[
+"shipisland",
+12.6
+],
+[
+"dogkeys",
+17.2
+],
+[
+"hornisland",
+34.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Long Beach Small Craft Harbor",
+"lat": 30.34537,
+"lon": -89.1423,
+"src": "noaa_rec",
+"city": "Long Beach, MS",
+"out": [
+[
+"shipisland",
+13.2
+],
+[
+"dogkeys",
+19.6
+],
+[
+"hornisland",
+36.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Long Beach Yacht Club",
+"lat": 30.34577,
+"lon": -89.14428,
+"src": "noaa_rec",
+"city": "Long Beach, MS",
+"out": [
+[
+"shipisland",
+13.4
+],
+[
+"dogkeys",
+19.7
+],
+[
+"hornisland",
+36.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Pass Christian Small Craft Harbor",
+"lat": 30.31311,
+"lon": -89.24629,
+"src": "noaa_rec",
+"city": "Pass Christian, MS",
+"out": [
+[
+"shipisland",
+17.7
+],
+[
+"dogkeys",
+24.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Pass Christian Yacht Club",
+"lat": 30.31163,
+"lon": -89.24509,
+"src": "noaa_rec",
+"city": "Pass Christian, MS",
+"out": [
+[
+"shipisland",
+17.6
+],
+[
+"dogkeys",
+24.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Mary Walker Bayou Marina",
+"lat": 30.39023,
+"lon": -88.61446,
+"src": "noaa_rec",
+"city": "Gautier, MS",
+"out": [
+[
+"hornisland",
+13.7
+],
+[
+"dogkeys",
+17.4
+],
+[
+"shipisland",
+24.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Pitalos Marine",
+"lat": 30.38918,
+"lon": -88.61906,
+"src": "noaa_rec",
+"city": "Gautier, MS",
+"out": [
+[
+"hornisland",
+14.3
+],
+[
+"dogkeys",
+17.9
+],
+[
+"shipisland",
+25.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Tiki Marina",
+"lat": 30.38808,
+"lon": -88.61503,
+"src": "noaa_rec",
+"city": "Gautier, MS",
+"out": [
+[
+"hornisland",
+13.5
+],
+[
+"dogkeys",
+17.2
+],
+[
+"shipisland",
+24.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Tucei's Fishing Camp",
+"lat": 30.38876,
+"lon": -88.61196,
+"src": "noaa_rec",
+"city": "Gautier, MS",
+"out": [
+[
+"hornisland",
+13.5
+],
+[
+"dogkeys",
+17.2
+],
+[
+"shipisland",
+24.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Ocean Springs Harbor",
+"lat": 30.40331,
+"lon": -88.82408,
+"src": "noaa_rec",
+"city": "Ocean Springs, MS",
+"out": [
+[
+"dogkeys",
+12.1
+],
+[
+"shipisland",
+16.7
+],
+[
+"hornisland",
+21.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Pascagoula Inner Harbor",
+"lat": 30.34801,
+"lon": -88.55361,
+"src": "noaa_rec",
+"city": "Pascagoula, MS",
+"out": [
+[
+"hornisland",
+9.8
+],
+[
+"dogkeys",
+18.5
+],
+[
+"shipisland",
+25.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Singing River Yacht Club",
+"lat": 30.34091,
+"lon": -88.5212,
+"src": "noaa_rec",
+"city": "Pascagoula, MS",
+"out": [
+[
+"hornisland",
+9.3
+],
+[
+"dogkeys",
+20.1
+],
+[
+"shipisland",
+27.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Margaritaville Casino Marina",
+"lat": 30.40157,
+"lon": -88.85892,
+"src": "noaa_rec",
+"city": "Biloxi, MS",
+"out": [
+[
+"dogkeys",
+12.2
+],
+[
+"shipisland",
+15.4
+],
+[
+"hornisland",
+23.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Biloxi Boardwalk Marina",
+"lat": 30.40686,
+"lon": -88.86207,
+"src": "noaa_rec",
+"city": "Biloxi, MS",
+"out": [
+[
+"dogkeys",
+12.7
+],
+[
+"shipisland",
+15.9
+],
+[
+"hornisland",
+23.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Portage Marina",
+"lat": 30.33969,
+"lon": -89.25845,
+"src": "noaa_rec",
+"city": "Pass Christian, MS",
+"out": [
+[
+"shipisland",
+23.3
+],
+[
+"dogkeys",
+29.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "MS",
+"name": "Mariners Cove",
+"lat": 30.37866,
+"lon": -88.54958,
+"src": "noaa_rec",
+"city": "Pascagoula, MS",
+"out": [
+[
+"hornisland",
+12.9
+],
+[
+"dogkeys",
+20.6
+],
+[
+"shipisland",
+27.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Ancelet's Marina",
+"lat": 29.97029,
+"lon": -93.87453,
+"src": "noaa_rec",
+"city": "Port Arthur",
+"out": [
+[
+"sabine",
+24.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Bahia Marina",
+"lat": 27.83073,
+"lon": -97.22517,
+"src": "noaa_rec",
+"city": "Ingleside",
+"out": [
+[
+"aransas",
+12.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Bayland Marina",
+"lat": 29.70977,
+"lon": -94.99587,
+"src": "noaa_rec",
+"city": "Baytown",
+"out": [
+[
+"galveston",
+31.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Bolivar Yacht Basin",
+"lat": 29.43055,
+"lon": -94.70856,
+"src": "noaa_rec",
+"city": "Port Bolivar",
+"out": [
+[
+"galveston",
+12.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Bridge Harbor Yacht Club",
+"lat": 28.96187,
+"lon": -95.29295,
+"src": "noaa_rec",
+"city": "Freeport",
+"out": [
+[
+"freeport",
+3.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Clark’s Marina",
+"lat": 28.44099,
+"lon": -96.40803,
+"src": "noaa_rec",
+"city": "Port O'Connor",
+"out": [
+[
+"matagorda",
+6.9
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Clem's Marina",
+"lat": 27.63478,
+"lon": -97.23799,
+"src": "noaa_rec",
+"city": "Corpus Christi",
+"out": [
+[
+"aransas",
+20.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Corpus Christi Marina",
+"lat": 27.79355,
+"lon": -97.38888,
+"src": "noaa_rec",
+"city": "Corpus Christi",
+"out": [
+[
+"aransas",
+21.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Corpus Christi Yacht Club",
+"lat": 27.79117,
+"lon": -97.3915,
+"src": "noaa_rec",
+"city": "Corpus Christi",
+"out": [
+[
+"aransas",
+21.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Cove Harbor Marina",
+"lat": 27.99223,
+"lon": -97.07424,
+"src": "noaa_rec",
+"city": "Rockport",
+"out": [
+[
+"aransas",
+11.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Endeavor Marina",
+"lat": 29.56055,
+"lon": -95.04145,
+"src": "noaa_rec",
+"city": "Seabrook",
+"out": [
+[
+"galveston",
+25.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Fin & Feather Marina",
+"lat": 27.88866,
+"lon": -97.11225,
+"src": "noaa_rec",
+"city": "Aransas Pass",
+"out": [
+[
+"aransas",
+6.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Freeport Municipal Marina",
+"lat": 28.95104,
+"lon": -95.34502,
+"src": "noaa_rec",
+"city": "Freeport",
+"out": [
+[
+"freeport",
+5.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Galveston Yacht Basin",
+"lat": 29.31784,
+"lon": -94.77705,
+"src": "noaa_rec",
+"city": "Galveston",
+"out": [
+[
+"galveston",
+6.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Gulf Coast Marina",
+"lat": 28.95657,
+"lon": -95.29137,
+"src": "noaa_rec",
+"city": "Surfside Beach",
+"out": [
+[
+"freeport",
+3.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Hampton's Landing Marina & RV",
+"lat": 27.88841,
+"lon": -97.14812,
+"src": "noaa_rec",
+"city": "Aransas Pass",
+"out": [
+[
+"aransas",
+8.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Harborwalk Yacht Club",
+"lat": 29.29593,
+"lon": -94.96896,
+"src": "noaa_rec",
+"city": "Hitchcock",
+"out": [
+[
+"galveston",
+16.6
+],
+[
+"freeport",
+28.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Indianola Fishing Marina",
+"lat": 28.51216,
+"lon": -96.48774,
+"src": "noaa_rec",
+"city": "Port Lavaca",
+"out": [
+[
+"matagorda",
+13.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Island Moorings Yacht Club & Marina",
+"lat": 27.80711,
+"lon": -97.08669,
+"src": "noaa_rec",
+"city": "Port Aransas",
+"out": [
+[
+"aransas",
+9.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Kemah Boardwalk Marina",
+"lat": 29.54521,
+"lon": -95.01913,
+"src": "noaa_rec",
+"city": "Kemah",
+"out": [
+[
+"galveston",
+24.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Key Allegro Marina",
+"lat": 28.04205,
+"lon": -97.03028,
+"src": "noaa_rec",
+"city": "Rockport",
+"out": [
+[
+"aransas",
+14.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Lakewood Yacht Club",
+"lat": 29.55809,
+"lon": -95.03132,
+"src": "noaa_rec",
+"city": "Seabrook",
+"out": [
+[
+"galveston",
+25.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Marina Bay Harbor Yacht Club",
+"lat": 29.54369,
+"lon": -95.02683,
+"src": "noaa_rec",
+"city": "Clear Lake Shores",
+"out": [
+[
+"galveston",
+24.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Marina Del Sol",
+"lat": 29.55268,
+"lon": -95.05384,
+"src": "noaa_rec",
+"city": "Kemah",
+"out": [
+[
+"galveston",
+26.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Marker 37 Marina",
+"lat": 27.63128,
+"lon": -97.23905,
+"src": "noaa_rec",
+"city": "Corpus Christi",
+"out": [
+[
+"aransas",
+20.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Matagorda Harbor",
+"lat": 28.69454,
+"lon": -95.95772,
+"src": "noaa_rec",
+"city": "Matagorda",
+"out": [
+[
+"matagorda",
+27.4
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Nautical Landings Marina",
+"lat": 28.61626,
+"lon": -96.62329,
+"src": "noaa_rec",
+"city": "Port Lavaca",
+"out": [
+[
+"matagorda",
+22.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Padre Island Yacht Club",
+"lat": 27.60129,
+"lon": -97.24947,
+"src": "noaa_rec",
+"city": "Corpus Christi",
+"out": [
+[
+"aransas",
+22.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Palm Harbor Marina",
+"lat": 27.96862,
+"lon": -97.08991,
+"src": "noaa_rec",
+"city": "Rockport",
+"out": [
+[
+"aransas",
+10.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Payco Marina",
+"lat": 29.28707,
+"lon": -94.87192,
+"src": "noaa_rec",
+"city": "Galveston",
+"out": [
+[
+"galveston",
+11.8
+],
+[
+"freeport",
+32.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Pelican Point Marina",
+"lat": 26.07574,
+"lon": -97.21488,
+"src": "noaa_rec",
+"city": "Port Isabel",
+"out": [
+[
+"brazos",
+5.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Pleasure Island Marina",
+"lat": 29.86771,
+"lon": -93.92742,
+"src": "noaa_rec",
+"city": "Port Arthur",
+"out": [
+[
+"sabine",
+16.4
+],
+[
+"calcasieu",
+39.3
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Port Aransas Municipal Boat Harbor",
+"lat": 27.83998,
+"lon": -97.06394,
+"src": "noaa_rec",
+"city": "Port Aransas",
+"out": [
+[
+"aransas",
+2.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Port Mansfield Harbor",
+"lat": 26.55181,
+"lon": -97.42812,
+"src": "noaa_rec",
+"city": "Port Mansfield",
+"out": [
+[
+"mansfield",
+9.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Portofino Harbour Marina & Yacht Club",
+"lat": 29.54701,
+"lon": -95.02485,
+"src": "noaa_rec",
+"city": "Clear Lake Shores",
+"out": [
+[
+"galveston",
+24.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "R & R Hi-Way Bait Stand & Marina",
+"lat": 26.07258,
+"lon": -97.21279,
+"src": "noaa_rec",
+"city": "Port Isabel",
+"out": [
+[
+"brazos",
+4.9
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Rockport Harbor",
+"lat": 28.02579,
+"lon": -97.04928,
+"src": "noaa_rec",
+"city": "Rockport",
+"out": [
+[
+"aransas",
+13.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Sea Ranch Marina",
+"lat": 26.0768,
+"lon": -97.1647,
+"src": "noaa_rec",
+"city": "South Padre Island",
+"out": [
+[
+"brazos",
+2.5
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Seabrook Marina",
+"lat": 29.55292,
+"lon": -95.02495,
+"src": "noaa_rec",
+"city": "Seabrook",
+"out": [
+[
+"galveston",
+24.8
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "South Padre Boat Yard",
+"lat": 26.06641,
+"lon": -97.20941,
+"src": "noaa_rec",
+"city": "Port Isabel",
+"out": [
+[
+"brazos",
+4.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "South Shore Harbour Marina",
+"lat": 29.54568,
+"lon": -95.06574,
+"src": "noaa_rec",
+"city": "League City",
+"out": [
+[
+"galveston",
+27.6
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Stingaree Marina",
+"lat": 29.48155,
+"lon": -94.60444,
+"src": "noaa_rec",
+"city": "Bolivar Peninsula",
+"out": [
+[
+"galveston",
+19.2
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Surfside Marina",
+"lat": 28.95438,
+"lon": -95.29354,
+"src": "noaa_rec",
+"city": "Surfside Beach",
+"out": [
+[
+"freeport",
+3.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Tarpon RV Park & Marina",
+"lat": 26.07341,
+"lon": -97.21837,
+"src": "noaa_rec",
+"city": "Port Isabel",
+"out": [
+[
+"brazos",
+5.3
+],
+[
+"mansfield",
+30.1
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "The Marina at Teichman Point",
+"lat": 29.28063,
+"lon": -94.8759,
+"src": "noaa_rec",
+"city": "Galveston",
+"out": [
+[
+"galveston",
+13.2
+],
+[
+"freeport",
+32.0
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "Waterford Harbor Yacht Club & Marina",
+"lat": 29.54838,
+"lon": -95.04344,
+"src": "noaa_rec",
+"city": "Kemah",
+"out": [
+[
+"galveston",
+25.7
+]
+]
+},
+{
+"kind": "marina",
+"state": "TX",
+"name": "West End Marina",
+"lat": 29.14493,
+"lon": -95.04686,
+"src": "noaa_rec",
+"city": "Galveston",
+"out": [
+[
+"freeport",
+19.4
+],
+[
+"galveston",
+25.0
+]
+]
+}
+]
+}

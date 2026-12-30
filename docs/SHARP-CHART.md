@@ -98,6 +98,8 @@ quarter, 1.6 Mbit/s signal), Dec 25, 2026. The cloud machine has no graphics chi
 | Key West | 5.1 s | 2.4 s | 897 to 161 KB |
 | Jacksonville, wide | 3.0 s | 2.3 s | 476 to 209 KB |
 
+**The pieces stay out of the browser's own store** (`cache: 'no-store'`). There Chrome joins them with the whole file that follows, which GitHub sends compressed. That can't be joined, the request fails, and the place stayed gray for a while (found Dec 29, 2026). `node dev/chart-gzip-check.mjs` has a server that answers like GitHub's.
+
 `node dev/sharp-pieces-check.mjs` tests the reading (`--chart data/chart` compares every tile of a full build, about a minute).
 
 ## Offline

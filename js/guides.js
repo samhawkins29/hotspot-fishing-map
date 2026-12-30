@@ -12,7 +12,7 @@ import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
 import { loadPremium, buildView } from './rig-premium.js';
 import { bookRigSized } from './tripprep-engine.js';
-import { INLETS, pickedInlet } from './inlets.js';
+import { pickedInlet, portById } from './inlets.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **bold** is the only markup allowed in guide text (escaped first, so data can't inject HTML)
@@ -127,7 +127,7 @@ function blockHTML(b, ctx) {
       return r ? bookRigHTML(r) : '';
     }).join('');
   }
-  if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => `<h4>${esc(ruleName(id))}</h4>${rulesBlock(id, b.region ?? ctx.picks?.region ?? defaultPick('region', REGIONS))}`).join('')}</div>`;
+  if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => `<h4>${esc(ruleName(id))}</h4>${rulesBlock(id, b.region ?? ctx.picks?.region ?? pickedInlet()?.state ?? defaultPick('region', REGIONS))}`).join('')}</div>`;
   if (b.pick) h += pickHTML(b.pick, ctx);
   if (b.guide && (!ctx.index || ctx.index.has(b.guide.id))) h += `<p><button type="button" class="gd-link" data-gd-open="${esc(b.guide.id)}">${txt(b.guide.label || 'Open guide')} ›</button></p>`;
   h += srcHTML(b.src, ctx);
@@ -135,8 +135,8 @@ function blockHTML(b, ctx) {
 }
 function pickHTML(pk, ctx) {
   const key = pk.key || 'pick';
-  // a port shows up once one of its inlets is on our map (Alabama to Texas are written and waiting)
-  const options = key === 'port' ? pk.options.filter((o) => !o.near || o.near.some((n) => INLETS.some((i) => i.id === n))) : pk.options;
+  // a port shows up once one of its inlets is on our map and on the side of the Florida line you leave from
+  const options = key === 'port' ? pk.options.filter((o) => !o.near || o.near.some((n) => { const p = portById(n); return p && !p.state === !pickedInlet()?.state; })) : pk.options;
   const cur = ctx.picks?.[key] ?? defaultPick(key, options);
   const opt = options.find((o) => o.id === cur) || options[0];
   return `<div class="gd-pick"><label class="gd-pick-lbl">${txt(pk.label)}

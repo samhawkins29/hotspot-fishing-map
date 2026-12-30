@@ -7,7 +7,11 @@ export const STATES = {
   LA: { name: 'Louisiana', agency: 'Louisiana Wildlife and Fisheries', link: 'https://www.wlf.louisiana.gov/page/recreational-saltwater-finfish', all: 3 },
   TX: { name: 'Texas', agency: 'Texas Parks and Wildlife', link: 'https://tpwd.texas.gov/regulations/outdoor-annual/fishing/saltwater-fishing/bag-length-limits/', all: 9 },
 };
+/** What a screen that ranks fish says at a port with no scores or seasons yet (js/inlets.js GULF_INLETS), or '' for a Florida one. */
+export const noScores = (port) => (port?.state ? `No fish scores or seasons off ${STATES[port.state].name} yet. They have to be tested on real catches there first, and Florida's would be wrong.` : '');
 // Gulf reef fish by federal rule (50 CFR 622, Appendix A) that are in the app: state water reaches 9 nautical miles for them in every state
+/** Who to confirm a rule with when you leave from this region: a state's own agency, else FWC. */
+export const askAgency = (region) => (STATES[region] ? STATES[region].agency : '');
 export const REEF = new Set(['red_snapper', 'vermilion_snapper', 'gray_snapper', 'mutton_snapper', 'yellowtail_snapper', 'lane_snapper', 'cubera_snapper', 'silk_snapper',
   'queen_snapper', 'blackfin_snapper', 'gag', 'red_grouper', 'black_grouper', 'scamp', 'yellowfin_grouper', 'snowy_grouper', 'yellowedge_grouper', 'goliath_grouper',
   'greater_amberjack', 'banded_rudderfish', 'almaco_jack', 'gray_triggerfish', 'hogfish', 'golden_tilefish', 'blueline_tilefish']);
