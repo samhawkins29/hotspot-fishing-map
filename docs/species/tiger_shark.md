@@ -50,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Banks on the shelf edge (Gulf tags). ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- Aug-Sep. PAN: On NOAA survey longlines off the Panhandle in late summer, tiger sharks were on 29% of sets at 60-100 ft and 23% at 100-160 ft. Past 240 ft they were rare. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0147683) A)
 
 ## How to catch it
 

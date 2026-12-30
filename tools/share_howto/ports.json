@@ -1,0 +1,80 @@
+{
+"fernandina": [
+"NE"
+],
+"mayport": [
+"NE"
+],
+"staug": [
+"NE"
+],
+"ponce": [
+"ECF"
+],
+"canaveral": [
+"ECF"
+],
+"sebastian": [
+"ECF"
+],
+"ftpierce": [
+"ECF"
+],
+"stuart": [
+"SE"
+],
+"jupiter": [
+"SE"
+],
+"palmbeach": [
+"SE"
+],
+"lauderdale": [
+"SE"
+],
+"miami": [
+"SE"
+],
+"upperkeys": [
+"KEYS"
+],
+"keywest": [
+"KEYS"
+],
+"naples": [
+"SW"
+],
+"ftmyers": [
+"SW"
+],
+"bocagrande": [
+"SW"
+],
+"venice": [
+"SW"
+],
+"sarasota": [
+"SW"
+],
+"tampa": [
+"SW"
+],
+"crystal": [
+"BIGBEND"
+],
+"steinhatchee": [
+"BIGBEND"
+],
+"stjoe": [
+"PAN"
+],
+"panamacity": [
+"PAN"
+],
+"destin": [
+"PAN"
+],
+"pensacola": [
+"PAN"
+]
+}

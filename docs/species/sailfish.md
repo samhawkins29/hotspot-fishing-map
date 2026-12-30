@@ -41,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
 - Jul-Aug. KEYS, SW: A hot spot for tagged fish in summer. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
 - Sep-Oct. ECF: A Port Canaveral captain caught some while trolling. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Apr-Jun. PAN: A hot spot for tagged fish. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
+- Apr-Jun. PAN: Satellite-tagged fish used this water in spring, but few are caught then: April and May had 3% of the sailfish tagged off the Panhandle. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B; [ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - Mar-May. NE: A captain lists billfish in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Jun-Aug. NE: Longline boats off the coast had them on 67% of sets in these months, against 14% in fall. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Sep-Dec. NE: Now a true fall and winter fishery off St. Augustine, a 2014 article says. Some come within 25 miles in fall. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C; [Marlin Magazine](https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/) C)
@@ -53,10 +53,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-May. SW: Longline boats offshore had them on 22% of sets in these months, against 3% in winter. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Sep-Oct. PAN: They gather on bait closer to shore after September 1, and October has the most billfish, an older Panhandle article says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Feb, Apr, Nov. KEYS: Best in Feb and Apr and Nov: anglers caught them on 7% of boat trips past 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul-Oct. PAN: Mostly July to October. Of 868 sailfish tagged off Destin and the Panhandle from 1962 to 2004, 90% were in those months, with the most in September. April and May had 3%. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jan-Feb. SE: Stuart sailfishing is best January-February; seas can be rough. ([Rounder1, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) B)
 - Tip, Jul-Aug. SE: Summer sailfish off Stuart, in flat calm. ([Capt. Art Sapp](https://www.youtube.com/watch?v=GkiArhfmhUM) C)
-- **Still missing:** NE Jan-Feb; SE Sep-Nov; KEYS May-Jun, Sep-Oct; SW Jun, Sep-Feb; PAN Jul-Aug, Nov-Mar.
+- **Still missing:** NE Jan-Feb; SE Sep-Nov; KEYS May-Jun, Sep-Oct; SW Jun, Sep-Feb; PAN Nov-Mar.
 
 ### Spawning
 
@@ -72,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Travels along current edges. Most tagged fish were caught again on the same stretch of coast, in the same season. Whether bait alone moves them has not been tested here. ([Jolley 1977](https://core.ac.uk/download/11016907.pdf) A)
+- PAN: They travel. Sailfish tagged off the Panhandle were caught again off southeast Florida, Cuba and in the Caribbean. Fish tagged off southeast Florida and the Keys turned up here. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## What to look for
 
@@ -87,6 +89,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: Cigar minnow schools on the sounder, and flyingfish. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
 - Dec-Apr. SE: Clean blue water in 80-180 ft with the current running north. Free-jumping sails are a good sign. Dark green water: leave. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=uXxEjsIHKSI) A)
 - Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with white marlin. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
+- Sep-Oct. PAN: Look closer in come fall. In September and October 7 of 10 tagged off the Panhandle were inside the 600 ft line, half in 340 ft or less. From May to August the typical one was over 820 ft. Tags through 2004. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- PAN: In a 1980 NOAA survey of big game boats from Panama City to Mobile, sailfish were raised mostly inside the 600 ft line. ([Pristas 1981](https://repository.library.noaa.gov/view/noaa/5464/noaa_5464_DS1.pdf) A)
 
 ## How to catch it
 
@@ -247,7 +251,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.9 | 0.9 |
 | SW | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 |
-| PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.1 | 0.1 |
 
 NE: peak none; shown 9/12 months; ECF: peak Jan, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: peak none; shown 7/12 months.
 
@@ -293,6 +297,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Nov, Dec; shown 12/12 months; S
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only). weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'struct': 0.05} -> {'sst': 0.3, 'front': 0.25, 'chl': 0.2, 'depth': 0.1, 'slope': 0.1, 'struct': 0.05}; depth {'min': 60, 'opt_min': 90, 'opt_max': 300, 'max': 3000} -> {'min': 60, 'opt_min': 90, 'opt_max': 400, 'max': 1500, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Feb 0.9 to 0.7, Mar 0.9 to 0.7, Apr 0.9 to 0.7; KEYS months: Jul 0.6 to 0.4, Aug 0.6 to 0.4, Oct 0.4 to 0.5; KEYS: steep reef edge no longer hidden; SE: steep reef edge no longer hidden. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Sailfish off Destin are a summer and early fall fish, July to October; April and May are slow. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

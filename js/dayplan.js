@@ -315,7 +315,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   function weatherHTML() {
     const t = getTrip(), w = weather(t.date), call = dayCall(w);
     let h = '';
-    if (call) h += `<div class="td-call td-${call.level}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div><p class="small">${esc(boatLineText())}</p>`;
+    if (call) h += `<div class="td-call td-${call.level}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;
     // an alert the call already names is not said twice
     for (const a of new Set(w.flatMap((x) => (x.alerts || []).map((q) => q.event)))) if (!call?.reason.includes(a)) h += `<p class="td-alert">⚠ <b>${esc(a)}</b></p>`;
     const seen = new Set(), zones = [];
@@ -328,17 +328,16 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (!forecast) h += '<p class="warn">No marine forecast is saved on this device yet. Open the app with a signal before you go.</p>';
     else if (!nws) h += `<p class="warn">${model ? 'The NWS forecast doesn\'t reach this day yet, so there is no Go or Stay in call.' : 'There is no forecast for this day yet.'} Look again closer to the day.</p>`;
     else if (nws.ageH > 12) h += `<p class="warn">This forecast is ${Math.round(nws.ageH)} hours old. Get a fresh one before you go.</p>`;
-    // who said so and when, under the call; stops can fall under two NWS offices, so the oldest one counts
+    // who said so and when, right under the call; stops can fall under two NWS offices, so the oldest one counts
     const issued = w.filter((x) => x.from === 'nws').map((x) => x.issued).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     if (issued) h += `<p class="small muted">${esc(sourceLine(issued))}</p>`;
-    if (w.some((x) => x.zone?.offshore)) h += `<p class="small muted">${esc(OFFSHORE_NOTE)}</p>`;
     const chips = Array.from({ length: AHEAD }, (_, n) => addDays(n)).map((date) => {
       const c = dayCall(weather(date)), on = date === t.date;
       return c || on ? `<button type="button" class="dp-daychip${on ? ' on' : ''}" data-dp-date="${date}" aria-pressed="${on}"><b>${esc(dayLabel(date).replace(/,.*,|,/, ''))}</b><span class="dp-lv dp-${c?.level || 'none'}">${esc(c?.label || 'No call yet')}</span></button>` : '';
     }).join('');
     if (chips) h += `<div class="dp-days" role="group" aria-label="Move the day">${chips}</div>`;
     if (zones.length) h += seeMore('wx', zones.length > 1 ? 'Wind and seas, near and far' : 'Wind and seas', zones.join(''));
-    return `<section class="tp-fish"><h3>Wind and seas</h3>${h}<p class="small muted">A rough guide from the NWS forecast. You're the captain: read the full forecast and look at the water.</p></section>`;
+    return `<section class="tp-fish"><h3>Wind and seas</h3>${h}<p class="small muted">${[call ? boatLineText() : '', w.some((x) => x.zone?.offshore) ? OFFSHORE_NOTE : '', 'A rough guide: you\'re the captain, so read the full forecast and look at the water.'].filter(Boolean).map(esc).join(' ')}</p></section>`;
   }
   /** Whose numbers the call goes by. The boat is typed in on Weather and tides, only there. */
   function boatLineText() {
@@ -359,6 +358,14 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       <span>${c.fits ? '' : 'Don\'t run this day as planned.'}${esc(what)} You need ${nm(c.needNm)} and can plan on ${nm(c.usableNm)}, two thirds of your full-tank range. The last third stays in reserve.${c.addNm ? ` That includes ${nm(c.addNm)} extra for a long trip, explained below.` : ''}</span></div>
       ${slot}${miles}${gaps}
       <p class="small">This is a check, not a guarantee. Wind, current and weather all shorten a boat's real range. <a href="${esc(BOAT_SOURCE.url)}" target="_blank" rel="noopener">The one-third rule</a></p>`;
+  }
+  /** The miles, one line until you open it. A day too long for your range, or a long trip with more to say, is never folded. */
+  function milesHTML() {
+    const b = plan.boat, c = check(plan.dayNm, extra || {}, b), title = `Miles${b.rangeOn && b.rangeNm ? ' and range' : ''}`;
+    const body = `${rangeHTML()}<button type="button" class="dp-link" data-tp-tab="fish" data-fold="boat">${b.cruiseKn ? 'Change my boat\'s speed or range' : 'Check my days against my boat\'s range'}</button>`;
+    if ((c && !c.fits) || extra) return `<section class="tp-fish"><h3>${title}</h3>${body}</section>`;
+    const sum = `${nm(plan.dayNm)} for the day, farthest out ${nm(plan.farthestNm)}${c ? '. Within your range' : ''}`;
+    return seeMore('miles', `<span>${title} <small>${esc(sum)}</small></span>`, body);
   }
   function boatHTML() {
     const b = loadBoat();
@@ -439,7 +446,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       ${noteHTML()}${weatherHTML()}
       ${roadHTML()}
       <section class="tp-fish"><h3>Your hours</h3>
-        ${boat.cruiseKn ? `<div class="tp-row">${time('Leave the dock', 'leave', spec.leave)}${time('Back by', 'back', spec.back)}</div>` : `<p><b>How fast does your boat cruise?</b> Enter it once and every stop gets a clock time.</p>${boatHTML()}`}
+        ${boat.cruiseKn ? `<div class="tp-row">${time('Leave the dock', 'leave', spec.leave)}${time('Back by', 'back', spec.back)}</div>` : `<label class="tp-field dp-speed"><span>How fast does your boat cruise, in knots?</span><input type="number" inputmode="decimal" min="1" max="80" class="vw-name" data-dp-boat="cruiseKn" value="" placeholder="Your boat's speed"><small>Enter it once and every stop gets a clock time.</small></label>`}
         <p class="tp-facts">Sunrise ${clock(sun.rise)}, sunset ${clock(sun.set)}.${esc(tideLine)}${zone}</p>
         ${warn.map((w) => `<p class="warn">${esc(w)}</p>`).join('')}
         ${missing.length ? `<p class="warn">Not in the day: ${esc(missing.map(name).join(', '))}. No good spot in reach this month. You can pick your own below.</p>` : ''}
@@ -447,13 +454,12 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         <ol class="dp-list">${boat.cruiseKn ? `<li class="dp-end"><b>${clock(spec.leave)}</b> Leave ${esc(fromName())}</li>` : ''}${cards}<li class="dp-end">${plan.home != null ? `<b>${clock(plan.home)}</b> ` : ''}Back at ${esc(fromName())}, ${nm(plan.homeNm)} run</li></ol>
         ${missing.map(noSpotHTML).join('')}
         ${boat.cruiseKn ? '<help-note class="small muted">Fishing time is split evenly between your fish until you change it. Times are rough: they leave out the no-wake zone, waiting at the ramp and finding the spot.</help-note>' : ''}
+        <div class="tp-actions"><button type="button" class="tp-btn" data-dp-show>See the stops on the map</button></div>
       </section>
-      <section class="tp-fish"><h3>Miles${boat.rangeOn && boat.rangeNm ? ' and range' : ''}</h3>${rangeHTML()}
-        ${boat.cruiseKn ? '<button type="button" class="dp-link" data-tp-tab="fish" data-fold="boat">Change my boat\'s speed or range</button>' : ''}</section>
+      ${milesHTML()}
       ${homeHTML()}
       ${saveHTML()}
       <div class="tp-actions">
-        <button type="button" class="tp-btn" data-dp-show>See the stops on the map</button>
         <button type="button" class="tp-btn" data-tp-clear>Start over</button>
       </div>
       ${used.length ? `<details class="more" data-tp-fold="src"${isOpen('src') ? ' open' : ''}><summary>Where this advice comes from</summary><div class="more-body"><p class="tp-src">${srcHTML(used)}</p><p class="small muted">Graded A to F by how far we trust each source. Nothing graded under C is used.</p></div></details>` : ''}
