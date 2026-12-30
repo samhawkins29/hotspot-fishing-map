@@ -215,7 +215,7 @@ NE: peak none; shown 5/12 months; ECF: not shown; SE: not shown; KEYS: not shown
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: FWC records them only as a mix with sand seatrout. Inshore spots top out at 84.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
-- 2026-12-29 [#0](https://github.com/samhawkins29/hotspot-fishing-map/pull/0) **(PR open, not live yet)**: Northeast months turned around: December to March 0.3 -> 0.6, the best stretch, May to October 0.6 -> 0.4, still shown. Why: anglers caught them on 1.7% of bay trips December to March and 0.5% the rest of the year, 2005-2025, in both halves. tools/northeast_2026_12/README.md.
+- 2026-12-29 [#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217) **(PR open, not live yet)**: Northeast months turned around: December to March 0.3 -> 0.6, the best stretch, May to October 0.6 -> 0.4, still shown. Why: anglers caught them on 1.7% of bay trips December to March and 0.5% the rest of the year, 2005-2025, in both halves. tools/northeast_2026_12/README.md.
 
 ## Where the data lives
 

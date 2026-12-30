@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Northeast Florida: weakfish in winter, five more fish in months they are caught, and local how-to (PRNUM)
+### Northeast Florida: weakfish in winter, five more fish in months they are caught, and local how-to ([#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217))
 
 - **What, months (Fernandina to Flagler only):** weakfish now best December to March and slow May to October. It was the other way round. Showing where they were hidden: Gulf whiting
   December to February, pigfish November and December, ladyfish April and November, barracuda May, mangrove snapper December. Most of these show as slow.
