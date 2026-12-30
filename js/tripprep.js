@@ -353,6 +353,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   /** Off Alabama to Texas: no scores or seasons yet, so nothing is picked for you and no month is called good or slow. */
   const untested = () => noScores(planner.inlet());
   function pickerHTML() {
+    if (!picking) findLeftOut(); // the place, day or range may have changed since the fish were looked up
     const kinds = Object.entries(kb.kinds);
     if (isOpen('add') || trip.fish.some((id) => !nearRow(id))) lookFarther();
     const mine = trip.fish.map((id) => {
@@ -390,7 +391,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     const hs = hotspots?.(), key = reachKey();
     if (!hs || untested() || near.key !== nearKey() || reach.key === key || reach.busy === key) return;
     reach.busy = key;
-    const ids = Object.keys(kb.species).filter((id) => C.byId[id] && !C.byId[id].infoOnly && !nearRow(id) && around(id).season >= SEASON_GATE);
+    const ids = Object.keys(kb.species).filter((id) => C.byId[id] && !C.byId[id].infoOnly && !nearRow(id) && (planner.limitNm() != null || around(id).season >= SEASON_GATE)); // with a limit, any of them may have water just past it
     try {
       const rows = ids.length ? await hs.daySpots(planner.inletStart(), ids, month(), planner.limitNm(), true) : [];
       if (key === reachKey()) reach = { key, rows: new Map(rows.map((r) => [r.id, r])), busy: '' };
@@ -407,16 +408,19 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (!sp || untested()) return null;
     const port = planner.portName(), name = fishName(id);
     if (sp.infoOnly) return { kind: 'info', tag: '', text: `${String(sp.raw.info_only_note).split(/(?<=\.)\s/)[0]} The app has no spots for it.` };
-    if (nearRow(id)) return null;
+    // a stop in the day, or no answer yet for this place, month and range: say nothing rather than something old
+    if (nearRow(id) || near.key !== nearKey() || (trip.fish.includes(id) && trip.day?.spots?.[id])) return null;
+    const r = farRow(id);
+    if (!r && planner.limitNm() != null) return null;
+    if (r && !r.spots.length && r.pastNm != null) return { kind: 'far', tag: `${Math.round(r.pastNm)} nm out`, text: `The nearest good water for ${name.toLowerCase()} is about ${Math.round(r.pastNm)} nm out of ${port}${r.far && r.far.run - r.pastNm >= 5 ? ` and the best about ${Math.round(r.far.run)} nm` : ''}. That is farther than ${planner.limitIsRun() ? 'the run you picked' : 'your boat\'s range allows, with a third kept in reserve'}.` };
     const { rare, season } = around(id);
     if (rare) return { kind: 'rare', tag: '', text: `${name} is hardly ever caught out of ${port}, so the app has no spots for it from here.` };
     if (season < SEASON_GATE) {
       const months = bestMonths(sp.raw, trip.region), best = months === 'all year' ? '' : months;
       return { kind: 'month', tag: best, text: `Few ${best ? `or no ${name.toLowerCase()} are around ${port} in ${monthName()}. Best months here: ${best}.` : `${name.toLowerCase()} are caught out of ${port} in any month.`}` };
     }
-    const r = farRow(id);
     if (!r || r.spots.length) return null;
-    if (r.pastNm != null) return { kind: 'far', tag: `${Math.round(r.pastNm)} nm out`, text: `The nearest good water for ${name.toLowerCase()} is about ${Math.round(r.pastNm)} nm out of ${port}${r.far && r.far.run - r.pastNm >= 5 ? ` and the best about ${Math.round(r.far.run)} nm` : ''}. That is farther than ${planner.limitIsRun() ? 'the run you picked' : 'your boat\'s range allows, with a third kept in reserve'}.` };
+    if (r.weak) return { kind: 'water', tag: '', text: `The best water for ${name.toLowerCase()} out of ${port} right now is about ${Math.round(r.weak.run)} nm away and scores only ${r.weak.score} of 100, so we don't plan that run.` };
     return { kind: 'water', tag: '', text: `${name} can be around ${port} in ${monthName()}, but no water in reach scores well enough right now.` };
   }
   const monthName = () => new Date(2026, month() - 1, 15).toLocaleDateString(undefined, { month: 'long' });
@@ -445,15 +449,16 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       <div class="tp-every" aria-live="polite">${everyHTML()}</div>
       ${untested() ? '' : '<button type="button" class="dp-link" data-tp-rank>See every fish ranked for today</button>'}</div></details>`;
   }
+  const ALSO = { dolphinfish: 'dorado', cobia: 'ling', greater_amberjack: 'aj' }; // names people type that aren't in ours
   const chips = (list) => `<div class="rp-fishes">${list.map(chip).join('')}</div>`;
   /** The fish list: what you typed, else this kind of trip, the other kinds, and the ones that can't be planned with the reason. */
   function everyHTML() {
     const all = everyFish(), fold = (id, title, body) => `<details class="more" data-tp-fold="${id}"${isOpen(id) ? ' open' : ''}><summary>${title}</summary><div class="more-body">${body}</div></details>`;
-    const words = find.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = find.toLowerCase().split(/\s+/).filter(Boolean).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
     if (words.length) {
-      const hit = all.filter((s) => { const sp = rules.species.find((x) => x.id === s.id), text = `${sp.common_name} ${sp.scientific_name}`.toLowerCase(); return words.every((w) => text.includes(w)); });
+      const hit = all.filter((s) => { const sp = rules.species.find((x) => x.id === s.id), text = `${sp.common_name} ${sp.scientific_name} ${ALSO[s.id] || ''}`.toLowerCase(); return words.every((w) => text.includes(w)); });
       return hit.length ? hit.slice(0, 12).map((s) => `<div class="tp-hit">${chip(s)}${noPlan(s.id) ? `<p class="small">${esc(noPlan(s.id).text)}</p>` : ''}</div>`).join('') + (hit.length > 12 ? '<p class="small muted">Type more letters to see the rest.</p>' : '')
-        : '<p class="small">No fish by that name in the app.</p>';
+        : '<p class="small">No match. Try another name, or just a few letters.</p>';
     }
     const left = all.filter((s) => !trip.fish.includes(s.id)), inKind = new Set(fishForKind(kb, rules, trip.kind, trip.region, month()).map((s) => s.id));
     const can = left.filter((s) => !noPlan(s.id)), cannot = left.filter((s) => noPlan(s.id));
@@ -467,7 +472,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
         + '<p class="small muted">You can still add one, get its gear and rules, and pick your own spot on the map.</p>') : ''}`;
   }
   /** The list alone, so typing in Find a fish never loses its place. */
-  function drawFish() { const el = sheet.querySelector('.tp-every'); if (el) el.innerHTML = everyHTML(); else render(); }
+  function drawFish() { const el = sheet.querySelector('.tp-every'); if (el && document.activeElement?.classList.contains('tp-find')) el.innerHTML = everyHTML(); else render(); }
 
   /** Step 3: what is left to do before you leave, then the pack list and each fish's gear. */
   function readyHTML() {
@@ -496,11 +501,13 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     return rows;
   }
   /** Your trip was picked earlier: look again so step 1 can still say which fish were left out. */
+  let asking = '', waiting = 0;
   function findLeftOut() {
-    const hs = hotspots?.();
-    if (near.key === nearKey() || sheet.hidden || untested()) return;
-    if (!hs) { setTimeout(findLeftOut, 1000); return; }
-    rankHere(hs).then(() => { if (!sheet.hidden && tab === 'fish' && !picking) render(); }).catch((e) => console.warn('fish left out', e));
+    const hs = hotspots?.(), key = nearKey();
+    if (near.key === key || asking === key || sheet.hidden || untested()) return;
+    if (!hs) { clearTimeout(waiting); waiting = setTimeout(findLeftOut, 1000); return; }
+    asking = key;
+    rankHere(hs).then(() => { if (asking === key) asking = ''; if (!sheet.hidden && tab === 'fish' && !picking) render(); }).catch((e) => { console.warn('fish left out', e); });
   }
   /** Good fish inside the run you picked, any kind, open to keep as far as we know: up to four to tap. */
   function fitsRun() {
@@ -663,8 +670,10 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
       ${saveNote ? `<p class="dp-note" role="status">${esc(saveNote)}</p>` : '<p class="small">Use it again any day, change what you like, and keep the rest.</p>'}</div></details>`;
   }
 
+  let tapped = null; // a fold tapped a moment ago: its 'toggle' comes later, and a sheet drawn in between must not shut it again
   function render() {
     const scroll = sheet.scrollTop;
+    if (tapped) { if (tapped.open) folds.add(tapped.id); else folds.delete(tapped.id); tapped = null; }
     let body, bar = '';
     if (err) body = `<p class="warn">${esc(err)}</p>`;
     else if (!kb) body = '<p class="rp-busy">Loading tackle notes…</p>';
@@ -819,8 +828,13 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   });
 
   // a section you open stays open when the sheet is drawn again; a fish's gear is drawn when you open it
+  sheet.addEventListener('click', (e) => {
+    const d = e.target.closest('summary')?.parentElement;
+    if (d?.dataset.tpFold && !e.defaultPrevented) tapped = { id: d.dataset.tpFold, open: !d.open };
+  });
   sheet.addEventListener('toggle', (e) => {
     const id = e.target.dataset?.tpFold;
+    if (id && tapped?.id === id) tapped = null;
     if (!id || e.target.open === folds.has(id)) return;
     if (e.target.open) folds.add(id); else folds.delete(id);
     if (e.target.open && id === 'add') lookFarther();

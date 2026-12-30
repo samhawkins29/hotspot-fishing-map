@@ -5,7 +5,7 @@ import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
 import { pickClose, CLOSE } from './close-calls.js';
-import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN, LONG_RUN, LONG_GROUPS } from './fishrank-engine.js';
+import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN, LONG_RUN, LONG_MIN, LONG_GROUPS, coastSide } from './fishrank-engine.js';
 import { isOld } from './score-scale.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 import { createInshoreModel } from './inshore-model.js';
@@ -569,11 +569,13 @@ function daySpots(msg) {
   const rows = msg.ids.map((id) => C.byId[id]).filter((sp) => sp && !sp.infoOnly).map((sp) => {
     const usual = runParams(sp.group).maxRun, r = spotsWithin(msg, sp, usual, MAX_RUN);
     return msg.long && !r.spots.length && r.pastNm == null && LONG_GROUPS.has(sp.group) && localSeason(C, sp, home, msg.start.lon, msg.start.lat, msg.month) >= SEASON_GATE
-      ? spotsWithin(msg, sp, LONG_RUN, LONG_RUN) : r;
+      ? spotsWithin(msg, sp, LONG_RUN, LONG_RUN, coastSide(C.regions[home].id)) : r;
   });
   postMessage({ type: 'dayspots', reqId: msg.reqId, rows });
 }
-function spotsWithin(msg, sp, maxRun, field) {
+/** coast: set on a long run, to keep it to good water on this coast. weak: the best water it passed over, { score, run }. */
+function spotsWithin(msg, sp, maxRun, field, coast = null) {
+  let weak = null;
   const { D } = runFrom([msg.start], field), env = {};
   const idx = structIdx(sp, msg.month);
   const closed = CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [];
@@ -586,6 +588,11 @@ function spotsWithin(msg, sp, maxRun, field) {
     const r = cellScore(sp, i, envAt(i, x, y, env), msg.month, idx);
     if (!r || !(r.score >= C.minScore)) continue;
     if (STATE_WATERS_ONLY.has(sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
+    if (coast) {
+      const side = coastSide(C.regions[env.region].id);
+      if (side !== coast && side !== 'keys') continue; // the water off the Keys is next door to both coasts
+      if (r.score < LONG_MIN) { if (!(weak?.score >= r.score)) weak = { score: Math.round(r.score), run: d }; continue; }
+    }
     if (d > msg.limitNm) { past = past == null ? d : Math.min(past, d); farther.push({ score: Math.min(100, r.score), run: d }); continue; }
     cells.push({ score: Math.min(100, r.score), run: d, x, y });
   }
@@ -601,7 +608,7 @@ function spotsWithin(msg, sp, maxRun, field) {
     picks.push(next);
   }
   const far = pickClose(farther); // the spot we'd pick if you ran farther
-  return { id: sp.id, group: sp.group, pastNm: past, far: far && { score: Math.round(far.score), run: far.run }, top: top && { score: top.score, run: top.run }, spots: picks.map((c) => {
+  return { id: sp.id, group: sp.group, weak, pastNm: past, far: far && { score: Math.round(far.score), run: far.run }, top: top && { score: top.score, run: top.run }, spots: picks.map((c) => {
     const i = c.y * GRID.width + c.x, e = envAt(i, c.x, c.y, {});
     if (inshore?.covers(sp.id, i)) {
       const b = inshore.bestIn(sp.id, i, msg.month, true), d = inshore.detailAt(b.lon, b.lat, sp.id, msg.month);

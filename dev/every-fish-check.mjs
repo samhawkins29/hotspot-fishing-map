@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { compileRules, packStructures, regionOf, localTier, localSeason, SEASON_GATE } from '../js/hotspot-engine.js';
 import { INLETS } from '../js/inlets.js';
-import { LONG_GROUPS, LONG_RUN, runParams } from '../js/fishrank-engine.js';
+import { LONG_GROUPS, LONG_RUN, LONG_MIN, coastSide, runParams } from '../js/fishrank-engine.js';
 
 const root = new URL('../', import.meta.url), json = (f) => JSON.parse(readFileSync(new URL(f, root)));
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1]]] : a), []));
@@ -28,11 +28,11 @@ ok(rules.species.every((s) => kb[s.id]), `all ${rules.species.length} fish have 
 for (const port of ports) {
   const i = at(port), reg = regionOf(C, i.lon, i.lat);
   const here = C.species.filter((sp) => !sp.infoOnly && LONG_GROUPS.has(sp.group) && localTier(C, sp, reg, i.lon, i.lat) && localSeason(C, sp, reg, i.lon, i.lat, month) >= SEASON_GATE);
-  const got = spots(port, here.map((s) => s.id)), none = here.filter((s) => !got.get(s.id).spots.length).map((s) => s.id);
+  const got = spots(port, here.map((s) => s.id)), none = here.filter((s) => !got.get(s.id).spots.length && !got.get(s.id).weak).map((s) => s.id), weak = here.filter((s) => got.get(s.id).weak && !got.get(s.id).spots.length);
   const far = here.map((s) => got.get(s.id)).filter((r) => r.spots[0]?.run > runParams(r.group).maxRun);
-  // skipjack in the southeast and the Keys: no water there scores without a temperature break to go by
-  ok(none.every((id) => id === 'skipjack_tuna'), `${port}: ${here.length - none.length} of ${here.length} offshore and bottom fish around in month ${month} get a spot${none.length ? `; none for ${none.join(', ')}` : ''}${far.length ? `; long runs: ${far.map((r) => `${r.id} ${Math.round(r.spots[0].run)} nm`).join(', ')}` : ''}`);
-  ok(far.every((r) => r.spots.every((s) => s.run <= LONG_RUN)), `${port}: nothing past ${LONG_RUN} nm`);
+  // skipjack and sailfish: no water there scores without a temperature break to go by, and this check has none
+  ok(none.every((id) => ['skipjack_tuna', 'sailfish'].includes(id)), `${port}: ${here.length - none.length - weak.length} of ${here.length} offshore and bottom fish around in month ${month} get a spot${none.length ? `; none for ${none.join(', ')}` : ''}${weak.length ? `; only poor water far out for ${weak.map((s) => s.id).join(', ')}` : ''}${far.length ? `; long runs: ${far.map((r) => `${r.id} ${Math.round(r.spots[0].run)} nm`).join(', ')}` : ''}`);
+  ok(far.every((r) => r.spots.every((s) => s.run <= LONG_RUN && s.score >= LONG_MIN - 3 && ['keys', coastSide(C.regions[reg].id)].includes(coastSide(s.region)))), `${port}: long runs only to good water on the same coast, within ${LONG_RUN} nm`);
 }
 // the ask that started it (Samuel, Dec 30, 2026): swordfish out of Destin
 const sw = spots('destin', ['swordfish']).get('swordfish');

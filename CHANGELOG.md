@@ -16,6 +16,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** **Add any fish** in Plan my trip now lists every fish in the app, whatever the kind of trip, with a **Find a fish** box. A fish that can't be planned from your port on your day says why: hardly ever caught there, not around that month, too far, or no water that scores.
 - **Long runs:** the planner used to stop at 70 nm for offshore fish and 55 nm for bottom fish. It now finds swordfish from Marco Island to Clearwater, and golden tilefish, blueline tilefish and snowy grouper off Mayport. It says how many miles, and to check your boat's range.
 - **Swordfish out of Destin:** about 56 nm out in about 970 ft, one search away.
+- **Very long runs are only planned to good water** (55 or more) on the same coast. A day that ends after midnight now says so, and the float plan gets the right date.
 - **A fifth fish** now says which one came off your trip.
 - **No score, season or limit changes.** The fish picked for you are chosen the same way.
 - **Why:** Samuel (Dec 30): "We need to add all the fish to the planner. I can't do swords out of Destin."

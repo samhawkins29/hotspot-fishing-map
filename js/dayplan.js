@@ -266,6 +266,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
 
   // ---- words ----
   const where = (s) => (s.line ? `Trolling line, ${nm(s.line.nm)} long, starting ${placeOf(s)}` : s.name ? `${s.name}, ${placeOf(s)}` : placeOf(s));
+  /** When you are back, saying so when it is after midnight. */
+  const homeAt = () => `${clock(plan.home)}${plan.home >= 1440 ? ' the next day' : ''}`;
   function writeText() {
     const d = day();
     if (!plan) { delete d.text; delete d.leaveAt; delete d.backAt; return; }
@@ -276,11 +278,13 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       const s = plan.list[r.k].s;
       L.push(`${r.from != null ? `${clock(r.from)} to ${clock(r.to)}` : `Stop ${n + 1}`}: ${name(r.id)}, ${trolled(r.id) ? 'trolling' : 'fishing'} ${s.line ? where(s).replace(/^Trolling line/, 'a line') : `${s.name ? 'at ' : ''}${where(s)}`} (${formatLatLon(s.lat, s.lon)}${s.line ? ` to ${formatLatLon(s.line.outLat, s.line.outLon)}` : ''})`);
     });
-    if (plan.home != null) L.push(`${clock(plan.home)}: back at ${fromName()}`);
+    if (plan.home != null) L.push(`${homeAt()}: back at ${fromName()}`);
     L.push(`Farthest out: about ${nm(plan.farthestNm)} by water. Times are rough, and we may move a few miles if the fish aren't biting.`);
     d.text = L.join('\n');
     d.leaveAt = `${date}T${toHHMM(spec.leave)}`;
-    d.backAt = `${date}T${toHHMM(Math.min(1439, Math.max(spec.back, plan.home ?? 0)))}`;
+    const back = Math.max(spec.back, plan.home ?? 0), on = new Date(`${date}T12:00`);
+    on.setDate(on.getDate() + Math.floor(back / 1440));
+    d.backAt = `${localIso(on)}T${toHHMM(back % 1440)}`;
     d.fromName = fromName();
     d.fish = order.map((k) => name(plan.list[k].id));
   }
@@ -467,7 +471,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (!c) return miles + gaps + slot;
     const cut = c.fits ? [] : cuts(plan.spec, plan, extra || {}, b);
     const fit = cut.find((x) => x.fits);
-    const what = c.fits ? '' : !cut.length ? ' Pick a closer spot.' : fit ? ` Dropping ${name(plan.list[fit.k].id).toLowerCase()} makes it fit.` : ` Dropping ${name(plan.list[cut[0].k].id).toLowerCase()} saves the most, ${nm(cut[0].savesNm)}, but it still would not fit. Pick closer spots too.`;
+    const what = c.fits ? '' : !cut.length ? ' Pick a closer spot, or another fish.' : fit ? ` Dropping ${name(plan.list[fit.k].id).toLowerCase()} makes it fit.` : ` Dropping ${name(plan.list[cut[0].k].id).toLowerCase()} saves the most, ${nm(cut[0].savesNm)}, but it still would not fit. Pick closer spots too.`;
     return `<div class="dp-range ${c.fits ? 'dp-fits' : 'dp-short'}" role="status"><b>${c.fits ? 'Within your range' : `Too far by ${nm(c.shortNm)}`}</b>
       <span>${c.fits ? '' : 'Don\'t run this day as planned.'}${esc(what)} You need ${nm(c.needNm)} and can plan on ${nm(c.usableNm)}, two thirds of your full-tank range. The last third stays in reserve.${c.addNm ? ` That includes ${nm(c.addNm)} extra for a long trip, explained below.` : ''}</span></div>
       ${slot}${miles}${gaps}
@@ -521,7 +525,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (boat.cruiseKn && fishing * 1.25 < plan.runMin) warn.push(`Most of this day is running: ${span(plan.runMin)} of running for ${span(fishing)} of fishing. For more fishing, try another kind of trip or pick a closer spot under See more.`);
     if (plan.tight) warn.push('There isn\'t enough time to fish every stop. Drop a fish, leave earlier or come back later.');
     else if (plan.lateMin) warn.push(`This gets you back ${span(plan.lateMin)} after your back-by time.`);
-    if (plan.home != null && plan.home > sun.set) warn.push(`You would come home in the dark: sunset is ${clock(sun.set)}.`);
+    if (plan.home >= 1440) warn.push(`This isn't a day trip at ${boat.cruiseKn} knots: you would be back at ${homeAt()}.`);
+    else if (plan.home != null && plan.home > sun.set) warn.push(`You would come home in the dark: sunset is ${clock(sun.set)}.`);
     else if (spec.back > sun.set) warn.push(`Your back-by time is after sunset (${clock(sun.set)}).`);
     if (spec.leave < sun.rise - 30) warn.push(`You would leave in the dark: sunrise is ${clock(sun.rise)}.`);
     const time = (label, k, v) => `<label class="tp-field"><span>${label}</span><input type="time" step="900" class="vw-name" data-dp-time="${k}" value="${toHHMM(v)}"></label>`;
@@ -539,7 +544,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         <p>${esc(cap(where(s)))}</p>
         <p class="tp-facts">${nm(r.legNm)} ${n ? 'from the last stop' : 'run'}${r.runMin != null ? `, about ${span(r.runMin)}` : ''} · ${esc(factsOf(s))}</p>
         ${s.auto && s.score < 75 ? `<p class="tp-gear dp-fair">Nothing very good in reach this month with the newest water data. This is the best we found: ${s.score}.</p>` : ''}
-        ${s.auto && s.run > runParams(hotspots()?.groupOf(id)).maxRun ? `<p class="warn"><b>A long run: ${nm(s.run)} each way.</b> No closer water out of ${esc(plain(inlet().name))} scores for this fish. ${usableNm() == null ? 'Check it against your boat\'s range before you plan on it. <button type="button" class="dp-link" data-tp-tab="fish" data-fold="boat">Add my range</button>' : ''}</p>` : ''}
+        ${s.run > runParams(hotspots()?.groupOf(id)).maxRun ? `<p class="warn"><b>A long run: ${nm(s.run)} each way.</b> ${s.auto ? `No closer water out of ${esc(plain(inlet().name))} is worth a trip for this fish. ` : ''}${usableNm() == null ? 'Check it against your boat\'s range before you plan on it. <button type="button" class="dp-link" data-tp-tab="fish" data-fold="boat">Add my range</button>' : ''}</p>` : ''}
         <p class="dp-when">${esc(best)}</p>
         ${newer ? `<p class="tp-gear">Newer water data now points ${esc(placeOf(newer))}. <button type="button" class="tp-btn" data-dp-spot="${esc(id)}" data-n="0" data-auto="1">Use the new spot</button></p>` : ''}
         ${motorZoneNote(s.lon, s.lat) ? `<p class="warn motor-zone">${esc(motorZoneNote(s.lon, s.lat))}</p>` : ''}
@@ -568,7 +573,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         ${missing.length ? `<p class="warn">Not in the day: ${esc(missing.map(name).join(', '))}. The reason is below, and you can pick your own spot.</p>` : ''}
         ${waterHTML()}
         <p>${esc(why)}${changed ? ' <button type="button" class="dp-link" data-dp-auto>Go back to the suggested plan</button>' : ''}</p>
-        <ol class="dp-list">${boat.cruiseKn ? `<li class="dp-end"><b>${clock(spec.leave)}</b> Leave ${esc(fromName())}</li>` : ''}${cards}<li class="dp-end">${plan.home != null ? `<b>${clock(plan.home)}</b> ` : ''}Back at ${esc(fromName())}, ${nm(plan.homeNm)} run</li></ol>
+        <ol class="dp-list">${boat.cruiseKn ? `<li class="dp-end"><b>${clock(spec.leave)}</b> Leave ${esc(fromName())}</li>` : ''}${cards}<li class="dp-end">${plan.home != null ? `<b>${homeAt()}</b> ` : ''}Back at ${esc(fromName())}, ${nm(plan.homeNm)} run</li></ol>
         ${missing.map(noSpotHTML).join('')}
         ${boat.cruiseKn ? '<help-note class="small muted">Fishing time is split evenly between your fish until you change it. Times are rough: they leave out the no-wake zone, waiting at the ramp and finding the spot.</help-note>' : ''}
         <div class="tp-actions"><button type="button" class="tp-btn" data-dp-show>See the stops on the map</button></div>

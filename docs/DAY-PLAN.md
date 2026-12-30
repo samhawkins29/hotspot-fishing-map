@@ -48,7 +48,7 @@ Samuel (Dec 30, 2026): "We need to add all the fish to the planner. I can't do s
 - Fish that can be planned come first: this kind of trip, then **Other kinds of fish**. The rest are under **Can't be planned from here on this day**, and picking one says why: hardly ever caught there, not around that month (with its best months),
   too far for the run or the boat's range (with the miles), no water that scores right now, or a protected or bait fish with no spots (`noPlan()` in `js/tripprep.js`). You can still take its gear and rules and pick your own spot.
 - **Long runs.** The usual search stops at 70 nm for offshore fish and 55 nm for bottom fish. That left out fish people do run for: swordfish from Marco Island to Clearwater (103 to 167 nm), golden tilefish off Mayport (89 nm). When a fish is caught in the
-  area that month and nothing inside the usual run scores, the planner looks out to `LONG_RUN`, 170 nm (our choice). The chip and the stop say how far, and to check the boat's range. Other tools keep the usual run, and these fish are never picked for you.
+  area that month and nothing inside the usual run scores, the planner looks out to `LONG_RUN`, 170 nm (our choice), on the port's own coast and only at water scoring 55 or more. Poorer water that far out is not planned, and the page says so. The chip and the stop say how far, and to check the boat's range. Other tools keep the usual run, and these fish are never picked for you.
 - A fifth fish still pushes out the first one, and now says so.
 - Off Alabama to Texas every fish is listed too, but the spots are yours to pick.
 - Check: `node dev/every-fish-check.mjs`.
