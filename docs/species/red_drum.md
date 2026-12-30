@@ -136,7 +136,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Oct-Nov. PAN: Destin reds at the bridges and pass: outgoing tide, 6 to 8 oz, 60 lb leader. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) B)
 - Tip, Oct. PAN: October bull reds at the bridges: outgoing tide and 30 lb gear. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) B)
 - Tip, Aug-Oct. NE: Three-way rig, 50-lb mono, 6/0 circle, 10-16 oz bank sinker. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
-- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
+- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 
 ### Bait and lures
 

@@ -102,6 +102,17 @@ GULF_UNI_PR = 213
 for _f in ("almaco_jack", "atlantic_croaker", "atlantic_sharpnose_shark", "atlantic_spadefish", "black_drum", "blackfin_tuna", "blacktip_shark", "blue_marlin", "blue_runner", "bluefin_tuna", "bluefish", "bonnethead", "bull_shark", "cobia", "common_snook", "crevalle_jack", "dolphinfish", "florida_pompano", "gafftopsail_catfish", "golden_tilefish", "gray_snapper", "gray_triggerfish", "great_barracuda", "great_hammerhead", "greater_amberjack", "gulf_flounder", "gulf_kingfish", "hardhead_catfish", "horse_eye_jack", "king_mackerel", "ladyfish", "lane_snapper", "lionfish", "little_tunny", "nurse_shark", "permit", "pinfish", "rainbow_runner", "red_drum", "red_porgy", "red_snapper", "rock_hind", "sailfish", "sand_seatrout", "scamp", "sheepshead", "shortfin_mako", "southern_flounder", "southern_kingfish", "spanish_mackerel", "spinner_shark", "spot", "spotted_seatrout", "striped_mullet", "tarpon", "tiger_shark", "tomtate", "tripletail", "vermilion_snapper", "wahoo", "white_marlin", "whitebone_porgy", "yellowedge_grouper", "yellowfin_tuna"):
     MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", GULF_UNI_PR, "merged", "Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change."))
 
+NE_PR = 217
+for _f, _t in {
+    "weakfish": "Northeast months turned around: December to March 0.3 -> 0.6, the best stretch, May to October 0.6 -> 0.4, still shown. Why: anglers caught them on 1.7% of bay trips December to March and 0.5% the rest of the year, 2005-2025, in both halves.",
+    "great_barracuda": "Northeast May 0.05 -> 0.4, so it shows faintly. Why: 0.4 of its best months in dock interviews, 27 catches, nearly all more than 3 miles out.",
+    "gray_snapper": "Northeast December 0.3 -> 0.4, so it shows faintly. Why: 0.27 of its best months in dock interviews, 54 catches, nearly all in bays and rivers.",
+    "ladyfish": "Northeast April and November 0.05 -> 0.4, so they show faintly. Why: about half of its best months in dock interviews, in both halves of 2005-2025.",
+    "pigfish": "Northeast November 0.3 -> 0.5 and December 0.2 -> 0.4. Why: dock interviews 2005-2025, 49 winter catches, nearly all in bays and rivers.",
+    "gulf_kingfish": "Northeast December and January 0.3 -> 0.6, February 0.3 -> 0.5. Why: anglers caught them in winter as often as the rest of the year, dock interviews 2005-2025.",
+}.items():
+    MANUAL_CHANGES.setdefault(_f, []).append(("2026-12-29", NE_PR, "open", _t + " tools/northeast_2026_12/README.md."))
+
 
 def _food_web_new():
     """Fish whose food web entry came with the Dec 28 bait work: everything the readers' files hold."""

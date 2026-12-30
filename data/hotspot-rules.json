@@ -5650,7 +5650,7 @@
      0.05,
      0.05,
      0.05,
-     0.05,
+     0.4,
      0.5,
      0.5,
      0.5,
@@ -7550,7 +7550,7 @@
      0.7,
      0.7,
      0.45,
-     0.3
+     0.4
     ],
     "ECF": [
      0.5,
@@ -15988,18 +15988,18 @@
    },
    "season": {
     "NE": [
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
+     0.4,
      0.3,
-     0.3,
-     0.3,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.3,
-     0.3
+     0.6
     ],
     "ECF": [
      0.4,
@@ -16139,7 +16139,12 @@
    "sources": [
     "fwc_duval_guide",
     "fwc_weakfish"
-   ]
+   ],
+   "why_by_region": {
+    "NE": {
+     "season": "Here all year. December to March is the best stretch in NOAA's dock interviews, in the river and just off the beach."
+    }
+   }
   },
   {
    "id": "southern_kingfish",
@@ -16443,14 +16448,14 @@
      0.05,
      0.05,
      0.05,
-     0.05,
+     0.4,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.05,
+     0.4,
      0.05
     ],
     "ECF": [
@@ -22441,8 +22446,8 @@
    },
    "season": {
     "NE": [
-     0.3,
-     0.3,
+     0.6,
+     0.5,
      0.5,
      0.8,
      1.0,
@@ -22452,7 +22457,7 @@
      1.0,
      0.9,
      0.6,
-     0.3
+     0.6
     ],
     "ECF": [
      0.5,
@@ -22615,6 +22620,9 @@
    "why_by_region": {
     "PAN": {
      "season": "On Panhandle beaches this is a cool-weather fish: best November to February, slow in summer."
+    },
+    "NE": {
+     "season": "Caught in every month here, winter too."
     }
    }
   },
@@ -26185,8 +26193,8 @@
      0.7,
      0.6,
      0.5,
-     0.3,
-     0.2
+     0.5,
+     0.4
     ],
     "ECF": [
      0.4,
