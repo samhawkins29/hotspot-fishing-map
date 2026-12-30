@@ -49,7 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- LA, TX: On Sonnier Bank, divers counted fewer rock hind the deeper they went, between about 65 and 105 ft. ([Rooker 2006](https://repository.library.noaa.gov/view/noaa/561/noaa_561_DS1.pdf) A)
 
 ## How to catch it
 
@@ -209,6 +209,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.52 -> 0.69. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Southeast 0.53 -> 0.64, better than with survey catches, so it no longer uses them there. Spawning months 1-4 (a placeholder) -> March, May, June, from 5 fish (Sedberry 2006).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

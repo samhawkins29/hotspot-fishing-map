@@ -39,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun. NE: A fish tagged in the Bahamas in March was caught in June about 230 miles out, east of St. Augustine. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
 - Sep-Oct. PAN: White marlin season off Destin. October is the peak for numbers, two writers say. ([Marlin](https://www.marlinmag.com/destin-offshore-fishing/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Jul-Oct. PAN: July to October, with the most in August. Of 3,683 white marlin tagged off Destin and Pensacola, 85% were in those four months and only 2% in May. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- Jun. AL, LA: Newly hatched white marlin (not grown fish) were thickest in June near 88W, on the west edge of the Loop Current, in 82 to 86°F water. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
 - **Still missing:** NE Jul-May; ECF Jun-Aug, Dec-Feb; SE Jun-Mar; KEYS Jun-Mar; SW Dec-May; PAN Nov-May.
 
 ### Spawning
@@ -237,6 +238,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 11/12 months; SE: peak n
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst 68/73.4/82.4 -> 71.6/75.2/84.2F (SST>22C preference, 24-29C epipelagic; iccatwhm2013); spawning filled Apr-Jul off E Florida/Straits (iccatwhm2013). Season proposals rejected (spawning-only). weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.278, 'front': 0.278, 'chl': 0.167, 'depth': 0.111, 'slope': 0.167, 'struct': 0.0}; depth {'min': 300, 'opt_min': 600, 'opt_max': 20000, 'max': 25000} -> {'min': 250, 'opt_min': 330, 'opt_max': 4000, 'max': 15000, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): ECF Feb-Dec 0.5, Panhandle through October, now shown in SW Jun-Oct. Why: NOAA observer sets and captains.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

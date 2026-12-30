@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Feb-Apr. ECF: In the Indian River Lagoon, FWC nets had them in 28 to 34% of hauls in these months, 5 to 9% in November to December. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jun-Oct. PAN: June to October is the time along bay shores from Destin to Pensacola: spot over 6 in (not counting the tail) were in 51% of survey hauls. By November and December it is 6%. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Oct. TX: October is best in Texas bays: in 50% of nets, against about 23% in spring. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
 - **Still missing:** NE all year; ECF May-Jan; SW all year; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
@@ -49,7 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- Oct-Nov. AL, MS, LA, TX: In fall, 60-180 ft offshore: spot were on 60 to 74% of trawls there and 43% inside 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -197,6 +198,7 @@ NE: peak Sep, Oct, Nov; shown 12/12 months; ECF: peak none; shown 7/12 months; S
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 2 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

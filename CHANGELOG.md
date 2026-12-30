@@ -48,6 +48,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 9:03 PM — Fish research for Alabama, Mississippi, Louisiana and Texas ([#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213))
+
+- **What:** 366 new fish card lines for 64 fish from universities, marine labs and surveys: how far down fish hang at the rigs, how close to them, which hook size gets bigger snapper, when tripletail and cobia are where, what the summer dead zone does, and the best months at each state's docks.
+- **On the boat:** nothing new shows yet. The lines stay hidden until a later pull request turns on fish regions for those states. Yellowfin tuna's card now says no water temperature was found for it, where it said nothing. No score, month or depth changed.
+- **Also:** food and temperature notes from those states no longer show on Florida's cards.
+- **Why:** Samuel (Dec 29, voice): "We need to get all the data from the schools in those [...] four states."
+- **Checked:** second readers went back to the source of every fact: of 385 facts, 90 stood, 254 were corrected and 41 thrown out. Months and depths for each state are worked out and tested on later years, and wait for the step that turns scores on there ([method, results, limits](tools/gulf_universities_2026_12/README.md)).
+- **Not tested:** any spot on the water. NOAA has no Texas interviews, so Texas has no months for offshore fish.
+
 ### 7:04 PM — How-to tips shared between ports ([#200](https://github.com/samhawkins29/hotspot-fishing-map/pull/200))
 
 - **What:** when nobody in your area has said how to catch a fish this month, its card now shows how a captain does it in another area: "How they do it in Big Bend: ...". The captain and home port are under **See more**. Plan my trip fills its captain tips the same way, after the local ones.

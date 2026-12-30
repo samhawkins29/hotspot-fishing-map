@@ -61,6 +61,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. PAN: First ones at the piers in April, a pier regular says. A Destin captain counts on boat kings by mid to late May. ([Florida Sportsman](https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
 - Apr, Jun-Nov. PAN: Off Panama City, kings show up in April, are thick from June to November and peak about September. (charter trolling logs, 1970s). ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
 - May-Oct. PAN: Destin charters: 42% of ocean trips caught one from May to October, best in July. From December to March almost none did. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Mar. LA: Big kings may stay: large ones tagged off south Louisiana in summer tended to be in the northern Gulf in winter too. Smaller ones went to south Florida or Mexico. ([SEDAR 2014](https://sedarweb.org/documents/sedar-38-final-stock-assessment-report-gulf-of-mexico-king-mackerel/) A; [Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/kingmackerel.htm) B)
+- Dec-Apr. LA: Kings over about 31 lb are caught off Louisiana in every month. Reports from the 1970s put December through April as best for them. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385/noaa_5385_DS1.pdf) B)
+- May-Nov. AL: Alabama anglers have caught them best from May to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jan-Feb. KEYS: Big winter kings: the ledge that drops from 60 to 120 ft. ([Capt. Casey Hunt](https://www.sportfishingmag.com/?p=50148) B)
 - Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
@@ -85,12 +88,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Schooling bait, and it differs by coast. Spanish sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle. Newer southeast Florida fish held mostly small jacks and scads. (Saloman 1983 A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A)
 - Schooling bait 4-6 in long. The top fish changes by coast: sardines off the east-central coast, ballyhoo in south Florida, cigar minnows in northwest Florida. (Saloman 1983 A)
+- AL, MS, LA, TX: Pogies make up about a quarter of what grown Gulf kings eat, and other small schooling fish about another fifth. ([Woodstock 2026](https://sedarweb.org/documents/sedar-99-wp-05-evaluating-environmental-and-trophic-drivers-of-gulf-of-america-king-mackerel-using-a-spatially-explicit-ecosystem-model/) A)
+- AL, MS, LA, TX: Match the coast: round scad off Alabama and Mississippi, sand trout, croaker and menhaden off west Louisiana, ribbonfish off Texas. ([NOAA](https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/FoodHabits_KingMackerelLayerGuidance.htm) B)
 
 ### Stays put or follows
 
 - Travels along the coast, and some may stay off east Florida all year. In 19 west-central Florida tournaments, anglers caught clearly better where they saw bait than where they saw none. (Saloman 1983 A; [Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 - ECF, SE: Most move with the seasons, but tagging suggests some kings stay off east Florida all year. ([Schaefer 1994](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr563/mfr5632.pdf) A)
 - SW: Find the bait first: off west-central Florida, tournament boats caught clearly more kings where they saw baitfish. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
+- Apr-Aug. TX, LA, MS, AL: Kings from two winter homes meet here. Fish from Mexico come up the Texas coast in spring and early summer, others come from south Florida, and they mix from Texas to northwest Florida. ([Johnson 1994](https://consensus.app/papers/details/w:f79a10ca-9332-4177-95ef-a8c10fba09eb/) A)
+- AL, MS, LA, TX: Tagged Gulf kings, Florida fish included: half were caught again within about 70 miles and three of four within about 190. The farthest went 1,127. ([NMFS 2008](https://sedarweb.org/documents/s16dw10-update-analysis-of-king-mackerel-mark-and-recapture-data-from-the-nmfs-sefsc-cooperative-tagging-center/) A)
 - Jan. KEYS: Two groups winter together: ear-bone shape puts about 40-50% of females off Islamorada from the Atlantic in most years. ([Marine](https://sedarweb.org/documents/s38rd05-trends-in-atlantic-contribution-to-mixed-stock-king-mackerel-landings-in-south-florida-inferred-from-otolith-shape-analysis) A)
 - SE, KEYS, SW: Most Gulf fish tagged in the south Florida winter zone were caught there again (79%); 17% went up the Atlantic side. ([SEDAR](https://sedarweb.org/documents/s16dw10-update-analysis-of-king-mackerel-mark-and-recapture-data-from-the-nmfs-sefsc-cooperative-tagging-center/) A)
 
@@ -107,6 +114,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: Off west-central Florida, kings were caught best in middling-clear water, with baitfish around, on the cleaner side of a color change. ([Wall 2006](https://consensus.app/papers/details/w:317556df-33b7-4b0a-af2f-5404e8d277a3/) A)
 - Sep. PAN: Live bottom in 100-120 ft off Pensacola in mid September, before the run near the beach. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Jun-Aug. TX: Try both sides of the rig. It can be up-current today and down-current tomorrow. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/by-type/offshore-fishing/the-riddles-kingfish) C)
+- AL, MS, LA, TX: Work the edges of the rigs: kings are very common around offshore oil and gas platforms in the northern Gulf. ([Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/kingmackerel.htm) B)
+- AL, MS, LA, TX: Close to shore they come only as far in as the water is clear. ([Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/kingmackerel.htm) B)
+- AL, MS, LA, TX: Find the bait pods. Some Gulf fishermen told the Council in 2026 that kings are tougher to find, but easy to catch once you find the bait. ([Gulf Council](https://sedarweb.org/documents/sedar-99-wp-21-fisherman-feedback-king-mackerel-response-summary/) A)
 - Jan-Feb. KEYS: The ledge that falls from 60 to 120 ft: bait holds where the drop starts, a Key West captain says. ([Sport Fishing](https://www.sportfishingmag.com/?p=50148) C)
 - Feb. KEYS: Key West: 45-52 ft on the Gulf side, or the inside reef edge in 75-120 ft. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 
@@ -330,6 +340,7 @@ NE: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): ECF months: Jan 0.8 to 0.7, Sep 0.8 to 0.7, Oct 0.8 to 0.6, Nov 0.8 to 0.65; KEYS months: Mar 1 to 0.9, Oct 0.4 to 0.5, Nov 1 to 0.8. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

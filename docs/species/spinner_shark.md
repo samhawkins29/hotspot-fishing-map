@@ -27,6 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun-Sep. ECF: Off Cape Canaveral, survey lines caught spinner sharks mostly in the warm season, and about 3 in 4 were newborns. ([Reyier 2023](https://doi.org/10.1371/journal.pone.0286664) A)
 - Jul-Aug. PAN: Young spinners are in the bays and passes from Panama City to Apalachicola mostly in July and August: about 20% of survey net sets, against 5% in April. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Sep-Nov. AL, MS: Fall is best off Alabama and Mississippi, when survey catches of spinners peaked. ([Drymon 2010](https://www.bioone.org/journals/marine-and-coastal-fisheries/volume-2010/issue-2010/C09-061.1/) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Feb-Apr. KEYS: February to April sharks: channels 5 to 25 ft deep between flats and islands. ([Capt. Nate Wheeler](https://sportfishingmag.com/?p=61657) C)
 - **Still missing:** NE all year; ECF Oct-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Sep-Jun.
 
@@ -50,6 +52,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Saltier water, inshore and offshore. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
+- Jul-Sep. LA, TX: Late summer: stay fairly shallow. Survey longlines caught spinners on 34% of sets in about 30-60 ft, 20% in 60-100 ft and 5% in 180-300 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- Jul-Sep. LA, TX: Louisiana beats Texas for spinners in late summer: 46% of longline sets inside 60 ft had one, against 25% off Texas. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -201,6 +205,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 5/12 months; SE: peak no
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed water temp, depth, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 4/4 before, 4/4 after).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

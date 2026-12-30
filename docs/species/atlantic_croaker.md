@@ -32,6 +32,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul, Oct-Nov. NE: Best in Jul and Oct-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Sep. PAN: For live croaker over 6 in, August and September are the months along Choctawhatchee Bay's shores: 56% of survey hauls, against 9% in the other months. None in November or December. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Oct-Nov. TX: Grown croaker left Texas bays for the Gulf in October and November in both years studied (2002 and 2003). ([Anderson 2018](https://consensus.app/papers/details/w:026c3c2b-780e-48d6-bd36-93abd40ea527/) A)
+- Sep. TX: September is the top month in Texas bays: in 65% of nets, against 20% in April and 23% in November. Sabine Lake had the most. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- Nov-Feb. AL, MS, LA, TX: As bays cool in late fall and winter, croaker move out. The most are then in about 65-200 ft. ([NOAA](https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/AtlanticCroakerLayerGuidance.htm) B)
+- May-Oct. MS: Mississippi anglers have caught them best from May to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. LA: Louisiana anglers have caught them best from May to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Aug-Sep, Dec-Jun; ECF Mar-Nov; SW all year; BIGBEND all year; PAN Nov-Jul.
 
 ### Spawning
@@ -45,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Worms first, then small fish, shrimp and crabs picked off the bottom. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A; [ChesMMAP 2002](https://www.vims.edu/research/units/programs/multispecies_fisheries_research/archives/chesmmapreport_2025-05-30.pdf) B; [Akin 2015](https://consensus.app/papers/details/w:467a9f92-4936-4051-afa3-f08387c0ffff/) A)
 - Small fish and invertebrates. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
 - PAN: Croaker near Pensacola ate worms, small animals such as shrimp and crabs, and fish. ([Hansen 1970](https://consensus.app/papers/details/w:24f34f40-f228-4594-aefa-129688d1957b/) A)
+- Oct-Nov. AL, MS, LA, TX: Shrimp in fall: white shrimp on 75% of trawls inside 60 ft, 39% in 60-120 ft and few deeper. Brown shrimp on 82 to 94% everywhere past 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -56,6 +62,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Bays and estuaries from spring to fall, mostly north of Tampa Bay and north of Cape Canaveral. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
 - PAN: Small, bait-size croaker are thickest in the fresher east end of Choctawhatchee Bay near the river: 68% of survey trawls, against 18% in the west end (mostly 1996-1997). ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Oct-Nov. AL, MS, LA, TX: In fall they are thickest in 60-120 ft offshore, in over 90% of trawls out to 180 ft. Most are small, about a tenth of a pound. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
+- Jun-Aug. LA, TX: Fish the edge of the dead zone. Fish and shrimp pushed out of it bunch up on both the beach side and the deep side, often within about a mile. ([Northern 2012](https://www.ngi.msstate.edu/gulf-hypoxia/workshops/2012/products/HypoxiaWorkshopReassessmentofAction5.pdf) B)
+- LA: Around Louisiana rigs, anglers' logs showed the most croaker and sand or silver trout at big, complex rigs in deeper water. ([Stanley 1991](https://platformresearch.msi.ucsb.edu/node/365) A)
 
 ## How to catch it
 
@@ -73,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Jun-Jul, Oct-Nov. AL, MS, LA, TX: Brown shrimp come out at night: on 87% of night trawls and 72% of day trawls. A reason to try shrimp after dark. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Bigger fish
 
@@ -210,6 +219,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 8/12 months; ECF: peak May, Ju
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.45, Apr 0.45, May 0.65, Dec 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 3 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

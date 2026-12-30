@@ -11,6 +11,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Young fish stay in estuaries and river mouths until age 3 or 4, then move to open coast. Grown ones come back in to spawn. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/) B)
 - PAN: For reds, Choctawhatchee Bay looks better than St. Andrew Bay: 49% of survey net hauls had them (2021-2023), against 13% (2008-2018). The years differ, so the real gap may be smaller. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Oct-Apr. MS, TX: Bull reds roam, mostly October through April. Fish tagged south of the Mississippi islands were caught again in Texas (420 nautical miles, two years later) and Florida (171, after a year). ([Overstreet 1983](https://consensus.app/papers/details/w:a4bc7844-213e-4d6d-a698-c6779cde77fd/) A)
+- MS: Reds of 13 to 30 in tagged along the Mississippi coast from 2019 to 2021 were mostly caught again close to where they were let go. Some went several miles with the season. ([Gibson 2022](https://wusm.usm.edu/gulf-coast-research-laboratory/_files/gibson.pdf) B)
 - Seagrass, oyster reef and the edges where one bottom meets another (Texas tracking). ([Moulton 2016](https://consensus.app/papers/details/w:87c0928d-27d2-4ed8-9a57-c7ec19f1bff2/) A)
 - The app: Often feeds around artificial reef modules, concrete rubble and bridge spans, rock piles and hard bottom, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 
@@ -46,6 +48,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 17% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec-Jun. ECF: In the northern Indian River Lagoon most big reds stay all year and hold one area from winter to early summer. ([Reyier 2010](https://consensus.app/papers/details/w:7d9d2da8-3758-4145-9c55-6303b4ca075a/) A)
 - Sep-Oct. PAN: September and October are best along bay shores from Destin to Pensacola: survey nets had reds over 10 in (not counting the tail) in 70% of hauls, against 44% in summer and early winter. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Aug-Nov. AL, MS: Bull reds come back into Alabama and Mississippi state waters to spawn from August through November. ([Hightower 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf) A)
+- Jan, Mar-Apr, Oct. AL: On Alabama survey longlines from 2006 to 2012, bull reds were caught best in January, March, April and October, and least from June to September. ([Hightower 2013](https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/) A)
+- Aug-Sep. MS: In the northern Gulf, a 2016 to 2017 study found red drum spawning in coastal waters in August and September. ([Bennetts 2019](https://consensus.app/papers/details/w:3f920d8a-f581-4256-9d0d-bf54b6d6db72/) A)
+- Dec-Feb. AL: In Alabama bay net surveys, reds were hardest to find in winter. ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
+- Apr-Jun, Sep-Nov. TX: Month hardly matters in Texas bays: reds were in 90 to 96% of overnight survey nets in every spring and fall month (1976-2008). ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- Mar-Apr, Aug-Jan. AL: Alabama anglers have caught them best in March and April and again from August to January (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Feb, Apr, Aug-Dec. MS: Mississippi anglers have caught them best in February, in April, and from August to December (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Mar, Jul-Jan. LA: Louisiana anglers have caught them best in March and again from July to January (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Feb. KEYS: Spawning in the Gulf near Florida Bay, from mid-September to mid-February with the peak in October (NOAA study). ([NOAA](https://core.ac.uk/download/11017884.pdf) A)
 - Aug-Sep. KEYS: Best in Aug and Sep: anglers caught them on 17% of trips inside 10 miles, against 5% the rest of the year. Most came from one dock. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Feb. PAN: February: 4 to 6 ft over dark, soft bottom in protected creeks. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-february-20-26-2026/) B)
@@ -71,6 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mostly crabs and shrimp, plus small fish like menhaden and pinfish. Many big ones caught off Georgia beaches had also eaten sea cucumbers and sand dollars. ([Overstreet 1978](https://aquila.usm.edu/cgi/viewcontent.cgi?article=1090&context=gcr) A; [Facendola 2010](https://dl.uncw.edu/Etd/2010-1/facendolaj/josephfacendola.pdf) B; [Red 1984](https://www.govinfo.gov/content/pkg/CZIC-ql638-s34m38-1984/html/CZIC-ql638-s34m38-1984.htm) B)
 - Small fish once they pass about 8 in, and blue crab for the grown ones. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/) B)
+- Jun-Jul, Oct-Nov. AL, MS, LA, TX: Menhaden are a close-in bait: five in six caught by survey trawls in summer and fall were inside 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -80,6 +91,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - North Carolina's big reds winter in the ocean, come in through the inlets in spring and summer, and leave in fall. ([Bacheler 2009](https://consensus.app/papers/details/w:c8200ec2-3b86-4d06-87e6-53b81bda808a/) A)
 - Mar-Nov. PAN: Big reds favor under about 33 ft in spring and fall, and water past about 100 ft in summer, a model built on Alabama and Mississippi longline surveys suggests. ([Hightower 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf) A)
 - PAN: Bull reds come back to the same place. About 90% of those tagged one year at Dixey Bar, at the mouth of Mobile Bay, returned there, an Alabama scientist says. ([Rainer 2025](https://outdooralabama.com/articles/research-inshore-species-yields-interesting-revelations) B)
+- TX: A pass that opens gets used. When Cedar Bayou was dug out again, tagged reds ran through it in spawning season as the water cooled. ([Hall 2018](https://consensus.app/papers/details/w:d7c979f7-51d8-4cef-8a4b-d62e8c6af5b4/) A)
+- Sep-Nov. TX, LA: Grown reds tagged in Sabine Lake left in fall, and some turned up in the Galveston Bay area. ([Movement](https://consensus.app/papers/details/w:a368c51c-3289-4da1-973f-f252ad3f66e3/) A)
 
 ## What to look for
 
@@ -96,6 +109,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Dec. PAN: Try Choctawhatchee Bay's south shore from about 86°24'W east past Hogtown Bayou. Survey nets had reds over 10 in (not counting the tail) in 76% of hauls there, 35% elsewhere in the bay. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - PAN: When the water is cold, try the fresher parts of the bay. In coastal Alabama survey nets (2001-2015), reds and trout went with low salt, most of all in the cold. ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
 - PAN: Work big grass beds, in salty or fresher water. Where there is a lot of marsh edge, reds use the grass less (coastal Alabama survey nets, 2001-2015). ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
+- AL, MS: On Alabama and Mississippi survey longlines, bull reds were caught best within 3 nautical miles of shore. ([Hightower 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf) A)
+- Mar-Nov. AL, MS: A survey model puts bull reds in under 33 ft in spring and fall, and over 98 ft in summer, maybe for cooler water. Check the rules before fishing that far out. ([Hightower 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf) A)
+- Mar-Nov. AL, MS: Try the inlets for bull reds, March to November. 37 longline sets at the Mobile Bay and Mississippi Sound inlets caught 136; 256 sets elsewhere caught 50. Live croaker on half the inlet hooks helped. ([Hightower 2013](https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/) A)
+- AL, MS, LA, TX: In Alabama bays, in water of 10 ft or less, reds were caught more in the shallower part and around underwater grass, salty or not. ([Livernois 2020](https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/) A)
+- AL, MS, LA, TX: Spawning reds are not only at the passes. Off central Texas, listening gear heard them calling all along the nearshore Gulf, mostly spread out in ones and twos. ([Holt 2008](https://consensus.app/papers/details/w:37b2332b-f4bc-4d40-b20c-6399088a8aff/) A)
+- Jul-Sep. TX, LA: Late summer in the open Gulf: big reds were on 14% of longline sets in about 30-60 ft and 3% in 60-100 ft. Texas did best, 19%. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- Jun-Aug. LA: West of the Mississippi River, summer low oxygen may push menhaden schools tight to the beach. Worth a look there for the fish that eat them. ([Gulf 2015](https://sedarweb.org/documents/s63rd12-the-gulf-menhaden-fishery-of-the-gulf-of-mexico-a-regional-management-plan-2015-revision) B)
 - KEYS: Bare holes in Florida Bay's grass, and shorelines, a guide says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54535) C)
 - Oct-May. KEYS: From October to May the big ones are in the creeks north of Cape Sable, an Islamorada guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=48575) C)
 - Jan. KEYS: Creeks near Northwest Cape, 2-10 ft. After a hard north wind, the channels that drain the flats, an Islamorada guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
@@ -136,6 +156,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. NE: Bull reds: three-way rig with a 7/0 circle hook on 60 lb leader, cut mullet or half a blue crab, on heavy tackle. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B)
 - Sep-Oct. PAN: Bull reds: anchor up-current of a bridge on the outgoing tide, with a live croaker on 40-60 lb leader and about 6 oz. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - May-Oct. PAN: Thick grass: weedless paddle tail. Thinner grass: gold spoon. Mud: jig head. Spooky fish on a flat: topwater. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-15-21-2026/) C)
+- AL, MS, LA, TX: For bull reds try live croaker. On longlines at the Mobile Bay and Mississippi Sound inlets it caught almost twice as many as dead mackerel. ([Hightower 2013](https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/) A)
 - KEYS: A small jig tipped with shrimp, dropped in the holes in the grass. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54535) C)
 - Jan. KEYS: Pitch a live shrimp or pilchard to the shoreline on 20 lb braid and 30 lb leader, an Islamorada guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 - If it's slow: ECF: Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726) C)
@@ -167,6 +188,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. NE: Fall bull reds: the edge of the river channel inside Mayport in 30-50 ft, best as the tide slacks. Mark them first. Don't anchor in the channel. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B; [Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
 - PAN: Big reds stay near the beach: survey longlines off Alabama and Mississippi did best within 3 nautical miles of shore and caught hardly any past 9. ([Hightower 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf) A)
 - PAN: Bigger, older reds are the ones near shore: about 37 in on average in state water off Alabama and Mississippi, against 34 in farther out (survey longlines, 2006-2012). ([Hightower 2013](https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/) A)
+- AL: Bull reds on survey longlines averaged a little bigger and older close in: about 37 in and 18 years in state waters, 34 in and 13 years farther out. ([Hightower 2013](https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/) A)
 
 ### Letting it go
 
@@ -326,6 +348,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.61 (0.5 = coin flip); the best-scored fifth of a bay caught 1.3 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

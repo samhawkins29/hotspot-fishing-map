@@ -72,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Flyingfish first, then small fish and crabs that live around floating weed. Also small jacks, sardines and needlefish. ([Suca](https://core.ac.uk/download/222887393.pdf) A; [Moore 2014](https://core.ac.uk/download/51078416.pdf) A; Poland 2014 B; [Manooch](https://repository.library.noaa.gov/view/noaa/5537/noaa_5537_DS1.pdf) B; [Rudershausen 2010](https://safmc.net/documents/a06_runderhausen_et_al_2010-pdf) A)
 - Floating weed. Most fish anglers caught in one East Coast study (73%) came with Sargassum. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+- AL, MS, LA, TX: Off Port Aransas they ate mostly fish: jacks, and weed-line fish such as triggerfish, filefish and puffers, plus drifting crab larvae. ([Brewton 2016](https://consensus.app/papers/details/w:9b794f27-5be6-4f90-9615-739d3fdc0b98/) A)
 
 ### Stays put or follows
 
@@ -135,6 +136,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE, KEYS: Big lures, such as a bonito imitation, pick out bigger fish. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
 - SE, KEYS: Leave the schoolies. A captain looks for a few low frigatebirds and pulls just two rods with whole big squid or ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - The bigger ones, over about 32 inches, were caught more often away from the weed mats than on them, along the East Coast. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+- AL, MS, LA, TX: Bigger mahi off Texas eat more puffers, filefish and squid. Small ones eat more jacks and crabs. ([Brewton 2016](https://consensus.app/papers/details/w:9b794f27-5be6-4f90-9615-739d3fdc0b98/) A)
 
 ### Letting it go
 
@@ -291,6 +293,7 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Oct; shown 1
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.45, Feb 0.5, Sep 0.9, Oct 1, Nov 0.7, Dec 0.5; ECF Jan 0.45, Feb 0.5, Jul 0.6, Aug 0.6, Oct 0.8, Nov 0.5, Dec 0.5; KEYS Apr 0.8, Sep 0.7, Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Apr 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

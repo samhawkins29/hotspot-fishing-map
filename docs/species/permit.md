@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Apr-Dec. TX: Small permit show up in Texas bays from April to December, most in clearer, salty water above 77°F. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
 - KEYS: Warm water: above 80 and below 90°F is best on the Keys flats, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-fishing-in-the-keys/401411) C)
 - **Still missing:** a source for the surface temperature value the score uses.
 
@@ -62,6 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Apr-Dec. TX: Texas has permit, mostly small ones. State nets find them most around the Gulf passes of the middle and lower coast. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
 - Feb-Mar. KEYS: Hard flats under 3 ft with strong current, a Key West guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
 - KEYS: Artificial reefs: of 12 Keys sites where tagged permit stayed longest, those held them the most over four years. ([Environmental](https://discovery.fiu.edu/display/pub251353) A)
 - MIAMI: Finger-channel edges in Biscayne Bay. They come and go there with the tide, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=46684) C)
@@ -254,6 +256,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; s
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.62 to 0.66 (0.5 = coin flip); the best-scored fifth of a bay caught 1.6 times the usual (was 1.3).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 
