@@ -31,6 +31,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Dec. KEYS: Best in Nov-Dec: anglers caught them on 14% of boat trips past 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May, Aug-Oct. PAN: Best in May and Aug-Oct: anglers caught them on 10% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-May, Sep-Oct. SW: Best in Apr-May and Sep-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Aug. LA: Mississippi Delta hardtails spawn in June, July and August. ([Goodwin 1985](https://consensus.app/papers/details/w:8decc3ae-d01c-482d-9950-3a6207899e88/) A)
+- Jun, Aug-Sep. AL: Alabama anglers have caught them best in June and again in August and September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE all year; ECF all year; SE all year; KEYS Jan-Oct; SW Jun-Aug, Nov-Mar; BIGBEND Jun-Apr; PAN Jun-Jul, Nov-Apr.
 
 ### Spawning
@@ -54,6 +56,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Grown ones are inshore and near shore. Young ones school by floating objects. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+- AL, MS, LA, TX: Fish thin out fast past about 150-230 ft from a rig, 80 miles off Louisiana. Lit or dark made no clear difference in how much fish was there. ([Barker 2016](https://consensus.app/papers/details/w:ca2b1a97-dcdb-4104-ada9-5aaebdbfd248/) B)
+- Sep-Oct. AL, MS, LA, TX: At night try the lit, manned rig for bait. Tagged hardtails held shallower there than at unmanned rigs, and the study thinks the lights help them feed. ([Brown 2009](https://consensus.app/papers/details/w:ec0704c6-e84b-43b8-a76b-acd4c0290f4c/) B)
+- AL, MS, LA, TX: Stay tight to the rig. At a 72 ft deep Louisiana rig fish thinned out past about 60 ft from it, at a 720 ft one past about 33. At a 200 ft one they stayed thick to about 190 ft out. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- LA: At one Louisiana rig in about 200 ft of water, 88% of the fish were hardtails. A good place to make bait. ([Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/pdfs/factsheets/fishplatforms.pdf) B)
 
 ## How to catch it
 
@@ -73,6 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - PAN: At rigs in the Gulf they fed as hard at night as by day, and took bigger food such as small fish at night. ([Keenan 2002](https://consensus.app/papers/details/w:6d4b4841-9864-4461-b446-4615e801849c/) A)
+- Sep-Oct. AL, MS, LA, TX: Making bait at a rig after dark? Drop deeper. Tagged hardtails sank to about 80 ft at night and came back to the top in the morning. ([Brown 2009](https://consensus.app/papers/details/w:ec0704c6-e84b-43b8-a76b-acd4c0290f4c/) B)
 
 ### Bigger fish
 
@@ -205,6 +212,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SE months: Jan 0.7 to 0.8, Apr 0.9 to 0.75, May 1 to 0.8, Jun 1 to 0.85, Jul 1 to 0.9, Dec 0.7 to 0.85; BIGBEND months: Mar 0.3 to 0.45, Apr 0.6 to 0.8, May 0.9 to 1, Jul 1 to 0.8, Aug 1 to 0.8, Sep 0.9 to 0.75. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201): Panhandle November 0.3 -> 0.4, so it shows faintly. Why: 0.29 of its best months in dock interviews, caught in 12 of 21 years.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

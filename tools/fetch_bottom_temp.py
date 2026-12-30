@@ -15,10 +15,13 @@ from datetime import datetime, timedelta, timezone
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from area import DATA, EAST, IS_WEST, NORTH, SOUTH, WEST  # noqa: E402
+
 BUCKET = "https://noaa-nws-rtofs-pds.s3.amazonaws.com"
 # snapshots in a day's run, by hours from 00 UTC of the run date (n024 = the model's own "now" at 00 UTC)
 LEADS = {"n024": 0, "f006": 6, "f012": 12, "f018": 18, "f024": 24}
-ROWS, COLS = slice(299, 420), slice(141, 273)  # Florida in the US_east file; checked against its lat/lon on every read
+ROWS, COLS = slice(299, 420), slice(16, 148) if IS_WEST else slice(141, 273)  # our half of the map in the US_east file; checked against its lat/lon on every read
 MIN_FT, MAX_FT = 40, 600  # shallower wasn't tested; deeper than reef fish, and the errors grow past the shelf edge
 # Cold bottom water: where the model's surface is this much warmer than its bottom, real casts read about 3 F colder than the
 # model. Measured only off northeast Florida in 40 to 200 ft (docs/BOTTOM-TEMP.md), so only flagged there.
@@ -102,7 +105,7 @@ def read_model(day, tag):
     if np.ptp(lat, axis=1).max() > 1e-3 or np.ptp(lon, axis=0).max() > 1e-3:
         raise ValueError("model grid is not lat/lon here: rows/columns moved?")
     lat, lon = lat[:, 0].astype("f8"), lon[0].astype("f8")
-    if not (lat[0] < 23.5 and lat[-1] > 31.5 and lon[0] < -88.5 and lon[-1] > -78.5):
+    if not (lat[0] < SOUTH and lat[-1] > NORTH and lon[0] < WEST and lon[-1] > EAST):
         raise ValueError(f"unexpected model box {lat[0]}..{lat[-1]} {lon[0]}..{lon[-1]}")
     T[(T < -3) | (T > 45)] = np.nan
     return dict(T=T, z=z, lats=lat, lons=lon, time=when)
@@ -156,7 +159,7 @@ def bottom_grid(m, h, dep):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/sat")
-    ap.add_argument("--data", default="data", help="folder with depth.json and depth.bin")
+    ap.add_argument("--data", default=DATA, help="folder with depth.json and depth.bin")
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
     got = pick(now)

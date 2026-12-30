@@ -35,6 +35,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-Oct. PAN: Small ones are in the bays from Panama City to Apalachicola from April to October. Survey nets had them in 9 to 16% of sets, most in April. Half were under 14 in. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Dec-Feb. LA: Winter is bluefish time at a shallow Louisiana rig: in 72 ft of water they were thick at mid-depth in winter and gone the rest of the year. One rig, 1995 to 1997. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- May-Sep. AL: Alabama anglers have caught them best from May to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Oct. SW: Late October: bait schools from the beach to 35 ft, Boca Grande to Sanibel. ([Capt. Bill Russell](https://www.pineisland-eagle.com/opinion/local-columns/2025/10/on-the-water-there-was-good-fishing-action-off-the-beaches/) C)
 - **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Feb-Nov; BIGBEND all year; PAN Nov-Mar.
 
@@ -221,6 +224,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Ap
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): upper water temperature 80.6 to 92 F; upper water temperature 27 to 33.3 F. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.3 -> 0.4, Jun 0.25 -> 0.4, Jul 0.25 -> 0.4, Aug 0.25 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

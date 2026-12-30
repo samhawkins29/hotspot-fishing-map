@@ -37,6 +37,8 @@ const SMALL = ['MIAMI', 'MIDGROUNDS']; // small areas inside the map's own, see 
 const near = (e) => (e.regions ? 2 : 0) + (e.regions?.some((r) => SMALL.includes(r)) ? 2 : 0) + (e.months ? 1 : 0);
 const here = (list, region) => (list || []).filter((e) => !e.regions || String(region).split('+').some((r) => e.regions.includes(r))).sort((a, b) => near(b) - near(a));
 
+const WEST = new Set(['AL', 'MS', 'LA', 'TX']);
+
 /**
  * The region the guide lines are picked for. Miami and Biscayne Bay lie across the map's Keys and Southeast areas, so that water also gets the lines
  * written for MIAMI, and nobody in Key West or Stuart sees them. The same for the Florida Middle Grounds
@@ -90,7 +92,7 @@ const otherMonths = (e, month) => {
 export const tempLines = (guide, id, region) => here(guide?.fish[id]?.temp, region);
 
 /** Every line, sorted by question, each part with its sources and their grades: { how, where } (HTML, '' when empty).
- *  `skipWants`: the food block already says what it eats. */
+ *  `skipWants`: the food block already says what it eats in general, so only what is true of this area is added. */
 export function guideParts(guide, id, region, month, { skipWants = false } = {}) {
   const f = guide?.fish[id];
   if (!f) return { how: '', where: '' };
@@ -111,7 +113,7 @@ export function guideParts(guide, id, region, month, { skipWants = false } = {})
   const how = part([['How to catch it', catchLines(guide, id, region, month)], ['From other ports, same season, depth and bait', other], ['If it\'s slow', slow], ['Best time', here(f.when, region)],
     ['Bigger ones', here(f.bigger, region)], ['Letting it go', here(f.release, region)]]);
   const where = part([[`${MONTHS[month - 1]} here`, now], ['Look for', look], ['Why it\'s there', here(f.why, region)], ['Does it stay or move', here(f.follows, region)],
-    ['What it wants', skipWants ? null : here(f.wants, region)], ['Water temperature', temp]]);
+    ['What it wants', skipWants && !WEST.has(region) ? null : here(f.wants, region).filter((e) => !skipWants || e.regions)], ['Water temperature', temp]]);
   if (!now.length) missing.push(`where it is here in ${MONTHS[month - 1]}`);
   if (!look.length) missing.push('what to look for');
   if (!temp.length) missing.push('the water temperature it likes');

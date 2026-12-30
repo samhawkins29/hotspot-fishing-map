@@ -11,7 +11,7 @@ downloaded into RAW_DIR with tools/water_fetch.sh (uses tools/inshore_fetch/enc_
 
 Method: start with water everywhere (outside US chart coverage), then for each chart scale from coarse to fine
 (general, coastal, approach, harbour) paint its coverage area as land, then depth areas and
-dredged areas as water, then land areas as land, then rivers, lakes and canals as water.
+dredged areas and unsurveyed areas (the spoil banks beside a ship channel) as water, then land areas as land, then rivers, lakes and canals as water.
 A finer chart overrides a coarser one only inside its own coverage, so creeks that the
 harbour charts show stay open even where the coastal chart draws them as land.
 Drying (intertidal) depth areas count as water.
@@ -24,6 +24,8 @@ Output (data/water/):
   coarse.png           whole region at 250 px per degree, soft edges (alpha), for zoomed-out views
 
 usage: python3 -I tools/build_water_mask.py RAW_DIR REPO_DIR
+       AREA=west python3 -I tools/build_water_mask.py CHART_RAW .     (Gulf west of Florida, into data/west/water/)
+RAW_DIR can also be the folder tools/chart/fetch_enc.py fills: it holds the same layers under NOAA's own names.
 """
 import json
 import math
@@ -33,15 +35,20 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-NORTH, SOUTH, WEST, EAST = 31.5, 23.5, -88.5, -78.5
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves this folder out
+from area import DATA, EAST, IS_WEST, NORTH, SOUTH, WEST  # noqa: E402
+
 FINE = 2000      # px per degree of longitude in fine tiles
 COARSE = 250     # px per degree of longitude in coarse.png
 COARSE_SS = 4    # supersampling for coarse soft edges
 # land north of the charted coast (Georgia/Alabama inland) that no chart covers
 LAND_BOXES = [(-88.5, 31.15, -81.62, 31.5), (-83.2, 30.55, -81.85, 31.5)]
 SCALES = ['general', 'coastal', 'approach', 'harbour']
+if IS_WEST:  # the overview chart has inland Texas and the Mexican coast, which the others leave out
+    LAND_BOXES, SCALES = [(-98.5, 23.5, -97.75, 31.5)], ['overview', *SCALES]
 RAW, REPO = sys.argv[1], sys.argv[2]
-OUT = os.path.join(REPO, 'data', 'water')
+OUT = os.path.join(REPO, DATA, 'water')
+ENC = {'cov': 'Coverage_area', 'depare': 'Depth_Area', 'drgare': 'Dredged_Area', 'lndare': 'Land_Area', 'river': 'River_area', 'lake': 'Lake_area', 'canal': 'Canal_area', 'unsare': 'Unsurveyed_Area'}
 RAD = math.pi / 180
 
 
@@ -52,12 +59,15 @@ def mercY(lat):
 def load(name):
     p = os.path.join(RAW, name + '.geojson')
     if not os.path.exists(p):
+        scale, what = name.split('_')
+        p = os.path.join(RAW, f'{scale}__{ENC[what]}.geojson')
+    if not os.path.exists(p):
         print('missing', name)
         return []
     out = []
     for f in json.load(open(p))['features']:
         g = f.get('geometry')
-        if not g:
+        if not g or (name.endswith('_cov') and f['properties'].get('CATCOV', 'coverage available') != 'coverage available'):
             continue
         polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates'] if g['type'] == 'MultiPolygon' else []
         for rings in polys:
@@ -74,7 +84,7 @@ def load(name):
 STEPS = []
 for s in SCALES:
     STEPS.append((load(f'{s}_cov'), 0))
-    STEPS.append((load(f'{s}_depare') + load(f'{s}_drgare'), 1))
+    STEPS.append((load(f'{s}_depare') + load(f'{s}_drgare') + load(f'{s}_unsare'), 1))
     STEPS.append((load(f'{s}_lndare'), 0))
     STEPS.append((load(f'{s}_river') + load(f'{s}_lake') + load(f'{s}_canal'), 1))
 

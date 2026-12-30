@@ -35,6 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Nov. SE: Survey divers saw them most at 60-80 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Aug-Oct. SE: Best in Aug-Oct: anglers caught them on 7% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - all year. NE, ECF: Not rare: almaco showed on 26% of reef videos from North Carolina to Florida, against 18% for greater amberjack, and rose from 2011 to 2019. ([Bacheler 2022](https://consensus.app/papers/details/w:165f704a-a8f1-4395-a3a3-8abb6da88c58/) A)
+- Jan, Aug-Nov. AL: Alabama anglers have caught them best in January and again from August to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** SE Dec-Apr; KEYS all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
@@ -60,6 +61,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Hard bottom on the outer shelf. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - PAN: Artificial reefs. Robot cameras from Perdido Key to Cape San Blas counted far more almaco jack there than on natural bottom. (47 reefs, 2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 - PAN: Not only deep water. Off Panama City, survey cameras saw almaco jack on about 1 in 10 reef sites, in 60 to 170 ft. ([NMFS 2004](https://sedarweb.org/documents/sedar-49-dw-15-almaco-jack-seriola-rivoliana-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2014/) A)
+- AL, MS, LA, TX: At a rig in 720 ft, about 9 in 10 almaco were 130-330 ft down. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- LA: At one Louisiana rig in 200 ft, almaco, barracuda and triggerfish could be anywhere from top to bottom. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- AL, MS, LA, TX: At one Louisiana rig in 720 ft, nearly 9 in 10 fish were in the top 200 ft. Below about 380 ft there was almost nothing. ([Stanley 1998](https://platformresearch.msi.ucsb.edu/node/368) A)
 
 ## How to catch it
 
@@ -217,6 +221,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak Jul, Aug, Sep, O
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jul 0.8, Aug 0.8, Sep 0.8, Oct 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#172](https://github.com/samhawkins29/hotspot-fishing-map/pull/172): NE season 0.5 -> 0.8 all year, no longer "Uncommon here". Why: caught by 143 of 1,596 reef boats past 3 nm (9.0%), 2015-2025, as often as greater amberjack (9.2%). Charters catch most of them (25.7% of charters, 3.2% of private boats).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): KEYS months: Jan 0.5 to 0.4, Apr 0.5 to 0.4, May 0.5 to 0.4, Oct 0.5 to 0.4, Nov 0.5 to 0.4, Dec 0.5 to 0.4; PAN months: Feb 0.6 to 0.45, Mar 0.6 to 0.45, Apr 0.6 to 0.4, May 0.6 to 0.45, Jun 0.6 to 0.5; NE, ECF: survey catches now count in the score. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

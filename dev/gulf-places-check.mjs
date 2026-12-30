@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { dotZooms, ALL_GULF_ZOOM } from '../js/dots.js';
+import { setNoAnchor, noAnchorNote } from '../js/no-anchor.js';
 import { setStates, stateAt, STATES } from '../js/staterules.js';
 
 let fails = 0;
@@ -29,6 +30,10 @@ ok(rigs.length > 900 && rigs.every((p) => /2026/.test(`${p.description} ${p.sour
 const inside = (x, y, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [d, e] = ring[j]; if ((b > y) !== (e > y) && x < ((d - a) * (y - b)) / (e - b) + a) c = !c; } return c; };
 const raw = J('tools/gulf_places_2026_12/areas.json'), areas = Array.isArray(raw) ? raw : raw.areas || raw.features;
 const ringOf = (a) => a.ring || a.polygon || a.coordinates || a.geometry?.coordinates[0];
+const N = J('data/no-anchor.json').areas; setNoAnchor({ areas: N });
+ok(N.length === areas.length && N.every((a, i) => JSON.stringify(a.ring) === JSON.stringify(ringOf(areas[i])) && a.source), 'the no-anchor banks on the map are the ones in the rule');
+ok(G.every((f) => !!noAnchorNote(...f.geometry.coordinates) === /anchor/i.test(f.properties.regulation_note || '')), 'open water and reefs agree on where not to anchor');
+ok(!noAnchorNote(-86.5, 30) && /sanctuary/i.test(noAnchorNote(-93.82, 27.875)), 'none off Destin; West Flower Garden Bank says sanctuary');
 const held = G.filter((f) => areas.some((a) => inside(...f.geometry.coordinates, ringOf(a))));
 ok(held.length > 100 && held.every((f) => /anchor/i.test(f.properties.regulation_note || '')), `${held.length} places inside a sanctuary or coral area all carry the no-anchor note`);
 
@@ -107,6 +112,15 @@ for (const [name, w, h] of [['phone', 412, 892], ['tablet', 1280, 800]]) {
   t = await tap(page, bank);
   ok(t.includes(bp.regulation_note.slice(0, 40)) && await page.evaluate(() => [...document.querySelectorAll('#info-body .warn')].some((e) => /anchor/i.test(e.textContent) && !e.closest('details'))), `${name}: the no-anchor note is in view, not folded`);
   if (shots) await page.screenshot({ path: join(shots, `${name}-bank.png`) });
+  // open water inside a bank, no reef under the finger
+  await page.evaluate(() => document.querySelector('#info-sheet:not([hidden]) .sheet-close, #info-sheet:not([hidden]) [aria-label^=Close]')?.click());
+  await go(page, [-93.834, 27.902], 11.5); await page.waitForTimeout(1500);
+  if (shots) await page.screenshot({ path: join(shots, `${name}-bank-map.png`) });
+  ok(await page.evaluate(() => { const m = window.hotspot.map; return m.queryRenderedFeatures({ layers: ['no-anchor-line'] }).length > 0 && m.queryRenderedFeatures({ layers: ['no-anchor-label'] }).length > 0; }), `${name}: the bank is outlined and says no anchoring`);
+  await go(page, [-93.834, 27.902], 15); await page.waitForTimeout(800);
+  await page.touchscreen.tap(w / 2, h * 0.4); await page.waitForTimeout(1500);
+  t = await page.evaluate(() => [...document.querySelectorAll('#info-body .warn')].filter((e) => !e.closest('details')).map((e) => e.textContent).join(' '));
+  ok(/no boat may anchor here/.test(t), `${name}: a tap on open water there says no anchoring, in view`);
   // a fish picked: the card must not judge a place the score has not been tested on
   await page.evaluate(async () => { const s = window.hotspot.getHotspots(); await s.setSelected(['red_snapper']); s.item.setOn(true); });
   const [reef, ap] = place((p) => p.state === 'AL' && p.depth_ft > 80 && p.structure_type === 'reef_modules');

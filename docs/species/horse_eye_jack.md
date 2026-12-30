@@ -48,6 +48,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Schools near offshore reefs, mostly inside 66 ft. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A; [FishBase](https://fishbase.net.br/summary/1935) C)
+- LA: Horse-eye jack were among the most common fish at one Louisiana rig in about 200 ft, with the most in fall and winter. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it
 
@@ -198,6 +199,7 @@ NE: not shown; ECF: peak none; shown 6/12 months; SE: peak all year; KEYS: peak 
 ## Changes made to this fish
 
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

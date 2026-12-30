@@ -110,7 +110,11 @@ Read the page, then fix `staterules_map.py`. New season news on Alabama's and Mi
 2026 booklet, and nobody has re-checked them. The card says that, never says open, and still shows closed dates. Someone should read
 the [page](https://www.wlf.louisiana.gov/page/recreational-saltwater-finfish) and the job reminds us every 30 days. Its pages don't say whether red snapper caught under another state's season may cross its water.
 
-**Not done yet:** closed areas off these states, and adding up a crew's limit (Fill the box says it can't for them).
+**Adding up a crew's limits** (Your box, Fill the box): `readStateLine()` in `js/box-limits.js` reads our own short bag words, start to end or not at all. Every state that counts (where you fish, where you land) and NOAA's limit all count, and the smaller number wins.
+A fish the state doesn't list, a page that changed, a copy over three days old, or federal water with no federal limit written down is left out, with the reason. Louisiana is never counted, because it never says open. Tag fish (Texas) are left out of the number.
+
+**Closed areas:** we looked on 2026-12-29 and found none off these states where rod and reel is closed: not in 50 CFR 622.34 or 622.74, 15 CFR 922.122 (Flower Garden Banks), or the state pages we could read. Louisiana's own pages were not read.
+What is there is **no anchoring**: 33 outlines in `data/no-anchor.json`, drawn amber, with a line on the card. Small places closed to fishing that are not on the map: the Ship Island pier, the Davis Bayou ramp piers and lifeguarded beaches in Gulf Islands National Seashore (NPS).
 
 **Lines rebuilt with** `tools/gulf_states_2026_12/build_waters.py`. In Perdido Bay the border is only known by whose shore is nearer, so both states show within a mile and a half of it.
 
