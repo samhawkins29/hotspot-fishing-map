@@ -7,7 +7,7 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 
 | West of 88.5 W now | Not yet |
 |---|---|
-| Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked |
+| Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked. A tap still shows that state's own fish card, with no score ([FISH-GUIDE](FISH-GUIDE.md)) |
 | Depths, depth lines, charted dangers on the tap card, shaded relief | Gas, ice and stores on the drive to the ramp |
 | Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Fishing piers: 38 are in ([PIERS](PIERS.md)), Texas has only the ones we could place |
 | 21 passes, 274 ramps and 137 marinas to leave from, Alabama's too ([LEAVING](LEAVING.md)) | |

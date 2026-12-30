@@ -364,6 +364,7 @@ body.sheet-open .rp-banner { display: none; }
 /* a row that says what is inside: title, then one small line; the arrow stays on the right */
 .more > summary > span:first-child { flex: 1 1 0; min-width: 0; }
 .more > summary > span > small { display: block; font-size: .85rem; font-weight: var(--weight-body); color: var(--text-2); }
+.more.hs-rules-fold > summary > .hs-closed, .more.hs-rules-fold > summary > .hs-open { flex: 0 1 auto; border-radius: 12px; } /* as wide as its words, and square enough for three lines on a phone */
 .more > summary:not(:has(*)) { flex-wrap: nowrap; }
 .more > summary:focus-visible { outline: none; box-shadow: var(--focus); }
 /* straight on the card (a reef with no fish picked) it looks like the card's other rows */

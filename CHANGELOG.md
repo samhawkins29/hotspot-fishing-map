@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Fishing piers from Alabama to Texas
+## 2026-12-30
+
+### 3:40 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
 
 - **What:** Plan > Fishing piers has 38 piers, jetties and fishing bridges in Alabama, Mississippi, Louisiana and Texas. Each says if a page we read calls it open, the price when we found one, that state's license, and for Alabama and
   Mississippi what anglers catch there this month.
@@ -20,7 +22,22 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice) wants those states to have "the same stuff we have for Jacksonville". The piers were the next piece missing.
 - **Not tested:** no pier was called or visited. About ten piers are known but not placed yet, so they are missing ([list](tools/gulf_ramps_2026_12/pier_notes.json)).
 
-## 2026-12-30
+### 12:27 PM — Space Coast and Southeast: what winter water temperature each fish is caught in ([#222](https://github.com/samhawkins29/hotspot-fishing-map/pull/222))
+
+- **What:** 16 fish cards from Volusia to Miami-Dade now say what water temperature to look for from November to April. Space Coast kings: on 7% of ocean trips at 68°F and up, 2% when it is colder. Southeast bluefish and pompano: go on the
+  coldest water. Yellowtail, snook, trout and jacks: warmer is better. Southeast kings and sailfish: no need to wait for a certain temperature. No score changes.
+- **Why:** Samuel (Dec 29, voice) asked for the same information in every area, and the Panhandle, Southwest and Big Bend already had this.
+- **How:** 64,616 real trips from NOAA dock interviews next to NOAA satellite temperature that day. A line is there only if warm and cold days in the same month differ, in both 2005-2014 and 2015-2025.
+- **Good to know:** it is the ocean off the county, not the water under the boat, and the river lines use the ocean's temperature too. [Method and limits](tools/east_coast_temp_2026_12/README.md).
+
+### 12:19 PM — Fish cards off Alabama, Mississippi, Louisiana and Texas ([#219](https://github.com/samhawkins29/hotspot-fishing-map/pull/219))
+
+- **What:** pick a fish and tap a reef, a rig or open water off one of these states, and the card now says what that state's research and captains know: what to look for, how to catch it, best months, what it eats, and that state's rules. Before, it gave only the rules.
+- **No score there yet**, and the card says so. Where we have nothing from that state on a fish, it says that too.
+- **Off Alabama inside the scored area:** Alabama's own lines come before the Panhandle's. The scores are the same as before.
+- **Florida:** no card says anything different. The colored label on the Rules row ("Open now", "Closed now") is now only as wide as its words, on every card, instead of stretching across a tablet or breaking into three lines on a phone.
+- **Why:** Samuel (Dec 29, voice): "Different state information should not show up when you're looking in Florida, but when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
+- **Not tested:** a real tablet, or any of it on the water.
 
 ### 12:10 PM — Leave from Alabama, Mississippi, Louisiana or Texas ([#221](https://github.com/samhawkins29/hotspot-fishing-map/pull/221))
 
