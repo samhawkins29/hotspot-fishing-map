@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local card lines for fish that had none on how to catch them in the Southeast, Southwest or Big Bend (Dec 30, 2026).
+"""Local card lines for fish that had none on how to catch them: Southeast, Southwest, Big Bend, then the Space Coast and Panhandle (Dec 30, 2026).
 
     python3 -I tools/last_howto_2026_12/changes.py            apply (safe to run again)
     python3 -I tools/last_howto_2026_12/changes.py --check    exit 1 if a run would change anything
@@ -39,8 +39,13 @@ SOURCES = {
     "lh_toney_months": src("Homosassa month by month (Capt. William Toney), June 2026", "https://homosassainshorefishing.com/what-fish-are-in-season-in-homosassa/", "charter"),
     "lh_hoffman_pompano": src("Nature Coast Lady Anglers, 2014: pompano talk by Capt. Zack Hoffman, Crystal River", "https://www.naturecoastladyanglers.com/blog/capt-zach-hoffman-pompano", "magazine", "Limits there were not copied."),
     "lh_hag_1411": src("Sea Hag Marina, Steinhatchee: November 2014 report and December forecast (Capt. Rick Davidson)", "https://seahag.com/november-2014-fishing-report-forecast/", "charter"),
+    "lh_ed_ec2026": src("Florida Sportsman: East Central Fishing Forecast (Capt. Rich Marchetti, June 2026)", "https://www.floridasportsman.com/editorial/forecasts-east-central/402092", "magazine", "Weekly reports; the page changes. Report used: June 19-21, 2026."),
+    "lh_cam_ross_2005": src("Coastal Angler Magazine: Port Canaveral, May 2020 (Capt. Jim Ross)", "https://coastalanglermag.com/port-canaveral-banana-and-indian-river-lagoon-may-2020/", "magazine"),
+    "lh_sf_sebastian": src("Sport Fishing: Sebastian Inlet (Capt. Glyn Austin)", "https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/", "magazine"),
+    "lh_ft_killer_2112": src("Florida Today: Space Coast catch report, December 2021 (Ed Killer)", "https://www.aol.com/news/pompano-beach-redfish-lagoons-lead-214027443.html", "magazine", "No date on the page; it names a December 4, 2021 trip."),
+    "lh_halfhitch_nov": src("Half Hitch Tackle, Panama City to Navarre: November forecast", "https://halfhitch.com/blog/november-fishing-forecast", "store", "No year on the page. It also snags them on treble hooks; that was left out."),
 }
-SE, SW, BB = ["SE"], ["SW"], ["BIGBEND"]
+SE, SW, BB, EC, PAN = ["SE"], ["SW"], ["BIGBEND"], ["ECF"], ["PAN"]
 # fish, list, area, months, text, sources
 LINES = [
     ("tarpon", "catch", SE, [9], "Treasure Coast: a big mullet, live or dead, on the bottom in deeper water along the channel edges.", ["lh_fs_se2026"]),
@@ -65,6 +70,11 @@ LINES = [
     ("florida_pompano", "catch", BB, [3, 4], "Off Homosassa: small jigs or sand fleas along the nearshore areas.", ["lh_toney_months"]),
     ("florida_pompano", "catch", BB, [12, 1], "A Crystal River captain finds them by the spoil banks at the mouth of the Barge Canal. He likes a bit of shrimp on a 1/16 oz jighead, brought back fast.", ["lh_hoffman_pompano"]),
     ("sand_seatrout", "catch", BB, [12], "Off Steinhatchee: drift the humps by Little Bank and 9 Mile Bank in 4-9 ft, with a jig and soft bait or live shrimp close to the bottom.", ["lh_hag_1411"]),
+    ("atlantic_croaker", "catch", EC, None, "Sebastian Inlet: a two-hook rig with chunks of Fishbites. A captain and two anglers caught live bait that way.", ["lh_sf_sebastian"]),
+    ("atlantic_croaker", "catch", EC, [12], "Sebastian Inlet: pieces of shrimp, for croaker and sheepshead alike.", ["lh_ft_killer_2112"]),
+    ("crevalle_jack", "catch", EC, [5], "Off Port Canaveral: anchor, drift or slow troll a live or cut bait near bait pods in 10-30 ft.", ["lh_cam_ross_2005"]),
+    ("crevalle_jack", "catch", EC, [6], "Off the Sebastian area: topwater plugs for big jacks closer to shore, a captain says.", ["lh_ed_ec2026"]),
+    ("striped_mullet", "catch", PAN, [11], "Throw a cast net off a dock. Roe mullet move through the bayous and passes and along the beach.", ["lh_halfhitch_nov"]),
 ]
 
 

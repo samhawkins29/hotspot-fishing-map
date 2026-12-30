@@ -2649,7 +2649,9 @@
       ],
       "catch": [
         {"regions": ["SE"], "text": "A big one is too strong to stop at first. Let it run and tire, then put the pressure on.", "src": ["ecse_fs_bigjacks_2020"]},
-        {"months": [1, 2, 3], "regions": ["SW"], "text": "Tampa Bay's best months. Cast to the school, point the rod at the lure and reel as fast as you can.", "src": ["lh_gcf_jacks"]}
+        {"months": [1, 2, 3], "regions": ["SW"], "text": "Tampa Bay's best months. Cast to the school, point the rod at the lure and reel as fast as you can.", "src": ["lh_gcf_jacks"]},
+        {"months": [5], "regions": ["ECF"], "text": "Off Port Canaveral: anchor, drift or slow troll a live or cut bait near bait pods in 10-30 ft.", "src": ["lh_cam_ross_2005"]},
+        {"months": [6], "regions": ["ECF"], "text": "Off the Sebastian area: topwater plugs for big jacks closer to shore, a captain says.", "src": ["lh_ed_ec2026"]}
       ]
     },
     "tripletail": {
@@ -4094,7 +4096,8 @@
       "catch": [
         {"text": "On a rod: several tiny baited hooks (No. 2) under a very small cork, with pellet feed as chum. Keep the drag loose.", "src": ["fs_mullet_rod"]},
         {"regions": ["SW"], "text": "Charlotte Harbor: 4 to 6 No. 6 gold hooks under a bobber, tipped with bits of white plastic worm or peeled shrimp. Toss balls of oats and chicken mash close by.", "src": ["lh_franks_mullet"]},
-        {"regions": ["BIGBEND"], "text": "Crystal River: up to five tiny white flies under a small float, with a split shot at the bottom.", "src": ["fs_mullet_rod"]}
+        {"regions": ["BIGBEND"], "text": "Crystal River: up to five tiny white flies under a small float, with a split shot at the bottom.", "src": ["fs_mullet_rod"]},
+        {"months": [11], "regions": ["PAN"], "text": "Throw a cast net off a dock. Roe mullet move through the bayous and passes and along the beach.", "src": ["lh_halfhitch_nov"]}
       ],
       "why": [
         {"regions": ["PAN"], "text": "For bigger mullet, bay shores from Destin to Pensacola beat St. Andrew Bay: 44% of survey hauls (2021-2023) against 26% (2008-2018).", "src": ["fwc_fim"]}
@@ -4175,7 +4178,9 @@
         {"months": [6, 7, 10, 11], "regions": ["AL", "MS", "LA", "TX"], "text": "Brown shrimp come out at night: on 87% of night trawls and 72% of day trawls. A reason to try shrimp after dark.", "src": ["gu_seamap_trawl"]}
       ],
       "catch": [
-        {"months": [8, 9], "regions": ["NE"], "text": "Shrimp on the bottom at the deep edges of the main river.", "src": ["ne_fs_2026"]}
+        {"months": [8, 9], "regions": ["NE"], "text": "Shrimp on the bottom at the deep edges of the main river.", "src": ["ne_fs_2026"]},
+        {"regions": ["ECF"], "text": "Sebastian Inlet: a two-hook rig with chunks of Fishbites. A captain and two anglers caught live bait that way.", "src": ["lh_sf_sebastian"]},
+        {"months": [12], "regions": ["ECF"], "text": "Sebastian Inlet: pieces of shrimp, for croaker and sheepshead alike.", "src": ["lh_ft_killer_2112"]}
       ]
     },
     "sand_seatrout": {
@@ -5024,15 +5029,19 @@
     "lee2019trigger": {"label": "Lee 2019", "url": "https://sedarweb.org/documents/sedar-82-rd29-a-snapshot-of-the-age-growth-and-reproductive-status-of-gray-triggerfish-balistes-capriscus-gmelin-1789-on-three-artificial-reefs-in-the-northwest-gulf-of-mexico", "grade": "B"},
     "lerner2013": {"label": "Lerner 2013", "url": "https://doi.org/10.1080/00028487.2012.720629", "grade": "A"},
     "levesque2015": {"label": "Levesque 2015", "url": "https://doi.org/10.7717/peerj.1392", "grade": "A"},
+    "lh_cam_ross_2005": {"label": "Coastal 2020", "url": "https://coastalanglermag.com/port-canaveral-banana-and-indian-river-lagoon-may-2020/", "grade": "C"},
     "lh_cfp_lionfish": {"label": "Central 2024", "url": "https://www.cfpublic.org/environment/2024-09-10/hunt-kill-elusive-invasive-lionfish-floridas-reef", "grade": "C"},
+    "lh_ed_ec2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/forecasts-east-central/402092", "grade": "C"},
     "lh_espn_goliath": {"label": "ESPN 2009", "url": "https://www.espn.com/outdoors/general/columns/story?columnist=sutton_keith&id=4616655", "grade": "C"},
     "lh_franks_mullet": {"label": "Fishin'", "url": "https://www.fishinfranks.com/fish_mullet.htm", "grade": "C"},
     "lh_fs_bb2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/big-bend-weekend-fishing-forecast/402038", "grade": "C"},
     "lh_fs_pinfish": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/pinfish-trap-basics/401079", "grade": "C"},
     "lh_fs_s2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "C"},
     "lh_fs_se2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/southeast-weekend-fishing-forecast/402042", "grade": "C"},
+    "lh_ft_killer_2112": {"label": "Florida 2021", "url": "https://www.aol.com/news/pompano-beach-redfish-lagoons-lead-214027443.html", "grade": "C"},
     "lh_gcf_jacks": {"label": "Gulf 2007", "url": "http://gulffishing.com/jackattack071.html", "grade": "C"},
     "lh_hag_1411": {"label": "Sea 2014", "url": "https://seahag.com/november-2014-fishing-report-forecast/", "grade": "C"},
+    "lh_halfhitch_nov": {"label": "Half", "url": "https://halfhitch.com/blog/november-fishing-forecast", "grade": "C"},
     "lh_hoffman_pompano": {"label": "Nature 2014", "url": "https://www.naturecoastladyanglers.com/blog/capt-zach-hoffman-pompano", "grade": "C"},
     "lh_markham_2301": {"label": "West 2023", "url": "https://www.captainraymarkham.com/about1-c1yfe", "grade": "C"},
     "lh_nc_toney_2406": {"label": "NatureCoaster 2024", "url": "https://naturecoaster.com/homosassa-inshore-fishing-report-with-captain-toney-6-4-24/", "grade": "C"},
@@ -5040,6 +5049,7 @@
     "lh_nook_2512": {"label": "Snook 2025", "url": "https://snooknookfl.com/fishing-reports/december-2025-fishing-report-stuart-fl/", "grade": "C"},
     "lh_nook_2605": {"label": "Snook 2026", "url": "https://snooknookfl.com/fishing-reports/may-2026-fishing-report-stuart-fl/", "grade": "C"},
     "lh_nook_2607": {"label": "Snook 2026", "url": "https://snooknookfl.com/fishing-reports/july-2026-fishing-report-stuart-fl/", "grade": "C"},
+    "lh_sf_sebastian": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/", "grade": "C"},
     "lh_sm_goliath": {"label": "Sportsman 2016", "url": "https://www.sportsman-mag.com/p/goliath-grouper-fishing-southwest-florida", "grade": "C"},
     "lh_toney_months": {"label": "Homosassa 2026", "url": "https://homosassainshorefishing.com/what-fish-are-in-season-in-homosassa/", "grade": "C"},
     "lindberg2006": {"label": "Lindberg 2006", "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059", "grade": "A"},

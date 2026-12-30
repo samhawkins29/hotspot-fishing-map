@@ -11,6 +11,13 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Open — Local how-to for Space Coast croaker and jack crevalle, and Panhandle mullet ([#NUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/NUM))
+
+- **What:** five new lines on three fish cards. Croaker at Sebastian Inlet on pieces of shrimp or Fishbites, big jacks near bait pods off Port Canaveral or on topwater plugs closer to shore, and Panhandle roe mullet with a cast net off a dock in November. No score, season or depth changes.
+- **Why:** these were the last fish people go for in those two areas with nothing local on how to catch them.
+- **Tested:** each page read twice, then all five lines checked by a separate reader, who found one to fix. Fish guide, shared tips and fish file checks, and the cards on a phone and a tablet.
+- **Not tested:** none of it on the water. The mullet line rests on one tackle shop. [Sources and limits](tools/last_howto_2026_12/README.md).
+
 ## 2026-12-30
 
 ### 6:15 PM — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#231](https://github.com/samhawkins29/hotspot-fishing-map/pull/231))

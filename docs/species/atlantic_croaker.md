@@ -80,6 +80,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - Aug-Sep. NE: Shrimp on the bottom at the deep edges of the main river. ([Florida Sportsman](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- ECF: Sebastian Inlet: a two-hook rig with chunks of Fishbites. A captain and two anglers caught live bait that way. ([Sport Fishing](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
+- Dec. ECF: Sebastian Inlet: pieces of shrimp, for croaker and sheepshead alike. ([Florida 2021](https://www.aol.com/news/pompano-beach-redfish-lagoons-lead-214027443.html) C)
 - Piers, channels and muddy bottom; small hooks. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon

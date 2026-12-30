@@ -10625,6 +10625,46 @@
    "read": "yes",
    "area": "florida",
    "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_ed_ec2026": {
+   "title": "Florida Sportsman: East Central Fishing Forecast (Capt. Rich Marchetti, June 2026)",
+   "url": "https://www.floridasportsman.com/editorial/forecasts-east-central/402092",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. Weekly reports; the page changes. Report used: June 19-21, 2026."
+  },
+  "lh_cam_ross_2005": {
+   "title": "Coastal Angler Magazine: Port Canaveral, May 2020 (Capt. Jim Ross)",
+   "url": "https://coastalanglermag.com/port-canaveral-banana-and-indian-river-lagoon-may-2020/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_sf_sebastian": {
+   "title": "Sport Fishing: Sebastian Inlet (Capt. Glyn Austin)",
+   "url": "https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026."
+  },
+  "lh_ft_killer_2112": {
+   "title": "Florida Today: Space Coast catch report, December 2021 (Ed Killer)",
+   "url": "https://www.aol.com/news/pompano-beach-redfish-lagoons-lead-214027443.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. No date on the page; it names a December 4, 2021 trip."
+  },
+  "lh_halfhitch_nov": {
+   "title": "Half Hitch Tackle, Panama City to Navarre: November forecast",
+   "url": "https://halfhitch.com/blog/november-fishing-forecast",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read twice through a page reader, Dec 30, 2026. No year on the page. It also snags them on treble hooks; that was left out."
   }
  }
 }

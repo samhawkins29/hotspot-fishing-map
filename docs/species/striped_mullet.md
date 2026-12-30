@@ -75,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - On a rod: several tiny baited hooks (No. 2) under a very small cork, with pellet feed as chum. Keep the drag loose. ([Florida Sportsman](https://www.floridasportsman.com/editorial/mullet-fishing/401913) C)
 - SW: Charlotte Harbor: 4 to 6 No. 6 gold hooks under a bobber, tipped with bits of white plastic worm or peeled shrimp. Toss balls of oats and chicken mash close by. ([Fishin'](https://www.fishinfranks.com/fish_mullet.htm) C)
 - BIGBEND: Crystal River: up to five tiny white flies under a small float, with a split shot at the bottom. ([Florida Sportsman](https://www.floridasportsman.com/editorial/mullet-fishing/401913) C)
+- Nov. PAN: Throw a cast net off a dock. Roe mullet move through the bayous and passes and along the beach. ([Half](https://halfhitch.com/blog/november-fishing-forecast) C)
 
 ### Best light, tide and moon
 

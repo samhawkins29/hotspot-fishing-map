@@ -1,5 +1,9 @@
 # Local how-to for the last fish without any (Dec 30, 2026)
 
+**Second round, same day:** five more lines, for croaker and jack crevalle on the Space Coast and mullet in the Panhandle. Same method; the separate reader found one line that named no place, and it was fixed.
+Mullet rests on one tackle shop's undated November forecast. The shop also snags them on treble hooks; that was left out, because no FWC page was found that says whether it is allowed. One Ed Killer report puts croaker in Mosquito Lagoon's "trough and sand bar",
+which could be the beach or the lagoon, so that was left out too. The rest of this page is the first round.
+
 19 fish had no local line on how to catch them in the Southeast (8), Southwest (6) or Big Bend (5). `changes.py` adds 22 card lines, each with its source, and changes no score, season or depth.
 
 **Method.** Each page was read twice through a page reader, asking for the exact sentences. Then someone who didn't write the lines opened every source again. 9 of the 22 needed fixing: a wrong month (Steinhatchee sand trout),
