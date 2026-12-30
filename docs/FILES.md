@@ -363,6 +363,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/panhandle_gaps_2026_12/`: what the Panhandle still lacked: pigfish, lane snapper and blue runner months with the test, white trout, lionfish and mullet advice
 - `tools/destin_offshore_2026_12/`: writes the Destin offshore guide (wahoo, tuna, oil rigs), with how it was checked
 - `tools/destin_live_bait_2026_12/`: writes the Destin section of the live bait guide, with how it was checked
+- `tools/fish_families_2026_12/`: writes the guide on what each fish family shares
 - `tools/port_bait_2026_12/`: writes the port by port section of the live bait guide, with sources left out and gaps
 - `tools/destin_tips_2026_12/`: Destin and Panhandle captains, writers and shops: tips, card lines, how each was checked
 - `tools/gulf_places_2026_12/`: builds the reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas, with the sources and what is left out
