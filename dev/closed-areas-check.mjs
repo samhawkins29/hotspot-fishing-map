@@ -6,7 +6,7 @@
 // Run: node dev/closed-areas-check.mjs
 import { readFileSync } from 'node:fs';
 import { GRID, packStructures } from '../js/hotspot-engine.js';
-import { compileClosedAreas, areaIndexAt, areaLabel } from '../js/closed-areas.js';
+import { compileClosedAreas, areaIndexAt, areaCloses, areaLabel } from '../js/closed-areas.js';
 
 const root = new URL('../', import.meta.url);
 let lastMsg = null;
@@ -67,13 +67,21 @@ function maxInPoly(id, sp, month) {
   for (let j = 0; j < S.n; j++) if (ring[j] > 0 && areaIndexAt(CA, S.lon[j], S.lat[j]) === k) ringed++;
   return { mx, cells, ringed };
 }
-const keysAreas = areas.areas.filter((a) => a.id.startsWith('fknms_'));
+const keysAreas = areas.areas.filter((a) => a.id.startsWith('fknms_') && !a.id.startsWith('fknms_wma_'));
 check('Keys no-take zones loaded (SPAs, Western Sambo, Tortugas North/South)', keysAreas.length >= 20 && ['fknms_western_sambo_ecological_reserve', 'fknms_tortugas_north_ecological_reserve', 'fknms_tortugas_south_ecological_reserve', 'fknms_carysfort_reef_sanctuary_preservation_area'].every((id) => kIdx(id) >= 0), keysAreas.length);
 check('every Keys zone cites its source and date', keysAreas.every((a) => a.rule === 'all_fish' && /2026/.test(a.cite) && /arcgis\.com/.test(a.source || '')), '');
 for (const id of ['fknms_carysfort_reef_sanctuary_preservation_area', 'fknms_western_sambo_ecological_reserve', 'fknms_looe_key_sanctuary_preservation_area']) {
   const m = maxInPoly(id, 'mutton_snapper', 12);
   check(`mutton snapper Dec inside ${CA.areas[kIdx(id)].name} = 0, no ring on its reefs`, m.mx === 0 && m.ringed === 0, `${m.cells} cells, max ${m.mx}, ${m.ringed} rings`);
 }
+// waters nobody may enter (Everglades, sanctuary wildlife areas) and the two paddle-only bays, added Dec 29, 2026
+const shut = areas.areas.filter((a) => /^(ever_|fknms_wma_)/.test(a.id));
+check('no-entry and paddle-only waters loaded, each with source and date', shut.length >= 20 && shut.every((a) => ['no_entry', 'paddle_only'].includes(a.rule) && /2026/.test(a.cite) && a.source), shut.length);
+for (const [name, lon, lat] of [['Little Madeira Bay', -80.63, 25.185], ['Joe Bay', -80.56, 25.225]]) {
+  const k = areaIndexAt(CA, lon, lat);
+  check(`${name}: snook, redfish and tarpon closed all year`, k >= 0 && CA.areas[k].name === name && [1, 7].every((m) => ['common_snook', 'red_drum', 'tarpon'].every((f) => areaCloses(CA, k, f, m))), k >= 0 ? CA.areas[k].name : 'open');
+}
+check('the January 19, 2027 anchoring ban is on 12 sanctuary zones and no zone still says "tightening"', areas.areas.filter((a) => /January 19, 2027/.test(a.text)).length === 12 && !areas.areas.some((a) => /tightening/.test(a.text)), '');
 const tn = maxInPoly('fknms_tortugas_north_ecological_reserve', 'yellowtail_snapper', 6);
 check('yellowtail inside Tortugas North Ecological Reserve = 0', tn.cells > 0 && tn.mx === 0, `${tn.cells} cells, max ${tn.mx}`);
 const tw = maxInPoly('fknms_tortugas_north_ecological_reserve', 'wahoo', 12);

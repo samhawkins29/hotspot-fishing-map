@@ -12,7 +12,7 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | Why it's there | Depth | 75 | 4 | 0 | 26 | 0 |
 | Why it's there | Water temperature | 45 | 21 | 0 | 39 | 0 |
 | Why it's there | Breaks, color and drop-offs | 22 | 10 | 0 | 73 | 0 |
-| Why it's there | Where it is by month and area | 2 | 97 | 0 | 6 | 0 |
+| Why it's there | Where it is by month and area | 2 | 98 | 0 | 5 | 0 |
 | Why it's there | Spawning | 84 | 0 | 0 | 21 | 0 |
 | What it's looking for | Food | 105 | 0 | 0 | 0 | 0 |
 | What it's looking for | Stays put or follows | 67 | 0 | 0 | 38 | 0 |
@@ -20,8 +20,8 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | How to catch it | Rigs and tackle | 87 | 0 | 0 | 13 | 5 |
 | How to catch it | Bait and lures | 78 | 0 | 1 | 21 | 5 |
 | How to catch it | How to fish it | 80 | 0 | 0 | 20 | 5 |
-| How to catch it | Best light, tide and moon | 48 | 0 | 0 | 52 | 5 |
-| How to catch it | Bigger fish | 54 | 0 | 0 | 46 | 5 |
+| How to catch it | Best light, tide and moon | 49 | 0 | 0 | 51 | 5 |
+| How to catch it | Bigger fish | 55 | 0 | 0 | 45 | 5 |
 | How to catch it | Letting it go | 104 | 0 | 0 | 1 | 0 |
 | Checks | Studies from elsewhere | 94 | 0 | 0 | 11 | 0 |
 | Checks | Size, bag and season rules | 105 | 0 | 0 | 0 | 0 |
@@ -85,7 +85,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Atlantic spadefish](atlantic_spadefish.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Blueline tilefish](blueline_tilefish.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
 | [Bull shark](bull_shark.md) | 3 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 4 |
-| [Great barracuda](great_barracuda.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 5 |
 | [Great hammerhead](great_hammerhead.md) | 3 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 7 |
 | [Gulf flounder](gulf_flounder.md) | 3 | ✓ | part | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 9 |
 | [Lane snapper](lane_snapper.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | ✓ | 4 |
@@ -101,6 +100,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Gag grouper](gag.md) | 2 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1 |
 | [Golden tilefish](golden_tilefish.md) | 2 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Goliath grouper](goliath_grouper.md) | 2 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 1 |
+| [Great barracuda](great_barracuda.md) | 2 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 | [Hogfish](hogfish.md) | 2 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Little tunny (false albacore, 'bonito')](little_tunny.md) | 2 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 1 |
 | [Mutton snapper](mutton_snapper.md) | 2 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | 3 |
@@ -111,7 +111,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [White marlin](white_marlin.md) | 2 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Yellowfin tuna](yellowfin_tuna.md) | 2 | ✓ | ✓ | **gap** | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Black sea bass](black_sea_bass.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
-| [Bonefish](bonefish.md) | 1 | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | [Gray (mangrove) snapper](gray_snapper.md) | 1 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Gray triggerfish](gray_triggerfish.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Greater amberjack](greater_amberjack.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 |
@@ -120,13 +119,13 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Snowy grouper](snowy_grouper.md) | 1 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Spanish mackerel](spanish_mackerel.md) | 1 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 | [Spotted seatrout](spotted_seatrout.md) | 1 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 13 |
-| [Tarpon](tarpon.md) | 1 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Vermilion snapper (beeliner)](vermilion_snapper.md) | 1 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Wahoo](wahoo.md) | 1 | ✓ | part | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | 4 |
 | [Yellowedge grouper](yellowedge_grouper.md) | 1 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Yellowtail snapper](yellowtail_snapper.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Black drum](black_drum.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
 | [Blue marlin](blue_marlin.md) | 0 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
+| [Bonefish](bonefish.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | [Cobia](cobia.md) | 0 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Dolphinfish (mahi-mahi)](dolphinfish.md) | 0 | ✓ | part | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Florida pompano](florida_pompano.md) | 0 | part | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
@@ -137,3 +136,4 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Scamp](scamp.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Southern flounder](southern_flounder.md) | 0 | ✓ | ✓ | part | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 8 |
 | [Swordfish](swordfish.md) | 0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
+| [Tarpon](tarpon.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 6 |

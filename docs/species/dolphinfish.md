@@ -61,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Mar-May. NE: Spring trolling for mahi, tuna, wahoo and billfish March to May. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
 - Tip, KEYS: Yesterday's spot means little for dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
+- Tip, Apr. KEYS: April mahi: the chances get better through the month. ([Capt. Bruce Andersen](https://www.coastalanglermag.com/?p=247333) C)
 - Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
 - **Still missing:** NE Jul-Feb; ECF Jul-Aug, Nov-Mar; SE Nov-Apr; KEYS Feb-Mar, Nov-Dec; SW Nov-May; BIGBEND all year; PAN Oct-May.
 
@@ -127,10 +128,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - If it's slow: PAN: Following but not eating? Go to 20 lb fluorocarbon and a small circle hook with a lively bait. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-2-8-2026/) C)
 - Tip, Jun. PAN: June mahi: fish every side of the grass patch and give the bait time. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-5-11-2026/) C)
 - Tip, Jun. PAN: June mahi on grass: work the open sides and corners first. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-19-25-2026/) C)
+- Tip, SE, KEYS: Keep a diamond jig or bucktail on a little wire ready. Drop it to about 300 feet under floating debris and rip it back; wahoo often hang below the dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - Tip, SE, KEYS: No bite trolling past debris? Stop and chunk 15-20 minutes. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - Tip, ECF: Troll along a weed line for mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=0eZoBaqtCXc) C)
 - Tip, May. SE: Mid-May big dolphin: troll, then pitch a fresh squid. ([Jay Pottlitzer, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) C)
-- Tip, Apr-May. SW: Keep a flat line out while you bottom fish. ([Capt. Dylan Hubbard](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - **Source not rated yet:** Weedlines, floating debris and birds: most catches come near Sargassum. Leave a hooked fish in the water: the school stays with it, then pitch baits. 20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
 
 ### Best light, tide and moon

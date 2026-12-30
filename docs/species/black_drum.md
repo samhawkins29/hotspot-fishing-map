@@ -78,6 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan. PAN: In the surf: deep pockets between the first and second bars, at midday once the sun has warmed the water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
 - Jun-Jul. PAN: Bay bridges and deeper docks in 6-12 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-june-26-july-2-2026/) C)
 - SE: Stuart: the Roosevelt Bridge. ([Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C)
+- Dec-Feb. KEYS: Near Flamingo: feeder creeks along the mangroves, on the last of the falling tide. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
 
 ## How to catch it
 
@@ -86,7 +87,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Rigs: Cut bait on the bottom (drum), Jig head and soft plastic. Rods: Inshore spinning. ([Florida Sportsman](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Apr. PAN: In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano along the beaches ate sand fleas and shrimp, with inshore water in the low 70s. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
-- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
+- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
 ### Bait and lures

@@ -16,6 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - Tip, May. SW: May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036) C)
+- Tip, KEYS: Keys wrecks in 80 to 220 ft: a light current is best. ([Capt. Pepe Gonzalez](https://www.floridasportsman.com/editorial/drifting_anchoring_techniques_wreck_fishing/396289) C)
 - **Still missing:** a source for the depth value the score uses.
 
 ### Water temperature

@@ -9520,6 +9520,959 @@
    "read": "part",
    "area": "florida",
    "note": "Abstract, saved Dec 25, 2026. One fall."
+  },
+  "keys_fs_florida_bay_garcia": {
+   "title": "Florida Sportsman: Fishing Florida Bay",
+   "url": "https://www.floridasportsman.com/editorial/fishing-florida-bay/399489",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_bellinger_backcountry": {
+   "title": "Keys Weekly: Examining Florida Bay backcountry",
+   "url": "https://keysweekly.com/42/examining-florida-bay-backcountry",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_florida_bay_klein": {
+   "title": "Salt Water Sportsman: Florida Bay and Everglades National Park: Flats-Fishing Paradise",
+   "url": "https://www.saltwatersportsman.com/?p=54535",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_bps_everglades_tejera": {
+   "title": "Bass Pro Shops 1Source: Travel Blog: Everglades National Park - Winter Angling Strategies",
+   "url": "https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_gf_everglades_snook": {
+   "title": "Game & Fish: Everglades Snook",
+   "url": "https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_aol_valverde_bonefish": {
+   "title": "AOL (reprint; first publisher not shown): Guide says cool weather shouldn't stop anyone from fishing for bonefish",
+   "url": "https://www.aol.com/guide-says-cool-weather-shouldn-205401032.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_brandenburg_pompano": {
+   "title": "Coastal Angler Magazine: Florida Pompano in the Gulf of America (Capt. Joel's Fishin' Holes)",
+   "url": "https://coastalanglermag.com/?p=239950",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_permit_ball": {
+   "title": "Florida Sportsman: The Best Tactics for Spring Permit Fishing Success",
+   "url": "https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_wreck_tactics": {
+   "title": "Salt Water Sportsman: Florida Keys Wreck Fishing Tactics",
+   "url": "https://www.saltwatersportsman.com/story/travel/florida-keys-wreck-fishing-tactics/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_cobia": {
+   "title": "Salt Water Sportsman: Cobia Fishing in the Florida Keys",
+   "url": "https://www.saltwatersportsman.com/story/travel/cobia-fishing-in-the-florida-keys/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_kw_kingfish": {
+   "title": "Sport Fishing: Winter Hotspot: Key West Kingfish",
+   "url": "https://www.sportfishingmag.com/?p=50148",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_sure_thing": {
+   "title": "Florida Sportsman: Sure Thing in Marathon",
+   "url": "https://www.floridasportsman.com/editorial/sure-thing-in-marathon/401485",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_tortugas_barrios": {
+   "title": "Salt Water Sportsman: The Dry Tortugas' Best Bottomfishing",
+   "url": "https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_tortugas_fest": {
+   "title": "Sport Fishing: Dry Tortugas Snapper-Grouper Fest",
+   "url": "https://www.sportfishingmag.com/dry-tortugas-snapper-grouper-fest/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_hogfish_hook": {
+   "title": "Florida Sportsman: Catching Hogfish on Hook & Line",
+   "url": "https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_drift_anchor": {
+   "title": "Florida Sportsman: Florida Keys Drifting and Anchoring for Wreck Fishing",
+   "url": "https://www.floridasportsman.com/editorial/drifting_anchoring_techniques_wreck_fishing/396289",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_gulfside": {
+   "title": "Florida Sportsman: Gulfside Melting Pots",
+   "url": "https://www.floridasportsman.com/editorial/features_050420/401961",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_kingfish_live": {
+   "title": "Florida Sportsman: Live Baiting for Kingfish",
+   "url": "https://www.floridasportsman.com/editorial/features_kingfish_keys/401703",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_sfl_wrecks": {
+   "title": "Florida Sportsman: South Florida Wrecks",
+   "url": "https://floridasportsman.com/editorial/features_south_florida_wrecks/402007",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_wreck_smith": {
+   "title": "Salt Water Sportsman: (page title not returned) wreck and reef bottom fishing with Bouncer Smith and Skip Dana",
+   "url": "https://www.saltwatersportsman.com/?p=53324",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_cubera": {
+   "title": "Salt Water Sportsman: How to Catch Cubera Snapper",
+   "url": "https://www.saltwatersportsman.com/?p=53820",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_gf_wreck_hawkins": {
+   "title": "Game & Fish (McClatchy): Florida wreck fishing offers challenge",
+   "url": "https://www.gameandfishmag.com/editorial/florida-wreck-fishing-offers-challenge/349119",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_cudjoe": {
+   "title": "Salt Water Sportsman: Cudjoe Key's Fishing Secrets",
+   "url": "https://www.saltwatersportsman.com/?p=48591",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_trosset_kings": {
+   "title": "Salt Water Sportsman: (page title not returned) king mackerel with R.T. Trosset",
+   "url": "https://www.saltwatersportsman.com/?p=53995",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_aj_trosset": {
+   "title": "Anglers Journal: Fishing Key West: Heaven's Gate",
+   "url": "https://anglersjournal.com/saltwater/key-west-fishing-trosset/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_andersen_cools": {
+   "title": "Coastal Angler Magazine: As the Weather Cools Down",
+   "url": "https://coastalanglermag.com/?p=206447",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_andersen_livebait": {
+   "title": "Coastal Angler Magazine: It's Time for Live Bait Fishing Offshore!",
+   "url": "https://coastalanglermag.com/?p=208452",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_andersen_wrecks": {
+   "title": "Coastal Angler Magazine: Spring is a Great Time to Hit Some Wrecks",
+   "url": "https://coastalanglermag.com/?p=210570",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_andersen_patch": {
+   "title": "Coastal Angler Magazine: Patch Reef Fishing in The Florida Keys",
+   "url": "https://coastalanglermag.com/?p=186282",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_diverse": {
+   "title": "Sport Fishing: Florida Keys: A Diverse Fishing Habitat",
+   "url": "https://sportfishingmag.com/?p=61657",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_black_grouper": {
+   "title": "Salt Water Sportsman: Black Grouper Fishing in the Florida Keys",
+   "url": "https://www.saltwatersportsman.com/travel/black-grouper-fishing-in-the-florida-keys/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_grouper_tips": {
+   "title": "Keys Weekly: Just the Tips: Catch the Grouper While You Can",
+   "url": "https://keysweekly.com/42/just-the-tips-catch-the-grouper-while-you-can/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_cero_spanish": {
+   "title": "Florida Sportsman: From Cero to Spanish in 60 Seconds",
+   "url": "https://www.floridasportsman.com/editorial/regions_ke_051024/401674",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_aol_spanish": {
+   "title": "AOL News (republished newspaper column): Catching Spanish mackerel during the holidays in South Florida is the gift that keeps on giving",
+   "url": "https://www.aol.com/news/catching-spanish-mackerel-during-holidays-203059484.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_kw_myths": {
+   "title": "Florida Sportsman: Offshore Fishing Key West Myths...Busted",
+   "url": "https://www.floridasportsman.com/editorial/offshore-fishing-key-west-myths-busted/397007",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_hump_day": {
+   "title": "Salt Water Sportsman: It's Hump Day!",
+   "url": "https://www.saltwatersportsman.com/?p=52488",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_kw_wahoo": {
+   "title": "Florida Sportsman: Wahoo Fishing in Key West",
+   "url": "https://www.floridasportsman.com/editorial/key-west-wahoo/397051",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_blackfin_blowout": {
+   "title": "Sport Fishing: Blackfin Tuna Blowout in the Florida Keys",
+   "url": "https://www.sportfishingmag.com/?p=47772",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_december": {
+   "title": "Sport Fishing: Florida Keys Fishing Trip Planner: December",
+   "url": "https://www.sportfishingmag.com/?p=47945",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_high_hopes_humps": {
+   "title": "Florida Sportsman: High Hopes on the Humps",
+   "url": "https://www.floridasportsman.com/editorial/regions_ke_060228/396026",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_blackfin_frenzy": {
+   "title": "Salt Water Sportsman: Florida Keys Blackfin Frenzy",
+   "url": "https://www.saltwatersportsman.com/?p=53662",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_mm_kw_billfish": {
+   "title": "Marlin: Key West Billfish Report",
+   "url": "https://www.marlinmag.com/?p=41552",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_deep_drop_herum": {
+   "title": "Florida Sportsman: Keys for Deep Drop Grouper and Snapper",
+   "url": "https://www.floridasportsman.com/editorial/deep-drop-grouper-keys/396799",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_hidden_gems": {
+   "title": "Florida Sportsman: Florida's Hidden Gems: Deep-Drop Fishing in the Keys",
+   "url": "https://www.floridasportsman.com/editorial/florida-hidden-gems-deepdrop-fishing-keys/506870",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_kw_opps": {
+   "title": "Florida Sportsman: Key West: Fishing Opportunities",
+   "url": "https://www.floridasportsman.com/editorial/key-west-sport-fishing/400953",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_deep_basics": {
+   "title": "Keys Weekly: Captain Joel's Fishin' Holes: Deep Dropping Basics",
+   "url": "https://keysweekly.com/42/captain-joels-fishin-holes-deep-dropping-basics/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_andersen_deep": {
+   "title": "Coastal Angler, Florida Keys edition: Summer is a Great Time to go Deep",
+   "url": "https://coastalanglermag.com/?p=217382",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_shallow_sails": {
+   "title": "Salt Water Sportsman: Sailfish in the Shallows (Sight-Fishing in Florida for Sailfish)",
+   "url": "https://www.saltwatersportsman.com/?p=54813",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_milazzo_sails": {
+   "title": "Salt Water Sportsman: Chasing Sailfish Through the Islamorada Shallows",
+   "url": "https://www.saltwatersportsman.com/?p=70253",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_mm_copeland": {
+   "title": "Marlin: Spend a Winter Sailfishing in the Florida Keys",
+   "url": "https://www.marlinmag.com/florida-keys-sailfish-fishing-guide/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_gf_stanley": {
+   "title": "Game & Fish: Come Sail Away",
+   "url": "https://www.gameandfishmag.com/editorial/come-sail-away/349509",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_islamorada_tiles": {
+   "title": "Florida Sportsman: Islamorada Tiles, Tuna, and More",
+   "url": "https://www.floridasportsman.com/editorial/features_0706_fishing_islamorada_florida/401508",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_mobley_humps": {
+   "title": "Keys Weekly: Florida Keys Fish Report: Big Blackfins Are Biting on the Humps",
+   "url": "https://keysweekly.com/?p=98948",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_flk_kwmt_2023": {
+   "title": "Florida Keys News Bureau (Monroe County tourism council): Team Outer Limits' White Marlin and Sailfish Releases Win Key West Marlin Tournament",
+   "url": "https://fla-keys.com/news/article/11463/team-outer-limits-white-marlin-and-sailfish-releases-win-key-west-marlin-tournament",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_flk_kwmt_2024": {
+   "title": "Florida Keys News Bureau (Monroe County tourism council): Team 'Don't Blink' Releases Two Blue Marlin to Win Key West Marlin Tournament",
+   "url": "https://fla-keys.com/news/article/11745/team-dont-blink-releases-two-blue-marlin-to-win-key-west-marlin-tournament",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_drambuie_2012": {
+   "title": "Florida Sportsman: Risky Business Wins $25K at Drambuie Marlin in Key West",
+   "url": "https://www.floridasportsman.com/editorial/risky-business-wins-25k-at-drambuie-marlin-in-key-west/396435",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_bonefish_stanczyk": {
+   "title": "Sport Fishing: Fishing for Bonefish in the Florida Keys",
+   "url": "https://www.sportfishingmag.com/?p=48895",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_deep_bonefish": {
+   "title": "Florida Sportsman: Going Deep for Bonefish in the Florida Keys",
+   "url": "https://www.floridasportsman.com/editorial/going-deep-for-bonefish-in-the-florida-keys/397640",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_bonefish_howto": {
+   "title": "Salt Water Sportsman: How to Catch Bonefish",
+   "url": "https://www.saltwatersportsman.com/?p=48857",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_biscayne": {
+   "title": "Sport Fishing: Miami's Biscayne Bay: Still a Fisherman's Paradise",
+   "url": "https://www.sportfishingmag.com/?p=46684",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_cudas": {
+   "title": "Sport Fishing: The Florida Keys' Monster Barracudas",
+   "url": "https://www.sportfishingmag.com/?p=46553",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_aj_cuda_rea": {
+   "title": "Anglers Journal: Badass of the Flats",
+   "url": "https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_bridge_cubera": {
+   "title": "Sport Fishing: Florida Keys Bridge Monsters",
+   "url": "https://www.sportfishingmag.com/?p=54010",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_bridges_giliberti": {
+   "title": "Keys Weekly: The Angler's Outlook: Bridge Fishing the Florida Keys",
+   "url": "https://www.keysweekly.com/?p=76006",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_bridge_snapper": {
+   "title": "Florida Sportsman: Snapper Fishing Florida Keys Bridges",
+   "url": "https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_february": {
+   "title": "Sport Fishing: Florida Keys Fishing Trip Planner: February",
+   "url": "https://www.sportfishingmag.com/?p=48572",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_april": {
+   "title": "Sport Fishing: Florida Keys Fishing Trip Planner: April",
+   "url": "https://www.sportfishingmag.com/?p=44468",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_year": {
+   "title": "Sport Fishing: Fishing in the Florida Keys All Year Long",
+   "url": "https://www.sportfishingmag.com/?p=46607",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_andersen_april": {
+   "title": "Coastal Angler Magazine: April Fishing",
+   "url": "https://www.coastalanglermag.com/?p=247333",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ca_poland_cooler": {
+   "title": "Coastal Angler Magazine: Cooler Temps",
+   "url": "https://www.coastalanglermag.com/?p=245048",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_fly_shark": {
+   "title": "Keys Weekly: Want a thrill? Try catching a shark or sailfish on a fly rod",
+   "url": "https://www.keysweekly.com/?p=13463",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_keys_inout": {
+   "title": "Salt Water Sportsman: Florida Keys Inshore and Offshore",
+   "url": "https://www.saltwatersportsman.com/?p=54767",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_tripletail": {
+   "title": "Salt Water Sportsman: Fast-Track Tripletail",
+   "url": "https://www.saltwatersportsman.com/?p=50610",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sfm_cape_sable": {
+   "title": "Sport Fishing: North of Cape Sable",
+   "url": "https://www.sportfishingmag.com/?p=48575",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_reds_edges": {
+   "title": "Keys Weekly: Redfish and snook move to the edges of flats and channels",
+   "url": "https://www.keysweekly.com/?p=13235",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_bps_snake_bight": {
+   "title": "Bass Pro Shops 1Source: Travel Blog: Snake Bight in the Everglades National Park",
+   "url": "https://1source.basspro.com/news-tips/saltwater/6573/travel-blog-snake-bight-everglades-national-park",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_permit_moore": {
+   "title": "Florida Sportsman: Permit Fishing in the Keys",
+   "url": "https://www.floridasportsman.com/editorial/permit-fishing-in-the-keys/401411",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sws_permit_kw": {
+   "title": "Salt Water Sportsman: (page title not returned) permit at Key West",
+   "url": "https://www.saltwatersportsman.com/?p=54944",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_cero_dark": {
+   "title": "Florida Sportsman: Cero Dark Thirty",
+   "url": "https://www.floridasportsman.com/editorial/cero-dark-thirty/397919",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kw_jan_2013": {
+   "title": "Keys Weekly: Happy New Year Anglers!",
+   "url": "https://www.keysweekly.com/?p=12291",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_goliath": {
+   "title": "Florida Sportsman: Counting Coup on Goliaths",
+   "url": "https://www.floridasportsman.com/editorial/features_0610_goliath_grouper/401527",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_golden_cohen": {
+   "title": "Florida Sportsman: Targeting Golden Tilefish",
+   "url": "https://www.floridasportsman.com/editorial/targeting-golden-tilefish/401888",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_tf_pulley_ridge": {
+   "title": "The Fisherman: Pulley Ridge, Florida Keys",
+   "url": "https://www.thefisherman.com/article/pulley-ridge-florida-keys/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fs_mahi_madness": {
+   "title": "Florida Sportsman: Mahi Madness is Now in the Florida Keys",
+   "url": "https://www.floridasportsman.com/editorial/mahi-madness-florida-keys/521760",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_fwc_wdr2026": {
+   "title": "FWC: Western Dry Rocks Five-Year Update (staff presentation)",
+   "url": "https://myfwc.com/media/iu4clem2/7b-presentation-print.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_clementi_wdr": {
+   "title": "FWC, Florida Keys science conference (UF/IFAS): Permit spawning aggregation length distributions in response to the Western Dry Rocks seasonal fishing closure (poster)",
+   "url": "https://conference.ifas.ufl.edu/floridakeys/documents/posters/Clementi-Gina.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_schaffhauser_wdr": {
+   "title": "Florida Keys science conference (UF/IFAS): Evening Movement Patterns in Permit Pre-Spawning Aggregations as Observed by Active Acoustic Tracking (poster)",
+   "url": "https://conference.ifas.ufl.edu/floridakeys/documents/posters/Schaffhauser-Chase.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_permit_residency2023": {
+   "title": "Environmental Biology of Fishes 106:419-431: Spatial-temporal patterns of Permit habitat residency in the Florida Keys, USA",
+   "url": "https://discovery.fiu.edu/display/pub251353",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_crabtree1997_bone": {
+   "title": "Fishery Bulletin 95(3):456-465: Maturation and reproductive seasonality in bonefish from the waters of the Florida Keys",
+   "url": "https://marineinfo.org/id/publication/143938",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_adams_bone_noaa": {
+   "title": "NOAA repository: Bonefish home range to spawning site linkages support a marine protected area designation",
+   "url": "https://repository.library.noaa.gov/view/noaa/49128/noaa_49128_DS1.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_humston2005": {
+   "title": "Marine Ecology Progress Series 291:237-248: Movements and site fidelity of the bonefish in the northern Florida Keys determined by acoustic telemetry",
+   "url": "https://int-res.com/abstracts/meps/v291/p237-248",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_santos2019_bone": {
+   "title": "Environmental Biology of Fishes 102:267-283: Linking bonefish populations to nearshore estuarine habitats using an otolith microchemistry approach",
+   "url": "https://par.nsf.gov/servlets/purl/10122378",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_santos2016_cold": {
+   "title": "Ecosphere 7(6):e01335: Shift in recreational fishing catches as a function of an extreme cold event",
+   "url": "https://core.ac.uk/download/81625463.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_griffin_tarpon": {
+   "title": "Marine Ecology Progress Series 684:133-155: Seasonal variation in the phenology of Atlantic tarpon in the Florida Keys",
+   "url": "https://discovery.fiu.edu/display/pub248730",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_casselberry2024": {
+   "title": "Marine and Coastal Fisheries 16:e10277: Depredation rates and spatial overlap between Great Hammerheads and Tarpon in a recreational fishing hot spot",
+   "url": "https://repository.library.noaa.gov/view/noaa/64374/noaa_64374_DS1.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_movescapes": {
+   "title": "NOAA repository: Movescapes and eco-evolutionary movement strategies in marine fish: assessing a connectivity hotspot",
+   "url": "https://repository.library.noaa.gov/view/noaa/49208/noaa_49208_DS1.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_rehage2022_snook": {
+   "title": "Estuaries and Coasts: Untangling Flow-Ecology Relationships: Effects of Seasonal Stage Variation on Common Snook Aggregation and Movement Rates in the Everglades",
+   "url": "https://par.nsf.gov/servlets/purl/10318506",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_massie2025_snook": {
+   "title": "Marine and Coastal Fisheries 17:vtaf026: Long-term patterns in the relative abundance of Common Snook as a factor of shifting environmental conditions in the Florida coastal Everglades",
+   "url": "https://par.nsf.gov/servlets/purl/10643734",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_rezek2020_snook": {
+   "title": "Ecosphere 11(12): Individual consumer movement mediates food web coupling across a coastal ecosystem",
+   "url": "https://par.nsf.gov/servlets/purl/10205730",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_rezek2023_prey": {
+   "title": "Freshwater Biology: The effects of temperature and flooding duration on the structure and magnitude of a floodplain prey subsidy",
+   "url": "https://par.nsf.gov/servlets/purl/10468733",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_enp2004": {
+   "title": "National Park Service: Year 2004 Annual Marine Fisheries Report, Everglades National Park",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/120/120205.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_noaa_trout": {
+   "title": "NOAA AOML technical report OAR-AOML-48: Juvenile Sportfish Monitoring in Florida Bay, Everglades National Park: results from 2004-2019",
+   "url": "https://repository.library.noaa.gov/view/noaa/28764/noaa_28764_DS1.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_rodemann2025": {
+   "title": "Scientific Reports 15:43443: Hierarchical habitat selection by a predatory fish in a patchy seascape",
+   "url": "https://par.nsf.gov/servlets/purl/10662506",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_secoora_trout": {
+   "title": "SECOORA: It's hot! How temperature is impacting Spotted Seatrout and seagrass in Florida Bay",
+   "url": "https://secoora.org/its-hot-how-temperature-is-impacting-spotted-seatrout-and-seagrass-in-florida-bay/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_powell2002_red": {
+   "title": "NOAA Technical Memorandum NMFS-SEFSC-485: An Evaluation of Northern Florida Bay as a Nursery Area for Red Drum and Other Juvenile and Small Resident Fishes",
+   "url": "https://core.ac.uk/download/11017884.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_tti_homerange": {
+   "title": "Hydrobiologia: Acoustic tracking of young gray snapper, red drum and goliath grouper leaving two Ten Thousand Islands bays (page text did not give the title)",
+   "url": "https://link.springer.com/10.1007/s10750-023-05330-3",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_rodemann2023_gg": {
+   "title": "Bulletin of Marine Science 99(2):111-117: Residency and fine-scale habitat use of juvenile goliath grouper in a mangrove nursery",
+   "url": "https://par.nsf.gov/servlets/purl/10474759",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_koenig_diel": {
+   "title": "Bulletin of Marine Science 93(2): Diel, lunar, and seasonal spawning patterns of the Atlantic goliath grouper off Florida",
+   "url": "https://www.marine.usf.edu/fishecology/wp-content/uploads/2018/05/koenig-et-al-2017-bms-timing-of-spawning-in-gg.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_koenig2007": {
+   "title": "Bulletin of Marine Science 80(3):567-586 (SEDAR 23): Mangroves as essential nursery habitat for goliath grouper",
+   "url": "https://sedarweb.org/documents/s23rd07-mangroves-as-essential-nursery-habitat-for-goliath-grouper-epinephelus-itajara/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ggact2007": {
+   "title": "Bulletin of Marine Science 80(3):587-594 (SEDAR 23): Activity patterns of three juvenile goliath grouper in a mangrove nursery",
+   "url": "https://sedarweb.org/documents/s23rd06-activity-patterns-of-three-juvenile-goliath-grouper-epinephelus-itajara-in-a-mangrove-nursery/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_barracuda2015": {
+   "title": "Gulf and Caribbean Research 26:SC4-SC9: Habitat Utilization and Vertical Distribution of the Great Barracuda in the Western North Atlantic using electronic archival tags",
+   "url": "https://core.ac.uk/download/51094283.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_pabon_seagrass": {
+   "title": "Florida International University: Seagrass Non-Cryptic Fish Assemblage Across the Florida Keys National Marine Sanctuary Seascape (slides)",
+   "url": "https://conference.ifas.ufl.edu/floridakeys/documents/presentations/Pabon-Quintera-Paula.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_sedar6_hog": {
+   "title": "SEDAR: SEDAR 6 Hogfish Stock Assessment Report (reports Davis 1976, Florida Keys)",
+   "url": "https://sedarweb.org/documents/sedar-6-sar2-hogfish-stock-assessment-report/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_mcbride2008_hog": {
+   "title": "Journal of Northwest Atlantic Fishery Science 41:1-12: Regional Variations of Hogfish Life History",
+   "url": "https://journal.nafo.int/Volumes/Articles/id/414/Regional-Variations-of-Hogfish-emLachnolaimus-maximusem-Life-History-Consequences-for-Spawning-Biomass-and-Egg-Production-Models",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_hogfpr2024": {
+   "title": "SAFMC Snapper Grouper Advisory Panel / SEDAR: Florida Keys and East Florida Hogfish Fishery Performance Report (SEDAR94-DW-03)",
+   "url": "https://sedarweb.org/documents/sedar-94-dw-03-florida-keys-and-east-florida-hogfish-fishery-performance-report-march-2024/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_hogrelease": {
+   "title": "SEDAR: Hogfish Discard Mortality and Habitat Ecology on the West Florida Shelf (SEDAR94-DW-12)",
+   "url": "https://sedarweb.org/documents/sedar-94-dw-12-hogfish-discard-mortality-and-habitat-ecology-on-the-west-florida-shelf/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ytfpr2018": {
+   "title": "SAFMC Snapper Grouper Advisory Panel / SEDAR: Yellowtail Snapper Fishery Performance Report (SEDAR64-RD-04)",
+   "url": "https://sedarweb.org/documents/sedar-64-rd-04-yellowtail-snapper-fishery-performance-report/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_muttonrep2023": {
+   "title": "SEDAR: Mutton Snapper Reproduction (SEDAR79-DW-12)",
+   "url": "https://sedarweb.org/documents/sedar-79-dw-12-mutton-snapper-reproduction/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_muttonfpr2021": {
+   "title": "SAFMC Snapper Grouper Advisory Panel / SEDAR: Mutton Snapper Fishery Performance Report (SEDAR79-DW-01)",
+   "url": "https://sedarweb.org/documents/sedar-79-dw-01-mutton-snapper-fishery-performance-report/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_larval2010": {
+   "title": "Marine Ecology Progress Series 410:159-175: Larval ecology of a suite of snappers (family Lutjanidae) in the Straits of Florida",
+   "url": "https://sedarweb.org/documents/sedar-51-rd-21-larval-ecology-of-a-suite-of-snappers-family-lutjanidae-in-the-straits-of-florida-western-atlantic-ocean/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_grassfish": {
+   "title": "SEDAR 64 reference document: Fish Assemblages in Seagrass Habitats of the Florida Keys, Florida: Spatial and Temporal Characteristics",
+   "url": "https://sedarweb.org/documents/sedar-64-rd-11-fish-assemblages-in-seagrass-habitats-of-the-florida-keys-florida-spatial-and-temporal-characteristics/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_seflreef2003": {
+   "title": "FWC (SEDAR51-RD-20): Southeast Florida reef fish abundance and biology: Five year performance report",
+   "url": "https://sedarweb.org/documents/sedar-51-rd-20-southeast-florida-reef-fish-abundance-and-biology-five-year-performance-report/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_redgrouper_life": {
+   "title": "SEDAR: Aspects of the Life History of Red Grouper along the southeastern United States (SEDAR19-RD33)",
+   "url": "https://sedarweb.org/documents/s19rd33-aspects-of-the-life-history-of-red-grouper-epinephelus-morio-along-the-southeastern-united-states/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ajgrowth2004": {
+   "title": "SEDAR 9: Age, growth, and reproduction of greater amberjack in the southwestern North Atlantic",
+   "url": "https://sedarweb.org/documents/s9rd16-age-growth-and-reproduction-of-greater-amberjack-in-the-southwestern-north-atlantic-december-2004-analytical-report/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_ajfpr2018": {
+   "title": "SAFMC Snapper Grouper Advisory Panel / SEDAR: Greater Amberjack Fishery Performance Report (SEDAR59-RD06)",
+   "url": "https://sedarweb.org/documents/s59rd06-snapper-grouper-advisory-panel-greater-amberjack-fishery-performance-report-april-2018/",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_reed2005": {
+   "title": "Bulletin of Marine Science 77(2):267-296: Deep-water sinkholes and bioherms of South Florida and the Pourtales Terrace: habitat and fauna",
+   "url": "https://sedarweb.org/documents/s22rd11-deep-water-sinkholes-and-biotherms-of-south-florida-and-the-pourtales-terrace-habitat-and-fauna/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kingshape2010": {
+   "title": "Marine and Coastal Fisheries (SEDAR38-RD05): Trends in Atlantic Contribution to Mixed-Stock King Mackerel Landings in South Florida Inferred from Otolith Shape Analysis",
+   "url": "https://sedarweb.org/documents/s38rd05-trends-in-atlantic-contribution-to-mixed-stock-king-mackerel-landings-in-south-florida-inferred-from-otolith-shape-analysis",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kingtags2008": {
+   "title": "SEDAR: Updated analysis of king mackerel mark and recapture data (SEDAR16-DW-10)",
+   "url": "https://sedarweb.org/documents/s16dw10-update-analysis-of-king-mackerel-mark-and-recapture-data-from-the-nmfs-sefsc-cooperative-tagging-center/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_cobiatags2012": {
+   "title": "NOAA SEFSC / SEDAR: Constituent based tagging of cobia in the Atlantic and Gulf of Mexico waters (SEDAR28-DW13)",
+   "url": "https://sedarweb.org/documents/s28dw13-constituent-based-tagging-of-cobia-in-the-atlantic-and-gulf-of-mexico-waters/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_noaa_spm1980": {
+   "title": "NOAA Technical Memorandum NMFS-SEFC-12: Results of a King Mackerel and Atlantic Spanish Mackerel Migration Study, 1975-79",
+   "url": "https://repository.library.noaa.gov/view/noaa/5385/noaa_5385_DS1.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_hhnursery": {
+   "title": "Conservation Science and Practice (SEDAR77-RD24): First identification of probable nursery habitat for critically endangered great hammerhead on the Atlantic coast of the United States",
+   "url": "https://sedarweb.org/documents/sedar-77-rd24-first-identification-of-probable-nursery-habitat-for-critically-endangered-great-hammerhead-sphyrna-mokarran-on-the-atlantic-coast-of-the-united-states/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_matich2012": {
+   "title": "Marine Ecology Progress Series 447:165-178: Effects of an extreme temperature event on the behavior and age structure of an estuarine top predator, Carcharhinus leucas",
+   "url": "https://int-res.com/abstracts/meps/v447/p165-178",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_pratt2018": {
+   "title": "Environmental Biology of Fishes (USGS): Partial migration of the nurse shark from the Dry Tortugas Islands",
+   "url": "https://pubs.usgs.gov/publication/70197348",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_kerstetter_sail": {
+   "title": "Marine and Coastal Fisheries 3(1): Sailfish Habitat Utilization and Vertical Movements in the Southern Gulf of Mexico and Florida Straits",
+   "url": "https://bioone.org/journals/marine-and-coastal-fisheries/volume-3/issue-1/19425120.2011.623990/Sailfish-Habitat-Utilization-and-Vertical-Movements-in-the-Southern-Gulf/10.1080/19425120.2011.623990.full",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "keys_brownscombe2020": {
+   "title": "Journal of Fish Biology 96(2):469-479: Seasonal occupancy and connectivity amongst nearshore flats and reef habitats by permit",
+   "url": "https://discovery.fiu.edu/display/pub248734",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ne_fs_2026": {
+   "title": "Florida Sportsman: Northeast Florida Fishing Forecast (Capt. Roger Bump)",
+   "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read through a page reader twice, Dec 29, 2026, the sentences used as quotes. Weekly reports; the page changes. Reports used: Aug 21-23, Aug 27-30 and Sept 24-28, 2026."
   }
  }
 }

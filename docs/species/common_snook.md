@@ -15,6 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Snook now live all year in coastal Alabama and came through the January 2025 freeze. Up to 147 were reported there from 2012 to 2025, the most in 2024. ([Hendrickson 2026](https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/) A)
 - AL: Alabama has snook now, all year. Of 100 dated reports, 35 were in spring, 32 in fall, 29 in winter and 4 in summer. ([Hendrickson 2026](https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/) A)
 - Jan. AL: Some snook in Alabama lived through the January 2025 freeze. ([Hendrickson 2026](https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/) A)
+- Jan-May. KEYS: Food. As the marsh drains, sunfish pour into upper Shark River creeks: 80% of the prey weight in snook stomachs then. ([Freshwater](https://par.nsf.gov/servlets/purl/10468733) A)
 - Mangrove and seagrass shorelines. In southeast Florida some live offshore, far more often on artificial reefs than natural ones. ([Relative](https://consensus.app/papers/details/w:8574ba81-2c21-47fe-869f-7dc0373536ac/) A; [Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
@@ -25,6 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Cold is the danger. In January 2010 about 479 died at one Charlotte Harbor site that stayed below 50°F most of the day. ([Blewett 2014](https://doi.org/10.18785/goms.3201.04) A)
+- KEYS: They like about 79-84°F. In the Everglades study, below 50°F can kill; three such days in January 2010 cut numbers sharply. ([Marine](https://par.nsf.gov/servlets/purl/10643734) A)
 - The app: surface water best at 75.2-86 °F, found at 60.1-93.2 °F. (Shafland 1983 B; [Blewett 2014](https://doi.org/10.18785/goms.3201.04) A; [Purtlebaugh 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751) A)
 
 ### Breaks, color and drop-offs
@@ -37,13 +39,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. SW: A captain says they move farther back into the backcountry. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) B)
 - Aug. SW: A captain fishes them at night under lights. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Aug. SE: One Stuart Inlet trip caught 35-40 on live sardines in strong tides. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
-- Sep-Oct. BIGBEND: A captain finds them at creek mouths south of Homosassa. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Sep-Oct. BIGBEND: A captain finds them at creek mouths south of Homosassa. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Jun-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Apr-Aug, Nov-Jan. TX: In the Brownsville ship channel they head for the pass from April, most by August, and go back to the deep port from November, most in January. ([Getz 2025](https://consensus.app/papers/details/w:a1b792dc-288d-4a8b-96e7-84532930ce30/) A)
+- Mar-May. KEYS: Best in the rivers at the end of the dry season: Shark River surveys found about 6 times more at the lowest water. ([Estuaries](https://par.nsf.gov/servlets/purl/10318506) A)
+- Apr-Sep. KEYS: To the coast: snook typically spend about 40 to 70 days there between April and September, then go back inland. ([Ecosphere](https://par.nsf.gov/servlets/purl/10205730) A)
 - Tip, SE: Snook stack up in Stuart estuary in summer closure. ([Capt. Mike Holliday](https://www.youtube.com/watch?v=je5d9_Lej0s) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, Mar. KEYS: Snook in the moats around Florida Bay islands. ([Bob Stearns](https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
-- **Still missing:** NE all year; ECF Nov-May; SE Sep-Jul; KEYS all year; SW Mar-Jul.
+- **Still missing:** NE all year; ECF Nov-May; SE Sep-Jul; KEYS Oct-Feb; SW Mar-Jul.
 
 ### Spawning
 
@@ -61,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - In the Everglades, falling water in the dry season packs them together where food is easy to catch. Adults also travel to inlets to spawn and often return to the same one. ([Untangling](https://consensus.app/papers/details/w:2d664cc1-1659-45a4-a521-78197fcf430f/) A)
+- Mar-May. KEYS: Low water pulls them upriver: up to 70% of tagged Everglades snook were upstream then, under 30% at high water. ([Estuaries](https://par.nsf.gov/servlets/purl/10318506) A)
 
 ## What to look for
 
@@ -68,8 +74,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - ECF: Creek mouths and culverts with water running out. Around spoil islands, the deeper water and sandy holes. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport Fishing](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
 - Passes and mangrove edges at high tide. In cool months, canals, creeks and deep warm water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
-- A captain fishes creek mouths at first light and on the outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- A captain fishes creek mouths at first light and on the outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - May-Sep. SE: Along the beach they cruise the trough a few feet from the sand. Walk and look before you cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) B)
+- KEYS: Everglades: mangrove shorelines on high water, channels and run-outs on low, a Flamingo angler says. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891) C)
+- Mar. KEYS: On the move from the backcountry to the outside shorelines. Try both, and the moats around Florida Bay islands. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891) C)
+- KEYS, SW: The Everglades City side: guided trips there caught 1.09 an hour, against 0.35 in Florida Bay (park survey, 2004). ([National Park Service](https://corpora.tika.apache.org/base/docs/govdocs1/120/120205.pdf) A)
+- MIAMI: Potholes in the turtle grass, where they wait to ambush food, says a Sport Fishing article on Biscayne Bay. ([Sport Fishing](https://www.sportfishingmag.com/?p=46684) C)
+- Dec-Feb. KEYS: Winter: Everglades creeks and bays, tight to thick mangrove shorelines, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=13235) C)
+- Aug-Sep. NE: Palm Coast canals: under docks, along sea walls and by spillways. At night, docks with the light close to the water. ([Capt. Rob Ottlein](https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html) C)
 
 ## How to catch it
 
@@ -86,29 +98,36 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - May. ECF: Live mojarra or croaker. That is what they eat most in May, a lagoon captain says. ([Capt. Eric Davis (Indian River Lagoon)](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C; [Sport Fishing](https://www.sportfishingmag.com/sebastian-inlet-inshore-fishing-variety/) C)
-- MIAMI: Miami: live shrimp on a yellow 1/4 oz jig at Haulover Inlet while the tide moves. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
+- MIAMI: Miami: live shrimp on a yellow 1/4 oz jig at Haulover Inlet while the tide moves. ([Capt. Abie Raymond](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) B; [Salt Water Sportsman](https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/) C)
 - Aug. SE: Live sardines at the inlet on strong moving tides, in or out, a forum report says. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Jun. SW: A live threadfin on a 4/0 circle hook around nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Aug. SW: At night under lights, a 3 in soft plastic on a 3/8 oz jig. Count it down to find their depth. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-- Sep-Oct. BIGBEND: Topwater at creek mouths, at first light and on the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Sep-Oct. BIGBEND: Topwater at creek mouths, at first light and on the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - SE: Inlets in summer: live bait on the bottom while the water moves, on a sliding 2-4 oz sinker and a 5/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) B; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - SE: Bridges at night: cast a 1-2 oz bucktail up-current and reel just faster than the water. White in clear water, chartreuse or red in dark. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - Sep-Oct. ECF: Under the mullet schools: a bucktail jig with a finger mullet on it, on the bottom. Set up south of the birds; the schools move south. ([Orlando 2026](https://www.youtube.com/watch?v=A-ecT76kMeM) C)
 - SE: Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
+- KEYS: Surface plugs only in 2-3 ft, up to about 5. Deeper than that they may not come up. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891) C)
+- KEYS: Creeks north of Cape Sable: cast a shrimp right up under the fallen trees, a guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=48575) C)
+- Aug-Sep. NE: Around Flagler: topwater at daybreak, deeper plugs from about 9 a.m., or a large live shrimp in daylight. ([Capt. Rob Ottlein](https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html) C)
 - If it's slow: SE: Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - If it's slow: SE: On a pier, stop casting out. Work the bait along the pilings in the first third, close to the sand. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=0VlYi1rXeR4) C)
 - If it's slow: ECF: No current, no snook. Go to a creek mouth or culvert where water is running out. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0410_02/243820) C)
+- If it's slow: KEYS: Cold front in Florida Bay? Leave the shallows for the deepest water you can find, such as a moat, and fish low and slow. ([Keys](https://keysweekly.com/42/examining-florida-bay-backcountry) C)
+- If it's slow: KEYS: Not on the mangroves? If the tide has dropped, move to the channels and run-outs. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891) C)
 - Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 
 ### Best light, tide and moon
 
 - Jun-Sep. MIAMI: Miami: at night by dock lights and bridge shadow lines, best on the outgoing tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - Aug. SE: Strong moving tides, in or out. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
-- Sep-Oct. BIGBEND: First light, and the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Sep-Oct. BIGBEND: First light, and the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - SE: Bridges: about 2 to 5 a.m., when boats are few. Spillways: only while the gates are open, a captain says. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=BnYmA-E5VIA) C)
 - Sep-Oct. ECF: The mullet run. It starts around September 1 with the first front or storm and lasts six to eight weeks. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - ECF, SE: They pack six inlets from Port Canaveral to Palm Beach once the water tops 73°F. July and August are the peak. ([Young 2014](https://consensus.app/papers/details/w:4d958b29-6267-4903-9406-e9fa2daea512/) A)
 - SW: At a Tampa Bay spawning inlet, more tagged fish showed up in June and July and around the new and full moons. ([Lowerre 2014](https://consensus.app/papers/details/w:2915a781-9098-4f86-825f-007367f114b8/) A)
+- KEYS: Low tide packs them into channels and run-outs, so they are easier to find. ([Game & Fish](https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891) C)
+- Mar-May. KEYS: Snake Bight: a strong falling tide cuts choppy lanes over potholes that hold fish, says Bass Pro. ([Bass](https://1source.basspro.com/news-tips/saltwater/6573/travel-blog-snake-bight-everglades-national-park) C)
 
 ### Bigger fish
 

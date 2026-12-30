@@ -19,6 +19,46 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 11:55 PM — Northeast Florida: weakfish in winter, five more fish in months they are caught, and local how-to ([#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217))
+
+- **What, months (Fernandina to Flagler only):** weakfish now best December to March and slow May to October. It was the other way round. Showing where they were hidden: Gulf whiting
+  December to February, pigfish November and December, ladyfish April and November, barracuda May, mangrove snapper December. Most of these show as slow.
+- **What, fish cards:** Spanish mackerel with a No. 1 planer and a small spoon at the Mayport jetties (Capt. Dave Sipler), croaker on the river's deep edges and July grouper on live bait
+  (Capt. Roger Bump), snook around Flagler and Palm Coast (Capt. Rob Ottlein, 2007). How warm the ocean was when anglers caught bluefish, mangrove snapper and croaker in winter.
+- **Why:** Samuel (Dec 29, voice) wants the same information in every area. Jacksonville was the model but had gaps of its own. 33,074 NOAA dock interviews, 2005 to 2025: weakfish on 1.7% of
+  bay trips December to March, 0.5% the rest of the year.
+- **Tested:** each month had to hold in 2005-2014 and again in 2015-2025; every captain's page read twice; the map looked at before and after for each fish.
+  [Method and limits](tools/northeast_2026_12/README.md). Not tested: on the water, or by spot, since interviews have no positions.
+
+### 11:38 PM — Florida Keys: local how-to for the bay and the flats, and waters you may not enter ([#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218))
+
+- **What, fish cards:** redfish, snook, trout, bonefish, permit, tarpon and barracuda in the Keys now say where to look, which tide and how to catch them, from local captains and tag studies. 147 new lines for 34 fish, 24 local "Why this spot" notes, 23 lines for
+  when it is slow. Biscayne Bay has its own lines.
+- **What, closed water:** Little Madeira Bay, Cuthbert Lake, the crocodile sanctuary and 12 bird and turtle areas are now closed on the map: nobody may enter. Joe Bay and Snag Bay say paddle only. No hot spots show in any of them.
+  Before, the app could send a snook or tarpon trip there.
+- **What, anchoring:** 12 reef zones say no anchoring from January 19, 2027. Seven others no longer say their rules are tightening, because NOAA leaves them out.
+- **What, ramps:** Marathon's three city ramps said no fee; visitors pay $60 round trip plus parking. New fees at Founders Park, Harry Harris, Homestead Bayfront, Matheson and Haulover. Flamingo says you need the Everglades boater certificate.
+- **Scores:** bluefish and knobbed porgy show faintly from November to March (knobbed porgy in July too), and gag in May. Nothing else changed.
+- **Why:** Samuel (Dec 29, voice): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast." The Keys had no local how-to for redfish, bonefish, snook or barracuda.
+- **Tested:** every fact read on its page twice; months on 21 years of NOAA dock interviews; the checks for scores, closed areas, fish cards and ramps; Chrome at phone and tablet size.
+- **Not tested:** any spot or closed line on the water, or a real tablet. What is still missing: [tools/keys_2026_12](tools/keys_2026_12/README.md).
+
+### 11:25 PM — Planned trips keep up with the day ([#212](https://github.com/samhawkins29/hotspot-fishing-map/pull/212))
+
+- **What:** open the app and every trip you planned for the coming week is looked at again: the forecast and Go / Think twice / Stay in call, fishing rules, the newest water and your spots and fish. If something changed, one line on the map says so
+  ("Your trip Sat, Jan 2: Think twice now, was Go"). My day lists what changed since you last looked, until you tap Got it.
+- **Spots and fish the app picked** move to better water by themselves in the last week, with the old one a tap away. Ones you picked never move, and nothing moves on the day itself.
+- **Waves for your day:** height, seconds between waves and wind are now in view, or it says the forecast isn't out yet and when to look again.
+- **Why:** Samuel (Dec 29, voice): "as the day creeps closer, it should change dynamically to be better and better and more targeted to that day."
+- **Good to know:** water temperature is a satellite reading, not a forecast, and the page says how old it is. The app looks only while it is open; it can't alert a closed phone.
+- **Tested:** `dev/tripwatch-check.mjs` and `dev/tripwatch-app-check.mjs` with made-up forecasts, and today's real forecast and satellite data, at phone and tablet size. A separate reviewer found 10 faults (a dismissed line could hide another trip's Stay in, a spot could move after leaving before dawn), all fixed. Not tested: a real tablet, or a real trip followed day by day.
+
+### 10:50 PM — Test only: the "pick a fish" check taps the button you can see ([#216](https://github.com/samhawkins29/hotspot-fishing-map/pull/216))
+
+- **What:** `dev/pick-check.mjs` opened Fish to target now and tapped the first triggerfish button, which since [#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203) sits inside the closed Focus on line. It now taps the one in view. Nothing changes in the app.
+- **Why:** the check timed out on main. It was not run on #203.
+- **Tested:** the whole check passes.
+
 ### 10:45 PM — What each fish family shares, a new guide ([#209](https://github.com/samhawkins29/hotspot-fishing-map/pull/209))
 
 - **What:** a short guide in Plan > Guides. It sorts fish into those with an address, where you go back to the spot, and those that follow the water, where you look for today's bait. Pick a family (snappers, jacks, mackerels and tunas, drums, bottom fish, billfish and mahi, snook and tarpon)
