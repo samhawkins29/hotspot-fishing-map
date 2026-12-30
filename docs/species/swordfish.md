@@ -48,7 +48,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Apr-Jul. Off Florida's Atlantic side from the Keys to Cape Canaveral. Some spawn in most months; April to July is the peak. ([Taylor 1992](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf) A; [Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+- The app: Apr-Jul. Off Florida's Atlantic side from the Keys to Cape Canaveral. Some spawn in most months; April to July is the peak. Gulf: newly hatched fish in June and July. ([Taylor 1992](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf) A; [Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
 
 ## What it's looking for
 
@@ -60,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - Goes deep by day and up at night, as squid do. Tagged fish off southeast Florida ended up anywhere from 2 to over 1,000 miles away. ([Heemsoth 2009](https://nsuworks.nova.edu/occ_stuetd/132) A; [Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
+- PAN: Some stay or come back, some cross the ocean. Of 10 tagged off the Panhandle and caught again, 3 were within about 30 nautical miles, up to 5 years later. Three were far out in the North Atlantic. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## What to look for
 
@@ -75,6 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE, ECF, SE, KEYS: Temperature breaks help off the Keys: about 1.4 times the catch on the strongest ones. No difference from Canaveral north. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - SE: By day off Miami: 1,600-2,000 ft, on bumps and holes just east of the steep drop. Start south and drift north. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) A)
 - Jun-Aug. LA: Ledge drops in 1,100-1,600 ft, with the bait about 200 ft off the bottom. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
+- PAN: Bottom of 1,000 to 2,500 ft. About 6 in 10 of the 188 swordfish tagged off the Panhandle with a good position were there. The typical one was over 1,700 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 
 ## How to catch it
 

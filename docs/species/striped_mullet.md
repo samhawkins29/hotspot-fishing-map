@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN: For bigger mullet, bay shores from Destin to Pensacola beat St. Andrew Bay: 44% of survey hauls (2021-2023) against 26% (2008-2018). ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Coastal water, estuaries and rivers. It feeds inshore, then leaves in fall to spawn in the ocean. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/) B; [Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
 - **Still missing:** a source for the structure value the score uses.
 
@@ -30,11 +31,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Jan-Mar. ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Sep-Dec. ECF: Mullet leave the Indian River Lagoon for the ocean from September to December to spawn. ([Myers 2020](https://consensus.app/papers/details/w:f043705e-f779-4e66-bb97-db1c2bb5f853/) A)
-- **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN all year.
+- Oct-Dec. PAN: The main spawning months. They school up and leave the bays for the open Gulf. ([UF 2019](https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet) B)
+- Oct-Dec. PAN: Around Apalachicola, October to December is a little better: mullet over 10 in (not counting the tail) were in 68% of survey hauls, against 57% the rest of the year. They never leave completely. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Oct-Mar. LA: Northern Gulf mullet spawn from October to February or March. Grown fish leave the bays for the Gulf in fall and winter. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/assets/Resources/Publications/Marine_Fishery_Management_Plans/1998_striped_mullet_biological_and_fisheries_profile.pdf) B)
+- Nov. TX: The fall run shows in November: mullet were in 87% of Sabine Lake nets, up from about 32% in spring, and in 84 to 92% in Matagorda and Aransas bays. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- May-Nov. MS: Mississippi anglers have caught them best from May to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF Apr-Aug; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN Jan-Sep.
 
 ### Spawning
 
-- The app: Oct-Mar. At sea. Off Georgia October through March, most in November. ([Pafford 1983](https://digitalcommons.georgiasouthern.edu/etd_legacy/1020) B)
+- The app: Oct-Mar. At sea. Off Georgia October through March, most in November. Florida: mid-October to late January, most in November and December. ([Pafford 1983](https://digitalcommons.georgiasouthern.edu/etd_legacy/1020) B; [FWC](https://myfwc.com/media/13333/stripedmullet-assessment-2014-final.pdf) A)
 
 ## What it's looking for
 
@@ -52,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Young ones run far up tidal creeks. Grown fish leave in big schools to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
+- PAN: Swirls and gliding schools over grass beds, in bayous, marsh creeks and the Intracoastal around Pensacola. ([UF 2019](https://blogs.ifas.ufl.edu/escambiaco/2019/06/28/the-magnificent-mullet) B)
 
 ## How to catch it
 
@@ -65,7 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- On a rod: several tiny baited hooks (No. 2) under a very small cork, with pellet feed as chum. Keep the drag loose. ([Florida Sportsman](https://www.floridasportsman.com/editorial/mullet-fishing/401913) C)
 
 ### Best light, tide and moon
 
@@ -208,6 +215,7 @@ NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; s
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN Feb 0.4, Mar 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-25 [#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171): Spawning months and place now follow a cited paper (words only; no score reads them). Why: tools/consensus_2026_12/README.md.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

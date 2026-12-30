@@ -42,13 +42,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. NE: A captain rates these good trigger months. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Apr-May, Aug-Sep. NE, ECF: Reefs of about 60-160 ft. Survey traps caught them on about 1 set in 5 there, half as often deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. SE: Deeper reef is better: survey divers saw one of 11 in or more on 16-20% of dives past 60 ft and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Sep-Apr. PAN: Still here: charters past 10 miles caught them on 72% of trips September to April, against 51% in summer. Fish let go count too. Few boats were asked in midwinter. (2015-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Jul. AL: Nesting: in June and July on northern Gulf artificial reefs, divers saw males guard nests with up to five females and chase other fish away. ([Simmons 2012](https://consensus.app/papers/details/w:29fe1efe-ed74-45b1-a5f2-9b620a25599d/) A)
+- Jun-Aug. TX: Off south Texas they spawn June to August, peaking in July. ([Lee 2019](https://sedarweb.org/documents/sedar-82-rd29-a-snapshot-of-the-age-growth-and-reproductive-status-of-gray-triggerfish-balistes-capriscus-gmelin-1789-on-three-artificial-reefs-in-the-northwest-gulf-of-mexico) B)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - Tip, Jun-Oct. NE: Big mangroves June-July; muttons, grouper, triggers Aug-Oct. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
-- **Still missing:** NE Nov-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS Sep-Apr; SW Apr, Sep-Nov; BIGBEND Sep-Apr; PAN Sep-Apr.
+- **Still missing:** NE Nov-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS Sep-Apr; SW Apr, Sep-Nov; BIGBEND Sep-Apr.
 
 ### Spawning
 
-- The app: May-Aug. Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017). ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [MacKichan 2007](https://consensus.app/papers/details/w:15cc1b35-38b5-442a-9736-48be0bbc421c/) A)
+- The app: May-Aug. Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017). Off Alabama: June and July, in 48 to 102 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [MacKichan 2007](https://consensus.app/papers/details/w:15cc1b35-38b5-442a-9736-48be0bbc421c/) A)
 
 ## What it's looking for
 
@@ -56,11 +59,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Barnacles, clams, snails and crabs. More barnacles in spring and summer, more snails and fish in fall. Off north-central Florida, mostly crabs and shrimp. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Herbig 2016 A; Our 2016 A)
 - Hard bottom with growth on it: barnacles, clams, snails and crabs to crush. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A)
+- AL, MS, LA, TX: On Texas reefs they ate what grows there: small crabs, clams and barnacles, plus drifting snails. Red snapper beside them fed off the reef. ([Dance 2018](https://consensus.app/papers/details/w:85bfca8b-7482-43f3-aec5-fb1e43f1d0c0/) A)
 
 ### Stays put or follows
 
 - Mixed. In one small tagging study about half kept switching reefs; in another most stayed a year. In survey traps, last year's good trigger reef was a weak clue. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Herbig 2016 A; Our 2016 A)
 - A hurricane swell moves them out: off North Carolina tagged triggers left a 120 ft reef, mostly toward deeper water. ([Bacheler 2019](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6365635/) A)
+- PAN: They stay put more than red snapper do. Over half the tagged triggerfish caught again south of Pensacola were still on the same reef, against about 1 in 5 red snapper. (2005-2007). ([Addis 2013](https://sedarweb.org/documents/sedar-74-rd35-the-potential-for-unreported-artificial-reefs-to-serve-as-refuges-from-fishing-mortality-for-reef-fishes/) A)
 
 ## What to look for
 
@@ -71,6 +76,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Anchor just up-current: triggers came to bait mostly from down-current and within about 330 ft of it. ([Bacheler 2018](https://consensus.app/papers/details/w:9efd9069-3489-4dd6-ab9c-2cfddc91e74a/) A)
 - PAN: Small pyramids and reef balls. A captain does better there than on big barges and tugs. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - Mar, Nov. AL: In March 90-120 ft on bits of squid. In November good numbers in 120-140 ft. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-march-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-november-6-12-2026/) C)
+- PAN: On natural bottom, look for ledges over 1.5 ft high and broken patchy rock. That is where survey cameras saw triggerfish most, off Panama City and in the Big Bend. ([NMFS 2004](https://sedarweb.org/documents/sedar-62-wp-06-gray-triggerfish-balistes-capriscus-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
+- PAN: 70 to 95 ft was best off Panama City: survey cameras saw triggerfish on 7 of 10 reef sites there, and on about 6 of 10 from 95 to 130 ft. ([NMFS 2004](https://sedarweb.org/documents/sedar-62-wp-06-gray-triggerfish-balistes-capriscus-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)
+- PAN: Artificial reefs first. Robot cameras from Perdido Key to Cape San Blas counted about seven times more triggerfish there than on natural bottom. (47 reefs, 2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- TX: Off Texas they were mostly at rigs and reefs inside about 180 ft. Sunken ships held more of them than other structure. ([Ajemian 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4425496/) A)
+- AL, MS, LA, TX: At one Louisiana rig in 720 ft, triggers were common 65-200 ft down, far above the bottom. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it
 
@@ -92,6 +102,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Frozen cigar minnows on the near reefs, from a forum report. Shrimp also works. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C; [Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
 - SE: Cast up-drift and ease the engine into reverse to slow the drift. Small chunks for triggers. ([Rich (FishAholic Fishing)](https://www.youtube.com/watch?v=zd8G-IqA890) B)
 - PAN: Hold the bait off the bottom, where the pecking starts. One captain likes 15-20 ft up for big ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
+- AL, MS, LA, TX: Want triggers, not snapper? Use smaller circle hooks. On reefs off Alabama and Destin, 4/0 and 9/0 took triggers well, while 15/0 catches were 84% red snapper. ([Garner 2014](https://sedarweb.org/documents/sedar-74-rd45-experimental-assessment-of-circle-hook-performance-and-selectivity-in-the-northern-gulf-of-mexico-recreational-reef-fish-fishery) A)
 - If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: PAN: Only small ones? Move to the next pyramid or reef ball. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - If it's slow: PAN: No bites felt in the first six seconds? Your hook is probably bare. Check it. ([Great Days Outdoors](https://greatdaysoutdoors.com/triggerfish/) C)
@@ -100,6 +111,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - Daytime. Tagged fish off North Carolina were active by day and mostly rested at night. ([Bacheler 2019](https://research-repository.st-andrews.ac.uk/handle/10023/19677) A)
+- PAN: Wait for the sun. Tagged triggerfish about 20 miles off Pensacola barely moved from about midnight to 8 a.m. ([Patterson 2022](https://sedarweb.org/documents/sedar-100-rd-02-cooperative-research-program-final-report-estimating-gulf-of-mexico-gray-triggerfish-release-mortality-and-its-mitigation-with-three-dimensional-acoustic-telemetry/) A)
+- AL, MS, LA, TX: They roam by day: tagged Alabama triggers covered more ground in daylight than at night, and more in fall than in winter and spring. ([Herbig 2016](https://sedarweb.org/documents/sedar-62-rd-08-movement-patterns-of-gray-triggerfish-balistes-capriscus-around-artificial-reefs-in-the-northern-gulf-of-mexico) A)
 
 ### Bigger fish
 
@@ -110,6 +123,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Letting it go
 
 - Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+- Jun-Aug. PAN: Get them back fast in summer. Off Pensacola about 1 in 3 released triggerfish died within two days in summer, against 1 in 17 in winter, nearly all eaten by sharks or dolphins. ([Patterson 2022](https://sedarweb.org/documents/sedar-100-rd-02-cooperative-research-program-final-report-estimating-gulf-of-mexico-gray-triggerfish-release-mortality-and-its-mitigation-with-three-dimensional-acoustic-telemetry/) A)
 
 ## Checks
 
@@ -256,6 +270,7 @@ NE: peak Sep, Oct; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: p
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): NE season: Jan 0.8 -> 0.5, Feb 0.8 -> 0.5, Mar 0.8 -> 0.55, Apr 0.8 -> 0.55, May 0.8 -> 0.55, Jun 0.8 -> 0.55, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Nov 0.8 -> 0.65, Dec 0.8 -> 0.55. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 70-150 ft, limits 40-400 ft; BIGBEND best depth now 70-150 ft, limits 40-400 ft; SW best depth now 70-150 ft, limits 40-400 ft. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

@@ -32,7 +32,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul, Sep-Oct. BIGBEND: Best in Jul and Sep-Oct: anglers caught them on 10% of boat trips inside 10 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul, Oct-Nov. NE: Best in Jul and Oct-Nov: anglers caught them on 7% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 23% of trips in bays and rivers, against 13% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jan-Jun, Aug-Sep; ECF Jan-Apr, Oct; SE Jan-Oct; KEYS Jan-Oct; SW Jan-Oct; BIGBEND Jan-Jun, Aug; PAN Jan-Aug.
+- May-Sep. PAN: Pinfish over 4 in are on nearly every grass bed from Pensacola to Panama City from May to September (82% of survey trawls). By November it is 16%. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- **Still missing:** NE Jan-Jun, Aug-Sep; ECF Jan-Apr, Oct; SE Jan-Oct; KEYS Jan-Oct; SW Jan-Oct; BIGBEND Jan-Jun, Aug; PAN Jan-Apr.
 
 ### Spawning
 
@@ -54,6 +55,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Grass, mangroves and jetties for small ones. Deeper channels and offshore reefs for grown fish. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
+- AL, MS, LA, TX: For bait in the Lower Laguna Madre, try thick shoal grass. It held more pinfish than turtle or manatee grass, and denser grass held more of any kind. ([Garza 2025](https://consensus.app/papers/details/w:bbc821c0-1762-4287-8e9b-863152298a48/) B)
+- Jun-Jul, Oct-Nov. AL, MS, LA, TX: Need pinfish offshore in fall? Look in 120-240 ft: on nearly 80% of trawls there, against 23% inside 60 ft. Summer was best there too. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -208,6 +211,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; SE: pe
 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Apr 0.7, May 0.7; PAN Nov 0.9, Dec 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

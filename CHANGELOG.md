@@ -11,7 +11,19 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Panhandle: what winter water temperature each fish is caught in ([#215](https://github.com/samhawkins29/hotspot-fishing-map/pull/215))
+### Grouper guide, and rules for six groupers the app left out
+
+- **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
+  apart, how to let one go alive, and today's rules for 17 kinds. Every grouper card links to it. The daily rules job now also reads Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper from FWC's page.
+- **Why:** Samuel (Dec 29, voice): "I need you to do a huge deep drive on grouper [...] and I want specifics on each type of grouper." Then: look "across the globe" for "things that they share in common", to "build a better base for our fishermen". Before this, the app said nothing about
+  Nassau grouper, which may not be kept, or Warsaw and speckled hind, which may not be kept in federal water on the Atlantic side.
+- **On the boat:** no score, season or hot spot changed. The six added kinds have rules and advice only, no spots.
+- **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
+- **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
+
+## 2026-12-29
+
+### 10:05 PM — Panhandle: what winter water temperature each fish is caught in ([#215](https://github.com/samhawkins29/hotspot-fishing-map/pull/215))
 
 - **What:** 11 Panhandle fish cards now say what water temperature to look for from November to April. Kings: 9% of Gulf trips had one at 70°F and up, 2% at 66-70, and none on 635 trips below 66. In the bays, sheepshead like it colder
   and redfish like it warmer. Vermilion snapper and triggerfish bite just as well over cold surface water. No score changes.
@@ -20,7 +32,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Good to know:** it is the Gulf off the county, not the water under the boat, and bay lines use the Gulf's temperature too. Cobia, pompano, ladyfish and bluefish were left out: too few fish, or the years disagree.
   [Method and limits](tools/panhandle_temp_2026_12/README.md).
 
-### Southwest and Big Bend: winter tripletail, the Middle Grounds, and gaps filled from St. Marks to Naples ([#210](https://github.com/samhawkins29/hotspot-fishing-map/pull/210))
+### 10:15 PM — Southwest and Big Bend: winter tripletail, the Middle Grounds, and gaps filled from St. Marks to Naples ([#210](https://github.com/samhawkins29/hotspot-fishing-map/pull/210))
 
 - **What, on the map:** winter tripletail now show in the Gulf off Boca Grande to Naples, in the lowest colors. Today the map shows none on that coast. It is the only score that changes.
 - **What, on the fish cards:** where to look and how to fish it, from 21 more captains, tackle shops and studies. In winter, what water temperature each fish wants, worked out from 173,941 real trips next to NOAA satellite temperature.
@@ -33,17 +45,100 @@ Move each one into its date below, with the merge time, when it merges.
 - **Good to know:** interviews don't say where a boat fished, so the temperature is the county's water that day, not the boat's. It can't say which spot is best. 30 of the 66 new tips pass the trust grade, so only those show.
 - **Still no good source:** black grouper, spadefish, mullet, catching bait at St. Marks, Carrabelle and Cedar Key. Yellowtail stays off the map at the Middle Grounds because there are too few catches to test it.
   [Full list](docs/expert-tips-research/2026-12-29-southwest-big-bend-gaps.md).
-### Grouper guide, and rules for six groupers the app left out
+### 10:05 PM — Grass, oysters and marsh in every bay from Alabama to Texas ([#211](https://github.com/samhawkins29/hotspot-fishing-map/pull/211))
 
-- **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
-  apart, how to let one go alive, and today's rules for 17 kinds. Every grouper card links to it. The daily rules job now also reads Warsaw, speckled hind, misty, yellowmouth, coney and Nassau grouper from FWC's page.
-- **Why:** Samuel (Dec 29, voice): "I need you to do a huge deep drive on grouper [...] and I want specifics on each type of grouper." Then: look "across the globe" for "things that they share in common", to "build a better base for our fishermen". Before this, the app said nothing about
-  Nassau grouper, which may not be kept, or Warsaw and speckled hind, which may not be kept in federal water on the Atlantic side.
-- **On the boat:** no score, season or hot spot changed. The six added kinds have rules and advice only, no spots.
-- **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
-- **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
+- **What:** a new layer, **Grass, oysters and marsh** (Layers > More about the bottom), colors grass beds, oyster reefs, marsh edges and drop-offs in squares of about 200 yards, Florida included. Off until you want it.
+  Tap a bay in Alabama, Mississippi, Louisiana or Texas and the card says what is near and how far, and how old the maps are.
+- **No scores there.** Bay fish west of 87.65 W stay blank until they are tested on real catches.
+- **What moves:** from 87.65 W to Perdido Bay, Alabama's water was already scored with the Panhandle and now uses Alabama's own grass and marsh maps. Average scores there rise by up to 8 points, the top score by 2 at most, and more squares reach 60 (seatrout in October: 131 to 237). Not tested on catches. No square in Florida changes.
+- **Why:** Samuel (Dec 29, voice) asked for "the same stuff we have for Jacksonville" along the whole Gulf coast.
+- **Tested:** Florida's squares compared one by one; grass against a second survey in Alabama and Texas; `dev/baybottom-check.mjs` on four screens, large text, and with no signal. Not tested: a real tablet, a boat, or a look at any of these reefs. Mississippi's newer oyster map could not be reached. [docs/GULF-BAYS.md](docs/GULF-BAYS.md)
 
-### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
+### 9:55 PM — Crew limits and no-anchor banks off Alabama to Texas ([#208](https://github.com/samhawkins29/hotspot-fishing-map/pull/208))
+
+- **What:** in Plan my trip, Your box and Fill the box now add up limits in Alabama, Mississippi and Texas water too: that state's, NOAA's and those of the state you land in, whichever is smallest. A limit we can't read or that state doesn't list is left out, with the reason.
+  The Flower Garden Banks and the Gulf's coral banks are outlined in amber with "No anchoring inside", and a tap there says so.
+- **Also in Florida:** a fish that is closed at another stop of the same trip is no longer counted. Before, a black grouper kept in state water in January was counted on a trip that also stopped in federal water, where it is closed. The stop card now says why.
+- **Before:** the box said it couldn't add up those states. Only the listed reefs inside a bank said no anchoring; open water beside them said nothing.
+- **Why:** Samuel (Dec 29, voice): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast."
+- **Closed areas:** we found none off these states where rod and reel is closed. Louisiana's own pages were not read.
+- **Tested:** `dev/state-rules-check.mjs` (113 checks), `dev/box-check.mjs`, `dev/gulf-places-check.mjs`, `dev/layers-check.mjs`; Chrome at phone and tablet size. A separate reader worked out about 140 trips first: one stop was always right, but trips with stops under different rules could count too many. Those are fixed and are now in the check.
+- **Not tested:** on a real tablet at sea.
+
+### 9:50 PM — The map now reaches from Florida to the Mexican border ([#207](https://github.com/samhawkins29/hotspot-fishing-map/pull/207))
+
+- **What:** the sharp chart, depths, depth lines, charted dangers on the tap card, shaded relief, water temperature and color, breaks, currents, bottom temperature, marine forecast areas, buoys and tides now go on past Alabama through Mississippi, Louisiana and Texas.
+  Storm warnings are drawn there too. Just look there. It is saved for no signal once you have looked, or with a downloaded area.
+- **Fixed on the way:** the water colors had holes shaped like land in open water off Alabama (87.5 to 88.5 W), near the rigs people run to from Destin. Gone.
+- **Also fixed off Alabama:** 264 charted wrecks, obstructions and rocks between 88.1 and 88.5 W were missing from the tap card, and depths there could read too deep. Tide times on the weather card are now in the station's own time (Central in the Panhandle), not the tablet's.
+- **Not there yet:** fish scores, seasons, ports and ramps, and our own roads and towns. Those stay blank until they are checked.
+- **Why:** Samuel (Dec 29, voice): get "all the most up-to-date" Gulf charts and add Alabama, Mississippi and Louisiana, then Texas. NOAA's charts in the app were already current (rebuilt Dec 27); they just stopped at Florida's edge.
+- **Tested:** 1,678 NOAA chart depths left out of the build (typically half a foot off in under 100 ft), every buoy, danger and depth number against NOAA's data, `dev/west-check.mjs` at phone and tablet size and with the server off. Opening in Florida takes the same time and reads one more small file.
+  A second Claude that didn't build it found five faults (a warning that could drop out, river depths too deep, the missing dangers, tide times, old dates); all are fixed and now have a check. Not tested: a real phone or tablet, real western tide and buoy files, and the new hourly and weekly jobs on GitHub, which first run after the merge. Details: [WEST](docs/WEST.md).
+
+### 9:03 PM — Fish research for Alabama, Mississippi, Louisiana and Texas ([#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213))
+
+- **What:** 366 new fish card lines for 64 fish from universities, marine labs and surveys: how far down fish hang at the rigs, how close to them, which hook size gets bigger snapper, when tripletail and cobia are where, what the summer dead zone does, and the best months at each state's docks.
+- **On the boat:** nothing new shows yet. The lines stay hidden until a later pull request turns on fish regions for those states. Yellowfin tuna's card now says no water temperature was found for it, where it said nothing. No score, month or depth changed.
+- **Also:** food and temperature notes from those states no longer show on Florida's cards.
+- **Why:** Samuel (Dec 29, voice): "We need to get all the data from the schools in those [...] four states."
+- **Checked:** second readers went back to the source of every fact: of 385 facts, 90 stood, 254 were corrected and 41 thrown out. Months and depths for each state are worked out and tested on later years, and wait for the step that turns scores on there ([method, results, limits](tools/gulf_universities_2026_12/README.md)).
+- **Not tested:** any spot on the water. NOAA has no Texas interviews, so Texas has no months for offshore fish.
+
+### 7:04 PM — How-to tips shared between ports ([#200](https://github.com/samhawkins29/hotspot-fishing-map/pull/200))
+
+- **What:** when nobody in your area has said how to catch a fish this month, its card now shows how a captain does it in another area: "How they do it in Big Bend: ...". The captain and home port are under **See more**. Plan my trip fills its captain tips the same way, after the local ones.
+  166 card lines for 31 fish and 150 captain tips can now travel. No score, season, rule or spot changes.
+- **When it shows:** only where the fish is caught at the docks that month in both areas, and the depth, the bait and, for a tip tied to certain months, the water temperature match on file. If we can't show the match, the tip stays home. Tips about one place, a local hazard or a hook rule never travel.
+- **Why:** Samuel (Dec 29, voice): "if the environments or the conditions are the same and the bait fish and whatever is the same, then we should be able to share that information on how to catch those fish". Alabama to Texas can use it once their data is in.
+- **Tested:** `dev/shared-howto-check.mjs` (every fish, area and month), every card line read by hand, phone, tablet and large text. Not tested: whether a tip from one coast catches as well on the other, or a real tablet. [SHARED-HOWTO](docs/SHARED-HOWTO.md)
+
+### 6:54 PM — Destin fish: 178 facts from papers and surveys, and better Panhandle months ([#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190))
+
+- **What, fish cards:** 178 new lines for 71 fish about the water Destin boats fish: which reefs, how deep, which months, how to catch them, where they go. Six come from what Destin's own docks caught, 2005-2025. 75 new sources.
+- **What, months (Panhandle only):** sailfish best July to October, not spring. Jacks best September and October. Gulf flounder is now the main flounder and southern the rare one. Pompano peak in April. Spanish mackerel dip in midsummer. Seatrout a little slower January to April. Sheepshead best February and March. White grunt is "Uncommon here".
+- **What, depth (Panhandle only):** yellowedge grouper best from 400 ft, lane snapper best from 40 ft.
+- **Why:** Samuel (Dec 29, voice): "We need to look through scholarly articles and all of the important things."
+- **Checked:** every fact was read again at its source by someone who had not found it: 60 of 270 were thrown out and most of the rest corrected. Months tested on 2015-2025 interviews, or two separate sources agree. No score moves outside the Panhandle.
+  [What was found, tested and left out](tools/destin_science_2026_12/README.md). Not tested: a real phone or tablet, or a day on the water.
+
+### 6:38 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
+
+- **What, Plan my trip:** step 1 shows where, when, what kind of trip and your fish. Everything else is one line that says what is inside: Add other fish, Focus on, Your box, Fish we left out, My boat. My day keeps the go / no-go call, who issued the forecast and when, and your stops in view; Miles and Save this trip are now one line each, and "See the stops on the map" sits right under the stops. Get ready folds the pack list. A fish you picked has an ✕ to take it off.
+- **What, elsewhere:** Focus on is one line above the list in Fish to target now, so the ranking shows sooner. Guides has two to start with, then By fish, By area and Ways to fish. Fishing rules moved up in Tools, next to Fish on!. Fishing piers no longer shows two arrows on top of each other.
+- **Not changed:** nothing was taken out. Warnings, closures, a Stay in or Think twice call, and a day too long for your boat's range stay in view.
+- **Why:** Samuel (Dec 29, voice): check the menus after everything added that day, make them user friendly, make sure things open, close and can be hidden, "not overload people".
+- **Tested:** the new `dev/folds-check.mjs` opened and shut every menu, sheet and fold at phone, upright tablet and laptop size. On a phone, step 1 went from 3.4 screens to 1.8, My day from 4.1 to 3.3, Get ready from 2.6 to 1.6, Guides from 2.5 to 1. Not tested: a real phone or tablet, a moving boat.
+
+### 6:22 PM — Panhandle: white trout, lionfish and mullet advice, and pigfish in the right months ([#201](https://github.com/samhawkins29/hotspot-fishing-map/pull/201))
+
+- **What, months (Panhandle only):** pigfish, a bait fish the map has no color for, are best October to December on the card, not May and June. Lane snapper in December and blue runner in November now show faintly instead of not at all.
+- **What, fish cards:** 12 new lines. White trout at the Pensacola Bay and Garcon Point bridges in fall and winter, how divers find and spear lionfish and what to do about a sting, when mullet leave the bays and how to hook one,
+  and how often charters caught vermilion snapper and triggerfish outside summer. One new captain tip in Plan my trip, for white trout.
+- **Why:** Samuel (Dec 29, voice) asked for Destin to have everything Jacksonville has. These fish had no local advice, or were hidden in months people catch them.
+- **Tested:** months on 43,928 dock interviews, 2005-2025. For pigfish the old months did worse than luck; months picked from the first ten years alone did clearly better on the last eleven. Mangrove snapper in January and ladyfish in April were checked and stay hidden: too few are caught.
+  Every line's page was opened and the sentence found. [What was left out](tools/panhandle_gaps_2026_12/README.md). Not tested: a real tablet, or a day on the water.
+
+### 6:30 PM — Live rain radar, lightning and storm warnings, and highlight a depth range ([#121](https://github.com/samhawkins29/hotspot-fishing-map/pull/121))
+
+- **What, radar:** **Layers > Weather now > Rain radar and lightning**, off until you turn it on. NOAA's radar about every 5 minutes, a bolt where lightning hit in the last 30, and a button to play the last 30 minutes. Tap the map for the
+  rain at a spot and the nearest strike. The picture's age is always at the top left of the map. It turns red after 15 minutes and comes off after an hour.
+- **What, warnings:** **Storm warnings**, on by default. National Weather Service storm warnings in red, gale or stronger in orange, also ones that start later, with the time. The line under the switch names every one that is out. A tap lists what covers that spot, small craft advisories and watches too. With GPS on, a red line shows when you are
+  inside a storm or gale warning, or when there is no signal to check. Past 60 nm wind warnings may not reach it, and it says so.
+- **What, depths:** **Layers > More about the bottom > Highlight a depth range** lights up only the water between two depths. It starts with the best depth for the fish on your map; + and - or typing set your own. Works offline.
+- **Why:** the biggest safety gap, and two of the three things Samuel picked (Dec 24), in the check of about 20 paid apps.
+- **Good to know:** radar and warnings need signal, and radar uses up to 4 MB every 5 minutes. Far offshore, radar looks over low showers. Bolts are ground strikes only.
+- **Tested:** every cell the same as a second reader's on six NOAA files, radar range off Destin out to the farthest rig, a real storm line off Destin (Dec 23), no signal, old pictures, a day with no lightning (it read as a failure at first, now fixed), a wrong clock on the tablet,
+  a second reader who found ten faults, all fixed (the worst: "No storm warnings" during a gale or hurricane warning),
+  phone, upright and sideways tablet, large text. `dev/radar-check.mjs`, `dev/warnings-check.mjs`, `dev/depthband-check.mjs`. Not tested: a real phone or tablet, or on the water.
+
+### 6:22 PM — Man overboard: nothing covers the instructions ([#205](https://github.com/samhawkins29/hotspot-fishing-map/pull/205))
+
+- **What:** small messages, like the East Pass caution after you pick Destin or "Link copied", stay hidden while the Man overboard or anchor alarm banner is up.
+- **Why:** they were drawn on top of the banner for 4 seconds or more, right when you need to read what to do. Found by a second reader on Dec 29.
+- **Tested:** `dev/safety-check.mjs` on five screen sizes. It failed on all five before the fix. Not tested: a real tablet.
+
+### 3:57 PM — Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
 
 - **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from
   federal water for that fish, and counts the state you land in, from Leaving from. Off Alabama with red snapper it warns that you can't bring one through Alabama's water while its season is closed. In Florida nothing from the other states shows.
@@ -54,8 +149,6 @@ Move each one into its date below, with the merge time, when it merges.
 - **Also:** NOAA's black grouper, scamp and yellowfin grouper closure (January 1 to June 30 from 2027) is now read from its table.
 - **Tested:** `dev/state-rules-check.mjs` (66 checks); a separate reader worked out Alabama's, Mississippi's and Texas's limits from their pages and found every size and bag right, and 5 faults in which state's rules applied, all fixed; Chrome at phone, large text and tablet both ways.
 - **Not tested:** on a real tablet at sea; the changed job on GitHub; Louisiana's numbers by a second reader.
-
-## 2026-12-29
 
 ### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 

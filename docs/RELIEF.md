@@ -1,5 +1,7 @@
 # Shaded relief
 
+West of 88.5 W (Mississippi to Texas) the same tools fill a second set of files: [WEST.md](WEST.md).
+
 **Layers > Shaded relief**: light and shadow that show ledges, humps, holes and patch reefs. Its own switch, off to start with.
 Fishing aid only. Not for navigation. Display only: hot spot scoring doesn't use it.
 

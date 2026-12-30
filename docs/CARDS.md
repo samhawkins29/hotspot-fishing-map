@@ -75,6 +75,9 @@ Every card and sheet uses the same fold, `moreHTML()` in `js/more.js` (styles: `
 - **Sizes:** box widths in `em`, so they grow with the text. Lines stop at 70 characters. No text under .85rem. Look at
   1280x800, 800x1280, 393x852, 853x533 (tablet with text at 150%) and 262x568 (phone with text at 150%).
 
+- **A row that opens** says what is inside in one small line under its title, so nobody has to open it to find out: `<summary><span>Title <small>line</small></span></summary>`.
+- **Everything that opens also shuts**: X, Escape or Back, and a second tap on the row. Check: `node dev/folds-check.mjs`.
+
 ## Tap card contents
 
 Built by `showInfo` in js/app.js; the fish part by `js/fishcard.js`, the same for offshore and inshore fish.

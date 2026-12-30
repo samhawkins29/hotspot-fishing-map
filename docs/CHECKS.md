@@ -22,6 +22,7 @@ Run when: any change to scoring, `data/hotspot-rules.json`, inshore rules, depth
 | `dev/one-score-check.mjs` | Map, Top spots, Plan and card give a spot the same score. |
 | `dev/species-audit.mjs` | Prints each fish's heat-map water and Top spots by region (`--month 12 --mode ideal`). **It never fails: read the table.** A fish that lost its water shows up only there. |
 | `dev/contours-check.mjs` | Depth lines don't claim more water than NOAA's chart near the inlets (if `data/contours.json` changed; `--inlets` lists each inlet). |
+| `dev/contours-check.mjs --west` | The same from Mississippi to Texas (if `data/west/contours.json` changed). |
 | `dev/fresh-water-check.mjs` | Sea fish get no score where the water is too fresh, and keep it where NOAA has them (about 100 s; `--table` lists the water each fish loses). |
 | `dev/fish-water-check.mjs` | The "wrong water for this fish" line: facts, sources, places people know, and never on a spot the map calls very good; fish boats catch closer in stay fair past state waters (about 60 s; `--clash` lists fish that score high where boats don't catch them, `--held` the ones held at fair past state waters). |
 | `dev/fish-waters-check.mjs` | No fish is a hot spot past state waters where boats and trawl nets don't catch it, unless the reason it stays is written down; nothing else changes (about 60 s; `--table` lists the squares each fish loses). Ocean water inside the state line is not covered. |
@@ -57,6 +58,7 @@ Run when: anything in the fish guide, food web, tips, tackle or rigs.
 | Check | What it proves |
 |---|---|
 | `dev/fish-guide-check.mjs` | Fish guide lines and source grades: every line has a usable source. |
+| `dev/shared-howto-check.mjs` | How-to shared between areas: the fish is there that month, own-area lines come first, the port is named, no rules travel. |
 | `dev/food-web-check.mjs` | Food web: sources, months, depths. |
 | `tools/check_fish_files.py` | Every fish file has the same sections and says what the data says. |
 | `tools/grade_tips.py` | Grades every tip again. Run it before the two tip checks. |
@@ -104,7 +106,7 @@ Run when: weather, Go To, man overboard, tides, spots, catch log, trolling route
 | Check | What it proves |
 |---|---|
 | `dev/onwater-check.mjs` | Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm. |
-| `dev/safety-check.mjs` | Leaving from Destin with the map still on Mayport: Can I keep it? uses Gulf rules, the float plan names Destin and Central time, and a reopened anchor alarm says it has no sound yet. **Browser.** |
+| `dev/safety-check.mjs` | Leaving from Destin with the map still on Mayport: Can I keep it? uses Gulf rules, the float plan names Destin and Central time, a reopened anchor alarm says it has no sound yet, and no small message covers the Man overboard instructions on five screen sizes. **Browser.** |
 | `dev/boat-call-check.mjs` | Your boat on Weather and tides: typed in, bad numbers refused, kept, the call follows it, also in Plan my trip. **Browser.** |
 | `dev/notes-check.mjs` | Moon dates, buoy reading and tide stage on the tap cards. |
 | `dev/tides-check.mjs` | Tide table, solunar and moon times against an astronomy library. **Browser.** |
@@ -128,6 +130,7 @@ Run when: anything people see.
 | `dev/layouts-check.mjs` | Phone, phone sideways, tablet, laptop and desktop each get their own arrangement; every sheet fits, no card touches Man overboard, also with large text. **Browser.** |
 | `dev/pickup-check.mjs` | Reopening brings back the fish and map, Back closes one card at a time, the position box saves, follows and heads in, Top spots clears the Go To bar. **Browser.** |
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |
+| `dev/folds-check.mjs` | Everything that opens also shuts: every menu, sheet and fold, on phone, upright tablet and laptop (about 80 s a size; `phone`, `tablet` or `laptop` runs one). **Browser.** |
 | `dev/menus-check.mjs` | Left bar: every row in one home, menus fit the tablet, old pins still work. **Browser.** |
 | `dev/layers-check.mjs` | Every layer has its place, one picture at a time, map views, old saved views. **Browser.** |
 | `dev/dots-check.mjs` | Reef and wreck dots: some at every zoom, never crowded, all of them close in, your own spots are the only pins. |
@@ -137,8 +140,13 @@ Run when: anything people see.
 | `dev/theme-contrast.mjs` | Text contrast in Day, Night and Sunlight. |
 | `dev/gaps-check.mjs` | Cloud gaps layer, water temp label folds / opens / X. **Browser.** |
 | `dev/relief-check.mjs` | Shaded relief: files, layer switch, tapped card. **Browser.** |
+| `dev/baybottom-check.mjs` | Grass, oysters and marsh in the bays: files, known places, the layer drawn where you are, card lines, large text, no signal (about 3 minutes). **Browser.** |
+| `dev/west-check.mjs` | The Gulf west of Florida: opening in Florida reads none of it, it all comes once you look there, the two halves meet. Needs `data/sat/` and `data/sat/w/` for the full picture. **Browser.** |
 | `dev/bottomtemp-check.mjs` | Bottom temperature: file, layer switch, tap and reef card. **Browser.** |
 | `dev/ocean-check.mjs` | Currents and Sea surface height: math, separate switches, day buttons, old data. **Browser.** |
+| `dev/depthband-check.mjs` | Highlight a depth range: right water lit, follows the fish, own range. **Browser.** |
+| `dev/radar-check.mjs` | Rain radar and lightning: file reader, right place, old pictures, no signal. **Browser.** |
+| `dev/warnings-check.mjs` | Storm warnings: what is drawn where, GPS banner, no signal, past 60 nm. **Browser.** |
 
 ## Loading, offline and updates
 
@@ -183,3 +191,4 @@ Run when: checking northeast Florida or the Currents layer. They print numbers a
 | `dev/jax-inshore.mjs` | Prints northeast Florida inshore scores to read by eye (`--month 12 --sst 58`). |
 | `dev/jax-offshore.mjs` | Prints where each offshore fish scores off Mayport, to read by eye. |
 | `dev/ocean-radar-check.py` | How far the Currents layer is from shore radar on a day (needs internet). |
+| `dev/mrms-reference.py` | Radar and lightning reader against a second reader in Python (needs a NOAA MRMS file). |

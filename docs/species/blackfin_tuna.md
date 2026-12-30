@@ -42,6 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug. PAN: Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Aug-Oct. KEYS: Best in Aug-Oct: anglers caught them on 20% of boat trips past 10 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Nov. PAN: Best now: anglers got them on 11 of 1,000 offshore trips, against 4 the rest of the year. October tops the list. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Mar. LA: Louisiana anglers have caught them best from December to March (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
@@ -65,7 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Apr-May. LA: They can stay put in spring: six of nine blackfin tagged at the Midnight Lump in April were within about 10 miles of where they were tagged 9 to 28 days later. ([Fenton 2014](https://consensus.app/papers/details/w:fe099e0d-1ee4-46d7-ab7d-9642c05ada76/) A)
 
 ## What to look for
 
@@ -77,6 +78,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: First and last two hours of light: the edge in 100-180 ft, best 120-160, if the water there is clean and blue. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QIi8yTqk_Yo) C)
 - Nov-Dec. PAN: A fall run close to the beach: 35-60 ft from Pensacola to Navarre, many of 20 to 30 lb. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
 - Dec-Feb. LA: Around shrimp boats off Grand Isle, 10 to 20 lb fish. A bigger yellowfin shows up now and then. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
+- Apr-May. AL, MS, LA, TX: Start around 90 ft down, shallower at night. Nine blackfin tagged at the Midnight Lump off Louisiana averaged that depth and spent 90% of their time above 190 ft. ([Fenton 2014](https://consensus.app/papers/details/w:fe099e0d-1ee4-46d7-ab7d-9642c05ada76/) A)
+- AL, MS, LA, TX: At a deep Louisiana rig (720 ft of water), blackfin were common 65 to 200 ft down. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it
 
@@ -274,6 +277,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle: no hidden month any more (January-May and October-December were 0.2), October best at 0.7. Why: angler interviews, 2021-2025 held back: rank 0.45 to 0.62.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

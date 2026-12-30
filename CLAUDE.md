@@ -85,6 +85,7 @@ Read the one for what you are changing.
 | [FISH-FILES.md](docs/FISH-FILES.md) | The shared sections of every fish file, where each is filled from, how to fill a gap |
 | [species/GAPS.md](docs/species/GAPS.md) | Built: what is still missing, fish by fish |
 | [FISH-GUIDE.md](docs/FISH-GUIDE.md) | The sourced lines on each fish card, and how seasons were set from real catches |
+| [SHARED-HOWTO.md](docs/SHARED-HOWTO.md) | How-to tips shown in other areas: what has to match, what never travels |
 | [SOURCE-RATINGS.md](docs/SOURCE-RATINGS.md) | How every source is graded A to F and how the grade counts in the score |
 | [FOOD-WEB.md](docs/FOOD-WEB.md) | Survey catches in the reef fish score, the food web (who eats what, where, when), test results and limits |
 | [ASSESSMENT-PAPERS.md](docs/ASSESSMENT-PAPERS.md) | What the red snapper assessment papers say next to our settings, the 1963 fishing grounds layer, mapped reef fill in the score |
@@ -100,6 +101,8 @@ Read the one for what you are changing.
 |---|---|
 | [DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
 | [FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
+| [WEST.md](docs/WEST.md) | The Gulf from Alabama to Texas: what is there and what isn't yet, how it stays out of Florida's way, how to add to it |
+| [GULF-BAYS.md](docs/GULF-BAYS.md) | Bays from Alabama to Texas: grass, oysters, marsh, docks and drop-offs, the layer and card lines, sources and how old they are, gaps |
 | [LAYERS.md](docs/LAYERS.md) | What is drawn on top of what, one full-color picture at a time, how the Layers list is grouped, how to add a layer |
 | [SHARP-CHART.md](docs/SHARP-CHART.md) | Our own chart drawn from NOAA's chart data (Maps > Sharp chart): what shows when, safe rounding, weekly update, offline, checks |
 | [VIEWS.md](docs/VIEWS.md) | Map views: one-tap setups per kind of fishing, saved views |
@@ -107,6 +110,7 @@ Read the one for what you are changing.
 | [RELIEF.md](docs/RELIEF.md) | Shaded relief layer: which surveys, where there are none, how it is built, offline sizes |
 | [BOTTOM-TEMP.md](docs/BOTTOM-TEMP.md) | Bottom temperature layer: source, checks against real casts, why it isn't in the score |
 | [CURRENTS.md](docs/CURRENTS.md) | Currents and Sea surface height layers: NOAA RTOFS model, how close it is to radar and satellite readings, sources for the notes |
+| [WEATHER-NOW.md](docs/WEATHER-NOW.md) | Live rain radar, lightning and storm warnings: NOAA files read on the tablet, old-picture rules, what they can miss |
 | [OFFLINE.md](docs/OFFLINE.md) | What is saved and when, Download this area, weak signal, how to test offline |
 
 **Screens**

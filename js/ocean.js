@@ -6,6 +6,8 @@
 //   ocean.refresh(manifest)   reload when the data job publishes
 //   ocean.tapRows(lon, lat)   rows for the tap card's list, only for layers that are on
 //   ocean.currentsShown       true while current arrows are drawn (the Gulf Stream layer hides its own arrows then)
+import { joinWest, onWest, westItem, westSat } from './west.js';
+
 const KEY = 'hotspot.ocean.v1';
 const CASING = '#10151a';
 const KT = 0.01943844;       // cm/s -> knots
@@ -181,6 +183,7 @@ export function initOcean(map, opts = {}) {
       const data = await res.json();
       if (turn !== l.want) return;
       Object.assign(l, { data, shown: key, failed: false });
+      widen(l, it, turn);
     } catch (e) {
       if (turn !== l.want) return;
       // never leave one day's arrows on the map under another day's name
@@ -189,6 +192,17 @@ export function initOcean(map, opts = {}) {
     }
     draw(l);
   }
+
+  // west of Florida (js/west.js): the same model day, joined on once somebody looks there
+  async function widen(l, it, turn) {
+    const w = await westItem(manifest.generated, l.product, it.date).then((i) => i && westSat(i.file));
+    if (!w || turn !== l.want || !l.data || l.data.wide) return;
+    const keys = ['u', 'v', 'in'], pick = (d) => ({ ...d.grid, ...Object.fromEntries(keys.map((k) => [k, d[k]])) }), g = joinWest(pick(l.data), pick(w), keys);
+    if (g.width === l.data.grid.width) return;
+    l.data = { ...l.data, ...Object.fromEntries(keys.filter((k) => g[k]).map((k) => [k, g[k]])), grid: { ...l.data.grid, west: g.west, width: g.width }, features: [...(l.data.features || []), ...(w.features || [])], wide: true };
+    draw(l);
+  }
+  onWest(() => { for (const l of Object.values(L)) if (l.data && !l.data.wide) widen(l, current(l), l.want); });
 
   const item = (l) => ({
     id: l.id, label: l.label, attach: l.el,

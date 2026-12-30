@@ -7,6 +7,7 @@
   #guides-sheet, #rigs-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
 }
 .gd-cards { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.gd-cards > .more, .more-body.gd-cards { margin: 0; }
 .gd-card {
   display: flex; align-items: center; gap: 12px; min-height: calc(var(--touch) * 1.3); padding: 8px 12px; text-align: left;
   border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; cursor: pointer;

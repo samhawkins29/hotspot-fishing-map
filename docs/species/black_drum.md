@@ -10,6 +10,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It feeds on the bottom by oyster beds, docks and bridge pilings, and spawns near shore in winter and early spring. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
+- PAN: They like river-fed bays. Survey nets along the shore had black drum in 8% of hauls around Apalachicola, but in only 2% in the bays from Pensacola to Panama City. Nets skip bridges and jetties. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- TX, LA: Black drum are the stay-at-home fish of Sabine Lake. Tagged reds left in fall, but the drum mostly stayed inside. ([Movement](https://consensus.app/papers/details/w:a368c51c-3289-4da1-973f-f252ad3f66e3/) A)
 - Oyster beds, docks and bridge pilings. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - The app: Not tied to bottom structure in this map. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 
@@ -21,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - About 54-91°F. They spawn in 64-72°F water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+- Jan-Apr. LA: In Louisiana, spawning black drum gathered in 59 to 75°F water, January to April. ([Saucier 1993](https://consensus.app/papers/details/w:044c4d6b-3834-4a98-82b7-093b4cf74bd9/) A)
 - The app: surface water best at 57.2-82.4 °F, found at 46.4-91.4 °F. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 
 ### Breaks, color and drop-offs
@@ -40,9 +43,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Oct. BIGBEND: Best in Oct: anglers caught them on 3% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov-Dec. NE: Best in Nov-Dec: anglers caught them on 9% of trips in bays and rivers, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. PAN: Around Apalachicola they are on the shorelines a bit more from May to October: 10% of survey hauls, against 6% the rest of the year. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Mar, May, Sep-Jan. AL: Alabama anglers have caught them best in March, in May, and from September to January (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Dec. LA: Louisiana anglers have caught them best from September to December (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Jan. PAN: January surf drum: deep pockets between the first and second bars, at midday. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C)
-- **Still missing:** NE Apr, Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep; BIGBEND Apr-Sep, Dec; PAN Apr-Oct.
+- **Still missing:** NE Apr, Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep; BIGBEND Apr-Sep, Dec; PAN Apr.
 
 ### Spawning
 
@@ -59,6 +65,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - They depend on clam beds. In a Texas bay, very salty water cut how far they roamed and could keep them from good feeding bottom. ([Moving](https://consensus.app/papers/details/w:979bd74d-959c-43e3-9433-02ecef35a56c/) A)
 - ECF: Tagged fish near Cape Canaveral stay in the same waters for months, but roam more when it is time to spawn. ([Reyier 2020](https://consensus.app/papers/details/w:7425619b-44e2-4452-9b1e-79f928149cca/) A)
+- Jun-Aug. TX: In dry summers, when the upper end of Baffin Bay is the saltiest, black drum stay far up the bay, where food is short, and move less. ([Moving](https://consensus.app/papers/details/w:979bd74d-959c-43e3-9433-02ecef35a56c/) A)
 
 ## What to look for
 
@@ -254,6 +261,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, M
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.49 to 0.59 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

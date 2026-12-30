@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - They follow 79°F water north in spring and south in fall. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
+- TX: Young tarpon, about 2 ft long, turned up more in Texas bay nets as the water rose from 68 to 77°F. ([Stephens 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10919723) A)
 - The app: surface water best at 71.6-87.8 °F, found at 60.8-95 °F. ([Blewett 2014](https://doi.org/10.18785/goms.3201.04) A; [Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Breaks, color and drop-offs
@@ -44,6 +45,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Jul, Sep-Nov. NE, ECF: Tagged fish mostly moved north from early June to early July and back south from mid-September to early November. ([Griffin 2023](https://consensus.app/papers/details/w:9e7d42cf-eab0-4ef8-9d90-a4a3395b4f35/) A)
 - Apr-Jun, Aug-Oct. KEYS: In the Keys most big ones arrive in April near 79°F, peak in May and leave in June. Fewest are around August to October. ([Griffin 2021](https://consensus.app/papers/details/w:e422de45-e848-436d-a11b-a483e2e995cb/) A)
 - Jun-Jul. PAN: Passing Panama City Beach from about mid-June to mid-July, a captain says. ([Visit Panama City Beach](https://www.visitpanamacitybeach.com/blog/post/june-fishing-report-2025/) C)
+- Apr-Nov. TX: Texas tarpon travel north from April to August, fastest in June, and south from September to March, fastest in November. ([Stephens 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10919723) A)
+- Jun-Oct. LA: Big tarpon are very common on the Louisiana coast from June through October, a New Orleans study says. ([Stein 2013](https://core.ac.uk/download/216839914.pdf) B)
+- Sep-Oct. TX: In the Upper Laguna Madre, tarpon were in about 1 survey net in 30 in September and October, and in none from April to June. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- Jul-Aug. LA: Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 - Tip, Jul. PAN: July tarpon from a kayak: second sandbar out to 20 to 25 ft, on calm days. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, PAN: Panhandle tarpon: anchor outside the second bar and let them come. ([Frank Sargeant, Florida Sportsman (newswire tournament write-ups)](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C)
@@ -69,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - It feeds in different places along its route: South Florida, the northern Gulf and the Mid-Atlantic. ([Griffin 2026](https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/) A)
+- Jun-Aug. PAN: Summer tarpon keep moving. All 10 tagged off Orange Beach in summer 2018 went west toward Louisiana, some as far as 70 miles in a day. ([Mississippi-Alabama](https://masgc.org/article/the-cryptic-habitat-use-of-tarpon-in-the-northern-gulf-of-mexico) B)
 
 ## What to look for
 
@@ -78,6 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 - KEYS: With bait or lures, fish bridges, channels and passes. In clear water 5-6 ft deep the splash spooks them, a captain says. ([Capt. Rick Murphy](https://www.youtube.com/watch?v=XOiFQ1Tznm4) B)
 - Jun-Aug. PAN: Just outside the second sandbar. Calm days, near a color change, in 20-25 ft or less. ([Florida Sportsman](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) C)
+- LA, AL, MS: Tarpon: of 23 fish tagged between Alabama and Louisiana, most time was spent around the Mississippi River Delta. In Alabama and Mississippi they mostly kept moving. ([Drymon 2020](https://consensus.app/papers/details/w:f6764a7e-2024-4c58-bdb9-4295921f5645/) A)
 
 ## How to catch it
 
@@ -291,6 +298,7 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: only 238 long nets had one of 10 inches or more, too few. Inshore spots top out at 84.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

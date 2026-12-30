@@ -202,7 +202,7 @@ areas as the map.
 ## Focus on: what else one trip can bring
 
 Samuel (Dec 29, 2026, voice): "We should suggest that to people so they know. Like, hey, I should focus on [this], because I have a chance of catching the
-blackfin and the wahoo." The card sits on top of **Fish to target now** (the first of the five best that is open to keep and has one) and in step 1 of **Plan my trip** (the
+blackfin and the wahoo." The card is one line naming the other fish until you open it. It sits on top of **Fish to target now** (the first of the five best that is open to keep and has one) and in step 1 of **Plan my trip** (the
 first of your fish that has one, on the trip's date). Code: `js/alsocaught.js`. It changes no score and no order.
 
 - **The odds are counted, not worked out** (`data/also-caught.json`, `tools/also_caught_2026_12/build.py`): of the boats that said they were after this fish in

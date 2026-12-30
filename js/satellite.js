@@ -6,6 +6,7 @@ import { refreshBtnHTML, clockText } from './refresh.js';
 import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
 import { satFiles } from './offline.js';
 import { GAP_BANDS, gapCells, gapLabels, gapStats } from './gapmap.js';
+import { joinWest, onWest, westManifest, westOn } from './west.js';
 import { CHL_BACK_MAX_H, chlBackInit, chlBackAdd } from './hotspot-engine.js';
 
 const SST_IDS = { latest: 'sst_latest', pass: 'sst_pass', blend: 'sst_blend' };
@@ -91,10 +92,11 @@ export function initSatellite(map, opts = {}) {
   function gridDef(kind) {
     return state.manifest.grids[kind === 'chl' ? 'chl' : 'sst'];
   }
+  const toFloat = (raw, f) => { const data = new Float32Array(raw.length); for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : f(raw[i]); return data; };
+  const toF = (v) => v / 100, toChl = (v) => Math.pow(10, v / 10000 - 3);
   async function loadSST(productId, item) {
     const raw = await get(item.file, Uint16Array);
-    const data = new Float32Array(raw.length);
-    for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : raw[i] / 100;
+    const data = toFloat(raw, toF);
     const age = item.age ? await get(item.age, Uint8Array) : null;
     // Weak signal can pair a new list with the picture saved from an earlier update. Label it by when
     // that picture was published, or its own time when remembered, not by the new list's time, and let the next check replace it.
@@ -112,8 +114,7 @@ export function initSatellite(map, opts = {}) {
   }
   async function loadCHL(item) {
     const raw = await get(item.file, Uint16Array);
-    const data = new Float32Array(raw.length);
-    for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : Math.pow(10, raw[i] / 10000 - 3);
+    const data = toFloat(raw, toChl);
     const age = item.age ? await get(item.age, Uint8Array) : null;
     return { grid: { ...gridDef('chl'), data }, age, item };
   }
@@ -179,14 +180,14 @@ export function initSatellite(map, opts = {}) {
   // "weed" on the cold shelf is sensor noise (captain back-check, Dec 2026: blobs in 63-66 F water).
   // Estimate: Sargassum growth stops near 18-20 C (64-68 F); 68 F keeps the Gulf Stream edge.
   const SARG_MIN_F = 68;
-  async function loadSarg(item) {
-    if (item.cloudy) return { grid: { ...gridDef('chl'), data: new Uint8Array(0) }, item, empty: true };
-    const data = (await get(item.file, Uint8Array)).slice();
+  async function loadSarg(item, m = state.manifest, at = '') {
+    if (item.cloudy) return { grid: { ...m.grids.chl, data: new Uint8Array(0) }, item, empty: true };
+    const data = (await get(at + item.file, Uint8Array)).slice();
     // newest daily blended water temp (no cloud gaps) to mask cold-water marks
-    const blend = products().sst_blend?.items?.at(-1);
-    const sst = blend ? await get(blend.file, Uint16Array).catch(() => null) : null;
+    const blend = m.products.sst_blend?.items?.at(-1);
+    const sst = blend ? await get(at + blend.file, Uint16Array).catch(() => null) : null;
     if (sst) {
-      const cg = gridDef('chl'), sg = gridDef('sst');
+      const cg = m.grids.chl, sg = m.grids.sst;
       const cdx = (cg.east - cg.west) / (cg.width - 1), cdy = (cg.north - cg.south) / (cg.height - 1);
       const sdx = (sg.east - sg.west) / (sg.width - 1), sdy = (sg.north - sg.south) / (sg.height - 1);
       for (let y = 0; y < cg.height; y++) {
@@ -202,8 +203,38 @@ export function initSatellite(map, opts = {}) {
         }
       }
     }
-    return { grid: { ...gridDef('chl'), data }, item };
+    return { grid: { ...m.grids.chl, data }, item };
   }
+
+  // West of Florida (js/west.js): the same pictures, read once somebody looks there and joined to Florida's for the map and the tap card.
+  // The hot spot scores never see them (getHotspotInputs below reads Florida's own).
+  const shown = (s) => (s?.wide ? { ...s, ...s.wide } : s);
+  async function loadWest(seq) {
+    if (!westOn() || !state.manifest) return;
+    const m = await westManifest(state.manifest.generated);
+    if (!m) return;
+    const add = async (s, id, kind, f) => {
+      const items = m.products[id]?.items || [], it = id === 'sst_latest' ? items[0] : items.find((x) => x.date === s?.item.date);
+      if (!s || s.wide || !it) return;
+      const [raw, old] = await Promise.all([get(`w/${it.file}`, Uint16Array), it.age ? get(`w/${it.age}`, Uint8Array) : null]);
+      // ages count from each picture's own time: put both on Florida's
+      const late = Math.round((Date.parse(s.item.time) - Math.min(Date.parse(it.time), raw.published || Infinity)) / 36e5);
+      const age = s.age && Uint8Array.from(old || raw, (v) => (old ? (v === 255 ? 255 : Math.max(0, Math.min(254, v + late))) : v ? Math.max(0, late) : 255));
+      const grid = joinWest({ ...s.grid, age: s.age }, { ...m.grids[kind], data: toFloat(raw, f), age }, ['data', 'age']);
+      if (grid.width !== s.grid.width) s.wide = { grid, age: s.age ? grid.age : null };
+    };
+    const { sst, chl, sarg } = state;
+    const weed = async () => {
+      const it = (m.products.sargassum?.items || []).find((x) => x.date === sarg?.item.date);
+      if (!sarg || sarg.empty || sarg.wide || !it || it.clear_pct < SARG_MIN_CLEAR_PCT) return;
+      sarg.wide = { grid: joinWest(sarg.grid, (await loadSarg(it, m, 'w/')).grid) };
+    };
+    await Promise.all([sst && add(sst, sst.productId, 'sst', toF), add(chl, 'chl', 'chl', toChl), weed()].map((p) => Promise.resolve(p).catch((e) => console.warn('western satellite picture', e))));
+    if (seq !== loadSeq) return;
+    if (state.range.auto) autoRange();
+    renderSST(); renderCHL(); renderGaps(); renderSarg(); refreshUI();
+  }
+  onWest(() => loadWest(loadSeq));
 
   function products() { return state.manifest?.products || {}; }
   function dates() {
@@ -240,7 +271,7 @@ export function initSatellite(map, opts = {}) {
   // ---------- rendering ----------
   function autoRange() {
     if (!state.sst) return;
-    const g = state.sst.grid;
+    const g = shown(state.sst).grid;
     const b = map.getBounds();
     const vals = [];
     const x0 = Math.max(0, Math.floor((b.getWest() - g.west) / (g.east - g.west) * (g.width - 1)));
@@ -266,7 +297,7 @@ export function initSatellite(map, opts = {}) {
   function renderSST() {
     if (!state.sst) { removeLayer('sat-sst'); return; }
     const { min, max } = state.range;
-    const g = state.sst.grid, span = max - min || 1;
+    const g = shown(state.sst).grid, span = max - min || 1;
     const r = renderMercator(g, (i) => {
       const v = g.data[i];
       if (v !== v) return 0;
@@ -278,7 +309,7 @@ export function initSatellite(map, opts = {}) {
   }
   function renderCHL() {
     if (!state.chl) { removeLayer('sat-chl'); return; }
-    const g = state.chl.grid;
+    const g = shown(state.chl).grid;
     const r = renderMercator(g, (i) => {
       const v = g.data[i];
       if (v !== v) return 0;
@@ -290,9 +321,9 @@ export function initSatellite(map, opts = {}) {
   }
   function renderSarg() {
     if (!state.sarg || state.sarg.empty || !layerState.sarg.on) { removeLayer('sat-sarg'); return; }
-    const d = state.sarg.grid.data;
+    const { grid } = shown(state.sarg), d = grid.data;
     // yellow-green pixels, stronger where the mat is denser
-    const r = renderMercator(state.sarg.grid, (i) => { const v = d[i]; return v && v !== 255 ? rgba(198, 255, 0, Math.round(150 + v)) : 0; });
+    const r = renderMercator(grid, (i) => { const v = d[i]; return v && v !== 255 ? rgba(198, 255, 0, Math.round(150 + v)) : 0; });
     showCanvas(map, 'sat-sarg', r, beforeId, { 'raster-opacity': layerState.sarg.opacity });
     applyVisibility();
   }
@@ -306,8 +337,8 @@ export function initSatellite(map, opts = {}) {
   function gapPicture() {
     const hrs = (item) => (Date.now() - Date.parse(item.time)) / 3600000;
     // the data job calls a reading fresh within 3 h for the hourly picture, 12 h for the daily ones
-    if (layerState.sst.on && state.sst) return { ...state.sst, over: state.sst.productId === 'sst_latest' ? 3 : 12, pictureH: hrs(state.sst.item) };
-    if (layerState.chl.on && state.chl) return { ...state.chl, over: 12, pictureH: hrs(state.chl.item) };
+    if (layerState.sst.on && state.sst) return { ...shown(state.sst), over: state.sst.productId === 'sst_latest' ? 3 : 12, pictureH: hrs(state.sst.item) };
+    if (layerState.chl.on && state.chl) return { ...shown(state.chl), over: 12, pictureH: hrs(state.chl.item) };
     return null;
   }
   let gapsDrawn = '';
@@ -430,6 +461,7 @@ export function initSatellite(map, opts = {}) {
     renderSarg();
     refreshUI();
     checkSaved();
+    loadWest(seq);
   }
 
   // ---------- manifest / auto refresh ----------
@@ -607,7 +639,7 @@ export function initSatellite(map, opts = {}) {
   let fillCache = null;
   let inputSST = null; // the water temps last handed to the hot spot scores
   function fillInfo() {
-    const age = state.sst?.age;
+    const age = shown(state.sst)?.age;
     if (!age) return null;
     if (fillCache?.age === age) return fillCache.info;
     const g = gapStats(age);
@@ -924,14 +956,15 @@ export function initSatellite(map, opts = {}) {
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
     valueAt(lon, lat) {
       const out = { sstF: null, sstAgeH: null, sstFilled: false, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
-      if (state.sst) {
-        const i = cellIndex(state.sst.grid, lon, lat);
+      const sst = shown(state.sst), chl = shown(state.chl);
+      if (sst) {
+        const i = cellIndex(sst.grid, lon, lat);
         if (i >= 0) {
-          const v = state.sst.grid.data[i];
+          const v = sst.grid.data[i];
           if (v === v) {
             out.sstF = Math.round(v * 10) / 10;
             const itemAgeH = (Date.now() - Date.parse(state.sst.item.time)) / 3600000;
-            const a = state.sst.age ? state.sst.age[i] : 0;
+            const a = sst.age ? sst.age[i] : 0;
             out.sstAgeH = a === 255 ? null : Math.round(itemAgeH + a);
             out.sstFilled = a > 0 && a !== 255; // cloudy here: this spot's reading is older than the image
             out.sstProduct = SST_NAMES[state.sst.productId];
@@ -939,14 +972,14 @@ export function initSatellite(map, opts = {}) {
           }
         }
       }
-      if (state.chl) {
-        const i = cellIndex(state.chl.grid, lon, lat);
+      if (chl) {
+        const i = cellIndex(chl.grid, lon, lat);
         if (i >= 0) {
-          const v = state.chl.grid.data[i];
+          const v = chl.grid.data[i];
           if (v === v) {
             out.chl = v < 1 ? Math.round(v * 1000) / 1000 : Math.round(v * 100) / 100;
             const itemAgeH = (Date.now() - Date.parse(state.chl.item.time)) / 3600000;
-            const a = state.chl.age ? state.chl.age[i] : 0;
+            const a = chl.age ? chl.age[i] : 0;
             out.chlAgeH = a === 255 ? null : Math.round(itemAgeH + a);
           }
         }

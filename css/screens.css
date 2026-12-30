@@ -71,6 +71,8 @@
 }
 /* while it runs, only the map, the bar that steers you back and what to do are on screen */
 body.mob-on :is(#top-card, #route-card, #sat-badge, .vw-toast, .rp-banner, .measure-box) { display: none !important; }
+/* a small message ("Link copied", the East Pass caution) sits where an alarm does and was drawn on top of it: the alarm wins */
+body:has(> .onw-alarm:not([hidden])) > :is(.onw-toast, .cl-toast) { display: none !important; }
 .onw-alarm.is-mob .mob-do { flex: 1 1 16em; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 .onw-alarm.is-mob .mob-at { flex: 0 1 auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 .onw-alarm button { font-size: 1.1rem; min-width: 5rem; }

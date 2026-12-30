@@ -1,0 +1,11 @@
+{
+ "source": "NOAA BlueTopo and 2023 Coastal Relief Model, set to NOAA chart soundings",
+ "units": "feet",
+ "nodata": 0,
+ "width": 1201,
+ "height": 961,
+ "north": 31.5,
+ "south": 23.5,
+ "west": -98.5,
+ "east": -88.5
+}

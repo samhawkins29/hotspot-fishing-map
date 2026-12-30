@@ -1,0 +1,75 @@
+{
+ "about": "Percent of mapped bay and beach water within about 200 m of each habitat, from data/inshore/ (FWC and NOAA maps).",
+ "areas": {
+  "NE": {
+   "seagrass": 0.0,
+   "oyster": 13.2,
+   "marsh_edge": 29.3,
+   "docks": 11.1,
+   "bridges": 1.9,
+   "hard_structure": 8.8,
+   "channel_edge": 36.2,
+   "inlet": 0.1
+  },
+  "ECF": {
+   "seagrass": 19.5,
+   "oyster": 4.2,
+   "marsh_edge": 17.1,
+   "docks": 7.5,
+   "bridges": 1.4,
+   "hard_structure": 4.3,
+   "channel_edge": 35.2,
+   "inlet": 0.0
+  },
+  "SE": {
+   "seagrass": 37.5,
+   "oyster": 0.3,
+   "marsh_edge": 5.2,
+   "docks": 4.4,
+   "bridges": 1.7,
+   "hard_structure": 9.1,
+   "channel_edge": 18.0,
+   "inlet": 0.1
+  },
+  "KEYS": {
+   "seagrass": 56.4,
+   "oyster": 0.2,
+   "marsh_edge": 8.7,
+   "docks": 1.4,
+   "bridges": 0.3,
+   "hard_structure": 2.1,
+   "channel_edge": 16.9,
+   "inlet": 0.1
+  },
+  "SW": {
+   "seagrass": 21.3,
+   "oyster": 3.5,
+   "marsh_edge": 14.4,
+   "docks": 6.1,
+   "bridges": 1.7,
+   "hard_structure": 7.3,
+   "channel_edge": 24.3,
+   "inlet": 0.1
+  },
+  "BIGBEND": {
+   "seagrass": 46.1,
+   "oyster": 4.1,
+   "marsh_edge": 7.5,
+   "docks": 0.7,
+   "bridges": 0.2,
+   "hard_structure": 1.0,
+   "channel_edge": 14.1,
+   "inlet": 0.2
+  },
+  "PAN": {
+   "seagrass": 17.4,
+   "oyster": 1.8,
+   "marsh_edge": 9.7,
+   "docks": 7.8,
+   "bridges": 1.5,
+   "hard_structure": 7.0,
+   "channel_edge": 34.5,
+   "inlet": 0.0
+  }
+ }
+}

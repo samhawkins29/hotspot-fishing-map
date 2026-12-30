@@ -27,7 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- May-Aug. PAN: At the East Pass jetties in Destin they show for a short time in late spring and summer: May to August at most, and June every year. (dive study, 1968-1970). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Sep-Apr.
 
 ### Spawning
 
@@ -49,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Hard bottom, in shallower water than other amberjacks. Young ones hang by weed lines and floating debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/banded-rudderfish) A)
+- PAN: Natural hard bottom and ledges. State cameras off the Panhandle saw 15 banded rudderfish in 348 drops, every one on natural bottom and none on artificial reefs. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
 
 ## How to catch it
 
