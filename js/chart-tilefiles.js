@@ -98,7 +98,9 @@ let wanted = [], round = 0;
 /** One request for blocks a to b (b not included). Resolves to the bytes, or null when the whole file came instead (now in open). */
 async function askBlocks(name, bytes, a, b) {
   const from = a * BLOCK, to = Math.min(b * BLOCK, bytes);
-  const res = await fetch(abs(name), { headers: { Range: `bytes=${from}-${to - 1}` }, signal: AbortSignal.timeout?.(PIECE_WAIT_MS), priority: 'high' });
+  // no-store: kept out of the browser's own store. There Chrome joins the pieces with the whole file asked for later, and GitHub sends that one compressed:
+  // it fits nowhere, the request fails and the chart stays gray (Dec 29, 2026). dev/chart-gzip-check.mjs
+  const res = await fetch(abs(name), { cache: 'no-store', headers: { Range: `bytes=${from}-${to - 1}` }, signal: AbortSignal.timeout?.(PIECE_WAIT_MS), priority: 'high' });
   if (res.status === 200) { // it is saved on this device (or only the one from before a chart update), or the server doesn't do pieces
     const older = res.headers.has('X-Older-Chart'), buf = await res.arrayBuffer();
     if (!older && buf.byteLength !== bytes) throw new BadPiece(name);
