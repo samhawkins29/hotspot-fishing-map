@@ -444,7 +444,7 @@ export function createInshoreModel({ index, R, C, CA, base = 'data/', now = () =
     }
     if (!tile.blocked) {
       tile.blocked = new Uint8Array(tile.N);
-      tile.area = new Int8Array(tile.N);
+      tile.area = new Int16Array(tile.N); // more than 127 closed areas
       for (let i = 0; i < tile.N; i++) {
         const lon = lonOf(tile.ox + tile.lx[i]), lat = latOf(tile.oy + tile.ly[i]);
         tile.blocked[i] = restrictedAt(lon, lat) ? 1 : 0;

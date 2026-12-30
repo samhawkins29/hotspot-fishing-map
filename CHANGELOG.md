@@ -19,6 +19,15 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** found on the live site Dec 29, off Louisiana. The app reads pieces of a chart file first and the whole file after. Chrome's own store mixed the two, and GitHub sends the whole one compressed, so the mix could not be read. The pieces no longer go in that store.
 - **Tested:** with GitHub's real answers, off Louisiana and Jacksonville: 3 of 10 pieces of chart failed before, none after. New `dev/chart-gzip-check.mjs` fails on the old code and passes on the new. Not tested: a real tablet or phone.
 
+### 2:00 AM — No hot spots in water you may not enter: manatee zones, bird islands, bases and ports ([#224](https://github.com/samhawkins29/hotspot-fishing-map/pull/224))
+
+- **What:** 85 more closed outlines from Pensacola to Miami, drawn in red with "no entry" or "no motors", and no hot spots inside while they are closed. Winter manatee zones at power plants and springs, bird islands,
+  MacDill, Mayport, the Pensacola, Jacksonville and Panama City Navy bases, Patrick, Port Canaveral, Port Manatee and others. A tap says why and when.
+- **Why:** the Keys turned up places the app sent people that nobody may enter. The rest of Florida had them too: 31 places showed a hot spot, and in Pensacola Bay the No. 1 December redfish spot was in the Navy's closed water.
+- **Also fixed:** the app could only keep track of 127 closed areas. With more, the last ones would have been ignored.
+- **Tested:** `dev/no-entry-check.mjs`, a second reader who compared the outlines with the rules, the closed area, bay and scoring checks, and the map before and after on a phone and a tablet. [Method and choices](tools/no_entry_2026_12/README.md).
+- **Not tested:** any line on the water. Still missing: the Crystal River manatee sanctuaries, the Banana River no-motor zone, and when rocket launch areas are closed.
+
 ## 2026-12-29
 
 ### 11:55 PM — Northeast Florida: weakfish in winter, five more fish in months they are caught, and local how-to ([#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217))
