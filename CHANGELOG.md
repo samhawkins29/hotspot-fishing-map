@@ -30,19 +30,18 @@ Move each one into its date below, with the merge time, when it merges.
 - **From real catches:** NOAA dock interviews, 2005 to 2025, show gag, red and black grouper caught on far fewer reef trips since 2015 in several areas, so the guide says so.
 - **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
 
-### Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
-
-- **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from
-  federal water for that fish, and counts the state you land in, from Leaving from. Off Alabama with red snapper it warns that you can't bring one through Alabama's water while its season is closed. In Florida nothing from the other states shows.
-- **Before:** a spot off Alabama showed Florida's rules. Red snapper said "Open now" there while Alabama had been closed since November 16.
-- **Why:** Samuel (Dec 29, voice): "Florida has the FWC. Each state has their own... when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
-- **Reefs there** ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199)): tap one with a fish picked and its card shows that state's rules for the fish. It still says which fish hold there is not tested. Fishing rules uses the other state's water first when that is what the map shows.
-- **Kept current:** the daily job looks for the same words on Alabama's, Mississippi's and Texas's pages. If they change, our copy comes down and the new words show. **Louisiana's site turns the job away**, so its limits are a dated copy and never say open.
-- **Also:** NOAA's black grouper, scamp and yellowfin grouper closure (January 1 to June 30 from 2027) is now read from its table.
-- **Tested:** `dev/state-rules-check.mjs` (66 checks); a separate reader worked out Alabama's, Mississippi's and Texas's limits from their pages and found every size and bag right, and 5 faults in which state's rules applied, all fixed; Chrome at phone, large text and tablet both ways.
-- **Not tested:** on a real tablet at sea; the changed job on GitHub; Louisiana's numbers by a second reader.
-
 ## 2026-12-29
+
+### 9:55 PM — Crew limits and no-anchor banks off Alabama to Texas ([#208](https://github.com/samhawkins29/hotspot-fishing-map/pull/208))
+
+- **What:** in Plan my trip, Your box and Fill the box now add up limits in Alabama, Mississippi and Texas water too: that state's, NOAA's and those of the state you land in, whichever is smallest. A limit we can't read or that state doesn't list is left out, with the reason.
+  The Flower Garden Banks and the Gulf's coral banks are outlined in amber with "No anchoring inside", and a tap there says so.
+- **Also in Florida:** a fish that is closed at another stop of the same trip is no longer counted. Before, a black grouper kept in state water in January was counted on a trip that also stopped in federal water, where it is closed. The stop card now says why.
+- **Before:** the box said it couldn't add up those states. Only the listed reefs inside a bank said no anchoring; open water beside them said nothing.
+- **Why:** Samuel (Dec 29, voice): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast."
+- **Closed areas:** we found none off these states where rod and reel is closed. Louisiana's own pages were not read.
+- **Tested:** `dev/state-rules-check.mjs` (113 checks), `dev/box-check.mjs`, `dev/gulf-places-check.mjs`, `dev/layers-check.mjs`; Chrome at phone and tablet size. A separate reader worked out about 140 trips first: one stop was always right, but trips with stops under different rules could count too many. Those are fixed and are now in the check.
+- **Not tested:** on a real tablet at sea.
 
 ### 9:50 PM — The map now reaches from Florida to the Mexican border ([#207](https://github.com/samhawkins29/hotspot-fishing-map/pull/207))
 
@@ -116,6 +115,18 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** small messages, like the East Pass caution after you pick Destin or "Link copied", stay hidden while the Man overboard or anchor alarm banner is up.
 - **Why:** they were drawn on top of the banner for 4 seconds or more, right when you need to read what to do. Found by a second reader on Dec 29.
 - **Tested:** `dev/safety-check.mjs` on five screen sizes. It failed on all five before the fix. Not tested: a real tablet.
+
+### 3:57 PM — Fishing rules for Alabama, Mississippi, Louisiana and Texas ([#204](https://github.com/samhawkins29/hotspot-fishing-map/pull/204))
+
+- **What:** past the Florida line, the fish card, Fishing rules and Plan my trip now go by that state's own rules: size, bag, season, license, permits and reporting, with a link to its page and who to call. It tells state water from
+  federal water for that fish, and counts the state you land in, from Leaving from. Off Alabama with red snapper it warns that you can't bring one through Alabama's water while its season is closed. In Florida nothing from the other states shows.
+- **Before:** a spot off Alabama showed Florida's rules. Red snapper said "Open now" there while Alabama had been closed since November 16.
+- **Why:** Samuel (Dec 29, voice): "Florida has the FWC. Each state has their own... when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
+- **Reefs there** ([#199](https://github.com/samhawkins29/hotspot-fishing-map/pull/199)): tap one with a fish picked and its card shows that state's rules for the fish. It still says which fish hold there is not tested. Fishing rules uses the other state's water first when that is what the map shows.
+- **Kept current:** the daily job looks for the same words on Alabama's, Mississippi's and Texas's pages. If they change, our copy comes down and the new words show. **Louisiana's site turns the job away**, so its limits are a dated copy and never say open.
+- **Also:** NOAA's black grouper, scamp and yellowfin grouper closure (January 1 to June 30 from 2027) is now read from its table.
+- **Tested:** `dev/state-rules-check.mjs` (66 checks); a separate reader worked out Alabama's, Mississippi's and Texas's limits from their pages and found every size and bag right, and 5 faults in which state's rules applied, all fixed; Chrome at phone, large text and tablet both ways.
+- **Not tested:** on a real tablet at sea; the changed job on GitHub; Louisiana's numbers by a second reader.
 
 ### 3:52 PM — Safety check for a trip out of Destin ([#198](https://github.com/samhawkins29/hotspot-fishing-map/pull/198))
 

@@ -253,9 +253,12 @@ export const privateOpen = (id, water, iso = today()) => !gulf(id, water) && !!l
  */
 export function bagWords(id, water, iso = today()) {
   const g = gulf(id, water);
-  // out in federal water and home to Florida, it is Florida's and NOAA's limits; a state's own water isn't added up yet
+  // out in federal water and home to Florida, it is Florida's and NOAA's limits
   if (g && floridaOnly(g)) water = FL_HOME;
-  else if (g) return { unread: `we don't add up ${nameOf([g.land, g.st, g.near].find((x) => x && x !== 'FL'))}'s limits yet` };
+  else if (g) return gulfBag(id, g, iso);
+  return floridaBag(id, water, iso);
+}
+function floridaBag(id, water, iso) {
   const l = look(id, water, iso);
   if (!l) return null;
   const { rec, main, coast } = l, fed = fedBlocks(rec, coast);
@@ -425,6 +428,41 @@ function keepOff(id, g, inState, iso) {
 const carryOf = (id, g, iso = today()) => g.pass.filter((s) => s === 'TX' || stateSays(s, id, iso, false).is !== 'open')
   .flatMap((s) => (book(s)?.carry || []).filter((c) => c.fish.includes(id)).map((c) => ({ st: s, ...c })));
 
+/** Sign-ups and reports for one fish on a trip: Florida's reef fish sign-up, or those of the state you land in. [{ t, u }] */
+export function tripTodo(id, water) {
+  const g = gulf(id, water), land = g ? g.land || g.st : 'FL', fl = land === 'FL' && reefAngler([id]);
+  return fl ? [{ t: fl.text, u: fl.url }] : land === 'FL' ? [] : (book(land)?.todo || []).filter((t) => t.fish.includes(id)).slice(0, 1);
+}
+/** bagWords() where another state's rules count: every state that counts, and NOAA's Gulf limits. The smaller number wins. */
+function gulfBag(id, g, iso) {
+  const at = counts(g, g.water === 'state'), out = { places: [], gulf: [], hms: '', extra: [], shared: [], size: [], permit: '' };
+  if (at.includes('FL')) {
+    const fl = floridaBag(id, g.st === 'FL' ? g.at : FL_HOME, iso);
+    if (!fl) return fl;
+    Object.assign(out, fl, { gulf: [], extra: fl.extra || [] });
+  }
+  for (const st of at.filter((x) => x !== 'FL')) {
+    const r = book(st)?.species?.[id], name = nameOf(st);
+    if (!book(st)) return { unread: `${name}'s rules are not loaded yet` };
+    if (!r?.bag) return { unread: `${name}'s page gives no limit for it` };
+    if (r.changed) return { unread: `${name} changed its page` };
+    if (daysOld(r.checked) > STALE_DAYS) out.stale = true;
+    out.gulf.push({ bag: r.bag });
+    if (r.fed?.bag) out.gulf.push({ bag: r.fed.bag, federal: true });
+    if (r.size) out.size.push(r.size);
+    // one limit for every kind of flounder, so both count toward it
+    const fl = ['southern_flounder', 'gulf_flounder'];
+    if (fl.includes(id)) out.shared = [...out.shared.filter((x) => x.id !== 'flounder'), { id: 'flounder', name: 'flounder', fish: fl }];
+  }
+  const f = stateFiles().rules.federal?.[id], hms = data?.species?.[id]?.hms;
+  if (f?.bag) out.gulf.push({ bag: f.bag, federal: true });
+  if (f?.size && g.water !== 'state') out.size.push(f.size);
+  if (hms?.bag) out.hms = String(hms.bag).replace(/ ?\(FWC:[^)]*\)| ?Florida state waters:[^.]*\./g, '').trim();
+  if (g.water !== 'state' && !f && !hms) return { unread: 'we have no federal limit for it' };
+  out.size = [...new Set(out.size)];
+  return out;
+}
+
 /** Why it says "check", in a few words. */
 export function checkLabel(id, water) {
   const g = gulf(id, water);
@@ -495,7 +533,7 @@ function stateHead(id, water, g) {
 }
 /** What has to stay in view: the warning about carrying it past a state, and what to do before landing it. */
 function stateFirst(id, g) {
-  const c = carryOf(id, g), land = g.land || g.st, todo = land === 'FL' ? (reefAngler([id]) ? [{ t: reefAngler([id]).text, u: reefAngler([id]).url }] : []) : (book(land)?.todo || []).filter((t) => t.fish.includes(id)).slice(0, 1);
+  const c = carryOf(id, g), todo = tripTodo(id, g.at);
   return c.map((x) => `<p class="hs-warn">${esc(x.t)} ${link(x.u, 'Source')}</p>`).join('') + todo.map((t) => `<p class="hs-warn">${esc(t.t)} ${link(t.u, 'How')}</p>`).join('');
 }
 function stateBlock(id, water, g, first = true) {
