@@ -21,6 +21,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - PAN, BIGBEND, SW: Spawning fish were caught where the bottom water was 52-68°F, about 61°F on average. ([Cook 2007](https://sedarweb.org/documents/s22rd05-population-dynamics-structure-and-per-recruit-analyses-of-yellowedge-grouper-epinephelus-flavolimbatus-from-the-northern-gulf-of-mexico) A)
+- AL, MS, LA, TX: NOAA longlines caught them where the bottom water was about 50-72°F, in roughly 200-1,000 ft. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
+- AL: Off Alabama in about 330 ft the water stays 66-69°F all year, so season changes little that deep (30-year average). ([NOAA](https://www.ncei.noaa.gov/data/oceans/woa/WOA23/DATA/temperature/csv/decav91C0/0.25/) B)
 
 ### Breaks, color and drop-offs
 
@@ -53,6 +55,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. AL: One captain's steadiest deep drops are in 570-620 ft. No bite in about 45 seconds and he often moves. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - Nov-Feb. TX: Rocks in 600-750 ft off Freeport. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
 - PAN: Science sets south and southeast of Destin caught a few in 650 to 880 ft, on 55 to 59°F bottom. The three biggest, 31 to 34 in., came from 810 to 880 ft. Only 6 fish. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
+- AL, MS, LA, TX: They can start as shallow as about 200-230 ft. NOAA longline sets inside 230 ft caught none from 2000 to 2021. ([Pollack 2022](https://sedarweb.org/documents/sedar-85-wp-09-yellowedge-grouper-abundance-indices-from-nmfs-bottom-longline-surveys-in-the-northern-gulf-of-mexico) A)
+- Jul-Sep. AL, MS, LA, TX: 400-600 ft was best: on 44% of longline sets, 27% in 300-400 ft, 33% in 600-800 ft and 3% in 180-300 ft. The bottom was about 64°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -78,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- TX: Head west: commercial fish from the western Gulf ran larger and a little older. They averaged about 29 in off south Texas and 25 in off much of west Florida. ([NOAA](https://sedarweb.org/documents/s22dw08-yellowedge-grouper-epinephelus-flavolimbatus-age-growth-and-reproduction-from-the-northern-gulf-of-mexico) A)
 
 ### Letting it go
 

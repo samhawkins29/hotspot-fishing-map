@@ -36,6 +36,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Oct. PAN: Best now: anglers got them on 6% of offshore trips, against 3.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Jul. PAN: June and July were the best months for little tunny on Panama City charter trolling trips in the 1970s. ([Fable 1981](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr438/mfr4383.pdf) A)
 - Jun-Oct. PAN: Destin charters: 35% of ocean trips caught one from June to October, best in July and August. It was 15% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Nov. AL: Alabama anglers have caught them best from June to November (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul, Sep-Oct. MS: Mississippi anglers have caught them best in July and again in September and October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Jul-Apr; ECF all year; SE Sep-May; KEYS May-Feb; SW Jan-Jul; BIGBEND all year; PAN Nov-May.
 
 ### Spawning

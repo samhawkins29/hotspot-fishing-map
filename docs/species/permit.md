@@ -19,7 +19,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Apr-Dec. TX: Small permit show up in Texas bays from April to December, most in clearer, salty water above 77°F. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -55,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Apr-Dec. TX: Texas has permit, mostly small ones. State nets find them most around the Gulf passes of the middle and lower coast. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
 
 ## How to catch it
 

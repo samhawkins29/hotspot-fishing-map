@@ -39,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun. NE: A fish tagged in the Bahamas in March was caught in June about 230 miles out, east of St. Augustine. ([Mather 1972](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf) A)
 - Sep-Oct. PAN: White marlin season off Destin. October is the peak for numbers, two writers say. ([Marlin](https://www.marlinmag.com/destin-offshore-fishing/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Jul-Oct. PAN: July to October, with the most in August. Of 3,683 white marlin tagged off Destin and Pensacola, 85% were in those four months and only 2% in May. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- Jun. AL, LA: Newly hatched white marlin (not grown fish) were thickest in June near 88W, on the west edge of the Loop Current, in 82 to 86°F water. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
 - **Still missing:** NE Jul-May; ECF Jun-Aug, Dec-Feb; SE Jun-Mar; KEYS Jun-Mar; SW Dec-May; PAN Nov-May.
 
 ### Spawning

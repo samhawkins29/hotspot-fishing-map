@@ -45,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Crabs and shrimp off the bottom. (Brulé 2023 B; Our 2016 A)
 - Mostly crabs, shrimp and small fish (Yucatan study). (Brulé 2023 B)
+- Oct-Nov. AL, MS, LA, TX: Shrimp in fall: white shrimp on 75% of trawls inside 60 ft, 39% in 60-120 ft and few deeper. Brown shrimp on 82 to 94% everywhere past 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
