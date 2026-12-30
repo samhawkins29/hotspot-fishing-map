@@ -45,11 +45,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. LA: Louisiana anglers have caught them best from December to March (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, Jan. ECF: January blackfin: current edges in 120-180 ft. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) B)
+- Tip, Dec. ECF: Best edge: color change plus 1-2 degrees. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) C)
+- Tip, Dec. ECF: December: ballyhoo down the green-to-blue edge. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=244732) C)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
-- Tip, Dec-Feb. LA: Blackfin behind the shrimp boats. ([Capt. Trampus Wagoner](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
-- Tip, Nov-Dec. PAN: November blackfin close to the beach: 35-60 ft, Pensacola to Navarre. ([Chris Vecsey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-13-19-2026/) C)
-- Tip, Oct. SW: October: color breaks well offshore for wahoo, mahi and blackfin. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
+- Tip, Jun. ECF: June wahoo and blackfin off the Port. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=249105) C)
 - **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Nov; SW Feb-May, Aug, Nov-Dec; BIGBEND all year; PAN Dec-Jun.
 
 ### Spawning
@@ -80,6 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. LA: Around shrimp boats off Grand Isle, 10 to 20 lb fish. A bigger yellowfin shows up now and then. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/inshore-fishing/winter-fishing-at-grand-isle/) C)
 - Apr-May. AL, MS, LA, TX: Start around 90 ft down, shallower at night. Nine blackfin tagged at the Midnight Lump off Louisiana averaged that depth and spent 90% of their time above 190 ft. ([Fenton 2014](https://consensus.app/papers/details/w:fe099e0d-1ee4-46d7-ab7d-9642c05ada76/) A)
 - AL, MS, LA, TX: At a deep Louisiana rig (720 ft of water), blackfin were common 65 to 200 ft down. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
+- Jan. ECF: North of Sebastian Inlet: current edges in 120-180 ft. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
 
 ## How to catch it
 

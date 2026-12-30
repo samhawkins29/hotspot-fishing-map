@@ -16,6 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 2-100 ft, found in 0-150 ft. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+- Tip, SE: Permit on wrecks: 20 to 80 ft. ([Capt. Michael Anthony](https://www.floridasportfishing.com/inshore/mastering-permit-fishing-in-florida-year-round-tips-for-inlets-keys-and-beyond/article_8e305244-ac2b-11ef-beec-373490eac9d2.html) C)
 
 ### Water temperature
 
@@ -52,6 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - KEYS: They stay in the area but move around: three out of four tagged fish in the Keys used both the flats and the reef. ([Brownscombe 2020](https://consensus.app/papers/details/w:fb6a2183-cd36-4b20-b113-4e1cf3c9ceed/) A)
+- ECF, SE: They seldom go to the Keys: of 28 tagged fish caught again, only two had crossed between the two areas. ([Boucek 2022](https://consensus.app/papers/details/w:06560204-95cf-4c3e-886c-5e7ad8ea595c/) A)
 
 ## What to look for
 
@@ -61,6 +63,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 - A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Apr-Dec. TX: Texas has permit, mostly small ones. State nets find them most around the Gulf passes of the middle and lower coast. ([Beadle 2026](https://consensus.app/papers/details/w:b6076212-85a8-4e5d-8824-9ce6af133cb5/) A)
+- SE, MIAMI: Wrecks that stand high off the bottom. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C)
+- Nov-Mar. MIAMI: Government Cut in the cooler months, when a strong tide sweeps crabs through. They are hard to pin down there. ([Florida](https://www.floridasportfishing.com/inshore/mastering-permit-fishing-in-florida-year-round-tips-for-inlets-keys-and-beyond/article_8e305244-ac2b-11ef-beec-373490eac9d2.html) C)
 
 ## How to catch it
 
@@ -83,6 +87,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: On reefs to about 40 ft, let a live crab sink and feed it line. When the line speeds up, close the bail and wind. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
 - KEYS: On the flats, land the crab right in front of the fish and leave it still. Leading it by 10 ft gives it time to say no, a captain says. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
 - Mar-May. KEYS: On wrecks and reefs: a silver-dollar live crab on a 3/4 oz jighead and 20 lb line, dropped from up-current. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=Qz0ErasEuqQ) B)
+- SE, MIAMI: Live crabs. Wrecks are best in summer and fall and can still be good in winter. Florida permit wrecks are often in 20-80 ft. ([Florida](https://www.floridasportfishing.com/inshore/mastering-permit-fishing-in-florida-year-round-tips-for-inlets-keys-and-beyond/article_8e305244-ac2b-11ef-beec-373490eac9d2.html) C)
 - If it's slow: SW: No bites? Pinch on a small split shot, then another, until they eat. If they refuse a crab, try shrimp. Have two more wrecks to run to. ([Florida](https://www.floridasportfishing.com/offshore/targeting-permit-on-florida-s-gulf-coast/article_0e8856c6-9878-11ee-95bf-37481c052bbe.html) C)
 - Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida Sportsman](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
@@ -247,6 +252,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; s
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

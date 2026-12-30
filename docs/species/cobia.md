@@ -64,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, PAN: Look for cobia from the sandbar in 8 ft out to 50-60 ft. ([Corky Decker](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - Tip, Jul. ECF: Big-snapper spots also produce cobia and mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
+- Tip, Mar. SE: March cobia swim behind bull sharks. ([Paul Dabill](https://www.floridasportsman.com/editorial/spearfishing-cobia-off-bull-sharks/399819) C)
 - Tip, Feb-Mar. ECF: Cobia show when the surface reaches the upper 60s. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) A)
 - Tip, Mar-Apr. ECF: Spring cobia run starts at upper 60s to low 70s. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) A)
 - Tip, Jul-Aug. ECF: Summer upwelling can shut the bite; check bottom temps. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
@@ -109,6 +110,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. AL, MS, LA, TX: In winter try deeper than 100 ft. Most of 21 cobia caught again in the northern Gulf in winter came from there. ([Louisiana Sea Grant](https://www.lsu.edu/departments/seagrantfish/biological/dolphins/cobia.htm) B)
 - AL, MS, LA, TX: Anglers from southeast Louisiana to northwest Florida caught study cobia by beaches and islands, in ship channels, over shallow wrecks, and at oil rigs within 25 miles of shore. ([Lotz 1996](https://sedarweb.org/documents/s28rd27-gonadal-maturation-in-the-cobia-rachycentron-canadum-from-the-northcentral-gulf-of-mexico/) A)
 - TX: Texas dock surveys (1983 to 2010): 75% of the 798 Gulf trips that landed a cobia were fishing past 10 miles. ([Cummings 2012](https://sedarweb.org/documents/s28dw10-texas-parks-and-wildlife-catch-per-unit-of-effort-abundance-information-for-cobia/) A)
+- Mar. SE: Off Lake Worth Inlet, divers drifting 100-120 ft saw a bull shark 65 ft down with 30 cobia behind it. ([Florida Sportsman](https://www.floridasportsman.com/editorial/spearfishing-cobia-off-bull-sharks/399819) C)
 
 ## How to catch it
 
@@ -275,7 +277,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.4 | 0.2 | 0.3 | 0.6 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
 | ECF | 0.8 | 0.8 | 0.7 | 0.6 | 0.5 | 0.5 | 0.7 | 0.6 | 0.6 | 0.5 | 0.8 | 0.8 |
-| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.4 | 0.4 | 0.5 | 0.5 |
+| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 |
 | KEYS | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.2 | 0.2 | 0.2 | 0.4 | 0.5 | 0.6 | 0.6 |
 | SW | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 |
 | BIGBEND | 0.1 | 0.1 | 0.4 | 0.7 | 0.9 | 0.8 | 0.6 | 0.5 | 0.6 | 0.7 | 0.4 | 0.1 |
@@ -330,6 +332,7 @@ NE: peak Jun; shown 9/12 months; ECF: peak Jan, Feb, Nov, Dec; shown 11/12 month
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW Jan 0.35 -> 0.4; BIGBEND Mar 0.25 -> 0.4, Nov 0.25 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE Jul 0.2 -> 0.4, Aug 0.2 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

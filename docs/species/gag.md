@@ -19,7 +19,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 60-250 ft, found in 10-400 ft; NE best in 80-220 ft, found in 30-400 ft; ECF best in 80-220 ft, found in 30-400 ft. ([Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
 - Tip, Sep. BIGBEND: Early fall gags as shallow as 8 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Tip, May. ECF: May: amberjack on the same 160-200 ft spots as grouper. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
+- Tip, May. ECF: May gag: 160-200 ft, dead sardines. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-dolphin-tuna-cobia-090737479.html) C)
 - Tip, Sep. PAN: September gags off Pensacola: 250-290 ft on butterflied Boston mackerel. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- Tip, May. SE: Gags on wrecks in 75 to 120 ft, blacks there and deeper. ([Capt. Skip Dana](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
 ### Water temperature
@@ -35,10 +38,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Feb-Mar: Spawning time on shelf-edge reefs, about 165-395 ft. Several of those places are closed, so check first. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [USGS](https://pubs.usgs.gov/publication/70034342) B)
 - Nov-Jan. SW, BIGBEND, PAN: Groups of females gather on reefs inside 165 ft. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B)
 - Sep-Oct. SW: A captain finds them past 100-120 ft until the water cools. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Feb-Mar. ECF: Big groups gather to spawn on the deep Oculina coral. Those reefs are protected, so check the closed area before you go. ([NOAA](https://oceanexplorer.noaa.gov/explorations/islands01/background/islands/media/ocu_groupers.html) A)
 - Tip, Nov-Dec. BIGBEND: Cool weather brings Gulf grouper into very shallow rock. ([Dave Ferrell](https://www.youtube.com/watch?v=xI1mr8-hocE) A)
 - Tip, Dec. NE: December: snapper and grouper move onto the party grounds. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
 - Tip, Jun-Oct. NE: Big mangroves June-July; muttons, grouper, triggers Aug-Oct. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
 - Tip, Oct-Dec. BIGBEND: Shallow gag are best from October to December. ([Capt. Brandon Branch](https://www.youtube.com/watch?v=j86RF_EfbvY) B)
+- Tip, Nov. SE: November cold fronts: ballyhoo on the patch reefs. ([Capt. Abie Raymond](https://theparklander.com/2020/11/15/cool-novembers-bring-hot-fishing-near-shallow-reefs/) C)
 - Tip, Apr. NE: April outlook: cobia should show on nearshore wrecks and a dolphin run is expected; snapper closer to shore, grouper farther out. Skip the main public numbers for smaller ledges and live bottom. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
 - Tip, May. NE: May is good grouper month. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) C)
 - **Still missing:** NE Apr-Jan; ECF Apr-Jan; SE Apr-Jan; KEYS Apr-Jan; SW Apr-Aug; BIGBEND Apr-Oct; PAN Apr-Oct.
@@ -75,6 +80,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep. PAN: 250-290 ft off Pensacola, mostly 20 to 30 lb, a captain says. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - May-Oct. PAN: Off Panama City, survey cameras saw gag on 28 to 43% of reef sites from 2006 to 2011 and 12% in 2012. They were at every depth from 26 to 112 ft, a bit more at 72 to 79 ft. Most were young. ([DeVries 2013](https://sedarweb.org/documents/s33dw28-gag-mycteroperca-microlepis-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2012/) A)
 - Feb-Mar. PAN: Look above the rock too. At the Panhandle shelf edge, big gag in spawning groups sat up to 33 ft off the bottom, while the smaller scamp stayed close to it. ([USGS](https://pubs.usgs.gov/publication/70034342) B)
+- May. ECF: 160-200 ft off Fort Pierce in May, with dead sardines or cut grunts. ([TCPalm](https://www.aol.com/florida-fishing-dolphin-tuna-cobia-090737479.html) C)
+- May. SE: Wrecks in 75-120 ft off Pompano Beach. ([The](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
+- Nov. SE, MIAMI: After a cold front, patch reefs in 12-30 ft where ballyhoo pile up. Fish a live ballyhoo. ([The](https://theparklander.com/2020/11/15/cool-novembers-bring-hot-fishing-near-shallow-reefs/) C)
 
 ## How to catch it
 
@@ -115,6 +123,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - PAN: Go past 160 ft: that is where males were caught, at 41 in on average. Females averaged 31 in and came from 15 ft out. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/) A)
 - NE, ECF: Go deeper: tagged fish averaged about 23 in at 50 ft and about 34 in from 150 ft out. ([SEDAR10-RD04](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
+- ECF: The 50 lb winner at Sebastian in 2025 ate a live 6 in reef fish caught that morning. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-fishing-tournaments/533446) C)
 
 ### Letting it go
 
@@ -232,7 +241,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
-| SE | 0.5 | 0.5 | 0.5 | 0.4 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 |
+| SE | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 | 0.3 | 0.4 | 0.5 | 0.5 |
 | KEYS | 0.6 | 0.6 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 |
 | SW | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.8 | 0.8 |
 | BIGBEND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -273,6 +282,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend scores now use NOAA reef camera catches. Rank at hidden stations 0.52 -> 0.60 and 0.48 -> 0.60.
 - 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SW season: Apr 0.8 -> 0.65, May 0.8 -> 0.6, Jun 0.8 -> 0.6, Jul 0.8 -> 0.55, Aug 0.8 -> 0.55, Sep 0.8 -> 0.6, Oct 0.8 -> 0.7. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 - 2026-12-29 [#187](https://github.com/samhawkins29/hotspot-fishing-map/pull/187): 521 natural reefs off the Panhandle where a NOAA camera filmed reef fish are on the map and score as reef. The score rises right at them, almost nowhere else.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE May 0.3 -> 0.4, Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Oct 0.35 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

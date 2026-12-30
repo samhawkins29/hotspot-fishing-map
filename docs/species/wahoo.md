@@ -54,8 +54,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, Jan-Feb. TX: Bait on the up-current side of the rig. ([Capt. Tommy Gueldner](https://www.saltwatersportsman.com/?p=48568) B)
 - Tip, NE: Don't run past fish: start in about 120 ft and link spots out to the ledge. ([Steve Grant (C&H Lures)](https://www.youtube.com/watch?v=dR1un5tunBs) B)
+- Tip, Jan. ECF: January wahoo: troll the big peaks in 240-260 ft. ([Capt. Terry Wildey](https://coastalanglermag.com/?p=187355) B)
 - Tip, PAN: Wahoo: shelf edge, the Knuckle and the Nipple, 200 to 450 ft. ([Capt. Adam Peeples](https://greatdaysoutdoors.com/wahoo-fishing-tips-and-tricks/) C)
-- Tip, SE: Troll 100-350 ft, zigzag over ~200 ft wrecks. ([Bar Jacks](https://www.youtube.com/watch?v=6gG3cg62aFo) C)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Nov-Jan. NE: Wahoo are the main offshore target November through January. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/what-you-missed) A)
 - Tip, Dec. NE: December: wahoo on the Ledge on good days. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
@@ -97,6 +97,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan-Feb. TX: A big mark of bait on the up-current side of the rig. Troll three divers and a ballyhoo at 7 to 8 knots. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48568) C)
 - May-Nov. AL, MS, LA, TX: Rig or current edge, both feed wahoo: 21 caught at deep rigs and 24 caught on current edges had eaten much the same food. ([GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
 - AL, MS, LA, TX: Look near lumps, drop-offs and weed lines, in blue water. ([GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A; [Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/wahoo.htm) B)
+- Jan. ECF: Off Sebastian, the bigger peaks in 240-260 ft, a captain says. ([Coastal 2021](https://coastalanglermag.com/?p=187355) C)
+- Aug. ECF: Several came from only 80-120 ft off Fort Pierce in August 2021. ([Coastal 2021](https://coastalanglermag.com/?p=204411) C)
+- Dec. ECF: Any edge where green water turns clear blue-green. A degree or two of temperature change makes it better. ([Coastal 2025](https://coastalanglermag.com/?p=244732) C)
 
 ## How to catch it
 
@@ -135,6 +138,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar. PAN: In March, check the FADs with plugs on the corners and lure-and-ballyhoo rigs. Keep the boat moving when one hits. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-20-26-2026/) C)
 - Dec-Feb. LA: Diving plugs around the rigs at 7 to 9 knots. High speed hasn't paid off here for one Venice captain. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/cold-water-means-hot-action-for-tuna-and-wahoo-out-of-venice/) C; [Sport Fishing](https://www.sportfishingmag.com/?p=44015) C)
 - Feb-Mar. LA: Keep the boat moving when one hits. If another is coming, it's usually within 10 to 15 seconds. ([Louisiana Sportsman](https://www.louisianasportsman.com/?p=44560) C)
+- Jan. ECF: Wahoo lures at 12-14 knots on 7 ft of No. 10 wire. When one hits, keep the boat moving. ([Coastal 2021](https://coastalanglermag.com/?p=187355) C)
+- Feb. ECF: Live blue runners: one Fort Pierce charter boated eight that way on a February day in 2024. ([TCPalm](https://www.aol.com/florida-fishing-yahoo-wahoo-treasure-124106494.html) C)
+- Apr-May. ECF: While you troll for mahi, keep one ballyhoo down 40-60 ft on wire. ([Coastal 2021](https://coastalanglermag.com/?p=190857) C; [TCPalm](https://www.aol.com/florida-fishing-dolphin-tuna-cobia-090737479.html) C)
 - If it's slow: NE: Marking fish that won't hit lures, with boats all around? Switch to live bait. It took a later Wahoo Shootout winner until mid afternoon, then he caught four or five. ([Frank Vining](https://www.youtube.com/watch?v=lZ7B6u3KS34) B)
 - If it's slow: NE: Go back late to where you got bit early. The 2026 Wahoo Shootout winner caught one of 70 lb that way about 4 PM. ([Capt. Kris Nowicki](https://www.youtube.com/watch?v=SSeTn3DDIrM) C)
 - If it's slow: NE: After an hour with no more strikes, a captain out of Mayport moved in to where the water changed by a couple of degrees. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
@@ -345,6 +351,7 @@ Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-adv
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.35 -> 0.4, Jun 0.3 -> 0.5, Jul 0.3 -> 0.5, Aug 0.3 -> 0.5, Sep 0.35 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December-February 0.3 -> 0.4 (slow month). Why: longline sets past 2,000 ft had them as often in January and February as in summer, but anglers rarely connect.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

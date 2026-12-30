@@ -5200,6 +5200,210 @@
   "oisst_mrip_pan": {
    "grade": "A",
    "score": 100
+  },
+  "ecse_dbnj_2023_12_29": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_dbnj_whiting_season": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_dbnj_2023_02_10": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_dock_croaker": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_2024_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_2022_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_sargeant_sebastian_1999": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_dbnj_2023_02_24": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_korczynski_2021_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_korczynski_2020_12": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_martin_surf": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_spanish_holidays": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_cs_grouper_hogfish_2024": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_bigjacks_2020": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_sws_reefwreck": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_pk_hogfish_2019": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_pk_patch_2020": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_bonito_2016": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fsf_permit_2024": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_cobia_bulls_2014": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2021_01": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2021_04": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2022_04": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2022_05": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2022_06": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wildey_2025_12": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_hester_2021_08": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_samuel_2026_12": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_cameron_2026_06": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_2024_02": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_late_may": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_grouper": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_killer_mothers_day": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_montz_sword": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_jeffrey_yft": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_bolin_yft": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_wickstrom_tile": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_insider_apr2025": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_fs_tourn_sep2025": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecse_ifa_titusville_2020": {
+   "grade": "C",
+   "score": 55
+  },
+  "ecs_tremain2004": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_tremain1995": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_snelson1979": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_boem2022": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_barbieri2003": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_kilfoyle2017": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_noaaocul": {
+   "grade": "A",
+   "score": 80
+  },
+  "ecs_robillard2007": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_runde2019": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_boucek2022": {
+   "grade": "A",
+   "score": 85
+  },
+  "ecs_johnson1991": {
+   "grade": "A",
+   "score": 85
   }
  },
  "matches": {

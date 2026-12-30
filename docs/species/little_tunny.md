@@ -80,6 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov. SW: Within a mile of the Anna Maria beaches: a live shiner on a long-shank hook with no weight. ([The 2020](https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/) C)
 - Jul. PAN: Topwater plugs are fun for them off the beach, a forum post from July says. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
 - PAN: Troll and you will likely find them. They were the second most caught fish on northwest Florida charter trolling trips in 1984, nearly twice as many as king mackerel. ([Brusher 1987](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr492/mfr49213.pdf) A)
+- Jun-Aug. SE: Off Jupiter: chum with glass minnows, then cast a fly that looks like one. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fly-fishing-for-bonito/397473) C)
 - Tip, Jul. SW: July mackerel and bonito: shiners on top over ledges in 40-75 ft. ([Capt. Warren Girle](https://www.islander.org/2018/07/summertime-pattern-settles-in-produces-stellar-fishing/) C)
 - Tip, Nov. SW: November bonito within a mile of the beach. ([Capt. David White](https://www.islander.org/2020/11/fish-offshore-with-calm-winds-inshore-when-it-whips-up/) C)
 - Cast to surface-feeding schools; great kingfish and tuna bait. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
@@ -230,6 +231,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 9/12 months; SE: peak Ju
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): BIGBEND Jun 0.3 -> 0.4, Jul 0.3 -> 0.4, Aug 0.3 -> 0.4, Sep 0.3 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

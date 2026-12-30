@@ -45,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - all year. PAN, SW: No clear best month over the 900-1,800 ft slope. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Tip, KEYS: 1,400-1,800 ft along steep canyons and shelf flats. ([Capt. Nick Stanczyk](https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/) A)
 - Tip, SE: Night: rips and weedlines over 1,200-1,800 ft, baits around the thermocline. ([Capt. Pat Price](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) B)
+- Tip, Aug. ECF: Swordfish off Sebastian: 1,500 ft, 40 miles out. ([Capt. Roger Montz](https://coastalanglermag.com/?p=137565) C)
 
 ### Spawning
 
@@ -77,6 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: By day off Miami: 1,600-2,000 ft, on bumps and holes just east of the steep drop. Start south and drift north. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) A)
 - Jun-Aug. LA: Ledge drops in 1,100-1,600 ft, with the bait about 200 ft off the bottom. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
 - PAN: Bottom of 1,000 to 2,500 ft. About 6 in 10 of the 188 swordfish tagged off the Panhandle with a good position were there. The typical one was over 1,700 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- Aug. ECF: One Sebastian crew runs about 40 miles to the middle of the Gulf Stream and drops in 1,500 ft. ([Coastal](https://coastalanglermag.com/?p=137565) C)
 
 ## How to catch it
 
@@ -108,6 +110,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: A Destin-area captain's first bait is a fresh bonito strip, with 18-20 lb of drag while he waits. ([Great Days Outdoors](https://greatdaysoutdoors.com/catching-swordfish/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-10-16-2026/) C)
 - LA: Dead squid or eel, with the weight 100-150 ft above it. After the bite, wind hard instead of lifting the rod. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/anglers-can-find-exciting-action-out-of-fourchon-marina/) C; [Louisiana Sportsman](https://www.louisianasportsman.com/?p=56288) C)
 - Dec. AL: Ignore the first taps. Wait until the line goes slack, with 18-22 lb of drag. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
+- ECF: Foot-long belly strips of bonito, mahi or wahoo, 10 lb of lead and lights up the line. It can take all day to get one bite. ([Coastal](https://coastalanglermag.com/?p=137565) C)
 - If it's slow: SE: Move the lead every five minutes, from 50 to 200 ft off the bottom. Small change in the rod tip? Drop back 50 ft, wait, then wind. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=vVF9JHhtCR4) C)
 - Tip, SE: Let a whacking sword load up before winding. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) B)
 - Tip, KEYS: Watch the rod tips. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) B)
@@ -279,6 +282,7 @@ NE: peak Jan, Feb, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Jan, J
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 48/48 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled year-round (Gulf larvae; authors' inference, low; rooker2012); moon caveat reworded: fish deeper at night near full moon (lerner2013). weights {'sst': 0.0, 'front': 0.15, 'chl': 0.05, 'depth': 0.8, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.263, 'chl': 0.105, 'depth': 0.474, 'slope': 0.158, 'struct': 0.0}; depth {'min': 600, 'opt_min': 1200, 'opt_max': 2400, 'max': 25000} -> {'min': 700, 'opt_min': 1200, 'opt_max': 3000, 'max': 25000}; slope set; front floor 0.4
 - 2026-12-24 [#107](https://github.com/samhawkins29/hotspot-fishing-map/pull/107): Depth 1,200-3,000 ft everywhere -> by region (Gulf 1,000-1,800, Keys 900-1,900, SE 900-2,100, ECF 900-1,800, NE 1,000-2,600 ft). Flat months -> August to December best off NE, less so in the Keys and SE. Southwest Florida shown. Breaks 0.26 -> 0.10, drop-offs 0.16 -> 0.10, water color out. Why: catch per hook on 35,000 NOAA longline sets; on held-back years the match went -0.08 -> 0.45, mostly in the Gulf. See docs/SWORDFISH.md.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

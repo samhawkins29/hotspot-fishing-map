@@ -41,6 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Oct. MS: Inshore from April, once the water is 70°F, until the first strong cold front. One captain likes July best. ([Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C; [Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C)
 - Apr-Oct. AL: In Alabama and nearby states people catch them from April to October, often in bays. ([Strelcheck 2004](https://consensus.app/papers/details/w:8a946eed-6145-4543-862d-3c5895a56215/) A)
 - Jun-Sep. MS: Mississippi anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Feb. ECF: A federal study calls Cape Canaveral an important winter home for them. ([BOEM 2022](https://espis.boem.gov/final%20reports/BOEM_2022-018.pdf) A)
 - Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Tip, Oct. AL: Calm water brings tripletail up. ([Capt. Richard Rutland](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
 - Tip, SW: Switch to markers for tripletail. ([Randall Shaw](https://www.youtube.com/watch?v=EmtPHCmeaQU) C)
@@ -50,7 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Mar-Aug. BIGBEND: Spring adds tripletail, tarpon and cobia; tarpon peak in summer. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) C)
 - Tip, Dec-Feb. ECF: Bight tripletail Dec-Feb at 68-70 F; hits at 6-12 ft. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 - Tip, Mar-Jun, Oct, Dec. SW: Sarasota tripletail: March to June, October and December. ([Capt. Rick Grassett](https://www.visitsarasota.com/article/monthly-fishing-reports-sarasota-area) C)
-- **Still missing:** NE Dec-Feb; ECF Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Jan-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
+- **Still missing:** NE Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Jan-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
 
 ### Spawning
 
