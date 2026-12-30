@@ -21,6 +21,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Off Palm Beach, large numbers show only when the water is below 77°F. ([Kajiura](https://sicb.org/?p=15260) B)
+- Jul-Sep. LA, TX, MS, AL: Late summer: warm bottom water held the most. Blacktips were on 52% of longline sets above 82°F on the bottom, about 14% at 66-74°F and none below 66°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 - The app: surface water best at 66.2-86.9 °F, found at 62.6-93.2 °F. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 
 ### Breaks, color and drop-offs
@@ -36,6 +37,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Oct. PAN: Beach anglers got them on 6 of 1,000 trips in these months, 1 the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Jul. PAN: In the bays from Panama City to Apalachicola, survey nets had blacktips in 34 to 41% of sets from May to July, 22% in April and 16% in October. Most were young. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Dec-Feb. PAN: In winter they move deeper. Survey boats off Alabama found some in about 165-330 ft, where the water was 64-68°F. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
+- Jun. AL, MS: Off Alabama and Mississippi, survey longlines caught the most blacktips in June. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
+- Dec-Feb. AL: In winter blacktips move deeper off Alabama. Winter survey trips found some in about 165-330 ft, in 64-68°F water. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
+- Jun-Sep. AL: Alabama anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Aug. MS: Mississippi anglers have caught them best from May to August (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Mar-Apr, Nov.
 
 ### Spawning
@@ -49,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nearly all fish: croakers most, then mullet and herrings such as pogies. Grown ones also take catfish. ([Alewijnse 2020](https://consensus.app/papers/details/w:7fc94646-ffdd-4052-a7fa-3e2b60d9ab35/) A; [Bethea 2004](https://int-res.com/abstracts/meps/v268/p245-264) A; [Matich 2020](https://consensus.app/papers/details/w:096d2a20-5413-436e-b041-b583a814288b/) A)
 - Small schooling fish: sardines, menhaden, mullet, herring and anchovies. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/) B)
 - NE: In summer off North Carolina, DNA from just 6 blacktips turned up menhaden most, then shrimp. ([Ryburn 2026](https://consensus.app/papers/details/w:7e63858a-86fb-4275-ad16-ed01a0f91bb4/) A)
+- Jun-Jul, Oct-Nov. AL, MS, LA, TX: Menhaden are a close-in bait: five in six caught by survey trawls in summer and fall were inside 60 ft. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
 ### Stays put or follows
 
@@ -61,6 +67,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - KEYS: Flats 3-5 ft deep beside a deep channel, while the water moves. Chum with fresh barracuda or jack and wait until you see one to cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
 - PAN: East of Panama City, Indian Pass was best: 69% of survey net sets had blacktips, mostly young. Crooked Island Sound had 29%, St. Joseph Bay 17% and St. Andrew Bay 6%. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Jul-Sep. LA, TX: Late summer: survey longlines caught blacktips on over half the sets in about 30-60 ft, about 30% in 100-180 ft and almost none past 300 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- TX: In Texas bays look near the passes to the Gulf, in half-salty water. Blacktips were most plentiful from south Galveston Bay to Corpus Christi. ([Dominguez 2026](https://www.tamug.edu/wellsfisherieslab/pdf/publications/dominguez-lein-roring-et-al-2026.pdf) A)
+- Jul-Sep. LA, TX: Late summer: skip dead zone water in 60-100 ft. Blacktips were on 23% of longline sets where bottom oxygen was low, against 46% where it was good. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- Jun-Aug. LA: West of the Mississippi River, summer low oxygen may push menhaden schools tight to the beach. Worth a look there for the fish that eat them. ([Gulf 2015](https://sedarweb.org/documents/s63rd12-the-gulf-menhaden-fishery-of-the-gulf-of-mexico-a-regional-management-plan-2015-revision) B)
+- Jun-Jul. LA: Central Louisiana summer dead zone: 59% of bottom readings in 30-60 ft were low in oxygen, 42% in 60-90 ft, 25% in 90-120 ft, almost none past 180 ft. It varies a lot by year. ([NOAA](https://www.ncei.noaa.gov/waf/hypoxia-waf/documents/hypoxia/csv/) A)
+- Jun-Jul. TX: Off Texas the dead zone is smaller: 15% of June and July bottom readings in 30-60 ft were low in oxygen, 11% in 60-90 ft and almost none past 90 ft. ([NOAA](https://www.ncei.noaa.gov/waf/hypoxia-waf/documents/hypoxia/csv/) A)
+- Jun-Sep. AL, MS, LA, TX: A storm or front mixes oxygen back down to the bottom, but the dead zone builds again afterwards. ([NOAA](https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/physicalPlates/HypoxiaOccurrenceLayerGuidanceFinal.htm) B)
 
 ## How to catch it
 

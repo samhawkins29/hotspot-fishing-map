@@ -46,6 +46,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. SW: In Tampa Bay, adults were found more often near the inlets in September to November, and in the saltiest parts of the bay. ([Froeschke 2020](https://consensus.app/papers/details/w:1b5469d3-c080-42eb-85d1-60ef242f12eb/) A)
 - Dec-Apr. PAN: Along beaches, jetties and passes: on 7% of trips now, 0.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May. PAN: Around Apalachicola, survey nets had sheepshead along the shore most in May: 23% of hauls, against 12% in the other months. Some stay in the bay all summer. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- Jan-Mar. AL: In Alabama they start to gather in January around deep structure at the lower end of the bays. Most spawning is in February and March. ([Rainer 2023](https://www.outdooralabama.com/articles/now-time-target-sheepshead-coastal-waters) B)
+- Feb-Apr. LA: Louisiana sheepshead spawn from late February through late April. ([Render 1992](https://consensus.app/papers/details/w:713b5b13-e7a6-41d8-bb37-4332c044c5a0/) A)
+- Feb-Apr. TX: In Texas, sheepshead catch rates go up in the spawning months, February to April. Survey nets find them most around Gulf passes on the middle and lower coast. ([Getz 2026](https://consensus.app/papers/details/w:c63cdccd-ee16-437b-9c5e-14b3f1c694e9/) A)
+- Nov. TX: November is the best spring or fall month in Matagorda and Aransas bays: in 56% and 65% of nets, against 25% and 35% in September. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- Jan-Mar. AL: Alabama anglers have caught them best from January to March (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov-Mar. MS: Mississippi anglers have caught them best from November to March (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Oct-Jan. LA: Louisiana anglers have caught them best from October to January (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Dec-Mar. PAN: Winter sheepshead: the down-current side of bridge pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
 - Tip, Feb. AL: February: wood and seawalls in 5 to 6 ft. ([Capt. Tanner Deas](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-february-20-26-2026/) C)
 - Tip, Feb-Mar: Sheepshead pile up to spawn in February and March. ([Dave Ferrell](https://www.youtube.com/watch?v=AV3jpZfd6Qk) A)
@@ -63,6 +70,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - It grazes what grows on hard things: barnacles, mussels, clams and sea squirts, plus the small crabs and worms living there. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A; [Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A; [Trophic](https://consensus.app/papers/details/w:f0fa294c-9470-43c7-af8d-6ae6ea0a50a7/) A; [Gutierrez 2023](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Regional-Variation-in-Feeding-Patternsof-Sheepshead.pdf) A)
 - Barnacles, crabs and shrimp, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - NE: On offshore reefs from the Carolinas to north Florida it eats growths scraped off the rock. Barnacles and crabs were a smaller part. ([Sedberry 1987](https://aquila.usm.edu/goms/vol9/iss1/3) A)
+- AL, MS, LA, TX: At Louisiana rigs, barnacles are the main food, with some stone crab. ([Munnelly 2020](https://sedarweb.org/documents/sedar-74-rd91-spatial-and-temporal-influences-of-nearshore-hydrography-on-fish-assemblages-associated-with-energy-platforms-in-the-northern-gulf-of-mexico) A)
+- TX: Sheepshead food changes along the Texas coast. At Galveston it was mostly tiny amphipods; at Port Aransas barnacles came first. (53 stomachs). ([Gutierrez 2023](https://consensus.app/papers/details/w:3964641d-fc0b-466d-9e40-0eb75dd21bac/) A)
+- Mar-May. AL, MS, LA, TX: In Mississippi Sound sheepshead ate mostly crustaceans, such as crabs, and shellfish. Big ones also took small fish, mostly in spring. ([Overstreet 1982](https://core.ac.uk/download/301286602.pdf) A)
 
 ### Stays put or follows
 
@@ -76,6 +86,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oyster bars, seawalls and creeks. In late winter, rocks, artificial reefs and channel markers. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - Jan-Mar. SW: Tampa Bay: small rock piles and old bridge rubble in the middle of the bay, as well as the bridges. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=99SFaG31Oow) A)
 - Dec-Mar. PAN: The down-current side of bridge pilings on calm, foggy mornings. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)
+- LA: At small Louisiana rigs in under 60 ft, sheepshead were thicker near the Mississippi River mouth than out west. Near the mouth, rigs over mud held more than over sand. ([Munnelly 2020](https://sedarweb.org/documents/sedar-74-rd91-spatial-and-temporal-influences-of-nearshore-hydrography-on-fish-assemblages-associated-with-energy-platforms-in-the-northern-gulf-of-mexico) A)
+- Jan-Mar. AL: For sheepshead, an Alabama state biologist points to the Perdido Pass jetties and the gas rigs. ([Rainer 2023](https://www.outdooralabama.com/articles/now-time-target-sheepshead-coastal-waters) B)
+- Jun-Aug. AL, MS, LA, TX: At small Louisiana rigs in 18 to 55 ft in summer, the ones with more legs tended to hold more sheepshead. ([Munnelly 2020](https://sedarweb.org/documents/sedar-74-rd91-spatial-and-temporal-influences-of-nearshore-hydrography-on-fish-assemblages-associated-with-energy-platforms-in-the-northern-gulf-of-mexico) A)
+- AL, MS, LA, TX: On Texas artificial reefs, cameras saw sheepshead on the ones in about 110 to 200 ft, not the deeper ones, and more on sunken ships. ([Ajemian 2015](https://dx.doi.org/10.1371/journal.pone.0126354) A)
 
 ## How to catch it
 

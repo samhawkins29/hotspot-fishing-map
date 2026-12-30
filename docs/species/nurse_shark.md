@@ -49,6 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Caves and crevices by day. After dark they move shallower than about 66 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
+- Jul-Sep. AL, MS, LA, TX: Alabama has them: on 11% of late summer longline sets in 100-180 ft. None of the Louisiana and Texas sets caught one. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 

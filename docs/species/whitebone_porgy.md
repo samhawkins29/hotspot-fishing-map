@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-Aug. NE, ECF: Spawning season, probably peaking in May. ([Waltz 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf) A)
+- Jan-Mar. AL: Alabama anglers have caught them best from January to March (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Sep-Mar; ECF Sep-Mar; SE all year; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning

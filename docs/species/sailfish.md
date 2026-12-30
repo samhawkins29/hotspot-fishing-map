@@ -54,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. PAN: They gather on bait closer to shore after September 1, and October has the most billfish, an older Panhandle article says. ([Florida Sportsman](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
 - Feb, Apr, Nov. KEYS: Best in Feb and Apr and Nov: anglers caught them on 7% of boat trips past 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul-Oct. PAN: Mostly July to October. Of 868 sailfish tagged off Destin and the Panhandle from 1962 to 2004, 90% were in those months, with the most in September. April and May had 3%. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- May-Sep. LA, AL, TX: NOAA longline logs show boats caught sailfish in the Gulf at about twice the rate of the rest of the North Atlantic from May to September. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jan-Feb. SE: Stuart sailfishing is best January-February; seas can be rough. ([Rounder1, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) B)
 - Tip, Jul-Aug. SE: Summer sailfish off Stuart, in flat calm. ([Capt. Art Sapp](https://www.youtube.com/watch?v=GkiArhfmhUM) C)
@@ -91,6 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Sep. PAN: About 40 to 60 miles off Destin, mixed with white marlin. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-28-september-3-2026/) C)
 - Sep-Oct. PAN: Look closer in come fall. In September and October 7 of 10 tagged off the Panhandle were inside the 600 ft line, half in 340 ft or less. From May to August the typical one was over 820 ft. Tags through 2004. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - PAN: In a 1980 NOAA survey of big game boats from Panama City to Mobile, sailfish were raised mostly inside the 600 ft line. ([Pristas 1981](https://repository.library.noaa.gov/view/noaa/5464/noaa_5464_DS1.pdf) A)
+- LA, AL, TX: Newly hatched sailfish (not grown fish) were thickest along current fronts and warm eddies on the west edge of the Loop Current. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
 
 ## How to catch it
 
