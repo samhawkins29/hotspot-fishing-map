@@ -43,7 +43,7 @@ export function stateCardHTML(f, { guide, kb }) {
     <h3>${esc(f.name)} off ${esc(f.stateName)}</h3>
     <p class="small">No score here yet: this water is not tested yet.${hasState(guide, f.id, f.st) ? '' : ` We have no research or captain tip on this fish from ${esc(f.stateName)}, so these lines come from elsewhere.`}</p>
     ${look ? `<p><strong>Look for:</strong> ${esc(look)}</p>` : ''}${tip ? `<p><strong>${tip.from ? `How they do it in ${esc(tip.from)}` : 'How'}:</strong> ${esc(firstLine(tip.text))}</p>` : ''}
-    ${rigHTML(kb, f.id)}
+    ${tip && !tip.from ? '' : rigHTML(kb, f.id) /* our usual rig could argue with that captain */}
     ${rulesFold(f.id, f.water)}
     ${moreHTML('See more', moreHTML('How to catch it', f.how, { sub: true }) + moreHTML('Season and where to look', f.where, { sub: true }) + moreHTML('What it eats', f.food, { sub: true }), { cls: 'hs-more-fish' })}
   </div>`;
