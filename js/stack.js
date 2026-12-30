@@ -17,14 +17,14 @@ export const STACK = [
   // weather goes over the fish colors, so a storm is never hidden under them
   ['weather', ['radar']],
   // lines: the bottom first, then the water, then your route
-  ['lines', ['contours-minor', 'contours-casing', 'contours-line', 'hardbottom-line', 'reefzones-line', 'oldgrounds-line', 'closed-areas-line',
+  ['lines', ['contours-minor', 'contours-casing', 'contours-line', 'hardbottom-line', 'reefzones-line', 'oldgrounds-line', 'no-anchor-line', 'closed-areas-line',
     'ssh-casing', 'ssh-line', 'gs-edge-casing', 'gs-edge', 'breaks-ledge-glow', 'breaks-casing', 'breaks-line-minor', 'breaks-line',
     'route-runin', 'route-casing', 'route-line', 'warnings-fill', 'warnings-line', 'lightning']],
   // words and arrows: when two collide the higher one is kept, so land names give way first
   ['labels', ['land-road-label', 'land-town', 'contours-minor-label', 'contours-label', 'oldgrounds-label', 'gs-arrow', 'cur-arrow', 'ssh-label', 'ssh-center',
     'gs-label', 'sat-gaps-age', 'breaks-label', 'breaks-ledge-label', 'closed-areas-label', 'route-leg-label', 'warnings-label']],
   // spots
-  ['marks', ['me-acc', 'piers-circle', 'piers-label', 'structures-circle', 'structures-label', 'hotspot-structs', 'catches-dot', 'gpx-icon', 'gpx-label',
+  ['marks', ['me-acc', 'piers-circle', 'piers-label', 'structures-circle', 'structures-label', 'no-anchor-label', 'hotspot-structs', 'catches-dot', 'gpx-icon', 'gpx-label',
     'route-pts', 'route-s-pts', 'route-pt-label', 'topspots-outline', 'topspots-pts', 'topspots-pts-num']],
   // what you are doing right now
   ['tools', ['ramp-pick-line', 'ramp-pick-pt', 'ramp-pick-label', 'shared-line-casing', 'shared-line', 'shared-pt', 'shared-num', 'dayplan-dot', 'dayplan-n', 'dayplan-who',

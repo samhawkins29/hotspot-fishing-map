@@ -48,6 +48,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/relief.js`: shaded relief
 - `js/cobia-run.js`: cobia beach run band
 - `js/closed-areas.js`: closed areas, drawn and scored zero
+- `js/no-anchor.js`: banks off Alabama to Texas where you may not anchor: outline and card line
 
 ### Scores and fish
 
@@ -215,6 +216,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/structure_types.json`: names for the structure types
 - `data/hardbottom.json`: mapped reef and hard bottom
 - `data/reef_zones.json`: fish havens
+- `data/no-anchor.json`: banks off Alabama to Texas where a fishing boat may not anchor (Flower Garden Banks sanctuary, Gulf coral areas); copied from `tools/gulf_places_2026_12/areas.json`
 - `data/gulf-places.json`: built, reefs, wrecks, rigs and natural bottom off Alabama, Mississippi, Louisiana and Texas (not scored)
 - `data/old-grounds.json`: built, the 1963 fishing grounds
 - `data/depth.bin`: built, half-mile depth grid
