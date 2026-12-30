@@ -360,6 +360,24 @@ def _swbb():
 
 for _sid, _txt in _swbb().items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", SWBB_PR, "merged", _txt + ". Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md)."))
+# East coast round two (tools/east_coast_2026_12): months from its own list, and a note for each fish that only got words
+EAST_PR = 214
+
+
+def _east():
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "east_coast_2026_12")
+    out = {}
+    for c in json.load(open(os.path.join(here, "changes.json"), encoding="utf-8"))["changes"]:
+        kind, area, *month = c["set"].split(".")
+        out.setdefault(c["fish"], {}).setdefault(area, []).append(f"{MONTH_NAMES[int(month[0])]} {c['old']:g} -> {c['new']:g}" if kind == "season" else "now shown as Uncommon here")
+    return {f: "; ".join(f"{a} " + ", ".join(v) for a, v in areas.items()) for f, areas in out.items()}
+
+
+for _sid, _txt in _east().items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", EAST_PR, "open", _txt + ". Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md)."))
+for _sid in ("sheepshead wahoo swordfish yellowfin_tuna hogfish permit gray_snapper mutton_snapper black_grouper dolphinfish southern_flounder black_drum red_drum gray_triggerfish crevalle_jack spanish_mackerel "
+             "florida_pompano southern_kingfish golden_tilefish little_tunny king_mackerel").split():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-29", EAST_PR, "open", "Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change."))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

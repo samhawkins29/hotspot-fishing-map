@@ -188,7 +188,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 | ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 |
-| SE | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.7 | 0.8 |
+| SE | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.4 | 0.4 | 0.3 | 0.3 | 0.4 | 0.7 | 0.8 |
 | KEYS | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 |
 | SW | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
@@ -229,6 +229,7 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 77-87.8 -> 73.4-86.0F (adult preference 24-26C in SE FL, Gulf use >28C); SE season Nov-Feb high/Jun-Oct low (contradicted flat 0.6); KEYS spring-summer peak; sst_confidence low->medium (Florida adult telemetry) (rider2021).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: SE Jun 0.35 -> 0.4, Jul 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

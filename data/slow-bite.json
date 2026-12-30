@@ -127,12 +127,14 @@
     ],
     "yellowfin_tuna": [
       {"regions": ["PAN"], "text": "Marking them deep, at 250 ft or more? Save your bait. Try the next rig, or come back in the last hour of light.", "src": ["pan_gdo_sep18"]},
-      {"regions": ["AL"], "text": "Feeding behind the boat but not eating? Go to 40 or 50 lb leader or fly a kite. They may turn on later in the day.", "src": ["gulf_gdo_jul17"]}
+      {"regions": ["AL"], "text": "Feeding behind the boat but not eating? Go to 40 or 50 lb leader or fly a kite. They may turn on later in the day.", "src": ["gulf_gdo_jul17"]},
+      {"regions": ["ECF"], "text": "No birds on the radar? Move on. No birds, no tuna, a Canaveral captain says.", "src": ["ecse_jeffrey_yft"]}
     ],
     "gray_triggerfish": [
       {"regions": ["SW"], "text": "Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait.", "src": ["gap2_hub_may"]},
       {"regions": ["PAN"], "text": "Only small ones? Move to the next pyramid or reef ball.", "src": ["pan_gdo_nov13"]},
-      {"regions": ["PAN"], "text": "No bites felt in the first six seconds? Your hook is probably bare. Check it.", "src": ["pan_gdo_trigger"]}
+      {"regions": ["PAN"], "text": "No bites felt in the first six seconds? Your hook is probably bare. Check it.", "src": ["pan_gdo_trigger"]},
+      {"regions": ["ECF"], "text": "Mahi haven't shown up yet in April? Drop to the bottom in 85-90 ft for triggerfish until they do.", "src": ["ecse_wildey_2021_04"]}
     ],
     "southern_flounder": [
       {"regions": ["PAN"], "moveMin": 15, "text": "Give a reef 5 to 15 minutes, then try the next one.", "src": ["pan_gdo_nov27"]}
@@ -145,7 +147,8 @@
     ],
     "red_drum": [
       {"regions": ["ECF"], "text": "Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel.", "src": ["atl_fs_lagoon"]},
-      {"regions": ["PAN"], "moveMin": 10, "text": "School moved off? Anchor and wait 5 to 10 minutes instead of chasing it.", "src": ["pan_gdo_sep4"]}
+      {"regions": ["PAN"], "moveMin": 10, "text": "School moved off? Anchor and wait 5 to 10 minutes instead of chasing it.", "src": ["pan_gdo_sep4"]},
+      {"regions": ["ECF"], "text": "Cold front and low water? Stop moving the lure. Let a soft plastic lie still beside the school.", "src": ["ecse_ifa_titusville_2020"]}
     ],
     "spanish_mackerel": [
       {"regions": ["PAN"], "moveMin": 5, "text": "Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next.", "src": ["pan_gdo_sep4"]}
@@ -243,6 +246,9 @@
     "cam_winter_wahoo": {"label": "Coastal Angler Magazine", "url": "https://coastalanglermag.com/tips-for-winter-wahoo/", "grade": "C"},
     "davis2017": {"label": "Davis 2017", "url": "https://repository.library.noaa.gov/view/noaa/27171", "grade": "A"},
     "dbnj_slow_bite": {"label": "Daytona Beach News-Journal", "url": "https://sports.yahoo.com/fishing-report-casting-doubt-fishing-093009491.html", "grade": "C"},
+    "ecse_ifa_titusville_2020": {"label": "HuntingLife 2020", "url": "https://huntinglife.com/?p=306419", "grade": "C"},
+    "ecse_jeffrey_yft": {"label": "Sport Fishing", "url": "https://sportfishingmag.com/?p=61947", "grade": "C"},
+    "ecse_wildey_2021_04": {"label": "Coastal 2021", "url": "https://coastalanglermag.com/?p=190857", "grade": "C"},
     "fb_work_back": {"label": "FishingBooker", "url": "https://fishingbooker.com/blog/maximize-offshore-fishing-action/", "grade": "C"},
     "feeley2018": {"label": "Feeley 2018", "url": "https://bigfishinitiative.com/wp-content/uploads/2024/06/Feeley-et-al-2018.pdf", "grade": "A"},
     "fifr_amberjack": {"label": "Florida Insider Fishing Report", "url": "https://www.youtube.com/watch?v=SNeA6nAX19g", "grade": "C"},

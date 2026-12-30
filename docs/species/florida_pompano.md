@@ -97,6 +97,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=yHvU99wax74) C)
 - PAN: Ghost shrimp on a single drop with 20 lb leader. Check it every 15 minutes. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-4-10-2026/) C)
 - Oct-Nov. PAN: In the bay and pass: hop a 3/8 oz pink and chartreuse jig about a foot off the bottom, with a small teaser fly above it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
+- SE: Martin County surf: a two-hook rig with small baits, such as clam strips, shrimp pieces or sand fleas. ([Martin](https://discovermartin.com/surfs-up-for-pompano/) C)
 - If it's slow: SW: Keep moving. One spot can be quiet for hours, then a school comes through. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - If it's slow: PAN: Still water: move after 20 to 30 minutes. Current through a cut: stay an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)
@@ -110,6 +111,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep. PAN: 7:00 to 8:30 am, mostly outside the bar in darker blue water. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - May. PAN: South or southeast wind brings them close to the beach. After a front they go deeper. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-1-7-2026/) C)
 - Mar-May. AL, MS, LA, TX: Fish for them by day. In the Horn Island surf they fed mainly in daylight. ([Modde 1983](https://consensus.app/papers/details/w:184bcb1c-d5b7-4ff9-b7e9-042f240ce6b5/) A)
+- SE: Martin County surf: the incoming tide and the start of the outgoing. ([Martin](https://discovermartin.com/surfs-up-for-pompano/) C)
 - Tip, Sep. PAN: September pompano: 7:00 to 8:30 am, past the bar in the dark blue water. ([Justin Reed](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - Tip, Apr. PAN: In April, 15 to 20 minutes is often enough to tell if pompano are moving through a spot, because they travel in waves. An east to southeast wind can help while the surf is still fishable. Around a neap tide, fish already there may stay. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-10-16-2026/) C)
 - Tip, Mar-Apr. PAN: The beach bite needs water in the more dependable 68°F range. In late March and early April, fish farther east where the first fish arrive, then work west as April goes on. At low tide, early and late, fish can be very close in, sometimes right on top of the bar. ([Blake Hunter](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
@@ -275,6 +277,7 @@ NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, No
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December-February 0.1 -> 0.4-0.5. Why: beach anglers catch them all winter at a third to a half of the best months' rate.
 - 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Pompano peak in April in the surf; March and May are good, July is the slowest summer month. Why: tools/destin_science_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

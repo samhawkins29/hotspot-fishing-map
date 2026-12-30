@@ -87,6 +87,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
+- Tip, Dec. ECF: December snapper: 90-150 ft, live shrimp or cut bait. ([Capt. Bo Samuel](https://coastalanglermag.com/st-lucie-county-offshore-december-2026/) C)
 - Tip, PAN: Whole squid or whole ruby red on a 70 ft wreck. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
 
 ### How to fish it

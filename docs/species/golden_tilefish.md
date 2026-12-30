@@ -64,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: South of Destin, science sets caught them on 27 of 32 tries in 950 to 1,165 ft. That beat 17 of 33 in 590 to 950 ft. Past 1,345 ft, 47 sets caught none. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 - AL, MS, LA, TX: Depth and clay on the bottom both mattered in a Gulf-wide NOAA test of where tilefish are caught. By word of mouth, they like firm mud. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
 - Jul-Sep. AL, MS, LA, TX: Go past 600 ft, and 800 is better: on 55% of longline sets in 600-800 ft and 79% in 800-1,230 ft, against 5% in 300-600 ft. The bottom was about 55°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- ECF: About 15 miles off Fort Pierce. Start on a flat area in 500-700 ft, where the depth lines are far apart. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ## How to catch it
 
@@ -227,6 +228,7 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
 
 ## Where the data lives
 

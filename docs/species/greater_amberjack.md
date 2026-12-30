@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 80-250 ft, found in 30-525 ft; NE best in 100-250 ft, found in 50-500 ft; ECF best in 100-250 ft, found in 50-500 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
+- Tip, May. ECF: May: amberjack on the same 160-200 ft spots as grouper. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) B)
 - Tip, May. SW: May off Fort Myers: amberjack, African pompano and yellowtail past 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/southwest-florida-weekend-fishing-forecast/402036) C)
 - Tip, SE: Amberjack: deep wrecks from 150 ft out to 400. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - Tip, Nov. BIGBEND: November amberjack: wrecks in 50-70 ft. ([Capt. Nick Warrington](https://www.highoctanefishing.com/fall-fishing-in-crystal-river-florida) C)
@@ -89,6 +90,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - AL, MS, LA, TX: Pick the tall stuff: from the Alabama line to Cape San Blas, cameras counted about 3 times more amberjack on reefs standing over 6.5 ft than on lower ones. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 - AL, MS, LA, TX: Fish tight to the rig: at three Louisiana rigs in the 1990s the crowd ended about 60 ft out on the shelf and about 33 ft out at a deepwater one. ([Stanley 1998](https://platformresearch.msi.ucsb.edu/node/368) A)
 - AL, MS, LA, TX: At one Louisiana rig in 720 ft, nearly 9 in 10 fish were in the top 200 ft. Below about 380 ft there was almost nothing. ([Stanley 1998](https://platformresearch.msi.ucsb.edu/node/368) A)
+- May. ECF: The same 160-200 ft spots that hold grouper off Indian River County. ([TCPalm](https://www.aol.com/florida-fishing-grouper-amberjack-dolphin-090733098.html) C)
 
 ## How to catch it
 

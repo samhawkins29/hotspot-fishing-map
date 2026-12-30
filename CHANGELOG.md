@@ -23,6 +23,18 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
+### 10:35 PM — Space Coast and Southeast: sheepshead, wahoo, hogfish, permit and more, and months that were hidden ([#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214))
+
+- **What:** 89 local tips and 81 fish card lines for Volusia to Miami-Dade. Sheepshead at the Ponce Inlet jetties and Stuart bridges, Space Coast wahoo by month and depth, the yellowfin run past the Gulf Stream, hogfish, permit and
+  mangrove snapper on Southeast wrecks, bluefish, black drum and Martin County surf fishing.
+- **On the map:** lane snapper off the Space Coast is no longer "Uncommon here", and its best spot on that coast can now reach 72 in a test with mild water (59 before). Off Sebastian in March the top
+  spots go from 56 to 63. Thirteen fish now show in months that were hidden, mostly as "fair": in the Southeast cobia in July and August, bluefish in
+  April, October and November, gag in May to July and October, bull shark in June and July; on the Space Coast weakfish in winter, bluefish in May and October. No other spot moves.
+- **Why:** Samuel (Dec 29, voice): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast", and "go back and forth and fill all the gaps".
+- **How it was checked:** a second reader opened the pages again: of 100 tips, 25 were corrected and 6 dropped. A month was opened only when NOAA's dock interviews show the fish then in both 2005-2014 and 2015-2025.
+- **Not tested:** any tip or spot on the water. Dock interviews don't say which spot a fish came from. Lane snapper spots in the Southeast do worse than a coin flip against survey dives, and that is not fixed. Still missing: Southeast
+  flounder, weakfish and barracuda, and Space Coast tilefish. All of it: `tools/east_coast_2026_12/README.md`.
+
 ### 10:16 PM — Panhandle: what winter water temperature each fish is caught in ([#215](https://github.com/samhawkins29/hotspot-fishing-map/pull/215))
 
 - **What:** 11 Panhandle fish cards now say what water temperature to look for from November to April. Kings: 9% of Gulf trips had one at 70°F and up, 2% at 66-70, and none on 635 trips below 66. In the bays, sheepshead like it colder

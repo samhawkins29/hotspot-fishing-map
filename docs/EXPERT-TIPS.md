@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 308 (every Florida city has at least four) |
-| Sources | 463, each with a link (145 YouTube videos) |
-| Tips | 1823 (784 pass the zero-trust grade) |
+| Experts | 327 (every Florida city has at least four) |
+| Sources | 494, each with a link (145 YouTube videos) |
+| Tips | 1895 (818 pass the zero-trust grade) |
 
 Main groups:
 
@@ -61,6 +61,8 @@ Art Sapp, Ray Rosher and Nathan Stuart, Frank Vining, Clayton Kirby and others. 
 [expert-tips-research/2026-12-24-podcast-winners.md](expert-tips-research/2026-12-24-podcast-winners.md).
 On Dec 29 `tools/destin_tips_2026_12/` added Destin and the rest of the Panhandle: 148 captain tips here and 16 writer and shop tips in `data/community-tips.json`, 69 card lines and 12 slow-bite lines, every tip checked on its page a second time
 by another reader ([notes](expert-tips-research/2026-12-29-destin.md)).
+On Dec 29 `tools/east_coast_2026_12/` added a second round for the Space Coast and Southeast: 89 tips (37 pass), 81 card lines and 3 slow-bite lines, checked by a second reader
+([method, gaps](../tools/east_coast_2026_12/README.md)).
 On Dec 29 `tools/sw_bigbend_2026_12/` added the Big Bend and Southwest: 50 tips (37 pass) from 20 captains new to the library, 52 card lines and 4 slow-bite lines
 ([notes](expert-tips-research/2026-12-29-southwest-big-bend.md)).
 On Dec 29 `tools/gulf_states_2026_12/` added Alabama, Mississippi, Louisiana and Texas: 168 tips (52 pass) from 69 captains and anglers, hidden until the map covers their water

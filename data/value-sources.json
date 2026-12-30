@@ -511,7 +511,8 @@
    ],
    "season": [
     "rider2021",
-    "friess2021"
+    "friess2021",
+    "mrip"
    ],
    "spawning": [
     "simpfendorfer2005"
@@ -1214,6 +1215,9 @@
    "spawning": [
     "merriner1976",
     "luczkovich1999"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "southern_kingfish": {
@@ -1374,7 +1378,11 @@
     "pan_rodeo"
    ]
   },
-  "rainbow_runner": {},
+  "rainbow_runner": {
+   "season": [
+    "mrip"
+   ]
+  },
   "atlantic_sharpnose_shark": {
    "sst": [
     "drymon2010"

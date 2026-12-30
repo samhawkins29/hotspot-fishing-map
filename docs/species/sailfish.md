@@ -56,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Oct. PAN: Mostly July to October. Of 868 sailfish tagged off Destin and the Panhandle from 1962 to 2004, 90% were in those months, with the most in September. April and May had 3%. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
 - May-Sep. LA, AL, TX: NOAA longline logs show boats caught sailfish in the Gulf at about twice the rate of the rest of the North Atlantic from May to September. ([Simms 2010](https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, Jan. ECF: In January, run north of Sebastian Inlet and work current edges in 120 to 180 feet for blackfin, mahi and sailfish. Look for a color change or a small temperature change. ([Ed Killer, Treasure Coast Newspapers (TCPalm), columns carried by AOL](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) B)
 - Tip, Jan-Feb. SE: Stuart sailfishing is best January-February; seas can be rough. ([Rounder1, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) B)
 - Tip, Jul-Aug. SE: Summer sailfish off Stuart, in flat calm. ([Capt. Art Sapp](https://www.youtube.com/watch?v=GkiArhfmhUM) C)
 - **Still missing:** NE Jan-Feb; SE Sep-Nov; KEYS May-Jun, Sep-Oct; SW Jun, Sep-Feb; PAN Nov-Mar.
@@ -109,8 +110,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live goggle-eyes, sardines, threadfin herring, pilchards or blue runners. Lures: Dredges and teasers when trolling. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport Fishing](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport Fishing](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida Sportsman](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
-- Tip, SE: Watch which bait they pick, then change the rest. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C)
 - Tip, Dec-Feb. SE: Goggle-eyes long, herring middle, sardines short. ([Capt. Skip Dana](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
+- Tip, SE: Watch which bait they pick, then change the rest. ([Capt. Art Sapp](https://www.youtube.com/watch?v=Z9dv36mesyA) C)
 
 ### How to fish it
 
