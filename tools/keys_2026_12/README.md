@@ -1,0 +1,53 @@
+# Florida Keys, Florida Bay and Biscayne Bay, Dec 29, 2026
+
+Samuel (voice, Dec 29): "the same stuff we have for Jacksonville. Throughout the whole Florida and Gulf Coast", and "very carefully check through and make sure we have all the information we need".
+This folder is the Keys part. Next to Jacksonville, the Keys were strong on yellowtail, mahi and mutton, and thin on what most boats go for: redfish, bonefish, snook and barracuda had no local how-to at all.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `add_tips.py`, `tips.json`, `lines.json` | 174 tips from 67 captains and guides, 147 card lines, 23 slow-bite lines, 24 "why this spot" notes. Only adds, safe to run again |
+| `closed_areas.py` | Waters nobody may enter, two paddle-only bays and the January 2027 anchoring ban, into `data/closed-areas.json`. Needs shapely and the internet |
+| `ramps.py` | Fees, hours and warnings at 13 ramps |
+| `seasons.py` | Opens the months in which the app hid bluefish, knobbed porgy and gag although anglers catch them. `--undo` puts them back |
+| `best_months.py` | The "best months" test. Needs the project files |
+
+After a conflict: take main's copy of every shared data file, run these five again, then the builds in [CHECKS](../../docs/CHECKS.md).
+
+## How it was checked
+
+- 399 facts were each read on their page twice, the second time by a reader who did not write them: 153 needed a fix, 4 were dropped, 5 were never reached and are not used.
+  The usual fault: the writer's words credited to the captain, or a month the page never named.
+- The page reader sometimes shortens a sentence, so "right" means the page says it, not that every word was compared.
+- 53 of the 174 tips pass the grade and can show. The rest stay in the library, hidden, until a second captain or a study backs them.
+
+## What the catches said (NOAA dock interviews, 2015 to 2025)
+
+| Fish | Result | Used? |
+|---|---|---|
+| Redfish | Aug and Sep: on 17% of trips inside 10 miles, 5% otherwise. Holds in both halves, and without the busiest dock (4% against 2%) | Yes |
+| Bluefish | Nov to Mar 2.0%, otherwise 0.2%. Holds 2005-2014 too | Yes, card line and season |
+| Knobbed porgy, gag | Nov to Mar and Jul; May | Season only |
+| Seatrout and ladyfish, Apr and Sep | Looks strong, but it is all one dock: without it 4.9% against 4.8%, and 3.4% against 3.4% | No |
+| Bonefish, Oct | 17 trips; 8 without the busiest dock | No, too few |
+| Barracuda, Aug and Oct | Holds, but September between them doesn't | No |
+| Snook, Sep and Oct | Holds | No: a closed-season fish gets no "best month" line |
+| Gafftopsail and hardhead catfish | Caught most of the year, hidden here | Left hidden, for Samuel to say |
+
+## Where sources differ from our settings (not changed)
+
+- **Tripletail:** two Islamorada captains fish them in winter and in March and April; we have October to April as the slowest months. Too few interviews to settle it.
+- **Cubera:** two captains fish 180-250 ft, and September; our best depths are shallower and September is low.
+- **Cero:** patches in 10-30 ft; our best depths are deeper. **Sailfish:** 15-60 ft in winter ballyhoo showers; we start deeper.
+- **Wahoo:** one Key West captain has a June and July bite under floating debris; summer is our lowest season.
+- **Bonefish tide:** low and rising, high and falling, and low and falling each have a guide behind them. They describe seeing fish, feeding fish and different flats.
+- **Golden tilefish off Miami** sit in 500-600 ft; the Keys tip says 800-1,200 ft.
+
+## Still missing
+
+- No good source: a named Keys captain for cero, almaco, triggerfish, grunts, yellowfin, yellowedge grouper, silk and blackfin snapper; barracuda tides; sheepshead on Gulf wrecks; bonefish best months from catches.
+- Biscayne Bay rests mostly on one magazine article.
+- Not in the app: the sanctuary's no-motor and idle-speed wildlife zones, and Everglades pole-and-troll zones (about 100,000 acres). You may fish them, but not under power. The outlines are public.
+- Ramps: no official page lists a boat rinse. Key West ramp fees and the state of White Street Pier were not found. Pelican Harbor's page gives no fee amount.
+- NOAA's own pages disagree on whether Rock Key is still a no-fishing zone. It stays closed here.

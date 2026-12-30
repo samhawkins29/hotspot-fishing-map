@@ -26,10 +26,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- Nov-Jan. KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Nov-Jan. KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) A)
 - Dec-Jan. KEYS: Best in Dec-Jan: anglers caught them on 12% of boat trips past 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Nov. SE: Best in Nov: anglers caught them on 3% of boat trips inside 3 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** SE Dec-Oct; KEYS Feb-Oct.
+- Nov-Apr. KEYS: They usually show off Key West in November and stay through April, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/cero-dark-thirty/397919) C)
+- Tip, Nov-Dec. KEYS: Patch reefs in 10 to 30 ft, right after a strong front. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=206447) C)
+- **Still missing:** SE Dec-Oct; KEYS May-Oct.
 
 ### Spawning
 
@@ -50,6 +52,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Coral reefs, wrecks and ledges in 3-66 ft, from midwater to the top. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+- Nov-Apr. KEYS: Coral reef with schools of ballyhoo, along the ocean side reef line off Key West, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/cero-dark-thirty/397919) C)
+- Jan. KEYS: All over the reef, from about 15 ft out to the deep edge, says a January Keys Weekly report. ([Keys](https://www.keysweekly.com/?p=12291) C)
 
 ## How to catch it
 
@@ -63,12 +67,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Nov-Jan. KEYS: Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) A)
+- KEYS: Light rod, 8 lb line and a little light wire. Live pilchard, shrimp, spoon or surface plug, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=12291) C)
+- If it's slow: KEYS: If the current dies on a patch reef, pick up and move, or change your weight. ([Florida Sportsman](https://www.floridasportsman.com/editorial/sure-thing-in-marathon/401485) C)
 - Keys reef edge in the chum slick; a short light wire trace. ([Florida Sportsman](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
-- Nov-Jan. KEYS: About 11 a.m. to 3 p.m. in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- Nov-Jan. KEYS: About 11 a.m. to 3 p.m. in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) A)
 
 ### Bigger fish
 

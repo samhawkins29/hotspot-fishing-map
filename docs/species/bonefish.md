@@ -20,6 +20,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Cold snaps kill them in shallow Florida Bay. In the 2010 freeze, water under 60°F was stressful, and four days at 52°F killed many warm-water fish. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 - In the Bahamas tagged fish still used creeks at 93°F, and others were caught there above 95°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
+- KEYS: Harder to catch on the flats once the water drops below 72°F, says a Sport Fishing article on Islamorada. ([Sport Fishing](https://www.sportfishingmag.com/?p=48895) C)
 - The app: surface water best at 71.6-87.8 °F, found at 62.6-95 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Breaks, color and drop-offs
@@ -28,8 +29,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- Nov-May. KEYS: Spawning peaks November to May in the Keys, from egg checks. The study thinks they leave the shallow flats to do it. ([Fishery](https://marineinfo.org/id/publication/143938) A)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- **Still missing:** SE all year; KEYS Jun-Oct.
 
 ### Spawning
 
@@ -53,6 +55,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. MIAMI: Biscayne Bay in summer: small flats and strip banks where the tide moves well and the water is cooler. ([Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - In cold spells they shelter in the warmer water of canals. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 - Flats under about 6 ft deep (Bahamas study). (Lombardo 2020 B)
+- KEYS: Green grass mixed with sand and gravel. Skip flats with brown, matted algae, an Islamorada captain says. ([Sport Fishing](https://www.sportfishingmag.com/?p=48895) C)
+- Dec-Feb. KEYS: New cold sends them to deeper water at first. Once used to it, they come back to the flats, a guide says. ([AOL](https://www.aol.com/guide-says-cool-weather-shouldn-205401032.html) C)
+- KEYS: Flats beside a deep channel. An upper Keys tag study says channels may be their refuge when the flats heat or cool fast. ([Marine](https://int-res.com/abstracts/meps/v291/p237-248) A)
+- KEYS: After a cold front, try the ocean side. They leave Florida Bay for deeper, warmer water there, says Sport Fishing. ([Sport Fishing](https://www.sportfishingmag.com/?p=48895) C)
 
 ## How to catch it
 
@@ -68,16 +74,24 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - MIAMI: Biscayne Bay: anchor on the edge of a flat with good flow and toss broken shrimp to one spot. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
+- KEYS: Stake out where wind and current run the same way, with a live shrimp on a grass and sand edge. Let them find you. ([Sport Fishing](https://www.sportfishingmag.com/?p=48895) C)
+- KEYS: When it takes the shrimp, just reel. Missed? Stop: it often picks the bait up again. ([Sport Fishing](https://www.sportfishingmag.com/?p=48895) C)
+- If it's slow: KEYS: If hunting for them doesn't work, tie up to a push pole on a grass and sand edge and let them find your shrimp. ([Sport Fishing](https://www.sportfishingmag.com/?p=48895) C)
 - Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida Sportsman](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
 - MIAMI: Biscayne Bay: a morning incoming tide. ([Capt. Alan Sherman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) A; [Capt. Bob Branham](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/story/howto/fishing-for-bonefish-in-biscayne-bay/) C)
 - The rising tide, often in water less than a foot deep. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
+- KEYS: Low water coming in lets you see them; on higher water they feel safer, a guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=44468) C)
+- Sep. KEYS: The end of the rise and the start of the fall. Puffs of mud in about 2 ft mean a school is feeding. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
+- KEYS: Slack water is slow. They feed best with at least a moderate current, says Salt Water Sportsman. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48857) C)
 
 ### Bigger fish
 
 - Sep-Nov: Fall: the big ones spend summer in deep water and come back to the flats as it cools. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
+- KEYS: Deeper flats, 5 to 6 ft, and windy, cloudy days, says big-bonefish angler Mitch Howell (general advice, not only the Keys). ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48857) C)
+- Dec-Feb. MIAMI: Some bigger fish stay on the west side of Biscayne Bay in winter, where dark bottom keeps the water warmer. ([Sport Fishing](https://www.sportfishingmag.com/?p=46684) C)
 
 ### Letting it go
 

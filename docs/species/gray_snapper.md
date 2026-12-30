@@ -31,6 +31,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - They stop growing below about 63°F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
 - PAN: At the Destin and Panama City jetties they were common only once the water passed about 68 to 77°F. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
 - Nov-Apr. PAN: In the bays, almost none when the Gulf off the beach is below 64°F: 2 trips in 858. Above 66°F, on 2% of trips. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- Dec-Feb. NE: December to February: anglers had them on 5% of bay and river trips with the ocean at 68°F or more, and under 1% below 60. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Nov-Apr. ECF: In the rivers and lagoon, better with the ocean off the beach 72°F or warmer: on 12% of trips, 8% at 64-72°F and 5% below 64. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - Nov-Apr. SE: Inside the inlets, better with the ocean off the beach 76°F or warmer: on 13% of trips, 10% at 72-76°F and 5% below 72. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 62.6-86 °F, found at 57.2-91.4 °F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
@@ -57,9 +58,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Sep. AL, MS: Off Alabama and Mississippi most spawning is in July and August. The season runs from about May to August or September. ([Kim 2022](https://sedarweb.org/documents/sedar-75-rd01-characterizing-gray-snapper-lutjanus-griseus-life-history-in-the-northcentral-gulf-of-mexico-age-and-growth-mortality-and-reproduction) B)
 - Jul-Oct. MS: Mississippi anglers have caught them best from July to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Sep. LA: Louisiana anglers have caught them best from June to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) B)
+- Jul-Aug. KEYS: Tagged fish use the Western Dry Rocks spawning area most now, FWC says. Check the closure dates first. ([FWC](https://myfwc.com/media/iu4clem2/7b-presentation-print.pdf) A)
+- Tip, Dec-Feb. KEYS: Keys patch reefs in 30-40 ft are best in winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=QWG7PzH52Tc) A)
+- Tip, Jul. KEYS: July mangroves: reef edges with 5 to 10 ft of relief, 30 to 100 ft deep. ([Capt. Beau Woods](https://www.saltwatersportsman.com/?p=48591) B)
 - Tip, Oct. PAN: October mangrove snapper: Destin and Mid-Bay bridges, jetties, deep docks. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
+- Tip, KEYS: Bahia Honda: the 25 ft holes between the two bridges. ([Capt. Bill Giliberti](https://www.keysweekly.com/?p=76006) C)
 - Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Dec-Apr.
@@ -80,6 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - KEYS: Tagged Keys fish moved from bay to ocean in spawning season. At night they used shallow grass, by day mangroves and other cover. ([Luo 2009](https://doi.org/10.3354/meps07911) A)
+- Aug-Nov. KEYS, SW: Tagged ones in two Ten Thousand Islands bays mostly shifted seaward, a bit more in late summer and fall, often by day. ([Hydrobiologia](https://link.springer.com/10.1007/s10750-023-05330-3) A)
 
 ## What to look for
 
@@ -96,6 +101,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. AL, MS, LA, TX: In summer, water near the bottom can run out of oxygen. Then fish higher: at one 72 ft Louisiana rig there were no fish at all below 50 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 - Apr-Jun, Dec-Jan. ECF: Reefs in 60-90 ft off Sebastian. In April, artificial reefs from 45 ft. ([Coastal 2025](https://coastalanglermag.com/?p=244732) C; [Coastal 2022](https://coastalanglermag.com/?p=214958) C; [Coastal 2022](https://coastalanglermag.com/?p=215526) C; [Coastal 2022](https://coastalanglermag.com/?p=216674) C)
 - SE, MIAMI: Right on top of the wreck, a Miami captain says. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C)
+- Jul. KEYS: Out of the canals and on ocean reefs with 5-10 ft of relief, in 30-100 ft. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=48591) C)
+- Dec-Feb. KEYS: Everglades river mouths. Drag a live shrimp slowly on a jig head. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
+- KEYS: Tight to bridge pilings in strong current. As it slows they spread out to feed, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215) C)
 
 ## How to catch it
 
@@ -115,7 +123,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - Mar-Sep. SW: At night in 95-120 ft: a chunk of threadfin on 30 lb leader, with the head, tail and belly cut off so the scent gets out. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=9ryC8qR8qGs) A)
-- NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
+- NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - BIGBEND: Live shrimp over rock piles with very little weight: a captain uses 1/8 oz. Use a circle hook: the Gulf rule calls for one with natural bait. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
 - KEYS: Bridges: a live shrimp on a 1/4 to 1 oz jighead, just heavy enough for the current. From a boat on the Gulf side, use one with a circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=0VlYi1rXeR4) C; [FWC](https://myfwc.com/fishing/saltwater/recreational/gear-rules/) A)
@@ -125,8 +133,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. MS: 20 lb line and a 3/0 circle hook with a live pogie or croaker. Dead pogie? Hide the hook inside. ([Mississippi Sportsman](https://www.ms-sportsman.com/fishing/offshore-fishing/anglers-can-maximize-summer-offshore-fishing-trips) C)
 - ECF: Light fluorocarbon and live bait get more bites. Out of Fort Pierce, live shrimp or cut bait in 90-150 ft. ([Coastal 2022](https://coastalanglermag.com/?p=216674) C; [Coastal 2026](https://coastalanglermag.com/st-lucie-county-offshore-december-2026/) C)
 - Dec-Feb. SE, MIAMI: Wrecks: a live shrimp on a 6/0 circle hook with 6 ft of 30 lb leader. Use the lightest sinker that still holds bottom. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=53324) C)
+- KEYS: Bridges: bounce a 3/8 to 3/4 oz jig with a small live pilchard on the bottom, says Florida Sportsman. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215) C)
 - If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - If it's slow: PAN: They see the line. Go to 20 lb fluorocarbon and a 1/0 hook. ([Florida Sportsman](https://www.floridasportsman.com/editorial/hidden-gems-gulf-mangrove-snapper/510298) C)
+- If it's slow: KEYS: At the bridges, go to a lighter jig as the current eases. When it starts again, try the other side of the pilings. ([Florida Sportsman](https://www.floridasportsman.com/editorial/features_0902_snapper_fishing_florida_keys_bridges/396215) C)
 - Tip, Aug. PAN: August mangroves: drop-offs with current, free-lined pilchards. ([Capt. Nathan Chennaux](https://www.visitpanamacitybeach.com/blog/post/august-fishing-report2026/) B)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, Aug. PAN: August points: live pilchards thrown up-current near the turn of the tide. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-14-20-2026/) C)
@@ -141,6 +151,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Around the July and August full moons, during the summer spawn. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
 - Jul-Aug. KEYS: A couple of days before and after the July and August full moons, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) A)
 - KEYS: Night is best. By day the bigger ones bite from first light until 9 or 10 a.m. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
+- Jul-Sep. KEYS: Baby-snapper dates in the Straits of Florida point to spawning just after the new moon, mostly July to September. ([Marine](https://sedarweb.org/documents/sedar-51-rd-21-larval-ecology-of-a-suite-of-snappers-family-lutjanidae-in-the-straits-of-florida-western-atlantic-ocean/) A)
 - Tip, ECF: Big offshore mangroves bite at night on ledges and wrecks. ([Dave Ferrell](https://www.youtube.com/watch?v=AzMdm_dCbGw) C)
 
 ### Bigger fish
@@ -261,7 +272,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.5 | 0.3 |
+| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.5 | 0.4 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.5 | 0.5 |
 | SE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | KEYS | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -316,6 +327,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-29 [#185](https://github.com/samhawkins29/hotspot-fishing-map/pull/185): Panhandle December 0.2 -> 0.4 (slow month). Why: angler interviews, 37 days.
 - 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 - 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: Card lines and tips added for the Space Coast or the Southeast (tools/east_coast_2026_12). No score change.
+- 2026-12-29 [#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217) **(PR open, not live yet)**: Northeast December 0.3 -> 0.4, so it shows faintly. Why: 0.27 of its best months in dock interviews, 54 catches, nearly all in bays and rivers. tools/northeast_2026_12/README.md.
 
 ## Where the data lives
 

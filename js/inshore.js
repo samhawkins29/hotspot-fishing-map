@@ -231,7 +231,7 @@ export async function initInshore(map, opts) {
     const ak = areaIndexAt(CA, c.lon, c.lat);
     if (ak >= 0 && ids.every((id) => areaCloses(CA, ak, id, hotspots.month))) {
       const a = CA.areas[ak];
-      return { html: `<div class="hs"><div class="hs-card"><h3>Closed area</h3><p class="hs-warn">${esc(a.name)} is closed to ${esc(a.label || 'fishing')}${a.months?.length && a.months.length < 12 ? ` in ${esc(areaLabel(a).slice(a.name.length + 2, -1))}` : ''}. No hot spots are shown here for the fish you picked.</p></div></div>`, ids };
+      return { html: `<div class="hs"><div class="hs-card"><h3>Closed area</h3><p class="hs-warn">${esc(a.name)} is closed to ${esc(a.label || 'fishing')}${a.months?.length && a.months.length < 12 ? ` in ${esc(areaLabel(a).slice(a.name.length + 2, -1))}` : ''}. No hot spots are shown here for the fish you picked.</p>${a.text ? `<p class="hs-small">${esc(a.text)}</p>` : ''}</div></div>`, ids };
     }
     refreshTideNow();
     const results = ids.map((id) => ({ id, r: evalCell(C.byId[id], R.species[id], hotspots.month, c.lon, c.lat, cell, true) }))

@@ -86,6 +86,8 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/drive.js`: drive to the ramp, store search, wash down and drive home (My day)
 - `js/drive-engine.js`: road distances and which stops to name first
 - `js/dayplan-engine.js`: order, hours and miles of the day
+- `js/tripwatch.js`: what changed about a planned trip since you last looked, and its waves and wind in words
+- `js/tripbar.js`: the line on the map when a planned trip changed
 - `js/boat.js`: the boat: length, lowest side, engines, cruising speed and range check
 - `js/longtrip.js`: Long trip page
 - `js/longtrip-engine.js`: its fuel math
@@ -384,6 +386,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/jax_inshore_2026_12/`: northeast Florida inshore tune-up
 - `tools/consensus_2026_12/`: facts from research papers found with Consensus, the quote behind each, what was left out, score questions tested on real catches
 - `tools/atlantic_areas_2026_12/`: captain tips and fish card lines for the Southeast and Space Coast (`add_tips.py`, `add_lines.py`, safe to run again), and the test of whether Miami fishes like the Keys (`miami_check.py`)
+- `tools/keys_2026_12/`: Florida Keys, Florida Bay and Biscayne Bay: captains' tips and card lines, waters nobody may enter, ramp fees, hidden months
 - `tools/east_coast_2026_12/`: Space Coast and Southeast, round two: tips, card lines, months from dock interviews, the lane snapper count, what is still missing
 - `tools/east_coast_temp_2026_12/`: winter water temperature on real Space Coast and Southeast trips, and the card lines from it
 - `tools/panhandle_temp_2026_12/`: winter water temperature on real Panhandle trips, and the card lines from it
@@ -392,6 +395,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/rig_sets_2026_12/`: the Dec 23 rigs
 - `tools/science_2026_12/`: the Dec 18 science round
 - `tools/area_match_2026_12/`: every area next to Jacksonville: gaps, hidden months
+- `tools/northeast_2026_12/`: Northeast Florida: 19 month values, captain tips, card lines and winter water temperatures
 - `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines, water temperature on real trips (`water_temp.py`), and the second round (`gaps.py`)
 - `tools/tackle_2026_12/`: the first tackle file
 

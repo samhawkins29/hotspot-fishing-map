@@ -28,9 +28,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-Oct. NE: Spawning, nearshore or in the bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
-- Dec-Feb. NE: Offshore and south for the cold months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
 - Nov. NE: In North Carolina, weakfish leaving the bays for the ocean peak in the first week of November. ([Krause 2020](https://consensus.app/papers/details/w:dc071904-dca2-4059-b120-6e96139fec4f/) A)
-- **Still missing:** NE Mar; ECF all year.
+- Dec-Mar. NE: Best in Dec-Mar: anglers caught them on about 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** ECF all year.
 
 ### Spawning
 
@@ -167,7 +167,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 |
+| NE | 0.6 | 0.6 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 | 0.6 |
 | ECF | 0.4 | 0.4 | 0.4 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.4 |
 | SE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | KEYS | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -175,7 +175,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+NE: peak none; shown 5/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -217,6 +217,7 @@ NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: FWC records them only as a mix with sand seatrout. Inshore spots top out at 84.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF now shown as Uncommon here, Jan 0.1 -> 0.4, Feb 0.1 -> 0.4, Mar 0.1 -> 0.4, Dec 0.1 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
+- 2026-12-29 [#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217) **(PR open, not live yet)**: Northeast months turned around: December to March 0.3 -> 0.6, the best stretch, May to October 0.6 -> 0.4, still shown. Why: anglers caught them on 1.7% of bay trips December to March and 0.5% the rest of the year, 2005-2025, in both halves. tools/northeast_2026_12/README.md.
 
 ## Where the data lives
 

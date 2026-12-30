@@ -21,6 +21,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Jul. PAN: July scamp off Pensacola: scattered limestone in 200 to 220 ft. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-17-23-2026/) C)
 - Tip, Dec-Feb. PAN: Winter scamp come shallow: 75 to 90 ft on a small jig. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+- Tip, Oct. KEYS: Tortugas plan: anchor in 50-80 ft, then drift ledges at 180-250 ft. ([Capt. DJ Barrios](https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/) C)
 - Tip, May. PAN: Scamp from about 170 ft out; red grouper around 100 ft or less. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
 - Tip, Mar-Apr. PAN: Spring grouper: keep the bait 5 to 6 ft or less off the bottom. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 
@@ -80,12 +81,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Florida Sportsman](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Tip, Dec-Feb. KEYS, SE: Winter wrecks off Miami: grouper want a live pinfish. ([Capt. Dennis Forgione](https://floridasportsman.com/editorial/features_south_florida_wrecks/402007) C)
 
 ### How to fish it
 
 - SW: Ledges, breaks and hard bottom with some height. A medium pinfish on 50-60 lb leader. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Sep-Nov. PAN: Whole 4-6 in squid in fall, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
-- KEYS: Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- KEYS: Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 - If it's slow: SW: Don't leave good bottom yet. Go to a lighter leader, trim the bait smaller, let it drift differently, or switch to live bait. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - Tip, Jun-Jul. SW: 160-200 ft: wind hard for the first 10 seconds. ([Capt. Chris Seager](https://www.youtube.com/watch?v=DmAkLSRvF6g) C)
 - Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida Sportsman](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)

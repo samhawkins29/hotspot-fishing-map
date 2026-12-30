@@ -1019,6 +1019,8 @@ export function initSatellite(map, opts = {}) {
       if (inputSST.fill === undefined) { const g = inputSST.product === 'sst_latest' && inputSST.age ? gapStats(inputSST.age) : null; inputSST.fill = g?.share >= 0.5 ? g.median : null; }
       return inputSST.fill == null ? fmtAge(h) : `about ${fmtAge(h + inputSST.fill)}`;
     },
+    /** When the satellite last read the water the scores use (ISO), or null. */
+    get inputTime() { return inputSST?.time || null; },
     /** Picture times for the layers that are on, one line ('' when none are). */
     timesText: () => badgeText(),
     /** Fold the opened water temp box at the top back to its small button. */

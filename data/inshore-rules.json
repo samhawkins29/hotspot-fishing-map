@@ -320,7 +320,10 @@
     "gulf_ls_delacroix",
     "gulf_sfm_texas",
     "gulf_tsf_jan26",
-    "gulf_tsf_five"
+    "gulf_tsf_five",
+    "keys_fs_florida_bay_garcia",
+    "keys_rodemann2025",
+    "keys_sfm_cape_sable"
    ],
    "sst_f_by_region": {
     "NE": {
@@ -361,6 +364,11 @@
     "BIGBEND": {
      "seagrass": "Off Homosassa from July into early November, trout feed over rock and grass in 3 to 6 ft on the outgoing tide (Captain William Toney).",
      "channel_edge": "In winter, extreme low tides pile trout into the deep pools (Captain Greg DeVault, Econfina)."
+    },
+    "KEYS": {
+     "channel_edge": "Where the Gulf tide runs in or out it squeezes bait together, and trout wait for it (Captain Juan Garcia, Islamorada).",
+     "seagrass": "Tagged Florida Bay trout picked grass broken into many patches (58 fish).",
+     "marsh_edge": "As the water cools in fall, trout move into the creeks north of Cape Sable for the winter (Captain Jim Wilcox, Islamorada)."
     }
    },
    "season_by_region": {
@@ -530,7 +538,10 @@
     "gulf_gdo_dec4",
     "gulf_gdo_aug7",
     "gulf_tsf_jan26",
-    "gulf_sfm_texas"
+    "gulf_sfm_texas",
+    "keys_sfm_year",
+    "keys_sws_florida_bay_klein",
+    "keys_sfm_cape_sable"
    ],
    "why_by_region": {
     "PAN": {
@@ -558,6 +569,11 @@
      "marsh_edge": "Around St. Marks, look where a small creek runs into deeper water, and at points (Captain Leif Lundquist).",
      "seagrass": "At Steinhatchee in May and June, reds feed over grass beside sandy potholes on rising water (Captain Ryan Accursio).",
      "channel_edge": "In winter, extreme low tides pile reds into the deep pools (Captain Greg DeVault, Econfina)."
+    },
+    "KEYS": {
+     "channel_edge": "A cold front pushes redfish off the thin flats and into the channels that drain them (Captain Rick Stanczyk, Islamorada).",
+     "seagrass": "Redfish hide in the bare holes in the grass and ambush bait that swims over (Captain Robert Klein, Florida Bay).",
+     "marsh_edge": "As the water cools in fall, redfish move into the creeks north of Cape Sable for the winter (Captain Jim Wilcox, Islamorada)."
     }
    }
   },
@@ -720,7 +736,8 @@
     "pan_vpcb_apr26",
     "gulf_ls_grandisle",
     "gulf_gdo_feb20",
-    "gulf_sfm_texas"
+    "gulf_sfm_texas",
+    "keys_bps_everglades_tejera"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -760,6 +777,9 @@
     },
     "BIGBEND": {
      "hard_structure": "In February and March the biggest sheepshead gather on nearshore rock to spawn, off Steinhatchee in more than 15 ft (Captain Rick Davidson)."
+    },
+    "KEYS": {
+     "marsh_edge": "The end of the falling tide packs fish together where small creeks meet the mangroves (Captain Steven Tejera's winter trip near Flamingo)."
     }
    },
    "season_by_region": {
@@ -846,7 +866,8 @@
     "asmfc_blackdrum",
     "fwc_duval_guide",
     "fwc_howtofish",
-    "https://www.floridasportsman.com/editorial/giant-black-drum-fishing/518439"
+    "https://www.floridasportsman.com/editorial/giant-black-drum-fishing/518439",
+    "keys_bps_everglades_tejera"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -859,6 +880,9 @@
     },
     "BIGBEND": {
      "marsh_edge": "In summer, big black drum cruise the bars and shorelines at Cedar Key (Captain Tommy Thompson)."
+    },
+    "KEYS": {
+     "marsh_edge": "The end of the falling tide packs fish together where small creeks meet the mangroves (Captain Steven Tejera's winter trip near Flamingo)."
     }
    }
   },
@@ -999,7 +1023,11 @@
     "fwc_howtofish",
     "https://blogs.ifas.ufl.edu/sarasotaco/2025/08/28/snook-of-florida-the-common-snook-ecology-and-regulations/",
     "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031",
-    "massie2022"
+    "massie2022",
+    "keys_kw_bellinger_backcountry",
+    "keys_sws_florida_bay_klein",
+    "keys_gf_everglades_snook",
+    "keys_rezek2023_prey"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -1012,6 +1040,11 @@
     },
     "BIGBEND": {
      "marsh_edge": "In September and October, fish the creek mouths south of the Homosassa River at first light and on the high outgoing tide (Captain William Toney)."
+    },
+    "KEYS": {
+     "channel_edge": "A cold north wind sends snook to the deepest water, such as the moats around the islands. On an afternoon falling tide, water warmed on the flats drains past the channel edges (Captain Matt Bellinger, Florida Bay).",
+     "seagrass": "Snook hide in the bare holes in the grass and ambush bait that swims over (Captain Robert Klein, Florida Bay).",
+     "marsh_edge": "High water lets snook feed along the mangroves; low water pushes them out to the channels (Bob Stearns, Flamingo). From March to May the drying marsh forces small fish into the creeks, and snook wait there."
     }
    }
   },
@@ -1480,7 +1513,8 @@
     "fwc_bocagrande",
     "fwc_tampa_guide",
     "fwc_duval_guide",
-    "fwc_howtofish"
+    "fwc_howtofish",
+    "keys_griffin_tarpon"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -1489,6 +1523,9 @@
    "why_by_region": {
     "SW": {
      "bridges": "In late September, tarpon are caught on the bottom at the Howard Frankland and Gandy bridges (Captain Ray Markham)."
+    },
+    "KEYS": {
+     "bridges": "Grown tarpon come for the spawning season and stay about 40 to 60 days, while the water is about 79-84°F (47 tagged fish)."
     }
    }
   },
@@ -1582,8 +1619,16 @@
    "confidence": "medium",
    "sources": [
     "murchie2011",
-    "btt2026"
-   ]
+    "btt2026",
+    "keys_aol_valverde_bonefish",
+    "keys_humston2005"
+   ],
+   "why_by_region": {
+    "KEYS": {
+     "seagrass": "Bonefish come up to feed on shrimp. In summer, when shrimp are scarce, they dig tiny clams out of the mud (Captain Jorge Valverde).",
+     "channel_edge": "The deep channel beside a flat may be their refuge when the shallow water heats or cools fast (upper Keys tag study)."
+    }
+   }
   },
   "permit": {
    "affinity": {
@@ -1669,8 +1714,14 @@
    "confidence": "low",
    "sources": [
     "fwc_permit",
-    "fwc_wdr"
-   ]
+    "fwc_wdr",
+    "keys_permit_residency2023"
+   ],
+   "why_by_region": {
+    "KEYS": {
+     "hard_structure": "Tagged Keys permit stayed longest at artificial reefs, and nearby grass flats may be where they feed (four-year study)."
+    }
+   }
   },
   "florida_pompano": {
    "affinity": {
@@ -1838,7 +1889,8 @@
     "fwc_graysnapper",
     "fwc_tampa_guide",
     "fwc_duval_guide",
-    "fwc_keys_guide"
+    "fwc_keys_guide",
+    "keys_kw_bridges_giliberti"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -1859,6 +1911,11 @@
      0.78,
      0.79
     ]
+   },
+   "why_by_region": {
+    "KEYS": {
+     "bridges": "The tide carries shrimp and small fish through the bridges, and snapper wait in the deeper spots (Captain Bill Giliberti, Marathon)."
+    }
    }
   },
   "crevalle_jack": {
@@ -1938,7 +1995,8 @@
    "sources": [
     "flmnh_crevalle",
     "fwc_tampa_guide",
-    "fwc_duval_guide"
+    "fwc_duval_guide",
+    "keys_sws_florida_bay_klein"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -1948,6 +2006,9 @@
     "SW": {
      "inlet": "In January, jacks are in the passes near Anna Maria, out in open water too (Captain Warren Girle).",
      "seagrass": "In May, jacks run with trout over the deeper grass of Tampa Bay (Captain Aaron Lowman)."
+    },
+    "KEYS": {
+     "seagrass": "Jacks use the bare holes in the grass to ambush bait (Captain Robert Klein, Florida Bay)."
     }
    }
   },
@@ -2295,7 +2356,21 @@
   "pan_gdo_jan9": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-9-15-2026/",
   "pan_gdo_dec12_2025": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-december-12-18-2025/",
   "pan_gdo_dec11": "https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/",
-  "pan_vpcb_apr26": "https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/"
+  "pan_vpcb_apr26": "https://www.visitpanamacitybeach.com/blog/post/april-fishing-report2026/",
+  "keys_kw_bellinger_backcountry": "https://keysweekly.com/42/examining-florida-bay-backcountry",
+  "keys_sws_florida_bay_klein": "https://www.saltwatersportsman.com/?p=54535",
+  "keys_gf_everglades_snook": "https://www.gameandfishmag.com/editorial/fishing_fl_0307_01/243891",
+  "keys_rezek2023_prey": "https://par.nsf.gov/servlets/purl/10468733",
+  "keys_sfm_year": "https://www.sportfishingmag.com/?p=46607",
+  "keys_sfm_cape_sable": "https://www.sportfishingmag.com/?p=48575",
+  "keys_fs_florida_bay_garcia": "https://www.floridasportsman.com/editorial/fishing-florida-bay/399489",
+  "keys_rodemann2025": "https://par.nsf.gov/servlets/purl/10662506",
+  "keys_bps_everglades_tejera": "https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies",
+  "keys_aol_valverde_bonefish": "https://www.aol.com/guide-says-cool-weather-shouldn-205401032.html",
+  "keys_humston2005": "https://int-res.com/abstracts/meps/v291/p237-248",
+  "keys_permit_residency2023": "https://discovery.fiu.edu/display/pub251353",
+  "keys_griffin_tarpon": "https://discovery.fiu.edu/display/pub248730",
+  "keys_kw_bridges_giliberti": "https://www.keysweekly.com/?p=76006"
  },
  "restricted_areas": [
   {

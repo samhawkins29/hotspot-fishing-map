@@ -103,6 +103,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Jan. ECF: Ponce Inlet jetties, and docks and bridges on the Halifax and Indian River. ([The](https://www.aol.com/news/fishing-report-nobody-calls-whiting-103019172.html) C)
 - Jan. ECF: The ends of the inlet jetties, and the ends of docks on a cool day. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C; [Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C)
 - SE: Stuart: the Roosevelt Bridge, and docks and bridges in Martin County. ([Treasure](https://www.aol.com/florida-fishing-sheepshead-croaker-caught-154041153.html) C; [Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
+- Dec-Feb. KEYS: Near Flamingo: feeder creeks along the mangroves, on the last of the falling tide. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
 
 ## How to catch it
 
@@ -130,6 +131,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec. AL: Perdido Pass bridge: 1/2-1 1/2 oz Carolina rig, small hook, live shrimp or a fiddler crab. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-4-10-2026/) C)
 - Dec-Feb. ECF: A fiddler crab on a jig head, or fresh shrimp on a sliding sinker rig. At the jetties, sand fleas and small shrimp work too. ([The](https://sports.yahoo.com/want-guess-fish-marco-pompano-100328622.html) C; [The](https://sports.yahoo.com/winter-bring-tough-days-anglers-101054239.html) C)
 - Jan. SE: A jig tipped with shrimp, at docks and bridges or over Jupiter's grass flats in 2-7 ft. Look for bait first. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C; [Coastal 2021](https://coastalanglermag.com/?p=187281) C)
+- Dec-Feb. KEYS: A live shrimp on a jig head, dragged slowly along the bottom. ([Bass](https://1source.basspro.com/news-tips/saltwater/6951/travel-blog-everglades-national-park-winter-angling-strategies) C)
 - If it's slow: BIGBEND: Offshore, change the depth your bait hangs at until you find them. ([Gainesville](https://gofc.us/targeted-species/sheepshead/) C)
 - If it's slow: Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth. ([Florida Insider Fishing Report](https://www.youtube.com/watch?v=AV3jpZfd6Qk) C)
 - Tip, Dec. PAN: Destin Bridge sheepshead: sit down-current of the concrete pilings. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-december-11-17-2026/) C)

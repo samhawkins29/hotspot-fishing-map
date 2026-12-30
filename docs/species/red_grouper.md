@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - The app: best in 70-300 ft, found in 20-450 ft; NE best in 90-220 ft, found in 40-400 ft; ECF best in 90-220 ft, found in 40-400 ft; SW best in 65-150 ft, found in 20-450 ft; BIGBEND best in 65-230 ft, found in 20-450 ft; PAN best in 65-230 ft, found in 20-450 ft. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A; [Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [NOAA](https://www.fisheries.noaa.gov/inport/item/29562) A; [NOAA](https://apps-st.fisheries.noaa.gov/dismap/) A)
 - Tip, Jun. ECF: 420 g jig in 250 ft for more bottom time. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
 - Tip, SW: Red grouper off Fort Myers: from 95-110 ft. ([Capt. Dan Medina](https://floridasportsman.com/editorial/southwest-offshore-reports/397242) C)
+- Tip, Oct. KEYS: Tortugas plan: anchor in 50-80 ft, then drift ledges at 180-250 ft. ([Capt. DJ Barrios](https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/) C)
 - Tip, Aug. AL: Red grouper south and southeast of Orange Beach, 70 to 165 ft. ([Capt. Kendall Annan](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-august-7-13-2026/) C)
 - Tip, May. PAN: Scamp from about 170 ft out; red grouper around 100 ft or less. ([Capt. Tyler Massey](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-may-8-14-2026/) C)
 - Tip, Mar-Apr. PAN: Spring grouper: keep the bait 5 to 6 ft or less off the bottom. ([Capt. Harris Scruggs](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
@@ -40,8 +41,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug, Nov-Dec. SW, BIGBEND, PAN: Their calls peak now. They are heard on the shelf in every month. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 - Apr-Sep. NE, ECF: Scarce. Survey traps caught them on about 1 set in 100. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. KEYS: Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Jan-May. SE, KEYS: Spawning season off east Florida and the Keys, mostly in more than 130 ft, from checks of fish eggs. ([SEDAR](https://sedarweb.org/documents/s19rd33-aspects-of-the-life-history-of-red-grouper-epinephelus-morio-along-the-southeastern-united-states/) A)
 - Tip, May. SE: Red grouper as shallow as 30 to 40 ft. ([Capt. Skip Dana](https://thecoastalstar.com/profiles/blogs/on-the-water-it-s-prime-time-to-explore-the-reefs-for-grouper-and) C)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS Dec-Apr; SW Jan, Sep-Oct; BIGBEND Jan, Sep-Oct; PAN Jan, Sep-Oct.
+- Tip, Oct-May. KEYS: Tortugas: grouper and muttons move shallower when it cools. ([Capt. DJ Barrios](https://www.saltwatersportsman.com/travel/bottomfishing-in-the-dry-tortugas/) C)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Jun-Dec; KEYS Dec; SW Jan, Sep-Oct; BIGBEND Jan, Sep-Oct; PAN Jan, Sep-Oct.
 
 ### Spawning
 
@@ -95,7 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - BIGBEND: Frozen squid on a circle hook with a sliding sinker. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
 - ECF: Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) B)
 - KEYS: Around patch reefs, troll two big deep-diving plugs at 5 knots in 26-35 ft, along the edges and not over the top. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
-- KEYS, SW: Far west, near 220 ft: a 250 g leaf-shaped glow jig in the bottom 20 ft, on 30 lb braid and 50 lb leader. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
+- KEYS, SW: Far west, near 220 ft: a 250 g leaf-shaped glow jig in the bottom 20 ft, on 30 lb braid and 50 lb leader. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
 - Jul. PAN: Knocker rig off Panama City: 30-40 lb leader, 1-3 oz, 3/0 or 4/0 circle, with a dead cigar minnow or bonito strip. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-24-30-2026/) C)
 - PAN: Dead bait is fine, often better than a lively one, a Destin captain says. Keep it within 5 or 6 ft of the bottom. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-january-23-29-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-27-april-2-2026/) C)
 - PAN: Mostly loners. In the Panama City camera survey 8 of 10 sightings were a single fish, and almost none were more than three. When a spot goes quiet, move to the next. ([Gardner 2018](https://sedarweb.org/documents/sedar-61-wp-01-red-grouper-epinephelus-morio-findings-from-the-nmfs-panama-city-laboratory-camera-trap-fishery-independent-survey-2004-2017/) A)

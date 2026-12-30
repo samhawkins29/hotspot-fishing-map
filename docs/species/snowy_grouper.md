@@ -29,6 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jul. NE, ECF, SE: Peak spawning. Spawning females were found at about 575-730 ft. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
 - Sep. PAN: One Destin trip had a strong bite at about 800-1,100 ft. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) A)
+- Tip, KEYS: Snowy grouper and queen snapper: ledges near 700 ft off Islamorada. ([Capt. Zane Albury](https://www.floridasportsman.com/editorial/deep-drop-grouper-keys/396799) C)
+- Tip, Jun-Aug. KEYS: Summer is his time to deep-drop, 300-1,000 ft. ([Capt. Bruce Andersen](https://coastalanglermag.com/?p=217382) C)
 - **Still missing:** NE Aug-Jun; ECF Aug-Jun; SE Aug-Jun; KEYS all year; PAN Oct-Aug.
 
 ### Spawning
@@ -50,8 +52,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- A captain fishes low, rough bottom at about 500-800 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
+- A captain fishes low, rough bottom at about 500-800 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) B)
 - PAN: Rare in reef camera surveys, but nearly all the ones seen in the Gulf were around the pinnacles south of Mobile. The cameras do not reach the deeper water they like. ([Campbell 2016](https://sedarweb.org/documents/sedar-49-dw-12-seamap-reef-fish-video-survey-relative-indices-of-abundance-of-snowy-grouper/) A)
+- KEYS: The sharp upper east edge of The Humps, south of Alligator Reef, in about 540-600 ft. Seen from a research sub. ([Bulletin](https://sedarweb.org/documents/s22rd11-deep-water-sinkholes-and-biotherms-of-south-florida-and-the-pourtales-terrace-habitat-and-fauna/) A)
+- KEYS: Pulley Ridge, west of Key West: 400 to 600 ft, with blueline tilefish. Drift only, no anchoring, says The Fisherman. ([The](https://www.thefisherman.com/article/pulley-ridge-florida-keys/) C)
 
 ## How to catch it
 
@@ -68,6 +72,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - KEYS, SW: Two 9/0 circle hooks on 3-4 ft branches: one near the lead, one 10 ft higher. A captain gets most of his snowies on the high one. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 - SE, KEYS: Clean squid with fresh fish: a captain uses bonito, or kingfish where sharks are bad. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
+- KEYS: Deep dropping: lift the bait 1-2 ft off bottom now and then. It got more bites than sitting still, says The Fisherman. ([The](https://www.thefisherman.com/article/pulley-ridge-florida-keys/) C)
+- If it's slow: KEYS: No drift and no current? Put the bait away and use jigs. ([The](https://www.thefisherman.com/article/pulley-ridge-florida-keys/) C)
 - Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Ledges and rough bottom on the upper slope; electric reels. ([Florida Sportsman](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida Sport Fishing TV](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
