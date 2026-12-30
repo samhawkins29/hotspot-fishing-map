@@ -72,6 +72,23 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
     await page.selectOption('[data-dp-run]', ''); await settled();
     await page.click('[data-tp-pick]').catch(() => {}); await settled();
   }
+  if (full || width === 393) { // every fish in the app is in one list, with a search, and one that can't be planned says why
+    const was = await mine();
+    if (!await page.locator('.tp-find').isVisible()) await page.click('[data-tp-fold="add"] > summary');
+    const total = await page.evaluate(async () => Object.keys((await (await fetch('data/tackle.json')).json()).species).length);
+    const listed = await page.$$eval('.tp-every [data-tp-fish]', (x) => new Set(x.map((e) => e.dataset.tpFish)).size);
+    ok(listed + was.length === total, `${name}: every fish is in the list (${listed} and the ${was.length} picked, of ${total})`);
+    await fits('the list of every fish');
+    await page.type('.tp-find', 'mahi');
+    ok((await page.$$eval('.tp-every [data-tp-fish]', (x) => x.map((e) => e.dataset.tpFish))).join() === 'dolphinfish', `${name}: Find a fish finds mahi`);
+    await page.fill('.tp-find', 'goliath');
+    ok(/Protected/.test(await page.innerText('.tp-every')), `${name}: a protected fish says so`);
+    await page.click('.tp-every [data-tp-fish="goliath_grouper"]'); await settled();
+    ok(/Protected/.test(await page.$$eval('.tp-left[role=status]', (x) => x.map((e) => e.textContent).join())), `${name}: and says why again under your fish`);
+    if (was.length >= 4) ok(/most for one trip/.test(await page.innerText('.tp-picknote')), `${name}: a fifth fish says which one came off`);
+    await page.click('[data-tp-pick="score"]'); await settled();
+    await page.click('[data-tp-fold="add"] > summary');
+  }
   // fill the box: picks again, opens your box, and more people means more fish
   await page.waitForSelector('#trip-sheet .bx', { timeout: 30000 });
   await page.click('[data-tp-pick="box"]'); await settled(); await page.waitForSelector('#trip-sheet .bx[open]', { timeout: 30000 });

@@ -13,12 +13,22 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
-### 6:12 PM — 13 more fishing piers in Mississippi, Louisiana and Texas ([#232](https://github.com/samhawkins29/hotspot-fishing-map/pull/232))
+### 6:22 PM — 13 more fishing piers in Mississippi, Louisiana and Texas ([#232](https://github.com/samhawkins29/hotspot-fishing-map/pull/232))
 
 - **What:** the piers we knew of but had not placed. Jim Simpson in Long Beach, Libby Milner Roland in Gulfport, six in Biloxi, the ADA pier at Grand Isle, Leeville, and three in Port Aransas. 51 in all.
 - **Also:** exact spots for Seawolf Park, Goose Island, Forrest Avenue and Grand Isle State Park. The new free 960-foot pier just before Grand Isle now has its own name and says Open. Biloxi's Lighthouse Pier says Closed.
 - **Why:** Samuel (Dec 29, voice) wants the same information in every Gulf area, and these were the gaps left in the pier list.
 - **Not tested:** no pier was called or visited. Six have only a rough place, so they get no dot. A few near Rockport and Texas City are still missing.
+
+### 5:59 PM — Every fish in Plan my trip ([#230](https://github.com/samhawkins29/hotspot-fishing-map/pull/230))
+
+- **What:** **Add any fish** in Plan my trip now lists every fish in the app, whatever the kind of trip, with a **Find a fish** box. A fish that can't be planned from your port on your day says why: hardly ever caught there, not around that month, too far, or no water that scores.
+- **Long runs:** the planner used to stop at 70 nm for offshore fish and 55 nm for bottom fish. It now finds swordfish from Marco Island to Clearwater, and golden tilefish, blueline tilefish and snowy grouper off Mayport. It says how many miles, and to check your boat's range.
+- **Swordfish out of Destin:** about 56 nm out in about 970 ft, one search away.
+- **Very long runs are only planned to good water** (55 or more) on the same coast. A day that ends after midnight now says so, and the float plan gets the right date.
+- **A fifth fish** now says which one came off your trip.
+- **No score, season or limit changes.** The fish picked for you are chosen the same way.
+- **Why:** Samuel (Dec 30): "We need to add all the fish to the planner. I can't do swords out of Destin."
 
 ### 4:42 PM — Fishing piers from Alabama to Texas ([#227](https://github.com/samhawkins29/hotspot-fishing-map/pull/227))
 
