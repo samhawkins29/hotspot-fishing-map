@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Dec-Feb. NE: December to February: anglers had them on 9% of bay and river trips with the ocean at 64-68°F, and 3% below 60. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 60.8-71.6 °F, found at 57.2-92 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B; [NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A; [Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Breaks, color and drop-offs

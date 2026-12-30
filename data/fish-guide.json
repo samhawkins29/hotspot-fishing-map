@@ -101,7 +101,8 @@
         {"months": [1], "regions": ["PAN"], "text": "In winter a captain trolls the shallows for grouper with big diving plugs, 100 ft back and bumping bottom.", "src": ["tip:kevin_lanier_winter_troll_diving_plugs"]},
         {"regions": ["ECF"], "text": "Big live bait on the bottom, a captain says.", "src": ["tip:chris_cameron_bottom_bait_size"]},
         {"regions": ["KEYS"], "text": "A live pinfish on the bottom off the bow while the crew chums yellowtail from the stern.", "src": ["tip:mike_genoun_yt_grouper_bow_rod_live_pinfish"]},
-        {"months": [9], "regions": ["PAN"], "text": "A Destin captain's rig: 6-8 oz Carolina rig, 5-6 ft of 60 lb leader and a medium live pinfish, right on the bottom.", "src": ["pan_gdo_sep18"]}
+        {"months": [9], "regions": ["PAN"], "text": "A Destin captain's rig: 6-8 oz Carolina rig, 5-6 ft of 60 lb leader and a medium live pinfish, right on the bottom.", "src": ["pan_gdo_sep18"]},
+        {"months": [7], "regions": ["NE"], "text": "Live pogies, croakers or mullet are best for grouper in July, a captain says. He doesn't name the kind.", "src": ["tip:bump_grouper_live_bait"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]},
@@ -556,7 +557,8 @@
       "temp": [
         {"text": "They stop growing below about 63°F.", "src": ["hare2012"]},
         {"regions": ["PAN"], "text": "At the Destin and Panama City jetties they were common only once the water passed about 68 to 77°F. (dive study, 1968-1971)", "src": ["hastings1979"]},
-        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "In the bays, almost none when the Gulf off the beach is below 64°F: 2 trips in 858. Above 66°F, on 2% of trips.", "src": ["oisst_mrip_pan"]}
+        {"months": [11, 12, 1, 2, 3, 4], "regions": ["PAN"], "text": "In the bays, almost none when the Gulf off the beach is below 64°F: 2 trips in 858. Above 66°F, on 2% of trips.", "src": ["oisst_mrip_pan"]},
+        {"months": [12, 1, 2], "regions": ["NE"], "text": "December to February: anglers had them on 5% of bay and river trips with the ocean at 68°F or more, and under 1% below 60.", "src": ["oisst_mrip"]}
       ],
       "look": [
         {"regions": ["MIDGROUNDS"], "text": "Middle Grounds: the flat tops of the ridges, where a camera survey found grown ones. They are among the most common fish there.", "src": ["gap2_coleman2004"]},
@@ -2377,7 +2379,9 @@
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]},
         {"months": [9, 10], "regions": ["PAN"], "text": "Toss live bait where grass meets sand and give it 10-15 minutes. One guide uses 3 ft of 40 lb fluorocarbon, not wire.", "src": ["pan_gdo_sep4"]},
         {"months": [1], "regions": ["ECF"], "text": "From the end of a jetty: a shiny jig, wound back fast. The writer says only mackerel.", "src": ["ecse_killer_2024_01"]},
-        {"regions": ["KEYS"], "text": "Use single-strand wire. If they get picky, 30 lb fluorocarbon gets more bites but more cut-offs, says Keys Weekly.", "src": ["keys_kw_reds_edges"]}
+        {"regions": ["KEYS"], "text": "Use single-strand wire. If they get picky, 30 lb fluorocarbon gets more bites but more cut-offs, says Keys Weekly.", "src": ["keys_kw_reds_edges"]},
+        {"months": [4], "regions": ["NE"], "text": "At the Mayport jetties, troll a small Clark spoon behind a No. 1 planer. Keep it closer than 100 ft back.", "src": ["tip:sipler_spanish_planer_spoon"]},
+        {"months": [5], "regions": ["NE"], "text": "Schools just outside the inlets take Clark spoons, cast or trolled.", "src": ["tip:bump_spanish_clark_spoon"]}
       ],
       "when": [
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "About 11 a.m. to 3 p.m. in winter.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
@@ -2575,6 +2579,9 @@
         {"months": [10], "regions": ["SW"], "text": "Look for them breaking on top over the deep grass flats. Add 6 in of 60 lb leader against their teeth.", "src": ["gap2_patch"]},
         {"months": [1], "regions": ["ECF"], "text": "From the end of a jetty: a shiny jig, wound back fast.", "src": ["ecse_killer_2024_01"]},
         {"months": [11, 12, 1, 2, 3], "regions": ["SE"], "text": "From Martin County beaches: a large spoon, a topwater plug or a fast jig.", "src": ["ecse_killer_martin_surf"]}
+      ],
+      "temp": [
+        {"months": [12, 1, 2], "regions": ["NE"], "text": "December to February: anglers had them on 9% of bay and river trips with the ocean at 64-68°F, and 3% below 60.", "src": ["oisst_mrip"]}
       ]
     },
     "crevalle_jack": {
@@ -3120,7 +3127,8 @@
         {"months": [3], "regions": ["KEYS"], "text": "On the move from the backcountry to the outside shorelines. Try both, and the moats around Florida Bay islands.", "src": ["keys_gf_everglades_snook"]},
         {"regions": ["KEYS", "SW"], "text": "The Everglades City side: guided trips there caught 1.09 an hour, against 0.35 in Florida Bay (park survey, 2004).", "src": ["keys_enp2004"]},
         {"regions": ["MIAMI"], "text": "Potholes in the turtle grass, where they wait to ambush food, says a Sport Fishing article on Biscayne Bay.", "src": ["keys_sfm_biscayne"]},
-        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Winter: Everglades creeks and bays, tight to thick mangrove shorelines, says Keys Weekly.", "src": ["keys_kw_reds_edges"]}
+        {"months": [12, 1, 2], "regions": ["KEYS"], "text": "Winter: Everglades creeks and bays, tight to thick mangrove shorelines, says Keys Weekly.", "src": ["keys_kw_reds_edges"]},
+        {"months": [8, 9], "regions": ["NE"], "text": "Palm Coast canals: under docks, along sea walls and by spillways. At night, docks with the light close to the water.", "src": ["tip:ottlein_snook_palm_coast_docks"]}
       ],
       "year": [
         {"months": [9, 10, 11], "regions": ["SW"], "text": "A captain says big ones work the mullet run.", "src": ["tip:garrett_drogue_fall_mullet_run_snook_reds"]},
@@ -3145,7 +3153,8 @@
         {"months": [9, 10], "regions": ["ECF"], "text": "Under the mullet schools: a bucktail jig with a finger mullet on it, on the bottom. Set up south of the birds; the schools move south.", "src": ["obs_ross_mullet"]},
         {"regions": ["SE"], "text": "Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line.", "src": ["tip:mike_genoun_yt_sem_bridge_live_mullet"]},
         {"regions": ["KEYS"], "text": "Surface plugs only in 2-3 ft, up to about 5. Deeper than that they may not come up.", "src": ["keys_gf_everglades_snook"]},
-        {"regions": ["KEYS"], "text": "Creeks north of Cape Sable: cast a shrimp right up under the fallen trees, a guide says.", "src": ["keys_sfm_cape_sable"]}
+        {"regions": ["KEYS"], "text": "Creeks north of Cape Sable: cast a shrimp right up under the fallen trees, a guide says.", "src": ["keys_sfm_cape_sable"]},
+        {"months": [8, 9], "regions": ["NE"], "text": "Around Flagler: topwater at daybreak, deeper plugs from about 9 a.m., or a large live shrimp in daylight.", "src": ["tip:ottlein_snook_topwater_then_deep", "tip:ottlein_snook_live_shrimp_leader"]}
       ],
       "when": [
         {"months": [6, 7, 8, 9], "regions": ["MIAMI"], "text": "Miami: at night by dock lights and bridge shadow lines, best on the outgoing tide.", "src": ["tip:alan_sherman_atl_snook_tarpon_docklights", "atl_fs_s2026"]},
@@ -3936,8 +3945,8 @@
       ],
       "year": [
         {"months": [4, 5, 6, 7, 8, 9, 10], "regions": ["NE"], "text": "Spawning, nearshore or in the bays.", "src": ["fwc_weakfish"]},
-        {"months": [12, 1, 2], "regions": ["NE"], "text": "Offshore and south for the cold months.", "src": ["fwc_weakfish"]},
-        {"months": [11], "regions": ["NE"], "text": "In North Carolina, weakfish leaving the bays for the ocean peak in the first week of November.", "src": ["krause2020"]}
+        {"months": [11], "regions": ["NE"], "text": "In North Carolina, weakfish leaving the bays for the ocean peak in the first week of November.", "src": ["krause2020"]},
+        {"months": [12, 1, 2, 3], "regions": ["NE"], "text": "Best in Dec-Mar: anglers caught them on about 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [12], "regions": ["NE"], "text": "Live or dead shrimp in the river and at the jetties in December.", "src": ["tip:sipler_inshore_winter_shrimp"]}
@@ -4114,7 +4123,8 @@
         {"regions": ["LA"], "text": "Around Louisiana rigs, anglers' logs showed the most croaker and sand or silver trout at big, complex rigs in deeper water.", "src": ["stanley1991"]}
       ],
       "temp": [
-        {"regions": ["NE"], "text": "Croaker were caught in 48-89°F bottom water, and most above 75°F (South Carolina bays).", "src": ["miglarese1982"]}
+        {"regions": ["NE"], "text": "Croaker were caught in 48-89°F bottom water, and most above 75°F (South Carolina bays).", "src": ["miglarese1982"]},
+        {"months": [12, 1, 2], "regions": ["NE"], "text": "December to February: anglers had them on 4% of bay and river trips with the ocean at 64°F or more, and 1% below 60.", "src": ["oisst_mrip"]}
       ],
       "bigger": [
         {"regions": ["PAN"], "text": "In the northern Gulf, big croaker are found in water deeper than about 130 ft, near platforms or the Mississippi mouth.", "src": ["gsmfc_croaker"]}
@@ -4124,6 +4134,9 @@
       ],
       "when": [
         {"months": [6, 7, 10, 11], "regions": ["AL", "MS", "LA", "TX"], "text": "Brown shrimp come out at night: on 87% of night trawls and 72% of day trawls. A reason to try shrimp after dark.", "src": ["gu_seamap_trawl"]}
+      ],
+      "catch": [
+        {"months": [8, 9], "regions": ["NE"], "text": "Shrimp on the bottom at the deep edges of the main river.", "src": ["ne_fs_2026"]}
       ]
     },
     "sand_seatrout": {
@@ -5024,6 +5037,7 @@
     "naughton1985": {"label": "Naughton 1985", "url": "https://repository.library.noaa.gov/view/noaa/9139", "grade": "A"},
     "ncdmf_flounder_tags2024": {"label": "White 2020", "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open", "grade": "B"},
     "ncrmp": {"label": "Diver counts 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida", "grade": "A"},
+    "ne_fs_2026": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
     "nelson2002": {"label": "Nelson 2002", "url": "https://consensus.app/papers/details/w:c682b79b-5a93-44ac-b573-2b22f117d0ba/", "grade": "A"},
     "nemeth2007": {"label": "Nemeth 2007", "url": "https://doi.org/10.1007/s10641-006-9161-x", "grade": "B"},
     "ngi_hypoxia2012": {"label": "Northern 2012", "url": "https://www.ngi.msstate.edu/gulf-hypoxia/workshops/2012/products/HypoxiaWorkshopReassessmentofAction5.pdf", "grade": "B"},
@@ -5254,7 +5268,7 @@
     "tinhan2018": {"label": "TinHan 2018", "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/TinHan_et_al-2018-Estuaries_and_Coasts.pdf", "grade": "A"},
     "tip:abie_raymond_atl_big_jacks_fall_winter": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "C"},
     "tip:abie_raymond_atl_mutton_patch_reefs_fall": {"label": "Capt. Abie Raymond", "url": "https://www.sportfishingmag.com/story/howto/how-to-catch-south-florida-mutton-snapper-on-shallow-patch-reefs/", "grade": "C"},
-    "tip:abie_raymond_atl_snook_haulover_moving_tide": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "C"},
+    "tip:abie_raymond_atl_snook_haulover_moving_tide": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "B"},
     "tip:abie_raymond_atl_trout_cork_shrimp": {"label": "Capt. Abie Raymond", "url": "https://www.saltwatersportsman.com/howto/the-resurgence-of-biscayne-bay/", "grade": "C"},
     "tip:alan_sherman_atl_blackfin_wreck_vertical_jig": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "B"},
     "tip:alan_sherman_atl_bonefish_anchor_chum_edge": {"label": "Capt. Alan Sherman", "url": "https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035", "grade": "C"},
@@ -5288,7 +5302,9 @@
     "tip:bump_bottom_120ft": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "A"},
     "tip:bump_cobia_spoon": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "B"},
     "tip:bump_fiddler_flip": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "A"},
-    "tip:bump_shrimp_flip": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "B"},
+    "tip:bump_grouper_live_bait": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
+    "tip:bump_shrimp_flip": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
+    "tip:bump_spanish_clark_spoon": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
     "tip:bump_tripletail_buoys": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "A"},
     "tip:bump_trout_creek_mouths": {"label": "Capt. Roger Bump", "url": "https://www.floridasportsman.com/editorial/forecasts-northeast/402043", "grade": "C"},
     "tip:capt_matt_gon_yt_trough_pattern_works_winter_into_april": {"label": "Capt. Matt (Georgia Outdoor News)", "url": "https://www.youtube.com/watch?v=pxPh0xUlJPQ", "grade": "C"},
@@ -5556,6 +5572,9 @@
     "tip:nefma_scott_stanley_wahoo_slow_vs_fast": {"label": "Scott Stanley, Northeast Florida Marlin Association (NEFMA)", "url": "https://coastalanglermag.com/?p=141865", "grade": "B"},
     "tip:nick_spot_on_yt_try_1_000_ft_canyons_for_barrelfish_quee": {"label": "Nick (Spot On)", "url": "https://www.youtube.com/watch?v=wOpeoz6uttI", "grade": "B"},
     "tip:nickeegee_yt_frozen_squid_on_circle_hook_fish_finder": {"label": "NickeeGee", "url": "https://www.youtube.com/watch?v=hU3KRQ9zQoI", "grade": "C"},
+    "tip:ottlein_snook_live_shrimp_leader": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
+    "tip:ottlein_snook_palm_coast_docks": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
+    "tip:ottlein_snook_topwater_then_deep": {"label": "Capt. Rob Ottlein", "url": "https://flaglerfishing.blogspot.com/2007/08/snook-season-reopens-next-saturday-sept.html", "grade": "C"},
     "tip:panos_sword_day_depth": {"label": "Capt. Dean Panos", "url": "https://www.sportfishingmag.com/?p=45971", "grade": "A"},
     "tip:paul_dozier_pod_wahoo_winter_100_125_ft": {"label": "Capt. Paul Dozier", "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/", "grade": "B"},
     "tip:peeples_sword_control_weight": {"label": "Capt. Adam Peeples", "url": "https://www.saltwatersportsman.com/?p=69333", "grade": "C"},
@@ -5581,7 +5600,7 @@
     "tip:rick_ryals_bsb_season_temp": {"label": "Rick Ryals", "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977", "grade": "B"},
     "tip:ridge_murphy_yt_permit_reef_feed_it_back": {"label": "Capt. Ridge Murphy", "url": "https://www.youtube.com/watch?v=0Mt1_5ZqzX4", "grade": "C"},
     "tip:rob_rowe_pod_wahoo_130_ft_live_bottom": {"label": "Rob Rowe", "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/", "grade": "A"},
-    "tip:roger_bump_yt_flounder_one_slow_hookset": {"label": "Capt. Roger Bump", "url": "https://www.youtube.com/watch?v=cHhyWSyqpA4", "grade": "B"},
+    "tip:roger_bump_yt_flounder_one_slow_hookset": {"label": "Capt. Roger Bump", "url": "https://www.youtube.com/watch?v=cHhyWSyqpA4", "grade": "C"},
     "tip:roger_bump_yt_flounder_quarter_ounce_jighead": {"label": "Capt. Roger Bump", "url": "https://www.youtube.com/watch?v=cHhyWSyqpA4", "grade": "B"},
     "tip:ryan_accursio_swbb_reds_crab_potholes_rising": {"label": "Capt. Ryan Accursio", "url": "https://www.youtube.com/watch?v=ToBJ7y-if8E", "grade": "C"},
     "tip:salt_strong_yt_troll_circles_around_hard_structure_not": {"label": "Salt Strong", "url": "https://www.youtube.com/watch?v=eKHDB95QbAY", "grade": "B"},
@@ -5596,6 +5615,7 @@
     "tip:shannon_attales_blackfin_humps": {"label": "Capt. Shannon Attales", "url": "https://floridasportfishing.com/tuna-bite-doesnt-lie", "grade": "C"},
     "tip:sipler_float_rig_shrimp": {"label": "Capt. Dave Sipler", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l", "grade": "B"},
     "tip:sipler_inshore_winter_shrimp": {"label": "Capt. Dave Sipler", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report", "grade": "C"},
+    "tip:sipler_spanish_planer_spoon": {"label": "Capt. Dave Sipler", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/april-19-weekend-fishing-report", "grade": "C"},
     "tip:stanczyk_sword_baits": {"label": "Capt. Nick Stanczyk", "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/", "grade": "C"},
     "tip:starling_bull_reds_river": {"label": "Capt. Chad Starling", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report", "grade": "A"},
     "tip:starling_kings_slow_troll": {"label": "Capt. Chad Starling", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report", "grade": "A"},
@@ -5629,7 +5649,7 @@
     "tip:william_toney_mangrove_snapper_30_40": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "B"},
     "tip:william_toney_redfish_cut_pinfish_no_cork": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "B"},
     "tip:william_toney_rockpiles_live_shrimp": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "C"},
-    "tip:william_toney_snook_creek_mouths": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "C"},
+    "tip:william_toney_snook_creek_mouths": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "B"},
     "tip:william_toney_trout_popping_cork": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "A"},
     "tip:william_toney_trout_rock_grass_jighead": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "A"},
     "tip:williams_sword_pensacola_spots": {"label": "Capt. Jeremy Williams", "url": "https://www.floridasportsman.com/editorial/regions_ph_050258/401594", "grade": "B"},

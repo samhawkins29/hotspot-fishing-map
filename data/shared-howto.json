@@ -54,7 +54,7 @@
       {"to": ["ECF"], "months": [3, 4, 5], "text": "At night in 95-120 ft: a chunk of threadfin on 30 lb leader, with the head, tail and belly cut off so the scent gets out.", "who": "Capt. Dylan Hubbard", "port": "Tampa Bay", "from": ["SW"], "area": "Southwest Florida", "src": ["tip:dylan_hubbard_swbb_mangrove_night_95_120"]},
       {"to": ["SE"], "months": [6, 9], "text": "At night in 95-120 ft: a chunk of threadfin on 30 lb leader, with the head, tail and belly cut off so the scent gets out.", "who": "Capt. Dylan Hubbard", "port": "Tampa Bay", "from": ["SW"], "area": "Southwest Florida", "src": ["tip:dylan_hubbard_swbb_mangrove_night_95_120"]},
       {"to": ["KEYS", "BIGBEND"], "months": [6, 7, 8], "text": "At night in 95-120 ft: a chunk of threadfin on 30 lb leader, with the head, tail and belly cut off so the scent gets out.", "who": "Capt. Dylan Hubbard", "port": "Tampa Bay", "from": ["SW"], "area": "Southwest Florida", "src": ["tip:dylan_hubbard_swbb_mangrove_night_95_120"]},
-      {"to": ["ECF", "SW", "PAN"], "months": [5, 6, 7, 8, 9, 10, 11], "text": "Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide.", "who": "Capt. Roger Bump", "port": "Northeast Florida", "from": ["NE"], "area": "Northeast Florida", "src": ["tip:bump_shrimp_flip"]}
+      {"to": ["ECF", "SW", "PAN"], "months": [5, 6, 7, 8, 9, 10, 11, 12], "text": "Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide.", "who": "Capt. Roger Bump", "port": "Northeast Florida", "from": ["NE"], "area": "Northeast Florida", "src": ["tip:bump_shrimp_flip"]}
     ],
     "mutton_snapper": [
       {"to": ["ECF", "SE"], "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "A long leader between the sinker and the hook. Some keep it to 20 ft of 40 lb or lighter, others use 50 ft or more.", "who": "Capt. Joel Brandenburg", "port": "Marathon", "from": ["KEYS"], "area": "Florida Keys and Dry Tortugas", "src": ["tip:joel_brandenburg_mutton_long_leader"]},
@@ -173,7 +173,8 @@
       {"to": ["NE"], "months": [6, 7, 8, 9, 10], "text": "Bridges at night: cast a 1-2 oz bucktail up-current and reel just faster than the water. White in clear water, chartreuse or red in dark.", "who": "Capt. Mike Genoun", "port": "Marathon", "from": ["SE"], "area": "Southeast Florida", "src": ["tip:mike_genoun_yt_snook_flarehawk_with_current"]},
       {"to": ["ECF", "KEYS", "SW"], "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Bridges at night: cast a 1-2 oz bucktail up-current and reel just faster than the water. White in clear water, chartreuse or red in dark.", "who": "Capt. Mike Genoun", "port": "Marathon", "from": ["SE"], "area": "Southeast Florida", "src": ["tip:mike_genoun_yt_snook_flarehawk_with_current"]},
       {"to": ["NE"], "months": [6, 7, 8, 9, 10], "text": "Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line.", "who": "Capt. Mike Genoun", "port": "Marathon", "from": ["SE"], "area": "Southeast Florida", "src": ["tip:mike_genoun_yt_sem_bridge_live_mullet"]},
-      {"to": ["ECF", "SW"], "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line.", "who": "Capt. Mike Genoun", "port": "Marathon", "from": ["SE"], "area": "Southeast Florida", "src": ["tip:mike_genoun_yt_sem_bridge_live_mullet"]}
+      {"to": ["ECF", "SW"], "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Bridges at night: a live mullet dropped on the side the current runs to, in the shadow line.", "who": "Capt. Mike Genoun", "port": "Marathon", "from": ["SE"], "area": "Southeast Florida", "src": ["tip:mike_genoun_yt_sem_bridge_live_mullet"]},
+      {"to": ["ECF"], "months": [8, 9], "text": "Around Flagler: topwater at daybreak, deeper plugs from about 9 a.m., or a large live shrimp in daylight.", "who": "Capt. Rob Ottlein", "port": "Flagler Beach", "from": ["NE"], "area": "Northeast Florida", "src": ["tip:ottlein_snook_topwater_then_deep", "tip:ottlein_snook_live_shrimp_leader"]}
     ],
     "red_drum": [
       {"to": ["ECF"], "months": [5], "text": "Rising water: a soft plastic crab on a 1/4 oz jig, low over grass beside sandy potholes. Topwater for the biggest.", "who": "Capt. Ryan Accursio", "port": "Steinhatchee", "from": ["BIGBEND"], "area": "Big Bend", "src": ["tip:ryan_accursio_swbb_reds_crab_potholes_rising"]},
@@ -239,7 +240,7 @@
     "maire_wahoo_spread": {"wahoo": {"ECF": [5], "SE": [1, 5, 12], "KEYS": [1, 5, 12], "PAN": [5]}},
     "maire_wahoo_terminal": {"wahoo": {"ECF": [5], "SE": [1, 5, 12], "KEYS": [1, 5, 12], "PAN": [5]}},
     "gp_wahoo_speed": {"wahoo": {"NE": [1, 5, 12], "ECF": [4, 5, 6, 7, 8], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "PAN": [5, 6, 7, 8, 9, 10]}},
-    "genoun_mango_leader": {"gray_snapper": {"NE": [5, 6, 7, 8, 9, 10, 11], "SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SW": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "PAN": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}},
+    "genoun_mango_leader": {"gray_snapper": {"NE": [5, 6, 7, 8, 9, 10, 11, 12], "SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SW": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "PAN": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}},
     "tim_altman_wahoo_live_wire_rig": {"wahoo": {"ECF": [5], "SE": [1, 5, 12], "KEYS": [1, 5, 12], "PAN": [5]}},
     "willy_le_cobia_fly": {"cobia": {"NE": [4], "KEYS": [3], "SW": [3, 4]}},
     "joey_spoerle_kings_rig": {"king_mackerel": {"NE": [6, 7], "PAN": [6, 7]}},
@@ -344,7 +345,7 @@
     "randy_keys_yt_tb_kings_light_drag": {"king_mackerel": {"NE": [4, 5, 6, 7, 8], "ECF": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "BIGBEND": [4, 5, 6, 7, 8, 9, 10, 11], "PAN": [4, 5, 6, 7, 8, 9, 10, 11]}},
     "mike_genoun_yt_sem_blackfin_midday_350_500": {"blackfin_tuna": {"NE": [5], "ECF": [3, 4, 5, 6, 7, 9, 10, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SW": [4, 5, 7], "PAN": [4, 5, 6, 7, 8, 9, 10, 11]}},
     "mike_genoun_yt_sem_yellowtail_sand_ball": {"yellowtail_snapper": {"SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}},
-    "mike_genoun_yt_sem_patch_reefs_move_after_45": {"yellowtail_snapper": {"SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "gray_snapper": {"NE": [5, 6, 7, 8, 9, 10, 11], "ECF": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SW": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "PAN": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}},
+    "mike_genoun_yt_sem_patch_reefs_move_after_45": {"yellowtail_snapper": {"SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "gray_snapper": {"NE": [5, 6, 7, 8, 9, 10, 11, 12], "ECF": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SW": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "PAN": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}},
     "mike_genoun_yt_sem_smoker_two_downriggers": {"king_mackerel": {"NE": [4, 5, 6, 7, 8], "ECF": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SW": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "BIGBEND": [4, 5, 6, 7, 8, 9, 10, 11], "PAN": [4, 5, 6, 7, 8, 9, 10, 11]}},
     "mike_genoun_yt_sem_sail_no_float_light_wind": {"sailfish": {"ECF": [1, 3, 4, 5, 6, 7, 8, 11, 12], "KEYS": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "PAN": [8, 9]}},
     "mike_genoun_yt_sem_permit_crab_on_jig": {"permit": {"SE": [4, 5]}},
@@ -387,6 +388,7 @@
     "lee_lucas_keys_amberjack_140_big_baits": {"greater_amberjack": {"ECF": [2, 4, 5, 6, 7, 8, 9, 10, 11, 12], "SE": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "PAN": [5, 6, 7, 8, 9, 10, 11]}},
     "dennis_forgione_keys_winter_grouper_pinfish": {"black_grouper": {"ECF": [12, 1, 2]}, "scamp": {"ECF": [2]}},
     "hunter_ledbetter_keys_wahoo_never_stop": {"wahoo": {"NE": [12]}},
-    "joel_brandenburg_keys_deep_drop_strike_zone": {"blueline_tilefish": {"SE": [2, 3, 5, 6, 7, 8]}, "snowy_grouper": {"ECF": [5], "SE": [4, 5, 6], "PAN": [4, 5, 6, 7, 8]}}
+    "joel_brandenburg_keys_deep_drop_strike_zone": {"blueline_tilefish": {"SE": [2, 3, 5, 6, 7, 8]}, "snowy_grouper": {"ECF": [5], "SE": [4, 5, 6], "PAN": [4, 5, 6, 7, 8]}},
+    "ottlein_snook_live_shrimp_leader": {"common_snook": {"ECF": [8, 9]}}
   }
 }

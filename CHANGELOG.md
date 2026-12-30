@@ -13,7 +13,18 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-29
 
-### 11:50 PM — Florida Keys: local how-to for the bay and the flats, and waters you may not enter ([#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218))
+### 11:55 PM — Northeast Florida: weakfish in winter, five more fish in months they are caught, and local how-to ([#217](https://github.com/samhawkins29/hotspot-fishing-map/pull/217))
+
+- **What, months (Fernandina to Flagler only):** weakfish now best December to March and slow May to October. It was the other way round. Showing where they were hidden: Gulf whiting
+  December to February, pigfish November and December, ladyfish April and November, barracuda May, mangrove snapper December. Most of these show as slow.
+- **What, fish cards:** Spanish mackerel with a No. 1 planer and a small spoon at the Mayport jetties (Capt. Dave Sipler), croaker on the river's deep edges and July grouper on live bait
+  (Capt. Roger Bump), snook around Flagler and Palm Coast (Capt. Rob Ottlein, 2007). How warm the ocean was when anglers caught bluefish, mangrove snapper and croaker in winter.
+- **Why:** Samuel (Dec 29, voice) wants the same information in every area. Jacksonville was the model but had gaps of its own. 33,074 NOAA dock interviews, 2005 to 2025: weakfish on 1.7% of
+  bay trips December to March, 0.5% the rest of the year.
+- **Tested:** each month had to hold in 2005-2014 and again in 2015-2025; every captain's page read twice; the map looked at before and after for each fish.
+  [Method and limits](tools/northeast_2026_12/README.md). Not tested: on the water, or by spot, since interviews have no positions.
+
+### 11:38 PM — Florida Keys: local how-to for the bay and the flats, and waters you may not enter ([#218](https://github.com/samhawkins29/hotspot-fishing-map/pull/218))
 
 - **What, fish cards:** redfish, snook, trout, bonefish, permit, tarpon and barracuda in the Keys now say where to look, which tide and how to catch them, from local captains and tag studies. 147 new lines for 34 fish, 24 local "Why this spot" notes, 23 lines for
   when it is slow. Biscayne Bay has its own lines.

@@ -113,6 +113,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. PAN: Toss live bait where grass meets sand and give it 10-15 minutes. One guide uses 3 ft of 40 lb fluorocarbon, not wire. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - Jan. ECF: From the end of a jetty: a shiny jig, wound back fast. The writer says only mackerel. ([Treasure](https://www.aol.com/florida-fishing-bluefish-sailfish-pompano-101103453.html) C)
 - KEYS: Use single-strand wire. If they get picky, 30 lb fluorocarbon gets more bites but more cut-offs, says Keys Weekly. ([Keys](https://www.keysweekly.com/?p=13235) C)
+- Apr. NE: At the Mayport jetties, troll a small Clark spoon behind a No. 1 planer. Keep it closer than 100 ft back. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/april-19-weekend-fishing-report) C)
+- May. NE: Schools just outside the inlets take Clark spoons, cast or trolled. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - If it's slow: PAN: Trolling or chumming in the bay? Give a spot about 5 minutes, then try the next. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - Tip, Apr. PAN: April Spanish near Panama City: troll Clarkspoons at 5 to 6 mph. ([Capt. Justin Leake](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-april-17-23-2026/) B)
 - Tip, Oct. PAN: October Spanish: zigzag the edge where 3 ft falls to 6, 10 or 15 ft. ([Capt. Blake Nelson](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) B)
