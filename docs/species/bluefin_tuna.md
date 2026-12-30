@@ -37,6 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. NE: Off North Carolina they are thickest December to March and leave in spring once the water warms past about 70°F. ([Walli 2009](https://consensus.app/papers/details/w:e7903125-6b08-4b89-91d9-559bb84e2957/) A)
 - Jan-Mar. NE, ECF: In winter some young bluefin (age 2 to 5) range south to the Carolinas-to-Canaveral coast, the Gulf Stream and the northern Bahamas. ([Galuardi 2012](https://consensus.app/papers/details/w:11400d1f-7484-4854-a4a6-9003f6cb052c/) A)
 - Feb-Jun. PAN: Grown bluefin are in the Gulf from February to June to spawn. Tagged fish stayed about 39 days on average. ([Teo 2006](https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/) A)
+- Apr-Jun. LA, AL, TX: Tagged bluefin thought to be spawning here kept mainly over the continental slope of the northern Gulf. ([Teo 2006](https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/) A)
 
 ### Spawning
 
@@ -75,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- May-Jun. LA, AL, TX: Tagged bluefin rode shallower at night: about 130 ft in May and 95 ft in June, against 200 to 250 ft by day (11 fish). ([Teo 2006](https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/) A)
 
 ### Bigger fish
 
@@ -217,6 +218,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BI
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 68-78.8 -> 71.6-80.6F, max 81.0->86.0F (spawning from ~24C, larvae 25.1-26.3C, adults below ~30C; muhling2011; note this overrides the older aoml2016 81F cap); SE/KEYS Jan-Apr 0.02->0.05 (tagged fish enter Gulf via the Straits, muhling2011); spawning filled Apr-Jun, Gulf HAPC (muhling2011, hmsefh2017). PAN/SW/BIGBEND season proposals rejected (spawning timing / unverified). weights {'sst': 0.35, 'front': 0.4, 'chl': 0.1, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.35, 'chl': 0.2, 'depth': 0.1, 'struct': 0.0}; depth {'min': 600, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000} -> {'min': 330, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000}; front floor 0.3
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

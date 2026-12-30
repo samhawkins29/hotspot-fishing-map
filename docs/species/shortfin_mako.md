@@ -28,6 +28,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Aug-Sep. SW, BIGBEND, PAN: Grown males leave the Gulf in late summer and come back in late fall. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
 - Jan-Jun. PAN: More likely from January to June in the Gulf, by a NOAA model of longline catches, with some good odds through September. ([NOAA](https://www.fisheries.noaa.gov/s3/2023-04/Draft-EIS-Amendment-15-4-28-2023.pdf) B)
+- Feb-Apr. TX: Nine makos were tagged off Texas from late February to early April, most by boats 40 or more nautical miles out of Port Aransas. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
 - **Still missing:** SE all year.
 
 ### Spawning
@@ -203,6 +204,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak no
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

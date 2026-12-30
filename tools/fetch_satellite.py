@@ -4,7 +4,9 @@
 Runs in GitHub Actions on a schedule (see .github/workflows/pages.yml), so the
 browser never has to talk to NOAA directly (CoastWatch ERDDAP sends no CORS
 headers). Everything is clipped to the Florida box and written as small binary
-grids plus a manifest the app reads on every open.
+grids plus a manifest the app reads on every open. AREA=west does the same for
+the Gulf west of Florida (tools/area.py, tools/west_sat.sh), as a run of its own,
+so nothing Florida gets can change or fail because of it.
 
 Products
   sst_latest   GOES-19 hourly SST composite (newest clear reading per spot over
@@ -38,6 +40,7 @@ from scipy import ndimage
 import contourpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from area import DATA, EAST, NORTH, SOUTH, WEST  # noqa: E402
 from sst_breaks import breaks_geojson  # noqa: E402
 from gulf_stream import gulfstream_geojson  # noqa: E402
 
@@ -57,7 +60,6 @@ PROBE_TIMEOUT = 25      # seconds for "does this server have the dataset?" check
 PROBE_TRIES = 2
 _down = set()
 GOES_BUCKET = "https://noaa-goes19.s3.amazonaws.com"
-SOUTH, NORTH, WEST, EAST = 23.5, 31.5, -88.5, -78.5
 
 SST_STEP = 0.02
 CHL_STEP = 0.016
@@ -574,8 +576,8 @@ def write(path, arr):
 
 
 def load_depth(repo):
-    hdr = json.load(open(os.path.join(repo, "data/depth.json")))
-    g = np.fromfile(os.path.join(repo, "data/depth.bin"), "<u2").reshape(hdr["height"], hdr["width"])
+    hdr = json.load(open(os.path.join(repo, DATA, "depth.json")))
+    g = np.fromfile(os.path.join(repo, DATA, "depth.bin"), "<u2").reshape(hdr["height"], hdr["width"])
     return hdr, g
 
 

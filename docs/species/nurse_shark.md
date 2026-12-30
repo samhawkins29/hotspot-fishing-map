@@ -49,6 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Caves and crevices by day. After dark they move shallower than about 66 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
+- Jul-Sep. AL, MS, LA, TX: Alabama has them: on 11% of late summer longline sets in 100-180 ft. None of the Louisiana and Texas sets caught one. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -205,6 +206,7 @@ NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): SW months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.2 to 0.6; SW: shown now, was hidden as rare; BIGBEND months: Jun 0.2 to 0.6, Jul 0.2 to 0.6, Aug 0.2 to 0.6, Sep 0.15 to 0.6; BIGBEND: shown now, was hidden as rare. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#184](https://github.com/samhawkins29/hotspot-fishing-map/pull/184): SW May 0.2 -> 0.4, Oct 0.1 -> 0.4, Nov 0.1 -> 0.4. Why: hidden months next to NOAA dock interviews 2015-2025 and longline sets (tools/sw_bigbend_2026_12/README.md).
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

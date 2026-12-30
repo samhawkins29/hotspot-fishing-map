@@ -77,7 +77,7 @@ NOAA's own, and NOAA's chart has the same edges.
 
 ## Size and speed
 
-All of Florida is about 93 MB in 2,481 files (GitHub Pages allows 1 GB for the site). A file holds the zooms you are likely to need
+From Florida to the Mexican border it is about 149 MB in 3,518 files (Florida alone was 93 MB) (GitHub Pages allows 1 GB for the site). A file holds the zooms you are likely to need
 next for one area; half are under 6 KB, the biggest, coasts full of marsh and mangrove creeks, are 1 to 1.7 MB. Only what is on screen is downloaded.
 
 A phone screen needs about a tenth of the big files it touches. So for files over 48 KB `js/chart-tilefiles.js` reads the pieces on screen
@@ -134,7 +134,7 @@ our own judgment; adjust them if a normal Sunday is refused.
 Zones are numbered by what they say, not in order. A phone can hold tiles from before an update and the zone list from after it, and with numbers in
 order a tap then named the wrong zone, and one added zone made phones download up to 78 MB again.
 
-By hand (needs shapely, numpy, scipy and tippecanoe; NOAA's server takes 20 to 60 minutes for all of Florida):
+By hand (needs shapely, numpy, scipy and tippecanoe; NOAA's server takes 20 to 90 minutes):
 
 ```
 python3 -I tools/chart/fetch_enc.py raw                          # run again if it stops, it goes on where it was

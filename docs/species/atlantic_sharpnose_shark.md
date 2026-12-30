@@ -31,6 +31,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. NE, ECF: Tagged sharpnose spread out widely in winter and commonly came south into east Florida by summer. ([Ahr 2025](https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/) A)
 - Jun-Aug. NE: In summer they are one of the three most common sharks inside northeast Florida's bays and rivers, with blacktips and bonnetheads. ([McCallister 2013](https://consensus.app/papers/details/w:4e07b020-85e0-402c-9b8f-8c444de395d6/) A)
 - May-Oct. PAN: In bays from Panama City to Apalachicola, survey nets had sharpnose in 42% of sets in April, then in 52 to 69% from May to October. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Apr-Jun. MS: Mississippi anglers have caught them best from April to June (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Sep-May; ECF Sep-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Nov-Apr.
 
 ### Spawning
@@ -54,6 +55,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Northern Gulf surveys caught more in 33-98 ft than past 98 ft. Inside 33 ft males led 2 to 1. Past 98 ft it was nearly 3 females to each male. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 - Aug-Sep. PAN: Off the Panhandle in late summer, NOAA survey longlines had them most at 160-240 ft: over half of sets, against 13% at 60-100 ft and none past 400 ft. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0147683) A)
+- Jul-Sep. AL, MS, LA, TX: Late summer: 100-180 ft was best. Survey longlines had sharpnose on 76% of sets there, about 13 fish a set, against 5 a set inside 60 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
+- Jul-Sep. AL, MS, LA, TX: Low oxygen on the bottom hardly put them off: sharpnose were on 63% of longline sets in dead zone water and 68% in good water, inside 100 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
 ## How to catch it
 
@@ -75,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- AL, MS: Grown females stay out in every season: mostly more than 16 nautical miles offshore, in 66-262 ft. Inside the barrier islands it is mostly males. ([Drymon 2020](https://consensus.app/papers/details/w:f6764a7e-2024-4c58-bdb9-4295921f5645/) A)
 
 ### Letting it go
 
@@ -176,7 +179,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
-| ECF | 0.3 | 0.3 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
+| ECF | 0.3 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.4 |
 | SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.6 |
@@ -216,6 +219,8 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Ju
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-28 [#180](https://github.com/samhawkins29/hotspot-fishing-map/pull/180): PAN best depth now 66-230 ft, limits 0-330 ft; BIGBEND best depth now 66-230 ft, limits 0-330 ft; SW best depth now 66-230 ft, limits 0-330 ft; KEYS best depth now 66-230 ft, limits 0-330 ft; SE months: Mar 0.5 to 0.4, Apr 0.6 to 0.4, May 0.6 to 0.4, Jun 0.6 to 0.4, Jul 0.6 to 0.4, Aug 0.6 to 0.45. Why: government catch data, tools/catch_tests_2026_12/README.md and FISH.md there.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
+- 2026-12-29 [#214](https://github.com/samhawkins29/hotspot-fishing-map/pull/214) **(PR open, not live yet)**: ECF Feb 0.3 -> 0.4, Dec 0.3 -> 0.4. Why: NOAA dock interviews 2005-2014 and 2015-2025, each on its own (tools/east_coast_2026_12/README.md).
 
 ## Where the data lives
 

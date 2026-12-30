@@ -45,6 +45,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Sep. SW: Longline boats far offshore had them on 37% of sets in August and 48% in September. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
 - Jul-Oct. SW: Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current. ([Marlin Magazine](https://www.marlinmag.com/florida-west-coast-marlin-fishing/) C)
 - May-Sep. PAN: June to August is the heart of it. Of 2,447 blue marlin tagged off Destin and Pensacola, 64% were in those months, with 10% in May and 14% in September. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- Dec-Feb. AL, MS, LA, TX: Most seem to leave in winter: the blue marlin tracked longest from the Gulf spent it in the Bay of Campeche, Mexico. ([Kraus 2011](https://consensus.app/papers/details/w:7b7d8916-d1ce-46da-892e-b8a71762a35f/) A)
+- May-Sep. AL, MS, LA: Tournament boats from Alabama to Louisiana land blue marlin from mid May through early September, which is also when the tournaments run. ([Brown-Peterson 2008](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-56.pdf) A)
 - **Still missing:** NE May, Sep-Feb; SE Oct-Apr; KEYS Oct-Apr; SW Nov-Jun; PAN Nov-Apr.
 
 ### Spawning
@@ -62,6 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Travels far, and spends most of its time along breaks and eddy edges. Whether bait alone moves it has not been tested here. ([ICCAT manual](https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf) B)
 - PAN: They roam. Of 18 tagged off Destin and the Panhandle and caught again, 6 were off northwest Cuba, two of them within a month. Four were caught here again 10 months to 11 years later. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- May-Aug. AL, MS, LA: Look for weed on current edges: a northern Gulf study found sargassum often lined up along them. ([Brown-Peterson 2008](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-56.pdf) A)
 
 ## What to look for
 
@@ -253,6 +256,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 12/12 months; SE: peak n
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled May-Sep, Straits of Florida peak mid-Jul, N Gulf Loop Current (richardson2009, rooker2012). SE/KEYS season proposals rejected (spawning-only evidence). weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'slope': 0.1, 'struct': 0.0}; depth {'min': 300, 'opt_min': 600, 'opt_max': 20000, 'max': 25000} -> {'min': 250, 'opt_min': 400, 'opt_max': 4000, 'max': 15000, 'gate_max': False}; slope set; front floor 0.35
 - 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): ECF all year 0.5, SE from May, now shown in SW Jun-Oct. Depth unchanged and now sourced. Why: NOAA observer sets and captains.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 

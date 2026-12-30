@@ -13,6 +13,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Off southeast Florida some live offshore all year on artificial reefs, as deep as 120 ft and up to 13 miles from an inlet. ([Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - SE: On southeast Florida dives, snook were on artificial reefs 79% of the time but on natural reefs only 18%. ([Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - PAN: Snook now live all year in coastal Alabama and came through the January 2025 freeze. Up to 147 were reported there from 2012 to 2025, the most in 2024. ([Hendrickson 2026](https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/) A)
+- AL: Alabama has snook now, all year. Of 100 dated reports, 35 were in spring, 32 in fall, 29 in winter and 4 in summer. ([Hendrickson 2026](https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/) A)
+- Jan. AL: Some snook in Alabama lived through the January 2025 freeze. ([Hendrickson 2026](https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/) A)
 - Mangrove and seagrass shorelines. In southeast Florida some live offshore, far more often on artificial reefs than natural ones. ([Relative](https://consensus.app/papers/details/w:8574ba81-2c21-47fe-869f-7dc0373536ac/) A; [Ault 2021](https://consensus.app/papers/details/w:b2ec3288-515b-453a-b2b8-6d99c2643ad5/) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
@@ -37,6 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug. SE: One Stuart Inlet trip caught 35-40 on live sardines in strong tides. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
 - Sep-Oct. BIGBEND: A captain finds them at creek mouths south of Homosassa. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Jun-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Apr-Aug, Nov-Jan. TX: In the Brownsville ship channel they head for the pass from April, most by August, and go back to the deep port from November, most in January. ([Getz 2025](https://consensus.app/papers/details/w:a1b792dc-288d-4a8b-96e7-84532930ce30/) A)
 - Tip, SE: Snook stack up in Stuart estuary in summer closure. ([Capt. Mike Holliday](https://www.youtube.com/watch?v=je5d9_Lej0s) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
@@ -53,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mostly fish, with pinfish first, plus pink shrimp. Pinfish matter most in summer and shrimp in winter. ([Blewett 2006](https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/) A)
 - Fish, shrimp and crabs, from the time it is about 2 in long. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/common-snook/) B)
 - SW: In Charlotte Harbor, fish were 90% of its food by weight. Pinfish, anchovies and pink shrimp made up almost half by count. ([Blewett 2006](https://consensus.app/papers/details/w:ef4121d9-5a34-4be2-9865-3bda0062ecf3/) A)
+- AL, MS, LA, TX: In the lower Laguna Madre, snook under about 20 in ate mostly shrimp. Bigger ones ate mostly fish. ([Getz 2021](https://consensus.app/papers/details/w:3c80630e-2e5b-48a7-8108-9eaa82116fc6/) A)
 
 ### Stays put or follows
 
@@ -279,6 +283,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, D
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.52 to 0.60 (0.5 = coin flip); the best-scored fifth of a bay caught 1.2 times the usual (was 1.0).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
 - 2026-12-29 [#183](https://github.com/samhawkins29/hotspot-fishing-map/pull/183): Card lines and captain tips added for the Southeast and Space Coast from magazine articles (tools/atlantic_areas_2026_12). No score change.
+- 2026-12-29 [#213](https://github.com/samhawkins29/hotspot-fishing-map/pull/213): Card lines for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys (tools/gulf_universities_2026_12). They wait for the map there. No score change.
 
 ## Where the data lives
 
