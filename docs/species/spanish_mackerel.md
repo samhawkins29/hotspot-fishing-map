@@ -223,7 +223,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|
 | common | common | common | common | common | common | common |
 
-### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+### Season by region (0-1, biology not legal season; under 0.4 is hidden, under 0.6 shows as a slow month)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -235,7 +235,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.8 | 0.8 | 0.5 | 0.4 | 0.5 | 0.7 | 0.8 | 0.8 | 0.5 |
 | PAN | 0.1 | 0.1 | 0.8 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.6 | 0.1 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 11/12 months; SE: peak Jan, Feb, Dec; shown 6/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Oct, Nov; shown 9/12 months; PAN: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Dec; shown 12/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Oct, Nov; shown 12/12 months; PAN: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0, chlorophyll 0, slope 0.
 

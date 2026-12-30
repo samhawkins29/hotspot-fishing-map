@@ -163,7 +163,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|
 | occasional | occasional | hidden (rare) | hidden (rare) | occasional | common | common |
 
-### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+### Season by region (0-1, biology not legal season; under 0.4 is hidden, under 0.6 shows as a slow month)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -175,7 +175,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | BIGBEND | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.5 |
 | PAN | 0.5 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.8 | 1 | 0.9 |
 
-NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; PAN: peak Oct, Nov, Dec; shown 9/12 months.
+NE: peak none; shown 10/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; PAN: peak Oct, Nov, Dec; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
 
