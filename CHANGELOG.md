@@ -22,6 +22,11 @@ Move each one into its date below, with the merge time, when it merges.
 - **Tested:** each corrected fee read twice on the page of the city, county or park, the ramp and Leaving from checks, and the ramp card on a phone and a tablet. [What was read, right and unknown](tools/ramp_fees_2026_12/README.md).
 - **Not tested:** no one stood at a pay station. State parks and private marinas were not checked, and Jacksonville, Tampa, Volusia and Escambia post no price, so FWC's "free" stays there.
 
+### 2:00 PM — Fish files say the right hiding point ([#225](https://github.com/samhawkins29/hotspot-fishing-map/pull/225))
+
+- **What:** all 105 files in `docs/species` said a month under 0.5 is hidden. The map hides under 0.4 and shows 0.4 to 0.6 as a slow month. The counts of months shown now match the map. Notes only, nothing changes in the app.
+- **Why:** anyone reading a fish file would think fish were hidden that the map shows.
+
 ### 12:27 PM — Space Coast and Southeast: what winter water temperature each fish is caught in ([#222](https://github.com/samhawkins29/hotspot-fishing-map/pull/222))
 
 - **What:** 16 fish cards from Volusia to Miami-Dade now say what water temperature to look for from November to April. Space Coast kings: on 7% of ocean trips at 68°F and up, 2% when it is colder. Southeast bluefish and pompano: go on the
