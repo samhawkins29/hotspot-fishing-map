@@ -1,0 +1,170 @@
+{
+ "checked": "2026-12-29",
+ "about": "Hand-kept. pos: chart = the pier drawn on the NOAA chart, rough = near its address only, find the exact spot before it goes on the map. status: open = a dated page says so, listed = its own or the visitor page lists prices or hours but no page says it is open today, call = doubtful, unread = nothing read.",
+ "position_source": "NOAA chart, shoreline construction (gis.charttools.noaa.gov encdirect/enc_harbour)",
+ "piers": [
+  {
+   "id": "TX-bobhall",
+   "state": "TX",
+   "name": "Bob Hall Pier",
+   "city": "Corpus Christi",
+   "lat": 27.58152,
+   "lon": -97.2179,
+   "pos": "chart",
+   "status": "open",
+   "text": "Rebuilt and open again since late February 2026. 1,240 feet.",
+   "fee_words": "$3 a person and $4 a pole was the plan from mid-July 2026. Check the price.",
+   "src": [
+    "https://tpwd.texas.gov/newsmedia/releases/?req=20260410b",
+    "https://www.yahoo.com/news/us/articles/bob-hall-pier-begin-charging-233533797.html"
+   ]
+  },
+  {
+   "id": "TX-caldwell",
+   "state": "TX",
+   "name": "Horace Caldwell Pier",
+   "city": "Port Aransas",
+   "lat": 27.82669,
+   "lon": -97.05166,
+   "pos": "chart",
+   "status": "listed",
+   "text": "On the Gulf beach. 1,240 feet.",
+   "fee_words": "$3 an adult and $4 a pole.",
+   "src": [
+    "https://www.portaransas.org/blog/stories/post/port-aransas-piers/"
+   ]
+  },
+  {
+   "id": "TX-61st",
+   "state": "TX",
+   "name": "61st Street Fishing Pier",
+   "city": "Galveston",
+   "lat": 29.2647,
+   "lon": -94.82508,
+   "pos": "chart",
+   "status": "listed",
+   "text": "Open day and night March through December. Winter hours depend on the weather.",
+   "fee_words": "$14 an adult, $8 a child 12 and under, $6 from age 65.",
+   "license": "Texas license needed from age 17.",
+   "src": [
+    "https://www.61stpier.com/",
+    "https://www.61stpier.com/prices"
+   ]
+  },
+  {
+   "id": "TX-galveston90",
+   "state": "TX",
+   "name": "Galveston Fishing Pier",
+   "city": "Galveston",
+   "lat": 29.2503,
+   "lon": -94.85309,
+   "pos": "chart",
+   "status": "listed",
+   "text": "7 AM to 11 PM, weather permitting. Day and night from the second Saturday in March to the weekend after Thanksgiving.",
+   "fee_words": "$16 an adult, $8 for ages 5 to 10.",
+   "license": "Texas license needed.",
+   "src": [
+    "https://galvestonfishingpier.com/pier-info"
+   ]
+  },
+  {
+   "id": "TX-seawolf",
+   "state": "TX",
+   "name": "Seawolf Park fishing pier",
+   "city": "Galveston",
+   "lat": 29.3345,
+   "lon": -94.7785,
+   "pos": "rough",
+   "status": "listed",
+   "text": "Night fishing in season only.",
+   "fee_words": "$9 an adult and $10 to park. Island residents pay $6.",
+   "src": [
+    "https://visitgalveston.com/directory/seawolf-park-fishing-piers"
+   ]
+  },
+  {
+   "id": "TX-fulton",
+   "state": "TX",
+   "name": "Fulton Fishing Pier",
+   "city": "Fulton",
+   "lat": 28.0584,
+   "lon": -97.033,
+   "pos": "rough",
+   "status": "listed",
+   "text": "Day and night, all year. Lights on the water.",
+   "fee_words": "$5 a rod, up to 4. Walking is free.",
+   "src": [
+    "https://www.rockportfulton.com/fulton-fishing-pier"
+   ]
+  },
+  {
+   "id": "TX-goose",
+   "state": "TX",
+   "name": "Goose Island State Park pier",
+   "city": "Rockport",
+   "lat": 28.1238,
+   "lon": -96.9768,
+   "pos": "rough",
+   "status": "listed",
+   "text": "New pier opened in November 2020. 1,620 feet.",
+   "fee_words": "State park entry.",
+   "license": "No license needed from the pier or shore inside a Texas state park.",
+   "src": [
+    "https://tpwd.texas.gov/newsmedia/releases/?req=20201116b",
+    "https://tpwd.texas.gov/publications/pwdpubs/media/pwd_lf_p4502_0064i.pdf"
+   ]
+  },
+  {
+   "id": "TX-pirates",
+   "state": "TX",
+   "name": "Pirate's Landing Fishing Pier",
+   "city": "Port Isabel",
+   "lat": 26.0728,
+   "lon": -97.185,
+   "pos": "chart",
+   "status": "listed",
+   "text": "Listed as open day and night.",
+   "src": [
+    "https://piratespier.com/"
+   ],
+   "note": "Charted as Queen Isabella Fishing Pier. That they are the same pier is worked out from the address and the shape, not stated by a source."
+  },
+  {
+   "id": "TX-portlavaca",
+   "state": "TX",
+   "name": "Port Lavaca Causeway Fishing Pier",
+   "city": "Port Lavaca",
+   "lat": 28.64226,
+   "lon": -96.60755,
+   "pos": "chart",
+   "status": "call",
+   "text": "NOAA charts this pier as in ruins. The newest repair page found is from 2010. Call the city first.",
+   "src": [
+    "https://glo.texas.gov/coastal/coastal-projects/port-lavaca-causeway-fishing-pier-improvements-2"
+   ]
+  },
+  {
+   "id": "TX-sylvan",
+   "state": "TX",
+   "name": "Sylvan Beach Fishing Pier",
+   "city": "La Porte",
+   "lat": 29.65344,
+   "lon": -95.00702,
+   "pos": "chart",
+   "status": "unread",
+   "text": "Named on the NOAA chart. Nobody has checked if it is open.",
+   "src": []
+  }
+ ],
+ "named_no_position": [
+  "Roberts Point pier, Port Aransas (free)",
+  "Station Street (Ancel Brundrett) pier, Port Aransas",
+  "Charlie's Pasture pier, Port Aransas",
+  "Rockport Beach, Rockport Beach Breakwater, Rockport and Holiday Beach piers",
+  "Texas City Dike accessible pier"
+ ],
+ "do_not_list": [
+  "Copano Bay Fishing Pier: a KIII headline says it was to be demolished",
+  "Cole Park pier, Corpus Christi: demolition project on glo.texas.gov"
+ ]
+}

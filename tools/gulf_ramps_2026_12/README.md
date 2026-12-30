@@ -15,7 +15,7 @@ Not in the app yet. West of 88.5 W they need the western shoreline map (`docs/WE
 - The marinas do come from those older lists. Say so on the card, and call first.
 - "Active" means NOAA's interviewers still work there. It is not proof that it is open today. A storm can close one overnight.
 - Places marked `rough` have a position good to about half a mile only.
-- **Texas piers: gap.** The register leaves Texas out, and the state's guide (txcoasts.com) did not load from here on Dec 29, 2026. Mississippi's own map (gis.dmr.ms.gov) didn't either.
+- **Texas piers** are not in the register. `texas_piers.json` is hand-kept: 10 piers with prices and hours from their own, visitor or state pages (Dec 29, 2026), 7 placed from the NOAA chart and 3 only near their address. More are named there without a position. The state's guide (txcoasts.com) and Mississippi's map (gis.dmr.ms.gov) did not load from here. No current page was found for Port Lavaca or Sylvan Beach. Only Bob Hall has a dated page saying it is open.
 - Texas is the state's list, last edited July 2025. It gives a place and the water, not lanes or parking.
 - NOAA's list has contact names and phone numbers. They are left out on purpose.
 - Fresh water drops out by itself: a place is kept when a pass is within 40 nm by water.
