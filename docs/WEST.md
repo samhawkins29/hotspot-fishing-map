@@ -7,7 +7,7 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 
 | West of 88.5 W now | Not yet |
 |---|---|
-| Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked |
+| Sharp chart, with NOAA's zones and the plain words for them | Fish scores and the trolling route: blank, because nothing there has been checked. A tap still shows that state's own fish card, with no score ([FISH-GUIDE](FISH-GUIDE.md)) |
 | Depths, depth lines, charted dangers on the tap card, shaded relief | Weather windows for ports there, since there are none to pick yet |
 | Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Ports, ramps and passes to leave from (Alabama's too) |
 | Marine forecast areas, storm outlook, buoys, tide stations | Roads and towns on land, except what NOAA's chart shows |
