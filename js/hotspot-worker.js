@@ -15,7 +15,7 @@ let S = null;          // packed structures
 let depthCell = null;  // Float32Array per GRID cell, NaN = land/none
 let depthMinCell = null; // shallowest depth within about 0.5 nm of the cell, 0 = land nearby
 let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never scored)
-let CA = null, areaCell = null; // federal closed areas (js/closed-areas.js); Int8Array per cell, -1 = none
+let CA = null, areaCell = null; // federal closed areas (js/closed-areas.js); Int16Array (more than 127 areas) per cell, -1 = none
 let areaStruct = null; // closed area holding each structure point, -1 = none
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
@@ -81,7 +81,7 @@ function init(msg) {
   depthMinCell = new Float32Array(GRID.width * GRID.height);
   regionCell = new Int8Array(GRID.width * GRID.height);
   CA = compileClosedAreas(msg.closedAreas, msg.rules);
-  areaCell = new Int8Array(GRID.width * GRID.height);
+  areaCell = new Int16Array(GRID.width * GRID.height);
   const dsx = (dh.width - 1) / (dh.east - dh.west), dsy = (dh.height - 1) / (dh.north - dh.south);
   for (let y = 0; y < GRID.height; y++) {
     const r = Math.round((dh.north - latRow[y]) * dsy);
@@ -127,7 +127,7 @@ function init(msg) {
     });
   }
   if (msg.inshore) inshore = createInshoreModel({ ...msg.inshore, C, CA, maxTiles: Infinity });
-  areaStruct = new Int8Array(S.n).fill(-1);
+  areaStruct = new Int16Array(S.n).fill(-1);
   if (CA) for (let k = 0; k < S.n; k++) areaStruct[k] = areaIndexAt(CA, S.lon[k], S.lat[k]);
   structCache.clear();
   ({ dSteep, dBreak } = slopeDistances(msg.rules.scoring?.slope || {}));
