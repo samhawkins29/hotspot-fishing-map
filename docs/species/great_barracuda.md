@@ -84,6 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul. ECF: Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - KEYS: Quiet flat: leave the loud popper in the box. Crank a plug or tube lure fast across the top. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
 - KEYS: Rip a tube lure fast past them on 12-20 lb braid, says Anglers Journal. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
+- Sep. MIAMI: South Biscayne Bay: flashy lures on the flats take big ones. ([Florida Sportsman](https://www.floridasportsman.com/editorial/south-florida-weekend-fishing-forecast/402035) C)
 - If it's slow: KEYS: A cold front just passed? Wait for a couple of warm days, then go back to the flats. ([Anglers](https://www.anglersjournal.com/saltwater/barracuda-fishing-florida/) C)
 - **Source not rated yet:** Reel fast; wire leader. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
 

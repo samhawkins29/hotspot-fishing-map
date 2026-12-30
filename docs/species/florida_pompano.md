@@ -101,6 +101,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. PAN: In the bay and pass: hop a 3/8 oz pink and chartreuse jig about a foot off the bottom, with a small teaser fly above it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-30-november-5-2026/) C)
 - SE: Martin County surf: a two-hook rig with small baits, such as clam strips, shrimp pieces or sand fleas. ([Martin](https://discovermartin.com/surfs-up-for-pompano/) C)
 - KEYS: A 1/16 oz pink feather jig with a small live shrimp, on 12 lb fluorocarbon. Most bites come as it drops. ([Coastal](https://coastalanglermag.com/?p=239950) C)
+- Mar-Apr. BIGBEND: Off Homosassa: small jigs or sand fleas along the nearshore areas. ([Homosassa 2026](https://homosassainshorefishing.com/what-fish-are-in-season-in-homosassa/) C)
+- Dec-Jan. BIGBEND: A Crystal River captain finds them by the spoil banks at the mouth of the Barge Canal. He likes a bit of shrimp on a 1/16 oz jighead, brought back fast. ([Nature 2014](https://www.naturecoastladyanglers.com/blog/capt-zach-hoffman-pompano) C)
 - If it's slow: SW: Keep moving. One spot can be quiet for hours, then a school comes through. ([Hubbard's 2026](https://www.hubbardsmarina.com/hubbards-marina-fishing-report-5-9-26/) C)
 - If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - If it's slow: PAN: Still water: move after 20 to 30 minutes. Current through a cut: stay an hour. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-august-7-13-2026/) C)

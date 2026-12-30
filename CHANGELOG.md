@@ -13,6 +13,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-30
 
+### 6:15 PM — Local how-to for fish that had none in the Southeast, Southwest and Big Bend ([#231](https://github.com/samhawkins29/hotspot-fishing-map/pull/231))
+
+- **What:** 22 new lines on 17 fish cards. Examples: a trap in a sand hole for Tampa Bay pinfish, a chicken rig in 50-70 ft for lane snapper off Stuart, live crabs at the Jensen and Stuart causeways for tarpon. Each names its source.
+  One line, on big seatrout, also shows in the Keys, Southwest and Big Bend, with the captain's name and port. No score, season or depth changes.
+- **Why:** part of giving every area the same information as Jacksonville. These fish only showed general advice there.
+- **Still missing:** how to catch barracuda in the Southeast north of Miami. No good source was found, so the card says nothing local.
+- **Tested:** every page read twice, then all 22 lines checked against their pages by a separate reader, who found 9 to fix. Fish guide, shared tips and fish file checks, and the cards on a phone and a tablet.
+- **Not tested:** none of it on the water. Several sources are old (2007 to 2016). [Sources, limits and gaps](tools/last_howto_2026_12/README.md).
+
 ### 5:59 PM — Every fish in Plan my trip ([#230](https://github.com/samhawkins29/hotspot-fishing-map/pull/230))
 
 - **What:** **Add any fish** in Plan my trip now lists every fish in the app, whatever the kind of trip, with a **Find a fish** box. A fish that can't be planned from your port on your day says why: hardly ever caught there, not around that month, too far, or no water that scores.

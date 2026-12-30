@@ -164,6 +164,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. ECF: Cold front and low water: find the school and let a soft plastic shrimp or crab lie still. It won at Titusville in February 2020. ([HuntingLife 2020](https://huntinglife.com/?p=306419) C)
 - KEYS: A small jig tipped with shrimp, dropped in the holes in the grass. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54535) C)
 - Jan. KEYS: Pitch a live shrimp or pilchard to the shoreline on 20 lb braid and 30 lb leader, an Islamorada guide says. ([Sport Fishing](https://www.sportfishingmag.com/?p=46607) C)
+- May. SE: Fort Pierce: a soft shrimp or small paddle tail along the mangrove edges of the spoil islands. ([Snook 2026](https://snooknookfl.com/fishing-reports/may-2026-fishing-report-stuart-fl/) C)
+- Sep. SE: Treasure Coast: live mullet at points, bends and structure where the current runs. ([Florida Sportsman](https://www.floridasportsman.com/editorial/southeast-weekend-fishing-forecast/402042) C)
 - If it's slow: ECF: Nothing on the flat? If you see no bait there, move to the edge of the nearest creek or channel. ([Florida Sportsman](https://www.floridasportsman.com/editorial/fishing-mosquito-lagoon-shallows/396726) C)
 - If it's slow: PAN: School moved off? Anchor and wait 5 to 10 minutes instead of chasing it. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-4-10-2026/) C)
 - If it's slow: ECF: Cold front and low water? Stop moving the lure. Let a soft plastic lie still beside the school. ([HuntingLife 2020](https://huntinglife.com/?p=306419) C)
