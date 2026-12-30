@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Warm bottom water. Survey traps off east Florida caught them on 4% of sets below 64°F on the bottom, 12% at 68-72°F and 33% above 78°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Nov-Apr. PAN: Cold surface water is no reason to skip them: anglers had them on 31% of Gulf trips at 62-66°F and 31% above 70. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs

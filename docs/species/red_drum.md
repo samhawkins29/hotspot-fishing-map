@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Young fish live in about 47-92°F. Spawning starts as water falls from about 86°F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 - NE: In a South Carolina river the August-September spawning calls came as water ran 79-82°F. ([Montie 2015](https://consensus.app/papers/details/w:c7d654f2-1124-42c2-949e-a9fc2ecae838/) A)
+- Nov-Apr. PAN: In the bays, best when the Gulf off the beach is 72°F or warmer: on 15% of trips, against 9% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
 - The app: surface water best at 60.8-84.2 °F, found at 48.2-92.3 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 
 ### Breaks, color and drop-offs
