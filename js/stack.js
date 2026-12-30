@@ -24,7 +24,7 @@ export const STACK = [
   ['labels', ['land-road-label', 'land-town', 'land-state-label', 'contours-minor-label', 'contours-label', 'oldgrounds-label', 'gs-arrow', 'cur-arrow', 'ssh-label', 'ssh-center',
     'gs-label', 'sat-gaps-age', 'breaks-label', 'breaks-ledge-label', 'motor-zones-label', 'closed-areas-label', 'route-leg-label', 'warnings-label']],
   // spots
-  ['marks', ['me-acc', 'piers-circle', 'piers-label', 'structures-circle', 'structures-label', 'no-anchor-label', 'hotspot-structs', 'catches-dot', 'gpx-icon', 'gpx-label',
+  ['marks', ['me-acc', 'piers-circle', 'piers-label', 'structures-circle', 'structures-label', 'no-anchor-label', 'hotspot-structs', 'hotspot-structs-west', 'catches-dot', 'gpx-icon', 'gpx-label',
     'route-pts', 'route-s-pts', 'route-pt-label', 'topspots-outline', 'topspots-pts', 'topspots-pts-num']],
   // what you are doing right now
   ['tools', ['ramp-pick-line', 'ramp-pick-pt', 'ramp-pick-label', 'shared-line-casing', 'shared-line', 'shared-pt', 'shared-num', 'dayplan-dot', 'dayplan-n', 'dayplan-who',

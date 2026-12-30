@@ -20,6 +20,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 30): "Add Stateline and the highways/roads to the maps". The land outside Florida was empty.
 - **Good to know:** state lines stop at the coast. They show where you are, not whose fishing rules count on the water. No local streets. Source: USGS The National Map (Census TIGER roads and outlines). Mississippi to Texas is read only
   once you look there, so opening in Florida costs 0.15 MB more. New check: `dev/land-check.mjs`.
+- **Also:** the red snapper rings off Mississippi to Texas (#228) now have their place in the drawing order, so your boat and the route are never under them.
 
 ### 3:45 PM — Key West: Navy and Coast Guard waters, and a tap says "no entry" even with no fish picked ([#226](https://github.com/samhawkins29/hotspot-fishing-map/pull/226))
 
