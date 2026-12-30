@@ -27,6 +27,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Aug-Sep. SW, BIGBEND, PAN: Grown males leave the Gulf in late summer and come back in late fall. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
+- Jan-Jun. PAN: More likely from January to June in the Gulf, by a NOAA model of longline catches, with some good odds through September. ([NOAA](https://www.fisheries.noaa.gov/s3/2023-04/Draft-EIS-Amendment-15-4-28-2023.pdf) B)
 - **Still missing:** SE all year.
 
 ### Spawning

@@ -29,8 +29,8 @@
 .pr-kv { margin: 12px 0; }
 .pr-fish { border-bottom: 1px solid var(--border); }
 .pr-fish > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: var(--touch); cursor: pointer; }
-.pr-fish > summary::after, .pr-sec > summary::after { content: '▾'; color: var(--text-2); margin-left: 8px; }
-.pr-fish[open] > summary::after, .pr-sec[open] > summary::after { content: '▴'; }
+.pr-fish > summary::after { content: '▾'; color: var(--text-2); margin-left: 8px; }
+.pr-fish[open] > summary::after { content: '▴'; }
 .pr-odds { margin-left: auto; color: var(--text-2); }
 .pr-in { padding: 0 0 10px; }
 .pr-in p { margin: 4px 0 8px; }

@@ -86227,6 +86227,50 @@
     "contradicted_by": []
    },
    "timestamp": null
+  },
+  {
+   "id": "tyler_massey_pan_white_trout_bay_bridge",
+   "expert_id": "tyler_massey",
+   "source_ids": [
+    "pan_gdo_nov13"
+   ],
+   "species": [
+    "sand_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Pensacola Bay Bridge",
+   "months": [
+    11
+   ],
+   "category": "location",
+   "summary": "White trout at the Pensacola Bay Bridge when the Gulf is too rough",
+   "claim": "Use the sounder to find a tight school around the bridge, and move if most of them are small. They take live shrimp, cut bait, a jig with a grub, or scented baits.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live shrimp, cut bait, jig and grub",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Dock interviews and older Pensacola charter reports have them best in late fall too.",
+    "last_checked": "2026-12-29"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
   }
  ]
 }

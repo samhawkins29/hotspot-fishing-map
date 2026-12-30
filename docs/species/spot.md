@@ -27,7 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Feb-Apr. ECF: In the Indian River Lagoon, FWC nets had them in 28 to 34% of hauls in these months, 5 to 9% in November to December. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE all year; ECF May-Jan; SW all year; BIGBEND all year; PAN all year.
+- Jun-Oct. PAN: June to October is the time along bay shores from Destin to Pensacola: spot over 6 in (not counting the tail) were in 51% of survey hauls. By November and December it is 6%. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
+- **Still missing:** NE all year; ECF May-Jan; SW all year; BIGBEND all year; PAN Nov-May.
 
 ### Spawning
 
@@ -42,7 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- Oct-Jan. PAN: In St. Andrew Bay, spot leave toward the Gulf as the water cools in fall and winter (trawl survey, 1972-1973). ([Ogren 1977](https://core.ac.uk/download/301290795.pdf) A)
 
 ## What to look for
 

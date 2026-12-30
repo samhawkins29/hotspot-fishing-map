@@ -976,7 +976,7 @@
      7,
      9
     ],
-    "where": "Offshore in the Gulf Stream off Florida's Atlantic coast, at night near the surface (~17 m), mostly near the new moon, at 27.5-30 C (predicted from tags).",
+    "where": "Offshore in the Gulf Stream off Florida's Atlantic coast, at night near the surface (~17 m), mostly near the new moon, at 27.5-30 C (predicted from tags). Northern Gulf: June and July.",
     "protected_sites_note": "No protected spawning sites."
    },
    "techniques": [
@@ -1555,13 +1555,13 @@
      0.1,
      0.1,
      0.1,
+     0.5,
+     0.5,
+     0.6,
      0.7,
      0.7,
      0.7,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.7,
      0.1,
      0.1
     ]
@@ -1710,6 +1710,11 @@
      "max": 1500,
      "gate_max": false,
      "near_shallow_ok": true
+    }
+   },
+   "why_by_region": {
+    "PAN": {
+     "season": "Off the Panhandle: a summer and early fall fish, July to October. April and May are slow."
     }
    }
   },
@@ -2184,7 +2189,7 @@
      6,
      7
     ],
-    "where": "Off eastern Florida and in the Straits of Florida (larvae recorded), peak Apr-May.",
+    "where": "Off eastern Florida and in the Straits of Florida (larvae recorded), peak Apr-May. Gulf: newly hatched fish in June, mostly near the Loop Current.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -2437,7 +2442,7 @@
      6,
      7
     ],
-    "where": "Off Florida's Atlantic side from the Keys to Cape Canaveral. Some spawn in most months; April to July is the peak.",
+    "where": "Off Florida's Atlantic side from the Keys to Cape Canaveral. Some spawn in most months; April to July is the peak. Gulf: newly hatched fish in June and July.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -2770,8 +2775,13 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Not covered.",
+    "months": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "where": "Gulf of Mexico: May to August.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -4070,15 +4080,15 @@
     "PAN": [
      0.05,
      0.05,
+     0.75,
+     0.95,
+     0.9,
+     0.8,
+     0.75,
+     0.8,
+     0.95,
+     0.9,
      0.6,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.5,
      0.05
     ]
    },
@@ -4167,7 +4177,12 @@
     "fwc_gonecoastal2014",
     "noaa_mackerel",
     "asmfc_spm2018"
-   ]
+   ],
+   "why_by_region": {
+    "PAN": {
+     "season": "Off the Panhandle: best in April and September, with a dip in midsummer. Gone in winter."
+    }
+   }
   },
   {
    "id": "cero",
@@ -4628,7 +4643,7 @@
      8,
      9
     ],
-    "where": "Coastal waters from the Carolinas to Cape Canaveral and in the Gulf, most from May to July.",
+    "where": "Coastal waters from the Carolinas to Cape Canaveral and in the Gulf, most from May to July. Destin to the Chandeleur Islands: April to August, most in May.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -5166,14 +5181,14 @@
      0.3,
      0.3,
      0.3,
+     0.45,
+     0.45,
+     0.45,
+     0.45,
+     0.6,
      0.7,
      0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.3,
+     0.45,
      0.3
     ]
    },
@@ -5281,7 +5296,12 @@
    "caveats": "Temperature range and depth are well documented; the best range and how common it is by month are estimates, and the mullet-run link is angler knowledge.",
    "sources": [
     "flmnh_crevalle"
-   ]
+   ],
+   "why_by_region": {
+    "PAN": {
+     "season": "Off the Panhandle: best in September and October, slow from April to July. Most fall fish are small."
+    }
+   }
   },
   {
    "id": "tripletail",
@@ -6236,8 +6256,12 @@
     }
    ],
    "spawning": {
-    "months": [],
-    "where": "Not covered.",
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "where": "Gulf: they mate from March to May and most pups are born in May.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -7026,7 +7050,7 @@
      9,
      10
     ],
-    "where": "Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84°F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m.",
+    "where": "Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84°F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m. Off the Panhandle and Tampa Bay: June to September, in 36 to 253 ft.",
     "protected_sites_note": "None specific; check current rules."
    },
    "techniques": [
@@ -7332,7 +7356,7 @@
      8,
      9
     ],
-    "where": "Mostly June-August; most likely on high-relief ridges at 170-205 ft (Atlantic, Farmer 2017).",
+    "where": "Mostly June-August; most likely on high-relief ridges at 170-205 ft (Atlantic, Farmer 2017). Gulf: end of March to end of October, most from May to August.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -7618,7 +7642,7 @@
      7,
      8
     ],
-    "where": "Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September.",
+    "where": "Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September. Gulf side of Florida: May to September, most in July.",
     "protected_sites_note": "Western Dry Rocks (Keys) is closed part of the year; check current FWC rules."
    },
    "techniques": [
@@ -8429,7 +8453,7 @@
      0.55,
      0.5,
      0.4,
-     0.35
+     0.4
     ]
    },
    "season_confidence": "low",
@@ -8494,6 +8518,12 @@
     "KEYS": {
      "min": 0,
      "opt_min": 60,
+     "opt_max": 130,
+     "max": 400
+    },
+    "PAN": {
+     "min": 0,
+     "opt_min": 40,
      "opt_max": 130,
      "max": 400
     }
@@ -9838,7 +9868,7 @@
      5,
      6
     ],
-    "where": "Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017).",
+    "where": "Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017). Northern Gulf: January through June, most in April.",
     "protected_sites_note": "Spawning sites are info only; Sebastian Pinnacles may lie in a federal protected area; check current rules."
    },
    "techniques": [
@@ -10389,7 +10419,7 @@
      5,
      6
     ],
-    "where": "On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report).",
+    "where": "On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report). Gulf: late February to early May, most in March and April.",
     "protected_sites_note": "Seasonal closures apply; check current rules."
    },
    "techniques": [
@@ -10927,7 +10957,7 @@
      7,
      8
     ],
-    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017).",
+    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer; off the Panhandle about 28 ft from the reef edge. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017). Off Alabama: June and July, in 48 to 102 ft.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -12038,7 +12068,7 @@
      10,
      11
     ],
-    "where": "Atlantic Mar-Nov, Gulf Jan-Jun; peak Apr-Jun.",
+    "where": "Atlantic: March to November, most from April to June. Northeast Gulf: January to June, most in April.",
     "protected_sites_note": "Deepwater MPAs exist off Florida; check current rules."
    },
    "techniques": [
@@ -12883,8 +12913,8 @@
    },
    "depth_ft_by_region": {
     "PAN": {
-     "min": 350,
-     "opt_min": 550,
+     "min": 240,
+     "opt_min": 400,
      "opt_max": 900,
      "max": 1150
     },
@@ -13603,10 +13633,10 @@
      1.0
     ],
     "PAN": [
-     0.9,
-     0.9,
-     0.9,
-     0.9,
+     0.8,
+     0.7,
+     0.75,
+     0.8,
      0.9,
      0.9,
      0.9,
@@ -13662,7 +13692,7 @@
      9,
      10
     ],
-    "where": "Lower estuary or just outside inlets; Florida Bay Mar-Oct, SW/west-central from Mar-Apr, northern IRL from Apr-May.",
+    "where": "Lower estuary or just outside inlets; Florida Bay Mar-Oct, SW/west-central from Mar-Apr, northern IRL from Apr-May. Apalachicola Bay: March through September, most in May.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -14685,11 +14715,11 @@
     "PAN": [
      0.4,
      0.5,
+     0.8,
      1,
-     1,
-     1,
+     0.9,
      0.5,
-     0.5,
+     0.4,
      0.5,
      0.9,
      0.9,
@@ -14926,18 +14956,18 @@
      0.8
     ],
     "PAN": [
-     1.0,
-     1.0,
-     1.0,
-     1.0,
+     0.8,
+     1,
+     1,
+     0.85,
      0.4,
      0.4,
      0.4,
      0.4,
      0.4,
      0.4,
-     0.4,
-     0.8
+     0.5,
+     0.7
     ]
    },
    "season_confidence": "medium",
@@ -14970,7 +15000,7 @@
      3,
      4
     ],
-    "where": "Atlantic: nearshore reefs, wrecks, live bottom and jetties in late winter-spring (GA Jan-May, peak April; SC DNR). NE Florida not studied directly; neighbors point to Feb-Apr, peak about March. FWC profile says \"inshore waters\" Mar-Apr. Gulf peak about March (Render & Wilson 1992).",
+    "where": "Atlantic: nearshore reefs, wrecks, live bottom and jetties in late winter-spring (GA Jan-May, peak April; SC DNR). NE Florida not studied directly; neighbors point to Feb-Apr, peak about March. FWC profile says \"inshore waters\" Mar-Apr. Gulf peak about March (Render & Wilson 1992). Florida: getting ready from January to March, most in February.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -15434,18 +15464,18 @@
      0.6
     ],
     "PAN": [
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     1.0,
-     1.0,
-     0.6
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.65,
+     0.65,
+     0.45
     ]
    },
    "season_confidence": "medium",
@@ -15479,7 +15509,7 @@
      12,
      1
     ],
-    "where": "Offshore Gulf and Atlantic at 15 to >70 m; mass migration out of the bays mid-Oct to mid-Nov, often after cold fronts. South Atlantic tags (2020-22): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), no long southward run.",
+    "where": "Offshore Gulf and Atlantic at 15 to >70 m; mass migration out of the bays mid-Oct to mid-Nov, often after cold fronts. South Atlantic tags (2020-22): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), no long southward run. North-central Gulf: November to January.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -15588,7 +15618,12 @@
      "note": "January: most adults are on offshore spawning grounds in about 50-230 ft. December fish are still caught inshore and at jetties and inlets, so December uses the inshore pattern."
     }
    ],
-   "regulatory_note": "Flounder harvest is closed for part of the year; check FWC before keeping one."
+   "regulatory_note": "Flounder harvest is closed for part of the year; check FWC before keeping one.",
+   "why_by_region": {
+    "PAN": {
+     "season": "Around Destin nearly every flounder is a Gulf flounder. A southern is a now-and-then fish, best in October and November."
+    }
+   }
   },
   {
    "id": "gulf_flounder",
@@ -15742,18 +15777,18 @@
      0.5
     ],
     "PAN": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.85,
+     0.85,
+     0.85,
+     0.7
     ]
    },
    "season_confidence": "low",
@@ -15789,7 +15824,7 @@
      2,
      3
     ],
-    "where": "Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov. Off South Carolina, January to March.",
+    "where": "Offshore reefs and hard bottom. Off Panama City: November and December, tapering off by February. Off South Carolina, January to March.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -15838,7 +15873,12 @@
      "opt_max": 130,
      "note": "Spawns offshore mid-fall to mid-winter; ripe fish at 20-40 m (Gilbert 1986, eastern Gulf)."
     }
-   ]
+   ],
+   "why_by_region": {
+    "PAN": {
+     "season": "The usual flounder around Destin: here all year, best September to November."
+    }
+   }
   },
   {
    "id": "weakfish",
@@ -16254,7 +16294,7 @@
      7,
      8
     ],
-    "where": "Off the Southeast, most from April to early June.",
+    "where": "Off the Southeast, most from April to early June. Mississippi: April through September, most in June and July.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16708,7 +16748,7 @@
      2,
      3
     ],
-    "where": "At sea. Off Georgia October through March, most in November.",
+    "where": "At sea. Off Georgia October through March, most in November. Florida: mid-October to late January, most in November and December.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16917,13 +16957,13 @@
      0.3,
      0.3,
      0.4,
-     0.6,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.7,
-     0.6,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
      0.4,
      0.3
     ]
@@ -17003,7 +17043,12 @@
     "darcy1983",
     "farmer2017"
    ],
-   "lunar_note": "Eastern Gulf spawning peaks around the full moon in Apr-May (stallings2016). Display only."
+   "lunar_note": "Eastern Gulf spawning peaks around the full moon in Apr-May (stallings2016). Display only.",
+   "why_by_region": {
+    "PAN": {
+     "season": "Uncommon off Destin. Most are caught from Panama City east."
+    }
+   }
   },
   {
    "id": "red_hind",
@@ -21742,7 +21787,7 @@
      1.0,
      0.9,
      0.7,
-     0.3,
+     0.4,
      0.1
     ]
    },
@@ -21780,7 +21825,7 @@
      7,
      8
     ],
-    "where": "Offshore on the shelf (goodwin1986, not verified).",
+    "where": "Offshore on the shelf (goodwin1986, not verified). Off northwest Florida: mostly June to August, with a smaller peak in October.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -24153,7 +24198,7 @@
     "PAN": [
      0.3,
      0.3,
-     0.3,
+     0.45,
      0.6,
      0.9,
      1,
@@ -26171,18 +26216,18 @@
      0.5
     ],
     "PAN": [
-     0.2,
-     0.2,
      0.5,
+     0.4,
+     0.4,
+     0.45,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.7,
      0.8,
      1,
-     1,
-     0.9,
-     0.9,
-     0.9,
-     0.8,
-     0.5,
-     0.2
+     0.9
     ]
    },
    "season_confidence": "low",
@@ -26254,8 +26299,13 @@
    "sources": [
     "ifas_fa160"
    ],
-   "info_only_note": "Pigfish are mostly caught as live bait, and are a favorite bait for big spotted seatrout. They are also a small panfish. The map shows this fish for information only and does not rank spots for it. Look for them on grass flats and channel edges, mainly spring to fall.",
-   "info_label": "bait fish"
+   "info_only_note": "Pigfish are mostly caught as live bait, and are a favorite bait for big spotted seatrout. They are also a small panfish. The map shows this fish for information only and does not rank spots for it. Look for them on grass flats and channel edges.",
+   "info_label": "bait fish",
+   "why_by_region": {
+    "PAN": {
+     "season": "In Panhandle bays anglers catch the most from October to December, with November on top."
+    }
+   }
   },
   {
    "id": "pinfish",

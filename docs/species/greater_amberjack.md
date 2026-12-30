@@ -37,13 +37,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. SW: A captain finds them past 120 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Aug-Sep. PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotze](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Jul-Sep. NE: Best July to September: a camera on an 82 ft reef 45 miles off Georgia saw them in 15% of checks then, 1% in January to March. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
+- Sep-Nov. PAN: Fall for numbers. Divers counted over twice as many amberjack on Alabama artificial reefs in fall as in summer, but they averaged only about 18 in. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Dec. NE: As water cools, bait moves offshore and holds near bottom; snapper and grouper move onto the party grounds and fish havens 10-30 miles out, with the barges at the Amberjack Hole a named option. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
-- **Still missing:** NE Oct-Jun; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Nov-Aug; BIGBEND all year; PAN Oct-Jul.
+- **Still missing:** NE Oct-Jun; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Nov-Aug; BIGBEND all year; PAN Dec-Jul.
 
 ### Spawning
 
-- The app: Jan-Jun. On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report). ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
+- The app: Jan-Jun. On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report). Gulf: late February to early May, most in March and April. ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [SEDAR 2014](https://sedarweb.org/documents/sedar-33-stock-assessment-report-gulf-of-mexico-greater-amberjack/) B)
 
 ## What it's looking for
 
@@ -57,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Partly. It circles big structure and hunts the bait above it, and pushes bait down to grouper. We had too few catches to test it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - NE: Find the scad, find the amberjack. On a reef camera off Georgia they were 2 to 4 times more likely to show when scad were there. ([Robinson 2018](https://www.canr.msu.edu/qfc/publications/pdf-publications/2018-publications/Robinson%20et%20al%202018%20pelagic%20fish.pdf) A)
 - NE, ECF, SE: Some pass through: tagging shows a spring move from the Carolinas toward southeast Florida, while about half of tagged fish had not moved. ([GCFI](https://proceedings.gcfi.org/proceedings/preliminary-analysis-of-tag-recapture-data-of-greater-amberjack-seriola-dumerili-in-the-southeastern-united-states/) B)
+- PAN: Most stay close to home. Half the amberjack tagged from west Florida to Louisiana were caught again within about 4 nautical miles, though a few went as far as Mexico and Jamaica. ([SEDAR 2014](https://sedarweb.org/documents/sedar-33-stock-assessment-report-gulf-of-mexico-greater-amberjack/) B)
 
 ## What to look for
 
@@ -68,6 +70,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SE: Marks above the wreck, close to bait. In a strong current they may sit behind it or ahead of it. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - They circle wide: about 100 acres on average on North Carolina reefs. Drift the whole reef before you give up on it. ([Tharp 2025](https://consensus.app/papers/details/w:d50bd408-72b4-4e73-a241-9d3782cd50cf/) A)
 - MS: At least 50 miles south of Biloxi, in 200 ft or more, where the rigs start. ([Louisiana Sportsman](https://www.louisianasportsman.com/fishing/offshore-fishing/amberjack-fishing-is-not-for-the-faint-of-heart/) C)
+- PAN: Find height. Robot cameras from Perdido Key to Cape San Blas counted about three times more amberjack on reefs standing over 6.5 ft than on lower ones, though counts varied a lot. (2017). ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
+- PAN: Off Panama City, survey cameras saw amberjack on about 1 in 3 reef sites, at one depth as often as another. Nearly all were young fish under 30 in. ([NMFS 2004](https://sedarweb.org/documents/s33aw05-greater-amberjack-seriola-dumerili-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2012/) A)
 
 ## How to catch it
 
@@ -106,6 +110,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - PAN: One large live hardtail. Small baits and jigs on the close reefs mostly bring small ones. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
+- PAN: Big reefs in 110 to 135 ft. Divers off Alabama saw amberjack averaging 32 in on ships and other big reefs out there, against 11 in on big reefs in 60 to 85 ft. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
+- PAN: For bigger ones, try artificial reefs. Off the Panhandle amberjack there ran nearly 20% longer than on natural bottom. (robot cameras, 2009-2010). ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report/) A)
+- PAN: Skip small concrete reefs for a big one. On 27 of them 15 to 20 miles off Pensacola, robot cameras saw almost only young amberjack, mostly 10 to 14 in. (2004-2007). ([Dance 2011](https://sedarweb.org/documents/s31rd34-fish-community-and-trophic-structure-at-artificial-reef-sites-in-the-northeastern-gulf-of-mexico/) A)
 
 ### Letting it go
 
