@@ -27,6 +27,7 @@ import { initFishWater } from './fish-water.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
 import { stationName } from './tidetable.js';
+import { motorZoneNote, motorZoneNoteAt } from './motor-zones.js';
 import { dayLabel, sourceLine, pickZone, BORROW_NM, OFFSHORE_NOTE } from './forecast.js';
 import { depthAt } from './depth.js';
 import { limits as callLimits, feet } from './forecast.js';
@@ -219,6 +220,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
   async function measure(my) {
     const list = stops(), nodes = [start(), ...list.flatMap(({ s }) => [{ lat: s.lat, lon: s.lon }, s.line ? { lat: s.line.outLat, lon: s.line.outLon } : null])].filter(Boolean);
     const key = JSON.stringify(nodes.map((n) => [n.lat, n.lon]));
+    await Promise.all(list.map(({ s }) => motorZoneNoteAt(s.lon, s.lat))); // a stop in the Keys: may the motor run there?
     if (key === legKey || !list.length) return;
     const m = await hotspots().legs(nodes);
     if (my !== seq) return;
@@ -536,6 +538,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         ${s.auto && s.score < 75 ? `<p class="tp-gear dp-fair">Nothing very good in reach this month with the newest water data. This is the best we found: ${s.score}.</p>` : ''}
         <p class="dp-when">${esc(best)}</p>
         ${newer ? `<p class="tp-gear">Newer water data now points ${esc(placeOf(newer))}. <button type="button" class="tp-btn" data-dp-spot="${esc(id)}" data-n="0" data-auto="1">Use the new spot</button></p>` : ''}
+        ${motorZoneNote(s.lon, s.lat) ? `<p class="warn motor-zone">${esc(motorZoneNote(s.lon, s.lat))}</p>` : ''}
         ${keepHTML(id, s)}
         ${boxLine(id) ? `<p class="dp-box"><b>Box:</b> ${esc(boxLine(id))}</p>` : ''}
         <div class="tp-actions"><button type="button" class="tp-btn" data-dp-go="${esc(id)}">Go to</button></div>
