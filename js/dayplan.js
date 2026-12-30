@@ -17,7 +17,7 @@ import { askWest, onWest, withWest } from './west.js';
 import { CLOSE } from './close-calls.js';
 import { termsLinks } from './fishrules.js';
 import { pickedInlet, nearestInlet, portById } from './inlets.js';
-import { askAgency, noScores } from './staterules.js';
+import { askAgency, noScores, stateAt } from './staterules.js';
 import { loadBite, guideRegion } from './fishguide.js';
 import { placeName } from './ramps.js';
 import { distNM } from './ramps-engine.js';
@@ -551,7 +551,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
         else {
           note = '';
           const west = noScores(inlet()); // Florida's scores and seasons stop at the line
-          day().spots[id] = { lat: c.lat, lon: c.lng, name: '', region: got?.region, depth: ft, score: (!west && x?.score) || null, top: rows?.get(id)?.top || null, auto: false,
+          day().spots[id] = { lat: c.lat, lon: c.lng, name: '', region: (west && stateAt(c.lng, c.lat, id)) || got?.region, depth: ft, score: (!west && x?.score) || null, top: rows?.get(id)?.top || null, auto: false,
             shore: null, season: got?.region && !west ? hotspots().seasonOf(id, c.lng, c.lat, month()) : null };
           await remeasure();
           return;

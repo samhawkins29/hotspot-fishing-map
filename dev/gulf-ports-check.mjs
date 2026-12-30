@@ -21,6 +21,7 @@ if (!only || only === 'data') {
   ok(!/\d{3}[-. )]*\d{3}[-. ]*\d{4}/.test(JSON.stringify(all)), 'no phone numbers');
   ok(GULF_INLETS.every((i) => stateAt(i.lon, i.lat) === i.state), 'each pass is off the state it says');
   ok(Object.keys(G.caution).every((id) => ids.has(id)), 'every warning belongs to a pass we offer');
+  ok(GULF_INLETS.every((i) => G.caution[i.id]), 'every pass has a warning from the Coast Pilot');
   ok(INLETS.every((i) => !i.state && !noScores(i)) && GULF_INLETS.every((i) => /real catches/.test(noScores(i))), 'only the new ports say they have no scores');
   ok(nearestInlet(30.2, -87.4).id === 'pensacola' && nearestInlet(30.2, -87.6).id === 'perdido', 'the nearest port stays on its own side of the Florida line');
   ok(nearInlets({ lat: 30.1, lon: -87.45 }).some((p) => p.id === 'perdido'), 'Head in offers the closest pass on either side: that one is about safety');
@@ -119,14 +120,32 @@ if (only !== 'data') {
     await snap('7-ready');
     await press('#trip-sheet [data-tp-close]');
 
+    // a guide's rules are the state's, not Florida's
+    await press('#tm-guides'); await page.waitForSelector('#guides-sheet [data-gd-open="grouper"]', { state: 'attached' }); await press('#guides-sheet [data-gd-open="grouper"]'); await page.waitForTimeout(2500);
+    t = await page.evaluate(() => [...document.querySelectorAll('#guides-sheet .gd-rules')].map((e) => e.textContent).join(' '));
+    ok(/Mississippi/.test(t) && !/Atlantic side|MyFWC/.test(t), `${name}: the grouper guide gives Mississippi's rules`);
+    await press('#guides-sheet .close-btn');
+    // the trolling route and the top spots don't bring Florida's scores along
+    await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-88.0, 29.6], zoom: 8 })); await press('#btn-route'); await page.waitForTimeout(3000);
+    t = await page.evaluate(() => document.body.innerText);
+    ok(/there is no line to draw/.test(t) || !/Trolling route/.test(t), `${name}: no trolling line out of Biloxi`);
+    await press('#btn-route');
     await page.evaluate(() => (document.querySelector('#tm-today') || document.querySelector('#tm-weather')).click()); await page.waitForTimeout(2500);
     t = await text('#today-sheet');
     ok(/Little Dog Keys Pass/.test(t), `${name}: Weather and tides is for the pass`);
     await snap('8-weather');
     await page.reload(); await page.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import'), null, { timeout: 60000 }); await page.waitForTimeout(500);
-    ok(await page.evaluate(() => window.hotspot.map.getCenter().lng < -88) && /Kuhn St/.test(await text('#btn-from')), `${name}: the app opens there next time`);
+    ok(await page.evaluate(() => window.hotspot.map.getCenter().lng < -87.9) && /Kuhn St/.test(await text('#btn-from')), `${name}: the app opens there next time`);
     ok(!errors.length, `${name}: no errors on the page${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
     await ctx.close();
+    // the other states' file missing: Florida's own list still opens
+    const c2 = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' }), p2 = await c2.newPage();
+    await c2.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });
+    await p2.route('**/gulf-launches.json', (r) => r.abort());
+    await p2.goto(`http://localhost:${server.address().port}/`); await p2.waitForFunction(() => window.hotspot?.map && document.querySelector('#gpx-slot .gpx-import'), null, { timeout: 60000 });
+    await p2.evaluate(() => { document.querySelector('.safety-ok')?.click(); document.querySelector('#btn-from').click(); });
+    ok(await p2.waitForSelector('#leaving-sheet .lv-row', { timeout: 15000 }).then(() => true, () => false), `${name}: without the other states' file Florida's list still opens`);
+    await c2.close();
   }
   await browser.close(); server.close();
 }

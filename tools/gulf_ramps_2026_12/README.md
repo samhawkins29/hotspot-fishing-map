@@ -22,4 +22,5 @@ In the app since 2026-12-30, except the places to fish from shore and the Texas 
 - Fresh water drops out by itself: a place is kept when a pass is within 40 nm by water.
 - **Left out on purpose:** South Pass (NOAA: hard for strangers, a sunken jetty), Little Lagoon Pass (1.5 ft reported, bridges 7.5 ft up), Petit Bois Pass, San Luis Pass, Pass Cavallo, and Packery Channel, which the Coast Pilot doesn't describe.
 - The map knows no bridge heights, locks or channel depths.
+- **Pass warnings were read a second time** by someone who didn't write them (Dec 30, 2026). No number was wrong, but nine left out the worst danger and Horn Island Pass and Belle Pass had none. All now lead with it.
 - Coast Pilot chapters 6 to 11, edition of Dec 27, 2026: `nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C07_WEB.pdf`.

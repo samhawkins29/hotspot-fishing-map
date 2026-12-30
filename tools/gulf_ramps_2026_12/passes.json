@@ -19,7 +19,7 @@
    "lat": 30.13,
    "lon": -88.07,
    "use": true,
-   "note": "Breakers and shoals reach 4 miles south on both sides. Stay in the marked ship channel.",
+   "note": "The ebb in the channel has been reported at 8 to 10 knots after long strong south winds. Breakers and shoals reach 4 miles south on both sides, so stay in the marked ship channel.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 7"
   },
   {
@@ -51,7 +51,7 @@
    "lat": 30.19,
    "lon": -88.52,
    "use": true,
-   "note": null,
+   "note": "Use particular caution where the ship channel crosses the Intracoastal Waterway: collisions and groundings are reported there. Strong east wind makes strong currents along the shore.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 7"
   },
   {
@@ -112,7 +112,7 @@
    "lat": 29.11,
    "lon": -89.46,
    "use": true,
-   "note": "Jetties at the Gulf end. Lights and daybeacons mark the entrance and the lower 5 miles.",
+   "note": "Except in fair weather the shallow passes on this coast are dangerous to enter, and the channels move after storms. Jetties at the Gulf end. Lights and daybeacons mark the entrance and the lower 5 miles.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 8"
   },
   {
@@ -122,7 +122,7 @@
    "lat": 29.235,
    "lon": -89.9,
    "use": true,
-   "note": "A jetty runs southeast from the tip of Grand Isle. Oil structures stand in the approach.",
+   "note": "Hard sandbars with only 2 to 5 ft over them reach about 1 mile offshore on each side of the channel. Stay in the channel. Oil structures stand in the approach.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
   },
   {
@@ -132,7 +132,7 @@
    "lat": 29.07,
    "lon": -90.23,
    "use": true,
-   "note": null,
+   "note": "Use the dredged channel. The old entrance between the jetties, just east of it, is closed by a dam.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
   },
   {
@@ -172,7 +172,7 @@
    "lat": 29.74,
    "lon": -93.343,
    "use": true,
-   "note": "Deep ship channel.",
+   "note": "A moderate to strong current sweeps across the channel off the jetties, and there have been numerous collisions. Stay off the spoil banks on the west side. Currents at Cameron can pass 4 knots.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 9"
   },
   {
@@ -213,7 +213,7 @@
    "lat": 28.92,
    "lon": -95.28,
    "use": true,
-   "note": "About 6 miles southwest, the mouth of the Brazos River is foul: give it a wide berth.",
+   "note": "The bar is rough with an east breeze. About 6 miles southwest, the mouth of the Brazos River is foul: give it a wide berth.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
   },
   {
@@ -223,7 +223,7 @@
    "lat": 28.4,
    "lon": -96.3,
    "use": true,
-   "note": "Abandoned structures stand just outside the channel, some under water. Stay in the channel.",
+   "note": "The current runs about 3 knots, and up to 7 in severe conditions. Abandoned structures stand just outside the channel, some under water. Stay in the channel.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
   },
   {
@@ -244,7 +244,7 @@
    "lat": 27.82,
    "lon": -97.03,
    "use": true,
-   "note": "With north wind the current across the jetty mouth has been reported as high as 4 knots.",
+   "note": "East wind makes a rough bar, and a sudden shift from south to north an especially rough one. Current across the jetty mouth has been reported as high as 4 knots with north wind. Wrecks lie under water south of the channel, inside the jetties.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
   },
   {
@@ -265,7 +265,7 @@
    "lat": 26.56,
    "lon": -97.26,
    "use": true,
-   "note": "Jettied entrance and land cut, then a dredged channel across Laguna Madre.",
+   "note": "The north and south jetties are in ruins. A light marks their ends. Then a dredged channel crosses Laguna Madre.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
   },
   {
@@ -275,7 +275,7 @@
    "lat": 26.065,
    "lon": -97.13,
    "use": true,
-   "note": "Deep ship channel to Brownsville.",
+   "note": "Currents of 6 knots have been reported near the pass. Deep ship channel to Brownsville.",
    "src": "NOAA Coast Pilot 5, edition of Dec 27, 2026, chapter 11"
   }
  ]

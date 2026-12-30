@@ -18,10 +18,11 @@ const KIND_NAME = { ramp: 'Boat ramp', marina: 'Marina', inlet: 'Inlet' };
 const nmText = (v) => (v < 1 ? 'under 1 nm' : `${v < 10 ? Math.round(v * 10) / 10 : Math.round(v)} nm`);
 
 let job = null, lists = null;
+const NO_GULF = { ramps: [], marinas: [], caution: {}, sources: {} }; // Florida's list never fails with the other states' file; that one is tried again next time
 /** Ramps and marinas with their way out, once: { ramp: [], marina: [], inlet: [], caution }. Works offline (both files are saved). */
 export function loadPlaces() {
   const get = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
-  return (job ||= Promise.all([get('data/ramps.json'), get('data/launches.json'), get('data/gulf-launches.json')]).then(([r, l, g]) => (lists = {
+  return (job ||= Promise.all([get('data/ramps.json'), get('data/launches.json'), get('data/gulf-launches.json').catch((e) => { console.warn('ramps west of Florida', e); setTimeout(() => { job = null; }); return NO_GULF; })]).then(([r, l, g]) => (lists = {
     ramp: r.ramps.filter((x) => !x.closed && l.rampOut[x.id]).map((x) => ({ kind: 'ramp', id: x.id, name: x.name, lat: x.lat, lon: x.lon, city: x.city, county: x.county, water: x.water, out: l.rampOut[x.id], small: x.small, wash: x.washdown === true ? x.extraSrc || true : null, shut: x.closedUntil > new Date().toLocaleDateString('en-CA') ? x.closedUntil : null, note: x.note2 })).concat(g.ramps.map(gulfRow('ramp', g))),
     marina: l.marinas.map((x) => ({ kind: 'marina', ...x })).concat(g.marinas.map(gulfRow('marina', g))),
     inlet: PORTS.map((i) => ({ kind: 'inlet', id: i.id, name: i.name, lat: i.lat, lon: i.lon, state: i.state })),

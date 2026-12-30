@@ -12,7 +12,8 @@
 import { whenReady } from './map-ready.js';
 import { GRID, SEASON_GATE } from './hotspot-engine.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
-import { INLETS, nearestInlet } from './inlets.js';
+import { INLETS, inGulfStates, nearestInlet, pickedInlet } from './inlets.js';
+import { noScores } from './staterules.js';
 import { byCloseCall, CLOSE, EVEN, whyFirst } from './close-calls.js';
 import { TOP_SCORE, PRIME } from './score-scale.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
@@ -132,19 +133,21 @@ export function initTopSpots(map, opts) {
     if (hotspots.waiting) { shown = []; setPins(); renderCard(); return; } // update() picks when the scores are in
     const g = hotspots.scoreGrid();
     let list = [], ahead = null;
+    const untested = !!noScores(pickedInlet());
     minShow = MIN_SHOW_MAX;
     if (g) {
       const b = listBox, W = GRID.width, H = GRID.height, sc = g.score, fn = g.fine;
       const fv = fn ? (i) => fn[i] : () => 0;
       const x0 = Math.max(0, Math.floor((b.w - GRID.west) / GRID.step)), x1 = Math.min(W - 1, Math.ceil((b.e - GRID.west) / GRID.step));
       const y0 = Math.max(0, Math.floor((GRID.north - b.n) / GRID.step)), y1 = Math.min(H - 1, Math.ceil((GRID.north - b.s) / GRID.step));
+      const skip = (x) => untested && inGulfStates(lonOf(x)); // out of another state, Florida's scores stop at the line
       let best = 0;
-      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (sc[y * W + x] > best) best = sc[y * W + x];
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (sc[y * W + x] > best && !skip(x)) best = sc[y * W + x];
       minShow = Math.min(MIN_SHOW_MAX, Math.max(MIN_SHOW_MIN, Math.round(0.9 * best)));
       const cand = [];
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const v = sc[y * W + x];
-        if (!(v >= minShow)) continue;
+        if (!(v >= minShow) || skip(x)) continue;
         let peak = true;
         // compare only with cells inside the view, so a tied stretch of good water that
         // runs past the edge of the screen still gets a spot
@@ -176,13 +179,13 @@ export function initTopSpots(map, opts) {
         list = [...far.slice(0, MAX_LIST - 1), top].sort(byCloseCall(top.score));
       }
       why(list);
-      ahead = betterPast(g, b, R, best);
+      ahead = untested ? null : betterPast(g, b, R, best);
     }
     // zoomed in on a bay or river: the detailed inshore spots come first
     // (only while the map still shows the list's view: somewhere else they are other water's spots)
     const bb = listBox;
     if (!away && !moved()) extras = opts.extraSpots?.() || [];
-    const extra = extras.filter((z) => z.lon >= bb.w && z.lon <= bb.e && z.lat >= bb.s && z.lat <= bb.n);
+    const extra = extras.filter((z) => !(untested && inGulfStates(z.lon)) && z.lon >= bb.w && z.lon <= bb.e && z.lat >= bb.s && z.lat <= bb.n);
     if (extra.length) list = [...extra, ...list.filter((z) => !extra.some((x) => distanceNM(x, z) < 1))].slice(0, MAX_LIST);
     if (runsBusy) { renderCard(); return; } // loadRuns() picks again
     list = list.map((z) => ({ ...z }));
@@ -345,7 +348,8 @@ export function initTopSpots(map, opts) {
       else if (!shown.length) {
         const c = map.getCenter();
         const off = hotspots.selected.length === 1 ? hotspots.fishSeasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
-        if (past && !moved()) h += pastHTML(wrong ? '' : 'Nothing good in view.');
+        if (noScores(pickedInlet()) && inGulfStates(c.lng)) h += `<p class="ts-note">${esc(noScores(pickedInlet()))}</p>`;
+        else if (past && !moved()) h += pastHTML(wrong ? '' : 'Nothing good in view.');
         else if (wrong && !moved() && !(off && off.season < SEASON_GATE)) h += wrongHTML();
         else h += off && off.season < SEASON_GATE
           ? `<p class="ts-note">Not their season here in ${esc(off.monthName)}.${off.best ? ` Best months here: ${esc(off.best)}.` : ''}</p>`
