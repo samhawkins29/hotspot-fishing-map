@@ -47,6 +47,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Nov. TX: Texas tarpon travel north from April to August, fastest in June, and south from September to March, fastest in November. ([Stephens 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10919723) A)
 - Jun-Oct. LA: Big tarpon are very common on the Louisiana coast from June through October, a New Orleans study says. ([Stein 2013](https://core.ac.uk/download/216839914.pdf) B)
 - Sep-Oct. TX: In the Upper Laguna Madre, tarpon were in about 1 survey net in 30 in September and October, and in none from April to June. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
+- Jul-Aug. LA: Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 - Tip, Jul. PAN: July tarpon from a kayak: second sandbar out to 20 to 25 ft, on calm days. ([Brandon Barton](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-july-3-9-2026/) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, PAN: Panhandle tarpon: anchor outside the second bar and let them come. ([Frank Sargeant, Florida Sportsman (newswire tournament write-ups)](https://www.floridasportsman.com/editorial/best-baits-lures-and-tactics-for-panhandle-tarpon/508910) C)
@@ -71,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Stays put or follows
 
 - It feeds in different places along its route: South Florida, the northern Gulf and the Mid-Atlantic. ([Griffin 2026](https://consensus.app/papers/details/w:334a3f8c-556b-4918-a4c0-fb4d697e4f1c/) A)
+- Jun-Aug. PAN: Summer tarpon keep moving. All 10 tagged off Orange Beach in summer 2018 went west toward Louisiana, some as far as 70 miles in a day. ([Mississippi-Alabama](https://masgc.org/article/the-cryptic-habitat-use-of-tarpon-in-the-northern-gulf-of-mexico) B)
 
 ## What to look for
 

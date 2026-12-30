@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN: The De Soto Canyon side of the Gulf holds plenty. Over half the commercial longline fish that dock samplers checked came from the stretch between Apalachicola and Mississippi. ([SEDAR 2010](https://sedarweb.org/documents/s22dw01-golden-tilefish-lopholatilus-chamaeleonticeps-age-growth-and-reproduction-from-the-northeastern-gulf-of-mexico-19851997-2009) B)
 - Burrows it digs in mud or clay bottom on the outer shelf. Crabs live in the same burrows. ([Able 1982](https://consensus.app/papers/details/w:4ba2b812-ba7d-488d-9384-476aac9ede44/) B)
 - The app: Lives in burrows in soft mud, not on reefs; the map scores depth only. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 
@@ -23,6 +24,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 - NE, ECF: Off Georgia and South Carolina the best catches came from 55-58°F bottom water at about 635-665 ft. ([Barans 1993](https://consensus.app/papers/details/w:0863dfc4-4ff0-475d-8326-990c15d04868/) A)
 - NE, ECF: Twelve catches of spawning tilefish came from about 615-785 ft, in 50-61°F bottom water. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
+- PAN: On the slope south of Destin they were on 49 to 59°F bottom, most often near 54°F. None of 39 science sets on bottom colder than 48°F caught one. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 - AL, MS, LA, TX: NOAA longlines caught them where the bottom water was about 48-64°F, from about 400 ft to the 1,200 ft limit of the survey. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
 
 ### Breaks, color and drop-offs
@@ -39,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Mar-Nov. Atlantic Mar-Nov, Gulf Jan-Jun; peak Apr-Jun. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
+- The app: Mar-Nov. Atlantic: March to November, most from April to June. Northeast Gulf: January to June, most in April. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B; [SEDAR 2010](https://sedarweb.org/documents/s22dw01-golden-tilefish-lopholatilus-chamaeleonticeps-age-growth-and-reproduction-from-the-northeastern-gulf-of-mexico-19851997-2009) B)
 
 ## What it's looking for
 
@@ -59,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - SE, KEYS: On the chart, look where the depth lines are far apart: that is flat mud. Off southeast Florida a captain likes 825-860 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) B)
+- PAN: South of Destin, science sets caught them on 27 of 32 tries in 950 to 1,165 ft. That beat 17 of 33 in 590 to 950 ft. Past 1,345 ft, 47 sets caught none. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 - AL, MS, LA, TX: Depth and clay on the bottom both mattered in a Gulf-wide NOAA test of where tilefish are caught. By word of mouth, they like firm mud. ([Walter 2010](https://sedarweb.org/documents/s22dw05-explorations-of-habitat-associations-of-yellowedge-grouper-and-golden-tilefish) A)
 - Jul-Sep. AL, MS, LA, TX: Go past 600 ft, and 800 is better: on 55% of longline sets in 600-800 ft and 79% in 800-1,230 ft, against 5% in 300-600 ft. The bottom was about 55°F. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 
@@ -77,6 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - SE, KEYS, SW: Whole squid on flat mud in 700-1,000 ft or more, away from rocks. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
+- PAN: Bonito on 10/0 to 14/0 hooks. Science longlines south of Destin caught about 138 that way. The big 18/0 hooks, 1 in 10 on the line and often baited with shark, caught none. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 - If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. If the bottom has dropped away, run back up and drift it again. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 - Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 - Tip: Don't pump the rod: point it at the line and wind steadily. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
@@ -91,6 +95,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - SE, KEYS: Squid with a strip of fresh fish, and a big bait: small ones leave it alone, a captain says. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 - PAN, BIGBEND: Go deeper for older fish in the northeast Gulf. Four in five commercial samples came from about 655-1,310 ft. ([SEDAR 2010](https://sedarweb.org/documents/s22dw01-golden-tilefish-lopholatilus-chamaeleonticeps-age-growth-and-reproduction-from-the-northeastern-gulf-of-mexico-19851997-2009) B)
+- PAN: For a bigger one fish 950 to 1,165 ft. In science sets south of Destin about 1 in 6 there was 27.5 in. or longer, and none of 38 from 590 to 950 ft was. ([Grubbs 2013](https://www.ncei.noaa.gov/archive/accession/0171494) A)
 
 ### Letting it go
 

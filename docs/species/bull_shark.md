@@ -58,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Shallow coast, under about 100 ft: bays, harbors, river mouths and even fresh water. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+- Jun-Sep. PAN: From Panama City to Apalachicola, over half the survey net sets with a bull shark (24 of 45) were at Indian Pass. St. Andrew Bay had one. Most were about 5 to 8 ft. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Jul-Sep. TX, LA: Late summer: Texas is best. Bull sharks were on 27% of survey longline sets in about 30-60 ft and 17% in 60-100 ft. Off Louisiana it was 16% and 6%. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 - Apr-Jun, Sep-Nov. TX: Matagorda Bay held about twice as many bull sharks as Sabine Lake or Aransas Bay: in 25% of survey nets against 14% and 12%. Many are young. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
 - TX: Nearly fresh water is no problem: in Texas, bull sharks are often caught where the bay is hardly salty. ([Dominguez 2026](https://www.tamug.edu/wellsfisherieslab/pdf/publications/dominguez-lein-roring-et-al-2026.pdf) A)

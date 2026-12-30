@@ -58,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Murky water in bays and creeks. ([Florida Museum](https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish) B)
+- Jun-Dec. PAN: In Choctawhatchee Bay sea catfish are thickest at the far east end by the river: 8 of 17 survey hauls, against 14 of 92 elsewhere. Move west to get away from them. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 
 ## How to catch it
 

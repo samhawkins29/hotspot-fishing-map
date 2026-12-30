@@ -30,14 +30,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mar. NE: A club column says they are in the surf. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
 - Sep-Nov. ECF: In the Indian River Lagoon, FWC nets had them in 12 to 14% of hauls in these months, 4 to 6% in January to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- Apr-Sep. MS: Southern kingfish in Mississippi Sound spawn from April through September, most often in June and July. ([Clardy 2012](https://consensus.app/papers/details/w:b4b96d88-ab92-4613-9e7c-513874435048/) B)
+- Dec-Feb. PAN: In winter, whiting leave the shallows of St. Andrew Bay for its deeper channels. Trawls in 5 to 40 ft had the most then (1972-1973). ([Ogren 1977](https://core.ac.uk/download/301290795.pdf) A)
+- Apr-Sep. MS: Southern kingfish in Mississippi Sound spawn from April through September, most often in June and July. ([Clardy 2012](https://consensus.app/papers/details/w:b4b96d88-ab92-4613-9e7c-513874435048/) A)
 - May-Sep. MS: In Mississippi grown fish are in the bays and Sound in summer and go offshore in winter. ([Crowe 1984](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/crowe.pdf) A)
 - May-Aug. LA: Louisiana anglers have caught them best from May to August (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Apr-Feb; ECF Dec-Aug; SE all year; SW all year; BIGBEND all year; PAN all year.
+- **Still missing:** NE Apr-Feb; ECF Dec-Aug; SE all year; SW all year; BIGBEND all year; PAN Mar-Nov.
 
 ### Spawning
 
-- The app: Apr-Aug. Off the Southeast, most from April to early June. ([Smith 1985](https://consensus.app/papers/details/w:59df451c-973d-4030-8d41-121352a3a39f/) A)
+- The app: Apr-Aug. Off the Southeast, most from April to early June. Mississippi: April through September, most in June and July. ([Smith 1985](https://consensus.app/papers/details/w:59df451c-973d-4030-8d41-121352a3a39f/) A; [Clardy 2012](https://consensus.app/papers/details/w:b4b96d88-ab92-4613-9e7c-513874435048/) A)
 
 ## What it's looking for
 

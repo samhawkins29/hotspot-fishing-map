@@ -45,6 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 13% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Nov. SW: In Tampa Bay, adults were found more often near the inlets in September to November, and in the saltiest parts of the bay. ([Froeschke 2020](https://consensus.app/papers/details/w:1b5469d3-c080-42eb-85d1-60ef242f12eb/) A)
 - Dec-Apr. PAN: Along beaches, jetties and passes: on 7% of trips now, 0.5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May. PAN: Around Apalachicola, survey nets had sheepshead along the shore most in May: 23% of hauls, against 12% in the other months. Some stay in the bay all summer. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Jan-Mar. AL: In Alabama they start to gather in January around deep structure at the lower end of the bays. Most spawning is in February and March. ([Rainer 2023](https://www.outdooralabama.com/articles/now-time-target-sheepshead-coastal-waters) B)
 - Feb-Apr. LA: Louisiana sheepshead spawn from late February through late April. ([Render 1992](https://consensus.app/papers/details/w:713b5b13-e7a6-41d8-bb37-4332c044c5a0/) A)
 - Feb-Apr. TX: In Texas, sheepshead catch rates go up in the spawning months, February to April. Survey nets find them most around Gulf passes on the middle and lower coast. ([Getz 2026](https://consensus.app/papers/details/w:c63cdccd-ee16-437b-9c5e-14b3f1c694e9/) A)
@@ -56,11 +57,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Feb. AL: February: wood and seawalls in 5 to 6 ft. ([Capt. Tanner Deas](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-february-20-26-2026/) C)
 - Tip, Feb-Mar: Sheepshead pile up to spawn in February and March. ([Dave Ferrell](https://www.youtube.com/watch?v=AV3jpZfd6Qk) A)
 - Tip, Mar. NE: March: sheepshead fire up, whiting in surf, pompano and flounder follow. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-- **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Dec; KEYS May-Feb; SW May-Aug; BIGBEND May-Oct; PAN May-Nov.
+- **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Dec; KEYS May-Feb; SW May-Aug; BIGBEND May-Oct; PAN Jun-Nov.
 
 ### Spawning
 
-- The app: Feb-Apr. Atlantic: nearshore reefs, wrecks, live bottom and jetties in late winter-spring (GA Jan-May, peak April; SC DNR). NE Florida not studied directly; neighbors point to Feb-Apr, peak about March. FWC profile says "inshore waters" Mar-Apr. Gulf peak about March (Render & Wilson 1992). ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A; [FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- The app: Feb-Apr. Atlantic: nearshore reefs, wrecks, live bottom and jetties in late winter-spring (GA Jan-May, peak April; SC DNR). NE Florida not studied directly; neighbors point to Feb-Apr, peak about March. FWC profile says "inshore waters" Mar-Apr. Gulf peak about March (Render & Wilson 1992). Florida: getting ready from January to March, most in February. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A; [FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/media/13330/sh17-update-final.pdf) A)
 
 ## What it's looking for
 
@@ -238,9 +239,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 1 | 1 | 1 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.8 |
 | BIGBEND | 1 | 1 | 1 | 0.7 | 0.6 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
-| PAN | 1 | 1 | 1 | 1 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 |
+| PAN | 0.8 | 1 | 1 | 0.8 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.7 |
 
-NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 8/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Mar, Dec; shown 6/12 months; BIGBEND: peak Jan, Feb, Mar, Dec; shown 10/12 months; PAN: peak Jan, Feb, Mar, Apr, Dec; shown 5/12 months.
+NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 8/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Mar, Dec; shown 6/12 months; BIGBEND: peak Jan, Feb, Mar, Dec; shown 10/12 months; PAN: peak Jan, Feb, Mar, Apr; shown 6/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.85, front 0, chlorophyll 0, slope 0.
 
@@ -286,6 +287,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Ma
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.6, May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4; BIGBEND Apr 0.65, Jun 0.4, Jul 0.4; ECF Apr 0.7, Jun 0.45, Jul 0.45, Aug 0.4, Sep 0.4; NE Apr 0.75, May 0.45, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.45, Nov 0.9; PAN May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Tested on FWC survey nets, not put on the inshore catch map: the map found them again in later nets, but fits photographed catches clearly worse: anglers catch them on docks and bridges, where nets don't work. Inshore spots top out at 84. Big Bend bays, November: better (season 0.6 to 0.95), in both NOAA interviews and FWC nets.
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Sheepshead peak in February and March; November is a bit better, December and January a bit slower, than the map said. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

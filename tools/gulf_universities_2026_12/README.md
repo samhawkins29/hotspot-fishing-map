@@ -7,10 +7,14 @@ Samuel (Dec 29, 2026, voice): "We need to get all the data from the schools in t
 1. Four readers split the fish. They read about 390 saved paper records that name these states, then theses, reports and papers from Dauphin Island Sea Lab, South Alabama, Auburn, the Gulf Coast Research Lab, LSU,
    LUMCON, Texas A&M and its Harte Institute, UT Marine Science, Sea Grant, the state agencies, NOAA and SEDAR. 364 facts, each with its sentence or count.
 2. Four others, who had not found them, went back to the sources: **85 stood, 243 were corrected, 36 were thrown out.**
-3. Some were then left out because they help an angler little or a card already had too many. **348 lines for 58 fish are in `facts.json`**, 54 of them best months from the dock interviews below. What was left out is there too, with the reason.
+3. Some were then left out because they help an angler little or a card already had too many. **348 lines for 58 fish were kept**, 54 of them best months from the dock interviews below. What was left out is there too, with the reason.
 
-Lines show only in the state they are about. A how-to line that a checker marked as true for the whole northern Gulf shows in all four, and names the place it was studied. Seven cover reefs from Alabama to Cape San Blas and show in the Panhandle now.
-Everything else stays hidden until `data/hotspot-rules.json` lists these states as regions. The new Gulf map alone does not do that. `js/fishguide.js` now keeps food and temperature lines from these states off Florida's cards.
+Lines show only in the state they are about. A how-to line that a checker marked as true for the whole northern Gulf shows in all four, and names the place it was studied. Panhandle cards don't change: the Destin research (`tools/destin_science_2026_12/`) already covers the same reef studies there.
+All of it stays hidden until `data/hotspot-rules.json` lists these states as regions. The new Gulf map alone does not do that. `js/fishguide.js` now keeps food and temperature lines from these states off Florida's cards.
+
+4. A second round read 11 more papers for fish that still had nothing from these states. Of 21 facts, 5 stood, 11 were corrected and 5 thrown out (young fish only, or no month given). They added 18 lines.
+
+**In all, 366 lines for 64 fish are in `facts.json`.**
 
 ## Months: `state-values.json`
 

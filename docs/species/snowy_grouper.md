@@ -51,6 +51,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - A captain fishes low, rough bottom at about 500-800 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
+- PAN: Rare in reef camera surveys, but nearly all the ones seen in the Gulf were around the pinnacles south of Mobile. The cameras do not reach the deeper water they like. ([Campbell 2016](https://sedarweb.org/documents/sedar-49-dw-12-seamap-reef-fish-video-survey-relative-indices-of-abundance-of-snowy-grouper/) A)
 
 ## How to catch it
 

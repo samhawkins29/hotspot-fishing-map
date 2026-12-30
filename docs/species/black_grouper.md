@@ -57,6 +57,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Drop-offs, walls, ledges and rocky bottom deeper than about 60 ft. Bigger fish are deeper. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A)
 - Tagged Dry Tortugas fish kept to a home area, so a reef that held one is worth another try. ([Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A)
+- PAN: A black grouper off Destin is almost surely a gag. Of about 16,700 of the two checked from commercial catches between Cape San Blas and Mobile Bay, only 32 were black grouper. ([Chih 2013](https://sedarweb.org/documents/s33dw17-update-concerning-species-misidentifications-in-the-commercial-landing-data-of-gag-groupers-and-black-groupers-in-the-gulf-of-mexico/) A)
 
 ## How to catch it
 

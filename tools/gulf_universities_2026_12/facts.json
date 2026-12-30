@@ -1,11 +1,11 @@
 {
  "about": "Facts for Alabama, Mississippi, Louisiana and Texas from universities, marine labs and surveys. Each was found by one reader and checked by another. See README.md.",
  "sources": {
-  "williamsgrove2017": {
-   "title": "Williams-Grove & Szedlmayer 2017. Depth preferences and three-dimensional movements of red snapper on an artificial reef in the northern Gulf of Mexico. Fisheries Research (Auburn University)",
-   "url": "https://sedarweb.org/documents/sedar-74-rd08-depth-preferences-and-three-dimensional-movements-of-red-snapper-lutjanus-campechanus-on-an-artificial-reef-in-the-northern-gulf-of-mexico",
+  "grove2017": {
+   "title": "Williams-Grove LJ, Szedlmayer ST. 2017. Depth preferences and three-dimensional movements of red snapper on an artificial reef in the northern Gulf of Mexico. Fisheries Research. SEDAR74-RD08",
+   "url": "https://sedarweb.org/documents/sedar-74-rd08-depth-preferences-and-three-dimensional-movements-of-red-snapper-lutjanus-campechanus-on-an-artificial-reef-in-the-northern-gulf-of-mexico/",
    "kind": "paper",
-   "read": "yes",
+   "read": "part",
    "area": "southeast"
   },
   "froehlich2019": {
@@ -37,10 +37,10 @@
    "area": "southeast"
   },
   "jaxionharm2015": {
-   "title": "Jaxion-Harm & Szedlmayer 2015. Depth and Artificial Reef Type Effects on Size and Distribution of Red Snapper in the Northern Gulf of Mexico. North American Journal of Fisheries Management (Auburn University)",
-   "url": "https://sedarweb.org/documents/sedar-74-rd04-depth-and-artificial-reef-type-effects-on-size-and-distribution-of-red-snapper-in-the-northern-gulf-of-mexico",
+   "title": "Jaxion-Harm J, Szedlmayer ST. 2015. Depth and artificial reef type effects on size and distribution of red snapper in the northern Gulf of Mexico. SEDAR74-RD04",
+   "url": "https://sedarweb.org/documents/sedar-74-rd04-depth-and-artificial-reef-type-effects-on-size-and-distribution-of-red-snapper-in-the-northern-gulf-of-mexico/",
    "kind": "paper",
-   "read": "yes",
+   "read": "part",
    "area": "southeast"
   },
   "sackett2018": {
@@ -135,10 +135,10 @@
    "area": "southeast"
   },
   "jaxionharm2018": {
-   "title": "Jaxion-Harm, Szedlmayer & Mudrak 2018. A Comparison of Fish Assemblages According to Artificial Reef Attributes and Seasons in the Northern Gulf of Mexico. American Fisheries Society Symposium 86 (Auburn University)",
-   "url": "https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico",
+   "title": "Jaxion-Harm J, Szedlmayer ST, Mudrak PA. 2018. A comparison of fish assemblages according to artificial reef attributes and seasons in the northern Gulf of Mexico. SEDAR74-RD09",
+   "url": "https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/",
    "kind": "paper",
-   "read": "yes",
+   "read": "part",
    "area": "southeast"
   },
   "moncrief2018": {
@@ -149,11 +149,11 @@
    "area": "southeast"
   },
   "garner2019": {
-   "title": "Garner et al. 2019. Effect of reef morphology and depth on fish community and trophic structure in the northcentral Gulf of Mexico. Estuarine, Coastal and Shelf Science 230",
-   "url": "https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico",
+   "title": "Garner SB, Boswell KM, Lewis JP, Tarnecki JH, Patterson WF III. 2019. Effect of reef morphology and depth on fish community and trophic structure in the northcentral Gulf of Mexico. Estuarine, Coastal and Shelf Science 230:106423. SEDAR74-RD47",
+   "url": "https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/",
    "kind": "paper",
-   "read": "yes",
-   "area": "southeast"
+   "read": "part",
+   "area": "florida"
   },
   "kim2022": {
    "title": "Kim 2022. Characterizing Gray Snapper Life History in the Northcentral Gulf of Mexico: Age and Growth, Mortality, and Reproduction, SEDAR75-RD01. Thesis, Univ. of South Alabama",
@@ -296,9 +296,9 @@
    "area": "southeast"
   },
   "hendon2010": {
-   "title": "Hendon, Franks 2010. Sport fish tag and release in Mississippi coastal waters and the adjacent Gulf of Mexico. Final report F-132, Gulf Coast Research Laboratory, Southern Miss",
-   "url": "https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/",
-   "kind": "university",
+   "title": "Hendon & Franks 2010. Sport fish tag and release in Mississippi coastal water and the adjacent Gulf (SEDAR28-RD23)",
+   "url": "https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico",
+   "kind": "report",
    "read": "yes",
    "area": "southeast"
   },
@@ -443,11 +443,11 @@
    "area": "southeast"
   },
   "goodwin1985": {
-   "title": "Goodwin and others 1985. Reproductive biology of blue runner from the eastern Gulf of Mexico. Northeast Gulf Science",
+   "title": "Goodwin & Finucane 1985. Reproductive biology of blue runner from the eastern Gulf. Northeast Gulf Science",
    "url": "https://consensus.app/papers/details/w:8decc3ae-d01c-482d-9950-3a6207899e88/",
    "kind": "paper",
    "read": "part",
-   "area": "southeast"
+   "area": "florida"
   },
   "lsu_platforms": {
    "title": "Louisiana Sea Grant / LSU AgCenter. Fish and platforms fact sheet",
@@ -506,16 +506,16 @@
    "area": "southeast"
   },
   "hightower2022": {
-   "title": "Hightower et al. 2022. Population dynamics, relative abundance, and habitat suitability for adult red drum in nearshore waters of the north-central Gulf of Mexico. Fishery Bulletin 120",
+   "title": "Hightower et al. 2022. Population dynamics, relative abundance, and habitat suitability for adult red drum (Sciaenops ocellatus) in nearshore waters of the north-central Gulf of Mexico. Fishery Bulletin 120(2)",
    "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1202_hightower.pdf",
    "kind": "paper",
    "read": "part",
    "area": "southeast"
   },
-  "hightower_thesis": {
-   "title": "Hightower 2013 (SEDAR49-RD-02, posted 2016). Evaluating the current status of red drum in offshore waters of the north central Gulf of Mexico. Thesis, University of South Alabama",
-   "url": "https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration",
-   "kind": "university",
+  "hightower_sedar49rd02": {
+   "title": "Hightower CL 2013 (thesis, University of South Alabama), SEDAR49-RD-02. Evaluating the current status of red drum in offshore waters of the north central Gulf of Mexico: age and growth, abundance, and mercury concentration",
+   "url": "https://sedarweb.org/documents/sedar-49-rd-02-evaluating-the-current-status-of-red-drum-sciaenops-ocellatus-in-offshore-waters-of-the-north-central-gulf-of-mexico-age-and-growth-abundance-and-mercury-concentration/",
+   "kind": "paper",
    "read": "part",
    "area": "southeast"
   },
@@ -534,8 +534,8 @@
    "area": "southeast"
   },
   "livernois2020": {
-   "title": "Livernois et al. 2020. Habitat associations and co-occurrence patterns of two estuarine-dependent predatory fishes. Marine and Coastal Fisheries 12(1)",
-   "url": "https://academic.oup.com/mcf/article/12/1/64/7819947",
+   "title": "Livernois MC et al. 2020. Habitat Associations and Co-Occurrence Patterns of Two Estuarine-Dependent Predatory Fishes (red drum and spotted seatrout, coastal Alabama). Marine and Coastal Fisheries",
+   "url": "https://consensus.app/papers/details/w:1cd2a326-29f2-4637-8fbd-fff94193a4fa/",
    "kind": "paper",
    "read": "part",
    "area": "southeast"
@@ -583,7 +583,7 @@
    "area": "southeast"
   },
   "callihan2013": {
-   "title": "Callihan et al. 2013. Sex differences in residency of adult spotted seatrout in a Louisiana estuary. Marine and Coastal Fisheries",
+   "title": "Callihan JL et al. 2013. Sex Differences in Residency of Adult Spotted Seatrout in a Louisiana Estuary. Marine and Coastal Fisheries",
    "url": "https://consensus.app/papers/details/w:8f10dc54-97ec-418d-add6-19c7d8b6db0a/",
    "kind": "paper",
    "read": "part",
@@ -646,7 +646,7 @@
    "area": "southeast"
   },
   "corey2017": {
-   "title": "Corey et al. 2017. Growth and spawning dynamics of southern flounder in the north-central Gulf of Mexico. Marine and Coastal Fisheries",
+   "title": "Corey MM et al. 2017. Growth and Spawning Dynamics of Southern Flounder in the North-Central Gulf of Mexico. Marine and Coastal Fisheries",
    "url": "https://consensus.app/papers/details/w:251f4b99-3558-4280-b644-24f847c8b6ad/",
    "kind": "paper",
    "read": "part",
@@ -702,9 +702,9 @@
    "area": "southeast"
   },
   "clardy2012": {
-   "title": "Clardy 2012. Life history of the southern kingfish from the north-central Gulf of Mexico. University of Southern Mississippi",
+   "title": "Clardy SD 2012. Life History of the Southern Kingfish, Menticirrhus americanus, from the North-Central Gulf of Mexico. Master's thesis",
    "url": "https://consensus.app/papers/details/w:b4b96d88-ab92-4613-9e7c-513874435048/",
-   "kind": "university",
+   "kind": "paper",
    "read": "part",
    "area": "southeast"
   },
@@ -744,7 +744,7 @@
    "area": "southeast"
   },
   "hendrickson2026": {
-   "title": "Hendrickson et al. 2026. Common snook in coastal Alabama: climate-driven expansion. Estuaries and Coasts",
+   "title": "Hendrickson Z et al. 2026. Common Snook Centropomus undecimalis in Coastal Alabama: Climate-Driven Expansion of a Tropical Sportfish in the Northern Gulf of Mexico. Estuaries and Coasts",
    "url": "https://consensus.app/papers/details/w:9f6330aa-9320-4de3-ab63-a699ca9df45a/",
    "kind": "paper",
    "read": "part",
@@ -792,8 +792,8 @@
    "read": "yes",
    "area": "southeast"
   },
-  "drymon_powers2012": {
-   "title": "Drymon and Powers 2012. Catch rates and size distribution of blacktip shark in the northern Gulf of Mexico, 2006-2010. SEDAR29-WP11",
+  "drymon2012": {
+   "title": "Drymon et al. 2012. Catch rates and size of blacktip shark in the northern Gulf, 2006-2010 (SEDAR29-WP11)",
    "url": "https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010",
    "kind": "report",
    "read": "yes",
@@ -820,9 +820,9 @@
    "read": "yes",
    "area": "southeast"
   },
-  "sedar77_dw25": {
-   "title": "SEDAR77-DW25. Standardized catch rates of great hammerheads in bottom longline surveys in coastal waters of the northern Gulf of Mexico, 2006-2019",
-   "url": "https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202/",
+  "hoffmayer2021": {
+   "title": "Hoffmayer et al. 2021. Great hammerhead catch rates on bottom longline surveys, northern Gulf, 2006-2019 (SEDAR77-DW25)",
+   "url": "https://sedarweb.org/documents/sedar-77-dw25-standardized-catch-rates-of-great-hammerheads-sphyrna-mokarran-collected-during-bottom-longline-surveys-in-coastal-waters-of-the-northern-gulf-of-mexico-2006-2019-revised-3-17-202",
    "kind": "report",
    "read": "yes",
    "area": "southeast"
@@ -931,6 +931,62 @@
    "kind": "survey",
    "read": "yes",
    "area": "southeast"
+  },
+  "simms2010": {
+   "title": "Simms, Rooker and others 2010. Distribution, growth, and mortality of sailfish larvae in the northern Gulf of Mexico. Fishery Bulletin",
+   "url": "https://www.tamug.edu/rooker/pdf/Simms_Rooker_2010.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "rooker2012": {
+   "title": "Rooker JR, Simms JR, Wells RJD, Holt SA, Holt GJ, Graves JE, Furey NB. 2012. Distribution and habitat associations of billfish and swordfish larvae across mesoscale features in the Gulf of Mexico. PLoS ONE 7(4):e34180",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "rooker2006banks": {
+   "title": "Rooker, Hill, Dellapenna and Kraus 2006. Assessment of mid and outer shelf banks as essential fish habitat. Texas A&M at Galveston, final report to the Gulf Council",
+   "url": "https://repository.library.noaa.gov/view/noaa/561/noaa_561_DS1.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "mcmichael1987": {
+   "title": "McMichael and Ross 1987, abundance and feeding of juvenile kingfish in a Gulf surf zone",
+   "url": "https://consensus.app/papers/details/w:5fa9c5f4-1446-4a26-b835-9560f200f05f/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "stanley1991": {
+   "title": "Stanley and Wilson 1991. Factors affecting the abundance of selected fishes near oil and gas platforms in the northern Gulf of Mexico. Fishery Bulletin 89 (abstract)",
+   "url": "https://platformresearch.msi.ucsb.edu/node/365",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "gibson2021": {
+   "title": "Gibson KJ, Streich MK, Topping TS, Stunz GW. 2021. New insights into the seasonal movement patterns of shortfin mako sharks in the Gulf of Mexico. Front Mar Sci 8:623104",
+   "url": "https://doi.org/10.3389/fmars.2021.623104",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ajemian2020": {
+   "title": "Ajemian MJ, Drymon JM, Hammerschlag N, et al. 2020. Movement patterns and habitat use of tiger sharks (Galeocerdo cuvier) across ontogeny in the Gulf of Mexico. PLoS ONE 15(7):e0234868",
+   "url": "https://doi.org/10.1371/journal.pone.0234868",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "teo2006": {
+   "title": "Teo et al. 2006. Annual migrations, diving behavior, and thermal biology of Atlantic bluefin tuna on their Gulf of Mexico breeding grounds. Marine Biology",
+   "url": "https://consensus.app/papers/details/w:a573f8ba-0183-4e5f-ab25-fd508665b7e5/",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
   }
  },
  "facts": [
@@ -951,7 +1007,7 @@
     9
    ],
    "src": [
-    "williamsgrove2017"
+    "grove2017"
    ],
    "read": "yes",
    "quote": "Mean ± SD depth was 21.8 m ± 6.0 m but fish also used the entire water column from the seafloor (28 m) to the water surface (0 m). ... shallower in spring and summer (March–August; with a minimum in May 2013 = 17.3 ± 0.77 m and in July 2014 = 14.1 ± 0.77 m)",
@@ -973,7 +1029,7 @@
     3
    ],
    "src": [
-    "williamsgrove2017"
+    "grove2017"
    ],
    "read": "yes",
    "quote": "Red snapper tended to stay at deeper depths during the colder months (<3 m from seafloor), and move up in the water column more frequently in the late spring and summer months",
@@ -990,7 +1046,7 @@
    ],
    "months": null,
    "src": [
-    "williamsgrove2017"
+    "grove2017"
    ],
    "read": "yes",
    "quote": "Red snapper were significantly deeper at night (2100–0200 h) than day periods (0900–1300 h), but maximum differences were only 1.7 m",
@@ -1440,7 +1496,6 @@
    "part": "wants",
    "text": "Think small baits: tiny shrimp-like animals were the top food of vermilion from Mobile Bay east. Red snapper there ate mostly fish.",
    "regions": [
-    "PAN",
     "AL",
     "MS",
     "LA",
@@ -1507,8 +1562,7 @@
    "part": "look",
    "text": "On natural reef from the Alabama line to Cape San Blas, look past 115 ft on tall, broken bottom. That is where cameras saw the thickest schools.",
    "regions": [
-    "AL",
-    "PAN"
+    "AL"
    ],
    "months": null,
    "src": [
@@ -1542,7 +1596,6 @@
    "part": "look",
    "text": "Pick artificial reef, and stay inside 115 ft. From the Alabama line to Cape San Blas cameras counted 7 times more on artificial reef and 4 times more inside 115 ft.",
    "regions": [
-    "PAN",
     "AL",
     "MS",
     "LA",
@@ -1681,7 +1734,6 @@
    "part": "look",
    "text": "Pick the tall stuff: from the Alabama line to Cape San Blas, cameras counted about 3 times more amberjack on reefs standing over 6.5 ft than on lower ones.",
    "regions": [
-    "PAN",
     "AL",
     "MS",
     "LA",
@@ -1958,7 +2010,6 @@
    "part": "catch",
    "text": "Want triggers, not snapper? Use smaller circle hooks. On reefs off Alabama and Destin, 4/0 and 9/0 took triggers well, while 15/0 catches were 84% red snapper.",
    "regions": [
-    "PAN",
     "AL",
     "MS",
     "LA",
@@ -2274,7 +2325,6 @@
    "part": "look",
    "text": "For live bait, try reefs inside 115 ft: cameras from the Alabama line to Cape San Blas counted 7 times more tomtate there than deeper.",
    "regions": [
-    "PAN",
     "AL",
     "MS",
     "LA",
@@ -2319,8 +2369,7 @@
    "part": "look",
    "text": "In the northern Gulf they are not only deep: from the Alabama line to Cape San Blas cameras counted about as many inside 115 ft as deeper, on artificial and natural reef.",
    "regions": [
-    "AL",
-    "PAN"
+    "AL"
    ],
    "months": null,
    "src": [
@@ -2337,8 +2386,7 @@
    "part": "look",
    "text": "On artificial reefs, try the low ones. In 2017 cameras from the Alabama line to Cape San Blas counted about 4 times more lionfish on low reefs than on tall ones.",
    "regions": [
-    "AL",
-    "PAN"
+    "AL"
    ],
    "months": null,
    "src": [
@@ -3893,7 +3941,7 @@
     10
    ],
    "src": [
-    "hightower_thesis"
+    "hightower_sedar49rd02"
    ],
    "read": "part",
    "quote": "significantly lower CPUE occurring in the summer (June-September) and the highest CPUE in January, March, April, and October",
@@ -3913,7 +3961,7 @@
    ],
    "months": null,
    "src": [
-    "hightower_thesis"
+    "hightower_sedar49rd02"
    ],
    "read": "part",
    "quote": "The use of live Atlantic Croaker as bait for targeted sets almost doubled Red Drum CPUE. ... significantly higher CPUE for Red Drum caught using live versus dead bait (t=4.530, d.f.=12, p<0.05)",
@@ -3941,7 +3989,7 @@
     11
    ],
    "src": [
-    "hightower_thesis"
+    "hightower_sedar49rd02"
    ],
    "read": "part",
    "quote": "87, 87, and 82 sets in 2010, 2011, and 2012, respectively and caught 50 Red Drum. An additional 37 targeted longline sets were conducted ... and captured 136 Red Drum. ... whole live Atlantic Croaker alternated on every other hook with Atlantic Mackerel",
@@ -3958,7 +4006,7 @@
    ],
    "months": null,
    "src": [
-    "hightower_thesis"
+    "hightower_sedar49rd02"
    ],
    "read": "part",
    "quote": "ages were 18 years in state and 13 years federal waters. Average length was 929 mm within state waters and 866 mm in federal waters",
@@ -5431,7 +5479,7 @@
     6
    ],
    "src": [
-    "drymon_powers2012"
+    "drymon2012"
    ],
    "read": "yes",
    "quote": "Peak abundance for blacktip sharks was seen in June.",
@@ -5452,7 +5500,7 @@
     2
    ],
    "src": [
-    "drymon_powers2012"
+    "drymon2012"
    ],
    "read": "yes",
    "quote": "blacktip sharks move into deeper water during winter months. Offshore winter transect cruises ... have confirmed the occurrence of blacktip sharks at depths rangig from 50-100 meters, where water temperature is ~18-20°C.",
@@ -5773,7 +5821,7 @@
     9
    ],
    "src": [
-    "sedar77_dw25"
+    "hoffmayer2021"
    ],
    "read": "yes",
    "quote": "Tables 3-4: Apr 1/126, May 13/138, Jun 12/171, Jul 21/213, Aug 20/227, Sep 16/190, Oct 2/110, Nov 0/26, Dec 0/2. May-Sep 82/939 = 8.7%; Apr+Oct 3/236 = 1.3%.",
@@ -8303,6 +8351,360 @@
    "quote": "parties by month 18,16,7,11,4,5,0,2,2,1,1,1; early months ranked later trips 0.78 (0.69-0.89); Venice captains say the same",
    "checker": "own count",
    "shared": false
+  },
+  {
+   "id": "r2-01-bluefin_tuna",
+   "fish": "bluefin_tuna",
+   "part": "year",
+   "text": "Tagged bluefin thought to be spawning here kept mainly over the continental slope of the northern Gulf.",
+   "regions": [
+    "LA",
+    "AL",
+    "TX"
+   ],
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "src": [
+    "teo2006"
+   ],
+   "read": "yes",
+   "quote": "The breeding phase locations were primarily on the continental slopes of the northern GOM",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-02-bluefin_tuna",
+   "fish": "bluefin_tuna",
+   "part": "when",
+   "text": "Tagged bluefin rode shallower at night: about 130 ft in May and 95 ft in June, against 200 to 250 ft by day (11 fish).",
+   "regions": [
+    "LA",
+    "AL",
+    "TX"
+   ],
+   "months": [
+    5,
+    6
+   ],
+   "src": [
+    "teo2006"
+   ],
+   "read": "yes",
+   "quote": "May: day 61 ± 27 m, night 40 ± 14 m; June: day 77 ± 25 m, night 29 ± 11 m",
+   "checker": "ok",
+   "shared": false
+  },
+  {
+   "id": "r2-03-sailfish",
+   "fish": "sailfish",
+   "part": "look",
+   "text": "Newly hatched sailfish (not grown fish) were thickest along current fronts and warm eddies on the west edge of the Loop Current.",
+   "regions": [
+    "LA",
+    "AL",
+    "TX"
+   ],
+   "months": null,
+   "src": [
+    "simms2010"
+   ],
+   "read": "yes",
+   "quote": "catches were higher within fronts and anticyclones associated with the western margin of the Loop Current",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-04-sailfish",
+   "fish": "sailfish",
+   "part": "year",
+   "text": "NOAA longline logs show boats caught sailfish in the Gulf at about twice the rate of the rest of the North Atlantic from May to September.",
+   "regions": [
+    "LA",
+    "AL",
+    "TX"
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "src": [
+    "simms2010"
+   ],
+   "read": "yes",
+   "quote": "catch rates for sailfish are twofold higher in the Gulf than in other areas of the North Atlantic",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-06-white_marlin",
+   "fish": "white_marlin",
+   "part": "year",
+   "text": "Newly hatched white marlin (not grown fish) were thickest in June near 88W, on the west edge of the Loop Current, in 82 to 86°F water.",
+   "regions": [
+    "AL",
+    "LA"
+   ],
+   "months": [
+    6
+   ],
+   "src": [
+    "rooker2012"
+   ],
+   "read": "yes",
+   "quote": "along the western margin of the Loop Current in slope waters located at approximately 88°W",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-07-rock_hind",
+   "fish": "rock_hind",
+   "part": "look",
+   "text": "On Sonnier Bank, divers counted fewer rock hind the deeper they went, between about 65 and 105 ft.",
+   "regions": [
+    "LA",
+    "TX"
+   ],
+   "months": null,
+   "src": [
+    "rooker2006banks"
+   ],
+   "read": "yes",
+   "quote": "Rock hind showed a significant decline in density with depth",
+   "checker": "ok",
+   "shared": false
+  },
+  {
+   "id": "r2-08-scamp",
+   "fish": "scamp",
+   "part": "look",
+   "text": "A camera saw the most scamp and yellowmouth grouper at 157 to 167 ft on Sonnier Bank and 220 to 262 ft on McGrail Bank.",
+   "regions": [
+    "LA",
+    "TX"
+   ],
+   "months": null,
+   "src": [
+    "rooker2006banks"
+   ],
+   "read": "yes",
+   "quote": "Yellowmouth & Scamp: site F 20 (48-51 m, 18 min), site G 30 (67-80 m, 26 min)",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-11-gulf_kingfish",
+   "fish": "gulf_kingfish",
+   "part": "wants",
+   "text": "In the Horn Island surf, gulf kingfish over about 3 inches ate mostly mole crabs, worms, small crabs and whole coquina clams.",
+   "regions": [
+    "MS"
+   ],
+   "months": null,
+   "src": [
+    "mcmichael1987"
+   ],
+   "read": "yes",
+   "quote": "larger fish obtaining most of their prey volume from Emerita talpoida, polychaetes, brachyurans and whole pelecypods (Donax spp.)",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-14-spotted_seatrout",
+   "fish": "spotted_seatrout",
+   "part": "look",
+   "text": "Around Louisiana rigs, anglers' logs showed the most speckled trout at small, unmanned rigs in shallow water.",
+   "regions": [
+    "LA"
+   ],
+   "months": null,
+   "src": [
+    "stanley1991"
+   ],
+   "read": "yes",
+   "quote": "High spotted seatrout abundances were correlated with small, unmanned oil and gas platforms in shallow water",
+   "checker": "ok",
+   "shared": false
+  },
+  {
+   "id": "r2-15-atlantic_croaker",
+   "fish": "atlantic_croaker",
+   "part": "look",
+   "text": "Around Louisiana rigs, anglers' logs showed the most croaker and sand or silver trout at big, complex rigs in deeper water.",
+   "regions": [
+    "LA"
+   ],
+   "months": null,
+   "src": [
+    "stanley1991"
+   ],
+   "read": "yes",
+   "quote": "Reef fish, Atlantic croaker, and silver/sand seatrout abundances were highest near large, structurally complex platforms",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-15-sand_seatrout",
+   "fish": "sand_seatrout",
+   "part": "look",
+   "text": "Around Louisiana rigs, anglers' logs showed the most croaker and sand or silver trout at big, complex rigs in deeper water.",
+   "regions": [
+    "LA"
+   ],
+   "months": null,
+   "src": [
+    "stanley1991"
+   ],
+   "read": "yes",
+   "quote": "Reef fish, Atlantic croaker, and silver/sand seatrout abundances were highest near large, structurally complex platforms",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-16-shortfin_mako",
+   "fish": "shortfin_mako",
+   "part": "year",
+   "text": "Nine makos were tagged off Texas from late February to early April, most by boats 40 or more nautical miles out of Port Aransas.",
+   "regions": [
+    "TX"
+   ],
+   "months": [
+    2,
+    3,
+    4
+   ],
+   "src": [
+    "gibson2021"
+   ],
+   "read": "yes",
+   "quote": "captured via hook and line ≥40 nautical miles out of Port Aransas, Texas",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-17-tiger_shark",
+   "fish": "tiger_shark",
+   "part": "year",
+   "text": "Tagged big tiger sharks, over about 8 ft to the fork, used the shelf mostly May to September. Only 5 or 6 were that big. Smaller ones were on it all year.",
+   "regions": [
+    "AL",
+    "MS",
+    "LA",
+    "TX"
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "src": [
+    "ajemian2020"
+   ],
+   "read": "yes",
+   "quote": "Shelf habitats were primarily used by large sharks between May and September",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-18-gray_snapper",
+   "fish": "gray_snapper",
+   "part": "why",
+   "text": "At one Louisiana rig in 72 ft, mangrove snapper went from about 80 around Aug 1 to 4,000 in late October, 90 in winter and 2,900 in early June.",
+   "regions": [
+    "LA"
+   ],
+   "months": null,
+   "src": [
+    "stanley2000"
+   ],
+   "read": "yes",
+   "quote": "approximately 80 individuals in the summer of 1995 ... approximately 4000 in the fall, then dropping to an estimated 90 fish in the Winter of 1996",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-19-florida_pompano",
+   "fish": "florida_pompano",
+   "part": "year",
+   "text": "Divers saw Florida pompano show up in winter at one Louisiana rig in 72 ft, mostly near the bottom.",
+   "regions": [
+    "LA"
+   ],
+   "months": [
+    1,
+    2
+   ],
+   "src": [
+    "stanley2000"
+   ],
+   "read": "yes",
+   "quote": "the appearance of significant numbers of Florida pompano and bluefish at ST54",
+   "checker": "fix",
+   "shared": false
+  },
+  {
+   "id": "r2-20-tarpon",
+   "fish": "tarpon",
+   "part": "year",
+   "text": "Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft.",
+   "regions": [
+    "LA"
+   ],
+   "months": [
+    7,
+    8
+   ],
+   "src": [
+    "stanley2000"
+   ],
+   "read": "yes",
+   "quote": "Summer seasonal observations included the appearance of tarpon and cobia at ST54",
+   "checker": "ok",
+   "shared": false
+  },
+  {
+   "id": "r2-20-cobia",
+   "fish": "cobia",
+   "part": "year",
+   "text": "Divers saw tarpon and cobia show up in summer at one Louisiana rig in 72 ft.",
+   "regions": [
+    "LA"
+   ],
+   "months": [
+    7,
+    8
+   ],
+   "src": [
+    "stanley2000"
+   ],
+   "read": "yes",
+   "quote": "Summer seasonal observations included the appearance of tarpon and cobia at ST54",
+   "checker": "ok",
+   "shared": false
+  },
+  {
+   "id": "r2-21-horse_eye_jack",
+   "fish": "horse_eye_jack",
+   "part": "look",
+   "text": "Horse-eye jack were among the most common fish at one Louisiana rig in about 200 ft, with the most in fall and winter.",
+   "regions": [
+    "LA"
+   ],
+   "months": null,
+   "src": [
+    "stanley2000"
+   ],
+   "read": "yes",
+   "quote": "The seven most abundant species (highest to lowest) were blue runner, red snapper, horseeye jack, mangrove snapper",
+   "checker": "ok",
+   "shared": false
   }
  ],
  "left_out": [
@@ -8921,6 +9323,41 @@
    "text": "A storm or front mixes oxygen back down to the bottom, but the dead zone builds again afterwards.",
    "why": "too many red snapper lines on one card",
    "dropped_by": "left out"
+  },
+  {
+   "id": "r2-05",
+   "fish": "sailfish",
+   "text": "Place is real but the text names no month and no count of fish for this shelf. It only says shelf use was 'highest three to four months after peak primary production in the spring'. Months may be readable from the Fig. 3c graph, which I could not see. Named seasons are for other places (NW Florida, Apr-Jun).",
+   "why": "young fish only, or no month in the source",
+   "dropped_by": "second reader"
+  },
+  {
+   "id": "r2-09",
+   "fish": "southern_kingfish",
+   "text": "Juvenile fish only: small seine, monthly mean sizes about 19 to 58 mm (about 1 to 2 in). Does not show where catchable fish are.",
+   "why": "young fish only, or no month in the source",
+   "dropped_by": "second reader"
+  },
+  {
+   "id": "r2-10",
+   "fish": "gulf_kingfish",
+   "text": "Juvenile fish only (about 0.4 to 2.5 in). Intro says 'juvenile M. littoralis occur primarily in surf zones'. True for grown fish by general knowledge, but needs another source.",
+   "why": "young fish only, or no month in the source",
+   "dropped_by": "second reader"
+  },
+  {
+   "id": "r2-12",
+   "fish": "gulf_kingfish",
+   "text": "Real (within 1 hour; Jul and Oct 1978, Jun 1979) but the count is of all sizes and most were tiny: 21 to 30 mm fish were 60 to 84% in May to July 1979. Fish sizes in this test are not given. Not evidence of a dawn and dusk bite for grown fish.",
+   "why": "young fish only, or no month in the source",
+   "dropped_by": "second reader"
+  },
+  {
+   "id": "r2-13",
+   "fish": "gulf_kingfish",
+   "text": "The summer peak is driven by newly arrived young fish (mostly under 50 mm). Table 5 also mixes in other authors' surveys from other places. Would mislead about grown fish.",
+   "why": "young fish only, or no month in the source",
+   "dropped_by": "second reader"
   }
  ]
 }

@@ -31,7 +31,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Nov. SE: Survey divers saw them most at 40-60 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Apr-Aug. PAN: Best now: anglers near the beach got them on 2% of trips, against 0.7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Mar-May. AL: On Alabama's artificial reefs divers counted more spadefish in spring, and more in 85-110 ft than closer in or farther out. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico) A)
+- Mar-May. AL: On Alabama's artificial reefs divers counted more spadefish in spring, and more in 85-110 ft than closer in or farther out. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
 - Apr-Jul. AL: Alabama anglers have caught them best from April to July (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Jul-Apr; ECF Oct-Jun; SE Dec-Jun; KEYS all year; SW all year; BIGBEND all year; PAN Sep-Mar.
 
@@ -56,6 +56,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Schools around wrecks, artificial reefs and piers. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- PAN: Robot cameras off northwest Florida saw spadefish only on artificial reefs, and lots of them. They saw none on natural bottom. ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report) A)
 - LA: Almost every small rig has them: cameras saw spadefish at 149 of 150 Louisiana platforms in under 60 ft. ([Munnelly 2020](https://sedarweb.org/documents/sedar-74-rd91-spatial-and-temporal-influences-of-nearshore-hydrography-on-fish-assemblages-associated-with-energy-platforms-in-the-northern-gulf-of-mexico) A)
 - LA: At one Louisiana rig in 72 ft, spadefish were in the upper water, above the red snapper. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
@@ -80,7 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- AL: The biggest off Alabama averaged about 12 in, on ships and tanks in 85-110 ft. On small reefs in the same depth they averaged 5 in. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico) A)
+- AL: The biggest off Alabama averaged about 12 in, on ships and tanks in 85-110 ft. On small reefs in the same depth they averaged 5 in. ([Jaxion-Harm 2018](https://sedarweb.org/documents/sedar-74-rd09-a-comparison-of-fish-assemblages-according-to-artificial-reef-attributes-and-seasons-in-the-northern-gulf-of-mexico/) A)
 
 ### Letting it go
 

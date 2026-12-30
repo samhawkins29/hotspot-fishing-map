@@ -180,6 +180,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `data/inshore-rules.json`: inshore scoring, 16 fish
 - `data/inshore-survey.json`: built, where FWC survey nets caught ten inshore fish
 - `data/fish-guide.json`: the lines on the fish cards, every one sourced
+- `data/shared-howto.json`: built, how-to lines and captain tips that also hold in another area
 - `data/food-web.json`: who eats what, where and when
 - `data/slow-bite.json`: when to move and best hours, every line sourced
 - `data/closed-areas.json`: where fishing is closed
@@ -288,6 +289,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/grade_long_trip.py`: grades on the long trip page
 - `tools/grade_tips.py`: tip grades
 - `tools/build_fish_guide.py`: source names and grades in the fish guide
+- `tools/share_howto/`: which how-to lines and tips other areas may show ([SHARED-HOWTO](SHARED-HOWTO.md))
 - `tools/build_slow_bite.py`: the same for the slow-bite lines
 - `tools/build_two_fish.py`: the same for the two-fish lines
 - `tools/check_expert_tips.py`: checks captain tips
@@ -348,6 +350,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/trap_sizes_2026_12/`: fish size by depth
 - `tools/university_2026_12/`: changes from university studies
 - `tools/panhandle_2026_12/`: Panhandle fish: months, yellowfin settings, deep rigs, captain tips, with the evidence and tests
+- `tools/destin_science_2026_12/`: Destin fish science: facts from papers and surveys with their quotes, Panhandle months and depths, what was tested
 - `tools/panhandle_gaps_2026_12/`: what the Panhandle still lacked: pigfish, lane snapper and blue runner months with the test, white trout, lionfish and mullet advice
 - `tools/destin_offshore_2026_12/`: writes the Destin offshore guide (wahoo, tuna, oil rigs), with how it was checked
 - `tools/destin_live_bait_2026_12/`: writes the Destin section of the live bait guide, with how it was checked
@@ -375,6 +378,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/rig_art_2026_12/`: rig drawings
 - `tools/rig_sets_2026_12/`: the Dec 23 rigs
 - `tools/science_2026_12/`: the Dec 18 science round
+- `tools/area_match_2026_12/`: every area next to Jacksonville: gaps, hidden months
 - `tools/sw_bigbend_2026_12/`: Southwest and Big Bend: hidden months, the deep Gulf area, local captains' tips and card lines
 - `tools/tackle_2026_12/`: the first tackle file
 

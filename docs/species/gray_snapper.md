@@ -12,6 +12,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Grown fish live by structure: reefs, mangroves and seagrass. They spawn from June to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 - NE, ECF: Grown fish offshore are mostly on tall hard bottom south of St. Augustine, in warm water under about 165 ft. ([Bacheler 2020](https://consensus.app/papers/details/w:adb85add-fd58-4259-b448-891b5a09799c/) A)
 - TX: Every one of 15 Texas rigs and reefs checked by camera, in 110-275 ft, held mangrove (gray) snapper. ([Ajemian 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4425496/) A)
+- LA: At one Louisiana rig in 72 ft, mangrove snapper went from about 80 around Aug 1 to 4,000 in late October, 90 in winter and 2,900 in early June. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 - Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
@@ -28,6 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - They stop growing below about 63°F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
+- PAN: At the Destin and Panama City jetties they were common only once the water passed about 68 to 77°F. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
 - The app: surface water best at 62.6-86 °F, found at 57.2-91.4 °F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
 
 ### Breaks, color and drop-offs
@@ -47,6 +49,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Oct. NE: Best in Jul-Oct: anglers caught them on 13% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul-Sep. SW: Best in Jul-Sep: anglers caught them on 26% of trips in bays and rivers, against 15% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Nov. PAN: East Pass jetties at Destin: most numerous from about August to November, on the deeper parts of the rocks. Mostly small fish of 7 to 11 in. (dive study, 1968-1971). ([Hastings 1979](https://flmnhbulletin.com/index.php/flmnh/article/view/flmnh-vol24-no1) A)
+- May-Jul. PAN: Destin charters: 18% of ocean trips caught mangrove snapper from May to July, best in June, against 7% in the other months. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. AL, MS: Off Alabama and Mississippi most spawning is in July and August. The season runs from about May to August or September. ([Kim 2022](https://sedarweb.org/documents/sedar-75-rd01-characterizing-gray-snapper-lutjanus-griseus-life-history-in-the-northcentral-gulf-of-mexico-age-and-growth-mortality-and-reproduction) B)
 - Jul-Oct. MS: Mississippi anglers have caught them best from July to October (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Sep. LA: Louisiana anglers have caught them best from June to September (NOAA dock interviews, 2000-2013). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -55,11 +59,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 - Tip, Nov-Dec. PAN: Destin jetties: fiddler crabs or shrimp for black drum and mangroves. ([Capt. Adam Schroeder](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
-- **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Nov-May.
+- **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Dec-Apr.
 
 ### Spawning
 
-- The app: Jun-Aug. Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September. ([Wechsler 2024](https://consensus.app/papers/details/w:a498feef-366b-4de1-a6aa-1f644093b28a/) A)
+- The app: Jun-Aug. Offshore reefs. Off west Florida from late May to early September, with few fish spawning in May or September. Gulf side of Florida: May to September, most in July. ([Wechsler 2024](https://consensus.app/papers/details/w:a498feef-366b-4de1-a6aa-1f644093b28a/) A; [Fitzhugh 2017](https://sedarweb.org/documents/sedar-51-dw-06-reproductive-parameters-for-the-gulf-of-mexico-gray-snapper-lutjanus-griseus-1991-2015/) B)
 
 ## What it's looking for
 
@@ -81,7 +85,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - KEYS: Patch reefs with sharp ledges in 32-38 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) B)
 - Sep-Nov. PAN: The Destin and Mid-Bay bridges, the jetties and the deeper docks. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-october-23-29-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Mar. PAN: Bigger wrecks in 65-90 ft off Pensacola. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-march-13-19-2026/) C)
-- PAN, AL, MS, LA, TX: Pick artificial reef, and stay inside 115 ft. From the Alabama line to Cape San Blas cameras counted 7 times more on artificial reef and 4 times more inside 115 ft. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico) A)
+- PAN: Off Panama City, stay inside about 115 ft. Survey cameras saw gray snapper on about half the reef sites from 55 to 115 ft, and only about 1 in 5 from 115 to 150 ft. ([NMFS 2005](https://sedarweb.org/documents/sedar-51-dw-05-gray-snapper-lutjanus-griseus-findings-from-the-nmfs-panama-city-laboratory-camera-fishery-independent-survey-2005-2015/) A)
+- PAN: Old tanks and concrete modules. State cameras off the Panhandle counted about 7 per drop on tanks and 3 on modules, against about one every 3 drops on natural rock. Only 4 tank drops. ([Keenan 2018](https://sedarweb.org/documents/sedar-74-rd30-comparison-of-reef-fish-assemblages-between-artificial-and-geologic-habitats-in-the-northeastern-gulf-of-mexico-implications-for-fishery-independent-surveys/) A)
+- AL, MS, LA, TX: Pick artificial reef, and stay inside 115 ft. From the Alabama line to Cape San Blas cameras counted 7 times more on artificial reef and 4 times more inside 115 ft. ([Garner 2019](https://sedarweb.org/documents/sedar-74-rd47-effect-of-reef-morphology-and-depth-on-fish-community-and-trophic-structure-in-the-northcentral-gulf-of-mexico/) A)
 - Jun-Aug. AL, MS, LA, TX: In summer, water near the bottom can run out of oxygen. Then fish higher: at one 72 ft Louisiana rig there were no fish at all below 50 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it

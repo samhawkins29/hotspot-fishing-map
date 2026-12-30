@@ -36,6 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - Nov-Feb. PAN: Offshore to spawn. A captain checks the sand beside wrecks 1-3 miles out. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
 - Oct-Nov. SW, BIGBEND: The run out to the Gulf, mostly mid-October to mid-November and often after cold fronts. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+- Nov-Dec. PAN: Off Alabama, flounder start moving offshore with the first cold front and are out there in November and December, an Alabama scientist says. ([Rainer 2025](https://outdooralabama.com/articles/research-inshore-species-yields-interesting-revelations) B)
 - Nov-Jan. MS: In the north-central Gulf, southern flounder spawn from November to January. ([Corey 2017](https://consensus.app/papers/details/w:251f4b99-3558-4280-b644-24f847c8b6ad/) A)
 - Nov-Dec. TX: Tagged Galveston Bay flounder went out the pass in November and December, most in mid to late December. (2016-18, small sample). ([Steffen 2023](https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf) A)
 - Oct-Dec. TX: The Texas flounder run has moved later in the year as fall bay water has warmed since 1980. ([Anderson 2023](https://consensus.app/papers/details/w:9c51d5fd-3fa1-4187-96ef-98adcf08e11a/) A)
@@ -48,7 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Oct-Jan. Offshore Gulf and Atlantic at 15 to >70 m; mass migration out of the bays mid-Oct to mid-Nov, often after cold fronts. South Atlantic tags (2020-22): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), no long southward run. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+- The app: Oct-Jan. Offshore Gulf and Atlantic at 15 to >70 m; mass migration out of the bays mid-Oct to mid-Nov, often after cold fronts. South Atlantic tags (2020-22): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), no long southward run. North-central Gulf: November to January. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A; [Corey 2017](https://consensus.app/papers/details/w:251f4b99-3558-4280-b644-24f847c8b6ad/) A)
 
 ## What it's looking for
 
@@ -69,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sand, mud and silt, in salt, brackish and even river water. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
 - A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Dec-Feb. PAN: Public reefs 1 to 1.5 miles off the beach, 60-70 ft. A kayak guide does best from late December through January. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-20-26-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-november-27-december-3-2026/) C)
+- PAN: For southern flounder go to muddy, river-fed water such as Apalachicola Bay, where survey nets had them 432 times. In the bays from Pensacola to Panama City it was 4. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - AL, MS, LA, TX: Southern flounder like mud or silt. Gulf flounder are more on firm or sandy bottom, maybe because that is where the water is saltier. ([Gulf](https://www.gsmfc.org/publications/GSMFC%20Number%20083.pdf) A)
 - Oct-Nov. AL, MS, LA, TX: In fall offshore they are spread out: trawls found them about equally from close in to past 240 ft. Mississippi and Alabama had 21% of tows with one, Texas 7%. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 
@@ -225,9 +227,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.5 |
 | BIGBEND | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 | 0.6 |
-| PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 0.6 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.7 | 0.7 | 0.5 |
 
-NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Oct, Nov; shown 12/12 months; BIGBEND: peak Oct, Nov; shown 12/12 months; PAN: peak Oct, Nov; shown 12/12 months.
+NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Oct, Nov; shown 12/12 months; BIGBEND: peak Oct, Nov; shown 12/12 months; PAN: peak none; shown 11/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.85, front 0.7, chlorophyll 0, slope 0.
 
@@ -278,6 +280,7 @@ NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 mont
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: SW 1 of 12,206 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
 - 2026-12-28 [#179](https://github.com/samhawkins29/hotspot-fishing-map/pull/179): Inside bays, where FWC survey nets caught it in 1996-2023 now counts up to half of the habitat share. On later nets the map had not seen, rank match 0.54 to 0.64 (0.5 = coin flip); the best-scored fifth of a bay caught 1.9 times the usual (was 1.3).
 - 2026-12-28 [#181](https://github.com/samhawkins29/hotspot-fishing-map/pull/181): What it eats: new food web entry from stomach studies, checked by a second reader. Bait was tested on held-back catches and moves no score. Why and sources: tools/bait_2026_12/README.md.
+- 2026-12-29 [#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190) **(PR open, not live yet)**: Panhandle months changed. Southern flounder are the rare one in Destin's clear, salty bays: expect one now and then, best in October and November. Why: tools/destin_science_2026_12/README.md.
 
 ## Where the data lives
 

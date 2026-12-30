@@ -13,11 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ### Fish research for Alabama, Mississippi, Louisiana and Texas
 
-- **What:** 348 new fish card lines for 58 fish from universities, marine labs and surveys: how far down fish hang at the rigs, how close to them, which hook size gets bigger snapper, when tripletail and cobia are where, what the summer dead zone does, and the best months at each state's docks.
-- **On the boat:** out of Destin, seven fish get a new line now, from cameras and hooks on reefs from Alabama to Cape San Blas. The rest stays hidden until a later pull request turns on fish regions for those states. No score, month or depth changed.
+- **What:** 366 new fish card lines for 64 fish from universities, marine labs and surveys: how far down fish hang at the rigs, how close to them, which hook size gets bigger snapper, when tripletail and cobia are where, what the summer dead zone does, and the best months at each state's docks.
+- **On the boat:** nothing new shows yet. The lines stay hidden until a later pull request turns on fish regions for those states. Yellowfin tuna's card now says no water temperature was found for it, where it said nothing. No score, month or depth changed.
 - **Also:** food and temperature notes from those states no longer show on Florida's cards.
 - **Why:** Samuel (Dec 29, voice): "We need to get all the data from the schools in those [...] four states."
-- **Checked:** second readers went back to the source of every fact: 85 stood, 243 were corrected, 36 thrown out. Months and depths for each state are worked out and tested on later years, and wait for the step that turns scores on there ([method, results, limits](tools/gulf_universities_2026_12/README.md)).
+- **Checked:** second readers went back to the source of every fact: of 385 facts, 90 stood, 254 were corrected and 41 thrown out. Months and depths for each state are worked out and tested on later years, and wait for the step that turns scores on there ([method, results, limits](tools/gulf_universities_2026_12/README.md)).
 - **Not tested:** any spot on the water. NOAA has no Texas interviews, so Texas has no months for offshore fish.
 
 ### Grouper guide, and rules for six groupers the app left out
@@ -43,6 +43,23 @@ Move each one into its date below, with the merge time, when it merges.
 - **Not tested:** on a real tablet at sea; the changed job on GitHub; Louisiana's numbers by a second reader.
 
 ## 2026-12-29
+
+### 7:04 PM — How-to tips shared between ports ([#200](https://github.com/samhawkins29/hotspot-fishing-map/pull/200))
+
+- **What:** when nobody in your area has said how to catch a fish this month, its card now shows how a captain does it in another area: "How they do it in Big Bend: ...". The captain and home port are under **See more**. Plan my trip fills its captain tips the same way, after the local ones.
+  166 card lines for 31 fish and 150 captain tips can now travel. No score, season, rule or spot changes.
+- **When it shows:** only where the fish is caught at the docks that month in both areas, and the depth, the bait and, for a tip tied to certain months, the water temperature match on file. If we can't show the match, the tip stays home. Tips about one place, a local hazard or a hook rule never travel.
+- **Why:** Samuel (Dec 29, voice): "if the environments or the conditions are the same and the bait fish and whatever is the same, then we should be able to share that information on how to catch those fish". Alabama to Texas can use it once their data is in.
+- **Tested:** `dev/shared-howto-check.mjs` (every fish, area and month), every card line read by hand, phone, tablet and large text. Not tested: whether a tip from one coast catches as well on the other, or a real tablet. [SHARED-HOWTO](docs/SHARED-HOWTO.md)
+
+### 6:54 PM — Destin fish: 178 facts from papers and surveys, and better Panhandle months ([#190](https://github.com/samhawkins29/hotspot-fishing-map/pull/190))
+
+- **What, fish cards:** 178 new lines for 71 fish about the water Destin boats fish: which reefs, how deep, which months, how to catch them, where they go. Six come from what Destin's own docks caught, 2005-2025. 75 new sources.
+- **What, months (Panhandle only):** sailfish best July to October, not spring. Jacks best September and October. Gulf flounder is now the main flounder and southern the rare one. Pompano peak in April. Spanish mackerel dip in midsummer. Seatrout a little slower January to April. Sheepshead best February and March. White grunt is "Uncommon here".
+- **What, depth (Panhandle only):** yellowedge grouper best from 400 ft, lane snapper best from 40 ft.
+- **Why:** Samuel (Dec 29, voice): "We need to look through scholarly articles and all of the important things."
+- **Checked:** every fact was read again at its source by someone who had not found it: 60 of 270 were thrown out and most of the rest corrected. Months tested on 2015-2025 interviews, or two separate sources agree. No score moves outside the Panhandle.
+  [What was found, tested and left out](tools/destin_science_2026_12/README.md). Not tested: a real phone or tablet, or a day on the water.
 
 ### 6:38 PM — Simpler Plan my trip, Fish to target now, Guides and Tools ([#203](https://github.com/samhawkins29/hotspot-fishing-map/pull/203))
 

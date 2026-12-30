@@ -19,6 +19,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- PAN: Fewer in cool water. In the bays from Panama City to Apalachicola, survey nets had sharpnose in 36% of sets under 72°F and nearly 60% once the water passed 77°F. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - The app: surface water best at 70-86 °F, found at 59-90 °F. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
 
 ### Breaks, color and drop-offs
@@ -29,8 +30,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun-Aug. NE, ECF: Tagged sharpnose spread out widely in winter and commonly came south into east Florida by summer. ([Ahr 2025](https://consensus.app/papers/details/w:ec87e91e-78c1-47d2-95ac-93b2f32bf3e2/) A)
 - Jun-Aug. NE: In summer they are one of the three most common sharks inside northeast Florida's bays and rivers, with blacktips and bonnetheads. ([McCallister 2013](https://consensus.app/papers/details/w:4e07b020-85e0-402c-9b8f-8c444de395d6/) A)
+- May-Oct. PAN: In bays from Panama City to Apalachicola, survey nets had sharpnose in 42% of sets in April, then in 52 to 69% from May to October. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Apr-Jun. MS: Mississippi anglers have caught them best from April to June (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Sep-May; ECF Sep-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- **Still missing:** NE Sep-May; ECF Sep-May; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN Nov-Apr.
 
 ### Spawning
 
@@ -45,13 +47,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- **Gap:** no source graded C or better yet.
+- PAN: Most tagged sharpnose were caught again in the same bay. One from Crooked Island Sound, near Panama City, was back there more than three and a half years later. ([Bethea 2013](https://sedarweb.org/documents/s34wp04-tag-and-recapture-data-for-atlantic-sharpnose-rhizoprionodon-terraenovae-and-bonnethead-shark-sphyrna-tiburo-in-the-gulf-of-mexico-1999-2011) A)
 
 ## What to look for
 
 ### Signs to look for
 
 - Northern Gulf surveys caught more in 33-98 ft than past 98 ft. Inside 33 ft males led 2 to 1. Past 98 ft it was nearly 3 females to each male. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- Aug-Sep. PAN: Off the Panhandle in late summer, NOAA survey longlines had them most at 160-240 ft: over half of sets, against 13% at 60-100 ft and none past 400 ft. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0147683) A)
 - Jul-Sep. AL, MS, LA, TX: Late summer: 100-180 ft was best. Survey longlines had sharpnose on 76% of sets there, about 13 fish a set, against 5 a set inside 60 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 - Jul-Sep. AL, MS, LA, TX: Low oxygen on the bottom hardly put them off: sharpnose were on 63% of longline sets in dead zone water and 68% in good water, inside 100 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 

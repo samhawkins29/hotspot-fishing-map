@@ -31,6 +31,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Jul, Oct-Nov. NE: Best in Jul and Oct-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Sep. PAN: For live croaker over 6 in, August and September are the months along Choctawhatchee Bay's shores: 56% of survey hauls, against 9% in the other months. None in November or December. ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Oct-Nov. TX: Grown croaker left Texas bays for the Gulf in October and November in both years studied (2002 and 2003). ([Anderson 2018](https://consensus.app/papers/details/w:026c3c2b-780e-48d6-bd36-93abd40ea527/) A)
 - Sep. TX: September is the top month in Texas bays: in 65% of nets, against 20% in April and 23% in November. Sabine Lake had the most. ([Texas Parks and Wildlife](https://obis-open-data.s3.amazonaws.com/occurrence/0fe15290-30c3-4caa-a8e9-0c194ff6b84f.parquet) A)
 - Nov-Feb. AL, MS, LA, TX: As bays cool in late fall and winter, croaker move out. The most are then in about 65-200 ft. ([NOAA](https://www.ncei.noaa.gov/waf/data-atlas-waf/products/html/lmrPlates/AtlanticCroakerLayerGuidance.htm) B)
@@ -60,8 +61,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Bays and estuaries from spring to fall, mostly north of Tampa Bay and north of Cape Canaveral. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/) A)
+- PAN: Small, bait-size croaker are thickest in the fresher east end of Choctawhatchee Bay near the river: 68% of survey trawls, against 18% in the west end (mostly 1996-1997). ([FWC](https://gis.myfwc.com/hosting/rest/services/Open_Data/Inshore_Saltwater_FIM_Stratified_Random_Sampling/MapServer/1) A)
 - Oct-Nov. AL, MS, LA, TX: In fall they are thickest in 60-120 ft offshore, in over 90% of trawls out to 180 ft. Most are small, about a tenth of a pound. ([SEAMAP 1987](https://www.ncei.noaa.gov/data/oceans/archive/arc0090/0150631/1.1/data/0-data/) A)
 - Jun-Aug. LA, TX: Fish the edge of the dead zone. Fish and shrimp pushed out of it bunch up on both the beach side and the deep side, often within about a mile. ([Northern 2012](https://www.ngi.msstate.edu/gulf-hypoxia/workshops/2012/products/HypoxiaWorkshopReassessmentofAction5.pdf) B)
+- LA: Around Louisiana rigs, anglers' logs showed the most croaker and sand or silver trout at big, complex rigs in deeper water. ([Stanley 1991](https://platformresearch.msi.ucsb.edu/node/365) A)
 
 ## How to catch it
 

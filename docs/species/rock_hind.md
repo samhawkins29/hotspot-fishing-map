@@ -49,7 +49,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- LA, TX: On Sonnier Bank, divers counted fewer rock hind the deeper they went, between about 65 and 105 ft. ([Rooker 2006](https://repository.library.noaa.gov/view/noaa/561/noaa_561_DS1.pdf) A)
 
 ## How to catch it
 

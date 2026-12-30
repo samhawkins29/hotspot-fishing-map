@@ -59,6 +59,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Reefs, seagrass and mangroves near shore, and near the surface in open water. At times as deep as 325 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+- PAN: Artificial reefs. Robot cameras off the Panhandle saw barracuda only there, never on natural bottom, in about 60 to 235 ft. (2009-2010). ([Patterson 2010](https://sedarweb.org/documents/s31rd27-examination-of-red-snapper-fisheries-ecology-on-the-northwest-florida-shelf-fwc-08304-final-report/) A)
 - AL, MS, LA, TX: At one Louisiana rig in 720 ft, barracuda stayed mostly in the top 130 ft. ([Stanley 2000](https://espis.boem.gov/final%20reports/3156.pdf) B)
 
 ## How to catch it

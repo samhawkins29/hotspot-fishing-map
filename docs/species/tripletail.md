@@ -64,8 +64,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Stays put or follows
 
-- AL, MS: Most tripletail caught again had not gone far: 62% within 10 miles and 88% within 50, mostly fish tagged in Florida and Alabama. A buoy line that held them is worth another look. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/) B)
-- Jun-Aug. MS, LA: One tagged at a Biloxi channel marker in June was in Lake Borgne, Louisiana, by August 1, about 55 miles in all. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/) B)
+- PAN: They tend to stay put. Of tagged tripletail caught again in the Gulf and Florida, 62% were within 10 miles, so check the same buoys on your next trip. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- AL, MS: Most tripletail caught again had not gone far: 62% within 10 miles and 88% within 50, mostly fish tagged in Florida and Alabama. A buoy line that held them is worth another look. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- Jun-Aug. MS, LA: One tagged at a Biloxi channel marker in June was in Lake Borgne, Louisiana, by August 1, about 55 miles in all. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
 
 ## What to look for
 
@@ -77,8 +78,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Oct. PAN: Around Apalachicola Bay: buoys, bridge pilings and crab trap floats. Come in quietly from upwind. ([Sport Fishing](https://www.sportfishingmag.com/travel/fishing-floridas-forgotten-coast/) C)
 - Jul, Oct. AL: Tide lines with logs, sticks and grass, on calm water. Run with the sun behind you. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-july-3-9-2026/) C; [Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-october-23-29-2026/) C)
 - May-Oct. MS: Buoys, channel markers and floating debris. In hard current, behind the piling. ([Mississippi Sportsman](https://mississippisportsman.com/content/hot-saltwater-tips-for-summer-trips) C; [Salt Water Sportsman](https://www.saltwatersportsman.com/tripletail-fishing-guide-mississippi-gulf-coast/) C)
-- May-Aug. AL: All 23 tripletail tagged in and around Mobile Bay from May to August, 2007 to 2009, and caught again were still in the bay or nearby Mississippi Sound, up to about 10 weeks later. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/) B)
-- May-Aug. AL: Around Mobile Bay, tagged tripletail were let go or caught at the Dauphin Island bridge, ship channel and waterway markers, Bon Secour, Bayou La Batre channel and Portersville Bay. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico/) B)
+- May-Aug. AL: All 23 tripletail tagged in and around Mobile Bay from May to August, 2007 to 2009, and caught again were still in the bay or nearby Mississippi Sound, up to about 10 weeks later. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
+- May-Aug. AL: Around Mobile Bay, tagged tripletail were let go or caught at the Dauphin Island bridge, ship channel and waterway markers, Bon Secour, Bayou La Batre channel and Portersville Bay. ([Hendon 2010](https://sedarweb.org/documents/s28rd23-sport-fish-tag-and-release-in-mississippi-coastal-water-and-the-adjacent-gulf-of-mexico) A)
 - AL, MS, LA, TX: In Alabama: buoys and channel markers in the bays, and floating sargassum offshore. In the colder months they are out in the sargassum. ([Rainer 2026](https://outdooralabama.com/articles/powers-leads-study-cobia-and-tripletail-gulf) B)
 
 ## How to catch it

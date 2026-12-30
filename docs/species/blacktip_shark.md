@@ -35,15 +35,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
 - Dec-Feb. NE, ECF: In winter, tagged male blacktips ranged from South Carolina to southeast Florida. In summer they were off North Carolina to New Jersey. ([Bowers 2025](https://consensus.app/papers/details/w:f441a1b6-f2cb-4a98-9917-95b47c989abb/) A)
 - Jun-Oct. PAN: Beach anglers got them on 6 of 1,000 trips in these months, 1 the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Jul. PAN: In the bays from Panama City to Apalachicola, survey nets had blacktips in 34 to 41% of sets from May to July, 22% in April and 16% in October. Most were young. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
+- Dec-Feb. PAN: In winter they move deeper. Survey boats off Alabama found some in about 165-330 ft, where the water was 64-68°F. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
 - Jun. AL, MS: Off Alabama and Mississippi, survey longlines caught the most blacktips in June. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
 - Dec-Feb. AL: In winter blacktips move deeper off Alabama. Winter survey trips found some in about 165-330 ft, in 64-68°F water. ([Drymon 2012](https://sedarweb.org/documents/s29wp11-catch-rates-and-size-distribution-of-blacktip-shark-carcharhinus-limbatus-in-the-northern-gulf-of-mexico-2006-2010) A)
 - Jun-Sep. AL: Alabama anglers have caught them best from June to September (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug. MS: Mississippi anglers have caught them best from May to August (NOAA dock interviews, 2000-2025). ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Nov-May.
+- **Still missing:** NE Mar-Nov; ECF May-Nov; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN Mar-Apr, Nov.
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: Mar-May. Gulf: they mate from March to May and most pups are born in May. ([Baremore 2012](https://sedarweb.org/documents/s29wp09-reproduction-of-the-blacktip-shark-carcharhinus-limbatus-in-the-gulf-of-mexico) B)
 
 ## What it's looking for
 
@@ -64,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
 - KEYS: Flats 3-5 ft deep beside a deep channel, while the water moves. Chum with fresh barracuda or jack and wait until you see one to cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
+- PAN: East of Panama City, Indian Pass was best: 69% of survey net sets had blacktips, mostly young. Crooked Island Sound had 29%, St. Joseph Bay 17% and St. Andrew Bay 6%. ([NOAA](https://www.ncei.noaa.gov/archive/accession/0162100) A)
 - Jul-Sep. LA, TX: Late summer: survey longlines caught blacktips on over half the sets in about 30-60 ft, about 30% in 100-180 ft and almost none past 300 ft. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
 - TX: In Texas bays look near the passes to the Gulf, in half-salty water. Blacktips were most plentiful from south Galveston Bay to Corpus Christi. ([Dominguez 2026](https://www.tamug.edu/wellsfisherieslab/pdf/publications/dominguez-lein-roring-et-al-2026.pdf) A)
 - Jul-Sep. LA, TX: Late summer: skip dead zone water in 60-100 ft. Blacktips were on 23% of longline sets where bottom oxygen was low, against 46% where it was good. ([NOAA](https://www.ncei.noaa.gov/data/oceans/archive/arc0089/0147683/1.1/data/0-data/) A)
@@ -173,6 +176,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water temp °F (min / best / max) | 62.6 / 66.2-86.9 / 93.2; cold kill -; confidence medium |
 | Weights | sst 0.35, front 0.05, depth 0.2 |
 | Temperature breaks | weight 0.05, any side |
+| Spawning | Mar, Apr, May |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Shark cut-bait rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 

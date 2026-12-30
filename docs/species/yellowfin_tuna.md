@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - It stays mostly in the top 330 ft of open water and gathers under drifting things such as driftwood. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
-- PAN: Deep oil rigs hold them. Off the Mississippi delta tagged fish stayed longer at rigs in deeper water and hopped between rigs. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
+- PAN: Rigs are stopovers. Off the Mississippi delta half the tagged yellowfin moved between deep rigs, up to 53 nautical miles, and they stayed longer at rigs in deeper water. If one is dead, try the next. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
 - SW, BIGBEND, PAN: In the northwest Gulf, 6,000 longline sets showed no more yellowfin near surface temperature breaks than elsewhere. ([Power 1991](https://consensus.app/papers/details/w:bc5b9035-6a74-4c64-9534-c39b555b3f3e/) A)
 - NE: North of about Jacksonville, U.S. longline catches were highest in cool-core eddies, not warm ones. ([Hsu 2015](https://consensus.app/papers/details/w:940615d5-5e7e-462a-b4e4-7e672a3f3c59/) A)
 - Not a home-reef fish. Tagged Gulf fish gathered at deepwater oil platforms and moved between them. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
@@ -43,7 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- **Gap:** no source graded C or better yet.
+- The app: May-Aug. Gulf of Mexico: May to August. ([NOAA](https://www.fisheries.noaa.gov/species/atlantic-yellowfin-tuna) B)
 
 ## What it's looking for
 
@@ -58,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Travels between rigs and other stopping points, and eats whatever is common that season. Whether bait alone moves it has not been tested. ([Lovell 2024](https://consensus.app/papers/details/w:a59a9467-6f81-4dd5-91f5-c93bcee66483/) A)
 - SW, BIGBEND, PAN: Many stay in one part of the Gulf for weeks: most tagged fish moved under about 60 miles, though three went about 255 to 700. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
+- PAN: Some stick with the deep rigs for more than a year. Of 12 yellowfin tagged by rigs off the Mississippi delta in 2006, 5 were picked up around the rigs in 2007. ([Price 2022](https://consensus.app/papers/details/w:c7b6eef3-cb16-4443-9151-12e7561e01a3/) A)
 - LA: They come back: 5 of 12 yellowfin tagged by deep rigs off the Mississippi River in 2006 were picked up there again in 2007. ([Price 2022](https://pubs.usgs.gov/publication/70234139) A)
 - LA: Slow at one deep rig? Try the next one. Of 90 tagged yellowfin picked up off the Mississippi River, 46 moved between rigs, most often between rigs close together. ([Price 2022](https://pubs.usgs.gov/publication/70234139) A)
 
@@ -74,6 +75,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - LA: Up-current of a floating rig, from 100 yards to a mile off. ([Salt Water Sportsman](https://www.saltwatersportsman.com/?p=54521) C)
 - Dec. AL: The 80-100 lb fish were 250-300 ft down under smaller ones, over 1,200-1,300 ft of water. ([Great Days Outdoors](https://greatdaysoutdoors.com/alabama-saltwater-fishing-report-for-december-11-17-2026/) C)
 - Oct. MS: Behind shrimp boats in 200-400 ft. Bonito come up first, then blackfin, then yellowfin. ([Mississippi Sportsman](https://mississippisportsman.com/fishing/pompano-cobia-tuna-show-up/) C)
+- PAN: Go deep. Of about 110 yellowfin tagged off the Panhandle with a good position, only 5 were inside 1,000 ft. Half were past 3,600 ft. ([ICCAT manual](https://www.iccat.int/en/accesingdb.html) A)
+- PAN: Look for warm eddies past about 3,300 ft. That is where Mexican longline boats in the Gulf caught most yellowfin, and a computer model favors the same kind of water in the northern Gulf. ([Ramirez-Mendoza 2024](https://consensus.app/papers/details/w:1e7a85bb-1676-46ff-b954-0d0a487eca07/) A)
 - AL, MS, LA, TX: By day they go deeper, but seldom past about 330 ft: tracked yellowfin spent 90% of the day above that. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 - LA: In some seasons they gather at the lumps, the underwater hills over salt domes in the northern Gulf. ([Louisiana Sea Grant](https://www.seagrantfish.lsu.edu/biological/mackerels/yellowfintuna.htm) B)
 - Sep-Oct. AL, MS, LA, TX: In early fall most flyingfish schools are past the shelf edge, in warm, clear water. Patches seen from a plane averaged nearly 4 miles long. ([Churnside 2016](https://consensus.app/papers/details/w:f22e8017-dbb8-4ee7-9073-fcead9025ab1/) A)
@@ -113,6 +116,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Daylight. It hunts by sight near the surface. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
 - PAN: The last hour before dark: a captain went back then and the bite was on. ([Great Days Outdoors](https://greatdaysoutdoors.com/northwest-florida-fishing-report-for-september-18-24-2026/) C)
 - Nov-Feb. TX: At the deep rigs: dark to 10 pm, then better from 4 am to first light, under the platform's lights. ([Texas Saltwater Fishing Magazine](https://www.texassaltwaterfishingmagazine.com/fishing/features/joe-richard/texas-tuna-winter) C)
+- PAN: After dark keep baits in the top 330 ft: tagged Gulf yellowfin spent nearly all night there. By day they were deeper about a tenth of the time. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 - AL, MS, LA, TX: At night they come up. Yellowfin caught by Gulf rigs and tracked spent 52% of the night in the top 66 ft, but only 21% of the day. ([Hoolihan 2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf) A)
 
 ### Bigger fish
@@ -206,6 +210,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.3, warm side, floor 0.35 |
 | Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.5 |
 | Drop-off term | shelf_break weight 0.1 |
+| Spawning | May, Jun, Jul, Aug |
 | Trolling route | yes: listed for the trolling route |
 | Trip prep tackle | Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
