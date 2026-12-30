@@ -9,7 +9,7 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 |---|---|
 | Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked |
 | Depths, depth lines, charted dangers on the tap card, shaded relief | Gas, ice and stores on the drive to the ramp |
-| Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Fishing piers: the list is Florida only, and says so |
+| Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Fishing piers: 38 are in ([PIERS](PIERS.md)), Texas has only the ones we could place |
 | 21 passes, 274 ramps and 137 marinas to leave from, Alabama's too ([LEAVING](LEAVING.md)) | |
 | Grass, oysters, marsh, docks and drop-offs in the bays ([GULF-BAYS](GULF-BAYS.md)) | Scores for bay fish |
 | Marine forecast areas, storm outlook, buoys, tide stations | Roads and towns on land, except what NOAA's chart shows |

@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Fishing piers from Alabama to Texas
+
+- **What:** Plan > Fishing piers has 38 piers, jetties and fishing bridges in Alabama, Mississippi, Louisiana and Texas. Each says if a page we read calls it open, the price when we found one, that state's license, and for Alabama and
+  Mississippi what anglers catch there this month.
+- **On the boat:** nothing changes in Florida. Over there, the list is that side's own. Closed since Hurricane Ida and marked so: the St. Tammany pier in Slidell and Sunset Point in Mandeville.
+- **Left blank on purpose:** catches in Louisiana and Texas, because NOAA's angler survey does not cover them.
+- **Why:** Samuel (Dec 29, voice) wants those states to have "the same stuff we have for Jacksonville". The piers were the next piece missing.
+- **Not tested:** no pier was called or visited. About ten piers are known but not placed yet, so they are missing ([list](tools/gulf_ramps_2026_12/pier_notes.json)).
+
 ## 2026-12-30
 
 ### 12:10 PM — Leave from Alabama, Mississippi, Louisiana or Texas ([#221](https://github.com/samhawkins29/hotspot-fishing-map/pull/221))

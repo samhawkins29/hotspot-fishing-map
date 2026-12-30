@@ -1,6 +1,6 @@
 # Boat ramps, marinas and passes for Alabama, Mississippi, Louisiana and Texas
 
-In the app since 2026-12-30, except the places to fish from shore and the Texas piers ([docs/LEAVING.md](../../docs/LEAVING.md), "Alabama to Texas").
+In the app since 2026-12-30, except the beaches and parks to fish from shore ([docs/LEAVING.md](../../docs/LEAVING.md), "Alabama to Texas").
 
 | File | What it is |
 |---|---|
@@ -8,6 +8,7 @@ In the app since 2026-12-30, except the places to fish from shore and the Texas 
 | `alabama.py`, `alabama.json` | 35 Alabama ramps from the state's list (Feb 2023): lanes, parking, dock, lights, fee |
 | `register.py`, `shore.json`, `ramps_register.json` | NOAA's current register of public fishing sites (Alabama, Mississippi, Louisiana): places to fish from shore, and ramps with lanes, trailer spaces, fee, lights |
 | `build_app.py` (`--check`) | Writes `data/gulf-launches.json`, what the app reads, from `launches.json` and `passes.json`. The passes themselves are typed in `js/inlets.js` (`GULF_INLETS`) |
+| `build_piers.py` (`--check`), `pier_notes.json`, `texas_piers.json` | Writes `data/gulf-piers.json`. The notes say which piers a page calls open or closed, and which piers are still missing |
 | `collect.py`, `launches.json` | 412 ramps and marinas in the four states, with the run by water to up to three passes |
 
 ## What to know
