@@ -17,6 +17,7 @@
 import { whenReady } from './map-ready.js';
 import { planRoute, makeWaterGraph, distNm, bearing, offset } from './route-plan.js';
 import { INLETS, DEFAULT_INLET, fromButtonHTML, nearestInlet, outAtSea, pickedInlet, pickedPlace, shortInlet } from './inlets.js';
+import { noScores } from './staterules.js';
 import { usableNm } from './boat.js';
 import { buildLedge } from './ledge.js';
 import { getDepthGrid } from './depth.js';
@@ -423,6 +424,7 @@ export function initRoute(map, opts) {
     const tr = trolled();
     if (hiddenForFish !== !tr.ok) { hiddenForFish = !tr.ok; apply(); }
     if (hiddenForFish) { plan = null; draw(); renderCard(); return; }
+    if (noScores(pickedInlet())) { plan = null; note = `${noScores(pickedInlet())} So there is no line to draw.`; draw(); renderCard(); return; }
     if (depthAt(-81.0, 30.3) == null) { note = 'Loading depth data…'; renderCard(); schedule(1500); return; }
     // a different set of trolled fish: plan for the view on screen
     const key = tr.ids.slice().sort().join(',');

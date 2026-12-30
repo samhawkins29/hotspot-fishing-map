@@ -7,6 +7,7 @@
 import { distanceNM } from './geo.js';
 import { rulesFold, keepAt, disclaimerHTML } from './fishrules.js';
 import { pickedInlet, shortInlet } from './inlets.js';
+import { STATES } from './staterules.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const niceDate = (d) => new Date(`${d}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -122,7 +123,8 @@ export function initPiers({ map, getMyPosition = () => null, onMap, onTides, onR
     const me = getMyPosition(), port = me || atMap ? null : pickedInlet(), c = port ? { lng: port.lon, lat: port.lat } : map.getCenter();
     const hits = findPiers(data, { text, water, from: me || { lon: c.lng, lat: c.lat } });
     if (!hits.length) return `<p>No piers match.${water === 'all' ? '' : ' Try All.'}</p>`;
-    return `<p class="small muted">${hits.length} ${hits.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : port ? esc(shortInlet(port)) : 'the middle of the map'} first. Miles are in a straight line.${me || !pickedInlet() ? '' : ` <button type="button" class="dp-link" data-pr-act="near">Use ${port ? 'the middle of the map' : esc(shortInlet(pickedInlet()))}</button>`}</p>
+    const far = port?.state ? `<p class="warn">This list is Florida only so far. The piers in ${esc(STATES[port.state].name)} are not in it yet.</p>` : '';
+    return `${far}<p class="small muted">${hits.length} ${hits.length === 1 ? 'place' : 'places'}, nearest to ${me ? 'you' : port ? esc(shortInlet(port)) : 'the middle of the map'} first. Miles are in a straight line.${me || !pickedInlet() ? '' : ` <button type="button" class="dp-link" data-pr-act="near">Use ${port ? 'the middle of the map' : esc(shortInlet(pickedInlet()))}</button>`}</p>
       ${hits.slice(0, shown).map(({ p, mi }) => `<button type="button" class="pr-row" data-pr-id="${esc(p.id)}"><span class="pr-row-txt"><b>${esc(p.name)}</b><small>${esc(placeOf(p))} · ${mi < 10 ? mi.toFixed(1) : Math.round(mi)} mi</small></span>${chip(p)}</button>`).join('')}
       ${hits.length > shown ? '<button type="button" class="wide-btn" data-pr-act="more">Show more</button>' : ''}`;
   }

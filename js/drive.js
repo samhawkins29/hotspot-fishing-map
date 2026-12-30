@@ -8,6 +8,7 @@
 import { readNet, readStops, planDrive, picks, washes, findStops, isFuel, milesApart, NEAR_MI } from './drive-engine.js';
 import { sunTimes, clock, span } from './dayplan-engine.js';
 import { loadPlaces } from './leaving.js';
+import { portById } from './inlets.js';
 import { loadMarks, saveMarks } from './ramps.js';
 
 const HOME_KEY = 'hotspot.home.v1';
@@ -116,6 +117,7 @@ export function initDrive({ getTrip, change, redraw, isOpen, place, day, getMe =
 
   function noRamp() {
     const p = place();
+    if (portById(p?.inlet)?.state) return '<p>Our list of gas, ice and stores covers Florida only so far.</p>';
     return p ? '<p>We don\'t have a road to this place, so there is no drive to show.</p>' : '<p>Pick the ramp or marina you launch from, not only the inlet, to see gas, ice and stores for the drive.</p><button type="button" class="tp-btn" data-leaving="trip-sheet">Pick a ramp or marina</button>';
   }
   /** Above your hours: the drive to the ramp. One line until you open it. */

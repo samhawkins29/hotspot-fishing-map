@@ -7,15 +7,18 @@ Mississippi and Louisiana, then Texas to the Mexican border. Salt and brackish w
 
 | West of 88.5 W now | Not yet |
 |---|---|
-| Sharp chart, with NOAA's zones and the plain words for them | Fish scores and the trolling route: blank, because nothing there has been checked. A tap still shows that state's own fish card, with no score ([FISH-GUIDE](FISH-GUIDE.md)) |
-| Depths, depth lines, charted dangers on the tap card, shaded relief | Weather windows for ports there, since there are none to pick yet |
-| Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Ports, ramps and passes to leave from (Alabama's too) |
+| Sharp chart, with NOAA's zones and the plain words for them | Fish scores, seasons and the trolling route: blank, because nothing there has been checked. A tap still shows that state's own fish card, with no score ([FISH-GUIDE](FISH-GUIDE.md)) |
+| Depths, depth lines, charted dangers on the tap card, shaded relief | Gas, ice and stores on the drive to the ramp |
+| Water temperature, color, breaks, Loop Current edge, weedlines, currents, sea height, bottom temperature | Fishing piers: the list is Florida only, and says so |
+| 21 passes, 274 ramps and 137 marinas to leave from, Alabama's too ([LEAVING](LEAVING.md)) | |
 | Grass, oysters, marsh, docks and drop-offs in the bays ([GULF-BAYS](GULF-BAYS.md)) | Scores for bay fish |
 | Marine forecast areas, storm outlook, buoys, tide stations | Roads and towns on land, except what NOAA's chart shows |
 | Offline: saved once you have looked there, or when a downloaded area reaches it | Red tide: our source is Florida's own, so it stops at Florida |
 
 The rules of each state are in the app ([FISH-RULES](FISH-RULES.md)), and so are its reefs, wrecks and rigs (`data/gulf-places.json`).
-Ports wait for season tables: picking one runs Florida's fish seasons, which nobody has checked for Alabama or Texas water.
+**A port there never gets Florida's fish.** Picking one shows `noScores()` (`js/staterules.js`) where a list of fish, a best spot or a season would be: Fish to target now, Best ramp, Plan my trip.
+You pick the fish and the spot yourself; the trip still gives the run, the weather on the way, the gear, that state's rules and what captains there say. When a state's seasons are tested,
+take it out of `NEW_WATER` in `js/tripprep-engine.js` and out of `noScores()`.
 
 ## How it is built
 
@@ -28,7 +31,7 @@ The map runs from 98.5 W to 78.5 W, 23.5 N to 31.5 N, in two halves of the same 
 - **The same tools build both.** `AREA=west` in front of one (`tools/area.py`) moves its box and its folder. The hourly job runs them as a separate program (`tools/west_sat.sh`), so a
   failure there can't stop or change Florida's data. What fails keeps its last good file.
 
-To add a layer: put the western file in `data/west/`, load it inside `onWest(fn)`, and add its name to `PACK_WEST` in `js/offline.js`.
+To add a layer: put the western file in `data/west/`, load it inside `onWest(fn)` (it runs after your own code, also when a port there was saved and the west is on from the start), and add its name to `PACK_WEST` in `js/offline.js`.
 
 **Storm warnings** (`js/warnings.js`) come from one live list for all states. The outlines of the western areas join it once the map goes there, so a gale off Texas is drawn and shows on a tap.
 
@@ -72,4 +75,4 @@ through, the site keeps the last published chart and depths: Florida's sharp cha
 
 ## Checks
 
-`node dev/west-check.mjs` (browser), `node dev/contours-check.mjs --west`. The weekly job runs the second one, and the same guards as for Florida.
+`node dev/west-check.mjs` and `node dev/gulf-ports-check.mjs` (browser), `node dev/contours-check.mjs --west`. The weekly job runs the second one, and the same guards as for Florida.

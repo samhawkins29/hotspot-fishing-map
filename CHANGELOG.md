@@ -11,7 +11,9 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Fish cards off Alabama, Mississippi, Louisiana and Texas
+## 2026-12-30
+
+### 12:19 PM — Fish cards off Alabama, Mississippi, Louisiana and Texas ([#219](https://github.com/samhawkins29/hotspot-fishing-map/pull/219))
 
 - **What:** pick a fish and tap a reef, a rig or open water off one of these states, and the card now says what that state's research and captains know: what to look for, how to catch it, best months, what it eats, and that state's rules. Before, it gave only the rules.
 - **No score there yet**, and the card says so. Where we have nothing from that state on a fish, it says that too.
@@ -20,7 +22,15 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** Samuel (Dec 29, voice): "Different state information should not show up when you're looking in Florida, but when you go over and you're looking in Mississippi, then you need to look at the Mississippi stuff."
 - **Not tested:** a real tablet, or any of it on the water.
 
-## 2026-12-30
+### 12:10 PM — Leave from Alabama, Mississippi, Louisiana or Texas ([#221](https://github.com/samhawkins29/hotspot-fishing-map/pull/221))
+
+- **What:** Leaving from now has 21 passes, 274 boat ramps and 137 marinas from Perdido Pass to the Mexican border. Pick one and the weather, tides, float plan and Plan my trip follow it, with that state's rules and what captains there say.
+  Each pass gives NOAA's own warning, and each ramp says who listed it and when.
+- **On the boat:** out of Florida nothing changes: the lists still offer Florida's places only. Typing a name finds the others.
+- **No fish scores there yet.** Fish to target now, Best ramp and Plan my trip say so instead of using Florida's. You pick the fish and the spot.
+- **Also:** 52 captain tips for those states show now. The piers list says it is Florida only so far. Fixed: with a port there saved, western water temperatures did not load when the app opened.
+- **Why:** Samuel (Dec 29, voice): "We need to add those three states to our app", then Texas, with "the same stuff we have for Jacksonville".
+- **Not tested:** any ramp or marina one by one, any pass on the water, or a real tablet.
 
 ### 11:48 AM — No more gray squares in the sharp chart after you stop moving the map ([#220](https://github.com/samhawkins29/hotspot-fishing-map/pull/220))
 
