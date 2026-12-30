@@ -17,7 +17,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Nov-Apr. SE: Better with the ocean off the beach 78°F or warmer: on 1.3% of ocean trips, against 0.6% when it is colder. ([NOAA](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) A)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 

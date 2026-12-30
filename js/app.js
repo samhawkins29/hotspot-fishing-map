@@ -2279,7 +2279,6 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   if (keepOff) html += `<p class="warn">${esc(keepOff)}</p>`;
   html += '<div class="sc-motor"></div>'; // may the motor run here (Florida Bay and the Keys), filled in below
   const motorLine = (t) => (t ? `<p class="warn motor-zone">${esc(t)}</p>` : '');
-  if (p0?.state) html += `<p class="small gulf-new">New water for this app: which fish hold here, and when, is not tested yet.</p>${gulfRulesHTML({ region: null, lon: at.lon, lat: at.lat })}`;
   html += '<div class="sc-buoy"></div>'; // the satellite map and the buoy disagree (stays in view, never folded)
   html += '<div class="sc-bay"></div>'; // what is on the bottom of this bay (js/baybottom.js), filled in after the card shows
   html += '<div class="sc-fish"></div>'; // the picked fish, filled in after the card shows
@@ -2342,9 +2341,11 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       .catch(() => {});
   }
   windHTML(at.lon, at.lat).then((h) => { const el = $('#info-body .sc-wind'); if (h && el && tap === infoTap) el.innerHTML = h; }).catch(() => {});
-  if (hotspots && !p0?.state) { // off another state: no fish card, its scores and seasons are Florida's
-    const slot = $('#info-body .sc-fish'); // gone from the page when another tap replaces the card
-    const add = (h) => { if (h && slot?.isConnected) slot.insertAdjacentHTML('beforeend', h); };
+  const slot = $('#info-body .sc-fish'); // gone from the page when another tap replaces the card
+  const add = (h) => { if (h && slot?.isConnected) slot.insertAdjacentHTML('beforeend', h); };
+  const sea = { region: null, lon: at.lon, lat: at.lat };
+  if (STATES[regionFor(sea)] && (p0?.state || !hotspots?.seasonAt(at.lon, at.lat).region)) add(await gulfFishHTML(sea, !!p0?.state)); // no scores here
+  else if (hotspots) {
     try {
       const ins = inshore ? await inshore.explainAt(at.lon, at.lat).catch(() => null) : null;
       add(ins?.html);
@@ -2358,12 +2359,16 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   }
 }
 
-/** A reef off Alabama to Texas has no fish card yet, but the picked fish's rules there are known: that state's, never Florida's. */
-function gulfRulesHTML(water) {
-  const picked = hotspots?.item.on ? hotspots.species.filter((x) => !x.infoOnly && hotspots.selected.includes(x.id)) : [];
-  const rows = picked.map((x) => `<h3>${esc(x.common_name)}</h3>${rulesFold(x.id, water)}`);
-  return (rows.length ? rows.slice(0, 3).join('') + (rows.length > 3 ? moreHTML(`Rules for ${rows.length - 3} more picked fish`, rows.slice(3).join('')) : '')
-    : `<p class="small">This is off ${STATES[regionFor(water)]?.name || 'another state'}, so Florida's rules are not the ones to go by. For size, bag and season here, open Tools &gt; Fishing rules.</p>`) + disclaimerHTML(water);
+/** Off Alabama to Texas, where there are no scores: what that state's research and captains say about the picked fish, and that state's rules, never Florida's. */
+async function gulfFishHTML(water, always) {
+  const name = STATES[regionFor(water)].name;
+  let cards = [];
+  try { cards = hotspots ? await hotspots.stateCards(water.lon, water.lat) : []; } catch (e) {
+    console.warn('state card failed', e); // the rules still show
+    cards = hotspots.species.filter((x) => !x.infoOnly && hotspots.selected.includes(x.id)).map((x) => `<h3>${esc(x.common_name)}</h3>${rulesFold(x.id, water)}`);
+  }
+  if (!cards.length) return always ? `<p class="small">This is off ${name}, so Florida's rules are not the ones to go by. Which fish hold here, and when, is not tested yet. Pick a fish to see what we know about it here. For size, bag and season, open Tools &gt; Fishing rules.</p>${disclaimerHTML(water)}` : '';
+  return cards.slice(0, 3).join('') + (cards.length > 3 ? moreHTML(`${cards.length - 3} more picked fish`, cards.slice(3).join('')) : '') + disclaimerHTML(water);
 }
 
 /** 1963 fishing grounds under the tap. MapLibre hands list properties back as JSON text. */

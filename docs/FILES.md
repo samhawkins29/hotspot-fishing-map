@@ -394,6 +394,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/no_entry_2026_12/`: waters nobody may enter outside the Keys: manatee zones, bird islands, bases, ports and power plants
 - `tools/keys_2026_12/`: Florida Keys, Florida Bay and Biscayne Bay: captains' tips and card lines, waters nobody may enter, ramp fees, hidden months
 - `tools/east_coast_2026_12/`: Space Coast and Southeast, round two: tips, card lines, months from dock interviews, the lane snapper count, what is still missing
+- `tools/east_coast_temp_2026_12/`: winter water temperature on real Space Coast and Southeast trips, and the card lines from it
 - `tools/panhandle_temp_2026_12/`: winter water temperature on real Panhandle trips, and the card lines from it
 - `tools/podcast_winners_2026_12/`: tips from tournament winners
 - `tools/rig_art_2026_12/`: rig drawings
