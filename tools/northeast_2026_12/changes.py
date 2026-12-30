@@ -34,7 +34,7 @@ SOURCES = [
 EXPERT = {
     "id": "rob_ottlein", "name": "Capt. Rob Ottlein", "role": "inshore charter captain", "home_port": "Flagler Beach, FL", "known_for": ["common_snook"],
     "region_ids": NE, "links": [{"label": "blog", "url": "https://flaglerfishing.blogspot.com/2007"}], "identity_confidence": "high",
-    "identity_note": "His own charter blog, 2007.", "city": "flagler",
+    "identity_note": "His own charter blog, 2007.", "city": "st_augustine",
     "permission": {"status": "not_asked", "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."},
     "owner_review": None,
 }
