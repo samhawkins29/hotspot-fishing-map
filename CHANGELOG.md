@@ -11,15 +11,6 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Pending merge — Grass, oysters and marsh in every bay from Alabama to Texas ([#211](https://github.com/samhawkins29/hotspot-fishing-map/pull/211))
-
-- **What:** a new layer, **Grass, oysters and marsh** (Layers > More about the bottom), colors grass beds, oyster reefs, marsh edges and drop-offs in squares of about 200 yards, Florida included. Off until you want it.
-  Tap a bay in Alabama, Mississippi, Louisiana or Texas and the card says what is near and how far, and how old the maps are.
-- **No scores there.** Bay fish west of 87.65 W stay blank until they are tested on real catches.
-- **What moves:** from 87.65 W to Perdido Bay, Alabama's water was already scored with the Panhandle and now uses Alabama's own grass and marsh maps. Average scores there rise by up to 8 points, the top score by 2 at most, and more squares reach 60 (seatrout in October: 131 to 237). Not tested on catches. No square in Florida changes.
-- **Why:** Samuel (Dec 29, voice) asked for "the same stuff we have for Jacksonville" along the whole Gulf coast.
-- **Tested:** Florida's squares compared one by one; grass against a second survey in Alabama and Texas; `dev/baybottom-check.mjs` on four screens, large text, and with no signal. Not tested: a real tablet, a boat, or a look at any of these reefs. Mississippi's newer oyster map could not be reached. [docs/GULF-BAYS.md](docs/GULF-BAYS.md)
-
 ### Grouper guide, and rules for six groupers the app left out
 
 - **What:** a new guide in Plan > Guides, **Grouper: every kind, where and how**. Which grouper to go for in each of the seven Florida areas, what every grouper has in common, a step-by-step way to catch one, a page for each kind, how to tell them
@@ -31,6 +22,15 @@ Move each one into its date below, with the merge time, when it merges.
 - **Not tested:** any spot on the water, or a real tablet. Most of the studies were read as summaries.
 
 ## 2026-12-29
+
+### 10:05 PM — Grass, oysters and marsh in every bay from Alabama to Texas ([#211](https://github.com/samhawkins29/hotspot-fishing-map/pull/211))
+
+- **What:** a new layer, **Grass, oysters and marsh** (Layers > More about the bottom), colors grass beds, oyster reefs, marsh edges and drop-offs in squares of about 200 yards, Florida included. Off until you want it.
+  Tap a bay in Alabama, Mississippi, Louisiana or Texas and the card says what is near and how far, and how old the maps are.
+- **No scores there.** Bay fish west of 87.65 W stay blank until they are tested on real catches.
+- **What moves:** from 87.65 W to Perdido Bay, Alabama's water was already scored with the Panhandle and now uses Alabama's own grass and marsh maps. Average scores there rise by up to 8 points, the top score by 2 at most, and more squares reach 60 (seatrout in October: 131 to 237). Not tested on catches. No square in Florida changes.
+- **Why:** Samuel (Dec 29, voice) asked for "the same stuff we have for Jacksonville" along the whole Gulf coast.
+- **Tested:** Florida's squares compared one by one; grass against a second survey in Alabama and Texas; `dev/baybottom-check.mjs` on four screens, large text, and with no signal. Not tested: a real tablet, a boat, or a look at any of these reefs. Mississippi's newer oyster map could not be reached. [docs/GULF-BAYS.md](docs/GULF-BAYS.md)
 
 ### 9:55 PM — Crew limits and no-anchor banks off Alabama to Texas ([#208](https://github.com/samhawkins29/hotspot-fishing-map/pull/208))
 
