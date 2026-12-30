@@ -15,6 +15,11 @@
 .tp-hint { margin: 4px 0 6px; }
 .tp-fish-chip { display: inline-flex; align-items: center; gap: 6px; }
 .tp-off { margin-left: 4px; font-size: .9rem; }
+.tp-fish-chip small { color: var(--text-2); font-weight: 400; }
+.tp-find { width: 100%; margin: 4px 0; }
+.tp-every h4 { margin: 10px 0 4px; }
+.tp-hit { margin: 6px 0; }
+.tp-hit p { margin: 2px 0 8px; }
 .tp-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; box-shadow: 0 0 0 1px var(--dot-ring); vertical-align: middle; flex: none; }
 .tp-dot-peak { background: var(--dot-peak); }
 .tp-dot-fair { background: var(--dot-fair); }

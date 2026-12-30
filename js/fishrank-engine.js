@@ -7,10 +7,17 @@
 import { STATES, reachOf, regionFor } from './staterules.js';
 import { byCloseCall, callGroup } from './close-calls.js';
 import { GRID } from './hotspot-engine.js';
-import { GROUP_PARAMS } from './ramps-engine.js';
+import { GROUP_PARAMS, MIN_SPOT } from './ramps-engine.js';
 
 export const runParams = (group) => GROUP_PARAMS[group] || GROUP_PARAMS.coastal_pelagic;
 export const MAX_RUN = Math.max(...Object.values(GROUP_PARAMS).map((p) => p.maxRun));
+// Plan my trip looks this far for a fish that is caught in an area but has no good water inside the usual run: swordfish from
+// Marco Island to Clearwater, golden tilefish off Mayport (docs/DAY-PLAN.md, "Every fish"). Our choice: it takes in the deep Gulf from every southwest port.
+export const LONG_RUN = 170;
+// Such a run is only offered to water worth a trip (the score Best ramp uses too) and on the port's own coast: never Key West to Miami for a sailfish.
+export const LONG_MIN = MIN_SPOT;
+export const coastSide = (region) => (['SW', 'BIGBEND', 'PAN'].includes(region) ? 'gulf' : region === 'KEYS' ? 'keys' : 'atlantic');
+export const LONG_GROUPS = new Set(['offshore_pelagic', 'reef_bottom']);
 
 /**
  * Run in nm by water from a start point to every grid cell within capNm (Infinity elsewhere).
