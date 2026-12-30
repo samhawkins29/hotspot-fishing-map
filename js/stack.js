@@ -5,7 +5,7 @@
 
 export const STACK = [
   // the map itself
-  ['base', ['bg', 'base-s2', 'base-naip', 'base-today', 'chart-under', 'chart-hole', 'chart', 'land-road-casing', 'land-road']],
+  ['base', ['bg', 'base-s2', 'base-naip', 'base-today', 'chart-under', 'chart-hole', 'chart', 'land-road-casing', 'land-road', 'land-state-casing', 'land-state']],
   // full-color pictures of the water or the bottom: only one shows at a time (PICTURES)
   ['pictures', ['depthshade', 'sat-chl', 'sat-sst', 'bottom-temp', 'sat-gaps']],
   // shading with no color of its own, so it can lie over any picture
@@ -21,10 +21,10 @@ export const STACK = [
     'ssh-casing', 'ssh-line', 'gs-edge-casing', 'gs-edge', 'breaks-ledge-glow', 'breaks-casing', 'breaks-line-minor', 'breaks-line',
     'route-runin', 'route-casing', 'route-line', 'warnings-fill', 'warnings-line', 'lightning']],
   // words and arrows: when two collide the higher one is kept, so land names give way first
-  ['labels', ['land-road-label', 'land-town', 'contours-minor-label', 'contours-label', 'oldgrounds-label', 'gs-arrow', 'cur-arrow', 'ssh-label', 'ssh-center',
+  ['labels', ['land-road-label', 'land-town', 'land-state-label', 'contours-minor-label', 'contours-label', 'oldgrounds-label', 'gs-arrow', 'cur-arrow', 'ssh-label', 'ssh-center',
     'gs-label', 'sat-gaps-age', 'breaks-label', 'breaks-ledge-label', 'motor-zones-label', 'closed-areas-label', 'route-leg-label', 'warnings-label']],
   // spots
-  ['marks', ['me-acc', 'piers-circle', 'piers-label', 'structures-circle', 'structures-label', 'no-anchor-label', 'hotspot-structs', 'catches-dot', 'gpx-icon', 'gpx-label',
+  ['marks', ['me-acc', 'piers-circle', 'piers-label', 'structures-circle', 'structures-label', 'no-anchor-label', 'hotspot-structs', 'hotspot-structs-west', 'catches-dot', 'gpx-icon', 'gpx-label',
     'route-pts', 'route-s-pts', 'route-pt-label', 'topspots-outline', 'topspots-pts', 'topspots-pts-num']],
   // what you are doing right now
   ['tools', ['ramp-pick-line', 'ramp-pick-pt', 'ramp-pick-label', 'shared-line-casing', 'shared-line', 'shared-pt', 'shared-num', 'dayplan-dot', 'dayplan-n', 'dayplan-who',

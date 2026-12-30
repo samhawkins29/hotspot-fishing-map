@@ -100,7 +100,7 @@ const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
 const START_BOUNDS_UPRIGHT = [[-81.6, 30.05], [-79.7, 30.75]];
 const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
 
-// Roads and towns over land (data/land.json, FDOT open data). Neutral slate grays so the land context
+// Roads, towns and state lines over land (Florida: data/land.json, FDOT; the states around it: data/land-near.json and data/west/land.json, USGS). Neutral slate grays so the land context
 // reads clearly but never competes with the colored fishing layers on the water.
 const ROAD_COLORS = { i: '#7f8d95', t: '#8a979e', u: '#9aa6ac', s: '#b3bcc1' }; // light: roads are context, the chart comes first
 const ROAD_COLORS_HC = { i: '#000000', t: '#000000', u: '#212121', s: '#424242' };
@@ -110,6 +110,12 @@ const ROAD_COLORS_NIGHT = { i: '#8a949c', t: '#7d8790', u: '#6f7a83', s: '#5a646
 // The chart prints those names only at harbor scale (zoom 13+), so below that they still show.
 const townFilter = (chartShown) => ['all', ['has', 'n'], ['>=', ['zoom'], ['+', ['get', 'z'], ['case', ['has', 'c'], 1, 0]]], // small places one zoom later than their z
   ...(chartShown ? [['any', ['!', ['has', 'w']], ['<', ['zoom'], 13]]] : [])];
+// State lines: long dash and dot, as on paper maps, darker than any road. The name of each state stands on its own side of the line.
+const STATE_COLOR = '#37474f', STATE_COLOR_NIGHT = '#aab4bb';
+const stateWidthExpr = (boost = 1) => ['interpolate', ['linear'], ['zoom'], 4, 1.2 * boost, 8, 2 * boost, 13, 3 * boost];
+const STATE_DASH = [6, 2, 1.2, 2];
+const STATE_OFFSET = ['match', ['get', 'a'], ...Object.entries({ left: [0.7, 0], 'bottom-left': [0.5, -0.5], bottom: [0, -0.5], 'bottom-right': [-0.5, -0.5], right: [-0.7, 0], 'top-right': [-0.5, 0.5], top: [0, 0.5] })
+  .flatMap(([k, v]) => [k, ['literal', v]]), ['literal', [0.5, 0.5]]];
 const TOWN_COLOR = ['case', ['==', ['get', 'c'], 2], '#455a64', '#1b1b1b'];
 const roadColorExpr = (c) => ['match', ['get', 'k'], 'i', c.i, 't', c.t, 'u', c.u, c.s];
 const roadWidthExpr = (boost = 1) => ['interpolate', ['linear'], ['zoom'],
@@ -186,11 +192,12 @@ const LAYERS = [
     parts: [['chart', 'raster-opacity', 1]],
   },
   {
-    id: 'land', label: 'Roads and towns', on: true, opacity: 1,
-    hint: 'Highways and city names, to see where you are',
+    id: 'land', label: 'Roads, towns, state lines', on: true, opacity: 1,
+    hint: 'To see where you are. Not whose fishing rules count on the water',
     get swatches() { const c = { day: ROAD_COLORS, night: ROAD_COLORS_NIGHT, sun: ROAD_COLORS_HC }[getTheme()];
-      return [{ label: 'Interstate, toll road', color: c.i, line: true }, { label: 'US highway', color: c.u, line: true }, { label: 'State road', color: c.s, line: true }]; },
+      return [{ label: 'Interstate, toll road', color: c.i, line: true }, { label: 'US highway', color: c.u, line: true }, { label: 'State road', color: c.s, line: true }, { label: 'State line', color: { day: STATE_COLOR, night: STATE_COLOR_NIGHT, sun: '#000000' }[getTheme()], line: true }]; },
     parts: [['land-road-casing', 'line-opacity', 0.9], ['land-road', 'line-opacity', 1],
+      ['land-state-casing', 'line-opacity', 0.8], ['land-state', 'line-opacity', 1], ['land-state-label', 'text-opacity', 1],
       ['land-road-label', 'text-opacity', 1], ['land-town', 'text-opacity', 1]],
   },
   {
@@ -326,7 +333,7 @@ const map = new maplibregl.Map({
     sources: {
       chart: { type: 'raster', tiles: [BLANK_TILE], tileSize: 256, minzoom: 3, maxzoom: 17, attribution: 'NOAA Office of Coast Survey' },
       contours: { type: 'geojson', data: emptyFC },
-      land: { type: 'geojson', data: emptyFC, attribution: 'Roads, towns: FDOT, USGS' },
+      land: { type: 'geojson', data: emptyFC, attribution: 'Land: FDOT, USGS, Census' },
       structures: { type: 'geojson', data: emptyFC },
       hardbottom: { type: 'geojson', data: emptyFC },
       reefzones: { type: 'geojson', data: emptyFC },
@@ -349,6 +356,8 @@ const map = new maplibregl.Map({
         layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['match', ['get', 'k'], 'i', 4, 't', 3, 'u', 2, 1] },
         paint: { 'line-color': roadColorExpr(ROAD_COLORS), 'line-width': roadWidthExpr() },
       },
+      { id: 'land-state-casing', type: 'line', source: 'land', filter: ['has', 'b'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': stateWidthExpr(2.4) } },
+      { id: 'land-state', type: 'line', source: 'land', filter: ['has', 'b'], layout: { 'line-join': 'round' }, paint: { 'line-color': STATE_COLOR, 'line-width': stateWidthExpr(), 'line-dasharray': STATE_DASH } },
       { id: 'hardbottom-fill', type: 'fill', source: 'hardbottom', minzoom: 6, paint: { 'fill-color': '#8d6e63', 'fill-opacity': 0.4 } },
       { id: 'hardbottom-line', type: 'line', source: 'hardbottom', minzoom: 8, paint: { 'line-color': '#4e342e', 'line-width': 0.8 } },
       { id: 'reefzones-fill', type: 'fill', source: 'reefzones', paint: { 'fill-color': '#d81b60', 'fill-opacity': 0.2 } },
@@ -415,6 +424,14 @@ const map = new maplibregl.Map({
           'text-max-width': 8, 'text-padding': 3, 'symbol-sort-key': TOWN_SORT,
         },
         paint: { 'text-color': TOWN_COLOR, 'text-halo-color': '#ffffff', 'text-halo-width': 2.2 },
+      },
+      {
+        id: 'land-state-label', type: 'symbol', source: 'land', filter: ['all', ['has', 's'], ['>=', ['zoom'], ['get', 'z']]],
+        layout: {
+          'text-field': ['upcase', ['get', 's']], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'text-letter-spacing': 0.12, 'text-max-width': 20,
+          'text-anchor': ['get', 'a'], 'text-offset': STATE_OFFSET, 'text-padding': 6, 'symbol-sort-key': ['get', 'z'],
+        },
+        paint: { 'text-color': STATE_COLOR, 'text-halo-color': '#ffffff', 'text-halo-width': 2.2 },
       },
       { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
       {
@@ -764,6 +781,16 @@ async function westLines(d) {
   const w = await fetchJSON('data/west/contours.json').catch((e) => { console.warn('western depth lines', e); });
   if (w) map.getSource('contours').setData({ type: 'FeatureCollection', features: [...d.features, ...w.features] });
 }
+// Roads, towns and state lines: Florida first, then the states next to it, then Mississippi to Texas once the map (or a search) goes there.
+function addLand(d) {
+  landData = { type: 'FeatureCollection', features: [...landData?.features || [], ...d.features] };
+  map.getSource('land').setData(landData);
+}
+let westLandJob = null;
+function westLand() {
+  westLandJob ||= fetchJSON('data/west/land.json').then(addLand).catch((e) => { westLandJob = null; console.warn('western roads', e); });
+}
+onWest(() => { westLand(); map.on('moveend', westLand); }); // tried again the next time the map moves
 // Reefs, wrecks and rigs off Alabama, Mississippi, Louisiana and Texas (data/gulf-places.json): read once the map shows water that far west, or on the first search.
 // Dots, taps and search only: the hot spot math never gets them, because scores there are not tested yet.
 const GULF_WEST = -87.3;
@@ -786,7 +813,7 @@ async function loadData() {
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); onWest(() => westLines(d)); if (d.source) info.push(`Contours: ${d.source}`); }),
     showStructures().then((d) => { info.push(`${d.features.length.toLocaleString()} structure points`); }),
-    fetchJSON('data/land.json').then((d) => { landData = d; map.getSource('land').setData(d); }),
+    fetchJSON('data/land.json').then(addLand).finally(() => { fetchJSON('data/land-near.json').then(addLand).catch((e) => { console.warn('roads and state lines around Florida', e); }); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
     loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
   ];
@@ -1724,11 +1751,11 @@ rail = initRail({
   saved: () => views.saved,
   useView: (kind, id) => (kind === 'preset' ? views.usePreset(id) : views.useSaved(id)),
   viewOn: (kind, id) => views.isActive(kind, id),
-  places: () => [
+  places: () => (westLand(), [ // a search looks at every state
     ...PORTS.map((i) => ({ name: i.name, lon: i.lon, lat: i.lat, kind: 'Inlet or pass', zoom: 11, rank: 1e9 })),
     ...(landData?.features || []).filter((f) => f.geometry.type === 'Point' && f.properties.n)
-      .map((f) => ({ name: f.properties.n, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kind: 'Town', zoom: 11, rank: f.properties.p || 0 })),
-  ],
+      .map((f) => ({ name: f.properties.n, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kind: f.properties.st ? `Town, ${f.properties.st}` : 'Town', zoom: 11, rank: f.properties.p || 0 })),
+  ]),
   piers: () => piers.search(),
   // Search with nothing typed: the fish that are around here this month, best season first
   inSeason: () => { const c = map.getCenter(); return hotspots?.suggestedSpecies(c.lng, c.lat).map((s) => s.id) || []; },
@@ -1853,6 +1880,9 @@ function appMapTheme() {
     'land-road': { 'line-color': road, 'line-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)) },
     'land-road-casing': { 'line-color': T('#ffffff', '#111417', '#ffffff'), 'line-gap-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)), 'line-width': T(1.5, 1.5, 2.5) },
     'land-road-label': { 'text-color': road, 'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3) },
+    'land-state-casing': { 'line-color': halo },
+    'land-state': { 'line-color': T(STATE_COLOR, STATE_COLOR_NIGHT, '#000000'), 'line-width': T(stateWidthExpr(), stateWidthExpr(), stateWidthExpr(1.4)) },
+    'land-state-label': { 'text-color': T(STATE_COLOR, STATE_COLOR_NIGHT, '#000000'), 'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3), 'layout:text-size': T(13, 13, 16) },
     'land-town': {
       'text-color': T(TOWN_COLOR, ['case', ['==', ['get', 'c'], 2], '#8a949c', '#b8bec4'], '#000000'),
       'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3), 'layout:text-size': T(townSizeExpr(0), townSizeExpr(0), townSizeExpr(3)),
