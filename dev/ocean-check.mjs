@@ -4,7 +4,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
-import { currentAt, heightAt, arrowFeatures, dayChoices, easternDate } from '../js/ocean.js';
+import { currentAt, heightAt, arrowFeatures, dayChoices, easternDate, noArrows } from '../js/ocean.js';
 import { satFiles } from '../js/offline.js';
 
 const i = process.argv.indexOf('--root'), ROOT = i > 0 ? process.argv[i + 1] : '.';
@@ -29,6 +29,9 @@ const hgt = (perCell) => ({ grid: G, in: Array.from({ length: N }, (_, k) => (k 
   ok(a.length === (G.width - 10) * G.height && a.every((f) => f.properties.brg === 0 && f.properties.kt === 1.9), 'one arrow per cell with water');
   const far = a.filter((f) => f.properties.z === 0).length;
   ok(far > 100 && far < 250, `zoomed out only a few arrows show (${far})`);
+  const box = [-81, 29, -79, 31];
+  ok(noArrows(a, box, 8) === '' && /under 0\.3 kt/.test(noArrows([], box, 8)) && /under 0\.3 kt/.test(noArrows(a, [-70, 29, -69, 31], 8)), 'no arrows on screen: it says why');
+  ok(/Zoom in/.test(noArrows(a.filter((f) => f.properties.z === 9), box, 8)) && noArrows(a.filter((f) => f.properties.z === 9), box, 9.2) === '', 'arrows that only show closer in: it says to zoom in');
   const s = heightAt(hgt(20), -80, 30), flat = heightAt(hgt(0), -80, 30); // 2 in per cell, 0.08 degree = 4.2 nm at 30N
   ok(Math.abs(s.slope - 2 / (4.8 * Math.cos(Math.PI / 6))) < 0.01 && flat.slope === 0, 'slope is inches per nm');
   const items = ['2026-12-23', '2026-12-24', '2026-12-25'].map((date) => ({ date, file: `currents_${date}.json` }));
@@ -74,6 +77,7 @@ async function open(sat) {
   await page.waitForFunction(() => window.hotspot?.ocean && window.hotspot.getHotspots(), null, { timeout: 40000 });
   await page.evaluate(() => { [...document.querySelectorAll('button')].find((b) => /agree/i.test(b.textContent))?.click(); window.hotspot.map.jumpTo({ center: [-80, 30], zoom: 8 }); });
   await page.click('#btn-layers');
+  ok(await page.locator('.sp-item[data-id="currents"] .sp-toggle').isVisible(), 'Currents is in view as soon as Layers opens, nothing to unfold');
   for (const id of ['water', 'map']) { const h = page.locator(`.sp-section[data-sid="${id}"] .sp-head[aria-expanded="false"]`); if (await h.count()) await h.click(); } // these groups start folded
   return { ctx, page, errors };
 }
@@ -90,6 +94,13 @@ try {
   ok(await vis(page, 'cur-arrow') && !(await vis(page, 'ssh-line')), 'Currents on by itself');
   let t = await rows(page);
   ok(/1\.0 kt toward N \(000/.test(t) && !/Sea height/.test(t), 'tap card gives the current, not the height');
+  const none = page.locator(`${row('currents')} .oc-none`);
+  ok(await none.count() === 0, 'arrows on screen: no extra line');
+  await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-88.2, 30], zoom: 11 })); // the blank strip
+  await none.waitFor();
+  ok(/No arrows here/.test(await none.textContent()), 'nothing to draw on this screen: the switch says why');
+  await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-80, 30], zoom: 8 }));
+  await none.waitFor({ state: 'detached' });
   await flip(page, 'height');
   await page.waitForFunction(() => window.hotspot.map.getLayer('ssh-line'));
   ok(/steep here/.test(await rows(page)), 'steep height is called out');

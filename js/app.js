@@ -1147,8 +1147,8 @@ map.on('moveend', () => {
 // end of its default group (map layers: On the bottom; satellite and ocean layers: Edges and currents).
 // `rare` ones wait behind "More" until they are switched on or searched for, so the list stays short.
 const PANEL_GROUPS = {
-  main: ['sst', 'contours', 'structures', 'gpx'], // what most people use; the other groups start folded
-  water: ['chl', 'breaks', 'gulfstream', 'sarg', 'bottomtemp', 'currents', 'height'],
+  main: ['sst', 'currents', 'contours', 'structures', 'gpx'], // what most people use; the other groups start folded
+  water: ['chl', 'breaks', 'gulfstream', 'sarg', 'bottomtemp', 'height'],
   map: ['depthshade', 'relief', 'depthband', 'baybottom', 'hardbottom', 'piers', 'reefzones', 'oldgrounds'],
 };
 const PANEL_RARE = new Set();

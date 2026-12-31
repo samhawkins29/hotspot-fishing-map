@@ -62,9 +62,9 @@ A tap still reads the water temperature and the bottom temperature, whichever pi
 
 ## The Layers list
 
-`PANEL_GROUPS` in `js/app.js`. First, always: **Weather now** (rain radar and storm warnings). Open: **Most used** (water temperature, depth lines, reefs and wrecks, waypoints) and
+`PANEL_GROUPS` in `js/app.js`. Currents sits in the open group because Samuel could not find it in the folded one (Dec 31, 2026). First, always: **Weather now** (rain radar and storm warnings). Open: **Most used** (water temperature, currents, depth lines, reefs and wrecks, waypoints) and
 **Fish hot spots** (the first five fish, the rest behind a button). Folded: **More about the water** (water color, breaks,
-Gulf Stream, weed, bottom temperature, currents, sea height) and **More about the bottom, and piers** (Bottom depth, shaded
+Gulf Stream, weed, bottom temperature, sea height) and **More about the bottom, and piers** (Bottom depth, shaded
 relief, highlight a depth range, grass, oysters and marsh, hard bottom, piers, fish havens, 1963 grounds). Search finds a layer in any group. Rows stay where they are when
 you switch them, and a group you opened stays open. A row's explanation is behind its ⋯. A picture that is on shows its
 color key under its row; satellite dates and colors are in the **Colors and dates** fold.
