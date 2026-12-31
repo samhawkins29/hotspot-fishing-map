@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T17:51:33Z",
- "checked_date": "2026-12-30",
+ "generated": "2026-12-31T18:00:20Z",
+ "checked_date": "2026-12-31",
  "disclaimer": "Rules shown here are copied automatically from FWC and NOAA websites once a day and can be wrong, out of date or missing an emergency change. Always confirm in the FWC Fish Rules app, at MyFWC.com, or with NOAA Fisheries before you keep a fish. Fishing aid only; not legal advice.",
  "fish_rules_app": {
   "label": "Fish Rules app (FWC recommends it)",
@@ -131,7 +131,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "wahoo": {
@@ -164,7 +164,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "sailfish": {
@@ -200,7 +200,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "63\" lower jaw fork length",
@@ -239,7 +239,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "99\" lower jaw fork length",
@@ -278,7 +278,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "66\" lower jaw fork length",
@@ -318,7 +318,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "47\" lower jaw fork length",
@@ -353,7 +353,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -388,7 +388,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -423,7 +423,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -458,7 +458,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "School 27\" to under 47\", large school/small medium 47\" to under 73\", trophy 73\" or more",
@@ -497,7 +497,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "little_tunny": {
@@ -531,7 +531,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "king_mackerel": {
@@ -584,7 +584,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -630,7 +630,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -686,7 +686,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "cobia": {
@@ -719,7 +719,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -802,7 +802,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "crevalle_jack": {
@@ -837,7 +837,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "tripletail": {
@@ -873,7 +873,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "great_barracuda": {
@@ -930,7 +930,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "rainbow_runner": {
@@ -965,7 +965,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "blue_runner": {
@@ -1000,7 +1000,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "blacktip_shark": {
@@ -1034,7 +1034,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1072,7 +1072,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1110,7 +1110,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1148,7 +1148,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1186,7 +1186,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1221,7 +1221,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1256,7 +1256,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "",
@@ -1291,7 +1291,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "78\" fork length",
@@ -1326,7 +1326,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1433,7 +1433,7 @@
      "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/"
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -1537,7 +1537,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1610,7 +1610,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1679,7 +1679,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1748,7 +1748,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1819,7 +1819,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1889,7 +1889,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1955,7 +1955,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2021,7 +2021,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2087,7 +2087,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2168,7 +2168,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2289,7 +2289,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2421,7 +2421,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2538,7 +2538,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2662,7 +2662,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2726,7 +2726,8 @@
       "Up to 4 per person within the 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -2770,8 +2771,8 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-19",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "atlantic": [
      {
@@ -2814,7 +2815,8 @@
       "Up to 4 per person within the 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -2858,8 +2860,8 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-19",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "atlantic": [
      {
@@ -2944,7 +2946,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3007,7 +3009,8 @@
       "Up to 4 per person within 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -3038,8 +3041,8 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-19",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "gulf": [
      {
@@ -3073,7 +3076,8 @@
       "1 of each per vessel within 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -3107,8 +3111,8 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-29",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "gulf": [
      {
@@ -3142,7 +3146,8 @@
       "1 of each per vessel within 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -3176,8 +3181,8 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-29",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "gulf": [
      {
@@ -3211,7 +3216,8 @@
       "Up to 4 per person within 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -3242,8 +3248,8 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-29"
+   "checked": "2026-12-31",
+   "changed": "2026-12-31"
   },
   "yellowmouth_grouper": {
    "id": "yellowmouth_grouper",
@@ -3318,7 +3324,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-29",
    "federal": {
     "atlantic": [
@@ -3390,7 +3396,8 @@
       "Up to 4 per person within the 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -3434,8 +3441,8 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-29",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "atlantic": [
      {
@@ -3501,7 +3508,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-29"
   },
   "goliath_grouper": {
@@ -3548,7 +3555,7 @@
      }
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3583,20 +3590,20 @@
       "1 per person"
      ],
      "season": [
-      "Open September 1 - October 13, 2026"
+      "Closed until September 1, 2027"
      ],
      "notes": [
       "State and Federal waters:"
      ],
      "status_state": "closed",
-     "status_state_why": "outside open dates",
+     "status_state_why": "closed until 2027-09-01",
      "status_federal": "closed",
-     "status_federal_why": "outside open dates",
+     "status_federal_why": "closed until 2027-09-01",
      "ahead": [
       {
-       "from": "2026-12-31",
-       "state": "unset",
-       "federal": "unset"
+       "from": "2027-09-01",
+       "state": "unknown",
+       "federal": "unknown"
       }
      ]
     },
@@ -3636,8 +3643,8 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-19",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "atlantic": [
      {
@@ -3715,7 +3722,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3764,7 +3771,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3853,7 +3860,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3919,7 +3926,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "hogfish": {
@@ -3986,7 +3993,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -4068,7 +4075,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "red_porgy": {
@@ -4132,7 +4139,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -4255,7 +4262,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -4396,7 +4403,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -4473,7 +4480,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "atlantic_spadefish": {
@@ -4508,7 +4515,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "lionfish": {
@@ -4543,7 +4550,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "african_pompano": {
@@ -4580,7 +4587,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "common_snook": {
@@ -4971,7 +4978,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "red_drum": {
@@ -5187,7 +5194,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-24"
   },
   "spotted_seatrout": {
@@ -5426,7 +5433,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "tarpon": {
@@ -5457,7 +5464,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "bonefish": {
@@ -5488,7 +5495,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "permit": {
@@ -5562,7 +5569,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19",
    "notices": [
     {
@@ -5605,7 +5612,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "sheepshead": {
@@ -5642,7 +5649,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "black_drum": {
@@ -5677,7 +5684,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "southern_flounder": {
@@ -5725,7 +5732,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "gulf_flounder": {
@@ -5773,7 +5780,7 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "weakfish": {
@@ -5824,7 +5831,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "sand_seatrout": {
@@ -5860,7 +5867,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "southern_kingfish": {
@@ -5895,7 +5902,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "gulf_kingfish": {
@@ -5930,7 +5937,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "northern_kingfish": {
@@ -5965,7 +5972,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "ladyfish": {
@@ -6000,7 +6007,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "striped_mullet": {
@@ -6036,7 +6043,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "atlantic_croaker": {
@@ -6089,7 +6096,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "spot": {
@@ -6142,7 +6149,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-19"
   },
   "pinfish": {
@@ -6177,7 +6184,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "pigfish": {
@@ -6212,7 +6219,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "spottail_pinfish": {
@@ -6247,7 +6254,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "silver_perch": {
@@ -6282,7 +6289,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "hardhead_catfish": {
@@ -6317,7 +6324,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "gafftopsail_catfish": {
@@ -6352,7 +6359,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "sand_perch": {
@@ -6387,7 +6394,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "tomtate": {
@@ -6423,7 +6430,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "bluestriped_grunt": {
@@ -6459,7 +6466,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "french_grunt": {
@@ -6495,7 +6502,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "margate": {
@@ -6531,7 +6538,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "whitebone_porgy": {
@@ -6567,7 +6574,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "knobbed_porgy": {
@@ -6603,7 +6610,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "jolthead_porgy": {
@@ -6639,7 +6646,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "bank_sea_bass": {
@@ -6675,7 +6682,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "bar_jack": {
@@ -6711,7 +6718,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "horse_eye_jack": {
@@ -6746,7 +6753,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "schoolmaster": {
@@ -6802,7 +6809,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   },
   "graysby": {
@@ -6824,7 +6831,8 @@
       "Up to 4 per person within the 4 grouper aggregate"
      ],
      "season": [
-      "Open year-round"
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
      ],
      "notes": [],
      "status_state": "open",
@@ -6868,8 +6876,8 @@
      ]
     }
    ],
-   "checked": "2026-12-30",
-   "changed": "2026-12-21",
+   "checked": "2026-12-31",
+   "changed": "2026-12-31",
    "federal": {
     "atlantic": [
      {
@@ -6924,7 +6932,7 @@
      "ahead": []
     }
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "changed": "2026-12-21"
   }
  },
@@ -7484,7 +7492,7 @@
    ],
    "place": "Gulf",
    "waters": "state and federal",
-   "season_text": "Open September 1 - October 13, 2026",
+   "season_text": "Closed until September 1, 2027",
    "source": "https://myfwc.com/fishing/saltwater/recreational/amberjack/"
   },
   {
