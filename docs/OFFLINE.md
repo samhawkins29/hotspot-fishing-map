@@ -93,13 +93,16 @@ So the app doesn't count on it. A small script at the top of `index.html`, in th
 
 | What was dropped | What happens |
 |---|---|
-| A code file | The app opens again by itself, at most 3 times in 2 minutes. Then it says "The app did not open", with **Try again** |
-| A code file that never comes (saved app, still opening after 20 s) | The same |
-| A style file | That file is asked for once more |
-| The file that draws the map (`maplibre-gl-worker.mjs`), or the hot spot scorer | Opens again by itself. If the app was already touched, or that was used up, a button waits instead. Before, the chart stayed empty |
+| A code file | The app opens again by itself, at most 3 times in 10 minutes. Then it says "The app did not open", with **Try again** |
+| A style file | That file is asked for again, up to 3 times |
+| The file that draws the map (`maplibre-gl-worker.mjs`), before its first drawing, or the hot spot scorer | Opens again by itself. Before, the chart stayed empty |
+| A code file that is very slow or never comes (20 s) | "Still opening", with **Try again**. It goes away if the file comes. Starting over by itself would make a slow open slower |
 
-Check: `node dev/open-check.mjs` drops files on purpose. It also runs on GitHub, next to `update-check.mjs`. Not covered: the radar reader and the scores off
-Alabama to Texas start later and try again by themselves; if the sharp chart's code is dropped, the NOAA chart shows.
+It never opens again by itself once the screen or a key has been touched, or with Man overboard on (a button waits instead), or on a first visit with
+nothing saved yet, where it would end on the browser's own error page. The first version of this script did all of those; a second reader found them.
+
+Check: `node dev/open-check.mjs` drops files on purpose, one of each kind. It also runs on GitHub, next to `update-check.mjs`. Not covered: the radar reader and
+the scores off Alabama to Texas start later and try again by themselves; if the sharp chart's code is dropped, the NOAA chart shows.
 
 ## Weak signal
 

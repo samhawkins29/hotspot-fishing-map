@@ -12,60 +12,69 @@
        Chrome now and then drops a saved file on its way to the page, and one missing file stops everything (docs/OFFLINE.md, "When a file is dropped"). -->
   <script>
     (function () {
-      var KEY = 'hotspot.reopen', TRIES = 3, IN_MS = 120000, HANG_MS = 20000, busy = false, touched = false;
-      /** Open again, at most 3 times in 2 minutes. False: that was used up, or can't be counted (storage blocked), so it can't go round and round. */
-      function reopen() {
-        try {
-          var was = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(function (t) { return Math.abs(Date.now() - t) < IN_MS; });
-          if (was.length >= TRIES) return false;
-          sessionStorage.setItem(KEY, JSON.stringify(was.concat(Date.now())));
-          setTimeout(function () { location.reload(); }, was.length * 700);
-          return true;
-        } catch (e) { return false; }
+      var KEY = 'hotspot.reopen', TRIES = 3, IN_MS = 600000, HANG_MS = 20000, busy = false, touched = false, codeError = false;
+      // Only with the app saved here. On a first visit with the signal gone, opening again would end on the browser's own error page.
+      var saved = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { touched = true; }, { once: true, capture: true }); });
+      function inUse() { return touched || document.body && document.body.classList.contains('mob-on'); }
+      function withBody(fn) { if (document.body) fn(); else document.addEventListener('DOMContentLoaded', fn); }
+      function byHand() { try { sessionStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } location.reload(); }
+      /** Open again, at most 3 times in 10 minutes. Runs other() instead when that is used up, can't be counted (storage blocked), or would interrupt somebody. */
+      function reopen(other, mayInterrupt) {
+        var was;
+        try { was = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(function (t) { return Math.abs(Date.now() - t) < IN_MS; }); } catch (e) { was = null; }
+        if (!saved || !was || was.length >= TRIES) { withBody(other); return; }
+        setTimeout(function () {
+          if (!mayInterrupt && inUse()) { withBody(other); return; } // looked at now, not before the wait: they may just have pressed Man overboard
+          try { sessionStorage.setItem(KEY, JSON.stringify(was.concat(Date.now()))); } catch (e) { withBody(other); return; }
+          location.reload();
+        }, was.length * 700);
       }
-      function again() {
+      function again() { // the app has not started, so there is nothing to interrupt
         if (busy || window.hotspot) return;
         busy = true;
-        if (reopen()) return;
-        if (document.body) stuck(); else document.addEventListener('DOMContentLoaded', stuck);
+        reopen(function () { card('The app did not open', 'One of its files did not load. Your spots and saved maps are still on this device.'); }, true);
       }
-      // The app is up but a helper file it starts by itself was dropped: the one that draws the map (js/app.js) or scores hot spots (js/hotspots.js).
-      // Never under someone's finger: once the app has been touched, a button waits for them.
-      window.addEventListener('pointerdown', function () { touched = true; }, { once: true, capture: true });
+      // Its look is written here too: the style files may be what is missing.
+      function card(title, text) {
+        var d = document.getElementById('not-open') || document.createElement('div');
+        d.id = 'not-open'; d.setAttribute('role', 'alert');
+        d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#fff;color:#111;font:1.15rem/1.45 system-ui,sans-serif';
+        d.innerHTML = '<b style="font-size:1.4rem">' + title + '</b><span style="max-width:26em">' + text + '</span>' +
+          '<button type="button" style="min-height:56px;padding:0 32px;border:0;border-radius:14px;background:#0b57d0;color:#fff;font:600 1.15rem system-ui,sans-serif">Try again</button>';
+        d.querySelector('button').addEventListener('click', byHand);
+        document.body.appendChild(d);
+      }
+      // The app is up but a file it needs next was dropped: the one that draws the map (js/app.js), scores hot spots (js/hotspots.js), or a style file.
       window.helperMissing = function (what) {
         if (busy) return;
         busy = true;
-        if (!touched && reopen()) return;
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'update-toast'; b.textContent = what + ' did not load. Tap to open again.';
-        b.addEventListener('click', function () { location.reload(); });
-        document.body.appendChild(b);
+        reopen(function () {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'update-toast'; b.textContent = what + ' did not load. Tap to open again.';
+          b.addEventListener('click', byHand);
+          document.body.appendChild(b);
+        });
       };
-      // Its look is written here too: the style files may be what is missing.
-      function stuck() {
-        var d = document.createElement('div');
-        d.id = 'not-open'; d.setAttribute('role', 'alert');
-        d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#fff;color:#111;font:1.15rem/1.45 system-ui,sans-serif';
-        d.innerHTML = '<b style="font-size:1.4rem">The app did not open</b><span style="max-width:26em">One of its files did not load. Your spots and saved maps are still on this device.</span>' +
-          '<button type="button" style="min-height:56px;padding:0 32px;border:0;border-radius:14px;background:#0b57d0;color:#fff;font:600 1.15rem system-ui,sans-serif">Try again</button>';
-        d.querySelector('button').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } location.reload(); });
-        document.body.appendChild(d);
-      }
       window.addEventListener('error', function (e) {
         var t = e.target;
-        if (!t || t === window) return; // a mistake inside the code, not a missing file: opening again won't help
+        if (!t || t === window) { codeError = true; return; } // a mistake inside the code, not a missing file: opening again won't help
         if (t.tagName === 'SCRIPT') again();
-        else if (t.tagName === 'LINK' && t.rel === 'stylesheet' && !t.dataset.again) { // the look only: ask once more, in the same place
-          var l = t.cloneNode(); l.dataset.again = 1; t.parentNode.insertBefore(l, t.nextSibling);
+        else if (t.tagName === 'LINK' && t.rel === 'stylesheet') { // the look only: ask again, in the same place
+          var n = +t.dataset.again || 0, l = t.cloneNode();
+          if (n >= TRIES) { helperMissing('Part of the screen'); return; }
+          l.dataset.again = n + 1; t.parentNode.insertBefore(l, t.nextSibling);
         }
       }, true);
-      // Saved files come in seconds. Still waiting after this long with everything saved here: a file hangs.
-      var saved = navigator.serviceWorker && navigator.serviceWorker.controller;
-      var hang = saved && setTimeout(function () { if (document.readyState !== 'complete') again(); }, HANG_MS);
+      // Saved files come in seconds. Slow or stuck can't be told apart, and starting over makes a slow open slower: leave that to the person.
+      var hang = saved && setTimeout(function () {
+        if (!busy && !window.hotspot && document.readyState !== 'complete') withBody(function () { card('Still opening', 'This is taking longer than it should. It may still come. If not, try again.'); });
+      }, HANG_MS);
       window.addEventListener('load', function () {
         clearTimeout(hang);
         var d = document.getElementById('not-open');
-        if (d && window.hotspot) d.remove(); // a file that hung came after all
+        if (d && window.hotspot) d.remove(); // it came after all
+        if (!window.hotspot && !codeError) setTimeout(function () { if (!codeError) again(); }, 3000); // dropped without a word
       });
     })();
   </script>
