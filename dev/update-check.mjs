@@ -41,7 +41,7 @@ const started = async (page) => {
 const shells = (page) => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('shell-')).join());
 
 let page;
-/** Open the app with the signal gone. When it does not come up, say what the page showed: this fails about once in 20 runs on GitHub. */
+/** Open the app with the signal gone. When it does not come up, say what the page showed. (Chrome drops a file now and then; the app gets over that by itself, dev/open-check.mjs.) */
 async function opensOffline(want, what) {
   page = await ctx.newPage();
   const heard = [];

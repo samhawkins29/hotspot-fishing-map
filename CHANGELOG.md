@@ -15,12 +15,19 @@ None right now.
 
 ## 2026-12-31
 
-### 9:58 AM — Local how-to for Space Coast croaker and jack crevalle, and Panhandle mullet ([#233](https://github.com/samhawkins29/hotspot-fishing-map/pull/233))
+### 10:12 AM — Local how-to for Space Coast croaker and jack crevalle, and Panhandle mullet ([#233](https://github.com/samhawkins29/hotspot-fishing-map/pull/233))
 
 - **What:** five new lines on three fish cards. Croaker at Sebastian Inlet on pieces of shrimp or Fishbites, big jacks near bait pods off Port Canaveral or on topwater plugs closer to shore, and Panhandle roe mullet with a cast net off a dock in November. No score, season or depth changes.
 - **Why:** these were the last fish people go for in those two areas with nothing local on how to catch them.
 - **Tested:** each page read twice, then all five lines checked by a separate reader, who found one to fix. Fish guide, shared tips and fish file checks, and the cards on a phone and a tablet.
 - **Not tested:** none of it on the water. The mullet line rests on one tackle shop. [Sources and limits](tools/last_howto_2026_12/README.md).
+
+### 9:51 AM — The app gets over a dropped file when it opens ([#234](https://github.com/samhawkins29/hotspot-fishing-map/pull/234))
+
+- **What:** if Chrome loses one of the app's files while opening, the app now opens again by itself, in a second or two. If that keeps failing it says "The app did not open", with a big **Try again** button. The same goes for the file that
+  draws the map: losing it used to leave an empty chart. It never does this once you have touched the app, or during a man overboard: then a button waits for you.
+- **Why:** offshore with no signal, an app that doesn't open means no chart and no Man overboard. It happened about once in a few hundred opens on test computers, even though the files were saved. Not seen on a real tablet.
+- **Good to know:** what sets Chrome off is not known, so this gets the app past it and doesn't stop Chrome doing it. New check: `dev/open-check.mjs`, also run on GitHub. More: [docs/OFFLINE.md](docs/OFFLINE.md), "When a file is dropped".
 
 ### 3:42 AM — 13 more fishing piers in Mississippi, Louisiana and Texas ([#232](https://github.com/samhawkins29/hotspot-fishing-map/pull/232))
 

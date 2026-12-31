@@ -82,6 +82,28 @@ test, an update on weak signal left an app that would not open offline.
 even if nobody changed `VERSION` by hand, and a data-only update doesn't. The deploy stops if a file in `SHELL_FILES` doesn't exist.
 Check: `node dev/update-check.mjs`. On your own computer nothing adds the code: change `VERSION` or clear the site's data to see an edit.
 
+## When a file is dropped
+
+Now and then Chrome drops a saved app file while the app opens (`net::ERR_ABORTED`). The app is about 130 files and needs every one, so one drop
+left a screen that never started. Found Dec 30, 2026 with no signal on GitHub's computers and then on a cloud computer: the file was saved and `sw.js` had
+answered "200", but it never reached the page. A different file each time, twice in the first 650 or so opens and not at all in the next 1,200. **What sets Chrome off is
+not known.** Starving Chrome of memory and closing the old tab late did not bring it on more often. It has not been seen on a real tablet.
+
+So the app doesn't count on it. A small script at the top of `index.html`, in the page itself so that it can't go missing:
+
+| What was dropped | What happens |
+|---|---|
+| A code file | The app opens again by itself, at most 3 times in 10 minutes. Then it says "The app did not open", with **Try again** |
+| A style file | That file is asked for again, up to 3 times |
+| The file that draws the map (`maplibre-gl-worker.mjs`), before its first drawing, or the hot spot scorer | Opens again by itself. Before, the chart stayed empty |
+| A code file that is very slow or never comes (20 s) | "Still opening", with **Try again**. It goes away if the file comes. Starting over by itself would make a slow open slower |
+
+It never opens again by itself once the screen or a key has been touched, or with Man overboard on (a button waits instead), or on a first visit with
+nothing saved yet, where it would end on the browser's own error page. The first version of this script did all of those; a second reader found them.
+
+Check: `node dev/open-check.mjs` drops files on purpose, one of each kind. It also runs on GitHub, next to `update-check.mjs`. Not covered: the radar reader and
+the scores off Alabama to Texas start later and try again by themselves; if the sharp chart's code is dropped, the NOAA chart shows.
+
 ## Weak signal
 
 This is for files that are asked for on the network first (see above). `networkFirst()` in `sw.js` waits up to `NET_WAIT_MS` (3.5 s) for the network. If it hasn't answered and a saved

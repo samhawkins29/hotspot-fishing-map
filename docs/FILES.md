@@ -435,6 +435,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `dev/hotspots.html`, `dev/satellite.html`, `dev/tools.html`, `dev/rig-art.html`: test pages, not published
 - `dev/d1-stand-in.mjs`: for the checks: plays the trip report database
 - `dev/map-button.mjs`: for the checks: opens Maps, Layers or Views on any screen size
+- `dev/open-check.mjs`: drops app files on purpose while the app opens with no signal; it must open anyway
 - `dev/safety-check.mjs`: leaving from Destin: right rules, float plan place and clock, anchor alarm sound
 - `dev/samples/`, `dev/redtide_sample.json`: saved replies the checks use
 - `dev/reef-survey/`: survey catches packed for the checks
