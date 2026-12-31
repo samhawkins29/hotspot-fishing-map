@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### The app gets over a dropped file when it opens
+### The app gets over a dropped file when it opens ([#234](https://github.com/samhawkins29/hotspot-fishing-map/pull/234))
 
 - **What:** if Chrome loses one of the app's files while opening, the app now opens again by itself, in a second or two. If that keeps failing it says "The app did not open", with a big **Try again** button. The same goes for the file that
   draws the map: losing it used to leave an empty chart. It never does this once you have touched the app, or during a man overboard: then a button waits for you.
