@@ -33,6 +33,9 @@ ok(G.filter((p) => 'LA TX'.includes(p.state)).every((p) => !catchFor(data, p, 7)
 ok(catchFor(data, by['AL-0010'], 7).pct.spanish > 3 * catchFor(data, by['AL-0010'], 1).pct.spanish, 'Gulf State Park: Spanish mackerel in July far ahead of January');
 ok(/Closed/.test(card(by['LA-3504'])) && /Closed/.test(card(by['LA-3325'])) && /Call first/.test(card(by['LA-0050'])), 'the storm-closed piers say so');
 ok(G.filter((p) => p.rough).every((p) => !/data-pr-act="map"/.test(card(p)) && !pierDots(data).features.some((f) => f.properties.id === p.id)), 'a pier we only know roughly has no dot');
+ok(/Closed/.test(card(by['MS-lighthouse'])) && /Open/.test(card(by['LA-0150'])) && !by['LA-0150'].has, "Biloxi's Lighthouse Pier says Closed, and the new Caminada pier says Open without the old bridge's extras");
+const near = (a, b) => Math.hypot(a.lat - b.lat, (a.lon - b.lon) * 0.87) * 111000; // meters
+ok(!G.some((a, i) => G.slice(i + 1).some((b) => !a.rough && !b.rough && near(a, b) < 60)), 'no pier is on the map twice');
 const jax = { lat: 30.29, lon: -81.39 }, pens = { lat: 30.33, lon: -87.3 }, bil = { lat: 30.39, lon: -88.9 };
 ok([jax, pens].every((from) => !findPiers(data, { from, water: 'all' }).some((h) => h.p.state)) && findPiers(data, { from: bil }).every((h) => h.p.state), 'each side of the Florida line lists its own piers');
 ok(findPiers(data, { from: jax, text: 'biloxi' }).length >= 1 && findPiers(data, { from: bil, text: 'jacksonville beach' }).length >= 1, 'typing a name finds a pier on either side');
